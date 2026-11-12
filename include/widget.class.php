@@ -35,6 +35,7 @@ use AA\Widget\InfWidget;
 use AA\Widget\MchWidget;
 use AA\Widget\MflWidget;
 use AA\Widget\MseWidget;
+use AA\Widget\SecWidget;
 use AA\Widget\SelWidget;
 use AA\Widget\Widget;
 
@@ -418,7 +419,7 @@ class AA_Property extends AA_Storable
         } elseif ($this->type === 'hidden') {
             $widget = new HidWidget();
         } elseif ($this->isSecret()) {
-            $widget = new FldWidget(['input_type' => 'password']);
+            $widget = new SecWidget();
         } elseif ($this->isMulti()) {
             if (empty($values)) {
                 if ($this->type === 'text') {

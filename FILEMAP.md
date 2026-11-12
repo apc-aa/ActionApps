@@ -501,6 +501,7 @@ Exact host as RP ID; an account with a passkey no longer logs in by password alo
 | Widget/PwdWidget.php | Password widget | PwdWidget | M |
 | Widget/RimWidget.php | Remote image widget | RimWidget | L |
 | Widget/RioWidget.php | Remote input/output widget | RioWidget | M |
+| Widget/SecWidget.php | Input of a secret property of an object (not offered for fields) | SecWidget | S |
 | Widget/SelWidget.php | Select box widget | SelWidget | M |
 | Widget/TagWidget.php | Tag widget | TagWidget | M |
 | Widget/TfaWidget.php | Two-factor authentication widget | TfaWidget | M |

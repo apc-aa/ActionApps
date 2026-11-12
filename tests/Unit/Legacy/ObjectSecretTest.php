@@ -448,10 +448,26 @@ namespace Tests\Unit\Legacy {
 
             $html = AA_Form::factoryForm(SecretHolder::class, self::ID, self::OWNER)->getObjectEditHtml();
 
-            self::assertMatchesRegularExpression('/<input[^>]*type="password"[^>]*\[token\]|<input[^>]*\[token\][^>]*type="password"/', $html, 'a password input');
             self::assertStringNotContainsString(self::VALUE, $html);
             self::assertStringNotContainsString($sealed, $html);
             self::assertStringNotContainsString(Seal::PREFIX, $html);
+        }
+
+        /** the browser offers no saved login for it, a key file of kilobytes fits, and an empty input is
+         *  allowed - it keeps the stored value */
+        public function test_editForm_secretInput(): void
+        {
+            self::saved();
+
+            $html = AA_Form::factoryForm(SecretHolder::class, self::ID, self::OWNER)->getObjectEditHtml();
+
+            self::assertSame(1, preg_match('/<input[^>]*\[token\]\[0\][^>]*>/', $html, $m), 'one input of the secret');
+            $input = $m[0];
+            self::assertStringContainsString('type="password"', $input);
+            self::assertStringContainsString('autocomplete="new-password"', $input);
+            self::assertStringNotContainsString('maxlength', $input);
+            self::assertStringNotContainsString('required', $input);
+            self::assertStringNotContainsString('value=', $input);
         }
     }
 }
