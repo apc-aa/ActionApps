@@ -45,10 +45,10 @@ namespace Tests\Unit\Optimize {
             require_once __DIR__ . '/../fixtures/util_shims.php';   // _m(), safe()
         }
 
-        /** @return array{module: string, vendor: string, field: string, changed_at: int, expires: int, opens: bool} */
-        private static function record(bool $opens = true, int $expires = 0, string $vendor = 'OPENAI'): array
+        /** @return array{module: string, vendor: string, field: string, changed_at: int, expires: int, placed: bool, opens: bool} */
+        private static function record(bool $opens = true, int $expires = 0, string $vendor = 'OPENAI', bool $placed = true): array
         {
-            return ['module' => 'Example slice', 'vendor' => $vendor, 'field' => '', 'changed_at' => self::NOW - 30 * self::DAY, 'expires' => $expires, 'opens' => $opens];
+            return ['module' => 'Example slice', 'vendor' => $vendor, 'field' => '', 'changed_at' => self::NOW - 30 * self::DAY, 'expires' => $expires, 'placed' => $placed, 'opens' => $opens];
         }
 
         /** @param Finding[] $findings @return list<string> */
@@ -82,6 +82,17 @@ namespace Tests\Unit\Optimize {
             self::assertStringContainsString('again', $findings[0]->advice);
         }
 
+        /** after AA\Optimize\ChangeModuleId - its own finding, which Repair clears once the keys are in again */
+        public function test_recordUnderAFormerIdOfItsModule_isARepairableError(): void
+        {
+            $findings = CheckCredentials::findingsFor([self::record(), self::record(false, vendor: 'GOOGLE', placed: false)], true, self::NOW);
+
+            self::assertSame([Finding::ERROR], self::severities($findings));
+            self::assertTrue($findings[0]->repairable);
+            self::assertSame('GOOGLE', $findings[0]->evidence[0]['Service']);
+            self::assertStringContainsString('another id', $findings[0]->advice);
+        }
+
         /** each would fail to open - one finding says why */
         public function test_recordsWithoutServerSecret_isAnError(): void
         {
@@ -104,6 +115,47 @@ namespace Tests\Unit\Optimize {
             self::assertSame([Finding::ERROR, Finding::WARNING], self::severities($findings));
             self::assertSame(['OPENAI', 'GOOGLE'], array_column($findings[1]->evidence, 'Service'));
             self::assertSame(date('Y-m-d', self::NOW - self::DAY), $findings[1]->evidence[1]['Expires']);
+        }
+
+        /** The check over the store: it finds the records by their class, and Repair removes only the ones
+         *  under a former id of their module. AA_SECRET is a constant. */
+        #[RunInSeparateProcess]
+        #[PreserveGlobalState(false)]
+        public function test_records_andRepair_overTheStore(): void
+        {
+            require_once __DIR__ . '/../Legacy/fixtures/store_fixtures.php';
+            require_once __DIR__ . '/../Central/Package/fixtures/TableDb.php';
+            define('AA_SECRET', 'a-long-random-string-of-at-least-32-bytes');
+            [$module, $moved, $former] = ['a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1', 'b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1', 'c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1'];
+            TableDb::reset();
+            TableDb::$answer     = static fn(string $sql): ?array => str_contains($sql, 'AS unpackid') ? [] : TableDb::objectLoad($sql);
+            $GLOBALS['spareDBs'] = [new TableDb(), new TableDb()];
+            foreach ([$module, $former] as $owner) {
+                $record = Record::make($owner, '', 'OPENAI');
+                $record->setKeys(['' => 'sk-example-checked-key-9876'], 'uid-1', time(), 0);
+                $record->save();
+            }
+            foreach (TableDb::$tables['object_text'] as $i => $row) {      // as AA\Optimize\ChangeModuleId leaves it
+                if ($row['value'] === $former) {
+                    TableDb::$tables['object_text'][$i]['value'] = $moved;
+                }
+            }
+            foreach (['aa_type' => 'AA_Set', 'aa_owner' => $module, 'vendor' => 'OPENAI'] as $property => $value) {   // not a record
+                TableDb::$tables['object_text'][] = ['id' => 900000 + count(TableDb::$tables['object_text']), 'object_id' => md5('a set'), 'property' => $property, 'priority' => 0, 'value' => $value, 'flag' => null];
+            }
+
+            $findings = (new CheckCredentials())->findings();
+            self::assertSame([Finding::ERROR], self::severities($findings));
+            self::assertSame(1, $findings[0]->count);
+            self::assertTrue($findings[0]->repairable);
+
+            self::assertTrue((new CheckCredentials())->repair());
+
+            $left = array_unique(array_column(TableDb::rows('object_text'), 'object_id'));
+            self::assertEqualsCanonicalizing([Record::idFor($module, '', 'OPENAI'), md5('a set')], array_values($left));
+            $after = (new CheckCredentials())->findings();
+            self::assertSame([Finding::OK], self::severities($after));
+            self::assertSame(1, $after[0]->count);
         }
 
         /** The whole check over a stored record: it names the module and the service, never the key nor
