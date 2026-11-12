@@ -29,6 +29,7 @@ final class SecretTest extends TestCase
     public function test_aa_secret_is_the_master_and_every_purpose_has_its_own_key(): void
     {
         self::config(self::SECRET);
+        $this->assertTrue(Secret::isSet());
         $this->assertSame(hash_hkdf('sha256', self::SECRET, 32, 'aa:jwt'), Secret::key('jwt'));
         $this->assertSame(Secret::key('jwt'), Secret::key('jwt'));
         $this->assertNotSame(Secret::key('jwt'), Secret::key('mail-form'));
@@ -49,5 +50,14 @@ final class SecretTest extends TestCase
         self::config($aa_secret);
         $master = hash_hkdf('sha256', "db-pw\0" . AA_ID . "\0aadb", 32, 'aa:master');
         $this->assertSame(hash_hkdf('sha256', $master, 32, 'aa:jwt'), Secret::key('jwt'));
+    }
+
+    #[DataProvider('unusableSecrets')]
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function test_isSet_shortSecret_isFalse(?string $aa_secret): void
+    {
+        self::config($aa_secret);
+        $this->assertFalse(Secret::isSet());
     }
 }
