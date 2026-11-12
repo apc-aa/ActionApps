@@ -110,10 +110,11 @@ final class Registry
     }
 
     /** Text, int, bool and float settings are edited in the form; read-only, hidden and object ones
-     *  are shown as text - their widgets would print the value unescaped or post it back as typed. */
+     *  are shown as text - their widgets would print the value unescaped or post it back as typed. A
+     *  secret never: settings are stored as they are, a key goes through AA\Credential. */
     public static function isEditable(\AA_Property $property): bool
     {
-        return !$property->isObject() && !in_array($property->getType(), ['readonly', 'hidden'], true);
+        return !$property->isObject() && !$property->isSecret() && !in_array($property->getType(), ['readonly', 'hidden'], true);
     }
 
     /** @param array<string, string> $settings */

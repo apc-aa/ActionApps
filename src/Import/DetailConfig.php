@@ -237,7 +237,8 @@ final class DetailConfig
                 continue;
             }
             if (!Registry::isEditable($property)) {
-                $html .= '<p class="aa-import-fixed">' . safe((string) $property->getName()) . ': ' . (isset($stored[$name]) ? '<code>' . safe($stored[$name]) . '</code>' : '--') . '</p>';
+                $shown = isset($stored[$name]) && !$property->isSecret();   // a secret stored anyway is not shown
+                $html .= '<p class="aa-import-fixed">' . safe((string) $property->getName()) . ': ' . ($shown ? '<code>' . safe($stored[$name]) . '</code>' : '--') . '</p>';
                 continue;
             }
             $default   = Service::settingDefault($property);

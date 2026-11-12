@@ -491,6 +491,26 @@ final class DetailConfigTest extends TestCase
         $this->assertSame((new \ServiceSource())->defaultMapping()->toJson(), self::stored(self::DEF)['mapping'], 'the mapping is rebuilt');
     }
 
+    /** settings are stored as they are, so a source declaring a secret gets no field for it, and a value
+     *  stored anyway is not shown */
+    public function test_settings_aSecretIsNeitherEditedNorShown(): void
+    {
+        \ServiceSource::$moreProperties = ['key' => new \AA_Property('key', 'Key', 'secret', false)];
+        try {
+            self::definition(['settings' => '{"territory":"cz","key":"sk-stored-key"}']);
+
+            $html = self::config()->settingsHtml();
+            $this->assertStringNotContainsString('[key]', $html);
+            $this->assertStringNotContainsString('sk-stored-key', $html);
+            $this->assertStringContainsString('Key: --', self::text($html));
+
+            $this->assertStringContainsString('aa-ok', self::act(self::settingsPost(['territory' => 'sk', 'key' => 'sk-posted-key'])));
+            $this->assertSame(['territory' => 'sk', 'key' => 'sk-stored-key'], json_decode(self::stored(self::DEF)['settings'], true));
+        } finally {
+            \ServiceSource::$moreProperties = [];
+        }
+    }
+
     /** a setting the page only shows keeps its stored value - whatever is posted for it */
     public function test_settings_fixedSettingsKept(): void
     {
