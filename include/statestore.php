@@ -754,6 +754,7 @@ class AA_Object extends AA_Storable implements AA_iEditable
         $subobjects_props = self::loadProperties($object_ids, 'aa_subobjects');
         $object_ids = array_merge($object_ids, ...array_values($subobjects_props));
         if (count($object_ids = array_unique($object_ids))) {
+            self::forgetLoaded($object_ids);
             $cond = [['object_id', $object_ids]];
             if ($properties) {
                 $cond[] = ['property',$properties];
@@ -909,6 +910,19 @@ class AA_Object extends AA_Storable implements AA_iEditable
         return $ret;
     }
 
+    /** Objects load() read in this request: id => class => object. AA_Plannedtask is loaded many times
+     *  for the storeItem() calls of one request (executeForEvent()). */
+    private static array $loaded = [];
+
+    /** After a write the next load() reads the database: "save a key and try it" in one request must
+     *  not get the object as it was. */
+    private static function forgetLoaded(array $ids): void
+    {
+        foreach ($ids as $id) {
+            unset(self::$loaded[$id]);
+        }
+    }
+
     /** Loads object from database: AA_Object::load($set_id, 'AA_Set') or AA_Set::load($set_id)
      * @param $id - aa_id - object id
      * @param $type - object class - like 'AA_Form'; null when the object is not of it (or of the class load() is called on)
@@ -917,21 +931,14 @@ class AA_Object extends AA_Storable implements AA_iEditable
      */
     public static function load($id, $type = null): ?AA_Object
     {
-        static $cache = []; // cache for loaded objects - AA_Plannedtask was loaded multiple times for multiple storeItem() -> executeForEvent()
-
         if (empty($id)) {
             return null; // no id - no object
         }
         // AA::$dbg->log($id, $type);
 
-        if ($type) {
-            $key = "$id|$type";
-            if (isset($cache[$key])) {
-                return $cache[$key];
-            }
+        if ($type && isset(self::$loaded[$id][$type])) {
+            return self::$loaded[$id][$type];
         }
-
-        // AA::$dbg->log("$key - not cached", count($cache)  );
 
         // One round trip for the whole object (T5): the rows of every object_* table the class
         // stores into - or, when the type was not given, of all three, since aa_type is one of
@@ -965,7 +972,6 @@ class AA_Object extends AA_Storable implements AA_iEditable
             }
             $properties = $type::getClassProperties();
         }
-        $key = "$id|$type";
 
         $obj = new $type();
         $obj->setId($id);
@@ -1014,9 +1020,7 @@ class AA_Object extends AA_Storable implements AA_iEditable
         $obj->setName($prop_arr['aa_name'][0] ?? null);      // save() writes no aa_name row for a nameless object
         $obj->setOwnerId($prop_arr['aa_owner'][0] ?? null);
 
-        $cache[$key] = $obj;
-        // AA::$dbg->log("$key - now cached", count($cache) );
-        return $cache[$key];
+        return self::$loaded[$id][$type] = $obj;
     }
 
 

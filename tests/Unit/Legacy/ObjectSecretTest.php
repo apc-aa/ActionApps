@@ -139,22 +139,7 @@ namespace Tests\Unit\Legacy {
             if (str_contains($sql, 't0.object_id as objectid')) {
                 return [];
             }
-            if (!str_contains($sql, ' AS tbl,') || !preg_match("/object_id[`\"]?\\s*=\\s*'([0-9a-f]{32})'/", $sql, $m)) {
-                return null;
-            }
-            $out = [];
-            foreach (['object_text', 'object_integer', 'object_float'] as $table) {
-                if (!str_contains($sql, "'$table' AS tbl")) {
-                    continue;
-                }
-                foreach (TableDb::rows($table) as $row) {
-                    if ($row['object_id'] === $m[1]) {
-                        $out[] = ['tbl' => $table, 'property' => $row['property'], 'value' => $row['value'], 'priority' => $row['priority']];
-                    }
-                }
-            }
-            usort($out, static fn(array $a, array $b): int => [$a['property'], $a['priority']] <=> [$b['property'], $b['priority']]);
-            return $out;
+            return TableDb::objectLoad($sql);
         }
 
         /** @return array<string, string> property => value stored under $id */
