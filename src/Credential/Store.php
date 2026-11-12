@@ -18,6 +18,9 @@ namespace AA\Credential;
  *
  * A missing key is a normal answer (null): a website that has not connected a service yet is a
  * normal state.
+ *
+ * A field, a module or the website's Site module may have keys of its own (Record, sealed in the
+ * database); resolveFor() asks them before config.php.
  */
 final class Store
 {
@@ -33,6 +36,97 @@ final class Store
     public static function resolve(string $vendor, string $context = ''): ?Secret
     {
         return self::lookup(self::names($vendor, $context));
+    }
+
+    /**
+     * The key for a caller: of the most specific level of $scope that has keys of the service, else of
+     * config.php (resolve()). All keys of one service come from one level - a website that set its own
+     * address of a service must not get the server's token sent there - so a record without the
+     * $context answers with its key of the service, or with none.
+     *
+     * @throws \UnexpectedValueException a record of the service there does not open - the message names
+     *                                   the service and the module, never a key
+     */
+    public static function resolveFor(Scope $scope, string $vendor, string $context = ''): ?Secret
+    {
+        $vendor = self::part($vendor);
+        if ($vendor === '') {
+            return null;
+        }
+        foreach ($scope->levels() as [, $owner, $field]) {
+            try {
+                $keys = Record::find($owner, $field, $vendor)?->keys();
+            } catch (\UnexpectedValueException) {
+                // a level whose record does not open never lets a less specific key in
+                throw new \UnexpectedValueException("The keys of $vendor stored for module $owner do not open - enter them again");
+            }
+            if ($keys !== null) {
+                return $keys[self::part($context)] ?? $keys[''] ?? null;
+            }
+        }
+        return self::resolve($vendor, $context);
+    }
+
+    /**
+     * Which level answers for the service; null - none. A record that does not open answers too -
+     * resolveFor() fails on it.
+     *
+     * @param list<string> $contexts the keys of the service config.php may hold - a vendor with a login and
+     *                               a password often has no constant of the vendor alone
+     */
+    public static function levelFor(Scope $scope, string $vendor, array $contexts = ['']): ?Level
+    {
+        $vendor = self::part($vendor);
+        if ($vendor === '') {
+            return null;
+        }
+        foreach ($scope->levels() as [$level, $owner, $field]) {
+            try {
+                if (Record::find($owner, $field, $vendor)) {
+                    return $level;
+                }
+            } catch (\UnexpectedValueException) {
+                return $level;
+            }
+        }
+        foreach ($contexts as $context) {
+            if (self::has($vendor, $context)) {
+                return Level::Install;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * For a key page and State Check: what one level holds of the service - never a key, hints only of
+     * that level. Install tells nothing of config.php but 'answers'.
+     *
+     * @param list<string> $contexts as levelFor()
+     * @return array{here: bool, damaged: bool, hints: array<string, string>, changed_by: string, changed_at: int, expires: int, answers: ?Level}
+     */
+    public static function stateFor(Scope $scope, Level $level, string $vendor, array $contexts = ['']): array
+    {
+        $state  = ['here' => false, 'damaged' => false, 'hints' => [], 'changed_by' => '', 'changed_at' => 0, 'expires' => 0, 'answers' => self::levelFor($scope, $vendor, $contexts)];
+        $owner  = $scope->owner($level);
+        $vendor = self::part($vendor);
+        if (($owner === null) || ($vendor === '')) {
+            return $state;
+        }
+        try {
+            $record = Record::find($owner, self::fieldOf($scope, $level), $vendor);
+        } catch (\UnexpectedValueException) {
+            return ['here' => true, 'damaged' => true] + $state;
+        }
+        if ($record === null) {
+            return $state;
+        }
+        $state = ['here' => true, 'changed_by' => $record->changedBy(), 'changed_at' => $record->changedAt(), 'expires' => $record->expires()] + $state;
+        try {
+            $state['hints'] = array_map(static fn(Secret $key): string => $key->hint(), $record->keys());
+        } catch (\UnexpectedValueException) {
+            $state['damaged'] = true;
+        }
+        return $state;
     }
 
     /** whether the constant is set, damaged or not - resolve() tells the difference */
@@ -132,6 +226,11 @@ final class Store
         $value = defined($name) ? constant($name) : null;
 
         return is_scalar($value) ? (string) $value : '';
+    }
+
+    private static function fieldOf(Scope $scope, Level $level): string
+    {
+        return ($level === Level::Field) ? $scope->field_id : '';
     }
 
     private static function breaks(string $value): bool
