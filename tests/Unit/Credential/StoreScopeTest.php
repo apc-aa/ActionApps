@@ -63,7 +63,9 @@ namespace Tests\Unit\Credential {
             TableDb::reset();
             TableDb::$answer     = TableDb::objectLoad(...);
             $GLOBALS['spareDBs'] = [new TableDb(), new TableDb()];
-            define('AA_SECRET', 'a-long-random-string-of-at-least-32-bytes');
+            if (!str_contains($this->name(), 'withoutServerSecret')) {
+                define('AA_SECRET', 'a-long-random-string-of-at-least-32-bytes');
+            }
             define('AA_APIKEY_SCOPETEST', 'server-key-of-scopetest-0001');
             define('AA_APIKEY_SCOPETEST_PASSWORD', 'server-password-of-scopetest-0002');
             define('AA_APIKEY_SCOPEPAIR_PASSWORD', 'server-password-of-scopepair-0003');
@@ -166,6 +168,19 @@ namespace Tests\Unit\Credential {
                 self::assertStringNotContainsString('key-0001', $e->getMessage());
                 self::assertNull($e->getPrevious());
             }
+        }
+
+        /** AA_SECRET left out of config.php: the module's record does not open, and the server key
+         *  must not take its place */
+        public function test_withoutServerSecret_storedRecord_throws_notTheServerKey(): void
+        {
+            $id = Record::idFor(self::MODULE, '', self::VENDOR);
+            foreach (['aa_type' => Record::class, 'aa_owner' => self::MODULE, 'vendor' => self::VENDOR, 'field' => '', 'sealed' => Seal::PREFIX . 'c29tZXRoaW5nIGVsc2U'] as $property => $value) {
+                TableDb::$tables['object_text'][] = ['id' => 100000 + count(TableDb::$tables['object_text'] ?? []), 'object_id' => $id, 'property' => $property, 'priority' => 0, 'value' => $value, 'flag' => null];
+            }
+
+            $this->expectException(\UnexpectedValueException::class);
+            self::key();
         }
 
         public function test_levelFor(): void
