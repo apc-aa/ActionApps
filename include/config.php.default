@@ -91,6 +91,9 @@ define("AA_ID", "990111222333444555666777888999A9");
  *  reset links. At least 32 bytes, a shorter one is ignored. Without it the keys are
  *  derived from DB_PASSWORD, so a change of DB_PASSWORD invalidates them, as does a
  *  change of AA_SECRET: the Centrals have to authenticate again.
+ *  Keys of outside services a website, a module or a field sets for itself are kept in
+ *  the database sealed with AA_SECRET, so without it none can be set. After a change of
+ *  AA_SECRET they do not open and have to be entered again - State Check lists them.
  */
 // define('AA_SECRET', '');  // any long random string, e.g. bin2hex(random_bytes(32))
 

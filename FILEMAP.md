@@ -318,6 +318,7 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Optimize/CheckFormRobotRefusals.php | State Check: aa[...] forms refused as robots (empty slice_id) | CheckFormRobotRefusals | S |
 | Optimize/CheckBlockedRequests.php | State Check: fetches refused because they lead to the local network | CheckBlockedRequests | S |
 | Optimize/CheckCentralCredentials.php | State Check: Central keeps logins only as encrypted tokens | CheckCentralCredentials | S |
+| Optimize/CheckCredentials.php | State Check: keys of services kept in the database open, none expires soon | CheckCredentials::findingsFor() | S |
 | Optimize/CheckPasskeys.php | State Check: passkey logins refused, right passwords of passkey-only accounts | CheckPasskeys::record(), findingsFor() | S |
 | Optimize/CheckCkeditorUse.php | State Check: where CKEditor 4 is still required | CheckCkeditorUse | S |
 | Optimize/CheckCron.php | State Check: cron table rows unreadable, doubled, stale or belonging to the queue | CheckCron | S |
@@ -423,7 +424,10 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | File | Purpose | Key API | Size |
 |------|---------|---------|------|
 | Credential/Secret.php | Key/password/token wrapped so it cannot leak by accident | Secret::reveal(), hint() | S |
-| Credential/Store.php | Keys from AA_APIKEY_* constants in config.php; one line each, damaged ones refused | Store::resolve(), describe(), damagedIn() | S |
+| Credential/Store.php | The one door to keys: AA_APIKEY_* constants in config.php, or a field's, module's or website's own (Record); checks who may set them | Store::resolve(), resolveFor(), stateFor(), put(), forget() | M |
+| Credential/Level.php | Where a key is set: field, module, website, config.php | Level | S |
+| Credential/Scope.php | Whose keys a caller may use - built from the module of the task or page, never from a request | Scope::ofModule(), ofModuleInSite(), levels() | S |
+| Credential/Record.php | The sealed keys of one service at one place, in the object store | Record::find(), keys(), setKeys() | S |
 
 ### Passkey (WebAuthn login)
 
