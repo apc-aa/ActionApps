@@ -71,6 +71,28 @@ namespace Tests\Unit\Legacy {
         }
     }
 
+    /** a secret the class declares as required - an empty input keeps a stored one, so it can not be */
+    final class RequiredSecretHolder extends AA_Object
+    {
+        public $token;
+
+        public static function getClassProperties(): array
+        {
+            return ['token' => new AA_Property('token', 'Token', 'secret', false, true, null, true)];
+        }
+    }
+
+    /** an object holding another one, which is written after the holder deleted its rows */
+    final class SecretParent extends AA_Object
+    {
+        public $child;
+
+        public static function getClassProperties(): array
+        {
+            return ['child' => new AA_Property('child', 'Child', SecretHolder::class, false)];
+        }
+    }
+
     /**
      * A secret property of an object: sealed when the object is saved, so neither the database nor the
      * saved object holds it in clear, and bound to the object - copied or moved, it does not open. The
@@ -98,7 +120,7 @@ namespace Tests\Unit\Legacy {
             TableDb::reset();
             TableDb::$answer     = self::loads(...);
             $GLOBALS['spareDBs'] = [new TableDb(), new TableDb()];
-            if ($this->name() !== 'test_save_withoutServerSecret_isRefusedBeforeAnythingIsDeleted') {
+            if (!str_contains($this->name(), 'withoutServerSecret')) {
                 define('AA_SECRET', 'a-long-random-string-of-at-least-32-bytes');
             }
         }
@@ -468,6 +490,88 @@ namespace Tests\Unit\Legacy {
             self::assertStringNotContainsString('maxlength', $input);
             self::assertStringNotContainsString('required', $input);
             self::assertStringNotContainsString('value=', $input);
+        }
+
+        /** an instance with another owner than the stored one - or none - would seal for an owner load() never gives */
+        public function test_update_ofAnotherOwnerThanStored_isRefusedBeforeAnythingIsDeleted(): void
+        {
+            self::saved();
+            $ownerless = new SecretHolder();
+            $ownerless->setId(self::ID);
+            $ownerless->setSecret('token', new SecretValue(self::VALUE));
+            $other = self::holder(self::ID, self::OTHER)->setSecret('token', new SecretValue(self::VALUE));
+
+            $this->assertRefused(static fn() => $ownerless->update(['token']), \LogicException::class);
+            $this->assertRefused(static fn() => $other->update(['token']), \LogicException::class);
+        }
+
+        /** the owner written together with the secret - the secret is sealed for it */
+        public function test_update_withTheOwner_sealsForTheNewOwner(): void
+        {
+            self::saved();
+            $new = 'sk-another-api-key-9876543210';
+
+            self::holder(self::ID, self::OTHER)->setSecret('token', new SecretValue($new))->update(['token', 'aa_owner']);
+
+            $moved = SecretHolder::load(self::ID);
+            self::assertSame([self::OTHER, $new], [$moved->getOwnerId(), $moved->secret('token')?->reveal()]);
+        }
+
+        /** an Add form posted with the id of an own object would copy its sealed text, which opens nowhere else */
+        public function test_form_addFormWithTheIdOfAnOwnObject_takesNoSecretOfIt(): void
+        {
+            self::saved();
+
+            self::assertSame(AA_Form::SAVED, self::post('', ['u' . self::ID => ['title' => ['new'], 'token' => ['']]]));
+
+            $new = array_values(array_diff(self::holders(), [self::ID]));
+            self::assertCount(1, $new);
+            self::assertFalse(SecretHolder::load($new[0])->hasSecret('token'));
+        }
+
+        /** the form says why, instead of an error page */
+        public function test_form_withoutServerSecret_aFilledSecretIsRefusedWithAMessage(): void
+        {
+            self::store(self::ID, ['aa_type' => SecretHolder::class, 'aa_owner' => self::OWNER, 'title' => 'old']);
+            $_POST['aa'] = ['u' . self::ID => ['title' => ['new'], 'token' => [self::VALUE]]];
+            $form        = new AA_Form();
+            $form->setObject(SecretHolder::class, self::ID, self::OWNER);
+
+            self::assertSame(AA_Form::REFUSED, $form->process($_POST['aa']));
+            self::assertStringContainsString('AA_SECRET', $form->getError());
+            self::assertStringNotContainsString(self::VALUE, $form->getError());
+            self::assertSame([], TableDb::writes());
+        }
+
+        /** an empty input keeps the stored secret - without AA_SECRET too, the rest is saved */
+        public function test_form_withoutServerSecret_anEmptyInputSavesTheRest(): void
+        {
+            self::store(self::ID, ['aa_type' => SecretHolder::class, 'aa_owner' => self::OWNER, 'title' => 'old', 'token' => Seal::PREFIX . 'sealed-earlier']);
+
+            self::assertSame(AA_Form::SAVED, self::post(self::ID, ['u' . self::ID => ['title' => ['new'], 'token' => ['']]]));
+
+            self::assertSame(['new', Seal::PREFIX . 'sealed-earlier'], [self::stored(self::ID)['title'], self::stored(self::ID)['token']]);
+        }
+
+        /** a held object is written after the holder deleted its rows - its refusal would come too late */
+        public function test_save_aHeldObjectWithASecret_isRefusedBeforeAnythingIsDeleted(): void
+        {
+            self::store(self::ID, ['aa_type' => SecretParent::class, 'aa_owner' => self::OWNER]);
+            $parent = new SecretParent();
+            $parent->setNew(self::ID, self::OWNER);
+            $parent->child = self::holder(self::COPY)->setSecret('token', new SecretValue(self::VALUE));
+
+            $this->assertRefused(static fn() => $parent->save(), \LogicException::class);
+        }
+
+        public function test_save_aRequiredSecret_isRefusedBeforeAnythingIsDeleted(): void
+        {
+            self::store(self::ID, ['aa_type' => RequiredSecretHolder::class, 'aa_owner' => self::OWNER]);
+            $object = new RequiredSecretHolder();
+            $object->setNew(self::ID, self::OWNER);
+            $object->setSecret('token', new SecretValue(self::VALUE));
+
+            $this->assertRefused(static fn() => $object->save(), \LogicException::class);
         }
     }
 }

@@ -526,11 +526,12 @@ class AA_Property extends AA_Storable
     }
 
     /** The value of a secret property as it may be stored: none, or sealed - AA_Object seals it on save
-     *  @throws \LogicException  more values, or a value in clear: it must never reach the database */
+     *  @throws \LogicException  more values, a required secret (an empty input keeps the stored one, so
+     *                           no form could require it), or a value in clear: it must never reach the database */
     public function storedSecret(mixed $value): string
     {
-        if ($this->isMulti()) {
-            throw new \LogicException("The secret property $this->id may hold one value only");
+        if ($this->isMulti() || $this->required) {
+            throw new \LogicException("The secret property $this->id holds one value and is not required");
         }
         if (($value === null) || ($value === '')) {
             return '';
