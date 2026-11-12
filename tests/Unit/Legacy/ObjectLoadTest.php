@@ -425,6 +425,19 @@ namespace Tests\Unit\Legacy {
             self::assertSame('new', AA_Object::load(self::id(__FUNCTION__), LoadedObject::class)?->title);
         }
 
+        /** the memory of the request saves the reads - AA_Plannedtask is loaded for every storeItem() */
+        public function test_load_twice_readsOnce(): void
+        {
+            self::storingDb();
+            self::saved(self::id(__FUNCTION__), 'title');
+            TableDb::$log = [];
+
+            $first = AA_Object::load(self::id(__FUNCTION__), LoadedObject::class);
+
+            self::assertSame($first, AA_Object::load(self::id(__FUNCTION__), LoadedObject::class));
+            self::assertCount(1, TableDb::$log);
+        }
+
         public function test_load_afterDelete_isNull(): void
         {
             self::storingDb();

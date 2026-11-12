@@ -7,7 +7,10 @@ namespace Tests\Unit\Credential;
 use AA\Credential\Level;
 use AA\Credential\Scope;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
+use Tests\Unit\Central\Package\Fixtures\TableDb;
 
 final class ScopeTest extends TestCase
 {
@@ -53,6 +56,29 @@ final class ScopeTest extends TestCase
     }
 
     /** the keys of a Site module are its module level - the same record, not a second level */
+    /** A Site module is a website of its own, also when another site uses it - its keys are its module
+     *  level, so the lookup of its websites is not asked. The module types are read once per process. */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function test_ofModule_siteModule_hasNoSiteLevel(): void
+    {
+        foreach (['DB_HOST' => 'localhost', 'DB_NAME' => 'aa_test', 'DB_USER' => 'aa', 'DB_PASSWORD' => '', 'AA_ID' => '0123456789abcdef0123456789abcdef', 'DB_TYPE' => 'db_pdo:mysql'] as $k => $v) {
+            if (!defined($k)) {
+                define($k, $v);
+            }
+        }
+        require_once __DIR__ . '/../Legacy/fixtures/store_fixtures.php';
+        require_once __DIR__ . '/../Central/Package/fixtures/TableDb.php';
+        TableDb::reset();
+        TableDb::$answer     = static fn(string $sql): ?array => str_contains($sql, 'AS unpackid') ? [['unpackid' => self::SITE, 'type' => 'W']] : null;
+        $GLOBALS['spareDBs'] = [new TableDb()];
+
+        $scope = Scope::ofModule(self::SITE);
+
+        $this->assertSame([[Level::Module, self::SITE, '']], $scope->levels());
+        $this->assertCount(1, TableDb::$log, 'the module types, not the sites the module belongs to');
+    }
+
     public function test_ofModuleInSite_sameIds_hasNoSiteLevel(): void
     {
         $scope = Scope::ofModuleInSite(strtoupper(self::SITE), self::SITE);
