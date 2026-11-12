@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace AA\Credential;
 
+use AA\IO\DB\DB_AA;
+use AA\Util\Secret as ServerSecret;
+
 /**
  * Where a key for an outside service comes from: constants in the installation's
  * include/config.php.
@@ -25,6 +28,12 @@ namespace AA\Credential;
 final class Store
 {
     private const PREFIX = 'AA_APIKEY_';
+    /** the longest key put() takes - the JSON key of a Google service account is about 2.3 kB */
+    private const MAX_LENGTH = 16384;
+
+    /** logged by put() and forget(): module id | vendor:field_id:level[:contexts] - never a value */
+    public const EVENT_SET = 'KEY_SET';
+    public const EVENT_DEL = 'KEY_DEL';
 
     /**
      * The key for one vendor, or null when the installation has not got it.
@@ -129,6 +138,124 @@ final class Store
         return $state;
     }
 
+    /**
+     * Who may set and remove keys of a level: of a field the one who edits the fields of its slice, of a
+     * module the one who sets the module, of a website the one who sets its Site module. Keys of the
+     * installation are only in config.php.
+     *
+     * @param ?callable(string, string): bool $perm module id, letter of the right => has it - for tests
+     */
+    public static function mayManage(Scope $scope, Level $level, string $uid, ?callable $perm = null): bool
+    {
+        $owner = $scope->owner($level);
+        if (($owner === null) || ($uid === '')) {
+            return false;
+        }
+        class_exists(\AA_Perm::class);   // loads CheckPerms() and the PS_* letters - a cron or API request has not
+        // CheckPerms() caches what it asks in the session, so only for the logged-in user
+        $perm ??= static fn(string $module_id, string $letter): bool => ($uid === \AuthGetUid()) ? \CheckPerms($uid, 'slice', $module_id, $letter) : \AA::$perm->hasSlicePerm($uid, $module_id, $letter);
+
+        // the letters mean other things in other module types - only 'A' means the settings in all of them
+        return match ($level) {
+            Level::Field   => \AA_Slice::isStoredSlice($owner) && $perm($owner, \PS_FIELDS),
+            Level::Module  => $perm($owner, \PS_EDIT),
+            Level::Site    => (\AA_Module_Site::getOwnModule($owner) !== null) && $perm($owner, \PS_MODW_SETTINGS),
+            Level::Install => false,
+        };
+    }
+
+    /**
+     * Stores keys of a service at a level of $scope. Store checks the right itself - a page that forgot
+     * to ask does not open a way around it.
+     *
+     * @param array<mixed> $keys    context => clear value, as a form may post it (a value that is no text is
+     *                              refused); an empty one, or a context left out, keeps its stored key -
+     *                              unless the stored record does not open
+     * @param int          $expires unixtime the keys stop working, as the one who sets them says; 0 - not said
+     * @return ?string why nothing was stored - translated, for the page; null - stored
+     */
+    public static function put(Scope $scope, Level $level, string $vendor, #[\SensitiveParameter] array $keys, string $uid, int $expires = 0): ?string
+    {
+        if (($refusal = self::refusal($scope, $level, $vendor, $uid)) !== null) {
+            return $refusal;
+        }
+        if (!ServerSecret::isSet()) {
+            return _m('Set AA_SECRET in config.php first');
+        }
+        $given = [];
+        foreach ($keys as $context => $value) {
+            if (!is_string($value)) {
+                return _m('A key is text');
+            }
+            if ($value === '') {
+                continue;
+            }
+            if (strlen($value) > self::MAX_LENGTH) {
+                return _m('A key is at most %1 bytes long', [self::MAX_LENGTH]);
+            }
+            if (($value = self::oneLine($value)) === null) {
+                return _m('A key is one line of text - only a JSON key may span more lines');
+            }
+            $given[self::part((string) $context)] = $value;
+        }
+        if (!$given) {
+            return _m('No key is given');
+        }
+        [$owner, $field, $vendor] = [(string) $scope->owner($level), self::fieldOf($scope, $level), self::part($vendor)];
+
+        $stored = [];
+        try {
+            foreach (Record::find($owner, $field, $vendor)?->keys() ?? [] as $context => $key) {
+                $stored[$context] = $key->reveal();
+            }
+        } catch (\UnexpectedValueException) {
+            // a record that does not open is replaced by the keys given now
+        }
+        // a new instance, not the loaded one: if the write fails, the request goes on with what is stored
+        $record = Record::make($owner, $field, $vendor);
+        $record->setKeys($given + $stored, $uid, time(), $expires);
+        try {
+            DB_AA::transaction(static fn(): string|false => $record->save());
+        } catch (\UnexpectedValueException) {
+            return _m('The keys are not stored - their place holds another object');
+        }
+        \AA_Log::write(self::EVENT_SET, $owner, [$vendor, $field, $level->value, implode(',', array_keys($given))]);
+        return null;
+    }
+
+    /**
+     * Removes the keys of a service at a level of $scope - the next less specific level answers then.
+     *
+     * @return ?string why nothing was removed - translated, for the page; null - removed
+     */
+    public static function forget(Scope $scope, Level $level, string $vendor, string $uid): ?string
+    {
+        if (($refusal = self::refusal($scope, $level, $vendor, $uid)) !== null) {
+            return $refusal;
+        }
+        [$owner, $field, $vendor] = [(string) $scope->owner($level), self::fieldOf($scope, $level), self::part($vendor)];
+        $id = Record::idFor($owner, $field, $vendor);
+        // a record that does not open goes too, another object at the id stays - it is not the keys
+        if (!\AA_Object::isClass(\AA_Object::storedIdentity($id)['aa_type'], Record::class)) {
+            return _m('No key of this service is set here');
+        }
+        DB_AA::transaction(static fn(): bool => Record::deleteObjects([$id]));
+        \AA_Log::write(self::EVENT_DEL, $owner, [$vendor, $field, $level->value]);
+        return null;
+    }
+
+    /** why put() or forget() must not touch the level - translated; null - they may */
+    private static function refusal(Scope $scope, Level $level, string $vendor, string $uid): ?string
+    {
+        return match (true) {
+            $level === Level::Install            => _m('The keys of the server are set in its config.php'),
+            $scope->owner($level) === null       => _m('The keys can not be set at this level here'),
+            !self::mayManage($scope, $level, $uid) => _m('You may not change the keys here'),
+            self::part($vendor) === ''           => _m('No service is named'),
+            default                              => null,
+        };
+    }
+
     /** whether the constant is set, damaged or not - resolve() tells the difference */
     public static function has(string $vendor, string $context = ''): bool
     {
@@ -231,6 +358,26 @@ final class Store
     private static function fieldOf(Scope $scope, Level $level): string
     {
         return ($level === Level::Field) ? $scope->field_id : '';
+    }
+
+    /**
+     * The value as one line: as given, or a JSON key (a Google service account file) compacted;
+     * null - another text with a line break or NUL, or no UTF-8.
+     */
+    private static function oneLine(#[\SensitiveParameter] string $value): ?string
+    {
+        if (!mb_check_encoding($value, 'UTF-8')) {
+            return null;
+        }
+        if (!self::breaks($value)) {
+            return $value;
+        }
+        try {
+            $json = json_decode($value, false, 512, JSON_BIGINT_AS_STRING | JSON_THROW_ON_ERROR);
+            return (is_array($json) || is_object($json)) ? json_encode($json, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR) : null;
+        } catch (\JsonException) {
+            return null;
+        }
     }
 
     private static function breaks(string $value): bool
