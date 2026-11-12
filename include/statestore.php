@@ -30,6 +30,7 @@
  * @link      https://www.apc.org/ APC
 */
 
+use AA\Credential\Secret as SecretValue;
 use AA\IO\DB\DB_AA;
 use AA\IO\Grabber\ObjectForm;
 use AA\Managed;
@@ -38,6 +39,7 @@ use AA\Manageraction\AbstractManageraction;
 use AA\Manageraction\Manageractions;
 use AA\Manageraction\Object_Delete;
 use AA\Util\AbstractAliasgenerator;
+use AA\Util\Seal;
 use AA\Util\Searchfields;
 
 /** allows to serialize objects
@@ -395,6 +397,9 @@ class AA_Object extends AA_Storable implements AA_iEditable
     /** display Name property on the form by default< */
     public const USES_NAME = true;
 
+    /** the key the secret properties are sealed with (AA\Util\Secret::key()) */
+    public const SECRET_PURPOSE = 'object-secret';
+
     /** We store also following data, but it do not need its own variable
      *   aa_type       - class of the object
      *   aa_version    - version of the object class (if it is not 1)
@@ -475,6 +480,71 @@ class AA_Object extends AA_Storable implements AA_iEditable
         return $this;
     }
 
+    /** A new value of a secret property; it is sealed when the object is saved - the id of a new
+     *  object may change till then. null (or an empty value) clears it.
+     *  @throws \LogicException  no secret property of this class */
+    final public function setSecret(string $property_id, #[\SensitiveParameter] ?SecretValue $value): static
+    {
+        $this->secretProperty($property_id);
+        $this->$property_id = (($value === null) || $value->isEmpty()) ? '' : $value;
+        return $this;
+    }
+
+    /** The value of a secret property; null - none stored.
+     *  @throws \UnexpectedValueException  the stored one does not open: another AA_SECRET, a moved or copied object
+     *  @throws \LogicException            no secret property of this class */
+    final public function secret(string $property_id): ?SecretValue
+    {
+        $this->secretProperty($property_id);
+        $value = $this->$property_id;
+        if ($value instanceof SecretValue) {
+            return $value;      // set, not saved yet
+        }
+        return ((string) $value === '') ? null : Seal::open((string) $value, self::SECRET_PURPOSE, $this->sealBinding($property_id));
+    }
+
+    /** whether a secret property holds a value - without opening it
+     *  @throws \LogicException  no secret property of this class */
+    final public function hasSecret(string $property_id): bool
+    {
+        $this->secretProperty($property_id);
+        return ($this->$property_id instanceof SecretValue) || ((string) $this->$property_id !== '');
+    }
+
+    /** @throws \LogicException  $property_id is no secret property of this class */
+    private function secretProperty(string $property_id): void
+    {
+        $property = static::getClassProperties()[$property_id] ?? null;
+        if (!$property || !$property->isSecret() || $property->isMulti()) {
+            throw new \LogicException(static::class . " has no secret property $property_id");
+        }
+    }
+
+    /** What a sealed value belongs to: copied to another object or property, or the object moved to
+     *  another owner, it does not open - a value must not serve where it was not entered. */
+    private function sealBinding(string $property_id): string
+    {
+        return $this->getId() . "\n" . strtolower((string) $this->aa_owner) . "\n" . $property_id;
+    }
+
+    /** Seals the values setSecret() left in the secret properties among $properties - before the write
+     *  deletes anything: a value that can not be sealed must not cost the stored one.
+     *  @param AA_Property[] $properties
+     *  @throws \RuntimeException  no AA_SECRET - nothing is sealed
+     *  @throws \LogicException    a secret property holds a value in clear */
+    private function sealSecrets(array $properties): void
+    {
+        foreach ($properties as $property_id => $property) {
+            if (!$property->isSecret()) {
+                continue;
+            }
+            if ($this->$property_id instanceof SecretValue) {
+                $this->$property_id = Seal::seal($this->$property_id, self::SECRET_PURPOSE, $this->sealBinding($property_id));
+            }
+            $property->storedSecret($this->$property_id);
+        }
+    }
+
     /** Why the object posted in a form may not be saved - a translated message; null = it may.
      *  The form shows the message and stores nothing; saving from code is not checked.
      */
@@ -505,11 +575,12 @@ class AA_Object extends AA_Storable implements AA_iEditable
             throw new \RuntimeException('No owner set for property ' . $this->aa_id . ' - ' . $this->aa_name);
         }
         $this->refuseForeign();
+        $props = static::getClassProperties();
+        $this->sealSecrets($props);
 
         $this->delete();
         $object_id = $this->getId();
 
-        $props = static::getClassProperties();
         foreach ($props as $property_id => $property) {
             //$property_id   = $property->getId();
             $property->save($this->$property_id, $object_id, $this->getOwnerId());
@@ -554,6 +625,7 @@ class AA_Object extends AA_Storable implements AA_iEditable
         if (($stored['aa_type'] !== '') && !self::isClass($stored['aa_type'], static::class)) {
             $this->refuse($stored);
         }
+        $this->sealSecrets(array_intersect_key(static::getClassProperties(), array_flip($prop_names)));
         // @todo DB Transaction start
         static::deleteObjects([$this->getId()], $prop_names);
         $object_id = $this->getId();

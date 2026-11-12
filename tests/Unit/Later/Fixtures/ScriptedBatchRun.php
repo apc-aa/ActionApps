@@ -227,7 +227,7 @@ class ScriptedBatchRun extends BatchRun
     }
 
     /** the sealed secret, as the user's own code reads it */
-    public function secret(): ?string
+    public function unsealed(): ?string
     {
         return $this->unseal();
     }
