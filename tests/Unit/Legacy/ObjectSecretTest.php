@@ -17,6 +17,9 @@ namespace {
         'DB_USER'         => 'aa',
         'DB_PASSWORD'     => '',
         'AA_ID'           => '0123456789abcdef0123456789abcdef',
+        'SCROLLER_LENGTH' => 3,
+        'CACHE_TTL'       => 600,
+        'DB_TYPE'         => 'db_pdo:mysql',
     ] as $k => $v) {
         if (!defined($k)) {
             define($k, $v);
@@ -28,12 +31,19 @@ namespace Tests\Unit\Legacy {
 
     use AA\Credential\Secret as SecretValue;
     use AA\Util\Seal;
+    use AA\Util\Searchfields;
+    use AA_Aliases;
+    use AA_Condition;
+    use AA_Form;
     use AA_Object;
     use AA_Property;
+    use AA_Set;
+    use AA_Sortorder;
     use PHPUnit\Framework\Attributes\PreserveGlobalState;
     use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
     use PHPUnit\Framework\TestCase;
     use Tests\Unit\Central\Package\Fixtures\TableDb;
+    use zids;
 
     /** an object with a secret beside an ordinary property - like the keys of a service */
     final class SecretHolder extends AA_Object
@@ -63,7 +73,8 @@ namespace Tests\Unit\Legacy {
 
     /**
      * A secret property of an object: sealed when the object is saved, so neither the database nor the
-     * saved object holds it in clear, and bound to the object - copied or moved, it does not open.
+     * saved object holds it in clear, and bound to the object - copied or moved, it does not open. The
+     * generic paths - Manager, aliases, search, form - never show it; an empty input keeps it.
      * AA_SECRET is a constant, so each test runs in its own process.
      */
     #[RunTestsInSeparateProcesses]
@@ -96,11 +107,16 @@ namespace Tests\Unit\Legacy {
         {
             $GLOBALS['spareDBs'] = [];
             TableDb::reset();
+            [$_POST, $_REQUEST] = [[], []];
         }
 
-        /** AA_Object::load() reads its tables in one UNION, which TableDb does not parse - answered from them */
+        /** AA_Object::load() reads its tables in one UNION, which TableDb does not parse - answered from them;
+         *  the joins of AA_Object::querySet() find nothing */
         private static function loads(string $sql): ?array
         {
+            if (str_contains($sql, 't0.object_id as objectid')) {
+                return [];
+            }
             if (!str_contains($sql, ' AS tbl,') || !preg_match("/object_id[`\"]?\\s*=\\s*'([0-9a-f]{32})'/", $sql, $m)) {
                 return null;
             }
@@ -313,6 +329,129 @@ namespace Tests\Unit\Legacy {
             $this->assertRefused(static fn() => $object->save(), \LogicException::class);
             $this->expectException(\LogicException::class);
             $object->setSecret('tokens', new SecretValue(self::VALUE));
+        }
+
+        public function test_getContent_secretIsEmpty(): void
+        {
+            self::saved();
+
+            $content = AA_Object::getContent(new zids([self::ID], 'l'), ['class' => SecretHolder::class])[self::ID];
+
+            self::assertSame('', (string) $content->getAaValue('token')->getValue());
+            self::assertSame('title', $content->getAaValue('title')->getValue());
+        }
+
+        public function test_aliases_haveNoneForASecret(): void
+        {
+            $names = (new AA_Aliases())->addFromProperties(SecretHolder::getClassProperties())->getNames();
+
+            self::assertContains('_#TITLE___', $names);
+            self::assertNotContains('_#TOKEN___', $names);
+        }
+
+        public function test_searchfields_haveNoneForASecret(): void
+        {
+            self::assertSame(['title'], Searchfields::factoryFromProperties(SecretHolder::getClassProperties())->getFieldidsArray());
+        }
+
+        /** the SELECT of AA_Object::querySet() for $set */
+        private static function querySql(AA_Set $set): string
+        {
+            AA_Object::querySet(SecretHolder::class, $set);
+            $selects = array_values(array_filter(TableDb::$log, static fn(string $s): bool => str_contains($s, 'objectid')));
+            self::assertCount(1, $selects);
+            return $selects[0];
+        }
+
+        public function test_querySet_conditionOnASecret_isDropped(): void
+        {
+            $sql = self::querySql(new AA_Set([self::OWNER], new AA_Condition(['token'], 'RLIKE', Seal::PREFIX), new AA_Sortorder(['token' => 'a'])));
+
+            self::assertStringNotContainsString('token', $sql);
+            self::assertStringNotContainsString(Seal::PREFIX, $sql);
+        }
+
+        /** a search in all fields of the Manager passes over a secret - it would tell whether one is set */
+        public function test_querySet_searchInAllFields_passesOverASecret(): void
+        {
+            $sql = self::querySql(new AA_Set([self::OWNER], new AA_Condition(['all_fields'], 'RLIKE', 'x')));
+
+            self::assertMatchesRegularExpression("/LEFT JOIN object_text as (t\\d+) ON \\(\\1\\.object_id=t0\\.object_id AND NOT \\(\\1\\.property = 'token'\\)\\)/", $sql);
+        }
+
+        /** posts the form of a page working on OWNER, built for $id ('' - a new object) */
+        private static function post(string $id, array $aa): int
+        {
+            $_POST['aa'] = $aa;
+            $form        = new AA_Form();
+            $form->setObject(SecretHolder::class, $id, self::OWNER);
+            return $form->process($aa);
+        }
+
+        /** @return list<string> ids of the stored SecretHolders */
+        private static function holders(): array
+        {
+            $rows = array_filter(TableDb::rows('object_text'), static fn(array $r): bool => ($r['property'] === 'aa_type') && ($r['value'] === SecretHolder::class));
+            return array_values(array_unique(array_column($rows, 'object_id')));
+        }
+
+        public function test_form_emptyInput_keepsTheStoredSecret(): void
+        {
+            self::saved();
+            $sealed = self::stored(self::ID)['token'];
+
+            self::assertSame(AA_Form::SAVED, self::post(self::ID, ['u' . self::ID => ['title' => ['edited'], 'token' => ['']]]));
+
+            self::assertSame(['edited', $sealed], [self::stored(self::ID)['title'], self::stored(self::ID)['token']]);
+        }
+
+        public function test_form_filledInput_replacesTheSecret(): void
+        {
+            self::saved();
+            $new = 'sk-another-api-key-9876543210';
+
+            self::assertSame(AA_Form::SAVED, self::post(self::ID, ['u' . self::ID => ['title' => ['title'], 'token' => [$new]]]));
+
+            self::assertStringStartsWith(Seal::PREFIX, self::stored(self::ID)['token']);
+            self::assertStringNotContainsString($new, implode("\n", TableDb::$log));
+            self::assertSame($new, SecretHolder::load(self::ID)->secret('token')?->reveal());
+        }
+
+        /** the Manager gives a new object its id after the object is built from the form */
+        public function test_form_newObject_sealsWithItsFinalId(): void
+        {
+            self::assertSame(AA_Form::SAVED, self::post('', ['n1_' . self::OWNER => ['title' => ['new'], 'token' => [self::VALUE]]]));
+
+            $ids = self::holders();
+            self::assertCount(1, $ids);
+            self::assertSame(self::VALUE, SecretHolder::load($ids[0])->secret('token')?->reveal());
+        }
+
+        /** an Add form posted with the id of another module's object takes nothing of it */
+        public function test_form_emptyInput_takesNothingOfAnotherModulesObject(): void
+        {
+            $theirs = self::saved()->setOwnerId(self::OTHER);
+            $theirs->update(['aa_owner']);
+
+            self::assertSame(AA_Form::SAVED, self::post('', ['u' . self::ID => ['title' => ['new'], 'token' => ['']]]));
+
+            $new = array_values(array_diff(self::holders(), [self::ID]));
+            self::assertCount(1, $new);
+            self::assertArrayNotHasKey('token', array_filter(self::stored($new[0])));
+            self::assertFalse(SecretHolder::load($new[0])->hasSecret('token'));
+        }
+
+        public function test_editForm_showsNeitherTheSecretNorItsSealedText(): void
+        {
+            self::saved();
+            $sealed = self::stored(self::ID)['token'];
+
+            $html = AA_Form::factoryForm(SecretHolder::class, self::ID, self::OWNER)->getObjectEditHtml();
+
+            self::assertMatchesRegularExpression('/<input[^>]*type="password"[^>]*\[token\]|<input[^>]*\[token\][^>]*type="password"/', $html, 'a password input');
+            self::assertStringNotContainsString(self::VALUE, $html);
+            self::assertStringNotContainsString($sealed, $html);
+            self::assertStringNotContainsString(Seal::PREFIX, $html);
         }
     }
 }

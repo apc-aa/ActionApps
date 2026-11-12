@@ -361,6 +361,18 @@ namespace Tests\Unit\Central\Package {
             );
         }
 
+        /** A sealed secret opens only under the id and owner it was saved with, and a package gives
+         *  objects both new - it would arrive useless. A class that gets one must first be taught to
+         *  leave it out of packages (ObjectExport). */
+        public function test_no_class_of_a_package_has_a_secret_property(): void
+        {
+            foreach ([...Schema::TOP_CLASSES, ...Schema::SUB_CLASSES, ...array_values(Schema::SETTINGS_CLASSES)] as $class) {
+                foreach ($class::getClassProperties() as $id => $property) {
+                    $this->assertFalse($property->isSecret(), "$class::$id");
+                }
+            }
+        }
+
         public function test_object_texts_are_linted_and_their_module_ids_closed_over(): void
         {
             $result   = self::site();
