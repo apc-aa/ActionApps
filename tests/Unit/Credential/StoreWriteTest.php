@@ -80,22 +80,30 @@ namespace Tests\Unit\Credential {
             define('AA_APIKEY_WRITETEST', 'server-key-of-writetest-0001');
 
             class_exists(AA_Perm::class);   // CheckPerms() and the PS_* letters
-            $GLOBALS['auth']           = new class {
+            self::logIn(self::UID);
+        }
+
+        /** what AA_Auth and AA_Perm::cache() leave for the logged-in user; CheckPerms() and IsSuperadmin() read it */
+        private static function logIn(string $uid, bool $superadmin = false): void
+        {
+            $GLOBALS['auth']           = new class ($uid) {
+                public function __construct(private readonly string $uid) {}
+
                 public function getUid(): string
                 {
-                    return '42';
+                    return $this->uid;
                 }
             };
-            // what AA_Perm::cache() leaves for the logged-in user; CheckPerms() reads it
-            $GLOBALS['permission_uid'] = self::UID;
-            $GLOBALS['permission_to']  = ['aa' => [AA_ID => ''], 'slice' => [self::MODULE => 'AC', self::SITE => 'A', self::SLICE => 'A']];
+            $GLOBALS['permission_uid'] = $uid;
+            $GLOBALS['permission_to']  = ['aa' => [AA_ID => $superadmin ? AA_Perm::ROLES['SUPER']['perm'] : ''], 'slice' => $superadmin ? [] : [self::MODULE => 'AC', self::SITE => 'A', self::SLICE => 'A']];
+            $GLOBALS['r_superuser']    = $superadmin ? [AA_ID => true] : [];
         }
 
         protected function tearDown(): void
         {
             $GLOBALS['spareDBs'] = [];
             TableDb::reset();
-            unset($GLOBALS['auth'], $GLOBALS['permission_uid'], $GLOBALS['permission_to']);
+            unset($GLOBALS['auth'], $GLOBALS['permission_uid'], $GLOBALS['permission_to'], $GLOBALS['r_superuser']);
         }
 
         private static function scope(string $site = self::SITE): Scope
@@ -104,9 +112,9 @@ namespace Tests\Unit\Credential {
         }
 
         /** @param array<string, string> $keys */
-        private static function put(array $keys, Level $level = Level::Module, string $vendor = 'writetest'): ?string
+        private static function put(array $keys, Level $level = Level::Module, string $vendor = 'writetest', string $uid = self::UID): ?string
         {
-            return Store::put(self::scope(), $level, $vendor, $keys, self::UID);
+            return Store::put(self::scope(), $level, $vendor, $keys, $uid);
         }
 
         private static function key(string $context = ''): ?string
@@ -166,6 +174,39 @@ namespace Tests\Unit\Credential {
 
             self::assertSame('example-login-0001', self::key('login'));
             self::assertSame('example-password-0001', self::key('password'));
+        }
+
+        /** A service whose address and token are two keys: another manager who enters only a new address
+         *  must enter the token too - else the token somebody else entered would go to that address. */
+        public function test_put_byAnotherManager_dropsTheKeysTheyLeftOut(): void
+        {
+            self::assertNull(self::put(['url' => 'https://a.example.org/', 'token' => 'token-of-the-first-0001']));
+            self::logIn('43');
+
+            self::assertNull(self::put(['url' => 'https://b.example.org/'], uid: '43'));
+
+            self::assertSame('https://b.example.org/', self::key('url'));
+            self::assertNull(self::key('token'));
+        }
+
+        public function test_put_byTheSameManager_keepsTheKeysTheyLeftOut(): void
+        {
+            self::assertNull(self::put(['url' => 'https://a.example.org/', 'token' => 'token-of-the-first-0001']));
+
+            self::assertNull(self::put(['url' => 'https://b.example.org/']));
+
+            self::assertSame('https://b.example.org/', self::key('url'));
+            self::assertSame('token-of-the-first-0001', self::key('token'));
+        }
+
+        public function test_put_bySuperadmin_keepsTheKeysTheyLeftOut(): void
+        {
+            self::assertNull(self::put(['url' => 'https://a.example.org/', 'token' => 'token-of-the-first-0001']));
+            self::logIn('44', true);
+
+            self::assertNull(self::put(['url' => 'https://b.example.org/'], uid: '44'));
+
+            self::assertSame('token-of-the-first-0001', self::key('token'));
         }
 
         public function test_put_fieldAndSite_needTheirOwnRights(): void

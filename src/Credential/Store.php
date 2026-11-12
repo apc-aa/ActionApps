@@ -179,8 +179,8 @@ final class Store
      * to ask does not open a way around it.
      *
      * @param array<mixed> $keys    context => clear value, as a form may post it (a value that is no text is
-     *                              refused); an empty one, or a context left out, keeps its stored key -
-     *                              unless the stored record does not open
+     *                              refused); an empty one, or a context left out, keeps its stored key
+     *                              only for the one who stored them last or a superadmin (keptKeys())
      * @param int          $expires unixtime the keys stop working, as the one who sets them says; 0 - not said
      * @return ?string why nothing was stored - translated, for the page; null - stored
      */
@@ -213,22 +213,10 @@ final class Store
         }
         [$owner, $field, $vendor] = [(string) $scope->owner($level), self::fieldOf($scope, $level), self::part($vendor)];
 
-        $stored = [];
-        try {
-            foreach (Record::find($owner, $field, $vendor)?->keys() ?? [] as $context => $key) {
-                $stored[$context] = $key->reveal();
-            }
-        } catch (\UnexpectedValueException) {
-            // a record that does not open is replaced by the keys given now
-        }
         // a new instance, not the loaded one: if the write fails, the request goes on with what is stored
         $record = Record::make($owner, $field, $vendor);
-        $record->setKeys($given + $stored, $uid, time(), $expires);
-        try {
-            DB_AA::transaction(static fn(): string|false => $record->save());
-        } catch (\UnexpectedValueException) {
-            return _m('The keys are not stored - their place holds another object');
-        }
+        $record->setKeys($given + self::keptKeys($owner, $field, $vendor, $uid), $uid, time(), $expires);
+        DB_AA::transaction(static fn(): string|false => $record->save());
         \AA_Log::write(self::EVENT_SET, $owner, [$vendor, $field, $level->value, implode(',', array_keys($given))]);
         return null;
     }
@@ -252,6 +240,33 @@ final class Store
         DB_AA::transaction(static fn(): bool => Record::deleteObjects([$id]));
         \AA_Log::write(self::EVENT_DEL, $owner, [$vendor, $field, $level->value]);
         return null;
+    }
+
+    /**
+     * The stored keys put() keeps beside the ones given. A service may take its address and its token as two
+     * keys: whoever enters only a new address must not get the token somebody else entered sent there - so
+     * they stay only for the one who stored them last, or a superadmin. A record that does not open keeps none.
+     *
+     * @return array<string, string> context => clear value
+     */
+    private static function keptKeys(string $owner, string $field, string $vendor, string $uid): array
+    {
+        try {
+            $record = Record::find($owner, $field, $vendor);
+            if (($record === null) || (($record->changedBy() !== $uid) && !self::isSuperadmin($uid))) {
+                return [];
+            }
+            return array_map(static fn(Secret $key): string => $key->reveal(), $record->keys());
+        } catch (\UnexpectedValueException) {
+            return [];
+        }
+    }
+
+    /** IsSuperadmin() caches what it asks in the session, so only for the logged-in user */
+    private static function isSuperadmin(string $uid): bool
+    {
+        class_exists(\AA_Perm::class);   // loads IsSuperadmin()
+        return ($uid === \AuthGetUid()) ? \IsSuperadmin() : \AA::$perm->isSuperadminUser($uid);
     }
 
     /** why put() or forget() must not touch the level - translated; null - they may */
