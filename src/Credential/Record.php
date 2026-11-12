@@ -52,7 +52,8 @@ final class Record extends AA_Object
      * The record of that place; null - none. Another class at the id is no record: save() of a record
      * replaces it (ownsItsId()).
      *
-     * @throws \UnexpectedValueException a record at the id says it belongs to another owner, field or service
+     * @throws \UnexpectedValueException the record at the id says it belongs to another owner, field or
+     *                                   service - its rows were copied there
      */
     public static function find(string $owner, string $field, string $vendor): ?self
     {
@@ -60,7 +61,7 @@ final class Record extends AA_Object
         if (!($record instanceof self)) {
             return null;
         }
-        if (!$record->isFor($owner, $field, $vendor)) {
+        if (!$record->ownsItsId()) {
             throw new \UnexpectedValueException("The record of the keys of $vendor at the place of module $owner belongs elsewhere");
         }
         return $record;
@@ -162,14 +163,10 @@ final class Record extends AA_Object
         return _m('Keys of services are set on their own page, not in this form');
     }
 
-    /** @inheritDoc */
-    protected function ownsItsId(): bool
+    /** The record lies at the id of its owner, field and service - where find() looks for it. Not after
+     *  AA\Optimize\ChangeModuleId, which gives the record a new owner, not a new id. */
+    public function ownsItsId(): bool
     {
         return $this->getId() === self::idFor((string) $this->aa_owner, $this->field(), $this->vendor());
-    }
-
-    private function isFor(string $owner, string $field, string $vendor): bool
-    {
-        return (strcasecmp((string) $this->aa_owner, $owner) === 0) && ($this->field() === $field) && ($this->vendor() === $vendor);
     }
 }
