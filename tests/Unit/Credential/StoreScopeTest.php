@@ -36,6 +36,7 @@ namespace Tests\Unit\Credential {
     use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
     use PHPUnit\Framework\TestCase;
     use Tests\Unit\Central\Package\Fixtures\TableDb;
+    use Tests\Unit\Credential\Fixtures\RecordDb;
 
     /**
      * Which level answers for a service - the field, the module, the website, config.php - and that the
@@ -50,18 +51,20 @@ namespace Tests\Unit\Credential {
         private const MODULE = '1234567890abcdef1234567890abcdef';
         private const SITE   = 'abcdef0123456789abcdef0123456789';
         private const FIELD  = 'text...........1';
+        private const MOVED  = '99999999999999999999999999999999';   // the id the module got
         private const VENDOR = 'SCOPETEST';
 
         public static function setUpBeforeClass(): void
         {
             require_once __DIR__ . '/../Legacy/fixtures/store_fixtures.php';
             require_once __DIR__ . '/../Central/Package/fixtures/TableDb.php';
+            require_once __DIR__ . '/fixtures/RecordDb.php';
         }
 
         protected function setUp(): void
         {
             TableDb::reset();
-            TableDb::$answer     = TableDb::objectLoad(...);
+            TableDb::$answer     = RecordDb::answer(...);
             $GLOBALS['spareDBs'] = [new TableDb(), new TableDb()];
             if (!str_contains($this->name(), 'withoutServerSecret')) {
                 define('AA_SECRET', 'a-long-random-string-of-at-least-32-bytes');
@@ -181,6 +184,64 @@ namespace Tests\Unit\Credential {
 
             $this->expectException(\UnexpectedValueException::class);
             self::key();
+        }
+
+        /** as AA\Optimize\ChangeModuleId leaves it: the rows of the module's records get its new id as their
+         *  owner, the records keep their ids */
+        private static function changeModuleId(string $from, string $to): void
+        {
+            foreach (TableDb::$tables['object_text'] as $i => $row) {
+                if ($row['value'] === $from) {
+                    TableDb::$tables['object_text'][$i]['value'] = $to;
+                }
+            }
+        }
+
+        public function test_moduleWithAnotherId_throws_notTheServerKey(): void
+        {
+            self::record(self::MODULE, '', ['' => 'module-key-0001']);
+            self::changeModuleId(self::MODULE, self::MOVED);
+            $scope = Scope::ofModuleInSite(self::MOVED, self::SITE)->withField(self::FIELD);
+
+            self::assertSame(Level::Module, Store::levelFor($scope, 'scopetest'), 'it answers - and fails');
+            $state = Store::stateFor($scope, Level::Module, 'scopetest');
+            self::assertTrue($state['here']);
+            self::assertTrue($state['damaged']);
+            try {
+                Store::resolveFor($scope, 'scopetest');
+                self::fail('the server key must not take the place of the module\'s own');
+            } catch (\UnexpectedValueException $e) {
+                self::assertStringContainsString(self::MOVED, $e->getMessage());
+                self::assertStringNotContainsString('key-0001', $e->getMessage());
+            }
+        }
+
+        public function test_moduleWithAnotherId_throws_notTheWebsiteKey(): void
+        {
+            self::record(self::SITE, '', ['' => 'site-key-0001']);
+            self::record(self::MODULE, '', ['' => 'module-key-0001']);
+            self::changeModuleId(self::MODULE, self::MOVED);
+
+            $this->expectException(\UnexpectedValueException::class);
+            Store::resolveFor(Scope::ofModuleInSite(self::MOVED, self::SITE), 'scopetest');
+        }
+
+        /** keys entered again after the change of the id answer, the old record is no hindrance */
+        public function test_moduleWithAnotherId_keysEnteredAgain_answer(): void
+        {
+            self::record(self::MODULE, '', ['' => 'module-key-0001']);
+            self::changeModuleId(self::MODULE, self::MOVED);
+            self::record(self::MOVED, '', ['' => 'module-key-0002']);
+
+            self::assertSame('module-key-0002', Store::resolveFor(Scope::ofModuleInSite(self::MOVED, self::SITE), 'scopetest')?->reveal());
+        }
+
+        public function test_recordOfAnotherField_isNotOfThisOne(): void
+        {
+            self::record(self::MODULE, 'text...........2', ['' => 'field2-key-0001']);
+
+            self::assertSame('server-key-of-scopetest-0001', self::key());
+            self::assertSame(Level::Install, Store::levelFor(self::scope(), 'scopetest'));
         }
 
         public function test_levelFor(): void

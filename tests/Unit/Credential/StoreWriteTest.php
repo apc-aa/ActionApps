@@ -37,6 +37,7 @@ namespace Tests\Unit\Credential {
     use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
     use PHPUnit\Framework\TestCase;
     use Tests\Unit\Central\Package\Fixtures\TableDb;
+    use Tests\Unit\Credential\Fixtures\RecordDb;
 
     /**
      * Keys set and removed through Store, which checks the right itself: a page that forgot to ask, or a
@@ -58,6 +59,7 @@ namespace Tests\Unit\Credential {
         {
             require_once __DIR__ . '/../Legacy/fixtures/store_fixtures.php';
             require_once __DIR__ . '/../Central/Package/fixtures/TableDb.php';
+            require_once __DIR__ . '/fixtures/RecordDb.php';
         }
 
         protected function setUp(): void
@@ -65,7 +67,7 @@ namespace Tests\Unit\Credential {
             TableDb::reset();
             TableDb::$answer = static fn(string $sql): ?array => str_contains($sql, 'AS unpackid')
                 ? [['unpackid' => self::MODULE, 'type' => 'S'], ['unpackid' => self::SITE, 'type' => 'W'], ['unpackid' => self::SLICE, 'type' => 'S']]
-                : TableDb::objectLoad($sql);
+                : RecordDb::answer($sql);
             TableDb::$tables['module'] = [
                 ['id' => self::MODULE, 'type' => 'S', 'deleted' => 0],
                 ['id' => self::SITE, 'type' => 'W', 'deleted' => 0],

@@ -53,8 +53,9 @@ final class Store
      * address of a service must not get the server's token sent there - so a record without the
      * $context answers with its key of the service, or with none.
      *
-     * @throws \UnexpectedValueException a record of the service there does not open - the message names
-     *                                   the service and the module, never a key
+     * @throws \UnexpectedValueException a record of the service there does not open, or a more specific level
+     *                                   has one under a former id of its module - the message names the
+     *                                   service and the module, never a key
      */
     public static function resolveFor(Scope $scope, string $vendor, string $context = ''): ?Secret
     {
@@ -62,7 +63,8 @@ final class Store
         if ($vendor === '') {
             return null;
         }
-        foreach ($scope->levels() as [, $owner, $field]) {
+        $levels = $scope->levels();
+        foreach ($levels as $i => [, $owner, $field]) {
             try {
                 $keys = Record::find($owner, $field, $vendor)?->keys();
             } catch (\UnexpectedValueException) {
@@ -70,15 +72,17 @@ final class Store
                 throw new \UnexpectedValueException("The keys of $vendor stored for module $owner do not open - enter them again");
             }
             if ($keys !== null) {
+                self::refuseStray(array_slice($levels, 0, $i), $vendor);
                 return $keys[self::part($context)] ?? $keys[''] ?? null;
             }
         }
+        self::refuseStray($levels, $vendor);
         return self::resolve($vendor, $context);
     }
 
     /**
-     * Which level answers for the service; null - none. A record that does not open answers too -
-     * resolveFor() fails on it.
+     * Which level answers for the service; null - none. A record that does not open answers too, and so
+     * does one stored under a former id of the level's module - resolveFor() fails on them.
      *
      * @param list<string> $contexts the keys of the service config.php may hold - a vendor with a login and
      *                               a password often has no constant of the vendor alone
@@ -89,14 +93,18 @@ final class Store
         if ($vendor === '') {
             return null;
         }
-        foreach ($scope->levels() as [$level, $owner, $field]) {
+        $levels = $scope->levels();
+        foreach ($levels as $i => [$level, $owner, $field]) {
             try {
                 if (Record::find($owner, $field, $vendor)) {
-                    return $level;
+                    return self::strayLevel(array_slice($levels, 0, $i), $vendor) ?? $level;
                 }
             } catch (\UnexpectedValueException) {
                 return $level;
             }
+        }
+        if (($stray = self::strayLevel($levels, $vendor)) !== null) {
+            return $stray;
         }
         foreach ($contexts as $context) {
             if (self::has($vendor, $context)) {
@@ -108,7 +116,8 @@ final class Store
 
     /**
      * For a key page and State Check: what one level holds of the service - never a key, hints only of
-     * that level. Install tells nothing of config.php but 'answers'.
+     * that level. Install tells nothing of config.php but 'answers'. The hints are still a part of the
+     * keys and this does not check rights: a page shows them only to whom mayManage() allows the level.
      *
      * @param list<string> $contexts as levelFor()
      * @return array{here: bool, damaged: bool, hints: array<string, string>, changed_by: string, changed_at: int, expires: int, answers: ?Level}
@@ -127,7 +136,8 @@ final class Store
             return ['here' => true, 'damaged' => true] + $state;
         }
         if ($record === null) {
-            return $state;
+            // the level answers with no record at its id: one lies under a former id of its module
+            return ($state['answers'] === $level) ? ['here' => true, 'damaged' => true] + $state : $state;
         }
         $state = ['here' => true, 'changed_by' => $record->changedBy(), 'changed_at' => $record->changedAt(), 'expires' => $record->expires()] + $state;
         try {
@@ -353,6 +363,55 @@ final class Store
         $value = defined($name) ? constant($name) : null;
 
         return is_scalar($value) ? (string) $value : '';
+    }
+
+    /**
+     * AA\Optimize\ChangeModuleId gives a record the new id of its module as owner, not a new id, so find()
+     * no longer sees it, and the module would silently be paid with a less specific key.
+     *
+     * @param list<array{0: Level, 1: string, 2: string}> $levels as Scope::levels() - the ones that have no record
+     * @throws \UnexpectedValueException one of them has a record of the service under a former id
+     */
+    private static function refuseStray(array $levels, string $vendor): void
+    {
+        if (($level = self::strayLevel($levels, $vendor)) !== null) {
+            foreach ($levels as [$each, $owner]) {
+                if ($each === $level) {
+                    throw new \UnexpectedValueException("The keys of $vendor for module $owner were stored under a former id of the module - enter them again");
+                }
+            }
+        }
+    }
+
+    /**
+     * The first of $levels with a record of the service that is not at the id of its place - one read over
+     * the indexes of object_text (property for the service, object_id for the rest), and none for no level.
+     *
+     * @param list<array{0: Level, 1: string, 2: string}> $levels as Scope::levels()
+     */
+    private static function strayLevel(array $levels, string $vendor): ?Level
+    {
+        if (!$levels) {
+            return null;
+        }
+        $rows = DB_AA::select([], 'SELECT o1.object_id, o1.value AS vendor, o2.value AS owner, o3.value AS field FROM `object_text` AS o1 INNER JOIN `object_text` AS o2 ON o2.object_id = o1.object_id INNER JOIN `object_text` AS o3 ON o3.object_id = o1.object_id INNER JOIN `object_text` AS o4 ON o4.object_id = o1.object_id', [
+            ['o1.property', 'vendor'],
+            ['o1.value', $vendor],
+            ['o2.property', 'aa_owner'],
+            ['o2.value', array_values(array_unique(array_column($levels, 1)))],
+            ['o3.property', 'field'],
+            ['o4.property', 'aa_type'],
+            ['o4.value', Record::class],
+        ]);
+        foreach ($levels as [$level, $owner, $field]) {
+            foreach ($rows as $row) {
+                // the record of another field of the module is no stray of this one
+                if (((string) $row['vendor'] === $vendor) && (strcasecmp((string) $row['owner'], $owner) === 0) && ((string) $row['field'] === $field)) {
+                    return $level;
+                }
+            }
+        }
+        return null;
     }
 
     private static function fieldOf(Scope $scope, Level $level): string
