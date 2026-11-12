@@ -31,7 +31,8 @@ final class Store
     /** the longest key put() takes - the JSON key of a Google service account is about 2.3 kB */
     private const MAX_LENGTH = 16384;
 
-    /** logged by put() and forget(): module id | vendor:field_id:level[:contexts] - never a value */
+    /** logged by put() and forget(): module id | vendor:field_id:level[:contexts]:uid - never a value; the
+     *  user column names the logged-in user, the one put() acted for may be another */
     public const EVENT_SET = 'KEY_SET';
     public const EVENT_DEL = 'KEY_DEL';
 
@@ -217,7 +218,7 @@ final class Store
         $record = Record::make($owner, $field, $vendor);
         $record->setKeys($given + self::keptKeys($owner, $field, $vendor, $uid), $uid, time(), $expires);
         DB_AA::transaction(static fn(): string|false => $record->save());
-        \AA_Log::write(self::EVENT_SET, $owner, [$vendor, $field, $level->value, implode(',', array_keys($given))]);
+        \AA_Log::write(self::EVENT_SET, $owner, [$vendor, $field, $level->value, implode(',', array_keys($given)), $uid]);
         return null;
     }
 
@@ -238,7 +239,7 @@ final class Store
             return _m('No key of this service is set here');
         }
         DB_AA::transaction(static fn(): bool => Record::deleteObjects([$id]));
-        \AA_Log::write(self::EVENT_DEL, $owner, [$vendor, $field, $level->value]);
+        \AA_Log::write(self::EVENT_DEL, $owner, [$vendor, $field, $level->value, $uid]);
         return null;
     }
 

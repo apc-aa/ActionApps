@@ -275,7 +275,7 @@ namespace Tests\Unit\Credential {
             $logged = self::logged(Store::EVENT_SET);
             self::assertCount(1, $logged);
             self::assertSame(self::MODULE, $logged[0]['selector']);
-            self::assertSame('WRITETEST::module:,LOGIN', $logged[0]['params']);
+            self::assertSame('WRITETEST::module:,LOGIN:42', $logged[0]['params']);
             self::assertSame(self::UID, $logged[0]['user']);
             $all = serialize(TableDb::$tables) . implode("\n", TableDb::$log);
             self::assertStringNotContainsString(self::KEY, $all);
@@ -290,7 +290,7 @@ namespace Tests\Unit\Credential {
 
             self::assertSame('server-key-of-writetest-0001', self::key());
             self::assertSame([], array_filter(TableDb::rows('object_text'), static fn(array $r): bool => $r['object_id'] === Record::idFor(self::MODULE, '', 'WRITETEST')));
-            self::assertSame('WRITETEST::module', self::logged(Store::EVENT_DEL)[0]['params'] ?? null);
+            self::assertSame('WRITETEST::module:42', self::logged(Store::EVENT_DEL)[0]['params'] ?? null);
             self::assertNotNull(Store::forget(self::scope(), Level::Module, 'writetest', self::UID), 'nothing left to remove');
         }
 
