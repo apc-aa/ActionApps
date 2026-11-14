@@ -429,6 +429,7 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Credential/Scope.php | Whose keys a caller may use - built from the module of the task or page, never from a request | Scope::ofModule(), ofModuleInSite(), levels() | S |
 | Credential/Record.php | The sealed keys of one service at one place, in the object store | Record::find(), keys(), setKeys() | S |
 | Credential/Service.php | One outside service a module type offers its own keys for (AA_Module::credentialServices()) | Service | S |
+| Credential/KeyPage.php | The page Keys of services of a module: what it shows of the keys (never a key), what it stores of a posted form | KeyPage::handle(), rows() | S |
 
 ### Passkey (WebAuthn login)
 
@@ -576,6 +577,7 @@ Exact host as RP ID; an account with a passkey no longer logs in by password alo
 | se_inter_import2.php | Inter-node import mapping | Procedural | M |
 | se_inter_import3.php | Inter-node import storage | Procedural | M |
 | se_javascript.php | JavaScript code editor | Procedural | M |
+| se_keys.php | Keys of outside services of a slice or a Site module (AA\Credential\KeyPage) | Procedural | S |
 | se_mapping.php | Feeding field mapping | Procedural | M |
 | se_mapping2.php | Write field mapping | Procedural | M |
 | se_nodes.php | Remote node administration | Procedural | S |

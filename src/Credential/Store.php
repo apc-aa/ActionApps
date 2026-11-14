@@ -460,7 +460,8 @@ final class Store
         return strpbrk($value, "\r\n\0") !== false;
     }
 
-    private static function part(string $name): string
+    /** a name of a service or a context as keys are stored under it ('login' -> 'LOGIN') */
+    public static function part(string $name): string
     {
         return strtoupper((string) preg_replace('/[^A-Za-z0-9]+/', '_', trim($name, " \t\n\r\0\x0B_")));
     }
