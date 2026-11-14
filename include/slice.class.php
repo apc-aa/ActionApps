@@ -35,6 +35,7 @@
 // A design goal is to use lazy-evaluation wherever possible, i.e. to only
 // go to the database when something is needed.
 
+use AA\Credential\Service;
 use AA\IO\DB\DB_AA;
 use AA\Util\ArrTrait;
 use AA\Util\ChangesMonitor;
@@ -143,6 +144,15 @@ abstract class AA_Module
     }
 
     abstract public static function getModuleconfig(): AA_Moduleconfig;
+
+    /** The outside services a module of this type may have keys of its own for - the page Keys of services
+     *  (admin/se_keys.php) offers them. Built at call time, so the texts are in the user's language.
+     *  @return list<Service>
+     */
+    public static function credentialServices(): array
+    {
+        return [];
+    }
 
     /** Module name as stored - RAW, not escaped. Escape at the point of use, or call
      *  getModuleNameSafe() below for HTML output. Called as:
@@ -588,6 +598,13 @@ class AA_Slice extends AA_Module
     public static function getModuleconfig(): AA_Moduleconfig
     {
         return new AA_Moduleconfig('S', _m('Slice'), 'AA_Slice', 'admin/', 'include/menu.php', [], false);
+    }
+
+    /** dictation into text fields (AA\Api\Controller\SpeechController)
+     *  @inheritDoc */
+    public static function credentialServices(): array
+    {
+        return [new Service('openai', 'OpenAI', _m('Dictation into text fields'), ['' => _m('API key')], _m('Create it at platform.openai.com in API keys'))];
     }
 
     protected function _getSpecificTableProperty($prop)
@@ -1155,6 +1172,22 @@ class AA_Module_Site extends AA_Module
             'cz_site_lang.php'      => 'CZ Site (old - 8bit)',
             'sk-utf8_site_lang.php' => 'SK Site',
         ], true);
+    }
+
+    /** A website may pay for all its modules: the services of every module type, each once.
+     *  @inheritDoc */
+    public static function credentialServices(): array
+    {
+        $services = [];
+        foreach (AA_Moduleregistry::singleton() as $conf) {
+            $class = $conf->get('class');
+            if ($class !== self::class) {
+                foreach ($class::credentialServices() as $service) {
+                    $services[$service->vendor] ??= $service;
+                }
+            }
+        }
+        return array_values($services);
     }
 
     /** get current site id

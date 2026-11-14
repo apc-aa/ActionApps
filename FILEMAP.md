@@ -428,6 +428,7 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Credential/Level.php | Where a key is set: field, module, website, config.php | Level | S |
 | Credential/Scope.php | Whose keys a caller may use - built from the module of the task or page, never from a request | Scope::ofModule(), ofModuleInSite(), levels() | S |
 | Credential/Record.php | The sealed keys of one service at one place, in the object store | Record::find(), keys(), setKeys() | S |
+| Credential/Service.php | One outside service a module type offers its own keys for (AA_Module::credentialServices()) | Service | S |
 
 ### Passkey (WebAuthn login)
 
