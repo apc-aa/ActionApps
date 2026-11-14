@@ -38,8 +38,11 @@ use AA\Util\Langs;
 require_once __DIR__ . "/../include/init_page.php";
 require_once __DIR__ . "/../include/formutil.php";
 
-// the texts of the page are in the news section; a Site module binds its own
+// the texts of the page are in the news section; a Site module binds its own, which goes on top again,
+// so its menu reads as on its other pages
+$own_texts = basename((string) $mgettext_domain);
 mgettext_bind(Langs::currentLang(), 'news');
+bind_mgettext_domain($own_texts, false, Langs::currentLang());
 
 $post  = [];
 $token = '';
@@ -91,7 +94,7 @@ foreach ($page->rows() as $row) {
         // never a value: an empty input keeps the stored key; the browser must not offer the AA login
         FrmStaticText(safe($label), '<input' . htmlattr(['type' => 'password', 'name' => KeyPage::inputName($service, $context), 'autocomplete' => 'new-password', 'class' => 'aa-w-full']) . '>', safe($service->help), '', false);
     }
-    FrmStaticText(_m('Expires'), '<input' . htmlattr(['type' => 'date', 'name' => "expires[$service->vendor]"]) . '>', _m('With a new key, if the service says so'), '', false);
+    FrmStaticText(_m('Expiry'), '<input' . htmlattr(['type' => 'date', 'name' => "expires[$service->vendor]"]) . '>', _m('Only with a new key, if the service says until when it works'), '', false);
     if ($row['here']) {
         FrmStaticText(_m('Remove'), '<label><input' . htmlattr(['type' => 'checkbox', 'name' => "forget[$service->vendor]", 'value' => '1']) . '> ' . _m('Remove the key set here') . '</label>', '', '', false);
     }
