@@ -234,11 +234,14 @@ final class Store
         }
         [$owner, $field, $vendor] = [(string) $scope->owner($level), self::fieldOf($scope, $level), self::part($vendor)];
         $id = Record::idFor($owner, $field, $vendor);
-        // a record that does not open goes too, another object at the id stays - it is not the keys
-        if (!\AA_Object::isClass(\AA_Object::storedIdentity($id)['aa_type'], Record::class)) {
+        // a record that does not open goes too, another object at the id stays - it is not the keys; and so do
+        // the records left under a former id of the module, which fail its service just the same
+        $ids = \AA_Object::isClass(\AA_Object::storedIdentity($id)['aa_type'], Record::class) ? [$id] : [];
+        $ids = array_values(array_unique([...$ids, ...self::recordIds(self::recordsOf([$owner], $vendor), $owner, $field)]));
+        if (!$ids) {
             return _m('No key of this service is set here');
         }
-        DB_AA::transaction(static fn(): bool => Record::deleteObjects([$id]));
+        DB_AA::transaction(static fn(): bool => Record::deleteObjects($ids));
         \AA_Log::write(self::EVENT_DEL, $owner, [$vendor, $field, $level->value, $uid]);
         return null;
     }
@@ -400,8 +403,8 @@ final class Store
     }
 
     /**
-     * The first of $levels with a record of the service that is not at the id of its place - one read over
-     * the indexes of object_text (property for the service, object_id for the rest), and none for no level.
+     * The first of $levels with a record of the service that is not at the id of its place, and none for no
+     * level. Asked only for levels with no record at their id, so any record of the level counts.
      *
      * @param list<array{0: Level, 1: string, 2: string}> $levels as Scope::levels()
      */
@@ -410,24 +413,51 @@ final class Store
         if (!$levels) {
             return null;
         }
+        $rows = self::recordsOf(array_values(array_unique(array_column($levels, 1))), $vendor);
+        foreach ($levels as [$level, $owner, $field]) {
+            if (self::recordIds($rows, $owner, $field)) {
+                return $level;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * The records of the service stored for the owners, at the id of their place or under a former id of
+     * the module - one read over the indexes of object_text (property for the service, object_id for the rest).
+     *
+     * @param list<string> $owners
+     * @return list<array<string, mixed>> object_id, vendor, owner, field
+     */
+    private static function recordsOf(array $owners, string $vendor): array
+    {
         $rows = DB_AA::select([], 'SELECT o1.object_id, o1.value AS vendor, o2.value AS owner, o3.value AS field FROM `object_text` AS o1 INNER JOIN `object_text` AS o2 ON o2.object_id = o1.object_id INNER JOIN `object_text` AS o3 ON o3.object_id = o1.object_id INNER JOIN `object_text` AS o4 ON o4.object_id = o1.object_id', [
             ['o1.property', 'vendor'],
             ['o1.value', $vendor],
             ['o2.property', 'aa_owner'],
-            ['o2.value', array_values(array_unique(array_column($levels, 1)))],
+            ['o2.value', $owners],
             ['o3.property', 'field'],
             ['o4.property', 'aa_type'],
             ['o4.value', Record::class],
         ]);
-        foreach ($levels as [$level, $owner, $field]) {
-            foreach ($rows as $row) {
-                // the record of another field of the module is no stray of this one
-                if (((string) $row['vendor'] === $vendor) && (strcasecmp((string) $row['owner'], $owner) === 0) && ((string) $row['field'] === $field)) {
-                    return $level;
-                }
+        // the database compares without case - the service must match exactly
+        return array_values(array_filter($rows, static fn(array $row): bool => (string) $row['vendor'] === $vendor));
+    }
+
+    /**
+     * @param list<array<string, mixed>> $rows as recordsOf()
+     * @return list<string> the ids of the records of the owner's field ('' - of the whole module)
+     */
+    private static function recordIds(array $rows, string $owner, string $field): array
+    {
+        $ids = [];
+        foreach ($rows as $row) {
+            // the record of another field of the module is not this one's
+            if ((strcasecmp((string) $row['owner'], $owner) === 0) && ((string) $row['field'] === $field)) {
+                $ids[] = (string) $row['object_id'];
             }
         }
-        return null;
+        return $ids;
     }
 
     private static function fieldOf(Scope $scope, Level $level): string

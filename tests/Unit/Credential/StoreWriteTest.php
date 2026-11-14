@@ -294,6 +294,32 @@ namespace Tests\Unit\Credential {
             self::assertNotNull(Store::forget(self::scope(), Level::Module, 'writetest', self::UID), 'nothing left to remove');
         }
 
+        /** after AA\Optimize\ChangeModuleId the keys lie under the module's former id: a page shows them set here
+         *  but damaged, and Remove takes them away - the service of the module fails until then */
+        public function test_forget_removesTheKeysLeftUnderAFormerIdOfTheModule(): void
+        {
+            $former = '99999999999999999999999999999999';
+            foreach (['', self::FIELD] as $field) {
+                $record = Record::make($former, $field, 'WRITETEST');
+                $record->setKeys(['' => self::KEY], self::UID, 1_700_000_000, 0);
+                $record->save();
+            }
+            foreach (TableDb::$tables['object_text'] as $i => $row) {      // as AA\Optimize\ChangeModuleId leaves it
+                if ($row['value'] === $former) {
+                    TableDb::$tables['object_text'][$i]['value'] = self::MODULE;
+                }
+            }
+            $page = Scope::ofModuleInSite(self::MODULE, self::SITE);   // as the page of the module: no field
+            self::assertTrue(Store::stateFor($page, Level::Module, 'writetest')['damaged']);
+
+            self::assertNull(Store::forget($page, Level::Module, 'writetest', self::UID));
+
+            $left = array_unique(array_column(TableDb::rows('object_text'), 'object_id'));
+            self::assertSame([Record::idFor($former, self::FIELD, 'WRITETEST')], array_values($left), 'the record of the field stays');
+            self::assertFalse(Store::stateFor($page, Level::Module, 'writetest')['here']);
+            self::assertSame('WRITETEST::module:42', self::logged(Store::EVENT_DEL)[0]['params'] ?? null);
+        }
+
         public function test_forget_withoutPermission_keepsIt(): void
         {
             self::put(['' => self::KEY]);
