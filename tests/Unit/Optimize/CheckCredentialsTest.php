@@ -118,7 +118,8 @@ namespace Tests\Unit\Optimize {
         }
 
         /** The check over the store: it finds the records by their class, and Repair removes only the ones
-         *  under a former id of their module. AA_SECRET is a constant. */
+         *  under a former id of their module - and only once the module has its keys again, else the
+         *  service would quietly take the website's or the server's key. AA_SECRET is a constant. */
         #[RunInSeparateProcess]
         #[PreserveGlobalState(false)]
         public function test_records_andRepair_overTheStore(): void
@@ -149,13 +150,20 @@ namespace Tests\Unit\Optimize {
             self::assertSame(1, $findings[0]->count);
             self::assertTrue($findings[0]->repairable);
 
+            $stray = Record::idFor($former, '', 'OPENAI');
+            self::assertTrue((new CheckCredentials())->repair());
+            self::assertContains($stray, array_column(TableDb::rows('object_text'), 'object_id'), 'kept while the module has no keys of the service');
+
+            $again = Record::make($moved, '', 'OPENAI');
+            $again->setKeys(['' => 'sk-example-entered-again-5432'], 'uid-1', time(), 0);
+            $again->save();
             self::assertTrue((new CheckCredentials())->repair());
 
             $left = array_unique(array_column(TableDb::rows('object_text'), 'object_id'));
-            self::assertEqualsCanonicalizing([Record::idFor($module, '', 'OPENAI'), md5('a set')], array_values($left));
+            self::assertEqualsCanonicalizing([Record::idFor($module, '', 'OPENAI'), Record::idFor($moved, '', 'OPENAI'), md5('a set')], array_values($left));
             $after = (new CheckCredentials())->findings();
             self::assertSame([Finding::OK], self::severities($after));
-            self::assertSame(1, $after[0]->count);
+            self::assertSame(2, $after[0]->count);
         }
 
         /** The whole check over a stored record: it names the module and the service, never the key nor

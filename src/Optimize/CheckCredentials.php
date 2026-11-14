@@ -50,21 +50,32 @@ class CheckCredentials extends AbstractOptimize
         return self::findingsFor(self::records(), Secret::isSet(), time());
     }
 
-    /** Removes the records stored under a former id of their module. No lookup finds them; they fail the
-     *  module's service till its keys are entered again, and then only clutter this check. A record that
-     *  does not open at its place stays: the AA_SECRET it was sealed with may come back. */
+    /** Removes the records stored under a former id of their module once the module has its keys there
+     *  again. No lookup finds them, but they fail the module's service - removed earlier, the service would
+     *  quietly be paid with the website's or the server's key. A record that does not open at its place
+     *  stays: the AA_SECRET it was sealed with may come back. */
     public function repair(): bool
     {
-        $ids = [];
+        [$ids, $kept] = [[], 0];
         foreach (self::stored() as $record) {
-            if (!$record->ownsItsId()) {
+            if ($record->ownsItsId()) {
+                continue;
+            }
+            try {
+                $entered = Record::find((string) $record->getOwnerId(), $record->field(), $record->vendor()) !== null;
+            } catch (\UnexpectedValueException) {
+                $entered = false;   // what lies there is no record of the module - it does not answer for it
+            }
+            if ($entered) {
                 $ids[] = (string) $record->getId();
+            } else {
+                ++$kept;
             }
         }
         if ($ids) {
             DB_AA::transaction(static fn(): bool => Record::deleteObjects($ids));
         }
-        $this->message(_m('Removed %1 keys of services stored under a former id of their module.', [count($ids)]));
+        $this->message(_m('Removed %1 keys of services stored under a former id of their module.', [count($ids)]) . ($kept ? ' ' . _m('%1 stay till the keys of their module are entered again.', [$kept]) : ''));
         return true;
     }
 
