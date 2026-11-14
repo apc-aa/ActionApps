@@ -250,6 +250,25 @@ namespace Tests\Unit\Credential {
             self::assertStringNotContainsString('6789', $row['text']);
         }
 
+        /** the dictation fails on it - the page must not say the website pays */
+        public function test_rows_keyOfTheWebsiteThatDoesNotOpen(): void
+        {
+            $record = Record::make(self::SITE, '', 'PAGETEST');
+            $record->setKeys(['' => 'site-key-0123456789'], self::UID, 1_700_000_000, 0);
+            $record->save();
+            $id = Record::idFor(self::SITE, '', 'PAGETEST');
+            foreach (TableDb::$tables['object_text'] as $i => $row) {
+                if (($row['object_id'] === $id) && ($row['property'] === 'sealed')) {
+                    TableDb::$tables['object_text'][$i]['value'] = Seal::PREFIX . 'c29tZXRoaW5nIGVsc2U';
+                }
+            }
+
+            $row = self::row('pagetest');
+
+            self::assertFalse($row['here']);
+            self::assertStringContainsString('fails', $row['text']);
+        }
+
         public function test_rows_keyOfTheServerInUse(): void
         {
             define('AA_APIKEY_PAGETEST', 'server-key-0123456789');

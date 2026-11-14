@@ -120,13 +120,16 @@ final class KeyPage
     private function text(Service $service, array $state, array $hints): string
     {
         if ($state['damaged']) {
-            return _m('The stored key can not be opened - enter it again');
+            return _m('The stored key can not be read - enter it again');
         }
         if (!$state['here']) {
-            return match ($state['answers']) {
-                Level::Site    => _m('Not set here - the key of the website is used'),
-                Level::Install => _m('Not set here - the key of the server is used'),
-                default        => _m('Not set'),
+            return match (true) {
+                // resolveFor() fails on it rather than take the server's key
+                ($state['answers'] === Level::Site) && Store::stateFor($this->scope, Level::Site, $service->vendor, array_keys($service->keys))['damaged']
+                                                     => _m('Not set here - the key of the website can not be read, so the service fails'),
+                $state['answers'] === Level::Site    => _m('Not set here - the key of the website is used'),
+                $state['answers'] === Level::Install => _m('Not set here - the key of the server is used'),
+                default                              => _m('Not set'),
             };
         }
         $shown = implode(', ', array_map(static fn(string $context, string $hint): string => $service->keys[$context] . ' ' . $hint, array_keys($hints), $hints));
