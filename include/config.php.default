@@ -437,6 +437,8 @@ $MAILMAN_SYNCHRO_DIR = "/www/mailman/";
  *  proxy. The proxy keeps the API key on the server — browsers never see it.
  *  Leave undefined to disable the OpenAI fallback; Web Speech still works on
  *  browsers that support it (Chrome, Edge on most platforms).
+ *  A slice or a website may set a key of its own on its page Keys of services;
+ *  then its dictation does not use this one.
  */
 // define('AA_APIKEY_OPENAI', 'sk-...');
 
