@@ -25,6 +25,9 @@ return [
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "With a new key, if the service says so" => "S nov\xFDm kl\xED\xE8em, pokud ho slu\x9Eba uv\xE1d\xED", // ai 2026-11
+// "Dictation into text fields" => "Diktov\xE1n\xED do textov\xFDch pol\xED\xE8ek", // ai 2026-11
+// "The stored key can not be opened - enter it again" => "Ulo\x9Een\xFD kl\xED\xE8 nejde otev\xF8\xEDt \x96 zadejte ho znovu", // ai 2026-11
 // "Convert old database collation utf8 (or utf8mb3) to utf8mb4 for all tables and set database default to utf8mb4" => "P\xF8evede starou datab\xE1zovou collation utf8 (nebo utf8mb3) na utf8mb4 pro v\x9Aechny tabulky a nastav\xED v\xFDchoz\xED collation datab\xE1ze na utf8mb4",
 // "Restore data from backup tables" => "Obnovit data ze z\xE1lo\x9En\xEDch tabulek",
 // "Deletes all the current tables (slice, item, ...) where we have bck_table and renames all backup tables (bck_slice, bck_item, ...) to right names (slice, item, ...)." => "Sma\x9Ee v\x9Aechny sou\xE8asn\xE9 tabulky (slice, item, ...), ke kter\xFDm existuje bck_ tabulka, a p\xF8ejmenuje v\x9Aechny z\xE1lo\x9En\xED tabulky (bck_slice, bck_item, ...) na spr\xE1vn\xE1 jm\xE9na (slice, item, ...).",
@@ -535,7 +538,7 @@ return [
 // admin/console.php, row 73
 // admin/fileman.php, row 110
 // admin/se_fulltext.php, row 80
-// admin/se_keys.php, row 71
+// admin/se_keys.php, row 74
 // admin/se_sets.php, row 82
 // admin/slicedel2.php, row 70
 // admin/um_passkeys.php, row 73
@@ -717,7 +720,7 @@ return [
 
 // admin/aa_security.php, row 206
 // admin/se_csv_import2.php, row 395
-// admin/se_keys.php, row 82
+// admin/se_keys.php, row 85
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
 // src/Widget/MflWidget.php, row 103
@@ -2772,7 +2775,7 @@ return [
 "Node" => "Uzel",
 
 // admin/se_inter_import.php, row 96
-// admin/se_keys.php, row 89
+// admin/se_keys.php, row 92
 // central/optimize.php, row 171
 // misc/datovka/datovka.php, row 158
 // src/Import/DetailConfig.php, row 283
@@ -2879,38 +2882,36 @@ return [
 // admin/se_javascript.php, row 99
 "Triggers" => "Triggery",
 
-// admin/se_keys.php, row 63
+// admin/se_keys.php, row 66
 "You do not have permissions to change the keys of services here" => "Nem\xE1te opr\xE1vn\xECn\xED m\xECnit tu kl\xED\xE8e slu\x9Eeb", // ai 2026-11
 
-// admin/se_keys.php, row 79, 83
+// admin/se_keys.php, row 82, 86
 // include/menu.php, row 138
 // src/Optimize/CheckCredentials.php, row 25
 "Keys of services" => "Kl\xED\xE8e slu\x9Eeb", // ai 2026-11
 
-// admin/se_keys.php, row 84
+// admin/se_keys.php, row 87
 "The modules of the website use these keys unless they have their own." => "Moduly webu pou\x9E\xEDvaj\xED tyto kl\xED\xE8e, pokud nemaj\xED vlastn\xED.", // ai 2026-11
 
-// admin/se_keys.php, row 84
+// admin/se_keys.php, row 87
 "Without a key here the key of the website is used, else the key of the server." => "Bez kl\xED\xE8e tady se pou\x9Eije kl\xED\xE8 webu, jinak kl\xED\xE8 serveru.", // ai 2026-11
 
-// admin/se_keys.php, row 88
+// admin/se_keys.php, row 91
 "Used for" => "Pou\x9Eit\xED", // ai 2026-11
 
-// admin/se_keys.php, row 94
-// include/itemfunc.php, row 192
-// src/Optimize/CheckCredentials.php, row 141
-"Expires" => "Expiruje",
+// admin/se_keys.php, row 97
+"Expiry" => "Platnost do", // ai 2026-11
 
-// admin/se_keys.php, row 94
-"With a new key, if the service says so" => "S nov\xFDm kl\xED\xE8em, pokud ho slu\x9Eba uv\xE1d\xED", // ai 2026-11
+// admin/se_keys.php, row 97
+"Only with a new key, if the service says until when it works" => "Jen spolu s nov\xFDm kl\xED\xE8em, pokud slu\x9Eba uv\xE1d\xED, dokdy plat\xED", // ai 2026-11
 
-// admin/se_keys.php, row 96
+// admin/se_keys.php, row 99
 "Remove" => "Odstranit",
 
-// admin/se_keys.php, row 96
+// admin/se_keys.php, row 99
 "Remove the key set here" => "Odstranit kl\xED\xE8 nastaven\xFD tady", // ai 2026-11
 
-// admin/se_keys.php, row 101
+// admin/se_keys.php, row 104
 "The module belongs to more websites, so no key of a website is used for it." => "Modul pat\xF8\xED k v\xEDce web\xF9m, proto se pro n\xECj kl\xED\xE8 webu nepou\x9Eije.", // ai 2026-11
 
 // admin/se_mapping.php, row 124, 196
@@ -6329,7 +6330,7 @@ return [
 // include/formutil.php, row 2254
 // include/searchlib.php, row 61, 129, 132, 135, 138, 141
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 300
+// src/Credential/Store.php, row 303
 "not set" => "nenastaveno",
 
 // include/formutil.php, row 3020
@@ -6557,6 +6558,10 @@ return [
 
 // include/itemfunc.php, row 189
 "not used on this site" => "na tomto webu se nepou\x9E\xEDv\xE1", // ai 2026-06
+
+// include/itemfunc.php, row 192
+// src/Optimize/CheckCredentials.php, row 141
+"Expires" => "Expiruje",
 
 // include/itemfunc.php, row 194
 "Last edited" => "Naposledy upraveno",
@@ -7607,7 +7612,7 @@ return [
 "Error while loading module settings form:" => "Chyba p\xF8i na\xE8\xEDt\xE1n\xED formul\xE1\xF8e nastaven\xED modulu:",
 
 // include/slice.class.php, row 607
-"Dictation into text fields" => "Diktov\xE1n\xED do textov\xFDch pol\xED\xE8ek", // ai 2026-11
+"Dictation into text fields set to transcribe through OpenAI" => "Diktov\xE1n\xED do textov\xFDch pol\xED\xE8ek s p\xF8episem p\xF8es OpenAI", // ai 2026-11
 
 // include/slice.class.php, row 607
 "API key" => "Kl\xED\xE8 API", // ai 2026-11
@@ -9713,27 +9718,30 @@ return [
 "The key of %1 is stored" => "Kl\xED\xE8 slu\x9Eby %1 je ulo\x9Een", // ai 2026-11
 
 // src/Credential/KeyPage.php, row 123
-"The stored key can not be opened - enter it again" => "Ulo\x9Een\xFD kl\xED\xE8 nejde otev\xF8\xEDt \x96 zadejte ho znovu", // ai 2026-11
-
-// src/Credential/KeyPage.php, row 127
-"Not set here - the key of the website is used" => "Tady nenastaven \x96 pou\x9Eije se kl\xED\xE8 webu", // ai 2026-11
-
-// src/Credential/KeyPage.php, row 128
-"Not set here - the key of the server is used" => "Tady nenastaven \x96 pou\x9Eije se kl\xED\xE8 serveru", // ai 2026-11
+"The stored key can not be read - enter it again" => "Ulo\x9Een\xFD kl\xED\xE8 nejde p\xF8e\xE8\xEDst \x96 zadejte ho znovu", // ai 2026-11
 
 // src/Credential/KeyPage.php, row 129
+"Not set here - the key of the website can not be read, so the service fails" => "Tady nenastaven \x96 kl\xED\xE8 webu nejde p\xF8e\xE8\xEDst, slu\x9Eba proto sel\x9Ee", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 130
+"Not set here - the key of the website is used" => "Tady nenastaven \x96 pou\x9Eije se kl\xED\xE8 webu", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 131
+"Not set here - the key of the server is used" => "Tady nenastaven \x96 pou\x9Eije se kl\xED\xE8 serveru", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 132
 "Not set" => "Nenastaven", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 133
+// src/Credential/KeyPage.php, row 136
 "Set here" => "Nastaven tady", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 133
+// src/Credential/KeyPage.php, row 136
 "Set here: %1" => "Nastaven tady: %1", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 134
+// src/Credential/KeyPage.php, row 137
 "changed %1 by %2" => "zm\xECna %1, %2", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 135
+// src/Credential/KeyPage.php, row 138
 "expires %1" => "platnost do %1", // ai 2026-11
 
 // src/Credential/Record.php, row 163
@@ -9754,25 +9762,25 @@ return [
 // src/Credential/Store.php, row 213
 "No key is given" => "Nen\xED zad\xE1n \x9E\xE1dn\xFD kl\xED\xE8", // ai 2026-11
 
-// src/Credential/Store.php, row 239
+// src/Credential/Store.php, row 242
 "No key of this service is set here" => "Kl\xED\xE8 t\xE9to slu\x9Eby tu nen\xED nastaven", // ai 2026-11
 
-// src/Credential/Store.php, row 277
+// src/Credential/Store.php, row 280
 "The keys of the server are set in its config.php" => "Kl\xED\xE8e serveru se nastavuj\xED v jeho config.php", // ai 2026-11
 
-// src/Credential/Store.php, row 278
+// src/Credential/Store.php, row 281
 "The keys can not be set at this level here" => "Na t\xE9to \xFArovni tu kl\xED\xE8e nastavit nejde", // ai 2026-11
 
-// src/Credential/Store.php, row 279
+// src/Credential/Store.php, row 282
 "You may not change the keys here" => "Kl\xED\xE8e tu m\xECnit nesm\xEDte", // ai 2026-11
 
-// src/Credential/Store.php, row 280
+// src/Credential/Store.php, row 283
 "No service is named" => "Nen\xED uvedena \x9E\xE1dn\xE1 slu\x9Eba", // ai 2026-11
 
-// src/Credential/Store.php, row 301
+// src/Credential/Store.php, row 304
 "damaged (a line break or NUL in %1)" => "po\x9Akozeno (zalomen\xED \xF8\xE1dku nebo NUL v %1)", // ai 2026-10
 
-// src/Credential/Store.php, row 302
+// src/Credential/Store.php, row 305
 "set (%1)" => "nastaveno (%1)", // ai 2026-10
 
 // src/Form/ShowConditions.php, row 354

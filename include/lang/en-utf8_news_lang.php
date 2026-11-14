@@ -99,7 +99,7 @@ return [
 // admin/console.php, row 73
 // admin/fileman.php, row 110
 // admin/se_fulltext.php, row 80
-// admin/se_keys.php, row 71
+// admin/se_keys.php, row 74
 // admin/se_sets.php, row 82
 // admin/slicedel2.php, row 70
 // admin/um_passkeys.php, row 73
@@ -281,7 +281,7 @@ return [
 
 // admin/aa_security.php, row 206
 // admin/se_csv_import2.php, row 395
-// admin/se_keys.php, row 82
+// admin/se_keys.php, row 85
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
 // src/Widget/MflWidget.php, row 103
@@ -2325,7 +2325,7 @@ return [
 "Node" => "",
 
 // admin/se_inter_import.php, row 96
-// admin/se_keys.php, row 89
+// admin/se_keys.php, row 92
 // central/optimize.php, row 171
 // misc/datovka/datovka.php, row 158
 // src/Import/DetailConfig.php, row 283
@@ -2432,38 +2432,36 @@ return [
 // admin/se_javascript.php, row 99
 "Triggers" => "",
 
-// admin/se_keys.php, row 63
+// admin/se_keys.php, row 66
 "You do not have permissions to change the keys of services here" => "",
 
-// admin/se_keys.php, row 79, 83
+// admin/se_keys.php, row 82, 86
 // include/menu.php, row 138
 // src/Optimize/CheckCredentials.php, row 25
 "Keys of services" => "",
 
-// admin/se_keys.php, row 84
+// admin/se_keys.php, row 87
 "The modules of the website use these keys unless they have their own." => "",
 
-// admin/se_keys.php, row 84
+// admin/se_keys.php, row 87
 "Without a key here the key of the website is used, else the key of the server." => "",
 
-// admin/se_keys.php, row 88
+// admin/se_keys.php, row 91
 "Used for" => "",
 
-// admin/se_keys.php, row 94
-// include/itemfunc.php, row 192
-// src/Optimize/CheckCredentials.php, row 141
-"Expires" => "",
+// admin/se_keys.php, row 97
+"Expiry" => "",
 
-// admin/se_keys.php, row 94
-"With a new key, if the service says so" => "",
+// admin/se_keys.php, row 97
+"Only with a new key, if the service says until when it works" => "",
 
-// admin/se_keys.php, row 96
+// admin/se_keys.php, row 99
 "Remove" => "",
 
-// admin/se_keys.php, row 96
+// admin/se_keys.php, row 99
 "Remove the key set here" => "",
 
-// admin/se_keys.php, row 101
+// admin/se_keys.php, row 104
 "The module belongs to more websites, so no key of a website is used for it." => "",
 
 // admin/se_mapping.php, row 124, 196
@@ -5878,7 +5876,7 @@ return [
 // include/formutil.php, row 2254
 // include/searchlib.php, row 61, 129, 132, 135, 138, 141
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 300
+// src/Credential/Store.php, row 303
 "not set" => "",
 
 // include/formutil.php, row 3020
@@ -6093,6 +6091,10 @@ return [
 
 // include/itemfunc.php, row 189
 "not used on this site" => "",
+
+// include/itemfunc.php, row 192
+// src/Optimize/CheckCredentials.php, row 141
+"Expires" => "",
 
 // include/itemfunc.php, row 194
 "Last edited" => "",
@@ -7143,7 +7145,7 @@ return [
 "Error while loading module settings form:" => "",
 
 // include/slice.class.php, row 607
-"Dictation into text fields" => "",
+"Dictation into text fields set to transcribe through OpenAI" => "",
 
 // include/slice.class.php, row 607
 "API key" => "",
@@ -9249,27 +9251,30 @@ return [
 "The key of %1 is stored" => "",
 
 // src/Credential/KeyPage.php, row 123
-"The stored key can not be opened - enter it again" => "",
-
-// src/Credential/KeyPage.php, row 127
-"Not set here - the key of the website is used" => "",
-
-// src/Credential/KeyPage.php, row 128
-"Not set here - the key of the server is used" => "",
+"The stored key can not be read - enter it again" => "",
 
 // src/Credential/KeyPage.php, row 129
+"Not set here - the key of the website can not be read, so the service fails" => "",
+
+// src/Credential/KeyPage.php, row 130
+"Not set here - the key of the website is used" => "",
+
+// src/Credential/KeyPage.php, row 131
+"Not set here - the key of the server is used" => "",
+
+// src/Credential/KeyPage.php, row 132
 "Not set" => "",
 
-// src/Credential/KeyPage.php, row 133
+// src/Credential/KeyPage.php, row 136
 "Set here" => "",
 
-// src/Credential/KeyPage.php, row 133
+// src/Credential/KeyPage.php, row 136
 "Set here: %1" => "",
 
-// src/Credential/KeyPage.php, row 134
+// src/Credential/KeyPage.php, row 137
 "changed %1 by %2" => "",
 
-// src/Credential/KeyPage.php, row 135
+// src/Credential/KeyPage.php, row 138
 "expires %1" => "",
 
 // src/Credential/Record.php, row 163
@@ -9290,25 +9295,25 @@ return [
 // src/Credential/Store.php, row 213
 "No key is given" => "",
 
-// src/Credential/Store.php, row 239
+// src/Credential/Store.php, row 242
 "No key of this service is set here" => "",
 
-// src/Credential/Store.php, row 277
+// src/Credential/Store.php, row 280
 "The keys of the server are set in its config.php" => "",
 
-// src/Credential/Store.php, row 278
+// src/Credential/Store.php, row 281
 "The keys can not be set at this level here" => "",
 
-// src/Credential/Store.php, row 279
+// src/Credential/Store.php, row 282
 "You may not change the keys here" => "",
 
-// src/Credential/Store.php, row 280
+// src/Credential/Store.php, row 283
 "No service is named" => "",
 
-// src/Credential/Store.php, row 301
+// src/Credential/Store.php, row 304
 "damaged (a line break or NUL in %1)" => "",
 
-// src/Credential/Store.php, row 302
+// src/Credential/Store.php, row 305
 "set (%1)" => "",
 
 // src/Form/ShowConditions.php, row 354
