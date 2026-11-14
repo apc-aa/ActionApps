@@ -76,7 +76,7 @@ final class SpeechControllerTest extends TestCase
         // The controller gates on a same-host request (Origin/Referer host must
         // equal HTTP_HOST), NOT on a logged-in user. Set up a valid same-host
         // request so tests reach the logic under test. (FakeSpeechController
-        // overrides getApiKey(), so no AA_APIKEY_OPENAI define is needed.)
+        // overrides key(), so no AA_APIKEY_OPENAI define is needed.)
         $_SERVER['HTTP_HOST']   = 'aa.example.test';
         $_SERVER['HTTP_ORIGIN'] = 'https://aa.example.test';
         $_FILES = [];
@@ -293,14 +293,14 @@ final class SpeechControllerTest extends TestCase
     #[PreserveGlobalState(false)]
     public function test_key_sliceWithItsOwnKey_usesIt(): void
     {
-        $this->assertSame('sk-example-key-of-' . self::SLICE, self::keyOf(['audio_enable' => '1']));
+        $this->assertSame('sk-example-key-of-' . self::SLICE, self::keyOf(['audio_enable' => '1', 'audio_mode' => 'openai']));
     }
 
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     public function test_key_websiteKey_isUsedWhenTheSliceHasNone(): void
     {
-        $this->assertSame('sk-example-key-of-' . self::SITE, self::keyOf(['audio_enable' => '1'], self::SITE));
+        $this->assertSame('sk-example-key-of-' . self::SITE, self::keyOf(['audio_enable' => '1', 'audio_mode' => 'openai'], self::SITE));
     }
 
     /** a request may name any slice and field - only one with dictation turned on is paid by its slice */
@@ -311,11 +311,23 @@ final class SpeechControllerTest extends TestCase
         $this->assertSame('sk-example-server-key-0001', self::keyOf([]));
     }
 
+    /** the slice pays only for a field it set to dictate through OpenAI - a field of Web Speech never sends
+     *  audio to the server, so a request naming it is not the slice's dictation */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function test_key_fieldNotSetToOpenAi_usesTheServerKey(): void
+    {
+        $this->assertSame('sk-example-server-key-0001', self::keyOf(['audio_enable' => '1', 'audio_mode' => 'webspeech']));
+        $this->assertSame('sk-example-server-key-0001', self::keyOf(['audio_enable' => '1']), 'auto - the default');
+        $this->assertSame('sk-example-key-of-' . self::SLICE, self::keyOf(['audio_enable' => '1', 'audio_mode' => 'OpenAI']));
+    }
+
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
     public function test_key_unknownSlice_usesTheServerKey(): void
     {
         $this->assertSame('sk-example-server-key-0001', self::keyOf(null, self::SLICE, '99999999999999999999999999999999', false));
         $this->assertSame('sk-example-server-key-0001', self::keyOf(null, self::SLICE, 'not-a-slice', false));
+        $this->assertSame('sk-example-server-key-0001', self::keyOf(null, self::SLICE, self::SITE, false), 'a Site module has no fields');
     }
 }

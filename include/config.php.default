@@ -438,7 +438,7 @@ $MAILMAN_SYNCHRO_DIR = "/www/mailman/";
  *  Leave undefined to disable the OpenAI fallback; Web Speech still works on
  *  browsers that support it (Chrome, Edge on most platforms).
  *  A slice or a website may set a key of its own on its page Keys of services;
- *  then its dictation does not use this one.
+ *  its fields set to audio_mode openai then do not use this one.
  */
 // define('AA_APIKEY_OPENAI', 'sk-...');
 

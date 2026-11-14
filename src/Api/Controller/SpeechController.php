@@ -7,8 +7,8 @@
  *
  * Authentication: same-host gate only (Origin/Referer host must equal
  * HTTP_HOST) — anonymous-allowed public-form dictation, not a logged-in check.
- * Config: the OpenAI key of the slice or its website (admin/se_keys.php), else AA_APIKEY_OPENAI;
- * AA_SPEECH_MAX_SECONDS (default 120).
+ * Config: AA_APIKEY_OPENAI - or, for a field set to audio_mode openai, the key of its slice or
+ * website (admin/se_keys.php); AA_SPEECH_MAX_SECONDS (default 120).
  *
  * @package Api
  */
@@ -101,14 +101,15 @@ class SpeechController
 
     /**
      * The key the dictation of this field is paid with: of the field, the slice, its website, the server.
-     * The request names the slice and the field, so only a field with dictation turned on is paid by its
-     * slice - for any other the server's key answers, as before slices had keys.
+     * Anyone may name a slice and a field, so the slice pays only for a field it set to dictate through
+     * OpenAI (audio_mode); for any other the server's key answers, as before slices had keys.
      *
      * @throws \UnexpectedValueException a key of the slice or its website does not open
      */
     protected function key(string $slice_id, string $field_id): ?Secret
     {
-        if (!$this->fieldWidget($slice_id, $field_id)?->getProperty('audio_enable', false)) {
+        $widget = $this->fieldWidget($slice_id, $field_id);
+        if (!$widget?->getProperty('audio_enable', false) || (strtolower((string) $widget->getProperty('audio_mode', '')) !== 'openai')) {
             return Store::resolve('openai');
         }
         return Store::resolveFor(Scope::ofModule($slice_id)->withField($field_id), 'openai');

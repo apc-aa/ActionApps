@@ -604,7 +604,7 @@ class AA_Slice extends AA_Module
      *  @inheritDoc */
     public static function credentialServices(): array
     {
-        return [new Service('openai', 'OpenAI', _m('Dictation into text fields'), ['' => _m('API key')], _m('Create it at platform.openai.com in API keys'))];
+        return [new Service('openai', 'OpenAI', _m('Dictation into text fields set to transcribe through OpenAI'), ['' => _m('API key')], _m('Create it at platform.openai.com in API keys'))];
     }
 
     protected function _getSpecificTableProperty($prop)
