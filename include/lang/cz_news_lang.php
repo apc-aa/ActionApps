@@ -25,6 +25,24 @@ return [
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "Convert old database collation utf8 (or utf8mb3) to utf8mb4 for all tables and set database default to utf8mb4" => "P\xF8evede starou datab\xE1zovou collation utf8 (nebo utf8mb3) na utf8mb4 pro v\x9Aechny tabulky a nastav\xED v\xFDchoz\xED collation datab\xE1ze na utf8mb4",
+// "Restore data from backup tables" => "Obnovit data ze z\xE1lo\x9En\xEDch tabulek",
+// "Deletes all the current tables (slice, item, ...) where we have bck_table and renames all backup tables (bck_slice, bck_item, ...) to right names (slice, item, ...)." => "Sma\x9Ee v\x9Aechny sou\xE8asn\xE9 tabulky (slice, item, ...), ke kter\xFDm existuje bck_ tabulka, a p\xF8ejmenuje v\x9Aechny z\xE1lo\x9En\xED tabulky (bck_slice, bck_item, ...) na spr\xE1vn\xE1 jm\xE9na (slice, item, ...).",
+// "The bck_ tables do not exist (or at least bck_content table)" => "Tabulky bck_ neexistuj\xED (nebo alespo\xF2 tabulka bck_content)",
+// "There is no bck_%1 table - %1 not restored." => "Tabulka bck_%1 neexistuje - %1 nebyla obnovena.",
+// "Replace table bck_%1 -> %1" => "Nahrazen\xED tabulky bck_%1 -> %1",
+// "Updates the database structure for AA. It checks all the tables in current system and compares them with the newest database structure. The new table is created as tmp_*, then the content from old table is copied and if everything is OK, then the old table is renamed to bck_* and tmp_* is renamed to new table. (new version based on the metabase structure)" => "Aktualizuje strukturu datab\xE1ze AA. Zkontroluje v\x9Aechny tabulky v sou\xE8asn\xE9m syst\xE9mu a porovn\xE1 je s nejnov\xECj\x9A\xED strukturou datab\xE1ze. Nov\xE1 tabulka se vytvo\xF8\xED jako tmp_*, pak se zkop\xEDruje obsah ze star\xE9 tabulky, a pokud je v\x9Ae v po\xF8\xE1dku, star\xE1 tabulka se p\xF8ejmenuje na bck_* a tmp_* se p\xF8ejmenuje na novou tabulku. (nov\xE1 verze zalo\x9Een\xE1 na struktu\xF8e metabase)",
+// "<em>Tables %1 are identical.</em><br>" => "<em>Tabulky %1 jsou shodn\xE9.</em><br>",
+// "<em>Table <b>%1</b> is <b>not needed</b>. You can <b>manually</b> delete it.</em><br>" => "<em>Tabulka <b>%1</b> <b>nen\xED pot\xF8eba</b>. M\xF9\x9Eete ji <b>ru\xE8n\xEC</b> smazat.</em><br>",
+// "<em>Table <b>%1</b> is <b>new</b>.</em><br>" => "<em>Tabulka <b>%1</b> je <b>nov\xE1</b>.</em><br>",
+// "Tables %1 are identical. Skipping." => "Tabulky %1 jsou shodn\xE9. P\xF8eskakuji.",
+// "Table <b>%1</b> is <b>not needed</b>. You can <b>manually</b> delete it. Skipping.</em><br>" => "Tabulka <b>%1</b> <b>nen\xED pot\xF8eba</b>. M\xF9\x9Eete ji <b>ru\xE8n\xEC</b> smazat. P\xF8eskakuji.</em><br>",
+// "<em>Updating table <b>%1</b>.</em><br>" => "<em>Aktualizuji tabulku <b>%1</b>.</em><br>",
+// "Deleting temporary table tmp_%1, if it exists." => "Maz\xE1n\xED do\xE8asn\xE9 tabulky tmp_%1, pokud existuje.",
+// "Creating temporary table tmp_%1." => "Vytv\xE1\xF8en\xED do\xE8asn\xE9 tabulky tmp_%1.",
+// "Creating \"old\" data table %1 if not exists." => "Vytv\xE1\xF8en\xED \"star\xE9\" datov\xE9 tabulky %1, pokud neexistuje.",
+// "copying old values to new table %1 -> tmp_%1" => "kop\xEDrov\xE1n\xED star\xFDch hodnot do nov\xE9 tabulky %1 -> tmp_%1",
+// "backup old table %1 -> bck_%1 and use new tables instead tmp_%1 -> %1" => "z\xE1loha star\xE9 tabulky %1 -> bck_%1 a nasazen\xED nov\xFDch tabulek tmp_%1 -> %1",
 // "\"is\" holds when one of the field's values is among the checked values, \"is not\" when none is. \"is filled\" holds for any value other than empty and 0, so also for a checked checkbox." => "\x84je\x93 plat\xED, kdy\x9E je n\xECkter\xE1 z hodnot pol\xED\xE8ka mezi za\x9Akrtnut\xFDmi hodnotami, \x84nen\xED\x93, kdy\x9E nen\xED \x9E\xE1dn\xE1. \x84je vypln\xECno\x93 plat\xED pro jakoukoli hodnotu krom\xEC pr\xE1zdn\xE9 a 0, tedy i pro za\x9Akrtnut\xFD checkbox.", // ai 2026-11
 // "None - the import is disabled" => "\x8E\xE1dn\xE9 \x96 import je vypnut\xFD", // ai 2026-10
 // "The import is switched off." => "Import je vypnut\xFD.", // ai 2026-10
@@ -294,7 +312,6 @@ return [
 // "preset \"Order\" in Itme Manager" => "p\xF8ednastaven\xED \"Se\xF8adit\" v administraci",
 // "Ignore \"Copy field\"" => "Nic nekop\xEDruj",
 // "<p>You can delete only slices which are marked as &quot;<b>deleted</b>&quot; on &quot;<b>Slice</b>&quot; page.</p>" => "<p>Lze vymazat jen web\xEDky, kter\xE9 byly ozna\xE8eny pro vymaz\xE1n\xED na str\xE1nce &quot;<b>Web\xEDk</b>&quot;</p>",
-// "Remove" => "Odstranit",
 // "you should use a-z, A-Z and 0-9 characters" => "pou\x9Eijte znaky a-z, A-Z a 0-9",
 // "it must by 5 - 32 characters long" => "mus\xED b\xFDt dlouh\xE9 5 - 32 znak\xF9",
 // "only 0-9 A-Z a-z . _ and - are allowed" => "pouze 0-9 A-Z a-z . _ a - jsou povolen\xE9",
@@ -461,7 +478,7 @@ return [
 "For a new periodic task prefer %1 - they run from the queue too, with no system cron row to keep." => "Pro novou pravidelnou \xFAlohu rad\xECji pou\x9Eijte %1 \x96 ty tak\xE9 b\xEC\x9E\xED z fronty a nepot\xF8ebuj\xED \xF8\xE1dek v syst\xE9mov\xE9m cronu.", // ai 2026-10
 
 // admin/aa_cron.php, row 104
-// include/menu.php, row 174
+// include/menu.php, row 175
 // include/menu_util.php, row 75
 "Planned Tasks" => "Napl\xE1novan\xE9 \xFAlohy",
 
@@ -518,6 +535,8 @@ return [
 // admin/console.php, row 73
 // admin/fileman.php, row 110
 // admin/se_fulltext.php, row 80
+// admin/se_keys.php, row 71
+// admin/se_sets.php, row 82
 // admin/slicedel2.php, row 70
 // admin/um_passkeys.php, row 73
 // admin/um_passwd.php, row 80
@@ -543,6 +562,7 @@ return [
 
 // admin/aa_optimize.php, row 129
 // admin/aa_statecheck.php, row 139
+// central/index.php, row 178
 "Repair" => "Opravit",
 
 // admin/aa_optimize.php, row 145
@@ -652,7 +672,7 @@ return [
 // src/Optimize/CheckIsdsViews.php, row 132
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 97
 // src/Optimize/CheckLoginAddresses.php, row 90, 103
-// src/Optimize/CheckObjectFormRefusals.php, row 106
+// src/Optimize/CheckObjectFormRefusals.php, row 108
 // src/Optimize/CheckPasskeys.php, row 89
 // src/Optimize/CheckPhpFatals.php, row 68
 // src/Optimize/CheckQueue.php, row 89, 99
@@ -697,11 +717,12 @@ return [
 
 // admin/aa_security.php, row 206
 // admin/se_csv_import2.php, row 395
+// admin/se_keys.php, row 82
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
 // src/Widget/MflWidget.php, row 103
 // src/Widget/RioWidget.php, row 124
-// src/Widget/TxtWidget.php, row 110
+// src/Widget/TxtWidget.php, row 116
 // src/Widget/Widget.php, row 444
 "Save" => "Ulo\x9Eit",
 
@@ -983,7 +1004,7 @@ return [
 // admin/se_forms.php, row 50
 // admin/se_taskmanager.php, row 77
 // admin/se_tasks.php, row 44
-// include/metabase.class.php, row 1700
+// include/metabase.class.php, row 1670
 "Manage %1" => "Spr\xE1va %1",
 
 // admin/aa_tasks.php, row 46
@@ -1028,9 +1049,9 @@ return [
 // admin/slicedit.php, row 249
 // central/installapp.php, row 1357, 1437, 1472
 // include/itemfunc.php, row 197
-// include/logs.php, row 1224
+// include/logs.php, row 1226
 // include/menu.php, row 134
-// include/slice.class.php, row 590
+// include/slice.class.php, row 600
 // include/sliceadd.php, row 54, 79
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 80
@@ -1055,17 +1076,18 @@ return [
 // central/installapp.php, row 1271
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckCkeditorUse.php, row 98
-// src/Optimize/CheckObjectFormRefusals.php, row 96
+// src/Optimize/CheckCredentials.php, row 137
+// src/Optimize/CheckObjectFormRefusals.php, row 98
 "Module" => "Modul",
 
 // admin/aafinder.php, row 144, 145, 146, 147
 // include/um_util.php, row 102
-// src/Optimize/CheckObjectFormRefusals.php, row 97
+// src/Optimize/CheckObjectFormRefusals.php, row 99
 "Object" => "Objekt",
 
 // admin/aafinder.php, row 150
 // include/itemfunc.php, row 306
-// include/logs.php, row 365
+// include/logs.php, row 367
 // src/AA_Plannedtask.php, row 204
 "Log" => "Log", // ai 2026-10
 
@@ -1079,7 +1101,7 @@ return [
 // admin/aafinder.php, row 451, 503
 // admin/itemhistory.php, row 47
 // include/itemfunc.php, row 82, 83, 286, 408
-// include/menu.php, row 164
+// include/menu.php, row 165
 // include/menu_util.php, row 84
 "History" => "Historie",
 
@@ -1114,7 +1136,7 @@ return [
 
 // admin/aafinder.php, row 483, 496
 // include/itemfunc.php, row 195
-// include/menu.php, row 145
+// include/menu.php, row 146
 "Views" => "Pohledy",
 
 // admin/aafinder.php, row 485, 498
@@ -1268,6 +1290,7 @@ return [
 // include/searchlib.php, row 446
 // src/Optimize/CheckAjaxUnsigned.php, row 81
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
+// src/Optimize/CheckCredentials.php, row 139
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
 // src/Optimize/CheckRelatedSlices.php, row 77
 // src/Optimize/CheckRequiredSettings.php, row 69
@@ -1320,7 +1343,7 @@ return [
 "HTML output" => "HTML v\xFDstup",
 
 // admin/console.php, row 73, 75
-// central/optimize.php, row 209
+// central/optimize.php, row 210
 // src/Optimize/AbstractOptimize.php, row 178
 "Result" => "V\xFDsledek",
 
@@ -1335,9 +1358,9 @@ return [
 
 // admin/constants_sel.php, row 110
 // admin/prev_navigation.php, row 57
-// central/optimize.php, row 247
+// central/optimize.php, row 248
 // src/Manageraction/Central_Linkcheck.php, row 42
-// src/Optimize/StateCheckModel.php, row 222
+// src/Optimize/StateCheckModel.php, row 225
 "OK" => "OK", // ai 2026-10
 
 // admin/discedit.php, row 59
@@ -1372,7 +1395,7 @@ return [
 "Author" => "Autor",
 
 // admin/discedit.php, row 133
-// include/logs.php, row 905, 1320
+// include/logs.php, row 907, 1322
 "IP Address" => "IP adresa",
 
 // admin/discedit.php, row 134
@@ -1399,9 +1422,9 @@ return [
 // include/field.class.php, row 749
 // include/filedit.php, row 113
 // include/formutil.php, row 1821, 3428
-// include/metabase.class.php, row 1642
+// include/metabase.class.php, row 1612
 // include/mlx.php, row 373
-// include/statestore.php, row 1143
+// include/statestore.php, row 1334
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 141
 // src/Optimize/CheckImports.php, row 215
@@ -1449,8 +1472,8 @@ return [
 
 // admin/discedit2.php, row 92, 146
 // admin/write_mail.php, row 123, 267
-// include/logs.php, row 1071
-// include/mail.php, row 663
+// include/logs.php, row 1073
+// include/mail.php, row 709
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "P\xF8edm\xECt",
 
@@ -1502,7 +1525,7 @@ return [
 // admin/se_filters.php, row 183
 // admin/slicedit.php, row 141, 147
 // include/exporter.class.php, row 511
-// include/menu.php, row 192
+// include/menu.php, row 193
 // include/menu_util.php, row 122
 // src/Central/FindingText.php, row 416
 // src/Module/Poll/Menu.php, row 61
@@ -1534,7 +1557,7 @@ return [
 
 // admin/fileman.php, row 129
 // include/filedit.php, row 67
-// include/menu.php, row 170
+// include/menu.php, row 171
 "File Manager" => "Spr\xE1vce Soubor\xF9",
 
 // admin/fileman.php, row 131
@@ -1615,7 +1638,7 @@ return [
 
 // admin/itemstats.php, row 41
 // include/itemfunc.php, row 87, 492
-// include/menu.php, row 165
+// include/menu.php, row 166
 // include/menu_util.php, row 83
 // src/Util/Adminlink.php, row 137
 "Statistics" => "Statistiky",
@@ -1845,7 +1868,7 @@ return [
 "message to show in place of slice.php, if no item matches the query" => "zpr\xE1va, kter\xE1 se objev\xED p\xF8i nenalezen\xED \x9E\xE1dn\xE9ho odpov\xEDdaj\xEDc\xEDho \xE8l\xE1nku",
 
 // admin/se_constant.php, row 95, 186
-// include/constedit_util.php, row 602, 717
+// include/constedit_util.php, row 602, 716
 "Wrong constant group id" => "Chybn\xE9 id skupiny hodnot", // ai 2026-10
 
 // admin/se_constant.php, row 119
@@ -1861,7 +1884,7 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1211
+// include/logs.php, row 1213
 // include/se_users.php, row 180
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
@@ -2024,7 +2047,7 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1241
+// include/logs.php, row 1243
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
 // src/Optimize/CheckIsdsAccounts.php, row 262, 331
@@ -2102,8 +2125,8 @@ return [
 
 // admin/se_csv_import2.php, row 415
 // admin/search_replace.php, row 185
-// include/metabase.class.php, row 1667
-// include/statestore.php, row 1081, 1418
+// include/metabase.class.php, row 1637
+// include/statestore.php, row 1272, 1632
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 136, 166
 // src/Import/DetailCatalog.php, row 169
@@ -2188,7 +2211,7 @@ return [
 "Import: %1" => "Import: %1", // ai 2026-10
 
 // admin/se_dataimports.php, row 40
-// include/menu.php, row 157
+// include/menu.php, row 158
 // include/menu_util.php, row 92
 // src/Optimize/CheckImports.php, row 35, 215
 "Imports" => "Importy", // ai 2026-10
@@ -2266,7 +2289,7 @@ return [
 // central/installapp.php, row 831, 1271
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 560
+// include/logs.php, row 562
 // include/se_users.php, row 180
 // src/Isds/Registry/Page.php, row 512
 // src/Widget/Widget.php, row 752
@@ -2435,7 +2458,7 @@ return [
 "No category defined" => "Kategorie nebyly definov\xE1ny",
 
 // admin/se_filters.php, row 258
-// src/Manager.php, row 1415
+// src/Manager.php, row 1409
 "Select all" => "Vybrat v\x9Ae",
 
 // admin/se_filters.php, row 320
@@ -2503,7 +2526,7 @@ return [
 // include/perm_sql.php, row 381, 440, 482
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
-// src/Optimize/CheckObjectFormRefusals.php, row 101
+// src/Optimize/CheckObjectFormRefusals.php, row 103
 // src/Optimize/CheckOptimizeRuns.php, row 56
 "User" => "U\x9Eivatel",
 
@@ -2599,7 +2622,7 @@ return [
 
 // admin/se_inputform.php, row 393
 // admin/se_view.php, row 485
-// include/slice.class.php, row 1327
+// include/slice.class.php, row 1360
 "Show History" => "Zobrazit historii",
 
 // admin/se_inputform.php, row 397
@@ -2619,8 +2642,8 @@ return [
 "Choose a Constant Group or a Slice." => "Vyberte Skupinu Konstant nebo Web\xEDk.",
 
 // admin/se_inputform.php, row 424, 440, 451, 479, 522
-// include/logs.php, row 640
-// src/Import/DetailConfig.php, row 360
+// include/logs.php, row 642
+// src/Import/DetailConfig.php, row 361
 // src/Util/Paramwizard.php, row 154
 "Parameters" => "Parametry",
 
@@ -2749,9 +2772,10 @@ return [
 "Node" => "Uzel",
 
 // admin/se_inter_import.php, row 96
-// central/optimize.php, row 170
+// admin/se_keys.php, row 89
+// central/optimize.php, row 171
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailConfig.php, row 283
 // src/Import/DetailPage.php, row 401
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Util/Note.php, row 64
@@ -2764,7 +2788,7 @@ return [
 "No remote imports into the slice" => "\x8E\xE1dn\xE9 vzd\xE1len\xE9 importy do web\xEDku",
 
 // admin/se_inter_import.php, row 104
-// include/menu.php, row 154
+// include/menu.php, row 155
 "Inter Node Import" => "P\xF8\xEDjem z uzl\xF9",
 
 // admin/se_inter_import.php, row 105
@@ -2816,13 +2840,13 @@ return [
 "You do not have permissions to pair the items of this slice with the register of data boxes" => "Nem\xE1te opr\xE1vn\xECn\xED p\xE1rovat \xE8l\xE1nky tohoto web\xEDku s registrem datov\xFDch schr\xE1nek", // ai 2026-10
 
 // admin/se_isds_registry.php, row 66
-// include/menu.php, row 167
+// include/menu.php, row 168
 // src/Isds/SliceRules.php, row 180
 // src/Optimize/CheckIsdsRegistry.php, row 167
 "Data boxes from the register" => "Datov\xE9 schr\xE1nky z registru", // ai 2026-10
 
 // admin/se_javascript.php, row 68
-// include/menu.php, row 169
+// include/menu.php, row 170
 "Field Triggers" => "Javascript pro pol\xED\xE8ka",
 
 // admin/se_javascript.php, row 74
@@ -2854,6 +2878,40 @@ return [
 
 // admin/se_javascript.php, row 99
 "Triggers" => "Triggery",
+
+// admin/se_keys.php, row 63
+"You do not have permissions to change the keys of services here" => "Nem\xE1te opr\xE1vn\xECn\xED m\xECnit tu kl\xED\xE8e slu\x9Eeb", // ai 2026-11
+
+// admin/se_keys.php, row 79, 83
+// include/menu.php, row 138
+// src/Optimize/CheckCredentials.php, row 25
+"Keys of services" => "Kl\xED\xE8e slu\x9Eeb", // ai 2026-11
+
+// admin/se_keys.php, row 84
+"The modules of the website use these keys unless they have their own." => "Moduly webu pou\x9E\xEDvaj\xED tyto kl\xED\xE8e, pokud nemaj\xED vlastn\xED.", // ai 2026-11
+
+// admin/se_keys.php, row 84
+"Without a key here the key of the website is used, else the key of the server." => "Bez kl\xED\xE8e tady se pou\x9Eije kl\xED\xE8 webu, jinak kl\xED\xE8 serveru.", // ai 2026-11
+
+// admin/se_keys.php, row 88
+"Used for" => "Pou\x9Eit\xED", // ai 2026-11
+
+// admin/se_keys.php, row 94
+// include/itemfunc.php, row 192
+// src/Optimize/CheckCredentials.php, row 141
+"Expires" => "Expiruje",
+
+// admin/se_keys.php, row 94
+"With a new key, if the service says so" => "S nov\xFDm kl\xED\xE8em, pokud ho slu\x9Eba uv\xE1d\xED", // ai 2026-11
+
+// admin/se_keys.php, row 96
+"Remove" => "Odstranit",
+
+// admin/se_keys.php, row 96
+"Remove the key set here" => "Odstranit kl\xED\xE8 nastaven\xFD tady", // ai 2026-11
+
+// admin/se_keys.php, row 101
+"The module belongs to more websites, so no key of a website is used for it." => "Modul pat\xF8\xED k v\xEDce web\xF9m, proto se pro n\xECj kl\xED\xE8 webu nepou\x9Eije.", // ai 2026-11
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -3142,7 +3200,7 @@ return [
 // admin/se_profile.php, row 210
 // include/formutil.php, row 1270
 // include/transformation.class.php, row 192, 381, 454, 548, 738
-// include/widget.class.php, row 664
+// include/widget.class.php, row 693
 "HTML" => "",
 
 // admin/se_profile.php, row 217
@@ -3206,66 +3264,69 @@ return [
 // src/Util/ChangesMonitor.php, row 509
 "Copy" => "Kop\xEDrovat",
 
-// admin/se_sets.php, row 66
+// admin/se_sets.php, row 72
 "You do not have permissions to change sets" => "Nem\xE1te pr\xE1va m\xECnit sady",
 
-// admin/se_sets.php, row 81
+// admin/se_sets.php, row 94
 "Name %1" => "N\xE1zev %1",
 
-// admin/se_sets.php, row 82
+// admin/se_sets.php, row 95
 "Slice %1" => "Web\xEDk %1",
 
-// admin/se_sets.php, row 83
+// admin/se_sets.php, row 96
 "Condition %1" => "Podm\xEDnka %1",
 
-// admin/se_sets.php, row 84, 135, 142
+// admin/se_sets.php, row 97, 156, 163
 "Sort %1" => "\xD8azen\xED %1",
 
-// admin/se_sets.php, row 85
+// admin/se_sets.php, row 98
 "Object ID %1" => "ID objektu %1",
 
-// admin/se_sets.php, row 106
+// admin/se_sets.php, row 108
+"Set %1 is not a set of this slice" => "",
+
+// admin/se_sets.php, row 127
 "Sets stored successfully" => "Sady \xFAsp\xEC\x9An\xEC ulo\x9Eeny",
 
-// admin/se_sets.php, row 112
+// admin/se_sets.php, row 133
 "Admin - Item Sets" => "Admin - Sady \xE8l\xE1nk\xF9",
 
-// admin/se_sets.php, row 119
+// admin/se_sets.php, row 140
 "Sets" => "Sady",
 
-// admin/se_sets.php, row 120
+// admin/se_sets.php, row 141
 "Conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "Podm\xEDnky se zapisuj\xED ve tvaru \"d-...\" nebo \"conds[]\" - nap\xF8\xEDklad:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (v\xFDchoz\xED oper\xE1tor je zde RLIKE!)",
 
-// admin/se_sets.php, row 131
+// admin/se_sets.php, row 152
 // admin/sliceexp_text.php, row 365
 // include/feeding.php, row 471, 528
-// include/statestore.php, row 1081
+// include/statestore.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/AbstractOptimize.php, row 172
 "ID" => "",
 
-// admin/se_sets.php, row 132, 139
+// admin/se_sets.php, row 153, 160
 "Set name %1" => "N\xE1zev sady %1",
 
-// admin/se_sets.php, row 132, 139
+// admin/se_sets.php, row 153, 160
 "use alphanumeric characters only" => "pou\x9E\xEDvejte pouze alfanumerick\xE9 znaky",
 
-// admin/se_sets.php, row 133, 140
+// admin/se_sets.php, row 154, 161
 "Slices %1" => "Web\xEDky %1",
 
-// admin/se_sets.php, row 133, 140
+// admin/se_sets.php, row 154, 161
 "possibly dash separated" => "p\xF8\xEDpadn\xEC odd\xEClen\xE9 poml\xE8kou",
 
-// admin/se_sets.php, row 134, 141
+// admin/se_sets.php, row 155, 162
 "Conditions %1" => "Podm\xEDnky %1",
 
-// admin/se_sets.php, row 134, 141
+// admin/se_sets.php, row 155, 162
 "Use \"d-...\" or \"conds[]\" conditions" => "Pou\x9Eijte podm\xEDnky \"d-...\" nebo \"conds[]\"",
 
-// admin/se_sets.php, row 135
+// admin/se_sets.php, row 156
 "Use \"headline.......,publish_date....-\" or \"sort[]\" conditions" => "Pou\x9Eijte podm\xEDnky \"headline.......,publish_date....-\" nebo \"sort[]\"",
 
-// admin/se_sets.php, row 142
+// admin/se_sets.php, row 163
 "Use \"headline........,publish_date....-\" or \"sort[]\" conditions" => "Pou\x9Eijte podm\xEDnky \"headline........,publish_date....-\" nebo \"sort[]\"",
 
 // admin/se_showif.php, row 77
@@ -3445,7 +3506,7 @@ return [
 "Change current permissions" => "Zm\xECna sou\xE8asn\xFDch pr\xE1v",
 
 // admin/se_users.php, row 185
-// central/index.php, row 133
+// central/index.php, row 136
 // include/se_users.php, row 180
 // src/Widget/TfaWidget.php, row 73
 "Username" => "U\x9Eivatelsk\xE9 jm\xE9no",
@@ -3506,7 +3567,7 @@ return [
 
 // admin/se_view.php, row 545
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1650, 1654
+// include/slice.class.php, row 1689, 1693
 // include/stringexpand.php, row 1891
 "No" => "Ne",
 
@@ -3538,7 +3599,7 @@ return [
 // include/formutil.php, row 1818, 1825
 // src/Import/DetailPage.php, row 353, 706
 // src/Isds/Registry/MatchRow.php, row 85
-// src/Optimize/StateCheckModel.php, row 231
+// src/Optimize/StateCheckModel.php, row 234
 "New" => "Nov\xFD",
 
 // admin/se_views.php, row 150
@@ -3567,7 +3628,7 @@ return [
 
 // admin/search_replace.php, row 167
 // central/installapp.php, row 832
-// include/slice.class.php, row 677
+// include/slice.class.php, row 694
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "\xC8l\xE1nky",
 
@@ -3579,7 +3640,7 @@ return [
 "View items" => "Zobrazit \xE8l\xE1nky",
 
 // admin/search_replace.php, row 170
-// src/Manager.php, row 1420
+// src/Manager.php, row 1414
 "Selected items" => "Zm\xECnit vybran\xE9",
 
 // admin/search_replace.php, row 180
@@ -3617,7 +3678,7 @@ return [
 // admin/slicewiz.php, row 85
 // admin/um_passwd.php, row 136
 // admin/um_uedit.php, row 332
-// central/index.php, row 134
+// central/index.php, row 137
 // central/installapp.php, row 566
 // include/um_util.php, row 301
 // src/Widget/PwdWidget.php, row 71
@@ -3701,7 +3762,7 @@ return [
 // include/profile.php, row 170
 // include/sliceadd.php, row 71, 85
 // src/Import/DetailCatalog.php, row 179
-// src/Manager.php, row 239, 1272
+// src/Manager.php, row 239, 1266
 "Add" => "P\xF8idat",
 
 // admin/slicedel.php, row 51
@@ -3750,7 +3811,7 @@ return [
 "Active with antiSPAM tokens" => "Aktivn\xED s antiSPAM tokeny",
 
 // admin/slicedit.php, row 142, 148
-// include/menu.php, row 195
+// include/menu.php, row 196
 // include/menu_util.php, row 123
 // src/Central/FindingText.php, row 416
 // src/Module/Poll/Menu.php, row 64
@@ -3795,6 +3856,7 @@ return [
 // admin/slicedit.php, row 264
 // include/sliceadd.php, row 64
 // src/Central/Difference.php, row 106, 191
+// src/Optimize/CentralTokenColumn.php, row 67
 "Template" => "\x8Aablona",
 
 // admin/slicedit.php, row 267
@@ -4150,7 +4212,7 @@ return [
 
 // admin/um_gedit.php, row 312
 // admin/um_uedit.php, row 231, 242
-// include/logs.php, row 922
+// include/logs.php, row 924
 // include/menu_util.php, row 70
 // include/se_users.php, row 136
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -4381,29 +4443,29 @@ return [
 "Show selected users" => "Zobraz vybran\xE9 u\x9Eivatele",
 
 // admin/write_mail.php, row 124, 274
-// include/mail.php, row 666
+// include/mail.php, row 710
 "Body" => "Text",
 
 // admin/write_mail.php, row 125, 275
 "From (email)" => "Od (e-mail)",
 
 // admin/write_mail.php, row 126, 276
-// include/mail.php, row 668
+// include/mail.php, row 712
 "Reply to (email)" => "Odpov\xEC\xEF na (e-mail)",
 
 // admin/write_mail.php, row 127, 277
-// include/mail.php, row 669
+// include/mail.php, row 713
 "Errors to (email)" => "Chyby na (e-mail)",
 
 // admin/write_mail.php, row 128, 278
 "Sender (email)" => "Odes\xEDlatel (email)",
 
 // admin/write_mail.php, row 129, 279
-// include/mail.php, row 658
+// include/mail.php, row 704
 "Language (charset)" => "Jazyk (charset)",
 
 // admin/write_mail.php, row 130, 280
-// include/mail.php, row 656
+// include/mail.php, row 702
 "Use HTML" => "Pou\x9E\xEDt HTML",
 
 // admin/write_mail.php, row 131, 271
@@ -4415,7 +4477,7 @@ return [
 // admin/write_mail.php, row 164
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 385
+// src/Import/DetailConfig.php, row 386
 "Filter" => "Filtr",
 
 // admin/write_mail.php, row 188
@@ -4449,7 +4511,7 @@ return [
 "Send this email to other recipients" => "Odeslat tento e-mail dal\x9A\xEDm p\xF8\xEDjemc\xF9m", // ai 2026-11
 
 // admin/write_mail.php, row 255
-// include/logs.php, row 1070
+// include/logs.php, row 1072
 "Recipients" => "P\xF8\xEDjemci",
 
 // admin/write_mail.php, row 257
@@ -4524,14 +4586,14 @@ return [
 "App" => "Aplikace", // ai 2026-10
 
 // central/appstore.php, row 164
-// include/logs.php, row 1212
+// include/logs.php, row 1214
 "Version" => "Verze", // ai 2026-10
 
 // central/appstore.php, row 164
 // central/installapp.php, row 1357
-// include/menu.php, row 235
+// include/menu.php, row 236
 // include/menu_util.php, row 449, 759
-// include/slice.class.php, row 1415
+// include/slice.class.php, row 1448
 // src/Central/FindingText.php, row 496
 "Alerts" => "Zas\xEDl\xE1n\xED",
 
@@ -4594,41 +4656,42 @@ return [
 // include/menu_util.php, row 59
 "Create new" => "Nov\xFD",
 
-// central/index.php, row 70
+// central/index.php, row 73
 // central/optimize.php, row 62
 "You do not have permission to manage ActionApps installations" => "Nem\xE1te pr\xE1vo spravovat instalace ActionApps",
 
-// central/index.php, row 77
+// central/index.php, row 80
 "The authentication was not performed - start it from the ActionApps Central page" => "Ov\xEC\xF8en\xED neprob\xEChlo \x96 spus\x9Dte ho ze str\xE1nky ActionApps Central", // ai 2026-10
 
-// central/index.php, row 88
+// central/index.php, row 91
 "Successfully authenticated to %1" => "\xDAsp\xEC\x9An\xEC p\xF8ihl\xE1\x9Aeno k %1",
 
-// central/index.php, row 90, 94
+// central/index.php, row 93, 97
 "Authentication failed for %1: %2" => "P\xF8ihl\xE1\x9Aen\xED k %1 selhalo: %2",
 
-// central/index.php, row 120
+// central/index.php, row 123
+// src/Optimize/CentralTokenColumn.php, row 69
 // src/Optimize/CheckCentralCredentials.php, row 63
 "ActionApps Central" => "",
 
-// central/index.php, row 123
+// central/index.php, row 126
 "Admin Link" => "Odkaz do administrace",
 
-// central/index.php, row 131
+// central/index.php, row 134
 "Authenticate" => "P\xF8ihl\xE1sit",
 
-// central/index.php, row 135
+// central/index.php, row 138
 "Get Token" => "Z\xEDskat token",
 
-// central/index.php, row 139
+// central/index.php, row 142
 // central/optimize.php, row 153
 // src/Manageraction/Central_Linkcheck.php, row 32
 "Auth" => "Autentizace",
 
-// central/index.php, row 142
+// central/index.php, row 145
 "Apps" => "Aplikace", // ai 2026-10
 
-// central/index.php, row 142
+// central/index.php, row 145
 "Install an app from this AA..." => "Instalovat aplikaci z tohoto AA...", // ai 2026-10
 
 // central/installapp.php, row 135, 136
@@ -4669,7 +4732,7 @@ return [
 
 // central/installapp.php, row 451
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1213
+// include/logs.php, row 1215
 // src/Import/Definition.php, row 86, 114
 // src/Import/DetailConfig.php, row 171, 185
 // src/Optimize/CheckImports.php, row 177, 179
@@ -4698,7 +4761,7 @@ return [
 "slices and Alerts" => "web\xEDky a Zas\xEDl\xE1n\xED", // ai 2026-10
 
 // central/installapp.php, row 484, 1357
-// include/slice.class.php, row 1150
+// include/slice.class.php, row 1167
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4714,7 +4777,7 @@ return [
 "Hold Ctrl to choose more of them." => "Pro v\xFDb\xECr v\xEDce polo\x9Eek dr\x9Ete Ctrl.", // ai 2026-10
 
 // central/installapp.php, row 505
-// include/logs.php, row 797, 1255
+// include/logs.php, row 799, 1257
 "Mode" => "Re\x9Eim", // ai 2026-06
 
 // central/installapp.php, row 506
@@ -5015,7 +5078,7 @@ return [
 "keep the value of the app" => "ponechat hodnotu aplikace", // ai 2026-10
 
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1650, 1654
+// include/slice.class.php, row 1689, 1693
 // include/stringexpand.php, row 1891
 "Yes" => "Ano",
 
@@ -5031,7 +5094,7 @@ return [
 "Values that hold for the whole slice, not for single items. Leave a field empty to keep the value of the app; you can change them later in the slice under Setting." => "Hodnoty platn\xE9 pro cel\xFD web\xEDk, ne pro jednotliv\xE9 \xE8l\xE1nky. Ponech\xE1te-li pol\xED\xE8ko pr\xE1zdn\xE9, z\xF9stane hodnota aplikace; pozd\xECji je m\xF9\x9Eete zm\xECnit ve web\xEDku v Nastaven\xED.", // ai 2026-10
 
 // central/installapp.php, row 1184
-// include/menu.php, row 222
+// include/menu.php, row 223
 // src/Optimize/CheckIsdsAccounts.php, row 102, 262, 331
 // src/Optimize/CheckIsdsConf.php, row 115, 122, 217, 237, 306, 307
 // src/Optimize/CheckRequiredSettings.php, row 71
@@ -5101,19 +5164,19 @@ return [
 "Transferring the items" => "P\xF8en\xE1\x9Aen\xED \xE8l\xE1nk\xF9", // ai 2026-10
 
 // central/installapp.php, row 1368
-// central/optimize.php, row 260
+// central/optimize.php, row 261
 // src/Import/RunView.php, row 61, 63
 "Stopped by an error" => "Zastaveno chybou", // ai 2026-10
 
 // central/installapp.php, row 1369
-// central/optimize.php, row 258
-// include/logs.php, row 799
+// central/optimize.php, row 259
+// include/logs.php, row 801
 // src/Import/RunView.php, row 60
 // src/Optimize/CheckImports.php, row 207, 210
 "Finished" => "Dokon\xE8eno", // ai 2026-10
 
 // central/installapp.php, row 1369
-// central/optimize.php, row 259
+// central/optimize.php, row 260
 "Ended" => "Ukon\xE8eno", // ai 2026-10
 
 // central/installapp.php, row 1380
@@ -5177,12 +5240,12 @@ return [
 "Show the final check" => "Zobrazit z\xE1v\xECre\xE8nou kontrolu", // ai 2026-10
 
 // central/installapp.php, row 1436
-// central/optimize.php, row 205
+// central/optimize.php, row 206
 // src/Import/DetailPage.php, row 989, 998
 "Continue" => "Pokra\xE8ovat",
 
 // central/installapp.php, row 1436
-// central/optimize.php, row 206
+// central/optimize.php, row 207
 // src/Import/DetailPage.php, row 1009
 "End" => "Ukon\xE8it", // ai 2026-10
 
@@ -5207,7 +5270,7 @@ return [
 // central/optimize.php, row 85
 "An AA may still be asked - press Continue again in a few minutes." => "Dotaz na n\xECkter\xE9 AA mo\x9En\xE1 je\x9At\xEC b\xEC\x9E\xED - za n\xECkolik minut stiskn\xECte znovu \x84Pokra\xE8ovat\x93.", // ai 2026-11
 
-// central/optimize.php, row 86, 186
+// central/optimize.php, row 86, 187
 "No such run." => "Takov\xFD b\xECh neexistuje.", // ai 2026-11
 
 // central/optimize.php, row 87
@@ -5228,7 +5291,7 @@ return [
 // central/optimize.php, row 140
 "Run an Optimize task on several AAs" => "Spu\x9At\xECn\xED \xFAlohy optimalizace na v\xEDce AA", // ai 2026-11
 
-// central/optimize.php, row 148, 170
+// central/optimize.php, row 148, 171
 // src/AA_Plannedtask.php, row 71, 182
 // src/Optimize/CheckOptimizeRuns.php, row 55
 // src/Optimize/CheckQueue.php, row 98, 178
@@ -5243,24 +5306,24 @@ return [
 // central/optimize.php, row 151
 "Repair tests first, repairs only where the test fails, then tests again." => "Oprava nejd\xF8\xEDv otestuje, oprav\xED jen tam, kde test sel\x9Ee, a pak otestuje znovu.", // ai 2026-11
 
-// central/optimize.php, row 153, 209
-// include/logs.php, row 723
+// central/optimize.php, row 153, 210
+// include/logs.php, row 725
 // include/menu_util.php, row 45
 // src/Optimize/CheckCentralCredentials.php, row 51
 // src/Optimize/CheckEnvironment.php, row 50
 "AA" => "",
 
-// central/optimize.php, row 158
+// central/optimize.php, row 159
 "An AA without a valid token answers nothing - get its token in the Central list first (it lasts a day)." => "AA bez platn\xE9ho tokenu neodpov\xED - nejd\xF8\xEDv pro n\xECj z\xEDskejte token v seznamu Central (plat\xED jeden den).", // ai 2026-11
 
-// central/optimize.php, row 159
+// central/optimize.php, row 160
 "Start" => "Spustit", // ai 2026-11
 
-// central/optimize.php, row 170
+// central/optimize.php, row 171
 "Last runs" => "Posledn\xED b\xEChy", // ai 2026-11
 
-// central/optimize.php, row 170
-// include/logs.php, row 798
+// central/optimize.php, row 171
+// include/logs.php, row 800
 // src/Import/DetailPage.php, row 353
 // src/Optimize/CheckImports.php, row 151, 155
 // src/Optimize/CheckInstallRuns.php, row 54
@@ -5268,79 +5331,79 @@ return [
 // src/Optimize/CheckOptimizeRuns.php, row 54
 "Started" => "Za\xE8\xE1tek", // ai 2026-10
 
-// central/optimize.php, row 170
+// central/optimize.php, row 171
 "Results" => "V\xFDsledky", // ai 2026-11
 
-// central/optimize.php, row 196
+// central/optimize.php, row 197
 "Started %1 by %2" => "Spu\x9At\xECno %1 u\x9Eivatelem %2", // ai 2026-11
 
-// central/optimize.php, row 197
+// central/optimize.php, row 198
 "%1 of %2 AAs done" => "Hotovo AA: %1 z %2", // ai 2026-11
 
-// central/optimize.php, row 207
+// central/optimize.php, row 208
 "The run goes on in the task queue of this AA - you may close this page." => "B\xECh pokra\xE8uje ve front\xEC \xFAloh tohoto AA - str\xE1nku m\xF9\x9Eete zav\xF8\xEDt.", // ai 2026-11
 
-// central/optimize.php, row 209, 228
+// central/optimize.php, row 210, 229
 "Report" => "Zpr\xE1va", // ai 2026-11
 
-// central/optimize.php, row 215
+// central/optimize.php, row 216
 "Waiting" => "\xC8ek\xE1", // ai 2026-11
 
-// central/optimize.php, row 215
+// central/optimize.php, row 216
 "Not asked" => "Nedot\xE1z\xE1no", // ai 2026-11
 
-// central/optimize.php, row 224
+// central/optimize.php, row 225
 "The test after the repair comes next." => "Na \xF8ad\xEC je test po oprav\xEC.", // ai 2026-11
 
-// central/optimize.php, row 231
+// central/optimize.php, row 232
 "The test after the repair" => "Test po oprav\xEC", // ai 2026-11
 
-// central/optimize.php, row 241
+// central/optimize.php, row 242
 "Another run" => "Dal\x9A\xED b\xECh", // ai 2026-11
 
-// central/optimize.php, row 247
+// central/optimize.php, row 248
 "OK - nothing to repair" => "OK - nen\xED co opravit", // ai 2026-11
 
-// central/optimize.php, row 248
+// central/optimize.php, row 249
 // src/Optimize/CheckAlerts.php, row 145
 // src/Optimize/CheckIsds.php, row 142, 154
 // src/Optimize/CheckIsdsAccounts.php, row 132, 169, 226, 282, 405
 // src/Optimize/CheckIsdsConf.php, row 104, 107, 156
 // src/Optimize/CheckIsdsRegistry.php, row 119, 172
-// src/Optimize/StateCheckModel.php, row 219
+// src/Optimize/StateCheckModel.php, row 222
 "Problem" => "Probl\xE9m", // ai 2026-10
 
-// central/optimize.php, row 249
+// central/optimize.php, row 250
 "Repaired" => "Opraveno", // ai 2026-11
 
-// central/optimize.php, row 250
+// central/optimize.php, row 251
 "Repair failed" => "Oprava selhala", // ai 2026-11
 
-// central/optimize.php, row 251
+// central/optimize.php, row 252
 "Not done" => "Neprovedeno", // ai 2026-11
 
-// central/optimize.php, row 261
+// central/optimize.php, row 262
 "No step has come for a long time - is the task queue of this AA running? Continue tries at once." => "Dlouho nep\xF8i\x9Ael \x9E\xE1dn\xFD krok - b\xEC\x9E\xED fronta \xFAloh tohoto AA? \x84Pokra\xE8ovat\x93 to zkus\xED hned.", // ai 2026-11
 
-// central/optimize.php, row 262
+// central/optimize.php, row 263
 "Waiting to ask an AA again" => "\xC8ek\xE1 na nov\xFD dotaz na AA", // ai 2026-11
 
-// central/optimize.php, row 263
+// central/optimize.php, row 264
 "Running in the task queue" => "B\xEC\x9E\xED ve front\xEC \xFAloh", // ai 2026-11
 
-// central/optimize.php, row 273
+// central/optimize.php, row 274
 "%1 runs another update now." => "%1 pr\xE1v\xEC prov\xE1d\xED jinou aktualizaci.", // ai 2026-11
 
-// central/optimize.php, row 274
+// central/optimize.php, row 275
 "%1 did not answer in time." => "Od %1 nep\xF8i\x9Ala v\xE8as odpov\xEC\xEF.", // ai 2026-11
 
-// central/optimize.php, row 275
+// central/optimize.php, row 276
 "The user who started the run is no superadmin any more." => "U\x9Eivatel, kter\xFD b\xECh spustil, u\x9E nen\xED superadmin.", // ai 2026-11
 
-// central/optimize.php, row 276
+// central/optimize.php, row 277
 "Error %1" => "Chyba %1", // ai 2026-11
 
-// central/optimize.php, row 278
+// central/optimize.php, row 279
 "Asked again at %1 - Continue asks now." => "Dal\x9A\xED dotaz v %1 - \x84Pokra\xE8ovat\x93 se zept\xE1 hned.", // ai 2026-11
 
 // central/responder.php, row 112
@@ -5429,7 +5492,7 @@ return [
 "%1 synchronization actions planned. See" => "Napl\xE1nov\xE1no %1 synchroniza\xE8n\xEDch akc\xED. Viz",
 
 // central/synchronize3.php, row 110
-// include/menu.php, row 173
+// include/menu.php, row 174
 // include/menu_util.php, row 74
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
@@ -5502,7 +5565,7 @@ return [
 "Short Id" => "ID (kr\xE1tk\xE9)",
 
 // include/constants.php, row 456
-// include/logs.php, row 961, 993
+// include/logs.php, row 963, 995
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "T\xF8\xEDda",
 
@@ -5511,7 +5574,7 @@ return [
 "Level" => "\xDArove\xF2",
 
 // include/constants.php, row 509
-// include/logs.php, row 1172
+// include/logs.php, row 1174
 "Feed" => "Kop\xEDrovat obsah",
 
 // include/constants.php, row 510
@@ -5829,16 +5892,16 @@ return [
 // include/constedit_util.php, row 599
 "No group id specified" => "Nebylo zad\xE1no ID skupiny hodnot",
 
-// include/constedit_util.php, row 720
+// include/constedit_util.php, row 719
 "This constant group is used by ActionApps itself and can't be changed here" => "Tuto skupinu hodnot pou\x9E\xEDv\xE1 samo ActionApps a zde ji nelze m\xECnit", // ai 2026-10
 
-// include/constedit_util.php, row 723
+// include/constedit_util.php, row 722
 "You do not have permissions to change fields settings for the slice owning this group" => "Nem\xE1te administr\xE1torsk\xE1 pr\xE1va k web\xEDku, kter\xFD vlastn\xED tuto skupinu hodnot",
 
-// include/constedit_util.php, row 728
+// include/constedit_util.php, row 727
 "The constant group is used also in slice you do not have permissions to change fields settings" => "Skupina hodnot se pou\x9E\xEDv\xE1 i ve web\xEDku, u kter\xE9ho nem\xE1te opr\xE1vn\xECn\xED m\xECnit nastaven\xED pol\xED\xE8ek", // ai 2026-10
 
-// include/constedit_util.php, row 784
+// include/constedit_util.php, row 783
 " items changed to new value " => " \xE8l\xE1nk\xF9 bylo zm\xECn\xECno na novou hodnotu ",
 
 // include/date.php, row 36
@@ -6164,7 +6227,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1305
+// include/logs.php, row 1307
 // src/Manageraction/Item_Move2Slice.php, row 54
 "Slice ID" => "ID web\xEDku",
 
@@ -6183,7 +6246,7 @@ return [
 "Rows" => "\xD8\xE1dky",
 
 // include/form.class.php, row 343
-// include/menu.php, row 148
+// include/menu.php, row 149
 "Forms" => "Formul\xE1\xF8e",
 
 // include/formutil.php, row 205
@@ -6221,12 +6284,12 @@ return [
 
 // include/formutil.php, row 1260
 // src/Widget/RichtextMarkup.php, row 83
-// src/Widget/TxtWidget.php, row 226
+// src/Widget/TxtWidget.php, row 232
 "Edit in Editor" => "Zobraz Editor",
 
 // include/formutil.php, row 1273
 // include/transformation.class.php, row 193, 382, 455, 549, 739
-// include/widget.class.php, row 665
+// include/widget.class.php, row 694
 "Plain text" => "Prost\xFD text",
 
 // include/formutil.php, row 1315
@@ -6237,7 +6300,7 @@ return [
 "Enter the value" => "Vlo\x9Ete hodnotu",
 
 // include/formutil.php, row 1829
-// include/menu.php, row 141
+// include/menu.php, row 142
 // src/Import/DetailCatalog.php, row 140
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Zm\xECnit",
@@ -6266,7 +6329,7 @@ return [
 // include/formutil.php, row 2254
 // include/searchlib.php, row 61, 129, 132, 135, 138, 141
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 53
+// src/Credential/Store.php, row 300
 "not set" => "nenastaveno",
 
 // include/formutil.php, row 3020
@@ -6276,9 +6339,9 @@ return [
 "Group Name" => "Jm\xE9no skupiny",
 
 // include/formutil.php, row 3329
-// include/logs.php, row 754, 854, 1122
+// include/logs.php, row 756, 856, 1124
 // src/Optimize/CheckNightly.php, row 146, 153
-// src/Optimize/StateCheckModel.php, row 270
+// src/Optimize/StateCheckModel.php, row 273
 "Count" => "Po\xE8et",
 
 // include/formutil.php, row 3330
@@ -6494,9 +6557,6 @@ return [
 
 // include/itemfunc.php, row 189
 "not used on this site" => "na tomto webu se nepou\x9E\xEDv\xE1", // ai 2026-06
-
-// include/itemfunc.php, row 192
-"Expires" => "Expiruje",
 
 // include/itemfunc.php, row 194
 "Last edited" => "Naposledy upraveno",
@@ -6819,13 +6879,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "Pokud jste si jisti, \x9Ee zad\xE1v\xE1te spr\xE1vn\xE9 jm\xE9no a heslo, obra\x9Dte se pros\xEDm na <a href=\"mailto:%1\">%1</a>.<br>If you are sure you have typed the correct password, please e-mail  <a href=\"mailto:%1\">%1</a>.",
 
-// include/logs.php, row 548
+// include/logs.php, row 550
 "Created time" => "\xC8as vytvo\xF8en\xED",
 
-// include/logs.php, row 549
+// include/logs.php, row 551
 "Readers to be emailed" => "\xC8ten\xE1\xF8i, kter\xFDm se m\xE1 poslat e-mail",
 
-// include/logs.php, row 561
+// include/logs.php, row 563
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
 // src/Optimize/CheckNightly.php, row 144, 153
@@ -6833,220 +6893,220 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "Str\xE1nka",
 
-// include/logs.php, row 636, 680, 695
+// include/logs.php, row 638, 682, 697
 "Time [s]" => "\xC8as [s]",
 
-// include/logs.php, row 637, 682
+// include/logs.php, row 639, 684
 "Memory usage [MB]" => "Vyu\x9Eit\xED pam\xECti [MB]",
 
-// include/logs.php, row 638
+// include/logs.php, row 640
 "Memory peak [MB]" => "\x8Api\xE8ka pam\xECti [MB]",
 
-// include/logs.php, row 639
+// include/logs.php, row 641
 "Return code" => "N\xE1vratov\xFD k\xF3d",
 
-// include/logs.php, row 655
+// include/logs.php, row 657
 "Tasks done" => "Hotov\xE9 \xFAlohy", // ai 2026-06
 
-// include/logs.php, row 656
+// include/logs.php, row 658
 "Tasks started" => "Spu\x9At\xECn\xE9 \xFAlohy", // ai 2026-06
 
-// include/logs.php, row 657
+// include/logs.php, row 659
 "Duration [s]" => "Doba trv\xE1n\xED [s]", // ai 2026-06
 
-// include/logs.php, row 658
+// include/logs.php, row 660
 "Allowed [s]" => "\xC8asov\xFD limit [s]", // ai 2026-10
 
-// include/logs.php, row 678
+// include/logs.php, row 680
 "Cached" => "Z cache",
 
-// include/logs.php, row 679
+// include/logs.php, row 681
 "Not Modified (304)" => "Nezm\xECn\xECno (304)", // ai 2026-06
 
-// include/logs.php, row 681
+// include/logs.php, row 683
 "Time + Cached + 304" => "\xC8as + cache + 304",
 
-// include/logs.php, row 683, 696, 906, 1096
+// include/logs.php, row 685, 698, 908, 1098
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "URL",
 
-// include/logs.php, row 724
+// include/logs.php, row 726
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 725
+// include/logs.php, row 727
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 726
+// include/logs.php, row 728
 "DB" => "",
 
-// include/logs.php, row 727
+// include/logs.php, row 729
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "Pam\xEC\x9D",
 
-// include/logs.php, row 728
+// include/logs.php, row 730
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 729
+// include/logs.php, row 731
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "Nastaven\xED serveru", // ai 2026-10
 
-// include/logs.php, row 753, 852
+// include/logs.php, row 755, 854
 "Severity" => "Z\xE1va\x9Enost", // ai 2026-10
 
-// include/logs.php, row 755, 850, 879
+// include/logs.php, row 757, 852, 881
 "Finding" => "Zji\x9At\xECn\xED", // ai 2026-10
 
-// include/logs.php, row 773
+// include/logs.php, row 775
 "Problems" => "Probl\xE9my", // ai 2026-10
 
-// include/logs.php, row 774
+// include/logs.php, row 776
 "Warnings" => "Varov\xE1n\xED", // ai 2026-10
 
-// include/logs.php, row 775
+// include/logs.php, row 777
 "Recommendations" => "Doporu\xE8en\xED", // ai 2026-10
 
-// include/logs.php, row 776
+// include/logs.php, row 778
 "Checks" => "Kontroly", // ai 2026-10
 
-// include/logs.php, row 796, 827
+// include/logs.php, row 798, 829
 // src/Import/DetailPage.php, row 324, 391, 840
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 "Run" => "Spustit", // ai 2026-10
 
-// include/logs.php, row 800
+// include/logs.php, row 802
 "Last full run" => "Posledn\xED \xFApln\xFD b\xECh", // ai 2026-10
 
-// include/logs.php, row 801
+// include/logs.php, row 803
 "Last full run started" => "Za\xE8\xE1tek posledn\xEDho \xFApln\xE9ho b\xEChu", // ai 2026-10
 
-// include/logs.php, row 826, 851
+// include/logs.php, row 828, 853
 "Pair" => "Dvojice", // ai 2026-10
 
-// include/logs.php, row 828
+// include/logs.php, row 830
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "Spu\x9At\xECno", // ai 2026-10
 
-// include/logs.php, row 829, 853
+// include/logs.php, row 831, 855
 "Known issue" => "Zn\xE1m\xFD probl\xE9m", // ai 2026-10
 
-// include/logs.php, row 855
+// include/logs.php, row 857
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "Poprv\xE9 zji\x9At\xECno", // ai 2026-10
 
-// include/logs.php, row 856
+// include/logs.php, row 858
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "B\xECh\xF9 po sob\xEC", // ai 2026-10
 
-// include/logs.php, row 880
+// include/logs.php, row 882
 "Evidence" => "Doklady", // ai 2026-10
 
-// include/logs.php, row 903
+// include/logs.php, row 905
 "Identifier" => "Identifik\xE1tor",
 
-// include/logs.php, row 904, 1272, 1287
+// include/logs.php, row 906, 1274, 1289
 // modules/jump/modedit.php, row 177
-// src/Manager.php, row 816
+// src/Manager.php, row 810
 "Module ID" => "ID modulu",
 
-// include/logs.php, row 921
+// include/logs.php, row 923
 "Template id" => "ID \x9Aablony", // ai 2026-06
 
-// include/logs.php, row 923
+// include/logs.php, row 925
 "Emails sent" => "Odeslan\xE9 e-maily", // ai 2026-06
 
-// include/logs.php, row 962
+// include/logs.php, row 964
 "Object id" => "Id objektu", // ai 2026-10
 
-// include/logs.php, row 994
+// include/logs.php, row 996
 "Mail template" => "\x8Aablona e-mailu", // ai 2026-10
 
-// include/logs.php, row 995
+// include/logs.php, row 997
 "Reader item" => "\xC8l\xE1nek \xE8ten\xE1\xF8e", // ai 2026-10
 
-// include/logs.php, row 996
+// include/logs.php, row 998
 "Origin" => "P\xF9vod", // ai 2026-10
 
-// include/logs.php, row 1067
+// include/logs.php, row 1069
 "Transport" => "Zp\xF9sob odesl\xE1n\xED", // ai 2026-10
 
-// include/logs.php, row 1068
+// include/logs.php, row 1070
 "Recipients sent" => "Odesl\xE1no p\xF8\xEDjemc\xF9m", // ai 2026-10
 
-// include/logs.php, row 1069
+// include/logs.php, row 1071
 "Server response" => "Odpov\xEC\xEF serveru", // ai 2026-10
 
-// include/logs.php, row 1082
+// include/logs.php, row 1084
 "Items selected" => "Vybran\xE9 \xE8l\xE1nky", // ai 2026-10
 
-// include/logs.php, row 1083
+// include/logs.php, row 1085
 "Items updated" => "Aktualizovan\xE9 \xE8l\xE1nky", // ai 2026-10
 
-// include/logs.php, row 1084
+// include/logs.php, row 1086
 "Items planned" => "Napl\xE1novan\xE9 \xE8l\xE1nky", // ai 2026-10
 
-// include/logs.php, row 1095
+// include/logs.php, row 1097
 // src/Import/DetailPage.php, row 1076
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Zpr\xE1va", // ai 2026-06
 
-// include/logs.php, row 1097
+// include/logs.php, row 1099
 "Referer" => "Odkazuj\xEDc\xED str\xE1nka", // ai 2026-06
 
-// include/logs.php, row 1108
+// include/logs.php, row 1110
 "New name" => "Nov\xFD n\xE1zev", // ai 2026-06
 
-// include/logs.php, row 1109
+// include/logs.php, row 1111
 "Old name" => "Star\xFD n\xE1zev", // ai 2026-06
 
-// include/logs.php, row 1120, 1185
+// include/logs.php, row 1122, 1187
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "F\xE1ze", // ai 2026-06
 
-// include/logs.php, row 1121
+// include/logs.php, row 1123
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "Kolekce", // ai 2026-06
 
-// include/logs.php, row 1123, 1174, 1186, 1321
+// include/logs.php, row 1125, 1176, 1188, 1323
 // src/Import/Definition.php, row 155
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Detail", // ai 2026-10
 
-// include/logs.php, row 1173
+// include/logs.php, row 1175
 // src/Import/Definition.php, row 136, 163
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Stav", // ai 2026-06
 
-// include/logs.php, row 1225
+// include/logs.php, row 1227
 "Processed" => "Zpracov\xE1no", // ai 2026-06
 
-// include/logs.php, row 1226
+// include/logs.php, row 1228
 "Stored" => "Ulo\x9Eeno", // ai 2026-06
 
-// include/logs.php, row 1227
+// include/logs.php, row 1229
 "Errors" => "Chyby", // ai 2026-06
 
-// include/logs.php, row 1240
+// include/logs.php, row 1242
 // src/Import/DetailPage.php, row 353
 "Outcome" => "V\xFDsledek", // ai 2026-06
 
-// include/logs.php, row 1256
+// include/logs.php, row 1258
 "Flags" => "P\xF8\xEDznaky", // ai 2026-06
 
-// include/logs.php, row 1257
+// include/logs.php, row 1259
 "Context" => "Kontext", // ai 2026-06
 
-// include/logs.php, row 1273
+// include/logs.php, row 1275
 "Feed counterpart" => "Prot\xECj\x9Aek ve v\xFDm\xECn\xEC zpr\xE1v", // ai 2026-10
 
-// include/logs.php, row 1288
+// include/logs.php, row 1290
 "Field ID" => "ID Pol\xED\xE8ka",
 
-// include/logs.php, row 1306
+// include/logs.php, row 1308
 // src/Optimize/CheckAjaxUnsigned.php, row 82
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7054,36 +7114,36 @@ return [
 // src/Optimize/CheckUploadRefusals.php, row 92
 "Reason" => "D\xF9vod", // ai 2026-10
 
-// include/mail.php, row 657
+// include/mail.php, row 703
 "Email type" => "Typ e-mailu",
 
-// include/mail.php, row 661
+// include/mail.php, row 707
 "\xE2\x80\x94 all modules (global) \xE2\x80\x94" => "\x97 v\x9Aechny moduly (glob\xE1ln\xED) \x97", // ai 2026-10
 
-// include/mail.php, row 661
+// include/mail.php, row 707
 // include/modutils.php, row 88, 177
 // include/slicedit.php, row 188
-// include/statestore.php, row 1081
-// src/Optimize/CheckObjectFormRefusals.php, row 100
+// include/statestore.php, row 1272
+// src/Optimize/CheckObjectFormRefusals.php, row 102
 "Owner" => "Vlastn\xEDk",
 
-// include/mail.php, row 662
+// include/mail.php, row 708
 "Description/Result" => "Popis/V\xFDsledek",
 
-// include/mail.php, row 667
+// include/mail.php, row 711
 "From (email) " => "Od (e-mail)",
 
-// include/mail.php, row 670
+// include/mail.php, row 714
 "Envelop sender (email)" => "Odes\xEDlatel ob\xE1lky (e-mail)",
 
-// include/mail.php, row 671
+// include/mail.php, row 715
 // misc/datovka/datovka.php, row 156
 "Attachments" => "P\xF8\xEDlohy",
 
 // include/menu.php, row 67
 "View site" => "Zobraz",
 
-// include/menu.php, row 92, 93, 144
+// include/menu.php, row 92, 93, 145
 "Item Manager" => "Spr\xE1va zpr\xE1v",
 
 // include/menu.php, row 101
@@ -7103,124 +7163,124 @@ return [
 // src/Isds/SliceRules.php, row 178
 "Email Notification" => "Upozorn\xECn\xED e-mailem",
 
-// include/menu.php, row 139
+// include/menu.php, row 140
 // include/menu_util.php, row 69
 // include/um_util.php, row 100, 103
 // src/Optimize/CheckIsdsAccounts.php, row 331
 // src/Optimize/CheckIsdsConf.php, row 342
 "Permissions" => "Nastaven\xED pr\xE1v",
 
-// include/menu.php, row 140
+// include/menu.php, row 141
 "Assign" => "P\xF8idat",
 
-// include/menu.php, row 143
+// include/menu.php, row 144
 "Design" => "Vzhled",
 
-// include/menu.php, row 146
+// include/menu.php, row 147
 "Fulltext" => "Cel\xE1 zpr\xE1va",
 
-// include/menu.php, row 147
+// include/menu.php, row 148
 "Index" => "P\xF8ehled zpr\xE1v",
 
-// include/menu.php, row 149
+// include/menu.php, row 150
 "Sets of Items" => "Mno\x9Einy \xE8l\xE1nk\xF9",
 
-// include/menu.php, row 151
+// include/menu.php, row 152
 "Content Pooling" => "V\xFDm\xECna zpr\xE1v",
 
-// include/menu.php, row 152
+// include/menu.php, row 153
 "Nodes" => "Uzly",
 
-// include/menu.php, row 153
+// include/menu.php, row 154
 // src/Isds/SliceRules.php, row 177
 "Inner Node Feeding" => "Lok\xE1ln\xED v\xFDm\xECna",
 
-// include/menu.php, row 155
+// include/menu.php, row 156
 "Inter Node Export" => "Zas\xEDl\xE1n\xED do uzl\xF9",
 
-// include/menu.php, row 156
+// include/menu.php, row 157
 "RSS Feeds" => "RSS kan\xE1ly",
 
-// include/menu.php, row 158
+// include/menu.php, row 159
 "Filters" => "Filtry",
 
-// include/menu.php, row 159
+// include/menu.php, row 160
 // src/Import/Definition.php, row 88
-// src/Import/DetailConfig.php, row 350
+// src/Import/DetailConfig.php, row 351
 "Mapping" => "Mapov\xE1n\xED",
 
-// include/menu.php, row 160, 224
+// include/menu.php, row 161, 225
 "Import CSV" => "Importovat CSV", // ai 2026-10
 
-// include/menu.php, row 161
+// include/menu.php, row 162
 // src/Manageraction/Item_Export.php, row 20
 "Export to file" => "Export do souboru",
 
-// include/menu.php, row 163, 221
+// include/menu.php, row 164, 222
 // include/menu_util.php, row 73, 126
 // src/Module/Poll/Menu.php, row 67
 "Misc" => "R\xF9zn\xE9",
 
-// include/menu.php, row 168
+// include/menu.php, row 169
 "Change field IDs" => "Zm\xECna ID pol\xED\xE8ka",
 
-// include/menu.php, row 171
+// include/menu.php, row 172
 "Anonymous Form Wizard" => "Pr\xF9vodce Anonymn\xEDm Formul\xE1\xF8em",
 
-// include/menu.php, row 172
+// include/menu.php, row 173
 "Email templates" => "\x8Aablony email\xF9",
 
-// include/menu.php, row 182
+// include/menu.php, row 183
 "Mailman: create list" => "Mailman: vytvo\xF8it seznam",
 
-// include/menu.php, row 190
+// include/menu.php, row 191
 // include/menu_util.php, row 121
 // src/Module/Poll/Menu.php, row 60
 "Folders" => "Ostatn\xED zpr\xE1vy",
 
-// include/menu.php, row 193
+// include/menu.php, row 194
 // src/Module/Poll/Menu.php, row 62
 "... pending" => "... p\xF8ipraven\xE9",
 
-// include/menu.php, row 194
+// include/menu.php, row 195
 // src/Module/Poll/Menu.php, row 63
 "... expired" => "... expirovan\xE9",
 
-// include/menu.php, row 196
+// include/menu.php, row 197
 // include/menu_util.php, row 124
 // src/Module/Poll/Menu.php, row 65
 "Trash bin" => "Ko\x9A",
 
-// include/menu.php, row 212
+// include/menu.php, row 213
 "Bookmarks" => "Z\xE1lo\x9Eky",
 
-// include/menu.php, row 223
+// include/menu.php, row 224
 // include/menu_util.php, row 131
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "Vysypat ko\x9A",
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug OFF" => "Vypnout debug",
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug ON" => "Zapnout debug",
 
-// include/menu.php, row 235
+// include/menu.php, row 236
 "List of Alerts modules using this slice as Reader Management." => "Seznam modul\xF9 Zas\xEDl\xE1n\xED, kter\xE9 pou\x9E\xEDvaj\xED tento web\xEDk jako Spr\xE1vu \xC8ten\xE1\xF8\xF9",
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Bulk Emails" => "Hromadn\xFD e-mail",
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Send bulk email to selected users or to users in Stored searches" => "Zaslat hromadn\xFD e-mail vybran\xFDm u\x9Eivatel\xF9m",
 
-// include/menu.php, row 241
+// include/menu.php, row 242
 "Send emails" => "Poslat emaily",
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "Alerts Sent" => "Zas\xEDl\xE1no p\xF8es",
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "List of Alerts modules sending items from this slice." => "Seznam modul\xF9 Zas\xEDl\xE1n\xED, kter\xE9 pos\xEDlaj\xED \xE8l\xE1nky z tohoto web\xEDku.",
 
 // include/menu_util.php, row 46
@@ -7309,7 +7369,7 @@ return [
 "Jump inside control panel" => "Skok uvnit\xF8 administrace",
 
 // include/menu_util.php, row 451
-// include/slice.class.php, row 1450
+// include/slice.class.php, row 1483
 // src/Central/FindingText.php, row 311
 "Links" => "Spr\xE1va odkaz\xF9",
 
@@ -7349,7 +7409,7 @@ return [
 "Feedback" => "Zp\xECtn\xE1 vazba", // ai 2026-06
 
 // include/menu_util.php, row 763
-// include/slice.class.php, row 678
+// include/slice.class.php, row 695
 "Reader management" => "Spr\xE1va \xE8ten\xE1\xF8\xF9",
 
 // include/menu_util.php, row 775
@@ -7364,7 +7424,7 @@ return [
 // include/menu_util.php, row 872
 "Collapse / expand menu" => "Sbalit / rozbalit menu",
 
-// include/metabase.class.php, row 1662
+// include/metabase.class.php, row 1632
 "More" => "V\xEDce",
 
 // include/mlx.php, row 387
@@ -7537,217 +7597,226 @@ return [
 "not match (RegExp)" => "neodpov\xEDd\xE1 (RegExp)",
 
 // include/searchlib.php, row 138, 141
-// include/statestore.php, row 1367
+// include/statestore.php, row 1581
 "select ..." => "vyber ...",
 
 // include/searchlib.php, row 448
 "Limit" => "Limit", // ai 2026-10
 
-// include/slice.class.php, row 428
+// include/slice.class.php, row 438
 "Error while loading module settings form:" => "Chyba p\xF8i na\xE8\xEDt\xE1n\xED formul\xE1\xF8e nastaven\xED modulu:",
 
-// include/slice.class.php, row 679
+// include/slice.class.php, row 607
+"Dictation into text fields" => "Diktov\xE1n\xED do textov\xFDch pol\xED\xE8ek", // ai 2026-11
+
+// include/slice.class.php, row 607
+"API key" => "Kl\xED\xE8 API", // ai 2026-11
+
+// include/slice.class.php, row 607
+"Create it at platform.openai.com in API keys" => "Vytvo\xF8\xEDte ho na platform.openai.com v \xE8\xE1sti API keys", // ai 2026-11
+
+// include/slice.class.php, row 696
 "Code - Pages" => "K\xF3d - Str\xE1nky",
 
-// include/slice.class.php, row 680
+// include/slice.class.php, row 697
 "Code - Views / Snippets" => "K\xF3d - Pohledy / Snippety",
 
-// include/slice.class.php, row 681
+// include/slice.class.php, row 698
 // src/Optimize/CheckImports.php, row 275
 "Constant" => "Konstanta",
 
-// include/slice.class.php, row 682
+// include/slice.class.php, row 699
 // include/transformation.class.php, row 752
 "Translations" => "P\xF8eklady",
 
-// include/slice.class.php, row 683
+// include/slice.class.php, row 700
 "Field definitions" => "Definice pol\xED\xE8ek",
 
-// include/slice.class.php, row 914
+// include/slice.class.php, row 931
 // include/util.php, row 996
 "Error: Missing Reading Password" => "Chyba: Sch\xE1z\xED Heslo pro \xC8ten\xED",
 
-// include/slice.class.php, row 1317
+// include/slice.class.php, row 1350
 "Spot ID" => "ID spotu",
 
-// include/slice.class.php, row 1317
+// include/slice.class.php, row 1350
 "You can include this spot code in another spot by using {sitespot:%1}" => "K\xF3d tohoto spotu m\xF9\x9Eete vlo\x9Eit do jin\xE9ho spotu pomoc\xED {sitespot:%1}",
 
-// include/slice.class.php, row 1335
+// include/slice.class.php, row 1368
 "Spot name" => "N\xE1zev spotu",
 
-// include/slice.class.php, row 1478
+// include/slice.class.php, row 1511
 "Jump inside AA control panel" => "Skok uvnit\xF8 administrace",
 
-// include/slice.class.php, row 1503
+// include/slice.class.php, row 1536
 "Polls for AA" => "Anketa v AA",
 
-// include/slice.class.php, row 1572
+// include/slice.class.php, row 1611
 "Languages for translation" => "Jazyky pro p\xF8eklad",
 
-// include/slice.class.php, row 1572
+// include/slice.class.php, row 1611
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "zadejte k\xF3dy jazyk\xF9, do kter\xFDch chcete obsah p\xF8ekl\xE1dat - mal\xFDmi p\xEDsmeny, dv\xEC p\xEDsmena - nap\xF8.: en, es, de, ...",
 
-// include/slice.class.php, row 1573
+// include/slice.class.php, row 1612
 "Automatic field creation" => "Automatick\xE9 vytv\xE1\xF8en\xED pol\xED\xE8ek",
 
-// include/slice.class.php, row 1573
+// include/slice.class.php, row 1612
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Je-li za\x9Akrtnuto, web\xEDk umo\x9En\xED ukl\xE1dat hodnoty do pol\xED\xE8ka text....*, i kdy\x9E p\xF8\xEDslu\x9An\xE9 text....* nen\xED ve web\xEDku definov\xE1no. Pol\xED\xE8ko bude vytvo\xF8eno s pou\x9Eit\xEDm pol\xED\xE8ka text............ jako \x9Aablony.",
 
-// include/slice.class.php, row 1574
+// include/slice.class.php, row 1613
 "Fields defined by another slice" => "Pol\xED\xE8ka definovan\xE1 jin\xFDm web\xEDkem",
 
-// include/slice.class.php, row 1574
+// include/slice.class.php, row 1613
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Pro definici dal\x9A\xEDch pol\xED\xE8ek m\xF9\x9Eete pou\x9E\xEDt speci\xE1ln\xED web\xEDk. Sem napi\x9Ate ID web\xEDku, kter\xFD pol\xED\xE8ka definuje.<br>Lze vyu\x9E\xEDt pro datov\xFD web\xEDk, kter\xFD ukl\xE1d\xE1 hodnoty u\x9Eivatelsky vytvo\xF8en\xFDch formul\xE1\xF8\xF9.",
 
-// include/slice.class.php, row 1575
+// include/slice.class.php, row 1614
 "Store item history for N days" => "Ukl\xE1dat historii \xE8l\xE1nk\xF9 po N dn\xED",
 
-// include/slice.class.php, row 1575
+// include/slice.class.php, row 1614
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - nemazat log historie (v\xFDchoz\xED)<br>0 - neukl\xE1dat historii \xE8l\xE1nk\xF9 (ani ud\xE1losti ITEM_UPD/ITEM_NEW v Logu)<br><em>\xE8\xEDslo</em> - po\xE8et dn\xED, po kter\xFDch bude historie \xE8l\xE1nk\xF9 smaz\xE1na",
 
-// include/slice.class.php, row 1576
+// include/slice.class.php, row 1615
 "No pending items" => "Bez p\xF8ipravovan\xFDch \xE8l\xE1nk\xF9",
 
-// include/slice.class.php, row 1576
+// include/slice.class.php, row 1615
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - zcela vypne p\xF8ipravovan\xE9 v tomto web\xEDku (pol\xED\xE8ko publish_date funguje jako b\xEC\x9En\xE9)<br>{aa-expression} - vyhodnot\xED-li se jako 1, vypne kontrolu p\xF8ipravovan\xFDch (pro pohled, web\xEDk, {ids...}) (pou\x9Eijte zde v\xFDrazy {if:{qss:..}, {var:..}, {server:..})",
 
-// include/slice.class.php, row 1577
+// include/slice.class.php, row 1616
 "No expired items" => "Bez expirovan\xFDch \xE8l\xE1nk\xF9",
 
-// include/slice.class.php, row 1577
+// include/slice.class.php, row 1616
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - zcela vypne expirovan\xE9 v tomto web\xEDku (pol\xED\xE8ko expiry_date funguje jako b\xEC\x9En\xE9)<br>{aa-expression} - vyhodnot\xED-li se jako 1, vypne kontrolu data expirace (pro pohled, web\xEDk, {ids...}) (pou\x9Eijte zde v\xFDrazy {if:{qss:..}, {var:..}, {server:..})",
 
-// include/slice.class.php, row 1639
+// include/slice.class.php, row 1678
 "Slice with translations" => "Web\xEDk s p\xF8eklady",
 
-// include/slice.class.php, row 1639
+// include/slice.class.php, row 1678
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "web\xEDk pou\x9E\xEDvan\xFD pro p\xF8eklady {tr:text...} (web\xEDk mus\xED m\xEDt nastaveno 'Allow translation' pouze u pol\xED\xE8ka headline........)",
 
-// include/slice.class.php, row 1640
+// include/slice.class.php, row 1679
 "Additional aliases" => "Dal\x9A\xED aliasy",
 
-// include/slice.class.php, row 1640
+// include/slice.class.php, row 1679
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Vyberte sitemodul, ve kter\xE9m se maj\xED hledat dal\x9A\xED aliasy {_:...}",
 
-// include/slice.class.php, row 1641
+// include/slice.class.php, row 1680
 "sitemap.xml alias" => "Alias pro sitemap.xml",
 
-// include/slice.class.php, row 1641
+// include/slice.class.php, row 1680
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Soubor sitemap.xml se vygeneruje ze v\x9Aech web\xEDk\xF9 (v po\xF8ad\xED v\xFD\x9Ae), ve kter\xFDch existuje zadan\xFD alias (nap\xF8. _#SMAP_URL). Alias by m\xECl generovat pln\xE9 URL \xE8l\xE1nku v ka\x9Ed\xE9m web\xEDku. Pro soukrom\xE9/skryt\xE9 \xE8l\xE1nky by m\xECl generovat pr\xE1zdn\xFD \xF8et\xECzec, aby se jejich URL nezobrazilo.",
 
-// include/slice.class.php, row 1642
+// include/slice.class.php, row 1681
 "Permission alias" => "Alias pro pr\xE1va",
 
-// include/slice.class.php, row 1642
+// include/slice.class.php, row 1681
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "M\xF9\x9Eete definovat alias, kter\xFD se vyhodnot\xED pro v\x9Aechna zobrazovan\xE1 {xid} (=str\xE1nky). Pokud bude hodnotou slovo \"Valid\", str\xE1nka se zobraz\xED. Jinak se zobraz\xED p\xF8ihla\x9Aovac\xED formul\xE1\xF8 (viz n\xED\x9Ee). Tuto funkci samoz\xF8ejm\xEC nemus\xEDte pou\x9E\xEDvat a m\xF9\x9Eete v\x9Ae \xF8e\x9Ait postaru - p\xF8\xEDmo ve stromu sitemodulu.",
 
-// include/slice.class.php, row 1643
+// include/slice.class.php, row 1682
 "HTML code for \"Login page\"" => "HTML k\xF3d pro \"P\xF8ihla\x9Aovac\xED str\xE1nku\"",
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1683
 // src/Central/FindingText.php, row 434
 "User login databases" => "Datab\xE1ze pro p\xF8ihla\x9Aov\xE1n\xED u\x9Eivatel\xF9",
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1683
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "prvn\xED web\xEDk pro spr\xE1vu \xE8ten\xE1\xF8\xF9 uveden\xFD v Pou\x9E\xEDv\xE1 web\xEDky",
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1683
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "v\x9Aechny web\xEDky pro spr\xE1vu \xE8ten\xE1\xF8\xF9 uveden\xE9 v Pou\x9E\xEDv\xE1 web\xEDky",
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1683
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + v\x9Aechny web\xEDky pro spr\xE1vu \xE8ten\xE1\xF8\xF9 v AA (star\xE9 chov\xE1n\xED)",
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1683
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Doporu\xE8en\xE1 volba je \"prvn\xED web\xEDk pro spr\xE1vu \xE8ten\xE1\xF8\xF9\" - na ve\xF8ejn\xE9 str\xE1nky se pak mohou p\xF8ihl\xE1sit pouze lid\xE9 z tohoto web\xEDku. Pokud nen\xED vybr\xE1no, pou\x9Eije se volba \"AA + v\x9Aechny web\xEDky pro spr\xE1vu \xE8ten\xE1\xF8\xF9\".",
 
-// include/slice.class.php, row 1645
+// include/slice.class.php, row 1684
 "Google analytics tracking id" => "M\xEC\xF8ic\xED ID Google Analytics",
 
-// include/slice.class.php, row 1645
+// include/slice.class.php, row 1684
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Pokud v k\xF3du sitemodulu pou\x9E\xEDv\xE1te {generate:HEAD} a {generate:FOOT}, vygeneruje se k\xF3d Google Analytics s t\xEDmto m\xEC\xF8ic\xEDm ID. Generovan\xFD k\xF3d se m\xF9\x9Ee v budoucnu zm\xECnit, pokud Google zm\xECn\xED sv\xF9j snippet.<br>Pro li\x9Atu souhlasu s cookies p\xF8idejte na str\xE1nky {eucookies} nebo {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top}",
 
-// include/slice.class.php, row 1646
+// include/slice.class.php, row 1685
 "Alternate URL" => "Alternativn\xED URL",
 
-// include/slice.class.php, row 1646
+// include/slice.class.php, row 1685
 "Another domain(s) for which the web should be visible. However, consider using server-side redirect to use single domain, which is more SEO friendly." => "Dal\x9A\xED dom\xE9na (dom\xE9ny), na kter\xFDch m\xE1 b\xFDt web dostupn\xFD. Zva\x9Ete v\x9Aak rad\xECji p\xF8esm\xECrov\xE1n\xED na stran\xEC serveru a pou\x9E\xEDv\xE1n\xED jedin\xE9 dom\xE9ny, co\x9E je vhodn\xECj\x9A\xED pro SEO.",
 
-// include/slice.class.php, row 1647
+// include/slice.class.php, row 1686
 "Languages on website" => "Jazyky na webu",
 
-// include/slice.class.php, row 1647
+// include/slice.class.php, row 1686
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Vyjmenujte v\x9Aechny jazyky, pro kter\xE9 chcete sitemodul pou\x9E\xEDvat - en, es, cz, ..<br>Pros\xEDme, <b>vypl\xF2te</b> i v p\xF8\xEDpad\xEC, \x9Ee pou\x9E\xEDv\xE1te jen 1 jazyk. <br>Je to nutn\xE9, pokud chcete sitemodul volat nov\xECj\x9A\xEDm zp\xF9sobem z Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>",
 
-// include/slice.class.php, row 1648
+// include/slice.class.php, row 1687
 "Allowed {xflag} values" => "Povolen\xE9 hodnoty {xflag}", // ai 2026-10
 
-// include/slice.class.php, row 1648
+// include/slice.class.php, row 1687
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Regul\xE1rn\xED v\xFDraz, kter\xE9mu mus\xED \xE8\xE1st URL {xflag} odpov\xEDdat cel\xE1 (^ ani \$ nejsou pot\xF8eba), jinak str\xE1nka odpov\xED 404. {xflag} jsou znaky hned za jazykem a nepovinn\xFDm \xE8\xEDslem str\xE1nky {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Nikdy neobsahuje \xE8\xEDslici ani \x84-\x93 \x96 ty ji ukon\xE8uj\xED.<br>Proj\xEDt mus\xED i str\xE1nky bez {xflag} \x96 zakon\xE8ete vzor znakem ? nebo p\xF8idejte pr\xE1zdnou alternativu.<br><b>Pr\xE1zdn\xE9</b> \x96 jak\xE1koli hodnota bez \x84=\x93.<br><b>^\$</b> \x96 {xflag} se nepou\x9E\xEDv\xE1, jen str\xE1nky bez n\xECj.<br>P\xF8\xEDklady:<br>[a-z]? \x96 jedno p\xEDsmeno, nebo nic<br>[tp]? \x96 \x84t\x93 nebo \x84p\x93, nebo nic<br>(print|pdf)? \x96 jedno z uveden\xFDch slov, nebo nic", // ai 2026-10
 
-// include/slice.class.php, row 1649
+// include/slice.class.php, row 1688
 "Allowed {xcat} values" => "Povolen\xE9 hodnoty {xcat}", // ai 2026-10
 
-// include/slice.class.php, row 1649
+// include/slice.class.php, row 1688
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Regul\xE1rn\xED v\xFDraz, kter\xE9mu mus\xED \xE8\xE1st URL {xcat} odpov\xEDdat cel\xE1 (^ ani \$ nejsou pot\xF8eba), jinak str\xE1nka odpov\xED 404. {xcat} je v\x9Ae za prvn\xEDm \x84-\x93 v prvn\xEDm adres\xE1\xF8i: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... M\xF9\x9Ee obsahovat cokoli krom\xEC \x84/\x93.<br>Proj\xEDt mus\xED i str\xE1nky bez {xcat} \x96 zakon\xE8ete vzor znakem ? nebo p\xF8idejte pr\xE1zdnou alternativu.<br><b>Pr\xE1zdn\xE9</b> \x96 jak\xE1koli hodnota bez \x84=\x93.<br><b>^\$</b> \x96 {xcat} se nepou\x9E\xEDv\xE1, jen str\xE1nky bez n\xECj.<br>P\xF8\xEDklady:<br>[a-z0-9-]* \x96 mal\xE1 p\xEDsmena, \xE8\xEDslice a poml\xE8ky, nebo nic<br>([0-9]+)? \x96 \xE8\xEDslo, nebo nic<br>(bioplyn|kompost)? \x96 jedno z uveden\xFDch slov, nebo nic", // ai 2026-10
 
-// include/slice.class.php, row 1650
+// include/slice.class.php, row 1689
 "Check the page path" => "Kontrolovat cestu str\xE1nky", // ai 2026-10
 
-// include/slice.class.php, row 1650
+// include/slice.class.php, row 1689
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Odpov\xECd\xECt 404, kdy\x9E n\xECkter\xE1 \xE8\xE1st cesty ({xseo1}, {xseo2}, ...) nen\xED zve\xF8ejn\xECn\xFD \xE8l\xE1nek, tak\x9Ee /cz/nesmysl/o-nas nezobraz\xED str\xE1nku o-nas. Odpov\xED 404, i kdy\x9E je \x84Str\xE1nka nenalezena\x93 nastaveno na \x84Ne\xF8e\x9Ait\x93.", // ai 2026-10
 
-// include/slice.class.php, row 1651
+// include/slice.class.php, row 1690
 "Page not Found (404)" => "Str\xE1nka nenalezena (404)",
 
-// include/slice.class.php, row 1651
+// include/slice.class.php, row 1690
 "Do not care" => "Ne\xF8e\x9Ait",
 
-// include/slice.class.php, row 1651
+// include/slice.class.php, row 1690
 "Send standard 404 page, when {xid} is empty" => "Poslat standardn\xED str\xE1nku 404, pokud je {xid} pr\xE1zdn\xE9",
 
-// include/slice.class.php, row 1651
+// include/slice.class.php, row 1690
 "Send code below" => "Poslat n\xED\x9Ee uveden\xFD k\xF3d",
 
-// include/slice.class.php, row 1651
+// include/slice.class.php, row 1690
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Pokud je vybr\xE1na prvn\xED volba \"Ne\xF8e\x9Ait\" (star\xE9 chov\xE1n\xED), mus\xEDte nevypln\xECn\xE9 {xid} testovat ve sv\xE9m sitemodulu sami",
 
-// include/slice.class.php, row 1652
+// include/slice.class.php, row 1691
 "HTML code for \"Page not Found\" (404)" => "HTML k\xF3d pro \"Str\xE1nka nenalezena\" (404)",
 
-// include/slice.class.php, row 1654
+// include/slice.class.php, row 1693
 "Publish in the app store" => "Zve\xF8ejnit v katalogu aplikac\xED", // ai 2026-10
 
-// include/slice.class.php, row 1654
+// include/slice.class.php, row 1693
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Jak\xE9koli AA pak m\xF9\x9Ee tento web nainstalovat i s web\xEDky a Zas\xEDl\xE1n\xEDm, kter\xE9 pou\x9E\xEDv\xE1 \x96 jejich \x9Aablony, pol\xED\xE8ka a pohledy, nikdy \xE8l\xE1nky. Skupiny hodnot jin\xFDch web\xEDk\xF9 mus\xED tak\xE9 pat\xF8it ke zve\xF8ejn\xECn\xE9mu webu.", // ai 2026-10
 
-// include/slice.class.php, row 1655
+// include/slice.class.php, row 1694
 "App description" => "Popis aplikace", // ai 2026-10
 
-// include/slice.class.php, row 1655
+// include/slice.class.php, row 1694
 "What the app does, for the list of the app store." => "Co aplikace d\xECl\xE1, pro seznam v katalogu aplikac\xED.", // ai 2026-10
 
-// include/slice.class.php, row 1656
+// include/slice.class.php, row 1695
 "App version" => "Verze aplikace", // ai 2026-10
 
-// include/slice.class.php, row 1656
+// include/slice.class.php, row 1695
 "Like 1.2.0." => "Nap\xF8\xEDklad 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 1658
+// include/slice.class.php, row 1697
 "Published modules" => "Zve\xF8ejn\xECn\xE9 moduly", // ai 2026-10
 
-// include/slice.class.php, row 1667
+// include/slice.class.php, row 1706
 "Page address (URL)" => "Adresa str\xE1nky (URL)", // ai 2026-10
 
-// include/slice.class.php, row 1668
+// include/slice.class.php, row 1707
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} je \xE8\xEDslo, {xflag} p\xEDsmena za n\xEDm, {xcat} v\x9Ae za prvn\xEDm \x84-\x93 \x96 v\x9Aechny t\xF8i jsou nepovinn\xE9. {xlang} lze vynechat, jsou-li nastaveny \x84Jazyky na webu\x93.<br>Nap\xF8\xEDklad /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-10
 
-// include/slice.class.php, row 1710
+// include/slice.class.php, row 1749
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Verze aplikace m\xE1 nejv\xFD\x9Ae 32 p\xEDsmen, \xE8\xEDslic a znak\xF9 . + - (nap\xF8. 1.2.0), popis nejv\xFD\x9Ae %1 znak\xF9.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -7815,13 +7884,16 @@ return [
 // include/slicedit.php, row 372
 "Internal error when changing user role." => "Intern\xED chyba p\xF8i zm\xECn\xEC role u\x9Eivatele.",
 
-// include/statestore.php, row 1081
+// include/statestore.php, row 571
+"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "Tajn\xFD \xFAdaj se neulo\x9Eil: server nem\xE1 v config.php nastaven\xFD AA_SECRET. Obra\x9Dte se na spr\xE1vce serveru.", // ai 2026-11
+
+// include/statestore.php, row 1272
 "Owner ID" => "ID vlastn\xEDka",
 
-// include/statestore.php, row 1175
+// include/statestore.php, row 1366
 "No object found" => "\x8E\xE1dn\xFD objekt nenalezen",
 
-// include/statestore.php, row 1449
+// include/statestore.php, row 1663
 "Manage components" => "Spr\xE1va komponent",
 
 // include/stringexpand.php, row 98
@@ -8181,54 +8253,54 @@ return [
 // include/view.class.php, row 326
 "Jump to view:" => "Zobraz pohled:",
 
-// include/widget.class.php, row 179
+// include/widget.class.php, row 182
 "id" => "",
 
-// include/widget.class.php, row 180
+// include/widget.class.php, row 183
 // src/Central/FindingText.php, row 474
 "name" => "n\xE1zev",
 
-// include/widget.class.php, row 181
+// include/widget.class.php, row 184
 "type" => "typ", // ai 2026-06
 
-// include/widget.class.php, row 182
+// include/widget.class.php, row 185
 "multi" => "v\xEDcehodnotov\xE9", // ai 2026-10
 
-// include/widget.class.php, row 183
+// include/widget.class.php, row 186
 "persistent" => "",
 
-// include/widget.class.php, row 184
+// include/widget.class.php, row 187
 "validator" => "valid\xE1tor", // ai 2026-06
 
-// include/widget.class.php, row 185
+// include/widget.class.php, row 188
 "required" => "povinn\xE9", // ai 2026-06
 
-// include/widget.class.php, row 186
+// include/widget.class.php, row 189
 "input_help" => "",
 
-// include/widget.class.php, row 187
+// include/widget.class.php, row 190
 "input_morehlp" => "",
 
-// include/widget.class.php, row 188
+// include/widget.class.php, row 191
 "example" => "p\xF8\xEDklad", // ai 2026-06
 
-// include/widget.class.php, row 189
+// include/widget.class.php, row 192
 "show_content_type_switch" => "",
 
-// include/widget.class.php, row 190
+// include/widget.class.php, row 193
 "content_type_switch_default" => "",
 
-// include/widget.class.php, row 191
+// include/widget.class.php, row 194
 "perm" => "",
 
-// include/widget.class.php, row 192
+// include/widget.class.php, row 195
 "const_arr" => "",
 
-// include/widget.class.php, row 193
+// include/widget.class.php, row 196
 // src/Optimize/CheckTrustedProxies.php, row 69
 "default" => "v\xFDchoz\xED", // ai 2026-06
 
-// include/widget.class.php, row 477
+// include/widget.class.php, row 482
 "Not filled (%1)" => "Nevypln\xECno (%1)",
 
 // misc/datovka/datovka.php, row 154
@@ -8361,7 +8433,7 @@ return [
 "page length (number of items)" => "d\xE9lka str\xE1nky (po\xE8et \xE8l\xE1nk\xF9)",
 
 // slice.php, row 621
-// src/Manager.php, row 881
+// src/Manager.php, row 875
 "No item found" => "\x8E\xE1dn\xE1 zpr\xE1va",
 
 // src/AA_Plannedtask.php, row 72
@@ -8472,43 +8544,43 @@ return [
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "Proch\xE1zet soubory web\xEDku mohou jen jeho edito\xF8i", // ai 2026-10
 
-// src/Central/Actionapps.php, row 180
+// src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "Toto PHP nem\xE1 AES-GCM (sodium) \x96 p\xF8ihla\x9Aovac\xED token nelze ulo\x9Eit \x9Aifrovan\xEC", // ai 2026-10
 
-// src/Central/Actionapps.php, row 208
+// src/Central/Actionapps.php, row 215
 "Not configured" => "Nenakonfigurov\xE1no",
 
-// src/Central/Actionapps.php, row 208
+// src/Central/Actionapps.php, row 215
 "Not authenticated - get a token" => "Neov\xEC\xF8eno \x96 z\xEDskejte token", // ai 2026-10
 
-// src/Central/Actionapps.php, row 211
+// src/Central/Actionapps.php, row 218
 "Authenticated until %1" => "Ov\xEC\xF8eno do %1", // ai 2026-10
 
-// src/Central/Actionapps.php, row 211
+// src/Central/Actionapps.php, row 218
 "Expired - get a token" => "Vypr\x9Aelo \x96 z\xEDskejte token", // ai 2026-10
 
-// src/Central/Actionapps.php, row 236
+// src/Central/Actionapps.php, row 245
 "The remote AA refused the login: wrong username or password, an account with two-factor login (Central cannot send the code yet), or the user is not a superadmin there" => "Vzd\xE1len\xE9 AA odm\xEDtlo p\xF8ihl\xE1\x9Aen\xED: chybn\xE9 u\x9Eivatelsk\xE9 jm\xE9no nebo heslo, \xFA\xE8et s dvouf\xE1zov\xFDm p\xF8ihl\xE1\x9Aen\xEDm (Central zat\xEDm neum\xED poslat k\xF3d), nebo u\x9Eivatel tam nen\xED superadmin", // ai 2026-10
 
-// src/Central/Actionapps.php, row 238
+// src/Central/Actionapps.php, row 247
 "The remote AA gave no login token - update it" => "Vzd\xE1len\xE9 AA nevydalo p\xF8ihla\x9Aovac\xED token \x96 aktualizujte ho", // ai 2026-10
 
-// src/Central/Actionapps.php, row 239
+// src/Central/Actionapps.php, row 248
 "The remote AA gave a token for longer than a day - update the remote AA" => "Vzd\xE1len\xE9 AA vydalo token na d\xE9le ne\x9E jeden den \x96 aktualizujte vzd\xE1len\xE9 AA", // ai 2026-10
 
-// src/Central/Actionapps.php, row 275
+// src/Central/Actionapps.php, row 284
 "Can't get org_name - " => "Nelze z\xEDskat org_name -",
 
-// src/Central/Actionapps.php, row 329
+// src/Central/Actionapps.php, row 338
 "Unexpected response from remote AA" => "Neo\xE8ek\xE1van\xE1 odpov\xEC\xEF vzd\xE1len\xE9ho AA", // ai 2026-10
 
-// src/Central/Actionapps.php, row 332
+// src/Central/Actionapps.php, row 341
 "This AA does not support this command (update it first)" => "Toto AA tento p\xF8\xEDkaz nepodporuje (nejprve ho aktualizujte)", // ai 2026-10
 
-// src/Central/Actionapps.php, row 344
+// src/Central/Actionapps.php, row 353
 "The stored login token cannot be used (AA_SECRET, the database password or the address of this AA changed) - authenticate this AA again on the ActionApps Central page" => "Ulo\x9Een\xFD p\xF8ihla\x9Aovac\xED token nelze pou\x9E\xEDt (zm\xECnil se AA_SECRET, heslo k datab\xE1zi nebo adresa tohoto AA) \x96 ov\xEC\xF8te toto AA znovu na str\xE1nce ActionApps Central", // ai 2026-10
 
-// src/Central/Actionapps.php, row 345
+// src/Central/Actionapps.php, row 354
 "No login token for this AA - Authenticate this AA on the ActionApps Central page" => "Pro toto AA nen\xED p\xF8ihla\x9Aovac\xED token \x96 ov\xEC\xF8te toto AA na str\xE1nce ActionApps Central", // ai 2026-10
 
 // src/Central/Difference.php, row 55
@@ -9478,61 +9550,61 @@ return [
 // src/Central/FindingText.php, row 467
 "condition" => "podm\xEDnka", // ai 2026-06
 
-// src/Central/OptimizeRun.php, row 155
+// src/Central/OptimizeRun.php, row 151
 "Fixes made for one website" => "Opravy pro jeden konkr\xE9tn\xED web", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 156
+// src/Central/OptimizeRun.php, row 152
 "Steps of the DB update one by one" => "Kroky aktualizace DB jednotliv\xEC", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 157
+// src/Central/OptimizeRun.php, row 153
 "Tests - %1" => "Testy - %1", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 158
+// src/Central/OptimizeRun.php, row 154
 "Repairs reading whole big tables - minutes on a big database" => "Opravy \xE8touc\xED cel\xE9 velk\xE9 tabulky - na velk\xE9 datab\xE1zi minuty", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 159
+// src/Central/OptimizeRun.php, row 155
 "Repairs" => "Opravy", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 164
+// src/Central/OptimizeRun.php, row 160
 "Recommended" => "Doporu\xE8en\xE9", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 179
+// src/Central/OptimizeRun.php, row 175
 "Update DB (sql_update) - all its steps" => "Aktualizovat DB (sql_update) - v\x9Aechny kroky", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 308
+// src/Central/OptimizeRun.php, row 304
 "The repair did not start or its answer is unusable: %1 - run Test to see the state of the AA." => "Oprava se nespustila nebo jej\xED odpov\xEC\xEF nelze pou\x9E\xEDt: %1 - stav AA zjist\xEDte volbou \x84Jen otestovat\x93.", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 309
+// src/Central/OptimizeRun.php, row 305
 "The test after the repair failed: %1" => "Test po oprav\xEC selhal: %1", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 310
+// src/Central/OptimizeRun.php, row 306
 "The repair was sent, but: %1 - run Test to see what it did." => "Oprava byla odesl\xE1na, ale: %1 - co provedla, zjist\xEDte volbou \x84Jen otestovat\x93.", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 317
+// src/Central/OptimizeRun.php, row 313
 "The repair did not answer in time and the test still fails - it may still work; run Test later." => "Oprava neodpov\xECd\xECla v\xE8as a test st\xE1le selh\xE1v\xE1 - mo\x9En\xE1 je\x9At\xEC b\xEC\x9E\xED; pozd\xECji spus\x9Dte \x84Jen otestovat\x93.", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 339
+// src/Central/OptimizeRun.php, row 335
 "The test fails, but the AA ran another update the whole time - run this again later." => "Test selh\xE1v\xE1, ale AA celou dobu prov\xE1d\xEClo jinou aktualizaci - spus\x9Dte to pozd\xECji znovu.", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 341
+// src/Central/OptimizeRun.php, row 337
 "The test after the repair got no answer - run Test later." => "Test po oprav\xEC nedostal odpov\xEC\xEF - pozd\xECji spus\x9Dte \x84Jen otestovat\x93.", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 342
+// src/Central/OptimizeRun.php, row 338
 "The repair was sent, but the AA has not answered since - it may still work; run Test later to see the result." => "Oprava byla odesl\xE1na, ale AA od t\xE9 doby neodpov\xECd\xEClo - mo\x9En\xE1 je\x9At\xEC b\xEC\x9E\xED; v\xFDsledek zjist\xEDte pozd\xECji volbou \x84Jen otestovat\x93.", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 344
+// src/Central/OptimizeRun.php, row 340
 "The AA ran another update the whole time - run this again later." => "AA celou dobu prov\xE1d\xEClo jinou aktualizaci - spus\x9Dte to pozd\xECji znovu.", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 345
+// src/Central/OptimizeRun.php, row 341
 "The AA did not answer in time - it may still work; run Test later to see the result." => "AA neodpov\xECd\xEClo v\xE8as - mo\x9En\xE1 je\x9At\xEC b\xEC\x9E\xED; v\xFDsledek zjist\xEDte pozd\xECji volbou \x84Jen otestovat\x93.", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 367
+// src/Central/OptimizeRun.php, row 363
 "No such AA in the Central list any more" => "Toto AA u\x9E v seznamu Central nen\xED", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 387
+// src/Central/OptimizeRun.php, row 383
 "The AA answered in an older way - update it first" => "AA odpov\xECd\xEClo star\x9A\xEDm zp\xF9sobem - nejd\xF8\xEDv ho aktualizujte", // ai 2026-11
 
-// src/Central/OptimizeRun.php, row 399
+// src/Central/OptimizeRun.php, row 395
 "(the report is cut - see the Optimize page of that AA)" => "(zpr\xE1va je zkr\xE1cen\xE1 - viz str\xE1nku \x84Optimalizovat\x93 dan\xE9ho AA)", // ai 2026-11
 
 // src/Central/RemoteHtml.php, row 22
@@ -9628,10 +9700,79 @@ return [
 // src/Central/TransferText.php, row 166
 "item %1" => "\xE8l\xE1nek %1", // ai 2026-10
 
-// src/Credential/Store.php, row 54
+// src/Credential/KeyPage.php, row 62
+"The key of %1 is removed" => "Kl\xED\xE8 slu\x9Eby %1 je odstran\xECn", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 81
+"Enter all its keys together" => "Zadejte v\x9Aechny jej\xED kl\xED\xE8e najednou", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 82
+"The date of expiry is not YYYY-MM-DD" => "Datum konce platnosti nen\xED ve tvaru RRRR-MM-DD", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 86
+"The key of %1 is stored" => "Kl\xED\xE8 slu\x9Eby %1 je ulo\x9Een", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 123
+"The stored key can not be opened - enter it again" => "Ulo\x9Een\xFD kl\xED\xE8 nejde otev\xF8\xEDt \x96 zadejte ho znovu", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 127
+"Not set here - the key of the website is used" => "Tady nenastaven \x96 pou\x9Eije se kl\xED\xE8 webu", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 128
+"Not set here - the key of the server is used" => "Tady nenastaven \x96 pou\x9Eije se kl\xED\xE8 serveru", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 129
+"Not set" => "Nenastaven", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 133
+"Set here" => "Nastaven tady", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 133
+"Set here: %1" => "Nastaven tady: %1", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 134
+"changed %1 by %2" => "zm\xECna %1, %2", // ai 2026-11
+
+// src/Credential/KeyPage.php, row 135
+"expires %1" => "platnost do %1", // ai 2026-11
+
+// src/Credential/Record.php, row 163
+"Keys of services are set on their own page, not in this form" => "Kl\xED\xE8e slu\x9Eeb se nastavuj\xED na vlastn\xED str\xE1nce, ne v tomto formul\xE1\xF8i", // ai 2026-11
+
+// src/Credential/Store.php, row 194
+"Set AA_SECRET in config.php first" => "Nejd\xF8\xEDv nastavte AA_SECRET v config.php", // ai 2026-11
+
+// src/Credential/Store.php, row 199
+"A key is text" => "Kl\xED\xE8 mus\xED b\xFDt text", // ai 2026-11
+
+// src/Credential/Store.php, row 205
+"A key is at most %1 bytes long" => "Kl\xED\xE8 sm\xED m\xEDt nejv\xFD\x9A %1 bajt\xF9", // ai 2026-11
+
+// src/Credential/Store.php, row 208
+"A key is one line of text - only a JSON key may span more lines" => "Kl\xED\xE8 je jeden \xF8\xE1dek textu \x96 na v\xEDc \xF8\xE1dk\xF9 sm\xED b\xFDt jen kl\xED\xE8 ve form\xE1tu JSON", // ai 2026-11
+
+// src/Credential/Store.php, row 213
+"No key is given" => "Nen\xED zad\xE1n \x9E\xE1dn\xFD kl\xED\xE8", // ai 2026-11
+
+// src/Credential/Store.php, row 239
+"No key of this service is set here" => "Kl\xED\xE8 t\xE9to slu\x9Eby tu nen\xED nastaven", // ai 2026-11
+
+// src/Credential/Store.php, row 277
+"The keys of the server are set in its config.php" => "Kl\xED\xE8e serveru se nastavuj\xED v jeho config.php", // ai 2026-11
+
+// src/Credential/Store.php, row 278
+"The keys can not be set at this level here" => "Na t\xE9to \xFArovni tu kl\xED\xE8e nastavit nejde", // ai 2026-11
+
+// src/Credential/Store.php, row 279
+"You may not change the keys here" => "Kl\xED\xE8e tu m\xECnit nesm\xEDte", // ai 2026-11
+
+// src/Credential/Store.php, row 280
+"No service is named" => "Nen\xED uvedena \x9E\xE1dn\xE1 slu\x9Eba", // ai 2026-11
+
+// src/Credential/Store.php, row 301
 "damaged (a line break or NUL in %1)" => "po\x9Akozeno (zalomen\xED \xF8\xE1dku nebo NUL v %1)", // ai 2026-10
 
-// src/Credential/Store.php, row 55
+// src/Credential/Store.php, row 302
 "set (%1)" => "nastaveno (%1)", // ai 2026-10
 
 // src/Form/ShowConditions.php, row 354
@@ -9848,19 +9989,19 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "Bez pr\xE1v - \x9E\xE1dn\xFD u\x9Eivatel nen\xED p\xF8ihl\xE1\x9Aen. Zkuste se pros\xEDm znovu p\xF8ihl\xE1sit.",
 
 // src/Import/Definition.php, row 89
-// src/Import/DetailConfig.php, row 381
+// src/Import/DetailConfig.php, row 382
 "Key fields" => "Kl\xED\xE8ov\xE1 pol\xED\xE8ka", // ai 2026-10
 
 // src/Import/Definition.php, row 90
-// src/Import/DetailConfig.php, row 382
+// src/Import/DetailConfig.php, row 383
 "Store mode" => "Zp\xF9sob ulo\x9Een\xED", // ai 2026-10
 
 // src/Import/Definition.php, row 91
-// src/Import/DetailConfig.php, row 383
+// src/Import/DetailConfig.php, row 384
 "Validation" => "Validace", // ai 2026-10
 
 // src/Import/Definition.php, row 92
-// src/Import/DetailConfig.php, row 384
+// src/Import/DetailConfig.php, row 385
 "After a stream" => "Po skon\xE8en\xED proudu", // ai 2026-10
 
 // src/Import/Definition.php, row 94
@@ -10024,7 +10165,7 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Z\xE1znamy na t\xE9to str\xE1nce, kter\xE9 nelze p\xF8idat ani aktualizovat (%1): %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 169
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailConfig.php, row 283
 "Key" => "Kl\xED\xE8", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 169
@@ -10114,59 +10255,59 @@ return [
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Ulo\x9Eit nastaven\xED", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 263
+// src/Import/DetailConfig.php, row 264
 "The source has no settings." => "Zdroj nem\xE1 \x9E\xE1dn\xE1 nastaven\xED.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 274
+// src/Import/DetailConfig.php, row 275
 "Keys" => "Kl\xED\xE8e", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 276
+// src/Import/DetailConfig.php, row 277
 "The source did not say which keys it needs." => "Zdroj neuvedl, kter\xE9 kl\xED\xE8e pot\xF8ebuje.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 279
+// src/Import/DetailConfig.php, row 280
 "The source needs no key." => "Zdroj nepot\xF8ebuje \x9E\xE1dn\xFD kl\xED\xE8.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailConfig.php, row 283
 // src/Widget/Widget.php, row 848
 "Hint" => "N\xE1pov\xECda",
 
-// src/Import/DetailConfig.php, row 288
+// src/Import/DetailConfig.php, row 289
 "Key is set" => "Kl\xED\xE8 je nastaven", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 289
+// src/Import/DetailConfig.php, row 290
 "Key is damaged" => "Kl\xED\xE8 je po\x9Akozen\xFD", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 290
+// src/Import/DetailConfig.php, row 291
 "Key is missing" => "Kl\xED\xE8 chyb\xED", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 296
+// src/Import/DetailConfig.php, row 297
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "Kl\xED\xE8e nastavuje spr\xE1vce serveru v config.php, nikdy zde. Bez kl\xED\xE8e zdroj sel\x9Ee, kdy\x9E ho pot\xF8ebuje; po\x9Akozen\xFD kl\xED\xE8 obsahuje zalomen\xED \xF8\xE1dku a nikdy se neode\x9Ale.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 318
+// src/Import/DetailConfig.php, row 319
 "define one of %1 in config.php" => "definujte jednu z %1 v config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 341
+// src/Import/DetailConfig.php, row 342
 "The mapping of the import cannot be read. Reset it from the source." => "Mapov\xE1n\xED importu nelze p\xF8e\xE8\xEDst. Obnovte ho ze zdroje.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 347
+// src/Import/DetailConfig.php, row 348
 "Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Obnovit mapov\xE1n\xED ze zdroje? Mapov\xE1n\xED, kl\xED\xE8ov\xE1 pol\xED\xE8ka, zp\xF9sob ulo\x9Een\xED, validace, v\xFDraz po skon\xE8en\xED proudu a filtr se nahrad\xED t\xEDm, co d\xE1v\xE1 zdroj.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 348
+// src/Import/DetailConfig.php, row 349
 "Reset mapping from the source" => "Obnovit mapov\xE1n\xED ze zdroje", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 349
+// src/Import/DetailConfig.php, row 350
 "Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "Znovu nastav\xED mapov\xE1n\xED, kl\xED\xE8ov\xE1 pol\xED\xE8ka, zp\xF9sob ulo\x9Een\xED, validaci, v\xFDraz po skon\xE8en\xED proudu a filtr tak, jak je zdroj d\xE1v\xE1 pro ulo\x9Een\xE1 nastaven\xED. Nov\xE9 mapov\xE1n\xED zahod\xED, co import o proudech v\xECd\xECl, tak\x9Ee p\xF8\xED\x9At\xED b\xECh je na\xE8te v\x9Aechny znovu. Nelze to prov\xE9st, dokud je b\xECh otev\xF8en\xFD, zastaven\xFD chybou nebo se je\x9At\xEC dokon\xE8uje.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 357
+// src/Import/DetailConfig.php, row 358
 "The mapping has no rows." => "Mapov\xE1n\xED nem\xE1 \x9E\xE1dn\xE9 \xF8\xE1dky.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 "Target" => "C\xEDl", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 "Transformation" => "Transformace", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 370
+// src/Import/DetailConfig.php, row 371
 "the field the job parameter names" => "pol\xED\xE8ko ur\xE8en\xE9 parametrem \xFAlohy", // ai 2026-10
 
 // src/Import/DetailPage.php, row 293
@@ -10711,11 +10852,11 @@ return [
 "%1 min %2 s" => "%1 min %2 s", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1365, 1367
-// src/Optimize/StateCheckModel.php, row 257
+// src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "%1 min", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1367
-// src/Optimize/StateCheckModel.php, row 258
+// src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "%1 h", // ai 2026-10
 
 // src/Import/Mapping.php, row 219
@@ -10812,7 +10953,7 @@ return [
 "The source redirected too many times." => "Zdroj p\xF8esm\xECroval p\xF8\xEDli\x9A mnohokr\xE1t.", // ai 2026-10
 
 // src/Import/RunView.php, row 127
-// src/Optimize/StateCheckModel.php, row 256
+// src/Optimize/StateCheckModel.php, row 259
 "just now" => "pr\xE1v\xEC te\xEF", // ai 2026-10
 
 // src/Import/RunView.php, row 128
@@ -11356,31 +11497,32 @@ return [
 // src/Isds/Registry/Config.php, row 58
 "Items of these types are paired with the boxes of city districts, the others with those of municipalities" => "\xC8l\xE1nky t\xECchto typ\xF9 se p\xE1ruj\xED se schr\xE1nkami m\xECstsk\xFDch \xE8\xE1st\xED, ostatn\xED se schr\xE1nkami obc\xED", // ai 2026-10
 
-// src/Isds/Registry/Config.php, row 123
+// src/Isds/Registry/Config.php, row 129
 "Choose the field with the name" => "Zvolte pol\xED\xE8ko s n\xE1zvem", // ai 2026-10
 
-// src/Isds/Registry/Config.php, row 123
+// src/Isds/Registry/Config.php, row 129
 "Choose the field the data box is written to" => "Zvolte pol\xED\xE8ko, do kter\xE9ho se zapisuje datov\xE1 schr\xE1nka", // ai 2026-10
 
-// src/Isds/Registry/Config.php, row 132
+// src/Isds/Registry/Config.php, row 138
 "The slice has no field %1" => "Web\xEDk nem\xE1 pol\xED\xE8ko %1", // ai 2026-10
 
-// src/Isds/Registry/Config.php, row 139
+// src/Isds/Registry/Config.php, row 145
 "The data box needs a field of its own - writing it would overwrite the name, I\xC4\x8CO or type" => "Datov\xE1 schr\xE1nka pot\xF8ebuje vlastn\xED pol\xED\xE8ko \x96 jej\xEDm z\xE1pisem by se p\xF8epsal n\xE1zev, I\xC8O nebo typ", // ai 2026-10
 
-// src/Isds/Registry/Config.php, row 142
+// src/Isds/Registry/Config.php, row 148
 "The lists of types need the type field" => "Seznamy typ\xF9 vy\x9Eaduj\xED pol\xED\xE8ko s typem", // ai 2026-10
 
-// src/Isds/Registry/Config.php, row 147
+// src/Isds/Registry/Config.php, row 153
 "The types of city districts must be among the types to pair too: %1" => "Typy m\xECstsk\xFDch \xE8\xE1st\xED mus\xED b\xFDt i mezi typy k p\xE1rov\xE1n\xED: %1", // ai 2026-10
 
-// src/Isds/Registry/Config.php, row 160
+// src/Isds/Registry/Config.php, row 166
 "The field %1 is protected - it is neither shown nor written here" => "Pol\xED\xE8ko %1 je chr\xE1n\xECn\xE9 \x96 tady se nezobrazuje ani nezapisuje", // ai 2026-10
 
-// src/Isds/Registry/Config.php, row 164
+// src/Isds/Registry/Config.php, row 170
 "The data box cannot be written to %1, a column of the item table" => "Datovou schr\xE1nku nelze zapsat do %1, sloupce tabulky item", // ai 2026-10
 
 // src/Isds/Registry/MatchRow.php, row 86
+// src/Optimize/CheckCredentials.php, row 140
 "Changed" => "Zm\xECn\xECno",
 
 // src/Isds/Registry/MatchRow.php, row 87
@@ -11717,61 +11859,61 @@ return [
 // src/Later/Toexecute.php, row 462
 "the task failed with %1" => "\xFAloha selhala s v\xFDjimkou %1", // ai 2026-10
 
-// src/Manager.php, row 430
+// src/Manager.php, row 431
 "You can not save this object here." => "Tento objekt zde nelze ulo\x9Eit.", // ai 2026-10
 
-// src/Manager.php, row 445
+// src/Manager.php, row 446
 "The object was not saved - it changed meanwhile. Reload and try again." => "Objekt nebyl ulo\x9Een - mezit\xEDm se zm\xECnil. Obnovte str\xE1nku a zkuste to znovu.", // ai 2026-10
 
-// src/Manager.php, row 460
+// src/Manager.php, row 461
 "This object can not be edited here - it is not an object of this module." => "Tento objekt zde nelze upravovat - nepat\xF8\xED tomuto modulu.", // ai 2026-10
 
-// src/Manager.php, row 481
+// src/Manager.php, row 475
 "The object was not saved - it is not the object of this form in this module." => "Objekt nebyl ulo\x9Een - nen\xED objektem tohoto formul\xE1\xF8e v tomto modulu.", // ai 2026-10
 
-// src/Manager.php, row 606
+// src/Manager.php, row 600
 "Optional" => "Voliteln\xE9",
 
-// src/Manager.php, row 649
+// src/Manager.php, row 643
 "The row was not saved - it is not the row of this form in this module." => "\xD8\xE1dek nebyl ulo\x9Een - nen\xED \xF8\xE1dkem tohoto formul\xE1\xF8e v tomto modulu.", // ai 2026-10
 
-// src/Manager.php, row 668
+// src/Manager.php, row 662
 "You can not save this row here." => "Tento \xF8\xE1dek zde nelze ulo\x9Eit.", // ai 2026-10
 
-// src/Manager.php, row 812
+// src/Manager.php, row 806
 "Searchbar" => "Vyhled\xE1vac\xED li\x9Ata",
 
-// src/Manager.php, row 813
+// src/Manager.php, row 807
 "Scroller" => "Str\xE1nkov\xE1n\xED",
 
-// src/Manager.php, row 814
+// src/Manager.php, row 808
 "Msg" => "Zpr\xE1va",
 
-// src/Manager.php, row 815
+// src/Manager.php, row 809
 "Bin" => "Slo\x9Eka",
 
-// src/Manager.php, row 817
+// src/Manager.php, row 811
 "Manager ID" => "ID manageru",
 
-// src/Manager.php, row 1191
+// src/Manager.php, row 1185
 "The action was not performed - use the button on the page." => "Akce nebyla provedena - pou\x9Eijte tla\xE8\xEDtko na str\xE1nce.", // ai 2026-10
 
-// src/Manager.php, row 1272
+// src/Manager.php, row 1266
 "Edit id" => "Id pro editaci",
 
-// src/Manager.php, row 1286
+// src/Manager.php, row 1280
 "Hold Shift and click to select multiple rows" => "V\xEDce \xF8\xE1dk\xF9 vyberete kliknut\xEDm s podr\x9Eenou kl\xE1vesou Shift",
 
-// src/Manager.php, row 1324
+// src/Manager.php, row 1318
 "Are you sure you want to empty trash?" => "Opravdu chcete vymazat zpr\xE1vy z ko\x9Ae?",
 
-// src/Manager.php, row 1426
+// src/Manager.php, row 1420
 "Go" => "Je\xEF",
 
-// src/Manager.php, row 1439
+// src/Manager.php, row 1433
 "No item selected. Perform action for all filtered items? " => "Nen\xED vybr\xE1n \x9E\xE1dn\xFD \xE8l\xE1nek. Prov\xE9st akci pro v\x9Aechny vyfiltrovan\xE9 \xE8l\xE1nky?",
 
-// src/Manager.php, row 1439
+// src/Manager.php, row 1433
 "Run for %1 items" => "Spustit pro %1 \xE8l\xE1nk\xF9",
 
 // src/Manageraction/AbstractManageraction.php, row 47
@@ -12244,15 +12386,13 @@ return [
 "Backup tables" => "Z\xE1loha tabulek",
 
 // src/Optimize/BackupTables.php, row 27
-// src/Optimize/RestoreBckTables.php, row 30
-// src/Optimize/UpdateDbStructure.php, row 31
 "[experimental] " => "[experiment\xE1ln\xED]",
 
 // src/Optimize/BackupTables.php, row 27
 "Deletes all the current backup tables (bck_slice, bck_item, ...) and copies there live tables (slice, item, ...)." => "Sma\x9Ee v\x9Aechny sou\xE8asn\xE9 z\xE1lo\x9En\xED tabulky (bck_slice, bck_item, ...) a nakop\xEDruje do nich \x9Eiv\xE9 tabulky (slice, item, ...).",
 
 // src/Optimize/BackupTables.php, row 49
-// src/Optimize/DropBackupTables.php, row 51
+// src/Optimize/DropBackupTables.php, row 49
 "Deleting old backup table bck_%1, if it exists." => "Maz\xE1n\xED star\xE9 z\xE1lo\x9En\xED tabulky bck_%1, pokud existuje.",
 
 // src/Optimize/BackupTables.php, row 52
@@ -12262,8 +12402,8 @@ return [
 "Copy data from %1 to bck_%1." => "Kop\xEDrov\xE1n\xED dat z %1 do bck_%1.",
 
 // src/Optimize/BackupTables.php, row 60
-// src/Optimize/DropBackupTables.php, row 54
-// src/Optimize/UpdateDbStructure.php, row 147
+// src/Optimize/DropBackupTables.php, row 52
+// src/Optimize/UpdateDbStructure.php, row 152
 "%1 done." => "%1 hotovo.",
 
 // src/Optimize/CategorySort2groupBy.php, row 17
@@ -12277,6 +12417,36 @@ return [
 
 // src/Optimize/CategorySort2groupBy.php, row 39
 "All slices are already converted" => "V\x9Aechny web\xEDky jsou u\x9E p\xF8evedeny",
+
+// src/Optimize/CentralTokenColumn.php, row 23
+"Column for the Central login tokens" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 28
+"Widens the column central_conf.AA_ADMIN_PWD to the length of the template, so ActionApps Central can keep the encrypted login tokens of the AAs it manages. A shorter column cuts them and Get Token cannot work." => "",
+
+// src/Optimize/CentralTokenColumn.php, row 51
+"The column %1 is missing" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 52
+"The column %1 holds %2 bytes, the template %3" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 55
+"OK - the column %1 is long enough" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 62
+"Central can keep the login tokens" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 66
+"Central cannot keep the login tokens" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 67
+"Column" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 67
+"Bytes" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 68
+"The column is too short for an encrypted token: Get Token stores it cut and Central cannot log in to the AA. Repair widens the column, then press Get Token again." => "",
 
 // src/Optimize/ChangeF_h2F_1.php, row 19
 "Optimize f_h alias to f_1" => "Optimalizovat alias f_h na f_1",
@@ -12360,7 +12530,7 @@ return [
 // src/Optimize/CheckIsdsConf.php, row 156, 189
 // src/Optimize/CheckIsdsViews.php, row 128
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 93
-// src/Optimize/CheckObjectFormRefusals.php, row 102
+// src/Optimize/CheckObjectFormRefusals.php, row 104
 // src/Optimize/CheckPasskeys.php, row 85
 // src/Optimize/CheckQueuedClassMissing.php, row 68
 // src/Optimize/CheckSecurityProtections.php, row 102
@@ -12384,7 +12554,7 @@ return [
 // src/Optimize/CheckIsdsConf.php, row 156, 158, 189
 // src/Optimize/CheckIsdsViews.php, row 129
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 94
-// src/Optimize/CheckObjectFormRefusals.php, row 103
+// src/Optimize/CheckObjectFormRefusals.php, row 105
 // src/Optimize/CheckPasskeys.php, row 86
 // src/Optimize/CheckPhpFatals.php, row 65
 // src/Optimize/CheckQueuedClassMissing.php, row 69
@@ -12395,7 +12565,7 @@ return [
 // src/Optimize/CheckUploadRefusals.php, row 96
 // src/Optimize/CheckUserAliasFunctionLog.php, row 89
 // src/Optimize/CheckViewSliceRefusals.php, row 164, 196
-// src/Optimize/StateCheckModel.php, row 270
+// src/Optimize/StateCheckModel.php, row 273
 "Last" => "Naposledy", // ai 2026-10
 
 // src/Optimize/CheckAjaxUnsigned.php, row 86
@@ -12599,6 +12769,57 @@ return [
 // src/Optimize/CheckCookieReads.php, row 61
 "No installation file reads cookies directly" => "\x8E\xE1dn\xFD soubor instalace ne\xE8te cookies p\xF8\xEDmo", // ai 2026-10
 
+// src/Optimize/CheckCredentials.php, row 30
+"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "Ov\xEC\xF8\xED, \x9Ee kl\xED\xE8e slu\x9Eeb ulo\x9Een\xE9 v datab\xE1zi jdou otev\xF8\xEDt pomoc\xED AA_SECRET z config.php, a upozorn\xED na ty, kter\xFDm brzy skon\xE8\xED platnost.", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 78
+"Removed %1 keys of services stored under a former id of their module." => "Odstran\xECno kl\xED\xE8\xF9 slu\x9Eeb ulo\x9Een\xFDch pod d\xF8\xEDv\xECj\x9A\xEDm id jejich modulu: %1.", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 78
+"%1 stay till the keys of their module are entered again." => "Zbyl\xE9 (%1) z\xF9stanou, dokud se kl\xED\xE8e jejich modulu nezadaj\xED znovu.", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 89
+"No key of a service is stored in the database" => "V datab\xE1zi nen\xED ulo\x9Een \x9E\xE1dn\xFD kl\xED\xE8 slu\x9Eby", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 91
+"Enter the keys again on the page Keys of services of the module." => "Zadejte kl\xED\xE8e znovu na str\xE1nce Kl\xED\xE8e slu\x9Eeb dan\xE9ho modulu.", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 93
+"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "V datab\xE1zi je ulo\x9Eeno kl\xED\xE8\xF9 slu\x9Eeb: %1, ale config.php nem\xE1 AA_SECRET, kter\xFDm by \x9Aly otev\xF8\xEDt", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 93
+"Put the AA_SECRET the keys were stored with back into config.php." => "Vra\x9Dte do config.php ten AA_SECRET, se kter\xFDm byly kl\xED\xE8e ulo\x9Eeny.", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 93
+"With a new AA_SECRET:" => "S nov\xFDm AA_SECRET:", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 98
+"%1 keys of services lie under a former id of their module" => "Kl\xED\xE8\xF9 slu\x9Eeb ulo\x9Een\xFDch pod d\xF8\xEDv\xECj\x9A\xEDm id jejich modulu: %1", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 98
+"The module got another id, so its service fails." => "Modul dostal jin\xE9 id, a proto jeho slu\x9Eba selh\xE1v\xE1.", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 98
+"Then Repair removes the old records." => "Potom tla\xE8\xEDtko Opravit odstran\xED star\xE9 z\xE1znamy.", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 102
+"%1 keys of services stored in the database do not open" => "Kl\xED\xE8\xF9 slu\x9Eeb ulo\x9Een\xFDch v datab\xE1zi, kter\xE9 nejdou otev\xF8\xEDt: %1", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 102
+"AA_SECRET in config.php changed." => "AA_SECRET v config.php se zm\xECnil.", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 106
+"%1 keys of services expire within %2 days or have expired" => "Kl\xED\xE8\xF9 slu\x9Eeb, kter\xFDm do %2 dn\xF9 skon\xE8\xED platnost nebo u\x9E skon\xE8ila: %1", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 106
+"Get new keys from the service and enter them on the page Keys of services of the module." => "Z\xEDskejte od slu\x9Eby nov\xE9 kl\xED\xE8e a zadejte je na str\xE1nce Kl\xED\xE8e slu\x9Eeb dan\xE9ho modulu.", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 108
+"%1 keys of services are stored in the database, all of them open" => "V datab\xE1zi je ulo\x9Eeno kl\xED\xE8\xF9 slu\x9Eeb: %1, v\x9Aechny jdou otev\xF8\xEDt", // ai 2026-11
+
+// src/Optimize/CheckCredentials.php, row 138
+"Service" => "Slu\x9Eba", // ai 2026-11
+
 // src/Optimize/CheckCron.php, row 24
 "Cron table" => "Tabulka cronu", // ai 2026-10
 
@@ -12654,7 +12875,7 @@ return [
 "No comment was refused in the last 30 days" => "Za posledn\xEDch 30 dn\xED nebyl odm\xEDtnut \x9E\xE1dn\xFD koment\xE1\xF8", // ai 2026-10
 
 // src/Optimize/CheckEnvironment.php, row 18
-// src/Optimize/StateCheckModel.php, row 295
+// src/Optimize/StateCheckModel.php, row 298
 "Environment" => "Prost\xF8ed\xED", // ai 2026-10
 
 // src/Optimize/CheckEnvironment.php, row 23
@@ -13888,40 +14109,40 @@ return [
 // src/Optimize/CheckNightly.php, row 235
 "The nightly test reported this on the pages below. The report of the nightly test (test4update) explains the check." => "No\xE8n\xED test to nahl\xE1sil na str\xE1nk\xE1ch n\xED\x9Ee. Kontrolu vysv\xECtluje zpr\xE1va no\xE8n\xEDho testu (test4update).", // ai 2026-10
 
-// src/Optimize/CheckObjectFormRefusals.php, row 34
+// src/Optimize/CheckObjectFormRefusals.php, row 36
 "Refused object forms" => "Odm\xEDtnut\xE9 formul\xE1\xF8e objekt\xF9", // ai 2026-10
 
-// src/Optimize/CheckObjectFormRefusals.php, row 39
+// src/Optimize/CheckObjectFormRefusals.php, row 41
 "Lists the settings and Manager forms and actions refused in the last 30 days because they posted an object or row of another module, of another type or other than the edited one." => "Vyp\xED\x9Ae formul\xE1\xF8e nastaven\xED a Manageru a akce odm\xEDtnut\xE9 za posledn\xEDch 30 dn\xED, proto\x9Ee odeslaly objekt nebo \xF8\xE1dek jin\xE9ho modulu, jin\xE9ho typu nebo jin\xFD ne\x9E upravovan\xFD.", // ai 2026-10
 
-// src/Optimize/CheckObjectFormRefusals.php, row 88
+// src/Optimize/CheckObjectFormRefusals.php, row 90
 "(no such object)" => "(takov\xFD objekt neexistuje)", // ai 2026-10
 
-// src/Optimize/CheckObjectFormRefusals.php, row 92
+// src/Optimize/CheckObjectFormRefusals.php, row 94
 "The Item Manager of %1 tried to export the item %2 of another slice" => "Spr\xE1va zpr\xE1v %1 se pokusila exportovat \xE8l\xE1nek %2 jin\xE9ho web\xEDku", // ai 2026-10
 
-// src/Optimize/CheckObjectFormRefusals.php, row 92
+// src/Optimize/CheckObjectFormRefusals.php, row 94
 "A form of %1 tried to write the object %2" => "Formul\xE1\xF8 %1 se pokusil zapsat objekt %2", // ai 2026-10
 
-// src/Optimize/CheckObjectFormRefusals.php, row 98
+// src/Optimize/CheckObjectFormRefusals.php, row 100
 "Form type" => "Typ formul\xE1\xF8e", // ai 2026-10
 
-// src/Optimize/CheckObjectFormRefusals.php, row 99
+// src/Optimize/CheckObjectFormRefusals.php, row 101
 "Stored type" => "Ulo\x9Een\xFD typ", // ai 2026-10
 
-// src/Optimize/CheckObjectFormRefusals.php, row 105
+// src/Optimize/CheckObjectFormRefusals.php, row 107
 "The export to slice posted an item of another slice (Owner) to copy it out of there; it was not exported. The Item Manager lists only the items of its slice, so unless the item was moved meanwhile, the user edited the request, most likely to read or copy the items of a slice he has no rights to. Find out who the user is." => "Export do web\xEDku odeslal \xE8l\xE1nek jin\xE9ho web\xEDku (Vlastn\xEDk), aby ho odtamtud zkop\xEDroval; nebyl exportov\xE1n. Spr\xE1va zpr\xE1v vypisuje jen \xE8l\xE1nky sv\xE9ho web\xEDku, tak\x9Ee pokud \xE8l\xE1nek nebyl mezit\xEDm p\xF8esunut, u\x9Eivatel po\x9Eadavek upravil, nejsp\xED\x9A aby p\xF8e\xE8etl nebo zkop\xEDroval \xE8l\xE1nky web\xEDku, ke kter\xE9mu nem\xE1 pr\xE1va. Zjist\xECte, kdo u\x9Eivatel je.", // ai 2026-10
 
-// src/Optimize/CheckObjectFormRefusals.php, row 105
+// src/Optimize/CheckObjectFormRefusals.php, row 107
 "The form or action posted an object or row other than the one it was opened for, one that belongs to another module (Owner) or one of another type; it was left untouched. The pages post only the edited objects and those of the listed module, so unless the object was moved or deleted meanwhile (an empty owner - it does not exist), the user edited the request, most likely to change the settings of another site or slice. Find out who the user is." => "Formul\xE1\xF8 nebo akce odeslaly jin\xFD objekt nebo \xF8\xE1dek, ne\x9E pro kter\xFD byly otev\xF8eny, takov\xFD, kter\xFD pat\xF8\xED jin\xE9mu modulu (Vlastn\xEDk), nebo jin\xE9ho typu; z\xF9stal nedot\xE8en. Str\xE1nky odes\xEDlaj\xED jen upravovan\xE9 objekty a objekty vypsan\xE9ho modulu, tak\x9Ee pokud objekt nebyl mezit\xEDm p\xF8esunut nebo smaz\xE1n (pr\xE1zdn\xFD vlastn\xEDk - neexistuje), u\x9Eivatel po\x9Eadavek upravil, nejsp\xED\x9A aby zm\xECnil nastaven\xED jin\xE9ho webu nebo web\xEDku. Zjist\xECte, kdo u\x9Eivatel je.", // ai 2026-10
 
-// src/Optimize/CheckObjectFormRefusals.php, row 109
+// src/Optimize/CheckObjectFormRefusals.php, row 111
 "Export of an item of another slice refused" => "Export \xE8l\xE1nku jin\xE9ho web\xEDku odm\xEDtnut", // ai 2026-10
 
-// src/Optimize/CheckObjectFormRefusals.php, row 109
+// src/Optimize/CheckObjectFormRefusals.php, row 111
 "Write to an object of another module refused" => "Z\xE1pis do objektu jin\xE9ho modulu odm\xEDtnut", // ai 2026-10
 
-// src/Optimize/CheckObjectFormRefusals.php, row 113
+// src/Optimize/CheckObjectFormRefusals.php, row 115
 "No object form was refused in the last 30 days" => "Za posledn\xEDch 30 dn\xED nebyl odm\xEDtnut \x9E\xE1dn\xFD formul\xE1\xF8 objektu", // ai 2026-10
 
 // src/Optimize/CheckOptimizeRuns.php, row 16
@@ -14613,7 +14834,7 @@ return [
 "engine for %1 table is %2" => "engine tabulky %1 je %2",
 
 // src/Optimize/Convert2innodb.php, row 50
-// src/Optimize/Convert2utf8mb4.php, row 43, 57
+// src/Optimize/Convert2utf8mb4.php, row 43, 60
 "We found %1 tables which need to be converted" => "Nalezeno %1 tabulek, kter\xE9 je t\xF8eba p\xF8ev\xE9st",
 
 // src/Optimize/Convert2innodb.php, row 71
@@ -14629,21 +14850,24 @@ return [
 "Convert old database collation utf8 to utf8mb4" => "P\xF8ev\xE9st starou datab\xE1zovou collation utf8 na utf8mb4",
 
 // src/Optimize/Convert2utf8mb4.php, row 31
-"Convert old database collation utf8 (or utf8mb3) to utf8mb4 for all tables and set database default to utf8mb4" => "P\xF8evede starou datab\xE1zovou collation utf8 (nebo utf8mb3) na utf8mb4 pro v\x9Aechny tabulky a nastav\xED v\xFDchoz\xED collation datab\xE1ze na utf8mb4",
+"Convert the utf8 (utf8mb3) tables to utf8mb4 and bring all tables and the database default to one collation - a language one (e.g. Czech) when the database has it" => "",
 
 // src/Optimize/Convert2utf8mb4.php, row 41
 "collation for %1 table is %2" => "collation tabulky %1 je %2",
 
-// src/Optimize/Convert2utf8mb4.php, row 65
+// src/Optimize/Convert2utf8mb4.php, row 45
+"The database default collation is %1, the tables are to be in %2" => "",
+
+// src/Optimize/Convert2utf8mb4.php, row 68
 "Convert table %1 (%2) to %3" => "P\xF8ev\xE9st tabulku %1 (%2) na %3",
 
-// src/Optimize/Convert2utf8mb4.php, row 69
+// src/Optimize/Convert2utf8mb4.php, row 72
 "Database default set to %1" => "V\xFDchoz\xED hodnota datab\xE1ze nastavena na %1",
 
-// src/Optimize/Convert2utf8mb4.php, row 71
+// src/Optimize/Convert2utf8mb4.php, row 74
 "Please do not forget to change DB_CHARACTER_SET to \"utf8mb4\" and DB_COLLATION_CONNECTION to \"%1\" in your config.php" => "Nezapome\xF2te pros\xEDm ve sv\xE9m config.php zm\xECnit DB_CHARACTER_SET na \"utf8mb4\" a DB_COLLATION_CONNECTION na \"%1\"",
 
-// src/Optimize/Convert2utf8mb4.php, row 136
+// src/Optimize/Convert2utf8mb4.php, row 158
 "Convert the MyISAM tables %1 to InnoDB first - Optimize \"%2\"." => "Nejd\xF8\xEDv p\xF8eve\xEFte tabulky MyISAM %1 na InnoDB - Optimalizace \x84%2\x93.", // ai 2026-10
 
 // src/Optimize/ConvertSliceEncoding.php, row 18
@@ -14788,25 +15012,28 @@ return [
 // src/Optimize/DbInconsistency.php, row 122
 "Data for item id %1 in discussion table deleted" => "Data pro \xE8l\xE1nek id %1 v tabulce discussion smaz\xE1na",
 
-// src/Optimize/DbInconsistencyConstants.php, row 29
+// src/Optimize/DbInconsistencyConstants.php, row 31
 "Check for unused constants" => "Kontrola nepou\x9E\xEDvan\xFDch konstant",
 
-// src/Optimize/DbInconsistencyConstants.php, row 37
+// src/Optimize/DbInconsistencyConstants.php, row 39
 "Test constant table for never used constants groups" => "Otestuje tabulku constant na nikdy nepou\x9Eit\xE9 skupiny konstant",
 
-// src/Optimize/DbInconsistencyConstants.php, row 97
+// src/Optimize/DbInconsistencyConstants.php, row 131
 "Non ASCII chars in group_id" => "Ne-ASCII znaky v group_id",
 
-// src/Optimize/DbInconsistencyConstants.php, row 102
+// src/Optimize/DbInconsistencyConstants.php, row 136
 "Found %1 Non ASCII" => "Nalezeno %1 ne-ASCII",
 
-// src/Optimize/DbInconsistencyConstants.php, row 107
+// src/Optimize/DbInconsistencyConstants.php, row 139
+"Spaces around the group name - rename the group" => "",
+
+// src/Optimize/DbInconsistencyConstants.php, row 148
 "Not used constant group" => "Nepou\x9Eit\xE1 skupina konstant",
 
-// src/Optimize/DbInconsistencyConstants.php, row 112
+// src/Optimize/DbInconsistencyConstants.php, row 153
 "Found %1 unused constant groups" => "Nalezeno %1 nepou\x9Eit\xFDch skupin konstant",
 
-// src/Optimize/DbInconsistencyConstants.php, row 125
+// src/Optimize/DbInconsistencyConstants.php, row 165, 171
 "Deleted %1 constants in %2 (%3) unused constant groups" => "Smaz\xE1no %1 konstant v %2 (%3) nepou\x9Eit\xFDch skupin\xE1ch konstant",
 
 // src/Optimize/DbRelationDups.php, row 23
@@ -14852,10 +15079,10 @@ return [
 // src/Optimize/DebuglogLeftover.php, row 67
 "No {debuglog} found in code points, no DEBUG rows logged in the last 24 hours" => "\x8E\xE1dn\xFD {debuglog} v k\xF3du, za posledn\xEDch 24 hodin nezalogov\xE1ny \x9E\xE1dn\xE9 \xF8\xE1dky DEBUG", // ai 2026-10
 
-// src/Optimize/DropBackupTables.php, row 20
+// src/Optimize/DropBackupTables.php, row 18
 "Delete backup tables" => "Smazat z\xE1lo\x9En\xED tabulky",
 
-// src/Optimize/DropBackupTables.php, row 28
+// src/Optimize/DropBackupTables.php, row 26
 "Deletes all the current backup tables (bck_slice, bck_item, ...)." => "Sma\x9Ee v\x9Aechny sou\xE8asn\xE9 z\xE1lo\x9En\xED tabulky (bck_slice, bck_item, ...).",
 
 // src/Optimize/FieldDuplicates.php, row 18
@@ -15214,43 +15441,43 @@ return [
 // src/Optimize/ReadersLogin2id.php, row 98
 "Column item.edited_by updated for %1 (id: %2)." => "Sloupec item.edited_by aktualizov\xE1n pro %1 (id: %2).",
 
-// src/Optimize/RedefineCoreConstants.php, row 20
+// src/Optimize/RedefineCoreConstants.php, row 23
 "Redefine core constants" => "P\xF8edefinovat z\xE1kladn\xED konstanty",
 
-// src/Optimize/RedefineCoreConstants.php, row 28
+// src/Optimize/RedefineCoreConstants.php, row 31
 "Updates core constants - like Code-pages, Language Constants and AA Bins" => "Aktualizuje z\xE1kladn\xED konstanty - jako znakov\xE9 sady (Code-pages), jazykov\xE9 konstanty a AA Bins",
 
-// src/Optimize/RedefineCoreConstants.php, row 48
+// src/Optimize/RedefineCoreConstants.php, row 51
 "Code-pages constants (lt_codepages) are not up-to-date - found: %1 from 9" => "Konstanty znakov\xFDch sad (lt_codepages) nejsou aktu\xE1ln\xED - nalezeno: %1 z 9",
 
-// src/Optimize/RedefineCoreConstants.php, row 55
+// src/Optimize/RedefineCoreConstants.php, row 58
 "Language constants (lt_languages) are not up-to-date - found: %1 from 46" => "Jazykov\xE9 konstanty (lt_languages) nejsou aktu\xE1ln\xED - nalezeno: %1 z 46",
 
-// src/Optimize/RedefineCoreConstants.php, row 62
+// src/Optimize/RedefineCoreConstants.php, row 65
 "AA Bins constants (AA_Core_Bins....) are not up-to-date - found: %1 from 3" => "Konstanty AA Bins (AA_Core_Bins....) nejsou aktu\xE1ln\xED - nalezeno: %1 z 3",
 
-// src/Optimize/RedefineCoreConstants.php, row 69
+// src/Optimize/RedefineCoreConstants.php, row 72
 "APC-wide categories (lt_apcCategories) are not up-to-date - found: %1 from 82" => "Kategorie spole\xE8n\xE9 pro APC (lt_apcCategories) nejsou aktu\xE1ln\xED - nalezeno: %1 z 82",
 
-// src/Optimize/RedefineCoreConstants.php, row 83
+// src/Optimize/RedefineCoreConstants.php, row 86
 "Deleting Code-pages, Language Constants, AA Bins constants and APC-wide categories" => "Maz\xE1n\xED znakov\xFDch sad, jazykov\xFDch konstant, konstant AA Bins a kategori\xED spole\xE8n\xFDch pro APC",
 
-// src/Optimize/RedefineCoreConstants.php, row 87
+// src/Optimize/RedefineCoreConstants.php, row 90
 "Recreate Code-pages" => "Znovu vytvo\xF8it znakov\xE9 sady (Code-pages)",
 
-// src/Optimize/RedefineCoreConstants.php, row 98
+// src/Optimize/RedefineCoreConstants.php, row 101
 "Recreate Languages" => "Znovu vytvo\xF8it jazyky",
 
-// src/Optimize/RedefineCoreConstants.php, row 146
+// src/Optimize/RedefineCoreConstants.php, row 149
 "Recreate AA Bins" => "Znovu vytvo\xF8it AA Bins",
 
-// src/Optimize/RedefineCoreConstants.php, row 151
+// src/Optimize/RedefineCoreConstants.php, row 154
 "APC wide categories" => "Kategorie spole\xE8n\xE9 pro APC",
 
-// src/Optimize/RedefineCoreConstants.php, row 235
+// src/Optimize/RedefineCoreConstants.php, row 238
 "Make sure, the constants are registered" => "Ov\xEC\xF8it, \x9Ee jsou konstanty registrov\xE1ny",
 
-// src/Optimize/RedefineCoreConstants.php, row 244
+// src/Optimize/RedefineCoreConstants.php, row 247
 "Redefine core constants - done." => "P\xF8edefinov\xE1n\xED z\xE1kladn\xEDch konstant - hotovo.",
 
 // src/Optimize/RedefineFieldTemplates.php, row 45
@@ -15468,21 +15695,6 @@ return [
 // src/Optimize/RequiredChecboxes.php, row 70
 "OK - There is no required checkbox field" => "OK - \x9E\xE1dn\xE9 povinn\xE9 za\x9Akrt\xE1vac\xED pol\xED\xE8ko neexistuje",
 
-// src/Optimize/RestoreBckTables.php, row 22
-"Restore data from backup tables" => "Obnovit data ze z\xE1lo\x9En\xEDch tabulek",
-
-// src/Optimize/RestoreBckTables.php, row 30
-"Deletes all the current tables (slice, item, ...) where we have bck_table and renames all backup tables (bck_slice, bck_item, ...) to right names (slice, item, ...)." => "Sma\x9Ee v\x9Aechny sou\xE8asn\xE9 tabulky (slice, item, ...), ke kter\xFDm existuje bck_ tabulka, a p\xF8ejmenuje v\x9Aechny z\xE1lo\x9En\xED tabulky (bck_slice, bck_item, ...) na spr\xE1vn\xE1 jm\xE9na (slice, item, ...).",
-
-// src/Optimize/RestoreBckTables.php, row 42
-"The bck_ tables do not exist (or at least bck_content table)" => "Tabulky bck_ neexistuj\xED (nebo alespo\xF2 tabulka bck_content)",
-
-// src/Optimize/RestoreBckTables.php, row 61
-"There is no bck_%1 table - %1 not restored." => "Tabulka bck_%1 neexistuje - %1 nebyla obnovena.",
-
-// src/Optimize/RestoreBckTables.php, row 64
-"Replace table bck_%1 -> %1" => "Nahrazen\xED tabulky bck_%1 -> %1",
-
 // src/Optimize/SeoDuplicates.php, row 44
 "SEO name duplicates" => "Duplicitn\xED SEO jm\xE9na",
 
@@ -15525,148 +15737,148 @@ return [
 // src/Optimize/StateCheckItem.php, row 73
 "now" => "nyn\xED", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 220
+// src/Optimize/StateCheckModel.php, row 223
 "Warning" => "Varov\xE1n\xED", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 221
+// src/Optimize/StateCheckModel.php, row 224
 "Advice" => "Doporu\xE8en\xED", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 232
+// src/Optimize/StateCheckModel.php, row 235
 "Back again" => "Vr\xE1tilo se", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 233
+// src/Optimize/StateCheckModel.php, row 236
 "Not verified" => "Neov\xEC\xF8eno", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 234, 293
+// src/Optimize/StateCheckModel.php, row 237, 296
 "Muted" => "Ztlumeno", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 259
+// src/Optimize/StateCheckModel.php, row 262
 "%1 d" => "%1 d", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 260
+// src/Optimize/StateCheckModel.php, row 263
 "%1 w" => "%1 t\xFDd.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 261
+// src/Optimize/StateCheckModel.php, row 264
 "%1 mo" => "%1 m\xECs.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 262
+// src/Optimize/StateCheckModel.php, row 265
 "%1 y" => "%1 r.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 270
+// src/Optimize/StateCheckModel.php, row 273
 "Since" => "Od", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 290
+// src/Optimize/StateCheckModel.php, row 293
 "New findings" => "Nov\xE1 zji\x9At\xECn\xED", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 291
+// src/Optimize/StateCheckModel.php, row 294
 "Ongoing" => "Trvaj\xEDc\xED", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 292
+// src/Optimize/StateCheckModel.php, row 295
 "Not verified now" => "Nyn\xED neov\xEC\xF8eno", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 294
+// src/Optimize/StateCheckModel.php, row 297
 "Passed checks" => "\xDAsp\xEC\x9An\xE9 kontroly", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 305
+// src/Optimize/StateCheckModel.php, row 308
 "Not there at the daily snapshot of %1 (nightly test: at its previous run), or back after it was resolved or had gone." => "Nebyla v denn\xEDm sn\xEDmku z %1 (no\xE8n\xED test: p\xF8i jeho p\xF8edchoz\xEDm b\xEChu), nebo se vr\xE1tila pot\xE9, co byla vy\xF8e\x9Aena nebo zmizela.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 306
+// src/Optimize/StateCheckModel.php, row 309
 "There is no daily snapshot to compare with yet, so every problem found counts as new." => "Zat\xEDm nen\xED denn\xED sn\xEDmek k porovn\xE1n\xED, tak\x9Ee ka\x9Ed\xFD nalezen\xFD probl\xE9m se po\xE8\xEDt\xE1 jako nov\xFD.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 308
+// src/Optimize/StateCheckModel.php, row 311
 "Already there at the daily snapshot of %1 (nightly test: at its previous run), and still there." => "Byla u\x9E v denn\xEDm sn\xEDmku z %1 (no\xE8n\xED test: p\xF8i jeho p\xF8edchoz\xEDm b\xEChu) a st\xE1le trvaj\xED.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 309
+// src/Optimize/StateCheckModel.php, row 312
 "Already there at the previous run of the nightly test, and still there." => "Byla u\x9E p\xF8i p\xF8edchoz\xEDm b\xEChu no\xE8n\xEDho testu a st\xE1le trvaj\xED.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 311
+// src/Optimize/StateCheckModel.php, row 314
 "Hidden on purpose: resolved by a note, or a known issue of the nightly test. Each says why." => "Skryto z\xE1m\xECrn\xEC: vy\xF8e\x9Aeno pozn\xE1mkou, nebo zn\xE1m\xFD probl\xE9m no\xE8n\xEDho testu. U ka\x9Ed\xE9ho je uvedeno pro\xE8.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 312
+// src/Optimize/StateCheckModel.php, row 315
 "Ran now and found nothing." => "Prob\xEChly nyn\xED a nic nena\x9Aly.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 313
+// src/Optimize/StateCheckModel.php, row 316
 "What this installation runs on - for reference, nothing to fix." => "Na \xE8em tato instalace b\xEC\x9E\xED \x96 pro informaci, nic k oprav\xEC.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 374
+// src/Optimize/StateCheckModel.php, row 377
 "%1 new" => "Nov\xFDch: %1", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 374
+// src/Optimize/StateCheckModel.php, row 377
 "Nothing new" => "Nic nov\xE9ho", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 374
+// src/Optimize/StateCheckModel.php, row 377
 "%1 ongoing" => "trvaj\xEDc\xEDch: %1", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 374
+// src/Optimize/StateCheckModel.php, row 377
 "nothing ongoing" => "nic trvaj\xEDc\xEDho", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 375
+// src/Optimize/StateCheckModel.php, row 378
 "%1 problems, %2 warnings, %3 recommendations" => "probl\xE9my: %1, varov\xE1n\xED: %2, doporu\xE8en\xED: %3", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 376
+// src/Optimize/StateCheckModel.php, row 379
 "%1 checks not verified now" => "nyn\xED neov\xEC\xF8en\xFDch kontrol: %1", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 376
+// src/Optimize/StateCheckModel.php, row 379
 "every check verified now" => "v\x9Aechny kontroly nyn\xED ov\xEC\xF8eny", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 377
+// src/Optimize/StateCheckModel.php, row 380
 "%1 muted" => "ztlumen\xFDch: %1", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 377
+// src/Optimize/StateCheckModel.php, row 380
 "nothing muted" => "nic ztlumen\xE9ho", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 378
+// src/Optimize/StateCheckModel.php, row 381
 "%1 checks passed" => "kontrol v po\xF8\xE1dku: %1", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 435
+// src/Optimize/StateCheckModel.php, row 438
 "After the fix, press Recheck at this item on the State Check page." => "Po oprav\xEC stiskn\xECte \x84Zkontrolovat znovu\x93 u t\xE9to polo\x9Eky na str\xE1nce \x84Kontrola stavu\x93.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 438, 577
+// src/Optimize/StateCheckModel.php, row 441, 580
 "As of %1." => "Stav k %1.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 535
+// src/Optimize/StateCheckModel.php, row 538
 "Marked resolved by %1 until %2." => "U\x9Eivatel %1 ozna\xE8il jako vy\xF8e\x9Aen\xE9 do %2.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 535
+// src/Optimize/StateCheckModel.php, row 538
 "Marked resolved by %1 for good." => "U\x9Eivatel %1 ozna\xE8il jako trvale vy\xF8e\x9Aen\xE9.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 576
+// src/Optimize/StateCheckModel.php, row 579
 "Press Recheck to run this check now." => "Stiskn\xECte \x84Zkontrolovat znovu\x93 a tato kontrola se hned spust\xED.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 585
+// src/Optimize/StateCheckModel.php, row 588
 "These checks did not run on this load; each row shows the problem as it was last known." => "Tyto kontroly se p\xF8i tomto na\xE8ten\xED str\xE1nky nespustily; ka\x9Ed\xFD \xF8\xE1dek ukazuje probl\xE9m tak, jak byl naposledy zn\xE1m.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 587
+// src/Optimize/StateCheckModel.php, row 590
 "Extended checks: as the daily snapshot of %1 found them." => "Roz\x9A\xED\xF8en\xE9 kontroly: tak, jak je zjistil denn\xED sn\xEDmek z %1.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 591
+// src/Optimize/StateCheckModel.php, row 594
 "Nightly test: the types missing from its latest full run, as their own last run found them." => "No\xE8n\xED test: typy chyb\xECj\xEDc\xED v jeho posledn\xEDm \xFApln\xE9m b\xEChu, tak, jak je zjistil jejich vlastn\xED posledn\xED b\xECh.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 592
+// src/Optimize/StateCheckModel.php, row 595
 "Nightly test: its latest full run is from %1, older than %2 h, so every type shows its own last run." => "No\xE8n\xED test: jeho posledn\xED \xFApln\xFD b\xECh je z %1, star\x9A\xED ne\x9E %2 h, tak\x9Ee ka\x9Ed\xFD typ ukazuje sv\xF9j vlastn\xED posledn\xED b\xECh.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 593
+// src/Optimize/StateCheckModel.php, row 596
 "Nightly test: no full run in the last 40 days, so every type shows its own last run." => "No\xE8n\xED test: za posledn\xEDch 40 dn\xED \x9E\xE1dn\xFD \xFApln\xFD b\xECh, tak\x9Ee ka\x9Ed\xFD typ ukazuje sv\xF9j vlastn\xED posledn\xED b\xECh.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 611
+// src/Optimize/StateCheckModel.php, row 614
 "%1 extended checks did not run now; they passed at the last daily snapshot, %2: %3." => "Nyn\xED se nespustily roz\x9A\xED\xF8en\xE9 kontroly (%1); v posledn\xEDm denn\xEDm sn\xEDmku, %2, byly v po\xF8\xE1dku: %3.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 612
+// src/Optimize/StateCheckModel.php, row 615
 "%1 extended checks did not run now, and there is no daily snapshot yet: %2." => "Nyn\xED se nespustily roz\x9A\xED\xF8en\xE9 kontroly (%1) a denn\xED sn\xEDmek zat\xEDm nen\xED: %2.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 613
+// src/Optimize/StateCheckModel.php, row 616
 "%1 slow checks did not run now; they are never part of the daily snapshot: %2." => "Nyn\xED se nespustily pomal\xE9 kontroly (%1); nikdy nejsou sou\xE8\xE1st\xED denn\xEDho sn\xEDmku: %2.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 614
+// src/Optimize/StateCheckModel.php, row 617
 "%1 checks of the nightly test found nothing when they last ran: %2." => "Kontroly no\xE8n\xEDho testu (%1) p\xF8i sv\xE9m posledn\xEDm b\xEChu nic nena\x9Aly: %2.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 691
+// src/Optimize/StateCheckModel.php, row 694
 "After the fix, open a finding below and press its Recheck." => "Po oprav\xEC otev\xF8ete zji\x9At\xECn\xED n\xED\x9Ee a stiskn\xECte u n\xECj \x84Zkontrolovat znovu\x93.", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 708
+// src/Optimize/StateCheckModel.php, row 711
 "%1 \xE2\x80\x94 %2 findings" => "%1 \x97 zji\x9At\xECn\xED: %2", // ai 2026-10
 
-// src/Optimize/StateCheckModel.php, row 709
+// src/Optimize/StateCheckModel.php, row 712
 "%1 \xE2\x80\x94 %2 findings, most often on %3" => "%1 \x97 zji\x9At\xECn\xED: %2, nej\xE8ast\xECji na %3", // ai 2026-10
 
 // src/Optimize/TrimFieldValues.php, row 39
@@ -15693,44 +15905,38 @@ return [
 // src/Optimize/TrimFieldValues.php, row 140
 "%1 items to trim, e.g. %2" => "\xC8l\xE1nk\xF9 k o\xF8\xEDznut\xED: %1, nap\xF8. %2", // ai 2026-10
 
-// src/Optimize/UpdateDbStructure.php, row 23
+// src/Optimize/UpdateDbStructure.php, row 39
 "Update database structure" => "Aktualizovat strukturu datab\xE1ze",
 
-// src/Optimize/UpdateDbStructure.php, row 31
-"Updates the database structure for AA. It checks all the tables in current system and compares them with the newest database structure. The new table is created as tmp_*, then the content from old table is copied and if everything is OK, then the old table is renamed to bck_* and tmp_* is renamed to new table. (new version based on the metabase structure)" => "Aktualizuje strukturu datab\xE1ze AA. Zkontroluje v\x9Aechny tabulky v sou\xE8asn\xE9m syst\xE9mu a porovn\xE1 je s nejnov\xECj\x9A\xED strukturou datab\xE1ze. Nov\xE1 tabulka se vytvo\xF8\xED jako tmp_*, pak se zkop\xEDruje obsah ze star\xE9 tabulky, a pokud je v\x9Ae v po\xF8\xE1dku, star\xE1 tabulka se p\xF8ejmenuje na bck_* a tmp_* se p\xF8ejmenuje na novou tabulku. (nov\xE1 verze zalo\x9Een\xE1 na struktu\xF8e metabase)",
+// src/Optimize/UpdateDbStructure.php, row 47
+"Compares all the tables with the AA template of the database structure. Repair creates the missing tables and changes the differing ones in place (ALTER TABLE) - the data and the writes during the change stay. Tables, columns and indexes the template does not know and columns the template would narrow are only listed. On a big table the change takes minutes - run it when the traffic is low." => "",
 
-// src/Optimize/UpdateDbStructure.php, row 66
-"<em>Tables %1 are identical.</em><br>" => "<em>Tabulky %1 jsou shodn\xE9.</em><br>",
+// src/Optimize/UpdateDbStructure.php, row 74
+"Table %1 is missing." => "",
 
-// src/Optimize/UpdateDbStructure.php, row 68
-"<em>Table <b>%1</b> is <b>not needed</b>. You can <b>manually</b> delete it.</em><br>" => "<em>Tabulka <b>%1</b> <b>nen\xED pot\xF8eba</b>. M\xF9\x9Eete ji <b>ru\xE8n\xEC</b> smazat.</em><br>",
+// src/Optimize/UpdateDbStructure.php, row 76
+"Table %1 differs: %2" => "",
 
-// src/Optimize/UpdateDbStructure.php, row 72, 104
-"<em>Table <b>%1</b> is <b>new</b>.</em><br>" => "<em>Tabulka <b>%1</b> je <b>nov\xE1</b>.</em><br>",
+// src/Optimize/UpdateDbStructure.php, row 83
+"OK - all the tables have the structure of the template" => "",
 
-// src/Optimize/UpdateDbStructure.php, row 94
-"Tables %1 are identical. Skipping." => "Tabulky %1 jsou shodn\xE9. P\xF8eskakuji.",
+// src/Optimize/UpdateDbStructure.php, row 110
+"Table %1 is not in the template - you can delete it manually." => "",
 
-// src/Optimize/UpdateDbStructure.php, row 99
-"Table <b>%1</b> is <b>not needed</b>. You can <b>manually</b> delete it. Skipping.</em><br>" => "Tabulka <b>%1</b> <b>nen\xED pot\xF8eba</b>. M\xF9\x9Eete ji <b>ru\xE8n\xEC</b> smazat. P\xF8eskakuji.</em><br>",
+// src/Optimize/UpdateDbStructure.php, row 113
+"Table %1 has columns or indexes the template does not know - left as they are; delete them manually, if nothing uses them: %2" => "",
 
-// src/Optimize/UpdateDbStructure.php, row 106
-"<em>Updating table <b>%1</b>.</em><br>" => "<em>Aktualizuji tabulku <b>%1</b>.</em><br>",
+// src/Optimize/UpdateDbStructure.php, row 116
+"Table %1 keeps the columns the template would narrow or change to another type, and the indexes over them - change them manually, if the data allow it: %2" => "",
 
-// src/Optimize/UpdateDbStructure.php, row 115
-"Deleting temporary table tmp_%1, if it exists." => "Maz\xE1n\xED do\xE8asn\xE9 tabulky tmp_%1, pokud existuje.",
+// src/Optimize/UpdateDbStructure.php, row 140
+"Table %1 (%2 MB) not changed: %3. Run it when the traffic is low: %4" => "",
 
-// src/Optimize/UpdateDbStructure.php, row 117
-"Creating temporary table tmp_%1." => "Vytv\xE1\xF8en\xED do\xE8asn\xE9 tabulky tmp_%1.",
+// src/Optimize/UpdateDbStructure.php, row 156
+"Table %1 not changed - other queries are using it. Try it again later." => "",
 
-// src/Optimize/UpdateDbStructure.php, row 122
-"Creating \"old\" data table %1 if not exists." => "Vytv\xE1\xF8en\xED \"star\xE9\" datov\xE9 tabulky %1, pokud neexistuje.",
-
-// src/Optimize/UpdateDbStructure.php, row 127
-"copying old values to new table %1 -> tmp_%1" => "kop\xEDrov\xE1n\xED star\xFDch hodnot do nov\xE9 tabulky %1 -> tmp_%1",
-
-// src/Optimize/UpdateDbStructure.php, row 141
-"backup old table %1 -> bck_%1 and use new tables instead tmp_%1 -> %1" => "z\xE1loha star\xE9 tabulky %1 -> bck_%1 a nasazen\xED nov\xFDch tabulek tmp_%1 -> %1",
+// src/Optimize/UpdateDbStructure.php, row 157
+"Table %1 not changed - the database refused the change: %2" => "",
 
 // src/Passkey/Notice.php, row 23
 "A passkey was added to your account" => "K va\x9Aemu \xFA\xE8tu byl p\xF8id\xE1n p\xF8\xEDstupov\xFD kl\xED\xE8", // ai 2026-11
@@ -16021,7 +16227,7 @@ return [
 // src/Widget/ChbWidget.php, row 80
 "Check Box" => "Za\x9Akrt\xE1vac\xED pol\xED\xE8ko",
 
-// src/Widget/CodWidget.php, row 23
+// src/Widget/CodWidget.php, row 26
 "Code editor" => "Editor k\xF3du",
 
 // src/Widget/EdtWidget.php, row 23
@@ -16042,7 +16248,7 @@ return [
 "Text Field" => "Textov\xE9 pole",
 
 // src/Widget/FldWidget.php, row 166
-// src/Widget/TxtWidget.php, row 247
+// src/Widget/TxtWidget.php, row 253
 "translate from" => "p\xF8elo\x9Eit z",
 
 // src/Widget/GpsWidget.php, row 34
@@ -16092,7 +16298,7 @@ return [
 
 // src/Widget/MflWidget.php, row 103
 // src/Widget/RioWidget.php, row 124
-// src/Widget/TxtWidget.php, row 110
+// src/Widget/TxtWidget.php, row 116
 // src/Widget/Widget.php, row 444
 "To save changes click here or outside the field." => "Zm\xECny ulo\x9E\xEDte kliknut\xEDm sem nebo mimo pol\xED\xE8ko.",
 

@@ -42,7 +42,7 @@ return [
 "For a new periodic task prefer %1 - they run from the queue too, with no system cron row to keep." => "",
 
 // admin/aa_cron.php, row 104
-// include/menu.php, row 174
+// include/menu.php, row 175
 // include/menu_util.php, row 75
 "Planned Tasks" => "",
 
@@ -99,6 +99,8 @@ return [
 // admin/console.php, row 73
 // admin/fileman.php, row 110
 // admin/se_fulltext.php, row 80
+// admin/se_keys.php, row 71
+// admin/se_sets.php, row 82
 // admin/slicedel2.php, row 70
 // admin/um_passkeys.php, row 73
 // admin/um_passwd.php, row 80
@@ -124,6 +126,7 @@ return [
 
 // admin/aa_optimize.php, row 129
 // admin/aa_statecheck.php, row 139
+// central/index.php, row 178
 "Repair" => "",
 
 // admin/aa_optimize.php, row 145
@@ -233,7 +236,7 @@ return [
 // src/Optimize/CheckIsdsViews.php, row 132
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 97
 // src/Optimize/CheckLoginAddresses.php, row 90, 103
-// src/Optimize/CheckObjectFormRefusals.php, row 106
+// src/Optimize/CheckObjectFormRefusals.php, row 108
 // src/Optimize/CheckPasskeys.php, row 89
 // src/Optimize/CheckPhpFatals.php, row 68
 // src/Optimize/CheckQueue.php, row 89, 99
@@ -278,11 +281,12 @@ return [
 
 // admin/aa_security.php, row 206
 // admin/se_csv_import2.php, row 395
+// admin/se_keys.php, row 82
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
 // src/Widget/MflWidget.php, row 103
 // src/Widget/RioWidget.php, row 124
-// src/Widget/TxtWidget.php, row 110
+// src/Widget/TxtWidget.php, row 116
 // src/Widget/Widget.php, row 444
 "Save" => "",
 
@@ -564,7 +568,7 @@ return [
 // admin/se_forms.php, row 50
 // admin/se_taskmanager.php, row 77
 // admin/se_tasks.php, row 44
-// include/metabase.class.php, row 1700
+// include/metabase.class.php, row 1670
 "Manage %1" => "",
 
 // admin/aa_tasks.php, row 46
@@ -609,9 +613,9 @@ return [
 // admin/slicedit.php, row 249
 // central/installapp.php, row 1357, 1437, 1472
 // include/itemfunc.php, row 197
-// include/logs.php, row 1224
+// include/logs.php, row 1226
 // include/menu.php, row 134
-// include/slice.class.php, row 590
+// include/slice.class.php, row 600
 // include/sliceadd.php, row 54, 79
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 80
@@ -636,17 +640,18 @@ return [
 // central/installapp.php, row 1271
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckCkeditorUse.php, row 98
-// src/Optimize/CheckObjectFormRefusals.php, row 96
+// src/Optimize/CheckCredentials.php, row 137
+// src/Optimize/CheckObjectFormRefusals.php, row 98
 "Module" => "",
 
 // admin/aafinder.php, row 144, 145, 146, 147
 // include/um_util.php, row 102
-// src/Optimize/CheckObjectFormRefusals.php, row 97
+// src/Optimize/CheckObjectFormRefusals.php, row 99
 "Object" => "",
 
 // admin/aafinder.php, row 150
 // include/itemfunc.php, row 306
-// include/logs.php, row 365
+// include/logs.php, row 367
 // src/AA_Plannedtask.php, row 204
 "Log" => "",
 
@@ -660,7 +665,7 @@ return [
 // admin/aafinder.php, row 451, 503
 // admin/itemhistory.php, row 47
 // include/itemfunc.php, row 82, 83, 286, 408
-// include/menu.php, row 164
+// include/menu.php, row 165
 // include/menu_util.php, row 84
 "History" => "",
 
@@ -695,7 +700,7 @@ return [
 
 // admin/aafinder.php, row 483, 496
 // include/itemfunc.php, row 195
-// include/menu.php, row 145
+// include/menu.php, row 146
 "Views" => "",
 
 // admin/aafinder.php, row 485, 498
@@ -849,6 +854,7 @@ return [
 // include/searchlib.php, row 446
 // src/Optimize/CheckAjaxUnsigned.php, row 81
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
+// src/Optimize/CheckCredentials.php, row 139
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
 // src/Optimize/CheckRelatedSlices.php, row 77
 // src/Optimize/CheckRequiredSettings.php, row 69
@@ -899,7 +905,7 @@ return [
 "HTML output" => "",
 
 // admin/console.php, row 73, 75
-// central/optimize.php, row 209
+// central/optimize.php, row 210
 // src/Optimize/AbstractOptimize.php, row 178
 "Result" => "",
 
@@ -914,9 +920,9 @@ return [
 
 // admin/constants_sel.php, row 110
 // admin/prev_navigation.php, row 57
-// central/optimize.php, row 247
+// central/optimize.php, row 248
 // src/Manageraction/Central_Linkcheck.php, row 42
-// src/Optimize/StateCheckModel.php, row 222
+// src/Optimize/StateCheckModel.php, row 225
 "OK" => "",
 
 // admin/discedit.php, row 59
@@ -951,7 +957,7 @@ return [
 "Author" => "",
 
 // admin/discedit.php, row 133
-// include/logs.php, row 905, 1320
+// include/logs.php, row 907, 1322
 "IP Address" => "",
 
 // admin/discedit.php, row 134
@@ -978,9 +984,9 @@ return [
 // include/field.class.php, row 749
 // include/filedit.php, row 113
 // include/formutil.php, row 1821, 3428
-// include/metabase.class.php, row 1642
+// include/metabase.class.php, row 1612
 // include/mlx.php, row 373
-// include/statestore.php, row 1143
+// include/statestore.php, row 1334
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 141
 // src/Optimize/CheckImports.php, row 215
@@ -1028,8 +1034,8 @@ return [
 
 // admin/discedit2.php, row 92, 146
 // admin/write_mail.php, row 123, 267
-// include/logs.php, row 1071
-// include/mail.php, row 663
+// include/logs.php, row 1073
+// include/mail.php, row 709
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "",
 
@@ -1081,7 +1087,7 @@ return [
 // admin/se_filters.php, row 183
 // admin/slicedit.php, row 141, 147
 // include/exporter.class.php, row 511
-// include/menu.php, row 192
+// include/menu.php, row 193
 // include/menu_util.php, row 122
 // src/Central/FindingText.php, row 416
 // src/Module/Poll/Menu.php, row 61
@@ -1113,7 +1119,7 @@ return [
 
 // admin/fileman.php, row 129
 // include/filedit.php, row 67
-// include/menu.php, row 170
+// include/menu.php, row 171
 "File Manager" => "",
 
 // admin/fileman.php, row 131
@@ -1194,7 +1200,7 @@ return [
 
 // admin/itemstats.php, row 41
 // include/itemfunc.php, row 87, 492
-// include/menu.php, row 165
+// include/menu.php, row 166
 // include/menu_util.php, row 83
 // src/Util/Adminlink.php, row 137
 "Statistics" => "",
@@ -1421,7 +1427,7 @@ return [
 "message to show in place of slice.php, if no item matches the query" => "",
 
 // admin/se_constant.php, row 95, 186
-// include/constedit_util.php, row 602, 717
+// include/constedit_util.php, row 602, 716
 "Wrong constant group id" => "",
 
 // admin/se_constant.php, row 119
@@ -1437,7 +1443,7 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1211
+// include/logs.php, row 1213
 // include/se_users.php, row 180
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
@@ -1600,7 +1606,7 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1241
+// include/logs.php, row 1243
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
 // src/Optimize/CheckIsdsAccounts.php, row 262, 331
@@ -1678,8 +1684,8 @@ return [
 
 // admin/se_csv_import2.php, row 415
 // admin/search_replace.php, row 185
-// include/metabase.class.php, row 1667
-// include/statestore.php, row 1081, 1418
+// include/metabase.class.php, row 1637
+// include/statestore.php, row 1272, 1632
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 136, 166
 // src/Import/DetailCatalog.php, row 169
@@ -1764,7 +1770,7 @@ return [
 "Import: %1" => "",
 
 // admin/se_dataimports.php, row 40
-// include/menu.php, row 157
+// include/menu.php, row 158
 // include/menu_util.php, row 92
 // src/Optimize/CheckImports.php, row 35, 215
 "Imports" => "",
@@ -1842,7 +1848,7 @@ return [
 // central/installapp.php, row 831, 1271
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 560
+// include/logs.php, row 562
 // include/se_users.php, row 180
 // src/Isds/Registry/Page.php, row 512
 // src/Widget/Widget.php, row 752
@@ -2005,7 +2011,7 @@ return [
 "No category defined" => "",
 
 // admin/se_filters.php, row 258
-// src/Manager.php, row 1415
+// src/Manager.php, row 1409
 "Select all" => "",
 
 // admin/se_filters.php, row 320
@@ -2073,7 +2079,7 @@ return [
 // include/perm_sql.php, row 381, 440, 482
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
-// src/Optimize/CheckObjectFormRefusals.php, row 101
+// src/Optimize/CheckObjectFormRefusals.php, row 103
 // src/Optimize/CheckOptimizeRuns.php, row 56
 "User" => "",
 
@@ -2169,7 +2175,7 @@ return [
 
 // admin/se_inputform.php, row 393
 // admin/se_view.php, row 485
-// include/slice.class.php, row 1327
+// include/slice.class.php, row 1360
 "Show History" => "",
 
 // admin/se_inputform.php, row 397
@@ -2189,8 +2195,8 @@ return [
 "Choose a Constant Group or a Slice." => "",
 
 // admin/se_inputform.php, row 424, 440, 451, 479, 522
-// include/logs.php, row 640
-// src/Import/DetailConfig.php, row 360
+// include/logs.php, row 642
+// src/Import/DetailConfig.php, row 361
 // src/Util/Paramwizard.php, row 154
 "Parameters" => "",
 
@@ -2319,9 +2325,10 @@ return [
 "Node" => "",
 
 // admin/se_inter_import.php, row 96
-// central/optimize.php, row 170
+// admin/se_keys.php, row 89
+// central/optimize.php, row 171
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailConfig.php, row 283
 // src/Import/DetailPage.php, row 401
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Util/Note.php, row 64
@@ -2334,7 +2341,7 @@ return [
 "No remote imports into the slice" => "",
 
 // admin/se_inter_import.php, row 104
-// include/menu.php, row 154
+// include/menu.php, row 155
 "Inter Node Import" => "",
 
 // admin/se_inter_import.php, row 105
@@ -2386,13 +2393,13 @@ return [
 "You do not have permissions to pair the items of this slice with the register of data boxes" => "",
 
 // admin/se_isds_registry.php, row 66
-// include/menu.php, row 167
+// include/menu.php, row 168
 // src/Isds/SliceRules.php, row 180
 // src/Optimize/CheckIsdsRegistry.php, row 167
 "Data boxes from the register" => "",
 
 // admin/se_javascript.php, row 68
-// include/menu.php, row 169
+// include/menu.php, row 170
 "Field Triggers" => "",
 
 // admin/se_javascript.php, row 74
@@ -2424,6 +2431,40 @@ return [
 
 // admin/se_javascript.php, row 99
 "Triggers" => "",
+
+// admin/se_keys.php, row 63
+"You do not have permissions to change the keys of services here" => "",
+
+// admin/se_keys.php, row 79, 83
+// include/menu.php, row 138
+// src/Optimize/CheckCredentials.php, row 25
+"Keys of services" => "",
+
+// admin/se_keys.php, row 84
+"The modules of the website use these keys unless they have their own." => "",
+
+// admin/se_keys.php, row 84
+"Without a key here the key of the website is used, else the key of the server." => "",
+
+// admin/se_keys.php, row 88
+"Used for" => "",
+
+// admin/se_keys.php, row 94
+// include/itemfunc.php, row 192
+// src/Optimize/CheckCredentials.php, row 141
+"Expires" => "",
+
+// admin/se_keys.php, row 94
+"With a new key, if the service says so" => "",
+
+// admin/se_keys.php, row 96
+"Remove" => "",
+
+// admin/se_keys.php, row 96
+"Remove the key set here" => "",
+
+// admin/se_keys.php, row 101
+"The module belongs to more websites, so no key of a website is used for it." => "",
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -2712,7 +2753,7 @@ return [
 // admin/se_profile.php, row 210
 // include/formutil.php, row 1270
 // include/transformation.class.php, row 192, 381, 454, 548, 738
-// include/widget.class.php, row 664
+// include/widget.class.php, row 693
 "HTML" => "",
 
 // admin/se_profile.php, row 217
@@ -2776,66 +2817,69 @@ return [
 // src/Util/ChangesMonitor.php, row 509
 "Copy" => "",
 
-// admin/se_sets.php, row 66
+// admin/se_sets.php, row 72
 "You do not have permissions to change sets" => "",
 
-// admin/se_sets.php, row 81
+// admin/se_sets.php, row 94
 "Name %1" => "",
 
-// admin/se_sets.php, row 82
+// admin/se_sets.php, row 95
 "Slice %1" => "",
 
-// admin/se_sets.php, row 83
+// admin/se_sets.php, row 96
 "Condition %1" => "",
 
-// admin/se_sets.php, row 84, 135, 142
+// admin/se_sets.php, row 97, 156, 163
 "Sort %1" => "",
 
-// admin/se_sets.php, row 85
+// admin/se_sets.php, row 98
 "Object ID %1" => "",
 
-// admin/se_sets.php, row 106
+// admin/se_sets.php, row 108
+"Set %1 is not a set of this slice" => "",
+
+// admin/se_sets.php, row 127
 "Sets stored successfully" => "",
 
-// admin/se_sets.php, row 112
+// admin/se_sets.php, row 133
 "Admin - Item Sets" => "",
 
-// admin/se_sets.php, row 119
+// admin/se_sets.php, row 140
 "Sets" => "",
 
-// admin/se_sets.php, row 120
+// admin/se_sets.php, row 141
 "Conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "",
 
-// admin/se_sets.php, row 131
+// admin/se_sets.php, row 152
 // admin/sliceexp_text.php, row 365
 // include/feeding.php, row 471, 528
-// include/statestore.php, row 1081
+// include/statestore.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/AbstractOptimize.php, row 172
 "ID" => "",
 
-// admin/se_sets.php, row 132, 139
+// admin/se_sets.php, row 153, 160
 "Set name %1" => "",
 
-// admin/se_sets.php, row 132, 139
+// admin/se_sets.php, row 153, 160
 "use alphanumeric characters only" => "",
 
-// admin/se_sets.php, row 133, 140
+// admin/se_sets.php, row 154, 161
 "Slices %1" => "",
 
-// admin/se_sets.php, row 133, 140
+// admin/se_sets.php, row 154, 161
 "possibly dash separated" => "",
 
-// admin/se_sets.php, row 134, 141
+// admin/se_sets.php, row 155, 162
 "Conditions %1" => "",
 
-// admin/se_sets.php, row 134, 141
+// admin/se_sets.php, row 155, 162
 "Use \"d-...\" or \"conds[]\" conditions" => "",
 
-// admin/se_sets.php, row 135
+// admin/se_sets.php, row 156
 "Use \"headline.......,publish_date....-\" or \"sort[]\" conditions" => "",
 
-// admin/se_sets.php, row 142
+// admin/se_sets.php, row 163
 "Use \"headline........,publish_date....-\" or \"sort[]\" conditions" => "",
 
 // admin/se_showif.php, row 77
@@ -3015,7 +3059,7 @@ return [
 "Change current permissions" => "",
 
 // admin/se_users.php, row 185
-// central/index.php, row 133
+// central/index.php, row 136
 // include/se_users.php, row 180
 // src/Widget/TfaWidget.php, row 73
 "Username" => "",
@@ -3076,7 +3120,7 @@ return [
 
 // admin/se_view.php, row 545
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1650, 1654
+// include/slice.class.php, row 1689, 1693
 // include/stringexpand.php, row 1891
 "No" => "",
 
@@ -3108,7 +3152,7 @@ return [
 // include/formutil.php, row 1818, 1825
 // src/Import/DetailPage.php, row 353, 706
 // src/Isds/Registry/MatchRow.php, row 85
-// src/Optimize/StateCheckModel.php, row 231
+// src/Optimize/StateCheckModel.php, row 234
 "New" => "",
 
 // admin/se_views.php, row 150
@@ -3137,7 +3181,7 @@ return [
 
 // admin/search_replace.php, row 167
 // central/installapp.php, row 832
-// include/slice.class.php, row 677
+// include/slice.class.php, row 694
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "",
 
@@ -3149,7 +3193,7 @@ return [
 "View items" => "",
 
 // admin/search_replace.php, row 170
-// src/Manager.php, row 1420
+// src/Manager.php, row 1414
 "Selected items" => "",
 
 // admin/search_replace.php, row 180
@@ -3187,7 +3231,7 @@ return [
 // admin/slicewiz.php, row 85
 // admin/um_passwd.php, row 136
 // admin/um_uedit.php, row 332
-// central/index.php, row 134
+// central/index.php, row 137
 // central/installapp.php, row 566
 // include/um_util.php, row 301
 // src/Widget/PwdWidget.php, row 71
@@ -3268,7 +3312,7 @@ return [
 // include/profile.php, row 170
 // include/sliceadd.php, row 71, 85
 // src/Import/DetailCatalog.php, row 179
-// src/Manager.php, row 239, 1272
+// src/Manager.php, row 239, 1266
 "Add" => "",
 
 // admin/slicedel.php, row 51
@@ -3317,7 +3361,7 @@ return [
 "Active with antiSPAM tokens" => "",
 
 // admin/slicedit.php, row 142, 148
-// include/menu.php, row 195
+// include/menu.php, row 196
 // include/menu_util.php, row 123
 // src/Central/FindingText.php, row 416
 // src/Module/Poll/Menu.php, row 64
@@ -3362,6 +3406,7 @@ return [
 // admin/slicedit.php, row 264
 // include/sliceadd.php, row 64
 // src/Central/Difference.php, row 106, 191
+// src/Optimize/CentralTokenColumn.php, row 67
 "Template" => "",
 
 // admin/slicedit.php, row 267
@@ -3716,7 +3761,7 @@ return [
 
 // admin/um_gedit.php, row 312
 // admin/um_uedit.php, row 231, 242
-// include/logs.php, row 922
+// include/logs.php, row 924
 // include/menu_util.php, row 70
 // include/se_users.php, row 136
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -3947,29 +3992,29 @@ return [
 "Show selected users" => "",
 
 // admin/write_mail.php, row 124, 274
-// include/mail.php, row 666
+// include/mail.php, row 710
 "Body" => "",
 
 // admin/write_mail.php, row 125, 275
 "From (email)" => "",
 
 // admin/write_mail.php, row 126, 276
-// include/mail.php, row 668
+// include/mail.php, row 712
 "Reply to (email)" => "",
 
 // admin/write_mail.php, row 127, 277
-// include/mail.php, row 669
+// include/mail.php, row 713
 "Errors to (email)" => "",
 
 // admin/write_mail.php, row 128, 278
 "Sender (email)" => "",
 
 // admin/write_mail.php, row 129, 279
-// include/mail.php, row 658
+// include/mail.php, row 704
 "Language (charset)" => "",
 
 // admin/write_mail.php, row 130, 280
-// include/mail.php, row 656
+// include/mail.php, row 702
 "Use HTML" => "",
 
 // admin/write_mail.php, row 131, 271
@@ -3981,7 +4026,7 @@ return [
 // admin/write_mail.php, row 164
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 385
+// src/Import/DetailConfig.php, row 386
 "Filter" => "",
 
 // admin/write_mail.php, row 188
@@ -4015,7 +4060,7 @@ return [
 "Send this email to other recipients" => "",
 
 // admin/write_mail.php, row 255
-// include/logs.php, row 1070
+// include/logs.php, row 1072
 "Recipients" => "",
 
 // admin/write_mail.php, row 257
@@ -4090,14 +4135,14 @@ return [
 "App" => "",
 
 // central/appstore.php, row 164
-// include/logs.php, row 1212
+// include/logs.php, row 1214
 "Version" => "",
 
 // central/appstore.php, row 164
 // central/installapp.php, row 1357
-// include/menu.php, row 235
+// include/menu.php, row 236
 // include/menu_util.php, row 449, 759
-// include/slice.class.php, row 1415
+// include/slice.class.php, row 1448
 // src/Central/FindingText.php, row 496
 "Alerts" => "",
 
@@ -4160,41 +4205,42 @@ return [
 // include/menu_util.php, row 59
 "Create new" => "",
 
-// central/index.php, row 70
+// central/index.php, row 73
 // central/optimize.php, row 62
 "You do not have permission to manage ActionApps installations" => "",
 
-// central/index.php, row 77
+// central/index.php, row 80
 "The authentication was not performed - start it from the ActionApps Central page" => "",
 
-// central/index.php, row 88
+// central/index.php, row 91
 "Successfully authenticated to %1" => "",
 
-// central/index.php, row 90, 94
+// central/index.php, row 93, 97
 "Authentication failed for %1: %2" => "",
 
-// central/index.php, row 120
+// central/index.php, row 123
+// src/Optimize/CentralTokenColumn.php, row 69
 // src/Optimize/CheckCentralCredentials.php, row 63
 "ActionApps Central" => "",
 
-// central/index.php, row 123
+// central/index.php, row 126
 "Admin Link" => "",
 
-// central/index.php, row 131
+// central/index.php, row 134
 "Authenticate" => "",
 
-// central/index.php, row 135
+// central/index.php, row 138
 "Get Token" => "",
 
-// central/index.php, row 139
+// central/index.php, row 142
 // central/optimize.php, row 153
 // src/Manageraction/Central_Linkcheck.php, row 32
 "Auth" => "",
 
-// central/index.php, row 142
+// central/index.php, row 145
 "Apps" => "",
 
-// central/index.php, row 142
+// central/index.php, row 145
 "Install an app from this AA..." => "",
 
 // central/installapp.php, row 135, 136
@@ -4235,7 +4281,7 @@ return [
 
 // central/installapp.php, row 451
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1213
+// include/logs.php, row 1215
 // src/Import/Definition.php, row 86, 114
 // src/Import/DetailConfig.php, row 171, 185
 // src/Optimize/CheckImports.php, row 177, 179
@@ -4264,7 +4310,7 @@ return [
 "slices and Alerts" => "",
 
 // central/installapp.php, row 484, 1357
-// include/slice.class.php, row 1150
+// include/slice.class.php, row 1167
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4280,7 +4326,7 @@ return [
 "Hold Ctrl to choose more of them." => "",
 
 // central/installapp.php, row 505
-// include/logs.php, row 797, 1255
+// include/logs.php, row 799, 1257
 "Mode" => "",
 
 // central/installapp.php, row 506
@@ -4581,7 +4627,7 @@ return [
 "keep the value of the app" => "",
 
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1650, 1654
+// include/slice.class.php, row 1689, 1693
 // include/stringexpand.php, row 1891
 "Yes" => "",
 
@@ -4597,7 +4643,7 @@ return [
 "Values that hold for the whole slice, not for single items. Leave a field empty to keep the value of the app; you can change them later in the slice under Setting." => "",
 
 // central/installapp.php, row 1184
-// include/menu.php, row 222
+// include/menu.php, row 223
 // src/Optimize/CheckIsdsAccounts.php, row 102, 262, 331
 // src/Optimize/CheckIsdsConf.php, row 115, 122, 217, 237, 306, 307
 // src/Optimize/CheckRequiredSettings.php, row 71
@@ -4667,19 +4713,19 @@ return [
 "Transferring the items" => "",
 
 // central/installapp.php, row 1368
-// central/optimize.php, row 260
+// central/optimize.php, row 261
 // src/Import/RunView.php, row 61, 63
 "Stopped by an error" => "",
 
 // central/installapp.php, row 1369
-// central/optimize.php, row 258
-// include/logs.php, row 799
+// central/optimize.php, row 259
+// include/logs.php, row 801
 // src/Import/RunView.php, row 60
 // src/Optimize/CheckImports.php, row 207, 210
 "Finished" => "",
 
 // central/installapp.php, row 1369
-// central/optimize.php, row 259
+// central/optimize.php, row 260
 "Ended" => "",
 
 // central/installapp.php, row 1380
@@ -4743,12 +4789,12 @@ return [
 "Show the final check" => "",
 
 // central/installapp.php, row 1436
-// central/optimize.php, row 205
+// central/optimize.php, row 206
 // src/Import/DetailPage.php, row 989, 998
 "Continue" => "",
 
 // central/installapp.php, row 1436
-// central/optimize.php, row 206
+// central/optimize.php, row 207
 // src/Import/DetailPage.php, row 1009
 "End" => "",
 
@@ -4773,7 +4819,7 @@ return [
 // central/optimize.php, row 85
 "An AA may still be asked - press Continue again in a few minutes." => "",
 
-// central/optimize.php, row 86, 186
+// central/optimize.php, row 86, 187
 "No such run." => "",
 
 // central/optimize.php, row 87
@@ -4794,7 +4840,7 @@ return [
 // central/optimize.php, row 140
 "Run an Optimize task on several AAs" => "",
 
-// central/optimize.php, row 148, 170
+// central/optimize.php, row 148, 171
 // src/AA_Plannedtask.php, row 71, 182
 // src/Optimize/CheckOptimizeRuns.php, row 55
 // src/Optimize/CheckQueue.php, row 98, 178
@@ -4809,24 +4855,24 @@ return [
 // central/optimize.php, row 151
 "Repair tests first, repairs only where the test fails, then tests again." => "",
 
-// central/optimize.php, row 153, 209
-// include/logs.php, row 723
+// central/optimize.php, row 153, 210
+// include/logs.php, row 725
 // include/menu_util.php, row 45
 // src/Optimize/CheckCentralCredentials.php, row 51
 // src/Optimize/CheckEnvironment.php, row 50
 "AA" => "",
 
-// central/optimize.php, row 158
+// central/optimize.php, row 159
 "An AA without a valid token answers nothing - get its token in the Central list first (it lasts a day)." => "",
 
-// central/optimize.php, row 159
+// central/optimize.php, row 160
 "Start" => "",
 
-// central/optimize.php, row 170
+// central/optimize.php, row 171
 "Last runs" => "",
 
-// central/optimize.php, row 170
-// include/logs.php, row 798
+// central/optimize.php, row 171
+// include/logs.php, row 800
 // src/Import/DetailPage.php, row 353
 // src/Optimize/CheckImports.php, row 151, 155
 // src/Optimize/CheckInstallRuns.php, row 54
@@ -4834,79 +4880,79 @@ return [
 // src/Optimize/CheckOptimizeRuns.php, row 54
 "Started" => "",
 
-// central/optimize.php, row 170
+// central/optimize.php, row 171
 "Results" => "",
 
-// central/optimize.php, row 196
+// central/optimize.php, row 197
 "Started %1 by %2" => "",
 
-// central/optimize.php, row 197
+// central/optimize.php, row 198
 "%1 of %2 AAs done" => "",
 
-// central/optimize.php, row 207
+// central/optimize.php, row 208
 "The run goes on in the task queue of this AA - you may close this page." => "",
 
-// central/optimize.php, row 209, 228
+// central/optimize.php, row 210, 229
 "Report" => "",
 
-// central/optimize.php, row 215
+// central/optimize.php, row 216
 "Waiting" => "",
 
-// central/optimize.php, row 215
+// central/optimize.php, row 216
 "Not asked" => "",
 
-// central/optimize.php, row 224
+// central/optimize.php, row 225
 "The test after the repair comes next." => "",
 
-// central/optimize.php, row 231
+// central/optimize.php, row 232
 "The test after the repair" => "",
 
-// central/optimize.php, row 241
+// central/optimize.php, row 242
 "Another run" => "",
 
-// central/optimize.php, row 247
+// central/optimize.php, row 248
 "OK - nothing to repair" => "",
 
-// central/optimize.php, row 248
+// central/optimize.php, row 249
 // src/Optimize/CheckAlerts.php, row 145
 // src/Optimize/CheckIsds.php, row 142, 154
 // src/Optimize/CheckIsdsAccounts.php, row 132, 169, 226, 282, 405
 // src/Optimize/CheckIsdsConf.php, row 104, 107, 156
 // src/Optimize/CheckIsdsRegistry.php, row 119, 172
-// src/Optimize/StateCheckModel.php, row 219
+// src/Optimize/StateCheckModel.php, row 222
 "Problem" => "",
 
-// central/optimize.php, row 249
+// central/optimize.php, row 250
 "Repaired" => "",
 
-// central/optimize.php, row 250
+// central/optimize.php, row 251
 "Repair failed" => "",
 
-// central/optimize.php, row 251
+// central/optimize.php, row 252
 "Not done" => "",
 
-// central/optimize.php, row 261
+// central/optimize.php, row 262
 "No step has come for a long time - is the task queue of this AA running? Continue tries at once." => "",
 
-// central/optimize.php, row 262
+// central/optimize.php, row 263
 "Waiting to ask an AA again" => "",
 
-// central/optimize.php, row 263
+// central/optimize.php, row 264
 "Running in the task queue" => "",
 
-// central/optimize.php, row 273
+// central/optimize.php, row 274
 "%1 runs another update now." => "",
 
-// central/optimize.php, row 274
+// central/optimize.php, row 275
 "%1 did not answer in time." => "",
 
-// central/optimize.php, row 275
+// central/optimize.php, row 276
 "The user who started the run is no superadmin any more." => "",
 
-// central/optimize.php, row 276
+// central/optimize.php, row 277
 "Error %1" => "",
 
-// central/optimize.php, row 278
+// central/optimize.php, row 279
 "Asked again at %1 - Continue asks now." => "",
 
 // central/responder.php, row 112
@@ -4995,7 +5041,7 @@ return [
 "%1 synchronization actions planned. See" => "",
 
 // central/synchronize3.php, row 110
-// include/menu.php, row 173
+// include/menu.php, row 174
 // include/menu_util.php, row 74
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
@@ -5068,7 +5114,7 @@ return [
 "Short Id" => "",
 
 // include/constants.php, row 456
-// include/logs.php, row 961, 993
+// include/logs.php, row 963, 995
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "",
 
@@ -5077,7 +5123,7 @@ return [
 "Level" => "",
 
 // include/constants.php, row 509
-// include/logs.php, row 1172
+// include/logs.php, row 1174
 "Feed" => "",
 
 // include/constants.php, row 510
@@ -5395,16 +5441,16 @@ return [
 // include/constedit_util.php, row 599
 "No group id specified" => "",
 
-// include/constedit_util.php, row 720
+// include/constedit_util.php, row 719
 "This constant group is used by ActionApps itself and can't be changed here" => "",
 
-// include/constedit_util.php, row 723
+// include/constedit_util.php, row 722
 "You do not have permissions to change fields settings for the slice owning this group" => "",
 
-// include/constedit_util.php, row 728
+// include/constedit_util.php, row 727
 "The constant group is used also in slice you do not have permissions to change fields settings" => "",
 
-// include/constedit_util.php, row 784
+// include/constedit_util.php, row 783
 " items changed to new value " => "",
 
 // include/date.php, row 36
@@ -5730,7 +5776,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1305
+// include/logs.php, row 1307
 // src/Manageraction/Item_Move2Slice.php, row 54
 "Slice ID" => "",
 
@@ -5749,7 +5795,7 @@ return [
 "Rows" => "",
 
 // include/form.class.php, row 343
-// include/menu.php, row 148
+// include/menu.php, row 149
 "Forms" => "",
 
 // include/formutil.php, row 205
@@ -5787,12 +5833,12 @@ return [
 
 // include/formutil.php, row 1260
 // src/Widget/RichtextMarkup.php, row 83
-// src/Widget/TxtWidget.php, row 226
+// src/Widget/TxtWidget.php, row 232
 "Edit in Editor" => "",
 
 // include/formutil.php, row 1273
 // include/transformation.class.php, row 193, 382, 455, 549, 739
-// include/widget.class.php, row 665
+// include/widget.class.php, row 694
 "Plain text" => "",
 
 // include/formutil.php, row 1315
@@ -5803,7 +5849,7 @@ return [
 "Enter the value" => "",
 
 // include/formutil.php, row 1829
-// include/menu.php, row 141
+// include/menu.php, row 142
 // src/Import/DetailCatalog.php, row 140
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "",
@@ -5832,7 +5878,7 @@ return [
 // include/formutil.php, row 2254
 // include/searchlib.php, row 61, 129, 132, 135, 138, 141
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 53
+// src/Credential/Store.php, row 300
 "not set" => "",
 
 // include/formutil.php, row 3020
@@ -5842,9 +5888,9 @@ return [
 "Group Name" => "",
 
 // include/formutil.php, row 3329
-// include/logs.php, row 754, 854, 1122
+// include/logs.php, row 756, 856, 1124
 // src/Optimize/CheckNightly.php, row 146, 153
-// src/Optimize/StateCheckModel.php, row 270
+// src/Optimize/StateCheckModel.php, row 273
 "Count" => "",
 
 // include/formutil.php, row 3330
@@ -6047,9 +6093,6 @@ return [
 
 // include/itemfunc.php, row 189
 "not used on this site" => "",
-
-// include/itemfunc.php, row 192
-"Expires" => "",
 
 // include/itemfunc.php, row 194
 "Last edited" => "",
@@ -6372,13 +6415,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "",
 
-// include/logs.php, row 548
+// include/logs.php, row 550
 "Created time" => "",
 
-// include/logs.php, row 549
+// include/logs.php, row 551
 "Readers to be emailed" => "",
 
-// include/logs.php, row 561
+// include/logs.php, row 563
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
 // src/Optimize/CheckNightly.php, row 144, 153
@@ -6386,220 +6429,220 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "",
 
-// include/logs.php, row 636, 680, 695
+// include/logs.php, row 638, 682, 697
 "Time [s]" => "",
 
-// include/logs.php, row 637, 682
+// include/logs.php, row 639, 684
 "Memory usage [MB]" => "",
 
-// include/logs.php, row 638
+// include/logs.php, row 640
 "Memory peak [MB]" => "",
 
-// include/logs.php, row 639
+// include/logs.php, row 641
 "Return code" => "",
 
-// include/logs.php, row 655
+// include/logs.php, row 657
 "Tasks done" => "",
 
-// include/logs.php, row 656
+// include/logs.php, row 658
 "Tasks started" => "",
 
-// include/logs.php, row 657
+// include/logs.php, row 659
 "Duration [s]" => "",
 
-// include/logs.php, row 658
+// include/logs.php, row 660
 "Allowed [s]" => "",
 
-// include/logs.php, row 678
+// include/logs.php, row 680
 "Cached" => "",
 
-// include/logs.php, row 679
+// include/logs.php, row 681
 "Not Modified (304)" => "",
 
-// include/logs.php, row 681
+// include/logs.php, row 683
 "Time + Cached + 304" => "",
 
-// include/logs.php, row 683, 696, 906, 1096
+// include/logs.php, row 685, 698, 908, 1098
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "",
 
-// include/logs.php, row 724
+// include/logs.php, row 726
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 725
+// include/logs.php, row 727
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 726
+// include/logs.php, row 728
 "DB" => "",
 
-// include/logs.php, row 727
+// include/logs.php, row 729
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "",
 
-// include/logs.php, row 728
+// include/logs.php, row 730
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 729
+// include/logs.php, row 731
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "",
 
-// include/logs.php, row 753, 852
+// include/logs.php, row 755, 854
 "Severity" => "",
 
-// include/logs.php, row 755, 850, 879
+// include/logs.php, row 757, 852, 881
 "Finding" => "",
 
-// include/logs.php, row 773
+// include/logs.php, row 775
 "Problems" => "",
 
-// include/logs.php, row 774
+// include/logs.php, row 776
 "Warnings" => "",
 
-// include/logs.php, row 775
+// include/logs.php, row 777
 "Recommendations" => "",
 
-// include/logs.php, row 776
+// include/logs.php, row 778
 "Checks" => "",
 
-// include/logs.php, row 796, 827
+// include/logs.php, row 798, 829
 // src/Import/DetailPage.php, row 324, 391, 840
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 "Run" => "",
 
-// include/logs.php, row 800
+// include/logs.php, row 802
 "Last full run" => "",
 
-// include/logs.php, row 801
+// include/logs.php, row 803
 "Last full run started" => "",
 
-// include/logs.php, row 826, 851
+// include/logs.php, row 828, 853
 "Pair" => "",
 
-// include/logs.php, row 828
+// include/logs.php, row 830
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "",
 
-// include/logs.php, row 829, 853
+// include/logs.php, row 831, 855
 "Known issue" => "",
 
-// include/logs.php, row 855
+// include/logs.php, row 857
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "",
 
-// include/logs.php, row 856
+// include/logs.php, row 858
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "",
 
-// include/logs.php, row 880
+// include/logs.php, row 882
 "Evidence" => "",
 
-// include/logs.php, row 903
+// include/logs.php, row 905
 "Identifier" => "",
 
-// include/logs.php, row 904, 1272, 1287
+// include/logs.php, row 906, 1274, 1289
 // modules/jump/modedit.php, row 177
-// src/Manager.php, row 816
+// src/Manager.php, row 810
 "Module ID" => "",
 
-// include/logs.php, row 921
+// include/logs.php, row 923
 "Template id" => "",
 
-// include/logs.php, row 923
+// include/logs.php, row 925
 "Emails sent" => "",
 
-// include/logs.php, row 962
+// include/logs.php, row 964
 "Object id" => "",
 
-// include/logs.php, row 994
+// include/logs.php, row 996
 "Mail template" => "",
 
-// include/logs.php, row 995
+// include/logs.php, row 997
 "Reader item" => "",
 
-// include/logs.php, row 996
+// include/logs.php, row 998
 "Origin" => "",
 
-// include/logs.php, row 1067
+// include/logs.php, row 1069
 "Transport" => "",
 
-// include/logs.php, row 1068
+// include/logs.php, row 1070
 "Recipients sent" => "",
 
-// include/logs.php, row 1069
+// include/logs.php, row 1071
 "Server response" => "",
 
-// include/logs.php, row 1082
+// include/logs.php, row 1084
 "Items selected" => "",
 
-// include/logs.php, row 1083
+// include/logs.php, row 1085
 "Items updated" => "",
 
-// include/logs.php, row 1084
+// include/logs.php, row 1086
 "Items planned" => "",
 
-// include/logs.php, row 1095
+// include/logs.php, row 1097
 // src/Import/DetailPage.php, row 1076
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "",
 
-// include/logs.php, row 1097
+// include/logs.php, row 1099
 "Referer" => "",
 
-// include/logs.php, row 1108
+// include/logs.php, row 1110
 "New name" => "",
 
-// include/logs.php, row 1109
+// include/logs.php, row 1111
 "Old name" => "",
 
-// include/logs.php, row 1120, 1185
+// include/logs.php, row 1122, 1187
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "",
 
-// include/logs.php, row 1121
+// include/logs.php, row 1123
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "",
 
-// include/logs.php, row 1123, 1174, 1186, 1321
+// include/logs.php, row 1125, 1176, 1188, 1323
 // src/Import/Definition.php, row 155
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "",
 
-// include/logs.php, row 1173
+// include/logs.php, row 1175
 // src/Import/Definition.php, row 136, 163
 // src/Isds/Registry/Page.php, row 514
 "Status" => "",
 
-// include/logs.php, row 1225
+// include/logs.php, row 1227
 "Processed" => "",
 
-// include/logs.php, row 1226
+// include/logs.php, row 1228
 "Stored" => "",
 
-// include/logs.php, row 1227
+// include/logs.php, row 1229
 "Errors" => "",
 
-// include/logs.php, row 1240
+// include/logs.php, row 1242
 // src/Import/DetailPage.php, row 353
 "Outcome" => "",
 
-// include/logs.php, row 1256
+// include/logs.php, row 1258
 "Flags" => "",
 
-// include/logs.php, row 1257
+// include/logs.php, row 1259
 "Context" => "",
 
-// include/logs.php, row 1273
+// include/logs.php, row 1275
 "Feed counterpart" => "",
 
-// include/logs.php, row 1288
+// include/logs.php, row 1290
 "Field ID" => "",
 
-// include/logs.php, row 1306
+// include/logs.php, row 1308
 // src/Optimize/CheckAjaxUnsigned.php, row 82
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -6607,36 +6650,36 @@ return [
 // src/Optimize/CheckUploadRefusals.php, row 92
 "Reason" => "",
 
-// include/mail.php, row 657
+// include/mail.php, row 703
 "Email type" => "",
 
-// include/mail.php, row 661
+// include/mail.php, row 707
 "— all modules (global) —" => "",
 
-// include/mail.php, row 661
+// include/mail.php, row 707
 // include/modutils.php, row 88, 177
 // include/slicedit.php, row 188
-// include/statestore.php, row 1081
-// src/Optimize/CheckObjectFormRefusals.php, row 100
+// include/statestore.php, row 1272
+// src/Optimize/CheckObjectFormRefusals.php, row 102
 "Owner" => "",
 
-// include/mail.php, row 662
+// include/mail.php, row 708
 "Description/Result" => "",
 
-// include/mail.php, row 667
+// include/mail.php, row 711
 "From (email) " => "",
 
-// include/mail.php, row 670
+// include/mail.php, row 714
 "Envelop sender (email)" => "",
 
-// include/mail.php, row 671
+// include/mail.php, row 715
 // misc/datovka/datovka.php, row 156
 "Attachments" => "",
 
 // include/menu.php, row 67
 "View site" => "",
 
-// include/menu.php, row 92, 93, 144
+// include/menu.php, row 92, 93, 145
 "Item Manager" => "",
 
 // include/menu.php, row 101
@@ -6656,124 +6699,124 @@ return [
 // src/Isds/SliceRules.php, row 178
 "Email Notification" => "",
 
-// include/menu.php, row 139
+// include/menu.php, row 140
 // include/menu_util.php, row 69
 // include/um_util.php, row 100, 103
 // src/Optimize/CheckIsdsAccounts.php, row 331
 // src/Optimize/CheckIsdsConf.php, row 342
 "Permissions" => "",
 
-// include/menu.php, row 140
+// include/menu.php, row 141
 "Assign" => "",
 
-// include/menu.php, row 143
+// include/menu.php, row 144
 "Design" => "",
 
-// include/menu.php, row 146
+// include/menu.php, row 147
 "Fulltext" => "",
 
-// include/menu.php, row 147
+// include/menu.php, row 148
 "Index" => "",
 
-// include/menu.php, row 149
+// include/menu.php, row 150
 "Sets of Items" => "",
 
-// include/menu.php, row 151
+// include/menu.php, row 152
 "Content Pooling" => "",
 
-// include/menu.php, row 152
+// include/menu.php, row 153
 "Nodes" => "",
 
-// include/menu.php, row 153
+// include/menu.php, row 154
 // src/Isds/SliceRules.php, row 177
 "Inner Node Feeding" => "",
 
-// include/menu.php, row 155
+// include/menu.php, row 156
 "Inter Node Export" => "",
 
-// include/menu.php, row 156
+// include/menu.php, row 157
 "RSS Feeds" => "",
 
-// include/menu.php, row 158
+// include/menu.php, row 159
 "Filters" => "",
 
-// include/menu.php, row 159
+// include/menu.php, row 160
 // src/Import/Definition.php, row 88
-// src/Import/DetailConfig.php, row 350
+// src/Import/DetailConfig.php, row 351
 "Mapping" => "",
 
-// include/menu.php, row 160, 224
+// include/menu.php, row 161, 225
 "Import CSV" => "",
 
-// include/menu.php, row 161
+// include/menu.php, row 162
 // src/Manageraction/Item_Export.php, row 20
 "Export to file" => "",
 
-// include/menu.php, row 163, 221
+// include/menu.php, row 164, 222
 // include/menu_util.php, row 73, 126
 // src/Module/Poll/Menu.php, row 67
 "Misc" => "",
 
-// include/menu.php, row 168
+// include/menu.php, row 169
 "Change field IDs" => "",
 
-// include/menu.php, row 171
+// include/menu.php, row 172
 "Anonymous Form Wizard" => "",
 
-// include/menu.php, row 172
+// include/menu.php, row 173
 "Email templates" => "",
 
-// include/menu.php, row 182
+// include/menu.php, row 183
 "Mailman: create list" => "",
 
-// include/menu.php, row 190
+// include/menu.php, row 191
 // include/menu_util.php, row 121
 // src/Module/Poll/Menu.php, row 60
 "Folders" => "",
 
-// include/menu.php, row 193
+// include/menu.php, row 194
 // src/Module/Poll/Menu.php, row 62
 "... pending" => "",
 
-// include/menu.php, row 194
+// include/menu.php, row 195
 // src/Module/Poll/Menu.php, row 63
 "... expired" => "",
 
-// include/menu.php, row 196
+// include/menu.php, row 197
 // include/menu_util.php, row 124
 // src/Module/Poll/Menu.php, row 65
 "Trash bin" => "",
 
-// include/menu.php, row 212
+// include/menu.php, row 213
 "Bookmarks" => "",
 
-// include/menu.php, row 223
+// include/menu.php, row 224
 // include/menu_util.php, row 131
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "",
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug OFF" => "",
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug ON" => "",
 
-// include/menu.php, row 235
+// include/menu.php, row 236
 "List of Alerts modules using this slice as Reader Management." => "",
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Bulk Emails" => "",
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Send bulk email to selected users or to users in Stored searches" => "",
 
-// include/menu.php, row 241
+// include/menu.php, row 242
 "Send emails" => "",
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "Alerts Sent" => "",
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "List of Alerts modules sending items from this slice." => "",
 
 // include/menu_util.php, row 46
@@ -6862,7 +6905,7 @@ return [
 "Jump inside control panel" => "",
 
 // include/menu_util.php, row 451
-// include/slice.class.php, row 1450
+// include/slice.class.php, row 1483
 // src/Central/FindingText.php, row 311
 "Links" => "",
 
@@ -6902,7 +6945,7 @@ return [
 "Feedback" => "",
 
 // include/menu_util.php, row 763
-// include/slice.class.php, row 678
+// include/slice.class.php, row 695
 "Reader management" => "",
 
 // include/menu_util.php, row 775
@@ -6917,7 +6960,7 @@ return [
 // include/menu_util.php, row 872
 "Collapse / expand menu" => "",
 
-// include/metabase.class.php, row 1662
+// include/metabase.class.php, row 1632
 "More" => "",
 
 // include/mlx.php, row 387
@@ -7090,217 +7133,226 @@ return [
 "not match (RegExp)" => "",
 
 // include/searchlib.php, row 138, 141
-// include/statestore.php, row 1367
+// include/statestore.php, row 1581
 "select ..." => "",
 
 // include/searchlib.php, row 448
 "Limit" => "",
 
-// include/slice.class.php, row 428
+// include/slice.class.php, row 438
 "Error while loading module settings form:" => "",
 
-// include/slice.class.php, row 679
+// include/slice.class.php, row 607
+"Dictation into text fields" => "",
+
+// include/slice.class.php, row 607
+"API key" => "",
+
+// include/slice.class.php, row 607
+"Create it at platform.openai.com in API keys" => "",
+
+// include/slice.class.php, row 696
 "Code - Pages" => "",
 
-// include/slice.class.php, row 680
+// include/slice.class.php, row 697
 "Code - Views / Snippets" => "",
 
-// include/slice.class.php, row 681
+// include/slice.class.php, row 698
 // src/Optimize/CheckImports.php, row 275
 "Constant" => "",
 
-// include/slice.class.php, row 682
+// include/slice.class.php, row 699
 // include/transformation.class.php, row 752
 "Translations" => "",
 
-// include/slice.class.php, row 683
+// include/slice.class.php, row 700
 "Field definitions" => "",
 
-// include/slice.class.php, row 914
+// include/slice.class.php, row 931
 // include/util.php, row 996
 "Error: Missing Reading Password" => "",
 
-// include/slice.class.php, row 1317
+// include/slice.class.php, row 1350
 "Spot ID" => "",
 
-// include/slice.class.php, row 1317
+// include/slice.class.php, row 1350
 "You can include this spot code in another spot by using {sitespot:%1}" => "",
 
-// include/slice.class.php, row 1335
+// include/slice.class.php, row 1368
 "Spot name" => "",
 
-// include/slice.class.php, row 1478
+// include/slice.class.php, row 1511
 "Jump inside AA control panel" => "",
 
-// include/slice.class.php, row 1503
+// include/slice.class.php, row 1536
 "Polls for AA" => "",
 
-// include/slice.class.php, row 1572
+// include/slice.class.php, row 1611
 "Languages for translation" => "",
 
-// include/slice.class.php, row 1572
+// include/slice.class.php, row 1611
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "",
 
-// include/slice.class.php, row 1573
+// include/slice.class.php, row 1612
 "Automatic field creation" => "",
 
-// include/slice.class.php, row 1573
+// include/slice.class.php, row 1612
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "",
 
-// include/slice.class.php, row 1574
+// include/slice.class.php, row 1613
 "Fields defined by another slice" => "",
 
-// include/slice.class.php, row 1574
+// include/slice.class.php, row 1613
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "",
 
-// include/slice.class.php, row 1575
+// include/slice.class.php, row 1614
 "Store item history for N days" => "",
 
-// include/slice.class.php, row 1575
+// include/slice.class.php, row 1614
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "",
 
-// include/slice.class.php, row 1576
+// include/slice.class.php, row 1615
 "No pending items" => "",
 
-// include/slice.class.php, row 1576
+// include/slice.class.php, row 1615
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "",
 
-// include/slice.class.php, row 1577
+// include/slice.class.php, row 1616
 "No expired items" => "",
 
-// include/slice.class.php, row 1577
+// include/slice.class.php, row 1616
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "",
 
-// include/slice.class.php, row 1639
+// include/slice.class.php, row 1678
 "Slice with translations" => "",
 
-// include/slice.class.php, row 1639
+// include/slice.class.php, row 1678
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "",
 
-// include/slice.class.php, row 1640
+// include/slice.class.php, row 1679
 "Additional aliases" => "",
 
-// include/slice.class.php, row 1640
+// include/slice.class.php, row 1679
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "",
 
-// include/slice.class.php, row 1641
+// include/slice.class.php, row 1680
 "sitemap.xml alias" => "",
 
-// include/slice.class.php, row 1641
+// include/slice.class.php, row 1680
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "",
 
-// include/slice.class.php, row 1642
+// include/slice.class.php, row 1681
 "Permission alias" => "",
 
-// include/slice.class.php, row 1642
+// include/slice.class.php, row 1681
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "",
 
-// include/slice.class.php, row 1643
+// include/slice.class.php, row 1682
 "HTML code for \"Login page\"" => "",
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1683
 // src/Central/FindingText.php, row 434
 "User login databases" => "",
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1683
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "",
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1683
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "",
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1683
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "",
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1683
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "",
 
-// include/slice.class.php, row 1645
+// include/slice.class.php, row 1684
 "Google analytics tracking id" => "",
 
-// include/slice.class.php, row 1645
+// include/slice.class.php, row 1684
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "",
 
-// include/slice.class.php, row 1646
+// include/slice.class.php, row 1685
 "Alternate URL" => "",
 
-// include/slice.class.php, row 1646
+// include/slice.class.php, row 1685
 "Another domain(s) for which the web should be visible. However, consider using server-side redirect to use single domain, which is more SEO friendly." => "",
 
-// include/slice.class.php, row 1647
+// include/slice.class.php, row 1686
 "Languages on website" => "",
 
-// include/slice.class.php, row 1647
+// include/slice.class.php, row 1686
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "",
 
-// include/slice.class.php, row 1648
+// include/slice.class.php, row 1687
 "Allowed {xflag} values" => "",
 
-// include/slice.class.php, row 1648
+// include/slice.class.php, row 1687
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "",
 
-// include/slice.class.php, row 1649
+// include/slice.class.php, row 1688
 "Allowed {xcat} values" => "",
 
-// include/slice.class.php, row 1649
+// include/slice.class.php, row 1688
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "",
 
-// include/slice.class.php, row 1650
+// include/slice.class.php, row 1689
 "Check the page path" => "",
 
-// include/slice.class.php, row 1650
+// include/slice.class.php, row 1689
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "",
 
-// include/slice.class.php, row 1651
+// include/slice.class.php, row 1690
 "Page not Found (404)" => "",
 
-// include/slice.class.php, row 1651
+// include/slice.class.php, row 1690
 "Do not care" => "",
 
-// include/slice.class.php, row 1651
+// include/slice.class.php, row 1690
 "Send standard 404 page, when {xid} is empty" => "",
 
-// include/slice.class.php, row 1651
+// include/slice.class.php, row 1690
 "Send code below" => "",
 
-// include/slice.class.php, row 1651
+// include/slice.class.php, row 1690
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "",
 
-// include/slice.class.php, row 1652
+// include/slice.class.php, row 1691
 "HTML code for \"Page not Found\" (404)" => "",
 
-// include/slice.class.php, row 1654
+// include/slice.class.php, row 1693
 "Publish in the app store" => "",
 
-// include/slice.class.php, row 1654
+// include/slice.class.php, row 1693
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "",
 
-// include/slice.class.php, row 1655
+// include/slice.class.php, row 1694
 "App description" => "",
 
-// include/slice.class.php, row 1655
+// include/slice.class.php, row 1694
 "What the app does, for the list of the app store." => "",
 
-// include/slice.class.php, row 1656
+// include/slice.class.php, row 1695
 "App version" => "",
 
-// include/slice.class.php, row 1656
+// include/slice.class.php, row 1695
 "Like 1.2.0." => "",
 
-// include/slice.class.php, row 1658
+// include/slice.class.php, row 1697
 "Published modules" => "",
 
-// include/slice.class.php, row 1667
+// include/slice.class.php, row 1706
 "Page address (URL)" => "",
 
-// include/slice.class.php, row 1668
+// include/slice.class.php, row 1707
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "",
 
-// include/slice.class.php, row 1710
+// include/slice.class.php, row 1749
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "",
 
 // include/slice.php, row 69
@@ -7368,13 +7420,16 @@ return [
 // include/slicedit.php, row 372
 "Internal error when changing user role." => "",
 
-// include/statestore.php, row 1081
+// include/statestore.php, row 571
+"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "",
+
+// include/statestore.php, row 1272
 "Owner ID" => "",
 
-// include/statestore.php, row 1175
+// include/statestore.php, row 1366
 "No object found" => "",
 
-// include/statestore.php, row 1449
+// include/statestore.php, row 1663
 "Manage components" => "",
 
 // include/stringexpand.php, row 98
@@ -7734,54 +7789,54 @@ return [
 // include/view.class.php, row 326
 "Jump to view:" => "",
 
-// include/widget.class.php, row 179
+// include/widget.class.php, row 182
 "id" => "",
 
-// include/widget.class.php, row 180
+// include/widget.class.php, row 183
 // src/Central/FindingText.php, row 474
 "name" => "",
 
-// include/widget.class.php, row 181
+// include/widget.class.php, row 184
 "type" => "",
 
-// include/widget.class.php, row 182
+// include/widget.class.php, row 185
 "multi" => "",
 
-// include/widget.class.php, row 183
+// include/widget.class.php, row 186
 "persistent" => "",
 
-// include/widget.class.php, row 184
+// include/widget.class.php, row 187
 "validator" => "",
 
-// include/widget.class.php, row 185
+// include/widget.class.php, row 188
 "required" => "",
 
-// include/widget.class.php, row 186
+// include/widget.class.php, row 189
 "input_help" => "",
 
-// include/widget.class.php, row 187
+// include/widget.class.php, row 190
 "input_morehlp" => "",
 
-// include/widget.class.php, row 188
+// include/widget.class.php, row 191
 "example" => "",
 
-// include/widget.class.php, row 189
+// include/widget.class.php, row 192
 "show_content_type_switch" => "",
 
-// include/widget.class.php, row 190
+// include/widget.class.php, row 193
 "content_type_switch_default" => "",
 
-// include/widget.class.php, row 191
+// include/widget.class.php, row 194
 "perm" => "",
 
-// include/widget.class.php, row 192
+// include/widget.class.php, row 195
 "const_arr" => "",
 
-// include/widget.class.php, row 193
+// include/widget.class.php, row 196
 // src/Optimize/CheckTrustedProxies.php, row 69
 "default" => "",
 
-// include/widget.class.php, row 477
+// include/widget.class.php, row 482
 "Not filled (%1)" => "",
 
 // misc/datovka/datovka.php, row 154
@@ -7914,7 +7969,7 @@ return [
 "page length (number of items)" => "",
 
 // slice.php, row 621
-// src/Manager.php, row 881
+// src/Manager.php, row 875
 "No item found" => "",
 
 // src/AA_Plannedtask.php, row 72
@@ -8025,43 +8080,43 @@ return [
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "",
 
-// src/Central/Actionapps.php, row 180
+// src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "",
 
-// src/Central/Actionapps.php, row 208
+// src/Central/Actionapps.php, row 215
 "Not configured" => "",
 
-// src/Central/Actionapps.php, row 208
+// src/Central/Actionapps.php, row 215
 "Not authenticated - get a token" => "",
 
-// src/Central/Actionapps.php, row 211
+// src/Central/Actionapps.php, row 218
 "Authenticated until %1" => "",
 
-// src/Central/Actionapps.php, row 211
+// src/Central/Actionapps.php, row 218
 "Expired - get a token" => "",
 
-// src/Central/Actionapps.php, row 236
+// src/Central/Actionapps.php, row 245
 "The remote AA refused the login: wrong username or password, an account with two-factor login (Central cannot send the code yet), or the user is not a superadmin there" => "",
 
-// src/Central/Actionapps.php, row 238
+// src/Central/Actionapps.php, row 247
 "The remote AA gave no login token - update it" => "",
 
-// src/Central/Actionapps.php, row 239
+// src/Central/Actionapps.php, row 248
 "The remote AA gave a token for longer than a day - update the remote AA" => "",
 
-// src/Central/Actionapps.php, row 275
+// src/Central/Actionapps.php, row 284
 "Can't get org_name - " => "",
 
-// src/Central/Actionapps.php, row 329
+// src/Central/Actionapps.php, row 338
 "Unexpected response from remote AA" => "",
 
-// src/Central/Actionapps.php, row 332
+// src/Central/Actionapps.php, row 341
 "This AA does not support this command (update it first)" => "",
 
-// src/Central/Actionapps.php, row 344
+// src/Central/Actionapps.php, row 353
 "The stored login token cannot be used (AA_SECRET, the database password or the address of this AA changed) - authenticate this AA again on the ActionApps Central page" => "",
 
-// src/Central/Actionapps.php, row 345
+// src/Central/Actionapps.php, row 354
 "No login token for this AA - Authenticate this AA on the ActionApps Central page" => "",
 
 // src/Central/Difference.php, row 55
@@ -9031,61 +9086,61 @@ return [
 // src/Central/FindingText.php, row 467
 "condition" => "",
 
-// src/Central/OptimizeRun.php, row 155
+// src/Central/OptimizeRun.php, row 151
 "Fixes made for one website" => "",
 
-// src/Central/OptimizeRun.php, row 156
+// src/Central/OptimizeRun.php, row 152
 "Steps of the DB update one by one" => "",
 
-// src/Central/OptimizeRun.php, row 157
+// src/Central/OptimizeRun.php, row 153
 "Tests - %1" => "",
 
-// src/Central/OptimizeRun.php, row 158
+// src/Central/OptimizeRun.php, row 154
 "Repairs reading whole big tables - minutes on a big database" => "",
 
-// src/Central/OptimizeRun.php, row 159
+// src/Central/OptimizeRun.php, row 155
 "Repairs" => "",
 
-// src/Central/OptimizeRun.php, row 164
+// src/Central/OptimizeRun.php, row 160
 "Recommended" => "",
 
-// src/Central/OptimizeRun.php, row 179
+// src/Central/OptimizeRun.php, row 175
 "Update DB (sql_update) - all its steps" => "",
 
-// src/Central/OptimizeRun.php, row 308
+// src/Central/OptimizeRun.php, row 304
 "The repair did not start or its answer is unusable: %1 - run Test to see the state of the AA." => "",
 
-// src/Central/OptimizeRun.php, row 309
+// src/Central/OptimizeRun.php, row 305
 "The test after the repair failed: %1" => "",
 
-// src/Central/OptimizeRun.php, row 310
+// src/Central/OptimizeRun.php, row 306
 "The repair was sent, but: %1 - run Test to see what it did." => "",
 
-// src/Central/OptimizeRun.php, row 317
+// src/Central/OptimizeRun.php, row 313
 "The repair did not answer in time and the test still fails - it may still work; run Test later." => "",
 
-// src/Central/OptimizeRun.php, row 339
+// src/Central/OptimizeRun.php, row 335
 "The test fails, but the AA ran another update the whole time - run this again later." => "",
 
-// src/Central/OptimizeRun.php, row 341
+// src/Central/OptimizeRun.php, row 337
 "The test after the repair got no answer - run Test later." => "",
 
-// src/Central/OptimizeRun.php, row 342
+// src/Central/OptimizeRun.php, row 338
 "The repair was sent, but the AA has not answered since - it may still work; run Test later to see the result." => "",
 
-// src/Central/OptimizeRun.php, row 344
+// src/Central/OptimizeRun.php, row 340
 "The AA ran another update the whole time - run this again later." => "",
 
-// src/Central/OptimizeRun.php, row 345
+// src/Central/OptimizeRun.php, row 341
 "The AA did not answer in time - it may still work; run Test later to see the result." => "",
 
-// src/Central/OptimizeRun.php, row 367
+// src/Central/OptimizeRun.php, row 363
 "No such AA in the Central list any more" => "",
 
-// src/Central/OptimizeRun.php, row 387
+// src/Central/OptimizeRun.php, row 383
 "The AA answered in an older way - update it first" => "",
 
-// src/Central/OptimizeRun.php, row 399
+// src/Central/OptimizeRun.php, row 395
 "(the report is cut - see the Optimize page of that AA)" => "",
 
 // src/Central/RemoteHtml.php, row 22
@@ -9181,10 +9236,79 @@ return [
 // src/Central/TransferText.php, row 166
 "item %1" => "",
 
-// src/Credential/Store.php, row 54
+// src/Credential/KeyPage.php, row 62
+"The key of %1 is removed" => "",
+
+// src/Credential/KeyPage.php, row 81
+"Enter all its keys together" => "",
+
+// src/Credential/KeyPage.php, row 82
+"The date of expiry is not YYYY-MM-DD" => "",
+
+// src/Credential/KeyPage.php, row 86
+"The key of %1 is stored" => "",
+
+// src/Credential/KeyPage.php, row 123
+"The stored key can not be opened - enter it again" => "",
+
+// src/Credential/KeyPage.php, row 127
+"Not set here - the key of the website is used" => "",
+
+// src/Credential/KeyPage.php, row 128
+"Not set here - the key of the server is used" => "",
+
+// src/Credential/KeyPage.php, row 129
+"Not set" => "",
+
+// src/Credential/KeyPage.php, row 133
+"Set here" => "",
+
+// src/Credential/KeyPage.php, row 133
+"Set here: %1" => "",
+
+// src/Credential/KeyPage.php, row 134
+"changed %1 by %2" => "",
+
+// src/Credential/KeyPage.php, row 135
+"expires %1" => "",
+
+// src/Credential/Record.php, row 163
+"Keys of services are set on their own page, not in this form" => "",
+
+// src/Credential/Store.php, row 194
+"Set AA_SECRET in config.php first" => "",
+
+// src/Credential/Store.php, row 199
+"A key is text" => "",
+
+// src/Credential/Store.php, row 205
+"A key is at most %1 bytes long" => "",
+
+// src/Credential/Store.php, row 208
+"A key is one line of text - only a JSON key may span more lines" => "",
+
+// src/Credential/Store.php, row 213
+"No key is given" => "",
+
+// src/Credential/Store.php, row 239
+"No key of this service is set here" => "",
+
+// src/Credential/Store.php, row 277
+"The keys of the server are set in its config.php" => "",
+
+// src/Credential/Store.php, row 278
+"The keys can not be set at this level here" => "",
+
+// src/Credential/Store.php, row 279
+"You may not change the keys here" => "",
+
+// src/Credential/Store.php, row 280
+"No service is named" => "",
+
+// src/Credential/Store.php, row 301
 "damaged (a line break or NUL in %1)" => "",
 
-// src/Credential/Store.php, row 55
+// src/Credential/Store.php, row 302
 "set (%1)" => "",
 
 // src/Form/ShowConditions.php, row 354
@@ -9401,19 +9525,19 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "",
 
 // src/Import/Definition.php, row 89
-// src/Import/DetailConfig.php, row 381
+// src/Import/DetailConfig.php, row 382
 "Key fields" => "",
 
 // src/Import/Definition.php, row 90
-// src/Import/DetailConfig.php, row 382
+// src/Import/DetailConfig.php, row 383
 "Store mode" => "",
 
 // src/Import/Definition.php, row 91
-// src/Import/DetailConfig.php, row 383
+// src/Import/DetailConfig.php, row 384
 "Validation" => "",
 
 // src/Import/Definition.php, row 92
-// src/Import/DetailConfig.php, row 384
+// src/Import/DetailConfig.php, row 385
 "After a stream" => "",
 
 // src/Import/Definition.php, row 94
@@ -9577,7 +9701,7 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "",
 
 // src/Import/DetailCatalog.php, row 169
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailConfig.php, row 283
 "Key" => "",
 
 // src/Import/DetailCatalog.php, row 169
@@ -9667,59 +9791,59 @@ return [
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "",
 
-// src/Import/DetailConfig.php, row 263
+// src/Import/DetailConfig.php, row 264
 "The source has no settings." => "",
 
-// src/Import/DetailConfig.php, row 274
+// src/Import/DetailConfig.php, row 275
 "Keys" => "",
 
-// src/Import/DetailConfig.php, row 276
+// src/Import/DetailConfig.php, row 277
 "The source did not say which keys it needs." => "",
 
-// src/Import/DetailConfig.php, row 279
+// src/Import/DetailConfig.php, row 280
 "The source needs no key." => "",
 
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailConfig.php, row 283
 // src/Widget/Widget.php, row 848
 "Hint" => "",
 
-// src/Import/DetailConfig.php, row 288
+// src/Import/DetailConfig.php, row 289
 "Key is set" => "",
 
-// src/Import/DetailConfig.php, row 289
+// src/Import/DetailConfig.php, row 290
 "Key is damaged" => "",
 
-// src/Import/DetailConfig.php, row 290
+// src/Import/DetailConfig.php, row 291
 "Key is missing" => "",
 
-// src/Import/DetailConfig.php, row 296
+// src/Import/DetailConfig.php, row 297
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "",
 
-// src/Import/DetailConfig.php, row 318
+// src/Import/DetailConfig.php, row 319
 "define one of %1 in config.php" => "",
 
-// src/Import/DetailConfig.php, row 341
+// src/Import/DetailConfig.php, row 342
 "The mapping of the import cannot be read. Reset it from the source." => "",
 
-// src/Import/DetailConfig.php, row 347
+// src/Import/DetailConfig.php, row 348
 "Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "",
 
-// src/Import/DetailConfig.php, row 348
+// src/Import/DetailConfig.php, row 349
 "Reset mapping from the source" => "",
 
-// src/Import/DetailConfig.php, row 349
+// src/Import/DetailConfig.php, row 350
 "Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "",
 
-// src/Import/DetailConfig.php, row 357
+// src/Import/DetailConfig.php, row 358
 "The mapping has no rows." => "",
 
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 "Target" => "",
 
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 "Transformation" => "",
 
-// src/Import/DetailConfig.php, row 370
+// src/Import/DetailConfig.php, row 371
 "the field the job parameter names" => "",
 
 // src/Import/DetailPage.php, row 293
@@ -10264,11 +10388,11 @@ return [
 "%1 min %2 s" => "",
 
 // src/Import/DetailPage.php, row 1365, 1367
-// src/Optimize/StateCheckModel.php, row 257
+// src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "",
 
 // src/Import/DetailPage.php, row 1367
-// src/Optimize/StateCheckModel.php, row 258
+// src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "",
 
 // src/Import/Mapping.php, row 219
@@ -10365,7 +10489,7 @@ return [
 "The source redirected too many times." => "",
 
 // src/Import/RunView.php, row 127
-// src/Optimize/StateCheckModel.php, row 256
+// src/Optimize/StateCheckModel.php, row 259
 "just now" => "",
 
 // src/Import/RunView.php, row 128
@@ -10909,31 +11033,32 @@ return [
 // src/Isds/Registry/Config.php, row 58
 "Items of these types are paired with the boxes of city districts, the others with those of municipalities" => "",
 
-// src/Isds/Registry/Config.php, row 123
+// src/Isds/Registry/Config.php, row 129
 "Choose the field with the name" => "",
 
-// src/Isds/Registry/Config.php, row 123
+// src/Isds/Registry/Config.php, row 129
 "Choose the field the data box is written to" => "",
 
-// src/Isds/Registry/Config.php, row 132
+// src/Isds/Registry/Config.php, row 138
 "The slice has no field %1" => "",
 
-// src/Isds/Registry/Config.php, row 139
+// src/Isds/Registry/Config.php, row 145
 "The data box needs a field of its own - writing it would overwrite the name, IČO or type" => "",
 
-// src/Isds/Registry/Config.php, row 142
+// src/Isds/Registry/Config.php, row 148
 "The lists of types need the type field" => "",
 
-// src/Isds/Registry/Config.php, row 147
+// src/Isds/Registry/Config.php, row 153
 "The types of city districts must be among the types to pair too: %1" => "",
 
-// src/Isds/Registry/Config.php, row 160
+// src/Isds/Registry/Config.php, row 166
 "The field %1 is protected - it is neither shown nor written here" => "",
 
-// src/Isds/Registry/Config.php, row 164
+// src/Isds/Registry/Config.php, row 170
 "The data box cannot be written to %1, a column of the item table" => "",
 
 // src/Isds/Registry/MatchRow.php, row 86
+// src/Optimize/CheckCredentials.php, row 140
 "Changed" => "",
 
 // src/Isds/Registry/MatchRow.php, row 87
@@ -11270,61 +11395,61 @@ return [
 // src/Later/Toexecute.php, row 462
 "the task failed with %1" => "",
 
-// src/Manager.php, row 430
+// src/Manager.php, row 431
 "You can not save this object here." => "",
 
-// src/Manager.php, row 445
+// src/Manager.php, row 446
 "The object was not saved - it changed meanwhile. Reload and try again." => "",
 
-// src/Manager.php, row 460
+// src/Manager.php, row 461
 "This object can not be edited here - it is not an object of this module." => "",
 
-// src/Manager.php, row 481
+// src/Manager.php, row 475
 "The object was not saved - it is not the object of this form in this module." => "",
 
-// src/Manager.php, row 606
+// src/Manager.php, row 600
 "Optional" => "",
 
-// src/Manager.php, row 649
+// src/Manager.php, row 643
 "The row was not saved - it is not the row of this form in this module." => "",
 
-// src/Manager.php, row 668
+// src/Manager.php, row 662
 "You can not save this row here." => "",
 
-// src/Manager.php, row 812
+// src/Manager.php, row 806
 "Searchbar" => "",
 
-// src/Manager.php, row 813
+// src/Manager.php, row 807
 "Scroller" => "",
 
-// src/Manager.php, row 814
+// src/Manager.php, row 808
 "Msg" => "",
 
-// src/Manager.php, row 815
+// src/Manager.php, row 809
 "Bin" => "",
 
-// src/Manager.php, row 817
+// src/Manager.php, row 811
 "Manager ID" => "",
 
-// src/Manager.php, row 1191
+// src/Manager.php, row 1185
 "The action was not performed - use the button on the page." => "",
 
-// src/Manager.php, row 1272
+// src/Manager.php, row 1266
 "Edit id" => "",
 
-// src/Manager.php, row 1286
+// src/Manager.php, row 1280
 "Hold Shift and click to select multiple rows" => "",
 
-// src/Manager.php, row 1324
+// src/Manager.php, row 1318
 "Are you sure you want to empty trash?" => "",
 
-// src/Manager.php, row 1426
+// src/Manager.php, row 1420
 "Go" => "",
 
-// src/Manager.php, row 1439
+// src/Manager.php, row 1433
 "No item selected. Perform action for all filtered items? " => "",
 
-// src/Manager.php, row 1439
+// src/Manager.php, row 1433
 "Run for %1 items" => "",
 
 // src/Manageraction/AbstractManageraction.php, row 47
@@ -11797,15 +11922,13 @@ return [
 "Backup tables" => "",
 
 // src/Optimize/BackupTables.php, row 27
-// src/Optimize/RestoreBckTables.php, row 30
-// src/Optimize/UpdateDbStructure.php, row 31
 "[experimental] " => "",
 
 // src/Optimize/BackupTables.php, row 27
 "Deletes all the current backup tables (bck_slice, bck_item, ...) and copies there live tables (slice, item, ...)." => "",
 
 // src/Optimize/BackupTables.php, row 49
-// src/Optimize/DropBackupTables.php, row 51
+// src/Optimize/DropBackupTables.php, row 49
 "Deleting old backup table bck_%1, if it exists." => "",
 
 // src/Optimize/BackupTables.php, row 52
@@ -11815,8 +11938,8 @@ return [
 "Copy data from %1 to bck_%1." => "",
 
 // src/Optimize/BackupTables.php, row 60
-// src/Optimize/DropBackupTables.php, row 54
-// src/Optimize/UpdateDbStructure.php, row 147
+// src/Optimize/DropBackupTables.php, row 52
+// src/Optimize/UpdateDbStructure.php, row 152
 "%1 done." => "",
 
 // src/Optimize/CategorySort2groupBy.php, row 17
@@ -11830,6 +11953,36 @@ return [
 
 // src/Optimize/CategorySort2groupBy.php, row 39
 "All slices are already converted" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 23
+"Column for the Central login tokens" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 28
+"Widens the column central_conf.AA_ADMIN_PWD to the length of the template, so ActionApps Central can keep the encrypted login tokens of the AAs it manages. A shorter column cuts them and Get Token cannot work." => "",
+
+// src/Optimize/CentralTokenColumn.php, row 51
+"The column %1 is missing" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 52
+"The column %1 holds %2 bytes, the template %3" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 55
+"OK - the column %1 is long enough" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 62
+"Central can keep the login tokens" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 66
+"Central cannot keep the login tokens" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 67
+"Column" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 67
+"Bytes" => "",
+
+// src/Optimize/CentralTokenColumn.php, row 68
+"The column is too short for an encrypted token: Get Token stores it cut and Central cannot log in to the AA. Repair widens the column, then press Get Token again." => "",
 
 // src/Optimize/ChangeF_h2F_1.php, row 19
 "Optimize f_h alias to f_1" => "",
@@ -11913,7 +12066,7 @@ return [
 // src/Optimize/CheckIsdsConf.php, row 156, 189
 // src/Optimize/CheckIsdsViews.php, row 128
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 93
-// src/Optimize/CheckObjectFormRefusals.php, row 102
+// src/Optimize/CheckObjectFormRefusals.php, row 104
 // src/Optimize/CheckPasskeys.php, row 85
 // src/Optimize/CheckQueuedClassMissing.php, row 68
 // src/Optimize/CheckSecurityProtections.php, row 102
@@ -11937,7 +12090,7 @@ return [
 // src/Optimize/CheckIsdsConf.php, row 156, 158, 189
 // src/Optimize/CheckIsdsViews.php, row 129
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 94
-// src/Optimize/CheckObjectFormRefusals.php, row 103
+// src/Optimize/CheckObjectFormRefusals.php, row 105
 // src/Optimize/CheckPasskeys.php, row 86
 // src/Optimize/CheckPhpFatals.php, row 65
 // src/Optimize/CheckQueuedClassMissing.php, row 69
@@ -11948,7 +12101,7 @@ return [
 // src/Optimize/CheckUploadRefusals.php, row 96
 // src/Optimize/CheckUserAliasFunctionLog.php, row 89
 // src/Optimize/CheckViewSliceRefusals.php, row 164, 196
-// src/Optimize/StateCheckModel.php, row 270
+// src/Optimize/StateCheckModel.php, row 273
 "Last" => "",
 
 // src/Optimize/CheckAjaxUnsigned.php, row 86
@@ -12152,6 +12305,57 @@ return [
 // src/Optimize/CheckCookieReads.php, row 61
 "No installation file reads cookies directly" => "",
 
+// src/Optimize/CheckCredentials.php, row 30
+"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "",
+
+// src/Optimize/CheckCredentials.php, row 78
+"Removed %1 keys of services stored under a former id of their module." => "",
+
+// src/Optimize/CheckCredentials.php, row 78
+"%1 stay till the keys of their module are entered again." => "",
+
+// src/Optimize/CheckCredentials.php, row 89
+"No key of a service is stored in the database" => "",
+
+// src/Optimize/CheckCredentials.php, row 91
+"Enter the keys again on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"Put the AA_SECRET the keys were stored with back into config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"With a new AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"%1 keys of services lie under a former id of their module" => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"The module got another id, so its service fails." => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"Then Repair removes the old records." => "",
+
+// src/Optimize/CheckCredentials.php, row 102
+"%1 keys of services stored in the database do not open" => "",
+
+// src/Optimize/CheckCredentials.php, row 102
+"AA_SECRET in config.php changed." => "",
+
+// src/Optimize/CheckCredentials.php, row 106
+"%1 keys of services expire within %2 days or have expired" => "",
+
+// src/Optimize/CheckCredentials.php, row 106
+"Get new keys from the service and enter them on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 108
+"%1 keys of services are stored in the database, all of them open" => "",
+
+// src/Optimize/CheckCredentials.php, row 138
+"Service" => "",
+
 // src/Optimize/CheckCron.php, row 24
 "Cron table" => "",
 
@@ -12207,7 +12411,7 @@ return [
 "No comment was refused in the last 30 days" => "",
 
 // src/Optimize/CheckEnvironment.php, row 18
-// src/Optimize/StateCheckModel.php, row 295
+// src/Optimize/StateCheckModel.php, row 298
 "Environment" => "",
 
 // src/Optimize/CheckEnvironment.php, row 23
@@ -13441,40 +13645,40 @@ return [
 // src/Optimize/CheckNightly.php, row 235
 "The nightly test reported this on the pages below. The report of the nightly test (test4update) explains the check." => "",
 
-// src/Optimize/CheckObjectFormRefusals.php, row 34
+// src/Optimize/CheckObjectFormRefusals.php, row 36
 "Refused object forms" => "",
 
-// src/Optimize/CheckObjectFormRefusals.php, row 39
+// src/Optimize/CheckObjectFormRefusals.php, row 41
 "Lists the settings and Manager forms and actions refused in the last 30 days because they posted an object or row of another module, of another type or other than the edited one." => "",
 
-// src/Optimize/CheckObjectFormRefusals.php, row 88
+// src/Optimize/CheckObjectFormRefusals.php, row 90
 "(no such object)" => "",
 
-// src/Optimize/CheckObjectFormRefusals.php, row 92
+// src/Optimize/CheckObjectFormRefusals.php, row 94
 "The Item Manager of %1 tried to export the item %2 of another slice" => "",
 
-// src/Optimize/CheckObjectFormRefusals.php, row 92
+// src/Optimize/CheckObjectFormRefusals.php, row 94
 "A form of %1 tried to write the object %2" => "",
 
-// src/Optimize/CheckObjectFormRefusals.php, row 98
+// src/Optimize/CheckObjectFormRefusals.php, row 100
 "Form type" => "",
 
-// src/Optimize/CheckObjectFormRefusals.php, row 99
+// src/Optimize/CheckObjectFormRefusals.php, row 101
 "Stored type" => "",
 
-// src/Optimize/CheckObjectFormRefusals.php, row 105
+// src/Optimize/CheckObjectFormRefusals.php, row 107
 "The export to slice posted an item of another slice (Owner) to copy it out of there; it was not exported. The Item Manager lists only the items of its slice, so unless the item was moved meanwhile, the user edited the request, most likely to read or copy the items of a slice he has no rights to. Find out who the user is." => "",
 
-// src/Optimize/CheckObjectFormRefusals.php, row 105
+// src/Optimize/CheckObjectFormRefusals.php, row 107
 "The form or action posted an object or row other than the one it was opened for, one that belongs to another module (Owner) or one of another type; it was left untouched. The pages post only the edited objects and those of the listed module, so unless the object was moved or deleted meanwhile (an empty owner - it does not exist), the user edited the request, most likely to change the settings of another site or slice. Find out who the user is." => "",
 
-// src/Optimize/CheckObjectFormRefusals.php, row 109
+// src/Optimize/CheckObjectFormRefusals.php, row 111
 "Export of an item of another slice refused" => "",
 
-// src/Optimize/CheckObjectFormRefusals.php, row 109
+// src/Optimize/CheckObjectFormRefusals.php, row 111
 "Write to an object of another module refused" => "",
 
-// src/Optimize/CheckObjectFormRefusals.php, row 113
+// src/Optimize/CheckObjectFormRefusals.php, row 115
 "No object form was refused in the last 30 days" => "",
 
 // src/Optimize/CheckOptimizeRuns.php, row 16
@@ -14166,7 +14370,7 @@ return [
 "engine for %1 table is %2" => "",
 
 // src/Optimize/Convert2innodb.php, row 50
-// src/Optimize/Convert2utf8mb4.php, row 43, 57
+// src/Optimize/Convert2utf8mb4.php, row 43, 60
 "We found %1 tables which need to be converted" => "",
 
 // src/Optimize/Convert2innodb.php, row 71
@@ -14182,21 +14386,24 @@ return [
 "Convert old database collation utf8 to utf8mb4" => "",
 
 // src/Optimize/Convert2utf8mb4.php, row 31
-"Convert old database collation utf8 (or utf8mb3) to utf8mb4 for all tables and set database default to utf8mb4" => "",
+"Convert the utf8 (utf8mb3) tables to utf8mb4 and bring all tables and the database default to one collation - a language one (e.g. Czech) when the database has it" => "",
 
 // src/Optimize/Convert2utf8mb4.php, row 41
 "collation for %1 table is %2" => "",
 
-// src/Optimize/Convert2utf8mb4.php, row 65
+// src/Optimize/Convert2utf8mb4.php, row 45
+"The database default collation is %1, the tables are to be in %2" => "",
+
+// src/Optimize/Convert2utf8mb4.php, row 68
 "Convert table %1 (%2) to %3" => "",
 
-// src/Optimize/Convert2utf8mb4.php, row 69
+// src/Optimize/Convert2utf8mb4.php, row 72
 "Database default set to %1" => "",
 
-// src/Optimize/Convert2utf8mb4.php, row 71
+// src/Optimize/Convert2utf8mb4.php, row 74
 "Please do not forget to change DB_CHARACTER_SET to \"utf8mb4\" and DB_COLLATION_CONNECTION to \"%1\" in your config.php" => "",
 
-// src/Optimize/Convert2utf8mb4.php, row 136
+// src/Optimize/Convert2utf8mb4.php, row 158
 "Convert the MyISAM tables %1 to InnoDB first - Optimize \"%2\"." => "",
 
 // src/Optimize/ConvertSliceEncoding.php, row 18
@@ -14341,25 +14548,28 @@ return [
 // src/Optimize/DbInconsistency.php, row 122
 "Data for item id %1 in discussion table deleted" => "",
 
-// src/Optimize/DbInconsistencyConstants.php, row 29
+// src/Optimize/DbInconsistencyConstants.php, row 31
 "Check for unused constants" => "",
 
-// src/Optimize/DbInconsistencyConstants.php, row 37
+// src/Optimize/DbInconsistencyConstants.php, row 39
 "Test constant table for never used constants groups" => "",
 
-// src/Optimize/DbInconsistencyConstants.php, row 97
+// src/Optimize/DbInconsistencyConstants.php, row 131
 "Non ASCII chars in group_id" => "",
 
-// src/Optimize/DbInconsistencyConstants.php, row 102
+// src/Optimize/DbInconsistencyConstants.php, row 136
 "Found %1 Non ASCII" => "",
 
-// src/Optimize/DbInconsistencyConstants.php, row 107
+// src/Optimize/DbInconsistencyConstants.php, row 139
+"Spaces around the group name - rename the group" => "",
+
+// src/Optimize/DbInconsistencyConstants.php, row 148
 "Not used constant group" => "",
 
-// src/Optimize/DbInconsistencyConstants.php, row 112
+// src/Optimize/DbInconsistencyConstants.php, row 153
 "Found %1 unused constant groups" => "",
 
-// src/Optimize/DbInconsistencyConstants.php, row 125
+// src/Optimize/DbInconsistencyConstants.php, row 165, 171
 "Deleted %1 constants in %2 (%3) unused constant groups" => "",
 
 // src/Optimize/DbRelationDups.php, row 23
@@ -14405,10 +14615,10 @@ return [
 // src/Optimize/DebuglogLeftover.php, row 67
 "No {debuglog} found in code points, no DEBUG rows logged in the last 24 hours" => "",
 
-// src/Optimize/DropBackupTables.php, row 20
+// src/Optimize/DropBackupTables.php, row 18
 "Delete backup tables" => "",
 
-// src/Optimize/DropBackupTables.php, row 28
+// src/Optimize/DropBackupTables.php, row 26
 "Deletes all the current backup tables (bck_slice, bck_item, ...)." => "",
 
 // src/Optimize/FieldDuplicates.php, row 18
@@ -14767,43 +14977,43 @@ return [
 // src/Optimize/ReadersLogin2id.php, row 98
 "Column item.edited_by updated for %1 (id: %2)." => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 20
+// src/Optimize/RedefineCoreConstants.php, row 23
 "Redefine core constants" => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 28
+// src/Optimize/RedefineCoreConstants.php, row 31
 "Updates core constants - like Code-pages, Language Constants and AA Bins" => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 48
+// src/Optimize/RedefineCoreConstants.php, row 51
 "Code-pages constants (lt_codepages) are not up-to-date - found: %1 from 9" => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 55
+// src/Optimize/RedefineCoreConstants.php, row 58
 "Language constants (lt_languages) are not up-to-date - found: %1 from 46" => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 62
+// src/Optimize/RedefineCoreConstants.php, row 65
 "AA Bins constants (AA_Core_Bins....) are not up-to-date - found: %1 from 3" => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 69
+// src/Optimize/RedefineCoreConstants.php, row 72
 "APC-wide categories (lt_apcCategories) are not up-to-date - found: %1 from 82" => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 83
+// src/Optimize/RedefineCoreConstants.php, row 86
 "Deleting Code-pages, Language Constants, AA Bins constants and APC-wide categories" => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 87
+// src/Optimize/RedefineCoreConstants.php, row 90
 "Recreate Code-pages" => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 98
+// src/Optimize/RedefineCoreConstants.php, row 101
 "Recreate Languages" => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 146
+// src/Optimize/RedefineCoreConstants.php, row 149
 "Recreate AA Bins" => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 151
+// src/Optimize/RedefineCoreConstants.php, row 154
 "APC wide categories" => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 235
+// src/Optimize/RedefineCoreConstants.php, row 238
 "Make sure, the constants are registered" => "",
 
-// src/Optimize/RedefineCoreConstants.php, row 244
+// src/Optimize/RedefineCoreConstants.php, row 247
 "Redefine core constants - done." => "",
 
 // src/Optimize/RedefineFieldTemplates.php, row 45
@@ -15021,21 +15231,6 @@ return [
 // src/Optimize/RequiredChecboxes.php, row 70
 "OK - There is no required checkbox field" => "",
 
-// src/Optimize/RestoreBckTables.php, row 22
-"Restore data from backup tables" => "",
-
-// src/Optimize/RestoreBckTables.php, row 30
-"Deletes all the current tables (slice, item, ...) where we have bck_table and renames all backup tables (bck_slice, bck_item, ...) to right names (slice, item, ...)." => "",
-
-// src/Optimize/RestoreBckTables.php, row 42
-"The bck_ tables do not exist (or at least bck_content table)" => "",
-
-// src/Optimize/RestoreBckTables.php, row 61
-"There is no bck_%1 table - %1 not restored." => "",
-
-// src/Optimize/RestoreBckTables.php, row 64
-"Replace table bck_%1 -> %1" => "",
-
 // src/Optimize/SeoDuplicates.php, row 44
 "SEO name duplicates" => "",
 
@@ -15078,148 +15273,148 @@ return [
 // src/Optimize/StateCheckItem.php, row 73
 "now" => "",
 
-// src/Optimize/StateCheckModel.php, row 220
+// src/Optimize/StateCheckModel.php, row 223
 "Warning" => "",
 
-// src/Optimize/StateCheckModel.php, row 221
+// src/Optimize/StateCheckModel.php, row 224
 "Advice" => "",
 
-// src/Optimize/StateCheckModel.php, row 232
+// src/Optimize/StateCheckModel.php, row 235
 "Back again" => "",
 
-// src/Optimize/StateCheckModel.php, row 233
+// src/Optimize/StateCheckModel.php, row 236
 "Not verified" => "",
 
-// src/Optimize/StateCheckModel.php, row 234, 293
+// src/Optimize/StateCheckModel.php, row 237, 296
 "Muted" => "",
 
-// src/Optimize/StateCheckModel.php, row 259
+// src/Optimize/StateCheckModel.php, row 262
 "%1 d" => "",
 
-// src/Optimize/StateCheckModel.php, row 260
+// src/Optimize/StateCheckModel.php, row 263
 "%1 w" => "",
 
-// src/Optimize/StateCheckModel.php, row 261
+// src/Optimize/StateCheckModel.php, row 264
 "%1 mo" => "",
 
-// src/Optimize/StateCheckModel.php, row 262
+// src/Optimize/StateCheckModel.php, row 265
 "%1 y" => "",
 
-// src/Optimize/StateCheckModel.php, row 270
+// src/Optimize/StateCheckModel.php, row 273
 "Since" => "",
 
-// src/Optimize/StateCheckModel.php, row 290
+// src/Optimize/StateCheckModel.php, row 293
 "New findings" => "",
 
-// src/Optimize/StateCheckModel.php, row 291
+// src/Optimize/StateCheckModel.php, row 294
 "Ongoing" => "",
 
-// src/Optimize/StateCheckModel.php, row 292
+// src/Optimize/StateCheckModel.php, row 295
 "Not verified now" => "",
 
-// src/Optimize/StateCheckModel.php, row 294
+// src/Optimize/StateCheckModel.php, row 297
 "Passed checks" => "",
 
-// src/Optimize/StateCheckModel.php, row 305
+// src/Optimize/StateCheckModel.php, row 308
 "Not there at the daily snapshot of %1 (nightly test: at its previous run), or back after it was resolved or had gone." => "",
 
-// src/Optimize/StateCheckModel.php, row 306
+// src/Optimize/StateCheckModel.php, row 309
 "There is no daily snapshot to compare with yet, so every problem found counts as new." => "",
 
-// src/Optimize/StateCheckModel.php, row 308
+// src/Optimize/StateCheckModel.php, row 311
 "Already there at the daily snapshot of %1 (nightly test: at its previous run), and still there." => "",
 
-// src/Optimize/StateCheckModel.php, row 309
+// src/Optimize/StateCheckModel.php, row 312
 "Already there at the previous run of the nightly test, and still there." => "",
 
-// src/Optimize/StateCheckModel.php, row 311
+// src/Optimize/StateCheckModel.php, row 314
 "Hidden on purpose: resolved by a note, or a known issue of the nightly test. Each says why." => "",
 
-// src/Optimize/StateCheckModel.php, row 312
+// src/Optimize/StateCheckModel.php, row 315
 "Ran now and found nothing." => "",
 
-// src/Optimize/StateCheckModel.php, row 313
+// src/Optimize/StateCheckModel.php, row 316
 "What this installation runs on - for reference, nothing to fix." => "",
 
-// src/Optimize/StateCheckModel.php, row 374
+// src/Optimize/StateCheckModel.php, row 377
 "%1 new" => "",
 
-// src/Optimize/StateCheckModel.php, row 374
+// src/Optimize/StateCheckModel.php, row 377
 "Nothing new" => "",
 
-// src/Optimize/StateCheckModel.php, row 374
+// src/Optimize/StateCheckModel.php, row 377
 "%1 ongoing" => "",
 
-// src/Optimize/StateCheckModel.php, row 374
+// src/Optimize/StateCheckModel.php, row 377
 "nothing ongoing" => "",
 
-// src/Optimize/StateCheckModel.php, row 375
+// src/Optimize/StateCheckModel.php, row 378
 "%1 problems, %2 warnings, %3 recommendations" => "",
 
-// src/Optimize/StateCheckModel.php, row 376
+// src/Optimize/StateCheckModel.php, row 379
 "%1 checks not verified now" => "",
 
-// src/Optimize/StateCheckModel.php, row 376
+// src/Optimize/StateCheckModel.php, row 379
 "every check verified now" => "",
 
-// src/Optimize/StateCheckModel.php, row 377
+// src/Optimize/StateCheckModel.php, row 380
 "%1 muted" => "",
 
-// src/Optimize/StateCheckModel.php, row 377
+// src/Optimize/StateCheckModel.php, row 380
 "nothing muted" => "",
 
-// src/Optimize/StateCheckModel.php, row 378
+// src/Optimize/StateCheckModel.php, row 381
 "%1 checks passed" => "",
 
-// src/Optimize/StateCheckModel.php, row 435
+// src/Optimize/StateCheckModel.php, row 438
 "After the fix, press Recheck at this item on the State Check page." => "",
 
-// src/Optimize/StateCheckModel.php, row 438, 577
+// src/Optimize/StateCheckModel.php, row 441, 580
 "As of %1." => "",
 
-// src/Optimize/StateCheckModel.php, row 535
+// src/Optimize/StateCheckModel.php, row 538
 "Marked resolved by %1 until %2." => "",
 
-// src/Optimize/StateCheckModel.php, row 535
+// src/Optimize/StateCheckModel.php, row 538
 "Marked resolved by %1 for good." => "",
 
-// src/Optimize/StateCheckModel.php, row 576
+// src/Optimize/StateCheckModel.php, row 579
 "Press Recheck to run this check now." => "",
 
-// src/Optimize/StateCheckModel.php, row 585
+// src/Optimize/StateCheckModel.php, row 588
 "These checks did not run on this load; each row shows the problem as it was last known." => "",
 
-// src/Optimize/StateCheckModel.php, row 587
+// src/Optimize/StateCheckModel.php, row 590
 "Extended checks: as the daily snapshot of %1 found them." => "",
 
-// src/Optimize/StateCheckModel.php, row 591
+// src/Optimize/StateCheckModel.php, row 594
 "Nightly test: the types missing from its latest full run, as their own last run found them." => "",
 
-// src/Optimize/StateCheckModel.php, row 592
+// src/Optimize/StateCheckModel.php, row 595
 "Nightly test: its latest full run is from %1, older than %2 h, so every type shows its own last run." => "",
 
-// src/Optimize/StateCheckModel.php, row 593
+// src/Optimize/StateCheckModel.php, row 596
 "Nightly test: no full run in the last 40 days, so every type shows its own last run." => "",
 
-// src/Optimize/StateCheckModel.php, row 611
+// src/Optimize/StateCheckModel.php, row 614
 "%1 extended checks did not run now; they passed at the last daily snapshot, %2: %3." => "",
 
-// src/Optimize/StateCheckModel.php, row 612
+// src/Optimize/StateCheckModel.php, row 615
 "%1 extended checks did not run now, and there is no daily snapshot yet: %2." => "",
 
-// src/Optimize/StateCheckModel.php, row 613
+// src/Optimize/StateCheckModel.php, row 616
 "%1 slow checks did not run now; they are never part of the daily snapshot: %2." => "",
 
-// src/Optimize/StateCheckModel.php, row 614
+// src/Optimize/StateCheckModel.php, row 617
 "%1 checks of the nightly test found nothing when they last ran: %2." => "",
 
-// src/Optimize/StateCheckModel.php, row 691
+// src/Optimize/StateCheckModel.php, row 694
 "After the fix, open a finding below and press its Recheck." => "",
 
-// src/Optimize/StateCheckModel.php, row 708
+// src/Optimize/StateCheckModel.php, row 711
 "%1 — %2 findings" => "",
 
-// src/Optimize/StateCheckModel.php, row 709
+// src/Optimize/StateCheckModel.php, row 712
 "%1 — %2 findings, most often on %3" => "",
 
 // src/Optimize/TrimFieldValues.php, row 39
@@ -15246,44 +15441,38 @@ return [
 // src/Optimize/TrimFieldValues.php, row 140
 "%1 items to trim, e.g. %2" => "",
 
-// src/Optimize/UpdateDbStructure.php, row 23
+// src/Optimize/UpdateDbStructure.php, row 39
 "Update database structure" => "",
 
-// src/Optimize/UpdateDbStructure.php, row 31
-"Updates the database structure for AA. It checks all the tables in current system and compares them with the newest database structure. The new table is created as tmp_*, then the content from old table is copied and if everything is OK, then the old table is renamed to bck_* and tmp_* is renamed to new table. (new version based on the metabase structure)" => "",
+// src/Optimize/UpdateDbStructure.php, row 47
+"Compares all the tables with the AA template of the database structure. Repair creates the missing tables and changes the differing ones in place (ALTER TABLE) - the data and the writes during the change stay. Tables, columns and indexes the template does not know and columns the template would narrow are only listed. On a big table the change takes minutes - run it when the traffic is low." => "",
 
-// src/Optimize/UpdateDbStructure.php, row 66
-"<em>Tables %1 are identical.</em><br>" => "",
+// src/Optimize/UpdateDbStructure.php, row 74
+"Table %1 is missing." => "",
 
-// src/Optimize/UpdateDbStructure.php, row 68
-"<em>Table <b>%1</b> is <b>not needed</b>. You can <b>manually</b> delete it.</em><br>" => "",
+// src/Optimize/UpdateDbStructure.php, row 76
+"Table %1 differs: %2" => "",
 
-// src/Optimize/UpdateDbStructure.php, row 72, 104
-"<em>Table <b>%1</b> is <b>new</b>.</em><br>" => "",
+// src/Optimize/UpdateDbStructure.php, row 83
+"OK - all the tables have the structure of the template" => "",
 
-// src/Optimize/UpdateDbStructure.php, row 94
-"Tables %1 are identical. Skipping." => "",
+// src/Optimize/UpdateDbStructure.php, row 110
+"Table %1 is not in the template - you can delete it manually." => "",
 
-// src/Optimize/UpdateDbStructure.php, row 99
-"Table <b>%1</b> is <b>not needed</b>. You can <b>manually</b> delete it. Skipping.</em><br>" => "",
+// src/Optimize/UpdateDbStructure.php, row 113
+"Table %1 has columns or indexes the template does not know - left as they are; delete them manually, if nothing uses them: %2" => "",
 
-// src/Optimize/UpdateDbStructure.php, row 106
-"<em>Updating table <b>%1</b>.</em><br>" => "",
+// src/Optimize/UpdateDbStructure.php, row 116
+"Table %1 keeps the columns the template would narrow or change to another type, and the indexes over them - change them manually, if the data allow it: %2" => "",
 
-// src/Optimize/UpdateDbStructure.php, row 115
-"Deleting temporary table tmp_%1, if it exists." => "",
+// src/Optimize/UpdateDbStructure.php, row 140
+"Table %1 (%2 MB) not changed: %3. Run it when the traffic is low: %4" => "",
 
-// src/Optimize/UpdateDbStructure.php, row 117
-"Creating temporary table tmp_%1." => "",
+// src/Optimize/UpdateDbStructure.php, row 156
+"Table %1 not changed - other queries are using it. Try it again later." => "",
 
-// src/Optimize/UpdateDbStructure.php, row 122
-"Creating \"old\" data table %1 if not exists." => "",
-
-// src/Optimize/UpdateDbStructure.php, row 127
-"copying old values to new table %1 -> tmp_%1" => "",
-
-// src/Optimize/UpdateDbStructure.php, row 141
-"backup old table %1 -> bck_%1 and use new tables instead tmp_%1 -> %1" => "",
+// src/Optimize/UpdateDbStructure.php, row 157
+"Table %1 not changed - the database refused the change: %2" => "",
 
 // src/Passkey/Notice.php, row 23
 "A passkey was added to your account" => "",
@@ -15574,7 +15763,7 @@ return [
 // src/Widget/ChbWidget.php, row 80
 "Check Box" => "",
 
-// src/Widget/CodWidget.php, row 23
+// src/Widget/CodWidget.php, row 26
 "Code editor" => "",
 
 // src/Widget/EdtWidget.php, row 23
@@ -15595,7 +15784,7 @@ return [
 "Text Field" => "",
 
 // src/Widget/FldWidget.php, row 166
-// src/Widget/TxtWidget.php, row 247
+// src/Widget/TxtWidget.php, row 253
 "translate from" => "",
 
 // src/Widget/GpsWidget.php, row 34
@@ -15645,7 +15834,7 @@ return [
 
 // src/Widget/MflWidget.php, row 103
 // src/Widget/RioWidget.php, row 124
-// src/Widget/TxtWidget.php, row 110
+// src/Widget/TxtWidget.php, row 116
 // src/Widget/Widget.php, row 444
 "To save changes click here or outside the field." => "",
 

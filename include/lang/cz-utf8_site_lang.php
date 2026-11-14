@@ -81,6 +81,9 @@ return [
 // modules/site/menu.php, row 82
 "Aliases" => "Aliasy",
 
+// modules/site/menu.php, row 83
+"Keys of services" => "Klíče služeb", // ai 2026-11
+
 // modules/site/moddelete.php, row 48
 "You don't have permissions to delete a site." => "Nemáte oprávnění smazat web.",
 
