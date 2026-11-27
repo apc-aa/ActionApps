@@ -543,6 +543,8 @@ aa-code .cm-content:hover {
 }
 aa-code .cm-scroller {
     overflow-x: auto;
+    /* fills the min-height, so the line under the editor sits at its bottom, not under the text */
+    flex-grow: 1;
 }
 /* {#…} - not in the output */
 aa-code .cm-aa-comment, aa-code .cm-aa-comment span { color: #6e6e6e; font-style: italic; }
@@ -553,8 +555,9 @@ aa-code .cm-aa-hint > * { vertical-align: top; }
 aa-code .cm-aa-hint code { color: #222; }
 aa-code .cm-aa-hint b { color: #1a4d8f; }
 aa-code .cm-aa-hint span { margin-left: 1em; }
-/* blank while the focus is elsewhere: it would stick to the window bottom over the text */
-aa-code .cm-panels-bottom:has(> .cm-aa-hint:only-child:empty) { position: static; }
+/* blank while the focus is elsewhere: not sticky and not seen; it keeps its place, so the page
+   does not move under the pointer */
+aa-code .cm-panels-bottom:has(> .cm-aa-hint:only-child:empty) { position: static; background: none; border-top-color: transparent; }
 /* command names only, so as narrow as they are: it hides less of the text */
 aa-code .cm-editor .cm-tooltip.cm-tooltip-autocomplete > ul { min-width: 0; }
 /* screen readers only: the line under the editor is not read out */
