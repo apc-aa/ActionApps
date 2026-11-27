@@ -1865,7 +1865,6 @@ h1:has(+form[name="inputform"]) {
 /* view form: the code for even rows only while it differs */
 tr.cont-even:has(input[name="even_odd_differ"]:not(:checked)) aa-code { display: none; }
 .aa-view-differ { display: block; margin-bottom: 4px; }
-:is(.cont-show_if, .cont-show_else) aa-code .cm-editor { min-height: calc(2 * 1.4em + 8px); }
 .aa-table:has(textarea[name="show_if"]:placeholder-shown) tr.cont-show_else:has(textarea:placeholder-shown) { display: none; }
 /* list of views: a disabled view greyed, readable still (WCAG AA), its switches and actions not */
 tr.aa-view-off > td:not(.aa-view-switch, :last-child), tr.aa-view-off > td:not(:last-child) a { color: #6b6b6b; }

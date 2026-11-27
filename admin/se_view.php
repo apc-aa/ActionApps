@@ -642,7 +642,8 @@ foreach ($view_field_names as $k => $v) {
         case "field":   FrmInputText($k, $label, $value, 254, 50, false, $help); break;
         case "field50": FrmInputText($k, $label, $value, 50, 50, true, $help); break;   // for name
         case "vid":     FrmInputText($k, $label . " - <a href=\"$view_url\" title=\"" . _m('show this view') . "\">$view_id</a>", $value, 15, 15, false, $help, '', false, '', '[a-z][a-z_0-9]+'); break;
-        case "area":    FrmTextarea($k, $label, $value, 4, 50, false, $help, '', 1, code: true); break;
+        // usually a line or two; the editor grows with the text
+        case "area":    FrmTextarea($k, $label, $value, in_array($k, ['noitem_msg', 'group_title', 'group_bottom', 'after', 'row_delimiter'], true) ? 2 : 4, 50, false, $help, '', 1, code: true); break;
         case "areabig": FrmTextarea($k, $label, $value, 15, 80, false, $help, '', 1, code: true); break;
         case "seltype": FrmInputSelect($k, $label, $view_type_info['modification'], $value, false, $help); break;
         case "selfld":  FrmInputSelect($k, $label, $lookup_fields, $value, false, $help); break;

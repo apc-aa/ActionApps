@@ -525,6 +525,7 @@ aa-code .cm-editor {
     border-radius: 4px;
     background: #fff;
 }
+aa-code:has(textarea[rows="2"]) .cm-editor { min-height: calc(2 * 1.4em + 8px); }
 /* outranks CodeMirror's own dotted focus outline */
 aa-code .cm-editor.cm-focused {
     outline: 1px solid #cea756;
