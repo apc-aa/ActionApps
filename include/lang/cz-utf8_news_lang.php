@@ -26,6 +26,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "e.g. %1" => "např. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Zaškrtnuto - návštěva na adrese z „Alternativní URL“ se trvale přesměruje (301) na tutéž stránku na URL webu, takže každá stránka má jednu adresu. Odeslání formulářů (POST) se nepřesměrovává. Variantu URL webu s www. řeší webový server.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Každá úloha je samostatný běh; běhy probíhají souběžně, v libovolném pořadí. Každé AA spustí úlohu ve své verzi; AA, které ji nemá, to oznámí.", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "Běh pokračuje ve frontě úloh tohoto AA - stránku můžete zavřít.", // ai 2026-11
@@ -16712,7 +16713,7 @@ return [
 "Other parameters (the type does not describe them)" => "Další parametry (typ je nepopisuje)", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "např. %1", // ai 2026-11
+"e.g." => "např.", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(výchozí)", // ai 2026-11

@@ -18,6 +18,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "e.g. %1" => "napr. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Zaškrtnuté - návšteva adresy z „Alternatívna URL“ sa trvalo presmeruje (301) na tú istú stránku na URL webu, takže každá stránka má jednu adresu. Odoslané formuláre (POST) sa nepresmerovávajú. Tvar URL webu s www. je ponechaný na webovom serveri.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Každá úloha je samostatný beh; behy prebiehajú súbežne, v ľubovoľnom poradí. Každé AA spustí úlohu svojej verzie; AA, ktoré ju nemá, to oznámi.", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "Beh pokračuje vo fronte úloh tohto AA - túto stránku môžete zavrieť.", // ai 2026-11
@@ -16544,7 +16545,7 @@ return [
 "Other parameters (the type does not describe them)" => "Ďalšie parametre (typ ich nepopisuje)", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "napr. %1", // ai 2026-11
+"e.g." => "napr.", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(predvolené)", // ai 2026-11

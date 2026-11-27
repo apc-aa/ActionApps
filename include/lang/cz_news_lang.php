@@ -25,6 +25,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "e.g. %1" => "nap\xF8. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Za\x9Akrtnuto - n\xE1v\x9At\xECva na adrese z \x84Alternativn\xED URL\x93 se trvale p\xF8esm\xECruje (301) na tut\xE9\x9E str\xE1nku na URL webu, tak\x9Ee ka\x9Ed\xE1 str\xE1nka m\xE1 jednu adresu. Odesl\xE1n\xED formul\xE1\xF8\xF9 (POST) se nep\xF8esm\xECrov\xE1v\xE1. Variantu URL webu s www. \xF8e\x9A\xED webov\xFD server.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Ka\x9Ed\xE1 \xFAloha je samostatn\xFD b\xECh; b\xEChy prob\xEDhaj\xED soub\xEC\x9En\xEC, v libovoln\xE9m po\xF8ad\xED. Ka\x9Ed\xE9 AA spust\xED \xFAlohu ve sv\xE9 verzi; AA, kter\xE9 ji nem\xE1, to ozn\xE1m\xED.", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "B\xECh pokra\xE8uje ve front\xEC \xFAloh tohoto AA - str\xE1nku m\xF9\x9Eete zav\xF8\xEDt.", // ai 2026-11
@@ -16711,7 +16712,7 @@ return [
 "Other parameters (the type does not describe them)" => "Dal\x9A\xED parametry (typ je nepopisuje)", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "nap\xF8. %1", // ai 2026-11
+"e.g." => "nap\xF8.", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(v\xFDchoz\xED)", // ai 2026-11

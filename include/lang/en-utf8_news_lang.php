@@ -16231,7 +16231,7 @@ return [
 "Other parameters (the type does not describe them)" => "",
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "",
+"e.g." => "",
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "",

@@ -17,6 +17,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "e.g. %1" => "de ex. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Bifat - o vizit\xE3 pe un ,,URL alternativ\" este redirectionat\xE3 permanent (301) la aceeasi pagin\xE3 pe URL-ul site-ului, astfel \xEEnc\xE2t fiecare pagin\xE3 are o singur\xE3 adres\xE3. Trimiterile de formulare (POST) nu sunt redirectionate. Forma cu www. a URL-ului site-ului este l\xE3sat\xE3 \xEEn seama serverului web.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Fiecare sarcin\xE3 este o rulare separat\xE3; rul\xE3rile merg \xEEn paralel, f\xE3r\xE3 o ordine stabilit\xE3. Fiecare AA ruleaz\xE3 sarcina din propria versiune; un AA care nu o are o semnaleaz\xE3.", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "Rularea continu\xE3 \xEEn coada de sarcini a acestui AA - puteti \xEEnchide aceast\xE3 pagin\xE3.", // ai 2026-11
@@ -16592,7 +16593,7 @@ return [
 "Other parameters (the type does not describe them)" => "Alti parametri (tipul nu \xEEi descrie)", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "de ex. %1", // ai 2026-11
+"e.g." => "de ex.", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(implicit)", // ai 2026-11

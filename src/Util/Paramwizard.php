@@ -170,7 +170,7 @@ class Paramwizard
         return [
             'params'        => _m('Parameters'),
             'other'         => _m('Other parameters (the type does not describe them)'),
-            'eg'            => _m('e.g. %1'),
+            'eg'            => _m('e.g.'),
             'default'       => _m('(default)'),
             'more'          => _m('more'),
             'less'          => _m('less'),

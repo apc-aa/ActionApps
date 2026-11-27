@@ -1819,6 +1819,10 @@ h1:has(+form[name="inputform"]) {
     color: rgb(0 0 0 / 70%);
     font-size: var(--sz-s);
 }
+.tabhlp code, .aa-help code {   /* a value to copy: one click selects it all */
+    letter-spacing: 0.01em;
+    user-select: all;
+}
 .aa-w-full + a.aa-externallink {
     position: absolute;
     right: 3px;

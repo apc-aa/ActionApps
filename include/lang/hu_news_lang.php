@@ -15,6 +15,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "e.g. %1" => "pl. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Bejel\xF6lve - az ,,Alternat\xEDv URL\" c\xEDmekre \xE9rkez\xF5 l\xE1togat\xE1st a rendszer v\xE9glegesen (301) \xE1tir\xE1ny\xEDtja ugyanarra az oldalra a webhely URL-j\xE9n, \xEDgy minden oldalnak egy c\xEDme van. Az \xFBrlapk\xFCld\xE9seket (POST) nem ir\xE1ny\xEDtja \xE1t. A webhely URL-j\xE9nek www. alakj\xE1t a webszerverre b\xEDzza.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Minden feladat k\xFCl\xF6n futtat\xE1s; a futtat\xE1sok p\xE1rhuzamosan, k\xF6t\xF6tt sorrend n\xE9lk\xFCl haladnak. Minden AA a saj\xE1t verzi\xF3j\xE1nak feladat\xE1t futtatja; amelyik AA-ban a feladat nincs meg, az ezt jelzi.", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "A futtat\xE1s ennek az AA-nak a feladatsor\xE1ban folytat\xF3dik - ezt az oldalt bez\xE1rhatja.", // ai 2026-11
@@ -16459,7 +16460,7 @@ return [
 "Other parameters (the type does not describe them)" => "Tov\xE1bbi param\xE9terek (a t\xEDpus nem \xEDrja le \xF5ket)", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "pl. %1", // ai 2026-11
+"e.g." => "pl.", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(alap\xE9rtelmezett)", // ai 2026-11

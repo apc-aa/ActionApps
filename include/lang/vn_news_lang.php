@@ -18,6 +18,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "e.g. %1" => "ví dụ: %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Khi đánh dấu - lượt truy cập vào “URL thay thế” được chuyển hướng vĩnh viễn (301) đến cùng trang trên URL của trang web, để mỗi trang chỉ có một địa chỉ. Việc gửi biểu mẫu (POST) không bị chuyển hướng. Dạng www. của URL trang web do máy chủ web xử lý.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Mỗi tác vụ là một lần chạy riêng; các lần chạy diễn ra song song, không theo thứ tự cố định. Mỗi AA chạy tác vụ theo phiên bản của chính nó; AA nào không có tác vụ đó sẽ báo lại.", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "Lần chạy tiếp tục trong hàng đợi tác vụ của AA này - bạn có thể đóng trang này.", // ai 2026-11
@@ -16461,7 +16462,7 @@ return [
 "Other parameters (the type does not describe them)" => "Các tham số khác (kiểu không mô tả chúng)", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "ví dụ: %1", // ai 2026-11
+"e.g." => "ví dụ:", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(mặc định)", // ai 2026-11

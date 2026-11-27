@@ -18,6 +18,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "e.g. %1" => "напр. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Позначено — відвідування адреси, указаної в «Альтернативний URL», постійно переспрямовується (301) на ту саму сторінку за URL сайту, тож кожна сторінка має одну адресу. Надсилання форм (POST) не переспрямовуються. Форму URL сайту з www. залишено на вебсервер.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Кожне завдання – окреме виконання; виконання йдуть паралельно, без визначеного порядку. Кожна AA виконує завдання своєї версії; AA, яка його не має, про це повідомить.", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "Виконання триває в черзі завдань цієї AA — цю сторінку можна закрити.", // ai 2026-11
@@ -16462,7 +16463,7 @@ return [
 "Other parameters (the type does not describe them)" => "Інші параметри (тип їх не описує)", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "напр. %1", // ai 2026-11
+"e.g." => "напр.", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(за замовчуванням)", // ai 2026-11

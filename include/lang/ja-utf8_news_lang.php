@@ -18,6 +18,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "e.g. %1" => "例: %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "チェックすると、代替URL へのアクセスはサイトの URL の同じページへ恒久的にリダイレクト（301）され、各ページのアドレスが 1 つになります。フォームの送信（POST）はリダイレクトされません。サイト URL の www. 形式はウェブサーバーに任されます。", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "各タスクはそれぞれ独立した実行です。実行は並行して進み、順序は決まっていません。各 AA は自身のバージョンのタスクを実行し、そのタスクがない AA はその旨を報告します。", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "実行はこの AA のタスクキューで続きます。このページは閉じてもかまいません。", // ai 2026-11
@@ -16475,7 +16476,7 @@ return [
 "Other parameters (the type does not describe them)" => "その他のパラメータ（タイプに説明がないもの）", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "例: %1", // ai 2026-11
+"e.g." => "例:", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "（省略値）", // ai 2026-11
