@@ -1867,8 +1867,8 @@ tr.cont-even:has(input[name="even_odd_differ"]:not(:checked)) aa-code { display:
 .aa-view-differ { display: block; margin-bottom: 4px; }
 :is(.cont-show_if, .cont-show_else) aa-code .cm-editor { min-height: calc(2 * 1.4em + 8px); }
 .aa-table:has(textarea[name="show_if"]:placeholder-shown) tr.cont-show_else:has(textarea:placeholder-shown) { display: none; }
-/* list of views: a disabled view greyed, its switches not */
-tr.aa-view-off > td:not(.aa-view-switch, :last-child) { opacity: .5; }
+/* list of views: a disabled view greyed, readable still (WCAG AA), its switches and actions not */
+tr.aa-view-off > td:not(.aa-view-switch, :last-child), tr.aa-view-off > td:not(:last-child) a { color: #6b6b6b; }
 td.aa-view-switch { text-align: center; }
 .aa-w-full + a.aa-externallink {
     position: absolute;

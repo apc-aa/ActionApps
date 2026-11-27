@@ -128,7 +128,7 @@ $view_types_ifeq = array_reduce( array_keys($VIEW_TYPES), static fn($str, $key) 
 
 // the states of a view worth seeing in the list, after its name; disabled and only inside pages have their switches
 $view_state  = static fn(string $text): string => ' <small>(' . str_replace(':', '#:', safe($text)) . ')</small>';
-$view_states = '{ifset:{_#SHOW_IF_}:' . $view_state(_m('conditional')) . '}'
+$view_states = '{ifeq:{_#SHOW_IF_}:::' . $view_state(_m('conditional')) . '}'
     . '{ifbit:{_#FLAG____}:' . VIEW_FLAG_NOCACHE . ':' . $view_state(_m('not cached')) . '}'
     . '{ifbit:{_#FLAG____}:' . VIEW_FLAG_WATCH . ':' . $view_state(_m('not used since marked')) . '}';
 
@@ -168,7 +168,7 @@ $managed->settings['itemview']['format']['odd_row_format'] = '
                                         <td>_#NAME____' . $view_states . '</td>
                                         <td>{ifeq:{_#TYPE____}' . $view_types_ifeq.'}</td>
                                         ' . $view_switch(VIEW_FLAG_DISABLE, 'ViewDisable', 'ViewEnable', _m('Disabled view')) . '
-                                        ' . $view_switch(VIEW_FLAG_NODIRECT, 'ViewNodirect', 'ViewDirect', _m('Only inside pages')) . '
+                                        {ifeq:{_#TYPE____}:inputform:<td></td>:' . str_replace(':', '#:', $view_switch(VIEW_FLAG_NODIRECT, 'ViewNodirect', 'ViewDirect', _m('Only inside pages'))) . '}
                                         <td>
                                           <a href="se_view.php?module_id=_#SLICE_ID&view_id=_#ID______" class="aa-button-edit">' . _m('Edit') .'</a>
                                           <a href="'.AA_INSTAL_URL.'view.php?vid=_#ID______" class="aa-button-show" title="'. _m("show this view") .'">'. _m('Show') .'</a>
@@ -193,6 +193,8 @@ $manager->setRestrictionConds([
 
 // before any output: it answers the settings of an action alone
 $manager->performActions();
+// with the message of the page: an error there beats the scroll the switches of the rows restore
+$Msg .= $manager->getAndClearMessages();
 $apage->printHead($err, $Msg);
 
 $aa_set  = $manager->getSet();

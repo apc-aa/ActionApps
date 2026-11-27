@@ -59,31 +59,33 @@ class View_Flag extends AbstractManageraction
     public function perform(Manager $manager, zids $item_zids, $action_param): string|false
     {
         if (!$this->isPerm4Action($manager)) {
-            return _m('You do not have permission to change views');
+            return MsgErr(_m('You do not have permission to change views'));
         }
         if ($item_zids->isEmpty() || !$this->flag) {
             return false;     // OK
         }
-        $flags = DB_AA::select(['id' => 'flag'], 'SELECT id, flag FROM view', [
+        $where = [
             ['slice_id', $this->slice_id, 'l'],
             ['id', $item_zids->shortids(), 'i'],
-        ]);
-        $changed = [];
-        foreach ($flags as $id => $flag) {
-            $new = $this->on ? ((int) $flag | $this->flag) : ((int) $flag & ~$this->flag);
-            if ($new !== (int) $flag) {
-                $changed[$id] = [(int) $flag, $new];
-            }
+            ['flag', $this->flag, $this->on ? 'unset' : 'set'],     // only the views not so already
+        ];
+        $views = DB_AA::select(['id' => []], 'SELECT id, flag, type FROM view', $where);
+        if ($this->flag === VIEW_FLAG_NODIRECT) {
+            // an input form is no output of a page: its form has no such setting and would drop it on save
+            $views = array_filter($views, static fn(array $view): bool => $view['type'] !== 'inputform');
         }
-        if (!$changed) {
+        if (!$views) {
             return false;     // OK - already so
         }
-        DB_AA::transaction(static function () use ($changed): void {
-            foreach ($changed as $id => [$old, $new]) {
+        $where[1] = ['id', array_keys($views), 'i'];
+        $flag     = $this->flag;
+        DB_AA::transaction(static function () use ($views, $where, $flag): void {
+            foreach ($views as $id => $view) {
                 // the same history the form of the view writes
-                ChangesMonitor::singleton()->addHistory(ChangesMonitor::getDiff("V.$id", ['flag' => $old], ['flag' => $new]));
-                DB_AA::update('view', [['flag', $new, 'i']], [['id', $id, 'i']]);
+                ChangesMonitor::singleton()->addHistory(ChangesMonitor::getDiff("V.$id", ['flag' => (int) $view['flag']], ['flag' => (int) $view['flag'] ^ $flag]));
             }
+            // the bit alone, in one statement: a change of another bit at the same moment stays
+            DB_AA::sql('UPDATE view SET flag = flag ^ ' . $flag, $where);
         });
         // a disabled view shows nothing, and the outputs of view.php of a view kept inside pages must go
         AA::Pagecache()->invalidateFor($this->slice_id);
