@@ -12,7 +12,7 @@ use AA_Module_Site;
 use AA_Views;
 
 /** Views asked for by their own address (view.php, jsview.php) in the last 30 days that showed nothing,
- *  because the view, its slice or a site using the slice lets views work only inside pages
+ *  because the view, or a site using its slice, lets views work only inside pages
  *  (AA\Security\ViewDirect) - logged once a day per view. A page that loads such a view by its address
  *  only has an empty place, which nobody reports. Index-only.
  */
@@ -28,7 +28,7 @@ class CheckViewDirectRefusals extends AbstractOptimize
 
     public static function description(): string
     {
-        return _m('Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, its slice or a site using the slice lets views work only inside pages - with the page that asked.');
+        return _m('Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, or a site using its slice, lets views work only inside pages - with the page that asked.');
     }
 
     public static function types(): array

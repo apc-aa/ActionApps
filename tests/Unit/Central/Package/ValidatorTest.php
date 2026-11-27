@@ -139,6 +139,7 @@ final class ValidatorTest extends TestCase
             'unknown setting'            => [static fn(Package $p): Package => self::setting($p, self::SLICE, 'foo', '1'), ["E object $S/settings/foo"]],
             'object props no array'      => [static fn(Package $p): Package => self::object($p, self::SITE, 0, static fn(array $o): array => ['props' => 'x'] + $o), ["E object $W/object", "E object $W/object[" . self::ALIAS . ']/0']],
             'dropped site settings'      => [static fn(Package $p): Package => self::setting(self::setting(self::setting($p, self::SITE, 'ga_id', 'G-1'), self::SITE, 'alternate_url', 'x.cz'), self::SITE, 'app_version', '1'), ["W settings-dropped $W/settings/alternate_url", "W settings-dropped $W/settings/app_version", "W settings-dropped $W/settings/ga_id"]],
+            'dropped slice setting'      => [static fn(Package $p): Package => self::setting($p, self::SLICE, 'view_nodirect', ''), ["W settings-dropped $S/settings/view_nodirect"]],
             // ---- site tree
             'spot not an array'          => [static fn(Package $p): Package => self::tree($p, static fn(array $t): array => ['spots' => ['x']] + $t), ["E spot-tree $W/spot-tree"]],
             'spot without parent'        => [static fn(Package $p): Package => self::tree($p, static function (array $t): array {

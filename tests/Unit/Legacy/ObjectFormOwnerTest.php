@@ -247,7 +247,7 @@ namespace Tests\Unit\Legacy {
         }
 
         /** the slice settings store only their own properties, whatever is posted ("Views only inside
-         *  pages" is set per view and by a site, no more by a slice) */
+         *  pages" is set per view and by a site) */
         public function test_the_slice_settings_form_stores_only_its_own_properties(): void
         {
             $own = string2id(AA_Modulesettings_Slice::class . self::MODULE);

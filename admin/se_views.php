@@ -202,13 +202,12 @@ $zids    = AA::Metabase()->queryZids(['table'=>'view'], $aa_set);
 //$manager->displayPage($zids, 'aaadmin', 'views');
 echo $manager->getManagerCode($zids);
 
-// a site may keep the views of its slices inside pages, whatever the views say
+// the switch saves at once - what to check first; a site may keep the views of its slices inside pages, whatever the views say
 $site_names = array_map(static fn(string $site): string => safe((string) AA_Module::getModuleName($site)), ViewDirect::sitesForbidding(AA::$module_id));
-if ($site_names) {
-    echo '<table class="aa-table aa-table-simple aa-w-no-full"><thead><tr><th>' . _m('Views only inside pages') . '</th></tr></thead><tbody><tr><td>'
-        . _m('The site %1 uses this slice and lets views work only inside pages, so the addresses show nothing whatever is set here.', [implode(', ', $site_names)])
-        . '</td></tr></tbody></table>';
-}
+echo '<table class="aa-table aa-table-simple aa-w-no-full"><thead><tr><th>' . _m('Views only inside pages') . '</th></tr></thead><tbody><tr><td>'
+    . ($site_names ? '<b>' . _m('The site %1 uses this slice and lets views work only inside pages, so the addresses show nothing whatever is set here.', [implode(', ', $site_names)]) . '</b>' : '')
+    . '<div class="tabhlp">' . _m('Before you switch it on, check that no page loads a view of this slice by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is one of the views. A refused call is listed in State Check.') . '</div>'
+    . '</td></tr></tbody></table>';
 
 
 // -- get all views --
@@ -227,7 +226,7 @@ echo StateHidden();
 
 echo '<table class="aa-table aa-table-simple aa-w-no-full">
         <thead><tr><th colspan="3">'._m("Create new view").'</th></tr></thead>
-        <tbody
+        <tbody>
       <tr>
         <td>'._m("by&nbsp;type:").'</td>
         <td><select name="view_type">';
