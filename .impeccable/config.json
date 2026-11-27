@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "dejavu sans mono",
+        "createdAt": "2026-11-27T11:22:55.789Z",
+        "reason": "AA's code-font stack, same as css/aa-params.css and aa-system.css: monospace for names typed in URLs"
+      }
+    ]
+  }
+}

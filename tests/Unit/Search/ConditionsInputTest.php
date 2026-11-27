@@ -38,7 +38,7 @@ final class ConditionsInputTest extends TestCase
     {
         $html = self::html('');
 
-        self::assertStringStartsWith('<aa-conditions><template>', $html);
+        self::assertStringStartsWith('<aa-conditions data-aa-or="or"><div class="aa-conditions-head"', $html);
         self::assertSame(0, substr_count(explode('<template>', $html)[0], 'aa-conditions-row'));
         self::assertMatchesRegularExpression('~<input type="text" name="conds\[__N__\]\[name\]" value="__N__"[^>]* maxlength="6" pattern="\[a-z0-9\]\{1,6\}" data-aa-name~', $html);
         self::assertStringContainsString('name="conds[__N__][fields][]"', $html);
@@ -56,6 +56,7 @@ final class ConditionsInputTest extends TestCase
         self::assertMatchesRegularExpression('~name="conds\[author\]\[name\]" value="author"~', $rows);
         self::assertSame(1, substr_count($rows, 'name="conds[author][fields][]"'));
         self::assertSame(2, substr_count($rows, 'name="conds[4][fields][]"'), 'a select for each field of the condition');
+        self::assertSame(1, substr_count($rows, '<span class="aa-conditions-or">or</span>'), 'the word between the fields of one condition');
         self::assertSame(1, substr_count($rows, 'name="conds[7][fields][]"'));
         self::assertMatchesRegularExpression('~name="conds\[4\]\[value\]"[^>]* value="voda"~', $rows);
         self::assertMatchesRegularExpression('~<option value="headline\.{8}@relation\.{7}1" selected~', $rows);
