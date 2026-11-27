@@ -127,6 +127,11 @@ $apage->addRequire($headcode, 'AA_Req_Headcode');
 
 $actions   = new Manageractions;
 $actions->addAction(new  AA\Manageraction\View_Move2slice(   'Move2slice', AA::$module_id));
+// the switches in the rows run these, and so can marked views
+$actions->addAction(new AA\Manageraction\View_Flag('ViewDisable', AA::$module_id, VIEW_FLAG_DISABLE, true));
+$actions->addAction(new AA\Manageraction\View_Flag('ViewEnable', AA::$module_id, VIEW_FLAG_DISABLE, false));
+$actions->addAction(new AA\Manageraction\View_Flag('ViewNodirect', AA::$module_id, VIEW_FLAG_NODIRECT, true));
+$actions->addAction(new AA\Manageraction\View_Flag('ViewDirect', AA::$module_id, VIEW_FLAG_NODIRECT, false));
 
 //$switches  = new AA\Manageractions;  // we do not need switches here
 
@@ -134,9 +139,22 @@ $VIEW_TYPES = getViewTypes();
 
 $view_types_ifeq = array_reduce( array_keys($VIEW_TYPES), static fn($str, $key) => "$str:$key:".str_replace(':','#:', $VIEW_TYPES[$key]['name']));
 
-// the states of a view worth seeing in the list, after its name
-$view_state = static fn(int $flag, string $text): string => '{ifbit:{_#FLAG____}:' . $flag . ': <small>(' . str_replace(':', '#:', safe($text)) . ')</small>}';
-$view_states = $view_state(VIEW_FLAG_DISABLE, _m('disabled')) . $view_state(VIEW_FLAG_WATCH, _m('not used since marked')) . $view_state(VIEW_FLAG_NODIRECT, _m('only inside pages'));
+// the states of a view worth seeing in the list, after its name; disabled and only inside pages have their switches
+$view_state  = static fn(string $text): string => ' <small>(' . str_replace(':', '#:', safe($text)) . ')</small>';
+$view_states = '{ifset:{_#SHOW_IF_}:' . $view_state(_m('conditional')) . '}'
+    . '{ifbit:{_#FLAG____}:' . VIEW_FLAG_NOCACHE . ':' . $view_state(_m('not cached')) . '}'
+    . '{ifbit:{_#FLAG____}:' . VIEW_FLAG_WATCH . ':' . $view_state(_m('not used since marked')) . '}';
+
+// a checkbox which sets the flag at once - the View_Flag action of its new state, by POST (javascript/manager.js)
+$view_switch = static fn(int $flag, string $on, string $off, string $label): string => '<td class="aa-view-switch"><input type="checkbox" ' . htmlattr([
+        'data-aa-akce-on'  => $on,
+        'data-aa-akce-off' => $off,
+        'data-aa-chb'      => '_#ID______',
+        'data-aa-url'      => get_url('', ['module_id=' . AA::$module_id], true),
+        'data-aa-token'    => FormToken::get(Manager::FORM_TOKEN),
+        'aria-label'       => $label,
+        'title'            => $label,
+    ]) . '{ifbit:{_#FLAG____}:' . $flag . ': checked}></td>';
 
 $managed = AA::Metabase()->getManagerConf('view', $actions);
 $managed->setModule(AA::$module_id);   // its forms and actions change only the views of this slice
@@ -150,16 +168,20 @@ $managed->settings['itemview']['format']['compact_top'] = '
                                               <th colspan="2" scope="col">vid=</th>
                                               <th scope="col">'._m('Name').'</th>
                                               <th scope="col">'._m('Type').'</th>
+                                              <th scope="col">'._m('Disabled').'</th>
+                                              <th scope="col">'._m('Only inside pages').'</th>
                                               <th scope="col">'._m('Actions').'</th>
                                             </tr>
                                             </thead>
                                             <tbody>';
 $managed->settings['itemview']['format']['odd_row_format'] = '
-                                      <tr><td width="30"><input name="chb[x_#ID______]" value="" type="checkbox"></td>
+                                      <tr{ifbit:{_#FLAG____}:' . VIEW_FLAG_DISABLE . ': class="aa-view-off"}><td width="30"><input name="chb[x_#ID______]" value="" type="checkbox"></td>
                                         <td><a href="se_view.php?module_id=_#SLICE_ID&view_id=_#ID______">_#ID______</a></td>
                                         <td>{ifset:{_#FIELD3__}:<a href="se_view.php?module_id=_#SLICE_ID&view_id=_#ID______">_#1</a>}</td>
                                         <td>_#NAME____' . $view_states . '</td>
                                         <td>{ifeq:{_#TYPE____}' . $view_types_ifeq.'}</td>
+                                        ' . $view_switch(VIEW_FLAG_DISABLE, 'ViewDisable', 'ViewEnable', _m('Disabled view')) . '
+                                        ' . $view_switch(VIEW_FLAG_NODIRECT, 'ViewNodirect', 'ViewDirect', _m('Only inside pages')) . '
                                         <td>
                                           <a href="se_view.php?module_id=_#SLICE_ID&view_id=_#ID______" class="aa-button-edit">' . _m('Edit') .'</a>
                                           <a href="'.AA_INSTAL_URL.'view.php?vid=_#ID______" class="aa-button-show" title="'. _m("show this view") .'">'. _m('Show') .'</a>

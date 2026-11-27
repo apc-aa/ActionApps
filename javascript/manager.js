@@ -115,6 +115,18 @@ if (!window.AA_ManagerRowActionsOn) {
         }
         AA_PostForm(d.aaUrl, {akce: d.aaAkce, [`chb[x${d.aaChb ?? ''}]`]: '', token: d.aaToken ?? ''});
     });
+    /* A switch of a row (a checkbox with data-aa-akce-on/-off) runs the action of its new state at once.
+     * The page comes back scrolled where it was, as after a submit (addScrollKeeper()). */
+    document.addEventListener('change', e => {
+        const box = e.target.closest('input[type="checkbox"][data-aa-akce-on]');
+        if (!box) {
+            return;
+        }
+        const d = box.dataset;
+        box.disabled = true;        // one change per load - the page comes again
+        sessionStorage.setItem('aa_pgtop', window.pageYOffset);
+        AA_PostForm(d.aaUrl, {akce: box.checked ? d.aaAkceOn : d.aaAkceOff, [`chb[x${d.aaChb ?? ''}]`]: '', token: d.aaToken ?? ''});
+    });
 }
 
 
