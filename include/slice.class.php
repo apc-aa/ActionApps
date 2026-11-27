@@ -36,7 +36,6 @@
 // go to the database when something is needed.
 
 use AA\IO\DB\DB_AA;
-use AA\Security\ViewDirect;
 use AA\Util\ArrTrait;
 use AA\Util\ChangesMonitor;
 use AA\Util\FormToken;
@@ -679,21 +678,6 @@ class AA_Slice extends AA_Module
             ];
         }
         $this->dynamic_setting = new ItemContent($content4id);
-    }
-
-    /** keeps the views of the slice inside pages, or lets view.php show them again (AA\Security\ViewDirect);
-     *  the caller checks the right to change the views of the slice */
-    public static function saveViewNodirect(string $module_id, bool $on): void
-    {
-        if (ViewDirect::sliceForbids($module_id) === $on) {
-            return;
-        }
-        $id       = static::getModuleObjectId($module_id);
-        $settings = AA_Modulesettings_Slice::ofModule(AA_Modulesettings_Slice::load($id), $id, $module_id);
-        $settings->setProperty(ViewDirect::PROPERTY, $on ? '1' : '');
-        $settings->save();
-        unset(AA_Module::$_modules[$module_id]);         // the settings are read again
-        AA::Pagecache()->invalidateFor($module_id);      // the outputs view.php has cached
     }
 
     /** getProperty function
@@ -1779,18 +1763,14 @@ class AA_Modulesettings_Slice extends AA_AbstractModulesettings
     protected $historylog;
     protected $nocheck_pending;
     protected $nocheck_expired;
-    protected $view_nodirect;
 
     /** do not display Name property on the form by default */
     public const USES_NAME = false;
 
-    /** set on the list of views of the slice (AA_Slice::saveViewNodirect()) */
-    public const OWN_PAGE_PROPERTIES = ['view_nodirect'];
-
     /** check, if the $prop is the property of this object */
     public static function isProperty($prop): bool
     {
-        return in_array($prop, ['spamprotect', 'translations', 'autofields', 'fieldslice', 'historylog', 'nocheck_pending', 'nocheck_expired', 'view_nodirect']);
+        return in_array($prop, ['spamprotect', 'translations', 'autofields', 'fieldslice', 'historylog', 'nocheck_pending', 'nocheck_expired']);
     }
 
     /** allows storing object in database
@@ -1807,8 +1787,6 @@ class AA_Modulesettings_Slice extends AA_AbstractModulesettings
             'historylog'      => new AA_Property('historylog', _m("Store item history for N days"), 'string', false, true, '', false, _m("ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted")),
             'nocheck_pending' => new AA_Property('nocheck_pending', _m("No pending items"), 'string', false, true, '', false, _m('1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)')),
             'nocheck_expired' => new AA_Property('nocheck_expired', _m("No expired items"), 'string', false, true, '', false, _m('1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)')),
-            // '1' or '' - AA\Security\ViewDirect; no row of this form (OWN_PAGE_PROPERTIES)
-            'view_nodirect'   => new AA_Property('view_nodirect', _m("Views only inside pages"), 'string', false, true, ['enum', ['' => _m('No'), '1' => _m('Yes')]]),
             // do not forget to add new property to  isProperty!
         ];
     }

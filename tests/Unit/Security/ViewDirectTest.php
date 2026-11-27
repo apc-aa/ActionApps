@@ -15,7 +15,7 @@ use ReflectionProperty;
 use Tests\Unit\Legacy\Fixtures\RecordingDb;
 
 /**
- * Who keeps the views of a slice inside pages: the view, the slice, or an active site that uses the slice.
+ * Who keeps the views of a slice inside pages: the view, or an active site that uses the slice.
  */
 final class ViewDirectTest extends TestCase
 {
@@ -90,8 +90,8 @@ final class ViewDirectTest extends TestCase
             'nobody'                       => [false, [], null],
             'the view'                     => [true, [], [ViewDirect::BY_VIEW, '']],
             'the view first'               => [true, [self::SLICE, self::SITE], [ViewDirect::BY_VIEW, '']],
-            'the slice'                    => [false, [self::SLICE], [ViewDirect::BY_SLICE, self::SLICE]],
-            'the slice before the site'    => [false, [self::SLICE, self::SITE], [ViewDirect::BY_SLICE, self::SLICE]],
+            'a stored slice setting is not read' => [false, [self::SLICE], null],
+            'the site, whatever the slice' => [false, [self::SLICE, self::SITE], [ViewDirect::BY_SITE, self::SITE]],
             'a site using the slice'       => [false, [self::SITE], [ViewDirect::BY_SITE, self::SITE]],
             'a deleted site says nothing'  => [false, [self::DELETED], null],
         ];

@@ -246,9 +246,9 @@ namespace Tests\Unit\Legacy {
             $this->assertFalse(self::refusalLogged());
         }
 
-        /** "Views only inside pages" of a slice has its own button on the list of views: the form of the
-         *  slice settings does not switch it on, whatever is posted */
-        public function test_the_slice_settings_form_does_not_set_what_has_a_page_of_its_own(): void
+        /** the slice settings store only their own properties, whatever is posted ("Views only inside
+         *  pages" is set per view and by a site, no more by a slice) */
+        public function test_the_slice_settings_form_stores_only_its_own_properties(): void
         {
             $own = string2id(AA_Modulesettings_Slice::class . self::MODULE);
             self::stored([$own => [self::MODULE, AA_Modulesettings_Slice::class]]);
@@ -257,7 +257,7 @@ namespace Tests\Unit\Legacy {
             $this->assertNull(AA_Slice::processModuleObject(self::MODULE));
             $writes = implode("\n", self::objectWrites());
             $this->assertStringContainsString("'historylog'", $writes);
-            $this->assertStringContainsString("'view_nodirect',0,''", $writes, 'as stored - off');
+            $this->assertStringNotContainsString("'view_nodirect'", $writes);
         }
 
         /** the tasks Manager of a page of MODULE with an edit form of FormTarget; $state - as a former

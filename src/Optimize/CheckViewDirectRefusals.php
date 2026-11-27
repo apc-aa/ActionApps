@@ -79,14 +79,11 @@ class CheckViewDirectRefusals extends AbstractOptimize
             [$asked, $referer]   = array_pad(ParamExplode((string) $row['params']), 2, '');
             $name                = ($names[$module] ?? '') ?: $module;
             $set_by = match ($by) {
-                ViewDirect::BY_SLICE => _m('the slice %1 (list of its views)', [$name]),
                 ViewDirect::BY_SITE  => _m('the site %1 (settings of the site)', [$name]),
                 default              => _m('the view ("Only inside pages")'),
             };
             $links = isset($view_urls[$vid]) ? [_m('View settings') => $view_urls[$vid]] : [];
-            if (($by === ViewDirect::BY_SLICE) && is_long_id($module)) {
-                $links[_m('Views of the slice')] = get_admin_url('se_views.php', ['module_id' => $module]);
-            } elseif (($by === ViewDirect::BY_SITE) && is_long_id($module)) {
+            if (($by === ViewDirect::BY_SITE) && is_long_id($module)) {
                 $links[_m('Site settings')] = AA_Module_Site::getModuleUrl($module, 'modules/site/modedit.php');
             }
             $findings[] = new Finding(

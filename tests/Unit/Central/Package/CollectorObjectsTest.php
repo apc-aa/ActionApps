@@ -356,7 +356,7 @@ namespace Tests\Unit\Central\Package {
                 array_keys(\AA_Modulesettings_Site::getClassProperties()),
             );
             $this->assertSame(
-                ['translations', 'autofields', 'fieldslice', 'historylog', 'nocheck_pending', 'nocheck_expired', 'view_nodirect'],
+                ['translations', 'autofields', 'fieldslice', 'historylog', 'nocheck_pending', 'nocheck_expired'],
                 array_keys(\AA_Modulesettings_Slice::getClassProperties()),
             );
         }

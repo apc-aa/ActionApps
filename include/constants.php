@@ -679,7 +679,7 @@ function getViewTypes(): array
         ],
         "flag5" => [
             "label" => _m("Only inside pages"),
-            "help"  => _m("The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. The same can be set for all views of the slice on the list of views, or for all slices of a site in the settings of the site. A refused call is listed in State Check."),
+            "help"  => _m("The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. On the list of views it is set for each view by a click, or for several marked views at once; for all slices of a site, in the settings of the site. A refused call is listed in State Check."),
         ]];
     // the template of an input form is no output of a page: nothing to hold back, to keep out of the cache or to ask for by an address
     $common_form = array_diff_key($common, array_flip(['show_if', 'show_else', 'flag3', 'flag4', 'flag5']));

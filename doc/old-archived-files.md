@@ -1,5 +1,9 @@
 ### List of removed, no longer maintained files in ActionApps
 
+/tests/Unit/Legacy/**SliceSettingsFormTest.php** - with AA_Slice::saveViewNodirect() and ViewDirect::sliceForbids()  
+"Views only inside pages" of a slice: stored with the slice settings, switched by a button on the list of views, kept out of the form of the slice settings.  
+_The setting is per view (a switch in each row of the list of views, or for marked views at once) and per site (settings of the site); a slice setting stored before is not read. That the slice settings form does not store it is in tests/Unit/Legacy/ObjectFormOwnerTest.php. Removed 2026-11-27 - honzam_
+
 /src/Optimize/**RestoreBckTables.php**  
 "Restore data from backup tables" - deleted every table that had a bck_ copy and renamed the copy to its name; also the button Restore of service/sql_update.php.  
 _The database update no longer copies tables into bck_ ones - it changes them in place (src/Optimize/UpdateDbStructure.php) - so any bck_ table left is an old copy, and restoring it would throw away everything written since. Delete the old copies by the Optimize "Delete backup tables" (src/Optimize/DropBackupTables.php). Removed 2026-11-11 - honzam_

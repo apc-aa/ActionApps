@@ -13,8 +13,8 @@ use AA_Modulesettings_Site;
 /**
  * Views that work only inside pages and templates ({view:...}, {view.php?...}): a request that names the
  * view itself - view.php, jsview.php, discussion.php, a banner their URL picks - shows none of them, and
- * slice.php does not take their templates. Set for one view (VIEW_FLAG_NODIRECT), for the views of a slice,
- * or by a site for the views of every slice it uses. A refused call is logged once a day per view, for
+ * slice.php does not take their templates. Set for one view (VIEW_FLAG_NODIRECT; on the list of views
+ * for all of them at once), or by a site for the views of every slice it uses. A refused call is logged once a day per view, for
  * State Check - a page that loads the view by its own URL (AJAX, lazy loading) only shows an empty place.
  * The outputs of such calls sit in the page cache, so whoever switches the setting on drops them.
  */
@@ -22,25 +22,21 @@ final class ViewDirect
 {
     public const EVENT = 'VIEW_NODIR';
 
-    /** the setting of a slice and of a site (AA_Modulesettings_Slice, AA_Modulesettings_Site): '1' = only inside pages */
+    /** the setting of a site (AA_Modulesettings_Site): '1' = only inside pages */
     public const PROPERTY = 'view_nodirect';
 
-    public const BY_VIEW  = 'view';
-    public const BY_SLICE = 'slice';
-    public const BY_SITE  = 'site';
+    public const BY_VIEW = 'view';
+    public const BY_SITE = 'site';
 
     /**
      * Who keeps a view of the slice inside pages.
      * @param bool $view_set the view itself is set so
-     * @return ?array{string, string} BY_* and the id of the slice or site that says so ('' for the view); null - nobody
+     * @return ?array{string, string} BY_* and the id of the site that says so ('' for the view); null - nobody
      */
     public static function forbiddenBy(bool $view_set, string $slice_id): ?array
     {
         if ($view_set) {
             return [self::BY_VIEW, ''];
-        }
-        if (self::sliceForbids($slice_id)) {
-            return [self::BY_SLICE, $slice_id];
         }
         $sites = self::sitesForbidding($slice_id);
         return $sites ? [self::BY_SITE, $sites[0]] : null;
@@ -74,12 +70,6 @@ final class ViewDirect
     {
         $settings = AA_Modulesettings_Site::load(AA_Module_Site::getModuleObjectId($site_id));
         return (string) $settings?->getProperty(self::PROPERTY) === '1';
-    }
-
-    /** the setting of a slice */
-    public static function sliceForbids(string $module_id): bool
-    {
-        return (string) AA_Module::getModuleProperty($module_id, self::PROPERTY) === '1';
     }
 
     /**
