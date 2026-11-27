@@ -1823,6 +1823,50 @@ h1:has(+form[name="inputform"]) {
     letter-spacing: 0.01em;
     user-select: all;
 }
+/* long help: two lines, the rest after a click on the arrow */
+.aa-clamp {
+    position: relative;
+    max-width: 60rem;
+    padding-right: 22px;
+}
+.aa-clamp:not(:has(> .aa-clamp-more:checked)) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+/* outranks the look of all checkboxes below */
+.aa-clamp > input.aa-clamp-more {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+.aa-clamp > input.aa-clamp-more::before, .aa-clamp > input.aa-clamp-more:checked::before {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    margin: 7px auto 0;
+    border: 5px solid transparent;
+    border-top-color: #2f3d99;
+    border-bottom: 0;
+    background: none;
+}
+.aa-clamp > input.aa-clamp-more:checked::before { transform: rotate(180deg); }
+.aa-clamp > input.aa-clamp-more:focus-visible { outline: 2px solid #2f3d99; }
+/* a form in sections (FrmTabSeparator): one width of the labels in all its tables */
+[data-aa-class="clasic"]:has(> .aa-table ~ .aa-tab-title) > .aa-table > tbody > tr > :first-child:not([colspan]) { width: 12rem; }
+/* view form: the code for even rows only while it differs */
+.aa-view-even:has(input[name="even_odd_differ"]:not(:checked)) aa-code { display: none; }
+.aa-view-even label { display: block; margin-bottom: 4px; }
+:is(.cont-show_if, .cont-show_else) aa-code .cm-editor { min-height: calc(2 * 1.4em + 8px); }
+.aa-table:has(textarea[name="show_if"]:placeholder-shown) tr.cont-show_else:has(textarea:placeholder-shown) { display: none; }
 .aa-w-full + a.aa-externallink {
     position: absolute;
     right: 3px;

@@ -194,7 +194,7 @@ function OrderFrm($name, $txt, $val, $order_fields, $easy_order=false, $group=fa
         [0=>_m("Ascending"), 1 => _m("Descending"), 2 => _m("Ascending by Priority"), 3 => _m("Descending by Priority")];
     echo "<tr><td><b>$txt</b> ";
     echo "</td>\n<td>";
-    FrmSelectEasy($name, $order_fields, $val, ['onchange' => 'InitPage()']);
+    FrmSelectEasy($name, $order_fields, $val);
     // direction variable name - construct from $name
     $dirvarname = substr($name,0,1).substr($name,-1)."_direction";
     FrmSelectEasy($dirvarname, $order_type, $vw_data[$dirvarname]);
@@ -288,6 +288,23 @@ function BitFlagFrm($name, $txt, $val): void
     FrmInputChBox( $name, $txt, $val & (2**$num));
 }
 
+/** A help longer than two lines shows two of them, the rest after a click on the switch (CSS .aa-clamp). */
+function ViewFormHelp(string $help): string
+{
+    if (mb_strlen(strip_tags($help)) < 180) {
+        return $help;
+    }
+    return '<div class="aa-clamp"><input type="checkbox" class="aa-clamp-more" aria-label="' . safe(_m('more')) . '" title="' . safe(_m('more')) . '">' . $help . '</div>';
+}
+
+/** The code editor of a field in the rows this page puts together itself - the markup FrmTextarea() prints.
+ *  @param string $placeholder never shown by the editor; CSS asks :placeholder-shown whether the field is empty
+ */
+function ViewCodeArea(string $name, string $value, int $rows, string $placeholder): string
+{
+    return '<aa-code syntax="html"><textarea id="' . safe($name) . '" name="' . safe($name) . '" rows="' . $rows . '" class="aa-w-full" placeholder="' . safe($placeholder) . '">' . safe($value) . '</textarea></aa-code>';
+}
+
 $view_id = (int) $_REQUEST['view_id'];  // sanitize
 if ($view_id) {
     $view      = AA_Views::getViewNumeric($view_id);
@@ -325,6 +342,13 @@ $view_field_names = getViewTypes()[$view_type];
 // a setting an older database has no column for (ViewListingColumns) is not offered
 $view_field_names = array_diff_key($view_field_names ?? [], array_flip(ViewListingColumns::absent()));   // no type: the page goes back below
 $view_type_info   = getViewTypesInfo($view_type);
+// "Add view ID as HTML comment" goes with the other switches, after "Show only if"
+if (isset($view_field_names['flag0'], $view_field_names['flag1'])) {
+    $id_comment       = ['flag0' => $view_field_names['flag0']];
+    unset($view_field_names['flag0']);
+    $flags_at         = array_search('flag1', array_keys($view_field_names), true);
+    $view_field_names = array_slice($view_field_names, 0, $flags_at, true) + $id_comment + array_slice($view_field_names, $flags_at, null, true);
+}
 
 // One control holds all the conditions of the view; a database without view.conds has the older three rows.
 // As posted: the conditions 1 - 3 of one field for their columns, the others for the text. A form printed
@@ -517,20 +541,6 @@ if (!$view_type_info['fields'] && $slice && isset($view_field_names['cond1field'
     $cond_fields += $slice->getSearchfields()->getRelatedArray();
 }
 
-$headcode = <<<'EOT'
-<script>
-    function InitPage() {
-      [].forEach.call(document.querySelectorAll('tr.cont-even_row_format'), (e) => { e.style.display=(document.f['even_odd_differ'].checked ? 'table-row' : 'none'); });
-
-      EnableClick('even_odd_differ','even')
-    }
-    function EnableClick(cond,what) {
-      document.f[what].disabled = !(document.f[cond].checked);
-    }
-</script>
-EOT;
-
-
 $mainmenu = 'sliceadmin';
 $submenu  = 'views';
 switch ( $view_type ) {
@@ -547,10 +557,6 @@ switch ( $view_type ) {
 $apage = new AA_Adminpageutil($mainmenu, $submenu);
 
 $apage->setTitle(_m("Admin - design View"));
-if ($view_field_names["even_odd_differ"]) {
-    $apage->addRequire('InitPage();', 'AA_Req_Load');
-}
-$apage->addRequire($headcode, 'AA_Req_Headcode');
 $apage->addRequire('aa-code@1');
 if (isset($view_field_names['conds'])) {
     $apage->addRequire('aa-conditions@1');
@@ -573,7 +579,31 @@ FrmTabCaption(_m("Defined Views"), $form_buttons);
 $view_url = AA_INSTAL_URL. "view.php?vid=$view_id";
 //FrmStaticText(_m("Id"), "<a href=\"$view_url\" title=\"". _m('show this view') ."\">$view_id</a>", false, '', '', false );
 
+// the settings that belong together get a caption; a section starts at the first of its fields the type has
+$section_of = [
+    'order1'     => 'sort',     'order2' => 'sort', 'group_by2' => 'sort',
+    'group_by1'  => 'group',
+    'field1'     => 'calendar',
+    'cond1field' => 'select',   'conds'  => 'select', 'listlen' => 'select',
+    'show_if'    => 'show',
+    'flag0'      => 'settings', 'flag1'  => 'settings',
+];
+$section_title = ['sort' => _m('Sort'), 'group' => _m('Grouping'), 'calendar' => _m('Calendar'), 'select' => _m('Selection'), 'show' => _m('Show only if'), 'settings' => _m('Settings')];
+$section       = '';
+// "Use different HTML code for even rows" right before "Even Rows": one row, the code only while it is checked
+$field_keys    = array_keys($view_field_names);
+$even_at       = array_search('even_odd_differ', $field_keys, true);
+$even_pair     = ($even_at !== false) && (($field_keys[$even_at + 1] ?? null) === 'even');
+
 foreach ($view_field_names as $k => $v) {
+    if (isset($section_of[$k]) && ($section_of[$k] !== $section)) {
+        $section = $section_of[$k];
+        FrmTabSeparator(safe($section_title[$section]));
+        if (($section === 'show') && is_array($v)) {   // how it works: the help of the condition
+            echo '<tr><td colspan="2"><div class="tabhlp">' . ViewFormHelp($v['help']) . '</div></td></tr>';
+            $v = _m('Condition');
+        }
+    }
     if (str_starts_with($k, "function:")) {
         $show_fn = "show_".substr($k,strlen("function:"));
         $show_fn();
@@ -599,6 +629,24 @@ foreach ($view_field_names as $k => $v) {
     // Create quick link to views
     if ( !$help ) {
         $help = AA_View::getViewJumpLinks($value);
+    }
+    $help = ViewFormHelp((string) $help);
+
+    if ($even_pair && ($k === 'even_odd_differ')) {
+        $even_label = $view_field_names['even'];
+        echo '<tr class="formrow cont-even aa-view-even"><th><div>' . (is_array($even_label) ? $even_label['label'] : $even_label) . '</div></th><td>'
+            . '<label><input type="checkbox" name="even_odd_differ"' . ($value ? ' checked' : '') . '> ' . $label . '</label>'
+            . ViewCodeArea('even', (string) ($vw_data['even'] ?: ($view_type_info['even']['default'] ?? '')), 4, '-') . '</td></tr>';
+        continue;
+    }
+    if ($even_pair && ($k === 'even')) {
+        continue;
+    }
+    if (($k === 'show_if') || ($k === 'show_else')) {
+        // two rows are enough; "Shown instead" only once there is a condition (CSS)
+        echo '<tr class="formrow cont-' . $k . '"><th><div>' . $label . '</div></th><td>' . ViewCodeArea($k, (string) $value, 2, ($k === 'show_if') ? '{qs:id}' : '-')
+            . ($help ? '<div class="tabhlp">' . $help . '</div>' : '') . '</td></tr>';
+        continue;
     }
 
     switch( $input ) {
