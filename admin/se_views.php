@@ -156,7 +156,7 @@ $managed->settings['itemview']['format']['compact_top'] = '
                                               <th colspan="2" scope="col">vid=</th>
                                               <th scope="col">'._m('Name').'</th>
                                               <th scope="col">'._m('Type').'</th>
-                                              <th scope="col">'._m('Disabled').'</th>
+                                              <th scope="col">'._m('Disabled view').'</th>
                                               <th scope="col">'._m('Only inside pages').'</th>
                                               <th scope="col">'._m('Actions').'</th>
                                             </tr>

@@ -79,7 +79,7 @@ class View_Flag extends AbstractManageraction
             return false;     // OK - already so
         }
         $where[1] = ['id', array_keys($views), 'i'];
-        $flag     = $this->flag;
+        $flag     = (int) $this->flag;
         DB_AA::transaction(static function () use ($views, $where, $flag): void {
             foreach ($views as $id => $view) {
                 // the same history the form of the view writes
