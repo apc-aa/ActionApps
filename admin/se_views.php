@@ -132,8 +132,9 @@ $view_states = '{ifeq:{_#SHOW_IF_}:::' . $view_state(_m('conditional')) . '}'
     . '{ifbit:{_#FLAG____}:' . VIEW_FLAG_NOCACHE . ':' . $view_state(_m('not cached')) . '}'
     . '{ifbit:{_#FLAG____}:' . VIEW_FLAG_WATCH . ':' . $view_state(_m('not used since marked')) . '}';
 
-// a checkbox which sets the flag at once - the View_Flag action of its new state, by POST (javascript/manager.js)
-$view_switch = static fn(int $flag, string $on, string $off, string $label): string => '<td class="aa-view-switch"><input type="checkbox" ' . htmlattr([
+// a checkbox which sets the flag at once - the View_Flag action of its new state, by POST (javascript/manager.js);
+// $quote: for a parameter of {ifeq} - its colons, not those of the {ifbit} inside
+$view_switch = static fn(int $flag, string $on, string $off, string $label, bool $quote = false): string => str_replace(':', $quote ? '#:' : ':', '<td class="aa-view-switch"><input type="checkbox" ' . htmlattr([
         'data-aa-akce-on'  => $on,
         'data-aa-akce-off' => $off,
         'data-aa-chb'      => '_#ID______',
@@ -141,7 +142,7 @@ $view_switch = static fn(int $flag, string $on, string $off, string $label): str
         'data-aa-token'    => FormToken::get(Manager::FORM_TOKEN),
         'aria-label'       => $label,
         'title'            => $label,
-    ]) . '{ifbit:{_#FLAG____}:' . $flag . ': checked}></td>';
+    ])) . '{ifbit:{_#FLAG____}:' . $flag . ': checked}></td>';
 
 $managed = AA::Metabase()->getManagerConf('view', $actions);
 $managed->setModule(AA::$module_id);   // its forms and actions change only the views of this slice
@@ -168,7 +169,7 @@ $managed->settings['itemview']['format']['odd_row_format'] = '
                                         <td>_#NAME____' . $view_states . '</td>
                                         <td>{ifeq:{_#TYPE____}' . $view_types_ifeq.'}</td>
                                         ' . $view_switch(VIEW_FLAG_DISABLE, 'ViewDisable', 'ViewEnable', _m('Disabled view')) . '
-                                        {ifeq:{_#TYPE____}:inputform:<td></td>:' . str_replace(':', '#:', $view_switch(VIEW_FLAG_NODIRECT, 'ViewNodirect', 'ViewDirect', _m('Only inside pages'))) . '}
+                                        {ifeq:{_#TYPE____}:inputform:<td></td>:' . $view_switch(VIEW_FLAG_NODIRECT, 'ViewNodirect', 'ViewDirect', _m('Only inside pages'), true) . '}
                                         <td>
                                           <a href="se_view.php?module_id=_#SLICE_ID&view_id=_#ID______" class="aa-button-edit">' . _m('Edit') .'</a>
                                           <a href="'.AA_INSTAL_URL.'view.php?vid=_#ID______" class="aa-button-show" title="'. _m("show this view") .'">'. _m('Show') .'</a>

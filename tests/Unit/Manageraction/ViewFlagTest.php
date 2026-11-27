@@ -31,7 +31,7 @@ final class ViewFlagTest extends TestCase
         $GLOBALS['spareDBs'] = [new RecordingDb()];
         AA::$module_id = self::MODULE;
         self::perms(PS_FULLTEXT);
-        // view 410: disabled and only inside pages; view 411: nothing set; 412: an input form; the bit condition as the database would
+        // view 410: disabled and only inside pages; 411: nothing set; 412: an input form; 413: no flag (NULL); conditions as the database
         RecordingDb::$answer = static function (string $sql): array {
             if (!str_contains($sql, 'FROM view')) {
                 return [];
@@ -40,9 +40,11 @@ final class ViewFlagTest extends TestCase
                 ['id' => '410', 'flag' => (string) (VIEW_FLAG_DISABLE | VIEW_FLAG_NODIRECT), 'type' => 'list'],
                 ['id' => '411', 'flag' => '0', 'type' => 'list'],
                 ['id' => '412', 'flag' => '0', 'type' => 'inputform'],
+                ['id' => '413', 'flag' => null, 'type' => 'list'],
             ];
             preg_match('/flag\W*&\W*(\d+)\W*=\W*(\d+)/', $sql, $m);
-            return array_values(array_filter($rows, static fn(array $r): bool => !$m || (((int) $r['flag'] & (int) $m[1]) === (int) $m[2])));
+            $null = str_contains($sql, 'flag IS NULL');
+            return array_values(array_filter($rows, static fn(array $r): bool => ($r['flag'] === null) ? $null : (((int) $r['flag'] & (int) $m[1]) === (int) $m[2])));
         };
     }
 
@@ -57,7 +59,7 @@ final class ViewFlagTest extends TestCase
     public function test_perform_set_writesOnlyTheViewsWithoutTheBit(): void
     {
         $this->assertFalse(self::perform(VIEW_FLAG_DISABLE, true));
-        $this->assertSame([[VIEW_FLAG_DISABLE, '411,412']], self::written());
+        $this->assertSame([[VIEW_FLAG_DISABLE, '411,412,413']], self::written());
     }
 
     public function test_perform_clear_writesOnlyTheViewsWithTheBit(): void
@@ -69,7 +71,7 @@ final class ViewFlagTest extends TestCase
     public function test_perform_insidePages_leavesInputFormsOut(): void
     {
         $this->assertFalse(self::perform(VIEW_FLAG_NODIRECT, true));
-        $this->assertSame([[VIEW_FLAG_NODIRECT, '411']], self::written());
+        $this->assertSame([[VIEW_FLAG_NODIRECT, '411,413']], self::written());
     }
 
     public function test_perform_allSoAlready_writesNothing(): void
@@ -109,7 +111,7 @@ final class ViewFlagTest extends TestCase
     private static function perform(int $flag, bool $on): string|false
     {
         $action = new View_Flag('x', self::MODULE, $flag, $on);
-        return $action->perform((new \ReflectionClass(Manager::class))->newInstanceWithoutConstructor(), new zids(['410', '411', '412'], 's'), null);
+        return $action->perform((new \ReflectionClass(Manager::class))->newInstanceWithoutConstructor(), new zids(['410', '411', '412', '413'], 's'), null);
     }
 
     /** @return list<array{int, string}> each UPDATE of view: the bit it flips and the ids, which must be of the slice and keep the bit condition */
@@ -118,8 +120,8 @@ final class ViewFlagTest extends TestCase
         $written = [];
         foreach (RecordingDb::$log as $sql) {
             if (str_starts_with($sql, 'UPDATE view')) {
-                self::assertMatchesRegularExpression('/^UPDATE view SET flag = flag \^ (\d+) .*slice_id = 0x' . self::MODULE . '.*\(flag & \1\) = /', $sql);
-                preg_match('/flag \^ (\d+).*\bid\W+(?:IN\W*\(([\d,]+)\)|=\W*(\d+))/', $sql, $m);
+                self::assertMatchesRegularExpression('/^UPDATE view SET flag = IFNULL\(flag, 0\) \^ (\d+) .*slice_id = 0x' . self::MODULE . '.*\(flag & \1\) = /', $sql);
+                preg_match('/\) \^ (\d+).*\bid\W+(?:IN\W*\(([\d,]+)\)|=\W*(\d+))/', $sql, $m);
                 $written[] = [(int) $m[1], ($m[2] ?? '') ?: ($m[3] ?? '')];
             }
         }

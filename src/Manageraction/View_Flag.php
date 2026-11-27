@@ -67,7 +67,8 @@ class View_Flag extends AbstractManageraction
         $where = [
             ['slice_id', $this->slice_id, 'l'],
             ['id', $item_zids->shortids(), 'i'],
-            ['flag', $this->flag, $this->on ? 'unset' : 'set'],     // only the views not so already
+            // only the views not so already; many old views have no flag at all (NULL)
+            $this->on ? [null, [[['flag', $this->flag, 'unset']], [['flag', '', 'ISNULL']]], 'OR'] : ['flag', $this->flag, 'set'],
         ];
         $views = DB_AA::select(['id' => []], 'SELECT id, flag, type FROM view', $where);
         if ($this->flag === VIEW_FLAG_NODIRECT) {
@@ -85,7 +86,7 @@ class View_Flag extends AbstractManageraction
                 ChangesMonitor::singleton()->addHistory(ChangesMonitor::getDiff("V.$id", ['flag' => (int) $view['flag']], ['flag' => (int) $view['flag'] ^ $flag]));
             }
             // the bit alone, in one statement: a change of another bit at the same moment stays
-            DB_AA::sql('UPDATE view SET flag = flag ^ ' . $flag, $where);
+            DB_AA::sql('UPDATE view SET flag = IFNULL(flag, 0) ^ ' . $flag, $where);
         });
         // a disabled view shows nothing, and the outputs of view.php of a view kept inside pages must go
         AA::Pagecache()->invalidateFor($this->slice_id);

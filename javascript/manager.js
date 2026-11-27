@@ -142,10 +142,14 @@ if (!window.AA_ManagerRowActionsOn) {
         }
     });
     const focusSwitch = () => {
-        const key = sessionStorage.getItem('aa_switch');
-        if (key) {
-            sessionStorage.removeItem('aa_switch');
-            [...switches()].find(box => switchKey(box) === key)?.focus({preventScroll: true});
+        try {
+            const key = sessionStorage.getItem('aa_switch');
+            if (key) {
+                sessionStorage.removeItem('aa_switch');
+                [...switches()].find(box => switchKey(box) === key)?.focus({preventScroll: true});
+            }
+        } catch {
+            // no storage - nothing was kept
         }
     };
     if (document.readyState === 'loading') {

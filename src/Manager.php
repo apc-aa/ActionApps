@@ -1447,7 +1447,7 @@ class Manager extends AA_Storable
      */
     public function getAndClearMessages()
     {
-        $ret = GetPrintArray($this->msg);
+        $ret = GetPrintArray(array_filter((array) $this->msg));    // false - an action done without a word
         $this->msg = [];
         return $ret;
     }
