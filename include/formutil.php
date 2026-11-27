@@ -1526,8 +1526,10 @@ class AA_Inputfield {
      *                  to include /misc/htmlarea/aafunc.js script to the page
      * @param bool $showhtmlarea
      * @param int $maxlength
+     * @param string $placeholder of the textarea, also for CSS :placeholder-shown - the code editor does not show it
+     * @param string $lead HTML at the start of the cell, before the field
      */
-    function textarea($rows = 4, $cols = 60, $single = false, $showrich_href = true, $showhtmlarea = false, $maxlength = 0): void
+    function textarea($rows = 4, $cols = 60, $single = false, $showrich_href = true, $showhtmlarea = false, $maxlength = 0, string $placeholder = '', string $lead = ''): void
     {
 
         [$name,$val,$add] = $this->prepareVars('multi');
@@ -1539,7 +1541,7 @@ class AA_Inputfield {
         // $colspan  = $single ? 2 : 1;
         $this->field_tr(true, (bool)$single);
         $this->field_name();
-        $this->echoo(' <td>');
+        $this->echoo(' <td>' . $lead);
         $this->html_radio(!$showhtmlarea);
 
         // HTML / Plain text switch with the Edit in Editor link: <aa-richtext>; HTML without a switch: CodeMirror
@@ -1595,7 +1597,8 @@ class AA_Inputfield {
             $rows     = max($rows, 2, min(floor(substr_count($value,"\n")*1.35), 30));
             $rows_css = $rows*1.3;  // firefox adds extra line, so we specify the height in css as well. Not so important, can be changed later.
 
-            $widg    = "<textarea id=\"$name\" name=\"$name\"$areaclass". ($this->required ? " required": '') ." rows=\"$rows\" ".$GLOBALS['mlxFormControlExtra']."$colsy$maxlen class=aa-w-full style=\"height:{$rows_css}em;\" $triggers>$value</textarea>\n";
+            $placeholder = ($placeholder === '') ? '' : ' placeholder="' . safe($placeholder) . '"';
+            $widg    = "<textarea id=\"$name\" name=\"$name\"$areaclass". ($this->required ? " required": '') ." rows=\"$rows\" ".$GLOBALS['mlxFormControlExtra']."$colsy$maxlen class=aa-w-full style=\"height:{$rows_css}em;\"$placeholder $triggers>$value</textarea>\n";
             if ($richtext) {
                 $widg = RichtextMarkup::wrap($widg, $this->html_flag ? 'code' : 'plain', RichtextMarkup::contextAttrs((string) ($this->use_triggers_4_slice ?: AA::$module_id)) + ['switch-name' => $this->varname . 'html', 'switch-html' => 'h', 'editor' => 'editor']);
             } elseif ($codeview) {
@@ -2522,8 +2525,10 @@ function FrmHidden($name, $val, $safing=true ): void
  * @param int    $maxlength
  * @param bool|string $code - a template: in the code editor (<aa-code>), which also shows AA syntax;
  *                            the language as a string ('javascript'), true = HTML
+ * @param string $placeholder see AA_Inputfield::textarea()
+ * @param string $lead        HTML at the start of the cell, before the field
  */
-function FrmTextarea($name, $txt, $val, $rows=4, $cols=60, $needed=false, $hlp="", $morehlp="", $single=false, $showrich_href=false, $maxlength=0, bool|string $code=false): void
+function FrmTextarea($name, $txt, $val, $rows=4, $cols=60, $needed=false, $hlp="", $morehlp="", $single=false, $showrich_href=false, $maxlength=0, bool|string $code=false, string $placeholder='', string $lead=''): void
 {
     $html  = (bool) $code;   // HTML without the HTML / plain text switch is what AA_Inputfield::textarea() shows in <aa-code>
     $add   = false;   // in parameter, but never filled. Honza 24.4.2013
@@ -2534,7 +2539,7 @@ function FrmTextarea($name, $txt, $val, $rows=4, $cols=60, $needed=false, $hlp="
     if ($showrich_href) {
         $input->setShowHtmlRadio(true);
     }
-    $input->textarea($rows, $cols, $single, $showrich_href, false, $maxlength);
+    $input->textarea($rows, $cols, $single, $showrich_href, false, $maxlength, $placeholder, $lead);
     echo $input->get_result();
 }
 

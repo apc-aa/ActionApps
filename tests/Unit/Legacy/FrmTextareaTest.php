@@ -51,4 +51,17 @@ final class FrmTextareaTest extends TestCase
         self::assertStringContainsString('<aa-code syntax="javascript"><textarea id="javascript" name="javascript"', $html);
         self::assertStringContainsString('if (a &lt; b) {}</textarea>', $html);
     }
+
+    public function test_frmTextarea_placeholder_isEscaped(): void
+    {
+        $html = self::render(static fn() => FrmTextarea('show_if', 'Condition', '', 2, 50, code: true, placeholder: '{qs:"id"}'));
+        self::assertMatchesRegularExpression('~<textarea id="show_if" name="show_if"[^>]* placeholder="\{qs:&quot;id&quot;\}"~', $html);
+        self::assertStringNotContainsString('placeholder', self::render(static fn() => FrmTextarea('odd', 'Odd', '', 2, 50)), 'none unless asked for');
+    }
+
+    public function test_frmTextarea_lead_isTheCellsStartBeforeTheField(): void
+    {
+        $html = self::render(static fn() => FrmTextarea('even', 'Even Rows', 'x', 4, 50, code: true, lead: '<label><input type="checkbox" name="differ"> Differ</label>'));
+        self::assertMatchesRegularExpression('~<td><label><input type="checkbox" name="differ"> Differ</label><aa-code syntax="html"><textarea id="even"~', $html);
+    }
 }

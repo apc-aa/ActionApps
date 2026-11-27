@@ -291,18 +291,10 @@ function BitFlagFrm($name, $txt, $val): void
 /** A help longer than two lines shows two of them, the rest after a click on the switch (CSS .aa-clamp). */
 function ViewFormHelp(string $help): string
 {
-    if (mb_strlen(strip_tags($help)) < 180) {
+    if (mb_strlen(html_entity_decode(strip_tags($help))) < 250) {
         return $help;
     }
     return '<div class="aa-clamp"><input type="checkbox" class="aa-clamp-more" aria-label="' . safe(_m('more')) . '" title="' . safe(_m('more')) . '">' . $help . '</div>';
-}
-
-/** The code editor of a field in the rows this page puts together itself - the markup FrmTextarea() prints.
- *  @param string $placeholder never shown by the editor; CSS asks :placeholder-shown whether the field is empty
- */
-function ViewCodeArea(string $name, string $value, int $rows, string $placeholder): string
-{
-    return '<aa-code syntax="html"><textarea id="' . safe($name) . '" name="' . safe($name) . '" rows="' . $rows . '" class="aa-w-full" placeholder="' . safe($placeholder) . '">' . safe($value) . '</textarea></aa-code>';
 }
 
 $view_id = (int) $_REQUEST['view_id'];  // sanitize
@@ -590,10 +582,8 @@ $section_of = [
 ];
 $section_title = ['sort' => _m('Sort'), 'group' => _m('Grouping'), 'calendar' => _m('Calendar'), 'select' => _m('Selection'), 'show' => _m('Show only if'), 'settings' => _m('Settings')];
 $section       = '';
-// "Use different HTML code for even rows" right before "Even Rows": one row, the code only while it is checked
-$field_keys    = array_keys($view_field_names);
-$even_at       = array_search('even_odd_differ', $field_keys, true);
-$even_pair     = ($even_at !== false) && (($field_keys[$even_at + 1] ?? null) === 'even');
+// "Use different HTML code for even rows" in the row of "Even Rows", the code only while it is checked
+$even_pair     = isset($view_field_names['even_odd_differ'], $view_field_names['even']) && in_array($view_type, ['list', 'const', 'digest', 'links', 'categories', 'inputform'], true);
 
 foreach ($view_field_names as $k => $v) {
     if (isset($section_of[$k]) && ($section_of[$k] !== $section)) {
@@ -633,19 +623,18 @@ foreach ($view_field_names as $k => $v) {
     $help = ViewFormHelp((string) $help);
 
     if ($even_pair && ($k === 'even_odd_differ')) {
-        $even_label = $view_field_names['even'];
-        echo '<tr class="formrow cont-even aa-view-even"><th><div>' . (is_array($even_label) ? $even_label['label'] : $even_label) . '</div></th><td>'
-            . '<label><input type="checkbox" name="even_odd_differ"' . ($value ? ' checked' : '') . '> ' . $label . '</label>'
-            . ViewCodeArea('even', (string) ($vw_data['even'] ?: ($view_type_info['even']['default'] ?? '')), 4, '-') . '</td></tr>';
-        continue;
+        continue;   // in the row of "Even Rows"
     }
     if ($even_pair && ($k === 'even')) {
+        $differ = (bool) ($vw_data['even_odd_differ'] ?: ($view_type_info['even_odd_differ']['default'] ?? false));
+        $differ_label = $view_field_names['even_odd_differ'];
+        FrmTextarea($k, $label, $value, 4, 50, false, $help, '', 1, code: true, lead: '<label class="aa-view-differ"><input type="checkbox" name="even_odd_differ"' . ($differ ? ' checked' : '') . '> '
+            . safe(is_array($differ_label) ? $differ_label['label'] : $differ_label) . '</label>');
         continue;
     }
     if (($k === 'show_if') || ($k === 'show_else')) {
-        // two rows are enough; "Shown instead" only once there is a condition (CSS)
-        echo '<tr class="formrow cont-' . $k . '"><th><div>' . $label . '</div></th><td>' . ViewCodeArea($k, (string) $value, 2, ($k === 'show_if') ? '{qs:id}' : '-')
-            . ($help ? '<div class="tabhlp">' . $help . '</div>' : '') . '</td></tr>';
+        // two rows are enough; "Shown instead" only once there is a condition (CSS :placeholder-shown)
+        FrmTextarea($k, $label, $value, 2, 50, false, $help, '', 1, code: true, placeholder: ($k === 'show_if') ? '{qs:id}' : '-');
         continue;
     }
 
