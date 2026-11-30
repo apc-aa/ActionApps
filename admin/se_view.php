@@ -229,7 +229,7 @@ function GroupAliasOptions(AA_Slice $slice): array
         }
     }
     ksort($options);
-    return $options ? (['AA_OPTGROUP_aliases' => _m('Aliases')] + $options) : [];
+    return $options ? (['AA_OPTGROUP_aliases' => _m('Aliases (careful - slow)')] + $options) : [];
 }
 
 /** OrderFrm function
@@ -288,10 +288,10 @@ function BitFlagFrm($name, $txt, $val): void
     FrmInputChBox( $name, $txt, $val & (2**$num));
 }
 
-/** A help longer than two lines shows two of them, the rest after a click on the switch (CSS .aa-clamp). */
+/** A long help, or one of more lines, shows its first line, the rest after a click on it (CSS .aa-clamp). */
 function ViewFormHelp(string $help): string
 {
-    if (mb_strlen(html_entity_decode(strip_tags($help))) < 250) {
+    if ((mb_strlen(html_entity_decode(strip_tags($help))) < 150) && !str_contains($help, '<br')) {
         return $help;
     }
     return '<div class="aa-clamp"><input type="checkbox" class="aa-clamp-more" aria-label="' . safe(_m('more')) . '" title="' . safe(_m('more')) . '">' . $help . '</div>';

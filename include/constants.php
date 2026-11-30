@@ -644,21 +644,21 @@ function getViewTypes(): array
 {
     $field3def = [
         "label" => _m("vid"),
-        "help"  => _m("Name of the view, usable instead of its number: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (also fview, dview). The name is looked up in the slices of the site or of the page, so a URL that loads view.php directly (lazy, AJAX) still needs the number. Use only small letters and _, starting with a letter."),
+        "help"  => _m("A name to use instead of the number: <code>{view:photo_list}</code>, <code>{view.php?vid=photo_list}</code>, also in iview, fview and dview of slice.php. Small letters, digits and _, starting with a letter.<br>The name is looked up in the slices of the site or page, so a direct view.php address (AJAX, lazy loading) still needs the number."),
     ];
 
-    $more_conds_help  = _m("The conditions of the view, each under its name: a number, or up to 6 small letters and digits. A call gives a condition its value by the name: cmd[]=c-1-value, cmd[]=c-author-value. A name used twice or not allowed is replaced by a number. With more fields in one condition, the condition holds when any of the fields matches. A condition without a value waits for the value of the call - without it, it is left out. A dash in a value of a call is written twice (c-4-2020--05).");
+    $more_conds_help  = _m("Each condition has a name: a number, or up to 6 small letters and digits (a name used twice or not allowed becomes a number). With more fields, one matching field is enough.<br>A call sets the value by the name: <code>cmd[]=c-author-value</code>, a dash in the value doubled (<code>c-4-2020--05</code>). A condition without a value takes it from the call; without one it is left out.");
     $more_conds_plain = ["label" => _m("Conditions"), "help" => $more_conds_help];
     // the views that list items give their templates the values of the conditions
     $more_conds = [
         "label" => _m("Conditions"),
-        "help"  => $more_conds_help . '<br>' . _m("The value a condition works with is in the alias _#C_ followed by the name in capitals, filled with _ to ten characters: _#C_AUTHOR, _#C_1_____. A name whose alias the slice has for a field is replaced by a number. The value may come from the call (a URL): print it as {safe:{_#C_AUTHOR}} - with the inner braces, without them it is not escaped."),
+        "help"  => $more_conds_help . '<br>' . _m("In the templates the value is in the alias _#C_ + the name in capitals, padded with _ to ten characters: <code>_#C_AUTHOR</code>, <code>_#C_1_____</code> (when the slice already has that alias for a field, the name becomes a number). It may come from the URL, so print it as <code>{safe:{_#C_AUTHOR}}</code> - without the inner braces it is not escaped."),
     ];
 
     $common = [
         "show_if" => [
             "label" => _m("Show only if"),
-            "help"  => _m("An expression that decides whether the view shows anything. When it gives no text (the rule of {ifset:...}), the view lists nothing, asks the database for no items and shows the code below instead. Empty - always shown. Example: {qs:id} - only when the address has the parameter id. Asked for by its own address (view.php), a view with a condition is not stored in the page cache."),
+            "help"  => _m("The view is shown only when this expression gives some text, e.g. <code>{qs:id}</code> - only when the address has the parameter id. Empty - always shown.<br>Otherwise the view does not ask the database at all and shows the code below. Called by its own address (view.php), a view with a condition is not stored in the page cache."),
         ],
         "show_else" => [
             "label" => _m("Shown instead"),
@@ -667,19 +667,19 @@ function getViewTypes(): array
         "flag1" => _m("Disabled view"),
         "flag2" => [
             "label" => _m("Log view usage"),
-            "help"  => _m("Be careful with this. It really logs every view use! Good for debugging and checking, if disabled view is not used anymore..."),
+            "help"  => _m("Writes every use of the view to the log - for debugging, or to check that a disabled view is no longer used. The log grows fast, so switch it off again."),
         ],
         "flag3" => [
             "label" => _m("Probably unused - log the first use"),
-            "help"  => _m("For a view you think nobody uses. It works as before; its first use is written to the log (\"Last from log\" below shows when and on which page) and unchecks this box. A view still checked after some months is safe to disable or delete. A page served from the cache does not use the view."),
+            "help"  => _m("For a view you think nobody uses. It keeps working; its first use is written to the log and unchecks this box (\"Last from log\" below shows when and on which page).<br>Still checked after a few months - the view can be disabled or deleted. A page served from the cache does not run the view, so it is not logged."),
         ],
         "flag4" => [
             "label" => _m("Do not cache"),
-            "help"  => _m("The output is never stored in the page cache, so every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. A whole page that includes such a view is not cached either, so it is slower for every visitor."),
+            "help"  => _m("Every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. The page that includes it is not cached either, so it is slower for every visitor."),
         ],
         "flag5" => [
             "label" => _m("Only inside pages"),
-            "help"  => _m("The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. On the list of views it is set for each view by a click, or for several marked views at once; for all slices of a site, in the settings of the site. A refused call is listed in State Check."),
+            "help"  => _m("The view works only inside pages and templates ({view:...}, {view.php?...}); its own address (view.php, jsview.php, discussion.php) answers 404.<br>Leave it off for views loaded by their address: AJAX, lazy loading, an include in an .shtml page, RSS and other feeds. Several views at once can be set on the list of views, all slices of a site in the settings of the site. Refused calls are listed in State Check."),
         ]];
     // the template of an input form is no output of a page: nothing to hold back, to keep out of the cache or to ask for by an address
     $common_form = array_diff_key($common, array_flip(['show_if', 'show_else', 'flag3', 'flag4', 'flag5']));
@@ -727,11 +727,11 @@ function getViewTypes(): array
             "listlen"         => _m("Listing length"),
             "scroller"        => [
                 "label" => _m("Accept site module paging - {xpage}"),
-                "help"  => _m("if 'Accept {xpage}', no need to pass page-{xpage} param to the view<br>if 'Use infinite...' the invisible scroller is added to the view and the content is loaded by AJAX by observing the scroll position"),
+                "help"  => _m("Accept {xpage}: the view takes the page number from the site module itself, no page-{xpage} parameter needed.<br>Infinite scrolling: more items are loaded by AJAX as the visitor scrolls down."),
             ],
             "noitem_msg"      => [
                 "label" => _m("HTML code for \"No item found\" message"),
-                "help"  => _m("use {#} if you do not want print anything"),
+                "help"  => _m("Empty - the default \"No item found\". <code>{#}</code> - nothing at all."),
             ],
             "flag0"            => _m("Add view ID as HTML comment"),
             //                     "aditional" => _m("Additional") );

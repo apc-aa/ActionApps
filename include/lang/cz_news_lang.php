@@ -25,6 +25,24 @@ return [
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "The views of this slice now work only inside pages." => "Pohledy tohoto web\xEDku nyn\xED funguj\xED jen uvnit\xF8 str\xE1nek.", // ai 2026-11
+// "The views of this slice are shown by their own addresses again." => "Pohledy tohoto web\xEDku se op\xECt zobrazuj\xED i na vlastn\xEDch adres\xE1ch.", // ai 2026-11
+// "only inside pages" => "jen uvnit\xF8 str\xE1nek", // ai 2026-11
+// "The views of this slice work only inside pages and other templates ({view:...}, {view.php?...}). Their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing." => "Pohledy tohoto web\xEDku funguj\xED jen uvnit\xF8 str\xE1nek a jin\xFDch \x9Aablon ({view:...}, {view.php?...}). Jejich vlastn\xED adresy (view.php?vid=..., jsview.php?vid=...) nezobraz\xED nic.", // ai 2026-11
+// "Every view of this slice is also shown by its own address (view.php?vid=..., jsview.php?vid=...), unless the view is set otherwise." => "Ka\x9Ed\xFD pohled tohoto web\xEDku se zobrazuje i na vlastn\xED adrese (view.php?vid=..., jsview.php?vid=...), pokud pohled nem\xE1 nastaveno jinak.", // ai 2026-11
+// "Name of the view, usable instead of its number: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (also fview, dview). The name is looked up in the slices of the site or of the page, so a URL that loads view.php directly (lazy, AJAX) still needs the number. Use only small letters and _, starting with a letter." => "N\xE1zev pohledu, pou\x9Eiteln\xFD m\xEDsto jeho \xE8\xEDsla: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (tak\xE9 fview, dview). N\xE1zev se hled\xE1 ve web\xEDc\xEDch webu nebo str\xE1nky, tak\x9Ee URL, kter\xE1 na\xE8\xEDt\xE1 view.php p\xF8\xEDmo (lazy, AJAX), st\xE1le pot\xF8ebuje \xE8\xEDslo. Pou\x9E\xEDvejte jen mal\xE1 p\xEDsmena a _, na za\xE8\xE1tku p\xEDsmeno.", // ai 2026-11
+// "The conditions of the view, each under its name: a number, or up to 6 small letters and digits. A call gives a condition its value by the name: cmd[]=c-1-value, cmd[]=c-author-value. A name used twice or not allowed is replaced by a number. With more fields in one condition, the condition holds when any of the fields matches. A condition without a value waits for the value of the call - without it, it is left out. A dash in a value of a call is written twice (c-4-2020--05)." => "Podm\xEDnky pohledu, ka\x9Ed\xE1 pod sv\xFDm n\xE1zvem: \xE8\xEDslo, nebo a\x9E 6 mal\xFDch p\xEDsmen a \xE8\xEDslic. Vol\xE1n\xED d\xE1 podm\xEDnce hodnotu podle n\xE1zvu: cmd[]=c-1-value, cmd[]=c-author-value. N\xE1zev pou\x9Eit\xFD dvakr\xE1t nebo nepovolen\xFD se nahrad\xED \xE8\xEDslem. P\xF8i v\xEDce pol\xED\xE8k\xE1ch v jedn\xE9 podm\xEDnce plat\xED podm\xEDnka, kdy\x9E vyhovuje kter\xE9koli z pol\xED\xE8ek. Podm\xEDnka bez hodnoty \xE8ek\xE1 na hodnotu z vol\xE1n\xED - bez n\xED se vynech\xE1. Poml\xE8ka v hodnot\xEC vol\xE1n\xED se p\xED\x9Ae dvakr\xE1t (c-4-2020--05).", // ai 2026-11
+// "The value a condition works with is in the alias _#C_ followed by the name in capitals, filled with _ to ten characters: _#C_AUTHOR, _#C_1_____. A name whose alias the slice has for a field is replaced by a number. The value may come from the call (a URL): print it as {safe:{_#C_AUTHOR}} - with the inner braces, without them it is not escaped." => "Hodnota, se kterou podm\xEDnka pracuje, je v aliasu _#C_ n\xE1sledovan\xE9m n\xE1zvem velk\xFDmi p\xEDsmeny, dopln\xECn\xFDm znaky _ na deset znak\xF9: _#C_AUTHOR, _#C_1_____. N\xE1zev, jeho\x9E alias m\xE1 web\xEDk pro n\xECjak\xE9 pol\xED\xE8ko, se nahrad\xED \xE8\xEDslem. Hodnota m\xF9\x9Ee poch\xE1zet z vol\xE1n\xED (z URL): vypi\x9Ate ji jako {safe:{_#C_AUTHOR}} - s vnit\xF8n\xEDmi z\xE1vorkami, bez nich se neescapuje.", // ai 2026-11
+// "An expression that decides whether the view shows anything. When it gives no text (the rule of {ifset:...}), the view lists nothing, asks the database for no items and shows the code below instead. Empty - always shown. Example: {qs:id} - only when the address has the parameter id. Asked for by its own address (view.php), a view with a condition is not stored in the page cache." => "V\xFDraz, kter\xFD rozhoduje, zda pohled n\xECco zobraz\xED. Kdy\x9E nevr\xE1t\xED \x9E\xE1dn\xFD text (pravidlo {ifset:...}), pohled nic nevyp\xED\x9Ae, ne\x9E\xE1d\xE1 datab\xE1zi o \x9E\xE1dn\xE9 \xE8l\xE1nky a m\xEDsto toho zobraz\xED k\xF3d n\xED\x9Ee. Pr\xE1zdn\xE9 - zobraz\xED se v\x9Edy. P\xF8\xEDklad: {qs:id} - jen kdy\x9E adresa obsahuje parametr id. Pohled s podm\xEDnkou volan\xFD vlastn\xED adresou (view.php) se neukl\xE1d\xE1 do cache str\xE1nek.", // ai 2026-11
+// "Be careful with this. It really logs every view use! Good for debugging and checking, if disabled view is not used anymore..." => "S t\xEDmto opatrn\xEC. Opravdu se loguje ka\x9Ed\xE9 pou\x9Eit\xED pohledu! Hod\xED se pro lad\xECn\xED a kontrolu, zda se vypnut\xFD pohled u\x9E nepou\x9E\xEDv\xE1...",
+// "For a view you think nobody uses. It works as before; its first use is written to the log (\"Last from log\" below shows when and on which page) and unchecks this box. A view still checked after some months is safe to disable or delete. A page served from the cache does not use the view." => "Pro pohled, o kter\xE9m si mysl\xEDte, \x9Ee ho nikdo nepou\x9E\xEDv\xE1. Funguje jako dosud; jeho prvn\xED pou\x9Eit\xED se zap\xED\x9Ae do logu (\x84Posledn\xED z logu\x93 n\xED\x9Ee ukazuje kdy a na kter\xE9 str\xE1nce) a toto za\x9Akrtnut\xED zru\x9A\xED. Pohled, kter\xFD je i po n\xECkolika m\xECs\xEDc\xEDch st\xE1le za\x9Akrtnut\xFD, lze bezpe\xE8n\xEC vypnout nebo smazat. Str\xE1nka serv\xEDrovan\xE1 z cache pohled nepou\x9E\xEDv\xE1.", // ai 2026-11
+// "The output is never stored in the page cache, so every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. A whole page that includes such a view is not cached either, so it is slower for every visitor." => "V\xFDstup se nikdy neukl\xE1d\xE1 do cache str\xE1nek, tak\x9Ee ka\x9Ed\xFD po\x9Eadavek pohled spust\xED znovu - pro pohled, kter\xFD n\xECco d\xECl\xE1 (pos\xEDl\xE1 e-mail, po\xE8\xEDt\xE1) nebo mus\xED b\xFDt v\x9Edy aktu\xE1ln\xED. Ani cel\xE1 str\xE1nka, kter\xE1 takov\xFD pohled obsahuje, se neukl\xE1d\xE1 do cache, tak\x9Ee je pro ka\x9Ed\xE9ho n\xE1v\x9At\xECvn\xEDka pomalej\x9A\xED.", // ai 2026-11
+// "The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. The same can be set for all views of the slice on the list of views, or for all slices of a site in the settings of the site. A refused call is listed in State Check." => "Pohled funguje jen uvnit\xF8 str\xE1nek a jin\xFDch \x9Aablon ({view:...}, {view.php?...}). Jeho vlastn\xED adresa (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) nezobraz\xED nic a vr\xE1t\xED 404. Neza\x9Akrt\xE1vejte u pohledu, kter\xFD str\xE1nka na\xE8\xEDt\xE1 jeho adresou (AJAX, l\xEDn\xE9 na\xE8\xEDt\xE1n\xED, include ve str\xE1nce .shtml), ani u RSS a jin\xFDch feed\xF9. Tot\xE9\x9E lze nastavit pro v\x9Aechny pohledy web\xEDku v seznamu pohled\xF9 nebo pro v\x9Aechny web\xEDky webu v nastaven\xED webu. Odm\xEDtnut\xE9 vol\xE1n\xED se zobraz\xED v Kontrole stavu.", // ai 2026-11
+// "if 'Accept {xpage}', no need to pass page-{xpage} param to the view<br>if 'Use infinite...' the invisible scroller is added to the view and the content is loaded by AJAX by observing the scroll position" => "p\xF8i 'P\xF8ij\xEDmat {xpage}' nen\xED t\xF8eba pohledu p\xF8ed\xE1vat parametr page-{xpage}<br>p\xF8i 'Pou\x9E\xEDt nekone\xE8n\xE9...' se do pohledu p\xF8id\xE1 neviditeln\xFD scroller a obsah se na\xE8\xEDt\xE1 AJAXem podle pozice rolov\xE1n\xED",
+// "use {#} if you do not want print anything" => "pou\x9Eijte {#}, pokud nechcete tisknout nic",
+// "Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, its slice or a site using the slice lets views work only inside pages - with the page that asked." => "Vyp\xED\x9Ae pohledy, o kter\xE9 byl view.php nebo jsview.php v posledn\xEDch 30 dnech po\x9E\xE1d\xE1n a nezobrazil je, proto\x9Ee pohled, jeho web\xEDk nebo web pou\x9E\xEDvaj\xEDc\xED tento web\xEDk nech\xE1v\xE1 pohledy fungovat jen uvnit\xF8 str\xE1nek - spolu se str\xE1nkou, kter\xE1 o n\xEC \x9E\xE1dala.", // ai 2026-11
+// "the slice %1 (list of its views)" => "web\xEDk %1 (seznam jeho pohled\xF9)", // ai 2026-11
+// "Views of the slice" => "Pohledy web\xEDku", // ai 2026-11
 // "e.g. %1" => "nap\xF8. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Za\x9Akrtnuto - n\xE1v\x9At\xECva na adrese z \x84Alternativn\xED URL\x93 se trvale p\xF8esm\xECruje (301) na tut\xE9\x9E str\xE1nku na URL webu, tak\x9Ee ka\x9Ed\xE1 str\xE1nka m\xE1 jednu adresu. Odesl\xE1n\xED formul\xE1\xF8\xF9 (POST) se nep\xF8esm\xECrov\xE1v\xE1. Variantu URL webu s www. \xF8e\x9A\xED webov\xFD server.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Ka\x9Ed\xE1 \xFAloha je samostatn\xFD b\xECh; b\xEChy prob\xEDhaj\xED soub\xEC\x9En\xEC, v libovoln\xE9m po\xF8ad\xED. Ka\x9Ed\xE9 AA spust\xED \xFAlohu ve sv\xE9 verzi; AA, kter\xE9 ji nem\xE1, to ozn\xE1m\xED.", // ai 2026-11
@@ -481,7 +499,6 @@ return [
 "never" => "nikdy",
 
 // admin/aa_cron.php, row 100
-// admin/se_views.php, row 139
 // include/field.class.php, row 770
 // src/Util/Adminlink.php, row 31
 "disabled" => "vypnuto",
@@ -567,7 +584,6 @@ return [
 // admin/se_profile.php, row 75
 // admin/se_sets.php, row 82
 // admin/se_users.php, row 161
-// admin/se_views.php, row 86
 // admin/search_replace.php, row 122
 // admin/slicedel2.php, row 70
 // admin/slicedit.php, row 194
@@ -646,8 +662,8 @@ return [
 // admin/console.php, row 66
 // admin/se_fields.php, row 384
 // admin/se_statistics.php, row 82
-// admin/se_views.php, row 165
-// include/formutil.php, row 1479, 1482, 2068
+// admin/se_views.php, row 175
+// include/formutil.php, row 1479, 1482, 2071
 // src/Widget/FilWidget.php, row 157, 243
 // src/Widget/FldWidget.php, row 156
 "Show" => "Zobrazit",
@@ -723,11 +739,12 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 109
 // src/Optimize/CheckUploadRefusals.php, row 106
 // src/Optimize/CheckUserAliasFunctionLog.php, row 75
-// src/Optimize/CheckViewDirectRefusals.php, row 105
+// src/Optimize/CheckViewDirectRefusals.php, row 102
 // src/Optimize/CheckViewSliceRefusals.php, row 167, 199
 "Log rows" => "Z\xE1znamy logu", // ai 2026-10
 
 // admin/aa_security.php, row 140
+// src/Manageraction/View_Flag.php, row 54
 "On" => "Zapnuto", // ai 2026-10
 
 // admin/aa_security.php, row 143
@@ -1094,7 +1111,7 @@ return [
 // include/itemfunc.php, row 197
 // include/logs.php, row 1229
 // include/menu.php, row 134
-// include/slice.class.php, row 649
+// include/slice.class.php, row 648
 // include/sliceadd.php, row 54, 79
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
@@ -1271,7 +1288,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 306
 // include/menu_util.php, row 630
-// include/stringexpand.php, row 10309, 10388
+// include/stringexpand.php, row 10310, 10389
 "Send" => "Po\x9Ali",
 
 // admin/anonym_wizard.php, row 151
@@ -1340,6 +1357,7 @@ return [
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
+// src/Search/ConditionsInput.php, row 35, 54
 // src/Util/ChangesMonitor.php, row 450
 "Field" => "Pol\xED\xE8ko",
 
@@ -1455,7 +1473,7 @@ return [
 
 // admin/discedit.php, row 170
 // admin/related_sel.php, row 170
-// admin/se_views.php, row 153
+// admin/se_views.php, row 161
 // src/Import/DetailPage.php, row 337
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
@@ -1466,12 +1484,12 @@ return [
 
 // admin/discedit.php, row 199
 // admin/prev_navigation.php, row 47
-// admin/se_views.php, row 164
+// admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
 // admin/um_uedit.php, row 277
 // include/field.class.php, row 752
 // include/filedit.php, row 113
-// include/formutil.php, row 1825, 3435
+// include/formutil.php, row 1828, 3440
 // include/metabase.class.php, row 1614
 // include/mlx.php, row 371
 // include/statestore.php, row 1208
@@ -1488,14 +1506,14 @@ return [
 // admin/se_inter_export.php, row 132
 // admin/se_inter_import.php, row 82, 103
 // admin/se_showif.php, row 187
-// admin/se_views.php, row 167
+// admin/se_views.php, row 177
 // admin/slicedel.php, row 71
 // admin/um_gedit.php, row 237
 // admin/um_passkeys.php, row 158
 // admin/um_uedit.php, row 280
 // central/include/actionapps.class.php, row 274
 // include/field.class.php, row 756
-// include/formutil.php, row 1836, 1973
+// include/formutil.php, row 1839, 1976
 // include/menu_util.php, row 61
 // include/profile.php, row 70
 // include/searchbar.class.php, row 1126
@@ -1790,7 +1808,7 @@ return [
 // admin/se_admin.php, row 101
 // admin/se_compact.php, row 128
 // admin/se_fulltext.php, row 107
-// admin/se_view.php, row 175, 405
+// admin/se_view.php, row 175, 421
 "Can't change slice settings" => "Nepoda\xF8ilo se zm\xECnit nastaven\xED web\xEDku",
 
 // admin/se_admin.php, row 113
@@ -1844,7 +1862,7 @@ return [
 // admin/se_admin.php, row 241
 // admin/se_compact.php, row 269
 // admin/se_fulltext.php, row 232
-// admin/se_view.php, row 663
+// admin/se_view.php, row 701
 "Use these aliases for database fields" => "Pou\x9Eij n\xE1sleduj\xEDc\xED aliasy datab\xE1zov\xFDch pol\xED",
 
 // admin/se_compact.php, row 84
@@ -1932,7 +1950,7 @@ return [
 // admin/se_constant.php, row 189, 392
 // admin/se_showif.php, row 162
 // admin/se_users.php, row 205
-// admin/se_views.php, row 151
+// admin/se_views.php, row 157
 // admin/um_gedit.php, row 316, 319
 // admin/um_passkeys.php, row 149, 153
 // central/installapp.php, row 831, 846
@@ -1948,6 +1966,7 @@ return [
 // src/Optimize/AbstractOptimize.php, row 176
 // src/Optimize/CheckRequiredSettings.php, row 69
 // src/Optimize/CheckServerRefusals.php, row 67
+// src/Search/ConditionsInput.php, row 35
 "Name" => "Jm\xE9no",
 
 // admin/se_constant.php, row 190, 393
@@ -1958,6 +1977,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
+// src/Search/ConditionsInput.php, row 36, 64
 "Value" => "Hodnota",
 
 // admin/se_constant.php, row 191, 394
@@ -2349,7 +2369,7 @@ return [
 // admin/se_export.php, row 164
 // admin/se_history.php, row 142
 // admin/se_users.php, row 205
-// admin/se_views.php, row 152
+// admin/se_views.php, row 158
 // admin/sliceexp_text.php, row 365
 // central/installapp.php, row 831, 1271
 // include/exporter.class.php, row 537
@@ -2384,6 +2404,7 @@ return [
 "conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "podm\xEDnky jsou ve tvaru \"d-...\" nebo \"conds[]\" - nap\xF8\xEDklad:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (v\xFDchoz\xEDm oper\xE1torem je zde RLIKE!)",
 
 // admin/se_export.php, row 168
+// admin/se_view.php, row 583
 // include/exporter.class.php, row 554
 // include/searchlib.php, row 1175
 "Sort" => "\xD8azen\xED",
@@ -2488,7 +2509,6 @@ return [
 "Required" => "Povinn\xE1",
 
 // admin/se_fields.php, row 386
-// admin/se_view.php, row 232
 // include/stringexpand.php, row 113
 "Aliases" => "Aliasy",
 
@@ -2508,7 +2528,7 @@ return [
 // admin/um_gedit.php, row 297
 // admin/um_uedit.php, row 411
 // central/include/actionapps.class.php, row 279
-// include/formutil.php, row 206, 2993
+// include/formutil.php, row 206, 2998
 // modules/jump/modedit.php, row 193
 // src/Import/DetailCatalog.php, row 179
 "Update" => "Zm\xECnit",
@@ -2694,8 +2714,8 @@ return [
 "Update & Edit" => "Zm\xECnit a editovat d\xE1le",
 
 // admin/se_inputform.php, row 394
-// admin/se_view.php, row 562
-// include/slice.class.php, row 1500
+// admin/se_view.php, row 560
+// include/slice.class.php, row 1494
 "Show History" => "Zobrazit historii",
 
 // admin/se_inputform.php, row 398
@@ -2747,7 +2767,7 @@ return [
 // admin/se_inputform.php, row 475
 // admin/sliceimp.php, row 436
 // include/form.class.php, row 474, 476
-// include/formutil.php, row 225, 3003
+// include/formutil.php, row 225, 3008
 "Insert" => "Vlo\x9Eit",
 
 // admin/se_inputform.php, row 478
@@ -3438,7 +3458,7 @@ return [
 "Save the changes to this condition. They apply to every field that uses it." => "Ulo\x9Eit zm\xECny t\xE9to podm\xEDnky. Plat\xED pro v\x9Aechna pol\xED\xE8ka, kter\xE1 ji pou\x9E\xEDvaj\xED.", // ai 2026-11
 
 // admin/se_showif.php, row 186
-// admin/se_view.php, row 563
+// admin/se_view.php, row 561
 "Save as new" => "Ulo\x9Eit jako nov\xFD",
 
 // admin/se_showif.php, row 186
@@ -3451,7 +3471,7 @@ return [
 "Delete the condition? The fields that use it will be shown always." => "Smazat podm\xEDnku? Pol\xED\xE8ka, kter\xE1 ji pou\x9E\xEDvaj\xED, se budou zobrazovat v\x9Edy.", // ai 2026-11
 
 // admin/se_showif.php, row 191
-// include/formutil.php, row 223, 228, 3016, 3020
+// include/formutil.php, row 223, 228, 3021, 3025
 // include/searchbar.class.php, row 771
 // src/Widget/LupWidget.php, row 118
 "Cancel" => "Storno",
@@ -3584,6 +3604,9 @@ return [
 // admin/se_view.php, row 208
 "grouping by an alias is slow as well - the alias is computed for all the items of the listing" => "seskupen\xED podle aliasu je tak\xE9 pomal\xE9 - alias se po\xE8\xEDt\xE1 pro v\x9Aechny \xE8l\xE1nky v\xFDpisu", // ai 2026-11
 
+// admin/se_view.php, row 232
+"Aliases (careful - slow)" => "Aliasy (pozor - pomal\xE9)", // ai 2026-11
+
 // admin/se_view.php, row 245
 "Ascending (numeric)" => "Vzestupn\xEC (\xE8\xEDseln\xEC)",
 
@@ -3593,112 +3616,135 @@ return [
 // admin/se_view.php, row 250
 "you can sort items by alias instead of fields, but it is very slow (computed for all the items)" => "\xE8l\xE1nky m\xF9\x9Eete \xF8adit podle aliasu m\xEDsto pol\xED\xE8ek, je to ale velmi pomal\xE9 (po\xE8\xEDt\xE1 se pro v\x9Aechny \xE8l\xE1nky)",
 
-// admin/se_view.php, row 314
-// admin/se_views.php, row 57
+// admin/se_view.php, row 297
+// src/Util/Paramwizard.php, row 175
+"more" => "v\xEDce", // ai 2026-11
+
+// admin/se_view.php, row 323
+// admin/se_views.php, row 54
+// src/Manageraction/View_Flag.php, row 62
 "You do not have permission to change views" => "Nem\xE1te pr\xE1vo m\xECnit pohledy",
 
-// admin/se_view.php, row 352
+// admin/se_view.php, row 368
 "A condition was not read - its field or operator is not allowed here - so the view was not saved. The conditions are shown as they are stored." => "Jedna podm\xEDnka nebyla na\xE8tena - jej\xED pol\xED\xE8ko nebo oper\xE1tor zde nen\xED povolen - proto pohled nebyl ulo\x9Een. Podm\xEDnky jsou zobrazeny tak, jak jsou ulo\x9Een\xE9.", // ai 2026-11
 
-// admin/se_view.php, row 409
+// admin/se_view.php, row 425
 // admin/sliceimp_xml.php, row 260
 "Can't insert into view." => "Nemohu vlo\x9Eit do view.",
 
-// admin/se_view.php, row 424
+// admin/se_view.php, row 440
 "View successfully changed" => "Pohled byl \xFAsp\xEC\x9An\xEC zm\xECn\xECn",
 
-// admin/se_view.php, row 549
-// admin/se_views.php, row 117
+// admin/se_view.php, row 551
+// admin/se_views.php, row 104
 "Admin - design View" => "Spr\xE1va web\xEDku - definice Pohledu",
 
-// admin/se_view.php, row 571
+// admin/se_view.php, row 569
 "Defined Views" => "Definovan\xE9 pohledy",
 
-// admin/se_view.php, row 607
-// admin/se_views.php, row 165
+// admin/se_view.php, row 583
+"Grouping" => "",
+
+// admin/se_view.php, row 583
+// include/constants.php, row 909
+"Calendar" => "Kalend\xE1\xF8",
+
+// admin/se_view.php, row 583
+// src/Optimize/CheckAlerts.php, row 173
+"Selection" => "V\xFDb\xECr", // ai 2026-10
+
+// admin/se_view.php, row 583
+// include/constants.php, row 660
+"Show only if" => "Zobrazit, jen pokud", // ai 2026-11
+
+// admin/se_view.php, row 583
+// include/menu_util.php, row 632
+// src/Import/Definition.php, row 87
+"Settings" => "Nastaven\xED",
+
+// admin/se_view.php, row 594
+// include/searchbar.class.php, row 54
+// src/AA_Plannedtask.php, row 72, 182
+"Condition" => "Podm\xEDnka",
+
+// admin/se_view.php, row 644
+// admin/se_views.php, row 175
 "show this view" => "zobraz pohled",
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1811, 1889, 1893, 1895
+// include/slice.class.php, row 1877, 1881, 1883
 // include/stringexpand.php, row 1891
 "No" => "Ne",
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 "Accept {xpage}" => "P\xF8ij\xEDmat {xpage}",
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 "Use infinite scrolling" => "Pou\x9E\xEDt nekone\xE8n\xE9 rolov\xE1n\xED",
 
-// admin/se_view.php, row 681
+// admin/se_view.php, row 719
 "To include view in your sitemodule webpage use" => "Pro zahrnut\xED pohledu do str\xE1nky site modulu pou\x9Eijte",
 
-// admin/se_view.php, row 687
+// admin/se_view.php, row 725
 "See documentation" => "Viz dokumentace",
 
-// admin/se_view.php, row 691
+// admin/se_view.php, row 729
 "Last from log" => "Posledn\xED z logu",
 
-// admin/se_views.php, row 74
+// admin/se_views.php, row 71
 "View successfully deleted" => "Pohled by \xFAsp\xEC\x9An\xEC smaz\xE1n",
 
-// admin/se_views.php, row 76
+// admin/se_views.php, row 73
 "The view was not found in this slice." => "Pohled v tomto web\xEDku nebyl nalezen.", // ai 2026-10
 
-// admin/se_views.php, row 84
-"The views of this slice now work only inside pages." => "Pohledy tohoto web\xEDku nyn\xED funguj\xED jen uvnit\xF8 str\xE1nek.", // ai 2026-11
+// admin/se_views.php, row 131
+"conditional" => "",
 
-// admin/se_views.php, row 84
-"The views of this slice are shown by their own addresses again." => "Pohledy tohoto web\xEDku se op\xECt zobrazuj\xED i na vlastn\xEDch adres\xE1ch.", // ai 2026-11
+// admin/se_views.php, row 132
+"not cached" => "",
 
-// admin/se_views.php, row 139
+// admin/se_views.php, row 133
 "not used since marked" => "nepou\x9Eit od ozna\xE8en\xED", // ai 2026-11
 
-// admin/se_views.php, row 139
-"only inside pages" => "jen uvnit\xF8 str\xE1nek", // ai 2026-11
+// admin/se_views.php, row 159, 171
+// include/constants.php, row 667
+"Disabled view" => "Vypnut\xFD pohled",
 
-// admin/se_views.php, row 166, 255
+// admin/se_views.php, row 160, 172
+// include/constants.php, row 681
+"Only inside pages" => "Jen uvnit\xF8 str\xE1nek", // ai 2026-11
+
+// admin/se_views.php, row 176, 261
 "Create new view from this one" => "Vytvo\xF8it z tohoto pohledu nov\xFD",
 
-// admin/se_views.php, row 166, 235, 255
-// include/formutil.php, row 1822, 1829
+// admin/se_views.php, row 176, 241, 261
+// include/formutil.php, row 1825, 1832
 // src/Import/DetailPage.php, row 353, 706
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Nov\xFD",
 
-// admin/se_views.php, row 167
+// admin/se_views.php, row 177
 "Are you sure you want to delete selected view?" => "V\xEDte ur\xE8it\xEC, \x9Ee chcete smazat zvolen\xFD pohled?",
 
-// admin/se_views.php, row 200
-// include/slice.class.php, row 1811, 1893
+// admin/se_views.php, row 210
+// include/slice.class.php, row 1881
 "Views only inside pages" => "Pohledy jen uvnit\xF8 str\xE1nek", // ai 2026-11
 
-// admin/se_views.php, row 202
-"The views of this slice work only inside pages and other templates ({view:...}, {view.php?...}). Their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing." => "Pohledy tohoto web\xEDku funguj\xED jen uvnit\xF8 str\xE1nek a jin\xFDch \x9Aablon ({view:...}, {view.php?...}). Jejich vlastn\xED adresy (view.php?vid=..., jsview.php?vid=...) nezobraz\xED nic.", // ai 2026-11
-
-// admin/se_views.php, row 203
-"Every view of this slice is also shown by its own address (view.php?vid=..., jsview.php?vid=...), unless the view is set otherwise." => "Ka\x9Ed\xFD pohled tohoto web\xEDku se zobrazuje i na vlastn\xED adrese (view.php?vid=..., jsview.php?vid=...), pokud pohled nem\xE1 nastaveno jinak.", // ai 2026-11
-
-// admin/se_views.php, row 204
+// admin/se_views.php, row 211
 "The site %1 uses this slice and lets views work only inside pages, so the addresses show nothing whatever is set here." => "Web %1 pou\x9E\xEDv\xE1 tento web\xEDk a nech\xE1v\xE1 pohledy fungovat jen uvnit\xF8 str\xE1nek, tak\x9Ee adresy nezobraz\xED nic, a\x9D je zde nastaveno cokoli.", // ai 2026-11
 
-// admin/se_views.php, row 205
+// admin/se_views.php, row 212
 "Before you switch it on, check that no page loads a view of this slice by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is one of the views. A refused call is listed in State Check." => "Ne\x9E to zapnete, ov\xEC\xF8te, \x9Ee \x9E\xE1dn\xE1 str\xE1nka nena\xE8\xEDt\xE1 pohled tohoto web\xEDku jeho adresou (AJAX, l\xEDn\xE9 na\xE8\xEDt\xE1n\xED, include ve str\xE1nce .shtml) a \x9Ee \x9E\xE1dn\xFD RSS ani jin\xFD feed nen\xED jedn\xEDm z pohled\xF9. Odm\xEDtnut\xE9 vol\xE1n\xED se zobraz\xED v Kontrole stavu.", // ai 2026-11
 
-// admin/se_views.php, row 206
-"Show views by their addresses again" => "Znovu zobrazovat pohledy na jejich adres\xE1ch", // ai 2026-11
-
-// admin/se_views.php, row 206
-"Let views work only inside pages" => "Nechat pohledy fungovat jen uvnit\xF8 str\xE1nek", // ai 2026-11
-
-// admin/se_views.php, row 225
+// admin/se_views.php, row 231
 "Create new view" => "Vytvo\xF8it nov\xFD pohled",
 
-// admin/se_views.php, row 228
+// admin/se_views.php, row 234
 "by&nbsp;type:" => "dle&nbsp;typu:",
 
-// admin/se_views.php, row 240
+// admin/se_views.php, row 246
 "by&nbsp;template:" => "dle&nbsp;\x9Aablony:",
 
 // admin/search_replace.php, row 81, 127
@@ -3715,7 +3761,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 832
-// include/slice.class.php, row 751
+// include/slice.class.php, row 735
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "\xC8l\xE1nky",
 
@@ -3774,7 +3820,7 @@ return [
 "Password" => "Heslo",
 
 // admin/setup.php, row 104, 242
-// include/formutil.php, row 2248
+// include/formutil.php, row 2251
 "Retype Password" => "Zopakujte heslo",
 
 // admin/setup.php, row 105, 244
@@ -3845,7 +3891,7 @@ return [
 // admin/sliceadd.php, row 95
 // admin/um_gedit.php, row 290
 // admin/um_uedit.php, row 401
-// include/formutil.php, row 1819
+// include/formutil.php, row 1822
 // include/mlx.php, row 375
 // include/profile.php, row 171
 // include/sliceadd.php, row 71, 85
@@ -3906,7 +3952,7 @@ return [
 "Hold bin" => "Z\xE1sobn\xEDk",
 
 // admin/slicedit.php, row 159
-// include/formutil.php, row 3349
+// include/formutil.php, row 3354
 // src/Central/FindingText.php, row 417
 "All items" => "V\x9Aechny \xE8l\xE1nky",
 
@@ -4370,7 +4416,7 @@ return [
 "Added" => "P\xF8id\xE1no", // ai 2026-11
 
 // admin/um_passkeys.php, row 149
-// include/formutil.php, row 3341
+// include/formutil.php, row 3346
 "Last used" => "Naposledy pou\x9Eito",
 
 // admin/um_passkeys.php, row 149
@@ -4681,7 +4727,7 @@ return [
 // central/installapp.php, row 1357
 // include/menu.php, row 235
 // include/menu_util.php, row 449, 759
-// include/slice.class.php, row 1589
+// include/slice.class.php, row 1583
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4853,7 +4899,7 @@ return [
 "slices and Alerts" => "web\xEDky a Zas\xEDl\xE1n\xED", // ai 2026-10
 
 // central/installapp.php, row 484, 1357
-// include/slice.class.php, row 1288
+// include/slice.class.php, row 1282
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -5118,6 +5164,7 @@ return [
 
 // central/installapp.php, row 1089
 // include/searchlib.php, row 232
+// src/Search/ConditionsInput.php, row 36, 63
 "Operator" => "Oper\xE1tor",
 
 // central/installapp.php, row 1089
@@ -5171,7 +5218,7 @@ return [
 "keep the value of the app" => "ponechat hodnotu aplikace", // ai 2026-10
 
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1811, 1889, 1893, 1895
+// include/slice.class.php, row 1877, 1881, 1883
 // include/stringexpand.php, row 1891
 "Yes" => "Ano",
 
@@ -5747,19 +5794,16 @@ return [
 "vid" => "",
 
 // include/constants.php, row 647
-"Name of the view, usable instead of its number: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (also fview, dview). The name is looked up in the slices of the site or of the page, so a URL that loads view.php directly (lazy, AJAX) still needs the number. Use only small letters and _, starting with a letter." => "N\xE1zev pohledu, pou\x9Eiteln\xFD m\xEDsto jeho \xE8\xEDsla: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (tak\xE9 fview, dview). N\xE1zev se hled\xE1 ve web\xEDc\xEDch webu nebo str\xE1nky, tak\x9Ee URL, kter\xE1 na\xE8\xEDt\xE1 view.php p\xF8\xEDmo (lazy, AJAX), st\xE1le pot\xF8ebuje \xE8\xEDslo. Pou\x9E\xEDvejte jen mal\xE1 p\xEDsmena a _, na za\xE8\xE1tku p\xEDsmeno.", // ai 2026-11
+"A name to use instead of the number: <code>{view:photo_list}</code>, <code>{view.php?vid=photo_list}</code>, also in iview, fview and dview of slice.php. Small letters, digits and _, starting with a letter.<br>The name is looked up in the slices of the site or page, so a direct view.php address (AJAX, lazy loading) still needs the number." => "N\xE1zev m\xEDsto \xE8\xEDsla: <code>{view:photo_list}</code>, <code>{view.php?vid=photo_list}</code>, tak\xE9 v iview, fview a dview u slice.php. Mal\xE1 p\xEDsmena, \xE8\xEDslice a _, na za\xE8\xE1tku p\xEDsmeno.<br>N\xE1zev se hled\xE1 ve web\xEDc\xEDch webu nebo str\xE1nky, tak\x9Ee p\xF8\xEDm\xE1 adresa view.php (AJAX, l\xEDn\xE9 na\xE8\xEDt\xE1n\xED) pot\xF8ebuje \xE8\xEDslo.", // ai 2026-11
 
 // include/constants.php, row 650
-"The conditions of the view, each under its name: a number, or up to 6 small letters and digits. A call gives a condition its value by the name: cmd[]=c-1-value, cmd[]=c-author-value. A name used twice or not allowed is replaced by a number. With more fields in one condition, the condition holds when any of the fields matches. A condition without a value waits for the value of the call - without it, it is left out. A dash in a value of a call is written twice (c-4-2020--05)." => "Podm\xEDnky pohledu, ka\x9Ed\xE1 pod sv\xFDm n\xE1zvem: \xE8\xEDslo, nebo a\x9E 6 mal\xFDch p\xEDsmen a \xE8\xEDslic. Vol\xE1n\xED d\xE1 podm\xEDnce hodnotu podle n\xE1zvu: cmd[]=c-1-value, cmd[]=c-author-value. N\xE1zev pou\x9Eit\xFD dvakr\xE1t nebo nepovolen\xFD se nahrad\xED \xE8\xEDslem. P\xF8i v\xEDce pol\xED\xE8k\xE1ch v jedn\xE9 podm\xEDnce plat\xED podm\xEDnka, kdy\x9E vyhovuje kter\xE9koli z pol\xED\xE8ek. Podm\xEDnka bez hodnoty \xE8ek\xE1 na hodnotu z vol\xE1n\xED - bez n\xED se vynech\xE1. Poml\xE8ka v hodnot\xEC vol\xE1n\xED se p\xED\x9Ae dvakr\xE1t (c-4-2020--05).", // ai 2026-11
+"Each condition has a name: a number, or up to 6 small letters and digits (a name used twice or not allowed becomes a number). With more fields, one matching field is enough.<br>A call sets the value by the name: <code>cmd[]=c-author-value</code>, a dash in the value doubled (<code>c-4-2020--05</code>). A condition without a value takes it from the call; without one it is left out." => "Ka\x9Ed\xE1 podm\xEDnka m\xE1 n\xE1zev: \xE8\xEDslo, nebo a\x9E 6 mal\xFDch p\xEDsmen a \xE8\xEDslic (n\xE1zev pou\x9Eit\xFD dvakr\xE1t nebo nepovolen\xFD se zm\xECn\xED na \xE8\xEDslo). U v\xEDce pol\xED\xE8ek sta\xE8\xED, kdy\x9E vyhov\xED jedno.<br>Vol\xE1n\xED nastav\xED hodnotu podle n\xE1zvu: <code>cmd[]=c-author-value</code>, poml\xE8ku v hodnot\xEC zdvojte (<code>c-4-2020--05</code>). Podm\xEDnka bez hodnoty ji vezme z vol\xE1n\xED; kdy\x9E ji vol\xE1n\xED ned\xE1, vynech\xE1 se.", // ai 2026-11
 
 // include/constants.php, row 655
-"The value a condition works with is in the alias _#C_ followed by the name in capitals, filled with _ to ten characters: _#C_AUTHOR, _#C_1_____. A name whose alias the slice has for a field is replaced by a number. The value may come from the call (a URL): print it as {safe:{_#C_AUTHOR}} - with the inner braces, without them it is not escaped." => "Hodnota, se kterou podm\xEDnka pracuje, je v aliasu _#C_ n\xE1sledovan\xE9m n\xE1zvem velk\xFDmi p\xEDsmeny, dopln\xECn\xFDm znaky _ na deset znak\xF9: _#C_AUTHOR, _#C_1_____. N\xE1zev, jeho\x9E alias m\xE1 web\xEDk pro n\xECjak\xE9 pol\xED\xE8ko, se nahrad\xED \xE8\xEDslem. Hodnota m\xF9\x9Ee poch\xE1zet z vol\xE1n\xED (z URL): vypi\x9Ate ji jako {safe:{_#C_AUTHOR}} - s vnit\xF8n\xEDmi z\xE1vorkami, bez nich se neescapuje.", // ai 2026-11
-
-// include/constants.php, row 660
-"Show only if" => "Zobrazit, jen pokud", // ai 2026-11
+"In the templates the value is in the alias _#C_ + the name in capitals, padded with _ to ten characters: <code>_#C_AUTHOR</code>, <code>_#C_1_____</code> (when the slice already has that alias for a field, the name becomes a number). It may come from the URL, so print it as <code>{safe:{_#C_AUTHOR}}</code> - without the inner braces it is not escaped." => "V \x9Aablon\xE1ch je hodnota v aliasu _#C_ + n\xE1zev velk\xFDmi p\xEDsmeny, dopln\xECn\xFD _ na deset znak\xF9: <code>_#C_AUTHOR</code>, <code>_#C_1_____</code> (m\xE1-li web\xEDk takov\xFD alias u\x9E pro pol\xED\xE8ko, n\xE1zev se zm\xECn\xED na \xE8\xEDslo). M\xF9\x9Ee p\xF8ij\xEDt z URL, proto ji vypisujte jako <code>{safe:{_#C_AUTHOR}}</code> - bez vnit\xF8n\xEDch z\xE1vorek se neescapuje.", // ai 2026-11
 
 // include/constants.php, row 661
-"An expression that decides whether the view shows anything. When it gives no text (the rule of {ifset:...}), the view lists nothing, asks the database for no items and shows the code below instead. Empty - always shown. Example: {qs:id} - only when the address has the parameter id. Asked for by its own address (view.php), a view with a condition is not stored in the page cache." => "V\xFDraz, kter\xFD rozhoduje, zda pohled n\xECco zobraz\xED. Kdy\x9E nevr\xE1t\xED \x9E\xE1dn\xFD text (pravidlo {ifset:...}), pohled nic nevyp\xED\x9Ae, ne\x9E\xE1d\xE1 datab\xE1zi o \x9E\xE1dn\xE9 \xE8l\xE1nky a m\xEDsto toho zobraz\xED k\xF3d n\xED\x9Ee. Pr\xE1zdn\xE9 - zobraz\xED se v\x9Edy. P\xF8\xEDklad: {qs:id} - jen kdy\x9E adresa obsahuje parametr id. Pohled s podm\xEDnkou volan\xFD vlastn\xED adresou (view.php) se neukl\xE1d\xE1 do cache str\xE1nek.", // ai 2026-11
+"The view is shown only when this expression gives some text, e.g. <code>{qs:id}</code> - only when the address has the parameter id. Empty - always shown.<br>Otherwise the view does not ask the database at all and shows the code below. Called by its own address (view.php), a view with a condition is not stored in the page cache." => "Pohled se zobraz\xED, jen kdy\x9E tento v\xFDraz vr\xE1t\xED n\xECjak\xFD text, nap\xF8. <code>{qs:id}</code> - jen kdy\x9E adresa obsahuje parametr id. Pr\xE1zdn\xE9 - zobraz\xED se v\x9Edy.<br>Jinak se pohled na datab\xE1zi v\xF9bec nept\xE1 a zobraz\xED k\xF3d n\xED\x9Ee. Pohled s podm\xEDnkou volan\xFD vlastn\xED adresou (view.php) se neukl\xE1d\xE1 do cache str\xE1nek.", // ai 2026-11
 
 // include/constants.php, row 664
 "Shown instead" => "M\xEDsto toho zobrazit", // ai 2026-11
@@ -5767,32 +5811,26 @@ return [
 // include/constants.php, row 665
 "HTML code shown when the condition above does not hold. Empty - nothing." => "HTML k\xF3d zobrazen\xFD, kdy\x9E podm\xEDnka v\xFD\x9Ae neplat\xED. Pr\xE1zdn\xE9 - nic.", // ai 2026-11
 
-// include/constants.php, row 667
-"Disabled view" => "Vypnut\xFD pohled",
-
 // include/constants.php, row 669
 "Log view usage" => "Logovat pou\x9Eit\xED pohledu",
 
 // include/constants.php, row 670
-"Be careful with this. It really logs every view use! Good for debugging and checking, if disabled view is not used anymore..." => "S t\xEDmto opatrn\xEC. Opravdu se loguje ka\x9Ed\xE9 pou\x9Eit\xED pohledu! Hod\xED se pro lad\xECn\xED a kontrolu, zda se vypnut\xFD pohled u\x9E nepou\x9E\xEDv\xE1...",
+"Writes every use of the view to the log - for debugging, or to check that a disabled view is no longer used. The log grows fast, so switch it off again." => "Zapisuje do logu ka\x9Ed\xE9 pou\x9Eit\xED pohledu - pro lad\xECn\xED nebo pro kontrolu, \x9Ee se vypnut\xFD pohled u\x9E nepou\x9E\xEDv\xE1. Log rychle roste, proto to zase vypn\xECte.", // ai 2026-11
 
 // include/constants.php, row 673
 "Probably unused - log the first use" => "Asi nepou\x9E\xEDvan\xFD - zapsat prvn\xED pou\x9Eit\xED do logu", // ai 2026-11
 
 // include/constants.php, row 674
-"For a view you think nobody uses. It works as before; its first use is written to the log (\"Last from log\" below shows when and on which page) and unchecks this box. A view still checked after some months is safe to disable or delete. A page served from the cache does not use the view." => "Pro pohled, o kter\xE9m si mysl\xEDte, \x9Ee ho nikdo nepou\x9E\xEDv\xE1. Funguje jako dosud; jeho prvn\xED pou\x9Eit\xED se zap\xED\x9Ae do logu (\x84Posledn\xED z logu\x93 n\xED\x9Ee ukazuje kdy a na kter\xE9 str\xE1nce) a toto za\x9Akrtnut\xED zru\x9A\xED. Pohled, kter\xFD je i po n\xECkolika m\xECs\xEDc\xEDch st\xE1le za\x9Akrtnut\xFD, lze bezpe\xE8n\xEC vypnout nebo smazat. Str\xE1nka serv\xEDrovan\xE1 z cache pohled nepou\x9E\xEDv\xE1.", // ai 2026-11
+"For a view you think nobody uses. It keeps working; its first use is written to the log and unchecks this box (\"Last from log\" below shows when and on which page).<br>Still checked after a few months - the view can be disabled or deleted. A page served from the cache does not run the view, so it is not logged." => "Pro pohled, kter\xFD asi nikdo nepou\x9E\xEDv\xE1. Funguje d\xE1l; jeho prvn\xED pou\x9Eit\xED se zap\xED\x9Ae do logu a zru\x9A\xED toto za\x9Akrtnut\xED (\x84Posledn\xED z logu\x93 n\xED\x9Ee uk\xE1\x9Ee kdy a na kter\xE9 str\xE1nce).<br>Je-li za\x9Akrtnut\xE9 i po n\xECkolika m\xECs\xEDc\xEDch, pohled m\xF9\x9Eete vypnout nebo smazat. Str\xE1nka z cache pohled nespou\x9At\xED, tak\x9Ee se nezap\xED\x9Ae.", // ai 2026-11
 
 // include/constants.php, row 677
 "Do not cache" => "Neukl\xE1dat do cache", // ai 2026-11
 
 // include/constants.php, row 678
-"The output is never stored in the page cache, so every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. A whole page that includes such a view is not cached either, so it is slower for every visitor." => "V\xFDstup se nikdy neukl\xE1d\xE1 do cache str\xE1nek, tak\x9Ee ka\x9Ed\xFD po\x9Eadavek pohled spust\xED znovu - pro pohled, kter\xFD n\xECco d\xECl\xE1 (pos\xEDl\xE1 e-mail, po\xE8\xEDt\xE1) nebo mus\xED b\xFDt v\x9Edy aktu\xE1ln\xED. Ani cel\xE1 str\xE1nka, kter\xE1 takov\xFD pohled obsahuje, se neukl\xE1d\xE1 do cache, tak\x9Ee je pro ka\x9Ed\xE9ho n\xE1v\x9At\xECvn\xEDka pomalej\x9A\xED.", // ai 2026-11
-
-// include/constants.php, row 681
-"Only inside pages" => "Jen uvnit\xF8 str\xE1nek", // ai 2026-11
+"Every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. The page that includes it is not cached either, so it is slower for every visitor." => "Ka\x9Ed\xFD po\x9Eadavek pohled spust\xED znovu - pro pohled, kter\xFD n\xECco d\xECl\xE1 (pos\xEDl\xE1 e-mail, po\xE8\xEDt\xE1) nebo mus\xED b\xFDt v\x9Edy aktu\xE1ln\xED. Do cache se neukl\xE1d\xE1 ani str\xE1nka, kter\xE1 ho obsahuje, tak\x9Ee je pro ka\x9Ed\xE9ho n\xE1v\x9At\xECvn\xEDka pomalej\x9A\xED.", // ai 2026-11
 
 // include/constants.php, row 682
-"The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. The same can be set for all views of the slice on the list of views, or for all slices of a site in the settings of the site. A refused call is listed in State Check." => "Pohled funguje jen uvnit\xF8 str\xE1nek a jin\xFDch \x9Aablon ({view:...}, {view.php?...}). Jeho vlastn\xED adresa (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) nezobraz\xED nic a vr\xE1t\xED 404. Neza\x9Akrt\xE1vejte u pohledu, kter\xFD str\xE1nka na\xE8\xEDt\xE1 jeho adresou (AJAX, l\xEDn\xE9 na\xE8\xEDt\xE1n\xED, include ve str\xE1nce .shtml), ani u RSS a jin\xFDch feed\xF9. Tot\xE9\x9E lze nastavit pro v\x9Aechny pohledy web\xEDku v seznamu pohled\xF9 nebo pro v\x9Aechny web\xEDky webu v nastaven\xED webu. Odm\xEDtnut\xE9 vol\xE1n\xED se zobraz\xED v Kontrole stavu.", // ai 2026-11
+"The view works only inside pages and templates ({view:...}, {view.php?...}); its own address (view.php, jsview.php, discussion.php) answers 404.<br>Leave it off for views loaded by their address: AJAX, lazy loading, an include in an .shtml page, RSS and other feeds. Several views at once can be set on the list of views, all slices of a site in the settings of the site. Refused calls are listed in State Check." => "Pohled funguje jen uvnit\xF8 str\xE1nek a \x9Aablon ({view:...}, {view.php?...}); jeho vlastn\xED adresa (view.php, jsview.php, discussion.php) vr\xE1t\xED 404.<br>Neza\x9Akrt\xE1vejte u pohled\xF9 na\xE8\xEDtan\xFDch adresou: AJAX, l\xEDn\xE9 na\xE8\xEDt\xE1n\xED, include ve str\xE1nce .shtml, RSS a jin\xE9 feedy. V\xEDce pohled\xF9 nar\xE1z nastav\xEDte v seznamu pohled\xF9, v\x9Aechny web\xEDky webu v nastaven\xED webu. Odm\xEDtnut\xE1 vol\xE1n\xED uk\xE1\x9Ee Kontrola stavu.", // ai 2026-11
 
 // include/constants.php, row 690
 "Item listing" => "P\xF8ehled",
@@ -5828,10 +5866,10 @@ return [
 "Accept site module paging - {xpage}" => "P\xF8ij\xEDmat str\xE1nkov\xE1n\xED site modulu - {xpage}",
 
 // include/constants.php, row 730
-"if 'Accept {xpage}', no need to pass page-{xpage} param to the view<br>if 'Use infinite...' the invisible scroller is added to the view and the content is loaded by AJAX by observing the scroll position" => "p\xF8i 'P\xF8ij\xEDmat {xpage}' nen\xED t\xF8eba pohledu p\xF8ed\xE1vat parametr page-{xpage}<br>p\xF8i 'Pou\x9E\xEDt nekone\xE8n\xE9...' se do pohledu p\xF8id\xE1 neviditeln\xFD scroller a obsah se na\xE8\xEDt\xE1 AJAXem podle pozice rolov\xE1n\xED",
+"Accept {xpage}: the view takes the page number from the site module itself, no page-{xpage} parameter needed.<br>Infinite scrolling: more items are loaded by AJAX as the visitor scrolls down." => "P\xF8ij\xEDmat {xpage}: pohled si \xE8\xEDslo str\xE1nky vezme ze site modulu s\xE1m, parametr page-{xpage} nen\xED pot\xF8eba.<br>Nekone\xE8n\xE9 rolov\xE1n\xED: dal\x9A\xED \xE8l\xE1nky se na\xE8\xEDtaj\xED AJAXem, jak n\xE1v\x9At\xECvn\xEDk roluje dol\xF9.", // ai 2026-11
 
 // include/constants.php, row 734
-"use {#} if you do not want print anything" => "pou\x9Eijte {#}, pokud nechcete tisknout nic",
+"Empty - the default \"No item found\". <code>{#}</code> - nothing at all." => "Pr\xE1zdn\xE9 - v\xFDchoz\xED \x84\x8E\xE1dn\xE1 zpr\xE1va\x93. <code>{#}</code> - v\xF9bec nic.", // ai 2026-11
 
 // include/constants.php, row 736, 758, 847, 879, 939, 973, 1004, 1039, 1074, 1087
 "Add view ID as HTML comment" => "Vlo\x9Eit \xE8\xEDslo pohledu do v\xFDsledn\xE9ho HTML",
@@ -5922,9 +5960,6 @@ return [
 
 // include/constants.php, row 885
 "Javascript item exchange" => "Javscript",
-
-// include/constants.php, row 909
-"Calendar" => "Kalend\xE1\xF8",
 
 // include/constants.php, row 910
 "Calendar Type" => "Typ kalend\xE1\xF8e",
@@ -6041,7 +6076,7 @@ return [
 "Save all changes to database" => "Ulo\x9Eit zm\xECny do datab\xE1ze",
 
 // include/constedit.php, row 96
-// src/Optimize/CheckViewDirectRefusals.php, row 86
+// src/Optimize/CheckViewDirectRefusals.php, row 85
 // src/Optimize/CheckViewSliceRefusals.php, row 132
 "View settings" => "Zobrazen\xED",
 
@@ -6399,6 +6434,7 @@ return [
 // include/form.class.php, row 212
 // include/logs.php, row 1310
 // src/Manageraction/Item_Move2Slice.php, row 54
+// src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "ID web\xEDku",
 
 // include/form.class.php, row 232
@@ -6425,7 +6461,7 @@ return [
 // include/formutil.php, row 216
 "Insert as new" => "Vlo\x9Eit jako nov\xFD",
 
-// include/formutil.php, row 220, 3024
+// include/formutil.php, row 220, 3029
 "Reset form" => "Vymazat formul\xE1\xF8",
 
 // include/formutil.php, row 226
@@ -6466,79 +6502,79 @@ return [
 // include/transformation.class.php, row 662
 "Translate" => "P\xF8elo\x9Eit",
 
-// include/formutil.php, row 1829, 1833
+// include/formutil.php, row 1832, 1836
 "Enter the value" => "Vlo\x9Ete hodnotu",
 
-// include/formutil.php, row 1833
+// include/formutil.php, row 1836
 // include/menu.php, row 141
 // src/Import/DetailCatalog.php, row 140
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Zm\xECnit",
 
-// include/formutil.php, row 1976, 2163
+// include/formutil.php, row 1979, 2166
 // src/Widget/MchWidget.php, row 135
 // src/Widget/Widget.php, row 859
 "Selected" => "Vybran\xE9",
 
-// include/formutil.php, row 2162
+// include/formutil.php, row 2165
 "Offer" => "Nab\xEDdnout",
 
-// include/formutil.php, row 2227
-// include/stringexpand.php, row 11585, 11608
+// include/formutil.php, row 2230
+// include/stringexpand.php, row 11586, 11609
 // src/Import/DetailCatalog.php, row 178
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
 "new" => "nov\xFD",
 
-// include/formutil.php, row 2247
+// include/formutil.php, row 2250
 "Change Password" => "Zm\xECna Hesla",
 
-// include/formutil.php, row 2249
+// include/formutil.php, row 2252
 "Delete Password" => "Smazat Heslo",
 
-// include/formutil.php, row 2258
+// include/formutil.php, row 2261
 // include/searchlib.php, row 61, 186, 189, 192, 195, 198
 // src/Central/FindingText.php, row 412
 // src/Credential/Store.php, row 53
 "not set" => "nenastaveno",
 
-// include/formutil.php, row 3027
+// include/formutil.php, row 3032
 "Submit" => "Poslat",
 
-// include/formutil.php, row 3335
+// include/formutil.php, row 3340
 "Group Name" => "Jm\xE9no skupiny",
 
-// include/formutil.php, row 3336
+// include/formutil.php, row 3341
 // include/logs.php, row 758, 858, 1127
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Po\xE8et",
 
-// include/formutil.php, row 3337
+// include/formutil.php, row 3342
 "Created on" => "Vytvo\xF8eno",
 
-// include/formutil.php, row 3338
+// include/formutil.php, row 3343
 "Created by" => "Vytvo\xF8il",
 
-// include/formutil.php, row 3339
+// include/formutil.php, row 3344
 "Last updated" => "Naposledy aktualizov\xE1no",
 
-// include/formutil.php, row 3340
+// include/formutil.php, row 3345
 "Updated by" => "Aktualizoval",
 
-// include/formutil.php, row 3348
+// include/formutil.php, row 3353
 "All active items" => "V\x9Aechy aktu\xE1ln\xED \xE8l\xE1nky",
 
-// include/formutil.php, row 3350
+// include/formutil.php, row 3355
 "All pending items" => "V\x9Aechny p\xF8ipravovan\xE9 \xE8l\xE1nky",
 
-// include/formutil.php, row 3351
+// include/formutil.php, row 3356
 "All expired items" => "V\x9Aechny expirovan\xE9 \xE8l\xE1nky",
 
-// include/formutil.php, row 3352
+// include/formutil.php, row 3357
 "All items in holding bin" => "V\x9Aechny \xE8l\xE1nky v z\xE1sobn\xEDku",
 
-// include/formutil.php, row 3353
+// include/formutil.php, row 3358
 "All items in trash bin" => "V\x9Aechny \xE8l\xE1nky v ko\x9Ai",
 
 // include/init_page.php, row 85
@@ -7547,7 +7583,7 @@ return [
 "Jump inside control panel" => "Skok uvnit\xF8 administrace",
 
 // include/menu_util.php, row 451
-// include/slice.class.php, row 1624
+// include/slice.class.php, row 1618
 // src/Central/FindingText.php, row 311
 "Links" => "Spr\xE1va odkaz\xF9",
 
@@ -7576,10 +7612,6 @@ return [
 // include/menu_util.php, row 629
 "What's working, what isn't \xE2\x80\x94 tell the AA team." => "Co funguje a co ne \x97 dejte v\xECd\xECt t\xFDmu AA.", // ai 2026-06
 
-// include/menu_util.php, row 632
-// src/Import/Definition.php, row 87
-"Settings" => "Nastaven\xED",
-
 // include/menu_util.php, row 635
 "Theme" => "Vzhled", // ai 2026-06
 
@@ -7587,7 +7619,7 @@ return [
 "Feedback" => "Zp\xECtn\xE1 vazba", // ai 2026-06
 
 // include/menu_util.php, row 763
-// include/slice.class.php, row 752
+// include/slice.class.php, row 736
 "Reader management" => "Spr\xE1va \xE8ten\xE1\xF8\xF9",
 
 // include/menu_util.php, row 775
@@ -7685,10 +7717,6 @@ return [
 
 // include/se_users.php, row 196
 "More users found. Refine your search." => "Nalezeno v\xEDce u\x9Eivatel\xF9. Up\xF8esn\xECte hled\xE1n\xED.",
-
-// include/searchbar.class.php, row 54
-// src/AA_Plannedtask.php, row 72, 182
-"Condition" => "Podm\xEDnka",
 
 // include/searchbar.class.php, row 55
 "Readonly" => "Pouze pro \xE8ten\xED",
@@ -7823,220 +7851,220 @@ return [
 // include/searchlib.php, row 505
 "Limit" => "Limit", // ai 2026-10
 
-// include/slice.class.php, row 484
+// include/slice.class.php, row 483
 "Error while loading module settings form:" => "Chyba p\xF8i na\xE8\xEDt\xE1n\xED formul\xE1\xF8e nastaven\xED modulu:",
 
-// include/slice.class.php, row 753
+// include/slice.class.php, row 737
 "Code - Pages" => "K\xF3d - Str\xE1nky",
 
-// include/slice.class.php, row 754
+// include/slice.class.php, row 738
 "Code - Views / Snippets" => "K\xF3d - Pohledy / Snippety",
 
-// include/slice.class.php, row 755
+// include/slice.class.php, row 739
 // src/Optimize/CheckImports.php, row 275
 "Constant" => "Konstanta",
 
-// include/slice.class.php, row 756
+// include/slice.class.php, row 740
 // include/transformation.class.php, row 753
 "Translations" => "P\xF8eklady",
 
-// include/slice.class.php, row 757
+// include/slice.class.php, row 741
 "Field definitions" => "Definice pol\xED\xE8ek",
 
-// include/slice.class.php, row 1031
+// include/slice.class.php, row 1025
 // include/util.php, row 1001
 "Error: Missing Reading Password" => "Chyba: Sch\xE1z\xED Heslo pro \xC8ten\xED",
 
-// include/slice.class.php, row 1490
+// include/slice.class.php, row 1484
 "Spot ID" => "ID spotu",
 
-// include/slice.class.php, row 1490
+// include/slice.class.php, row 1484
 "You can include this spot code in another spot by using {sitespot:%1}" => "K\xF3d tohoto spotu m\xF9\x9Eete vlo\x9Eit do jin\xE9ho spotu pomoc\xED {sitespot:%1}",
 
-// include/slice.class.php, row 1509
+// include/slice.class.php, row 1503
 "Spot name" => "N\xE1zev spotu",
 
-// include/slice.class.php, row 1652
+// include/slice.class.php, row 1646
 "Jump inside AA control panel" => "Skok uvnit\xF8 administrace",
 
-// include/slice.class.php, row 1677
+// include/slice.class.php, row 1671
 "Polls for AA" => "Anketa v AA",
 
-// include/slice.class.php, row 1804
+// include/slice.class.php, row 1794
 "Languages for translation" => "Jazyky pro p\xF8eklad",
 
-// include/slice.class.php, row 1804
+// include/slice.class.php, row 1794
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "zadejte k\xF3dy jazyk\xF9, do kter\xFDch chcete obsah p\xF8ekl\xE1dat - mal\xFDmi p\xEDsmeny, dv\xEC p\xEDsmena - nap\xF8.: en, es, de, ...",
 
-// include/slice.class.php, row 1805
+// include/slice.class.php, row 1795
 "Automatic field creation" => "Automatick\xE9 vytv\xE1\xF8en\xED pol\xED\xE8ek",
 
-// include/slice.class.php, row 1805
+// include/slice.class.php, row 1795
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Je-li za\x9Akrtnuto, web\xEDk umo\x9En\xED ukl\xE1dat hodnoty do pol\xED\xE8ka text....*, i kdy\x9E p\xF8\xEDslu\x9An\xE9 text....* nen\xED ve web\xEDku definov\xE1no. Pol\xED\xE8ko bude vytvo\xF8eno s pou\x9Eit\xEDm pol\xED\xE8ka text............ jako \x9Aablony.",
 
-// include/slice.class.php, row 1806
+// include/slice.class.php, row 1796
 "Fields defined by another slice" => "Pol\xED\xE8ka definovan\xE1 jin\xFDm web\xEDkem",
 
-// include/slice.class.php, row 1806
+// include/slice.class.php, row 1796
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Pro definici dal\x9A\xEDch pol\xED\xE8ek m\xF9\x9Eete pou\x9E\xEDt speci\xE1ln\xED web\xEDk. Sem napi\x9Ate ID web\xEDku, kter\xFD pol\xED\xE8ka definuje.<br>Lze vyu\x9E\xEDt pro datov\xFD web\xEDk, kter\xFD ukl\xE1d\xE1 hodnoty u\x9Eivatelsky vytvo\xF8en\xFDch formul\xE1\xF8\xF9.",
 
-// include/slice.class.php, row 1807
+// include/slice.class.php, row 1797
 "Store item history for N days" => "Ukl\xE1dat historii \xE8l\xE1nk\xF9 po N dn\xED",
 
-// include/slice.class.php, row 1807
+// include/slice.class.php, row 1797
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - nemazat log historie (v\xFDchoz\xED)<br>0 - neukl\xE1dat historii \xE8l\xE1nk\xF9 (ani ud\xE1losti ITEM_UPD/ITEM_NEW v Logu)<br><em>\xE8\xEDslo</em> - po\xE8et dn\xED, po kter\xFDch bude historie \xE8l\xE1nk\xF9 smaz\xE1na",
 
-// include/slice.class.php, row 1808
+// include/slice.class.php, row 1798
 "No pending items" => "Bez p\xF8ipravovan\xFDch \xE8l\xE1nk\xF9",
 
-// include/slice.class.php, row 1808
+// include/slice.class.php, row 1798
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - zcela vypne p\xF8ipravovan\xE9 v tomto web\xEDku (pol\xED\xE8ko publish_date funguje jako b\xEC\x9En\xE9)<br>{aa-expression} - vyhodnot\xED-li se jako 1, vypne kontrolu p\xF8ipravovan\xFDch (pro pohled, web\xEDk, {ids...}) (pou\x9Eijte zde v\xFDrazy {if:{qss:..}, {var:..}, {server:..})",
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1799
 "No expired items" => "Bez expirovan\xFDch \xE8l\xE1nk\xF9",
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1799
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - zcela vypne expirovan\xE9 v tomto web\xEDku (pol\xED\xE8ko expiry_date funguje jako b\xEC\x9En\xE9)<br>{aa-expression} - vyhodnot\xED-li se jako 1, vypne kontrolu data expirace (pro pohled, web\xEDk, {ids...}) (pou\x9Eijte zde v\xFDrazy {if:{qss:..}, {var:..}, {server:..})",
 
-// include/slice.class.php, row 1876
+// include/slice.class.php, row 1864
 "Slice with translations" => "Web\xEDk s p\xF8eklady",
 
-// include/slice.class.php, row 1876
+// include/slice.class.php, row 1864
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "web\xEDk pou\x9E\xEDvan\xFD pro p\xF8eklady {tr:text...} (web\xEDk mus\xED m\xEDt nastaveno 'Allow translation' pouze u pol\xED\xE8ka headline........)",
 
-// include/slice.class.php, row 1877
+// include/slice.class.php, row 1865
 "Additional aliases" => "Dal\x9A\xED aliasy",
 
-// include/slice.class.php, row 1877
+// include/slice.class.php, row 1865
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Vyberte sitemodul, ve kter\xE9m se maj\xED hledat dal\x9A\xED aliasy {_:...}",
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 1866
 "sitemap.xml alias" => "Alias pro sitemap.xml",
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 1866
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Soubor sitemap.xml se vygeneruje ze v\x9Aech web\xEDk\xF9 (v po\xF8ad\xED v\xFD\x9Ae), ve kter\xFDch existuje zadan\xFD alias (nap\xF8. _#SMAP_URL). Alias by m\xECl generovat pln\xE9 URL \xE8l\xE1nku v ka\x9Ed\xE9m web\xEDku. Pro soukrom\xE9/skryt\xE9 \xE8l\xE1nky by m\xECl generovat pr\xE1zdn\xFD \xF8et\xECzec, aby se jejich URL nezobrazilo.",
 
-// include/slice.class.php, row 1879
+// include/slice.class.php, row 1867
 "Permission alias" => "Alias pro pr\xE1va",
 
-// include/slice.class.php, row 1879
+// include/slice.class.php, row 1867
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "M\xF9\x9Eete definovat alias, kter\xFD se vyhodnot\xED pro v\x9Aechna zobrazovan\xE1 {xid} (=str\xE1nky). Pokud bude hodnotou slovo \"Valid\", str\xE1nka se zobraz\xED. Jinak se zobraz\xED p\xF8ihla\x9Aovac\xED formul\xE1\xF8 (viz n\xED\x9Ee). Tuto funkci samoz\xF8ejm\xEC nemus\xEDte pou\x9E\xEDvat a m\xF9\x9Eete v\x9Ae \xF8e\x9Ait postaru - p\xF8\xEDmo ve stromu sitemodulu.",
 
-// include/slice.class.php, row 1880
+// include/slice.class.php, row 1868
 "HTML code for \"Login page\"" => "HTML k\xF3d pro \"P\xF8ihla\x9Aovac\xED str\xE1nku\"",
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 434
 "User login databases" => "Datab\xE1ze pro p\xF8ihla\x9Aov\xE1n\xED u\x9Eivatel\xF9",
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "prvn\xED web\xEDk pro spr\xE1vu \xE8ten\xE1\xF8\xF9 uveden\xFD v Pou\x9E\xEDv\xE1 web\xEDky",
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "v\x9Aechny web\xEDky pro spr\xE1vu \xE8ten\xE1\xF8\xF9 uveden\xE9 v Pou\x9E\xEDv\xE1 web\xEDky",
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + v\x9Aechny web\xEDky pro spr\xE1vu \xE8ten\xE1\xF8\xF9 v AA (star\xE9 chov\xE1n\xED)",
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Doporu\xE8en\xE1 volba je \"prvn\xED web\xEDk pro spr\xE1vu \xE8ten\xE1\xF8\xF9\" - na ve\xF8ejn\xE9 str\xE1nky se pak mohou p\xF8ihl\xE1sit pouze lid\xE9 z tohoto web\xEDku. Pokud nen\xED vybr\xE1no, pou\x9Eije se volba \"AA + v\x9Aechny web\xEDky pro spr\xE1vu \xE8ten\xE1\xF8\xF9\".",
 
-// include/slice.class.php, row 1882
+// include/slice.class.php, row 1870
 "Google analytics tracking id" => "M\xEC\xF8ic\xED ID Google Analytics",
 
-// include/slice.class.php, row 1882
+// include/slice.class.php, row 1870
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Pokud v k\xF3du sitemodulu pou\x9E\xEDv\xE1te {generate:HEAD} a {generate:FOOT}, vygeneruje se k\xF3d Google Analytics s t\xEDmto m\xEC\xF8ic\xEDm ID. Generovan\xFD k\xF3d se m\xF9\x9Ee v budoucnu zm\xECnit, pokud Google zm\xECn\xED sv\xF9j snippet.<br>Pro li\x9Atu souhlasu s cookies p\xF8idejte na str\xE1nky {eucookies} nebo {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top}",
 
-// include/slice.class.php, row 1883
+// include/slice.class.php, row 1871
 "Alternate URL" => "Alternativn\xED URL",
 
-// include/slice.class.php, row 1883
+// include/slice.class.php, row 1871
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Dal\x9A\xED dom\xE9na (dom\xE9ny), na kter\xE9 m\xE1 b\xFDt web vid\xECt, nap\xF8. https://www.example.org. Jedna adresa ka\x9Ed\xE9 str\xE1nky je lep\x9A\xED pro SEO - viz \x84P\xF8esm\xECrovat na hlavn\xED URL\x93.", // ai 2026-11
 
-// include/slice.class.php, row 1885
+// include/slice.class.php, row 1873
 "Redirect to the main URL" => "P\xF8esm\xECrovat na hlavn\xED URL", // ai 2026-11
 
-// include/slice.class.php, row 1885
+// include/slice.class.php, row 1873
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Za\x9Akrtnuto - n\xE1v\x9At\xECva na adrese z \x84Alternativn\xED URL\x93 se trvale p\xF8esm\xECruje (301) na tut\xE9\x9E str\xE1nku na URL webu, tak\x9Ee ka\x9Ed\xE1 str\xE1nka m\xE1 jednu adresu. URL webu mus\xED za\xE8\xEDnat https:// (nebo http://) a mus\xED to b\xFDt adresa, ze kter\xE9 webov\xFD server nep\xF8esm\xECrov\xE1v\xE1 jinam - jinak p\xF8esm\xECrov\xE1n\xED nic ned\xECl\xE1 nebo se zacykl\xED. Prohl\xED\x9Ee\xE8e si p\xF8esm\xECrov\xE1n\xED 301 pamatuj\xED, tak\x9Ee po zru\x9Aen\xED za\x9Akrtnut\xED z\xF9st\xE1v\xE1 u n\xE1v\x9At\xECvn\xEDk\xF9, kte\xF8\xED ho u\x9E dostali. Odesl\xE1n\xED formul\xE1\xF8\xF9 (POST) se nep\xF8esm\xECrov\xE1v\xE1; variantu URL webu s www. \xF8e\x9A\xED webov\xFD server.", // ai 2026-11
 
-// include/slice.class.php, row 1886
+// include/slice.class.php, row 1874
 "Languages on website" => "Jazyky na webu",
 
-// include/slice.class.php, row 1886
+// include/slice.class.php, row 1874
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Vyjmenujte v\x9Aechny jazyky, pro kter\xE9 chcete sitemodul pou\x9E\xEDvat - en, es, cz, ..<br>Pros\xEDme, <b>vypl\xF2te</b> i v p\xF8\xEDpad\xEC, \x9Ee pou\x9E\xEDv\xE1te jen 1 jazyk. <br>Je to nutn\xE9, pokud chcete sitemodul volat nov\xECj\x9A\xEDm zp\xF9sobem z Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>",
 
-// include/slice.class.php, row 1887
+// include/slice.class.php, row 1875
 "Allowed {xflag} values" => "Povolen\xE9 hodnoty {xflag}", // ai 2026-10
 
-// include/slice.class.php, row 1887
+// include/slice.class.php, row 1875
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Regul\xE1rn\xED v\xFDraz, kter\xE9mu mus\xED \xE8\xE1st URL {xflag} odpov\xEDdat cel\xE1 (^ ani \$ nejsou pot\xF8eba), jinak str\xE1nka odpov\xED 404. {xflag} jsou znaky hned za jazykem a nepovinn\xFDm \xE8\xEDslem str\xE1nky {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Nikdy neobsahuje \xE8\xEDslici ani \x84-\x93 \x96 ty ji ukon\xE8uj\xED.<br>Proj\xEDt mus\xED i str\xE1nky bez {xflag} \x96 zakon\xE8ete vzor znakem ? nebo p\xF8idejte pr\xE1zdnou alternativu.<br><b>Pr\xE1zdn\xE9</b> \x96 jak\xE1koli hodnota bez \x84=\x93.<br><b>^\$</b> \x96 {xflag} se nepou\x9E\xEDv\xE1, jen str\xE1nky bez n\xECj.<br>P\xF8\xEDklady:<br>[a-z]? \x96 jedno p\xEDsmeno, nebo nic<br>[tp]? \x96 \x84t\x93 nebo \x84p\x93, nebo nic<br>(print|pdf)? \x96 jedno z uveden\xFDch slov, nebo nic", // ai 2026-10
 
-// include/slice.class.php, row 1888
+// include/slice.class.php, row 1876
 "Allowed {xcat} values" => "Povolen\xE9 hodnoty {xcat}", // ai 2026-10
 
-// include/slice.class.php, row 1888
+// include/slice.class.php, row 1876
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Regul\xE1rn\xED v\xFDraz, kter\xE9mu mus\xED \xE8\xE1st URL {xcat} odpov\xEDdat cel\xE1 (^ ani \$ nejsou pot\xF8eba), jinak str\xE1nka odpov\xED 404. {xcat} je v\x9Ae za prvn\xEDm \x84-\x93 v prvn\xEDm adres\xE1\xF8i: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... M\xF9\x9Ee obsahovat cokoli krom\xEC \x84/\x93.<br>Proj\xEDt mus\xED i str\xE1nky bez {xcat} \x96 zakon\xE8ete vzor znakem ? nebo p\xF8idejte pr\xE1zdnou alternativu.<br><b>Pr\xE1zdn\xE9</b> \x96 jak\xE1koli hodnota bez \x84=\x93.<br><b>^\$</b> \x96 {xcat} se nepou\x9E\xEDv\xE1, jen str\xE1nky bez n\xECj.<br>P\xF8\xEDklady:<br>[a-z0-9-]* \x96 mal\xE1 p\xEDsmena, \xE8\xEDslice a poml\xE8ky, nebo nic<br>([0-9]+)? \x96 \xE8\xEDslo, nebo nic<br>(bioplyn|kompost)? \x96 jedno z uveden\xFDch slov, nebo nic", // ai 2026-10
 
-// include/slice.class.php, row 1889
+// include/slice.class.php, row 1877
 "Check the page path" => "Kontrolovat cestu str\xE1nky", // ai 2026-10
 
-// include/slice.class.php, row 1889
+// include/slice.class.php, row 1877
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Odpov\xECd\xECt 404, kdy\x9E n\xECkter\xE1 \xE8\xE1st cesty ({xseo1}, {xseo2}, ...) nen\xED zve\xF8ejn\xECn\xFD \xE8l\xE1nek, tak\x9Ee /cz/nesmysl/o-nas nezobraz\xED str\xE1nku o-nas. Odpov\xED 404, i kdy\x9E je \x84Str\xE1nka nenalezena\x93 nastaveno na \x84Ne\xF8e\x9Ait\x93.", // ai 2026-10
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Page not Found (404)" => "Str\xE1nka nenalezena (404)",
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Do not care" => "Ne\xF8e\x9Ait",
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Send standard 404 page, when {xid} is empty" => "Poslat standardn\xED str\xE1nku 404, pokud je {xid} pr\xE1zdn\xE9",
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Send code below" => "Poslat n\xED\x9Ee uveden\xFD k\xF3d",
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Pokud je vybr\xE1na prvn\xED volba \"Ne\xF8e\x9Ait\" (star\xE9 chov\xE1n\xED), mus\xEDte nevypln\xECn\xE9 {xid} testovat ve sv\xE9m sitemodulu sami",
 
-// include/slice.class.php, row 1891
+// include/slice.class.php, row 1879
 "HTML code for \"Page not Found\" (404)" => "HTML k\xF3d pro \"Str\xE1nka nenalezena\" (404)",
 
-// include/slice.class.php, row 1893
+// include/slice.class.php, row 1881
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Ano - pohledy v\x9Aech web\xEDk\xF9, kter\xE9 tento web pou\x9E\xEDv\xE1, funguj\xED jen uvnit\xF8 str\xE1nek a jin\xFDch \x9Aablon ({view:...}, {view.php?...}); jejich vlastn\xED adresy (view.php?vid=..., jsview.php?vid=...) nezobraz\xED nic a vr\xE1t\xED 404. Nejd\xF8\xEDv ov\xEC\xF8te, \x9Ee \x9E\xE1dn\xE1 str\xE1nka nena\xE8\xEDt\xE1 pohled jeho adresou (AJAX, l\xEDn\xE9 na\xE8\xEDt\xE1n\xED, include ve str\xE1nce .shtml) a \x9Ee \x9E\xE1dn\xFD RSS ani jin\xFD feed nen\xED pohled. Odm\xEDtnut\xE9 vol\xE1n\xED se zobraz\xED v Kontrole stavu.", // ai 2026-11
 
-// include/slice.class.php, row 1895
+// include/slice.class.php, row 1883
 "Publish in the app store" => "Zve\xF8ejnit v katalogu aplikac\xED", // ai 2026-10
 
-// include/slice.class.php, row 1895
+// include/slice.class.php, row 1883
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Jak\xE9koli AA pak m\xF9\x9Ee tento web nainstalovat i s web\xEDky a Zas\xEDl\xE1n\xEDm, kter\xE9 pou\x9E\xEDv\xE1 \x96 jejich \x9Aablony, pol\xED\xE8ka a pohledy, nikdy \xE8l\xE1nky. Skupiny hodnot jin\xFDch web\xEDk\xF9 mus\xED tak\xE9 pat\xF8it ke zve\xF8ejn\xECn\xE9mu webu.", // ai 2026-10
 
-// include/slice.class.php, row 1896
+// include/slice.class.php, row 1884
 "App description" => "Popis aplikace", // ai 2026-10
 
-// include/slice.class.php, row 1896
+// include/slice.class.php, row 1884
 "What the app does, for the list of the app store." => "Co aplikace d\xECl\xE1, pro seznam v katalogu aplikac\xED.", // ai 2026-10
 
-// include/slice.class.php, row 1897
+// include/slice.class.php, row 1885
 "App version" => "Verze aplikace", // ai 2026-10
 
-// include/slice.class.php, row 1897
+// include/slice.class.php, row 1885
 "Like 1.2.0." => "Nap\xF8\xEDklad 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 1899
+// include/slice.class.php, row 1887
 "Published modules" => "Zve\xF8ejn\xECn\xE9 moduly", // ai 2026-10
 
-// include/slice.class.php, row 1908
+// include/slice.class.php, row 1896
 "Page address (URL)" => "Adresa str\xE1nky (URL)", // ai 2026-10
 
-// include/slice.class.php, row 1909
+// include/slice.class.php, row 1897
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} je \xE8\xEDslo, {xflag} p\xEDsmena za n\xEDm, {xcat} v\x9Ae za prvn\xEDm \x84-\x93 \x96 v\x9Aechny t\xF8i jsou nepovinn\xE9. {xlang} lze vynechat, jsou-li nastaveny \x84Jazyky na webu\x93.<br>Nap\xF8\xEDklad /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-10
 
-// include/slice.class.php, row 1935
+// include/slice.class.php, row 1923
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Verze aplikace m\xE1 nejv\xFD\x9Ae 32 p\xEDsmen, \xE8\xEDslic a znak\xF9 . + - (nap\xF8. 1.2.0), popis nejv\xFD\x9Ae %1 znak\xF9.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8152,84 +8180,84 @@ return [
 // include/stringexpand.php, row 6287
 "No module for dictionary slice" => "Chyb\xED modul pro slovn\xEDkov\xFD web\xEDk",
 
-// include/stringexpand.php, row 8213
+// include/stringexpand.php, row 8214
 "version" => "verze",
 
-// include/stringexpand.php, row 8401
+// include/stringexpand.php, row 8402
 "show" => "zobrazit",
 
-// include/stringexpand.php, row 8402
+// include/stringexpand.php, row 8403
 "hide" => "skr\xFDt",
 
-// include/stringexpand.php, row 8403
+// include/stringexpand.php, row 8404
 "loading" => "na\xE8\xEDt\xE1m",
 
-// include/stringexpand.php, row 9554
+// include/stringexpand.php, row 9555
 "E-mail confirmed." => "E-mail potvrzen.",
 
-// include/stringexpand.php, row 9563
+// include/stringexpand.php, row 9564
 "E-mail unsubscribed" => "E-mail odhl\xE1\x9Aen",
 
-// include/stringexpand.php, row 10304
+// include/stringexpand.php, row 10305
 "Forgot your password? Fill in your email." => "Zapomn\xECli jste heslo? Vypl\xF2te sv\xF9j e-mail.",
 
-// include/stringexpand.php, row 10306
+// include/stringexpand.php, row 10307
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10324, 10328
+// include/stringexpand.php, row 10325, 10329
 "Unable to find user - please check if it has been misspelled." => "U\x9Eivatele se nepoda\xF8ilo naj\xEDt - zkontrolujte pros\xEDm p\xF8eklepy.",
 
-// include/stringexpand.php, row 10342
+// include/stringexpand.php, row 10343
 "Password link" => "Odkaz pro heslo",
 
-// include/stringexpand.php, row 10343
+// include/stringexpand.php, row 10344
 "Password change url parameter" => "URL parametr pro zm\xECnu hesla",
 
-// include/stringexpand.php, row 10355
+// include/stringexpand.php, row 10356
 "Password change" => "Zm\xECna hesla",
 
-// include/stringexpand.php, row 10356
+// include/stringexpand.php, row 10357
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Pro zm\xECnu hesla nav\x9Ativte pros\xEDm n\xE1sleduj\xEDc\xED adresu:<br>%1<br>Zm\xECna bude mo\x9En\xE1 po dobu dvou hodin - pot\xE9 platnost kl\xED\xE8e vypr\x9A\xED a budete muset po\x9E\xE1dat o nov\xFD.",
 
-// include/stringexpand.php, row 10365
+// include/stringexpand.php, row 10366
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "E-mail s kl\xED\xE8em pro zm\xECnu hesla byl pr\xE1v\xEC odesl\xE1n na e-mailovou adresu: %1",
 
-// include/stringexpand.php, row 10376, 10405
+// include/stringexpand.php, row 10377, 10406
 "Bad or expired key." => "Chybn\xFD nebo expirovan\xFD kl\xED\xE8.",
 
-// include/stringexpand.php, row 10381
+// include/stringexpand.php, row 10382
 "Fill in the new password" => "Vypl\xF2te nov\xE9 heslo",
 
-// include/stringexpand.php, row 10383
+// include/stringexpand.php, row 10384
 "New password" => "Nov\xE9 heslo",
 
-// include/stringexpand.php, row 10384
+// include/stringexpand.php, row 10385
 "Retype New Password" => "Zopakujte Nov\xE9 Heslo",
 
-// include/stringexpand.php, row 10408
+// include/stringexpand.php, row 10409
 "Passwords do not match - please try again." => "Hesla se neshoduj\xED - zkuste to pros\xEDm znovu.",
 
-// include/stringexpand.php, row 10411
+// include/stringexpand.php, row 10412
 "The password must be at least 6 characters long." => "Heslo mus\xED m\xEDt alespo\xF2 6 znak\xF9.",
 
-// include/stringexpand.php, row 10417
+// include/stringexpand.php, row 10418
 "Password changed." => "Heslo zm\xECn\xECno.",
 
-// include/stringexpand.php, row 10419
+// include/stringexpand.php, row 10420
 "An error occurred during password change - please contact: %1." => "P\xF8i zm\xECn\xEC hesla do\x9Alo k chyb\xEC - kontaktujte pros\xEDm: %1.",
 
-// include/stringexpand.php, row 11582, 11605
+// include/stringexpand.php, row 11583, 11606
 "Are you sure you want to permanently DELETE this record?" => "Chcete opravdu trvale SMAZAT tento z\xE1znam?",
 
-// include/stringexpand.php, row 11588, 11591, 11611, 11614
+// include/stringexpand.php, row 11589, 11592, 11612, 11615
 // src/Widget/RimWidget.php, row 270
 "edit" => "upravit",
 
-// include/stringexpand.php, row 11594, 11617
+// include/stringexpand.php, row 11595, 11618
 "back" => "zp\xECt",
 
-// include/stringexpand.php, row 11597, 11620
+// include/stringexpand.php, row 11598, 11621
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "p\xF8et\xE1hn\xECte soubory sem nebo klikn\xECte pro nahr\xE1n\xED",
 
@@ -11936,7 +11964,7 @@ return [
 // src/Isds/SliceRules.php, row 179
 // src/Optimize/CheckSiteStateFiles.php, row 81
 // src/Optimize/CheckUniversalAnalytics.php, row 71
-// src/Optimize/CheckViewDirectRefusals.php, row 90
+// src/Optimize/CheckViewDirectRefusals.php, row 87
 "Site settings" => "Nastaven\xED webu", // ai 2026-10
 
 // src/Isds/SliceRules.php, row 225
@@ -12463,6 +12491,21 @@ return [
 // src/Manageraction/Taskmanager_Execute.php, row 17
 "Execute" => "Spustit",
 
+// src/Manageraction/View_Flag.php, row 42
+"Disable views" => "",
+
+// src/Manageraction/View_Flag.php, row 42
+"Enable views" => "",
+
+// src/Manageraction/View_Flag.php, row 43
+"Let views work only inside pages" => "Nechat pohledy fungovat jen uvnit\xF8 str\xE1nek", // ai 2026-11
+
+// src/Manageraction/View_Flag.php, row 43
+"Show views by their addresses again" => "Znovu zobrazovat pohledy na jejich adres\xE1ch", // ai 2026-11
+
+// src/Manageraction/View_Flag.php, row 53
+"Flag" => "P\xF8\xEDznak",
+
 // src/Manageraction/View_Move2slice.php, row 25
 "Move view to another slice" => "P\xF8esunout pohled do jin\xE9ho web\xEDku",
 
@@ -12895,7 +12938,7 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 104
 // src/Optimize/CheckUploadRefusals.php, row 95
 // src/Optimize/CheckUserAliasFunctionLog.php, row 88
-// src/Optimize/CheckViewDirectRefusals.php, row 101
+// src/Optimize/CheckViewDirectRefusals.php, row 98
 // src/Optimize/CheckViewSliceRefusals.php, row 163, 195
 "Days seen" => "Dn\xED v\xFDskytu", // ai 2026-10
 
@@ -12921,7 +12964,7 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 105
 // src/Optimize/CheckUploadRefusals.php, row 96
 // src/Optimize/CheckUserAliasFunctionLog.php, row 89
-// src/Optimize/CheckViewDirectRefusals.php, row 102
+// src/Optimize/CheckViewDirectRefusals.php, row 99
 // src/Optimize/CheckViewSliceRefusals.php, row 164, 196
 // src/Optimize/StateCheckModel.php, row 273
 "Last" => "Naposledy", // ai 2026-10
@@ -13000,9 +13043,6 @@ return [
 
 // src/Optimize/CheckAlerts.php, row 137
 "The header is built from the URL in the Alerts settings, and mail services use it only when the URL is https. Set an https URL there." => "Hlavi\xE8ka se sestavuje z URL v Nastaven\xED Zas\xEDl\xE1n\xED a po\x9Atovn\xED slu\x9Eby ji pou\x9Eij\xED, jen kdy\x9E je URL https. Nastavte tam URL s https.", // ai 2026-11
-
-// src/Optimize/CheckAlerts.php, row 173
-"Selection" => "V\xFDb\xECr", // ai 2026-10
 
 // src/Optimize/CheckAlerts.php, row 175
 "the selection was deleted" => "v\xFDb\xECr byl smaz\xE1n", // ai 2026-10
@@ -15172,40 +15212,34 @@ return [
 "Views asked for by their address, set to work only inside pages" => "Pohledy jen uvnit\xF8 str\xE1nek volan\xE9 vlastn\xED adresou", // ai 2026-11
 
 // src/Optimize/CheckViewDirectRefusals.php, row 31
-"Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, its slice or a site using the slice lets views work only inside pages - with the page that asked." => "Vyp\xED\x9Ae pohledy, o kter\xE9 byl view.php nebo jsview.php v posledn\xEDch 30 dnech po\x9E\xE1d\xE1n a nezobrazil je, proto\x9Ee pohled, jeho web\xEDk nebo web pou\x9E\xEDvaj\xEDc\xED tento web\xEDk nech\xE1v\xE1 pohledy fungovat jen uvnit\xF8 str\xE1nek - spolu se str\xE1nkou, kter\xE1 o n\xEC \x9E\xE1dala.", // ai 2026-11
+"Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, or a site using its slice, lets views work only inside pages - with the page that asked." => "",
 
 // src/Optimize/CheckViewDirectRefusals.php, row 82
-"the slice %1 (list of its views)" => "web\xEDk %1 (seznam jeho pohled\xF9)", // ai 2026-11
-
-// src/Optimize/CheckViewDirectRefusals.php, row 83
 "the site %1 (settings of the site)" => "web %1 (nastaven\xED webu)", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 84
+// src/Optimize/CheckViewDirectRefusals.php, row 83
 "the view (\"Only inside pages\")" => "pohled (\x84Jen uvnit\xF8 str\xE1nek\x93)", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 88
-"Views of the slice" => "Pohledy web\xEDku", // ai 2026-11
-
-// src/Optimize/CheckViewDirectRefusals.php, row 94
+// src/Optimize/CheckViewDirectRefusals.php, row 91
 "View %1 was asked for by its address and showed nothing: it works only inside pages" => "Pohled %1 byl vol\xE1n vlastn\xED adresou a nic nezobrazil: funguje jen uvnit\xF8 str\xE1nek", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 98
+// src/Optimize/CheckViewDirectRefusals.php, row 95
 "Set by" => "Kde je nastaveno", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 99
+// src/Optimize/CheckViewDirectRefusals.php, row 96
 "Address asked for" => "Volan\xE1 adresa", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 100
+// src/Optimize/CheckViewDirectRefusals.php, row 97
 // src/Optimize/CheckViewSliceRefusals.php, row 194
 "Link on page" => "Odkaz na str\xE1nce", // ai 2026-10
 
-// src/Optimize/CheckViewDirectRefusals.php, row 104
+// src/Optimize/CheckViewDirectRefusals.php, row 101
 "Something asked view.php or jsview.php for the view: a page that loads it by its address (AJAX, lazy loading - see \"Link on page\"), a link, a feed reader or a robot with an old address. If one of your pages needs it, put the view into the template of the page ({view:...}), or let this view be shown by its address again, where \"Set by\" says. If you do not know the page, nothing needs to change." => "N\xECco \x9E\xE1dalo view.php nebo jsview.php o tento pohled: str\xE1nka, kter\xE1 ho na\xE8\xEDt\xE1 jeho adresou (AJAX, l\xEDn\xE9 na\xE8\xEDt\xE1n\xED - viz \x84Odkaz na str\xE1nce\x93), odkaz, \xE8te\xE8ka feed\xF9 nebo robot se starou adresou. Pokud ho n\xECkter\xE1 z va\x9Aich str\xE1nek pot\xF8ebuje, vlo\x9Ete pohled do \x9Aablony str\xE1nky ({view:...}), nebo znovu povolte jeho zobrazen\xED na vlastn\xED adrese tam, kde to uv\xE1d\xED \x84Kde je nastaveno\x93. Pokud str\xE1nku nezn\xE1te, nen\xED t\xF8eba nic m\xECnit.", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 108
+// src/Optimize/CheckViewDirectRefusals.php, row 105
 "View not shown" => "Pohled nezobrazen", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 111
+// src/Optimize/CheckViewDirectRefusals.php, row 108
 "No view set to work only inside pages was asked for by its address in the last 30 days" => "\x8E\xE1dn\xFD pohled, kter\xFD funguje jen uvnit\xF8 str\xE1nek, nebyl v posledn\xEDch 30 dnech vol\xE1n vlastn\xED adresou", // ai 2026-11
 
 // src/Optimize/CheckViewSliceRefusals.php, row 35
@@ -16470,16 +16504,19 @@ return [
 // src/Passkey/Notice.php, row 61
 "Address: %1, browser: %2" => "Adresa: %1, prohl\xED\x9Ee\xE8: %2", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 36
+// src/Search/ConditionsInput.php, row 37, 56
+"or" => "",
+
+// src/Search/ConditionsInput.php, row 39
 "Add a condition" => "P\xF8idat podm\xEDnku", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 53
+// src/Search/ConditionsInput.php, row 57
 "Name of the condition: a number, or up to 6 small letters and digits" => "N\xE1zev podm\xEDnky: \xE8\xEDslo, nebo a\x9E 6 mal\xFDch p\xEDsmen a \xE8\xEDslic", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 58
+// src/Search/ConditionsInput.php, row 62
 "Another field - the condition holds when any of the fields matches" => "Dal\x9A\xED pol\xED\xE8ko - podm\xEDnka plat\xED, kdy\x9E vyhovuje kter\xE9koli z pol\xED\xE8ek", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 61
+// src/Search/ConditionsInput.php, row 65
 "Remove the condition" => "Odebrat podm\xEDnku", // ai 2026-11
 
 // src/Security/LoginThrottle.php, row 156
@@ -16716,9 +16753,6 @@ return [
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(v\xFDchoz\xED)", // ai 2026-11
-
-// src/Util/Paramwizard.php, row 175
-"more" => "v\xEDce", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 176
 "less" => "m\xE9n\xEC", // ai 2026-11
