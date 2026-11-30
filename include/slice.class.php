@@ -886,6 +886,7 @@ class AA_Slice extends AA_Module
      * one query on `field` answers for all of them. Conditions and sorts ask it across all the listed slices
      * (a router looks a path up in all the slices of a site), and building their fields took ~1 ms a slice.
      * A slice whose fields another slice defines (fieldslice) builds them - its rows in `field` are not all.
+     * A single unbuilt slice builds them too.
      * @param string[] $slice_ids
      * @return array<string, array<string, true>> slice id => protected field ids as keys, in the order given
      */
@@ -903,14 +904,23 @@ class AA_Slice extends AA_Module
                 $ret[$slice_id] = $slice->protectedFieldIds();
             }
         }
-        if (!$unbuilt) {
-            return $ret;
-        }
         $object_ids = [];
         foreach ($unbuilt as $slice_id => $slice) {
-            $object_ids[self::getModuleObjectId($slice_id)] = $slice_id;
+            if ($slice->moduleobject_setting === false) {
+                $object_ids[self::getModuleObjectId($slice_id)] = $slice_id;
+            } elseif (is_long_id((string) $slice->_getModuleObjectProperty('fieldslice'))) {   // settings already read
+                $ret[$slice_id] = $slice->protectedFieldIds();
+                unset($unbuilt[$slice_id]);
+            }
         }
-        foreach (AA_Object::loadProperties(array_keys($object_ids), 'fieldslice') as $object_id => $values) {
+        if (count($unbuilt) <= 1) {
+            // one slice: building its fields is no more queries than asking apart, and its output mostly needs them
+            foreach ($unbuilt as $slice_id => $slice) {
+                $ret[$slice_id] = $slice->protectedFieldIds();
+            }
+            return $ret;
+        }
+        foreach ($object_ids ? AA_Object::loadProperties(array_keys($object_ids), 'fieldslice') : [] as $object_id => $values) {
             // any slice id among the rows - load() reads one of them, so a doubt builds the fields
             if (array_filter($values, static fn($value): bool => is_long_id((string) $value))) {
                 $slice_id       = $object_ids[$object_id];
