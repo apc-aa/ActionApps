@@ -207,7 +207,7 @@ echo $manager->getManagerCode($zids);
 
 // the switch saves at once - what to check first; a site may keep the views of its slices inside pages, whatever the views say
 $site_names = array_map(static fn(string $site): string => safe((string) AA_Module::getModuleName($site)), ViewDirect::sitesForbidding(AA::$module_id));
-echo '<table class="aa-table aa-table-simple aa-w-no-full"><thead><tr><th>' . _m('Views only inside pages') . '</th></tr></thead><tbody><tr><td>'
+echo '<table class="aa-table"><thead><tr><th>' . _m('Views only inside pages') . '</th></tr></thead><tbody><tr><td>'
     . ($site_names ? '<b>' . _m('The site %1 uses this slice and lets views work only inside pages, so the addresses show nothing whatever is set here.', [implode(', ', $site_names)]) . '</b>' : '')
     . '<div class="tabhlp">' . _m('Before you switch it on, check that no page loads a view of this slice by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is one of the views. A refused call is listed in State Check.') . '</div>'
     . '</td></tr></tbody></table>';
@@ -227,7 +227,7 @@ foreach ( $views as $vw ) {
 echo '<form action="se_view.php" name="fvtype">';
 echo StateHidden();
 
-echo '<table class="aa-table aa-table-simple aa-w-no-full">
+echo '<table class="aa-table">
         <thead><tr><th colspan="3">'._m("Create new view").'</th></tr></thead>
         <tbody>
       <tr>
