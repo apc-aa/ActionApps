@@ -2327,7 +2327,9 @@ summary.aa-ad-filter {
 .aa-showif-values label {
     white-space: nowrap;
 }
-
+.aa-conditions-row button {
+    padding: 3px 8px;
+}
 /* === Module selector (top-right dropdown, emitted by include/menu_util.php) ===
    Pure structure + spacing. All colors come from :root tokens, so skins
    re-theme without touching this block. Two layers:
