@@ -574,15 +574,14 @@ abstract class AA_Module
 
     /**
      * @param array $module_ids
-     * @return array - clean list of active (not deleted) unique modules
+     * @param bool  $with_deleted - keep the deleted modules too; ids no longer in the module table go anyway
+     * @return array - clean list of active (not deleted, unless asked) unique modules
      */
-    public static function filterActive(array $module_ids): array
+    public static function filterActive(array $module_ids, bool $with_deleted = false): array
     {
-        static $active_modules = null;
-        if (is_null($active_modules)) {
-            $active_modules = array_keys(self::getModules('', true, ['created_at-']));
-        }
-        return array_intersect($active_modules, $module_ids);    // do not change the order - this way it is always unique
+        static $modules = [];
+        $modules[(int) $with_deleted] ??= array_keys(self::getModules('', !$with_deleted, ['created_at-']));
+        return array_intersect($modules[(int) $with_deleted], $module_ids);    // do not change the order - this way it is always unique
     }
 
     /** find all sites, where the module belongs
@@ -1524,17 +1523,18 @@ class AA_Module_Site extends AA_Module
 
     /** Get all active related modules to the sites
      * @param array $sites_ids
-     * @param bool  $myself     - report also ids of the searched sites
+     * @param bool  $myself       - report also ids of the searched sites
+     * @param bool  $with_deleted - also the deleted modules (still in the module table)
      * @return array
      */
-    public static function getRelatedModules(array $sites_ids, bool $myself = false): array
+    public static function getRelatedModules(array $sites_ids, bool $myself = false, bool $with_deleted = false): array
     {
         // chached version
         $rels = AA::Contentcache()->get_result(['AA\IO\DB\DB_AA','select'], ['', 'SELECT LOWER(HEX(`destination_id`)) AS unpackid FROM relation', [['source_id', $sites_ids, 'l'], ['flag', REL_FLAG_MODULE_DEPEND, 'i']]]);
         if ($myself) {
             $rels = array_merge($rels, $sites_ids);
         }
-        return AA_Module::filterActive($rels);
+        return AA_Module::filterActive($rels, $with_deleted);
     }
 
     /** translate view name to view id within all slices of current sitemodule

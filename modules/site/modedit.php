@@ -30,6 +30,7 @@ use AA\IO\DB\DB_AA;
 use AA\Security\ViewDirect;
 use AA\Util\FormToken;
 use AA\Util\InputVars;
+use AA\Util\Txt;
 
 // the App store part of the form: a superadmin's only, and never by a forged form
 const MODEDIT_APP_TOKEN = 'site-app-store';
@@ -152,7 +153,7 @@ if ($is_add ? $add : $update) {
         // it selected, also one the user has no rights to); dropping any is fine
         if (!isset($err['uses_modules'])) {
             $uses_modules    = array_map('strtolower', (array) $uses_modules);
-            $related_modules = (!$is_add && $module_id) ? DB_AA::select('', 'SELECT LOWER(HEX(`destination_id`)) AS unpackid FROM relation', [['source_id', $module_id, 'l'], ['flag', REL_FLAG_MODULE_DEPEND, 'i']]) : [];
+            $related_modules = (!$is_add && $module_id) ? AA_Module_Site::getRelatedModules([$module_id], false, true) : [];
             $refused         = array_filter($uses_modules, static fn($id) => (($g_modules[$id]['type'] ?? 'W') === 'W') && !in_array($id, $related_modules, true));
             if ($refused) {
                 $err['uses_modules'] = MsgErr(_m('You can not use these modules in the site - you have no permission to them: %1', [safe(implode(', ', $refused))]));
@@ -182,6 +183,7 @@ if ($is_add ? $add : $update) {
             }
             AA::Metabase()->doInsertMulti('relation', $data);
         }
+        AA::Contentcache()->clear_soft();   // getRelatedModules() would answer the old relations
 
         // now set all module specific settings
         if (!$is_add) {
@@ -322,8 +324,15 @@ $apage->printHead($err, $Msg);
         }
     }
 
-    //    $uses_modules = GetTable2Array("SELECT source_id, destination_id FROM relation WHERE source_id='".q_pack_id($module_id)."' AND flag='".REL_FLAG_MODULE_DEPEND."'", "", 'unpack:destination_id');
-    $uses_modules = AA_Module_Site::getRelatedModules([$module_id]);
+    // Deleted modules stay among the selected: the save rewrites the relations from this list,
+    // so a module left out would be detached from the site for good.
+    $uses_modules = $module_id ? AA_Module_Site::getRelatedModules([$module_id], false, true) : [];
+    foreach (DB_AA::select(['unpackid' => 'name'], 'SELECT LOWER(HEX(`id`)) AS unpackid, `name` FROM `module`', [['deleted', 0, '<>']]) as $mid => $mname) {
+        if (isset($module_selection[$mid]) || in_array($mid, $uses_modules, true)) {
+            // without a role in the module the user does not learn its name
+            $module_selection[$mid] = Txt::decoratedName(($superadmin || !empty($perm_slices[$mid])) ? $mname : $mid, true);
+        }
+    }
     FrmTwoBox('uses_modules[]', _m('Uses modules'), $module_selection, $uses_modules, 8, false, '', '', "Select all modules which you are using for the site. It is used for caching as well as for seo string search.");
     if ($module_id && !$is_add && $module) {
         FrmModuleIdCreated((string) $module_id, $module->getProperty('created_at'), $module->getProperty('created_by'));
