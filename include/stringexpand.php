@@ -9873,7 +9873,12 @@ class AA_Stringexpand__ extends AA_Stringexpand {
      */
     function additionalCacheParam(array $params= []): string {
         // is it necessary to have $this->item here?
-        return serialize([is_object($this->item) ? $this->item->getCacheId() : '']);
+        return serialize([is_object($this->item) ? $this->item->getCacheId() : '', self::context()]);
+    }
+
+    /** The same shortcut name may mean other code on another site - see getAliasSiteGroups() */
+    private static function context(): string {
+        return AA::$site_id ? 'site:' . AA::$site_id : 'slice:' . AA::$slice_id;
     }
 
     /** Do not qoute results - it is just shortcut, so we need to expand
@@ -9888,7 +9893,7 @@ class AA_Stringexpand__ extends AA_Stringexpand {
     function expand(...$arg_list): string
     {
         static $saliases = [];
-        static $smodules = null;
+        static $sgroups  = [];
 
         $name = trim(array_shift($arg_list) ?? '');
         if (!strlen($name)) {
@@ -9900,23 +9905,20 @@ class AA_Stringexpand__ extends AA_Stringexpand {
         if ( isset($GLOBALS['STRINGEXPAND_SHORTCUTS'][$name]) ) { // old deprecated listing of aliases in custom file
             $text = $GLOBALS['STRINGEXPAND_SHORTCUTS'][$name];
         } else {
-            if (is_null($saliases[$name])) {
-                if (is_null($smodules)) {
-                    if (AA::$site_id) {
-                        $smodules = self::getAliasSites(AA::$site_id);
-                    } elseif (AA::$slice_id) {
-                        $smodules = explode_ids(StrExp('modulefield', [AA::$slice_id, 'site_ids']));
-                    } else {
-                        $smodules = [];
+            // outside a site one run may expand in several slices (an import recomputes items
+            // of another slice), and each sees the shortcuts of its own sites
+            $context = self::context();
+            if (!isset($saliases[$context][$name])) {
+                $saliases[$context][$name] = '';     // a missing shortcut is not looked up again for every item
+                foreach ($sgroups[$context] ??= self::getAliasSiteGroups() as $owners) {
+                    $zids = AA_Object::querySet('AA_Aliasfunc', new AA_Set($owners, new AA_Condition('alias', '==', $name)));
+                    if (!$zids->isEmpty()) {
+                        $saliases[$context][$name] = (string)AA_Object::loadProperty($zids->longids(0), 'code');
+                        break;
                     }
                 }
-                $zids = AA_Object::querySet('AA_Aliasfunc', new AA_Set($smodules, new AA_Condition('alias', '==', $name)));
-                $saliases[$name] = AA_Object::loadProperty($zids->longids(0),'code');
-
-                // another approach read all at once - not used
-                // huhl( AA_Object::loadProperties($zids->longids(), 'aa_name'));
             }
-            $text = $saliases[$name];
+            $text = $saliases[$context][$name];
         }
         AA::$debug&32 && AA::$dbg->traceend('{_:.. load}', $text);
 
@@ -9933,18 +9935,26 @@ class AA_Stringexpand__ extends AA_Stringexpand {
         return $text;
     }
 
-    /** Get all sites which uses this _Aliases
-     * @param string $site_id
-     * @return array
+    /** Sites to look a {_:...} shortcut up in, as groups - the first group that has it wins.
+     *  On a site page: the site and the sites of its "Additional aliases" together (the newest shortcut wins).
+     *  Outside a site (import, cron, admin): the sites of the current slice first, then their "Additional
+     *  aliases", so a shortcut of the slice's own site is never replaced by one of another site.
+     * @return string[][]
      */
-    protected static function getAliasSites(string $site_id): array {
-        $ret = [$site_id];
-        if ($site = AA_Module_Site::getModule($site_id)) {
-            if (is_array($add_modules = $site->getProperty('add_aliases'))) {
-                $ret = array_merge($ret, array_filter($add_modules));
+    protected static function getAliasSiteGroups(): array {
+        $sites = AA::$site_id ? [AA::$site_id] : (AA::$slice_id ? AA_Module_Site::belongsToSites(AA::$slice_id) : []);
+        $add   = [];
+        foreach ($sites as $site_id) {
+            if (is_array($add_modules = AA_Module_Site::getOwnModule($site_id)?->getProperty('add_aliases'))) {
+                array_push($add, ...array_filter($add_modules));
             }
         }
-        return $ret;
+        $add = array_values(array_diff(array_unique($add), $sites));
+        if (AA::$site_id) {
+            return [[...$sites, ...$add]];
+        }
+        // a slice in no site gets [] - no owner condition, the shortcuts of all sites, as before
+        return $add ? [$sites, $add] : [$sites];
     }
 }
 
