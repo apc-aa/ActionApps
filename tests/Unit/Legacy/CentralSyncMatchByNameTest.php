@@ -213,7 +213,7 @@ final class CentralSyncMatchByNameTest extends TestCase
         $GLOBALS['spareDBs'] = [new RecordingDb()];
         $action->doAction();
 
-        $this->assertSame(["UPDATE `view` SET `slice_id`=0x" . self::DEST_ID . ", `name`='Detail', `odd`='x', `field3`='detail' WHERE id='30'"], RecordingDb::$log);
+        $this->assertSame(["UPDATE `view` SET `slice_id`=0x" . self::DEST_ID . ", `name`='Detail', `odd`='x', `field3`='detail' WHERE `id`='30'"], RecordingDb::$log);
     }
 
     public function test_email_matched_by_description(): void

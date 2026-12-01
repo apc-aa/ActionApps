@@ -94,10 +94,10 @@ namespace Tests\Unit\Optimize {
                 'missing column'                => [self::content(['text' => null]), ['ADD COLUMN `text` longtext']],
                 'other index'                   => [
                     self::content([], ['text' => ['t' => 'content', 'n' => 'text', 's' => 'I', 'c' => [1 => ['text', '12']]]]),
-                    ['DROP INDEX `text`', 'ADD KEY text (`text`(12),`field_id`)'],
+                    ['DROP INDEX `text`', 'ADD KEY `text` (`text`(12),`field_id`)'],
                 ],
                 'index the template lacks'      => [self::content([], ['old' => ['t' => 'content', 'n' => 'old', 's' => 'I', 'c' => [1 => 'field_id']]]), []],
-                'missing index'                 => [self::content([], ['item_id' => null]), ['ADD KEY item_id (`item_id`,`field_id`)']],
+                'missing index'                 => [self::content([], ['item_id' => null]), ['ADD KEY `item_id` (`item_id`,`field_id`)']],
             ];
         }
 
@@ -486,7 +486,7 @@ namespace Tests\Unit\Optimize {
             self::liveTable('InnoDB', 'Compact');
 
             self::assertTrue(self::optimize(['content' => self::content([], ['item_id' => null]), 'cron' => self::cron()])->repair());
-            self::assertSame(['ALTER TABLE `content` ADD KEY item_id (`item_id`,`field_id`)'], self::alterLog());
+            self::assertSame(['ALTER TABLE `content` ADD KEY `item_id` (`item_id`,`field_id`)'], self::alterLog());
         }
 
         /** @return array<string, array{AA_MbT, AA_MbT, array<string, string>, array<string, array{sql: string, kept: string, with: string[]}>}> */
@@ -506,14 +506,14 @@ namespace Tests\Unit\Optimize {
                 'binary widened'   => [self::content(), self::content(['field_id' => ['field_id', 'varbinary(8)', false, '', '                ', '', '']]), [], []],
                 'new key'          => [self::content(), self::content([], ['item_id' => null]), [], []],
                 'unique key'       => [self::content([], $unique), self::content(), [], [
-                    'ADD UNIQUE KEY item_id (`item_id`,`text`(12))' => ['sql' => 'SELECT 1 AS misfit FROM `content` WHERE NOT (`item_id` IS NULL OR `text` IS NULL) GROUP BY `item_id`, LEFT(`text`, 12) HAVING COUNT(*) > 1', 'kept' => 'index item_id - duplicate values', 'with' => ['DROP INDEX `item_id`']],
+                    'ADD UNIQUE KEY `item_id` (`item_id`,`text`(12))' => ['sql' => 'SELECT 1 AS misfit FROM `content` WHERE NOT (`item_id` IS NULL OR `text` IS NULL) GROUP BY `item_id`, LEFT(`text`, 12) HAVING COUNT(*) > 1', 'kept' => 'index item_id - duplicate values', 'with' => ['DROP INDEX `item_id`']],
                 ]],
                 'primary key'      => [self::content([], ['PRIMARY' => ['t' => 'content', 'n' => 'PRIMARY', 's' => 'P', 'c' => [1 => 'item_id', 2 => 'field_id']]]), self::content(), [], [
                     'ADD PRIMARY KEY (`item_id`,`field_id`)' => ['sql' => 'SELECT 1 AS misfit FROM `content` GROUP BY `item_id`, `field_id` HAVING COUNT(*) > 1 OR MAX(`item_id` IS NULL OR `field_id` IS NULL)', 'kept' => 'index PRIMARY - duplicate values', 'with' => []],
                 ]],
                 'unique renamed'   => [self::content([], $unique), self::content([], ['item_id' => null, 'old' => ['n' => 'old'] + $unique['item_id']]), [], []],
                 'unique over a new column' => [self::content(['code' => ['code', 'varbinary(8)', false, '', '', '', '']], ['code' => ['t' => 'content', 'n' => 'code', 's' => 'U', 'c' => [1 => 'code']]]), self::content(), [], [
-                    'ADD UNIQUE KEY code (`code`)' => ['sql' => 'SELECT 1 AS misfit FROM `content` HAVING COUNT(*) > 1', 'kept' => 'index code - duplicate values', 'with' => []],
+                    'ADD UNIQUE KEY `code` (`code`)' => ['sql' => 'SELECT 1 AS misfit FROM `content` HAVING COUNT(*) > 1', 'kept' => 'index code - duplicate values', 'with' => []],
                 ]],
                 'new auto_increment key'   => [self::content($id, $primary), self::content(), [], []],
                 'auto_increment to a key'  => [self::content($id, $primary), self::content(['id' => ['id', 'int(10) unsigned', false, '', '0', '', '']]), [], [
@@ -521,7 +521,7 @@ namespace Tests\Unit\Optimize {
                 ]],
                 'text turned binary key'   => [self::content([], $text_key), self::content(['field_id' => ['field_id', 'varchar(16)', false, '', '                ', '', '']]), ['field_id' => 'utf8mb4_czech_ci'], [
                     "MODIFY COLUMN `field_id` varbinary(16) NOT NULL default '                '" => ['sql' => 'SELECT 1 AS misfit FROM `content` WHERE LENGTH(`field_id`) > 16', 'kept' => 'field_id varchar(16) (template varbinary(16)) - the data do not fit', 'with' => []],
-                    'ADD UNIQUE KEY text (`field_id`)' => ['sql' => 'SELECT 1 AS misfit FROM `content` WHERE NOT (`field_id` IS NULL) GROUP BY CAST(`field_id` AS BINARY) HAVING COUNT(*) > 1', 'kept' => 'index text - duplicate values', 'with' => ['DROP INDEX `text`']],
+                    'ADD UNIQUE KEY `text` (`field_id`)' => ['sql' => 'SELECT 1 AS misfit FROM `content` WHERE NOT (`field_id` IS NULL) GROUP BY CAST(`field_id` AS BINARY) HAVING COUNT(*) > 1', 'kept' => 'index text - duplicate values', 'with' => ['DROP INDEX `text`']],
                 ]],
             ];
         }
@@ -552,7 +552,7 @@ namespace Tests\Unit\Optimize {
             $optimize      = self::optimize(['content' => self::content($item_nullable, ['item_id' => null]), 'cron' => self::cron()]);
 
             self::assertTrue($optimize->repair());
-            self::assertSame(['ALTER TABLE `content` ADD KEY item_id (`item_id`,`field_id`)'], self::alterLog());
+            self::assertSame(['ALTER TABLE `content` ADD KEY `item_id` (`item_id`,`field_id`)'], self::alterLog());
             self::assertStringContainsString('item_id varbinary(16) (template varbinary(16)) - the data do not fit', $optimize->report());
             // what the repair left is no reason to run it again and again
             self::assertTrue(self::optimize(['content' => self::content($item_nullable), 'cron' => self::cron()])->test());
@@ -570,7 +570,7 @@ namespace Tests\Unit\Optimize {
 
             self::misfitFor('nothing');
             self::assertTrue(self::optimize(['content' => self::content(), 'cron' => self::cron()], $unique)->repair());
-            self::assertSame(['ALTER TABLE `content` DROP INDEX `item_id`, ADD UNIQUE KEY item_id (`item_id`,`field_id`)'], self::alterLog());
+            self::assertSame(['ALTER TABLE `content` DROP INDEX `item_id`, ADD UNIQUE KEY `item_id` (`item_id`,`field_id`)'], self::alterLog());
         }
 
         public function test_repair_duplicatesForAPrimaryKey_itsAutoIncrementKeptToo(): void
@@ -592,8 +592,8 @@ namespace Tests\Unit\Optimize {
             $live     = self::content(['text' => ['text', 'varchar(255)', true, 'MUL', null, '', '']], ['text' => ['t' => 'content', 'n' => 'text', 's' => 'I', 'c' => [1 => ['text', '250']]]]);
 
             self::assertSame([], UpdateDbStructure::changes($template, $live, ['text' => 'utf8mb4_general_ci'], true)['alter']);
-            self::assertSame(['DROP INDEX `text`', 'ADD KEY text (`text`)'], UpdateDbStructure::changes($template, $live, ['text' => 'utf8mb4_general_ci'])['alter']);
-            self::assertSame(['DROP INDEX `text`', 'ADD KEY text (`text`)'], UpdateDbStructure::changes($template, $live, ['text' => 'utf8mb3_general_ci'], true)['alter'], 'utf8mb3: 765 bytes fit');
+            self::assertSame(['DROP INDEX `text`', 'ADD KEY `text` (`text`)'], UpdateDbStructure::changes($template, $live, ['text' => 'utf8mb4_general_ci'])['alter']);
+            self::assertSame(['DROP INDEX `text`', 'ADD KEY `text` (`text`)'], UpdateDbStructure::changes($template, $live, ['text' => 'utf8mb3_general_ci'], true)['alter'], 'utf8mb3: 765 bytes fit');
             $unique = self::content(['text' => ['text', 'varchar(255)', true, 'MUL', null, '', '']], ['text' => ['t' => 'content', 'n' => 'text', 's' => 'U', 'c' => [1 => 'text']]]);
             self::assertSame([], UpdateDbStructure::changes($unique, $unique, ['text' => 'utf8mb4_general_ci'], true)['alter'], 'a long unique key is a HASH key, not shortened');
         }

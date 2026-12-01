@@ -721,7 +721,7 @@ final class SyncTest extends TestCase
         self::assertCount(3, $writes, implode("\n", $writes));
         self::assertMatchesRegularExpression('/^DELETE FROM `content`.*field_id\s*=\s*\'' . preg_quote(self::DS, '/') . '\'$/s', $writes[0]);
         self::assertStringStartsWith('INSERT INTO `content`', $writes[1]);
-        self::assertMatchesRegularExpression('/^UPDATE `item` SET `slice_id`\s*=\s*0x' . self::REAL_SLICE . ' WHERE id\s*=\s*0x' . self::id(1) . '$/', $writes[2]);
+        self::assertMatchesRegularExpression('/^UPDATE `item` SET `slice_id`\s*=\s*0x' . self::REAL_SLICE . ' WHERE `id`\s*=\s*0x' . self::id(1) . '$/', $writes[2]);
         self::assertSame([
             self::contentRow(self::NAME, 'Liberec'),
             self::contentRow(self::OTHER, 'keep'),

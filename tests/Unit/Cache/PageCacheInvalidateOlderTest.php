@@ -223,7 +223,7 @@ final class PageCacheInvalidateOlderTest extends TestCase
         $body = substr($body, 0, (int) strpos($body, "\n    }"));
 
         $this->assertMatchesRegularExpression(
-            "/FROM pagecache'.*\\['stored-'\\]/",
+            "/FROM `pagecache`'.*\\['`stored`-'\\]/",
             $body,
             "anchor row must be picked by stored DESC - pagecache.id is an md5 hash, ordering by it picks a random row",
         );

@@ -339,7 +339,7 @@ namespace Tests\Unit\Legacy {
             $updates = self::writes('view');
             $this->assertCount(1, $updates);
             $this->assertStringContainsString('renamed', $updates[0]);
-            $this->assertMatchesRegularExpression('/\bid\s*=\s*\'?7\b/', $updates[0]);
+            $this->assertMatchesRegularExpression('/\bid`?\s*=\s*\'?7\b/', $updates[0]);
             $this->assertSame([], self::refusals());
         }
 
@@ -401,7 +401,7 @@ namespace Tests\Unit\Legacy {
 
             $deletes = self::writes('view');
             $this->assertCount(1, $deletes);
-            $this->assertMatchesRegularExpression('/\bid\s*=\s*\'?7\b/', $deletes[0]);
+            $this->assertMatchesRegularExpression('/\bid`?\s*=\s*\'?7\b/', $deletes[0]);
         }
 
         public function test_row_delete_skips_a_view_of_another_slice(): void
@@ -411,7 +411,7 @@ namespace Tests\Unit\Legacy {
             $this->assertNotSame('', $msg);
             $deletes = self::writes('view');
             $this->assertCount(1, $deletes, 'only the own one');
-            $this->assertDoesNotMatchRegularExpression('/\bid\s*=\s*\'?8\b/', $deletes[0]);
+            $this->assertDoesNotMatchRegularExpression('/\bid`?\s*=\s*\'?8\b/', $deletes[0]);
             $this->assertSame([[self::MODULE, '8']], self::refusals());
         }
 
@@ -439,7 +439,7 @@ namespace Tests\Unit\Legacy {
             $this->assertSame('', trim(strip_tags((string) $manager->getAndClearMessages())));
             $deletes = self::writes('view');
             $this->assertCount(1, $deletes);
-            $this->assertMatchesRegularExpression('/\bid\s*=\s*\'?7\b/', $deletes[0]);
+            $this->assertMatchesRegularExpression('/\bid`?\s*=\s*\'?7\b/', $deletes[0]);
             $this->assertSame([], self::refusals());
         }
 

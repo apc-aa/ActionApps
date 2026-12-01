@@ -267,7 +267,7 @@ namespace Tests\Unit\Optimize {
             // the log row before the rewrite, so the operator's DN in log.user is rewritten too
             self::assertSame(['prepare', 'SET TRANSACTION ISOLATION LEVEL READ COMMITTED', 'BEGIN', 'import', 'compare', 'log', 'rewrite', 'log rewritten', 'COMMIT'], $this->steps());
             $commit = array_search('COMMIT', RecordingDb::$log, true);
-            $cache  = array_keys(array_filter(RecordingDb::$log, static fn($s) => str_contains($s, 'FROM pagecache')));
+            $cache  = array_keys(array_filter(RecordingDb::$log, static fn($s) => str_contains($s, 'FROM `pagecache`')));
             self::assertNotEmpty($cache);
             self::assertGreaterThan($commit, $cache[0], 'the page cache is cleared after the commit');
             self::assertStringContainsString("336\t" . self::JAN, $optimize->messages());

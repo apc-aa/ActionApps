@@ -298,9 +298,9 @@ final class CentralSynchronizeTest extends TestCase
         $const  = new AA_Identifier(self::DEST_ID, 'constant', self::CONSTANT_ID);
         return [
             'field UPDATE_ROW'    => [new AA_Sync_Action('UPDATE_ROW', $field, ['id' => 'headline........', 'slice_id' => self::TEMPLATE_ID, 'name' => 'Headline', 'input_pri' => 100]),
-                "UPDATE `field` SET `name`='Headline', `input_pri`='100' WHERE id='headline........' AND slice_id=$dest"],
+                "UPDATE `field` SET `name`='Headline', `input_pri`='100' WHERE `id`='headline........' AND `slice_id`=$dest"],
             'field UPDATE_VALUE'  => [new AA_Sync_Action('UPDATE_VALUE', new AA_Identifier(self::DEST_ID, 'field', 'headline........', 'name'), 'Headline'),
-                "UPDATE `field` SET `name`='Headline' WHERE id='headline........' AND slice_id=$dest"],
+                "UPDATE `field` SET `name`='Headline' WHERE `id`='headline........' AND `slice_id`=$dest"],
             'field INSERT'        => [new AA_Sync_Action('INSERT', $field, ['id' => 'headline........', 'slice_id' => self::TEMPLATE_ID, 'name' => 'Headline', 'input_pri' => 100]),
                 "INSERT INTO `field` (`id`,`slice_id`,`name`,`input_pri`) VALUES ('headline........',$dest,'Headline',100)"],
             // the new row gets its own number - the template's id may be taken on the destination
@@ -309,27 +309,27 @@ final class CentralSynchronizeTest extends TestCase
             'email INSERT'        => [new AA_Sync_Action('INSERT', new AA_Identifier(self::DEST_ID, 'email', '7'), ['id' => 7, 'description' => 'Welcome', 'owner_module_id' => self::TEMPLATE_ID]),
                 "INSERT INTO `email` (`description`,`owner_module_id`) VALUES ('Welcome',$dest)"],
             'field DELETE'        => [new AA_Sync_Action('DELETE', $field),
-                "DELETE FROM `field` WHERE id='headline........' AND slice_id=$dest"],
+                "DELETE FROM `field` WHERE `id`='headline........' AND `slice_id`=$dest"],
             'view UPDATE_ROW'     => [new AA_Sync_Action('UPDATE_ROW', new AA_Identifier(self::DEST_ID, 'view', '12'), ['id' => 12, 'slice_id' => self::TEMPLATE_ID, 'name' => 'List']),
-                "UPDATE `view` SET `slice_id`=$dest, `name`='List' WHERE id='12'"],
+                "UPDATE `view` SET `slice_id`=$dest, `name`='List' WHERE `id`='12'"],
             'slice UPDATE_ROW'    => [new AA_Sync_Action('UPDATE_ROW', $slice, ['id' => self::TEMPLATE_ID, 'name' => 'News']),
-                "UPDATE `slice` SET `name`='News' WHERE id=$dest"],
+                "UPDATE `slice` SET `name`='News' WHERE `id`=$dest"],
             // as an older Central (or an older queued task) sends it
             'slice UPDATE_ROW, old Central' => [new AA_Sync_Action('UPDATE_ROW', $slice, ['id' => self::TEMPLATE_ID, 'name' => 'News', 'owner' => self::TEMPLATE_OWNER,
                 'deleted' => 1, 'slice_url' => 'https://template.example.org/', 'reading_password' => '', 'created_by' => 'user1']),
-                "UPDATE `slice` SET `name`='News' WHERE id=$dest"],
+                "UPDATE `slice` SET `name`='News' WHERE `id`=$dest"],
             'slice INSERT'        => [new AA_Sync_Action('INSERT', $slice, ['id' => self::TEMPLATE_ID, 'name' => 'News', 'deleted' => 1]),
                 "INSERT INTO `slice` (`id`,`name`,`deleted`) VALUES ($dest,'News',0)"],
             'module INSERT'       => [new AA_Sync_Action('INSERT', new AA_Identifier(self::DEST_ID, 'module', self::DEST_ID), ['id' => self::TEMPLATE_ID, 'name' => 'News', 'deleted' => 1, 'type' => 'S']),
                 "INSERT INTO `module` (`id`,`name`,`deleted`,`type`) VALUES ($dest,'News',0,'S')"],
             'slice DELETE'        => [new AA_Sync_Action('DELETE', $slice),
-                "DELETE FROM `slice` WHERE id=$dest"],
+                "DELETE FROM `slice` WHERE `id`=$dest"],
             'constant UPDATE_ROW' => [new AA_Sync_Action('UPDATE_ROW', $const, self::constantRow(57)),
-                "UPDATE `constant` SET `group_id`='yes_no', `name`='Yes', `value`='1', `class`='', `pri`='100', `ancestors`=0x" . self::ANCESTORS . ", `description`='' WHERE id=0x" . self::CONSTANT_ID],
+                "UPDATE `constant` SET `group_id`='yes_no', `name`='Yes', `value`='1', `class`='', `pri`='100', `ancestors`=0x" . self::ANCESTORS . ", `description`='' WHERE `id`=0x" . self::CONSTANT_ID],
             'constant INSERT'     => [new AA_Sync_Action('INSERT', $const, self::constantRow(57)),
                 "INSERT INTO `constant` (`id`,`group_id`,`name`,`value`,`class`,`pri`,`ancestors`,`description`) VALUES (0x" . self::CONSTANT_ID . ",'yes_no','Yes','1','',100,0x" . self::ANCESTORS . ",'')"],
             'constant DELETE'     => [new AA_Sync_Action('DELETE', $const),
-                'DELETE FROM `constant` WHERE id=0x' . self::CONSTANT_ID],
+                'DELETE FROM `constant` WHERE `id`=0x' . self::CONSTANT_ID],
         ];
     }
 
@@ -463,10 +463,10 @@ final class CentralSynchronizeTest extends TestCase
             $action->doAction();
         }
         $this->assertSame([
-            "UPDATE `module` SET `name`='News', `type`='S', `lang_file`='en_news_lang.php', `app_id`='', `flag`='0' WHERE id=0x" . self::DEST_ID,
-            "UPDATE `module` SET `name`='News' WHERE id=0x" . self::DEST_ID,
-            "UPDATE `slice` SET `name`='News', `d_listlen`='10', `lang_file`='en_news_lang.php' WHERE id=0x" . self::DEST_ID,
-            "UPDATE `slice` SET `name`='News' WHERE id=0x" . self::DEST_ID,
+            "UPDATE `module` SET `name`='News', `type`='S', `lang_file`='en_news_lang.php', `app_id`='', `flag`='0' WHERE `id`=0x" . self::DEST_ID,
+            "UPDATE `module` SET `name`='News' WHERE `id`=0x" . self::DEST_ID,
+            "UPDATE `slice` SET `name`='News', `d_listlen`='10', `lang_file`='en_news_lang.php' WHERE `id`=0x" . self::DEST_ID,
+            "UPDATE `slice` SET `name`='News' WHERE `id`=0x" . self::DEST_ID,
         ], RecordingDb::$log);
     }
 

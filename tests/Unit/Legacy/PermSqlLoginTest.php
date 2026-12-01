@@ -106,7 +106,7 @@ namespace Tests\Unit\Legacy {
             self::assertSame('13', (new AA_Permsystem_Sql())->authenticateUsername('jan@example.cz', 'x'));
             $updates = array_values(array_filter(RecordingDb::$log, static fn($s) => str_starts_with($s, 'UPDATE')));
             self::assertCount(1, $updates);
-            self::assertStringEndsWith("WHERE id='13'", $updates[0], 'only the account that logged in is rehashed');
+            self::assertStringEndsWith("WHERE `id`='13'", $updates[0], 'only the account that logged in is rehashed');
         }
 
         public function test_authenticate_mailIsFolded(): void

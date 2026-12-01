@@ -368,8 +368,8 @@ class AA_MbI
         $cols_list = implode(',', $cols);
         return match ($this->s) {
             'P'     => "PRIMARY KEY ($cols_list)",
-            'U'     => 'UNIQUE KEY ' . $this->n . " ($cols_list)",
-            default => 'KEY ' . $this->n . " ($cols_list)",
+            'U'     => "UNIQUE KEY `$this->n` ($cols_list)",
+            default => "KEY `$this->n` ($cols_list)",
         };
     }
 }

@@ -240,8 +240,8 @@ namespace Tests\Unit\Legacy {
                     "DELETE FROM `users`  WHERE id = '7'",
                 ], true],
                 'ChangeUser' => [static fn() => AA::$perm->changeUser(['uid' => '7', 'mail' => ['jan@example.org'], 'givenname' => 'Jan', 'sn' => 'Novak', 'userpassword' => '']), [
-                    "SELECT * FROM `users` WHERE id='7'",
-                    "UPDATE `users` SET `mail`='jan@example.org', `name`='Jan Novak', `givenname`='Jan', `sn`='Novak' WHERE id='7'",
+                    "SELECT * FROM `users` WHERE `id`='7'",
+                    "UPDATE `users` SET `mail`='jan@example.org', `name`='Jan Novak', `givenname`='Jan', `sn`='Novak' WHERE `id`='7'",
                 ], true],
                 'AddGroup' => [static fn() => AA::$perm->addGroup(['name' => 'Editors', 'description' => 'Desk']), [
                     "INSERT INTO `users` (`type`,`password`,`uid`,`mail`,`name`,`description`,`givenname`,`sn`) VALUES ('Group','crypt will never return this','','','Editors','Desk','','')",
@@ -253,8 +253,8 @@ namespace Tests\Unit\Legacy {
                     "DELETE FROM `users`  WHERE id = '9'",
                 ], true],
                 'ChangeGroup' => [static fn() => AA::$perm->changeGroup(['uid' => '9', 'name' => 'Editors', 'description' => 'Desk']), [
-                    "SELECT * FROM `users` WHERE id='9'",
-                    "UPDATE `users` SET `name`='Editors', `description`='Desk' WHERE id='9'",
+                    "SELECT * FROM `users` WHERE `id`='9'",
+                    "UPDATE `users` SET `name`='Editors', `description`='Desk' WHERE `id`='9'",
                 ], true],
                 'AddGroupMember' => [static fn() => AA::$perm->addGroupMember('9', '7'), [
                     "DELETE FROM `membership`  WHERE groupid = '9' AND memberid = '7'",

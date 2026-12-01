@@ -82,7 +82,7 @@ namespace Tests\Unit\Optimize {
 
         public static function liveStates(): array
         {
-            $add = 'ADD KEY text (`text`(12),`field_id`)';
+            $add = 'ADD KEY `text` (`text`(12),`field_id`)';
             return [
                 'plain text(12)'           => [self::PLAIN_TEXT, "DROP INDEX `text`, $add"],
                 'text(12) and field_text'  => [self::PLAIN_TEXT + self::FIELD_FIRST, "DROP INDEX `field_text`, DROP INDEX `text`, $add"],

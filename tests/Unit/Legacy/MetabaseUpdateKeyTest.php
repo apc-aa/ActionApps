@@ -107,7 +107,7 @@ final class MetabaseUpdateKeyTest extends TestCase
     private function keyConditions(string $name, array $keys): array
     {
         $row = $this->fullRow($name);
-        return array_map(static fn($k) => \AA_Metabase::isPacked($name, $k) ? "$k=0x{$row[$k]}" : "$k='{$row[$k]}'", $keys);
+        return array_map(static fn($k) => \AA_Metabase::isPacked($name, $k) ? "`$k`=0x{$row[$k]}" : "`$k`='{$row[$k]}'", $keys);
     }
 
     /** every column of the table set to a valid value of its type */
