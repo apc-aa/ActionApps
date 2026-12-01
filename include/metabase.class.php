@@ -77,6 +77,10 @@ class AA_MbC
     {
         if ($column !== null) {
             $this->c = [$column['Field'], $column['Type'], $column['Null'] === 'YES', $column['Key'], $column['Default'], $column['Extra'], $column['Comment']];
+            // MariaDB 12 lists a binary default as a hex literal (x'30' for '0'); the template holds the bytes
+            if (is_string($this->c[4]) && $this->isBinary() && preg_match("/^x'((?:[0-9a-f]{2})*)'$/i", $this->c[4], $hex)) {
+                $this->c[4] = hex2bin($hex[1]);
+            }
         }
     }
 

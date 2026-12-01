@@ -540,7 +540,7 @@ class ConvertSliceEncoding extends AA\Optimize\AbstractOptimize
     {
         $ret = [];
         if ($modules) {
-            $ret[] = "CREATE TEMPORARY TABLE IF NOT EXISTS `tmp_change_id_tmp` (`change_id` varbinary(32) NOT NULL DEFAULT '                                ') ENGINE=InnoDB DEFAULT CHARSET=latin1";
+            $ret[] = "CREATE TEMPORARY TABLE IF NOT EXISTS `tmp_change_id_tmp` (`change_id` varbinary(32) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=latin1";
             $ret[] = "INSERT INTO tmp_change_id_tmp SELECT DISTINCT `change`.`id` FROM `item`,`change` " . DB_AA::makeWhere([['LOWER(HEX(`item`.`id`))', '`change`.`resource_id`', 'j'], ['item.slice_id', $modules, 'l']]);
             $ret[] = "UPDATE `change_record` INNER JOIN `tmp_change_id_tmp` ON (`change_record`.`change_id` = `tmp_change_id_tmp`.`change_id`) SET " . $this->constructSet($this->getTextCols('change_record'));
             $ret[] = "TRUNCATE `tmp_change_id_tmp`";
