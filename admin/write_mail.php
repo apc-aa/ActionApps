@@ -32,6 +32,7 @@
 
 use AA\Central\ResponderPolicy;
 use AA\Mail\RepeatedBulkMail;
+use AA\Mail\TemplateChoice;
 use AA\Util\FormToken;
 use AA\Util\InputVars;
 use AA\Util\Langs;
@@ -112,7 +113,8 @@ AA_Credentials::singleton()->loadFromSlice(AA::$module_id);
 
 $slice       = AA_Slice::getModule(AA::$module_id);
 
-$user_templates = GetUserEmails("user template");  // id => description
+$templates      = GetUserEmailRows("user template");
+$user_templates = array_column($templates, 'description', 'id');
 
 if (!$send) {               // for the first time - directly from item manager
     $sess->register('r_wm_state');
@@ -284,7 +286,10 @@ FrmInputText('subject', _m('Subject'), $subject, 254, 80, true);
 //FrmTextarea(   'body',        _m('Body'),              $_POST['body'],         20, 80, true, '', '', '', true);  // enable rich text area
 
 if ($user_templates) {
-    FrmInputSelect('template_id', _m('Email template'), $user_templates, $template_id ?: '');   // 0 would show as a missing option
+    // getFrmSelectEasy(): the templates of other modules go under the name of their module;
+    // an id that is not offered would show as an option of its own
+    $template_select = getFrmSelectEasy('template_id', TemplateChoice::forModule($templates, AA::$module_id), isset($user_templates[$template_id]) ? $template_id : '', ['aria-label' => _m('Email template')]);
+    FrmStaticText(_m('Email template'), $template_select, '', '', false);
 }
 
 FrmTextarea('body', _m('Body'), $body, 30, 80, true, '', '', '', true);  // enable rich text area

@@ -46,17 +46,25 @@ final class WriteMailTest extends TestCase
     /** the select lists the templates of the user's modules only */
     public function test_only_an_offered_template_is_used(): void
     {
-        $offered = self::at('~\$user_templates = GetUserEmails\("user template"\);~');
+        $offered = self::at('~\$templates\s*= GetUserEmailRows\("user template"\);\s*\$user_templates = array_column\(\$templates, \'description\', \'id\'\);~');
         $use     = self::at('~if \(\$template_id && isset\(\$user_templates\[\$template_id\]\) && !\(\$mailtemplate = new AA_Mailtemplate\(~');
         $this->assertLessThan($use, $offered);
         $this->assertSame(1, substr_count(self::source(), 'new AA_Mailtemplate('));
         $this->assertGreaterThan($use, self::at('~str_replace\(\[\'_#BODYTEXT\',\'_#SUBJECT_\'\], \[\$body, \$subject\],~'), 'the template gets the typed input');
     }
 
-    /** intPOST() gives 0 when no template is chosen; the select must not offer a missing "0" for it */
+    /** no template chosen (intPOST() gives 0) or an id that is not offered: the select stands on its empty option */
     public function test_no_template_preselects_nothing(): void
     {
-        self::at('~FrmInputSelect\(\'template_id\', _m\(\'Email template\'\), \$user_templates, \$template_id \?: \'\'\);~');
+        self::at('~getFrmSelectEasy\(\'template_id\', TemplateChoice::forModule\(\$templates, AA::\$module_id\), isset\(\$user_templates\[\$template_id\]\) \? \$template_id : \'\',~');
+    }
+
+    /** the select shows the list the sent id is checked against - read once, only ordered for the select */
+    public function test_select_offers_the_checked_templates(): void
+    {
+        $this->assertSame(1, substr_count(self::source(), 'GetUserEmailRows('));
+        $this->assertSame(0, substr_count(self::source(), 'GetUserEmails('));
+        $this->assertSame(1, substr_count(self::source(), 'TemplateChoice::'));
     }
 
     public function test_test_address_is_escaped(): void
