@@ -8,9 +8,11 @@ and AA in the subdirectory `apc-aa/`. Replace these with your own values.
 
 ## Requirements
 
-- **PHP 8.2 or newer**, with these extensions: `ctype`, `curl`, `dom`, `fileinfo`, `gd`, `iconv`,
+- **PHP 8.4 or newer**, with these extensions: `ctype`, `curl`, `dom`, `fileinfo`, `gd`, `iconv`,
   `intl`, `mbstring`, `pdo_mysql`, `simplexml`, `sodium`, `xml`, `xsl`, `zlib`.
-  Any PHP setup works: PHP-FPM, FastCGI or mod_php.
+  Any PHP setup works: PHP-FPM, FastCGI or mod_php. Debian 13 and Ubuntu 26.04 ship PHP 8.4 or
+  newer; on older releases install it from a PHP repository (deb.sury.org for Debian and Ubuntu,
+  Remi for RHEL).
 - **MariaDB 10.11** or newer (the oldest maintained MariaDB LTS), and one empty database for AA.
   MySQL is not supported: AA lists items with queries MySQL refuses.
 - **A web server** that runs PHP: Apache 2.4 or nginx.

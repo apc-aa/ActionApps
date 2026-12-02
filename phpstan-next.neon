@@ -1,5 +1,5 @@
 # Forward-looking check: analyse pinned at the NEWEST PHP, to catch what will be
-# deprecated there. The main phpstan.neon spans 8.2-8.5 and such rules are
+# deprecated there. The main phpstan.neon spans 8.4-8.5 and such rules are
 # reported only when they hold across the whole range, so they never show there.
 # Everything else (level, paths, scanDirectories, baseline) is inherited.
 #

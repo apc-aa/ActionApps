@@ -9,10 +9,10 @@ parameters:
     tmpDir: %env.HOME%/.cache/phpstan-aa
     excludePaths:
         - vendor
-    # AA supports PHP 8.2 (composer.json: ">=8.2") but the servers run 8.4 and so
-    # does the CLI here -- without this PHPStan analysed 8.4-only and happily
-    # accepted code that fatals on an 8.2 install. A range reports a symbol
-    # missing in ANY version of it, e.g. json_validate() (8.3+). `max` is the
+    # AA supports PHP 8.4 (composer.json: ">=8.4") but the servers run 8.5 --
+    # without this PHPStan analysed only the CLI's version and happily accepted
+    # code that fatals on another. A range reports a symbol missing in ANY
+    # version of it, e.g. array_first() (8.5+). `max` is the
     # newest PHP PHPStan knows; raise it when PHP 8.6 lands.
     # NOTE: the range is not symmetric. A MISSING symbol is reported when it is
     # missing in any version, but a rule that only exists from some version up
@@ -21,7 +21,7 @@ parameters:
     # hides them. For the forward-looking check run phpstan-next.neon, which
     # pins the newest version.
     phpVersion:
-        min: 80200
+        min: 80400
         max: 80500
     # Neither dir is in the composer classmap (that is include/ + src/ + central/include/ only), yet
     # src/ calls into both: module classes AA autoloads through its own map in

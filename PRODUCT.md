@@ -50,7 +50,7 @@ Not recorded: which products organizations weigh ActionApps against, and why the
 ## Capabilities and Constraints
 
 - **Terms to keep in the interface:** slice, item, field, view, alias, constants, feeding, site (the module); the item bins (active, pending, expired, hold bin, trash); the roles author, editor, administrator and superadmin.
-- **Server-rendered PHP 8.2+ over MySQL/MariaDB.** Admin pages are plain HTML and CSS with a little JavaScript, no single-page framework. Colours and sizes are custom properties on `:root` in `admin-ecn.css`, which a skin may override; each newer surface has its own small stylesheet in `css/`.
+- **Server-rendered PHP 8.4+ over MariaDB.** Admin pages are plain HTML and CSS with a little JavaScript, no single-page framework. Colours and sizes are custom properties on `:root` in `admin-ecn.css`, which a skin may override; each newer surface has its own small stylesheet in `css/`.
 - **Third-party libraries are served by the install itself** (`cdn/`, a local mirror), not from an external CDN.
 - **Browsers:** Baseline Widely Available (`.browserslistrc`).
 - **Building blocks, not fixed screens:** 28 field widgets (`src/Widget/`), several hundred template commands, and the modules site, alerts, polls, links and jump.

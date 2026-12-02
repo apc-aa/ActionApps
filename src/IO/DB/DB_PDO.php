@@ -284,12 +284,12 @@ class DB_PDO
         return $this->dbh;
     }
 
-    /** A sqlite connection - Pdo\Sqlite where PHP has it (8.4+): its createFunction() replaces
-     *  PDO::sqliteCreateFunction(), which PHP 8.5 deprecates.
+    /** A sqlite connection as Pdo\Sqlite: its createFunction() replaces PDO::sqliteCreateFunction(),
+     *  which PHP 8.5 deprecates.
      *  @param array<int, mixed> $options */
     public static function sqlite(string $dsn, array $options = []): PDO
     {
-        return method_exists(PDO::class, 'connect') ? PDO::connect($dsn, null, null, $options) : new PDO($dsn, null, null, $options);
+        return PDO::connect($dsn, null, null, $options);
     }
 
     /** fn(string $name, callable $callback, int $num_args = -1) registering a PHP function in the sqlite connection */

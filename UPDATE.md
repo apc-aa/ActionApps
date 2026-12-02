@@ -15,6 +15,11 @@ them in your regular backups.
 
 ## 2. Update the code
 
+First check that the web server's PHP and the command-line PHP of your cron are at least the
+version [INSTALL.md](INSTALL.md#requirements) asks for (8.4 since December 2026). With an older PHP,
+every page and the cron stop with Composer's *"Your Composer dependencies require a PHP version"*
+error until PHP is upgraded or the update is [rolled back](#rolling-back).
+
 ```sh
 cd /var/www/example.org/apc-aa
 git pull --ff-only
