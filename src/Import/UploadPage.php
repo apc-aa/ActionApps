@@ -244,7 +244,6 @@ final class UploadPage
         } catch (Throwable) {
             $accept = '';
         }
-        // label and control in two columns, the button under the controls
         return DetailPage::section('upload', _m('Import from a file'), '<form method="post" enctype="multipart/form-data" action="' . safe($this->url(['imp' => (string) $def->getId()])) . '" class="aa-import-upload">'
             . DetailPage::tokenFields(self::tokenPurpose($this->slice), 'upload') . DetailPage::hiddenInput('imp', (string) $def->getId())
             . '<span class="aa-import-label" id="aa-import-pick">' . _m('Importer') . '</span>'
@@ -263,8 +262,8 @@ final class UploadPage
      */
     public function resultHtml(string $runId, int $now): ?string
     {
-        $run = $this->runOfThis($runId);
-        if ($run === null) {
+        $run = $this->runOfThis($runId, $def);
+        if (($run === null) || ($def === null)) {
             return null;
         }
         if ($run->state() === Run::RUNNING) {
@@ -273,17 +272,17 @@ final class UploadPage
             $now  = Run::clock();
             $this->refresh = (($wait === null) || ($run->state() !== Run::RUNNING)) ? null : max(1, $wait);
         }
-        $this->runName = (string) $this->importer($run->definitionId())?->getName();
+        $this->runName = (string) $def->getName();
         $outcome = RunView::outcome($run, $now);
-        $counts  = $run->counts();
-        $html    = '<p class="aa-import-health">' . RunView::chipHtml(self::CHIPS[$outcome['kind']] ?? 'idle', RunView::outcomeText($run, $now))
-            . (($run->state() === Run::DONE) ? ' <span>' . _m('New items: %1, already in the slice and left as they were: %2.', [(int) $counts['new'], (int) $counts['skipped']]) . '</span>' : '') . '</p>'
+        // the chip holds the word only: a long "then …" in it would not wrap
+        $html = '<p class="aa-import-health">' . RunView::chipHtml(self::CHIPS[$outcome['kind']] ?? 'idle', $outcome['word'])
+            . (($outcome['then'] === '') ? '' : ' <span>' . safe($outcome['then']) . '</span>') . '</p>'
             // what to do names Continue and End - actions of the import detail, not of this page
             . DetailPage::runErrorHtml($run->lastFailure(), $run->state() === Run::RUNNING, false);
         if ($this->refresh !== null) {
             $html .= '<p>' . _m('The page looks again in a few seconds, until the run ends.') . '</p>';
         }
-        $html .= DetailPage::countsHtml($run, ['read', 'new', 'skipped', 'errors'], DetailPage::took($run, $now)) . DetailPage::itemErrorsHtml($run->errors(), $runId, true);
+        $html .= DetailPage::countsHtml($run, ['read', 'new', 'skipped', 'errors'], ((int) $run->getProperty('started') > 0) ? DetailPage::took($run, $now) : '') . DetailPage::itemErrorsHtml($run->errors(), $runId, true);
         $more  = [
             '<a class="btn" href="' . safe(get_admin_url('index.php', ['change_id' => $this->slice, 'Tab2' => '1'])) . '">' . _m('Open the holding bin') . '</a>',
             '<a class="btn btn-secondary" href="' . safe($this->url(['imp' => $run->definitionId(), 'upload' => '1'])) . '">' . _m('Import another file') . '</a>',
@@ -304,9 +303,11 @@ final class UploadPage
         return $this->refresh;
     }
 
-    /** the run $runId of the request, when it is an upload run of this slice the user may control */
-    private function runOfThis(string $runId): ?Run
+    /** the run $runId of the request, when it is an upload run of this slice the user may control;
+     *  $def gets its import */
+    private function runOfThis(string $runId, ?Definition &$def = null): ?Run
     {
+        $def = null;
         if (preg_match(DetailPage::ID, $runId) !== 1) {
             return null;
         }
@@ -315,7 +316,11 @@ final class UploadPage
             return null;
         }
         $def = Definition::fresh($run->definitionId());
-        return (($def !== null) && ($def->getOwnerId() === $this->slice) && $run->mayControl($this->uid)) ? $run : null;
+        if (($def === null) || ($def->getOwnerId() !== $this->slice) || !$run->mayControl($this->uid)) {
+            $def = null;
+            return null;
+        }
+        return $run;
     }
 
     /** the due step of the run, in this request - the session closed first, as the step may take the

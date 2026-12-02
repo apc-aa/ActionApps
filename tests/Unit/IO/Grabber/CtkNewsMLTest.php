@@ -122,7 +122,12 @@ final class CtkNewsMLTest extends TestCase
     {
         self::assertRefused(new CtkNewsML('', 'Headline;City'));
         self::assertRefused(new CtkNewsML('', '<NewsML><NewsItem>'));
-        self::assertRefused(new CtkNewsML());
+    }
+
+    /** no input at all is a fault of the caller, not a wrong file */
+    public function test_prepare_nothingToRead_isASourceFault(): void
+    {
+        self::assertRefused(new CtkNewsML(), 'SOURCE');
     }
 
     public function test_prepare_noNewsItem_isRefused(): void
@@ -162,13 +167,13 @@ final class CtkNewsMLTest extends TestCase
         return $items;
     }
 
-    private static function assertRefused(CtkNewsML $grabber): void
+    private static function assertRefused(CtkNewsML $grabber, string $code = 'FILE'): void
     {
         try {
             $grabber->prepare();
             self::fail('SourceRefused expected');
         } catch (SourceRefused $e) {
-            self::assertSame('FILE', $e->reason);
+            self::assertSame($code, $e->reason);
         }
     }
 }

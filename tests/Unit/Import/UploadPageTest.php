@@ -359,7 +359,6 @@ final class UploadPageTest extends TestCase
         $this->assertMatchesRegularExpression('~href="[^"]*se_dataimports\.php[^"]*imp=' . self::DEF . '~', $html, 'another file');
         $this->assertNull($page->refreshAfter(), 'nothing goes on');
         $this->assertStringContainsString('aa-import-chip" data-kind="ok"', $html, 'the outcome as a chip');
-        $this->assertStringContainsString('New items: 12, already in the slice and left as they were: 5.', $html);
         $this->assertMatchesRegularExpression('~<dt>Took</dt><dd>[^<]+</dd>~', $html);
         $this->assertSame('Import: zpravy', $page->title(), 'the name of the import');
     }
