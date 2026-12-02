@@ -49,10 +49,6 @@ final class UploadPageTest extends TestCase
         Registry::setCustomRootForTests(dirname($dir), $dir);
         Registry::sources();
         \FileSource::$maxBytes = 100;
-        ImportFile::setUploadForTests(static function (array $file, string $dir, string $name): string {
-            file_put_contents("$dir/$name", 'a;b');
-            return "$dir/$name";
-        });
         TableDb::$tables['module'] = [['id' => self::SLICE, 'type' => 'S'], ['id' => self::OTHER, 'type' => 'S']];
         TableDb::$answer = static fn(string $sql): ?array => str_contains($sql, 'INNER JOIN object_text as o2') ? self::namesOf($sql) : null;
         \AA::$module_id = self::SLICE;
@@ -63,8 +59,7 @@ final class UploadPageTest extends TestCase
         $_SESSION = [];
         \AA::$module_id = null;
         session_id('');
-        ImportFile::setUploadForTests(null);
-        array_map('unlink', glob(Run::uploadDirOf(self::SLICE) . '/' . ImportFile::PREFIX . '_*') ?: []);
+        array_map('unlink', glob(ImportFile::dirOf(self::SLICE) . '/' . ImportFile::PREFIX . '_*') ?: []);
         Registry::setCustomRootForTests(null);
         $this->stepsTearDown();
     }
@@ -76,8 +71,8 @@ final class UploadPageTest extends TestCase
         self::definition();
         self::perms(PS_EDIT_SELF_ITEMS, PS_EDIT_ALL_ITEMS . PS_FEEDING);
 
-        $this->assertSame('refuse', UploadPage::route(self::SLICE, AuthGetUid(), []));
-        $this->assertSame('refuse', UploadPage::route(self::SLICE, AuthGetUid(), ['upload' => '1']));
+        $this->assertSame('refuse', self::route([]));
+        $this->assertSame('refuse', self::route(['upload' => '1']));
     }
 
     /** the Import item of the item manager leads the editors of every slice to the CSV wizard */
@@ -87,7 +82,7 @@ final class UploadPageTest extends TestCase
         self::definition([], self::FOREIGN, self::OTHER);
         self::perms(PS_EDIT_ALL_ITEMS, '');
 
-        $this->assertSame('csv', UploadPage::route(self::SLICE, AuthGetUid(), ['upload' => '1']));
+        $this->assertSame('csv', self::route(['upload' => '1']));
     }
 
     public function test_route_editorWithoutUploadFlag_sliceWithoutFileImporter_isRefused(): void
@@ -95,8 +90,8 @@ final class UploadPageTest extends TestCase
         self::definition([], self::SIBLING, self::SLICE, 'core:csvurl');
         self::perms(PS_EDIT_ALL_ITEMS, '');
 
-        $this->assertSame('refuse', UploadPage::route(self::SLICE, AuthGetUid(), []));
-        $this->assertSame('refuse', UploadPage::route(self::SLICE, AuthGetUid(), ['upload' => ['1']]), 'no flag');
+        $this->assertSame('refuse', self::route([]));
+        $this->assertSame('refuse', self::route(['upload' => ['1']]), 'no flag');
     }
 
     public function test_route_editor_sliceWithFileImporter_isPage(): void
@@ -104,8 +99,8 @@ final class UploadPageTest extends TestCase
         self::definition();
         self::perms(PS_EDIT_ALL_ITEMS, '');
 
-        $this->assertSame('page', UploadPage::route(self::SLICE, AuthGetUid(), []));
-        $this->assertSame('page', UploadPage::route(self::SLICE, AuthGetUid(), ['upload' => '1']));
+        $this->assertSame('page', self::route([]));
+        $this->assertSame('page', self::route(['upload' => '1']));
     }
 
     /** who manages the imports keeps their list; the Import item still leads him to the wizard */
@@ -113,8 +108,8 @@ final class UploadPageTest extends TestCase
     {
         self::perms(PS_FEEDING . PS_EDIT_ALL_ITEMS, '');
 
-        $this->assertSame('page', UploadPage::route(self::SLICE, AuthGetUid(), []));
-        $this->assertSame('csv', UploadPage::route(self::SLICE, AuthGetUid(), ['upload' => '1']));
+        $this->assertSame('page', self::route([]));
+        $this->assertSame('csv', self::route(['upload' => '1']));
     }
 
     public function test_forRequest_readerOnly_isNull(): void
@@ -255,20 +250,50 @@ final class UploadPageTest extends TestCase
         $this->assertSame([], self::runIds());
     }
 
-    /** the first step runs at once, in the request of the upload; the redirect shows its run */
-    public function test_handle_upload_queuesTheRunAndShowsIt(): void
+    /** only a file PHP received in the request is taken */
+    public function test_handle_fileNotUploadedInTheRequest_isRefused(): void
     {
         self::definition();
         self::perms(PS_EDIT_ALL_ITEMS, '');
+        $GLOBALS['mgettext_lang'] ??= 'en-utf8';   // Files names the file in the charset of the language
+
+        $this->assertSame(['refused', 'UPLOAD'], self::page()->handle(self::post(), ['file' => self::file()], self::POST));
+        $this->assertSame([], self::runIds());
+    }
+
+    /** the redirect shows the run; its step runs from the page */
+    public function test_afterPost_queuedRun_showsItAndItsStepRunsFromThePage(): void
+    {
+        self::definition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $runId = self::upload();
+        $page  = self::page();
+
+        $this->assertStringContainsString('run=' . $runId, $page->afterPost(['queued', $runId]));
+        $this->assertSame('', $page->outcomeOnceHtml(), 'nothing kept for the page after it');
+        $this->assertSame(Run::UPLOAD, self::stored($runId)['trigger']);
+        $page->resultHtml($runId, time());
+        $this->assertSame(Run::DONE, self::stored($runId)['state'], 'its one step ran from the page');
+    }
+
+    /** a step at work keeps the next file out; the editor may look at that run, never be told to Continue or End it */
+    public function test_handle_busy_linksTheRunInTheWay(): void
+    {
+        self::definition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $runId = self::upload();
+        self::storedSet($runId, 'state', Run::ERROR);
+        self::storedSet($runId, 'lease', (string) (time() + 600));
+        self::storedSet($runId, 'lease_tok', 'working');
         $page = self::page();
 
-        $outcome = $page->handle(self::post(), ['file' => self::file()], self::POST);
+        $html = self::shown($page, ['busy', Run::ERROR, $runId]);
 
-        $runId = self::runIds()[0] ?? '';
-        $this->assertSame(['queued', $runId], $outcome);
-        $this->assertStringContainsString('run=' . $runId, $page->afterPost($outcome));
-        $this->assertSame(Run::UPLOAD, self::stored($runId)['trigger']);
-        $this->assertSame(Run::DONE, self::stored($runId)['state'], 'its one step ran from the page');
+        $this->assertStringContainsString('The next upload replaces it', $html);
+        $this->assertStringNotContainsString('Continue', $html);
+        $this->assertStringNotContainsString('planned', $html);
+        $this->assertStringContainsString('run=' . $runId, $html);
+        $this->assertStringNotContainsString('run=', self::shown($page, ['busy', Run::ERROR, 'ffffffffffffffffffffffffffffffff']), 'no run he may see');
     }
 
     // ------------------------------------------------------------ resultHtml()
@@ -400,12 +425,21 @@ final class UploadPageTest extends TestCase
         return $def;
     }
 
-    /** a run of DEF started by an uploaded file, as the page starts one */
+    /** a run of DEF started by an uploaded file, as the page starts one once the file is stored - PHP moves no file a test hands it */
     private static function upload(): string
     {
-        $r = Service::startUpload(Definition::fresh(self::DEF) ?? throw new \LogicException('no import'), self::file(), AuthGetUid());
+        $name = ImportFile::newName();
+        file_put_contents(ImportFile::dirOf(self::SLICE) . '/' . $name, 'a;b');
+        $r = Service::startStored(Definition::fresh(self::DEF) ?? throw new \LogicException('no import'), $name, AuthGetUid());
         self::assertSame('queued', $r->code);
         return $r->runId;
+    }
+
+    /** what the page does for the logged-in user on SLICE
+     *  @param array<mixed> $get */
+    private static function route(array $get): string
+    {
+        return UploadPage::forRequest(self::SLICE, AuthGetUid(), $get)?->route() ?? 'refuse';
     }
 
     /** @param array<string, mixed> $set  @return array<string, mixed> an entry of $_FILES */

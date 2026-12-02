@@ -147,6 +147,6 @@ final class RunUploadTest extends TestCase
 
     private static function dir(): string
     {
-        return Run::uploadDirOf(self::SLICE);
+        return ImportFile::dirOf(self::SLICE);
     }
 }

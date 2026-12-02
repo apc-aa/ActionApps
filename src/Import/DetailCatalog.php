@@ -186,7 +186,7 @@ final class DetailCatalog
             return $html . $table;
         }
         return $html . '<form method="post" action="' . safe(DetailPage::urlOf($this->def)) . '" class="aa-import-adopt">'
-            . DetailPage::tokenFields($this->id(), 'adopt')
+            . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'adopt')
             . (($page > 1) ? DetailPage::hiddenInput('catalog_page', (string) $page) : '')
             . $table . '</form>';
     }

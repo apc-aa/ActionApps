@@ -154,7 +154,9 @@ class CheckImports extends AbstractOptimize
             } elseif ((($r['state'] ?? '') === Run::RUNNING) && ($run = Run::get((string) $id)) && $run->isStuck($now)) {
                 // a running run is loaded whole for isStuck() - one per import at most
                 $idle       = $run->idleSince();
-                $findings[] = new Finding(Finding::WARNING, _m('An import has not moved on for %1 hours', [intdiv($now - $idle, 3600)]), since: $idle, evidence: [$about() + [_m('Started') => self::date($started), _m('Idle since') => self::date($idle)]], advice: _m('No queue step works on it. Check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php), then choose Continue on the import. A planned start of the import ends it and starts a new run.'), links: self::detail($o['defs'][$def], $def), key: "stuck:$id");
+                $findings[] = new Finding(Finding::WARNING, _m('An import has not moved on for %1 hours', [intdiv($now - $idle, 3600)]), since: $idle, evidence: [$about() + [_m('Started') => self::date($started), _m('Idle since') => self::date($idle)]], advice: $run->isUpload()
+                    ? _m('No queue step works on it. Check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php), then choose Continue on the import. The next upload replaces this run.')
+                    : _m('No queue step works on it. Check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php), then choose Continue on the import. A planned start of the import ends it and starts a new run.'), links: self::detail($o['defs'][$def], $def), key: "stuck:$id");
             }
         }
         return $findings;
@@ -212,7 +214,8 @@ class CheckImports extends AbstractOptimize
                     $findings[] = new Finding(Finding::INFO, _m('The last run of an import had %1 item errors', [$errors]), count: $errors, since: $finished, evidence: [$about() + [_m('Finished') => self::date($finished)]], advice: _m('The other items were stored. The import detail lists the first errors; fix the data or the mapping and run the import again.'), links: $links, key: "items:$id", last: $finished);
                 }
             }
-            if ((($r['enabled'] ?? '') === '1') && !isset($planned[$id])) {
+            // a planned start of an import fed by a file is refused anyway
+            if ((($r['enabled'] ?? '') === '1') && !isset($planned[$id]) && !Definition::sourceUploadable((string) ($r['source'] ?? ''))) {
                 // the switch is in the edit form of the Imports list, not in the detail the finding links to
                 $findings[] = new Finding(Finding::INFO, _m('An enabled import has no planned task'), evidence: [$about()], advice: _m('No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch the import off: in "%1" of the slice click "%2" at the import and untick "%3".', [_m('Imports'), _m('Edit'), _m('Enabled')]), links: $links + self::detail($r, $id, 'se_dataimports.php', _m('Edit')), key: "plan:$id");
             }

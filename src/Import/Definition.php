@@ -531,14 +531,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
     public static function sourceRestricted(string $type): bool
     {
         $class = Registry::sources()[$type] ?? null;
-        if ($class === null) {
-            return Registry::isRejected($type);
-        }
-        try {
-            return $class::restricted();
-        } catch (Throwable) {
-            return true;
-        }
+        return ($class === null) ? Registry::isRejected($type) : self::classRestricted($class);
     }
 
     /** the sources $uid may choose for an import: a restricted one only a superadmin
@@ -546,7 +539,25 @@ final class Definition extends AA_Object implements InternalExpandInterface
     public static function sourcesFor(string $uid): array
     {
         $sources = Registry::sources();
-        return self::isSuperadmin($uid) ? $sources : array_filter($sources, static fn(string $type): bool => !self::sourceRestricted($type), ARRAY_FILTER_USE_KEY);
+        return self::isSuperadmin($uid) ? $sources : array_filter($sources, static fn(string $class): bool => !self::classRestricted($class));
+    }
+
+    /** SourceInterface::restricted() of a loaded source class; one whose answer fails is restricted
+     *  @param class-string<SourceInterface> $class */
+    private static function classRestricted(string $class): bool
+    {
+        try {
+            return $class::restricted();
+        } catch (Throwable) {
+            return true;
+        }
+    }
+
+    /** whether the source of type $type takes an uploaded file - by its class, so no code of the source runs */
+    public static function sourceUploadable(string $type): bool
+    {
+        $class = Registry::sources()[$type] ?? null;
+        return ($class !== null) && is_subclass_of($class, Uploadable::class);
     }
 
     /** whether $uid is a superadmin - IsSuperadmin() knows the logged-in user only, so any other is not */
@@ -789,11 +800,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
             return [];
         }
         $sources = AA_Object::loadProperties(array_map('strval', array_keys($names)), 'source');
-        $classes = Registry::sources();
         $defs    = [];
         foreach (array_keys($names) as $id) {
-            $class = $classes[(string) ($sources[$id][0] ?? '')] ?? null;
-            if (($class !== null) && is_subclass_of($class, Uploadable::class) && (($def = self::fresh((string) $id)) !== null) && ($def->getOwnerId() === $slice)) {
+            if (self::sourceUploadable((string) ($sources[$id][0] ?? '')) && (($def = self::fresh((string) $id)) !== null) && ($def->getOwnerId() === $slice)) {
                 $defs[] = $def;
             }
         }

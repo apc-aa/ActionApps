@@ -24,9 +24,7 @@ use AA\Later\Toexecute;
 use AA_Item;
 use AA_Log;
 use AA_Property;
-use AA_Slice;
 use AA_Value;
-use Files;
 use JsonException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -418,8 +416,7 @@ class Run extends BatchRun
     /** the way out of the step, with its keys and its budget */
     private function context(SourceInterface $source, BatchBudget $budget): Context
     {
-        [$transport, $resolver] = $this->connection($budget);
-        return Context::forSource($source, $this->keys(), $budget, $transport, $resolver, $this->uploaded());
+        return Context::forSource($source, $this->keys(), $budget, ...$this->connection($budget), upload: $this->uploaded());
     }
 
     /** @return ?\Closure(): ?string reads the file of the run, null when it is not on this server (yet); null = the run has none */
@@ -429,19 +426,8 @@ class Run extends BatchRun
         if ($name === '') {
             return null;
         }
-        $dir = $this->uploadDir();
+        $dir = ImportFile::dirOf($this->targetSlice());
         return static fn(): ?string => ImportFile::read($dir, $name);
-    }
-
-    private function uploadDir(): string
-    {
-        return self::uploadDirOf($this->targetSlice());
-    }
-
-    /** where the file of a run into $slice lies: its upload directory; '' when there is none */
-    public static function uploadDirOf(string $slice): string
-    {
-        return (string) Files::destinationDir(AA_Slice::getModule(strtolower($slice)));
     }
 
     /**
@@ -503,7 +489,7 @@ class Run extends BatchRun
             $this->invalidatePages([$this->targetSlice()]);
         }
         if ((string) $this->upload !== '') {
-            ImportFile::delete($this->uploadDir(), (string) $this->upload);
+            ImportFile::delete(ImportFile::dirOf($this->targetSlice()), (string) $this->upload);
         }
     }
 

@@ -30,7 +30,6 @@ final class ImportFileTest extends TestCase
 
     protected function tearDown(): void
     {
-        ImportFile::setUploadForTests(null);
         foreach (glob($this->dir . '/*') ?: [] as $file) {
             unlink($file);
         }
@@ -85,36 +84,41 @@ final class ImportFileTest extends TestCase
         self::assertNotSame($name, ImportFile::newName());
     }
 
-    public function test_store_refusesAnUploadError(): void
+    public function test_accepts_wholeUploadWithinTheLimit(): void
     {
-        $stored = self::recordUploads();
-
-        self::assertNull(ImportFile::store(self::upload(['error' => UPLOAD_ERR_PARTIAL]), $this->dir, 100));
-        self::assertNull(ImportFile::store(self::upload(['error' => UPLOAD_ERR_NO_FILE]), $this->dir, 100));
-        self::assertNull(ImportFile::store(['name' => 'a.xml'], $this->dir, 100), 'not an entry of $_FILES');
-        self::assertSame([], $stored->calls);
+        self::assertTrue(ImportFile::accepts(self::upload(['size' => 100]), 100));
+        self::assertTrue(ImportFile::accepts(self::upload(['size' => 1]), 100));
     }
 
-    public function test_store_refusesAFileOverTheLimit(): void
+    public function test_accepts_refusesAnUploadError(): void
     {
-        $stored = self::recordUploads();
+        self::assertFalse(ImportFile::accepts(self::upload(['error' => UPLOAD_ERR_PARTIAL]), 100));
+        self::assertFalse(ImportFile::accepts(self::upload(['error' => UPLOAD_ERR_NO_FILE]), 100));
+        self::assertFalse(ImportFile::accepts(['name' => 'a.xml'], 100), 'not an entry of $_FILES');
+        self::assertFalse(ImportFile::accepts(self::upload(['tmp_name' => ['x']]), 100), 'several files under one name');
+    }
 
+    public function test_accepts_refusesAFileOverTheLimit(): void
+    {
+        self::assertFalse(ImportFile::accepts(self::upload(['size' => 101]), 100));
+        self::assertFalse(ImportFile::accepts(self::upload(['size' => 0]), 100), 'empty');
+        self::assertFalse(ImportFile::accepts(self::upload(['size' => '8']), 100), 'not as PHP gives it');
+    }
+
+    public function test_store_refusedUpload_storesNothing(): void
+    {
         self::assertNull(ImportFile::store(self::upload(['size' => 101]), $this->dir, 100));
-        self::assertNull(ImportFile::store(self::upload(['size' => 0]), $this->dir, 100), 'empty');
-        self::assertSame([], $stored->calls);
+        self::assertNull(ImportFile::store(self::upload(), '', 100), 'no upload directory');
+        self::assertSame([$this->dir . '/' . self::NAME], glob($this->dir . '/*'));
     }
 
-    /** under a name of its own, never the one the user gave */
-    public function test_store_keepsTheFileUnderAGeneratedName(): void
+    /** only a file PHP received in the request is moved: a forged tmp_name copies no file of the server */
+    public function test_store_fileNotUploadedInTheRequest_storesNothing(): void
     {
-        $stored = self::recordUploads();
+        $GLOBALS['mgettext_lang'] ??= 'en-utf8';   // Files names the file in the charset of the language
 
-        $name = ImportFile::store(self::upload(['size' => 100]), $this->dir, 100);
-
-        self::assertNotNull($name);
-        self::assertSame([[$this->dir, $name]], $stored->calls);
-        self::assertSame("a;b\n1;2\n", ImportFile::read($this->dir, $name));
-        self::assertNull(ImportFile::store(self::upload(), '', 100), 'no upload directory');
+        self::assertNull(ImportFile::store(self::upload(['tmp_name' => __FILE__, 'size' => 100]), $this->dir, 100));
+        self::assertSame([$this->dir . '/' . self::NAME], glob($this->dir . '/*'));
     }
 
     public function test_read_refusesANameThatIsNotGenerated(): void
@@ -139,21 +143,6 @@ final class ImportFileTest extends TestCase
     private static function upload(array $set = []): array
     {
         return $set + ['name' => '../../evil.php', 'type' => 'text/xml', 'tmp_name' => '/tmp/php-upload', 'error' => UPLOAD_ERR_OK, 'size' => 8];
-    }
-
-    /** stores what store() hands over as the content of the fixture file - PHP moves only a file uploaded in the request */
-    private static function recordUploads(): object
-    {
-        $stored = new class {
-            /** @var list<array{string, string}> */
-            public array $calls = [];
-        };
-        ImportFile::setUploadForTests(static function (array $file, string $dir, string $name) use ($stored): string {
-            $stored->calls[] = [$dir, $name];
-            file_put_contents("$dir/$name", "a;b\n1;2\n");
-            return "$dir/$name";
-        });
-        return $stored;
     }
 
     // a public address literal: the guard resolves host names, and the documentation ranges count as reserved

@@ -94,7 +94,7 @@ final class CtkSourceTest extends TestCase
         self::assertInstanceOf(Uploadable::class, $source);
         // a news item the editors trashed is read again
         self::assertSame(AA_BIN_ACTIVE | AA_BIN_PENDING | AA_BIN_EXPIRED | AA_BIN_HOLDING, $source->keyBins());
-        self::assertSame('.xml,text/xml', CtkSource::accept());
+        self::assertSame('.xml,text/xml,application/xml', CtkSource::accept());
         self::assertSame(5 * 1024 * 1024, $source->maxBytes());
         self::assertSame([], CtkSource::getClassProperties());
     }

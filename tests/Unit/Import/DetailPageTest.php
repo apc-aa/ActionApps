@@ -1319,6 +1319,30 @@ final class DetailPageTest extends TestCase
         $this->assertStringContainsString('No step has worked on the last run', self::post('run'));
     }
 
+    /** no planned start ends a run of an uploaded file - the next upload does */
+    public function test_uploadRun_inErrorOrHanging_namesTheNextUpload(): void
+    {
+        self::definition();
+        self::knownStream();
+        $id = self::start()->runId;
+        self::storedSet($id, 'trigger', Run::UPLOAD);
+        self::storedSet($id, 'state', Run::ERROR);
+
+        $overview = self::page()->overviewHtml(time());
+        $this->assertStringContainsString('the next upload replaces this run', $overview);
+        $this->assertStringNotContainsString('planned task starts', $overview);
+        $this->assertStringContainsString('The next upload replaces it', self::page()->actionsHtml(time()));
+
+        self::storedSet($id, 'state', Run::RUNNING);
+        self::storedSet($id, 'started', '1000');
+        self::storedSet($id, 'next_at', '');
+        TableDb::$tables['toexecute'] = [];
+        $overview = self::page()->overviewHtml(time());
+        $this->assertStringContainsString('The next upload replaces this run.', $overview);
+        $this->assertStringNotContainsString('A planned start', $overview);
+        $this->assertStringContainsString('No step has worked on the last run for a long time. The next upload replaces it', self::page()->actionsHtml(time()));
+    }
+
     public function test_runWithStepWorking(): void
     {
         self::definition();

@@ -27,38 +27,51 @@ final class UploadPage
     /** seconds till the result page looks again; null = no run goes on */
     private ?int $refresh = null;
 
+    /** Definition::mayImportInto(), asked once per page */
+    private ?bool $manages = null;
+
+    /** Definition::mayUpload(), asked once per page */
+    private ?bool $uploads = null;
+
     /** @param array<mixed> $get */
     private function __construct(private readonly string $slice, private readonly string $uid, private readonly array $get) {}
 
-    /**
-     * What the page does for user $uid on slice $slice: 'refuse' who neither manages the imports nor
-     * edits all items; 'csv' - the CSV wizard - for an editor coming by the Import item (?upload=1) to a
-     * slice with no import fed by a file; 'refuse' an editor who came otherwise to such a slice; else
-     * 'page'.
-     * @param array<mixed> $get $_GET
-     */
-    public static function route(string $slice, string $uid, array $get): string
+    /** the page for user $uid on slice $slice; null when he neither uploads nor manages the imports
+     *  @param array<mixed> $get $_GET: the import picked (imp), the Import item (upload) */
+    public static function forRequest(string $slice, string $uid, array $get): ?self
     {
-        $manages = Definition::mayImportInto($uid, $slice);
-        $uploads = Definition::mayUpload($uid, $slice);
-        if (!$manages && !$uploads) {
+        $page = new self(strtolower($slice), $uid, $get);
+        return ($page->uploads() || $page->manages()) ? $page : null;
+    }
+
+    /**
+     * What the page does: 'refuse' who neither manages the imports nor edits all items; 'csv' - the
+     * CSV wizard - for an editor coming by the Import item (?upload=1) to a slice with no import fed
+     * by a file; 'refuse' an editor who came otherwise to such a slice; else 'page'.
+     */
+    public function route(): string
+    {
+        if (!$this->manages() && !$this->uploads()) {
             return 'refuse';
         }
-        if ($uploads && (($get['upload'] ?? '') === '1') && !Definition::uploadablesOf($slice)) {
+        if ($this->uploads() && (($this->get['upload'] ?? '') === '1') && !$this->importers()) {
             return 'csv';
         }
-        if (!$manages && !Definition::uploadablesOf($slice)) {
+        if (!$this->manages() && !$this->importers()) {
             return 'refuse';
         }
         return 'page';
     }
 
-    /** the section for user $uid on slice $slice; null when he neither uploads nor manages the imports
-     *  @param array<mixed> $get $_GET: the import picked (imp) */
-    public static function forRequest(string $slice, string $uid, array $get): ?self
+    /** whether the user manages the imports of the slice - he gets their list and its actions too */
+    public function manages(): bool
     {
-        $slice = strtolower($slice);
-        return (Definition::mayUpload($uid, $slice) || Definition::mayImportInto($uid, $slice)) ? new self($slice, $uid, $get) : null;
+        return $this->manages ??= Definition::mayImportInto($this->uid, $this->slice);
+    }
+
+    private function uploads(): bool
+    {
+        return $this->uploads ??= Definition::mayUpload($this->uid, $this->slice);
     }
 
     /** the imports of the slice fed by a file, by name
@@ -102,7 +115,8 @@ final class UploadPage
      * @param array<mixed> $files  $_FILES
      * @param array<mixed> $server $_SERVER
      * @return ?array{0: string, 1: string, 2?: string} the outcome - a code of outcomeHtml(), the run id
-     *         of a queued run or a reason code, maybe the detail of a refusal of the source; null = nothing asked
+     *         of a queued run or a reason code, maybe the detail of a refusal of the source or the run
+     *         in the way of a busy one; null = nothing asked
      */
     public function handle(array $post, array $files, array $server): ?array
     {
@@ -120,7 +134,7 @@ final class UploadPage
         if (!FormToken::checkPost(self::tokenPurpose($this->slice), is_string($token) ? $token : '', $server)) {
             return ['expired', ''];
         }
-        if (!Definition::mayUpload($this->uid, $this->slice)) {
+        if (!$this->uploads()) {
             return ['refused', 'FORBIDDEN'];
         }
         $def = $this->importer($post['imp'] ?? null);
@@ -136,7 +150,7 @@ final class UploadPage
         }
         if ($r->code !== 'queued') {
             return match ($r->code) {
-                'busy'    => ['busy', $r->reason],
+                'busy'    => ['busy', $r->reason, $r->runId],
                 'unknown' => ['gone', ''],
                 default   => ['refused', ($r->reason !== '') ? $r->reason : strtoupper($r->code), ...(($r->detail === '') ? [] : [$r->detail])],
             };
@@ -169,21 +183,31 @@ final class UploadPage
     {
         $outcome = $_SESSION[self::FLASH][$this->slice] ?? null;
         unset($_SESSION[self::FLASH][$this->slice]);
-        return is_array($outcome) ? self::outcomeHtml((string) ($outcome[0] ?? ''), (string) ($outcome[1] ?? ''), (string) ($outcome[2] ?? '')) : '';
+        if (!is_array($outcome)) {
+            return '';
+        }
+        [$code, $reason, $detail] = array_map('strval', array_slice($outcome, 0, 3) + ['', '', '']);
+        return $this->outcomeHtml($code, $reason, $detail);
     }
 
     /** a refused upload for the user, by the outcome of handle() */
-    public static function outcomeHtml(string $code, string $reason, string $detail = ''): string
+    private function outcomeHtml(string $code, string $reason, string $detail): string
     {
         return match (true) {
-            $code === 'expired'                                  => MsgErr(_m('The form has expired; reload the page and try again.')),
             $code === 'gone'                                     => MsgErr(_m('There is no such import in this slice.')),
-            $code === 'busy'                                     => MsgErr(_m('Not started.') . ' ' . safe(DetailPage::busyText($reason))),
+            $code === 'busy'                                     => MsgErr(_m('Not started.') . ' ' . safe(DetailPage::busyText($reason, true, true)) . $this->runLinkHtml($detail)),
             ($code === 'refused') && ($reason === 'FORBIDDEN')   => MsgErr(_m('You do not have permissions to import into this slice')),
+            // without the pointer of the import detail to its settings - this page has none
             $code === 'refused'                                  => MsgErr(safe(DetailPage::failureText($reason, $detail))),
-            $code === 'failed'                                   => MsgErr(_m('The action failed. The log of import failures has its cause.')),
+            in_array($code, ['expired', 'failed'], true)         => DetailPage::outcomeHtml($code, $reason),
             default                                              => '',
         };
+    }
+
+    /** a link to run $runId when it is one the user may see here; '' otherwise */
+    private function runLinkHtml(string $runId): string
+    {
+        return (($runId !== '') && ($this->runOfThis($runId) !== null)) ? ' <a href="' . safe($this->url(['run' => $runId])) . '">' . _m('Show the last run') . '</a>' : '';
     }
 
     /** The form: the imports fed by a file (the CSV wizard last), the description of the one picked,
@@ -191,7 +215,7 @@ final class UploadPage
     public function formHtml(): string
     {
         $def = $this->picked();
-        if (($def === null) || !Definition::mayUpload($this->uid, $this->slice)) {
+        if (($def === null) || !$this->uploads()) {
             return '';
         }
         $links = [];
@@ -201,32 +225,28 @@ final class UploadPage
         }
         // an editor has no other way to the CSV wizard
         $links[] = '<a href="' . safe(get_admin_url('se_csv_import.php', ['change_id' => $this->slice])) . '">' . _m('Import CSV') . '</a>';
+        $rows = [_m('Importer') => '<ul class="aa-import-pick"><li>' . implode('</li><li>', $links) . '</li></ul>'];
+        // importers() are of Uploadable sources only; a text failing in the code of a source is left out
+        /** @var ?class-string<SourceInterface&Uploadable> $class */
         $class = Registry::sources()[$def->sourceType()] ?? null;
-        $rows  = [_m('Importer') => '<ul class="aa-import-pick"><li>' . implode('</li><li>', $links) . '</li></ul>'];
-        $about = self::sourceText($class, 'description');
+        try {
+            $about = ($class === null) ? '' : $class::description();
+        } catch (Throwable) {
+            $about = '';
+        }
         if ($about !== '') {
             $rows[_m('Source')] = safe($about);
         }
-        $accept = self::sourceText($class, 'accept');
+        try {
+            $accept = ($class === null) ? '' : $class::accept();
+        } catch (Throwable) {
+            $accept = '';
+        }
         $rows['<label for="aa-import-file">' . _m('File') . '</label>'] = '<input' . htmlattr(['type' => 'file', 'id' => 'aa-import-file', 'name' => 'file', 'required' => 'required'] + (($accept === '') ? [] : ['accept' => $accept])) . '>';
         return DetailPage::section('upload', _m('Import from a file'), '<form method="post" enctype="multipart/form-data" action="' . safe($this->url(['imp' => (string) $def->getId()])) . '" class="aa-import-upload">'
-            . FormToken::field(self::tokenPurpose($this->slice)) . DetailPage::hiddenInput('action', 'upload') . DetailPage::hiddenInput('imp', (string) $def->getId())
+            . DetailPage::tokenFields(self::tokenPurpose($this->slice), 'upload') . DetailPage::hiddenInput('imp', (string) $def->getId())
             . DetailPage::factsHtml($rows)
             . '<p>' . DetailPage::button(_m('Import'), '', ['class' => 'aa-once']) . '</p></form>', false);
-    }
-
-    /** a static text of source class $class - the code of another install, so a failure only hides it */
-    private static function sourceText(?string $class, string $method): string
-    {
-        if (($class === null) || (($method === 'accept') && !is_subclass_of($class, Uploadable::class))) {
-            return '';
-        }
-        try {
-            $text = $class::$method();
-        } catch (Throwable) {
-            return '';
-        }
-        return is_string($text) ? $text : '';
     }
 
     /**
@@ -247,17 +267,13 @@ final class UploadPage
             $now  = Run::clock();
             $this->refresh = (($wait === null) || ($run->state() !== Run::RUNNING)) ? null : max(1, $wait);
         }
-        $outcome = RunView::outcome($run, $now);
-        $html    = '<p class="aa-import-health">' . RunView::markHtml($outcome['kind']) . ' <strong>' . safe($outcome['word']) . '</strong>'
-            . (($outcome['then'] === '') ? '' : ', ' . safe($outcome['then'])) . '</p>';
-        $code = (string) $run->getProperty('error_code');
-        if ($code !== '') {
-            $html .= '<p class="aa-import-alert">' . safe(DetailPage::failureText($code, (string) $run->getProperty('error_detail'))) . '</p>';
-        }
+        $html = '<p class="aa-import-health">' . RunView::markHtml(RunView::outcome($run, $now)['kind']) . ' <strong>' . safe(RunView::outcomeText($run, $now)) . '</strong></p>'
+            // what to do names Continue and End - actions of the import detail, not of this page
+            . DetailPage::runErrorHtml($run->lastFailure(), $run->state() === Run::RUNNING, false);
         if ($this->refresh !== null) {
             $html .= '<p>' . _m('The page looks again in a few seconds, until the run ends.') . '</p>';
         }
-        $html .= self::countsHtml($run) . self::itemErrorsHtml($run->errors());
+        $html .= DetailPage::countsHtml($run, ['read', 'new', 'skipped', 'errors']) . DetailPage::itemErrorsHtml($run->errors(), $runId, true);
         $more  = [
             '<a href="' . safe(get_admin_url('index.php', ['change_id' => $this->slice, 'Tab2' => '1'])) . '">' . _m('Open the holding bin') . '</a>',
             '<a href="' . safe($this->url(['imp' => $run->definitionId(), 'upload' => '1'])) . '">' . _m('Import another file') . '</a>',
@@ -295,37 +311,6 @@ final class UploadPage
         Session::page_close();
         session_write_close();
         return Run::pageLook([$runId], $this->uid);
-    }
-
-    /** read, new, skipped and item errors; nothing read gets its own words */
-    private static function countsHtml(Run $run): string
-    {
-        $nothing = RunView::nothingReadText($run);
-        if ($nothing !== '') {
-            return '<p class="aa-import-sub">' . safe($nothing) . '</p>';
-        }
-        $counts = $run->counts();
-        $html   = '';
-        foreach (['read' => _m('Read'), 'new' => _m('New'), 'skipped' => _m('Skipped'), 'errors' => _m('Item errors')] as $key => $label) {
-            $bad   = (($key === 'errors') && ($counts[$key] > 0));
-            $html .= '<div' . ($bad ? ' data-kind="warn"' : '') . '><dt>' . $label . '</dt><dd>' . (int) $counts[$key] . '</dd></div>';
-        }
-        return '<dl class="aa-import-counts">' . $html . '</dl>';
-    }
-
-    /** @param list<array{stream: string, job: string, code: string, msg: string}> $errors text of the file */
-    private static function itemErrorsHtml(array $errors): string
-    {
-        if (!$errors) {
-            return '';
-        }
-        $rows = '';
-        foreach ($errors as $e) {
-            $rows .= '<tr><td>' . safe($e['job']) . '</td><td><code>' . safe($e['code']) . '</code></td><td>' . safe($e['msg']) . '</td></tr>';
-        }
-        return '<details open><summary>' . _m('The first item errors (%1)', [count($errors)]) . '</summary>'
-            . '<table><thead><tr><th scope="col">' . _m('Job') . '</th><th scope="col">' . _m('Code') . '</th><th scope="col">' . _m('Message') . '</th></tr></thead>'
-            . '<tbody>' . $rows . '</tbody></table></details>';
     }
 
     /** @param array<string, string> $more further parameters of the page */

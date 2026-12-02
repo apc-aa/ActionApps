@@ -7,6 +7,7 @@ namespace AA\IO;
 use AA\Http\Client;
 use AA\Http\ResponseTooLargeException;
 use AA\Http\TransportException;
+use AA_Slice;
 use Files;
 use InvalidArgumentException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -29,46 +30,60 @@ final class ImportFile
     /** largest download - it is held in memory before it is stored */
     private const FETCH_MAX_BYTES = 50 * 1024 * 1024;
 
-    /** @var ?\Closure(array<string, mixed>, string, string): (string|false) stores an upload in place of Files::uploadFile() */
-    private static ?\Closure $uploadForTests = null;
-
-    /**
-     * @internal for tests only - PHP moves only a file uploaded in the request; null = Files::uploadFile()
-     * @param ?\Closure(array<string, mixed>, string, string): (string|false) $upload the $_FILES entry, the directory, the name => the path or false
-     */
-    public static function setUploadForTests(?\Closure $upload): void
-    {
-        self::$uploadForTests = $upload;
-    }
-
     /** a name path() accepts and nobody can guess - the directory is served by the web server */
     public static function newName(): string
     {
         return self::PREFIX . '_' . bin2hex(random_bytes(16)) . '_' . date('mdY');
     }
 
+    /** where the import files of slice $slice lie: its upload directory; '' when there is none */
+    public static function dirOf(string $slice): string
+    {
+        return (string) Files::destinationDir(AA_Slice::getModule(strtolower($slice)));
+    }
+
+    /**
+     * Whether $file, an entry of $_FILES, is a whole upload of 1 to $maxBytes bytes - what store() takes.
+     * @param array<mixed> $file
+     */
+    public static function accepts(array $file, int $maxBytes): bool
+    {
+        $size = $file['size'] ?? null;
+        return (($file['error'] ?? null) === UPLOAD_ERR_OK) && is_int($size) && ($size >= 1) && ($size <= $maxBytes) && is_string($file['tmp_name'] ?? null);
+    }
+
     /**
      * Stores an uploaded file in $dir under newName(); the name the user gave it is not kept.
      * @param array<mixed> $file an entry of $_FILES
-     * @return ?string the generated name; null for a failed, partial, empty or larger upload, or when it cannot be stored
+     * @return ?string the generated name; null for a file accepts() refuses, or when it cannot be stored
      */
     public static function store(array $file, string $dir, int $maxBytes): ?string
     {
-        $size = $file['size'] ?? null;
-        if ((($file['error'] ?? null) !== UPLOAD_ERR_OK) || !is_int($size) || ($size < 1) || ($size > $maxBytes) || !is_string($file['tmp_name'] ?? null) || ($dir === '')) {
+        if (!self::accepts($file, $maxBytes) || ($dir === '')) {
             return null;
         }
         $name   = self::newName();
-        $upload = ['name' => $name, 'tmp_name' => $file['tmp_name'], 'type' => '', 'error' => UPLOAD_ERR_OK, 'size' => $size];
-        $path   = (self::$uploadForTests !== null) ? (self::$uploadForTests)($upload, $dir, $name) : Files::uploadFile($upload, $dir, '', 'overwrite', $name);
-        return (($path !== false) && (self::path($dir, $name) !== null)) ? $name : null;
+        $upload = ['name' => $name, 'tmp_name' => $file['tmp_name'], 'type' => '', 'error' => UPLOAD_ERR_OK, 'size' => $file['size']];
+        if (Files::uploadFile($upload, $dir, '', 'overwrite', $name) === false) {
+            // it may fail after the move, on the permissions of the file
+            self::delete($dir, $name);
+            return null;
+        }
+        return (self::path($dir, $name) !== null) ? $name : null;
     }
 
     /** the content of the import file $name in $dir; null when there is no such file or it cannot be read */
     public static function read(string $dir, string $name): ?string
     {
-        $path    = self::path($dir, $name);
-        $content = ($path === null) ? false : @file_get_contents($path);
+        // realpath() trusts its cache for a while: a link put there since would pass path()
+        clearstatcache(true);
+        $path   = self::path($dir, $name);
+        $handle = ($path === null) ? false : @fopen($path, 'rb');
+        if ($handle === false) {
+            return null;
+        }
+        $content = stream_get_contents($handle);
+        fclose($handle);
         return is_string($content) ? $content : null;
     }
 

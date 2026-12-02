@@ -35,14 +35,13 @@ require_once __DIR__ . "/../include/init_page.php";
 $slice = (string) AA::$module_id;
 $uid   = (string) AuthGetUid();
 
-switch (UploadPage::route($slice, $uid, $_GET)) {
+$page = UploadPage::forRequest($slice, $uid, $_GET);
+switch ($page?->route() ?? 'refuse') {
     case 'refuse':
         AA_Adminpageutil::MsgPageMenu(StateUrl(self_base()) . "index.php", _m("You do not have permissions to manage the imports of this slice"), "admin");
     case 'csv':
         go_url(get_admin_url('se_csv_import.php', ['change_id' => $slice]));
 }
-
-$page = UploadPage::forRequest($slice, $uid, $_GET) ?? throw new LogicException('route() let in a user forRequest() refuses');
 
 // an upload is answered by a redirect to its run, so a reload never sends the file again
 $outcome = $page->handle($_POST, $_FILES, $_SERVER);
@@ -51,7 +50,7 @@ if ($outcome !== null) {
 }
 
 // an editor of the items gets the upload only - never the list of the imports or its actions
-$manages = Definition::mayImportInto($uid, $slice);
+$manages = $page->manages();
 $listing = '';
 if ($manages) {
     $manager = new Manager('dataimport' . AA::$module_id, Definition::getManagerConf());

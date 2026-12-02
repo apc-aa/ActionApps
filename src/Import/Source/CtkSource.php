@@ -33,7 +33,7 @@ final class CtkSource extends AbstractSource implements Uploadable
 
     public static function accept(): string
     {
-        return '.xml,text/xml';
+        return '.xml,text/xml,application/xml';
     }
 
     /** the fixed mapping fits only a slice set up for the news, so a superadmin decides where it goes */

@@ -563,12 +563,21 @@ final class DetailPage
     }
 
     /** why a run is in the way, by the reason of a busy StartResult, or HANGING; $start: of a run, which
-     *  a planned start may end itself - not of a change such as a reset of the mapping */
-    public static function busyText(string $reason, bool $start = true): string
+     *  a planned start may end itself - not of a change such as a reset of the mapping; $upload: the
+     *  run in the way is of an uploaded file, which no planned start ends - the next upload does */
+    public static function busyText(string $reason, bool $start = true, bool $upload = false): string
     {
         return match ($reason) {
-            Run::ERROR    => $start ? _m('The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not.') : _m('The last run stopped by an error. Continue it or End it first.'),
-            self::HANGING => $start ? _m('No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not.') : _m('No step has worked on the last run for a long time. Continue it or End it first.'),
+            Run::ERROR    => match (true) {
+                !$start => _m('The last run stopped by an error. Continue it or End it first.'),
+                $upload => _m('The last run stopped by an error. The next upload replaces it once its last step has finished.'),
+                default => _m('The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not.'),
+            },
+            self::HANGING => match (true) {
+                !$start => _m('No step has worked on the last run for a long time. Continue it or End it first.'),
+                $upload => _m('No step has worked on the last run for a long time. The next upload replaces it once its last step has finished.'),
+                default => _m('No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not.'),
+            },
             'LEASE'       => _m('The last step of the previous run is still finishing. Try again in a few minutes.'),
             'WRONG_STATE' => _m('Its next step is already on its way.'),
             default       => _m('The last run is still running.'),
@@ -596,7 +605,7 @@ final class DetailPage
             'WRONG_STATE'    => _m('The run is finished; it cannot go on.'),
             'OFF'            => _m('The import runs only by hand, so a planned task does not start it.'),
             'KEYS'           => _m('This import uses API keys, so only a superadmin may do this.'),
-            'RESTRICTED'     => _m('Only a superadmin may add or change an import from this source.'),
+            'RESTRICTED'     => Definition::refusal('RESTRICTED'),
             'NO_VERSIONS'    => _m('The import source cannot tell the versions of its streams, so there is no state of it to record.'),
             'NEEDS_FILE'     => _m('This import reads an uploaded file, so it starts only when a file is uploaded.'),
             'NOT_UPLOADABLE' => _m('This import does not read an uploaded file.'),
@@ -699,8 +708,9 @@ final class DetailPage
             . '<p class="aa-import-sub">' . _m('Newest first. A dashed circle is a run that stored nothing: a check, a dry run or a baseline. A filled square %1 is a run ended before it finished.', [RunView::markHtml('ended')]) . '</p></div>';
     }
 
-    /** the counts of an import as numbers under their names; item errors get a mark when there are any */
-    private static function countsHtml(Run $run): string
+    /** the counts of an import as numbers under their names; item errors get a mark when there are any
+     *  @param list<string> $keys the counts shown, of Run::counts() */
+    public static function countsHtml(Run $run, array $keys = ['read', 'new', 'updated', 'same', 'skipped', 'filtered', 'errors']): string
     {
         $nothing = RunView::nothingReadText($run);
         if ($nothing !== '') {
@@ -708,7 +718,8 @@ final class DetailPage
         }
         $counts = $run->counts();
         $html   = '';
-        foreach (['read' => _m('Read'), 'new' => _m('New'), 'updated' => _m('Updated'), 'same' => _m('Unchanged'), 'skipped' => _m('Skipped'), 'filtered' => _m('Filtered out'), 'errors' => _m('Item errors')] as $key => $label) {
+        $labels = ['read' => _m('Read'), 'new' => _m('New'), 'updated' => _m('Updated'), 'same' => _m('Unchanged'), 'skipped' => _m('Skipped'), 'filtered' => _m('Filtered out'), 'errors' => _m('Item errors')];
+        foreach (array_intersect_key($labels, array_flip($keys)) as $key => $label) {
             $bad   = (($key === 'errors') && ($counts[$key] > 0));
             $html .= '<div' . ($bad ? ' data-kind="warn"' : '') . '><dt>' . $label . '</dt><dd>' . ($bad ? RunView::markHtml('warn') . ' ' : '') . (int) $counts[$key] . '</dd></div>';
         }
@@ -731,9 +742,11 @@ final class DetailPage
         $html .= _m('Last progress: %1.', [$p['moved'] ? date('Y-m-d H:i', $p['moved']) : '--']) . '</p>';
         // an error first: a step of it may still hold its lease
         $html .= match (true) {
-            $run->state() === Run::ERROR => '<p>' . _m('Nothing more is imported until you act or a planned task starts the import again (that ends this run).') . '</p>'
+            $run->state() === Run::ERROR => '<p>' . ($run->isUpload() ? _m('Nothing more of the uploaded file is imported until you act; the next upload replaces this run.') : _m('Nothing more is imported until you act or a planned task starts the import again (that ends this run).')) . '</p>'
                 . '<p>' . _m('Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported.') . '</p>',
-            $run->isStuck($now)   => '<p>' . _m('No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run.') . '</p>',
+            $run->isStuck($now)   => '<p>' . ($run->isUpload()
+                ? _m('No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run.')
+                : _m('No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run.')) . '</p>',
             $p['running']         => '<p>' . _m('A step is working now.') . '</p>',
             $run->isWaiting($now) => '<p>' . match (true) {
                 $p['failures'] === 1 => _m('Waiting to try again at %1 after 1 failed try.', [date('H:i', $p['next_at'])]),
@@ -925,7 +938,7 @@ final class DetailPage
     {
         $open = $this->openRun();
         return match (true) {
-            $open !== null                          => self::busyText($open->isStuck($now) ? self::HANGING : $open->state(), $start),
+            $open !== null                          => self::busyText($open->isStuck($now) ? self::HANGING : $open->state(), $start, $open->isUpload()),
             (bool) Run::leasedOf($this->id(), $now) => self::busyText('LEASE', $start),
             default                                 => '',
         };
@@ -1021,13 +1034,13 @@ final class DetailPage
     /** the token, and the action when the form has one */
     private function hidden(string $action): string
     {
-        return self::tokenFields($this->id(), $action);
+        return self::tokenFields(self::tokenPurpose($this->id()), $action);
     }
 
-    /** the token of the forms of import $id, and the action when the form has one */
-    public static function tokenFields(string $id, string $action): string
+    /** the token of $purpose (tokenPurpose() of the import), and the action when the form has one */
+    public static function tokenFields(string $purpose, string $action): string
     {
-        return FormToken::field(self::tokenPurpose($id)) . (($action === '') ? '' : self::hiddenInput('action', $action));
+        return FormToken::field($purpose) . (($action === '') ? '' : self::hiddenInput('action', $action));
     }
 
     public static function hiddenInput(string $name, string $value): string
@@ -1067,8 +1080,9 @@ final class DetailPage
     // ------------------------------------------------------------ runs parts
 
     /** the ids of the details let a refreshed page keep them open
-     *  @param list<array{stream: string, job: string, code: string, msg: string}> $errors */
-    private static function itemErrorsHtml(array $errors, string $runId): string
+     *  @param list<array{stream: string, job: string, code: string, msg: string}> $errors
+     *  @param bool $open shown unfolded - the page of one run */
+    public static function itemErrorsHtml(array $errors, string $runId, bool $open = false): string
     {
         if (!$errors) {
             return '';
@@ -1077,7 +1091,7 @@ final class DetailPage
         foreach ($errors as $e) {
             $rows .= '<tr><td>' . safe($e['stream']) . '</td><td>' . safe($e['job']) . '</td><td><code>' . safe($e['code']) . '</code></td><td>' . safe($e['msg']) . '</td></tr>';
         }
-        return '<details id="aa-import-errors-' . safe($runId) . '"><summary>' . _m('The first item errors (%1)', [count($errors)]) . '</summary>'
+        return '<details id="aa-import-errors-' . safe($runId) . '"' . ($open ? ' open' : '') . '><summary>' . _m('The first item errors (%1)', [count($errors)]) . '</summary>'
             . '<table><thead><tr><th scope="col">' . _m('Stream') . '</th><th scope="col">' . _m('Job') . '</th><th scope="col">' . _m('Code') . '</th><th scope="col">' . _m('Message') . '</th></tr></thead>'
             . '<tbody>' . $rows . '</tbody></table></details>';
     }
@@ -1167,15 +1181,16 @@ final class DetailPage
 
     /** The failure of a stopped run in words, what to do about it, and where it stopped; the code is
      *  for the log. A run that still tries again shows why its last try failed, with nothing to do yet.
-     *  @param ?array{code: string, where: string, detail?: string} $error */
-    private static function runErrorHtml(?array $error, bool $retrying = false): string
+     *  @param ?array{code: string, where: string, detail?: string} $error
+     *  @param bool $todo with what to do - not for whoever has none of the actions it names */
+    public static function runErrorHtml(?array $error, bool $retrying = false, bool $todo = true): string
     {
         if ($error === null) {
             return '';
         }
         $detail  = (string) ($error['detail'] ?? '');
         $message = self::failureText($error['code'], $detail);
-        $todo    = $retrying ? '' : self::nextStep($error['code'], $detail);
+        $todo    = ($retrying || !$todo) ? '' : self::nextStep($error['code'], $detail);
         return '<div class="aa-import-fail"><p>' . RunView::markHtml('error') . ' <strong>' . ($retrying ? _m('Last try failed:') : _m('Error:')) . '</strong> ' . safe($message)
             . (($error['where'] === '') ? '' : ' <span class="aa-import-where">' . _m('At: %1', ['<code>' . safe($error['where']) . '</code>']) . '</span>')
             . (str_contains($message, $error['code']) ? '' : ' <code class="aa-import-code">' . safe($error['code']) . '</code>') . '</p>'

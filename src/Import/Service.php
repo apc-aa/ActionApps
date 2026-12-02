@@ -89,7 +89,7 @@ final class Service
         if (!Definition::mayUpload($user, $slice)) {
             return new StartResult('invalid', reason: 'FORBIDDEN');
         }
-        if (!self::isUploadable($def)) {
+        if (!Definition::sourceUploadable($def->sourceType())) {
             return new StartResult('invalid', reason: 'NOT_UPLOADABLE');
         }
         try {
@@ -97,15 +97,23 @@ final class Service
         } catch (Throwable $e) {
             return new StartResult('invalid', reason: self::sourceFailure($id, $e), detail: SourceFailure::detailOf($e));
         }
-        $dir = Run::uploadDirOf($slice);
+        $dir = ImportFile::dirOf($slice);
         if ($dir !== '') {
             // what runs in error or deleted imports left, a week old
             Files::deleteTmpFiles(ImportFile::PREFIX, AA_Slice::getModule($slice));
         }
         $name = ImportFile::store($file, $dir, $maxBytes);
-        if ($name === null) {
-            return new StartResult('invalid', reason: 'UPLOAD');
-        }
+        return ($name === null) ? new StartResult('invalid', reason: 'UPLOAD') : self::startStored($d, $name, $user);
+    }
+
+    /**
+     * startUpload() once the file lies in the upload directory of the slice as $name
+     * (ImportFile::store()): the run carries the name; a refusal, or a start that throws, deletes
+     * the file. Public for tests only - PHP moves no file a test hands it as uploaded.
+     * @internal
+     */
+    public static function startStored(Definition $d, string $name, string $user): StartResult
+    {
         $r = null;
         try {
             $r = self::startOrRefuse($d, 'run', [], Run::UPLOAD, $user, $name);
@@ -113,7 +121,7 @@ final class Service
         } finally {
             // also when the start threw - no run carries the name
             if ($r?->code !== 'queued') {
-                ImportFile::delete($dir, $name);
+                ImportFile::delete(ImportFile::dirOf((string) $d->getOwnerId()), $name);
             }
         }
     }
@@ -140,7 +148,7 @@ final class Service
             return new StartResult('unknown');
         }
         // before the old runs are touched: a planned start would end a run in error, and delete its file, only to be refused
-        if (self::isUploadable($fresh) !== $fromFile) {
+        if (Definition::sourceUploadable($fresh->sourceType()) !== $fromFile) {
             return new StartResult('invalid', reason: $fromFile ? 'NOT_UPLOADABLE' : 'NEEDS_FILE');
         }
         if (!$manual && !$fromFile && !self::isTaskOf($trigger, $slice)) {
@@ -166,6 +174,10 @@ final class Service
             $def = Definition::fresh($id, true);
             if (!self::isOf($def, $slice)) {
                 return new StartResult('unknown');
+            }
+            // the source may have changed since the check above
+            if (Definition::sourceUploadable($def->sourceType()) !== $fromFile) {
+                return new StartResult('invalid', reason: $fromFile ? 'NOT_UPLOADABLE' : 'NEEDS_FILE');
             }
             // the switch is for the plan; who uploads a file starts it by hand
             if (!$manual && !$fromFile && !$def->isEnabled()) {
@@ -259,10 +271,12 @@ final class Service
                     return new StartResult('invalid', $runId, $refused);
                 }
             }
-            // a manual action, as a manual start: the slices of the settings are checked for this user
+            // a manual action, as a manual start: the slices of the settings are checked for this user;
+            // not for a run of an uploaded file - whoever manages the import chose them
             $snapshot = $run->snapshot();
             try {
-                $checked = self::checkSettings($run->definitionId(), $snapshot['source'] ?? '', Definition::settingsOf($snapshot), $user);
+                $settings = Definition::settingsOf($snapshot);
+                $checked  = $run->isUpload() ? $settings : self::checkSettings($run->definitionId(), $snapshot['source'] ?? '', $settings, $user);
             } catch (SourceRefused) {
                 $checked = 'DEFINITION';
             }
@@ -779,13 +793,6 @@ final class Service
     {
         $default = $property->getDefault();
         return (($default === null) || $default->isEmpty() || ($property->getType() === 'bool')) ? null : (string) $default->getValue();
-    }
-
-    /** whether the source of $def takes an uploaded file - by its class, so no code of the source runs */
-    private static function isUploadable(Definition $def): bool
-    {
-        $class = Registry::sources()[$def->sourceType()] ?? null;
-        return ($class !== null) && is_subclass_of($class, Uploadable::class);
     }
 
     /** @phpstan-assert-if-true Definition $def */

@@ -67,6 +67,19 @@ final class CheckImportsTest extends TestCase
                 public function jobs(\AA\Import\Stream $stream, \AA\Import\Context $ctx, ?string $known): iterable { return []; }
             }
             PHP);
+        file_put_contents(self::$root . '/import/CheckImportsFileSource.php', <<<'PHP'
+            <?php
+            final class CheckImportsFileSource extends \AA\Import\AbstractSource implements \AA\Import\Uploadable
+            {
+                public static function name(): string { return 'File'; }
+                public static function description(): string { return ''; }
+                public static function accept(): string { return '.txt'; }
+                public static function getClassProperties(): array { return []; }
+                public static function fromSettings(array $settings): static { throw new \LogicException('State Check runs no code of a source'); }
+                public function streams(): iterable { return []; }
+                public function jobs(\AA\Import\Stream $stream, \AA\Import\Context $ctx, ?string $known): iterable { return []; }
+            }
+            PHP);
         // left out by the Registry - it declares no class
         file_put_contents(self::$root . '/import/CheckImportsEmptySource.php', "<?php\n");
     }
@@ -148,6 +161,17 @@ final class CheckImportsTest extends TestCase
 
         $this->assertSame(Finding::WARNING, $finding->severity);
         $this->assertStringContainsString('cron', $finding->advice);
+    }
+
+    public function test_stuckRun_ofAnUploadedFile_adviceNamesTheNextUpload(): void
+    {
+        self::definition(self::DEF, 'news');
+        $run = self::importRun(self::DEF, ['trigger' => Run::UPLOAD]);
+
+        $advice = self::only(self::findings(time() + 3 * 3600), "stuck:$run")->advice;
+
+        $this->assertStringContainsString('The next upload replaces this run', $advice);
+        $this->assertStringNotContainsString('planned start', $advice);
     }
 
     /** a queue whose rounds are all shorter than a step needs: the run waits, unharmed, until the State Check says why */
@@ -386,6 +410,14 @@ final class CheckImportsTest extends TestCase
         $this->assertNull(self::find($findings, 'plan:' . self::DEF2), 'names match as {import} finds them');
         $this->assertNull(self::find($findings, 'plan:' . self::DEF3), 'by its id');
         $this->assertNotContains('condition', self::plannedTaskProperties(), 'the condition never starts an import');
+    }
+
+    /** a planned task never starts an import fed by a file - it waits for an upload */
+    public function test_enabledWithoutPlannedTask_fedByAFile_noFinding(): void
+    {
+        self::definition(self::DEF, 'news', ['enabled' => '1', 'source' => 'custom:checkimportsfile']);
+
+        $this->assertNull(self::find(self::findings(time()), 'plan:' . self::DEF));
     }
 
     /** the slice by its name, and the advice names the switch where it is - in the edit form of the Imports list */
