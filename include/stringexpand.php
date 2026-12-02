@@ -8137,7 +8137,7 @@ class AA_Requires {
             '_codemirror_search@5'        => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/codemirror@5.63.3/addon/search/search.js', 'sha256-/lgo+zWOIJB1iutVqlqWhvbMfKYNSa5VkUxL92/EOpM='),
             '_codemirror_searchcursor@5'  => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/codemirror@5.63.3/addon/search/searchcursor.js', 'sha256-JnDe2asI8M4h2oJpD81hT3Y9WoM3xMkFy9TwKKp/AFo='),
             '_codemirror_core@5'          => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/codemirror@5.63.3/lib/codemirror.js', 'sha256-2d2VvG2rLaHwEzKLKZpLbkWESQAiguRjtK9hPYCuXRk=', ['css-aa-system@1','_codemirror_htmlmixed@5','_codemirror_xml@5','_codemirror_css@5','_codemirror_javascript@5','_codemirror_matchbrackets@5','_codemirror_matchtags@5','_codemirror_xml-fold@5','_codemirror_search@5','_codemirror_searchcursor@5','_css-codemirror@5']),
-            'ace@1'                       => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/ace-builds@1.4.13/src-noconflict/ace.js', 'sha256-7RCmobi0Q1Znn12ri7WluU11BgfqKFo+gzLC8xoG/4Q=', ['jquery@3']),
+            'ace@1'                       => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/ace-builds@1.4.13/src-noconflict/ace.js', 'sha256-7RCmobi0Q1Znn12ri7WluU11BgfqKFo+gzLC8xoG/4Q=', ['jquery@3|jquery@4']),
             'tableexport@5'               => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/tableexport@5.2.0/dist/js/tableexport.min.js', 'sha256-2mlJMabqiyPb1w0ZdzOuuyOWeHkngxrYTowNETowwtI=', ['_css-tableexport@5','filesaver@1','js-xlsx@0']),
             'tableexport@4'               => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/tableexport@4.0.11/dist/js/tableexport.min.js', 'sha256-3njWp77R/1aA2AeJg4mxgOHejH9S5YodN/b28OzA35c=', ['_css-tableexport@4','filesaver@1','js-xlsx@0']),
             'js-xlsx@0'                   => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/xlsx@0.17.3/dist/xlsx.core.min.js', 'sha256-em3RDuTKTX0nyubrZvtj25roaSbGmOt083ZbuxlVRdU='),
@@ -8147,12 +8147,12 @@ class AA_Requires {
             'chartjs@4'                   => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/chart.js@4.4.5/dist/chart.umd.js', 'sha256-PO6GSOht0cfQd0geBq94qbrE4Ic+JQjOY4aOPVy0Bvc='),
             'chartjs@2'                   => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js', 'sha256-t9UJPrESBeG2ojKTIcFLPGF7nHi2vEc7f5A2KpH/UBU='),
             'dropzone@5'                  => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/dropzone@5.9.3/dist/min/dropzone.min.js', 'sha256-uCdT6FLkY6+68Xzm4f9O0usHnJPdKv0Q0rsoXvLchP4=', ['_css-dropzone@5']),
-            'select2@4'                   => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.full.min.js', 'sha256-gtZlnMWqbrBdDWvmCQCgfiA3kq8J4FMqQ4a8Tvmgopk=', ['jquery@3','_css-select2@4']),
+            'select2@4'                   => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.full.min.js', 'sha256-gtZlnMWqbrBdDWvmCQCgfiA3kq8J4FMqQ4a8Tvmgopk=', ['jquery@3|jquery@4','_css-select2@4']),
             'select2@3'                   => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/Select2@3.5.7/select2.min.js', 'sha256-xd6tWPqy/mxhxXcvyda/fncm94RXOR6918/lDx6Ckb8=', ['jquery@3','_css-select2@3']),
             'eucookies@1'                 => new AA_Req_Footlib(self::mirror('gh/honzito/smart-eu-cookies@0.9.2/src/smart-eu-cookies.min.js').' async'),
             'sortable@1'                  => new AA_Req_Footlib(self::mirror('gh/honzito/plain.sortable@1.3.1/sortable.min.js'), '', ['_css-sortable@1']),  // no async - script needs to be loaded to run Sortable.find()... // see orderable for sortablejs
             'orderable@1'                 => new AA_Req_Footlib('https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js', 'sha256-bQqDH8GbS66FF5etM5MVfoYa+3hiRZwRImNZsn4sQzc='),  // another sortable for drag&drop ordering
-            'datatable@1'                 => new AA_Req_Footlib('https://cdn.jsdelivr.net/npm/datatables.net@1.11.3/js/jquery.dataTables.min.js', 'sha256-gOJ/T3VMQ0Brwz7VYrLoVAQ+NE0a5vHoj1vXI1HUIzY=', ['jquery@3']),
+            'datatable@1'                 => new AA_Req_Footlib('https://cdn.jsdelivr.net/npm/datatables.net@1.11.3/js/jquery.dataTables.min.js', 'sha256-gOJ/T3VMQ0Brwz7VYrLoVAQ+NE0a5vHoj1vXI1HUIzY=', ['jquery@3|jquery@4']),
             'form-saver@1'                => new AA_Req_Footlib(get_aa_url('javascript/form-saver/form-saver.min.js', ['ver'=>AA_JS_VERSION],false), '', ['deserialize@2']),
             'deserialize@2'               => new AA_Req_Footlib('https://cdn.jsdelivr.net/npm/jquery-deserialize@2.0.0/src/jquery.deserialize.js', 'sha256-iQpPGsHQZs7cuArBkNIa6QOJlnnf8A1RBfMLxp/MLVI=', ['jquery@3']),
             //'lightgallery@1'              => new AA_Req_Footlib('https://cdn.jsdelivr.net/npm/lightgallery.js@1.2.0/lib/js/lightgallery.js', 'sha256-LwSUsCCIlbq0+vHbSFFbyO+BeMLnJ8gQecxLfgieuKM=', array('_css-lightgallery@1')),
@@ -8179,11 +8179,12 @@ class AA_Requires {
             'aa-editable@1'               => new AA_Req_Lib(get_aa_url('javascript/widgets/aa-editable.js', ['v'=>AA_JS_VERSION],false).' module'),
             'aa-speech@1'                 => new AA_Req_Lib(get_aa_url('javascript/aa-speech/aa-speech.js', ['v'=>AA_JS_VERSION],false), '', ['_css-aa-speech@1']),
             '_css-aa-speech@1'            => new AA_Req_Css(get_aa_url('javascript/aa-speech/aa-speech.css', ['v'=>AA_JS_VERSION],false)),
-            'aa-jslib@3'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-jquery.min.js', ['v'=>AA_JS_VERSION],false), '', ['jquery@3']),
-            'aa-jslib@2'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-jquery.php', ['v'=>AA_JS_VERSION],false), '', ['jquery@3']),
+            'aa-jslib@3'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-jquery.min.js', ['v'=>AA_JS_VERSION],false), '', ['jquery@3|jquery@4']),
+            'aa-jslib@2'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-jquery.php', ['v'=>AA_JS_VERSION],false), '', ['jquery@3|jquery@4']),
             'aa-jslib@1'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-legacy.min.js', ['v'=>AA_JS_VERSION],false)),
             'jquery-ui@1'                 => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.12.1/jquery-ui.min.js', 'sha256-KM512VNnjElC30ehFwehXjx1YCHPiQkOPmqnrWtpccM=', ['jquery@3','_css-jquery-ui@1']),
             'jquery@3'                    => new AA_Req_Lib(get_aa_url('javascript/jquery.min.js', ['v'=>'3.8.0'],false)),  // templates have linked this path since 2016, so jQuery 3 stays here; v = jQuery version, browsers keep it across AA releases
+            'jquery@4'                    => new AA_Req_Lib(self::mirror('npm/jquery@4.1.0/dist/jquery.min.js')),  // only on a page which asks for it - {require:jquery@4}; jquery@3 above wins when a library of the page needs it (select2@3, jquery-ui@1, form-saver break on 4)
             'vue@2'                       => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js', 'sha256-kXTEJcRFN330VirZFl6gj9+UM6gIKW195fYZeR3xDhc='),
             'vue-test@2'                  => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js', 'sha256-abdUg7JwQh4aiUJt1ZOHugkHcjE1YcPp+kFTlqeOiTY='),
             '_css-jquery-ui@1'            => new AA_Req_Css('https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.12.1/jquery-ui.min.css', 'sha256-rByPlHULObEjJ6XQxW/flG2r+22R5dKiAoef+aXWfik='),

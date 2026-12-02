@@ -56,4 +56,39 @@ final class StringexpandRequiresTest extends TestCase
         self::assertStringContainsString('javascript/widgets/aa-richtext.js', $head);
         self::assertStringContainsString('css/aa-system.css', $head);
     }
+
+    /** @return string head of a page asking for the given libraries */
+    private static function headOf(string ...$requires): string
+    {
+        $page = new AA_Requires();
+        foreach ($requires as $require) {
+            $page->addRequire($require);
+        }
+        return @$page->getHead() . @$page->getFoot();   // see the @ above
+    }
+
+    public function test_getHead_jqueryIs3UnlessThePageAsksFor4(): void
+    {
+        $head = self::headOf('aa-jslib@3', 'select2@4');
+        self::assertStringContainsString('javascript/jquery.min.js', $head);
+        self::assertStringNotContainsString('cdn/npm/jquery@4', $head);
+    }
+
+    public function test_getHead_jquery4ReplacesJquery3(): void
+    {
+        $head = self::headOf('jquery@4', 'aa-jslib@3', 'select2@4', 'datatable@1');
+        self::assertStringContainsString('cdn/npm/jquery@4', $head);
+        self::assertStringNotContainsString('javascript/jquery.min.js', $head);
+        self::assertStringContainsString('javascript/aajslib-jquery.min.js', $head);
+    }
+
+    /** select2@3, jquery-ui@1 and form-saver's deserialize@2 call functions jQuery 4 removed. */
+    public function test_getHead_libraryNeedingJquery3KeepsIt(): void
+    {
+        foreach (['select2@3', 'jquery-ui@1', 'form-saver@1'] as $needs_jquery3) {
+            $head = self::headOf('jquery@4', 'aa-jslib@3', $needs_jquery3);
+            self::assertStringContainsString('javascript/jquery.min.js', $head, $needs_jquery3);
+            self::assertStringNotContainsString('cdn/npm/jquery@4', $head, $needs_jquery3);
+        }
+    }
 }
