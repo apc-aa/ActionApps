@@ -334,6 +334,19 @@ final class DefinitionDeleteTest extends TestCase
         $this->assertSame([], self::logged(Definition::ERROR_EVENT));
     }
 
+    /** a source only a superadmin adds: each reason is said once */
+    public function test_importDelete_restrictedSourceSaysWhy(): void
+    {
+        self::store([self::DEF => [self::SLICE, Definition::class], self::SIBLING => [self::SLICE, Definition::class]]);
+        self::failOnLock(self::DEF, new BatchFailed('RESTRICTED'));
+        self::failOnLock(self::SIBLING, new BatchFailed('RESTRICTED'));
+
+        $msg = self::delete([self::DEF, self::SIBLING]);
+
+        $this->assertSame('Some of the selected imports were not deleted. Only a superadmin may add or change an import from this source.', $msg);
+        $this->assertSame([], self::logged(Definition::ERROR_EVENT));
+    }
+
     // ------------------------------------------------------------ helpers
 
     /** the locking read of the definition $id throws $e */

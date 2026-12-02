@@ -52,6 +52,12 @@ namespace Tests\Unit\Import {
             self::assertSame(AA_BIN_ACTIVE, self::source()->keyBins());
         }
 
+        /** a source of an installation is anyone's to add, unless it says otherwise */
+        public function test_abstractSource_restricted_isFalse(): void
+        {
+            self::assertFalse(self::source()::restricted());
+        }
+
         private static function source(): AbstractSource
         {
             return new class extends AbstractSource {

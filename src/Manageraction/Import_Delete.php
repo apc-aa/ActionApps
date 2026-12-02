@@ -39,15 +39,17 @@ class Import_Delete extends AbstractManageraction
         }
         [$defs, $refused] = $managed->actionable($manager, $item_zids, PS_FEEDING);
         $failed = false;
-        $keys   = false;
+        $said   = [];   // refusals the user is told why, each once
         foreach ($defs->longids() as $id) {
             // one that fails (a lost right, the database) does not keep the others
             try {
                 Definition::fresh((string) $id)?->deleteWithRuns(AuthGetUid());
             } catch (BatchFailed $e) {
-                // a refusal, no fault to log: a right lost meanwhile, or a source with keys
+                // a refusal, no fault to log: a right lost meanwhile, or a source with keys or a restricted one
                 $failed = true;
-                $keys   = $keys || ($e->reason === 'KEYS');
+                if (in_array($e->reason, ['KEYS', 'RESTRICTED'], true)) {
+                    $said[$e->reason] = Definition::refusal($e->reason);
+                }
             } catch (\Throwable $e) {
                 $failed = true;
                 Definition::logError((string) $id, $e);
@@ -57,9 +59,7 @@ class Import_Delete extends AbstractManageraction
         if ($failed) {
             $msg[] = _m('Some of the selected imports were not deleted.');
         }
-        if ($keys) {
-            $msg[] = Definition::refusal('KEYS');
-        }
+        array_push($msg, ...array_values($said));
         if ($refused) {
             $msg[] = _m('Some of the selected objects were not deleted - they belong to a module you can not change them in.');
         }

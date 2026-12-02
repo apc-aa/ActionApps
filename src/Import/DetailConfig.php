@@ -166,7 +166,8 @@ final class DetailConfig
     private function sourceChoiceHtml(string $type): string
     {
         $current = $this->def->sourceType();
-        $sources = array_keys(Registry::sources());
+        // the current source stays listed even when he could not choose it, as it is what the import has
+        $sources = array_keys(Definition::sourcesFor($this->uid) + array_intersect_key(Registry::sources(), [$current => true]));
         if (array_diff($sources, [$current]) === []) {
             return '<p>' . _m('Source') . ': ' . safe(Definition::sourceName($current)) . '. ' . _m('No other source is available.') . '</p>';
         }

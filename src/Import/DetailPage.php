@@ -596,6 +596,7 @@ final class DetailPage
             'WRONG_STATE'    => _m('The run is finished; it cannot go on.'),
             'OFF'            => _m('The import runs only by hand, so a planned task does not start it.'),
             'KEYS'           => _m('This import uses API keys, so only a superadmin may do this.'),
+            'RESTRICTED'     => _m('Only a superadmin may add or change an import from this source.'),
             'NO_VERSIONS'    => _m('The import source cannot tell the versions of its streams, so there is no state of it to record.'),
             default          => _m('The import source refused: %1', [$code]),
         };

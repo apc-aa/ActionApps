@@ -12,6 +12,11 @@ abstract class AbstractSource implements SourceInterface
         return [];
     }
 
+    public static function restricted(): bool
+    {
+        return false;
+    }
+
     public function minJobSeconds(): int
     {
         return 15;

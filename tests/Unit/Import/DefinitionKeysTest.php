@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Import;
 
 use AA\Import\Definition;
+use AA\Import\DetailPage;
 use AA\Import\Registry;
 use AA\Import\Run;
 use AA\Later\BatchBudget;
@@ -33,6 +34,7 @@ final class DefinitionKeysTest extends TestCase
     private const SLICE   = '5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b';
     private const KEYED   = 'custom:keyed';
     private const KEYLESS = 'custom:keyless';
+    private const RESTRICTED = 'custom:restricted';
     private const DEF     = '0123456789abcdef0123456789abcdef';
 
     protected function setUp(): void
@@ -44,6 +46,7 @@ final class DefinitionKeysTest extends TestCase
         \KeyedSource::$refuse   = null;
         \KeyedSource::$failKeys = null;
         \KeyedSource::$keys     = null;
+        \RestrictedSource::$fail = null;
         new FakeSlice(self::SLICE);
         self::perms(PS_FEEDING);
     }
@@ -70,6 +73,72 @@ final class DefinitionKeysTest extends TestCase
         // a superadmin who does not import into the slice gets nothing more here
         self::perms(PS_EDIT_ALL_ITEMS);
         self::assertSame('FORBIDDEN', $keyed->manageRefusal(AuthGetUid()));
+    }
+
+    public function test_manageRefusal_keyedSource_isKeysForANonSuperadmin(): void
+    {
+        self::assertSame('KEYS', self::definition(self::KEYED)->manageRefusal(AuthGetUid()));
+    }
+
+    public function test_manageRefusal_plainSource_isNullForWhoImportsIntoTheSlice(): void
+    {
+        self::assertNull(self::definition(self::KEYLESS)->manageRefusal(AuthGetUid()));
+    }
+
+    // ------------------------------------------------------------ a source only a superadmin adds
+
+    public function test_manageRefusal_restrictedSource_isRestrictedForANonSuperadmin(): void
+    {
+        self::assertSame('RESTRICTED', self::definition(self::RESTRICTED)->manageRefusal(AuthGetUid()));
+        self::assertSame('RESTRICTED', self::definition(self::RESTRICTED)->manageRefusal(AuthGetUid(), self::KEYLESS), 'away from it');
+
+        self::perms(PS_EDIT_ALL_ITEMS);
+        self::assertSame('FORBIDDEN', self::definition(self::RESTRICTED)->manageRefusal(AuthGetUid()), 'the right to the slice first');
+    }
+
+    public function test_manageRefusal_changeToARestrictedSource_isRestricted(): void
+    {
+        self::assertSame('RESTRICTED', self::definition(self::KEYLESS)->manageRefusal(AuthGetUid(), self::RESTRICTED));
+        self::assertSame('KEYS', self::definition(self::KEYED)->manageRefusal(AuthGetUid(), self::RESTRICTED), 'the keys are said first');
+    }
+
+    public function test_manageRefusal_restrictedSource_superadminPasses(): void
+    {
+        $GLOBALS['r_superuser'] = [AA_ID => true];
+        self::assertNull(self::definition(self::RESTRICTED)->manageRefusal(AuthGetUid()));
+        self::assertNull(self::definition(self::KEYLESS)->manageRefusal(AuthGetUid(), self::RESTRICTED));
+    }
+
+    /** what cannot be known is taken as restricted; a source that is gone restricts nothing */
+    public function test_sourceRestricted_sourceWhoseMethodThrows_isRestricted(): void
+    {
+        self::assertTrue(Definition::sourceRestricted(self::RESTRICTED));
+        self::assertFalse(Definition::sourceRestricted(self::KEYLESS));
+        self::assertFalse(Definition::sourceRestricted('custom:gone'));
+        self::assertTrue(Definition::sourceRestricted('custom:brokenkeys'), 'a file that did not load');
+
+        \RestrictedSource::$fail = new \RuntimeException('bug');
+        self::assertTrue(Definition::sourceRestricted(self::RESTRICTED));
+        self::assertSame('RESTRICTED', self::definition(self::KEYLESS)->manageRefusal(AuthGetUid(), self::RESTRICTED));
+    }
+
+    public function test_sources_nonSuperadmin_doesNotSeeRestricted(): void
+    {
+        $offered = static fn(): array => Definition::getClassProperties()['source']->getConstants();
+
+        self::assertArrayNotHasKey(self::RESTRICTED, $offered());
+        self::assertArrayHasKey(self::KEYLESS, $offered());
+
+        $GLOBALS['r_superuser'] = [AA_ID => true];
+        self::assertArrayHasKey(self::RESTRICTED, $offered());
+    }
+
+    public function test_reasonText_restricted_hasItsOwnText(): void
+    {
+        $text = 'Only a superadmin may add or change an import from this source.';
+        self::assertSame($text, Definition::refusal('RESTRICTED'));
+        self::assertSame($text, DetailPage::reasonText('RESTRICTED'));
+        self::assertSame($text, self::definition(self::RESTRICTED)->formRefusal());
     }
 
     /** a change of the source asks for both: away from a source with keys and to one */

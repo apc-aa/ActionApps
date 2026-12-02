@@ -715,6 +715,29 @@ final class DetailConfigTest extends TestCase
         $this->assertStringNotContainsString('name="stored"', $html, 'no settings form for it');
     }
 
+    /** a source only a superadmin adds is not offered to others; the current one stays to be seen */
+    public function test_sourceChoiceHtml_nonSuperadmin_doesNotOfferRestricted(): void
+    {
+        $dir = __DIR__ . '/fixtures/keys';
+        Registry::setCustomRootForTests(dirname($dir), $dir);
+        self::definition(['source' => 'custom:keyless']);
+        self::definition(['source' => 'custom:restricted'], self::OTHER_DEF);
+        $options = static function (string $id): array {
+            $values = [];
+            foreach (self::dom(self::page($id)->config()->settingsHtml())->getElementsByTagName('option') as $option) {
+                $values[] = $option->getAttribute('value');
+            }
+            return $values;
+        };
+
+        $this->assertNotContains('custom:restricted', $options(self::DEF));
+        $this->assertContains('custom:keyed', $options(self::DEF));
+        $this->assertContains('custom:restricted', $options(self::OTHER_DEF), 'the current source');
+
+        $GLOBALS['r_superuser'] = [AA_ID => true];
+        $this->assertContains('custom:restricted', $options(self::DEF));
+    }
+
     public function test_settings_sliceIdWithoutFeedingRefused(): void
     {
         self::definition();
