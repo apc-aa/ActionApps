@@ -108,13 +108,28 @@ final class StringexpandRequiresTest extends TestCase
         self::assertStringContainsString('cdn/npm/jquery-ui@1.14.2/dist/jquery-ui.min.js', $head);
     }
 
-    /** select2@3 and form-saver's deserialize@2 call functions jQuery 4 removed. */
+    /** select2@3 and the jquery-deserialize plugin call functions jQuery 4 removed. */
     public function test_getHead_libraryNeedingJquery3KeepsIt(): void
     {
-        foreach (['select2@3', 'form-saver@1'] as $needs_jquery3) {
+        foreach (['select2@3', 'deserialize@2'] as $needs_jquery3) {
             $head = self::headOf('jquery@4', 'aa-jslib@3', $needs_jquery3);
             self::assertStringContainsString('javascript/jquery.min.js', $head, $needs_jquery3);
             self::assertStringNotContainsString('cdn/npm/jquery@4', $head, $needs_jquery3);
         }
+    }
+
+    /** form-saver fills the form itself: no plugin, and the jQuery the page has. */
+    public function test_formSaver_needsNoPluginAndTakesTheJqueryOfThePage(): void
+    {
+        $page = new AA_Requires();
+        $page->addRequire('form-saver@1');
+        self::assertStringContainsString('javascript/jquery.min.js', @$page->getHead());   // see the @ above
+        $foot = @$page->getFoot();
+        self::assertStringContainsString('javascript/form-saver/form-saver.min.js', $foot);
+        self::assertStringNotContainsString('deserialize', $foot);
+
+        $head = self::headOf('jquery@4', 'form-saver@1');
+        self::assertStringContainsString('cdn/npm/jquery@4', $head);
+        self::assertStringNotContainsString('javascript/jquery.min.js', $head);
     }
 }

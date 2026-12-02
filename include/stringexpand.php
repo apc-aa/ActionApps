@@ -1329,7 +1329,7 @@ class AA_Stringexpand_Formsaver extends AA_Stringexpand_Nevercache {
 
         $uniqid = get_short_hash(shtml_url(), $container);
 
-        AA::Stringexpander()->addRequire('form-saver');  // for form-saver.js, jquery, deserialize
+        AA::Stringexpander()->addRequire('form-saver');  // for form-saver.js, jquery
         AA::Stringexpander()->addRequire('css-aa-system');
         $script2run = "FormSaver('$uniqid','$container','".escape4js($label)."'); \n";
         AA::Stringexpander()->addRequire($script2run, 'AA_Req_Run');
@@ -8164,8 +8164,8 @@ class AA_Requires {
             'sortable@1'                  => new AA_Req_Footlib(self::mirror('gh/honzito/plain.sortable@1.3.1/sortable.min.js'), '', ['_css-sortable@1']),  // no async - script needs to be loaded to run Sortable.find()... // see orderable for sortablejs
             'orderable@1'                 => new AA_Req_Footlib('https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js', 'sha256-bQqDH8GbS66FF5etM5MVfoYa+3hiRZwRImNZsn4sQzc='),  // another sortable for drag&drop ordering
             'datatable@1'                 => new AA_Req_Footlib('https://cdn.jsdelivr.net/npm/datatables.net@1.11.3/js/jquery.dataTables.min.js', 'sha256-gOJ/T3VMQ0Brwz7VYrLoVAQ+NE0a5vHoj1vXI1HUIzY=', ['jquery@3|jquery@4']),
-            'form-saver@1'                => new AA_Req_Footlib(get_aa_url('javascript/form-saver/form-saver.min.js', ['ver'=>AA_JS_VERSION],false), '', ['deserialize@2']),
-            'deserialize@2'               => new AA_Req_Footlib('https://cdn.jsdelivr.net/npm/jquery-deserialize@2.0.0/src/jquery.deserialize.js', 'sha256-iQpPGsHQZs7cuArBkNIa6QOJlnnf8A1RBfMLxp/MLVI=', ['jquery@3']),
+            'form-saver@1'                => new AA_Req_Footlib(get_aa_url('javascript/form-saver/form-saver.min.js', ['ver'=>AA_JS_VERSION],false), '', ['jquery@3|jquery@4']),
+            'deserialize@2'               => new AA_Req_Footlib('https://cdn.jsdelivr.net/npm/jquery-deserialize@2.0.0/src/jquery.deserialize.js', 'sha256-iQpPGsHQZs7cuArBkNIa6QOJlnnf8A1RBfMLxp/MLVI=', ['jquery@3']),  // AA itself does not use it (form-saver fills the form alone); here for a template which asks for it by name
             //'lightgallery@1'              => new AA_Req_Footlib('https://cdn.jsdelivr.net/npm/lightgallery.js@1.2.0/lib/js/lightgallery.js', 'sha256-LwSUsCCIlbq0+vHbSFFbyO+BeMLnJ8gQecxLfgieuKM=', array('_css-lightgallery@1')),
             'lightgallery@2'              => new AA_Req_Footlib(self::mirror('npm/lightgallery@2.9.0/lightgallery.min.js'), '', ['_css-lightgallery@2']),  // async do not work for foot lib - it is used before it is loaded
             'lightgallery@1'              => new AA_Req_Footlib('https://cdn.jsdelivr.net/lightgallery.js/1.0.1/js/lightgallery.min.js', 'sha384-HZ/iOnkYJdO5/U2ug7IPTgNZq61Jr+SMoJGCWsjVjNqwY/77YVNA/mZQ1tdfo2Xm', ['_css-lightgallery@1']), // v 1.1.1 do not work
@@ -8195,7 +8195,7 @@ class AA_Requires {
             'aa-jslib@1'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-legacy.min.js', ['v'=>AA_JS_VERSION],false)),
             'jquery-ui@1'                 => new AA_Req_Lib(self::mirror('npm/jquery-ui@1.14.2/dist/jquery-ui.min.js'), '', ['jquery@3|jquery@4','_css-jquery-ui@1']),
             'jquery@3'                    => new AA_Req_Jquery(get_aa_url('javascript/jquery.min.js', ['v'=>'3.8.0'],false)),  // templates have linked this path since 2016, so jQuery 3 stays here; v = jQuery version, browsers keep it across AA releases
-            'jquery@4'                    => new AA_Req_Jquery(self::mirror('npm/jquery@4.1.0/dist/jquery.min.js')),  // only on a page which asks for it - {require:jquery@4}; jquery@3 above wins when a library of the page needs it (select2@3, form-saver break on 4)
+            'jquery@4'                    => new AA_Req_Jquery(self::mirror('npm/jquery@4.1.0/dist/jquery.min.js')),  // only on a page which asks for it - {require:jquery@4}; jquery@3 above wins when a library of the page needs it (select2@3 breaks on 4)
             'vue@2'                       => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js', 'sha256-kXTEJcRFN330VirZFl6gj9+UM6gIKW195fYZeR3xDhc='),
             'vue-test@2'                  => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js', 'sha256-abdUg7JwQh4aiUJt1ZOHugkHcjE1YcPp+kFTlqeOiTY='),
             '_css-jquery-ui@1'            => new AA_Req_Css(self::mirror('npm/jquery-ui@1.14.2/dist/themes/base/jquery-ui.min.css')),  // images/ next to it: the icons the css asks for
