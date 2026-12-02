@@ -363,6 +363,20 @@ final class UploadPageTest extends TestCase
         $this->assertSame('Import: zpravy', $page->title(), 'the name of the import');
     }
 
+    /** the chip holds the outcome word only; what came after stands beside it, where it may wrap */
+    public function test_resultHtml_failedThenReplaced_saysSoBesideTheChip(): void
+    {
+        self::definition();
+        $runId = self::upload();
+        self::storedSet($runId, 'state', Run::ENDED);
+        self::storedSet($runId, 'error_code', 'FILE');
+        self::storedSet($runId, 'progress', '{"note":"UPLOAD_START"}');
+
+        $html = self::page()->resultHtml($runId, time()) ?? '';
+
+        $this->assertMatchesRegularExpression('~data-kind="bad">.*Stopped by an error</span> <span>then ended - a new file was uploaded</span>~', $html);
+    }
+
     public function test_title_ofTheForm_isPlain_andTheImportNameIsEscaped(): void
     {
         self::definition([], self::DEF, self::SLICE, self::FILE, '<b>ČTK</b>');

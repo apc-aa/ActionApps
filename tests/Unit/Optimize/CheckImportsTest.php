@@ -147,6 +147,10 @@ final class CheckImportsTest extends TestCase
         $this->assertSame(Finding::WARNING, $finding->severity);
         $this->assertStringContainsString('format', $finding->advice);
         $this->assertStringContainsString('the next upload replaces this run', $finding->advice);
+
+        // a run no upload started has no upload to repeat
+        $planned = self::importRun(self::DEF, ['state' => Run::ERROR, 'error_code' => 'FILE']);
+        $this->assertSame(Finding::ERROR, self::only(self::findings(time()), "error:$planned")->severity);
     }
 
     /** a step of a run of an uploaded file fails in the queue like a step of any import, and is reported the same */
