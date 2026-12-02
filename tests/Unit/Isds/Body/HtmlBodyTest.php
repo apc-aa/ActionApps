@@ -585,6 +585,52 @@ final class HtmlBodyTest extends TestCase
         ];
     }
 
+    /**
+     * Markup that HTML5 (the browser) and the libxml of the server read differently: the rebuilt letter runs and
+     * loads nothing on either libxml. Only what it must not hold is asserted - the rest differs among libxml versions.
+     */
+    #[DataProvider('differentials')]
+    public function test_document_nothingRunsWhereParsersDiffer(string $html): void
+    {
+        $body    = self::body($html);
+        $decoded = html_entity_decode($body, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        self::assertStringContainsString('Dopis', $body);
+        self::assertDoesNotMatchRegularExpression('~</?(?:script|style|iframe|object|embed|svg|math|template|noscript|base|meta|link|form|input|button|textarea|select|option|plaintext)\b~i', $body);
+        self::assertDoesNotMatchRegularExpression('~<[^>]*\s(?:on[a-z]+|srcdoc|action|formaction|xlink:href)\s*=~i', $body);
+        self::assertDoesNotMatchRegularExpression('~\ssrc\s*=\s*"(?!data:)~i', $body);
+        self::assertDoesNotMatchRegularExpression('~j\s*a\s*v\s*a\s*s\s*c\s*r\s*i\s*p\s*t\s*:|url\s*\(|expression\s*\(~i', $decoded);
+    }
+
+    public static function differentials(): array
+    {
+        $cases = [
+            'slash before an attribute'     => '<p/onclick=alert(1)>Dopis</p>',
+            'slash in an unquoted value'    => '<p>Dopis<img src=x/onerror=alert(1)></p>',
+            'style in SVG'                  => '<p>Dopis</p><svg><style><img src=x onerror=alert(1)></style></svg>',
+            'link in SVG'                   => '<p>Dopis</p><svg><a xlink:href="javascript:alert(1)"><text>t</text></a></svg>',
+            'style in MathML'               => '<p>Dopis</p><math><mtext><table><mglyph><style><img src=x onerror=alert(1)>',
+            'end of noscript in a value'    => '<p>Dopis</p><noscript><p title="</noscript><img src=x onerror=alert(1)>">',
+            'template'                      => '<p>Dopis</p><template><img src=x onerror=alert(1)></template>',
+            'end of textarea twice'         => '<p>Dopis</p><textarea></textarea><img src=x onerror=alert(1)></textarea>',
+            'plaintext'                     => '<p>Dopis</p><plaintext></plaintext><img src=x onerror=alert(1)>',
+            'document of an iframe'         => '<p>Dopis</p><iframe srcdoc="<script>alert(1)</script>"></iframe>',
+            'comment ended at once'         => '<p>Dopis</p><!--> <img src=x onerror=alert(1)> -->',
+            'tab in a scheme'               => '<p><a href="java&#x09;script:alert(1)">Dopis</a></p>',
+            'reference in a scheme'         => '<p><a href="&#106;avascript:alert(1)">Dopis</a></p>',
+            'HTML5 reference in a scheme'   => '<p><a href="javascript&colon;alert(1)">Dopis</a></p>',
+            'new line in a scheme'          => '<p><a href="java&NewLine;script:alert(1)">Dopis</a></p>',
+            'link out of a table'           => '<table><a href="javascript:alert(1)">Dopis</a><tr><td>c</td></tr></table>',
+            'image in a select'             => '<p>Dopis</p><select><img src=x onerror=alert(1)><option>o</select>',
+            'background from elsewhere'     => '<div style="background:url(https://evil.example/x)">Dopis</div>',
+            'expression in a style'         => '<p style="behavior:url(x.htc);width:expression(alert(1))">Dopis</p>',
+            'event of a link'               => '<a href="https://example.org/" onmouseover="alert(1)">Dopis</a>',
+            'base of a relative link'       => '<base href="https://evil.example/"><p><a href="x">Dopis</a></p>',
+            'action of a form'              => '<form action="https://evil.example/"><p>Dopis</p><input name=x></form>',
+        ];
+        return array_map(static fn(string $html): array => [$html], $cases);
+    }
+
     /** the text of an escaped tag stays text - never markup */
     public function test_document_escapesText(): void
     {
