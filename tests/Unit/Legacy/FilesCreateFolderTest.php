@@ -53,7 +53,7 @@ final class FilesCreateFolderTest extends TestCase
         $this->assertSame(0o2774, $this->newFolderMode());
     }
 
-    /** the mode on disk: PHP 8.2 keeps the one mkdir() made in its stat cache after chmod() (8.4 clears it) */
+    /** the mode on disk, not the one mkdir() left in the stat cache (PHP 8.2 kept it there after chmod()) */
     private function newFolderMode(): int
     {
         clearstatcache(true, $this->parent . '/new');

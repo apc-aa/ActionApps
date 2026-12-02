@@ -143,8 +143,9 @@ final class SafeFileTest extends TestCase
         SafeFile::read($this->path, 3 * 1024 * 1024 - 1);
     }
 
-    // PHP 8.2 allocates the whole length stream_get_contents() is asked for, so only 8.2 (CI) catches it; 8.4 grows
-    // the string as it reads. The bound leaves room for the stream's read buffer, the chunk open() sets (1 MiB).
+    // PHP 8.2 allocated the whole length stream_get_contents() was asked for; 8.4 grows the string as it reads,
+    // so only a PHP that allocates ahead again fails this. The bound leaves room for the stream's read buffer,
+    // the chunk open() sets (1 MiB).
     public function test_read_smallFileTakesNoMemoryOfTheLimit(): void
     {
         file_put_contents($this->path, 'abc');

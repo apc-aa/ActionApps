@@ -203,8 +203,7 @@ class DB_PDO
                             $options[PDO::ATTR_PERSISTENT] = true;
                         }
                         if ($this->collation && $this->charset) {
-                            $key = (int) (defined('Pdo\Mysql::ATTR_INIT_COMMAND') ? constant('Pdo\Mysql::ATTR_INIT_COMMAND') : constant('PDO::MYSQL_ATTR_INIT_COMMAND'));
-                            $options[$key] = "SET NAMES '$this->charset' COLLATE '$this->collation'";
+                            $options[\Pdo\Mysql::ATTR_INIT_COMMAND] = "SET NAMES '$this->charset' COLLATE '$this->collation'";
                         }
                         //huhl($dsn, $User, $Password, $options);
                         $this->dbh = new PDO($dsn, $User, $Password, $options);
