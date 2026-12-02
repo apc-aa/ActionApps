@@ -140,6 +140,7 @@ final class CtkNewsMLTest extends TestCase
     public function test_prepare_saysWhatIsWrongWithTheFile(): void
     {
         self::assertSame('xml_2:8', self::refusal(new CtkNewsML('', "<NewsML>\n<a></b></NewsML>"))->detail);
+        self::assertSame('xml_1:27', self::refusal(new CtkNewsML('', '<a xmlns="rel/uri"><b></c></a>'))->detail, 'the error, not the warning before it');
         self::assertSame(SourceFailure::NO_ITEMS, self::refusal(new CtkNewsML('', '<NewsML><Other/></NewsML>'))->detail);
     }
 

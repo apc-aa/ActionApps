@@ -107,7 +107,7 @@ final class RunView
             $phrase = Response::$statusTexts[(int) $m[1]] ?? '';
             return _m('The source answered %1.', [trim($m[1] . ' ' . $phrase)]);
         }
-        if (preg_match('/^xml_([0-9]+)(?::([0-9]+))?$/D', $detail, $m) === 1) {
+        if (preg_match('/^xml_([0-9]{1,9})(?::([0-9]{1,5}))?$/D', $detail, $m) === 1) {
             return isset($m[2]) ? _m('It is not valid XML: the first error is on line %1, column %2.', [$m[1], $m[2]]) : _m('It is not valid XML: the first error is on line %1.', [$m[1]]);
         }
         return match ($detail) {

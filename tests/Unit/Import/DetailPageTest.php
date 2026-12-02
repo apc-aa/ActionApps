@@ -1628,6 +1628,7 @@ final class DetailPageTest extends TestCase
             'redirects' => ['redirects', true],
             'too large' => ['too_large', false],
             '100'       => ['http:100', false],
+            'not XML'   => ['xml_1:25', true],
         ];
     }
 

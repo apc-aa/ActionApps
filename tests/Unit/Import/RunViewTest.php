@@ -65,6 +65,8 @@ final class RunViewTest extends TestCase
         self::assertSame('It is not valid XML: the first error is on line 3, column 15.', RunView::detailText('xml_3:15'));
         self::assertSame('It is not valid XML: the first error is on line 3.', RunView::detailText('xml_3'));
         self::assertSame('It is XML, but has none of the records the import reads.', RunView::detailText('no_items'));
+        self::assertSame('', RunView::detailText('xml_1234567890'), 'outside the stored set: says nothing');
+        self::assertSame('The source did not answer with the data. It is not valid XML: the first error is on line 1.', DetailPage::failureText('SOURCE', 'xml_1'));
         self::assertSame('The uploaded file is not in the format this import reads. It is not valid XML: the first error is on line 3, column 15.', DetailPage::failureText('FILE', 'xml_3:15'));
     }
 

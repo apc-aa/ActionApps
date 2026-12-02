@@ -30,6 +30,7 @@ namespace AA\IO\Grabber;
 
 use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
+use AA\Util\Libxml;
 use AA_Content;
 use AA_Property;
 use Exception;
@@ -160,7 +161,8 @@ class XML extends AbstractGrabber
                 }
                 $data = str_replace($search, $replace, $data);
                 if ($this->hasHttp()) {
-                    $xml = self::parseQuietly($data, $at) ?? throw new SourceRefused('SOURCE', 'The answer is not XML once namespaces are renamed', $at);
+                    // columns of the renamed data differ from the answer, so only the line is told
+                    $xml = self::parseQuietly($data, $at) ?? throw new SourceRefused('SOURCE', 'The answer is not XML once namespaces are renamed', (string) strtok($at, ':'));
                 } elseif (false === ($xml = simplexml_load_string($data))) {
                     throw new Exception('xml parse of modified data error: ' . $data);
                 }
@@ -191,18 +193,12 @@ class XML extends AbstractGrabber
      *  $at gets where the data stop being XML (SourceFailure::xmlAt()), '' when they are XML. */
     protected static function parseQuietly(string $data, ?string &$at = null): ?\SimpleXMLElement
     {
-        $at       = '';
-        $previous = libxml_use_internal_errors(true);
-        try {
+        [$xml, $at] = Libxml::run(static function () use ($data): array {
             $xml = simplexml_load_string($data, null, LIBXML_NONET);
-            $first = libxml_get_errors()[0] ?? null;
-            if (($xml === false) && ($first !== null)) {
-                $at = SourceFailure::xmlAt($first->line, $first->column);
-            }
-            libxml_clear_errors();
-        } finally {
-            libxml_use_internal_errors($previous);
-        }
+            // a warning (a relative namespace URI) may come before the error that stopped the parser
+            $first = Libxml::errors()[0] ?? null;
+            return [$xml, (($xml === false) && ($first !== null)) ? SourceFailure::xmlAt($first->line, $first->column) : ''];
+        });
         return ($xml === false) ? null : $xml;
     }
 

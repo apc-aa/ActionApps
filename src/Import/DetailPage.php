@@ -623,6 +623,7 @@ final class DetailPage
     {
         $reason = match (true) {
             $detail === ''                                                => self::reasonText($code),
+            ($code === 'SOURCE') && str_starts_with($detail, 'xml_')    => _m('The source did not answer with the data.'),
             $code === 'SOURCE'                                            => _m('The request to the source failed.'),
             ($code === 'TRANSPORT') && str_starts_with($detail, 'http:') => _m('The source is not available now.'),
             default                                                       => self::reasonText($code),
@@ -1207,8 +1208,8 @@ final class DetailPage
     private static function nextStep(string $code, string $detail = ''): string
     {
         if (($code === 'SOURCE') && ($detail !== '')) {
-            // the address is wrong, moved or gone; other answers (too large, 1xx) have no advice of their own
-            return ((preg_match('/^http:[34][0-9]{2}$/D', $detail) === 1) || in_array($detail, [TransportException::ADDRESS, SourceFailure::REDIRECTS], true))
+            // the address is wrong, moved or gone (a page instead of the data, too); other answers (too large, 1xx) have no advice of their own
+            return ((preg_match('/^(?:http:[34][0-9]{2}|xml_[0-9]+(?::[0-9]+)?)$/D', $detail) === 1) || in_array($detail, [TransportException::ADDRESS, SourceFailure::REDIRECTS], true))
                 ? _m('Check the address of the source in its settings, then Continue or End the run.')
                 : '';
         }

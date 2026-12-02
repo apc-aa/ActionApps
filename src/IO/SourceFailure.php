@@ -11,8 +11,9 @@ use RuntimeException;
 
 /**
  * A data source failed; the subclass says whether asking again can help. The message is already
- * free of keys. $detail tells the failure apart in a closed set (DETAILS, or http:<status>) built
+ * free of keys. $detail tells the failure apart in a closed set (DETAILS, http:<status> or xml_<line>[:<column>]) built
  * from typed facts - it is stored and shown, so it never carries a URL or a text of the source.
+ * See isDetail() for the whole set.
  */
 abstract class SourceFailure extends RuntimeException
 {
@@ -34,7 +35,7 @@ abstract class SourceFailure extends RuntimeException
             throw new InvalidArgumentException('Reason must match ' . BatchFailed::CODE);
         }
         if (!self::isDetail($detail)) {
-            throw new InvalidArgumentException('Detail must be one of SourceFailure::DETAILS or http:<status>');
+            throw new InvalidArgumentException('Detail must be one of SourceFailure::isDetail()');
         }
         parent::__construct($message === '' ? $reason : $message);
     }
@@ -48,7 +49,7 @@ abstract class SourceFailure extends RuntimeException
      *  shape a run stores (BatchFailed::DETAIL); a column past five digits or unknown is left out. */
     public static function xmlAt(int $line, int $column): string
     {
-        return 'xml_' . min(max(0, $line), 999999999) . ((($column > 0) && ($column <= 99999)) ? ":$column" : '');
+        return 'xml_' . min(max(1, $line), 999999999) . ((($column > 0) && ($column <= 99999)) ? ":$column" : '');
     }
 
     /** the detail of a failure on the way to the source; '' for anything else */

@@ -93,6 +93,7 @@ final class SourceFailureTest extends TestCase
         self::assertSame('xml_3:15', SourceFailure::xmlAt(3, 15));
         self::assertSame('xml_1', SourceFailure::xmlAt(1, 123456));
         self::assertSame('xml_1', SourceFailure::xmlAt(1, 0));
+        self::assertSame('xml_1:2', SourceFailure::xmlAt(0, 2), 'libxml counts lines from 1');
         foreach (['xml_3:15', 'xml_1'] as $detail) {
             self::assertSame($detail, (new BatchFailed('FILE', '', $detail))->detail, 'a run can store it');
         }
