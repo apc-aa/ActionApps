@@ -63,7 +63,8 @@ class ScheduleAaTasks implements LaterInterface
 
         // clean all older than LogCleanup::KEEP_DAYS
         //                                                                what to clean                                                                       when to run
-        $toexecute->laterOnce(new LogCleanup(now() - (60 * 60 * 24 * LogCleanup::KEEP_DAYS), [], ['LOGIN', 'BM_CREATE', 'BM_DELETE', 'BM_RENAME', 'BM_UPDATE', 'SYS_STAT', StateCheck::EVENT, LoginLatch::LOG_EVENT, LdapPermsToSql::LOG_TYPE]), [], "LogCleanup", 10, $night('LogCleanup'));  // delete all log entries older than KEEP_DAYS except LOGINs and Bookmark opperations
+        // CSV_IMPORT is kept: a manual import is rare and its log row is the only trace of how much it is used
+        $toexecute->laterOnce(new LogCleanup(now() - (60 * 60 * 24 * LogCleanup::KEEP_DAYS), [], ['LOGIN', 'BM_CREATE', 'BM_DELETE', 'BM_RENAME', 'BM_UPDATE', 'SYS_STAT', 'CSV_IMPORT', StateCheck::EVENT, LoginLatch::LOG_EVENT, LdapPermsToSql::LOG_TYPE]), [], "LogCleanup", 10, $night('LogCleanup'));  // delete all log entries older than KEEP_DAYS except LOGINs and Bookmark opperations
 
         $toexecute->laterOnce(new LogSystemstatus(), [], "LogSystemstatus", 10, now() + 600);  // log system status every 10 minutes
 
