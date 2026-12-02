@@ -63,11 +63,13 @@ final class RunView
                 ? $say('error', _m('Stopped by an error'), match ($note) {
                     'SETTINGS_CHANGED' => _m('then ended - the settings changed'),
                     'SCHEDULED_START'  => _m('then ended - a planned run started'),
+                    'UPLOAD_START'     => _m('then ended - a new file was uploaded'),
                     default            => _m('then ended by hand'),
                 })
                 : $say('ended', match ($note) {
                     'SETTINGS_CHANGED' => _m('Ended - the settings changed'),
                     'SCHEDULED_START'  => _m('Ended - a planned run started'),
+                    'UPLOAD_START'     => _m('Ended - a new file was uploaded'),
                     default            => _m('Ended by hand'),
                 }),
             default    => $say('running', match (true) {
@@ -261,6 +263,7 @@ final class RunView
             (($limit > 0) && !($run->isDry() && ($limit === Service::DRY_LIMIT))) ? _m('first %1 items', [$limit]) : '',
             match (true) {
                 $trigger === 'manual'               => _m('by hand'),
+                $trigger === Run::UPLOAD            => _m('uploaded file'),
                 str_starts_with($trigger, 'plan:')  => _m('planned'),
                 str_starts_with($trigger, 'event:') => _m('on an event'),
                 default                             => '',

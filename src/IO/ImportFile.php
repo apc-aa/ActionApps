@@ -7,14 +7,16 @@ namespace AA\IO;
 use AA\Http\Client;
 use AA\Http\ResponseTooLargeException;
 use AA\Http\TransportException;
+use Files;
 use InvalidArgumentException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
- * The data file of the CSV import (admin/se_csv_import*.php). Step 1 stores the data - uploaded,
- * pasted or downloaded - in the slice's upload directory under a generated name, and only that
- * name travels to step 2, which reads the file and deletes it after Finish. A request therefore
- * cannot make the import read or delete any other file of the server.
+ * The data file of the CSV import (admin/se_csv_import*.php) and of an import run fed by an
+ * uploaded file. Step 1 stores the data - uploaded, pasted or downloaded - in the slice's upload
+ * directory under a generated name, and only that name travels on (to step 2, or in the run),
+ * which reads the file and deletes it when done. A request therefore cannot make the import read
+ * or delete any other file of the server.
  */
 final class ImportFile
 {
@@ -26,6 +28,58 @@ final class ImportFile
 
     /** largest download - it is held in memory before it is stored */
     private const FETCH_MAX_BYTES = 50 * 1024 * 1024;
+
+    /** @var ?\Closure(array<string, mixed>, string, string): (string|false) stores an upload in place of Files::uploadFile() */
+    private static ?\Closure $uploadForTests = null;
+
+    /**
+     * @internal for tests only - PHP moves only a file uploaded in the request; null = Files::uploadFile()
+     * @param ?\Closure(array<string, mixed>, string, string): (string|false) $upload the $_FILES entry, the directory, the name => the path or false
+     */
+    public static function setUploadForTests(?\Closure $upload): void
+    {
+        self::$uploadForTests = $upload;
+    }
+
+    /** a name path() accepts and nobody can guess - the directory is served by the web server */
+    public static function newName(): string
+    {
+        return self::PREFIX . '_' . bin2hex(random_bytes(16)) . '_' . date('mdY');
+    }
+
+    /**
+     * Stores an uploaded file in $dir under newName(); the name the user gave it is not kept.
+     * @param array<mixed> $file an entry of $_FILES
+     * @return ?string the generated name; null for a failed, partial, empty or larger upload, or when it cannot be stored
+     */
+    public static function store(array $file, string $dir, int $maxBytes): ?string
+    {
+        $size = $file['size'] ?? null;
+        if ((($file['error'] ?? null) !== UPLOAD_ERR_OK) || !is_int($size) || ($size < 1) || ($size > $maxBytes) || !is_string($file['tmp_name'] ?? null) || ($dir === '')) {
+            return null;
+        }
+        $name   = self::newName();
+        $upload = ['name' => $name, 'tmp_name' => $file['tmp_name'], 'type' => '', 'error' => UPLOAD_ERR_OK, 'size' => $size];
+        $path   = (self::$uploadForTests !== null) ? (self::$uploadForTests)($upload, $dir, $name) : Files::uploadFile($upload, $dir, '', 'overwrite', $name);
+        return (($path !== false) && (self::path($dir, $name) !== null)) ? $name : null;
+    }
+
+    /** the content of the import file $name in $dir; null when there is no such file or it cannot be read */
+    public static function read(string $dir, string $name): ?string
+    {
+        $path    = self::path($dir, $name);
+        $content = ($path === null) ? false : @file_get_contents($path);
+        return is_string($content) ? $content : null;
+    }
+
+    /** deletes the import file $name in $dir; a name that is no such file deletes nothing */
+    public static function delete(string $dir, string $name): void
+    {
+        $path = self::path($dir, $name);
+        if ($path !== null) {
+            Files::delFile($path);
+        }
+    }
 
     /**
      * Full path of the import file $name in $dir; null when $name is not such a file there.

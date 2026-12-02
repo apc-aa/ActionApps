@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AA\Import;
 
 use AA\IO\DB\DB_AA;
+use AA\IO\ImportFile;
 use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
 use AA\Later\BatchBudget;
@@ -13,6 +14,8 @@ use AA\Later\BatchFailed;
 use AA\Later\BatchRun;
 use AA\Util\LogOnce;
 use AA_Log;
+use AA_Slice;
+use Files;
 use JsonException;
 use Throwable;
 
@@ -67,28 +70,86 @@ final class Service
         return $r;
     }
 
-    /** @param array{dry?: bool, streams?: list<string>, limit?: int} $opt */
-    private static function startOrRefuse(Definition $d, string $mode, array $opt, string $trigger, string $user): StartResult
+    /**
+     * Queues a run of the file $file uploaded into the definition $d of the slice $d belongs to - for
+     * whoever may upload into the slice (Definition::mayUpload()), even with the definition switched
+     * off. The file is stored under a generated name the run carries; a refused start deletes it.
+     * A run in error or hanging is ended and replaced, as by a planned start. Refusals are not
+     * logged - the page shows them.
+     * @param array<mixed> $file an entry of $_FILES
+     */
+    public static function startUpload(Definition $d, array $file, string $user): StartResult
     {
-        if (!in_array($mode, self::MODES, true) || (($mode === 'baseline') && ($trigger !== 'manual'))) {
+        $id    = (string) $d->getId();
+        $slice = strtolower((string) $d->getOwnerId());
+        $def   = Definition::fresh($id);
+        if (!self::isOf($def, $slice)) {
+            return new StartResult('unknown');
+        }
+        if (!Definition::mayUpload($user, $slice)) {
+            return new StartResult('invalid', reason: 'FORBIDDEN');
+        }
+        if (!self::isUploadable($def)) {
+            return new StartResult('invalid', reason: 'NOT_UPLOADABLE');
+        }
+        try {
+            $maxBytes = Registry::create($def->sourceType(), Definition::settingsOf($def->snapshot()))->maxBytes();
+        } catch (Throwable $e) {
+            return new StartResult('invalid', reason: self::sourceFailure($id, $e), detail: SourceFailure::detailOf($e));
+        }
+        $dir = Run::uploadDirOf($slice);
+        if ($dir !== '') {
+            // what runs in error or deleted imports left, a week old
+            Files::deleteTmpFiles(ImportFile::PREFIX, AA_Slice::getModule($slice));
+        }
+        $name = ImportFile::store($file, $dir, $maxBytes);
+        if ($name === null) {
+            return new StartResult('invalid', reason: 'UPLOAD');
+        }
+        $r = null;
+        try {
+            $r = self::startOrRefuse($d, 'run', [], Run::UPLOAD, $user, $name);
+            return $r;
+        } finally {
+            // also when the start threw - no run carries the name
+            if ($r?->code !== 'queued') {
+                ImportFile::delete($dir, $name);
+            }
+        }
+    }
+
+    /**
+     * @param array{dry?: bool, streams?: list<string>, limit?: int} $opt
+     * @param string $upload the name of the stored file of a run with the trigger upload
+     */
+    private static function startOrRefuse(Definition $d, string $mode, array $opt, string $trigger, string $user, string $upload = ''): StartResult
+    {
+        $fromFile = ($trigger === Run::UPLOAD);
+        if (!in_array($mode, self::MODES, true) || (($mode === 'baseline') && ($trigger !== 'manual')) || ($fromFile && ($mode !== 'run'))) {
             return new StartResult('invalid', reason: 'MODE');
         }
-        $options = self::options($mode, $opt);
+        $options = ($fromFile && ($opt !== [])) ? null : self::options($mode, $opt);
         if ($options === null) {
             return new StartResult('invalid', reason: 'OPTIONS');
         }
         $id     = (string) $d->getId();
         $slice  = strtolower((string) $d->getOwnerId());
         $manual = ($trigger === 'manual');
-        if (!self::isOf(Definition::fresh($id), $slice)) {
+        $fresh  = Definition::fresh($id);
+        if (!self::isOf($fresh, $slice)) {
             return new StartResult('unknown');
         }
-        if (!$manual && !self::isTaskOf($trigger, $slice)) {
+        // before the old runs are touched: a planned start would end a run in error, and delete its file, only to be refused
+        if (self::isUploadable($fresh) !== $fromFile) {
+            return new StartResult('invalid', reason: $fromFile ? 'NOT_UPLOADABLE' : 'NEEDS_FILE');
+        }
+        if (!$manual && !$fromFile && !self::isTaskOf($trigger, $slice)) {
             return new StartResult('invalid', reason: 'TRIGGER');
         }
         // the right to run imports of the slice, as for Continue and End; a planned start reads it as
         // it is now, not as the session of the queue's request keeps it
-        if (!Definition::mayImportInto($user, $slice, !$manual)) {
+        $allowed = $fromFile ? Definition::mayUpload($user, $slice) : Definition::mayImportInto($user, $slice, !$manual);
+        if (!$allowed) {
             return new StartResult('invalid', reason: 'FORBIDDEN');
         }
         try {
@@ -101,12 +162,13 @@ final class Service
         $import = Run::newestImportId($id);
         Run::cleanup($id, self::KEEP_RUNS, ($import === null) ? [] : [$import]);
 
-        return DB_AA::transaction(static function () use ($id, $slice, $mode, $options, $trigger, $manual, $user): StartResult {
+        return DB_AA::transaction(static function () use ($id, $slice, $mode, $options, $trigger, $manual, $fromFile, $user, $upload): StartResult {
             $def = Definition::fresh($id, true);
             if (!self::isOf($def, $slice)) {
                 return new StartResult('unknown');
             }
-            if (!$manual && !$def->isEnabled()) {
+            // the switch is for the plan; who uploads a file starts it by hand
+            if (!$manual && !$fromFile && !$def->isEnabled()) {
                 return new StartResult('off');
             }
             $refused = ($mode === 'baseline') ? $def->manageRefusal($user) : null;
@@ -167,6 +229,7 @@ final class Service
                 'stream_keys'    => json_encode($keys, JSON_THROW_ON_ERROR),
                 'streams_chosen' => ($options['streams'] !== null) ? '1' : '',
                 'trigger'        => $trigger,
+                'upload'         => $upload,
                 'replaced'       => $toEnd ? json_encode($toEnd, JSON_THROW_ON_ERROR) : '',
             ]);
             if ($mode === 'baseline') {
@@ -435,13 +498,14 @@ final class Service
 
     /**
      * Whether the unfinished run $r keeps a new run of its definition from starting. For a manual
-     * start each one does - the user ends it or lets it go on. A planned start ends a run in error or
-     * hanging instead, else one outage of the source would stop the planned imports for good - but
-     * never one whose step may still be working: both would store the same items.
+     * start each one does - the user ends it or lets it go on. A planned start, and a new uploaded
+     * file, end a run in error or hanging instead, else one outage of the source would stop the
+     * planned imports for good - but never one whose step may still be working: both would store
+     * the same items.
      */
     private static function blocking(Run $r, string $trigger, int $now): bool
     {
-        if (!str_starts_with($trigger, 'plan:') || $r->stepMayStillWork($now)) {
+        if ((!str_starts_with($trigger, 'plan:') && ($trigger !== Run::UPLOAD)) || $r->stepMayStillWork($now)) {
             return true;
         }
         return ($r->state() !== Run::ERROR) && !$r->isStuck($now);
@@ -493,7 +557,7 @@ final class Service
             $runs[] = $run;
         }
         foreach ($runs as $run) {
-            $run->end($user, 'SCHEDULED_START');
+            $run->end($user, ($trigger === Run::UPLOAD) ? 'UPLOAD_START' : 'SCHEDULED_START');
         }
         $toEnd = array_map(static fn(Run $run): string => (string) $run->getId(), $runs);
         return null;
@@ -715,6 +779,13 @@ final class Service
     {
         $default = $property->getDefault();
         return (($default === null) || $default->isEmpty() || ($property->getType() === 'bool')) ? null : (string) $default->getValue();
+    }
+
+    /** whether the source of $def takes an uploaded file - by its class, so no code of the source runs */
+    private static function isUploadable(Definition $def): bool
+    {
+        $class = Registry::sources()[$def->sourceType()] ?? null;
+        return ($class !== null) && is_subclass_of($class, Uploadable::class);
     }
 
     /** @phpstan-assert-if-true Definition $def */

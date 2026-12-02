@@ -8,6 +8,7 @@ use AA;
 use AA\Http\TransportException;
 use AA\IO\DB\TransactionFailed;
 use AA\IO\Grabber\AbstractGrabber;
+use AA\IO\ImportFile;
 use AA\IO\Saver;
 use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
@@ -23,7 +24,9 @@ use AA\Later\Toexecute;
 use AA_Item;
 use AA_Log;
 use AA_Property;
+use AA_Slice;
 use AA_Value;
+use Files;
 use JsonException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -87,6 +90,9 @@ class Run extends BatchRun
     /** the modes that store nothing in the slice: they ask the source and record what it says */
     public const SOURCE_ONLY_MODES = ['check', 'baseline'];
 
+    /** the trigger of a run fed by an uploaded file (Service::startUpload()) */
+    public const UPLOAD = 'upload';
+
     /** the run's error code when the database refused to commit what a job stored - not the source's fault */
     public const COMMIT = 'COMMIT';
 
@@ -109,8 +115,10 @@ class Run extends BatchRun
     protected $stream_keys = '';
     /** '1' = stream_keys were chosen at the start, not all the source has - one key alone cannot tell */
     protected $streams_chosen = '';
-    /** plan:<task> | event:<task> | manual */
+    /** plan:<task> | event:<task> | manual | upload */
     protected $trigger = '';
+    /** the name ImportFile::store() gave the file of a run with the trigger upload, in the upload directory of the target slice */
+    protected $upload = '';
     /** JSON list of the first item errors {stream, job, code, msg} */
     protected $errors = '';
     /** JSON list of the first items a dry run would store, for its report */
@@ -164,7 +172,7 @@ class Run extends BatchRun
     public static function getClassProperties(): array
     {
         $props = parent::getClassProperties();
-        foreach (['mode', 'dry', 'limit', 'snapshot', 'stream_keys', 'streams_chosen', 'trigger', 'errors', 'samples', 'check', 'collisions', 'replaced', 'empty_keys', 'remarks', 'work_ms'] as $id) {
+        foreach (['mode', 'dry', 'limit', 'snapshot', 'stream_keys', 'streams_chosen', 'trigger', 'upload', 'errors', 'samples', 'check', 'collisions', 'replaced', 'empty_keys', 'remarks', 'work_ms'] as $id) {
             $props[$id] = new AA_Property($id, $id, 'text', false, true, 'text');
         }
         return $props;
@@ -181,10 +189,23 @@ class Run extends BatchRun
         return 'Import_' . $this->definitionId();
     }
 
-    /** the right to import into the target slice - the slice of the snapshot, never of the request */
+    /** the right to import into the target slice - the slice of the snapshot, never of the request; a run
+     *  of an uploaded file also whoever may upload one */
     public function mayControl(string $uid): bool
     {
-        return Definition::mayImportInto($uid, $this->targetSlice());
+        return ($this->isUpload() && Definition::mayUpload($uid, $this->targetSlice())) || Definition::mayImportInto($uid, $this->targetSlice());
+    }
+
+    /** started by an uploaded file (Service::startUpload()) */
+    public function isUpload(): bool
+    {
+        return (string) $this->trigger === self::UPLOAD;
+    }
+
+    /** the user who uploaded the file waits on the page for the result */
+    protected function stepsFromPage(): bool
+    {
+        return $this->isUpload();
     }
 
     /** a deleted slice deletes its definitions, not their runs - those would go on writing into it */
@@ -397,7 +418,30 @@ class Run extends BatchRun
     /** the way out of the step, with its keys and its budget */
     private function context(SourceInterface $source, BatchBudget $budget): Context
     {
-        return Context::forSource($source, $this->keys(), $budget, ...$this->connection($budget));
+        [$transport, $resolver] = $this->connection($budget);
+        return Context::forSource($source, $this->keys(), $budget, $transport, $resolver, $this->uploaded());
+    }
+
+    /** @return ?\Closure(): ?string reads the file of the run, null when it is not on this server (yet); null = the run has none */
+    protected function uploaded(): ?\Closure
+    {
+        $name = (string) $this->upload;
+        if ($name === '') {
+            return null;
+        }
+        $dir = $this->uploadDir();
+        return static fn(): ?string => ImportFile::read($dir, $name);
+    }
+
+    private function uploadDir(): string
+    {
+        return self::uploadDirOf($this->targetSlice());
+    }
+
+    /** where the file of a run into $slice lies: its upload directory; '' when there is none */
+    public static function uploadDirOf(string $slice): string
+    {
+        return (string) Files::destinationDir(AA_Slice::getModule(strtolower($slice)));
     }
 
     /**
@@ -451,11 +495,15 @@ class Run extends BatchRun
         $this->invalidatePages([$this->targetSlice()]);
     }
 
-    /** an end while a step works: that step finds the run ended after storing, and may die before its finally */
+    /** An end while a step works: that step finds the run ended after storing, and may die before its
+     *  finally. The uploaded file goes with the finished run - a run in error keeps it, it may go on. */
     protected function afterClose(string $state): void
     {
         if ($state === static::states()->ended) {
             $this->invalidatePages([$this->targetSlice()]);
+        }
+        if ((string) $this->upload !== '') {
+            ImportFile::delete($this->uploadDir(), (string) $this->upload);
         }
     }
 

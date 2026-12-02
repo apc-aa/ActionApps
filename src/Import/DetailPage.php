@@ -598,6 +598,10 @@ final class DetailPage
             'KEYS'           => _m('This import uses API keys, so only a superadmin may do this.'),
             'RESTRICTED'     => _m('Only a superadmin may add or change an import from this source.'),
             'NO_VERSIONS'    => _m('The import source cannot tell the versions of its streams, so there is no state of it to record.'),
+            'NEEDS_FILE'     => _m('This import reads an uploaded file, so it starts only when a file is uploaded.'),
+            'NOT_UPLOADABLE' => _m('This import does not read an uploaded file.'),
+            'UPLOAD'         => _m('The file did not arrive whole, is empty or is too large.'),
+            'NO_UPLOAD'      => _m('The uploaded file of the run is missing.'),
             default          => _m('The import source refused: %1', [$code]),
         };
     }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Import;
 
+use AA\Import\DetailPage;
 use AA\Import\Run;
 use AA\Import\RunView;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -41,6 +42,8 @@ final class RunViewTest extends TestCase
         yield 'ended'                    => [['state' => Run::ENDED], 'Ended by hand'];
         yield 'ended, settings changed'  => [['state' => Run::ENDED, 'progress' => '{"note":"SETTINGS_CHANGED"}'], 'Ended - the settings changed'];
         yield 'ended after an error'     => [['state' => Run::ENDED, 'error_code' => 'AUTH', 'progress' => '{"note":"SCHEDULED_START"}'], 'Stopped by an error, then ended - a planned run started'];
+        yield 'ended, a file uploaded'   => [['state' => Run::ENDED, 'progress' => '{"note":"UPLOAD_START"}'], 'Ended - a new file was uploaded'];
+        yield 'error, a file uploaded'   => [['state' => Run::ENDED, 'error_code' => 'SOURCE', 'progress' => '{"note":"UPLOAD_START"}'], 'Stopped by an error, then ended - a new file was uploaded'];
     }
 
     /** @param array<string, string> $props */
@@ -48,6 +51,22 @@ final class RunViewTest extends TestCase
     public function test_outcome_wordsForEachRunState(array $props, string $word): void
     {
         self::assertSame($word, RunView::outcomeText(new Run($props), 1_900_000_000));
+    }
+
+    public function test_howItRan_uploadRun_hasALabel(): void
+    {
+        self::assertSame('uploaded file', RunView::howItRan(new Run(['mode' => 'run', 'trigger' => Run::UPLOAD])));
+        self::assertSame('by hand', RunView::howItRan(new Run(['mode' => 'run', 'trigger' => 'manual'])));
+    }
+
+    /** each refusal of a start by a file says what to do, not the bare code */
+    public function test_reasonText_needsFile_hasItsOwnText(): void
+    {
+        $unknown = DetailPage::reasonText('NO_SUCH_CODE');
+        foreach (['NEEDS_FILE', 'NOT_UPLOADABLE', 'UPLOAD', 'NO_UPLOAD'] as $code) {
+            self::assertNotSame(str_replace('NO_SUCH_CODE', $code, $unknown), DetailPage::reasonText($code), $code);
+        }
+        self::assertStringContainsString('uploaded', DetailPage::reasonText('NEEDS_FILE'));
     }
 
     /** a run ended after an error failed: it reads as a failure, wherever it is shown */

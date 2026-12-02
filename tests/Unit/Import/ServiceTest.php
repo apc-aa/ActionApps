@@ -18,6 +18,7 @@ use AA\Import\Service;
 use AA\Import\StartResult;
 use AA\Import\StreamState;
 use AA\IO\DB\DB_AA;
+use AA\IO\ImportFile;
 use AA\IO\SourceRefused;
 use AA\IO\SourceUnavailable;
 use AA\Later\BatchFailed;
@@ -53,6 +54,13 @@ final class ServiceTest extends TestCase
     private const OTHER_TASK = '9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f9f';
     /** a site module */
     private const SITE = 'a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1';
+    /** a source fed by an uploaded file */
+    private const UPLOAD_SOURCE = 'custom:file';
+    /** the same, whose code must not run */
+    private const THROWING_UPLOAD = 'custom:upload';
+
+    /** files ImportFile stored */
+    private static int $uploads = 0;
 
     protected function setUp(): void
     {
@@ -89,6 +97,8 @@ final class ServiceTest extends TestCase
 
     protected function tearDown(): void
     {
+        ImportFile::setUploadForTests(null);
+        array_map('unlink', self::storedFiles());
         Registry::setCustomRootForTests(null);
         $this->stepsTearDown();
         unset($GLOBALS['auth']);
@@ -505,6 +515,15 @@ final class ServiceTest extends TestCase
         Service::start($def, 'run', [], 'plan:' . strtoupper(self::TASK), AuthGetUid());
     }
 
+    /** a run fed by a file starts only through startUpload(), which takes the file */
+    public function test_start_uploadTrigger_isNotAccepted(): void
+    {
+        $def = self::definition();
+
+        $this->expectException(\InvalidArgumentException::class);
+        Service::start($def, 'run', [], 'upload', AuthGetUid());
+    }
+
     /** a feeder of SLICE may not read OTHER through a setting another user stored; the plan keeps that user's grant */
     public function test_start_manualRechecksSliceSettings(): void
     {
@@ -515,6 +534,188 @@ final class ServiceTest extends TestCase
         $this->assertSame([], self::runIds());
         $this->assertSame('The setting "Slice of definitions" names a slice whose feeding you do not manage.', Service::resetMapping($def, AuthGetUid())->refusal());
         $this->assertSame('queued', Service::start($def, 'run', [], 'plan:' . self::TASK, AuthGetUid())->code);
+    }
+
+    // ------------------------------------------------------------ startUpload()
+
+    /** the editors of a slice run its file imports; managing them stays the feeding right's */
+    public function test_startUpload_editorWithoutFeedingRight_queues(): void
+    {
+        $def = self::uploadDefinition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        TableDb::$tables['log'] = [];
+
+        $r = Service::startUpload($def, self::file(), AuthGetUid());
+
+        $this->assertSame('queued', $r->code);
+        $run = self::stored($r->runId);
+        $this->assertSame([Run::UPLOAD, 'run', 'running', ''], [$run['trigger'], $run['mode'], $run['state'], $run['dry'] ?? '']);
+        $this->assertSame([Run::uploadDirOf(self::SLICE) . '/' . $run['upload']], self::storedFiles(), 'stored under the name the run carries');
+        $this->assertSame('a;b', ImportFile::read(Run::uploadDirOf(self::SLICE), $run['upload']));
+        $this->assertSame(['file'], json_decode($run['stream_keys'], true));
+        $this->assertTrue(Run::get($r->runId)?->mayControl(AuthGetUid()), 'he sees and controls the run');
+        $this->assertSame([], self::logged());
+    }
+
+    public function test_startUpload_readerOnly_isForbidden(): void
+    {
+        $def = self::uploadDefinition();
+        self::perms(PS_EDIT_SELF_ITEMS, PS_EDIT_ALL_ITEMS . PS_FEEDING);
+
+        $this->assertSame(['invalid', 'FORBIDDEN'], self::codeOf(Service::startUpload($def, self::file(), AuthGetUid())));
+        $this->assertSame([], self::runIds());
+        $this->assertSame([], self::storedFiles());
+    }
+
+    public function test_startUpload_sourceNotUploadable_isRefused(): void
+    {
+        $def = self::definition();
+
+        $this->assertSame(['invalid', 'NOT_UPLOADABLE'], self::codeOf(Service::startUpload($def, self::file(), AuthGetUid())));
+        $this->assertSame([], self::runIds());
+        $this->assertSame([], self::storedFiles());
+        $this->assertSame([], \ServiceSource::$created, 'no code of the source ran');
+    }
+
+    public function test_startUpload_badFile_isRefused(): void
+    {
+        $def = self::uploadDefinition();
+
+        foreach ([self::file(['error' => UPLOAD_ERR_PARTIAL]), self::file(['size' => \FileSource::$maxBytes + 1]), self::file(['size' => 0])] as $file) {
+            $this->assertSame(['invalid', 'UPLOAD'], self::codeOf(Service::startUpload($def, $file, AuthGetUid())));
+        }
+        $this->assertSame([], self::runIds());
+        $this->assertSame([], self::storedFiles());
+    }
+
+    /** only a file PHP received in the request is taken: a forged tmp_name copies no file of the server */
+    public function test_startUpload_fileNotUploaded_isRefused(): void
+    {
+        $def = self::uploadDefinition();
+        ImportFile::setUploadForTests(null);
+        \FileSource::$maxBytes = 1000000;
+        $GLOBALS['mgettext_lang'] = 'en-utf8';   // Files names the file in the charset of the language
+
+        $this->assertSame(['invalid', 'UPLOAD'], self::codeOf(Service::startUpload($def, self::file(['tmp_name' => __FILE__, 'size' => 100]), AuthGetUid())));
+        $this->assertSame([], self::storedFiles());
+        $this->assertSame([], self::runIds());
+    }
+
+    /** the file is stored before the start decides; a refusal, or a start that throws, takes it away */
+    public function test_startUpload_refusal_deletesTheStoredFile(): void
+    {
+        $def = self::uploadDefinition(['mapping' => '{"rows":[{"to":"text...........9","t":"copyfield","p":{"field2copy":"key"}}]}', 'key_fields' => '["text...........9"]']);
+
+        $this->assertSame(['invalid', 'DEFINITION'], self::codeOf(Service::startUpload($def, self::file(), AuthGetUid())));
+        $this->assertSame(1, self::$uploads, 'it was stored');
+        $this->assertSame([], self::storedFiles());
+
+        self::storedSet(self::DEF, 'mapping', self::NO_PARAM_MAPPING);
+        self::storedSet(self::DEF, 'key_fields', '["relation........"]');
+        TableDb::$commitFails = true;
+        try {
+            Service::startUpload($def, self::file(), AuthGetUid());
+            $this->fail('the commit fails');
+        } catch (\RuntimeException) {
+        } finally {
+            TableDb::$commitFails = false;
+        }
+        $this->assertSame(2, self::$uploads);
+        $this->assertSame([], self::storedFiles());
+        $this->assertSame([], self::runIds());
+    }
+
+    /** the switch is for the plan */
+    public function test_startUpload_disabledDefinition_queues(): void
+    {
+        $def = self::uploadDefinition(['enabled' => '']);
+
+        $this->assertSame('queued', Service::startUpload($def, self::file(), AuthGetUid())->code);
+    }
+
+    /** a run in error waits for nobody: the next file replaces it, as a planned start does */
+    public function test_startUpload_runInError_isReplaced(): void
+    {
+        $def = self::uploadDefinition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $old = Service::startUpload($def, self::file(), AuthGetUid())->runId;
+        self::storedSet($old, 'state', Run::ERROR);
+
+        $r = Service::startUpload($def, self::file(), AuthGetUid());
+
+        $this->assertSame('queued', $r->code);
+        $this->assertSame([Run::ENDED, Run::RUNNING], [self::stored($old)['state'], self::stored($r->runId)['state']]);
+        $this->assertSame([$old], json_decode(self::stored($r->runId)['replaced'], true));
+        $this->assertCount(2, self::storedFiles(), 'the old file goes when its run closes');
+    }
+
+    public function test_startUpload_replacedRun_endsWithTheUploadNote(): void
+    {
+        $def = self::uploadDefinition();
+        $old = Service::startUpload($def, self::file(), AuthGetUid())->runId;
+        self::storedSet($old, 'state', Run::ERROR);
+
+        Service::startUpload($def, self::file(), AuthGetUid());
+
+        $this->assertSame('UPLOAD_START', json_decode(self::stored($old)['progress'], true)['note']);
+    }
+
+    /** a step may be storing items: both runs would store them */
+    public function test_startUpload_workingRun_isBusy(): void
+    {
+        $def   = self::uploadDefinition();
+        $first = Service::startUpload($def, self::file(), AuthGetUid())->runId;
+
+        $r = Service::startUpload($def, self::file(), AuthGetUid());
+
+        $this->assertSame(['busy', $first, Run::RUNNING], [$r->code, $r->runId, $r->reason]);
+        $this->assertSame([$first], self::runIds());
+        $this->assertSame([Run::uploadDirOf(self::SLICE) . '/' . self::stored($first)['upload']], self::storedFiles(), 'only the file of the working run stays');
+    }
+
+    /** whoever uploaded the file goes on with its run, or ends it */
+    public function test_startUpload_editorContinuesAndEndsTheRun(): void
+    {
+        $def = self::uploadDefinition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $run = Service::startUpload($def, self::file(), AuthGetUid())->runId;
+        self::storedSet($run, 'state', Run::ERROR);
+
+        $this->assertSame('queued', Service::resume($run, AuthGetUid())->code);
+        Service::end($run, AuthGetUid());
+        $this->assertSame(Run::ENDED, self::stored($run)['state']);
+    }
+
+    /** Run in the Manager, the buttons of the detail, {import} - none has a file */
+    public function test_start_manualOfAnUploadableSource_needsAFile(): void
+    {
+        $def = self::uploadDefinition(['source' => self::THROWING_UPLOAD]);
+
+        $this->assertSame(['invalid', 'NEEDS_FILE'], self::codeOf(Service::start($def, 'run', [], 'manual', AuthGetUid())));
+        $this->assertSame(['invalid', 'NEEDS_FILE'], self::codeOf(Service::start($def, 'check', [], 'manual', AuthGetUid())));
+        $this->assertSame([], self::runIds());
+    }
+
+    public function test_start_plannedOfAnUploadableSource_needsAFile(): void
+    {
+        $def = self::uploadDefinition(['source' => self::THROWING_UPLOAD]);
+
+        $this->assertSame(['invalid', 'NEEDS_FILE'], self::codeOf(Service::start($def, 'run', [], 'plan:' . self::TASK, AuthGetUid())));
+        $this->assertSame([], self::runIds());
+    }
+
+    /** decided before the runs in the way: a planned start would end the run in error, and its file with it */
+    public function test_start_plannedOfAnUploadableSource_leavesTheErroredUploadRunAndItsFile(): void
+    {
+        $def = self::uploadDefinition();
+        $old = Service::startUpload($def, self::file(), AuthGetUid())->runId;
+        self::storedSet($old, 'state', Run::ERROR);
+        // no step for days: hanging too
+        self::storedSet($old, 'started', '1000');
+
+        $this->assertSame(['invalid', 'NEEDS_FILE'], self::codeOf(Service::start($def, 'run', [], 'plan:' . self::TASK, AuthGetUid())));
+        $this->assertSame(Run::ERROR, self::stored($old)['state']);
+        $this->assertCount(1, self::storedFiles());
     }
 
     public function test_start_disabledManualStarts(): void
@@ -1397,6 +1598,35 @@ final class ServiceTest extends TestCase
             self::runQueued();
         }
         self::assertSame('done', self::stored($r->runId)['state']);
+    }
+
+    /** a stored definition over FileSource, a source fed by an uploaded file; ImportFile stores what it is handed
+     *  @param array<string, string> $props */
+    private static function uploadDefinition(array $props = []): Definition
+    {
+        $dir = __DIR__ . '/fixtures/upload';
+        Registry::setCustomRootForTests(dirname($dir), $dir);
+        Registry::sources();   // loads the source, whose statics the tests set
+        \FileSource::$maxBytes = 100;
+        self::$uploads         = 0;
+        ImportFile::setUploadForTests(static function (array $file, string $dir, string $name): string {
+            self::$uploads++;
+            file_put_contents("$dir/$name", 'a;b');
+            return "$dir/$name";
+        });
+        return self::definition($props + ['source' => self::UPLOAD_SOURCE]);
+    }
+
+    /** @param array<string, mixed> $set  @return array<string, mixed> an entry of $_FILES */
+    private static function file(array $set = []): array
+    {
+        return $set + ['name' => 'zpravy.txt', 'type' => 'text/plain', 'tmp_name' => '/tmp/php-upload', 'error' => UPLOAD_ERR_OK, 'size' => 3];
+    }
+
+    /** @return list<string> the import files in the upload directory of SLICE */
+    private static function storedFiles(): array
+    {
+        return glob(Run::uploadDirOf(self::SLICE) . '/' . ImportFile::PREFIX . '_*') ?: [];
     }
 
     /** @param array<string, string> $props  a stored definition over ServiceSource */

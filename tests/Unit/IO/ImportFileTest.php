@@ -30,6 +30,7 @@ final class ImportFileTest extends TestCase
 
     protected function tearDown(): void
     {
+        ImportFile::setUploadForTests(null);
         foreach (glob($this->dir . '/*') ?: [] as $file) {
             unlink($file);
         }
@@ -73,6 +74,86 @@ final class ImportFileTest extends TestCase
         $name = 'importdata_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_10042026';
         symlink(__FILE__, $this->dir . '/' . $name);
         self::assertNull(ImportFile::path($this->dir, $name));
+    }
+
+    public function test_newName_matchesThePatternPathAccepts(): void
+    {
+        $name = ImportFile::newName();
+        file_put_contents($this->dir . '/' . $name, 'x');
+
+        self::assertSame(realpath($this->dir . '/' . $name), ImportFile::path($this->dir, $name));
+        self::assertNotSame($name, ImportFile::newName());
+    }
+
+    public function test_store_refusesAnUploadError(): void
+    {
+        $stored = self::recordUploads();
+
+        self::assertNull(ImportFile::store(self::upload(['error' => UPLOAD_ERR_PARTIAL]), $this->dir, 100));
+        self::assertNull(ImportFile::store(self::upload(['error' => UPLOAD_ERR_NO_FILE]), $this->dir, 100));
+        self::assertNull(ImportFile::store(['name' => 'a.xml'], $this->dir, 100), 'not an entry of $_FILES');
+        self::assertSame([], $stored->calls);
+    }
+
+    public function test_store_refusesAFileOverTheLimit(): void
+    {
+        $stored = self::recordUploads();
+
+        self::assertNull(ImportFile::store(self::upload(['size' => 101]), $this->dir, 100));
+        self::assertNull(ImportFile::store(self::upload(['size' => 0]), $this->dir, 100), 'empty');
+        self::assertSame([], $stored->calls);
+    }
+
+    /** under a name of its own, never the one the user gave */
+    public function test_store_keepsTheFileUnderAGeneratedName(): void
+    {
+        $stored = self::recordUploads();
+
+        $name = ImportFile::store(self::upload(['size' => 100]), $this->dir, 100);
+
+        self::assertNotNull($name);
+        self::assertSame([[$this->dir, $name]], $stored->calls);
+        self::assertSame("a;b\n1;2\n", ImportFile::read($this->dir, $name));
+        self::assertNull(ImportFile::store(self::upload(), '', 100), 'no upload directory');
+    }
+
+    public function test_read_refusesANameThatIsNotGenerated(): void
+    {
+        self::assertSame("a;b\n1;2\n", ImportFile::read($this->dir, self::NAME));
+        self::assertNull(ImportFile::read($this->dir, '../' . basename($this->dir) . '/' . self::NAME));
+        self::assertNull(ImportFile::read($this->dir, '/etc/passwd'));
+        self::assertNull(ImportFile::read($this->dir, 'importdata_ffffffffffffffffffffffffffffffff_10042026'), 'not there');
+    }
+
+    public function test_delete_missingFileIsFine(): void
+    {
+        ImportFile::delete($this->dir, 'importdata_ffffffffffffffffffffffffffffffff_10042026');
+        ImportFile::delete($this->dir, '../' . basename($this->dir) . '/' . self::NAME);
+        self::assertFileExists($this->dir . '/' . self::NAME, 'only a generated name is deleted');
+
+        ImportFile::delete($this->dir, self::NAME);
+        self::assertFileDoesNotExist($this->dir . '/' . self::NAME);
+    }
+
+    /** @param array<string, mixed> $set  @return array<string, mixed> an entry of $_FILES */
+    private static function upload(array $set = []): array
+    {
+        return $set + ['name' => '../../evil.php', 'type' => 'text/xml', 'tmp_name' => '/tmp/php-upload', 'error' => UPLOAD_ERR_OK, 'size' => 8];
+    }
+
+    /** stores what store() hands over as the content of the fixture file - PHP moves only a file uploaded in the request */
+    private static function recordUploads(): object
+    {
+        $stored = new class {
+            /** @var list<array{string, string}> */
+            public array $calls = [];
+        };
+        ImportFile::setUploadForTests(static function (array $file, string $dir, string $name) use ($stored): string {
+            $stored->calls[] = [$dir, $name];
+            file_put_contents("$dir/$name", "a;b\n1;2\n");
+            return "$dir/$name";
+        });
+        return $stored;
     }
 
     // a public address literal: the guard resolves host names, and the documentation ranges count as reserved

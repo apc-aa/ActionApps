@@ -108,6 +108,36 @@ final class CheckImportsTest extends TestCase
         $this->assertStringNotContainsString('s3cr3t', self::text($finding));
     }
 
+    /** no planned task replaces a run of an uploaded file - the next upload does */
+    public function test_errorRun_ofAnUploadedFile_adviceNamesTheNextUpload(): void
+    {
+        self::definition(self::DEF, 'news');
+        self::definition(self::DEF2, 'prices');
+        $run     = self::importRun(self::DEF, ['trigger' => Run::UPLOAD, 'state' => Run::ERROR, 'error_code' => 'SOURCE']);
+        $planned = self::importRun(self::DEF2, ['state' => Run::ERROR, 'error_code' => 'SOURCE']);
+
+        $findings = self::findings(time());
+
+        $this->assertStringContainsString('the next upload replaces this run', self::only($findings, "error:$run")->advice);
+        $this->assertStringNotContainsString('planned task', self::only($findings, "error:$run")->advice);
+        $this->assertStringContainsString('planned task', self::only($findings, "error:$planned")->advice);
+    }
+
+    /** a step of a run of an uploaded file fails in the queue like a step of any import, and is reported the same */
+    public function test_failedStep_ofAnUploadedFile_isReported(): void
+    {
+        self::definition(self::DEF, 'news');
+        $run = self::importRun(self::DEF, ['trigger' => Run::UPLOAD, 'upload' => 'importdata_' . str_repeat('ab', 16) . '_12022026', 'snapshot' => json_encode(['slice' => self::SLICE, 'source' => self::SOURCE, 'mapping' => '{"rows":[]}'], JSON_THROW_ON_ERROR)]);
+
+        self::runQueued();
+
+        $findings = self::findings(time());
+        $this->assertSame(Run::ERROR, self::stored($run)['state']);
+        $this->assertNotNull(self::find($findings, "error:$run"));
+        $this->assertSame(1, self::only($findings, 'logged')->count);
+        $this->assertSame(['Import_' . self::DEF], array_column(TableDb::rows('log'), 'selector'), 'under the selector of the run');
+    }
+
     public function test_stuckRun_warning(): void
     {
         self::definition(self::DEF, 'prices');

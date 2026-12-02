@@ -721,6 +721,35 @@ final class ContextTest extends TestCase
         self::assertNull($e->getPrevious());
     }
 
+    public function test_upload_returnsTheFile(): void
+    {
+        $ctx = new Context([], new BatchBudget(microtime(true) + 30), upload: static fn(): ?string => '<NewsML/>');
+
+        self::assertSame('<NewsML/>', $ctx->upload());
+    }
+
+    public function test_upload_runWithoutAFile_isRefused(): void
+    {
+        try {
+            (new Context([], new BatchBudget(microtime(true) + 30)))->upload();
+            self::fail('a run without a file');
+        } catch (SourceRefused $e) {
+            self::assertSame('NO_UPLOAD', $e->reason);
+        }
+    }
+
+    /** the servers share the upload directory with a delay: a step of the queue tries again later */
+    public function test_upload_fileNotOnDisk_isUnavailable(): void
+    {
+        $ctx = new Context([], new BatchBudget(microtime(true) + 30), upload: static fn(): ?string => null);
+        try {
+            $ctx->upload();
+            self::fail('the file is not there');
+        } catch (SourceUnavailable $e) {
+            self::assertSame('NO_UPLOAD', $e->reason);
+        }
+    }
+
     public function test_sourceFailure_isCommonParent(): void
     {
         self::assertInstanceOf(SourceFailure::class, new SourceRefused('SOURCE'));
