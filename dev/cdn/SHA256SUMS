@@ -5,6 +5,14 @@ c212f4b505a86352aed62b24a8f16f999f821ecbe6456c7f3c8a04bc87968782  npm/@popperjs/
 799aeb25cc0373fdee0e1b1db7ad6c2f6a0e058dfadaa3379689f583213190bd  npm/font-awesome@4.7.0/css/font-awesome.min.css
 ba0c59deb5450f5cb41b3f93609ee2d0d995415877ddfa223e8a8a7533474f07  npm/font-awesome@4.7.0/fonts/fontawesome-webfont.woff
 2adefcbc041e7d18fcf2d417879dc5a09997aa64d675b7a3c4b6ce33da13f3fe  npm/font-awesome@4.7.0/fonts/fontawesome-webfont.woff2
+99b95259f6d8cdaabf7fee1a93232113a5c42c2a2ee236e480fbfe2503c44763  npm/jquery-ui@1.14.2/dist/jquery-ui.min.js
+6cc3b993997771d68d08b0daaf7713101afe80c613b903d92df5c7ab56f75412  npm/jquery-ui@1.14.2/dist/themes/base/images/ui-icons_444444_256x240.png
+1236707e2452dae4dfc909e62c30f719348d863734594441787b4b25bda8e71f  npm/jquery-ui@1.14.2/dist/themes/base/images/ui-icons_555555_256x240.png
+4c9505f919ef8025219ea75b7c610a859c0cd470a879033d256eb24274c162f3  npm/jquery-ui@1.14.2/dist/themes/base/images/ui-icons_777620_256x240.png
+26410c2b41a85e74cb6383558ccc823080dcf3eff73cb8582ac35eeab97f3133  npm/jquery-ui@1.14.2/dist/themes/base/images/ui-icons_777777_256x240.png
+849ecb82887c11e620354e80b55fdaa32984b40f8e266061daa8ce8c0412fc42  npm/jquery-ui@1.14.2/dist/themes/base/images/ui-icons_cc0000_256x240.png
+d95f988ed1c82b625ba6154e0097326a22c0d3eca95c2c57266159bdfdf268c5  npm/jquery-ui@1.14.2/dist/themes/base/images/ui-icons_ffffff_256x240.png
+0bb07b014dcc118f5e98bab94cda92e630b0b9c464b1fc35a2acca752a7daf57  npm/jquery-ui@1.14.2/dist/themes/base/jquery-ui.min.css
 86346f3e414b3b52466453171abcdda46e9396c1c3ca3a783d07aa2d645c3339  npm/jquery@4.1.0/dist/jquery.min.js
 ea3f210e2dc2bba0e811377631613838087acad80d924b07ada71ea6faec9076  npm/lightgallery@2.9.0/css/lightgallery-bundle.min.css
 fefc5c0d765c26cc5a1779fe4aaab9e0dabb0c14eef068aaf1ad8804592099a1  npm/lightgallery@2.9.0/fonts/lg.woff

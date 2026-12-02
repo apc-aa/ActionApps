@@ -8193,12 +8193,12 @@ class AA_Requires {
             'aa-jslib@3'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-jquery.min.js', ['v'=>AA_JS_VERSION],false), '', ['jquery@3|jquery@4']),
             'aa-jslib@2'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-jquery.php', ['v'=>AA_JS_VERSION],false), '', ['jquery@3|jquery@4']),
             'aa-jslib@1'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-legacy.min.js', ['v'=>AA_JS_VERSION],false)),
-            'jquery-ui@1'                 => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.12.1/jquery-ui.min.js', 'sha256-KM512VNnjElC30ehFwehXjx1YCHPiQkOPmqnrWtpccM=', ['jquery@3','_css-jquery-ui@1']),
+            'jquery-ui@1'                 => new AA_Req_Lib(self::mirror('npm/jquery-ui@1.14.2/dist/jquery-ui.min.js'), '', ['jquery@3|jquery@4','_css-jquery-ui@1']),
             'jquery@3'                    => new AA_Req_Jquery(get_aa_url('javascript/jquery.min.js', ['v'=>'3.8.0'],false)),  // templates have linked this path since 2016, so jQuery 3 stays here; v = jQuery version, browsers keep it across AA releases
-            'jquery@4'                    => new AA_Req_Jquery(self::mirror('npm/jquery@4.1.0/dist/jquery.min.js')),  // only on a page which asks for it - {require:jquery@4}; jquery@3 above wins when a library of the page needs it (select2@3, jquery-ui@1, form-saver break on 4)
+            'jquery@4'                    => new AA_Req_Jquery(self::mirror('npm/jquery@4.1.0/dist/jquery.min.js')),  // only on a page which asks for it - {require:jquery@4}; jquery@3 above wins when a library of the page needs it (select2@3, form-saver break on 4)
             'vue@2'                       => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js', 'sha256-kXTEJcRFN330VirZFl6gj9+UM6gIKW195fYZeR3xDhc='),
             'vue-test@2'                  => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js', 'sha256-abdUg7JwQh4aiUJt1ZOHugkHcjE1YcPp+kFTlqeOiTY='),
-            '_css-jquery-ui@1'            => new AA_Req_Css('https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.12.1/jquery-ui.min.css', 'sha256-rByPlHULObEjJ6XQxW/flG2r+22R5dKiAoef+aXWfik='),
+            '_css-jquery-ui@1'            => new AA_Req_Css(self::mirror('npm/jquery-ui@1.14.2/dist/themes/base/jquery-ui.min.css')),  // images/ next to it: the icons the css asks for
             '_css-tableexport@5'          => new AA_Req_Css('https://cdn.jsdelivr.net/npm/tableexport@5.2.0/dist/css/tableexport.min.css', 'sha256-ljRB06PkvKJLniqOfPxxNfnIGgtF3gSWnLqYuFhWoDY='),
             '_css-tableexport@4'          => new AA_Req_Css('https://cdn.jsdelivr.net/npm/tableexport@4.0.11/dist/css/tableexport.min.css', 'sha256-nopPKGGZlhhMl96BF6etnX8zuKX2NPJbPJqZKXLtLMk='),
             '_css-dropzone@5'             => new AA_Req_Css('https://cdn.jsdelivr.net/npm/dropzone@5.9.3/dist/min/dropzone.min.css', 'sha256-n/Cuyrm+v15Nim0mJ2ZrElHlCk8raJs/57WeCsIzDr4='),

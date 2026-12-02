@@ -92,10 +92,24 @@ final class StringexpandRequiresTest extends TestCase
         self::assertStringContainsString("AA_LoadJs('load_once',AA_IsLoaded,'/aa/javascript/aajslib-jquery.min.js", $script);
     }
 
-    /** select2@3, jquery-ui@1 and form-saver's deserialize@2 call functions jQuery 4 removed. */
+    /** jQuery UI 1.14 runs on both: 3 by default, 4 where the page asks for it. */
+    public function test_getHead_jqueryUiTakesTheJqueryOfThePage(): void
+    {
+        $head = self::headOf('aa-jslib@3', 'jquery-ui@1');
+        self::assertStringContainsString('javascript/jquery.min.js', $head);
+        self::assertStringContainsString('cdn/npm/jquery-ui@1.14.2/dist/jquery-ui.min.js', $head);
+        self::assertStringContainsString('cdn/npm/jquery-ui@1.14.2/dist/themes/base/jquery-ui.min.css', $head);
+
+        $head = self::headOf('jquery@4', 'aa-jslib@3', 'jquery-ui@1');
+        self::assertStringContainsString('cdn/npm/jquery@4', $head);
+        self::assertStringNotContainsString('javascript/jquery.min.js', $head);
+        self::assertStringContainsString('cdn/npm/jquery-ui@1.14.2/dist/jquery-ui.min.js', $head);
+    }
+
+    /** select2@3 and form-saver's deserialize@2 call functions jQuery 4 removed. */
     public function test_getHead_libraryNeedingJquery3KeepsIt(): void
     {
-        foreach (['select2@3', 'jquery-ui@1', 'form-saver@1'] as $needs_jquery3) {
+        foreach (['select2@3', 'form-saver@1'] as $needs_jquery3) {
             $head = self::headOf('jquery@4', 'aa-jslib@3', $needs_jquery3);
             self::assertStringContainsString('javascript/jquery.min.js', $head, $needs_jquery3);
             self::assertStringNotContainsString('cdn/npm/jquery@4', $head, $needs_jquery3);
