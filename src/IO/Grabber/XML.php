@@ -187,7 +187,7 @@ class XML extends AbstractGrabber
     }
 
     /** a login page or a proxy error instead of the data must not fill the log with libxml warnings */
-    private static function parseQuietly(string $data): ?\SimpleXMLElement
+    protected static function parseQuietly(string $data): ?\SimpleXMLElement
     {
         $previous = libxml_use_internal_errors(true);
         try {

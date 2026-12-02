@@ -590,7 +590,7 @@ final class GrabberHttpTest extends TestCase
     /** every grabber in src/IO/Grabber, so a new one is checked too */
     public static function grabbers(): array
     {
-        $via   = [CSV::class => true, XML::class => true, JsonLD::class => true, 'AA\IO\Grabber\SOAP' => true];
+        $via   = [CSV::class => true, XML::class => true, JsonLD::class => true, 'AA\IO\Grabber\SOAP' => true, 'AA\IO\Grabber\CtkNewsML' => true];
         $cases = [];
         foreach (glob(dirname(__DIR__, 4) . '/src/IO/Grabber/*.php') ?: [] as $file) {
             $class = 'AA\IO\Grabber\\' . basename($file, '.php');

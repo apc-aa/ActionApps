@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NewsML>
+  <NewsItem>
+    <NewsManagement>
+      <ThisRevisionCreated>20261201T093000+01:00</ThisRevisionCreated>
+    </NewsManagement>
+    <NewsComponent>
+      <NewsLines>
+        <Headline>Brněnská knihovna prodlouží otevírací dobu</Headline>
+      </NewsLines>
+    </NewsComponent>
+    <DescriptiveMetadata>
+      <Location>
+        <Property FormalName="Country" Value="CZ"/>
+        <Property FormalName="City" Value="Brno"/>
+      </Location>
+    </DescriptiveMetadata>
+    <ContentItem>
+      <DataContent>
+        <body>
+          <p>Knihovna bude od ledna otevřená až do osmi večer.</p>
+          <p>Čtenáři si změnu vyžádali v anketě, říká ředitelka.</p>
+        </body>
+      </DataContent>
+    </ContentItem>
+  </NewsItem>
+  <NewsItem>
+    <NewsManagement>
+      <ThisRevisionCreated>20261201T101500+01:00</ThisRevisionCreated>
+    </NewsManagement>
+    <NewsComponent>
+      <NewsLines>
+        <Headline>Vláda projedná rozpočet na příští rok</Headline>
+      </NewsLines>
+    </NewsComponent>
+    <DescriptiveMetadata>
+      <Location>
+        <Property FormalName="Country" Value="CZ"/>
+      </Location>
+    </DescriptiveMetadata>
+    <ContentItem>
+      <DataContent>
+        <body>
+          <p>Jednání začne ve středu ráno.</p>
+        </body>
+      </DataContent>
+    </ContentItem>
+  </NewsItem>
+  <NewsItem>
+    <NewsManagement>
+      <ThisRevisionCreated>20261201T120000+01:00</ThisRevisionCreated>
+    </NewsManagement>
+    <NewsComponent>
+      <NewsLines>
+        <Headline>Ústecký zoopark ukáže mláďata žirafy</Headline>
+      </NewsLines>
+    </NewsComponent>
+    <DescriptiveMetadata>
+      <Location>
+        <Property FormalName="City" Value="Ústí nad Labem"/>
+      </Location>
+    </DescriptiveMetadata>
+    <ContentItem>
+      <DataContent>
+        <body>
+          <p>Návštěvníci uvidí mláďata od soboty.</p>
+          <p>Více na <span class="linkTagNoBg"><a href="https://www.example.org/zoo">stránkách zoo</a><i class="icon-ico-arrow-up icon"/></span> v sekci novinky.</p>
+        </body>
+      </DataContent>
+    </ContentItem>
+  </NewsItem>
+</NewsML>
