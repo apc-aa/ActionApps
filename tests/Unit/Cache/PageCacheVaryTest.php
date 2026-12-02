@@ -315,7 +315,7 @@ final class PageCacheVaryTest extends TestCase
     private const COOKIE_ALLOWED = [
         'src/Cache/PageCache.php'           => [6, 'the tracker itself; server() refuses HTTP_COOKIE'],
         'src/Optimize/CheckCookieReads.php' => [1, 'the detector'],
-        'include/phplib.php'                => [3, 'the session; its user is keyed as $auth4cache'],
+        'include/phplib.php'                => [2, 'the session; its user is keyed as $auth4cache'],
         'modules/site/site.php'             => [1, 'debug log'],
         'include/locsess.php'               => [4, 'aa_debug -> AA::$debug, never stored; AA_Session -> login for ?debug turns storing off; AA_Session -> pageOpenVisitor(): the login, in the site key as $auth4cache, and forget() drops the cookie of an ended session'],
         'include/util.php'                  => [2, 'debug() log switch; Authorization header'],
