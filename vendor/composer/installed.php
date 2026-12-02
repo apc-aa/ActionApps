@@ -312,9 +312,9 @@
             'dev_requirement' => false,
         ),
         'symfony/http-client' => array(
-            'pretty_version' => 'v7.4.23',
-            'version' => '7.4.23.0',
-            'reference' => 'ed012bfca0f7b45d97016efcdf9b0639c52a1722',
+            'pretty_version' => 'v7.4.25',
+            'version' => '7.4.25.0',
+            'reference' => 'fe047cdc68aee54b315b2f142ab4c0e9c705cefc',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/http-client',
             'aliases' => array(),

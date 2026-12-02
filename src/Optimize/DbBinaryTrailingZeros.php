@@ -89,9 +89,9 @@ class DbBinaryTrailingZeros extends AbstractOptimize
      */
     public function repair(): bool
     {
-        $this->_fixTable('change', 'id', "varbinary(32)  NOT NULL default ''");
-        $this->_fixTable('change', 'resource_id', "varbinary(32)  NOT NULL default ''");
-        $this->_fixTable('change_record', 'change_id', "varbinary(32)  NOT NULL default ''");
+        $this->_fixTable('change', 'id', "varbinary(32)  NOT NULL");
+        $this->_fixTable('change', 'resource_id', "varbinary(32)  NOT NULL");
+        $this->_fixTable('change_record', 'change_id', "varbinary(32)  NOT NULL");
         $this->_fixTable('change_record', 'selector', "varbinary(255) default NULL");
         $this->_fixTable('central_conf', 'dns_conf', "varbinary(255) NOT NULL default ''");
         $this->_fixTable('central_conf', 'dns_web', "varbinary(15)  NOT NULL default ''");
@@ -118,8 +118,8 @@ class DbBinaryTrailingZeros extends AbstractOptimize
         $this->_fixTable('central_conf', 'FILEMAN_BASE_URL', "varbinary(255) NOT NULL default ''");
         $this->_fixTable('central_conf', 'AA_ADMIN_USER', "varbinary(30)  NOT NULL default ''");
         $this->_fixTable('central_conf', 'AA_ADMIN_PWD', "varbinary(1024) NOT NULL default ''");   // an encrypted login token
-        $this->_fixTable('content', 'item_id', "varbinary(16)  NOT NULL default ''");
-        $this->_fixTable('content', 'field_id', "varbinary(16)  NOT NULL default ''");
+        $this->_fixTable('content', 'item_id', "varbinary(16)  NOT NULL");
+        $this->_fixTable('content', 'field_id', "varbinary(16)  NOT NULL");
         $this->_fixTable('discussion', 'id', "varbinary(16)  NOT NULL default ''");
         $this->_fixTable('discussion', 'parent', "varbinary(16)  NOT NULL default ''");
         $this->_fixTable('discussion', 'item_id', "varbinary(16)  NOT NULL default ''");
@@ -145,12 +145,12 @@ class DbBinaryTrailingZeros extends AbstractOptimize
         $this->_fixTable('field', 'content_id', "varbinary(16)  default NULL");
         $this->_fixTable('jump', 'slice_id', "varbinary(16)  NOT NULL default ''");
         $this->_fixTable('jump', 'dest_slice_id', "varbinary(16)  NOT NULL default ''");
-        $this->_fixTable('object_float', 'object_id', "varbinary(32)  NOT NULL default ''");
-        $this->_fixTable('object_float', 'property', "varbinary(32)  NOT NULL default ''");
-        $this->_fixTable('object_integer', 'object_id', "varbinary(32)  NOT NULL default ''");
-        $this->_fixTable('object_integer', 'property', "varbinary(32)  NOT NULL default ''");
-        $this->_fixTable('object_text', 'object_id', "varbinary(32)  NOT NULL default ''");
-        $this->_fixTable('object_text', 'property', "varbinary(32)  NOT NULL default ''");
+        $this->_fixTable('object_float', 'object_id', "varbinary(32)  NOT NULL");
+        $this->_fixTable('object_float', 'property', "varbinary(32)  NOT NULL");
+        $this->_fixTable('object_integer', 'object_id', "varbinary(32)  NOT NULL");
+        $this->_fixTable('object_integer', 'property', "varbinary(32)  NOT NULL");
+        $this->_fixTable('object_text', 'object_id', "varbinary(32)  NOT NULL");
+        $this->_fixTable('object_text', 'property', "varbinary(32)  NOT NULL");
         $this->_fixTable('pagecache', 'id', "varbinary(32)  NOT NULL default ''");
         $this->_fixTable('pagecache_str2find', 'pagecache_id', "varbinary(32)  NOT NULL default ''");
         $this->_fixTable('polls', 'id', "varbinary(32)  NOT NULL default ''");
@@ -214,7 +214,7 @@ class DbBinaryTrailingZeros extends AbstractOptimize
                 $this->_fixTable('offline','id',"varbinary(16) NOT NULL default ''");
                 $this->_fixTable('offline','digest',"varbinary(32)  NOT NULL default ''");
                 $this->_fixTable('perms','objectid',"varbinary(32)  NOT NULL default ''");
-                $this->_fixTable('perms','userid',"varbinary(32)  NOT NULL default '0'");
+                $this->_fixTable('perms','userid',"varbinary(32)  NOT NULL");
                 $this->_fixTable('perms','perm',"varbinary(32)  NOT NULL default ''");
                 $this->_fixTable('slice_owner','id',"varbinary(16) NOT NULL default ''");
                 $this->_fixTable('users','type',"varbinary(10) NOT NULL default ''");

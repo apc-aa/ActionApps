@@ -18,6 +18,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "e.g. %1" => "np. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Zaznaczone – wizyta pod adresem z pola „Alternatywny URL” jest trwale przekierowywana (301) na tę samą stronę pod URL witryny, więc każda strona ma jeden adres. Wysłane formularze (POST) nie są przekierowywane. Postać URL witryny z www. pozostaje w gestii serwera WWW.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Każde zadanie jest osobnym przebiegiem; przebiegi biegną obok siebie, w dowolnej kolejności. Każde AA uruchamia zadanie w swojej wersji; AA, które go nie ma, zgłosi to.", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "Przebieg trwa w kolejce zadań tej instalacji AA – możesz zamknąć tę stronę.", // ai 2026-11
@@ -16461,7 +16462,7 @@ return [
 "Other parameters (the type does not describe them)" => "Inne parametry (typ ich nie opisuje)", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "np. %1", // ai 2026-11
+"e.g." => "np.", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(domyślnie)", // ai 2026-11

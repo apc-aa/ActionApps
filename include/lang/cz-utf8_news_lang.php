@@ -26,6 +26,25 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "The views of this slice now work only inside pages." => "Pohledy tohoto webíku nyní fungují jen uvnitř stránek.", // ai 2026-11
+// "The views of this slice are shown by their own addresses again." => "Pohledy tohoto webíku se opět zobrazují i na vlastních adresách.", // ai 2026-11
+// "only inside pages" => "jen uvnitř stránek", // ai 2026-11
+// "The views of this slice work only inside pages and other templates ({view:...}, {view.php?...}). Their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing." => "Pohledy tohoto webíku fungují jen uvnitř stránek a jiných šablon ({view:...}, {view.php?...}). Jejich vlastní adresy (view.php?vid=..., jsview.php?vid=...) nezobrazí nic.", // ai 2026-11
+// "Every view of this slice is also shown by its own address (view.php?vid=..., jsview.php?vid=...), unless the view is set otherwise." => "Každý pohled tohoto webíku se zobrazuje i na vlastní adrese (view.php?vid=..., jsview.php?vid=...), pokud pohled nemá nastaveno jinak.", // ai 2026-11
+// "Name of the view, usable instead of its number: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (also fview, dview). The name is looked up in the slices of the site or of the page, so a URL that loads view.php directly (lazy, AJAX) still needs the number. Use only small letters and _, starting with a letter." => "Název pohledu, použitelný místo jeho čísla: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (také fview, dview). Název se hledá ve webících webu nebo stránky, takže URL, která načítá view.php přímo (lazy, AJAX), stále potřebuje číslo. Používejte jen malá písmena a _, na začátku písmeno.", // ai 2026-11
+// "The conditions of the view, each under its name: a number, or up to 6 small letters and digits. A call gives a condition its value by the name: cmd[]=c-1-value, cmd[]=c-author-value. A name used twice or not allowed is replaced by a number. With more fields in one condition, the condition holds when any of the fields matches. A condition without a value waits for the value of the call - without it, it is left out. A dash in a value of a call is written twice (c-4-2020--05)." => "Podmínky pohledu, každá pod svým názvem: číslo, nebo až 6 malých písmen a číslic. Volání dá podmínce hodnotu podle názvu: cmd[]=c-1-value, cmd[]=c-author-value. Název použitý dvakrát nebo nepovolený se nahradí číslem. Při více políčkách v jedné podmínce platí podmínka, když vyhovuje kterékoli z políček. Podmínka bez hodnoty čeká na hodnotu z volání - bez ní se vynechá. Pomlčka v hodnotě volání se píše dvakrát (c-4-2020--05).", // ai 2026-11
+// "The value a condition works with is in the alias _#C_ followed by the name in capitals, filled with _ to ten characters: _#C_AUTHOR, _#C_1_____. A name whose alias the slice has for a field is replaced by a number. The value may come from the call (a URL): print it as {safe:{_#C_AUTHOR}} - with the inner braces, without them it is not escaped." => "Hodnota, se kterou podmínka pracuje, je v aliasu _#C_ následovaném názvem velkými písmeny, doplněným znaky _ na deset znaků: _#C_AUTHOR, _#C_1_____. Název, jehož alias má webík pro nějaké políčko, se nahradí číslem. Hodnota může pocházet z volání (z URL): vypište ji jako {safe:{_#C_AUTHOR}} - s vnitřními závorkami, bez nich se neescapuje.", // ai 2026-11
+// "An expression that decides whether the view shows anything. When it gives no text (the rule of {ifset:...}), the view lists nothing, asks the database for no items and shows the code below instead. Empty - always shown. Example: {qs:id} - only when the address has the parameter id. Asked for by its own address (view.php), a view with a condition is not stored in the page cache." => "Výraz, který rozhoduje, zda pohled něco zobrazí. Když nevrátí žádný text (pravidlo {ifset:...}), pohled nic nevypíše, nežádá databázi o žádné články a místo toho zobrazí kód níže. Prázdné - zobrazí se vždy. Příklad: {qs:id} - jen když adresa obsahuje parametr id. Pohled s podmínkou volaný vlastní adresou (view.php) se neukládá do cache stránek.", // ai 2026-11
+// "Be careful with this. It really logs every view use! Good for debugging and checking, if disabled view is not used anymore..." => "S tímto opatrně. Opravdu se loguje každé použití pohledu! Hodí se pro ladění a kontrolu, zda se vypnutý pohled už nepoužívá...",
+// "For a view you think nobody uses. It works as before; its first use is written to the log (\"Last from log\" below shows when and on which page) and unchecks this box. A view still checked after some months is safe to disable or delete. A page served from the cache does not use the view." => "Pro pohled, o kterém si myslíte, že ho nikdo nepoužívá. Funguje jako dosud; jeho první použití se zapíše do logu („Poslední z logu“ níže ukazuje kdy a na které stránce) a toto zaškrtnutí zruší. Pohled, který je i po několika měsících stále zaškrtnutý, lze bezpečně vypnout nebo smazat. Stránka servírovaná z cache pohled nepoužívá.", // ai 2026-11
+// "The output is never stored in the page cache, so every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. A whole page that includes such a view is not cached either, so it is slower for every visitor." => "Výstup se nikdy neukládá do cache stránek, takže každý požadavek pohled spustí znovu - pro pohled, který něco dělá (posílá e-mail, počítá) nebo musí být vždy aktuální. Ani celá stránka, která takový pohled obsahuje, se neukládá do cache, takže je pro každého návštěvníka pomalejší.", // ai 2026-11
+// "The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. The same can be set for all views of the slice on the list of views, or for all slices of a site in the settings of the site. A refused call is listed in State Check." => "Pohled funguje jen uvnitř stránek a jiných šablon ({view:...}, {view.php?...}). Jeho vlastní adresa (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) nezobrazí nic a vrátí 404. Nezaškrtávejte u pohledu, který stránka načítá jeho adresou (AJAX, líné načítání, include ve stránce .shtml), ani u RSS a jiných feedů. Totéž lze nastavit pro všechny pohledy webíku v seznamu pohledů nebo pro všechny webíky webu v nastavení webu. Odmítnuté volání se zobrazí v Kontrole stavu.", // ai 2026-11
+// "if 'Accept {xpage}', no need to pass page-{xpage} param to the view<br>if 'Use infinite...' the invisible scroller is added to the view and the content is loaded by AJAX by observing the scroll position" => "při 'Přijímat {xpage}' není třeba pohledu předávat parametr page-{xpage}<br>při 'Použít nekonečné...' se do pohledu přidá neviditelný scroller a obsah se načítá AJAXem podle pozice rolování",
+// "use {#} if you do not want print anything" => "použijte {#}, pokud nechcete tisknout nic",
+// "Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, its slice or a site using the slice lets views work only inside pages - with the page that asked." => "Vypíše pohledy, o které byl view.php nebo jsview.php v posledních 30 dnech požádán a nezobrazil je, protože pohled, jeho webík nebo web používající tento webík nechává pohledy fungovat jen uvnitř stránek - spolu se stránkou, která o ně žádala.", // ai 2026-11
+// "the slice %1 (list of its views)" => "webík %1 (seznam jeho pohledů)", // ai 2026-11
+// "Views of the slice" => "Pohledy webíku", // ai 2026-11
+// "e.g. %1" => "např. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Zaškrtnuto - návštěva na adrese z „Alternativní URL“ se trvale přesměruje (301) na tutéž stránku na URL webu, takže každá stránka má jednu adresu. Odeslání formulářů (POST) se nepřesměrovává. Variantu URL webu s www. řeší webový server.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Každá úloha je samostatný běh; běhy probíhají souběžně, v libovolném pořadí. Každé AA spustí úlohu ve své verzi; AA, které ji nemá, to oznámí.", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "Běh pokračuje ve frontě úloh tohoto AA - stránku můžete zavřít.", // ai 2026-11
@@ -481,7 +500,6 @@ return [
 "never" => "nikdy",
 
 // admin/aa_cron.php, row 100
-// admin/se_views.php, row 139
 // include/field.class.php, row 770
 // src/Util/Adminlink.php, row 31
 "disabled" => "vypnuto",
@@ -567,7 +585,6 @@ return [
 // admin/se_profile.php, row 75
 // admin/se_sets.php, row 82
 // admin/se_users.php, row 161
-// admin/se_views.php, row 86
 // admin/search_replace.php, row 122
 // admin/slicedel2.php, row 70
 // admin/slicedit.php, row 194
@@ -646,8 +663,8 @@ return [
 // admin/console.php, row 66
 // admin/se_fields.php, row 384
 // admin/se_statistics.php, row 82
-// admin/se_views.php, row 165
-// include/formutil.php, row 1479, 1482, 2068
+// admin/se_views.php, row 175
+// include/formutil.php, row 1479, 1482, 2071
 // src/Widget/FilWidget.php, row 157, 243
 // src/Widget/FldWidget.php, row 156
 "Show" => "Zobrazit",
@@ -723,11 +740,12 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 109
 // src/Optimize/CheckUploadRefusals.php, row 106
 // src/Optimize/CheckUserAliasFunctionLog.php, row 75
-// src/Optimize/CheckViewDirectRefusals.php, row 105
+// src/Optimize/CheckViewDirectRefusals.php, row 102
 // src/Optimize/CheckViewSliceRefusals.php, row 167, 199
 "Log rows" => "Záznamy logu", // ai 2026-10
 
 // admin/aa_security.php, row 140
+// src/Manageraction/View_Flag.php, row 54
 "On" => "Zapnuto", // ai 2026-10
 
 // admin/aa_security.php, row 143
@@ -1094,7 +1112,7 @@ return [
 // include/itemfunc.php, row 197
 // include/logs.php, row 1229
 // include/menu.php, row 134
-// include/slice.class.php, row 649
+// include/slice.class.php, row 648
 // include/sliceadd.php, row 54, 79
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
@@ -1271,7 +1289,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 306
 // include/menu_util.php, row 630
-// include/stringexpand.php, row 10309, 10388
+// include/stringexpand.php, row 10310, 10389
 "Send" => "Pošli",
 
 // admin/anonym_wizard.php, row 151
@@ -1340,6 +1358,7 @@ return [
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
+// src/Search/ConditionsInput.php, row 35, 54
 // src/Util/ChangesMonitor.php, row 450
 "Field" => "Políčko",
 
@@ -1455,7 +1474,7 @@ return [
 
 // admin/discedit.php, row 170
 // admin/related_sel.php, row 170
-// admin/se_views.php, row 153
+// admin/se_views.php, row 161
 // src/Import/DetailPage.php, row 337
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
@@ -1466,12 +1485,12 @@ return [
 
 // admin/discedit.php, row 199
 // admin/prev_navigation.php, row 47
-// admin/se_views.php, row 164
+// admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
 // admin/um_uedit.php, row 277
 // include/field.class.php, row 752
 // include/filedit.php, row 113
-// include/formutil.php, row 1825, 3435
+// include/formutil.php, row 1828, 3440
 // include/metabase.class.php, row 1614
 // include/mlx.php, row 371
 // include/statestore.php, row 1208
@@ -1488,14 +1507,14 @@ return [
 // admin/se_inter_export.php, row 132
 // admin/se_inter_import.php, row 82, 103
 // admin/se_showif.php, row 187
-// admin/se_views.php, row 167
+// admin/se_views.php, row 177
 // admin/slicedel.php, row 71
 // admin/um_gedit.php, row 237
 // admin/um_passkeys.php, row 158
 // admin/um_uedit.php, row 280
 // central/include/actionapps.class.php, row 274
 // include/field.class.php, row 756
-// include/formutil.php, row 1836, 1973
+// include/formutil.php, row 1839, 1976
 // include/menu_util.php, row 61
 // include/profile.php, row 70
 // include/searchbar.class.php, row 1126
@@ -1790,7 +1809,7 @@ return [
 // admin/se_admin.php, row 101
 // admin/se_compact.php, row 128
 // admin/se_fulltext.php, row 107
-// admin/se_view.php, row 175, 405
+// admin/se_view.php, row 175, 421
 "Can't change slice settings" => "Nepodařilo se změnit nastavení webíku",
 
 // admin/se_admin.php, row 113
@@ -1844,7 +1863,7 @@ return [
 // admin/se_admin.php, row 241
 // admin/se_compact.php, row 269
 // admin/se_fulltext.php, row 232
-// admin/se_view.php, row 663
+// admin/se_view.php, row 701
 "Use these aliases for database fields" => "Použij následující aliasy databázových polí",
 
 // admin/se_compact.php, row 84
@@ -1932,7 +1951,7 @@ return [
 // admin/se_constant.php, row 189, 392
 // admin/se_showif.php, row 162
 // admin/se_users.php, row 205
-// admin/se_views.php, row 151
+// admin/se_views.php, row 157
 // admin/um_gedit.php, row 316, 319
 // admin/um_passkeys.php, row 149, 153
 // central/installapp.php, row 831, 846
@@ -1948,6 +1967,7 @@ return [
 // src/Optimize/AbstractOptimize.php, row 176
 // src/Optimize/CheckRequiredSettings.php, row 69
 // src/Optimize/CheckServerRefusals.php, row 67
+// src/Search/ConditionsInput.php, row 35
 "Name" => "Jméno",
 
 // admin/se_constant.php, row 190, 393
@@ -1958,6 +1978,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
+// src/Search/ConditionsInput.php, row 36, 64
 "Value" => "Hodnota",
 
 // admin/se_constant.php, row 191, 394
@@ -2349,7 +2370,7 @@ return [
 // admin/se_export.php, row 164
 // admin/se_history.php, row 142
 // admin/se_users.php, row 205
-// admin/se_views.php, row 152
+// admin/se_views.php, row 158
 // admin/sliceexp_text.php, row 365
 // central/installapp.php, row 831, 1271
 // include/exporter.class.php, row 537
@@ -2384,6 +2405,7 @@ return [
 "conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "podmínky jsou ve tvaru \"d-...\" nebo \"conds[]\" - například:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (výchozím operátorem je zde RLIKE!)",
 
 // admin/se_export.php, row 168
+// admin/se_view.php, row 583
 // include/exporter.class.php, row 554
 // include/searchlib.php, row 1175
 "Sort" => "Řazení",
@@ -2488,7 +2510,6 @@ return [
 "Required" => "Povinná",
 
 // admin/se_fields.php, row 386
-// admin/se_view.php, row 232
 // include/stringexpand.php, row 113
 "Aliases" => "Aliasy",
 
@@ -2508,7 +2529,7 @@ return [
 // admin/um_gedit.php, row 297
 // admin/um_uedit.php, row 411
 // central/include/actionapps.class.php, row 279
-// include/formutil.php, row 206, 2993
+// include/formutil.php, row 206, 2998
 // modules/jump/modedit.php, row 193
 // src/Import/DetailCatalog.php, row 179
 "Update" => "Změnit",
@@ -2694,8 +2715,8 @@ return [
 "Update & Edit" => "Změnit a editovat dále",
 
 // admin/se_inputform.php, row 394
-// admin/se_view.php, row 562
-// include/slice.class.php, row 1500
+// admin/se_view.php, row 560
+// include/slice.class.php, row 1494
 "Show History" => "Zobrazit historii",
 
 // admin/se_inputform.php, row 398
@@ -2747,7 +2768,7 @@ return [
 // admin/se_inputform.php, row 475
 // admin/sliceimp.php, row 436
 // include/form.class.php, row 474, 476
-// include/formutil.php, row 225, 3003
+// include/formutil.php, row 225, 3008
 "Insert" => "Vložit",
 
 // admin/se_inputform.php, row 478
@@ -3438,7 +3459,7 @@ return [
 "Save the changes to this condition. They apply to every field that uses it." => "Uložit změny této podmínky. Platí pro všechna políčka, která ji používají.", // ai 2026-11
 
 // admin/se_showif.php, row 186
-// admin/se_view.php, row 563
+// admin/se_view.php, row 561
 "Save as new" => "Uložit jako nový",
 
 // admin/se_showif.php, row 186
@@ -3451,7 +3472,7 @@ return [
 "Delete the condition? The fields that use it will be shown always." => "Smazat podmínku? Políčka, která ji používají, se budou zobrazovat vždy.", // ai 2026-11
 
 // admin/se_showif.php, row 191
-// include/formutil.php, row 223, 228, 3016, 3020
+// include/formutil.php, row 223, 228, 3021, 3025
 // include/searchbar.class.php, row 771
 // src/Widget/LupWidget.php, row 118
 "Cancel" => "Storno",
@@ -3584,6 +3605,9 @@ return [
 // admin/se_view.php, row 208
 "grouping by an alias is slow as well - the alias is computed for all the items of the listing" => "seskupení podle aliasu je také pomalé - alias se počítá pro všechny články výpisu", // ai 2026-11
 
+// admin/se_view.php, row 232
+"Aliases (careful - slow)" => "Aliasy (pozor - pomalé)", // ai 2026-11
+
 // admin/se_view.php, row 245
 "Ascending (numeric)" => "Vzestupně (číselně)",
 
@@ -3593,112 +3617,135 @@ return [
 // admin/se_view.php, row 250
 "you can sort items by alias instead of fields, but it is very slow (computed for all the items)" => "články můžete řadit podle aliasu místo políček, je to ale velmi pomalé (počítá se pro všechny články)",
 
-// admin/se_view.php, row 314
-// admin/se_views.php, row 57
+// admin/se_view.php, row 297
+// src/Util/Paramwizard.php, row 175
+"more" => "více", // ai 2026-11
+
+// admin/se_view.php, row 323
+// admin/se_views.php, row 54
+// src/Manageraction/View_Flag.php, row 62
 "You do not have permission to change views" => "Nemáte právo měnit pohledy",
 
-// admin/se_view.php, row 352
+// admin/se_view.php, row 368
 "A condition was not read - its field or operator is not allowed here - so the view was not saved. The conditions are shown as they are stored." => "Jedna podmínka nebyla načtena - její políčko nebo operátor zde není povolen - proto pohled nebyl uložen. Podmínky jsou zobrazeny tak, jak jsou uložené.", // ai 2026-11
 
-// admin/se_view.php, row 409
+// admin/se_view.php, row 425
 // admin/sliceimp_xml.php, row 260
 "Can't insert into view." => "Nemohu vložit do view.",
 
-// admin/se_view.php, row 424
+// admin/se_view.php, row 440
 "View successfully changed" => "Pohled byl úspěšně změněn",
 
-// admin/se_view.php, row 549
-// admin/se_views.php, row 117
+// admin/se_view.php, row 551
+// admin/se_views.php, row 104
 "Admin - design View" => "Správa webíku - definice Pohledu",
 
-// admin/se_view.php, row 571
+// admin/se_view.php, row 569
 "Defined Views" => "Definované pohledy",
 
-// admin/se_view.php, row 607
-// admin/se_views.php, row 165
+// admin/se_view.php, row 583
+"Grouping" => "",
+
+// admin/se_view.php, row 583
+// include/constants.php, row 909
+"Calendar" => "Kalendář",
+
+// admin/se_view.php, row 583
+// src/Optimize/CheckAlerts.php, row 173
+"Selection" => "Výběr", // ai 2026-10
+
+// admin/se_view.php, row 583
+// include/constants.php, row 660
+"Show only if" => "Zobrazit, jen pokud", // ai 2026-11
+
+// admin/se_view.php, row 583
+// include/menu_util.php, row 632
+// src/Import/Definition.php, row 87
+"Settings" => "Nastavení",
+
+// admin/se_view.php, row 594
+// include/searchbar.class.php, row 54
+// src/AA_Plannedtask.php, row 72, 182
+"Condition" => "Podmínka",
+
+// admin/se_view.php, row 644
+// admin/se_views.php, row 175
 "show this view" => "zobraz pohled",
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1811, 1889, 1893, 1895
+// include/slice.class.php, row 1877, 1881, 1883
 // include/stringexpand.php, row 1891
 "No" => "Ne",
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 "Accept {xpage}" => "Přijímat {xpage}",
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 "Use infinite scrolling" => "Použít nekonečné rolování",
 
-// admin/se_view.php, row 681
+// admin/se_view.php, row 719
 "To include view in your sitemodule webpage use" => "Pro zahrnutí pohledu do stránky site modulu použijte",
 
-// admin/se_view.php, row 687
+// admin/se_view.php, row 725
 "See documentation" => "Viz dokumentace",
 
-// admin/se_view.php, row 691
+// admin/se_view.php, row 729
 "Last from log" => "Poslední z logu",
 
-// admin/se_views.php, row 74
+// admin/se_views.php, row 71
 "View successfully deleted" => "Pohled by úspěšně smazán",
 
-// admin/se_views.php, row 76
+// admin/se_views.php, row 73
 "The view was not found in this slice." => "Pohled v tomto webíku nebyl nalezen.", // ai 2026-10
 
-// admin/se_views.php, row 84
-"The views of this slice now work only inside pages." => "Pohledy tohoto webíku nyní fungují jen uvnitř stránek.", // ai 2026-11
+// admin/se_views.php, row 131
+"conditional" => "",
 
-// admin/se_views.php, row 84
-"The views of this slice are shown by their own addresses again." => "Pohledy tohoto webíku se opět zobrazují i na vlastních adresách.", // ai 2026-11
+// admin/se_views.php, row 132
+"not cached" => "",
 
-// admin/se_views.php, row 139
+// admin/se_views.php, row 133
 "not used since marked" => "nepoužit od označení", // ai 2026-11
 
-// admin/se_views.php, row 139
-"only inside pages" => "jen uvnitř stránek", // ai 2026-11
+// admin/se_views.php, row 159, 171
+// include/constants.php, row 667
+"Disabled view" => "Vypnutý pohled",
 
-// admin/se_views.php, row 166, 255
+// admin/se_views.php, row 160, 172
+// include/constants.php, row 681
+"Only inside pages" => "Jen uvnitř stránek", // ai 2026-11
+
+// admin/se_views.php, row 176, 261
 "Create new view from this one" => "Vytvořit z tohoto pohledu nový",
 
-// admin/se_views.php, row 166, 235, 255
-// include/formutil.php, row 1822, 1829
+// admin/se_views.php, row 176, 241, 261
+// include/formutil.php, row 1825, 1832
 // src/Import/DetailPage.php, row 353, 706
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Nový",
 
-// admin/se_views.php, row 167
+// admin/se_views.php, row 177
 "Are you sure you want to delete selected view?" => "Víte určitě, že chcete smazat zvolený pohled?",
 
-// admin/se_views.php, row 200
-// include/slice.class.php, row 1811, 1893
+// admin/se_views.php, row 210
+// include/slice.class.php, row 1881
 "Views only inside pages" => "Pohledy jen uvnitř stránek", // ai 2026-11
 
-// admin/se_views.php, row 202
-"The views of this slice work only inside pages and other templates ({view:...}, {view.php?...}). Their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing." => "Pohledy tohoto webíku fungují jen uvnitř stránek a jiných šablon ({view:...}, {view.php?...}). Jejich vlastní adresy (view.php?vid=..., jsview.php?vid=...) nezobrazí nic.", // ai 2026-11
-
-// admin/se_views.php, row 203
-"Every view of this slice is also shown by its own address (view.php?vid=..., jsview.php?vid=...), unless the view is set otherwise." => "Každý pohled tohoto webíku se zobrazuje i na vlastní adrese (view.php?vid=..., jsview.php?vid=...), pokud pohled nemá nastaveno jinak.", // ai 2026-11
-
-// admin/se_views.php, row 204
+// admin/se_views.php, row 211
 "The site %1 uses this slice and lets views work only inside pages, so the addresses show nothing whatever is set here." => "Web %1 používá tento webík a nechává pohledy fungovat jen uvnitř stránek, takže adresy nezobrazí nic, ať je zde nastaveno cokoli.", // ai 2026-11
 
-// admin/se_views.php, row 205
+// admin/se_views.php, row 212
 "Before you switch it on, check that no page loads a view of this slice by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is one of the views. A refused call is listed in State Check." => "Než to zapnete, ověřte, že žádná stránka nenačítá pohled tohoto webíku jeho adresou (AJAX, líné načítání, include ve stránce .shtml) a že žádný RSS ani jiný feed není jedním z pohledů. Odmítnuté volání se zobrazí v Kontrole stavu.", // ai 2026-11
 
-// admin/se_views.php, row 206
-"Show views by their addresses again" => "Znovu zobrazovat pohledy na jejich adresách", // ai 2026-11
-
-// admin/se_views.php, row 206
-"Let views work only inside pages" => "Nechat pohledy fungovat jen uvnitř stránek", // ai 2026-11
-
-// admin/se_views.php, row 225
+// admin/se_views.php, row 231
 "Create new view" => "Vytvořit nový pohled",
 
-// admin/se_views.php, row 228
+// admin/se_views.php, row 234
 "by&nbsp;type:" => "dle&nbsp;typu:",
 
-// admin/se_views.php, row 240
+// admin/se_views.php, row 246
 "by&nbsp;template:" => "dle&nbsp;šablony:",
 
 // admin/search_replace.php, row 81, 127
@@ -3715,7 +3762,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 832
-// include/slice.class.php, row 751
+// include/slice.class.php, row 735
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Články",
 
@@ -3774,7 +3821,7 @@ return [
 "Password" => "Heslo",
 
 // admin/setup.php, row 104, 242
-// include/formutil.php, row 2248
+// include/formutil.php, row 2251
 "Retype Password" => "Zopakujte heslo",
 
 // admin/setup.php, row 105, 244
@@ -3845,7 +3892,7 @@ return [
 // admin/sliceadd.php, row 95
 // admin/um_gedit.php, row 290
 // admin/um_uedit.php, row 401
-// include/formutil.php, row 1819
+// include/formutil.php, row 1822
 // include/mlx.php, row 375
 // include/profile.php, row 171
 // include/sliceadd.php, row 71, 85
@@ -3906,7 +3953,7 @@ return [
 "Hold bin" => "Zásobník",
 
 // admin/slicedit.php, row 159
-// include/formutil.php, row 3349
+// include/formutil.php, row 3354
 // src/Central/FindingText.php, row 417
 "All items" => "Všechny články",
 
@@ -4370,7 +4417,7 @@ return [
 "Added" => "Přidáno", // ai 2026-11
 
 // admin/um_passkeys.php, row 149
-// include/formutil.php, row 3341
+// include/formutil.php, row 3346
 "Last used" => "Naposledy použito",
 
 // admin/um_passkeys.php, row 149
@@ -4681,7 +4728,7 @@ return [
 // central/installapp.php, row 1357
 // include/menu.php, row 235
 // include/menu_util.php, row 449, 759
-// include/slice.class.php, row 1589
+// include/slice.class.php, row 1583
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4853,7 +4900,7 @@ return [
 "slices and Alerts" => "webíky a Zasílání", // ai 2026-10
 
 // central/installapp.php, row 484, 1357
-// include/slice.class.php, row 1288
+// include/slice.class.php, row 1282
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -5118,6 +5165,7 @@ return [
 
 // central/installapp.php, row 1089
 // include/searchlib.php, row 232
+// src/Search/ConditionsInput.php, row 36, 63
 "Operator" => "Operátor",
 
 // central/installapp.php, row 1089
@@ -5171,7 +5219,7 @@ return [
 "keep the value of the app" => "ponechat hodnotu aplikace", // ai 2026-10
 
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1811, 1889, 1893, 1895
+// include/slice.class.php, row 1877, 1881, 1883
 // include/stringexpand.php, row 1891
 "Yes" => "Ano",
 
@@ -5747,19 +5795,16 @@ return [
 "vid" => "",
 
 // include/constants.php, row 647
-"Name of the view, usable instead of its number: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (also fview, dview). The name is looked up in the slices of the site or of the page, so a URL that loads view.php directly (lazy, AJAX) still needs the number. Use only small letters and _, starting with a letter." => "Název pohledu, použitelný místo jeho čísla: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (také fview, dview). Název se hledá ve webících webu nebo stránky, takže URL, která načítá view.php přímo (lazy, AJAX), stále potřebuje číslo. Používejte jen malá písmena a _, na začátku písmeno.", // ai 2026-11
+"A name to use instead of the number: <code>{view:photo_list}</code>, <code>{view.php?vid=photo_list}</code>, also in iview, fview and dview of slice.php. Small letters, digits and _, starting with a letter.<br>The name is looked up in the slices of the site or page, so a direct view.php address (AJAX, lazy loading) still needs the number." => "Název místo čísla: <code>{view:photo_list}</code>, <code>{view.php?vid=photo_list}</code>, také v iview, fview a dview u slice.php. Malá písmena, číslice a _, na začátku písmeno.<br>Název se hledá ve webících webu nebo stránky, takže přímá adresa view.php (AJAX, líné načítání) potřebuje číslo.", // ai 2026-11
 
 // include/constants.php, row 650
-"The conditions of the view, each under its name: a number, or up to 6 small letters and digits. A call gives a condition its value by the name: cmd[]=c-1-value, cmd[]=c-author-value. A name used twice or not allowed is replaced by a number. With more fields in one condition, the condition holds when any of the fields matches. A condition without a value waits for the value of the call - without it, it is left out. A dash in a value of a call is written twice (c-4-2020--05)." => "Podmínky pohledu, každá pod svým názvem: číslo, nebo až 6 malých písmen a číslic. Volání dá podmínce hodnotu podle názvu: cmd[]=c-1-value, cmd[]=c-author-value. Název použitý dvakrát nebo nepovolený se nahradí číslem. Při více políčkách v jedné podmínce platí podmínka, když vyhovuje kterékoli z políček. Podmínka bez hodnoty čeká na hodnotu z volání - bez ní se vynechá. Pomlčka v hodnotě volání se píše dvakrát (c-4-2020--05).", // ai 2026-11
+"Each condition has a name: a number, or up to 6 small letters and digits (a name used twice or not allowed becomes a number). With more fields, one matching field is enough.<br>A call sets the value by the name: <code>cmd[]=c-author-value</code>, a dash in the value doubled (<code>c-4-2020--05</code>). A condition without a value takes it from the call; without one it is left out." => "Každá podmínka má název: číslo, nebo až 6 malých písmen a číslic (název použitý dvakrát nebo nepovolený se změní na číslo). U více políček stačí, když vyhoví jedno.<br>Volání nastaví hodnotu podle názvu: <code>cmd[]=c-author-value</code>, pomlčku v hodnotě zdvojte (<code>c-4-2020--05</code>). Podmínka bez hodnoty ji vezme z volání; když ji volání nedá, vynechá se.", // ai 2026-11
 
 // include/constants.php, row 655
-"The value a condition works with is in the alias _#C_ followed by the name in capitals, filled with _ to ten characters: _#C_AUTHOR, _#C_1_____. A name whose alias the slice has for a field is replaced by a number. The value may come from the call (a URL): print it as {safe:{_#C_AUTHOR}} - with the inner braces, without them it is not escaped." => "Hodnota, se kterou podmínka pracuje, je v aliasu _#C_ následovaném názvem velkými písmeny, doplněným znaky _ na deset znaků: _#C_AUTHOR, _#C_1_____. Název, jehož alias má webík pro nějaké políčko, se nahradí číslem. Hodnota může pocházet z volání (z URL): vypište ji jako {safe:{_#C_AUTHOR}} - s vnitřními závorkami, bez nich se neescapuje.", // ai 2026-11
-
-// include/constants.php, row 660
-"Show only if" => "Zobrazit, jen pokud", // ai 2026-11
+"In the templates the value is in the alias _#C_ + the name in capitals, padded with _ to ten characters: <code>_#C_AUTHOR</code>, <code>_#C_1_____</code> (when the slice already has that alias for a field, the name becomes a number). It may come from the URL, so print it as <code>{safe:{_#C_AUTHOR}}</code> - without the inner braces it is not escaped." => "V šablonách je hodnota v aliasu _#C_ + název velkými písmeny, doplněný _ na deset znaků: <code>_#C_AUTHOR</code>, <code>_#C_1_____</code> (má-li webík takový alias už pro políčko, název se změní na číslo). Může přijít z URL, proto ji vypisujte jako <code>{safe:{_#C_AUTHOR}}</code> - bez vnitřních závorek se neescapuje.", // ai 2026-11
 
 // include/constants.php, row 661
-"An expression that decides whether the view shows anything. When it gives no text (the rule of {ifset:...}), the view lists nothing, asks the database for no items and shows the code below instead. Empty - always shown. Example: {qs:id} - only when the address has the parameter id. Asked for by its own address (view.php), a view with a condition is not stored in the page cache." => "Výraz, který rozhoduje, zda pohled něco zobrazí. Když nevrátí žádný text (pravidlo {ifset:...}), pohled nic nevypíše, nežádá databázi o žádné články a místo toho zobrazí kód níže. Prázdné - zobrazí se vždy. Příklad: {qs:id} - jen když adresa obsahuje parametr id. Pohled s podmínkou volaný vlastní adresou (view.php) se neukládá do cache stránek.", // ai 2026-11
+"The view is shown only when this expression gives some text, e.g. <code>{qs:id}</code> - only when the address has the parameter id. Empty - always shown.<br>Otherwise the view does not ask the database at all and shows the code below. Called by its own address (view.php), a view with a condition is not stored in the page cache." => "Pohled se zobrazí, jen když tento výraz vrátí nějaký text, např. <code>{qs:id}</code> - jen když adresa obsahuje parametr id. Prázdné - zobrazí se vždy.<br>Jinak se pohled na databázi vůbec neptá a zobrazí kód níže. Pohled s podmínkou volaný vlastní adresou (view.php) se neukládá do cache stránek.", // ai 2026-11
 
 // include/constants.php, row 664
 "Shown instead" => "Místo toho zobrazit", // ai 2026-11
@@ -5767,32 +5812,26 @@ return [
 // include/constants.php, row 665
 "HTML code shown when the condition above does not hold. Empty - nothing." => "HTML kód zobrazený, když podmínka výše neplatí. Prázdné - nic.", // ai 2026-11
 
-// include/constants.php, row 667
-"Disabled view" => "Vypnutý pohled",
-
 // include/constants.php, row 669
 "Log view usage" => "Logovat použití pohledu",
 
 // include/constants.php, row 670
-"Be careful with this. It really logs every view use! Good for debugging and checking, if disabled view is not used anymore..." => "S tímto opatrně. Opravdu se loguje každé použití pohledu! Hodí se pro ladění a kontrolu, zda se vypnutý pohled už nepoužívá...",
+"Writes every use of the view to the log - for debugging, or to check that a disabled view is no longer used. The log grows fast, so switch it off again." => "Zapisuje do logu každé použití pohledu - pro ladění nebo pro kontrolu, že se vypnutý pohled už nepoužívá. Log rychle roste, proto to zase vypněte.", // ai 2026-11
 
 // include/constants.php, row 673
 "Probably unused - log the first use" => "Asi nepoužívaný - zapsat první použití do logu", // ai 2026-11
 
 // include/constants.php, row 674
-"For a view you think nobody uses. It works as before; its first use is written to the log (\"Last from log\" below shows when and on which page) and unchecks this box. A view still checked after some months is safe to disable or delete. A page served from the cache does not use the view." => "Pro pohled, o kterém si myslíte, že ho nikdo nepoužívá. Funguje jako dosud; jeho první použití se zapíše do logu („Poslední z logu“ níže ukazuje kdy a na které stránce) a toto zaškrtnutí zruší. Pohled, který je i po několika měsících stále zaškrtnutý, lze bezpečně vypnout nebo smazat. Stránka servírovaná z cache pohled nepoužívá.", // ai 2026-11
+"For a view you think nobody uses. It keeps working; its first use is written to the log and unchecks this box (\"Last from log\" below shows when and on which page).<br>Still checked after a few months - the view can be disabled or deleted. A page served from the cache does not run the view, so it is not logged." => "Pro pohled, který asi nikdo nepoužívá. Funguje dál; jeho první použití se zapíše do logu a zruší toto zaškrtnutí („Poslední z logu“ níže ukáže kdy a na které stránce).<br>Je-li zaškrtnuté i po několika měsících, pohled můžete vypnout nebo smazat. Stránka z cache pohled nespouští, takže se nezapíše.", // ai 2026-11
 
 // include/constants.php, row 677
 "Do not cache" => "Neukládat do cache", // ai 2026-11
 
 // include/constants.php, row 678
-"The output is never stored in the page cache, so every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. A whole page that includes such a view is not cached either, so it is slower for every visitor." => "Výstup se nikdy neukládá do cache stránek, takže každý požadavek pohled spustí znovu - pro pohled, který něco dělá (posílá e-mail, počítá) nebo musí být vždy aktuální. Ani celá stránka, která takový pohled obsahuje, se neukládá do cache, takže je pro každého návštěvníka pomalejší.", // ai 2026-11
-
-// include/constants.php, row 681
-"Only inside pages" => "Jen uvnitř stránek", // ai 2026-11
+"Every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. The page that includes it is not cached either, so it is slower for every visitor." => "Každý požadavek pohled spustí znovu - pro pohled, který něco dělá (posílá e-mail, počítá) nebo musí být vždy aktuální. Do cache se neukládá ani stránka, která ho obsahuje, takže je pro každého návštěvníka pomalejší.", // ai 2026-11
 
 // include/constants.php, row 682
-"The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. The same can be set for all views of the slice on the list of views, or for all slices of a site in the settings of the site. A refused call is listed in State Check." => "Pohled funguje jen uvnitř stránek a jiných šablon ({view:...}, {view.php?...}). Jeho vlastní adresa (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) nezobrazí nic a vrátí 404. Nezaškrtávejte u pohledu, který stránka načítá jeho adresou (AJAX, líné načítání, include ve stránce .shtml), ani u RSS a jiných feedů. Totéž lze nastavit pro všechny pohledy webíku v seznamu pohledů nebo pro všechny webíky webu v nastavení webu. Odmítnuté volání se zobrazí v Kontrole stavu.", // ai 2026-11
+"The view works only inside pages and templates ({view:...}, {view.php?...}); its own address (view.php, jsview.php, discussion.php) answers 404.<br>Leave it off for views loaded by their address: AJAX, lazy loading, an include in an .shtml page, RSS and other feeds. Several views at once can be set on the list of views, all slices of a site in the settings of the site. Refused calls are listed in State Check." => "Pohled funguje jen uvnitř stránek a šablon ({view:...}, {view.php?...}); jeho vlastní adresa (view.php, jsview.php, discussion.php) vrátí 404.<br>Nezaškrtávejte u pohledů načítaných adresou: AJAX, líné načítání, include ve stránce .shtml, RSS a jiné feedy. Více pohledů naráz nastavíte v seznamu pohledů, všechny webíky webu v nastavení webu. Odmítnutá volání ukáže Kontrola stavu.", // ai 2026-11
 
 // include/constants.php, row 690
 "Item listing" => "Přehled",
@@ -5828,10 +5867,10 @@ return [
 "Accept site module paging - {xpage}" => "Přijímat stránkování site modulu - {xpage}",
 
 // include/constants.php, row 730
-"if 'Accept {xpage}', no need to pass page-{xpage} param to the view<br>if 'Use infinite...' the invisible scroller is added to the view and the content is loaded by AJAX by observing the scroll position" => "při 'Přijímat {xpage}' není třeba pohledu předávat parametr page-{xpage}<br>při 'Použít nekonečné...' se do pohledu přidá neviditelný scroller a obsah se načítá AJAXem podle pozice rolování",
+"Accept {xpage}: the view takes the page number from the site module itself, no page-{xpage} parameter needed.<br>Infinite scrolling: more items are loaded by AJAX as the visitor scrolls down." => "Přijímat {xpage}: pohled si číslo stránky vezme ze site modulu sám, parametr page-{xpage} není potřeba.<br>Nekonečné rolování: další články se načítají AJAXem, jak návštěvník roluje dolů.", // ai 2026-11
 
 // include/constants.php, row 734
-"use {#} if you do not want print anything" => "použijte {#}, pokud nechcete tisknout nic",
+"Empty - the default \"No item found\". <code>{#}</code> - nothing at all." => "Prázdné - výchozí „Žádná zpráva“. <code>{#}</code> - vůbec nic.", // ai 2026-11
 
 // include/constants.php, row 736, 758, 847, 879, 939, 973, 1004, 1039, 1074, 1087
 "Add view ID as HTML comment" => "Vložit číslo pohledu do výsledného HTML",
@@ -5922,9 +5961,6 @@ return [
 
 // include/constants.php, row 885
 "Javascript item exchange" => "Javscript",
-
-// include/constants.php, row 909
-"Calendar" => "Kalendář",
 
 // include/constants.php, row 910
 "Calendar Type" => "Typ kalendáře",
@@ -6041,7 +6077,7 @@ return [
 "Save all changes to database" => "Uložit změny do databáze",
 
 // include/constedit.php, row 96
-// src/Optimize/CheckViewDirectRefusals.php, row 86
+// src/Optimize/CheckViewDirectRefusals.php, row 85
 // src/Optimize/CheckViewSliceRefusals.php, row 132
 "View settings" => "Zobrazení",
 
@@ -6399,6 +6435,7 @@ return [
 // include/form.class.php, row 212
 // include/logs.php, row 1310
 // src/Manageraction/Item_Move2Slice.php, row 54
+// src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "ID webíku",
 
 // include/form.class.php, row 232
@@ -6425,7 +6462,7 @@ return [
 // include/formutil.php, row 216
 "Insert as new" => "Vložit jako nový",
 
-// include/formutil.php, row 220, 3024
+// include/formutil.php, row 220, 3029
 "Reset form" => "Vymazat formulář",
 
 // include/formutil.php, row 226
@@ -6466,79 +6503,79 @@ return [
 // include/transformation.class.php, row 662
 "Translate" => "Přeložit",
 
-// include/formutil.php, row 1829, 1833
+// include/formutil.php, row 1832, 1836
 "Enter the value" => "Vložte hodnotu",
 
-// include/formutil.php, row 1833
+// include/formutil.php, row 1836
 // include/menu.php, row 141
 // src/Import/DetailCatalog.php, row 140
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Změnit",
 
-// include/formutil.php, row 1976, 2163
+// include/formutil.php, row 1979, 2166
 // src/Widget/MchWidget.php, row 135
 // src/Widget/Widget.php, row 859
 "Selected" => "Vybrané",
 
-// include/formutil.php, row 2162
+// include/formutil.php, row 2165
 "Offer" => "Nabídnout",
 
-// include/formutil.php, row 2227
-// include/stringexpand.php, row 11585, 11608
+// include/formutil.php, row 2230
+// include/stringexpand.php, row 11586, 11609
 // src/Import/DetailCatalog.php, row 178
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
 "new" => "nový",
 
-// include/formutil.php, row 2247
+// include/formutil.php, row 2250
 "Change Password" => "Změna Hesla",
 
-// include/formutil.php, row 2249
+// include/formutil.php, row 2252
 "Delete Password" => "Smazat Heslo",
 
-// include/formutil.php, row 2258
+// include/formutil.php, row 2261
 // include/searchlib.php, row 61, 186, 189, 192, 195, 198
 // src/Central/FindingText.php, row 412
 // src/Credential/Store.php, row 53
 "not set" => "nenastaveno",
 
-// include/formutil.php, row 3027
+// include/formutil.php, row 3032
 "Submit" => "Poslat",
 
-// include/formutil.php, row 3335
+// include/formutil.php, row 3340
 "Group Name" => "Jméno skupiny",
 
-// include/formutil.php, row 3336
+// include/formutil.php, row 3341
 // include/logs.php, row 758, 858, 1127
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Počet",
 
-// include/formutil.php, row 3337
+// include/formutil.php, row 3342
 "Created on" => "Vytvořeno",
 
-// include/formutil.php, row 3338
+// include/formutil.php, row 3343
 "Created by" => "Vytvořil",
 
-// include/formutil.php, row 3339
+// include/formutil.php, row 3344
 "Last updated" => "Naposledy aktualizováno",
 
-// include/formutil.php, row 3340
+// include/formutil.php, row 3345
 "Updated by" => "Aktualizoval",
 
-// include/formutil.php, row 3348
+// include/formutil.php, row 3353
 "All active items" => "Všechy aktuální články",
 
-// include/formutil.php, row 3350
+// include/formutil.php, row 3355
 "All pending items" => "Všechny připravované články",
 
-// include/formutil.php, row 3351
+// include/formutil.php, row 3356
 "All expired items" => "Všechny expirované články",
 
-// include/formutil.php, row 3352
+// include/formutil.php, row 3357
 "All items in holding bin" => "Všechny články v zásobníku",
 
-// include/formutil.php, row 3353
+// include/formutil.php, row 3358
 "All items in trash bin" => "Všechny články v koši",
 
 // include/init_page.php, row 85
@@ -7547,7 +7584,7 @@ return [
 "Jump inside control panel" => "Skok uvnitř administrace",
 
 // include/menu_util.php, row 451
-// include/slice.class.php, row 1624
+// include/slice.class.php, row 1618
 // src/Central/FindingText.php, row 311
 "Links" => "Správa odkazů",
 
@@ -7576,10 +7613,6 @@ return [
 // include/menu_util.php, row 629
 "What's working, what isn't — tell the AA team." => "Co funguje a co ne — dejte vědět týmu AA.", // ai 2026-06
 
-// include/menu_util.php, row 632
-// src/Import/Definition.php, row 87
-"Settings" => "Nastavení",
-
 // include/menu_util.php, row 635
 "Theme" => "Vzhled", // ai 2026-06
 
@@ -7587,7 +7620,7 @@ return [
 "Feedback" => "Zpětná vazba", // ai 2026-06
 
 // include/menu_util.php, row 763
-// include/slice.class.php, row 752
+// include/slice.class.php, row 736
 "Reader management" => "Správa čtenářů",
 
 // include/menu_util.php, row 775
@@ -7685,10 +7718,6 @@ return [
 
 // include/se_users.php, row 196
 "More users found. Refine your search." => "Nalezeno více uživatelů. Upřesněte hledání.",
-
-// include/searchbar.class.php, row 54
-// src/AA_Plannedtask.php, row 72, 182
-"Condition" => "Podmínka",
 
 // include/searchbar.class.php, row 55
 "Readonly" => "Pouze pro čtení",
@@ -7823,220 +7852,220 @@ return [
 // include/searchlib.php, row 505
 "Limit" => "Limit", // ai 2026-10
 
-// include/slice.class.php, row 484
+// include/slice.class.php, row 483
 "Error while loading module settings form:" => "Chyba při načítání formuláře nastavení modulu:",
 
-// include/slice.class.php, row 753
+// include/slice.class.php, row 737
 "Code - Pages" => "Kód - Stránky",
 
-// include/slice.class.php, row 754
+// include/slice.class.php, row 738
 "Code - Views / Snippets" => "Kód - Pohledy / Snippety",
 
-// include/slice.class.php, row 755
+// include/slice.class.php, row 739
 // src/Optimize/CheckImports.php, row 275
 "Constant" => "Konstanta",
 
-// include/slice.class.php, row 756
+// include/slice.class.php, row 740
 // include/transformation.class.php, row 753
 "Translations" => "Překlady",
 
-// include/slice.class.php, row 757
+// include/slice.class.php, row 741
 "Field definitions" => "Definice políček",
 
-// include/slice.class.php, row 1031
+// include/slice.class.php, row 1025
 // include/util.php, row 1001
 "Error: Missing Reading Password" => "Chyba: Schází Heslo pro Čtení",
 
-// include/slice.class.php, row 1490
+// include/slice.class.php, row 1484
 "Spot ID" => "ID spotu",
 
-// include/slice.class.php, row 1490
+// include/slice.class.php, row 1484
 "You can include this spot code in another spot by using {sitespot:%1}" => "Kód tohoto spotu můžete vložit do jiného spotu pomocí {sitespot:%1}",
 
-// include/slice.class.php, row 1509
+// include/slice.class.php, row 1503
 "Spot name" => "Název spotu",
 
-// include/slice.class.php, row 1652
+// include/slice.class.php, row 1646
 "Jump inside AA control panel" => "Skok uvnitř administrace",
 
-// include/slice.class.php, row 1677
+// include/slice.class.php, row 1671
 "Polls for AA" => "Anketa v AA",
 
-// include/slice.class.php, row 1804
+// include/slice.class.php, row 1794
 "Languages for translation" => "Jazyky pro překlad",
 
-// include/slice.class.php, row 1804
+// include/slice.class.php, row 1794
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "zadejte kódy jazyků, do kterých chcete obsah překládat - malými písmeny, dvě písmena - např.: en, es, de, ...",
 
-// include/slice.class.php, row 1805
+// include/slice.class.php, row 1795
 "Automatic field creation" => "Automatické vytváření políček",
 
-// include/slice.class.php, row 1805
+// include/slice.class.php, row 1795
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Je-li zaškrtnuto, webík umožní ukládat hodnoty do políčka text....*, i když příslušné text....* není ve webíku definováno. Políčko bude vytvořeno s použitím políčka text............ jako šablony.",
 
-// include/slice.class.php, row 1806
+// include/slice.class.php, row 1796
 "Fields defined by another slice" => "Políčka definovaná jiným webíkem",
 
-// include/slice.class.php, row 1806
+// include/slice.class.php, row 1796
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Pro definici dalších políček můžete použít speciální webík. Sem napište ID webíku, který políčka definuje.<br>Lze využít pro datový webík, který ukládá hodnoty uživatelsky vytvořených formulářů.",
 
-// include/slice.class.php, row 1807
+// include/slice.class.php, row 1797
 "Store item history for N days" => "Ukládat historii článků po N dní",
 
-// include/slice.class.php, row 1807
+// include/slice.class.php, row 1797
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - nemazat log historie (výchozí)<br>0 - neukládat historii článků (ani události ITEM_UPD/ITEM_NEW v Logu)<br><em>číslo</em> - počet dní, po kterých bude historie článků smazána",
 
-// include/slice.class.php, row 1808
+// include/slice.class.php, row 1798
 "No pending items" => "Bez připravovaných článků",
 
-// include/slice.class.php, row 1808
+// include/slice.class.php, row 1798
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - zcela vypne připravované v tomto webíku (políčko publish_date funguje jako běžné)<br>{aa-expression} - vyhodnotí-li se jako 1, vypne kontrolu připravovaných (pro pohled, webík, {ids...}) (použijte zde výrazy {if:{qss:..}, {var:..}, {server:..})",
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1799
 "No expired items" => "Bez expirovaných článků",
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1799
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - zcela vypne expirované v tomto webíku (políčko expiry_date funguje jako běžné)<br>{aa-expression} - vyhodnotí-li se jako 1, vypne kontrolu data expirace (pro pohled, webík, {ids...}) (použijte zde výrazy {if:{qss:..}, {var:..}, {server:..})",
 
-// include/slice.class.php, row 1876
+// include/slice.class.php, row 1864
 "Slice with translations" => "Webík s překlady",
 
-// include/slice.class.php, row 1876
+// include/slice.class.php, row 1864
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "webík používaný pro překlady {tr:text...} (webík musí mít nastaveno 'Allow translation' pouze u políčka headline........)",
 
-// include/slice.class.php, row 1877
+// include/slice.class.php, row 1865
 "Additional aliases" => "Další aliasy",
 
-// include/slice.class.php, row 1877
+// include/slice.class.php, row 1865
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Vyberte sitemodul, ve kterém se mají hledat další aliasy {_:...}",
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 1866
 "sitemap.xml alias" => "Alias pro sitemap.xml",
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 1866
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Soubor sitemap.xml se vygeneruje ze všech webíků (v pořadí výše), ve kterých existuje zadaný alias (např. _#SMAP_URL). Alias by měl generovat plné URL článku v každém webíku. Pro soukromé/skryté články by měl generovat prázdný řetězec, aby se jejich URL nezobrazilo.",
 
-// include/slice.class.php, row 1879
+// include/slice.class.php, row 1867
 "Permission alias" => "Alias pro práva",
 
-// include/slice.class.php, row 1879
+// include/slice.class.php, row 1867
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Můžete definovat alias, který se vyhodnotí pro všechna zobrazovaná {xid} (=stránky). Pokud bude hodnotou slovo \"Valid\", stránka se zobrazí. Jinak se zobrazí přihlašovací formulář (viz níže). Tuto funkci samozřejmě nemusíte používat a můžete vše řešit postaru - přímo ve stromu sitemodulu.",
 
-// include/slice.class.php, row 1880
+// include/slice.class.php, row 1868
 "HTML code for \"Login page\"" => "HTML kód pro \"Přihlašovací stránku\"",
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 434
 "User login databases" => "Databáze pro přihlašování uživatelů",
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "první webík pro správu čtenářů uvedený v Používá webíky",
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "všechny webíky pro správu čtenářů uvedené v Používá webíky",
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + všechny webíky pro správu čtenářů v AA (staré chování)",
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Doporučená volba je \"první webík pro správu čtenářů\" - na veřejné stránky se pak mohou přihlásit pouze lidé z tohoto webíku. Pokud není vybráno, použije se volba \"AA + všechny webíky pro správu čtenářů\".",
 
-// include/slice.class.php, row 1882
+// include/slice.class.php, row 1870
 "Google analytics tracking id" => "Měřicí ID Google Analytics",
 
-// include/slice.class.php, row 1882
+// include/slice.class.php, row 1870
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Pokud v kódu sitemodulu používáte {generate:HEAD} a {generate:FOOT}, vygeneruje se kód Google Analytics s tímto měřicím ID. Generovaný kód se může v budoucnu změnit, pokud Google změní svůj snippet.<br>Pro lištu souhlasu s cookies přidejte na stránky {eucookies} nebo {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top}",
 
-// include/slice.class.php, row 1883
+// include/slice.class.php, row 1871
 "Alternate URL" => "Alternativní URL",
 
-// include/slice.class.php, row 1883
+// include/slice.class.php, row 1871
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Další doména (domény), na které má být web vidět, např. https://www.example.org. Jedna adresa každé stránky je lepší pro SEO - viz „Přesměrovat na hlavní URL“.", // ai 2026-11
 
-// include/slice.class.php, row 1885
+// include/slice.class.php, row 1873
 "Redirect to the main URL" => "Přesměrovat na hlavní URL", // ai 2026-11
 
-// include/slice.class.php, row 1885
+// include/slice.class.php, row 1873
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Zaškrtnuto - návštěva na adrese z „Alternativní URL“ se trvale přesměruje (301) na tutéž stránku na URL webu, takže každá stránka má jednu adresu. URL webu musí začínat https:// (nebo http://) a musí to být adresa, ze které webový server nepřesměrovává jinam - jinak přesměrování nic nedělá nebo se zacyklí. Prohlížeče si přesměrování 301 pamatují, takže po zrušení zaškrtnutí zůstává u návštěvníků, kteří ho už dostali. Odeslání formulářů (POST) se nepřesměrovává; variantu URL webu s www. řeší webový server.", // ai 2026-11
 
-// include/slice.class.php, row 1886
+// include/slice.class.php, row 1874
 "Languages on website" => "Jazyky na webu",
 
-// include/slice.class.php, row 1886
+// include/slice.class.php, row 1874
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Vyjmenujte všechny jazyky, pro které chcete sitemodul používat - en, es, cz, ..<br>Prosíme, <b>vyplňte</b> i v případě, že používáte jen 1 jazyk. <br>Je to nutné, pokud chcete sitemodul volat novějším způsobem z Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>",
 
-// include/slice.class.php, row 1887
+// include/slice.class.php, row 1875
 "Allowed {xflag} values" => "Povolené hodnoty {xflag}", // ai 2026-10
 
-// include/slice.class.php, row 1887
+// include/slice.class.php, row 1875
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Regulární výraz, kterému musí část URL {xflag} odpovídat celá (^ ani \$ nejsou potřeba), jinak stránka odpoví 404. {xflag} jsou znaky hned za jazykem a nepovinným číslem stránky {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Nikdy neobsahuje číslici ani „-“ – ty ji ukončují.<br>Projít musí i stránky bez {xflag} – zakončete vzor znakem ? nebo přidejte prázdnou alternativu.<br><b>Prázdné</b> – jakákoli hodnota bez „=“.<br><b>^\$</b> – {xflag} se nepoužívá, jen stránky bez něj.<br>Příklady:<br>[a-z]? – jedno písmeno, nebo nic<br>[tp]? – „t“ nebo „p“, nebo nic<br>(print|pdf)? – jedno z uvedených slov, nebo nic", // ai 2026-10
 
-// include/slice.class.php, row 1888
+// include/slice.class.php, row 1876
 "Allowed {xcat} values" => "Povolené hodnoty {xcat}", // ai 2026-10
 
-// include/slice.class.php, row 1888
+// include/slice.class.php, row 1876
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Regulární výraz, kterému musí část URL {xcat} odpovídat celá (^ ani \$ nejsou potřeba), jinak stránka odpoví 404. {xcat} je vše za prvním „-“ v prvním adresáři: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Může obsahovat cokoli kromě „/“.<br>Projít musí i stránky bez {xcat} – zakončete vzor znakem ? nebo přidejte prázdnou alternativu.<br><b>Prázdné</b> – jakákoli hodnota bez „=“.<br><b>^\$</b> – {xcat} se nepoužívá, jen stránky bez něj.<br>Příklady:<br>[a-z0-9-]* – malá písmena, číslice a pomlčky, nebo nic<br>([0-9]+)? – číslo, nebo nic<br>(bioplyn|kompost)? – jedno z uvedených slov, nebo nic", // ai 2026-10
 
-// include/slice.class.php, row 1889
+// include/slice.class.php, row 1877
 "Check the page path" => "Kontrolovat cestu stránky", // ai 2026-10
 
-// include/slice.class.php, row 1889
+// include/slice.class.php, row 1877
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Odpovědět 404, když některá část cesty ({xseo1}, {xseo2}, ...) není zveřejněný článek, takže /cz/nesmysl/o-nas nezobrazí stránku o-nas. Odpoví 404, i když je „Stránka nenalezena“ nastaveno na „Neřešit“.", // ai 2026-10
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Page not Found (404)" => "Stránka nenalezena (404)",
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Do not care" => "Neřešit",
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Send standard 404 page, when {xid} is empty" => "Poslat standardní stránku 404, pokud je {xid} prázdné",
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Send code below" => "Poslat níže uvedený kód",
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Pokud je vybrána první volba \"Neřešit\" (staré chování), musíte nevyplněné {xid} testovat ve svém sitemodulu sami",
 
-// include/slice.class.php, row 1891
+// include/slice.class.php, row 1879
 "HTML code for \"Page not Found\" (404)" => "HTML kód pro \"Stránka nenalezena\" (404)",
 
-// include/slice.class.php, row 1893
+// include/slice.class.php, row 1881
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Ano - pohledy všech webíků, které tento web používá, fungují jen uvnitř stránek a jiných šablon ({view:...}, {view.php?...}); jejich vlastní adresy (view.php?vid=..., jsview.php?vid=...) nezobrazí nic a vrátí 404. Nejdřív ověřte, že žádná stránka nenačítá pohled jeho adresou (AJAX, líné načítání, include ve stránce .shtml) a že žádný RSS ani jiný feed není pohled. Odmítnuté volání se zobrazí v Kontrole stavu.", // ai 2026-11
 
-// include/slice.class.php, row 1895
+// include/slice.class.php, row 1883
 "Publish in the app store" => "Zveřejnit v katalogu aplikací", // ai 2026-10
 
-// include/slice.class.php, row 1895
+// include/slice.class.php, row 1883
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Jakékoli AA pak může tento web nainstalovat i s webíky a Zasíláním, které používá – jejich šablony, políčka a pohledy, nikdy články. Skupiny hodnot jiných webíků musí také patřit ke zveřejněnému webu.", // ai 2026-10
 
-// include/slice.class.php, row 1896
+// include/slice.class.php, row 1884
 "App description" => "Popis aplikace", // ai 2026-10
 
-// include/slice.class.php, row 1896
+// include/slice.class.php, row 1884
 "What the app does, for the list of the app store." => "Co aplikace dělá, pro seznam v katalogu aplikací.", // ai 2026-10
 
-// include/slice.class.php, row 1897
+// include/slice.class.php, row 1885
 "App version" => "Verze aplikace", // ai 2026-10
 
-// include/slice.class.php, row 1897
+// include/slice.class.php, row 1885
 "Like 1.2.0." => "Například 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 1899
+// include/slice.class.php, row 1887
 "Published modules" => "Zveřejněné moduly", // ai 2026-10
 
-// include/slice.class.php, row 1908
+// include/slice.class.php, row 1896
 "Page address (URL)" => "Adresa stránky (URL)", // ai 2026-10
 
-// include/slice.class.php, row 1909
+// include/slice.class.php, row 1897
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} je číslo, {xflag} písmena za ním, {xcat} vše za prvním „-“ – všechny tři jsou nepovinné. {xlang} lze vynechat, jsou-li nastaveny „Jazyky na webu“.<br>Například /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-10
 
-// include/slice.class.php, row 1935
+// include/slice.class.php, row 1923
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Verze aplikace má nejvýše 32 písmen, číslic a znaků . + - (např. 1.2.0), popis nejvýše %1 znaků.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8152,84 +8181,84 @@ return [
 // include/stringexpand.php, row 6287
 "No module for dictionary slice" => "Chybí modul pro slovníkový webík",
 
-// include/stringexpand.php, row 8213
+// include/stringexpand.php, row 8214
 "version" => "verze",
 
-// include/stringexpand.php, row 8401
+// include/stringexpand.php, row 8402
 "show" => "zobrazit",
 
-// include/stringexpand.php, row 8402
+// include/stringexpand.php, row 8403
 "hide" => "skrýt",
 
-// include/stringexpand.php, row 8403
+// include/stringexpand.php, row 8404
 "loading" => "načítám",
 
-// include/stringexpand.php, row 9554
+// include/stringexpand.php, row 9555
 "E-mail confirmed." => "E-mail potvrzen.",
 
-// include/stringexpand.php, row 9563
+// include/stringexpand.php, row 9564
 "E-mail unsubscribed" => "E-mail odhlášen",
 
-// include/stringexpand.php, row 10304
+// include/stringexpand.php, row 10305
 "Forgot your password? Fill in your email." => "Zapomněli jste heslo? Vyplňte svůj e-mail.",
 
-// include/stringexpand.php, row 10306
+// include/stringexpand.php, row 10307
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10324, 10328
+// include/stringexpand.php, row 10325, 10329
 "Unable to find user - please check if it has been misspelled." => "Uživatele se nepodařilo najít - zkontrolujte prosím překlepy.",
 
-// include/stringexpand.php, row 10342
+// include/stringexpand.php, row 10343
 "Password link" => "Odkaz pro heslo",
 
-// include/stringexpand.php, row 10343
+// include/stringexpand.php, row 10344
 "Password change url parameter" => "URL parametr pro změnu hesla",
 
-// include/stringexpand.php, row 10355
+// include/stringexpand.php, row 10356
 "Password change" => "Změna hesla",
 
-// include/stringexpand.php, row 10356
+// include/stringexpand.php, row 10357
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Pro změnu hesla navštivte prosím následující adresu:<br>%1<br>Změna bude možná po dobu dvou hodin - poté platnost klíče vyprší a budete muset požádat o nový.",
 
-// include/stringexpand.php, row 10365
+// include/stringexpand.php, row 10366
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "E-mail s klíčem pro změnu hesla byl právě odeslán na e-mailovou adresu: %1",
 
-// include/stringexpand.php, row 10376, 10405
+// include/stringexpand.php, row 10377, 10406
 "Bad or expired key." => "Chybný nebo expirovaný klíč.",
 
-// include/stringexpand.php, row 10381
+// include/stringexpand.php, row 10382
 "Fill in the new password" => "Vyplňte nové heslo",
 
-// include/stringexpand.php, row 10383
+// include/stringexpand.php, row 10384
 "New password" => "Nové heslo",
 
-// include/stringexpand.php, row 10384
+// include/stringexpand.php, row 10385
 "Retype New Password" => "Zopakujte Nové Heslo",
 
-// include/stringexpand.php, row 10408
+// include/stringexpand.php, row 10409
 "Passwords do not match - please try again." => "Hesla se neshodují - zkuste to prosím znovu.",
 
-// include/stringexpand.php, row 10411
+// include/stringexpand.php, row 10412
 "The password must be at least 6 characters long." => "Heslo musí mít alespoň 6 znaků.",
 
-// include/stringexpand.php, row 10417
+// include/stringexpand.php, row 10418
 "Password changed." => "Heslo změněno.",
 
-// include/stringexpand.php, row 10419
+// include/stringexpand.php, row 10420
 "An error occurred during password change - please contact: %1." => "Při změně hesla došlo k chybě - kontaktujte prosím: %1.",
 
-// include/stringexpand.php, row 11582, 11605
+// include/stringexpand.php, row 11583, 11606
 "Are you sure you want to permanently DELETE this record?" => "Chcete opravdu trvale SMAZAT tento záznam?",
 
-// include/stringexpand.php, row 11588, 11591, 11611, 11614
+// include/stringexpand.php, row 11589, 11592, 11612, 11615
 // src/Widget/RimWidget.php, row 270
 "edit" => "upravit",
 
-// include/stringexpand.php, row 11594, 11617
+// include/stringexpand.php, row 11595, 11618
 "back" => "zpět",
 
-// include/stringexpand.php, row 11597, 11620
+// include/stringexpand.php, row 11598, 11621
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "přetáhněte soubory sem nebo klikněte pro nahrání",
 
@@ -11936,7 +11965,7 @@ return [
 // src/Isds/SliceRules.php, row 179
 // src/Optimize/CheckSiteStateFiles.php, row 81
 // src/Optimize/CheckUniversalAnalytics.php, row 71
-// src/Optimize/CheckViewDirectRefusals.php, row 90
+// src/Optimize/CheckViewDirectRefusals.php, row 87
 "Site settings" => "Nastavení webu", // ai 2026-10
 
 // src/Isds/SliceRules.php, row 225
@@ -12463,6 +12492,21 @@ return [
 // src/Manageraction/Taskmanager_Execute.php, row 17
 "Execute" => "Spustit",
 
+// src/Manageraction/View_Flag.php, row 42
+"Disable views" => "",
+
+// src/Manageraction/View_Flag.php, row 42
+"Enable views" => "",
+
+// src/Manageraction/View_Flag.php, row 43
+"Let views work only inside pages" => "Nechat pohledy fungovat jen uvnitř stránek", // ai 2026-11
+
+// src/Manageraction/View_Flag.php, row 43
+"Show views by their addresses again" => "Znovu zobrazovat pohledy na jejich adresách", // ai 2026-11
+
+// src/Manageraction/View_Flag.php, row 53
+"Flag" => "Příznak",
+
 // src/Manageraction/View_Move2slice.php, row 25
 "Move view to another slice" => "Přesunout pohled do jiného webíku",
 
@@ -12895,7 +12939,7 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 104
 // src/Optimize/CheckUploadRefusals.php, row 95
 // src/Optimize/CheckUserAliasFunctionLog.php, row 88
-// src/Optimize/CheckViewDirectRefusals.php, row 101
+// src/Optimize/CheckViewDirectRefusals.php, row 98
 // src/Optimize/CheckViewSliceRefusals.php, row 163, 195
 "Days seen" => "Dní výskytu", // ai 2026-10
 
@@ -12921,7 +12965,7 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 105
 // src/Optimize/CheckUploadRefusals.php, row 96
 // src/Optimize/CheckUserAliasFunctionLog.php, row 89
-// src/Optimize/CheckViewDirectRefusals.php, row 102
+// src/Optimize/CheckViewDirectRefusals.php, row 99
 // src/Optimize/CheckViewSliceRefusals.php, row 164, 196
 // src/Optimize/StateCheckModel.php, row 273
 "Last" => "Naposledy", // ai 2026-10
@@ -13000,9 +13044,6 @@ return [
 
 // src/Optimize/CheckAlerts.php, row 137
 "The header is built from the URL in the Alerts settings, and mail services use it only when the URL is https. Set an https URL there." => "Hlavička se sestavuje z URL v Nastavení Zasílání a poštovní služby ji použijí, jen když je URL https. Nastavte tam URL s https.", // ai 2026-11
-
-// src/Optimize/CheckAlerts.php, row 173
-"Selection" => "Výběr", // ai 2026-10
 
 // src/Optimize/CheckAlerts.php, row 175
 "the selection was deleted" => "výběr byl smazán", // ai 2026-10
@@ -15172,40 +15213,34 @@ return [
 "Views asked for by their address, set to work only inside pages" => "Pohledy jen uvnitř stránek volané vlastní adresou", // ai 2026-11
 
 // src/Optimize/CheckViewDirectRefusals.php, row 31
-"Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, its slice or a site using the slice lets views work only inside pages - with the page that asked." => "Vypíše pohledy, o které byl view.php nebo jsview.php v posledních 30 dnech požádán a nezobrazil je, protože pohled, jeho webík nebo web používající tento webík nechává pohledy fungovat jen uvnitř stránek - spolu se stránkou, která o ně žádala.", // ai 2026-11
+"Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, or a site using its slice, lets views work only inside pages - with the page that asked." => "",
 
 // src/Optimize/CheckViewDirectRefusals.php, row 82
-"the slice %1 (list of its views)" => "webík %1 (seznam jeho pohledů)", // ai 2026-11
-
-// src/Optimize/CheckViewDirectRefusals.php, row 83
 "the site %1 (settings of the site)" => "web %1 (nastavení webu)", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 84
+// src/Optimize/CheckViewDirectRefusals.php, row 83
 "the view (\"Only inside pages\")" => "pohled („Jen uvnitř stránek“)", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 88
-"Views of the slice" => "Pohledy webíku", // ai 2026-11
-
-// src/Optimize/CheckViewDirectRefusals.php, row 94
+// src/Optimize/CheckViewDirectRefusals.php, row 91
 "View %1 was asked for by its address and showed nothing: it works only inside pages" => "Pohled %1 byl volán vlastní adresou a nic nezobrazil: funguje jen uvnitř stránek", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 98
+// src/Optimize/CheckViewDirectRefusals.php, row 95
 "Set by" => "Kde je nastaveno", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 99
+// src/Optimize/CheckViewDirectRefusals.php, row 96
 "Address asked for" => "Volaná adresa", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 100
+// src/Optimize/CheckViewDirectRefusals.php, row 97
 // src/Optimize/CheckViewSliceRefusals.php, row 194
 "Link on page" => "Odkaz na stránce", // ai 2026-10
 
-// src/Optimize/CheckViewDirectRefusals.php, row 104
+// src/Optimize/CheckViewDirectRefusals.php, row 101
 "Something asked view.php or jsview.php for the view: a page that loads it by its address (AJAX, lazy loading - see \"Link on page\"), a link, a feed reader or a robot with an old address. If one of your pages needs it, put the view into the template of the page ({view:...}), or let this view be shown by its address again, where \"Set by\" says. If you do not know the page, nothing needs to change." => "Něco žádalo view.php nebo jsview.php o tento pohled: stránka, která ho načítá jeho adresou (AJAX, líné načítání - viz „Odkaz na stránce“), odkaz, čtečka feedů nebo robot se starou adresou. Pokud ho některá z vašich stránek potřebuje, vložte pohled do šablony stránky ({view:...}), nebo znovu povolte jeho zobrazení na vlastní adrese tam, kde to uvádí „Kde je nastaveno“. Pokud stránku neznáte, není třeba nic měnit.", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 108
+// src/Optimize/CheckViewDirectRefusals.php, row 105
 "View not shown" => "Pohled nezobrazen", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 111
+// src/Optimize/CheckViewDirectRefusals.php, row 108
 "No view set to work only inside pages was asked for by its address in the last 30 days" => "Žádný pohled, který funguje jen uvnitř stránek, nebyl v posledních 30 dnech volán vlastní adresou", // ai 2026-11
 
 // src/Optimize/CheckViewSliceRefusals.php, row 35
@@ -16470,16 +16505,19 @@ return [
 // src/Passkey/Notice.php, row 61
 "Address: %1, browser: %2" => "Adresa: %1, prohlížeč: %2", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 36
+// src/Search/ConditionsInput.php, row 37, 56
+"or" => "",
+
+// src/Search/ConditionsInput.php, row 39
 "Add a condition" => "Přidat podmínku", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 53
+// src/Search/ConditionsInput.php, row 57
 "Name of the condition: a number, or up to 6 small letters and digits" => "Název podmínky: číslo, nebo až 6 malých písmen a číslic", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 58
+// src/Search/ConditionsInput.php, row 62
 "Another field - the condition holds when any of the fields matches" => "Další políčko - podmínka platí, když vyhovuje kterékoli z políček", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 61
+// src/Search/ConditionsInput.php, row 65
 "Remove the condition" => "Odebrat podmínku", // ai 2026-11
 
 // src/Security/LoginThrottle.php, row 156
@@ -16712,13 +16750,10 @@ return [
 "Other parameters (the type does not describe them)" => "Další parametry (typ je nepopisuje)", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "např. %1", // ai 2026-11
+"e.g." => "např.", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(výchozí)", // ai 2026-11
-
-// src/Util/Paramwizard.php, row 175
-"more" => "více", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 176
 "less" => "méně", // ai 2026-11

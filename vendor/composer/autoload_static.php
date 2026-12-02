@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit1ba294ada09b3ce260f871e643990d2b
+class ComposerStaticInitaf38b4a023c1466153909ec76af84254
 {
     public static $files = array (
         '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
@@ -310,6 +310,7 @@ class ComposerStaticInit1ba294ada09b3ce260f871e643990d2b
         'AA\\IO\\Grabber\\AbstractGrabber' => __DIR__ . '/../..' . '/src/IO/Grabber/AbstractGrabber.php',
         'AA\\IO\\Grabber\\CSV' => __DIR__ . '/../..' . '/src/IO/Grabber/CSV.php',
         'AA\\IO\\Grabber\\CTK' => __DIR__ . '/../..' . '/src/IO/Grabber/CTK.php',
+        'AA\\IO\\Grabber\\CtkNewsML' => __DIR__ . '/../..' . '/src/IO/Grabber/CtkNewsML.php',
         'AA\\IO\\Grabber\\Discussion' => __DIR__ . '/../..' . '/src/IO/Grabber/Discussion.php',
         'AA\\IO\\Grabber\\FilesFTP' => __DIR__ . '/../..' . '/src/IO/Grabber/FilesFTP.php',
         'AA\\IO\\Grabber\\Form' => __DIR__ . '/../..' . '/src/IO/Grabber/Form.php',
@@ -363,9 +364,12 @@ class ComposerStaticInit1ba294ada09b3ce260f871e643990d2b
         'AA\\Import\\SourceInterface' => __DIR__ . '/../..' . '/src/Import/SourceInterface.php',
         'AA\\Import\\Source\\CsvColumnsSetting' => __DIR__ . '/../..' . '/src/Import/Source/CsvColumnsSetting.php',
         'AA\\Import\\Source\\CsvurlSource' => __DIR__ . '/../..' . '/src/Import/Source/CsvurlSource.php',
+        'AA\\Import\\Source\\CtkSource' => __DIR__ . '/../..' . '/src/Import/Source/CtkSource.php',
         'AA\\Import\\StartResult' => __DIR__ . '/../..' . '/src/Import/StartResult.php',
         'AA\\Import\\Stream' => __DIR__ . '/../..' . '/src/Import/Stream.php',
         'AA\\Import\\StreamState' => __DIR__ . '/../..' . '/src/Import/StreamState.php',
+        'AA\\Import\\UploadPage' => __DIR__ . '/../..' . '/src/Import/UploadPage.php',
+        'AA\\Import\\Uploadable' => __DIR__ . '/../..' . '/src/Import/Uploadable.php',
         'AA\\Isds\\Access' => __DIR__ . '/../..' . '/src/Isds/Access.php',
         'AA\\Isds\\Account' => __DIR__ . '/../..' . '/src/Isds/Account.php',
         'AA\\Isds\\Accounts' => __DIR__ . '/../..' . '/src/Isds/Accounts.php',
@@ -472,6 +476,7 @@ class ComposerStaticInit1ba294ada09b3ce260f871e643990d2b
         'AA\\Mail\\RepeatedBulkMail' => __DIR__ . '/../..' . '/src/Mail/RepeatedBulkMail.php',
         'AA\\Mail\\SmtpException' => __DIR__ . '/../..' . '/src/Mail/SmtpException.php',
         'AA\\Mail\\SmtpTransport' => __DIR__ . '/../..' . '/src/Mail/SmtpTransport.php',
+        'AA\\Mail\\TemplateChoice' => __DIR__ . '/../..' . '/src/Mail/TemplateChoice.php',
         'AA\\Mail\\TransientSmtpException' => __DIR__ . '/../..' . '/src/Mail/TransientSmtpException.php',
         'AA\\Mailbulk\\AaMailer' => __DIR__ . '/../..' . '/src/Mailbulk/AaMailer.php',
         'AA\\Mailbulk\\Campaign' => __DIR__ . '/../..' . '/src/Mailbulk/Campaign.php',
@@ -533,6 +538,7 @@ class ComposerStaticInit1ba294ada09b3ce260f871e643990d2b
         'AA\\Manageraction\\Table_Row_Delete' => __DIR__ . '/../..' . '/src/Manageraction/Table_Row_Delete.php',
         'AA\\Manageraction\\Taskmanager_Delete' => __DIR__ . '/../..' . '/src/Manageraction/Taskmanager_Delete.php',
         'AA\\Manageraction\\Taskmanager_Execute' => __DIR__ . '/../..' . '/src/Manageraction/Taskmanager_Execute.php',
+        'AA\\Manageraction\\View_Flag' => __DIR__ . '/../..' . '/src/Manageraction/View_Flag.php',
         'AA\\Manageraction\\View_Move2slice' => __DIR__ . '/../..' . '/src/Manageraction/View_Move2slice.php',
         'AA\\Module\\Poll\\Menu' => __DIR__ . '/../..' . '/src/Module/Poll/Menu.php',
         'AA\\Optimize\\AbstractOptimize' => __DIR__ . '/../..' . '/src/Optimize/AbstractOptimize.php',
@@ -986,6 +992,7 @@ class ComposerStaticInit1ba294ada09b3ce260f871e643990d2b
         'AA_Req_Footlib' => __DIR__ . '/../..' . '/include/stringexpand.php',
         'AA_Req_Headcode' => __DIR__ . '/../..' . '/include/stringexpand.php',
         'AA_Req_Htm' => __DIR__ . '/../..' . '/include/stringexpand.php',
+        'AA_Req_Jquery' => __DIR__ . '/../..' . '/include/stringexpand.php',
         'AA_Req_Lib' => __DIR__ . '/../..' . '/include/stringexpand.php',
         'AA_Req_Load' => __DIR__ . '/../..' . '/include/stringexpand.php',
         'AA_Req_Run' => __DIR__ . '/../..' . '/include/stringexpand.php',
@@ -1751,11 +1758,13 @@ class ComposerStaticInit1ba294ada09b3ce260f871e643990d2b
         'Symfony\\Component\\HttpClient\\Internal\\AmpListenerV5' => __DIR__ . '/..' . '/symfony/http-client/Internal/AmpListenerV5.php',
         'Symfony\\Component\\HttpClient\\Internal\\AmpResolverV4' => __DIR__ . '/..' . '/symfony/http-client/Internal/AmpResolverV4.php',
         'Symfony\\Component\\HttpClient\\Internal\\AmpResolverV5' => __DIR__ . '/..' . '/symfony/http-client/Internal/AmpResolverV5.php',
+        'Symfony\\Component\\HttpClient\\Internal\\ArrayBodyCaster' => __DIR__ . '/..' . '/symfony/http-client/Internal/ArrayBodyCaster.php',
         'Symfony\\Component\\HttpClient\\Internal\\Canary' => __DIR__ . '/..' . '/symfony/http-client/Internal/Canary.php',
         'Symfony\\Component\\HttpClient\\Internal\\ClientState' => __DIR__ . '/..' . '/symfony/http-client/Internal/ClientState.php',
         'Symfony\\Component\\HttpClient\\Internal\\CurlClientState' => __DIR__ . '/..' . '/symfony/http-client/Internal/CurlClientState.php',
         'Symfony\\Component\\HttpClient\\Internal\\Dechunker' => __DIR__ . '/..' . '/symfony/http-client/Internal/Dechunker.php',
         'Symfony\\Component\\HttpClient\\Internal\\DnsCache' => __DIR__ . '/..' . '/symfony/http-client/Internal/DnsCache.php',
+        'Symfony\\Component\\HttpClient\\Internal\\HttpDateTrait' => __DIR__ . '/..' . '/symfony/http-client/Internal/HttpDateTrait.php',
         'Symfony\\Component\\HttpClient\\Internal\\HttplugWaitLoop' => __DIR__ . '/..' . '/symfony/http-client/Internal/HttplugWaitLoop.php',
         'Symfony\\Component\\HttpClient\\Internal\\NativeClientState' => __DIR__ . '/..' . '/symfony/http-client/Internal/NativeClientState.php',
         'Symfony\\Component\\HttpClient\\Internal\\OutgoingRequest' => __DIR__ . '/..' . '/symfony/http-client/Internal/OutgoingRequest.php',
@@ -1945,10 +1954,10 @@ class ComposerStaticInit1ba294ada09b3ce260f871e643990d2b
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit1ba294ada09b3ce260f871e643990d2b::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit1ba294ada09b3ce260f871e643990d2b::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInit1ba294ada09b3ce260f871e643990d2b::$prefixesPsr0;
-            $loader->classMap = ComposerStaticInit1ba294ada09b3ce260f871e643990d2b::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitaf38b4a023c1466153909ec76af84254::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitaf38b4a023c1466153909ec76af84254::$prefixDirsPsr4;
+            $loader->prefixesPsr0 = ComposerStaticInitaf38b4a023c1466153909ec76af84254::$prefixesPsr0;
+            $loader->classMap = ComposerStaticInitaf38b4a023c1466153909ec76af84254::$classMap;
 
         }, null, ClassLoader::class);
     }

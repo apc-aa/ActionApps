@@ -10,7 +10,7 @@ use AA\Util\NamedInterface;
  * A pluggable data source of the import. It only describes and fetches: saving goes through the
  * run, and keys and the network only through Context - a source never reads a secret constant
  * or the global configuration itself. Optional abilities are separate interfaces (Checkable,
- * Probeable, Cataloged, CatalogAdoptable).
+ * Probeable, Cataloged, CatalogAdoptable, Uploadable).
  *
  * A source must extend AbstractSource - core and installation sources (include/custom/<dir>/import/)
  * alike; Registry leaves out any other. Every method added here gets a default there: PHP reports
@@ -77,6 +77,14 @@ interface SourceInterface extends NamedInterface
      * @return list<array{vendor: string, context: string}>
      */
     public static function credentials(): array;
+
+    /** Only a superadmin may add, change or delete an import from this source. Static, as
+     *  credentials(): the right is decided before any instance exists. */
+    public static function restricted(): bool;
+
+    /** Bins (AA_BIN_* mask) the key looks for an item already stored in: a source that stores into
+     *  holding, or whose items expire, finds them there instead of inserting them again. */
+    public function keyBins(): int;
 
     /** a job is not started when less of the step is left */
     public function minJobSeconds(): int;

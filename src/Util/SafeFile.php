@@ -60,7 +60,7 @@ final class SafeFile
             if (($stat === false) || ($stat['size'] > $maxBytes)) {
                 throw new \UnexpectedValueException("$path is not a regular file of at most $maxBytes bytes");
             }
-            // asked for by the size, not the limit: PHP 8.2 allocates the whole length asked for before it reads;
+            // asked for by the size, not the limit: a stream may allocate the whole length asked for before it reads (PHP 8.2 did);
             // false comes only from a failed seek, a failed read gives a part - the size tells it below
             $bytes = (string) stream_get_contents($file, $stat['size'] + 1);
             // a byte past the size: it grew since fstat() (or fstat() tells 0), so read on to a byte past the limit

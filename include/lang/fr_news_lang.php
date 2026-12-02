@@ -23,6 +23,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "e.g. %1" => "p. ex. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Coch\xE9 - une visite sur une \xAB URL alternative \xBB est redirig\xE9e de fa\xE7on permanente (301) vers la m\xEAme page \xE0 l'URL du site ; chaque page a ainsi une seule adresse. Les envois de formulaires (POST) ne sont pas redirig\xE9s. La forme www. de l'URL du site est laiss\xE9e au serveur web.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Chaque t\xE2che est une ex\xE9cution \xE0 part; les ex\xE9cutions se d\xE9roulent en parall\xE8le, sans ordre fixe. Chaque AA ex\xE9cute la t\xE2che de sa propre version; un AA qui ne l'a pas le signale.", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "L'ex\xE9cution se poursuit dans la file des t\xE2ches de cet AA - vous pouvez fermer cette page.", // ai 2026-11
@@ -16656,7 +16657,7 @@ return [
 "Other parameters (the type does not describe them)" => "Autres param\xE8tres (non d\xE9crits par le type)", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "p. ex. %1", // ai 2026-11
+"e.g." => "p. ex.", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(par d\xE9faut)", // ai 2026-11

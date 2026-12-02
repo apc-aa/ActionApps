@@ -1,7 +1,7 @@
 // <aa-conditions>: the rows of named conditions that AA\Search\ConditionsInput prints - a name, one
 // field or more, an operator and a value in plain form fields. The element only adds rows and removes them:
 // [data-aa-add] puts in the row of the <template> named by the next number, [data-aa-add-field] another field
-// select into its row, [data-aa-remove] takes its row away.
+// select into its row (after the word "or" of data-aa-or), [data-aa-remove] takes its row away.
 // A number is never given twice in one editing, also after its row was removed or renamed: calls address
 // a condition by its name.
 
@@ -58,7 +58,8 @@ if (globalThis.customElements && !customElements.get('aa-conditions')) {
         addField(button) {
             const select = button.parentElement.querySelector('select').cloneNode(true);
             select.value = '';
-            button.before(select);
+            const or = Object.assign(this.ownerDocument.createElement('span'), { className: 'aa-conditions-or', textContent: this.dataset.aaOr ?? '' });
+            button.before(or, select);
             select.focus();
         }
     });

@@ -166,7 +166,8 @@ final class DetailConfig
     private function sourceChoiceHtml(string $type): string
     {
         $current = $this->def->sourceType();
-        $sources = array_keys(Registry::sources());
+        // the current source stays listed even when he could not choose it, as it is what the import has
+        $sources = array_keys(Definition::sourcesFor($this->uid) + array_intersect_key(Registry::sources(), [$current => true]));
         if (array_diff($sources, [$current]) === []) {
             return '<p>' . _m('Source') . ': ' . safe(Definition::sourceName($current)) . '. ' . _m('No other source is available.') . '</p>';
         }
@@ -220,7 +221,7 @@ final class DetailConfig
             $button  = _m('Save the settings');
         }
         return '<form method="post" action="' . safe(DetailPage::urlOf($this->def)) . '" class="aa-import-settings" data-aa-confirm="' . safe($confirm) . '">'
-            . DetailPage::tokenFields($this->id(), 'settings') . DetailPage::hiddenInput('source', $type) . DetailPage::hiddenInput('stored', Service::settingsHash($this->def))
+            . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'settings') . DetailPage::hiddenInput('source', $type) . DetailPage::hiddenInput('stored', Service::settingsHash($this->def))
             . $note . $fields
             . '<p class="aa-import-why">' . $what . '</p>'
             . DetailPage::button($button, $why, ['class' => 'aa-button-run']) . DetailPage::whyHtml($why)
@@ -344,7 +345,7 @@ final class DetailConfig
             ? $this->manageWhy(null)
             : DetailPage::reasonText('NO_SOURCE');
         $why  = (($why === '') && $this->busy) ? ($this->busy)() : $why;
-        $html .= '<form method="post" action="' . safe(DetailPage::urlOf($this->def)) . '" class="aa-import-actions" data-aa-confirm="' . safe(_m('Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives.')) . '">' . DetailPage::tokenFields($this->id(), 'reset_mapping')
+        $html .= '<form method="post" action="' . safe(DetailPage::urlOf($this->def)) . '" class="aa-import-actions" data-aa-confirm="' . safe(_m('Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives.')) . '">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping')
             . DetailPage::button(_m('Reset mapping from the source'), $why, []) . DetailPage::whyHtml($why) . '</form>'
             . '<p><small>' . _m('Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing.') . '</small></p>';
         return DetailPage::section('mapping', _m('Mapping'), $html, false);

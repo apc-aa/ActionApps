@@ -107,6 +107,9 @@ class Saver implements AA\Later\LaterInterface
     /** an import run: see setImportMode() */
     private bool $import_mode = false;
 
+    /** bins the key looks for a stored item in: see setKeyBins(); null = the active bin */
+    private ?int $key_bins = null;
+
     /** @var array<string, string|list<string>> job parameters the validation sees as fields */
     private array $context = [];
 
@@ -213,6 +216,17 @@ class Saver implements AA\Later\LaterInterface
     public function setImportMode(bool $on = true): static
     {
         $this->import_mode = $on;
+        return $this;
+    }
+
+    /** Bins (AA_BIN_* mask) the key of an incoming item looks for a stored item in - by default
+     *  the active one only, so an item waiting in holding or expired would be inserted again. */
+    public function setKeyBins(int $bins): static
+    {
+        if (($bins < 1) || ($bins > AA_BIN_ALL)) {
+            throw new \InvalidArgumentException("Bins out of range: $bins");
+        }
+        $this->key_bins = $bins;
         return $this;
     }
 
@@ -418,7 +432,7 @@ class Saver implements AA\Later\LaterInterface
                         // If not found, the item is created, but only with fields if $content4id (not whole insert)
                         // update and insert_if_new restrict previous just for updates or inserts
 
-                        $set = new AA_Set([$this->slice_id]);
+                        $set = new AA_Set([$this->slice_id], null, null, $this->key_bins);
                         $key_desc = $this->import_mode ? $this->describeKey($content4id, $flds) : '';
                         foreach ($flds as $fld) {
                             $condval = $content4id->getValue($fld);

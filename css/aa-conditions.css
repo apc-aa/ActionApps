@@ -1,0 +1,24 @@
+/* <aa-conditions>: a row a condition, columns shared by all rows */
+aa-conditions {display: block;max-width: 60rem;border: 1px solid var(--clr-border, #dcd5c2);background: #fff;font-size: var(--sz-s, .955rem);}
+.aa-conditions-head, .aa-conditions-row {display: grid;grid-template-columns: 4.5rem minmax(10rem, 16rem) minmax(9rem, 15rem) minmax(8rem, 1fr) 24px;gap: 6px 8px;align-items: start;padding: 6px 10px;}
+.aa-conditions-head {padding-block: 5px;color: #5d574a;font-size: var(--sz-xs, .867rem);border-bottom: 1px solid var(--clr-border, #dcd5c2);background: var(--clr-basic-light, #eeebe3);}
+aa-conditions:not(:has(> .aa-conditions-row)) > .aa-conditions-head { display: none; }
+.aa-conditions-row + .aa-conditions-row { border-top: 1px solid var(--clr-basic-light, #eeebe3); }
+aa-conditions :is(input, select) {width: 100%;min-width: 0;min-height: 28px;margin: 0;box-sizing: border-box;}
+aa-conditions input[data-aa-name] {font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;font-size: 12px;}
+.aa-conditions-fields {display: grid;grid-template-columns: minmax(0, 1fr) auto;gap: 4px;align-items: center;}
+.aa-conditions-fields > :is(select, .aa-conditions-or) { grid-column: 1; }
+.aa-conditions-or {padding-left: 4px;line-height: 1;color: #5d574a;font-size: var(--sz-xs, .867rem);}
+aa-conditions button:is([data-aa-add-field], [data-aa-remove]) {width: 24px;height: 24px;margin: 2px 0 0;padding: 0;background: transparent;line-height: 1;cursor: pointer;}
+aa-conditions [data-aa-add-field] {grid-column: 2;grid-row: 1;color: #5d574a;border: 1px solid var(--clr-btn-border, #ccc);font-size: 15px;}
+aa-conditions [data-aa-add-field]:hover {color: var(--clr-dark, #1f1f1f);border-color: var(--clr-border-hover, #a59850);}
+aa-conditions [data-aa-remove] {color: #8a8370;border: 0;font-size: 18px;}
+aa-conditions [data-aa-remove]:hover {color: #b00020;background: var(--clr-diff-del-bg, #fbdada);}
+aa-conditions > [data-aa-add] {margin: 6px 10px 8px;padding: 4px 10px;color: var(--clr-dark, #1f1f1f);background: transparent;border: 1px solid var(--clr-btn-border, #ccc);cursor: pointer;}
+aa-conditions > [data-aa-add]:hover {background: var(--clr-basic-light, #eeebe3);border-color: var(--clr-border-hover, #a59850);}
+@media (max-width: 720px) {
+    .aa-conditions-head { display: none; }
+    .aa-conditions-row { grid-template-columns: 4.5rem minmax(0, 1fr) 24px; }
+    .aa-conditions-row > :is(.aa-conditions-fields, select, input[type=text]:not([data-aa-name])) { grid-column: 2; }
+    .aa-conditions-row > [data-aa-remove] { grid-column: 3; grid-row: 1; }
+}

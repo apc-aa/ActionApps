@@ -39,6 +39,9 @@ final class Registry
     /** the installation directory read when a caller gives none; null = from AA_CUSTOM_DIR */
     private static ?string $defaultDir = null;
 
+    /** @var array<string, array{sources: array<string, class-string<SourceInterface>>, rejected: array<string, string>}> scan() per directory - a page asks for every import */
+    private static array $scanned = [];
+
     /**
      * @internal for tests only, which cannot write into include/custom; null = back to include/custom
      * @param ?string $defaultDir read by every sources(), rejected() and create() given no directory
@@ -47,6 +50,7 @@ final class Registry
     {
         self::$customRoot = $root;
         self::$defaultDir = ($root === null) ? null : $defaultDir;
+        self::$scanned    = [];
     }
 
     /**
@@ -161,6 +165,13 @@ final class Registry
     /** @return array{sources: array<string, class-string<SourceInterface>>, rejected: array<string, string>} */
     private static function scan(?string $customDir): array
     {
+        $customDir ??= self::$defaultDir ?? (defined('AA_CUSTOM_DIR') ? constant('AA_BASE_PATH') . 'include/custom/' . constant('AA_CUSTOM_DIR') . '/import' : null);
+        return self::$scanned[($customDir === null) ? "\0" : "d:$customDir"] ??= self::scanDir($customDir);
+    }
+
+    /** @return array{sources: array<string, class-string<SourceInterface>>, rejected: array<string, string>} */
+    private static function scanDir(?string $customDir): array
+    {
         $classes = [];
         foreach (AA_Components::getClassNames('AA\\Import\\Source\\Source') as $type => $class) {
             if (str_ends_with($class, 'Source')) {   // not a README or a helper lying next to the sources
@@ -168,7 +179,6 @@ final class Registry
             }
         }
 
-        $customDir ??= self::$defaultDir ?? (defined('AA_CUSTOM_DIR') ? constant('AA_BASE_PATH') . 'include/custom/' . constant('AA_CUSTOM_DIR') . '/import' : null);
         $failed = [];
         if ($customDir !== null) {
             [$custom, $failed] = self::loadDir($customDir);

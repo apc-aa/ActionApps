@@ -545,10 +545,7 @@ class Cvarset
                 if ($where) {
                     $where .= " AND ";
                 }
-                if ($tablename) {
-                    $varname = $tablename . "." . $varname;
-                }
-                $where .= $varname . "=" . $variable->getSQLValue();
+                $where .= ($tablename ? "`$tablename`." : '') . "`$varname`=" . $variable->getSQLValue();
             }
         }
         return $where;

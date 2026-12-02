@@ -34,6 +34,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "e.g. %1" => "npr. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Označeno – posjet adresi iz „Alternativni URL“ trajno se preusmjerava (301) na istu web-stranicu na web adresi weba, pa svaka web-stranica ima jednu adresu. Slanja obrazaca (POST) ne preusmjeravaju se. Oblik web adrese s www. prepušta se web poslužitelju.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Svaki zadatak je zasebno izvođenje; izvođenja teku usporedno, bez zadanog redoslijeda. Svaki AA pokreće zadatak svoje verzije; AA koji ga nema to i javi.", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "Izvođenje se nastavlja u redu zadataka ovog AA-a – ovu stranicu možete zatvoriti.", // ai 2026-11
@@ -16738,7 +16739,7 @@ return [
 "Other parameters (the type does not describe them)" => "Ostale postavke (tip ih ne opisuje)", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "npr. %1", // ai 2026-11
+"e.g." => "npr.", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(zadano)", // ai 2026-11

@@ -166,8 +166,8 @@ return [
             'type_time_resid' => ['t' => 'change', 'n' => 'type_time_resid', 's' => 'I', 'c' => [1 => 'type', 2 => 'time', 3 => 'resource_id']],
         ],
         'c' => [
-            'id' => ['id', 'varbinary(32)', false, 'PRI', '                                ', '', ''],
-            'resource_id' => ['resource_id', 'varbinary(32)', false, '', '                                ', '', ''],
+            'id' => ['id', 'varbinary(32)', false, 'PRI', null, '', ''],
+            'resource_id' => ['resource_id', 'varbinary(32)', false, '', null, '', ''],
             'type' => ['type', 'varbinary(1)', false, 'MUL', null, '', ''],
             'user' => ['user', 'varbinary(60)', false, '', null, '', ''],
             'time' => ['time', 'bigint(20)', false, '', '0', '', ''],
@@ -183,7 +183,7 @@ return [
         ],
         'c' => [
             'id' => ['id', 'bigint(20)', false, 'PRI', null, 'auto_increment', ''],
-            'change_id' => ['change_id', 'varbinary(32)', false, 'MUL', '                                ', '', ''],
+            'change_id' => ['change_id', 'varbinary(32)', false, 'MUL', null, '', ''],
             'selector' => ['selector', 'varbinary(255)', true, '', null, '', ''],
             'priority' => ['priority', 'int(11)', false, '', '0', '', ''],
             'value' => ['value', 'longtext', false, '', null, '', ''],
@@ -238,8 +238,8 @@ return [
             'number' => ['t' => 'content', 'n' => 'number', 's' => 'I', 'c' => [1 => 'item_id', 2 => 'number']],
         ],
         'c' => [
-            'item_id' => ['item_id', 'varbinary(16)', false, 'MUL', '                ', '', ''],
-            'field_id' => ['field_id', 'varbinary(16)', false, '', '                ', '', ''],
+            'item_id' => ['item_id', 'varbinary(16)', false, 'MUL', null, '', ''],
+            'field_id' => ['field_id', 'varbinary(16)', false, '', null, '', ''],
             'number' => ['number', 'bigint(20)', true, '', null, '', ''],
             'text' => ['text', 'longtext', true, 'MUL', null, '', ''],
             'flag' => ['flag', 'smallint(6)', true, '', null, '', ''],
@@ -800,7 +800,7 @@ return [
         ],
         'c' => [
             'groupid' => ['groupid', 'int(11)', false, 'PRI', '0', '', ''],
-            'memberid' => ['memberid', 'varbinary(32)', false, 'PRI', '0', '', ''],
+            'memberid' => ['memberid', 'varbinary(32)', false, 'PRI', null, '', ''],
             'last_mod' => ['last_mod', 'timestamp', false, '', 'current_timestamp()', 'on update current_timestamp()', ''],
         ],
         'f' => null,
@@ -853,8 +853,8 @@ return [
         ],
         'c' => [
             'id' => ['id', 'bigint(20)', false, 'PRI', null, 'auto_increment', ''],
-            'object_id' => ['object_id', 'varbinary(32)', false, 'MUL', '                                ', '', ''],
-            'property' => ['property', 'varbinary(32)', false, 'MUL', '                ', '', ''],
+            'object_id' => ['object_id', 'varbinary(32)', false, 'MUL', null, '', ''],
+            'property' => ['property', 'varbinary(32)', false, 'MUL', null, '', ''],
             'priority' => ['priority', 'smallint(20)', true, '', null, '', ''],
             'value' => ['value', 'double', true, '', null, '', ''],
             'flag' => ['flag', 'smallint(6)', true, '', null, '', ''],
@@ -871,8 +871,8 @@ return [
         ],
         'c' => [
             'id' => ['id', 'bigint(20)', false, 'PRI', null, 'auto_increment', ''],
-            'object_id' => ['object_id', 'varbinary(32)', false, 'MUL', '                                ', '', ''],
-            'property' => ['property', 'varbinary(32)', false, 'MUL', '                ', '', ''],
+            'object_id' => ['object_id', 'varbinary(32)', false, 'MUL', null, '', ''],
+            'property' => ['property', 'varbinary(32)', false, 'MUL', null, '', ''],
             'priority' => ['priority', 'smallint(20)', true, '', null, '', ''],
             'value' => ['value', 'bigint(20)', true, '', null, '', ''],
             'flag' => ['flag', 'smallint(6)', true, '', null, '', ''],
@@ -889,8 +889,8 @@ return [
         ],
         'c' => [
             'id' => ['id', 'bigint(20)', false, 'PRI', null, 'auto_increment', ''],
-            'object_id' => ['object_id', 'varbinary(32)', false, 'MUL', '                                ', '', ''],
-            'property' => ['property', 'varbinary(32)', false, 'MUL', '                ', '', ''],
+            'object_id' => ['object_id', 'varbinary(32)', false, 'MUL', null, '', ''],
+            'property' => ['property', 'varbinary(32)', false, 'MUL', null, '', ''],
             'priority' => ['priority', 'smallint(20)', true, '', null, '', ''],
             'value' => ['value', 'longtext', true, '', null, '', ''],
             'flag' => ['flag', 'smallint(6)', true, '', null, '', ''],
@@ -951,7 +951,7 @@ return [
         'c' => [
             'object_type' => ['object_type', 'varbinary(30)', false, 'PRI', null, '', ''],
             'objectid' => ['objectid', 'varbinary(32)', false, 'PRI', '', '', ''],
-            'userid' => ['userid', 'varbinary(32)', false, 'PRI', '0', '', ''],
+            'userid' => ['userid', 'varbinary(32)', false, 'PRI', null, '', ''],
             'perm' => ['perm', 'varbinary(32)', false, '', '', '', ''],
             'last_mod' => ['last_mod', 'timestamp', false, '', 'current_timestamp()', 'on update current_timestamp()', ''],
         ],

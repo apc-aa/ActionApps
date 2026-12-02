@@ -39,9 +39,10 @@ final class DetailCatalog
             return self::section('<div class="aa-err">' . _m('The stored catalog cannot be read. The next check of the source lists it again.') . '</div>');
         }
         $adopts = ($class !== null) && is_subclass_of($class, CatalogAdoptable::class);
-        // a source with keys is the superadmin's, as is every change of its import; the right to the
-        // slice the source adds to is checked on the click - the page would have to run the source to know it
-        $why    = ($this->def->manageRefusal($this->uid) === null) ? '' : self::reasonText('KEYS');
+        // a source with keys or a restricted one is the superadmin's, as is every change of its import; the right
+        // to the slice the source adds to is checked on the click - the page would have to run the source to know it
+        $code   = $this->def->manageRefusal($this->uid);
+        $why    = ($code === null) ? '' : self::reasonText($code);
         $diff   = $catalog->diff($streams);
         $filled = $catalog->filledAt();
         $html   = '<p>' . (($filled === null)
@@ -185,7 +186,7 @@ final class DetailCatalog
             return $html . $table;
         }
         return $html . '<form method="post" action="' . safe(DetailPage::urlOf($this->def)) . '" class="aa-import-adopt">'
-            . DetailPage::tokenFields($this->id(), 'adopt')
+            . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'adopt')
             . (($page > 1) ? DetailPage::hiddenInput('catalog_page', (string) $page) : '')
             . $table . '</form>';
     }

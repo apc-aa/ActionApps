@@ -434,6 +434,16 @@ function FilemanPerms($slice_id): bool
  */
 function GetUserEmails($type = ""): array
 {
+    return array_column(GetUserEmailRows($type), 'description', 'id');
+}
+
+/** The emails of GetUserEmails() with the module each belongs to
+ *
+ * @param string $type  OPTIONAL emails type, as in GetUserEmails()
+ * @return list<array{id: int|string, description: string, owner: string}>  owner = long module id, '' for none
+ */
+function GetUserEmailRows($type = ""): array
+{
     // the letter of the Owner choice (AA_Module::getUserModules()) - an Editor of an Alerts module has not it
     $slices = GetUserSlices(PS_EDIT_SELF_ITEMS);
     $where  = [];
@@ -446,7 +456,7 @@ function GetUserEmails($type = ""): array
     } else {
         $where[] = ['owner_module_id', array_map('pack_id', array_keys($slices)), 'b'];
     }
-    return DB_AA::select(['id' => 'description'], 'SELECT id, description FROM email', $where);
+    return DB_AA::select([], 'SELECT id, description, LOWER(HEX(owner_module_id)) AS owner FROM email', $where);
 }
 
 /** Grabs User name from LDAP/SQL/AA

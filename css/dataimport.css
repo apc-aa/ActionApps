@@ -150,8 +150,32 @@
 .aa-import-mapping code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .aa-import-settings, .aa-import-source { margin: 0.5em 0; }
 
+/* upload */
+/* the form fills the white of its section; only its columns are narrow */
+.aa-import-upload { display: grid; grid-template-columns: minmax(7em, max-content) minmax(0, 40em); gap: 1em 1.4em; align-items: baseline; }
+.aa-import-label { font-weight: 600; }
+.aa-import-go { grid-column: 2; }
+.aa-import-about { display: block; margin-top: 0.3em; color: var(--import-muted); }
+/* the importers read as one choice: a ring, filled at the current one */
+.aa-import-pick { display: flex; flex-wrap: wrap; gap: 0.3em 1.6em; margin: 0; padding: 0; list-style: none; }
+.aa-import-pick a { text-decoration: none; }
+.aa-import-pick a::before { content: ""; display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.4em; border: 1px solid currentColor; border-radius: 50%; vertical-align: -0.05em; }
+.aa-import-pick [aria-current] { font-weight: 600; color: inherit; }
+.aa-import-pick [aria-current]::before { background: currentColor; box-shadow: inset 0 0 0 2px var(--clr-body); }
+/* the native button, styled as a secondary one, instead of the label admin-ecn.css lays over it */
+.aa-import-upload input[type="file"] { max-width: 100%; margin: 0; padding: 0; color: var(--import-muted); }
+.aa-import-upload input[type="file"]::before { content: none; }
+.aa-import-upload input[type="file"]::file-selector-button { margin-right: 0.8em; padding: 5px 12px; border: 1px solid rgb(26 4 4 / 30%); background: var(--clr-body); color: var(--clr-text-accent); font: inherit; cursor: pointer; }
+.aa-import-upload input[type="file"]::file-selector-button:hover { background: var(--clr-basic); color: var(--clr-dark); }
+.aa-import-result .aa-import-health { margin-top: 0; }
+.aa-import-result .aa-import-counts dd { font-weight: 400; }
+.aa-import-next { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 1em 0 0; }
+
 /* narrow screens: tables become labelled stacks */
 @media (max-width: 48em) {
+    .aa-import-upload { grid-template-columns: minmax(0, 1fr); gap: 0.3em; }
+    .aa-import-label ~ .aa-import-label { margin-top: 0.7em; }
+    .aa-import-go { grid-column: 1; margin-top: 0.8em; }
     .aa-import-list, .aa-import-list tbody, .aa-import-list tr, .aa-import-list td { display: block; }
     .aa-import-list thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .aa-import-list tr { padding: 0.5em 0 0.6em; border-bottom: 1px solid var(--clr-border); }

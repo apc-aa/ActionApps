@@ -1819,6 +1819,60 @@ h1:has(+form[name="inputform"]) {
     color: rgb(0 0 0 / 70%);
     font-size: var(--sz-s);
 }
+.tabhlp code, .aa-help code {   /* a value to copy: one click selects it all */
+    letter-spacing: 0.01em;
+    user-select: all;
+}
+/* long help: one line, the rest after a click anywhere on it */
+.aa-clamp {
+    position: relative;
+    padding-right: 22px;
+}
+.aa-clamp:not(:has(> .aa-clamp-more:checked)) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+}
+/* outranks the look of all checkboxes below */
+.aa-clamp > input.aa-clamp-more {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+/* folded: the switch covers the whole line; unfolded only the arrow, so links and code stay usable */
+.aa-clamp > input.aa-clamp-more:not(:checked) {
+    width: 100%;
+    height: 100%;
+}
+.aa-clamp > input.aa-clamp-more::before, .aa-clamp > input.aa-clamp-more:checked::before {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    margin: 7px 4px 0 auto;
+    border: 5px solid transparent;
+    border-top-color: #2f3d99;
+    border-bottom: 0;
+    background: none;
+}
+.aa-clamp > input.aa-clamp-more:checked::before { transform: rotate(180deg); }
+.aa-clamp > input.aa-clamp-more:focus-visible { outline: 2px solid #2f3d99; }
+/* view form in sections: one width of the labels in all its tables */
+[data-aa-class="clasic"]:has(input[name="view_type"]) > .aa-table > tbody > tr > :first-child:not([colspan]) { width: 12rem; }
+/* view form: the code for even rows only while it differs */
+tr.cont-even:has(input[name="even_odd_differ"]:not(:checked)) aa-code { display: none; }
+.aa-view-differ { display: block; margin-bottom: 4px; }
+.aa-table:has(textarea[name="show_if"]:placeholder-shown) tr.cont-show_else:has(textarea:placeholder-shown) { display: none; }
+/* list of views: a disabled view greyed, readable still (WCAG AA), its switches and actions not */
+tr.aa-view-off > td:not(.aa-view-switch, :last-child), tr.aa-view-off > td:not(:last-child) a { color: #6b6b6b; }
+td.aa-view-switch { text-align: center; }
 .aa-w-full + a.aa-externallink {
     position: absolute;
     right: 3px;
@@ -2277,7 +2331,9 @@ summary.aa-ad-filter {
 .aa-showif-values label {
     white-space: nowrap;
 }
-
+.aa-conditions-row button {
+    padding: 3px 8px;
+}
 /* === Module selector (top-right dropdown, emitted by include/menu_util.php) ===
    Pure structure + spacing. All colors come from :root tokens, so skins
    re-theme without touching this block. Two layers:

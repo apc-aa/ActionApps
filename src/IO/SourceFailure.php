@@ -11,16 +11,19 @@ use RuntimeException;
 
 /**
  * A data source failed; the subclass says whether asking again can help. The message is already
- * free of keys. $detail tells the failure apart in a closed set (DETAILS, or http:<status>) built
+ * free of keys. $detail tells the failure apart in a closed set (DETAILS, http:<status> or xml_<line>[:<column>]) built
  * from typed facts - it is stored and shown, so it never carries a URL or a text of the source.
+ * See isDetail() for the whole set.
  */
 abstract class SourceFailure extends RuntimeException
 {
     public const TOO_LARGE = 'too_large';
     public const REDIRECTS = 'redirects';
+    /** the data are XML, yet hold none of the records the reader takes */
+    public const NO_ITEMS = 'no_items';
 
     /** the details besides http:<status> */
-    public const DETAILS = [TransportException::DNS, TransportException::TIMEOUT, TransportException::TLS, TransportException::REFUSED, TransportException::ADDRESS, self::TOO_LARGE, self::REDIRECTS];
+    public const DETAILS = [TransportException::DNS, TransportException::TIMEOUT, TransportException::TLS, TransportException::REFUSED, TransportException::ADDRESS, self::TOO_LARGE, self::REDIRECTS, self::NO_ITEMS];
 
     /**
      * @param string $reason error code the run stores, as BatchFailed::CODE
@@ -32,14 +35,21 @@ abstract class SourceFailure extends RuntimeException
             throw new InvalidArgumentException('Reason must match ' . BatchFailed::CODE);
         }
         if (!self::isDetail($detail)) {
-            throw new InvalidArgumentException('Detail must be one of SourceFailure::DETAILS or http:<status>');
+            throw new InvalidArgumentException('Detail must be one of SourceFailure::isDetail()');
         }
         parent::__construct($message === '' ? $reason : $message);
     }
 
     public static function isDetail(string $detail): bool
     {
-        return ($detail === '') || in_array($detail, self::DETAILS, true) || (preg_match('/^http:[1-5][0-9]{2}$/D', $detail) === 1);
+        return ($detail === '') || in_array($detail, self::DETAILS, true) || (preg_match('/^(?:http:[1-5][0-9]{2}|xml_[0-9]{1,9}(?::[0-9]{1,5})?)$/D', $detail) === 1);
+    }
+
+    /** The detail of data that are not XML: the line and column of the first error, in the one-number
+     *  shape a run stores (BatchFailed::DETAIL); a column past five digits or unknown is left out. */
+    public static function xmlAt(int $line, int $column): string
+    {
+        return 'xml_' . min(max(1, $line), 999999999) . ((($column > 0) && ($column <= 99999)) ? ":$column" : '');
     }
 
     /** the detail of a failure on the way to the source; '' for anything else */

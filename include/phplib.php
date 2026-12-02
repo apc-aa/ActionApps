@@ -53,24 +53,6 @@ class Session
     protected $allowcache = 'nocache';
 
     /**
-    * Do we need session forgery check?
-    * This check prevents from exploiting SID-in-request vulnerability.
-    * We check the user's last IP, and start a new session if the user
-    * has no cookie with the SID, and the IP has changed during the session.
-    * We also start a new session with the new id, if the session does not exists yet.
-    * We don't check cookie-enabled clients.
-    * @var boolean
-    */
-    protected $forgery_check_enabled = false;
-
-    /**
-    * the name of the variable to hold the IP of the session
-    * @see $forgery_check_enabled
-    * @var string
-    */
-    protected $session_ip = '__session_ip';
-
-    /**
      * register_globals leftover: session variables still written as globals
      * ($r_state[...] = ...), which freeze() copies back into $_SESSION at page
      * end. Every other key belongs to $_SESSION alone. Rewrite a variable to
@@ -78,7 +60,7 @@ class Session
      * ('auth' is an object - same handle in both arrays - listed only for fidelity.)
      */
     public const LEGACY_GLOBAL_VARS = [
-        'auth', '__session_ip',
+        'auth',
         'r_state', 'r_hidden', 'r_err', 'r_msg',                        // Manager, admin pages, links module
         'permission_uid', 'permission_to', 'r_superuser',               // perm_core.php cache
         'rusr', 'rgrp', 'r_wm_state', 'r_userstate', 'r_sr_state', 'recover',
@@ -262,23 +244,6 @@ class Session
     }
 
     /**
-    * Returns the session id for the current session.
-    *
-    * If id is specified, it will replace the current session id.
-    *
-    * @param  string  $sid  If given, sets the new session id
-    * @return string  current session id
-    * @access public
-    */
-    public function set_id($sid = ''): string
-    {
-        if ($sid = (string) $sid) {
-            return session_id($sid);
-        }
-        return session_id();
-    } // end func id
-
-    /**
     * Copies the legacy global-scope session variables back into $_SESSION
     * (see LEGACY_GLOBAL_VARS). Keys written straight into $_SESSION are left
     * untouched - PHP saves them itself at request end.
@@ -389,75 +354,22 @@ class Session
     public function start(): bool
     {
 
-        $start_array = $this->session_setup();
         $this->set_tokenname();
         $this->put_headers();
 
-        if ($start_array) {  // defined for PHP >= 7.0
-            $ok = session_start($start_array);
-            // this way we renew lifetime of the cookie on each reload; a new session got its cookie from session_start()
-            if ($ok && (($_COOKIE[session_name()] ?? '') === session_id())) {
-                $cookie_setup = $this->cookie_setup();
-                $cookie_setup['expires'] = time() + $this->get_sec_lifetime();
-                $cookie_setup['path']    = '/';
-                setcookie(session_name(), session_id(), $cookie_setup);
-            }
-        } else {
-            $ok = session_start();
-        }
-
-        if ($this->forgery_check_enabled && $this->session_ip) {
-            $sess_forged = false;
-            $mysid = $this->name . '=' . session_id();
-
-            // check cookies first.
-            if (!isset($_COOKIE[$this->name]) &&  (strpos($_SERVER['REQUEST_URI'], $mysid) || $_POST[$this->name])) {
-                if (isset($_SESSION[$this->session_ip]) && $_SESSION[$this->session_ip] != $_SERVER['REMOTE_ADDR']) {
-                    // we have no session cookie, a SID in the request,
-                    // the session exists, but the saved IP is
-                    $sess_forged = true;
-                    session_write_close();
-
-                } elseif (!isset($_SESSION[$this->session_ip])) {
-                    // session does not exist.
-                    $sess_forged = true;
-                    session_destroy();
-                }
-            }
-            if ($sess_forged) {
-                /* we redirect only if SID in the path part of the URL,
-                to make sure they'll never hit again.
-                We don't redirect when SID is in QUERY_STRING only,
-                cause it will disappear with the next request
-                */
-                if (strpos($_SERVER['PHP_SELF'], $mysid)) {
-                    // cut session info from PHP_SELF // and QUERY_STRING, for sure
-                    $new_qs = 'https://' . $_SERVER['SERVER_NAME'] . str_replace($mysid, '', $_SERVER['PHP_SELF']) . (($_SERVER['QUERY_STRING']) ? '?' . str_replace($mysid, '', $_SERVER['QUERY_STRING']) : '');
-
-                    // clear new cookie, if set
-                    $cprm = session_get_cookie_params();
-                    setcookie($this->name, '', time() - 3600, $cprm['path'], $cprm['domain'], $cprm['secure']);
-                    header('Location: ' . $new_qs);
-                    exit();
-                }
-
-                // maybe should seed better?
-                $this->set_id(md5(uniqid(rand())));
-                $ok = session_start();
-            }
+        // the id comes from the cookie only (session_setup()), so a session id in the URL is never taken
+        $ok = session_start($this->session_setup());
+        // this way we renew lifetime of the cookie on each reload; a new session got its cookie from session_start()
+        if ($ok && (($_COOKIE[session_name()] ?? '') === session_id())) {
+            $cookie_setup = $this->cookie_setup();
+            $cookie_setup['expires'] = time() + $this->get_sec_lifetime();
+            $cookie_setup['path']    = '/';
+            setcookie(session_name(), session_id(), $cookie_setup);
         }
 
         // restore the legacy session variables to global scope (the counterpart of freeze())
         foreach (self::legacyKeysInSession() as $key) {
             $GLOBALS[$key] = $_SESSION[$key];
-        }
-
-        if ($this->forgery_check_enabled && $this->session_ip) {
-            // save current IP
-            $GLOBALS[$this->session_ip] = $_SERVER['REMOTE_ADDR'];
-            if (!$this->is_registered($this->session_ip)) {
-                $this->register($this->session_ip);
-            }
         }
 
         return $ok;

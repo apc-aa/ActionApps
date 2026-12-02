@@ -145,10 +145,9 @@ class AaParamsElement extends HTMLElement {
                     name.textContent = param.name;
                     li.append(name, ' ', html('span', '', param.help ?? ''));
                     if (param.example) {
-                        const [before, after = ''] = labels.eg.split('%1');
                         const code = el('code');
                         code.textContent = param.example;
-                        li.append(' (' + before, code, after + ')');
+                        li.append(` (${labels.eg} `, code, ')');
                     }
                     ol.append(li);
                 }
@@ -278,11 +277,10 @@ class AaParamsElement extends HTMLElement {
             }
             if (example) {
                 // the example below the help, not as a placeholder: it stays visible while typing
-                const [before, after = ''] = labels.eg.split('%1');
-                const value = el('em');
+                const value = el('code');
                 value.textContent = param.example;
                 const eg = el('span', 'aa-params-eg');
-                eg.append(before, value, after);
+                eg.append(`${labels.eg} `, value);
                 hlp.append(eg);
             }
         }

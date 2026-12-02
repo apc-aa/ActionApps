@@ -9,6 +9,7 @@ use AA\Credential\Store;
 use AA\Import\Definition;
 use AA\Import\Registry;
 use AA\Import\Run;
+use AA\Import\RunView;
 use AA\Import\StreamState;
 use AA\IO\DB\DB_AA;
 use AA\Later\BatchFailed;
@@ -28,7 +29,7 @@ class CheckImports extends AbstractOptimize
     private const LOGGED_ROWS = 5;
     private const CLASSES = [Definition::class, Run::class, StreamState::class, Catalog::class];
     /** what is read of each import object - small values only */
-    private const PROPS = ['aa_type', 'aa_owner', 'aa_name', 'source', 'enabled', 'subject', 'state', 'mode', 'dry', 'started', 'finished', 'error_code', 'counts', 'warnings', 'check', 'time'];
+    private const PROPS = ['aa_type', 'aa_owner', 'aa_name', 'source', 'enabled', 'subject', 'state', 'mode', 'dry', 'trigger', 'started', 'finished', 'error_code', 'error_detail', 'counts', 'warnings', 'check', 'time'];
 
     public static function name(): string
     {
@@ -148,11 +149,19 @@ class CheckImports extends AbstractOptimize
             $started = (int) ($r['started'] ?? 0);
             if (($r['state'] ?? '') === Run::ERROR) {
                 // only the code: the place names stream and job keys of the source - the import detail shows it
-                $findings[] = new Finding(Finding::ERROR, _m('An import stopped by an error'), since: $started, evidence: [$about() + [_m('Error') => safe($r['error_code'] ?? ''), _m('Started') => self::date($started)]], advice: _m('Nothing more is imported until someone acts or a planned task starts the import again (that ends this run). Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported.'), links: self::detail($o['defs'][$def], $def), key: "error:$id");
+                // a wrong file is a slip of whoever uploaded it, seen on the spot; only good files failing too say more
+                $wrong_file = (($r['error_code'] ?? '') === 'FILE') && (($r['trigger'] ?? '') === Run::UPLOAD);
+                $findings[] = new Finding($wrong_file ? Finding::WARNING : Finding::ERROR, _m('An import stopped by an error'), since: $started, evidence: [$about() + [_m('Error') => safe(trim(($r['error_code'] ?? '') . ' ' . RunView::detailText((string) ($r['error_detail'] ?? '')))), _m('Started') => self::date($started)]], advice: match (true) {
+                    $wrong_file => _m('The uploaded file is not in the format the import reads; the next upload replaces this run. If right files fail as well, the format of the source has changed.'),
+                    ($r['trigger'] ?? '') === Run::UPLOAD => _m('Nothing more of the uploaded file is imported until someone acts; the next upload replaces this run. Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported.'),
+                    default => _m('Nothing more is imported until someone acts or a planned task starts the import again (that ends this run). Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported.'),
+                }, links: self::detail($o['defs'][$def], $def), key: "error:$id");
             } elseif ((($r['state'] ?? '') === Run::RUNNING) && ($run = Run::get((string) $id)) && $run->isStuck($now)) {
                 // a running run is loaded whole for isStuck() - one per import at most
                 $idle       = $run->idleSince();
-                $findings[] = new Finding(Finding::WARNING, _m('An import has not moved on for %1 hours', [intdiv($now - $idle, 3600)]), since: $idle, evidence: [$about() + [_m('Started') => self::date($started), _m('Idle since') => self::date($idle)]], advice: _m('No queue step works on it. Check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php), then choose Continue on the import. A planned start of the import ends it and starts a new run.'), links: self::detail($o['defs'][$def], $def), key: "stuck:$id");
+                $findings[] = new Finding(Finding::WARNING, _m('An import has not moved on for %1 hours', [intdiv($now - $idle, 3600)]), since: $idle, evidence: [$about() + [_m('Started') => self::date($started), _m('Idle since') => self::date($idle)]], advice: $run->isUpload()
+                    ? _m('No queue step works on it. Check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php), then choose Continue on the import. The next upload replaces this run.')
+                    : _m('No queue step works on it. Check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php), then choose Continue on the import. A planned start of the import ends it and starts a new run.'), links: self::detail($o['defs'][$def], $def), key: "stuck:$id");
             }
         }
         return $findings;
@@ -210,7 +219,8 @@ class CheckImports extends AbstractOptimize
                     $findings[] = new Finding(Finding::INFO, _m('The last run of an import had %1 item errors', [$errors]), count: $errors, since: $finished, evidence: [$about() + [_m('Finished') => self::date($finished)]], advice: _m('The other items were stored. The import detail lists the first errors; fix the data or the mapping and run the import again.'), links: $links, key: "items:$id", last: $finished);
                 }
             }
-            if ((($r['enabled'] ?? '') === '1') && !isset($planned[$id])) {
+            // a planned start of an import fed by a file is refused anyway
+            if ((($r['enabled'] ?? '') === '1') && !isset($planned[$id]) && !Definition::sourceUploadable((string) ($r['source'] ?? ''))) {
                 // the switch is in the edit form of the Imports list, not in the detail the finding links to
                 $findings[] = new Finding(Finding::INFO, _m('An enabled import has no planned task'), evidence: [$about()], advice: _m('No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch the import off: in "%1" of the slice click "%2" at the import and untick "%3".', [_m('Imports'), _m('Edit'), _m('Enabled')]), links: $links + self::detail($r, $id, 'se_dataimports.php', _m('Edit')), key: "plan:$id");
             }

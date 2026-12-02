@@ -1,3 +1,67 @@
+/** Fills the fields of the forms (an array of them) from a string made by jQuery .serialize().
+ *  Fields are found by name: text fields of one name take the values in their order, a checkbox,
+ *  radio or option is switched on where its value is among them. Nothing is switched off here -
+ *  reset the form first.
+ */
+function FormSaverFill(forms, data) {
+    var TYPES = {
+        checked:  ' radio checkbox ',
+        selected: ' option select-one select-multiple ',
+        value:    ' button color date datetime datetime-local email hidden month number password range reset search submit tel text textarea time url week '
+    };
+    var has = Object.prototype.hasOwnProperty;
+    var values = {}, fields = {}, names = [], pairs, pair, name, i;
+
+    pairs = data.split('&');
+    for (i = 0; i < pairs.length; i++) {
+        pair = pairs[i].split('=');
+        if (pair.length < 2) {
+            continue;
+        }
+        name = decodeURIComponent(pair[0].replace(/\+/g, '%20'));
+        if (!has.call(values, name)) {
+            values[name] = [];
+            names.push(name);
+        }
+        values[name].push(decodeURIComponent(pair[1].replace(/\+/g, '%20')));
+    }
+    forms.forEach(function (form) {
+        var el, j;
+        for (j = 0; j < form.elements.length; j++) {
+            el = form.elements[j];
+            if (/^(input|select|textarea|button)$/i.test(el.nodeName) && !(el.matches || el.msMatchesSelector).call(el, ':disabled')) {
+                if (!has.call(fields, el.name)) {
+                    fields[el.name] = [];
+                }
+                fields[el.name].push(el);
+            }
+        }
+    });
+    names.forEach(function (name) {
+        (has.call(fields, name) ? fields[name] : []).forEach(function (el, elIndex) {
+            var type = ' ' + (el.type || el.nodeName).toLowerCase() + ' ';
+            var prop = TYPES.checked.indexOf(type) > -1 ? 'checked' : (TYPES.selected.indexOf(type) > -1 ? 'selected' : '');
+
+            values[name].forEach(function (value, valueIndex) {
+                var targets, j;
+                if (prop) {
+                    targets = el.options || [el];
+                    if (el.multiple && valueIndex === 0) {
+                        el.selectedIndex = -1;
+                    }
+                    for (j = 0; j < targets.length; j++) {
+                        if (targets[j].value === value) {
+                            targets[j][prop] = true;
+                        }
+                    }
+                } else if (TYPES.value.indexOf(type) > -1 && elIndex === valueIndex) {
+                    el.value = value;
+                }
+            });
+        });
+    });
+}
+
 function buildSearchesList(searches, searchesList, form, container, text) {
     searchesList.empty();
 
@@ -55,7 +119,7 @@ function buildSearchesList(searches, searchesList, form, container, text) {
                                 $(container+' input:checkbox').prop( "checked", false );
                                 $(container+' select:selected').prop( "selected", false );
                             }
-                            form.deserialize(searchData);
+                            FormSaverFill(form.get(), searchData);
                         }
                     })
             );

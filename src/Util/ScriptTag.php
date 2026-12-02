@@ -56,8 +56,13 @@ final class ScriptTag
         return '<link rel="stylesheet" href="' . Txt::safe($url) . '"' . self::integrityAttrs($integrity) . $media . '>';
     }
 
-    /** AA_LoadJs() call used when the markup arrives over AJAX. */
-    public static function ajaxJs(string $url, string $integrity = '', string $loadtype = ''): string
+    /**
+     * AA_LoadJs() call used when the markup arrives over AJAX.
+     *
+     * @param string $loaded_if JS expression of ours (never from input): true = the page has
+     *                          the library already, whatever url it came from
+     */
+    public static function ajaxJs(string $url, string $integrity = '', string $loadtype = '', string $loaded_if = ''): string
     {
         if (trim($url) === '') {
             return '';
@@ -71,7 +76,8 @@ final class ScriptTag
         }
         // The 4th argument sets script.async = false: CodeMirror 5 addons did
         // not load without the insertion order being kept.
-        $args = "'load_once',AA_IsLoaded," . self::jsString($url) . ',true';
+        $condition = ($loaded_if === '') ? "'load_once'" : "($loaded_if)||'load_once'";
+        $args      = "$condition,AA_IsLoaded," . self::jsString($url) . ',true';
         if ($options !== []) {
             $args .= ',' . json_encode($options, self::JS_JSON);
         }

@@ -18,6 +18,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "e.g. %1" => "pl. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Bejelölve – az „Alternatív URL” címekre érkező látogatást a rendszer véglegesen (301) átirányítja ugyanarra az oldalra a webhely URL-jén, így minden oldalnak egy címe van. Az űrlapküldéseket (POST) nem irányítja át. A webhely URL-jének www. alakját a webszerverre bízza.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Minden feladat külön futtatás; a futtatások párhuzamosan, kötött sorrend nélkül haladnak. Minden AA a saját verziójának feladatát futtatja; amelyik AA-ban a feladat nincs meg, az ezt jelzi.", // ai 2026-11
 // "The run goes on in the task queue of this AA - you may close this page." => "A futtatás ennek az AA-nak a feladatsorában folytatódik – ezt az oldalt bezárhatja.", // ai 2026-11
@@ -16462,7 +16463,7 @@ return [
 "Other parameters (the type does not describe them)" => "További paraméterek (a típus nem írja le őket)", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 173
-"e.g. %1" => "pl. %1", // ai 2026-11
+"e.g." => "pl.", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(alapértelmezett)", // ai 2026-11

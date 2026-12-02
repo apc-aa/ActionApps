@@ -63,11 +63,13 @@ final class RunView
                 ? $say('error', _m('Stopped by an error'), match ($note) {
                     'SETTINGS_CHANGED' => _m('then ended - the settings changed'),
                     'SCHEDULED_START'  => _m('then ended - a planned run started'),
+                    'UPLOAD_START'     => _m('then ended - a new file was uploaded'),
                     default            => _m('then ended by hand'),
                 })
                 : $say('ended', match ($note) {
                     'SETTINGS_CHANGED' => _m('Ended - the settings changed'),
                     'SCHEDULED_START'  => _m('Ended - a planned run started'),
+                    'UPLOAD_START'     => _m('Ended - a new file was uploaded'),
                     default            => _m('Ended by hand'),
                 }),
             default    => $say('running', match (true) {
@@ -105,6 +107,9 @@ final class RunView
             $phrase = Response::$statusTexts[(int) $m[1]] ?? '';
             return _m('The source answered %1.', [trim($m[1] . ' ' . $phrase)]);
         }
+        if (preg_match('/^xml_([0-9]{1,9})(?::([0-9]{1,5}))?$/D', $detail, $m) === 1) {
+            return isset($m[2]) ? _m('It is not valid XML: the first error is on line %1, column %2.', [$m[1], $m[2]]) : _m('It is not valid XML: the first error is on line %1.', [$m[1]]);
+        }
         return match ($detail) {
             TransportException::DNS     => _m('The address of the source could not be resolved (DNS).'),
             TransportException::TIMEOUT => _m('The source did not answer in time.'),
@@ -113,6 +118,7 @@ final class RunView
             TransportException::ADDRESS => _m('The address of the source is not allowed or not valid.'),
             SourceFailure::TOO_LARGE    => _m('The answer of the source is too large.'),
             SourceFailure::REDIRECTS    => _m('The source redirected too many times.'),
+            SourceFailure::NO_ITEMS     => _m('It is XML, but has none of the records the import reads.'),
             default                     => '',
         };
     }
@@ -261,6 +267,7 @@ final class RunView
             (($limit > 0) && !($run->isDry() && ($limit === Service::DRY_LIMIT))) ? _m('first %1 items', [$limit]) : '',
             match (true) {
                 $trigger === 'manual'               => _m('by hand'),
+                $trigger === Run::UPLOAD            => _m('uploaded file'),
                 str_starts_with($trigger, 'plan:')  => _m('planned'),
                 str_starts_with($trigger, 'event:') => _m('on an event'),
                 default                             => '',

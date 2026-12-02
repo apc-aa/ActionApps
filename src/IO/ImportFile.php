@@ -7,14 +7,17 @@ namespace AA\IO;
 use AA\Http\Client;
 use AA\Http\ResponseTooLargeException;
 use AA\Http\TransportException;
+use AA_Slice;
+use Files;
 use InvalidArgumentException;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
- * The data file of the CSV import (admin/se_csv_import*.php). Step 1 stores the data - uploaded,
- * pasted or downloaded - in the slice's upload directory under a generated name, and only that
- * name travels to step 2, which reads the file and deletes it after Finish. A request therefore
- * cannot make the import read or delete any other file of the server.
+ * The data file of the CSV import (admin/se_csv_import*.php) and of an import run fed by an
+ * uploaded file. Step 1 stores the data - uploaded, pasted or downloaded - in the slice's upload
+ * directory under a generated name, and only that name travels on (to step 2, or in the run),
+ * which reads the file and deletes it when done. A request therefore cannot make the import read
+ * or delete any other file of the server.
  */
 final class ImportFile
 {
@@ -26,6 +29,72 @@ final class ImportFile
 
     /** largest download - it is held in memory before it is stored */
     private const FETCH_MAX_BYTES = 50 * 1024 * 1024;
+
+    /** a name path() accepts and nobody can guess - the directory is served by the web server */
+    public static function newName(): string
+    {
+        return self::PREFIX . '_' . bin2hex(random_bytes(16)) . '_' . date('mdY');
+    }
+
+    /** where the import files of slice $slice lie: its upload directory; '' when there is none */
+    public static function dirOf(string $slice): string
+    {
+        return (string) Files::destinationDir(AA_Slice::getModule(strtolower($slice)));
+    }
+
+    /**
+     * Whether $file, an entry of $_FILES, is a whole upload of 1 to $maxBytes bytes - what store() takes.
+     * @param array<mixed> $file
+     */
+    public static function accepts(array $file, int $maxBytes): bool
+    {
+        $size = $file['size'] ?? null;
+        return (($file['error'] ?? null) === UPLOAD_ERR_OK) && is_int($size) && ($size >= 1) && ($size <= $maxBytes) && is_string($file['tmp_name'] ?? null);
+    }
+
+    /**
+     * Stores an uploaded file in $dir under newName(); the name the user gave it is not kept.
+     * @param array<mixed> $file an entry of $_FILES
+     * @return ?string the generated name; null for a file accepts() refuses, or when it cannot be stored
+     */
+    public static function store(array $file, string $dir, int $maxBytes): ?string
+    {
+        if (!self::accepts($file, $maxBytes) || ($dir === '')) {
+            return null;
+        }
+        $name   = self::newName();
+        $upload = ['name' => $name, 'tmp_name' => $file['tmp_name'], 'type' => '', 'error' => UPLOAD_ERR_OK, 'size' => $file['size']];
+        if (Files::uploadFile($upload, $dir, '', 'overwrite', $name) === false) {
+            // it may fail after the move, on the permissions of the file
+            self::delete($dir, $name);
+            return null;
+        }
+        return (self::path($dir, $name) !== null) ? $name : null;
+    }
+
+    /** the content of the import file $name in $dir; null when there is no such file or it cannot be read */
+    public static function read(string $dir, string $name): ?string
+    {
+        // realpath() trusts its cache for a while: a link put there since would pass path()
+        clearstatcache(true);
+        $path   = self::path($dir, $name);
+        $handle = ($path === null) ? false : @fopen($path, 'rb');
+        if ($handle === false) {
+            return null;
+        }
+        $content = stream_get_contents($handle);
+        fclose($handle);
+        return is_string($content) ? $content : null;
+    }
+
+    /** deletes the import file $name in $dir; a name that is no such file deletes nothing */
+    public static function delete(string $dir, string $name): void
+    {
+        $path = self::path($dir, $name);
+        if ($path !== null) {
+            Files::delFile($path);
+        }
+    }
 
     /**
      * Full path of the import file $name in $dir; null when $name is not such a file there.

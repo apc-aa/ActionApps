@@ -12,7 +12,7 @@ use AA_Module_Site;
 use AA_Views;
 
 /** Views asked for by their own address (view.php, jsview.php) in the last 30 days that showed nothing,
- *  because the view, its slice or a site using the slice lets views work only inside pages
+ *  because the view, or a site using its slice, lets views work only inside pages
  *  (AA\Security\ViewDirect) - logged once a day per view. A page that loads such a view by its address
  *  only has an empty place, which nobody reports. Index-only.
  */
@@ -28,7 +28,7 @@ class CheckViewDirectRefusals extends AbstractOptimize
 
     public static function description(): string
     {
-        return _m('Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, its slice or a site using the slice lets views work only inside pages - with the page that asked.');
+        return _m('Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, or a site using its slice, lets views work only inside pages - with the page that asked.');
     }
 
     public static function types(): array
@@ -79,14 +79,11 @@ class CheckViewDirectRefusals extends AbstractOptimize
             [$asked, $referer]   = array_pad(ParamExplode((string) $row['params']), 2, '');
             $name                = ($names[$module] ?? '') ?: $module;
             $set_by = match ($by) {
-                ViewDirect::BY_SLICE => _m('the slice %1 (list of its views)', [$name]),
                 ViewDirect::BY_SITE  => _m('the site %1 (settings of the site)', [$name]),
                 default              => _m('the view ("Only inside pages")'),
             };
             $links = isset($view_urls[$vid]) ? [_m('View settings') => $view_urls[$vid]] : [];
-            if (($by === ViewDirect::BY_SLICE) && is_long_id($module)) {
-                $links[_m('Views of the slice')] = get_admin_url('se_views.php', ['module_id' => $module]);
-            } elseif (($by === ViewDirect::BY_SITE) && is_long_id($module)) {
+            if (($by === ViewDirect::BY_SITE) && is_long_id($module)) {
                 $links[_m('Site settings')] = AA_Module_Site::getModuleUrl($module, 'modules/site/modedit.php');
             }
             $findings[] = new Finding(

@@ -4,6 +4,11 @@ This guide updates an ActionApps installation made from git as described in [INS
 The examples use the same paths: AA in `/var/www/example.org/apc-aa/`, served at
 `https://example.org/apc-aa/`.
 
+Before you update, check that the web server's PHP and the command-line PHP of your cron are at
+least the version [INSTALL.md](INSTALL.md#requirements) asks for (8.4 since December 2026). With an
+older PHP, every page and the cron stop with Composer's *"Your Composer dependencies require a PHP
+version"* error until PHP is upgraded or the update is [rolled back](#rolling-back).
+
 ## 1. Back up
 
 ```sh
@@ -95,8 +100,8 @@ overwrites your `misc/datovka/datovka_conf.php` with the shipped one. Move it ou
 ## Subversion installations (deprecated)
 
 The SVN trunk is a read-only mirror of the git `dist` branch, so `svn update` still delivers the same
-code. After `svn update`, continue with step 3 above, and look for new options in
-`include/config.php.default`.
+code. Check PHP first (see the top of this page). After `svn update`, continue with step 3 above,
+and look for new options in `include/config.php.default`.
 
 If you edited `misc/datovka/datovka_conf.php` (see [Data-box settings](#data-box-settings)), move it
 out of the web tree before `svn update` and back after; `svn status` then lists it with `?`. Without

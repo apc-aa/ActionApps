@@ -115,6 +115,48 @@ if (!window.AA_ManagerRowActionsOn) {
         }
         AA_PostForm(d.aaUrl, {akce: d.aaAkce, [`chb[x${d.aaChb ?? ''}]`]: '', token: d.aaToken ?? ''});
     });
+    /* A switch of a row (a checkbox with data-aa-akce-on/-off) runs the action of its new state at once.
+     * The page comes back scrolled where it was, as after a submit (addScrollKeeper()), with the focus
+     * on the switch. One change per load: a second one would cancel the first request. */
+    const switches = () => document.querySelectorAll('input[type="checkbox"][data-aa-akce-on]');
+    const switchKey = box => `${box.dataset.aaChb}:${box.dataset.aaAkceOn}`;
+    document.addEventListener('change', e => {
+        const box = e.target.closest('input[type="checkbox"][data-aa-akce-on]');
+        if (!box) {
+            return;
+        }
+        const d = box.dataset;
+        switches().forEach(other => { other.disabled = true; });
+        AA_PostForm(d.aaUrl, {akce: box.checked ? d.aaAkceOn : d.aaAkceOff, [`chb[x${d.aaChb ?? ''}]`]: '', token: d.aaToken ?? ''});
+        try {
+            sessionStorage.setItem('aa_pgtop', window.pageYOffset);
+            sessionStorage.setItem('aa_switch', switchKey(box));
+        } catch {
+            // no storage - the page opens at the top
+        }
+    });
+    // back to this page from the history: as it was loaded
+    window.addEventListener('pageshow', e => {
+        if (e.persisted) {
+            switches().forEach(box => { box.checked = box.defaultChecked; box.disabled = false; });
+        }
+    });
+    const focusSwitch = () => {
+        try {
+            const key = sessionStorage.getItem('aa_switch');
+            if (key) {
+                sessionStorage.removeItem('aa_switch');
+                [...switches()].find(box => switchKey(box) === key)?.focus({preventScroll: true});
+            }
+        } catch {
+            // no storage - nothing was kept
+        }
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', focusSwitch);
+    } else {
+        focusSwitch();
+    }
 }
 
 

@@ -712,7 +712,7 @@ class AA_Session extends Session
 {
     private const AA_FORM_TOKEN_LIFETIME = 172800; // 2 days = 2*24*60*60 seconds =  172800 seconds
     /** what every visit leaves in a session: the login ("nobody"), the rights cached for it, the form tokens (spent or not) */
-    private const KEEPS_NOTHING = ['auth', '__session_ip', 'perm_cache_v', 'permission_uid', 'permission_to', 'r_superuser', 'r_tokens'];
+    private const KEEPS_NOTHING = ['auth', 'perm_cache_v', 'permission_uid', 'permission_to', 'r_superuser', 'r_tokens'];
 
     function __construct()
     {

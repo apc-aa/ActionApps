@@ -605,7 +605,7 @@ class PageCache
 
     private function rowById($keyid): ?array
     {
-        $arr = DB_AA::select1('', 'SELECT stored, content, flag FROM `pagecache`', [['id', $keyid]]);
+        $arr = DB_AA::select1('', 'SELECT `stored`, `content`, `flag` FROM `pagecache`', [['id', $keyid]]);
         return ($arr && (time() - $this->cacheTime) < $arr['stored']) ? $arr : null;
     }
 
@@ -733,7 +733,7 @@ class PageCache
      */
     public static function invalidateOlder($time): string
     {
-        $highest_old_pid = DB_AA::select1('id', 'SELECT id FROM pagecache', [['stored', $time, '<']], ['stored-']);
+        $highest_old_pid = DB_AA::select1('id', 'SELECT `id` FROM `pagecache`', [['`stored`', $time, '<']], ['`stored`-']);
         if (!$highest_old_pid) {
             return "time<$time, nothing older";
         }
@@ -741,7 +741,7 @@ class PageCache
         if ($highest_old_id) {
             DB_AA::delete_low_priority('pagecache_str2find', [['id',$highest_old_id,'<=']]);
         }
-        DB_AA::delete_low_priority('pagecache', [['stored',$time,'<']]);
+        DB_AA::delete_low_priority('pagecache', [['`stored`', $time, '<']]);
         return "time<$time, id<=$highest_old_id";
     }
 

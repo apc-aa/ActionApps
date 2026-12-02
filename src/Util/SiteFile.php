@@ -279,7 +279,7 @@ final class SiteFile
             if ($opened['size'] > $maxBytes) {
                 throw new \RuntimeException("larger than $maxBytes bytes");
             }
-            // asked for by the size, not the limit: PHP 8.2 allocates the whole length asked for
+            // asked for by the size, not the limit: a stream may allocate the whole length asked for (PHP 8.2 did)
             $content = (string) stream_get_contents($fh, $opened['size'] + 1);
             if (strlen($content) !== $opened['size']) {
                 throw new \DomainException(self::REASON_CHANGED);

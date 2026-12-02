@@ -36,7 +36,6 @@
 // go to the database when something is needed.
 
 use AA\IO\DB\DB_AA;
-use AA\Security\ViewDirect;
 use AA\Util\ArrTrait;
 use AA\Util\ChangesMonitor;
 use AA\Util\FormToken;
@@ -575,15 +574,14 @@ abstract class AA_Module
 
     /**
      * @param array $module_ids
-     * @return array - clean list of active (not deleted) unique modules
+     * @param bool  $with_deleted - keep the deleted modules too; ids no longer in the module table go anyway
+     * @return array - clean list of active (not deleted, unless asked) unique modules
      */
-    public static function filterActive(array $module_ids): array
+    public static function filterActive(array $module_ids, bool $with_deleted = false): array
     {
-        static $active_modules = null;
-        if (is_null($active_modules)) {
-            $active_modules = array_keys(self::getModules('', true, ['created_at-']));
-        }
-        return array_intersect($active_modules, $module_ids);    // do not change the order - this way it is always unique
+        static $modules = [];
+        $modules[(int) $with_deleted] ??= array_keys(self::getModules('', !$with_deleted, ['created_at-']));
+        return array_intersect($modules[(int) $with_deleted], $module_ids);    // do not change the order - this way it is always unique
     }
 
     /** find all sites, where the module belongs
@@ -679,21 +677,6 @@ class AA_Slice extends AA_Module
             ];
         }
         $this->dynamic_setting = new ItemContent($content4id);
-    }
-
-    /** keeps the views of the slice inside pages, or lets view.php show them again (AA\Security\ViewDirect);
-     *  the caller checks the right to change the views of the slice */
-    public static function saveViewNodirect(string $module_id, bool $on): void
-    {
-        if (ViewDirect::sliceForbids($module_id) === $on) {
-            return;
-        }
-        $id       = static::getModuleObjectId($module_id);
-        $settings = AA_Modulesettings_Slice::ofModule(AA_Modulesettings_Slice::load($id), $id, $module_id);
-        $settings->setProperty(ViewDirect::PROPERTY, $on ? '1' : '');
-        $settings->save();
-        unset(AA_Module::$_modules[$module_id]);         // the settings are read again
-        AA::Pagecache()->invalidateFor($module_id);      // the outputs view.php has cached
     }
 
     /** getProperty function
@@ -902,6 +885,7 @@ class AA_Slice extends AA_Module
      * one query on `field` answers for all of them. Conditions and sorts ask it across all the listed slices
      * (a router looks a path up in all the slices of a site), and building their fields took ~1 ms a slice.
      * A slice whose fields another slice defines (fieldslice) builds them - its rows in `field` are not all.
+     * A single unbuilt slice builds them too.
      * @param string[] $slice_ids
      * @return array<string, array<string, true>> slice id => protected field ids as keys, in the order given
      */
@@ -919,14 +903,23 @@ class AA_Slice extends AA_Module
                 $ret[$slice_id] = $slice->protectedFieldIds();
             }
         }
-        if (!$unbuilt) {
-            return $ret;
-        }
         $object_ids = [];
         foreach ($unbuilt as $slice_id => $slice) {
-            $object_ids[self::getModuleObjectId($slice_id)] = $slice_id;
+            if ($slice->moduleobject_setting === false) {
+                $object_ids[self::getModuleObjectId($slice_id)] = $slice_id;
+            } elseif (is_long_id((string) $slice->_getModuleObjectProperty('fieldslice'))) {   // settings already read
+                $ret[$slice_id] = $slice->protectedFieldIds();
+                unset($unbuilt[$slice_id]);
+            }
         }
-        foreach (AA_Object::loadProperties(array_keys($object_ids), 'fieldslice') as $object_id => $values) {
+        if (count($unbuilt) <= 1) {
+            // one slice: building its fields is no more queries than asking apart, and its output mostly needs them
+            foreach ($unbuilt as $slice_id => $slice) {
+                $ret[$slice_id] = $slice->protectedFieldIds();
+            }
+            return $ret;
+        }
+        foreach ($object_ids ? AA_Object::loadProperties(array_keys($object_ids), 'fieldslice') : [] as $object_id => $values) {
             // any slice id among the rows - load() reads one of them, so a doubt builds the fields
             if (array_filter($values, static fn($value): bool => is_long_id((string) $value))) {
                 $slice_id       = $object_ids[$object_id];
@@ -1530,17 +1523,18 @@ class AA_Module_Site extends AA_Module
 
     /** Get all active related modules to the sites
      * @param array $sites_ids
-     * @param bool  $myself     - report also ids of the searched sites
+     * @param bool  $myself       - report also ids of the searched sites
+     * @param bool  $with_deleted - also the deleted modules (still in the module table)
      * @return array
      */
-    public static function getRelatedModules(array $sites_ids, bool $myself = false): array
+    public static function getRelatedModules(array $sites_ids, bool $myself = false, bool $with_deleted = false): array
     {
         // chached version
         $rels = AA::Contentcache()->get_result(['AA\IO\DB\DB_AA','select'], ['', 'SELECT LOWER(HEX(`destination_id`)) AS unpackid FROM relation', [['source_id', $sites_ids, 'l'], ['flag', REL_FLAG_MODULE_DEPEND, 'i']]]);
         if ($myself) {
             $rels = array_merge($rels, $sites_ids);
         }
-        return AA_Module::filterActive($rels);
+        return AA_Module::filterActive($rels, $with_deleted);
     }
 
     /** translate view name to view id within all slices of current sitemodule
@@ -1779,18 +1773,14 @@ class AA_Modulesettings_Slice extends AA_AbstractModulesettings
     protected $historylog;
     protected $nocheck_pending;
     protected $nocheck_expired;
-    protected $view_nodirect;
 
     /** do not display Name property on the form by default */
     public const USES_NAME = false;
 
-    /** set on the list of views of the slice (AA_Slice::saveViewNodirect()) */
-    public const OWN_PAGE_PROPERTIES = ['view_nodirect'];
-
     /** check, if the $prop is the property of this object */
     public static function isProperty($prop): bool
     {
-        return in_array($prop, ['spamprotect', 'translations', 'autofields', 'fieldslice', 'historylog', 'nocheck_pending', 'nocheck_expired', 'view_nodirect']);
+        return in_array($prop, ['spamprotect', 'translations', 'autofields', 'fieldslice', 'historylog', 'nocheck_pending', 'nocheck_expired']);
     }
 
     /** allows storing object in database
@@ -1807,8 +1797,6 @@ class AA_Modulesettings_Slice extends AA_AbstractModulesettings
             'historylog'      => new AA_Property('historylog', _m("Store item history for N days"), 'string', false, true, '', false, _m("ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted")),
             'nocheck_pending' => new AA_Property('nocheck_pending', _m("No pending items"), 'string', false, true, '', false, _m('1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)')),
             'nocheck_expired' => new AA_Property('nocheck_expired', _m("No expired items"), 'string', false, true, '', false, _m('1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)')),
-            // '1' or '' - AA\Security\ViewDirect; no row of this form (OWN_PAGE_PROPERTIES)
-            'view_nodirect'   => new AA_Property('view_nodirect', _m("Views only inside pages"), 'string', false, true, ['enum', ['' => _m('No'), '1' => _m('Yes')]]),
             // do not forget to add new property to  isProperty!
         ];
     }

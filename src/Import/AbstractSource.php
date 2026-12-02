@@ -12,6 +12,11 @@ abstract class AbstractSource implements SourceInterface
         return [];
     }
 
+    public static function restricted(): bool
+    {
+        return false;
+    }
+
     public function minJobSeconds(): int
     {
         return 15;
@@ -20,6 +25,11 @@ abstract class AbstractSource implements SourceInterface
     public function maxJobsPerStream(): int
     {
         return RunCursor::MAX_PAGES;
+    }
+
+    public function keyBins(): int
+    {
+        return \AA_BIN_ACTIVE;
     }
 
     public function maxBytes(): int

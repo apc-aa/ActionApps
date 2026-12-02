@@ -17,7 +17,7 @@ aa-params :is(input, select, textarea, button) {margin-left: 0px;}
 .aa-params-ctl input[type=checkbox] { width: 16px; height: 16px; margin: 5px 0 2px; accent-color: var(--clr-green, #1eb585); }
 .aa-params-hlp {font-size: var(--sz-s, .955rem);color: rgb(0 0 0 / 70%);max-width: 36rem;box-sizing: border-box;position: relative;padding-right: 10px;}
 .aa-params-eg {display: block;color: rgb(0 0 0 / 51%);}
-.aa-params-eg em {letter-spacing: 0.03em;user-select: all;}
+.aa-params-eg code {letter-spacing: 0.01em;user-select: all;}
 .aa-params-more:before {content: "";display: inline-block;border: solid 4px transparent;margin-left: 3px;vertical-align: middle;border-bottom-color: hsl(0deg 0% 0% / 80%);border-top: 0;}
 .aa-params-hlp.is-clamped {display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 1;overflow: hidden;}
 .is-clamped .aa-params-more:before {transform: rotate(180deg);}

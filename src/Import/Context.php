@@ -92,14 +92,19 @@ final class Context
     /** @var \Closure(string): list<string> */
     private readonly \Closure $resolver;
 
+    /** @var ?\Closure(): ?string reads the file of the run; null = the run has none */
+    private readonly ?\Closure $upload;
+
     /**
      * @param list<array{vendor: string, context: string}> $credentials from SourceInterface::credentials()
      * @param BatchBudget $budget of the step; each request takes its timeout from it
      * @param ?HttpClientInterface $transport the connection under the guard; another one for tests only
      * @param ?\Closure(string): list<string> $resolver IP addresses of a host name; another one for tests only
+     * @param ?\Closure(): ?string $upload reads the file of the run, null when it is not there; null = the run has none
      */
-    public function __construct(array $credentials, private readonly BatchBudget $budget, int $maxBytes = self::DEFAULT_MAX_BYTES, private readonly ?HttpClientInterface $transport = null, ?\Closure $resolver = null, int $idleSeconds = self::DEFAULT_IDLE_SECONDS)
+    public function __construct(array $credentials, private readonly BatchBudget $budget, int $maxBytes = self::DEFAULT_MAX_BYTES, private readonly ?HttpClientInterface $transport = null, ?\Closure $resolver = null, int $idleSeconds = self::DEFAULT_IDLE_SECONDS, ?\Closure $upload = null)
     {
+        $this->upload = $upload;
         if ($idleSeconds < 1) {
             throw new InvalidArgumentException('idleSeconds must be positive');
         }
@@ -120,10 +125,25 @@ final class Context
      * @param list<array{vendor: string, context: string}> $credentials from SourceInterface::credentials()
      * @param ?HttpClientInterface $transport the connection under the guard; another one for tests only
      * @param ?\Closure(string): list<string> $resolver IP addresses of a host name; another one for tests only
+     * @param ?\Closure(): ?string $upload reads the file of the run; null = the run has none
      */
-    public static function forSource(SourceInterface $source, array $credentials, BatchBudget $budget, ?HttpClientInterface $transport = null, ?\Closure $resolver = null): self
+    public static function forSource(SourceInterface $source, array $credentials, BatchBudget $budget, ?HttpClientInterface $transport = null, ?\Closure $resolver = null, ?\Closure $upload = null): self
     {
-        return new self($credentials, $budget, $source->maxBytes(), $transport, $resolver, $source->idleSeconds());
+        return new self($credentials, $budget, $source->maxBytes(), $transport, $resolver, $source->idleSeconds(), $upload);
+    }
+
+    /**
+     * The content of the file uploaded for the run (a source that is Uploadable)
+     * @throws SourceRefused NO_UPLOAD when the run has no file
+     * @throws SourceUnavailable NO_UPLOAD when the file is not on this server - the servers share the
+     *                           upload directory with a delay, so a step of the queue may come first
+     */
+    public function upload(): string
+    {
+        if ($this->upload === null) {
+            throw new SourceRefused('NO_UPLOAD', 'The run has no uploaded file');
+        }
+        return ($this->upload)() ?? throw new SourceUnavailable('NO_UPLOAD', 'The uploaded file is not on the server (yet)');
     }
 
     /**

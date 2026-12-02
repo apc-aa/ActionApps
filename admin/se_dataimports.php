@@ -26,18 +26,62 @@
 */
 
 use AA\Import\Definition;
+use AA\Import\Run;
+use AA\Import\UploadPage;
 use AA\Manager;
 
 require_once __DIR__ . "/../include/init_page.php";
 
-// imports fill slices only - a site or alerts admin holds the feeding right too
-if (!Definition::mayImportInto(AuthGetUid(), (string) AA::$module_id)) {
-    AA_Adminpageutil::MsgPageMenu(StateUrl(self_base()) . "index.php", _m("You do not have permissions to manage the imports of this slice"), "admin");
-    exit;
+$slice = (string) AA::$module_id;
+$uid   = (string) AuthGetUid();
+
+$page = UploadPage::forRequest($slice, $uid, $_GET);
+switch ($page?->route() ?? 'refuse') {
+    case 'refuse':
+        AA_Adminpageutil::MsgPageMenu(StateUrl(self_base()) . "index.php", _m("You do not have permissions to manage the imports of this slice"), "admin");
+    case 'csv':
+        go_url(get_admin_url('se_csv_import.php', ['change_id' => $slice]));
 }
 
-$apage = new AA_Adminpageutil('sliceadmin', 'dataimports');
-$apage->setTitle(_m('Imports'));
-$apage->setSubtitle(_m("An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes."));
+// an upload is answered by a redirect to its run, so a reload never sends the file again
+$outcome = $page->handle($_POST, $_FILES, $_SERVER);
+if ($outcome !== null) {
+    go_url($page->afterPost($outcome), '', false, 303);
+}
+
+// an editor of the items gets the upload only - never the list of the imports or its actions
+$manages = $page->manages();
+$listing = '';
+if ($manages) {
+    $manager = new Manager('dataimport' . AA::$module_id, Definition::getManagerConf());
+    $manager->performActions();
+    $listing = $manager->getDisplayPage();
+}
+
+$apage = $manages ? new AA_Adminpageutil('sliceadmin', 'dataimports') : new AA_Adminpageutil('itemmanager', 'CSVimport');
+if ($manages) {
+    $apage->setSubtitle(_m("An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes."));
+}
 $apage->addRequire(get_aa_url('css/dataimport.css', ['v' => AA_JS_VERSION], false));
-$apage->printWithManager(new Manager('dataimport' . AA::$module_id, Definition::getManagerConf()));
+
+// before resultHtml(): a step of the run closes the session
+$section = $page->outcomeOnceHtml();
+$run_id  = $_GET['run'] ?? null;
+if ($run_id === null) {
+    $section .= $page->formHtml();
+} else {
+    $result = $page->resultHtml(is_string($run_id) ? $run_id : '', Run::clock());
+    if ($result === null) {
+        // a run of another slice or import gets the same answer as one that does not exist
+        AA_Adminpageutil::MsgPageMenu(get_admin_url('se_dataimports.php', ['change_id' => $slice]), _m('No such run of this import.'), 'admin');
+    }
+    $section .= $result;
+    if (($refresh = $page->refreshAfter()) !== null) {
+        $apage->addRequire('<meta http-equiv="refresh" content="' . (int) $refresh . '">', 'AA_Req_Headcode');
+    }
+}
+
+$apage->setTitle($manages ? _m('Imports') : $page->title());
+// each section has its own form
+$apage->setForm();
+$apage->printAllPage($section . $listing, [], '');

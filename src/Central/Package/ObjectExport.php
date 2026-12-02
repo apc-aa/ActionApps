@@ -25,8 +25,9 @@ final class ObjectExport
     public const TABLES = ['object_text', 'object_integer', 'object_float'];
 
     /** settings properties of the source installation: measuring code, domains; `app_*` travels in meta.
-     *  alternate_redirect travels - with no Alternate URL it does nothing, and a transfer carries them both */
-    private const LEFT_OUT = ['AA_Modulesettings_Site' => ['ga_id', 'alternate_url']];
+     *  alternate_redirect travels - with no Alternate URL it does nothing, and a transfer carries them both.
+     *  view_nodirect of a slice: an older AA may send it (an empty row), this one does not read it */
+    private const LEFT_OUT = ['AA_Modulesettings_Site' => ['ga_id', 'alternate_url'], 'AA_Modulesettings_Slice' => ['view_nodirect']];
     private const LEFT_OUT_PREFIX = 'app_';
 
     /** properties holding module ids - long-id map on import, the closure on export */

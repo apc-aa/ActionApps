@@ -43,9 +43,6 @@ try {
     $del = InputVars::boolGET('del');
     $vid = InputVars::intGet('vid');
     $cancel = InputVars::boolPOST('cancel');
-    $nodirect = InputVars::stringPOST('view_nodirect');   // '1' or '0' from the form of the slice setting
-    $token    = InputVars::stringPOST('token');
-
     $Msg = InputVars::messageGETPOST();
 } catch (Exception $e) { AA_Adminpageutil::pageParameterError($e); }
 
@@ -74,16 +71,6 @@ if ( $del ) {
         $Msg = MsgOk(_m("View successfully deleted"));
     } else {    // a reload of the link, or a view of another slice
         $Msg = MsgErr(_m('The view was not found in this slice.'));
-    }
-}
-
-const SE_VIEWS_NODIRECT_TOKEN = 'se_views_nodirect';
-if (in_array($nodirect, ['0', '1'], true)) {
-    if (FormToken::checkPost(SE_VIEWS_NODIRECT_TOKEN, $token, $_SERVER)) {
-        AA_Slice::saveViewNodirect(AA::$module_id, $nodirect === '1');
-        $Msg = MsgOk(($nodirect === '1') ? _m('The views of this slice now work only inside pages.') : _m('The views of this slice are shown by their own addresses again.'));
-    } else {
-        $Msg = MsgErr(_m('The form has expired; reload the page and try again.'));
     }
 }
 
@@ -127,6 +114,11 @@ $apage->addRequire($headcode, 'AA_Req_Headcode');
 
 $actions   = new Manageractions;
 $actions->addAction(new  AA\Manageraction\View_Move2slice(   'Move2slice', AA::$module_id));
+// the switches in the rows run these, and so can marked views
+$actions->addAction(new AA\Manageraction\View_Flag('ViewDisable', AA::$module_id, VIEW_FLAG_DISABLE, true));
+$actions->addAction(new AA\Manageraction\View_Flag('ViewEnable', AA::$module_id, VIEW_FLAG_DISABLE, false));
+$actions->addAction(new AA\Manageraction\View_Flag('ViewNodirect', AA::$module_id, VIEW_FLAG_NODIRECT, true));
+$actions->addAction(new AA\Manageraction\View_Flag('ViewDirect', AA::$module_id, VIEW_FLAG_NODIRECT, false));
 
 //$switches  = new AA\Manageractions;  // we do not need switches here
 
@@ -134,9 +126,23 @@ $VIEW_TYPES = getViewTypes();
 
 $view_types_ifeq = array_reduce( array_keys($VIEW_TYPES), static fn($str, $key) => "$str:$key:".str_replace(':','#:', $VIEW_TYPES[$key]['name']));
 
-// the states of a view worth seeing in the list, after its name
-$view_state = static fn(int $flag, string $text): string => '{ifbit:{_#FLAG____}:' . $flag . ': <small>(' . str_replace(':', '#:', safe($text)) . ')</small>}';
-$view_states = $view_state(VIEW_FLAG_DISABLE, _m('disabled')) . $view_state(VIEW_FLAG_WATCH, _m('not used since marked')) . $view_state(VIEW_FLAG_NODIRECT, _m('only inside pages'));
+// the states of a view worth seeing in the list, after its name; disabled and only inside pages have their switches
+$view_state  = static fn(string $text): string => ' <small>(' . str_replace(':', '#:', safe($text)) . ')</small>';
+$view_states = '{ifeq:{_#SHOW_IF_}:::' . $view_state(_m('conditional')) . '}'
+    . '{ifbit:{_#FLAG____}:' . VIEW_FLAG_NOCACHE . ':' . $view_state(_m('not cached')) . '}'
+    . '{ifbit:{_#FLAG____}:' . VIEW_FLAG_WATCH . ':' . $view_state(_m('not used since marked')) . '}';
+
+// a checkbox which sets the flag at once - the View_Flag action of its new state, by POST (javascript/manager.js);
+// $quote: for a parameter of {ifeq} - its colons, not those of the {ifbit} inside
+$view_switch = static fn(int $flag, string $on, string $off, string $label, bool $quote = false): string => str_replace(':', $quote ? '#:' : ':', '<td class="aa-view-switch"><input type="checkbox" ' . htmlattr([
+        'data-aa-akce-on'  => $on,
+        'data-aa-akce-off' => $off,
+        'data-aa-chb'      => '_#ID______',
+        'data-aa-url'      => get_url('', ['module_id=' . AA::$module_id], true),
+        'data-aa-token'    => FormToken::get(Manager::FORM_TOKEN),
+        'aria-label'       => $label,
+        'title'            => $label,
+    ])) . '{ifbit:{_#FLAG____}:' . $flag . ': checked}></td>';
 
 $managed = AA::Metabase()->getManagerConf('view', $actions);
 $managed->setModule(AA::$module_id);   // its forms and actions change only the views of this slice
@@ -150,16 +156,20 @@ $managed->settings['itemview']['format']['compact_top'] = '
                                               <th colspan="2" scope="col">vid=</th>
                                               <th scope="col">'._m('Name').'</th>
                                               <th scope="col">'._m('Type').'</th>
+                                              <th scope="col">'._m('Disabled view').'</th>
+                                              <th scope="col">'._m('Only inside pages').'</th>
                                               <th scope="col">'._m('Actions').'</th>
                                             </tr>
                                             </thead>
                                             <tbody>';
 $managed->settings['itemview']['format']['odd_row_format'] = '
-                                      <tr><td width="30"><input name="chb[x_#ID______]" value="" type="checkbox"></td>
+                                      <tr{ifbit:{_#FLAG____}:' . VIEW_FLAG_DISABLE . ': class="aa-view-off"}><td width="30"><input name="chb[x_#ID______]" value="" type="checkbox"></td>
                                         <td><a href="se_view.php?module_id=_#SLICE_ID&view_id=_#ID______">_#ID______</a></td>
                                         <td>{ifset:{_#FIELD3__}:<a href="se_view.php?module_id=_#SLICE_ID&view_id=_#ID______">_#1</a>}</td>
                                         <td>_#NAME____' . $view_states . '</td>
                                         <td>{ifeq:{_#TYPE____}' . $view_types_ifeq.'}</td>
+                                        ' . $view_switch(VIEW_FLAG_DISABLE, 'ViewDisable', 'ViewEnable', _m('Disabled view')) . '
+                                        {ifeq:{_#TYPE____}:inputform:<td></td>:' . $view_switch(VIEW_FLAG_NODIRECT, 'ViewNodirect', 'ViewDirect', _m('Only inside pages'), true) . '}
                                         <td>
                                           <a href="se_view.php?module_id=_#SLICE_ID&view_id=_#ID______" class="aa-button-edit">' . _m('Edit') .'</a>
                                           <a href="'.AA_INSTAL_URL.'view.php?vid=_#ID______" class="aa-button-show" title="'. _m("show this view") .'">'. _m('Show') .'</a>
@@ -184,6 +194,8 @@ $manager->setRestrictionConds([
 
 // before any output: it answers the settings of an action alone
 $manager->performActions();
+// with the message of the page: an error there beats the scroll the switches of the rows restore
+$Msg .= $manager->getAndClearMessages();
 $apage->printHead($err, $Msg);
 
 $aa_set  = $manager->getSet();
@@ -193,18 +205,12 @@ $zids    = AA::Metabase()->queryZids(['table'=>'view'], $aa_set);
 //$manager->displayPage($zids, 'aaadmin', 'views');
 echo $manager->getManagerCode($zids);
 
-// whether view.php shows the views of this slice: the setting of the slice, and the sites that decide it for their slices
-$slice_nodirect = ViewDirect::sliceForbids(AA::$module_id);
-$site_names     = array_map(static fn(string $site): string => safe((string) AA_Module::getModuleName($site)), ViewDirect::sitesForbidding(AA::$module_id));
-echo '<form method="post" action="' . safe(StateUrl(self_base() . 'se_views.php')) . '">' . FormToken::field(SE_VIEWS_NODIRECT_TOKEN)
-    . '<table class="aa-table aa-table-simple aa-w-no-full"><thead><tr><th>' . _m('Views only inside pages') . '</th></tr></thead><tbody><tr><td>'
-    . ($slice_nodirect
-        ? _m('The views of this slice work only inside pages and other templates ({view:...}, {view.php?...}). Their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing.')
-        : _m('Every view of this slice is also shown by its own address (view.php?vid=..., jsview.php?vid=...), unless the view is set otherwise.'))
-    . ($site_names ? '<br><b>' . _m('The site %1 uses this slice and lets views work only inside pages, so the addresses show nothing whatever is set here.', [implode(', ', $site_names)]) . '</b>' : '')
+// the switch saves at once - what to check first; a site may keep the views of its slices inside pages, whatever the views say
+$site_names = array_map(static fn(string $site): string => safe((string) AA_Module::getModuleName($site)), ViewDirect::sitesForbidding(AA::$module_id));
+echo '<table class="aa-table"><thead><tr><th>' . _m('Views only inside pages') . '</th></tr></thead><tbody><tr><td>'
+    . ($site_names ? '<b>' . _m('The site %1 uses this slice and lets views work only inside pages, so the addresses show nothing whatever is set here.', [implode(', ', $site_names)]) . '</b>' : '')
     . '<div class="tabhlp">' . _m('Before you switch it on, check that no page loads a view of this slice by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is one of the views. A refused call is listed in State Check.') . '</div>'
-    . '<button type="submit" name="view_nodirect" value="' . ($slice_nodirect ? '0' : '1') . '" class="aa-button-edit">' . ($slice_nodirect ? _m('Show views by their addresses again') : _m('Let views work only inside pages')) . '</button>'
-    . '</td></tr></tbody></table></form>';
+    . '</td></tr></tbody></table>';
 
 
 // -- get all views --
@@ -221,9 +227,9 @@ foreach ( $views as $vw ) {
 echo '<form action="se_view.php" name="fvtype">';
 echo StateHidden();
 
-echo '<table class="aa-table aa-table-simple aa-w-no-full">
+echo '<table class="aa-table">
         <thead><tr><th colspan="3">'._m("Create new view").'</th></tr></thead>
-        <tbody
+        <tbody>
       <tr>
         <td>'._m("by&nbsp;type:").'</td>
         <td><select name="view_type">';

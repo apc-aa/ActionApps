@@ -81,7 +81,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
 
     public static function getClassProperties(): array
     {
-        $sources = static fn(): array => array_map(static fn(string $class): string => $class::name(), Registry::sources());
+        $sources = static fn(): array => array_map(static fn(string $class): string => $class::name(), self::sourcesFor(AuthGetUid()));
         return [
             'source'       => new AA_Property('source', _m('Source'), 'string', false, true, ['enum', $sources], true),
             'settings'     => new AA_Property('settings', _m('Settings'), 'text', false, true, 'text'),
@@ -471,7 +471,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
 
     /**
      * Why a definition or a change of it is refused, for the user - plain text.
-     * @param string $code FORBIDDEN, KEYS, NOT_OF_SLICE, NO_SOURCE, NO_MAPPING, MAPPING (with the problem
+     * @param string $code FORBIDDEN, KEYS, RESTRICTED, NOT_OF_SLICE, NO_SOURCE, NO_MAPPING, MAPPING (with the problem
      *                     codes in $detail), SETTINGS and SLICE (with the label of the setting in $detail,
      *                     if known), STALE; any other = the source refused the settings
      * @param string $message the source's own words on refused SETTINGS (ChangeResult::$message)
@@ -484,6 +484,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
         return match ($code) {
             'FORBIDDEN'    => _m('Only a user who manages the feeding of the slice may change its imports.'),
             'KEYS'         => _m('This import uses API keys, so only a superadmin may change or delete it.'),
+            'RESTRICTED'   => _m('Only a superadmin may add or change an import from this source.'),
             'NOT_OF_SLICE' => _m('The import was not saved - it is not an import of this slice.'),
             'NO_SOURCE'    => _m('The import source is not available.'),
             'NO_MAPPING'   => _m('The import source did not give its mapping.'),
@@ -504,10 +505,10 @@ final class Definition extends AA_Object implements InternalExpandInterface
     /**
      * The one check of who may create, change or delete a definition - its name, settings, mapping,
      * the definition itself: whoever imports into the slice, and only a superadmin when the source
-     * needs keys, before or after a change, as its settings decide where the keys are sent. Running
-     * it stays the slice's.
+     * needs keys, before or after a change, as its settings decide where the keys are sent, or when
+     * the source is restricted. Running it stays the slice's.
      * @param ?string $source the source the definition is to have; null = its own
-     * @return ?string null = he may; FORBIDDEN, or KEYS when only the keys of a source stop him
+     * @return ?string null = he may; FORBIDDEN, or KEYS / RESTRICTED when only the source stops him
      */
     public function manageRefusal(string $uid, ?string $source = null): ?string
     {
@@ -518,7 +519,45 @@ final class Definition extends AA_Object implements InternalExpandInterface
             return null;
         }
         $keyed = (self::sourceKeys($this->sourceType()) !== []) || (($source !== null) && (self::sourceKeys($source) !== []));
-        return $keyed ? 'KEYS' : null;
+        if ($keyed) {
+            return 'KEYS';
+        }
+        $restricted = self::sourceRestricted($this->sourceType()) || (($source !== null) && self::sourceRestricted($source));
+        return $restricted ? 'RESTRICTED' : null;
+    }
+
+    /** Whether only a superadmin may add an import from source $type - SourceInterface::restricted().
+     *  A source that did not load, or whose answer fails, is restricted: what it would allow is unknown. */
+    public static function sourceRestricted(string $type): bool
+    {
+        $class = Registry::sources()[$type] ?? null;
+        return ($class === null) ? Registry::isRejected($type) : self::classRestricted($class);
+    }
+
+    /** the sources $uid may choose for an import: a restricted one only a superadmin
+     *  @return array<string, class-string<SourceInterface>> */
+    public static function sourcesFor(string $uid): array
+    {
+        $sources = Registry::sources();
+        return self::isSuperadmin($uid) ? $sources : array_filter($sources, static fn(string $class): bool => !self::classRestricted($class));
+    }
+
+    /** SourceInterface::restricted() of a loaded source class; one whose answer fails is restricted
+     *  @param class-string<SourceInterface> $class */
+    private static function classRestricted(string $class): bool
+    {
+        try {
+            return $class::restricted();
+        } catch (Throwable) {
+            return true;
+        }
+    }
+
+    /** whether the source of type $type takes an uploaded file - by its class, so no code of the source runs */
+    public static function sourceUploadable(string $type): bool
+    {
+        $class = Registry::sources()[$type] ?? null;
+        return ($class !== null) && is_subclass_of($class, Uploadable::class);
     }
 
     /** whether $uid is a superadmin - IsSuperadmin() knows the logged-in user only, so any other is not */
@@ -587,10 +626,22 @@ final class Definition extends AA_Object implements InternalExpandInterface
      *  rights into it. */
     public static function mayImportInto(string $uid, string $slice, bool $fresh = false): bool
     {
+        return self::hasSliceRight($uid, $slice, PS_FEEDING, $fresh);
+    }
+
+    /** Whoever edits all items of a slice may upload a file into its imports and see that run -
+     *  he could write the items by hand anyway. Read as mayImportInto() reads its right. */
+    public static function mayUpload(string $uid, string $slice, bool $fresh = false): bool
+    {
+        return self::hasSliceRight($uid, $slice, PS_EDIT_ALL_ITEMS, $fresh);
+    }
+
+    private static function hasSliceRight(string $uid, string $slice, string $perm, bool $fresh): bool
+    {
         if (!is_long_id($slice) || (\AA_Slice::getOwnModule(strtolower($slice)) === null)) {
             return false;
         }
-        return ($fresh || ($uid !== AuthGetUid())) ? AA::$perm->hasSlicePerm($uid, $slice, PS_FEEDING) : CheckPerms($uid, 'slice', $slice, PS_FEEDING);
+        return ($fresh || ($uid !== AuthGetUid())) ? AA::$perm->hasSlicePerm($uid, $slice, $perm) : CheckPerms($uid, 'slice', $slice, $perm);
     }
 
     /**
@@ -628,7 +679,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
      * A step working during the delete may still store items until its lease ends (the step's budget,
      * a minute at most, plus 60 s); its run is gone, so it writes nothing back. Nothing happens when the definition is
      * no longer stored.
-     * @throws BatchFailed FORBIDDEN or KEYS (manageRefusal()) when $uid may not delete it
+     * @throws BatchFailed FORBIDDEN, KEYS or RESTRICTED (manageRefusal()) when $uid may not delete it
      */
     public function deleteWithRuns(string $uid): void
     {
@@ -736,6 +787,27 @@ final class Definition extends AA_Object implements InternalExpandInterface
         }
         $ids = self::named($sliceId, $ref);
         return (count($ids) === 1) ? self::fresh($ids[0]) : null;
+    }
+
+    /** The imports of slice $slice fed by an uploaded file, by name - by the class of their source,
+     *  so no code of a source runs.
+     *  @return list<self> */
+    public static function uploadablesOf(string $slice): array
+    {
+        $slice = strtolower($slice);
+        $names = AA_Object::getNameArray(self::class, $slice);
+        if (!$names) {
+            return [];
+        }
+        $sources = AA_Object::loadProperties(array_map('strval', array_keys($names)), 'source');
+        $defs    = [];
+        foreach (array_keys($names) as $id) {
+            if (self::sourceUploadable((string) ($sources[$id][0] ?? '')) && (($def = self::fresh((string) $id)) !== null) && ($def->getOwnerId() === $slice)) {
+                $defs[] = $def;
+            }
+        }
+        usort($defs, static fn(self $a, self $b): int => strnatcasecmp((string) $a->getName(), (string) $b->getName()));
+        return $defs;
     }
 
     /** @return array<string, string> the target slice and the properties a run works with - its copy for a whole run */
