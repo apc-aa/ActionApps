@@ -18,6 +18,24 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "The views of this slice now work only inside pages." => "Các khung hiển thị của chuyên mục này giờ chỉ hoạt động bên trong các trang.", // ai 2026-11
+// "The views of this slice are shown by their own addresses again." => "Các khung hiển thị của chuyên mục này lại được hiển thị qua địa chỉ riêng của chúng.", // ai 2026-11
+// "only inside pages" => "chỉ bên trong trang", // ai 2026-11
+// "The views of this slice work only inside pages and other templates ({view:...}, {view.php?...}). Their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing." => "Các khung hiển thị của chuyên mục này chỉ hoạt động bên trong các trang và mẫu khác ({view:...}, {view.php?...}). Địa chỉ riêng của chúng (view.php?vid=..., jsview.php?vid=...) không hiển thị gì.", // ai 2026-11
+// "Every view of this slice is also shown by its own address (view.php?vid=..., jsview.php?vid=...), unless the view is set otherwise." => "Mọi khung hiển thị của chuyên mục này cũng được hiển thị qua địa chỉ riêng (view.php?vid=..., jsview.php?vid=...), trừ khi khung hiển thị được thiết lập khác.", // ai 2026-11
+// "Name of the view, usable instead of its number: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (also fview, dview). The name is looked up in the slices of the site or of the page, so a URL that loads view.php directly (lazy, AJAX) still needs the number. Use only small letters and _, starting with a letter." => "Tên của khung hiển thị, dùng được thay cho số của nó: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (cả fview, dview). Tên được tìm trong các chuyên mục của trang web hoặc của trang, nên URL tải trực tiếp view.php (tải trễ, AJAX) vẫn cần số. Chỉ dùng chữ thường không dấu và _, bắt đầu bằng một chữ cái.", // ai 2026-11
+// "The conditions of the view, each under its name: a number, or up to 6 small letters and digits. A call gives a condition its value by the name: cmd[]=c-1-value, cmd[]=c-author-value. A name used twice or not allowed is replaced by a number. With more fields in one condition, the condition holds when any of the fields matches. A condition without a value waits for the value of the call - without it, it is left out. A dash in a value of a call is written twice (c-4-2020--05)." => "Các điều kiện của khung hiển thị, mỗi điều kiện dưới tên của nó: một số, hoặc tối đa 6 chữ thường và chữ số. Lời gọi gán giá trị cho điều kiện theo tên: cmd[]=c-1-value, cmd[]=c-author-value. Tên dùng hai lần hoặc không được phép sẽ được thay bằng một số. Khi một điều kiện có nhiều trường, điều kiện thỏa khi bất kỳ trường nào khớp. Điều kiện không có giá trị sẽ chờ giá trị từ lời gọi - nếu không có, điều kiện bị bỏ qua. Dấu gạch ngang trong giá trị của lời gọi được viết hai lần (c-4-2020--05).", // ai 2026-11
+// "The value a condition works with is in the alias _#C_ followed by the name in capitals, filled with _ to ten characters: _#C_AUTHOR, _#C_1_____. A name whose alias the slice has for a field is replaced by a number. The value may come from the call (a URL): print it as {safe:{_#C_AUTHOR}} - with the inner braces, without them it is not escaped." => "Giá trị mà điều kiện dùng nằm trong bí danh _#C_ theo sau là tên viết hoa, thêm _ cho đủ mười ký tự: _#C_AUTHOR, _#C_1_____. Tên mà chuyên mục đã dùng làm bí danh cho một trường sẽ được thay bằng một số. Giá trị có thể đến từ lời gọi (URL): hãy in nó bằng {safe:{_#C_AUTHOR}} - với cặp ngoặc nhọn bên trong; không có chúng, ký tự đặc biệt không được xử lý (escape).", // ai 2026-11
+// "An expression that decides whether the view shows anything. When it gives no text (the rule of {ifset:...}), the view lists nothing, asks the database for no items and shows the code below instead. Empty - always shown. Example: {qs:id} - only when the address has the parameter id. Asked for by its own address (view.php), a view with a condition is not stored in the page cache." => "Biểu thức quyết định khung hiển thị có hiển thị gì hay không. Khi biểu thức không cho ra văn bản nào (quy tắc của {ifset:...}), khung hiển thị không liệt kê gì, không truy vấn bài viết nào từ cơ sở dữ liệu và hiển thị mã bên dưới thay thế. Để trống - luôn hiển thị. Ví dụ: {qs:id} - chỉ khi địa chỉ có tham số id. Khi được gọi qua địa chỉ riêng (view.php), khung hiển thị có điều kiện không được lưu vào bộ nhớ đệm trang.", // ai 2026-11
+// "Be careful with this. It really logs every view use! Good for debugging and checking, if disabled view is not used anymore..." => "Cẩn thận với tùy chọn này. Nó thực sự ghi nhật ký mọi lần dùng khung hiển thị! Hữu ích để gỡ lỗi và kiểm tra xem khung hiển thị đã tắt có còn được dùng hay không...", // ai 2026-06
+// "For a view you think nobody uses. It works as before; its first use is written to the log (\"Last from log\" below shows when and on which page) and unchecks this box. A view still checked after some months is safe to disable or delete. A page served from the cache does not use the view." => "Dành cho khung hiển thị mà bạn nghĩ không ai dùng. Khung vẫn hoạt động như trước; lần dùng đầu tiên được ghi vào nhật ký (“Mới nhất từ nhật ký” bên dưới cho biết khi nào và trên trang nào) và bỏ đánh dấu ô này. Khung hiển thị vẫn còn được đánh dấu sau vài tháng thì có thể tắt hoặc xóa an toàn. Trang được phục vụ từ bộ nhớ đệm không dùng đến khung hiển thị.", // ai 2026-11
+// "The output is never stored in the page cache, so every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. A whole page that includes such a view is not cached either, so it is slower for every visitor." => "Kết quả không bao giờ được lưu vào bộ nhớ đệm trang, nên mỗi yêu cầu lại chạy khung hiển thị - dành cho khung hiển thị thực hiện việc gì đó (gửi thư, đếm) hoặc phải luôn mới. Cả trang có chứa khung hiển thị như vậy cũng không được lưu đệm, nên trang chậm hơn với mọi khách truy cập.", // ai 2026-11
+// "The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. The same can be set for all views of the slice on the list of views, or for all slices of a site in the settings of the site. A refused call is listed in State Check." => "Khung hiển thị chỉ hoạt động bên trong các trang và mẫu khác ({view:...}, {view.php?...}). Địa chỉ riêng của nó (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) không hiển thị gì và trả về 404. Không đánh dấu cho khung hiển thị mà một trang tải qua địa chỉ của nó (AJAX, tải trễ, nhúng vào trang .shtml), cho kênh RSS và các kênh khác. Có thể thiết lập tương tự cho mọi khung hiển thị của chuyên mục trong danh sách khung hiển thị, hoặc cho mọi chuyên mục của một trang web trong thiết lập của trang web. Lời gọi bị từ chối được liệt kê trong Kiểm tra trạng thái.", // ai 2026-11
+// "if 'Accept {xpage}', no need to pass page-{xpage} param to the view<br>if 'Use infinite...' the invisible scroller is added to the view and the content is loaded by AJAX by observing the scroll position" => "nếu chọn 'Chấp nhận {xpage}', không cần truyền tham số page-{xpage} cho khung hiển thị<br>nếu chọn 'Dùng cuộn vô hạn...' một bộ cuộn vô hình sẽ được thêm vào khung hiển thị và nội dung được nạp bằng AJAX dựa trên vị trí cuộn", // ai 2026-06
+// "use {#} if you do not want print anything" => "dùng {#} nếu bạn không muốn in ra gì cả", // ai 2026-06
+// "Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, its slice or a site using the slice lets views work only inside pages - with the page that asked." => "Liệt kê các khung hiển thị mà view.php hoặc jsview.php đã được yêu cầu trong 30 ngày qua nhưng không hiển thị, vì khung hiển thị, chuyên mục của nó hoặc một trang web dùng chuyên mục đó chỉ cho phép khung hiển thị hoạt động bên trong các trang - kèm trang đã yêu cầu.", // ai 2026-11
+// "the slice %1 (list of its views)" => "chuyên mục %1 (danh sách khung hiển thị của nó)", // ai 2026-11
+// "Views of the slice" => "Khung hiển thị của chuyên mục", // ai 2026-11
 // "e.g. %1" => "ví dụ: %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Khi đánh dấu - lượt truy cập vào “URL thay thế” được chuyển hướng vĩnh viễn (301) đến cùng trang trên URL của trang web, để mỗi trang chỉ có một địa chỉ. Việc gửi biểu mẫu (POST) không bị chuyển hướng. Dạng www. của URL trang web do máy chủ web xử lý.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Mỗi tác vụ là một lần chạy riêng; các lần chạy diễn ra song song, không theo thứ tự cố định. Mỗi AA chạy tác vụ theo phiên bản của chính nó; AA nào không có tác vụ đó sẽ báo lại.", // ai 2026-11
@@ -232,7 +250,6 @@ return [
 "never" => "chưa bao giờ", // ai 2026-06
 
 // admin/aa_cron.php, row 100
-// admin/se_views.php, row 139
 // include/field.class.php, row 770
 // src/Util/Adminlink.php, row 31
 "disabled" => "đã tắt", // ai 2026-06
@@ -318,7 +335,6 @@ return [
 // admin/se_profile.php, row 75
 // admin/se_sets.php, row 82
 // admin/se_users.php, row 161
-// admin/se_views.php, row 86
 // admin/search_replace.php, row 122
 // admin/slicedel2.php, row 70
 // admin/slicedit.php, row 194
@@ -327,7 +343,7 @@ return [
 // admin/um_passkeys.php, row 73
 // admin/um_passwd.php, row 80
 // admin/um_uedit.php, row 123
-// admin/write_mail.php, row 129
+// admin/write_mail.php, row 131
 // central/appstore.php, row 67
 // central/installapp.php, row 139, 140
 // central/optimize.php, row 76
@@ -397,8 +413,8 @@ return [
 // admin/console.php, row 66
 // admin/se_fields.php, row 384
 // admin/se_statistics.php, row 82
-// admin/se_views.php, row 165
-// include/formutil.php, row 1479, 1482, 2068
+// admin/se_views.php, row 175
+// include/formutil.php, row 1479, 1482, 2071
 // src/Widget/FilWidget.php, row 157, 243
 // src/Widget/FldWidget.php, row 156
 "Show" => "Hiển thị", // ai 2026-06
@@ -474,11 +490,12 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 109
 // src/Optimize/CheckUploadRefusals.php, row 106
 // src/Optimize/CheckUserAliasFunctionLog.php, row 75
-// src/Optimize/CheckViewDirectRefusals.php, row 105
+// src/Optimize/CheckViewDirectRefusals.php, row 102
 // src/Optimize/CheckViewSliceRefusals.php, row 167, 199
 "Log rows" => "Dòng nhật ký", // ai 2026-10
 
 // admin/aa_security.php, row 140
+// src/Manageraction/View_Flag.php, row 54
 "On" => "Bật", // ai 2026-10
 
 // admin/aa_security.php, row 143
@@ -797,7 +814,7 @@ return [
 // admin/se_forms.php, row 50
 // admin/se_taskmanager.php, row 77
 // admin/se_tasks.php, row 44
-// include/metabase.class.php, row 1672
+// include/metabase.class.php, row 1676
 "Manage %1" => "Quản lý %1", // ai 2026-06
 
 // admin/aa_tasks.php, row 46
@@ -845,7 +862,7 @@ return [
 // include/itemfunc.php, row 197
 // include/logs.php, row 1229
 // include/menu.php, row 134
-// include/slice.class.php, row 649
+// include/slice.class.php, row 647
 // include/sliceadd.php, row 54, 79
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
@@ -854,7 +871,7 @@ return [
 // src/Optimize/CheckDiscussionRefusals.php, row 74
 // src/Optimize/CheckFileReadRefusals.php, row 79
 // src/Optimize/CheckFormRobotRefusals.php, row 74
-// src/Optimize/CheckImports.php, row 390
+// src/Optimize/CheckImports.php, row 400
 // src/Optimize/CheckIsdsRegistry.php, row 179
 // src/Optimize/CheckIsdsViews.php, row 163
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 87
@@ -1020,9 +1037,9 @@ return [
 "ActionApps Anonymous form" => "Biểu mẫu ẩn danh ActionApps", // ai 2026-06
 
 // admin/anonym_wizard.php, row 129
-// admin/write_mail.php, row 306
+// admin/write_mail.php, row 311
 // include/menu_util.php, row 630
-// include/stringexpand.php, row 10309, 10388
+// include/stringexpand.php, row 10322, 10401
 "Send" => "Gửi", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1091,6 +1108,7 @@ return [
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
+// src/Search/ConditionsInput.php, row 35, 54
 // src/Util/ChangesMonitor.php, row 450
 "Field" => "Trường", // ai 2026-06
 
@@ -1103,7 +1121,7 @@ return [
 // include/constants.php, row 458
 // include/modutils.php, row 146
 // src/Central/FindingText.php, row 186, 192
-// src/Optimize/CheckImports.php, row 220
+// src/Optimize/CheckImports.php, row 230
 "Id" => "ID", // ai 2026-06
 
 // admin/anonym_wizard.php, row 224
@@ -1128,8 +1146,8 @@ return [
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
 // include/stringexpand.php, row 99
-// src/Import/DetailPage.php, row 1076, 1142
-// src/Optimize/CheckImports.php, row 239, 241
+// src/Import/DetailPage.php, row 1101, 1167
+// src/Optimize/CheckImports.php, row 249, 251
 "Code" => "Mã", // ai 2026-06
 
 // admin/console.php, row 71
@@ -1205,7 +1223,7 @@ return [
 
 // admin/discedit.php, row 170
 // admin/related_sel.php, row 170
-// admin/se_views.php, row 153
+// admin/se_views.php, row 161
 // src/Import/DetailPage.php, row 337
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
@@ -1216,18 +1234,18 @@ return [
 
 // admin/discedit.php, row 199
 // admin/prev_navigation.php, row 47
-// admin/se_views.php, row 164
+// admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
 // admin/um_uedit.php, row 277
 // include/field.class.php, row 752
 // include/filedit.php, row 113
-// include/formutil.php, row 1825, 3435
-// include/metabase.class.php, row 1614
+// include/formutil.php, row 1828, 3440
+// include/metabase.class.php, row 1618
 // include/mlx.php, row 371
 // include/statestore.php, row 1208
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 155
-// src/Optimize/CheckImports.php, row 215
+// src/Optimize/CheckImports.php, row 225
 // src/Util/Notes.php, row 136
 "Edit" => "Sửa", // ai 2026-06
 
@@ -1238,14 +1256,14 @@ return [
 // admin/se_inter_export.php, row 132
 // admin/se_inter_import.php, row 82, 103
 // admin/se_showif.php, row 187
-// admin/se_views.php, row 167
+// admin/se_views.php, row 177
 // admin/slicedel.php, row 71
 // admin/um_gedit.php, row 237
 // admin/um_passkeys.php, row 158
 // admin/um_uedit.php, row 280
 // central/include/actionapps.class.php, row 274
 // include/field.class.php, row 756
-// include/formutil.php, row 1836, 1973
+// include/formutil.php, row 1839, 1976
 // include/menu_util.php, row 61
 // include/profile.php, row 70
 // include/searchbar.class.php, row 1126
@@ -1269,7 +1287,7 @@ return [
 "Delete All Unhidden" => "Xóa tất cả mục không ẩn", // ai 2026-06
 
 // admin/discedit2.php, row 111, 166
-// admin/write_mail.php, row 135, 283
+// admin/write_mail.php, row 137, 285
 // include/logs.php, row 1076
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
@@ -1540,7 +1558,7 @@ return [
 // admin/se_admin.php, row 101
 // admin/se_compact.php, row 128
 // admin/se_fulltext.php, row 107
-// admin/se_view.php, row 175, 405
+// admin/se_view.php, row 175, 421
 "Can't change slice settings" => "Không thể thay đổi cài đặt chuyên mục", // ai 2026-06
 
 // admin/se_admin.php, row 113
@@ -1594,7 +1612,7 @@ return [
 // admin/se_admin.php, row 241
 // admin/se_compact.php, row 269
 // admin/se_fulltext.php, row 232
-// admin/se_view.php, row 663
+// admin/se_view.php, row 701
 "Use these aliases for database fields" => "Dùng các bí danh sau cho các trường cơ sở dữ liệu", // ai 2026-06
 
 // admin/se_compact.php, row 84
@@ -1682,7 +1700,7 @@ return [
 // admin/se_constant.php, row 189, 392
 // admin/se_showif.php, row 162
 // admin/se_users.php, row 205
-// admin/se_views.php, row 151
+// admin/se_views.php, row 157
 // admin/um_gedit.php, row 316, 319
 // admin/um_passkeys.php, row 149, 153
 // central/installapp.php, row 831, 846
@@ -1694,10 +1712,11 @@ return [
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
 // src/AA_Plannedtask.php, row 182
-// src/Import/DetailCatalog.php, row 169
+// src/Import/DetailCatalog.php, row 170
 // src/Optimize/AbstractOptimize.php, row 176
 // src/Optimize/CheckRequiredSettings.php, row 69
 // src/Optimize/CheckServerRefusals.php, row 67
+// src/Search/ConditionsInput.php, row 35
 "Name" => "Tên", // ai 2026-06
 
 // admin/se_constant.php, row 190, 393
@@ -1708,6 +1727,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
+// src/Search/ConditionsInput.php, row 36, 64
 "Value" => "Giá trị", // ai 2026-06
 
 // admin/se_constant.php, row 191, 394
@@ -1853,6 +1873,7 @@ return [
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
 // include/logs.php, row 1246
+// src/Import/UploadPage.php, row 252
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
 // src/Optimize/CheckIsdsAccounts.php, row 262, 331
@@ -1939,11 +1960,11 @@ return [
 
 // admin/se_csv_import2.php, row 449
 // admin/search_replace.php, row 207
-// include/metabase.class.php, row 1639
+// include/metabase.class.php, row 1643
 // include/statestore.php, row 1146, 1483
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 136, 166
-// src/Import/DetailCatalog.php, row 169
+// src/Import/DetailCatalog.php, row 170
 // src/Optimize/CheckIsdsAccounts.php, row 203
 "Action" => "Hành động", // ai 2026-06
 
@@ -2015,23 +2036,29 @@ return [
 "Admin - Import CSV (2/2) - Mapping and Actions" => "Quản trị - Nhập CSV (2/2) - Đối chiếu và Hành động", // ai 2026-06
 
 // admin/se_dataimport.php, row 59
-// admin/se_dataimports.php, row 35
+// admin/se_dataimports.php, row 41
 "You do not have permissions to manage the imports of this slice" => "Bạn không có quyền quản lý các lần nhập của chuyên mục này", // ai 2026-10
 
 // admin/se_dataimport.php, row 66
+// src/Import/UploadPage.php, row 203
 "There is no such import in this slice." => "Chuyên mục này không có lần nhập như vậy.", // ai 2026-10
 
 // admin/se_dataimport.php, row 77
+// src/Import/UploadPage.php, row 297
 "Import: %1" => "Nhập dữ liệu: %1", // ai 2026-10
 
-// admin/se_dataimports.php, row 40
+// admin/se_dataimports.php, row 63
+"An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "Một lần nhập điền vào chuyên mục dữ liệu từ nguồn khác, ngay lập tức hoặc qua tác vụ theo lịch. Nút “Chạy” khởi động nó; việc nhập tiếp tục chạy nền và trang chi tiết của nó cho thấy tiến trình.", // ai 2026-10
+
+// admin/se_dataimports.php, row 76
+// src/Import/DetailPage.php, row 556
+"No such run of this import." => "Lần nhập này không có lần chạy như vậy.", // ai 2026-10
+
+// admin/se_dataimports.php, row 84
 // include/menu.php, row 157
 // include/menu_util.php, row 92
-// src/Optimize/CheckImports.php, row 35, 215
+// src/Optimize/CheckImports.php, row 36, 225
 "Imports" => "Nhập dữ liệu", // ai 2026-10
-
-// admin/se_dataimports.php, row 41
-"An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "Một lần nhập điền vào chuyên mục dữ liệu từ nguồn khác, ngay lập tức hoặc qua tác vụ theo lịch. Nút “Chạy” khởi động nó; việc nhập tiếp tục chạy nền và trang chi tiết của nó cho thấy tiến trình.", // ai 2026-10
 
 // admin/se_export.php, row 79
 "You do not have permissions to export" => "Bạn không có quyền xuất", // ai 2026-06
@@ -2099,7 +2126,7 @@ return [
 // admin/se_export.php, row 164
 // admin/se_history.php, row 142
 // admin/se_users.php, row 205
-// admin/se_views.php, row 152
+// admin/se_views.php, row 158
 // admin/sliceexp_text.php, row 365
 // central/installapp.php, row 831, 1271
 // include/exporter.class.php, row 537
@@ -2134,6 +2161,7 @@ return [
 "conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "điều kiện ở dạng \"d-...\" hoặc \"conds[]\" - giống như:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (toán tử mặc định ở đây là RLIKE!)", // ai 2026-06
 
 // admin/se_export.php, row 168
+// admin/se_view.php, row 583
 // include/exporter.class.php, row 554
 // include/searchlib.php, row 1175
 "Sort" => "Sắp xếp", // ai 2026-06
@@ -2235,7 +2263,6 @@ return [
 "Required" => "Bắt buộc", // ai 2026-06
 
 // admin/se_fields.php, row 386
-// admin/se_view.php, row 232
 // include/stringexpand.php, row 113
 "Aliases" => "Bí danh", // ai 2026-06
 
@@ -2255,9 +2282,9 @@ return [
 // admin/um_gedit.php, row 297
 // admin/um_uedit.php, row 411
 // central/include/actionapps.class.php, row 279
-// include/formutil.php, row 206, 2993
+// include/formutil.php, row 206, 2998
 // modules/jump/modedit.php, row 193
-// src/Import/DetailCatalog.php, row 179
+// src/Import/DetailCatalog.php, row 180
 "Update" => "Cập nhật", // ai 2026-06
 
 // admin/se_filters.php, row 174
@@ -2351,7 +2378,7 @@ return [
 
 // admin/se_history.php, row 144
 // src/AA_Plannedtask.php, row 182
-// src/Optimize/CheckImports.php, row 290
+// src/Optimize/CheckImports.php, row 300
 // src/Optimize/CheckQueue.php, row 88, 98
 "Time" => "Thời gian", // ai 2026-06
 
@@ -2441,8 +2468,8 @@ return [
 "Update & Edit" => "Cập nhật & Sửa", // ai 2026-06
 
 // admin/se_inputform.php, row 394
-// admin/se_view.php, row 562
-// include/slice.class.php, row 1500
+// admin/se_view.php, row 560
+// include/slice.class.php, row 1493
 "Show History" => "Hiện lịch sử", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2463,7 +2490,7 @@ return [
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
 // include/logs.php, row 641
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Tham số", // ai 2026-06
 
@@ -2494,7 +2521,7 @@ return [
 // admin/se_inputform.php, row 475
 // admin/sliceimp.php, row 436
 // include/form.class.php, row 474, 476
-// include/formutil.php, row 225, 3003
+// include/formutil.php, row 225, 3008
 "Insert" => "Chèn", // ai 2026-06
 
 // admin/se_inputform.php, row 478
@@ -2595,7 +2622,7 @@ return [
 // admin/se_inter_import.php, row 103
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailConfig.php, row 283
 // src/Import/DetailPage.php, row 401
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
@@ -3185,7 +3212,7 @@ return [
 "Save the changes to this condition. They apply to every field that uses it." => "Lưu các thay đổi của điều kiện này. Thay đổi áp dụng cho mọi trường dùng điều kiện này.", // ai 2026-11
 
 // admin/se_showif.php, row 186
-// admin/se_view.php, row 563
+// admin/se_view.php, row 561
 "Save as new" => "Lưu thành mới", // ai 2026-06
 
 // admin/se_showif.php, row 186
@@ -3198,7 +3225,7 @@ return [
 "Delete the condition? The fields that use it will be shown always." => "Xóa điều kiện? Các trường dùng điều kiện này sẽ luôn được hiển thị.", // ai 2026-11
 
 // admin/se_showif.php, row 191
-// include/formutil.php, row 223, 228, 3016, 3020
+// include/formutil.php, row 223, 228, 3021, 3025
 // include/searchbar.class.php, row 771
 // src/Widget/LupWidget.php, row 118
 "Cancel" => "Hủy", // ai 2026-06
@@ -3331,6 +3358,9 @@ return [
 // admin/se_view.php, row 208
 "grouping by an alias is slow as well - the alias is computed for all the items of the listing" => "nhóm theo bí danh cũng chậm - bí danh được tính cho mọi bài viết của danh sách", // ai 2026-11
 
+// admin/se_view.php, row 232
+"Aliases (careful - slow)" => "Bí danh (cẩn thận - chậm)", // ai 2026-12
+
 // admin/se_view.php, row 245
 "Ascending (numeric)" => "Tăng dần (theo số)", // ai 2026-06
 
@@ -3340,112 +3370,135 @@ return [
 // admin/se_view.php, row 250
 "you can sort items by alias instead of fields, but it is very slow (computed for all the items)" => "bạn có thể sắp xếp bài viết theo bí danh thay vì trường, nhưng rất chậm (tính cho tất cả bài viết)", // ai 2026-06
 
-// admin/se_view.php, row 314
-// admin/se_views.php, row 57
+// admin/se_view.php, row 297
+// src/Util/Paramwizard.php, row 175
+"more" => "xem thêm", // ai 2026-11
+
+// admin/se_view.php, row 323
+// admin/se_views.php, row 54
+// src/Manageraction/View_Flag.php, row 62
 "You do not have permission to change views" => "Bạn không có quyền thay đổi khung hiển thị", // ai 2026-06
 
-// admin/se_view.php, row 352
+// admin/se_view.php, row 368
 "A condition was not read - its field or operator is not allowed here - so the view was not saved. The conditions are shown as they are stored." => "Một điều kiện không đọc được - trường hoặc toán tử của nó không được phép ở đây - nên khung hiển thị chưa được lưu. Các điều kiện được hiển thị đúng như đang lưu trữ.", // ai 2026-11
 
-// admin/se_view.php, row 409
+// admin/se_view.php, row 425
 // admin/sliceimp_xml.php, row 260
 "Can't insert into view." => "Không thể chèn vào khung hiển thị.", // ai 2026-06
 
-// admin/se_view.php, row 424
+// admin/se_view.php, row 440
 "View successfully changed" => "Đã thay đổi khung hiển thị thành công", // ai 2026-06
 
-// admin/se_view.php, row 549
-// admin/se_views.php, row 117
+// admin/se_view.php, row 551
+// admin/se_views.php, row 104
 "Admin - design View" => "Quản trị - thiết kế Khung hiển thị", // ai 2026-06
 
-// admin/se_view.php, row 571
+// admin/se_view.php, row 569
 "Defined Views" => "Các khung hiển thị đã định nghĩa", // ai 2026-06
 
-// admin/se_view.php, row 607
-// admin/se_views.php, row 165
+// admin/se_view.php, row 583
+"Grouping" => "Phân nhóm", // ai 2026-12
+
+// admin/se_view.php, row 583
+// include/constants.php, row 909
+"Calendar" => "Lịch", // ai 2026-06
+
+// admin/se_view.php, row 583
+// src/Optimize/CheckAlerts.php, row 173
+"Selection" => "Lựa chọn", // ai 2026-11
+
+// admin/se_view.php, row 583
+// include/constants.php, row 660
+"Show only if" => "Chỉ hiển thị nếu", // ai 2026-11
+
+// admin/se_view.php, row 583
+// include/menu_util.php, row 632
+// src/Import/Definition.php, row 87
+"Settings" => "Cài đặt", // ai 2026-06
+
+// admin/se_view.php, row 594
+// include/searchbar.class.php, row 54
+// src/AA_Plannedtask.php, row 72, 182
+"Condition" => "Điều kiện", // ai 2026-06
+
+// admin/se_view.php, row 644
+// admin/se_views.php, row 175
 "show this view" => "hiển thị khung này", // ai 2026-06
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1811, 1889, 1893, 1895
+// include/slice.class.php, row 1877, 1881, 1883
 // include/stringexpand.php, row 1891
 "No" => "Không", // ai 2026-06
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 "Accept {xpage}" => "Chấp nhận {xpage}", // ai 2026-06
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 "Use infinite scrolling" => "Dùng cuộn vô hạn", // ai 2026-06
 
-// admin/se_view.php, row 681
+// admin/se_view.php, row 719
 "To include view in your sitemodule webpage use" => "Để nhúng khung hiển thị vào trang web mô-đun site của bạn, hãy dùng", // ai 2026-06
 
-// admin/se_view.php, row 687
+// admin/se_view.php, row 725
 "See documentation" => "Xem tài liệu", // ai 2026-06
 
-// admin/se_view.php, row 691
+// admin/se_view.php, row 729
 "Last from log" => "Mới nhất từ nhật ký", // ai 2026-06
 
-// admin/se_views.php, row 74
+// admin/se_views.php, row 71
 "View successfully deleted" => "Đã xóa khung hiển thị thành công", // ai 2026-06
 
-// admin/se_views.php, row 76
+// admin/se_views.php, row 73
 "The view was not found in this slice." => "Không tìm thấy khung hiển thị trong chuyên mục này.", // ai 2026-10
 
-// admin/se_views.php, row 84
-"The views of this slice now work only inside pages." => "Các khung hiển thị của chuyên mục này giờ chỉ hoạt động bên trong các trang.", // ai 2026-11
+// admin/se_views.php, row 131
+"conditional" => "có điều kiện", // ai 2026-12
 
-// admin/se_views.php, row 84
-"The views of this slice are shown by their own addresses again." => "Các khung hiển thị của chuyên mục này lại được hiển thị qua địa chỉ riêng của chúng.", // ai 2026-11
+// admin/se_views.php, row 132
+"not cached" => "không lưu đệm", // ai 2026-12
 
-// admin/se_views.php, row 139
+// admin/se_views.php, row 133
 "not used since marked" => "không dùng từ khi đánh dấu", // ai 2026-11
 
-// admin/se_views.php, row 139
-"only inside pages" => "chỉ bên trong trang", // ai 2026-11
+// admin/se_views.php, row 159, 171
+// include/constants.php, row 667
+"Disabled view" => "Khung hiển thị đã tắt", // ai 2026-06
 
-// admin/se_views.php, row 166, 255
+// admin/se_views.php, row 160, 172
+// include/constants.php, row 681
+"Only inside pages" => "Chỉ bên trong trang", // ai 2026-11
+
+// admin/se_views.php, row 176, 261
 "Create new view from this one" => "Tạo khung hiển thị mới từ khung này", // ai 2026-06
 
-// admin/se_views.php, row 166, 235, 255
-// include/formutil.php, row 1822, 1829
-// src/Import/DetailPage.php, row 353, 706
+// admin/se_views.php, row 176, 241, 261
+// include/formutil.php, row 1825, 1832
+// src/Import/DetailPage.php, row 353, 724
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Mới", // ai 2026-06
 
-// admin/se_views.php, row 167
+// admin/se_views.php, row 177
 "Are you sure you want to delete selected view?" => "Bạn có chắc muốn xóa khung hiển thị đã chọn?", // ai 2026-06
 
-// admin/se_views.php, row 200
-// include/slice.class.php, row 1811, 1893
+// admin/se_views.php, row 210
+// include/slice.class.php, row 1881
 "Views only inside pages" => "Khung hiển thị chỉ bên trong trang", // ai 2026-11
 
-// admin/se_views.php, row 202
-"The views of this slice work only inside pages and other templates ({view:...}, {view.php?...}). Their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing." => "Các khung hiển thị của chuyên mục này chỉ hoạt động bên trong các trang và mẫu khác ({view:...}, {view.php?...}). Địa chỉ riêng của chúng (view.php?vid=..., jsview.php?vid=...) không hiển thị gì.", // ai 2026-11
-
-// admin/se_views.php, row 203
-"Every view of this slice is also shown by its own address (view.php?vid=..., jsview.php?vid=...), unless the view is set otherwise." => "Mọi khung hiển thị của chuyên mục này cũng được hiển thị qua địa chỉ riêng (view.php?vid=..., jsview.php?vid=...), trừ khi khung hiển thị được thiết lập khác.", // ai 2026-11
-
-// admin/se_views.php, row 204
+// admin/se_views.php, row 211
 "The site %1 uses this slice and lets views work only inside pages, so the addresses show nothing whatever is set here." => "Trang web %1 dùng chuyên mục này và chỉ cho phép khung hiển thị hoạt động bên trong các trang, nên các địa chỉ không hiển thị gì, bất kể thiết lập ở đây.", // ai 2026-11
 
-// admin/se_views.php, row 205
+// admin/se_views.php, row 212
 "Before you switch it on, check that no page loads a view of this slice by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is one of the views. A refused call is listed in State Check." => "Trước khi bật, hãy kiểm tra rằng không trang nào tải khung hiển thị của chuyên mục này qua địa chỉ của nó (AJAX, tải trễ, nhúng vào trang .shtml) và không có kênh RSS hay kênh khác nào là một trong các khung hiển thị này. Lời gọi bị từ chối được liệt kê trong Kiểm tra trạng thái.", // ai 2026-11
 
-// admin/se_views.php, row 206
-"Show views by their addresses again" => "Hiển thị lại khung hiển thị qua địa chỉ", // ai 2026-11
-
-// admin/se_views.php, row 206
-"Let views work only inside pages" => "Chỉ cho khung hiển thị hoạt động trong trang", // ai 2026-11
-
-// admin/se_views.php, row 225
+// admin/se_views.php, row 231
 "Create new view" => "Tạo khung hiển thị mới", // ai 2026-06
 
-// admin/se_views.php, row 228
+// admin/se_views.php, row 234
 "by&nbsp;type:" => "theo&nbsp;loại:", // ai 2026-06
 
-// admin/se_views.php, row 240
+// admin/se_views.php, row 246
 "by&nbsp;template:" => "theo&nbsp;mẫu:", // ai 2026-06
 
 // admin/search_replace.php, row 81, 127
@@ -3462,12 +3515,12 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 832
-// include/slice.class.php, row 751
+// include/slice.class.php, row 734
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Bài viết", // ai 2026-06
 
 // admin/search_replace.php, row 189
-// admin/write_mail.php, row 273
+// admin/write_mail.php, row 275
 "Stored searches for " => "Tìm kiếm đã lưu cho", // ai 2026-06
 
 // admin/search_replace.php, row 191
@@ -3494,7 +3547,7 @@ return [
 
 // admin/search_replace.php, row 213
 // admin/usershow.php, row 179
-// admin/write_mail.php, row 307
+// admin/write_mail.php, row 312
 // src/Widget/RichtextMarkup.php, row 87
 "Close" => "Đóng", // ai 2026-06
 
@@ -3521,7 +3574,7 @@ return [
 "Password" => "Mật khẩu", // ai 2026-06
 
 // admin/setup.php, row 104, 242
-// include/formutil.php, row 2248
+// include/formutil.php, row 2251
 "Retype Password" => "Nhập lại mật khẩu", // ai 2026-06
 
 // admin/setup.php, row 105, 244
@@ -3592,11 +3645,11 @@ return [
 // admin/sliceadd.php, row 95
 // admin/um_gedit.php, row 290
 // admin/um_uedit.php, row 401
-// include/formutil.php, row 1819
+// include/formutil.php, row 1822
 // include/mlx.php, row 375
 // include/profile.php, row 171
 // include/sliceadd.php, row 71, 85
-// src/Import/DetailCatalog.php, row 179
+// src/Import/DetailCatalog.php, row 180
 // src/Manager.php, row 239, 1268
 "Add" => "Thêm", // ai 2026-06
 
@@ -3653,7 +3706,7 @@ return [
 "Hold bin" => "Khu chờ duyệt", // ai 2026-06
 
 // admin/slicedit.php, row 159
-// include/formutil.php, row 3349
+// include/formutil.php, row 3354
 // src/Central/FindingText.php, row 417
 "All items" => "Tất cả bài viết", // ai 2026-06
 
@@ -4117,7 +4170,7 @@ return [
 "Added" => "Ngày thêm", // ai 2026-11
 
 // admin/um_passkeys.php, row 149
-// include/formutil.php, row 3341
+// include/formutil.php, row 3346
 "Last used" => "Dùng lần cuối", // ai 2026-06
 
 // admin/um_passkeys.php, row 149
@@ -4269,111 +4322,111 @@ return [
 // admin/usershow.php, row 122
 "Show selected users" => "Hiển thị người dùng đã chọn", // ai 2026-06
 
-// admin/write_mail.php, row 136, 290
+// admin/write_mail.php, row 138, 295
 // include/mail.php, row 752
 "Body" => "Nội dung", // ai 2026-06
 
-// admin/write_mail.php, row 137, 291
+// admin/write_mail.php, row 139, 296
 "From (email)" => "Từ (e-mail)", // ai 2026-06
 
-// admin/write_mail.php, row 138, 292
+// admin/write_mail.php, row 140, 297
 // include/mail.php, row 754
 "Reply to (email)" => "Trả lời tới (e-mail)", // ai 2026-06
 
-// admin/write_mail.php, row 139, 293
+// admin/write_mail.php, row 141, 298
 // include/mail.php, row 755
 "Errors to (email)" => "Báo lỗi tới (e-mail)", // ai 2026-06
 
-// admin/write_mail.php, row 140, 294
+// admin/write_mail.php, row 142, 299
 "Sender (email)" => "Người gửi (e-mail)", // ai 2026-06
 
-// admin/write_mail.php, row 141, 295
+// admin/write_mail.php, row 143, 300
 // include/mail.php, row 746
 "Language (charset)" => "Ngôn ngữ (bộ ký tự)", // ai 2026-06
 
-// admin/write_mail.php, row 142, 296
+// admin/write_mail.php, row 144, 301
 // include/mail.php, row 744
 "Use HTML" => "Dùng HTML", // ai 2026-06
 
-// admin/write_mail.php, row 143, 287
+// admin/write_mail.php, row 145, 291, 292
 "Email template" => "Mẫu e-mail", // ai 2026-06
 
-// admin/write_mail.php, row 170
+// admin/write_mail.php, row 172
 "Manually selected" => "Chọn thủ công", // ai 2026-06
 
-// admin/write_mail.php, row 176
+// admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 385
+// src/Import/DetailConfig.php, row 386
 "Filter" => "Bộ lọc", // ai 2026-06
 
-// admin/write_mail.php, row 201
+// admin/write_mail.php, row 203
 "This email (the same subject and text) already went to the same group on %1, to %2 recipients. If it should go out once more, tick \"%3\" and send it." => "Email này (cùng tiêu đề và nội dung) đã được gửi tới cùng nhóm vào %1, cho %2 người nhận. Nếu cần gửi thêm một lần nữa, hãy đánh dấu “%3” rồi gửi.", // ai 2026-11
 
-// admin/write_mail.php, row 201, 301
+// admin/write_mail.php, row 203, 306
 "Send again" => "Gửi lại", // ai 2026-11
 
-// admin/write_mail.php, row 208
+// admin/write_mail.php, row 210
 "No template set (which is strange - template was just written to the database)" => "Chưa đặt mẫu (điều này lạ - mẫu vừa được ghi vào cơ sở dữ liệu)", // ai 2026-06
 
-// admin/write_mail.php, row 217
+// admin/write_mail.php, row 219
 "Email successfully sent (Users: %1, Emails sent (valid e-mails...): %2, template id: %3)" => "Đã gửi e-mail thành công (Người dùng: %1, E-mail đã gửi (địa chỉ hợp lệ...): %2, ID mẫu: %3)", // ai 2026-06
 
-// admin/write_mail.php, row 231
+// admin/write_mail.php, row 233
 "The email is queued for %1 recipients. AA sends it in the background, so the first copies may take several minutes to arrive." => "Email đã được đưa vào hàng đợi cho %1 người nhận. AA gửi email ở chế độ nền, nên những bản đầu tiên có thể mất vài phút mới đến.", // ai 2026-11
 
-// admin/write_mail.php, row 231
+// admin/write_mail.php, row 233
 "You can close the window and log out; it does not stop the sending." => "Bạn có thể đóng cửa sổ và đăng xuất; việc gửi sẽ không bị dừng.", // ai 2026-11
 
-// admin/write_mail.php, row 232
+// admin/write_mail.php, row 234
 "The selected group has no recipients - nothing was sent." => "Nhóm đã chọn không có người nhận - không có gì được gửi.", // ai 2026-11
 
-// admin/write_mail.php, row 239
+// admin/write_mail.php, row 241
 "Can't update email template" => "Không thể cập nhật mẫu e-mail", // ai 2026-06
 
-// admin/write_mail.php, row 246
+// admin/write_mail.php, row 248
 "Bulk Email Wizard" => "Trình hỗ trợ gửi e-mail hàng loạt", // ai 2026-06
 
-// admin/write_mail.php, row 247
+// admin/write_mail.php, row 249
 "Write email to users" => "Gửi e-mail tới người dùng", // ai 2026-06
 
-// admin/write_mail.php, row 266
+// admin/write_mail.php, row 268
 "Send this email to other recipients" => "Gửi email này cho người nhận khác", // ai 2026-11
 
-// admin/write_mail.php, row 273
+// admin/write_mail.php, row 275
 // include/logs.php, row 1075
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "Người nhận", // ai 2026-06
 
-// admin/write_mail.php, row 275
+// admin/write_mail.php, row 277
 "View Recipients" => "Xem người nhận", // ai 2026-06
 
-// admin/write_mail.php, row 276
+// admin/write_mail.php, row 278
 "Selected users" => "Người dùng đã chọn", // ai 2026-06
 
-// admin/write_mail.php, row 277
+// admin/write_mail.php, row 279
 "Test email address(es)" => "Địa chỉ e-mail thử nghiệm", // ai 2026-06
 
-// admin/write_mail.php, row 281
+// admin/write_mail.php, row 283
 "Write the email" => "Soạn e-mail", // ai 2026-06
 
-// admin/write_mail.php, row 296
+// admin/write_mail.php, row 301
 // include/sliceadd.php, row 93
 // src/Optimize/CheckPhpFatals.php, row 66
 "no" => "không", // ai 2026-06
 
-// admin/write_mail.php, row 296
+// admin/write_mail.php, row 301
 // include/sliceadd.php, row 93
 // src/Optimize/CheckPhpFatals.php, row 66
 "yes" => "có", // ai 2026-06
 
-// admin/write_mail.php, row 297
+// admin/write_mail.php, row 302
 "Attachment 1" => "Tệp đính kèm 1", // ai 2026-06
 
-// admin/write_mail.php, row 298
+// admin/write_mail.php, row 303
 "Attachment 2" => "Tệp đính kèm 2", // ai 2026-06
 
-// admin/write_mail.php, row 299
+// admin/write_mail.php, row 304
 "Attachment 3" => "Tệp đính kèm 3", // ai 2026-06
 
 // admin/xmlclient.php, row 130
@@ -4428,7 +4481,7 @@ return [
 // central/installapp.php, row 1357
 // include/menu.php, row 235
 // include/menu_util.php, row 449, 759
-// include/slice.class.php, row 1589
+// include/slice.class.php, row 1583
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4573,8 +4626,8 @@ return [
 // include/feeding.php, row 452, 488
 // include/logs.php, row 1218
 // src/Import/Definition.php, row 86, 114
-// src/Import/DetailConfig.php, row 171, 185
-// src/Optimize/CheckImports.php, row 177, 179
+// src/Import/DetailConfig.php, row 172, 186
+// src/Optimize/CheckImports.php, row 186, 188
 // src/Widget/RichtextMarkup.php, row 84
 "Source" => "Nguồn", // ai 2026-06
 
@@ -4600,7 +4653,7 @@ return [
 "slices and Alerts" => "chuyên mục và Cảnh báo", // ai 2026-10
 
 // central/installapp.php, row 484, 1357
-// include/slice.class.php, row 1288
+// include/slice.class.php, row 1281
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4865,6 +4918,7 @@ return [
 
 // central/installapp.php, row 1089
 // include/searchlib.php, row 232
+// src/Search/ConditionsInput.php, row 36, 63
 "Operator" => "Toán tử", // ai 2026-06
 
 // central/installapp.php, row 1089
@@ -4918,7 +4972,7 @@ return [
 "keep the value of the app" => "giữ giá trị của ứng dụng", // ai 2026-10
 
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1811, 1889, 1893, 1895
+// include/slice.class.php, row 1877, 1881, 1883
 // include/stringexpand.php, row 1891
 "Yes" => "Có", // ai 2026-06
 
@@ -5013,7 +5067,7 @@ return [
 // include/logs.php, row 803
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
-// src/Optimize/CheckImports.php, row 207, 210
+// src/Optimize/CheckImports.php, row 216, 219
 "Finished" => "Đã hoàn tất", // ai 2026-10
 
 // central/installapp.php, row 1369
@@ -5082,13 +5136,13 @@ return [
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 312
-// src/Import/DetailPage.php, row 989, 998
+// src/Import/DetailPage.php, row 1013, 1022
 // src/Mailbulk/Gate.php, row 468
 "Continue" => "Tiếp tục", // ai 2026-06
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 313
-// src/Import/DetailPage.php, row 1009
+// src/Import/DetailPage.php, row 1033
 "End" => "Kết thúc", // ai 2026-10
 
 // central/installapp.php, row 1437, 1472
@@ -5179,7 +5233,7 @@ return [
 // include/logs.php, row 802
 // src/Import/DetailPage.php, row 353
 // src/Mailbulk/StatsView.php, row 63
-// src/Optimize/CheckImports.php, row 151, 155
+// src/Optimize/CheckImports.php, row 154, 162
 // src/Optimize/CheckInstallRuns.php, row 54
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Optimize/CheckMailbulkRuns.php, row 94
@@ -5209,7 +5263,7 @@ return [
 
 // central/optimize.php, row 319
 // include/logs.php, row 1100
-// src/Import/DetailPage.php, row 1076
+// src/Import/DetailPage.php, row 1101
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Thông báo", // ai 2026-06
 
@@ -5271,7 +5325,7 @@ return [
 "Waiting to ask an AA again" => "Đang chờ để hỏi lại một AA", // ai 2026-11
 
 // central/optimize.php, row 405
-// src/Import/RunView.php, row 75, 177
+// src/Import/RunView.php, row 77, 183
 "Running" => "Đang chạy", // ai 2026-10
 
 // central/optimize.php, row 415
@@ -5494,19 +5548,16 @@ return [
 "vid" => "",
 
 // include/constants.php, row 647
-"Name of the view, usable instead of its number: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (also fview, dview). The name is looked up in the slices of the site or of the page, so a URL that loads view.php directly (lazy, AJAX) still needs the number. Use only small letters and _, starting with a letter." => "Tên của khung hiển thị, dùng được thay cho số của nó: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (cả fview, dview). Tên được tìm trong các chuyên mục của trang web hoặc của trang, nên URL tải trực tiếp view.php (tải trễ, AJAX) vẫn cần số. Chỉ dùng chữ thường không dấu và _, bắt đầu bằng một chữ cái.", // ai 2026-11
+"A name to use instead of the number: <code>{view:photo_list}</code>, <code>{view.php?vid=photo_list}</code>, also in iview, fview and dview of slice.php. Small letters, digits and _, starting with a letter.<br>The name is looked up in the slices of the site or page, so a direct view.php address (AJAX, lazy loading) still needs the number." => "Tên dùng thay cho số: <code>{view:photo_list}</code>, <code>{view.php?vid=photo_list}</code>, cũng trong iview, fview và dview của slice.php. Chữ thường, chữ số và _, bắt đầu bằng một chữ cái.<br>Tên được tìm trong các chuyên mục của trang web hoặc của trang, vì vậy địa chỉ view.php trực tiếp (AJAX, tải trễ) vẫn cần số.", // ai 2026-12
 
 // include/constants.php, row 650
-"The conditions of the view, each under its name: a number, or up to 6 small letters and digits. A call gives a condition its value by the name: cmd[]=c-1-value, cmd[]=c-author-value. A name used twice or not allowed is replaced by a number. With more fields in one condition, the condition holds when any of the fields matches. A condition without a value waits for the value of the call - without it, it is left out. A dash in a value of a call is written twice (c-4-2020--05)." => "Các điều kiện của khung hiển thị, mỗi điều kiện dưới tên của nó: một số, hoặc tối đa 6 chữ thường và chữ số. Lời gọi gán giá trị cho điều kiện theo tên: cmd[]=c-1-value, cmd[]=c-author-value. Tên dùng hai lần hoặc không được phép sẽ được thay bằng một số. Khi một điều kiện có nhiều trường, điều kiện thỏa khi bất kỳ trường nào khớp. Điều kiện không có giá trị sẽ chờ giá trị từ lời gọi - nếu không có, điều kiện bị bỏ qua. Dấu gạch ngang trong giá trị của lời gọi được viết hai lần (c-4-2020--05).", // ai 2026-11
+"Each condition has a name: a number, or up to 6 small letters and digits (a name used twice or not allowed becomes a number). With more fields, one matching field is enough.<br>A call sets the value by the name: <code>cmd[]=c-author-value</code>, a dash in the value doubled (<code>c-4-2020--05</code>). A condition without a value takes it from the call; without one it is left out." => "Mỗi điều kiện có một tên: một số, hoặc tối đa 6 chữ thường và chữ số (tên dùng hai lần hoặc không được phép sẽ trở thành số). Với nhiều trường, chỉ cần một trường khớp là đủ.<br>Lệnh gọi đặt giá trị theo tên: <code>cmd[]=c-author-value</code>, dấu gạch ngang trong giá trị được viết đôi (<code>c-4-2020--05</code>). Điều kiện không có giá trị sẽ lấy giá trị từ lệnh gọi; nếu lệnh gọi không cung cấp, điều kiện bị bỏ qua.", // ai 2026-12
 
 // include/constants.php, row 655
-"The value a condition works with is in the alias _#C_ followed by the name in capitals, filled with _ to ten characters: _#C_AUTHOR, _#C_1_____. A name whose alias the slice has for a field is replaced by a number. The value may come from the call (a URL): print it as {safe:{_#C_AUTHOR}} - with the inner braces, without them it is not escaped." => "Giá trị mà điều kiện dùng nằm trong bí danh _#C_ theo sau là tên viết hoa, thêm _ cho đủ mười ký tự: _#C_AUTHOR, _#C_1_____. Tên mà chuyên mục đã dùng làm bí danh cho một trường sẽ được thay bằng một số. Giá trị có thể đến từ lời gọi (URL): hãy in nó bằng {safe:{_#C_AUTHOR}} - với cặp ngoặc nhọn bên trong; không có chúng, ký tự đặc biệt không được xử lý (escape).", // ai 2026-11
-
-// include/constants.php, row 660
-"Show only if" => "Chỉ hiển thị nếu", // ai 2026-11
+"In the templates the value is in the alias _#C_ + the name in capitals, padded with _ to ten characters: <code>_#C_AUTHOR</code>, <code>_#C_1_____</code> (when the slice already has that alias for a field, the name becomes a number). It may come from the URL, so print it as <code>{safe:{_#C_AUTHOR}}</code> - without the inner braces it is not escaped." => "Trong các mẫu, giá trị nằm trong bí danh _#C_ + tên viết hoa, thêm _ cho đủ mười ký tự: <code>_#C_AUTHOR</code>, <code>_#C_1_____</code> (nếu chuyên mục đã có bí danh đó cho một trường, tên sẽ trở thành số). Giá trị có thể đến từ URL, vì vậy hãy in nó dưới dạng <code>{safe:{_#C_AUTHOR}}</code> - không có cặp ngoặc nhọn bên trong thì giá trị không được thoát ký tự.", // ai 2026-12
 
 // include/constants.php, row 661
-"An expression that decides whether the view shows anything. When it gives no text (the rule of {ifset:...}), the view lists nothing, asks the database for no items and shows the code below instead. Empty - always shown. Example: {qs:id} - only when the address has the parameter id. Asked for by its own address (view.php), a view with a condition is not stored in the page cache." => "Biểu thức quyết định khung hiển thị có hiển thị gì hay không. Khi biểu thức không cho ra văn bản nào (quy tắc của {ifset:...}), khung hiển thị không liệt kê gì, không truy vấn bài viết nào từ cơ sở dữ liệu và hiển thị mã bên dưới thay thế. Để trống - luôn hiển thị. Ví dụ: {qs:id} - chỉ khi địa chỉ có tham số id. Khi được gọi qua địa chỉ riêng (view.php), khung hiển thị có điều kiện không được lưu vào bộ nhớ đệm trang.", // ai 2026-11
+"The view is shown only when this expression gives some text, e.g. <code>{qs:id}</code> - only when the address has the parameter id. Empty - always shown.<br>Otherwise the view does not ask the database at all and shows the code below. Called by its own address (view.php), a view with a condition is not stored in the page cache." => "Khung hiển thị chỉ hiển thị khi biểu thức này trả về một văn bản nào đó, ví dụ <code>{qs:id}</code> - chỉ khi địa chỉ có tham số id. Để trống - luôn hiển thị.<br>Nếu không, khung hiển thị hoàn toàn không truy vấn cơ sở dữ liệu và hiển thị mã bên dưới. Khi được gọi bằng địa chỉ riêng (view.php), khung hiển thị có điều kiện không được lưu vào bộ nhớ đệm trang.", // ai 2026-12
 
 // include/constants.php, row 664
 "Shown instead" => "Hiển thị thay thế", // ai 2026-11
@@ -5514,32 +5565,26 @@ return [
 // include/constants.php, row 665
 "HTML code shown when the condition above does not hold. Empty - nothing." => "Mã HTML hiển thị khi điều kiện bên trên không thỏa. Để trống - không hiển thị gì.", // ai 2026-11
 
-// include/constants.php, row 667
-"Disabled view" => "Khung hiển thị đã tắt", // ai 2026-06
-
 // include/constants.php, row 669
 "Log view usage" => "Ghi nhật ký việc dùng khung hiển thị", // ai 2026-06
 
 // include/constants.php, row 670
-"Be careful with this. It really logs every view use! Good for debugging and checking, if disabled view is not used anymore..." => "Cẩn thận với tùy chọn này. Nó thực sự ghi nhật ký mọi lần dùng khung hiển thị! Hữu ích để gỡ lỗi và kiểm tra xem khung hiển thị đã tắt có còn được dùng hay không...", // ai 2026-06
+"Writes every use of the view to the log - for debugging, or to check that a disabled view is no longer used. The log grows fast, so switch it off again." => "Ghi mọi lần sử dụng khung hiển thị vào nhật ký - để gỡ lỗi, hoặc để kiểm tra rằng một khung hiển thị đã tắt không còn được dùng. Nhật ký tăng nhanh, vì vậy hãy tắt lại tùy chọn này.", // ai 2026-12
 
 // include/constants.php, row 673
 "Probably unused - log the first use" => "Có lẽ không dùng - ghi nhật ký lần dùng đầu tiên", // ai 2026-11
 
 // include/constants.php, row 674
-"For a view you think nobody uses. It works as before; its first use is written to the log (\"Last from log\" below shows when and on which page) and unchecks this box. A view still checked after some months is safe to disable or delete. A page served from the cache does not use the view." => "Dành cho khung hiển thị mà bạn nghĩ không ai dùng. Khung vẫn hoạt động như trước; lần dùng đầu tiên được ghi vào nhật ký (“Mới nhất từ nhật ký” bên dưới cho biết khi nào và trên trang nào) và bỏ đánh dấu ô này. Khung hiển thị vẫn còn được đánh dấu sau vài tháng thì có thể tắt hoặc xóa an toàn. Trang được phục vụ từ bộ nhớ đệm không dùng đến khung hiển thị.", // ai 2026-11
+"For a view you think nobody uses. It keeps working; its first use is written to the log and unchecks this box (\"Last from log\" below shows when and on which page).<br>Still checked after a few months - the view can be disabled or deleted. A page served from the cache does not run the view, so it is not logged." => "Dành cho khung hiển thị mà bạn cho là không ai dùng. Khung hiển thị vẫn hoạt động; lần sử dụng đầu tiên được ghi vào nhật ký và bỏ đánh dấu ô này (“Mới nhất từ nhật ký” bên dưới cho biết khi nào và trên trang nào).<br>Nếu sau vài tháng ô vẫn được đánh dấu - có thể tắt hoặc xóa khung hiển thị. Trang được phục vụ từ bộ nhớ đệm không chạy khung hiển thị, nên không được ghi vào nhật ký.", // ai 2026-12
 
 // include/constants.php, row 677
 "Do not cache" => "Không lưu đệm", // ai 2026-11
 
 // include/constants.php, row 678
-"The output is never stored in the page cache, so every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. A whole page that includes such a view is not cached either, so it is slower for every visitor." => "Kết quả không bao giờ được lưu vào bộ nhớ đệm trang, nên mỗi yêu cầu lại chạy khung hiển thị - dành cho khung hiển thị thực hiện việc gì đó (gửi thư, đếm) hoặc phải luôn mới. Cả trang có chứa khung hiển thị như vậy cũng không được lưu đệm, nên trang chậm hơn với mọi khách truy cập.", // ai 2026-11
-
-// include/constants.php, row 681
-"Only inside pages" => "Chỉ bên trong trang", // ai 2026-11
+"Every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. The page that includes it is not cached either, so it is slower for every visitor." => "Mỗi yêu cầu đều chạy lại khung hiển thị - dành cho khung hiển thị thực hiện một việc gì đó (gửi thư, đếm) hoặc phải luôn cập nhật. Trang chứa nó cũng không được lưu đệm, nên chậm hơn với mọi khách truy cập.", // ai 2026-12
 
 // include/constants.php, row 682
-"The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. The same can be set for all views of the slice on the list of views, or for all slices of a site in the settings of the site. A refused call is listed in State Check." => "Khung hiển thị chỉ hoạt động bên trong các trang và mẫu khác ({view:...}, {view.php?...}). Địa chỉ riêng của nó (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) không hiển thị gì và trả về 404. Không đánh dấu cho khung hiển thị mà một trang tải qua địa chỉ của nó (AJAX, tải trễ, nhúng vào trang .shtml), cho kênh RSS và các kênh khác. Có thể thiết lập tương tự cho mọi khung hiển thị của chuyên mục trong danh sách khung hiển thị, hoặc cho mọi chuyên mục của một trang web trong thiết lập của trang web. Lời gọi bị từ chối được liệt kê trong Kiểm tra trạng thái.", // ai 2026-11
+"The view works only inside pages and templates ({view:...}, {view.php?...}); its own address (view.php, jsview.php, discussion.php) answers 404.<br>Leave it off for views loaded by their address: AJAX, lazy loading, an include in an .shtml page, RSS and other feeds. Several views at once can be set on the list of views, all slices of a site in the settings of the site. Refused calls are listed in State Check." => "Khung hiển thị chỉ hoạt động bên trong trang và mẫu ({view:...}, {view.php?...}); địa chỉ riêng của nó (view.php, jsview.php, discussion.php) trả về 404.<br>Hãy để tắt với các khung hiển thị được tải bằng địa chỉ: AJAX, tải trễ, include trong trang .shtml, RSS và các kênh khác. Có thể đặt nhiều khung hiển thị cùng lúc trong danh sách khung hiển thị, tất cả chuyên mục của một trang web trong thiết lập của trang web. Các lệnh gọi bị từ chối được liệt kê trong “Kiểm tra trạng thái”.", // ai 2026-12
 
 // include/constants.php, row 690
 "Item listing" => "Danh sách bài viết", // ai 2026-06
@@ -5575,10 +5620,10 @@ return [
 "Accept site module paging - {xpage}" => "Chấp nhận phân trang của mô-đun site - {xpage}", // ai 2026-06
 
 // include/constants.php, row 730
-"if 'Accept {xpage}', no need to pass page-{xpage} param to the view<br>if 'Use infinite...' the invisible scroller is added to the view and the content is loaded by AJAX by observing the scroll position" => "nếu chọn 'Chấp nhận {xpage}', không cần truyền tham số page-{xpage} cho khung hiển thị<br>nếu chọn 'Dùng cuộn vô hạn...' một bộ cuộn vô hình sẽ được thêm vào khung hiển thị và nội dung được nạp bằng AJAX dựa trên vị trí cuộn", // ai 2026-06
+"Accept {xpage}: the view takes the page number from the site module itself, no page-{xpage} parameter needed.<br>Infinite scrolling: more items are loaded by AJAX as the visitor scrolls down." => "Chấp nhận {xpage}: khung hiển thị tự lấy số trang từ mô-đun trang web, không cần tham số page-{xpage}.<br>Cuộn vô hạn: thêm bài viết được tải bằng AJAX khi khách truy cập cuộn xuống.", // ai 2026-12
 
 // include/constants.php, row 734
-"use {#} if you do not want print anything" => "dùng {#} nếu bạn không muốn in ra gì cả", // ai 2026-06
+"Empty - the default \"No item found\". <code>{#}</code> - nothing at all." => "Để trống - thông báo mặc định “Không tìm thấy bài viết nào”. <code>{#}</code> - hoàn toàn không có gì.", // ai 2026-12
 
 // include/constants.php, row 736, 758, 847, 879, 939, 973, 1004, 1039, 1074, 1087
 "Add view ID as HTML comment" => "Thêm ID khung hiển thị làm chú thích HTML", // ai 2026-06
@@ -5669,9 +5714,6 @@ return [
 
 // include/constants.php, row 885
 "Javascript item exchange" => "Trao đổi bài viết bằng JavaScript", // ai 2026-06
-
-// include/constants.php, row 909
-"Calendar" => "Lịch", // ai 2026-06
 
 // include/constants.php, row 910
 "Calendar Type" => "Loại lịch", // ai 2026-06
@@ -5788,7 +5830,7 @@ return [
 "Save all changes to database" => "Lưu tất cả thay đổi vào cơ sở dữ liệu", // ai 2026-06
 
 // include/constedit.php, row 96
-// src/Optimize/CheckViewDirectRefusals.php, row 86
+// src/Optimize/CheckViewDirectRefusals.php, row 85
 // src/Optimize/CheckViewSliceRefusals.php, row 132
 "View settings" => "Thiết lập hiển thị", // ai 2026-06
 
@@ -6053,6 +6095,7 @@ return [
 "Parent" => "Thư mục cha", // ai 2026-06
 
 // include/fileman.php, row 167, 195
+// src/Mail/TemplateChoice.php, row 52
 "Other" => "Khác", // ai 2026-06
 
 // include/fileman.php, row 382
@@ -6146,6 +6189,7 @@ return [
 // include/form.class.php, row 212
 // include/logs.php, row 1310
 // src/Manageraction/Item_Move2Slice.php, row 54
+// src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "ID chuyên mục", // ai 2026-06
 
 // include/form.class.php, row 232
@@ -6172,7 +6216,7 @@ return [
 // include/formutil.php, row 216
 "Insert as new" => "Thêm như mới", // ai 2026-06
 
-// include/formutil.php, row 220, 3024
+// include/formutil.php, row 220, 3029
 "Reset form" => "Đặt lại biểu mẫu", // ai 2026-06
 
 // include/formutil.php, row 226
@@ -6213,79 +6257,79 @@ return [
 // include/transformation.class.php, row 662
 "Translate" => "Dịch", // ai 2026-06
 
-// include/formutil.php, row 1829, 1833
+// include/formutil.php, row 1832, 1836
 "Enter the value" => "Nhập giá trị", // ai 2026-06
 
-// include/formutil.php, row 1833
+// include/formutil.php, row 1836
 // include/menu.php, row 141
-// src/Import/DetailCatalog.php, row 140
+// src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Thay đổi", // ai 2026-06
 
-// include/formutil.php, row 1976, 2163
+// include/formutil.php, row 1979, 2166
 // src/Widget/MchWidget.php, row 135
 // src/Widget/Widget.php, row 859
 "Selected" => "Đã chọn", // ai 2026-06
 
-// include/formutil.php, row 2162
+// include/formutil.php, row 2165
 "Offer" => "Có sẵn", // ai 2026-06
 
-// include/formutil.php, row 2227
-// include/stringexpand.php, row 11585, 11608
-// src/Import/DetailCatalog.php, row 178
+// include/formutil.php, row 2230
+// include/stringexpand.php, row 11598, 11621
+// src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
 "new" => "mới", // ai 2026-06
 
-// include/formutil.php, row 2247
+// include/formutil.php, row 2250
 "Change Password" => "Đổi mật khẩu", // ai 2026-06
 
-// include/formutil.php, row 2249
+// include/formutil.php, row 2252
 "Delete Password" => "Xóa mật khẩu", // ai 2026-06
 
-// include/formutil.php, row 2258
+// include/formutil.php, row 2261
 // include/searchlib.php, row 61, 186, 189, 192, 195, 198
 // src/Central/FindingText.php, row 412
 // src/Credential/Store.php, row 53
 "not set" => "chưa đặt", // ai 2026-06
 
-// include/formutil.php, row 3027
+// include/formutil.php, row 3032
 "Submit" => "Gửi", // ai 2026-06
 
-// include/formutil.php, row 3335
+// include/formutil.php, row 3340
 "Group Name" => "Tên nhóm", // ai 2026-06
 
-// include/formutil.php, row 3336
+// include/formutil.php, row 3341
 // include/logs.php, row 758, 858, 1127
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Số lượng", // ai 2026-06
 
-// include/formutil.php, row 3337
+// include/formutil.php, row 3342
 "Created on" => "Tạo lúc", // ai 2026-06
 
-// include/formutil.php, row 3338
+// include/formutil.php, row 3343
 "Created by" => "Người tạo", // ai 2026-06
 
-// include/formutil.php, row 3339
+// include/formutil.php, row 3344
 "Last updated" => "Cập nhật lần cuối", // ai 2026-06
 
-// include/formutil.php, row 3340
+// include/formutil.php, row 3345
 "Updated by" => "Người cập nhật", // ai 2026-06
 
-// include/formutil.php, row 3348
+// include/formutil.php, row 3353
 "All active items" => "Tất cả bài viết đang hoạt động", // ai 2026-06
 
-// include/formutil.php, row 3350
+// include/formutil.php, row 3355
 "All pending items" => "Tất cả bài viết đang chờ xử lý", // ai 2026-06
 
-// include/formutil.php, row 3351
+// include/formutil.php, row 3356
 "All expired items" => "Tất cả bài viết đã hết hạn", // ai 2026-06
 
-// include/formutil.php, row 3352
+// include/formutil.php, row 3357
 "All items in holding bin" => "Tất cả bài viết trong khu chờ duyệt", // ai 2026-06
 
-// include/formutil.php, row 3353
+// include/formutil.php, row 3358
 "All items in trash bin" => "Tất cả bài viết trong thùng rác", // ai 2026-06
 
 // include/init_page.php, row 85
@@ -6493,7 +6537,7 @@ return [
 "Short ID" => "ID ngắn", // ai 2026-06
 
 // include/itemfunc.php, row 204
-// src/Import/DetailCatalog.php, row 169
+// src/Import/DetailCatalog.php, row 170
 "Details" => "Chi tiết", // ai 2026-06
 
 // include/itemfunc.php, row 245
@@ -6900,7 +6944,7 @@ return [
 "Checks" => "Lượt kiểm tra", // ai 2026-10
 
 // include/logs.php, row 800, 831
-// src/Import/DetailPage.php, row 324, 391, 840
+// src/Import/DetailPage.php, row 324, 391, 864
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 // src/Optimize/CheckMailbulkRuns.php, row 90
@@ -7131,10 +7175,11 @@ return [
 
 // include/menu.php, row 159
 // src/Import/Definition.php, row 88
-// src/Import/DetailConfig.php, row 350
+// src/Import/DetailConfig.php, row 351
 "Mapping" => "Đối chiếu", // ai 2026-06
 
-// include/menu.php, row 160, 224
+// include/menu.php, row 160
+// src/Import/UploadPage.php, row 233
 "Import CSV" => "Nhập CSV", // ai 2026-06
 
 // include/menu.php, row 161
@@ -7183,6 +7228,14 @@ return [
 // include/menu_util.php, row 131
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "Dọn thùng rác", // ai 2026-06
+
+// include/menu.php, row 224
+// include/menu_util.php, row 96
+// src/Import/Definition.php, row 136, 162
+// src/Import/UploadPage.php, row 297
+// src/Optimize/CheckImportStores.php, row 53
+// src/Optimize/CheckImports.php, row 186, 188, 300, 400
+"Import" => "Nhập", // ai 2026-06
 
 // include/menu.php, row 225
 "Set Debug OFF" => "Tắt gỡ lỗi", // ai 2026-06
@@ -7239,12 +7292,6 @@ return [
 // include/menu_util.php, row 94
 "Slice structure" => "Cấu trúc chuyên mục", // ai 2026-06
 
-// include/menu_util.php, row 96
-// src/Import/Definition.php, row 136, 162
-// src/Optimize/CheckImportStores.php, row 53
-// src/Optimize/CheckImports.php, row 177, 179, 290, 390
-"Import" => "Nhập", // ai 2026-06
-
 // include/menu_util.php, row 98
 "Wizard" => "Trình hướng dẫn", // ai 2026-06
 
@@ -7294,7 +7341,7 @@ return [
 "Jump inside control panel" => "Nhảy trong bảng điều khiển", // ai 2026-06
 
 // include/menu_util.php, row 451
-// include/slice.class.php, row 1624
+// include/slice.class.php, row 1618
 // src/Central/FindingText.php, row 311
 "Links" => "Liên kết", // ai 2026-06
 
@@ -7323,10 +7370,6 @@ return [
 // include/menu_util.php, row 629
 "What's working, what isn't — tell the AA team." => "Điều gì hoạt động, điều gì không — hãy cho nhóm AA biết.", // ai 2026-06
 
-// include/menu_util.php, row 632
-// src/Import/Definition.php, row 87
-"Settings" => "Cài đặt", // ai 2026-06
-
 // include/menu_util.php, row 635
 "Theme" => "Giao diện", // ai 2026-06
 
@@ -7334,7 +7377,7 @@ return [
 "Feedback" => "Phản hồi", // ai 2026-06
 
 // include/menu_util.php, row 763
-// include/slice.class.php, row 752
+// include/slice.class.php, row 735
 "Reader management" => "Quản lý người đọc", // ai 2026-06
 
 // include/menu_util.php, row 775
@@ -7349,7 +7392,7 @@ return [
 // include/menu_util.php, row 872
 "Collapse / expand menu" => "Thu gọn / mở rộng menu", // ai 2026-06
 
-// include/metabase.class.php, row 1634
+// include/metabase.class.php, row 1638
 "More" => "Thêm", // ai 2026-06
 
 // include/mlx.php, row 385
@@ -7383,10 +7426,10 @@ return [
 // include/modutils.php, row 266
 "Select owner" => "Chọn chủ sở hữu", // ai 2026-06
 
-// include/perm_core.php, row 1451, 1481
+// include/perm_core.php, row 1461, 1491
 "Reader Slice" => "Chuyên mục người đọc", // ai 2026-06
 
-// include/perm_core.php, row 1466, 1483
+// include/perm_core.php, row 1476, 1493
 "Reader Set" => "Tập hợp người đọc", // ai 2026-06
 
 // include/profile.class.php, row 356, 366, 375, 384, 393, 402, 410
@@ -7432,10 +7475,6 @@ return [
 
 // include/se_users.php, row 196
 "More users found. Refine your search." => "Tìm thấy nhiều người dùng hơn. Hãy thu hẹp tìm kiếm.", // ai 2026-06
-
-// include/searchbar.class.php, row 54
-// src/AA_Plannedtask.php, row 72, 182
-"Condition" => "Điều kiện", // ai 2026-06
 
 // include/searchbar.class.php, row 55
 "Readonly" => "Chỉ đọc", // ai 2026-06
@@ -7570,220 +7609,220 @@ return [
 // include/searchlib.php, row 505
 "Limit" => "Giới hạn", // ai 2026-06
 
-// include/slice.class.php, row 484
+// include/slice.class.php, row 483
 "Error while loading module settings form:" => "Lỗi khi tải biểu mẫu cài đặt mô-đun:", // ai 2026-06
 
-// include/slice.class.php, row 753
+// include/slice.class.php, row 736
 "Code - Pages" => "Mã - Trang", // ai 2026-06
 
-// include/slice.class.php, row 754
+// include/slice.class.php, row 737
 "Code - Views / Snippets" => "Mã - Khung hiển thị / Đoạn mã", // ai 2026-06
 
-// include/slice.class.php, row 755
-// src/Optimize/CheckImports.php, row 275
+// include/slice.class.php, row 738
+// src/Optimize/CheckImports.php, row 285
 "Constant" => "Hằng số", // ai 2026-06
 
-// include/slice.class.php, row 756
+// include/slice.class.php, row 739
 // include/transformation.class.php, row 753
 "Translations" => "Bản dịch", // ai 2026-06
 
-// include/slice.class.php, row 757
+// include/slice.class.php, row 740
 "Field definitions" => "Định nghĩa trường", // ai 2026-06
 
-// include/slice.class.php, row 1031
+// include/slice.class.php, row 1024
 // include/util.php, row 1001
 "Error: Missing Reading Password" => "Lỗi: Thiếu mật khẩu đọc", // ai 2026-06
 
-// include/slice.class.php, row 1490
+// include/slice.class.php, row 1483
 "Spot ID" => "ID spot", // ai 2026-06
 
-// include/slice.class.php, row 1490
+// include/slice.class.php, row 1483
 "You can include this spot code in another spot by using {sitespot:%1}" => "Bạn có thể chèn mã spot này vào spot khác bằng {sitespot:%1}", // ai 2026-06
 
-// include/slice.class.php, row 1509
+// include/slice.class.php, row 1502
 "Spot name" => "Tên spot", // ai 2026-06
 
-// include/slice.class.php, row 1652
+// include/slice.class.php, row 1646
 "Jump inside AA control panel" => "Chuyển vào bảng điều khiển AA", // ai 2026-06
 
-// include/slice.class.php, row 1677
+// include/slice.class.php, row 1671
 "Polls for AA" => "Cuộc bình chọn cho AA", // ai 2026-06
 
-// include/slice.class.php, row 1804
+// include/slice.class.php, row 1794
 "Languages for translation" => "Ngôn ngữ để dịch", // ai 2026-06
 
-// include/slice.class.php, row 1804
+// include/slice.class.php, row 1794
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "chỉ định các mã ngôn ngữ mà bạn muốn dịch nội dung - chữ thường, hai chữ cái - như: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1805
+// include/slice.class.php, row 1795
 "Automatic field creation" => "Tự động tạo trường", // ai 2026-06
 
-// include/slice.class.php, row 1805
+// include/slice.class.php, row 1795
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Nếu được chọn, chuyên mục cho phép lưu giá trị vào trường text....*, ngay cả khi text....* tương ứng chưa được định nghĩa trong chuyên mục. Trường sẽ được tạo bằng trường text............ làm mẫu.", // ai 2026-06
 
-// include/slice.class.php, row 1806
+// include/slice.class.php, row 1796
 "Fields defined by another slice" => "Trường được định nghĩa bởi chuyên mục khác", // ai 2026-06
 
-// include/slice.class.php, row 1806
+// include/slice.class.php, row 1796
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Bạn có thể dùng một chuyên mục đặc biệt để định nghĩa các trường bổ sung. Tại đây bạn nhập ID chuyên mục định nghĩa các trường.<br>Có thể dùng cho chuyên mục dữ liệu lưu giá trị của các biểu mẫu do người dùng tạo.", // ai 2026-06
 
-// include/slice.class.php, row 1807
+// include/slice.class.php, row 1797
 "Store item history for N days" => "Lưu lịch sử bài viết trong N ngày", // ai 2026-06
 
-// include/slice.class.php, row 1807
+// include/slice.class.php, row 1797
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - không xóa nhật ký lịch sử (mặc định)<br>0 - không lưu lịch sử bài viết (cũng không lưu sự kiện ITEM_UPD/ITEM_NEW trong Nhật ký)<br><em>số</em> - số ngày sau đó lịch sử bài viết sẽ bị xóa", // ai 2026-06
 
-// include/slice.class.php, row 1808
+// include/slice.class.php, row 1798
 "No pending items" => "Không có bài viết chờ", // ai 2026-06
 
-// include/slice.class.php, row 1808
+// include/slice.class.php, row 1798
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - tắt hoàn toàn khu chờ trong chuyên mục này (trường publish_date hoạt động như trường bình thường)<br>{aa-expression} - nếu cho kết quả là 1, tắt kiểm tra bài chờ (cho khung hiển thị, chuyên mục, {ids...}) (dùng biểu thức {if:{qss:..}, {var:..}, {server:..} tại đây)", // ai 2026-06
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1799
 "No expired items" => "Không có bài viết hết hạn", // ai 2026-06
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1799
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - tắt hoàn toàn khu hết hạn trong chuyên mục này (trường expiry_date hoạt động như trường bình thường)<br>{aa-expression} - nếu cho kết quả là 1, tắt kiểm tra ngày hết hạn (cho khung hiển thị, chuyên mục, {ids...}) (dùng biểu thức {if:{qss:..}, {var:..}, {server:..} tại đây)", // ai 2026-06
 
-// include/slice.class.php, row 1876
+// include/slice.class.php, row 1864
 "Slice with translations" => "Chuyên mục chứa bản dịch", // ai 2026-06
 
-// include/slice.class.php, row 1876
+// include/slice.class.php, row 1864
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "chuyên mục dùng cho bản dịch {tr:text...} (chuyên mục chỉ cần có trường headline........ được đặt là 'Allow translation')", // ai 2026-06
 
-// include/slice.class.php, row 1877
+// include/slice.class.php, row 1865
 "Additional aliases" => "Bí danh bổ sung", // ai 2026-06
 
-// include/slice.class.php, row 1877
+// include/slice.class.php, row 1865
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Chọn sitemodule, nơi cần tìm các bí danh {_:...} bổ sung", // ai 2026-06
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 1866
 "sitemap.xml alias" => "bí danh sitemap.xml", // ai 2026-06
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 1866
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Tệp sitemap.xml sẽ được tạo từ tất cả các chuyên mục (theo thứ tự ở trên) có tồn tại bí danh được chỉ định (ví dụ _#SMAP_URL). Bí danh phải tạo ra url đầy đủ của bài viết trong mỗi chuyên mục. Với bài viết riêng tư/ẩn, bí danh phải tạo ra chuỗi rỗng để URL không bị hiển thị.", // ai 2026-06
 
-// include/slice.class.php, row 1879
+// include/slice.class.php, row 1867
 "Permission alias" => "Bí danh quyền", // ai 2026-06
 
-// include/slice.class.php, row 1879
+// include/slice.class.php, row 1867
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Bạn có thể định nghĩa bí danh sẽ được kiểm tra cho tất cả {xid} (=trang) được hiển thị. Nếu giá trị là từ \"Valid\" thì trang sẽ được hiển thị. Ngược lại, biểu mẫu đăng nhập (xem bên dưới) sẽ được hiển thị. Tất nhiên bạn không cần dùng tính năng này và có thể làm theo cách cũ - trực tiếp trong cây của sitemodule.", // ai 2026-06
 
-// include/slice.class.php, row 1880
+// include/slice.class.php, row 1868
 "HTML code for \"Login page\"" => "Mã HTML cho \"Trang đăng nhập\"", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 434
 "User login databases" => "Cơ sở dữ liệu đăng nhập người dùng", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "chuyên mục Quản lý người đọc đầu tiên được liệt kê trong Uses slices", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "tất cả các chuyên mục Quản lý người đọc được liệt kê trong Uses slices", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + tất cả các chuyên mục Quản lý người đọc trong AA (hành vi cũ)", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Chuyên mục Quản lý người đọc đầu tiên là tùy chọn được khuyến nghị - chỉ những người từ chuyên mục này mới được phép đăng nhập vào các trang công khai. Nếu không được chọn, tùy chọn \"AA + tất cả các chuyên mục Quản lý người đọc\" sẽ được dùng.", // ai 2026-06
 
-// include/slice.class.php, row 1882
+// include/slice.class.php, row 1870
 "Google analytics tracking id" => "ID theo dõi Google Analytics", // ai 2026-06
 
-// include/slice.class.php, row 1882
+// include/slice.class.php, row 1870
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Nếu bạn dùng {generate:HEAD} và {generate:FOOT} trong mã sitemodule của mình, mã Google Analytics sẽ được tạo với ID theo dõi này. Mã được tạo có thể thay đổi trong tương lai khi Google thay đổi đoạn mã.<br>Để dùng thanh đồng ý của người dùng, thêm {eucookies} hoặc {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} vào trang web.", // ai 2026-06
 
-// include/slice.class.php, row 1883
+// include/slice.class.php, row 1871
 "Alternate URL" => "URL thay thế", // ai 2026-06
 
-// include/slice.class.php, row 1883
+// include/slice.class.php, row 1871
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Các tên miền khác mà trang web cũng hiển thị, ví dụ https://www.example.org. Mỗi trang chỉ có một địa chỉ thì tốt hơn cho SEO - xem “Chuyển hướng đến URL chính”.", // ai 2026-11
 
-// include/slice.class.php, row 1885
+// include/slice.class.php, row 1873
 "Redirect to the main URL" => "Chuyển hướng đến URL chính", // ai 2026-11
 
-// include/slice.class.php, row 1885
+// include/slice.class.php, row 1873
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Khi đánh dấu - lượt truy cập vào “URL thay thế” được chuyển hướng vĩnh viễn (301) đến cùng trang trên URL của trang web, để mỗi trang chỉ có một địa chỉ. URL của trang web phải được điền kèm https:// (hoặc http://) và phải là địa chỉ mà máy chủ web không chuyển hướng đi nơi khác - nếu không, việc chuyển hướng sẽ không có tác dụng hoặc bị lặp vòng. Trình duyệt ghi nhớ mã 301, nên bỏ đánh dấu không hủy được nó đối với khách truy cập đã nhận. Việc gửi biểu mẫu (POST) không bị chuyển hướng; dạng www. của URL trang web do máy chủ web xử lý.", // ai 2026-11
 
-// include/slice.class.php, row 1886
+// include/slice.class.php, row 1874
 "Languages on website" => "Ngôn ngữ trên trang web", // ai 2026-06
 
-// include/slice.class.php, row 1886
+// include/slice.class.php, row 1874
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Liệt kê tất cả ngôn ngữ mà bạn muốn dùng sitemodule - en, es, cz, ..<br>Vui lòng <b>thực hiện</b>, ngay cả khi bạn chỉ dùng 1 ngôn ngữ. <br>Điều này khá cần thiết nếu bạn muốn gọi sitemodule theo cách mới hơn từ Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 1887
+// include/slice.class.php, row 1875
 "Allowed {xflag} values" => "Giá trị {xflag} được phép", // ai 2026-11
 
-// include/slice.class.php, row 1887
+// include/slice.class.php, row 1875
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Biểu thức chính quy mà phần {xflag} của URL phải khớp toàn bộ (không cần ^ hay \$), nếu không trang sẽ trả về 404. {xflag} là các ký tự ngay sau ngôn ngữ và số trang tùy chọn {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Nó không bao giờ chứa chữ số hay “-” - các ký tự đó kết thúc nó.<br>Các trang không có {xflag} cũng phải khớp - hãy kết thúc mẫu bằng ? hoặc thêm một lựa chọn rỗng.<br><b>Để trống</b> - mọi giá trị không chứa “=”.<br><b>^\$</b> - không dùng {xflag}, chỉ các trang không có nó.<br>Ví dụ:<br>[a-z]? - một chữ cái, hoặc không gì<br>[tp]? - “t” hoặc “p”, hoặc không gì<br>(print|pdf)? - một trong các từ liệt kê, hoặc không gì", // ai 2026-11
 
-// include/slice.class.php, row 1888
+// include/slice.class.php, row 1876
 "Allowed {xcat} values" => "Giá trị {xcat} được phép", // ai 2026-11
 
-// include/slice.class.php, row 1888
+// include/slice.class.php, row 1876
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Biểu thức chính quy mà phần {xcat} của URL phải khớp toàn bộ (không cần ^ hay \$), nếu không trang sẽ trả về 404. {xcat} là toàn bộ phần sau dấu “-” đầu tiên trong thư mục đầu tiên: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Nó có thể chứa bất cứ gì trừ “/”.<br>Các trang không có {xcat} cũng phải khớp - hãy kết thúc mẫu bằng ? hoặc thêm một lựa chọn rỗng.<br><b>Để trống</b> - mọi giá trị không chứa “=”.<br><b>^\$</b> - không dùng {xcat}, chỉ các trang không có nó.<br>Ví dụ:<br>[a-z0-9-]* - chữ thường, chữ số và dấu gạch ngang, hoặc không gì<br>([0-9]+)? - một số, hoặc không gì<br>(bioplyn|kompost)? - một trong các từ liệt kê, hoặc không gì", // ai 2026-11
 
-// include/slice.class.php, row 1889
+// include/slice.class.php, row 1877
 "Check the page path" => "Kiểm tra đường dẫn trang", // ai 2026-11
 
-// include/slice.class.php, row 1889
+// include/slice.class.php, row 1877
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Trả về 404 khi bất kỳ phần nào của đường dẫn ({xseo1}, {xseo2}, ...) không phải là bài viết đã công bố, để /cz/nonsense/about-us không hiển thị trang about-us. Trang cũng trả về 404 khi “Không tìm thấy trang” được đặt là “Không xử lý”.", // ai 2026-11
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Page not Found (404)" => "Không tìm thấy trang (404)", // ai 2026-06
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Do not care" => "Không xử lý", // ai 2026-06
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Send standard 404 page, when {xid} is empty" => "Gửi trang 404 chuẩn khi {xid} trống", // ai 2026-06
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Send code below" => "Gửi mã bên dưới", // ai 2026-06
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Khi chọn tùy chọn đầu tiên \"Không xử lý\" (hành vi cũ), bạn phải tự kiểm tra {xid} chưa được điền trong sitemodule của mình", // ai 2026-06
 
-// include/slice.class.php, row 1891
+// include/slice.class.php, row 1879
 "HTML code for \"Page not Found\" (404)" => "Mã HTML cho \"Không tìm thấy trang\" (404)", // ai 2026-06
 
-// include/slice.class.php, row 1893
+// include/slice.class.php, row 1881
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Có - các khung hiển thị của mọi chuyên mục mà trang web này dùng chỉ hoạt động bên trong các trang và mẫu khác ({view:...}, {view.php?...}); địa chỉ riêng của chúng (view.php?vid=..., jsview.php?vid=...) không hiển thị gì và trả về 404. Trước hết hãy kiểm tra rằng không trang nào tải khung hiển thị qua địa chỉ của nó (AJAX, tải trễ, nhúng vào trang .shtml) và không có kênh RSS hay kênh khác nào là khung hiển thị. Lời gọi bị từ chối được liệt kê trong Kiểm tra trạng thái.", // ai 2026-11
 
-// include/slice.class.php, row 1895
+// include/slice.class.php, row 1883
 "Publish in the app store" => "Đăng lên kho ứng dụng", // ai 2026-10
 
-// include/slice.class.php, row 1895
+// include/slice.class.php, row 1883
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Khi đó, bất kỳ AA nào cũng có thể cài đặt trang web này cùng các chuyên mục và Cảnh báo mà nó dùng - mẫu, trường và khung hiển thị của chúng, không bao giờ kèm bài viết. Nhóm hằng số của các chuyên mục khác cũng phải thuộc về một trang web đã đăng.", // ai 2026-10
 
-// include/slice.class.php, row 1896
+// include/slice.class.php, row 1884
 "App description" => "Mô tả ứng dụng", // ai 2026-10
 
-// include/slice.class.php, row 1896
+// include/slice.class.php, row 1884
 "What the app does, for the list of the app store." => "Ứng dụng làm gì, cho danh sách của kho ứng dụng.", // ai 2026-10
 
-// include/slice.class.php, row 1897
+// include/slice.class.php, row 1885
 "App version" => "Phiên bản ứng dụng", // ai 2026-10
 
-// include/slice.class.php, row 1897
+// include/slice.class.php, row 1885
 "Like 1.2.0." => "Ví dụ: 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 1899
+// include/slice.class.php, row 1887
 "Published modules" => "Mô-đun đã công bố", // ai 2026-10
 
-// include/slice.class.php, row 1908
+// include/slice.class.php, row 1896
 "Page address (URL)" => "Địa chỉ trang (URL)", // ai 2026-11
 
-// include/slice.class.php, row 1909
+// include/slice.class.php, row 1897
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} là một số, {xflag} là các chữ cái sau nó, {xcat} là toàn bộ phần sau dấu “-” đầu tiên - cả ba đều tùy chọn. Có thể bỏ {xlang} khi đã thiết lập “Ngôn ngữ trên trang web”.<br>Ví dụ /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 1935
+// include/slice.class.php, row 1923
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Phiên bản ứng dụng gồm tối đa 32 chữ cái, chữ số và . + - (ví dụ 1.2.0), phần mô tả tối đa %1 ký tự.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -7902,84 +7941,84 @@ return [
 // include/stringexpand.php, row 6287
 "No module for dictionary slice" => "Không có mô-đun cho chuyên mục từ điển", // ai 2026-06
 
-// include/stringexpand.php, row 8213
+// include/stringexpand.php, row 8226
 "version" => "phiên bản", // ai 2026-06
 
-// include/stringexpand.php, row 8401
+// include/stringexpand.php, row 8414
 "show" => "hiển thị", // ai 2026-06
 
-// include/stringexpand.php, row 8402
+// include/stringexpand.php, row 8415
 "hide" => "ẩn", // ai 2026-06
 
-// include/stringexpand.php, row 8403
+// include/stringexpand.php, row 8416
 "loading" => "đang tải", // ai 2026-06
 
-// include/stringexpand.php, row 9554
+// include/stringexpand.php, row 9567
 "E-mail confirmed." => "Đã xác nhận e-mail.", // ai 2026-06
 
-// include/stringexpand.php, row 9563
+// include/stringexpand.php, row 9576
 "E-mail unsubscribed" => "Đã hủy đăng ký e-mail", // ai 2026-06
 
-// include/stringexpand.php, row 10304
+// include/stringexpand.php, row 10317
 "Forgot your password? Fill in your email." => "Quên mật khẩu? Hãy điền e-mail của bạn.", // ai 2026-06
 
-// include/stringexpand.php, row 10306
+// include/stringexpand.php, row 10319
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10324, 10328
+// include/stringexpand.php, row 10337, 10341
 "Unable to find user - please check if it has been misspelled." => "Không thể tìm thấy người dùng - vui lòng kiểm tra xem có viết sai chính tả không.", // ai 2026-06
 
-// include/stringexpand.php, row 10342
+// include/stringexpand.php, row 10355
 "Password link" => "Liên kết mật khẩu", // ai 2026-06
 
-// include/stringexpand.php, row 10343
+// include/stringexpand.php, row 10356
 "Password change url parameter" => "Tham số url thay đổi mật khẩu", // ai 2026-06
 
-// include/stringexpand.php, row 10355
+// include/stringexpand.php, row 10368
 "Password change" => "Thay đổi mật khẩu", // ai 2026-06
 
-// include/stringexpand.php, row 10356
+// include/stringexpand.php, row 10369
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Để thay đổi mật khẩu, vui lòng truy cập địa chỉ sau:<br>%1<br>Việc thay đổi có thể thực hiện trong hai giờ - sau đó khóa sẽ hết hạn và bạn cần yêu cầu khóa mới.", // ai 2026-06
 
-// include/stringexpand.php, row 10365
+// include/stringexpand.php, row 10378
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "E-mail kèm khóa để thay đổi mật khẩu vừa được gửi đến địa chỉ e-mail: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10376, 10405
+// include/stringexpand.php, row 10389, 10418
 "Bad or expired key." => "Khóa sai hoặc đã hết hạn.", // ai 2026-06
 
-// include/stringexpand.php, row 10381
+// include/stringexpand.php, row 10394
 "Fill in the new password" => "Điền mật khẩu mới", // ai 2026-06
 
-// include/stringexpand.php, row 10383
+// include/stringexpand.php, row 10396
 "New password" => "Mật khẩu mới", // ai 2026-06
 
-// include/stringexpand.php, row 10384
+// include/stringexpand.php, row 10397
 "Retype New Password" => "Nhập lại mật khẩu mới", // ai 2026-06
 
-// include/stringexpand.php, row 10408
+// include/stringexpand.php, row 10421
 "Passwords do not match - please try again." => "Mật khẩu không khớp - vui lòng thử lại.", // ai 2026-06
 
-// include/stringexpand.php, row 10411
+// include/stringexpand.php, row 10424
 "The password must be at least 6 characters long." => "Mật khẩu phải dài ít nhất 6 ký tự.", // ai 2026-06
 
-// include/stringexpand.php, row 10417
+// include/stringexpand.php, row 10430
 "Password changed." => "Đã thay đổi mật khẩu.", // ai 2026-06
 
-// include/stringexpand.php, row 10419
+// include/stringexpand.php, row 10432
 "An error occurred during password change - please contact: %1." => "Đã xảy ra lỗi khi thay đổi mật khẩu - vui lòng liên hệ: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11582, 11605
+// include/stringexpand.php, row 11595, 11618
 "Are you sure you want to permanently DELETE this record?" => "Bạn có chắc chắn muốn XÓA vĩnh viễn bản ghi này không?", // ai 2026-06
 
-// include/stringexpand.php, row 11588, 11591, 11611, 11614
+// include/stringexpand.php, row 11601, 11604, 11624, 11627
 // src/Widget/RimWidget.php, row 270
 "edit" => "sửa", // ai 2026-06
 
-// include/stringexpand.php, row 11594, 11617
+// include/stringexpand.php, row 11607, 11630
 "back" => "quay lại", // ai 2026-06
 
-// include/stringexpand.php, row 11597, 11620
+// include/stringexpand.php, row 11610, 11633
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "kéo tệp vào đây hoặc nhấp để tải lên", // ai 2026-06
 
@@ -8047,7 +8086,7 @@ return [
 "No translations specified." => "Không có bản dịch nào được chỉ định.", // ai 2026-06
 
 // include/transformation.class.php, row 741
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 "Unchanged" => "Không thay đổi", // ai 2026-06
 
 // include/transformation.class.php, row 758
@@ -9260,7 +9299,7 @@ return [
 "Correct the condition, or empty its field to transfer all the items of the slice, then check the changes again." => "Hãy sửa điều kiện, hoặc để trống trường của nó để chuyển tất cả bài viết của chuyên mục, rồi kiểm tra lại các thay đổi.", // ai 2026-10
 
 // src/Central/FindingText.php, row 303
-// src/Optimize/CheckImports.php, row 177, 179
+// src/Optimize/CheckImports.php, row 186, 188
 // src/Optimize/ImgMeasuring.php, row 55
 "Why" => "Lý do", // ai 2026-10
 
@@ -9710,12 +9749,12 @@ return [
 
 // src/IO/Grabber/CSV.php, row 94
 // src/IO/Grabber/JsonLD.php, row 104
-// src/IO/Grabber/XML.php, row 108
+// src/IO/Grabber/XML.php, row 110
 // src/Import/Source/CsvurlSource.php, row 54
 "URL of the file" => "URL của tệp", // ai 2026-06
 
 // src/IO/Grabber/CSV.php, row 95
-// src/IO/Grabber/XML.php, row 110
+// src/IO/Grabber/XML.php, row 112
 "use direct text instead of file" => "dùng văn bản trực tiếp thay vì tệp", // ai 2026-06
 
 // src/IO/Grabber/CSV.php, row 96
@@ -9732,6 +9771,12 @@ return [
 
 // src/IO/Grabber/CTK.php, row 59
 "Process import xml file exported from CTK" => "Xử lý tệp xml nhập được xuất từ CTK", // ai 2026-06
+
+// src/IO/Grabber/CtkNewsML.php, row 30
+"ČTK news (NewsML)" => "Tin ČTK (NewsML)", // ai 2026-12
+
+// src/IO/Grabber/CtkNewsML.php, row 35
+"News exported from ČTK as a NewsML file" => "Tin tức xuất từ ČTK dưới dạng tệp NewsML", // ai 2026-12
 
 // src/IO/Grabber/Discussion.php, row 39
 "Discussion from slice" => "Thảo luận từ chuyên mục", // ai 2026-06
@@ -9855,22 +9900,22 @@ return [
 // src/IO/Grabber/Slice.php, row 58
 "grabs items from some slice" => "lấy bài viết từ một chuyên mục nào đó", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 82
+// src/IO/Grabber/XML.php, row 84
 "XML" => "",
 
-// src/IO/Grabber/XML.php, row 90
+// src/IO/Grabber/XML.php, row 92
 "General XML file" => "Tệp XML tổng quát", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 109
+// src/IO/Grabber/XML.php, row 111
 "POST request body" => "Nội dung yêu cầu POST", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 111
+// src/IO/Grabber/XML.php, row 113
 "XPath to one item" => "XPath đến một bài viết", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 111
+// src/IO/Grabber/XML.php, row 113
 "Specify, how to grab one item from the file using XPath expression" => "Chỉ định cách lấy một bài viết từ tệp bằng biểu thức XPath", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 111
+// src/IO/Grabber/XML.php, row 113
 "//item" => "",
 
 // src/IO/Grabber/XMLIekis.php, row 33
@@ -9886,23 +9931,23 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "Không có quyền - chưa có người dùng nào được xác thực. Vui lòng thử đăng nhập lại.", // ai 2026-06
 
 // src/Import/Definition.php, row 89
-// src/Import/DetailConfig.php, row 381
+// src/Import/DetailConfig.php, row 382
 "Key fields" => "Trường khóa", // ai 2026-10
 
 // src/Import/Definition.php, row 90
-// src/Import/DetailConfig.php, row 382
+// src/Import/DetailConfig.php, row 383
 "Store mode" => "Chế độ lưu", // ai 2026-10
 
 // src/Import/Definition.php, row 91
-// src/Import/DetailConfig.php, row 383
+// src/Import/DetailConfig.php, row 384
 "Validation" => "Kiểm tra hợp lệ", // ai 2026-10
 
 // src/Import/Definition.php, row 92
-// src/Import/DetailConfig.php, row 384
+// src/Import/DetailConfig.php, row 385
 "After a stream" => "Sau luồng", // ai 2026-10
 
 // src/Import/Definition.php, row 94
-// src/Optimize/CheckImports.php, row 215
+// src/Optimize/CheckImports.php, row 225
 "Enabled" => "Đã bật", // ai 2026-10
 
 // src/Import/Definition.php, row 114
@@ -9915,7 +9960,7 @@ return [
 "Next plan" => "Lần chạy kế tiếp", // ai 2026-10
 
 // src/Import/Definition.php, row 372
-// src/Import/DetailPage.php, row 766, 772
+// src/Import/DetailPage.php, row 790, 796
 "Not planned" => "Chưa lên lịch", // ai 2026-10
 
 // src/Import/Definition.php, row 375
@@ -9934,7 +9979,7 @@ return [
 "Change the source in the import detail." => "Hãy thay đổi nguồn trong chi tiết tác vụ nhập.", // ai 2026-10
 
 // src/Import/Definition.php, row 451
-// src/Import/DetailPage.php, row 584
+// src/Import/DetailPage.php, row 593
 "Imports cannot run here: their database tables (object_text, toexecute) do not support transactions (InnoDB)." => "Tác vụ nhập không thể chạy ở đây: các bảng cơ sở dữ liệu của chúng (object_text, toexecute) không hỗ trợ giao dịch (InnoDB).", // ai 2026-10
 
 // src/Import/Definition.php, row 460
@@ -9953,36 +9998,39 @@ return [
 "This import uses API keys, so only a superadmin may change or delete it." => "Tác vụ nhập này dùng khóa API, nên chỉ quản trị viên cấp cao mới được thay đổi hoặc xóa nó.", // ai 2026-10
 
 // src/Import/Definition.php, row 487
-"The import was not saved - it is not an import of this slice." => "Tác vụ nhập chưa được lưu - đó không phải là tác vụ nhập của chuyên mục này.", // ai 2026-10
+"Only a superadmin may add or change an import from this source." => "Chỉ quản trị viên cấp cao mới được thêm hoặc thay đổi tác vụ nhập từ nguồn này.", // ai 2026-12
 
 // src/Import/Definition.php, row 488
-// src/Import/DetailPage.php, row 585
-"The import source is not available." => "Nguồn nhập không khả dụng.", // ai 2026-10
+"The import was not saved - it is not an import of this slice." => "Tác vụ nhập chưa được lưu - đó không phải là tác vụ nhập của chuyên mục này.", // ai 2026-10
 
 // src/Import/Definition.php, row 489
-"The import source did not give its mapping." => "Nguồn nhập không cung cấp đối chiếu của nó.", // ai 2026-10
+// src/Import/DetailPage.php, row 594
+"The import source is not available." => "Nguồn nhập không khả dụng.", // ai 2026-10
 
 // src/Import/Definition.php, row 490
+"The import source did not give its mapping." => "Nguồn nhập không cung cấp đối chiếu của nó.", // ai 2026-10
+
+// src/Import/Definition.php, row 491
 "The mapping of the import does not fit the slice." => "Đối chiếu của tác vụ nhập không phù hợp với chuyên mục.", // ai 2026-10
 
-// src/Import/Definition.php, row 491
-// src/Import/DetailPage.php, row 587
+// src/Import/Definition.php, row 492
+// src/Import/DetailPage.php, row 596
 "A setting of the import source is not valid." => "Một thiết lập của nguồn nhập không hợp lệ.", // ai 2026-10
 
-// src/Import/Definition.php, row 491
+// src/Import/Definition.php, row 492
 "The setting \"%1\" of the import source is not valid." => "Thiết lập “%1” của nguồn nhập không hợp lệ.", // ai 2026-10
 
-// src/Import/Definition.php, row 492
-// src/Import/DetailPage.php, row 588
+// src/Import/Definition.php, row 493
+// src/Import/DetailPage.php, row 597
 "The settings name a slice whose feeding you do not manage." => "Thiết lập chỉ định một chuyên mục mà Bạn không quản lý việc nạp nội dung.", // ai 2026-10
 
-// src/Import/Definition.php, row 492
+// src/Import/Definition.php, row 493
 "The setting \"%1\" names a slice whose feeding you do not manage." => "Thiết lập “%1” nêu một chuyên mục mà Bạn không quản lý việc nạp.", // ai 2026-10
 
-// src/Import/Definition.php, row 493
+// src/Import/Definition.php, row 494
 "The settings of the import changed meanwhile. Reload the page and set them again." => "Thiết lập của tác vụ nhập đã thay đổi trong lúc đó. Hãy tải lại trang và đặt lại chúng.", // ai 2026-10
 
-// src/Import/Definition.php, row 494
+// src/Import/Definition.php, row 495
 "The import source refused these settings." => "Nguồn nhập đã từ chối các thiết lập này.", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 33
@@ -9991,94 +10039,94 @@ return [
 // src/Import/DetailCatalog.php, row 39
 "The stored catalog cannot be read. The next check of the source lists it again." => "Không đọc được danh mục đã lưu. Lần kiểm tra nguồn tiếp theo sẽ liệt kê lại nó.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 48
+// src/Import/DetailCatalog.php, row 49
 "The catalog is incomplete: the last check did not list all of it (%1 entries so far). Nothing is reported missing at the source until a check lists it whole." => "Danh mục chưa đầy đủ: lần kiểm tra gần nhất chưa liệt kê hết (đến nay có %1 mục). Không mục nào được báo là thiếu ở nguồn cho đến khi một lần kiểm tra liệt kê đầy đủ danh mục.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 49
+// src/Import/DetailCatalog.php, row 50
 "Listed by the check of %1: %2 entries." => "Lần kiểm tra lúc %1 đã liệt kê %2 mục.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 54
+// src/Import/DetailCatalog.php, row 55
 "Pages of the catalog" => "Các trang của danh mục", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 55
+// src/Import/DetailCatalog.php, row 56
 "%1 entries, %2 can be added" => "%1 mục, có thể thêm %2", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 55
+// src/Import/DetailCatalog.php, row 56
 "%1 entries" => "%1 mục", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 58
+// src/Import/DetailCatalog.php, row 59
 "%1 missing at the source" => "%1 mục không còn ở nguồn", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 61
+// src/Import/DetailCatalog.php, row 62
 "%1 renamed at the source" => "%1 mục bị đổi tên ở nguồn", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 90
+// src/Import/DetailCatalog.php, row 91
 "The stream is added or updated from the catalog. The streams of the import show it after the next check of the source." => "Luồng đã được thêm hoặc cập nhật từ danh mục. Luồng sẽ xuất hiện trong danh sách luồng của lần nhập sau lần kiểm tra nguồn tiếp theo.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 91
+// src/Import/DetailCatalog.php, row 92
 "The catalog has no such entry. Check the source to list its catalog again." => "Danh mục không có mục như vậy. Hãy dùng “Kiểm tra nguồn” để liệt kê lại danh mục.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 92, 93
+// src/Import/DetailCatalog.php, row 93, 94
 "Nothing was added from the catalog:" => "Không có gì được thêm từ danh mục:", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 101
+// src/Import/DetailCatalog.php, row 102
 "This import uses API keys, so only a superadmin may add streams from its catalog." => "Lần nhập này dùng khóa API, vì vậy chỉ quản trị viên cấp cao mới được thêm luồng từ danh mục của nó.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 102
+// src/Import/DetailCatalog.php, row 103
 "Adding from the catalog needs the permission to edit all items of the slice the source adds its streams to." => "Để thêm từ danh mục, bạn cần quyền chỉnh sửa mọi bài viết của chuyên mục mà nguồn thêm luồng vào.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 103
+// src/Import/DetailCatalog.php, row 104
 "The import source cannot add streams from its catalog." => "Nguồn nhập không thể thêm luồng từ danh mục của nó.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 104
+// src/Import/DetailCatalog.php, row 105
 "The import source could not be reached or did not answer. Try again later." => "Không thể kết nối tới nguồn nhập hoặc nguồn không phản hồi. Vui lòng thử lại sau.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 118
+// src/Import/DetailCatalog.php, row 119
 "1 entry is new at the source - no stream comes from it." => "1 mục mới xuất hiện ở nguồn - chưa có luồng nào lấy từ mục đó.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 119
+// src/Import/DetailCatalog.php, row 120
 "%1 entries are new at the source - no stream comes from them." => "%1 mục mới xuất hiện ở nguồn - chưa có luồng nào lấy từ các mục đó.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 127
+// src/Import/DetailCatalog.php, row 128
 "Missing at the source" => "Thiếu ở nguồn", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 127
+// src/Import/DetailCatalog.php, row 128
 "Renamed at the source" => "Đã đổi tên ở nguồn", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 140, 169
-// src/Import/DetailPage.php, row 401, 1076, 1097
+// src/Import/DetailCatalog.php, row 141, 170
+// src/Import/DetailPage.php, row 401, 1101, 1122
 "Stream" => "Luồng", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 140
+// src/Import/DetailCatalog.php, row 141
 "Catalog key" => "Khóa danh mục", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 140
+// src/Import/DetailCatalog.php, row 141
 "Name of the stream" => "Tên luồng", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 140
+// src/Import/DetailCatalog.php, row 141
 "Name in the catalog" => "Tên trong danh mục", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 166
+// src/Import/DetailCatalog.php, row 167
 "%1 entries on this page cannot be added or updated: %2" => "%1 mục trên trang này không thể thêm hoặc cập nhật: %2", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 169
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailCatalog.php, row 170
+// src/Import/DetailConfig.php, row 283
 "Key" => "Khóa", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 169
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailCatalog.php, row 170
+// src/Import/DetailPage.php, row 353, 724
 "Updated" => "Cập nhật", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 198
+// src/Import/DetailCatalog.php, row 199
 "%1 of %2 entries on this page" => "%1 trên %2 mục của trang này", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 199
+// src/Import/DetailCatalog.php, row 200
 "Filter this page" => "Lọc trang này", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 200
+// src/Import/DetailCatalog.php, row 201
 "Only entries that can be added" => "Chỉ các mục có thể thêm", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 207
+// src/Import/DetailCatalog.php, row 208
 "Catalog of the source" => "Danh mục của nguồn", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 119
@@ -10112,99 +10160,99 @@ return [
 // src/Import/DetailConfig.php, row 144
 "Change the settings or the source in %1 below." => "Hãy thay đổi thiết lập hoặc nguồn trong %1 bên dưới.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 171
+// src/Import/DetailConfig.php, row 172
 "No other source is available." => "Không có nguồn nào khác.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 175
+// src/Import/DetailConfig.php, row 176
 "(current)" => "(hiện tại)", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 186
+// src/Import/DetailConfig.php, row 187
 "Show its settings" => "Hiển thị thiết lập", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 187
+// src/Import/DetailConfig.php, row 188
 "Keep the current source" => "Giữ nguồn hiện tại", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 196
+// src/Import/DetailConfig.php, row 197
 "This source is not available, so its settings cannot be shown. Choose another source above." => "Nguồn này không khả dụng nên không thể hiển thị thiết lập của nó. Vui lòng chọn nguồn khác ở trên.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 204
+// src/Import/DetailConfig.php, row 205
 "The stored settings cannot be read; saving the form stores them again." => "Không thể đọc thiết lập đã lưu; lưu biểu mẫu sẽ lưu lại chúng.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 209
+// src/Import/DetailConfig.php, row 210
 "The source did not describe its settings, so they cannot be changed now." => "Nguồn không mô tả thiết lập của nó nên hiện không thể thay đổi.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 214
+// src/Import/DetailConfig.php, row 215
 "You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source." => "Bạn đang đổi nguồn từ %1 sang %2. Khi lưu, lần chạy đang mở sẽ kết thúc, những gì lần nhập biết về các luồng và danh mục sẽ bị xóa, và đối chiếu được lấy từ nguồn mới.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 215
+// src/Import/DetailConfig.php, row 216
 "Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source." => "Đổi nguồn? Lần chạy đang mở sẽ kết thúc, những gì lần nhập biết về các luồng sẽ bị xóa và đối chiếu được lấy từ nguồn mới.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 216
+// src/Import/DetailConfig.php, row 217
 "Change the source and save" => "Đổi nguồn và lưu", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 218
+// src/Import/DetailConfig.php, row 219
 "Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "Lưu thiết lập đã thay đổi sẽ kết thúc lần chạy đang mở, xóa những gì lần nhập biết về các luồng và danh mục, và đặt lại đối chiếu từ nguồn. Lưu thiết lập không đổi thì không thay đổi gì.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 219
+// src/Import/DetailConfig.php, row 220
 "Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "Lưu thiết lập? Nếu chúng đã thay đổi, lần chạy đang mở sẽ kết thúc, những gì lần nhập biết về các luồng sẽ bị xóa và đối chiếu được đặt lại từ nguồn.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 220
+// src/Import/DetailConfig.php, row 221
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Lưu thiết lập", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 263
+// src/Import/DetailConfig.php, row 264
 "The source has no settings." => "Nguồn không có thiết lập nào.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 274
+// src/Import/DetailConfig.php, row 275
 "Keys" => "Khóa", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 276
+// src/Import/DetailConfig.php, row 277
 "The source did not say which keys it needs." => "Nguồn không cho biết nó cần những khóa nào.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 279
+// src/Import/DetailConfig.php, row 280
 "The source needs no key." => "Nguồn không cần khóa.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailConfig.php, row 283
 // src/Widget/Widget.php, row 871
 "Hint" => "Gợi ý", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 288
+// src/Import/DetailConfig.php, row 289
 "Key is set" => "Đã đặt khóa", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 289
+// src/Import/DetailConfig.php, row 290
 "Key is damaged" => "Khóa bị hỏng", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 290
+// src/Import/DetailConfig.php, row 291
 "Key is missing" => "Thiếu khóa", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 296
+// src/Import/DetailConfig.php, row 297
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "Quản trị viên máy chủ đặt các khóa trong config.php, không bao giờ ở đây. Thiếu khóa, nguồn sẽ thất bại khi cần đến nó; khóa bị hỏng chứa ký tự xuống dòng và không bao giờ được gửi đi.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 318
+// src/Import/DetailConfig.php, row 319
 "define one of %1 in config.php" => "hãy định nghĩa một trong %1 trong config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 341
+// src/Import/DetailConfig.php, row 342
 "The mapping of the import cannot be read. Reset it from the source." => "Không thể đọc đối chiếu của lần nhập. Hãy đặt lại nó từ nguồn.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 347
+// src/Import/DetailConfig.php, row 348
 "Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Đặt lại đối chiếu từ nguồn? Đối chiếu, các trường khóa, chế độ lưu, phần kiểm tra hợp lệ, biểu thức sau mỗi luồng và bộ lọc sẽ được thay bằng những gì nguồn cung cấp.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 348
+// src/Import/DetailConfig.php, row 349
 "Reset mapping from the source" => "Đặt lại đối chiếu từ nguồn", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 349
+// src/Import/DetailConfig.php, row 350
 "Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "Đặt lại đối chiếu, các trường khóa, chế độ lưu, phần kiểm tra hợp lệ, biểu thức sau mỗi luồng và bộ lọc theo những gì nguồn cung cấp cho thiết lập đã lưu. Đối chiếu mới sẽ xóa những gì lần nhập biết về các luồng, nên lần chạy tiếp theo sẽ đọc lại tất cả. Thao tác bị từ chối khi một lần chạy đang mở, bị dừng do lỗi hoặc vẫn đang hoàn tất.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 357
+// src/Import/DetailConfig.php, row 358
 "The mapping has no rows." => "Đối chiếu không có dòng nào.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 "Target" => "Đích", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 "Transformation" => "Chuyển đổi", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 370
+// src/Import/DetailConfig.php, row 371
 "the field the job parameter names" => "trường do tham số công việc chỉ định", // ai 2026-10
 
 // src/Import/DetailPage.php, row 293
@@ -10225,13 +10273,13 @@ return [
 // src/Import/DetailPage.php, row 324
 "Imports every stream." => "Nhập mọi luồng.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 325, 841
+// src/Import/DetailPage.php, row 325, 865
 "Run changed only" => "Chỉ chạy phần đã đổi", // ai 2026-10
 
 // src/Import/DetailPage.php, row 325
 "Skips the streams the source says did not change." => "Bỏ qua các luồng mà nguồn cho biết không thay đổi.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 326, 391, 842
+// src/Import/DetailPage.php, row 326, 391, 866
 "Check source" => "Kiểm tra nguồn", // ai 2026-10
 
 // src/Import/DetailPage.php, row 326
@@ -10249,20 +10297,20 @@ return [
 // src/Import/DetailPage.php, row 351
 "No run yet." => "Chưa có lần chạy nào.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353
+// src/Import/DetailPage.php, row 353, 730
 "Took" => "Thời lượng", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 "Read" => "Đã đọc", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Bỏ qua", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 "Filtered out" => "Bị lọc ra", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 "Item errors" => "Lỗi bài viết", // ai 2026-10
 
 // src/Import/DetailPage.php, row 366
@@ -10317,6 +10365,7 @@ return [
 "At most (items) takes a whole number greater than 0, or nothing for all items (500 in a dry run)." => "“Tối đa (bài viết)” nhận một số nguyên lớn hơn 0, hoặc để trống để lấy tất cả bài viết (500 khi chạy thử).", // ai 2026-11
 
 // src/Import/DetailPage.php, row 552
+// src/Import/UploadPage.php, row 204
 "Not started." => "Chưa khởi động.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 554
@@ -10325,439 +10374,469 @@ return [
 // src/Import/DetailPage.php, row 555
 "This import no longer exists in this slice." => "Lần nhập này không còn tồn tại trong chuyên mục này.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 556
-"No such run of this import." => "Lần nhập này không có lần chạy như vậy.", // ai 2026-10
-
 // src/Import/DetailPage.php, row 557
 "The run is finished already." => "Lần chạy đã hoàn tất.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 559
 "The action failed. The log of import failures has its cause." => "Thao tác thất bại. Nguyên nhân có trong nhật ký lỗi nhập.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 570
-"The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Lần chạy gần nhất đã dừng do lỗi. Trước tiên hãy chọn “Tiếp tục” hoặc “Kết thúc” cho nó. Lần khởi động theo lịch sẽ tự kết thúc nó; khởi động thủ công thì không.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 570
+// src/Import/DetailPage.php, row 572
 "The last run stopped by an error. Continue it or End it first." => "Lần chạy gần nhất đã dừng do lỗi. Trước tiên hãy chọn “Tiếp tục” hoặc “Kết thúc” cho nó.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 571
-"No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Đã lâu không có bước nào xử lý lần chạy gần nhất. Trước tiên hãy chọn “Tiếp tục” hoặc “Kết thúc” cho nó. Lần khởi động theo lịch sẽ tự kết thúc nó; khởi động thủ công thì không.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 571
-"No step has worked on the last run for a long time. Continue it or End it first." => "Đã lâu không có bước nào xử lý lần chạy gần nhất. Trước tiên hãy chọn “Tiếp tục” hoặc “Kết thúc” cho nó.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 572
-"The last step of the previous run is still finishing. Try again in a few minutes." => "Bước cuối của lần chạy trước vẫn đang hoàn tất. Vui lòng thử lại sau vài phút.", // ai 2026-10
-
 // src/Import/DetailPage.php, row 573
-"Its next step is already on its way." => "Bước tiếp theo của nó đã đang được thực hiện.", // ai 2026-10
+"The last run stopped by an error. The next upload replaces it once its last step has finished." => "Lần chạy gần nhất đã dừng do lỗi. Lần tải lên tiếp theo sẽ thay thế lần chạy này khi bước cuối cùng của nó kết thúc.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 574
-"The last run is still running." => "Lần chạy gần nhất vẫn đang chạy.", // ai 2026-10
+"The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Lần chạy gần nhất đã dừng do lỗi. Trước tiên hãy chọn “Tiếp tục” hoặc “Kết thúc” cho nó. Lần khởi động theo lịch sẽ tự kết thúc nó; khởi động thủ công thì không.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 577
+"No step has worked on the last run for a long time. Continue it or End it first." => "Đã lâu không có bước nào xử lý lần chạy gần nhất. Trước tiên hãy chọn “Tiếp tục” hoặc “Kết thúc” cho nó.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 578
+"No step has worked on the last run for a long time. The next upload replaces it once its last step has finished." => "Đã lâu không có bước nào xử lý lần chạy gần nhất. Lần tải lên tiếp theo sẽ thay thế lần chạy này khi bước cuối cùng của nó kết thúc.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 579
+"No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Đã lâu không có bước nào xử lý lần chạy gần nhất. Trước tiên hãy chọn “Tiếp tục” hoặc “Kết thúc” cho nó. Lần khởi động theo lịch sẽ tự kết thúc nó; khởi động thủ công thì không.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 581
+"The last step of the previous run is still finishing. Try again in a few minutes." => "Bước cuối của lần chạy trước vẫn đang hoàn tất. Vui lòng thử lại sau vài phút.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 582
+"Its next step is already on its way." => "Bước tiếp theo của nó đã đang được thực hiện.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 583
-"Only a user who manages the feeding of the slice may run its imports." => "Chỉ người dùng quản lý việc nạp của chuyên mục mới được chạy các lần nhập của nó.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 586
-"The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "Không thể dùng định nghĩa của lần nhập - đối chiếu của nó không khớp với chuyên mục hoặc không đọc được (DEFINITION).", // ai 2026-10
-
-// src/Import/DetailPage.php, row 589
-"The source has no such stream now." => "Nguồn hiện không có luồng như vậy.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 590
-"The code of the import source failed (SOURCE). The log of import failures has its class and line." => "Mã của nguồn nhập bị lỗi (SOURCE). Lớp và dòng gây lỗi có trong nhật ký lỗi nhập.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 591
-"The first row of the file lacks columns the mapping needs." => "Dòng đầu tiên của tệp thiếu các cột mà đối chiếu cần.", // ai 2026-10
+"The last run is still running." => "Lần chạy gần nhất vẫn đang chạy.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 592
-"The source did not accept the key." => "Nguồn không chấp nhận khóa.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 593
-"The key of the source is damaged in the configuration." => "Khóa của nguồn trong cấu hình bị hỏng.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 594
-"The source could not be reached." => "Không thể kết nối tới nguồn.", // ai 2026-10
+"Only a user who manages the feeding of the slice may run its imports." => "Chỉ người dùng quản lý việc nạp của chuyên mục mới được chạy các lần nhập của nó.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 595
-"The database did not store the imported items; the source is not at fault." => "Cơ sở dữ liệu đã không lưu các bài viết được nhập; lỗi không nằm ở nguồn.", // ai 2026-11
-
-// src/Import/DetailPage.php, row 596
-"The run is finished; it cannot go on." => "Lần chạy đã hoàn tất; không thể tiếp tục.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 597
-"The import runs only by hand, so a planned task does not start it." => "Tác vụ nhập chỉ chạy thủ công, nên tác vụ đã lên lịch không khởi động nó.", // ai 2026-11
+"The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "Không thể dùng định nghĩa của lần nhập - đối chiếu của nó không khớp với chuyên mục hoặc không đọc được (DEFINITION).", // ai 2026-10
 
 // src/Import/DetailPage.php, row 598
-"This import uses API keys, so only a superadmin may do this." => "Lần nhập này dùng khóa API, vì vậy chỉ quản trị viên cấp cao mới được làm việc này.", // ai 2026-10
+"The source has no such stream now." => "Nguồn hiện không có luồng như vậy.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 599
-"The import source cannot tell the versions of its streams, so there is no state of it to record." => "Nguồn nhập không cho biết phiên bản của các luồng, nên không có trạng thái nào để ghi nhận.", // ai 2026-10
+"The code of the import source failed (SOURCE). The log of import failures has its class and line." => "Mã của nguồn nhập bị lỗi (SOURCE). Lớp và dòng gây lỗi có trong nhật ký lỗi nhập.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 600
-"The import source refused: %1" => "Nguồn nhập từ chối: %1", // ai 2026-10
+"The first row of the file lacks columns the mapping needs." => "Dòng đầu tiên của tệp thiếu các cột mà đối chiếu cần.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 601
+"The source did not accept the key." => "Nguồn không chấp nhận khóa.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 602
+"The key of the source is damaged in the configuration." => "Khóa của nguồn trong cấu hình bị hỏng.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 603
+"The source could not be reached." => "Không thể kết nối tới nguồn.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 604
+"The database did not store the imported items; the source is not at fault." => "Cơ sở dữ liệu đã không lưu các bài viết được nhập; lỗi không nằm ở nguồn.", // ai 2026-11
+
+// src/Import/DetailPage.php, row 605
+"The run is finished; it cannot go on." => "Lần chạy đã hoàn tất; không thể tiếp tục.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 606
+"The import runs only by hand, so a planned task does not start it." => "Tác vụ nhập chỉ chạy thủ công, nên tác vụ đã lên lịch không khởi động nó.", // ai 2026-11
+
+// src/Import/DetailPage.php, row 607
+"This import uses API keys, so only a superadmin may do this." => "Lần nhập này dùng khóa API, vì vậy chỉ quản trị viên cấp cao mới được làm việc này.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 609
+"The import source cannot tell the versions of its streams, so there is no state of it to record." => "Nguồn nhập không cho biết phiên bản của các luồng, nên không có trạng thái nào để ghi nhận.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 610
+"This import reads an uploaded file, so it starts only when a file is uploaded." => "Tác vụ nhập này đọc một tệp được tải lên, nên chỉ bắt đầu khi có tệp được tải lên.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 611
-"The request to the source failed." => "Yêu cầu tới nguồn thất bại.", // ai 2026-10
+"This import does not read an uploaded file." => "Tác vụ nhập này không đọc tệp được tải lên.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 612
-"The source is not available now." => "Nguồn hiện không khả dụng.", // ai 2026-10
+"The file did not arrive whole, is empty or is too large." => "Tệp không đến đầy đủ, bị trống hoặc quá lớn.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 613
+"The uploaded file of the run is missing." => "Thiếu tệp đã tải lên của lần chạy.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 614
+"The uploaded file is not in the format this import reads." => "Tệp đã tải lên không ở định dạng mà tác vụ nhập này đọc được.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 615
+"The import source refused: %1" => "Nguồn nhập từ chối: %1", // ai 2026-10
+
+// src/Import/DetailPage.php, row 626
+"The source did not answer with the data." => "Nguồn không trả về dữ liệu mong đợi.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 627
+"The request to the source failed." => "Yêu cầu tới nguồn thất bại.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 628
-// src/Import/RunView.php, row 183
+"The source is not available now." => "Nguồn hiện không khả dụng.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 644
+// src/Import/RunView.php, row 189
 "No import yet" => "Chưa có lần nhập nào", // ai 2026-10
 
-// src/Import/DetailPage.php, row 629
+// src/Import/DetailPage.php, row 645
 "Latest run: %1" => "Lần chạy gần nhất: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 635
+// src/Import/DetailPage.php, row 651
 "Since then: %1" => "Kể từ đó: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 660
 "Source: %1" => "Nguồn: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 660
 "this source is not available" => "nguồn này không khả dụng", // ai 2026-10
 
-// src/Import/DetailPage.php, row 666
+// src/Import/DetailPage.php, row 682
 "First item error:" => "Lỗi bài viết đầu tiên:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 693
+// src/Import/DetailPage.php, row 709
 "Latest runs" => "Các lần chạy gần nhất", // ai 2026-10
 
-// src/Import/DetailPage.php, row 693
+// src/Import/DetailPage.php, row 709
 "Outcomes of the latest runs, newest first" => "Kết quả các lần chạy gần nhất, mới nhất trước", // ai 2026-10
 
-// src/Import/DetailPage.php, row 694
+// src/Import/DetailPage.php, row 710
 "Newest first. A dashed circle is a run that stored nothing: a check, a dry run or a baseline. A filled square %1 is a run ended before it finished." => "Mới nhất trước. Vòng tròn nét đứt là lần chạy không lưu gì: kiểm tra nguồn, chạy thử hoặc ghi nhận trạng thái. Hình vuông tô đặc %1 là lần chạy bị kết thúc trước khi hoàn tất.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 719
+// src/Import/DetailPage.php, row 741
 "The open run" => "Lần chạy đang mở", // ai 2026-10
 
-// src/Import/DetailPage.php, row 721
+// src/Import/DetailPage.php, row 743
 "Streams done: %1 of %2." => "Luồng đã xong: %1 / %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 724
+// src/Import/DetailPage.php, row 746
 "Now at: %1." => "Đang xử lý: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 726
+// src/Import/DetailPage.php, row 748
 "Last progress: %1." => "Tiến triển gần nhất: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 729
+// src/Import/DetailPage.php, row 751
+"Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "Không nhập thêm gì từ tệp đã tải lên cho đến khi bạn xử lý; lần tải lên tiếp theo sẽ thay thế lần chạy này.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 751
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Không nhập thêm gì cho đến khi bạn can thiệp hoặc một tác vụ theo lịch khởi động lại lần nhập (việc đó sẽ kết thúc lần chạy này).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 730
+// src/Import/DetailPage.php, row 752
 "Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported." => "“Tiếp tục” chạy tiếp từ chỗ đã dừng sau khi nguyên nhân được khắc phục; “Kết thúc” dừng hẳn lần chạy và giữ lại những gì đã nhập.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 731
+// src/Import/DetailPage.php, row 754
+"No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run." => "Đã lâu không có bước nào xử lý lần chạy này - hãy kiểm tra rằng cron chạy hàng đợi tác vụ và mỗi vòng của nó đủ dài cho một bước (TOEXECUTE_ALLOWED_TIME trong config.php). “Tiếp tục” sẽ thử lại ngay; “Kết thúc” dừng hẳn lần chạy và giữ lại những gì đã nhập. Lần tải lên tiếp theo sẽ thay thế lần chạy này.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 755
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run." => "Đã lâu không có bước nào xử lý lần chạy này - hãy kiểm tra rằng cron chạy hàng đợi tác vụ và mỗi vòng đủ dài cho một bước (TOEXECUTE_ALLOWED_TIME trong config.php). “Tiếp tục” sẽ thử lại ngay; “Kết thúc” dừng hẳn lần chạy và giữ lại những gì đã nhập. Lần khởi động theo lịch của lần nhập sẽ kết thúc nó và bắt đầu lần chạy mới.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 732
+// src/Import/DetailPage.php, row 756
 "A step is working now." => "Một bước đang chạy.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 734
+// src/Import/DetailPage.php, row 758
 "Waiting to try again at %1 after 1 failed try." => "Đang chờ thử lại lúc %1 sau 1 lần thử thất bại.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 735
+// src/Import/DetailPage.php, row 759
 "Waiting to try again at %1 after %2 failed tries." => "Đang chờ thử lại lúc %1 sau %2 lần thử thất bại.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 736
+// src/Import/DetailPage.php, row 760
 "Waiting to try again at %1." => "Đang chờ thử lại lúc %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 738, 995
+// src/Import/DetailPage.php, row 762, 1019
 "Its last step may still be working." => "Bước cuối của nó có thể vẫn đang chạy.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 739
+// src/Import/DetailPage.php, row 763
 "Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once." => "Bước cuối của nó đã dừng khi chưa hoàn tất. Hàng đợi tác vụ sẽ thử lại trong vòng %1 phút; “Thử ngay” thực hiện ngay lập tức.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 748
+// src/Import/DetailPage.php, row 772
 "Its next step waits in the task queue until %1." => "Bước tiếp theo của nó chờ trong hàng đợi tác vụ đến %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 748
+// src/Import/DetailPage.php, row 772
 "Its next step waits in the task queue." => "Bước tiếp theo của nó chờ trong hàng đợi tác vụ.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 766
+// src/Import/DetailPage.php, row 790
 "Planned tasks start it only once Enabled is ticked (Edit in the list of imports)." => "“Tác vụ đã lên lịch” chỉ khởi động nó khi “Đã bật” được đánh dấu (“Sửa” trong danh sách tác vụ nhập).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 773
+// src/Import/DetailPage.php, row 797
 "A planned task calls it, but none has a time to start it." => "Một tác vụ theo lịch gọi nó, nhưng không tác vụ nào có thời điểm khởi động.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 774
+// src/Import/DetailPage.php, row 798
 "It runs only when you start it. To run it on a schedule, add a planned task." => "Lần nhập chỉ chạy khi bạn khởi động. Để chạy theo lịch, hãy thêm một tác vụ theo lịch.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 785
+// src/Import/DetailPage.php, row 809
 "Written by hand, a planned task starts it with %1." => "Nếu viết thủ công, tác vụ theo lịch khởi động nó bằng %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 796
+// src/Import/DetailPage.php, row 820
 "Planned tasks need the Forms permission" => "“Tác vụ đã lên lịch” cần quyền “Biểu mẫu”", // ai 2026-10
 
-// src/Import/DetailPage.php, row 800
+// src/Import/DetailPage.php, row 824
 "Planned tasks: %1" => "Tác vụ theo lịch: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 801
+// src/Import/DetailPage.php, row 825
 "Planned tasks: %1, next %2" => "Tác vụ theo lịch: %1, lần tới %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 803, 818
+// src/Import/DetailPage.php, row 827, 842
 "Schedule" => "Lên lịch", // ai 2026-10
 
-// src/Import/DetailPage.php, row 806
+// src/Import/DetailPage.php, row 830
 "(does not start it now)" => "(hiện không khởi động nó)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 813
+// src/Import/DetailPage.php, row 837
 "next %1" => "lần tới %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 813
+// src/Import/DetailPage.php, row 837
 "no time set" => "chưa đặt thời gian", // ai 2026-10
 
-// src/Import/DetailPage.php, row 814
+// src/Import/DetailPage.php, row 838
 "save the task again to let it start the import" => "hãy lưu lại tác vụ để nó có thể khởi động lần nhập", // ai 2026-10
 
-// src/Import/DetailPage.php, row 815
+// src/Import/DetailPage.php, row 839
 "queued" => "trong hàng đợi", // ai 2026-10
 
-// src/Import/DetailPage.php, row 815
+// src/Import/DetailPage.php, row 839
 "not queued" => "không trong hàng đợi", // ai 2026-10
 
-// src/Import/DetailPage.php, row 833
+// src/Import/DetailPage.php, row 857
 "Import %1" => "Tác vụ nhập %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 843
+// src/Import/DetailPage.php, row 867
 "mode set by an expression" => "chế độ do biểu thức xác định", // ai 2026-10
 
-// src/Import/DetailPage.php, row 843
+// src/Import/DetailPage.php, row 867
 "unknown mode %1" => "chế độ không xác định %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 866, 873
+// src/Import/DetailPage.php, row 890, 897
 "Passed" => "Đạt", // ai 2026-10
 
-// src/Import/DetailPage.php, row 866, 873
+// src/Import/DetailPage.php, row 890, 897
 // src/Mailbulk/StatsView.php, row 120
 "Failed" => "Thất bại", // ai 2026-10
 
-// src/Import/DetailPage.php, row 868
+// src/Import/DetailPage.php, row 892
 "Taken from the run list: the stream state holds no newer check result." => "Lấy từ danh sách lần chạy: trạng thái luồng không có kết quả kiểm tra mới hơn.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 871
+// src/Import/DetailPage.php, row 895
 "The stored result cannot be read." => "Không thể đọc kết quả đã lưu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 871
+// src/Import/DetailPage.php, row 895
 "Never checked" => "Chưa từng kiểm tra", // ai 2026-10
 
-// src/Import/DetailPage.php, row 893
+// src/Import/DetailPage.php, row 917
 "The mapping of the import cannot be read; no run starts until it is set again." => "Không thể đọc đối chiếu của lần nhập; không lần chạy nào bắt đầu cho đến khi nó được đặt lại.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 900
+// src/Import/DetailPage.php, row 924
 "The mapping does not fit the slice; no run starts until it is fixed:" => "Đối chiếu không khớp với chuyên mục; không lần chạy nào bắt đầu cho đến khi nó được sửa:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 912
+// src/Import/DetailPage.php, row 936
 "The source is not set up yet." => "Nguồn chưa được thiết lập.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 948
+// src/Import/DetailPage.php, row 972
 "No stream is known yet - run the import or check the source first." => "Chưa biết luồng nào - trước tiên hãy chạy lần nhập hoặc kiểm tra nguồn.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 952
+// src/Import/DetailPage.php, row 976
 "One stream" => "Một luồng", // ai 2026-10
 
-// src/Import/DetailPage.php, row 953
+// src/Import/DetailPage.php, row 977
 "At most (items)" => "Tối đa (bài viết)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 955
+// src/Import/DetailPage.php, row 979
 "Dry run of the stream" => "Chạy thử luồng", // ai 2026-10
 
-// src/Import/DetailPage.php, row 956
+// src/Import/DetailPage.php, row 980
 "Run the stream" => "Chạy luồng", // ai 2026-10
 
-// src/Import/DetailPage.php, row 969
+// src/Import/DetailPage.php, row 993
 "Record the versions the source has now, as if they were imported? Streams that do not change afterwards will not be imported." => "Ghi nhận các phiên bản hiện có ở nguồn như thể chúng đã được nhập? Các luồng không thay đổi sau đó sẽ không được nhập.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 970
+// src/Import/DetailPage.php, row 994
 "Record the current state of the source" => "Ghi nhận trạng thái hiện tại của nguồn", // ai 2026-10
 
-// src/Import/DetailPage.php, row 972
+// src/Import/DetailPage.php, row 996
 "Saves the version each stream has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Lưu phiên bản hiện tại của từng luồng mà không nhập, để “Chỉ chạy phần đã đổi” sau đó chỉ lấy những gì thay đổi về sau. Chỉ dùng khi dữ liệu nguồn đã có sẵn trong chuyên mục.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 988
+// src/Import/DetailPage.php, row 1012
 "No run is open." => "Không có lần chạy nào đang mở.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 994
+// src/Import/DetailPage.php, row 1018
 "Its step is working now." => "Bước của nó đang chạy.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 998
+// src/Import/DetailPage.php, row 1022
 "Try now" => "Thử ngay", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1008
+// src/Import/DetailPage.php, row 1032
 "End the run for good? What it imported stays; the next run starts from the beginning." => "Kết thúc hẳn lần chạy? Những gì đã nhập vẫn được giữ; lần chạy tiếp theo sẽ bắt đầu từ đầu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1075
+// src/Import/DetailPage.php, row 1100
 "The first item errors (%1)" => "Các lỗi bài viết đầu tiên (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1076, 1097
+// src/Import/DetailPage.php, row 1101, 1122
 "Job" => "Công việc", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1087
+// src/Import/DetailPage.php, row 1112
 "Skipped - the key came out empty (%1)" => "Bỏ qua - khóa bị rỗng (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1097
+// src/Import/DetailPage.php, row 1122
 "Source value" => "Giá trị nguồn", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1107
+// src/Import/DetailPage.php, row 1132
 "The filter kept no item of 1 job." => "Bộ lọc không giữ lại bài viết nào của 1 công việc.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1107
+// src/Import/DetailPage.php, row 1132
 "The filter kept no item of %1 jobs." => "Bộ lọc không giữ lại bài viết nào của %1 công việc.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1108
+// src/Import/DetailPage.php, row 1133
 "If those items should be imported, check the filter in Mapping." => "Nếu các bài viết đó cần được nhập, hãy kiểm tra bộ lọc trong mục “Đối chiếu”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1117
+// src/Import/DetailPage.php, row 1142
 "The source went round in 1 stream; the rest of it was skipped." => "Nguồn bị lặp vòng trong 1 luồng; phần còn lại của luồng đó đã bị bỏ qua.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1117
+// src/Import/DetailPage.php, row 1142
 "The source went round in %1 streams; the rest of each was skipped." => "Nguồn bị lặp vòng trong %1 luồng; phần còn lại của từng luồng đã bị bỏ qua.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1118
+// src/Import/DetailPage.php, row 1143
 "The source pages wrongly or changed its paging; check the source, then run the import again." => "Nguồn phân trang sai hoặc đã thay đổi cách phân trang; hãy kiểm tra nguồn rồi chạy lại lần nhập.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1133
+// src/Import/DetailPage.php, row 1158
 "Remarks of the source (%1)" => "Ghi chú của nguồn (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1142
+// src/Import/DetailPage.php, row 1167
 "Remark" => "Ghi chú", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1150
+// src/Import/DetailPage.php, row 1175
 "The dry run found no item to store." => "Lần chạy thử không tìm thấy bài viết nào để lưu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1152
+// src/Import/DetailPage.php, row 1177
 "What the dry run would store - the first %1 items" => "Những gì lần chạy thử sẽ lưu - %1 bài viết đầu tiên", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1174
+// src/Import/DetailPage.php, row 1200
 "Last try failed:" => "Lần thử gần nhất thất bại:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1174
+// src/Import/DetailPage.php, row 1200
 "Error:" => "Lỗi:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1175
+// src/Import/DetailPage.php, row 1201
 "At: %1" => "Tại: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1177
+// src/Import/DetailPage.php, row 1203
 "What to do:" => "Cần làm gì:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1187
+// src/Import/DetailPage.php, row 1213
 "Check the address of the source in its settings, then Continue or End the run." => "Hãy kiểm tra địa chỉ của nguồn trong thiết lập của nó, rồi chọn “Tiếp tục” hoặc “Kết thúc” cho lần chạy.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1191
+// src/Import/DetailPage.php, row 1217
 "Fix the column mapping or the file so that the missing columns exist, then run Check source again." => "Hãy sửa đối chiếu cột hoặc tệp để các cột còn thiếu có mặt, rồi chạy lại “Kiểm tra nguồn”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1192
+// src/Import/DetailPage.php, row 1218
 "Check the key of the source in its settings, then run Check source." => "Hãy kiểm tra khóa của nguồn trong thiết lập của nó, rồi chạy “Kiểm tra nguồn”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1193
+// src/Import/DetailPage.php, row 1219
 "Enter the key of the source again in its settings, then run Check source." => "Hãy nhập lại khóa của nguồn trong thiết lập của nó, rồi chạy “Kiểm tra nguồn”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1194
+// src/Import/DetailPage.php, row 1220
 "The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "Không thể kết nối tới nguồn. Hãy kiểm tra địa chỉ của nó trong thiết lập; nếu địa chỉ đúng, hãy chọn “Tiếp tục” cho lần chạy sau.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1195
+// src/Import/DetailPage.php, row 1221
 "Correct the settings of the source, then run Check source." => "Hãy sửa thiết lập của nguồn, rồi chạy “Kiểm tra nguồn”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1196
+// src/Import/DetailPage.php, row 1222
 "Choose a stream the source still has, then start the import again." => "Hãy chọn một luồng mà nguồn vẫn còn, rồi khởi động lại lần nhập.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1197
+// src/Import/DetailPage.php, row 1223
 "Check that every mapped field exists in the slice, then start the import again." => "Hãy kiểm tra rằng mọi trường được đối chiếu đều tồn tại trong chuyên mục, rồi khởi động lại lần nhập.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1198
+// src/Import/DetailPage.php, row 1224
 "Look the failure up in the log of import failures, then Continue or End the run." => "Hãy tra lỗi trong nhật ký lỗi nhập, rồi chọn “Tiếp tục” hoặc “Kết thúc” cho lần chạy.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1199
+// src/Import/DetailPage.php, row 1225
+"Upload the file again in the right format; the next upload replaces this run." => "Hãy tải tệp lên lại theo đúng định dạng; lần tải lên tiếp theo sẽ thay thế lần chạy này.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1226
 "Continue the run later; if the database keeps refusing, tell its administrator." => "Hãy tiếp tục lần chạy sau; nếu cơ sở dữ liệu vẫn từ chối, hãy báo cho quản trị viên của nó.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1213
+// src/Import/DetailPage.php, row 1240
 "full run" => "chạy toàn bộ", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1214
+// src/Import/DetailPage.php, row 1241
 "one stream: %1" => "một luồng: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1215
+// src/Import/DetailPage.php, row 1242
 "%1 streams" => "%1 luồng", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1251
+// src/Import/DetailPage.php, row 1278
 "Baseline only" => "Chỉ ghi nhận trạng thái", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1251
+// src/Import/DetailPage.php, row 1278
 "Nothing imported yet. Run changed only takes what changes after this." => "Chưa nhập gì. “Chỉ chạy phần đã đổi” sẽ lấy những gì thay đổi sau thời điểm này.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1259, 1260
+// src/Import/DetailPage.php, row 1286, 1287
 "Imported with item errors" => "Đã nhập, có lỗi bài viết", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1259
+// src/Import/DetailPage.php, row 1286
 "1 item error in the run that imported it - see Runs." => "1 lỗi bài viết trong lần chạy đã nhập luồng này - xem “Các lần chạy”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1260
+// src/Import/DetailPage.php, row 1287
 "%1 item errors in the run that imported it - see Runs." => "%1 lỗi bài viết trong lần chạy đã nhập luồng này - xem “Các lần chạy”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1289
 "Imported" => "Đã nhập", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1289
 "The source was asked again after the import." => "Nguồn đã được hỏi lại sau lần nhập.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1289
 "The source has not been asked since." => "Từ đó đến nay nguồn chưa được hỏi lại.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1266
+// src/Import/DetailPage.php, row 1293
 "Checked, not imported yet" => "Đã kiểm tra, chưa nhập", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1266
+// src/Import/DetailPage.php, row 1293
 "Run imports it; Run changed only too, as it has no version to compare." => "“Chạy” sẽ nhập luồng này; “Chỉ chạy phần đã đổi” cũng vậy, vì chưa có phiên bản để so sánh.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1267
+// src/Import/DetailPage.php, row 1294
 "Not seen yet" => "Chưa thấy", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1267
+// src/Import/DetailPage.php, row 1294
 "No run has imported or checked it." => "Chưa có lần chạy nào nhập hoặc kiểm tra luồng này.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1280
+// src/Import/DetailPage.php, row 1307
 "%1 read" => "đã đọc %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1281
+// src/Import/DetailPage.php, row 1308
 "%1 new, %2 updated, %3 skipped" => "%1 mới, %2 cập nhật, %3 bỏ qua", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1282
+// src/Import/DetailPage.php, row 1309
 "%1 unchanged" => "%1 không đổi", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1283
+// src/Import/DetailPage.php, row 1310
 "%1 filtered out" => "%1 bị lọc ra", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1284
+// src/Import/DetailPage.php, row 1311
 "dry run - nothing stored" => "chạy thử - không lưu gì", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1284
+// src/Import/DetailPage.php, row 1311
 "all streams of the run together" => "mọi luồng của lần chạy cộng lại", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1303
+// src/Import/DetailPage.php, row 1330
 "None yet - an import records it" => "Chưa có - lần nhập sẽ ghi nhận", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1304
+// src/Import/DetailPage.php, row 1331
 "None - the source gives no version" => "Không có - nguồn không cung cấp phiên bản", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1357
+// src/Import/DetailPage.php, row 1384
 "took %1" => "mất %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1357
+// src/Import/DetailPage.php, row 1384
 "took %1, working %2" => "mất %1, trong đó xử lý %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1363
+// src/Import/DetailPage.php, row 1390
 "%1 s" => "%1 giây", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1366
+// src/Import/DetailPage.php, row 1393
 "%1 min %2 s" => "%1 phút %2 giây", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1366, 1368
+// src/Import/DetailPage.php, row 1393, 1395
 // src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "%1 phút", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1368
+// src/Import/DetailPage.php, row 1395
 // src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "%1 giờ", // ai 2026-10
 
@@ -10801,217 +10880,235 @@ return [
 "then ended - a planned run started" => "rồi kết thúc - một lần chạy theo lịch đã bắt đầu", // ai 2026-10
 
 // src/Import/RunView.php, row 66
+"then ended - a new file was uploaded" => "sau đó kết thúc - một tệp mới đã được tải lên", // ai 2026-12
+
+// src/Import/RunView.php, row 67
 "then ended by hand" => "rồi kết thúc thủ công", // ai 2026-10
 
-// src/Import/RunView.php, row 69
+// src/Import/RunView.php, row 70
 "Ended - the settings changed" => "Đã kết thúc - thiết lập đã thay đổi", // ai 2026-10
 
-// src/Import/RunView.php, row 70
+// src/Import/RunView.php, row 71
 "Ended - a planned run started" => "Đã kết thúc - một lần chạy theo lịch đã bắt đầu", // ai 2026-10
 
-// src/Import/RunView.php, row 71
+// src/Import/RunView.php, row 72
+"Ended - a new file was uploaded" => "Đã kết thúc - một tệp mới đã được tải lên", // ai 2026-12
+
+// src/Import/RunView.php, row 73
 "Ended by hand" => "Đã kết thúc thủ công", // ai 2026-10
 
-// src/Import/RunView.php, row 74
+// src/Import/RunView.php, row 76
 "Stuck — see State Check" => "Bị treo — xem Kiểm tra trạng thái", // ai 2026-10
 
-// src/Import/RunView.php, row 76
+// src/Import/RunView.php, row 78
 "Waiting to retry" => "Chờ thử lại", // ai 2026-10
 
-// src/Import/RunView.php, row 77
+// src/Import/RunView.php, row 79
 "Queued" => "Trong hàng đợi", // ai 2026-10
 
-// src/Import/RunView.php, row 97
+// src/Import/RunView.php, row 99
 "Ended before reading anything" => "Đã kết thúc trước khi đọc được gì", // ai 2026-10
 
-// src/Import/RunView.php, row 97
+// src/Import/RunView.php, row 99
 "Stopped before reading anything" => "Đã dừng trước khi đọc được gì", // ai 2026-10
 
-// src/Import/RunView.php, row 106
+// src/Import/RunView.php, row 108
 "The source answered %1." => "Nguồn trả về mã %1.", // ai 2026-10
 
-// src/Import/RunView.php, row 109
-"The address of the source could not be resolved (DNS)." => "Không thể phân giải địa chỉ của nguồn (DNS).", // ai 2026-10
-
-// src/Import/RunView.php, row 110
-"The source did not answer in time." => "Nguồn không trả lời kịp thời.", // ai 2026-10
+// src/Import/RunView.php, row 111
+"It is not valid XML: the first error is on line %1, column %2." => "Đây không phải XML hợp lệ: lỗi đầu tiên ở dòng %1, cột %2.", // ai 2026-12
 
 // src/Import/RunView.php, row 111
-"The secure connection to the source failed (TLS)." => "Kết nối bảo mật tới nguồn thất bại (TLS).", // ai 2026-10
-
-// src/Import/RunView.php, row 112
-"The source refused the connection." => "Nguồn từ chối kết nối.", // ai 2026-10
-
-// src/Import/RunView.php, row 113
-"The address of the source is not allowed or not valid." => "Địa chỉ của nguồn không được phép hoặc không hợp lệ.", // ai 2026-10
+"It is not valid XML: the first error is on line %1." => "Đây không phải XML hợp lệ: lỗi đầu tiên ở dòng %1.", // ai 2026-12
 
 // src/Import/RunView.php, row 114
-"The answer of the source is too large." => "Phản hồi của nguồn quá lớn.", // ai 2026-10
+"The address of the source could not be resolved (DNS)." => "Không thể phân giải địa chỉ của nguồn (DNS).", // ai 2026-10
 
 // src/Import/RunView.php, row 115
+"The source did not answer in time." => "Nguồn không trả lời kịp thời.", // ai 2026-10
+
+// src/Import/RunView.php, row 116
+"The secure connection to the source failed (TLS)." => "Kết nối bảo mật tới nguồn thất bại (TLS).", // ai 2026-10
+
+// src/Import/RunView.php, row 117
+"The source refused the connection." => "Nguồn từ chối kết nối.", // ai 2026-10
+
+// src/Import/RunView.php, row 118
+"The address of the source is not allowed or not valid." => "Địa chỉ của nguồn không được phép hoặc không hợp lệ.", // ai 2026-10
+
+// src/Import/RunView.php, row 119
+"The answer of the source is too large." => "Phản hồi của nguồn quá lớn.", // ai 2026-10
+
+// src/Import/RunView.php, row 120
 "The source redirected too many times." => "Nguồn chuyển hướng quá nhiều lần.", // ai 2026-10
 
-// src/Import/RunView.php, row 127
+// src/Import/RunView.php, row 121
+"It is XML, but has none of the records the import reads." => "Đây là XML nhưng không chứa bản ghi nào mà tác vụ nhập đọc được.", // ai 2026-12
+
+// src/Import/RunView.php, row 133
 // src/Optimize/StateCheckModel.php, row 259
 "just now" => "vừa xong", // ai 2026-10
 
-// src/Import/RunView.php, row 128
+// src/Import/RunView.php, row 134
 "%1 min ago" => "%1 phút trước", // ai 2026-10
 
-// src/Import/RunView.php, row 129
+// src/Import/RunView.php, row 135
 "%1 h ago" => "%1 giờ trước", // ai 2026-10
 
-// src/Import/RunView.php, row 130
+// src/Import/RunView.php, row 136
 "1 day ago" => "1 ngày trước", // ai 2026-10
 
-// src/Import/RunView.php, row 131
+// src/Import/RunView.php, row 137
 "%1 days ago" => "%1 ngày trước", // ai 2026-10
 
-// src/Import/RunView.php, row 162, 168, 171, 175
+// src/Import/RunView.php, row 168, 174, 177, 181
 "Failing" => "Đang lỗi", // ai 2026-10
 
-// src/Import/RunView.php, row 162
+// src/Import/RunView.php, row 168
 "The source of this import is not available, so it cannot run." => "Nguồn của lần nhập này không khả dụng, nên không thể chạy.", // ai 2026-10
 
-// src/Import/RunView.php, row 165
+// src/Import/RunView.php, row 171
 "Not set up" => "Chưa thiết lập", // ai 2026-11
 
-// src/Import/RunView.php, row 165
+// src/Import/RunView.php, row 171
 "Fill in these settings of the source: %1." => "Hãy điền các thiết lập sau của nguồn: %1.", // ai 2026-11
 
-// src/Import/RunView.php, row 168
+// src/Import/RunView.php, row 174
 "The mapping does not fit the slice, so no run can start until it is fixed." => "Đối chiếu không khớp với chuyên mục, nên không lần chạy nào có thể bắt đầu cho đến khi được sửa.", // ai 2026-10
 
-// src/Import/RunView.php, row 175
+// src/Import/RunView.php, row 181
 "A run has made no progress for a long time - cron may not be running its steps." => "Một lần chạy đã lâu không tiến triển - có thể cron không chạy các bước của nó.", // ai 2026-10
 
-// src/Import/RunView.php, row 176, 184, 187, 188, 189
+// src/Import/RunView.php, row 182, 190, 193, 194, 195
 "Needs attention" => "Cần chú ý", // ai 2026-10
 
-// src/Import/RunView.php, row 176
+// src/Import/RunView.php, row 182
 "A run failed a step and waits to try again." => "Một lần chạy bị lỗi ở một bước và đang chờ thử lại.", // ai 2026-10
 
-// src/Import/RunView.php, row 177
+// src/Import/RunView.php, row 183
 "A run is in progress: %1." => "Một lần chạy đang diễn ra: %1.", // ai 2026-10
 
-// src/Import/RunView.php, row 182
+// src/Import/RunView.php, row 188
 "Never ran" => "Chưa từng chạy", // ai 2026-10
 
-// src/Import/RunView.php, row 182
+// src/Import/RunView.php, row 188
 "No run yet. Run starts the first import." => "Chưa có lần chạy nào. “Chạy” sẽ bắt đầu lần nhập đầu tiên.", // ai 2026-10
 
-// src/Import/RunView.php, row 183
+// src/Import/RunView.php, row 189
 "Only source checks or dry runs so far - nothing was imported." => "Mới chỉ có kiểm tra nguồn hoặc chạy thử - chưa nhập gì.", // ai 2026-10
 
-// src/Import/RunView.php, row 185
+// src/Import/RunView.php, row 191
 "The last import stopped by an error and was then ended, so the data may be incomplete." => "Lần nhập gần nhất đã dừng do lỗi rồi bị kết thúc, nên dữ liệu có thể không đầy đủ.", // ai 2026-10
 
-// src/Import/RunView.php, row 186
+// src/Import/RunView.php, row 192
 "The last import was ended before it finished, so the data may be incomplete." => "Lần nhập gần nhất đã bị kết thúc trước khi hoàn tất, nên dữ liệu có thể không đầy đủ.", // ai 2026-10
 
-// src/Import/RunView.php, row 187
+// src/Import/RunView.php, row 193
 "The last import finished, but 1 item could not be stored." => "Lần nhập gần nhất đã hoàn tất, nhưng không lưu được 1 bài viết.", // ai 2026-10
 
-// src/Import/RunView.php, row 188
+// src/Import/RunView.php, row 194
 "The last import finished, but %1 items could not be stored." => "Lần nhập gần nhất đã hoàn tất, nhưng không lưu được %1 bài viết.", // ai 2026-10
 
-// src/Import/RunView.php, row 189
+// src/Import/RunView.php, row 195
 "The last full import read nothing - the source may be empty." => "Lần nhập đầy đủ gần nhất không đọc được gì - có thể nguồn đang trống.", // ai 2026-10
 
-// src/Import/RunView.php, row 190, 191
+// src/Import/RunView.php, row 196, 197
 "Healthy" => "Bình thường", // ai 2026-10
 
-// src/Import/RunView.php, row 190
+// src/Import/RunView.php, row 196
 "The last import finished without errors; nothing had changed." => "Lần nhập gần nhất đã hoàn tất không lỗi; không có gì thay đổi.", // ai 2026-10
 
-// src/Import/RunView.php, row 191
+// src/Import/RunView.php, row 197
 "The last import finished without errors (%1 read)." => "Lần nhập gần nhất đã hoàn tất không lỗi (đã đọc %1).", // ai 2026-10
 
-// src/Import/RunView.php, row 198
+// src/Import/RunView.php, row 204
 "The source refuses its settings." => "Nguồn từ chối các thiết lập của nó.", // ai 2026-11
 
-// src/Import/RunView.php, row 198
+// src/Import/RunView.php, row 204
 "The source refuses its settings: %1" => "Nguồn từ chối các thiết lập của nó: %1", // ai 2026-11
 
-// src/Import/RunView.php, row 213
+// src/Import/RunView.php, row 219
 "The last dry run stopped by an error. Nothing more is imported until you act." => "Lần chạy thử gần nhất đã dừng do lỗi. Sẽ không nhập thêm gì cho đến khi Bạn xử lý.", // ai 2026-10
 
-// src/Import/RunView.php, row 214
+// src/Import/RunView.php, row 220
 "The last source check stopped by an error. Nothing more is imported until you act." => "Lần kiểm tra nguồn gần nhất đã dừng do lỗi. Sẽ không nhập thêm gì cho đến khi Bạn xử lý.", // ai 2026-10
 
-// src/Import/RunView.php, row 215
+// src/Import/RunView.php, row 221
 "Recording the state of the source stopped by an error. Nothing more is imported until you act." => "Việc ghi lại trạng thái của nguồn đã dừng do lỗi. Sẽ không nhập thêm gì cho đến khi Bạn xử lý.", // ai 2026-10
 
-// src/Import/RunView.php, row 216
+// src/Import/RunView.php, row 222
 "The last import stopped by an error. Nothing more is imported until you act." => "Lần nhập gần nhất đã dừng do lỗi. Sẽ không nhập thêm gì cho đến khi Bạn xử lý.", // ai 2026-10
 
-// src/Import/RunView.php, row 228
+// src/Import/RunView.php, row 234
 "Source check failed - nothing imported" => "Kiểm tra nguồn thất bại - chưa nhập gì", // ai 2026-10
 
-// src/Import/RunView.php, row 229
+// src/Import/RunView.php, row 235
 "Source check under way" => "Đang kiểm tra nguồn", // ai 2026-10
 
-// src/Import/RunView.php, row 231
+// src/Import/RunView.php, row 237
 "Source reachable - nothing imported" => "Nguồn truy cập được - chưa nhập gì", // ai 2026-10
 
-// src/Import/RunView.php, row 233
+// src/Import/RunView.php, row 239
 "Nothing had changed" => "Không có gì thay đổi", // ai 2026-10
 
-// src/Import/RunView.php, row 234
+// src/Import/RunView.php, row 240
 "Nothing read" => "Không đọc được gì", // ai 2026-10
 
-// src/Import/RunView.php, row 235
+// src/Import/RunView.php, row 241
 "%1 read, %2 new, %3 changed" => "Đã đọc %1, mới %2, thay đổi %3", // ai 2026-10
 
-// src/Import/RunView.php, row 237
+// src/Import/RunView.php, row 243
 "%1 (nothing stored)" => "%1 (không lưu gì)", // ai 2026-10
 
-// src/Import/RunView.php, row 243
+// src/Import/RunView.php, row 249
 "Recorded the state of 1 stream - nothing imported" => "Đã ghi lại trạng thái của 1 luồng - chưa nhập gì", // ai 2026-10
 
-// src/Import/RunView.php, row 243
+// src/Import/RunView.php, row 249
 "Recorded the state of %1 streams - nothing imported" => "Đã ghi lại trạng thái của %1 luồng - chưa nhập gì", // ai 2026-10
 
-// src/Import/RunView.php, row 244
+// src/Import/RunView.php, row 250
 "%1 without a version" => "%1 không có phiên bản", // ai 2026-10
 
-// src/Import/RunView.php, row 254
+// src/Import/RunView.php, row 260
 "changed only" => "chỉ phần thay đổi", // ai 2026-10
 
-// src/Import/RunView.php, row 255
+// src/Import/RunView.php, row 261
 "check" => "kiểm tra", // ai 2026-10
 
-// src/Import/RunView.php, row 256
+// src/Import/RunView.php, row 262
 "recording the state of the source" => "ghi lại trạng thái của nguồn", // ai 2026-10
 
-// src/Import/RunView.php, row 259
+// src/Import/RunView.php, row 265
 "dry run" => "chạy thử", // ai 2026-10
 
-// src/Import/RunView.php, row 261
+// src/Import/RunView.php, row 267
 "first %1 items" => "%1 bài viết đầu tiên", // ai 2026-11
 
-// src/Import/RunView.php, row 263
+// src/Import/RunView.php, row 269
 "by hand" => "thủ công", // ai 2026-10
 
-// src/Import/RunView.php, row 264
+// src/Import/RunView.php, row 270
+"uploaded file" => "tệp tải lên", // ai 2026-12
+
+// src/Import/RunView.php, row 271
 "planned" => "theo lịch", // ai 2026-10
 
-// src/Import/RunView.php, row 265
+// src/Import/RunView.php, row 272
 "on an event" => "theo sự kiện", // ai 2026-10
 
-// src/Import/RunView.php, row 285
+// src/Import/RunView.php, row 292
 "Runs only by hand." => "Chỉ chạy thủ công.", // ai 2026-10
 
-// src/Import/RunView.php, row 294
+// src/Import/RunView.php, row 301
 "No run yet" => "Chưa có lần chạy nào", // ai 2026-10
 
-// src/Import/RunView.php, row 306
+// src/Import/RunView.php, row 313
 "1 item error" => "1 lỗi bài viết", // ai 2026-10
 
-// src/Import/RunView.php, row 307
+// src/Import/RunView.php, row 314
 "%1 item errors" => "%1 lỗi bài viết", // ai 2026-10
 
-// src/Import/RunView.php, row 310
+// src/Import/RunView.php, row 317
 "Last import: %1" => "Lần nhập gần nhất: %1", // ai 2026-10
 
 // src/Import/SliceIdSetting.php, row 22
@@ -11059,6 +11156,36 @@ return [
 
 // src/Import/Source/CsvurlSource.php, row 57
 "The column that identifies the item; it must be one of the columns" => "Cột dùng để nhận diện bài viết; phải là một trong các cột", // ai 2026-10
+
+// src/Import/Source/CtkSource.php, row 26
+"ČTK news (XML file)" => "Tin ČTK (tệp XML)", // ai 2026-12
+
+// src/Import/Source/CtkSource.php, row 31
+"Imports the news of an XML file exported from ČTK into the holding bin; news already in the slice, outside the trash, are skipped." => "Nhập tin tức từ tệp XML xuất từ ČTK vào khu chờ duyệt; các tin đã có trong chuyên mục, ngoài thùng rác, sẽ bị bỏ qua.", // ai 2026-12
+
+// src/Import/UploadPage.php, row 205
+"You do not have permissions to import into this slice" => "Bạn không có quyền nhập vào chuyên mục này", // ai 2026-12
+
+// src/Import/UploadPage.php, row 216
+"Show the last run" => "Xem lần chạy gần nhất", // ai 2026-12
+
+// src/Import/UploadPage.php, row 247, 291
+"Import from a file" => "Nhập từ tệp", // ai 2026-12
+
+// src/Import/UploadPage.php, row 249
+"Importer" => "Tác vụ nhập", // ai 2026-12
+
+// src/Import/UploadPage.php, row 254
+"Import the file" => "Nhập tệp", // ai 2026-12
+
+// src/Import/UploadPage.php, row 283
+"The page looks again in a few seconds, until the run ends." => "Trang sẽ tự kiểm tra lại sau vài giây, cho đến khi lần chạy kết thúc.", // ai 2026-12
+
+// src/Import/UploadPage.php, row 287
+"Open the holding bin" => "Mở khu chờ duyệt", // ai 2026-12
+
+// src/Import/UploadPage.php, row 288
+"Import another file" => "Nhập tệp khác", // ai 2026-12
 
 // src/Isds/Advice.php, row 48
 "The form has expired, or it does not belong to this page. Load the page again." => "Biểu mẫu đã hết hạn, hoặc không thuộc trang này. Vui lòng tải lại trang.", // ai 2026-11
@@ -11686,7 +11813,7 @@ return [
 // src/Isds/SliceRules.php, row 179
 // src/Optimize/CheckSiteStateFiles.php, row 81
 // src/Optimize/CheckUniversalAnalytics.php, row 71
-// src/Optimize/CheckViewDirectRefusals.php, row 90
+// src/Optimize/CheckViewDirectRefusals.php, row 87
 "Site settings" => "Thiết lập trang web", // ai 2026-10
 
 // src/Isds/SliceRules.php, row 225
@@ -12072,7 +12199,7 @@ return [
 // src/Manageraction/Table_Row_Delete.php, row 40
 "This action does not work on this page." => "Thao tác này không hoạt động trên trang này.", // ai 2026-10
 
-// src/Manageraction/Import_Delete.php, row 58
+// src/Manageraction/Import_Delete.php, row 60
 "Some of the selected imports were not deleted." => "Một số lần nhập đã chọn chưa được xóa.", // ai 2026-10
 
 // src/Manageraction/Import_Delete.php, row 64
@@ -12212,6 +12339,21 @@ return [
 
 // src/Manageraction/Taskmanager_Execute.php, row 17
 "Execute" => "Chạy", // ai 2026-06
+
+// src/Manageraction/View_Flag.php, row 42
+"Disable views" => "Tắt khung hiển thị", // ai 2026-12
+
+// src/Manageraction/View_Flag.php, row 42
+"Enable views" => "Bật khung hiển thị", // ai 2026-12
+
+// src/Manageraction/View_Flag.php, row 43
+"Let views work only inside pages" => "Chỉ cho khung hiển thị hoạt động trong trang", // ai 2026-11
+
+// src/Manageraction/View_Flag.php, row 43
+"Show views by their addresses again" => "Hiển thị lại khung hiển thị qua địa chỉ", // ai 2026-11
+
+// src/Manageraction/View_Flag.php, row 53
+"Flag" => "Cờ", // ai 2026-06
 
 // src/Manageraction/View_Move2slice.php, row 25
 "Move view to another slice" => "Chuyển khung hiển thị sang chuyên mục khác", // ai 2026-06
@@ -12645,7 +12787,7 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 104
 // src/Optimize/CheckUploadRefusals.php, row 95
 // src/Optimize/CheckUserAliasFunctionLog.php, row 88
-// src/Optimize/CheckViewDirectRefusals.php, row 101
+// src/Optimize/CheckViewDirectRefusals.php, row 98
 // src/Optimize/CheckViewSliceRefusals.php, row 163, 195
 "Days seen" => "Số ngày xảy ra", // ai 2026-10
 
@@ -12671,7 +12813,7 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 105
 // src/Optimize/CheckUploadRefusals.php, row 96
 // src/Optimize/CheckUserAliasFunctionLog.php, row 89
-// src/Optimize/CheckViewDirectRefusals.php, row 102
+// src/Optimize/CheckViewDirectRefusals.php, row 99
 // src/Optimize/CheckViewSliceRefusals.php, row 164, 196
 // src/Optimize/StateCheckModel.php, row 273
 "Last" => "Gần nhất", // ai 2026-10
@@ -12750,9 +12892,6 @@ return [
 
 // src/Optimize/CheckAlerts.php, row 137
 "The header is built from the URL in the Alerts settings, and mail services use it only when the URL is https. Set an https URL there." => "Tiêu đề này được tạo từ URL trong Thiết lập cảnh báo, và các dịch vụ thư chỉ dùng nó khi URL là https. Hãy đặt một URL https tại đó.", // ai 2026-11
-
-// src/Optimize/CheckAlerts.php, row 173
-"Selection" => "Lựa chọn", // ai 2026-11
 
 // src/Optimize/CheckAlerts.php, row 175
 "the selection was deleted" => "lựa chọn đã bị xóa", // ai 2026-11
@@ -13116,7 +13255,7 @@ return [
 "Reads the stored stream versions and catalogs of the imports and lists those that cannot be read." => "Đọc các phiên bản luồng và danh mục đã lưu của các lần nhập và liệt kê những mục không đọc được.", // ai 2026-10
 
 // src/Optimize/CheckImportStores.php, row 48
-// src/Optimize/CheckImports.php, row 81
+// src/Optimize/CheckImports.php, row 82
 "No import is defined" => "Chưa có tác vụ nhập nào được định nghĩa", // ai 2026-10
 
 // src/Optimize/CheckImportStores.php, row 60
@@ -13134,19 +13273,19 @@ return [
 // src/Optimize/CheckImportStores.php, row 71
 "The stream states and catalogs of %1 imports can be read" => "Trạng thái luồng và danh mục của các lần nhập đều đọc được: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 40
+// src/Optimize/CheckImports.php, row 41
 "Lists imports stopped by an error or not moving on, imports that cannot run, damaged keys, failures in the log and records left by deleted imports." => "Liệt kê các lần nhập đã dừng do lỗi hoặc không tiến triển, các lần nhập không thể chạy, khóa bị hỏng, lỗi trong nhật ký và các bản ghi còn sót lại từ lần nhập đã xóa.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 81
+// src/Optimize/CheckImports.php, row 82
 "%1 imports, none needs attention" => "Lần nhập: %1, không có lần nào cần chú ý", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 94
+// src/Optimize/CheckImports.php, row 95
 "Removed %1 runs and %2 stream states and catalogs of deleted imports." => "Đã gỡ bỏ từ các lần nhập đã xóa - lần chạy: %1, trạng thái luồng và danh mục: %2.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 151
+// src/Optimize/CheckImports.php, row 154
 "An import stopped by an error" => "Một lần nhập đã dừng do lỗi", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 151, 290
+// src/Optimize/CheckImports.php, row 154, 300
 // src/Optimize/CheckInstallRuns.php, row 62
 // src/Optimize/CheckIsdsRegistry.php, row 142
 // src/Optimize/CheckIsdsRuns.php, row 163, 200
@@ -13155,128 +13294,137 @@ return [
 // src/Optimize/CheckQueue.php, row 88, 98
 "Error" => "Lỗi", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 151
+// src/Optimize/CheckImports.php, row 155
+"The uploaded file is not in the format the import reads; the next upload replaces this run. If right files fail as well, the format of the source has changed." => "Tệp đã tải lên không ở định dạng mà tác vụ nhập đọc được; lần tải lên tiếp theo sẽ thay thế lần chạy này. Nếu các tệp đúng định dạng cũng lỗi thì định dạng của nguồn nhập đã thay đổi.", // ai 2026-12
+
+// src/Optimize/CheckImports.php, row 156
+"Nothing more of the uploaded file is imported until someone acts; the next upload replaces this run. Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported." => "Không nhập thêm gì từ tệp đã tải lên cho đến khi có người xử lý; lần tải lên tiếp theo sẽ thay thế lần chạy này. Hãy mở tác vụ nhập, xem lỗi, khắc phục nguyên nhân và chọn “Tiếp tục” - hoặc “Kết thúc”, thao tác này giữ lại những gì đã nhập.", // ai 2026-12
+
+// src/Optimize/CheckImports.php, row 157
 "Nothing more is imported until someone acts or a planned task starts the import again (that ends this run). Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported." => "Sẽ không nhập thêm gì cho đến khi có người xử lý hoặc một tác vụ theo lịch bắt đầu lại lần nhập (việc đó kết thúc lần chạy này). Hãy mở lần nhập, xem lỗi, khắc phục nguyên nhân và chọn “Tiếp tục” - hoặc “Kết thúc”, giữ lại những gì đã nhập.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 155
+// src/Optimize/CheckImports.php, row 162
 "An import has not moved on for %1 hours" => "Một lần nhập đã không tiến triển trong %1 giờ", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 155
+// src/Optimize/CheckImports.php, row 162
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Idle since" => "Không hoạt động từ", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 155
+// src/Optimize/CheckImports.php, row 163
+"No queue step works on it. Check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php), then choose Continue on the import. The next upload replaces this run." => "Không có bước nào của hàng đợi xử lý lần chạy này. Hãy kiểm tra rằng cron chạy hàng đợi tác vụ và mỗi vòng của nó đủ dài cho một bước (TOEXECUTE_ALLOWED_TIME trong config.php), sau đó chọn “Tiếp tục” ở tác vụ nhập. Lần tải lên tiếp theo sẽ thay thế lần chạy này.", // ai 2026-12
+
+// src/Optimize/CheckImports.php, row 164
 "No queue step works on it. Check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php), then choose Continue on the import. A planned start of the import ends it and starts a new run." => "Không có bước nào của hàng đợi xử lý nó. Hãy kiểm tra rằng cron chạy hàng đợi tác vụ và mỗi vòng của nó đủ dài cho một bước (TOEXECUTE_ALLOWED_TIME trong config.php), rồi chọn “Tiếp tục” ở lần nhập. Một lần khởi chạy theo lịch sẽ kết thúc nó và bắt đầu một lần chạy mới.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 172
+// src/Optimize/CheckImports.php, row 181
 "Imports cannot run: a table does not support transactions" => "Không thể chạy nhập: một bảng không hỗ trợ giao dịch", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 172
+// src/Optimize/CheckImports.php, row 181
 "Table" => "Bảng", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 172
+// src/Optimize/CheckImports.php, row 181
 "Every run is refused. Convert the table to InnoDB or ask the server administrator." => "Mọi lần chạy đều bị từ chối. Hãy chuyển bảng sang InnoDB hoặc liên hệ quản trị viên máy chủ.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 177
+// src/Optimize/CheckImports.php, row 186
 "not found" => "không tìm thấy", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 181
+// src/Optimize/CheckImports.php, row 190
 "%1 imports have a source that is not available" => "Lần nhập có nguồn không khả dụng: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 181
+// src/Optimize/CheckImports.php, row 190
 "A run of such an import stops in error at once. Fix or put back the source file, or delete the import." => "Lần chạy của lần nhập như vậy sẽ dừng do lỗi ngay lập tức. Hãy sửa hoặc khôi phục tệp nguồn, hoặc xóa lần nhập.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 198
+// src/Optimize/CheckImports.php, row 207
 "Another record holds the place of the stream state or catalog of an import" => "Một bản ghi khác đang chiếm chỗ của trạng thái luồng hoặc danh mục của một lần nhập", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 198
+// src/Optimize/CheckImports.php, row 207
 "The end of each step of its runs fails on it, and deleting the import leaves it. Delete the object at the id of its stream state or catalog." => "Phần kết thúc của mỗi bước trong các lần chạy của bộ nhập đều thất bại vì nó, và việc xóa bộ nhập vẫn để lại nó. Hãy xóa đối tượng có id của trạng thái luồng hoặc danh mục của nó.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 207
+// src/Optimize/CheckImports.php, row 216
 "The last run of an import skipped 1 stream: the source went round" => "Lần chạy cuối của một bộ nhập đã bỏ qua 1 luồng: nguồn bị lặp vòng", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 207
+// src/Optimize/CheckImports.php, row 216
 "The last run of an import skipped %1 streams: the source went round" => "Lần chạy cuối của một bộ nhập đã bỏ qua %1 luồng: nguồn bị lặp vòng", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 207
+// src/Optimize/CheckImports.php, row 216
 "The source handed out the same job again, or more jobs than it allows, so the run skipped the rest of those streams and their data may be missing. The source pages wrongly or changed its paging; check the source, then run the import again. The import detail names the streams." => "Nguồn đã giao lại cùng một công việc, hoặc nhiều công việc hơn mức nó cho phép, nên lần chạy đã bỏ qua phần còn lại của các luồng đó và dữ liệu của chúng có thể bị thiếu. Nguồn phân trang sai hoặc đã thay đổi cách phân trang; hãy kiểm tra nguồn rồi chạy lại bộ nhập. Chi tiết bộ nhập nêu tên các luồng.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 210
+// src/Optimize/CheckImports.php, row 219
 "The last run of an import had %1 item errors" => "Lần chạy cuối của một bộ nhập có lỗi bài viết: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 210
+// src/Optimize/CheckImports.php, row 219
 "The other items were stored. The import detail lists the first errors; fix the data or the mapping and run the import again." => "Các bài viết khác đã được lưu. Chi tiết bộ nhập liệt kê các lỗi đầu tiên; hãy sửa dữ liệu hoặc đối chiếu rồi chạy lại bộ nhập.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 215
+// src/Optimize/CheckImports.php, row 225
 "An enabled import has no planned task" => "Một bộ nhập đang bật không có tác vụ được lên lịch", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 215
+// src/Optimize/CheckImports.php, row 225
 "No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch the import off: in \"%1\" of the slice click \"%2\" at the import and untick \"%3\"." => "Không có tác vụ theo lịch nào của chuyên mục gọi {import} với tên hoặc id của tác vụ nhập này, nên nó chỉ chạy thủ công. Hãy lên lịch một tác vụ, hoặc tắt tác vụ nhập: trong “%1” của chuyên mục, nhấn “%2” tại tác vụ nhập và bỏ đánh dấu “%3”.", // ai 2026-11
 
-// src/Optimize/CheckImports.php, row 220
+// src/Optimize/CheckImports.php, row 230
 "%1 imports of one slice have the same name" => "Số bộ nhập của cùng một chuyên mục trùng tên: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 220
+// src/Optimize/CheckImports.php, row 230
 "{import} cannot tell them apart and refuses the name, so a planned task with it fails. Rename all but one." => "{import} không thể phân biệt chúng và từ chối tên đó, nên tác vụ được lên lịch dùng tên này sẽ thất bại. Hãy đổi tên tất cả trừ một bộ nhập.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 236
+// src/Optimize/CheckImports.php, row 246
 "The last check of an import source cannot be read" => "Không thể đọc lần kiểm tra cuối của nguồn bộ nhập", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 236
+// src/Optimize/CheckImports.php, row 246
 "Its stored result is damaged. The next check of the source stores it again." => "Kết quả đã lưu của nó bị hỏng. Lần kiểm tra nguồn tiếp theo sẽ lưu lại kết quả.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 239
+// src/Optimize/CheckImports.php, row 249
 "The last check of an import source failed" => "Lần kiểm tra cuối của nguồn bộ nhập đã thất bại", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 239, 241
+// src/Optimize/CheckImports.php, row 249, 251
 "Checked" => "Đã kiểm tra", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 239
+// src/Optimize/CheckImports.php, row 249
 "A live run stops in error when the source fails its check. The import detail shows what the source said; fix the key or the settings and check the source again." => "Lần chạy thật sẽ dừng do lỗi khi nguồn không qua được kiểm tra. Chi tiết bộ nhập cho thấy nguồn đã trả lời gì; hãy sửa khóa hoặc thiết lập rồi kiểm tra lại nguồn.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 241
+// src/Optimize/CheckImports.php, row 251
 "The last check of an import source passed with a remark" => "Lần kiểm tra cuối của nguồn bộ nhập đã đạt nhưng có ghi chú", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 241
+// src/Optimize/CheckImports.php, row 251
 "The import runs, but the source points at something to fix - for example definitions it leaves out. The import detail shows what the source said." => "Bộ nhập vẫn chạy, nhưng nguồn chỉ ra điều cần sửa - ví dụ các định nghĩa mà nó bỏ sót. Chi tiết bộ nhập cho thấy nguồn đã trả lời gì.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 247
+// src/Optimize/CheckImports.php, row 257
 "The catalog of an import source is incomplete" => "Danh mục của nguồn bộ nhập chưa đầy đủ", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 247
+// src/Optimize/CheckImports.php, row 257
 "The last check did not finish listing the source, so the import detail cannot tell which streams the source no longer has. Check the source again." => "Lần kiểm tra cuối chưa liệt kê xong nguồn, nên chi tiết bộ nhập không thể biết nguồn không còn những luồng nào. Hãy kiểm tra lại nguồn.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 263
+// src/Optimize/CheckImports.php, row 273
 "%1 records of deleted imports are left: runs, stream states, catalogs" => "Còn lại bản ghi của các bộ nhập đã xóa (%1): lần chạy, trạng thái luồng, danh mục", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 265
+// src/Optimize/CheckImports.php, row 275
 "A step of a deleted import is still working and may store items until its time runs out. Repair deletes the records; the step then writes nothing back." => "Một bước của bộ nhập đã xóa vẫn đang chạy và có thể lưu bài viết cho đến khi hết thời gian. “Sửa chữa” sẽ xóa các bản ghi; sau đó bước này không ghi lại gì nữa.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 265
+// src/Optimize/CheckImports.php, row 275
 "Nothing uses them and nothing else removes them. Repair deletes them with their queued steps." => "Không có gì sử dụng chúng và không có gì khác xóa chúng. “Sửa chữa” sẽ xóa chúng cùng các bước trong hàng đợi.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 275
+// src/Optimize/CheckImports.php, row 285
 "A key in config.php is damaged" => "Một khóa trong config.php bị hỏng", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 275
+// src/Optimize/CheckImports.php, row 285
 "The key holds a line break or NUL, so no import source may use it. Fix the constant in config.php." => "Khóa chứa ký tự xuống dòng hoặc NUL, nên không nguồn bộ nhập nào được dùng nó. Hãy sửa hằng số trong config.php.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 275
+// src/Optimize/CheckImports.php, row 285
 "A JSON key (a Google service account) fits on one line: paste the line that %1 prints." => "Khóa JSON (tài khoản dịch vụ Google) nằm vừa trên một dòng: hãy dán dòng mà %1 in ra.", // ai 2026-11
 
-// src/Optimize/CheckImports.php, row 294
+// src/Optimize/CheckImports.php, row 304
 "Imports logged %1 failures in the last 7 days" => "Số lỗi các bộ nhập ghi nhận trong 7 ngày qua: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 298
+// src/Optimize/CheckImports.php, row 308
 "A failed queue step stops its import in error; the other rows are failures outside a step, such as refreshing cached pages after an import was deleted. Only the error class and place, or the code of a refusal, are logged - the message may hold a key." => "Một bước hàng đợi thất bại sẽ dừng bộ nhập của nó do lỗi; các dòng khác là lỗi ngoài bước, ví dụ làm mới các trang trong bộ nhớ đệm sau khi một bộ nhập bị xóa. Chỉ lớp và vị trí lỗi, hoặc mã từ chối, được ghi vào nhật ký - thông báo có thể chứa khóa.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 299
+// src/Optimize/CheckImports.php, row 309
 "Failed steps" => "Các bước thất bại", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 299
+// src/Optimize/CheckImports.php, row 309
 "Other failures" => "Lỗi khác", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 397
+// src/Optimize/CheckImports.php, row 407
 "Import detail" => "Chi tiết tác vụ nhập", // ai 2026-10
 
 // src/Optimize/CheckInstallRuns.php, row 16
@@ -14922,40 +15070,34 @@ return [
 "Views asked for by their address, set to work only inside pages" => "Khung hiển thị chỉ hoạt động trong trang nhưng bị yêu cầu qua địa chỉ", // ai 2026-11
 
 // src/Optimize/CheckViewDirectRefusals.php, row 31
-"Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, its slice or a site using the slice lets views work only inside pages - with the page that asked." => "Liệt kê các khung hiển thị mà view.php hoặc jsview.php đã được yêu cầu trong 30 ngày qua nhưng không hiển thị, vì khung hiển thị, chuyên mục của nó hoặc một trang web dùng chuyên mục đó chỉ cho phép khung hiển thị hoạt động bên trong các trang - kèm trang đã yêu cầu.", // ai 2026-11
+"Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, or a site using its slice, lets views work only inside pages - with the page that asked." => "Liệt kê các khung hiển thị mà view.php hoặc jsview.php được yêu cầu trong 30 ngày qua nhưng không hiển thị, vì khung hiển thị đó, hoặc một trang web dùng chuyên mục của nó, chỉ cho phép khung hiển thị hoạt động bên trong trang - kèm theo trang đã yêu cầu.", // ai 2026-12
 
 // src/Optimize/CheckViewDirectRefusals.php, row 82
-"the slice %1 (list of its views)" => "chuyên mục %1 (danh sách khung hiển thị của nó)", // ai 2026-11
-
-// src/Optimize/CheckViewDirectRefusals.php, row 83
 "the site %1 (settings of the site)" => "trang web %1 (thiết lập của trang web)", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 84
+// src/Optimize/CheckViewDirectRefusals.php, row 83
 "the view (\"Only inside pages\")" => "khung hiển thị (“Chỉ bên trong trang”)", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 88
-"Views of the slice" => "Khung hiển thị của chuyên mục", // ai 2026-11
-
-// src/Optimize/CheckViewDirectRefusals.php, row 94
+// src/Optimize/CheckViewDirectRefusals.php, row 91
 "View %1 was asked for by its address and showed nothing: it works only inside pages" => "Khung hiển thị %1 bị yêu cầu qua địa chỉ và không hiển thị gì: nó chỉ hoạt động bên trong các trang", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 98
+// src/Optimize/CheckViewDirectRefusals.php, row 95
 "Set by" => "Thiết lập tại", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 99
+// src/Optimize/CheckViewDirectRefusals.php, row 96
 "Address asked for" => "Địa chỉ được yêu cầu", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 100
+// src/Optimize/CheckViewDirectRefusals.php, row 97
 // src/Optimize/CheckViewSliceRefusals.php, row 194
 "Link on page" => "Liên kết trên trang", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 104
+// src/Optimize/CheckViewDirectRefusals.php, row 101
 "Something asked view.php or jsview.php for the view: a page that loads it by its address (AJAX, lazy loading - see \"Link on page\"), a link, a feed reader or a robot with an old address. If one of your pages needs it, put the view into the template of the page ({view:...}), or let this view be shown by its address again, where \"Set by\" says. If you do not know the page, nothing needs to change." => "Có thứ gì đó đã yêu cầu view.php hoặc jsview.php hiển thị khung này: một trang tải nó qua địa chỉ (AJAX, tải trễ - xem “Liên kết trên trang”), một liên kết, trình đọc kênh tin hoặc robot dùng địa chỉ cũ. Nếu một trang của bạn cần nó, hãy đưa khung hiển thị vào mẫu của trang ({view:...}), hoặc cho khung hiển thị này lại được hiển thị qua địa chỉ, tại nơi mà “Thiết lập tại” chỉ ra. Nếu bạn không biết trang đó, không cần thay đổi gì.", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 108
+// src/Optimize/CheckViewDirectRefusals.php, row 105
 "View not shown" => "Khung hiển thị không được hiện", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 111
+// src/Optimize/CheckViewDirectRefusals.php, row 108
 "No view set to work only inside pages was asked for by its address in the last 30 days" => "Trong 30 ngày qua, không có khung hiển thị nào chỉ hoạt động bên trong trang bị yêu cầu qua địa chỉ", // ai 2026-11
 
 // src/Optimize/CheckViewSliceRefusals.php, row 35
@@ -16220,16 +16362,19 @@ return [
 // src/Passkey/Notice.php, row 61
 "Address: %1, browser: %2" => "Địa chỉ: %1, trình duyệt: %2", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 36
+// src/Search/ConditionsInput.php, row 37, 56
+"or" => "hoặc", // ai 2026-12
+
+// src/Search/ConditionsInput.php, row 39
 "Add a condition" => "Thêm điều kiện", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 53
+// src/Search/ConditionsInput.php, row 57
 "Name of the condition: a number, or up to 6 small letters and digits" => "Tên điều kiện: một số, hoặc tối đa 6 chữ thường và chữ số", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 58
+// src/Search/ConditionsInput.php, row 62
 "Another field - the condition holds when any of the fields matches" => "Thêm trường - điều kiện thỏa khi bất kỳ trường nào khớp", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 61
+// src/Search/ConditionsInput.php, row 65
 "Remove the condition" => "Xóa điều kiện", // ai 2026-11
 
 // src/Security/LoginThrottle.php, row 156
@@ -16466,9 +16611,6 @@ return [
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(mặc định)", // ai 2026-11
-
-// src/Util/Paramwizard.php, row 175
-"more" => "xem thêm", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 176
 "less" => "thu gọn", // ai 2026-11

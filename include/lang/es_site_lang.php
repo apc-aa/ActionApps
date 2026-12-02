@@ -37,7 +37,7 @@ return [
 
 // modules/site/index.php, row 91
 // modules/site/moddelete.php, row 53
-// modules/site/modedit.php, row 218
+// modules/site/modedit.php, row 220
 "The form has expired; reload the page and try again." => "El formulario ha caducado; recargue la p\xE1gina e int\xE9ntelo de nuevo.", // ai 2026-10
 
 // modules/site/index.php, row 163
@@ -81,7 +81,7 @@ return [
 "View site" => "Ver sitio",
 
 // modules/site/menu.php, row 55
-// modules/site/modedit.php, row 305
+// modules/site/modedit.php, row 307
 "Site" => "Sitio",
 
 // modules/site/menu.php, row 80
@@ -97,88 +97,88 @@ return [
 "You don't have permissions to delete a site." => "Ud. no tiene permisos para borrar el sitio.",
 
 // modules/site/moddelete.php, row 56
-// modules/site/modedit.php, row 119
+// modules/site/modedit.php, row 120
 "Module not found." => "No se encontr\xF3 el m\xF3dulo",
 
 // modules/site/moddelete.php, row 76
 "Slice successfully deleted, tables are optimized" => "Canal borrado con \xE9xito; tablas optimizados",
 
-// modules/site/modedit.php, row 115
+// modules/site/modedit.php, row 116
 "You do not have permissions to add slice" => "No tiene permisos para a\xF1adir un canal",
 
-// modules/site/modedit.php, row 123
+// modules/site/modedit.php, row 124
 "You do not have permissions to edit this slice" => "Ud. no tiene permisos para editar este canal",
 
-// modules/site/modedit.php, row 131
+// modules/site/modedit.php, row 132
 "The settings and the other fields of this page were not saved." => "La configuraci\xF3n y los dem\xE1s campos de esta p\xE1gina no se guardaron.", // ai 2026-10
 
-// modules/site/modedit.php, row 146
+// modules/site/modedit.php, row 147
 "State file" => "Archivo de estado",
 
-// modules/site/modedit.php, row 147, 313
+// modules/site/modedit.php, row 148, 315
 "Router" => "Enrutador", // ai 2026-10
 
-// modules/site/modedit.php, row 148, 327
+// modules/site/modedit.php, row 149, 336
 "Uses modules" => "Usa m\xF3dulos",
 
-// modules/site/modedit.php, row 158
+// modules/site/modedit.php, row 159
 "You can not use these modules in the site - you have no permission to them: %1" => "No puede usar estos m\xF3dulos en el sitio, no tiene permisos para ellos: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 229
+// modules/site/modedit.php, row 231
 "The app store settings were not saved - the store cannot give the site until these errors are fixed:" => "La configuraci\xF3n del cat\xE1logo de aplicaciones no se guard\xF3: el cat\xE1logo no ofrecer\xE1 el sitio hasta que se corrijan estos errores:", // ai 2026-10
 
-// modules/site/modedit.php, row 292
+// modules/site/modedit.php, row 294
 "Add Site" => "A\xF1adir sitio",
 
-// modules/site/modedit.php, row 292
+// modules/site/modedit.php, row 294
 "Edit Site" => "Editar sitio",
 
-// modules/site/modedit.php, row 312
+// modules/site/modedit.php, row 314
 "Used Language File" => "Idioma",
 
-// modules/site/modedit.php, row 313
+// modules/site/modedit.php, row 315
 "Use AA_Router_Seo. Otherwise you will use old sitemodule approach with 'control file', which we can't recommend." => "Use AA_Router_Seo. De lo contrario usar\xE1 el antiguo enfoque de m\xF3dulo de sitio con 'archivo de control', que no podemos recomendar.",
 
-// modules/site/modedit.php, row 314
+// modules/site/modedit.php, row 316
 "Home or State file" => "P\xE1gina de inicio o archivo de estado",
 
-// modules/site/modedit.php, row 314
+// modules/site/modedit.php, row 316
 "For AA_Router_Seo fill the <b>default url</b> (home) - like <em>/en/home</em> or leave it empty<br><br>For older sites without AA_Router_Seo fill in the name of <b>Site control file</b> - will be placed in /modules/site/sites/ directory. The name you specify will be prefixed by 'site_' prefix, so if you for example name the file as 'apc.php', the site control file will be /modules/site/sites/site_apc.php." => "Para AA_Router_Seo indique la <b>url predeterminada</b> (inicio) - como <em>/en/home</em> - o d\xE9jela vac\xEDa<br><br>Para sitios antiguos sin AA_Router_Seo indique el nombre del <b>archivo de control del sitio</b> - se colocar\xE1 en el directorio /modules/site/sites/. Al nombre que especifique se le antepondr\xE1 el prefijo 'site_', as\xED que si por ejemplo nombra el archivo 'apc.php', el archivo de control del sitio ser\xE1 /modules/site/sites/site_apc.php.",
 
-// modules/site/modedit.php, row 332
+// modules/site/modedit.php, row 341
 "Additional setting" => "Configuraci\xF3n adicional",
 
-// modules/site/modedit.php, row 337
+// modules/site/modedit.php, row 346
 "App store" => "Cat\xE1logo de aplicaciones", // ai 2026-10
 
-// modules/site/modedit.php, row 339
+// modules/site/modedit.php, row 348
 "A published site can be installed by any AA from this one - with the slices and Alerts it uses: their templates, fields, views and constants, never the items. Only a superadmin sets this." => "Cualquier AA puede instalar un sitio publicado desde esta instalaci\xF3n, con los canales y Alertas que usa: sus plantillas, campos, vistas y constantes, nunca los \xEDtems. Solo un superadministrador puede configurarlo.", // ai 2026-10
 
-// modules/site/modedit.php, row 343
+// modules/site/modedit.php, row 352
 "The site's modules changed since publishing: %1 - the app store does not give the site until a superadmin approves them." => "Los m\xF3dulos del sitio cambiaron desde su publicaci\xF3n: %1. El cat\xE1logo de aplicaciones no ofrecer\xE1 el sitio hasta que un superadministrador los apruebe.", // ai 2026-10
 
-// modules/site/modedit.php, row 344
+// modules/site/modedit.php, row 353
 "Approve the changed modules: %1" => "Aprobar los m\xF3dulos cambiados: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 344
+// modules/site/modedit.php, row 353
 "Their templates, fields, views and constants then go to the app store with the site." => "Sus plantillas, campos, vistas y constantes ir\xE1n entonces al cat\xE1logo de aplicaciones junto con el sitio.", // ai 2026-10
 
-// modules/site/modedit.php, row 346
+// modules/site/modedit.php, row 355
 "Publish in the app store" => "Publicar en el cat\xE1logo de aplicaciones", // ai 2026-10
 
-// modules/site/modedit.php, row 346
+// modules/site/modedit.php, row 355
 "The published app has no warnings: every warning of its export is an error. A constant group owned by a slice outside every published site stops it too." => "La aplicaci\xF3n publicada no tiene advertencias: cada advertencia de su exportaci\xF3n es un error. Tambi\xE9n la detiene un grupo de constantes que pertenece a un canal fuera de todos los sitios publicados.", // ai 2026-10
 
-// modules/site/modedit.php, row 347
+// modules/site/modedit.php, row 356
 "App description" => "Descripci\xF3n de la aplicaci\xF3n", // ai 2026-10
 
-// modules/site/modedit.php, row 347
+// modules/site/modedit.php, row 356
 "What the app does, for the list of the app store." => "Qu\xE9 hace la aplicaci\xF3n, para la lista del cat\xE1logo de aplicaciones.", // ai 2026-10
 
-// modules/site/modedit.php, row 348
+// modules/site/modedit.php, row 357
 "App version" => "Versi\xF3n de la aplicaci\xF3n", // ai 2026-10
 
-// modules/site/modedit.php, row 348
+// modules/site/modedit.php, row 357
 "Like 1.2.0." => "Por ejemplo 1.2.0.", // ai 2026-10
 
 // modules/site/sitetree.php, row 1005

@@ -30,7 +30,7 @@ return [
 
 // modules/site/index.php, row 91
 // modules/site/moddelete.php, row 53
-// modules/site/modedit.php, row 218
+// modules/site/modedit.php, row 220
 "The form has expired; reload the page and try again." => "O formulário expirou; recarregue a página e tente novamente.", // ai 2026-10
 
 // modules/site/index.php, row 163
@@ -74,7 +74,7 @@ return [
 "View site" => "Ver site", // ai 2026-06
 
 // modules/site/menu.php, row 55
-// modules/site/modedit.php, row 305
+// modules/site/modedit.php, row 307
 "Site" => "Sítio", // ai 2026-06
 
 // modules/site/menu.php, row 80
@@ -90,88 +90,88 @@ return [
 "You don't have permissions to delete a site." => "Não tem permissões para eliminar um site.", // ai 2026-06
 
 // modules/site/moddelete.php, row 56
-// modules/site/modedit.php, row 119
+// modules/site/modedit.php, row 120
 "Module not found." => "Módulo não encontrado.", // ai 2026-06
 
 // modules/site/moddelete.php, row 76
 "Slice successfully deleted, tables are optimized" => "Secção eliminada com sucesso, as tabelas foram otimizadas", // ai 2026-06
 
-// modules/site/modedit.php, row 115
+// modules/site/modedit.php, row 116
 "You do not have permissions to add slice" => "Não tem permissão para adicionar secções", // ai 2026-06
 
-// modules/site/modedit.php, row 123
+// modules/site/modedit.php, row 124
 "You do not have permissions to edit this slice" => "Não tem permissão para editar esta secção", // ai 2026-06
 
-// modules/site/modedit.php, row 131
+// modules/site/modedit.php, row 132
 "The settings and the other fields of this page were not saved." => "As definições e os restantes campos desta página não foram guardados.", // ai 2026-10
 
-// modules/site/modedit.php, row 146
+// modules/site/modedit.php, row 147
 "State file" => "Ficheiro de estado", // ai 2026-06
 
-// modules/site/modedit.php, row 147, 313
+// modules/site/modedit.php, row 148, 315
 "Router" => "Router", // ai 2026-10
 
-// modules/site/modedit.php, row 148, 327
+// modules/site/modedit.php, row 149, 336
 "Uses modules" => "Utiliza módulos", // ai 2026-06
 
-// modules/site/modedit.php, row 158
+// modules/site/modedit.php, row 159
 "You can not use these modules in the site - you have no permission to them: %1" => "Não pode usar estes módulos no site - não tem permissão para eles: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 229
+// modules/site/modedit.php, row 231
 "The app store settings were not saved - the store cannot give the site until these errors are fixed:" => "As definições do catálogo de aplicações não foram guardadas - o catálogo não disponibiliza o site enquanto estes erros não forem corrigidos:", // ai 2026-10
 
-// modules/site/modedit.php, row 292
+// modules/site/modedit.php, row 294
 "Add Site" => "Adicionar site", // ai 2026-06
 
-// modules/site/modedit.php, row 292
+// modules/site/modedit.php, row 294
 "Edit Site" => "Editar site", // ai 2026-06
 
-// modules/site/modedit.php, row 312
+// modules/site/modedit.php, row 314
 "Used Language File" => "Ficheiro de idioma utilizado", // ai 2026-06
 
-// modules/site/modedit.php, row 313
+// modules/site/modedit.php, row 315
 "Use AA_Router_Seo. Otherwise you will use old sitemodule approach with 'control file', which we can't recommend." => "Utilize o AA_Router_Seo. Caso contrário, utilizará a antiga abordagem do módulo site com 'ficheiro de controlo', o que não recomendamos.", // ai 2026-06
 
-// modules/site/modedit.php, row 314
+// modules/site/modedit.php, row 316
 "Home or State file" => "Página inicial ou ficheiro de estado", // ai 2026-06
 
-// modules/site/modedit.php, row 314
+// modules/site/modedit.php, row 316
 "For AA_Router_Seo fill the <b>default url</b> (home) - like <em>/en/home</em> or leave it empty<br><br>For older sites without AA_Router_Seo fill in the name of <b>Site control file</b> - will be placed in /modules/site/sites/ directory. The name you specify will be prefixed by 'site_' prefix, so if you for example name the file as 'apc.php', the site control file will be /modules/site/sites/site_apc.php." => "Para o AA_Router_Seo, preencha o <b>url predefinido</b> (página inicial) - como <em>/en/home</em> - ou deixe vazio<br><br>Para sites mais antigos sem AA_Router_Seo, preencha o nome do <b>ficheiro de controlo do site</b> - será colocado no diretório /modules/site/sites/. Ao nome que indicar será acrescentado o prefixo 'site_', pelo que, se por exemplo nomear o ficheiro como 'apc.php', o ficheiro de controlo do site será /modules/site/sites/site_apc.php.", // ai 2026-06
 
-// modules/site/modedit.php, row 332
+// modules/site/modedit.php, row 341
 "Additional setting" => "Definição adicional", // ai 2026-06
 
-// modules/site/modedit.php, row 337
+// modules/site/modedit.php, row 346
 "App store" => "Catálogo de aplicações", // ai 2026-10
 
-// modules/site/modedit.php, row 339
+// modules/site/modedit.php, row 348
 "A published site can be installed by any AA from this one - with the slices and Alerts it uses: their templates, fields, views and constants, never the items. Only a superadmin sets this." => "Um site publicado pode ser instalado por qualquer AA a partir deste - com as secções e os Alertas que utiliza: os respetivos modelos, campos, vistas e constantes, nunca os artigos. Só um superadministrador pode definir isto.", // ai 2026-10
 
-// modules/site/modedit.php, row 343
+// modules/site/modedit.php, row 352
 "The site's modules changed since publishing: %1 - the app store does not give the site until a superadmin approves them." => "Os módulos do site mudaram desde a publicação: %1 - o catálogo de aplicações não disponibiliza o site enquanto um superadministrador não os aprovar.", // ai 2026-10
 
-// modules/site/modedit.php, row 344
+// modules/site/modedit.php, row 353
 "Approve the changed modules: %1" => "Aprovar os módulos alterados: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 344
+// modules/site/modedit.php, row 353
 "Their templates, fields, views and constants then go to the app store with the site." => "Os respetivos modelos, campos, vistas e constantes passam então para o catálogo de aplicações juntamente com o site.", // ai 2026-10
 
-// modules/site/modedit.php, row 346
+// modules/site/modedit.php, row 355
 "Publish in the app store" => "Publicar no catálogo de aplicações", // ai 2026-10
 
-// modules/site/modedit.php, row 346
+// modules/site/modedit.php, row 355
 "The published app has no warnings: every warning of its export is an error. A constant group owned by a slice outside every published site stops it too." => "A aplicação publicada não tem avisos: cada aviso da sua exportação é um erro. Um grupo de constantes pertencente a uma secção fora de todos os sites publicados também a bloqueia.", // ai 2026-10
 
-// modules/site/modedit.php, row 347
+// modules/site/modedit.php, row 356
 "App description" => "Descrição da aplicação", // ai 2026-10
 
-// modules/site/modedit.php, row 347
+// modules/site/modedit.php, row 356
 "What the app does, for the list of the app store." => "O que a aplicação faz, para a lista do catálogo de aplicações.", // ai 2026-10
 
-// modules/site/modedit.php, row 348
+// modules/site/modedit.php, row 357
 "App version" => "Versão da aplicação", // ai 2026-10
 
-// modules/site/modedit.php, row 348
+// modules/site/modedit.php, row 357
 "Like 1.2.0." => "Por exemplo, 1.2.0.", // ai 2026-10
 
 // modules/site/sitetree.php, row 1005
