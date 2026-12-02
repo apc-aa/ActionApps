@@ -96,6 +96,14 @@ final class ScriptTagTest extends TestCase
         );
     }
 
+    public function test_ajaxJs_loaded_if_goes_before_the_same_src_check(): void
+    {
+        self::assertSame(
+            'AA_LoadJs((window.jQuery)||\'load_once\',AA_IsLoaded,\'https://cdn/x.js\',true);',
+            ScriptTag::ajaxJs('https://cdn/x.js', '', '', 'window.jQuery'),
+        );
+    }
+
     public function test_ajaxJs_returns_empty_string_for_blank_url(): void
     {
         self::assertSame('', ScriptTag::ajaxJs('   '));

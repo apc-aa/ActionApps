@@ -82,6 +82,16 @@ final class StringexpandRequiresTest extends TestCase
         self::assertStringContainsString('javascript/aajslib-jquery.min.js', $head);
     }
 
+    /** The response of an AJAX widget is computed apart from the page and asks for jQuery 3. */
+    public function test_getAsScript_doesNotLoadJqueryOverTheOneOfThePage(): void
+    {
+        $response = new AA_Requires();
+        $response->addRequire('aa-jslib@3');
+        $script = @$response->getAsScript();   // see the @ above
+        self::assertStringContainsString("AA_LoadJs((window.jQuery&&parseInt(jQuery.fn.jquery)>=3)||'load_once',AA_IsLoaded,'/aa/javascript/jquery.min.js", $script);
+        self::assertStringContainsString("AA_LoadJs('load_once',AA_IsLoaded,'/aa/javascript/aajslib-jquery.min.js", $script);
+    }
+
     /** select2@3, jquery-ui@1 and form-saver's deserialize@2 call functions jQuery 4 removed. */
     public function test_getHead_libraryNeedingJquery3KeepsIt(): void
     {

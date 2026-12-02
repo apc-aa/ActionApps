@@ -7928,6 +7928,17 @@ class AA_Req_Footlib extends AA_Req_Lib {
 }
 
 /**
+ * jQuery. A page keeps the one it has: a second one loaded by an AJAX response (which does not
+ * know what the page asked for) would take $ away from the plugins attached to the first.
+ */
+class AA_Req_Jquery extends AA_Req_Lib {
+    function getExternal(): string {
+        // a site's own jQuery 1 or 2 does not count - select2 and the like need a newer one
+        return \AA\Util\ScriptTag::ajaxJs($this->url, $this->integrity, $this->loadtype, 'window.jQuery&&parseInt(jQuery.fn.jquery)>=3');
+    }
+}
+
+/**
  * Class AA_Req_Load
  */
 class AA_Req_Load extends AA_Req_Run {
@@ -8183,8 +8194,8 @@ class AA_Requires {
             'aa-jslib@2'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-jquery.php', ['v'=>AA_JS_VERSION],false), '', ['jquery@3|jquery@4']),
             'aa-jslib@1'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-legacy.min.js', ['v'=>AA_JS_VERSION],false)),
             'jquery-ui@1'                 => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.12.1/jquery-ui.min.js', 'sha256-KM512VNnjElC30ehFwehXjx1YCHPiQkOPmqnrWtpccM=', ['jquery@3','_css-jquery-ui@1']),
-            'jquery@3'                    => new AA_Req_Lib(get_aa_url('javascript/jquery.min.js', ['v'=>'3.8.0'],false)),  // templates have linked this path since 2016, so jQuery 3 stays here; v = jQuery version, browsers keep it across AA releases
-            'jquery@4'                    => new AA_Req_Lib(self::mirror('npm/jquery@4.1.0/dist/jquery.min.js')),  // only on a page which asks for it - {require:jquery@4}; jquery@3 above wins when a library of the page needs it (select2@3, jquery-ui@1, form-saver break on 4)
+            'jquery@3'                    => new AA_Req_Jquery(get_aa_url('javascript/jquery.min.js', ['v'=>'3.8.0'],false)),  // templates have linked this path since 2016, so jQuery 3 stays here; v = jQuery version, browsers keep it across AA releases
+            'jquery@4'                    => new AA_Req_Jquery(self::mirror('npm/jquery@4.1.0/dist/jquery.min.js')),  // only on a page which asks for it - {require:jquery@4}; jquery@3 above wins when a library of the page needs it (select2@3, jquery-ui@1, form-saver break on 4)
             'vue@2'                       => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js', 'sha256-kXTEJcRFN330VirZFl6gj9+UM6gIKW195fYZeR3xDhc='),
             'vue-test@2'                  => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js', 'sha256-abdUg7JwQh4aiUJt1ZOHugkHcjE1YcPp+kFTlqeOiTY='),
             '_css-jquery-ui@1'            => new AA_Req_Css('https://cdn.jsdelivr.net/npm/jquery-ui-dist@1.12.1/jquery-ui.min.css', 'sha256-rByPlHULObEjJ6XQxW/flG2r+22R5dKiAoef+aXWfik='),
