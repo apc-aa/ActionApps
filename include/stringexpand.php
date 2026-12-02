@@ -8195,7 +8195,7 @@ class AA_Requires {
             'aa-jslib@1'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-legacy.min.js', ['v'=>AA_JS_VERSION],false)),
             'jquery-ui@1'                 => new AA_Req_Lib(self::mirror('npm/jquery-ui@1.14.2/dist/jquery-ui.min.js'), '', ['jquery@3|jquery@4','_css-jquery-ui@1']),
             'jquery@3'                    => new AA_Req_Jquery(get_aa_url('javascript/jquery.min.js', ['v'=>'3.8.0'],false)),  // templates have linked this path since 2016, so jQuery 3 stays here; v = jQuery version, browsers keep it across AA releases
-            'jquery@4'                    => new AA_Req_Jquery(self::mirror('npm/jquery@4.1.0/dist/jquery.min.js')),  // only on a page which asks for it - {require:jquery@4}; jquery@3 above wins when a library of the page needs it (select2@3 breaks on 4)
+            'jquery@4'                    => new AA_Req_Jquery(self::mirror('npm/jquery@4.1.0/dist/jquery.min.js')),  // only on a page which asks for it - {require:jquery@4}; jquery@3 above wins when a library of the page needs it (select2@3 and deserialize@2 break on 4)
             'vue@2'                       => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js', 'sha256-kXTEJcRFN330VirZFl6gj9+UM6gIKW195fYZeR3xDhc='),
             'vue-test@2'                  => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js', 'sha256-abdUg7JwQh4aiUJt1ZOHugkHcjE1YcPp+kFTlqeOiTY='),
             '_css-jquery-ui@1'            => new AA_Req_Css(self::mirror('npm/jquery-ui@1.14.2/dist/themes/base/jquery-ui.min.css')),  // images/ next to it: the icons the css asks for
