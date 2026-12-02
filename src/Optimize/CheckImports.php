@@ -148,9 +148,13 @@ class CheckImports extends AbstractOptimize
             $started = (int) ($r['started'] ?? 0);
             if (($r['state'] ?? '') === Run::ERROR) {
                 // only the code: the place names stream and job keys of the source - the import detail shows it
-                $findings[] = new Finding(Finding::ERROR, _m('An import stopped by an error'), since: $started, evidence: [$about() + [_m('Error') => safe($r['error_code'] ?? ''), _m('Started') => self::date($started)]], advice: (($r['trigger'] ?? '') === Run::UPLOAD)
-                    ? _m('Nothing more of the uploaded file is imported until someone acts; the next upload replaces this run. Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported.')
-                    : _m('Nothing more is imported until someone acts or a planned task starts the import again (that ends this run). Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported.'), links: self::detail($o['defs'][$def], $def), key: "error:$id");
+                // a wrong file is a slip of whoever uploaded it, seen on the spot; only good files failing too say more
+                $wrong_file = (($r['error_code'] ?? '') === 'FILE');
+                $findings[] = new Finding($wrong_file ? Finding::WARNING : Finding::ERROR, _m('An import stopped by an error'), since: $started, evidence: [$about() + [_m('Error') => safe($r['error_code'] ?? ''), _m('Started') => self::date($started)]], advice: match (true) {
+                    $wrong_file => _m('The uploaded file is not in the format the import reads; the next upload replaces this run. If right files fail as well, the format of the source has changed.'),
+                    ($r['trigger'] ?? '') === Run::UPLOAD => _m('Nothing more of the uploaded file is imported until someone acts; the next upload replaces this run. Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported.'),
+                    default => _m('Nothing more is imported until someone acts or a planned task starts the import again (that ends this run). Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported.'),
+                }, links: self::detail($o['defs'][$def], $def), key: "error:$id");
             } elseif ((($r['state'] ?? '') === Run::RUNNING) && ($run = Run::get((string) $id)) && $run->isStuck($now)) {
                 // a running run is loaded whole for isStuck() - one per import at most
                 $idle       = $run->idleSince();

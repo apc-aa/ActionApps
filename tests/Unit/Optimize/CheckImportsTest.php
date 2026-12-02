@@ -136,6 +136,19 @@ final class CheckImportsTest extends TestCase
         $this->assertStringContainsString('planned task', self::only($findings, "error:$planned")->advice);
     }
 
+    /** a file that is not in the format of the import is a slip of the one who uploaded it; files that keep failing hint a new format */
+    public function test_errorRun_wrongFile_warnsAndNamesTheFormat(): void
+    {
+        self::definition(self::DEF, 'news');
+        $run = self::importRun(self::DEF, ['trigger' => Run::UPLOAD, 'state' => Run::ERROR, 'error_code' => 'FILE']);
+
+        $finding = self::only(self::findings(time()), "error:$run");
+
+        $this->assertSame(Finding::WARNING, $finding->severity);
+        $this->assertStringContainsString('format', $finding->advice);
+        $this->assertStringContainsString('the next upload replaces this run', $finding->advice);
+    }
+
     /** a step of a run of an uploaded file fails in the queue like a step of any import, and is reported the same */
     public function test_failedStep_ofAnUploadedFile_isReported(): void
     {

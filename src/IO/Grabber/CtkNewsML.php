@@ -42,22 +42,22 @@ final class CtkNewsML extends XML
     /**
      * Parsed without network and without loading external entities, whatever the transport - the
      * file comes from a user.
-     * @throws SourceRefused SOURCE when there is no XML or no NewsItem in it
+     * @throws SourceRefused FILE when there is no XML or no NewsItem in it - a wrong file, not a failure of the code
      */
     public function prepare(): void
     {
         if (($this->file === '') && ($this->direct_input === '')) {
             // loadData() would take '' for a URL
-            throw new SourceRefused('SOURCE', 'No file to read');
+            throw new SourceRefused('FILE', 'No file to read');
         }
-        $xml = self::parseQuietly(implode('', $this->getSources())) ?? throw new SourceRefused('SOURCE', 'The file is not XML');
+        $xml = self::parseQuietly(implode('', $this->getSources())) ?? throw new SourceRefused('FILE', 'The file is not XML');
 
         $this->_items = [];
         foreach ((isset($xml->NewsItem) ? $xml->NewsItem : []) as $item) {
             $this->_items[] = $item;
         }
         if (!$this->_items) {
-            throw new SourceRefused('SOURCE', 'The file has no NewsItem');
+            throw new SourceRefused('FILE', 'The file has no NewsItem');
         }
         reset($this->_items);
     }

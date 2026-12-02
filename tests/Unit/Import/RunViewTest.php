@@ -63,10 +63,11 @@ final class RunViewTest extends TestCase
     public function test_reasonText_needsFile_hasItsOwnText(): void
     {
         $unknown = DetailPage::reasonText('NO_SUCH_CODE');
-        foreach (['NEEDS_FILE', 'NOT_UPLOADABLE', 'UPLOAD', 'NO_UPLOAD'] as $code) {
+        foreach (['NEEDS_FILE', 'NOT_UPLOADABLE', 'UPLOAD', 'NO_UPLOAD', 'FILE'] as $code) {
             self::assertNotSame(str_replace('NO_SUCH_CODE', $code, $unknown), DetailPage::reasonText($code), $code);
         }
         self::assertStringContainsString('uploaded', DetailPage::reasonText('NEEDS_FILE'));
+        self::assertStringContainsString('format', DetailPage::reasonText('FILE'));
     }
 
     /** a run ended after an error failed: it reads as a failure, wherever it is shown */

@@ -168,7 +168,7 @@ final class CtkNewsMLTest extends TestCase
             $grabber->prepare();
             self::fail('SourceRefused expected');
         } catch (SourceRefused $e) {
-            self::assertSame('SOURCE', $e->reason);
+            self::assertSame('FILE', $e->reason);
         }
     }
 }

@@ -611,6 +611,7 @@ final class DetailPage
             'NOT_UPLOADABLE' => _m('This import does not read an uploaded file.'),
             'UPLOAD'         => _m('The file did not arrive whole, is empty or is too large.'),
             'NO_UPLOAD'      => _m('The uploaded file of the run is missing.'),
+            'FILE'           => _m('The uploaded file is not in the format this import reads.'),
             default          => _m('The import source refused: %1', [$code]),
         };
     }
@@ -1216,6 +1217,7 @@ final class DetailPage
             'STREAMS'       => _m('Choose a stream the source still has, then start the import again.'),
             'DEFINITION'    => _m('Check that every mapped field exists in the slice, then start the import again.'),
             'SOURCE'        => _m('Look the failure up in the log of import failures, then Continue or End the run.'),
+            'FILE'          => _m('Upload the file again in the right format; the next upload replaces this run.'),
             Run::COMMIT     => _m('Continue the run later; if the database keeps refusing, tell its administrator.'),
             default         => '',
         };
