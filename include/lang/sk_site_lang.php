@@ -27,7 +27,7 @@ return [
 
 // modules/site/index.php, row 91
 // modules/site/moddelete.php, row 53
-// modules/site/modedit.php, row 218
+// modules/site/modedit.php, row 220
 "The form has expired; reload the page and try again." => "Platnos\x9D formul\xE1ra vypr\x9Aala; obnovte str\xE1nku a sk\xFAste to znova.", // ai 2026-10
 
 // modules/site/index.php, row 163
@@ -71,7 +71,7 @@ return [
 "View site" => "Zobraz modul",
 
 // modules/site/menu.php, row 55
-// modules/site/modedit.php, row 305
+// modules/site/modedit.php, row 307
 "Site" => "Web", // ai 2026-06
 
 // modules/site/menu.php, row 80
@@ -87,88 +87,88 @@ return [
 "You don't have permissions to delete a site." => "Nem\xE1te pr\xE1vo vymaza\x9D web.", // ai 2026-06
 
 // modules/site/moddelete.php, row 56
-// modules/site/modedit.php, row 119
+// modules/site/modedit.php, row 120
 "Module not found." => "Modul nebol n\xE1jden\xFD.", // ai 2026-06
 
 // modules/site/moddelete.php, row 76
 "Slice successfully deleted, tables are optimized" => "Modul bol vymazan\xFD, tabu\xBEky boly optimalizovan\xE9",
 
-// modules/site/modedit.php, row 115
+// modules/site/modedit.php, row 116
 "You do not have permissions to add slice" => "Nem\xE1te pr\xE1vo prid\xE1va\x9D modul",
 
-// modules/site/modedit.php, row 123
+// modules/site/modedit.php, row 124
 "You do not have permissions to edit this slice" => "Nem\xE1te pr\xE1vo upravova\x9D tento modul",
 
-// modules/site/modedit.php, row 131
+// modules/site/modedit.php, row 132
 "The settings and the other fields of this page were not saved." => "Nastavenia ani ostatn\xE9 polia tejto str\xE1nky neboli ulo\x9Een\xE9.", // ai 2026-10
 
-// modules/site/modedit.php, row 146
+// modules/site/modedit.php, row 147
 "State file" => "Stavov\xFD s\xFAbor", // ai 2026-06
 
-// modules/site/modedit.php, row 147, 313
+// modules/site/modedit.php, row 148, 315
 "Router" => "Router", // ai 2026-10
 
-// modules/site/modedit.php, row 148, 327
+// modules/site/modedit.php, row 149, 336
 "Uses modules" => "Pou\x9E\xEDva moduly", // ai 2026-06
 
-// modules/site/modedit.php, row 158
+// modules/site/modedit.php, row 159
 "You can not use these modules in the site - you have no permission to them: %1" => "Tieto moduly nem\xF4\x9Eete na webe pou\x9Ei\x9D - nem\xE1te k nim opr\xE1vnenie: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 229
+// modules/site/modedit.php, row 231
 "The app store settings were not saved - the store cannot give the site until these errors are fixed:" => "Nastavenia katal\xF3gu aplik\xE1ci\xED neboli ulo\x9Een\xE9 - katal\xF3g web nepon\xFAkne, k\xFDm nebud\xFA opraven\xE9 tieto chyby:", // ai 2026-10
 
-// modules/site/modedit.php, row 292
+// modules/site/modedit.php, row 294
 "Add Site" => "Prida\x9D web", // ai 2026-06
 
-// modules/site/modedit.php, row 292
+// modules/site/modedit.php, row 294
 "Edit Site" => "Upravi\x9D web", // ai 2026-06
 
-// modules/site/modedit.php, row 312
+// modules/site/modedit.php, row 314
 "Used Language File" => "Pou\x9Eit\xFD language s\xFAbor",
 
-// modules/site/modedit.php, row 313
+// modules/site/modedit.php, row 315
 "Use AA_Router_Seo. Otherwise you will use old sitemodule approach with 'control file', which we can't recommend." => "Pou\x9Eite AA_Router_Seo. Inak budete pou\x9E\xEDva\x9D star\xFD pr\xEDstup modulu site s 'riadiacim s\xFAborom', \xE8o neodpor\xFA\xE8ame.", // ai 2026-06
 
-// modules/site/modedit.php, row 314
+// modules/site/modedit.php, row 316
 "Home or State file" => "Domovsk\xE1 str\xE1nka alebo stavov\xFD s\xFAbor", // ai 2026-06
 
-// modules/site/modedit.php, row 314
+// modules/site/modedit.php, row 316
 "For AA_Router_Seo fill the <b>default url</b> (home) - like <em>/en/home</em> or leave it empty<br><br>For older sites without AA_Router_Seo fill in the name of <b>Site control file</b> - will be placed in /modules/site/sites/ directory. The name you specify will be prefixed by 'site_' prefix, so if you for example name the file as 'apc.php', the site control file will be /modules/site/sites/site_apc.php." => "Pre AA_Router_Seo vypl\xF2te <b>v\xFDchodiskov\xFA url</b> (domovsk\xFA str\xE1nku) - napr. <em>/en/home</em>, alebo ponechajte pr\xE1zdne<br><br>Pre star\x9Aie weby bez AA_Router_Seo vypl\xF2te n\xE1zov <b>riadiaceho s\xFAboru webu</b> - bude umiestnen\xFD v adres\xE1ri /modules/site/sites/. K zadan\xE9mu n\xE1zvu sa prid\xE1 predpona 'site_', tak\x9Ee ak s\xFAbor pomenujete napr. 'apc.php', riadiaci s\xFAbor webu bude /modules/site/sites/site_apc.php.", // ai 2026-06
 
-// modules/site/modedit.php, row 332
+// modules/site/modedit.php, row 341
 "Additional setting" => "\xCFal\x9Aie nastavenia", // ai 2026-06
 
-// modules/site/modedit.php, row 337
+// modules/site/modedit.php, row 346
 "App store" => "Katal\xF3g aplik\xE1ci\xED", // ai 2026-10
 
-// modules/site/modedit.php, row 339
+// modules/site/modedit.php, row 348
 "A published site can be installed by any AA from this one - with the slices and Alerts it uses: their templates, fields, views and constants, never the items. Only a superadmin sets this." => "Zverejnen\xFD web si z tohto AA m\xF4\x9Ee nain\x9Atalova\x9D ktor\xE9ko\xBEvek AA - aj s modulmi a Zasielaniami, ktor\xE9 pou\x9E\xEDva: ich \x9Aabl\xF3ny, polo\x9Eky, poh\xBEady a hodnoty, nikdy v\x9Aak spr\xE1vy. Nastavi\x9D to m\xF4\x9Ee len superadmin.", // ai 2026-10
 
-// modules/site/modedit.php, row 343
+// modules/site/modedit.php, row 352
 "The site's modules changed since publishing: %1 - the app store does not give the site until a superadmin approves them." => "Moduly webu sa od zverejnenia zmenili: %1 - katal\xF3g aplik\xE1ci\xED web nepon\xFAkne, k\xFDm ich neschv\xE1li superadmin.", // ai 2026-10
 
-// modules/site/modedit.php, row 344
+// modules/site/modedit.php, row 353
 "Approve the changed modules: %1" => "Schv\xE1li\x9D zmenen\xE9 moduly: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 344
+// modules/site/modedit.php, row 353
 "Their templates, fields, views and constants then go to the app store with the site." => "Ich \x9Aabl\xF3ny, polo\x9Eky, poh\xBEady a hodnoty potom p\xF4jdu do katal\xF3gu aplik\xE1ci\xED spolu s webom.", // ai 2026-10
 
-// modules/site/modedit.php, row 346
+// modules/site/modedit.php, row 355
 "Publish in the app store" => "Zverejni\x9D v katal\xF3gu aplik\xE1ci\xED", // ai 2026-10
 
-// modules/site/modedit.php, row 346
+// modules/site/modedit.php, row 355
 "The published app has no warnings: every warning of its export is an error. A constant group owned by a slice outside every published site stops it too." => "Zverejnen\xE1 aplik\xE1cia nem\xE1 varovania: ka\x9Ed\xE9 varovanie jej exportu je chybou. Zastav\xED ju aj skupina hodn\xF4t, ktor\xFA vlastn\xED modul mimo v\x9Aetk\xFDch zverejnen\xFDch webov.", // ai 2026-10
 
-// modules/site/modedit.php, row 347
+// modules/site/modedit.php, row 356
 "App description" => "Popis aplik\xE1cie", // ai 2026-10
 
-// modules/site/modedit.php, row 347
+// modules/site/modedit.php, row 356
 "What the app does, for the list of the app store." => "\xC8o aplik\xE1cia rob\xED - pre zoznam v katal\xF3gu aplik\xE1ci\xED.", // ai 2026-10
 
-// modules/site/modedit.php, row 348
+// modules/site/modedit.php, row 357
 "App version" => "Verzia aplik\xE1cie", // ai 2026-10
 
-// modules/site/modedit.php, row 348
+// modules/site/modedit.php, row 357
 "Like 1.2.0." => "Napr. 1.2.0.", // ai 2026-10
 
 // modules/site/sitetree.php, row 1005

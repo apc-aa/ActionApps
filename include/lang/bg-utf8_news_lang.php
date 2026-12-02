@@ -18,6 +18,24 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "The views of this slice now work only inside pages." => "Изгледите на тази рубрика вече работят само вътре в страници.", // ai 2026-11
+// "The views of this slice are shown by their own addresses again." => "Изгледите на тази рубрика отново се показват на собствените си адреси.", // ai 2026-11
+// "only inside pages" => "само вътре в страници", // ai 2026-11
+// "The views of this slice work only inside pages and other templates ({view:...}, {view.php?...}). Their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing." => "Изгледите на тази рубрика работят само вътре в страници и други шаблони ({view:...}, {view.php?...}). Собствените им адреси (view.php?vid=..., jsview.php?vid=...) не показват нищо.", // ai 2026-11
+// "Every view of this slice is also shown by its own address (view.php?vid=..., jsview.php?vid=...), unless the view is set otherwise." => "Всеки изглед на тази рубрика се показва и на собствения си адрес (view.php?vid=..., jsview.php?vid=...), освен ако изгледът не е настроен другояче.", // ai 2026-11
+// "Name of the view, usable instead of its number: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (also fview, dview). The name is looked up in the slices of the site or of the page, so a URL that loads view.php directly (lazy, AJAX) still needs the number. Use only small letters and _, starting with a letter." => "Име на изгледа, използваемо вместо номера му: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (също fview, dview). Името се търси в рубриките на сайта или на страницата, затова URL, който зарежда view.php директно (отложено зареждане, AJAX), все пак се нуждае от номера. Използвайте само малки латински букви и _, като започвате с буква.", // ai 2026-11
+// "The conditions of the view, each under its name: a number, or up to 6 small letters and digits. A call gives a condition its value by the name: cmd[]=c-1-value, cmd[]=c-author-value. A name used twice or not allowed is replaced by a number. With more fields in one condition, the condition holds when any of the fields matches. A condition without a value waits for the value of the call - without it, it is left out. A dash in a value of a call is written twice (c-4-2020--05)." => "Условията на изгледа, всяко под своето име: число или до 6 малки букви и цифри. Извикването дава стойност на условието чрез името му: cmd[]=c-1-value, cmd[]=c-author-value. Име, използвано два пъти или непозволено, се заменя с число. При повече полета в едно условие то е изпълнено, когато съвпадне което и да е от полетата. Условие без стойност чака стойността от извикването – без нея се пропуска. Тире в стойност от извикването се пише двойно (c-4-2020--05).", // ai 2026-11
+// "The value a condition works with is in the alias _#C_ followed by the name in capitals, filled with _ to ten characters: _#C_AUTHOR, _#C_1_____. A name whose alias the slice has for a field is replaced by a number. The value may come from the call (a URL): print it as {safe:{_#C_AUTHOR}} - with the inner braces, without them it is not escaped." => "Стойността, с която работи условието, е в алиаса _#C_, следван от името с главни букви, допълнено с _ до десет знака: _#C_AUTHOR, _#C_1_____. Име, чийто алиас рубриката вече използва за поле, се заменя с число. Стойността може да идва от извикването (URL): извеждайте я като {safe:{_#C_AUTHOR}} – с вътрешните скоби; без тях тя не се екранира.", // ai 2026-11
+// "An expression that decides whether the view shows anything. When it gives no text (the rule of {ifset:...}), the view lists nothing, asks the database for no items and shows the code below instead. Empty - always shown. Example: {qs:id} - only when the address has the parameter id. Asked for by its own address (view.php), a view with a condition is not stored in the page cache." => "Израз, който решава дали изгледът показва нещо. Когато не дава текст (правилото на {ifset:...}), изгледът не показва нищо, не иска статии от базата данни и вместо това показва кода по-долу. Празно – показва се винаги. Пример: {qs:id} – само когато адресът съдържа параметъра id. Когато е поискан на собствения си адрес (view.php), изглед с условие не се съхранява в кеша на страниците.", // ai 2026-11
+// "Be careful with this. It really logs every view use! Good for debugging and checking, if disabled view is not used anymore..." => "Внимавайте с това. Наистина се записва всяка употреба на изгледа! Полезно за дебъгване и за проверка дали изключеният изглед вече не се използва...", // ai 2026-06
+// "For a view you think nobody uses. It works as before; its first use is written to the log (\"Last from log\" below shows when and on which page) and unchecks this box. A view still checked after some months is safe to disable or delete. A page served from the cache does not use the view." => "За изглед, който според Вас никой не използва. Работи както досега; първото му използване се записва в дневника („Последно от дневника“ по-долу показва кога и на коя страница) и премахва отметката от това поле. Изглед, който е все още отметнат след няколко месеца, може спокойно да бъде изключен или изтрит. Страница, обслужена от кеша, не използва изгледа.", // ai 2026-11
+// "The output is never stored in the page cache, so every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. A whole page that includes such a view is not cached either, so it is slower for every visitor." => "Изходът никога не се съхранява в кеша на страниците, затова всяка заявка изпълнява изгледа отново – за изглед, който прави нещо (изпраща имейл, брои) или трябва винаги да е актуален. Цяла страница, която включва такъв изглед, също не се кешира, затова е по-бавна за всеки посетител.", // ai 2026-11
+// "The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. The same can be set for all views of the slice on the list of views, or for all slices of a site in the settings of the site. A refused call is listed in State Check." => "Изгледът работи само вътре в страници и други шаблони ({view:...}, {view.php?...}). Собственият му адрес (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) не показва нищо и връща 404. Не го отмятайте за изглед, който страница зарежда чрез адреса му (AJAX, отложено зареждане, включване в .shtml страница), нито за RSS и други канали. Същото може да се зададе за всички изгледи на рубриката в списъка с изгледи или за всички рубрики на сайт в настройките на сайта. Отказаното извикване се показва в „Проверка на състоянието“.", // ai 2026-11
+// "if 'Accept {xpage}', no need to pass page-{xpage} param to the view<br>if 'Use infinite...' the invisible scroller is added to the view and the content is loaded by AJAX by observing the scroll position" => "при 'Приемане на {xpage}' не е нужно да подавате на изгледа параметъра page-{xpage}<br>при 'Използване на безкрайно...' към изгледа се добавя невидим скролер и съдържанието се зарежда чрез AJAX според позицията на превъртане", // ai 2026-06
+// "use {#} if you do not want print anything" => "използвайте {#}, ако не искате да се извежда нищо", // ai 2026-06
+// "Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, its slice or a site using the slice lets views work only inside pages - with the page that asked." => "Показва изгледите, които view.php или jsview.php е трябвало да покаже през последните 30 дни, но не ги е показал, защото изгледът, рубриката му или сайт, използващ рубриката, позволява изгледите да работят само вътре в страници – заедно със страницата, която ги е поискала.", // ai 2026-11
+// "the slice %1 (list of its views)" => "рубриката %1 (списък с изгледите ѝ)", // ai 2026-11
+// "Views of the slice" => "Изгледи на рубриката", // ai 2026-11
 // "e.g. %1" => "напр. %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "Ако е отметнато – посещение на „Алтернативен URL“ се пренасочва трайно (301) към същата страница на URL на сайта, така че всяка страница има един адрес. Изпращането на формуляри (POST) не се пренасочва. Формата с www. на URL на сайта се оставя на уеб сървъра.", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "Всяка задача е отделно изпълнение; изпълненията вървят паралелно, без определен ред. Всяко AA изпълнява задачата от своята версия; AA, което я няма, съобщава това.", // ai 2026-11
@@ -232,7 +250,6 @@ return [
 "never" => "никога", // ai 2026-06
 
 // admin/aa_cron.php, row 100
-// admin/se_views.php, row 139
 // include/field.class.php, row 770
 // src/Util/Adminlink.php, row 31
 "disabled" => "изключено", // ai 2026-06
@@ -318,7 +335,6 @@ return [
 // admin/se_profile.php, row 75
 // admin/se_sets.php, row 82
 // admin/se_users.php, row 161
-// admin/se_views.php, row 86
 // admin/search_replace.php, row 122
 // admin/slicedel2.php, row 70
 // admin/slicedit.php, row 194
@@ -327,7 +343,7 @@ return [
 // admin/um_passkeys.php, row 73
 // admin/um_passwd.php, row 80
 // admin/um_uedit.php, row 123
-// admin/write_mail.php, row 129
+// admin/write_mail.php, row 131
 // central/appstore.php, row 67
 // central/installapp.php, row 139, 140
 // central/optimize.php, row 76
@@ -397,8 +413,8 @@ return [
 // admin/console.php, row 66
 // admin/se_fields.php, row 384
 // admin/se_statistics.php, row 82
-// admin/se_views.php, row 165
-// include/formutil.php, row 1479, 1482, 2068
+// admin/se_views.php, row 175
+// include/formutil.php, row 1479, 1482, 2071
 // src/Widget/FilWidget.php, row 157, 243
 // src/Widget/FldWidget.php, row 156
 "Show" => "Покажи", // ai 2026-06
@@ -474,11 +490,12 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 109
 // src/Optimize/CheckUploadRefusals.php, row 106
 // src/Optimize/CheckUserAliasFunctionLog.php, row 75
-// src/Optimize/CheckViewDirectRefusals.php, row 105
+// src/Optimize/CheckViewDirectRefusals.php, row 102
 // src/Optimize/CheckViewSliceRefusals.php, row 167, 199
 "Log rows" => "Записи в дневника", // ai 2026-10
 
 // admin/aa_security.php, row 140
+// src/Manageraction/View_Flag.php, row 54
 "On" => "Включено", // ai 2026-10
 
 // admin/aa_security.php, row 143
@@ -797,7 +814,7 @@ return [
 // admin/se_forms.php, row 50
 // admin/se_taskmanager.php, row 77
 // admin/se_tasks.php, row 44
-// include/metabase.class.php, row 1672
+// include/metabase.class.php, row 1676
 "Manage %1" => "Управление на %1", // ai 2026-06
 
 // admin/aa_tasks.php, row 46
@@ -845,7 +862,7 @@ return [
 // include/itemfunc.php, row 197
 // include/logs.php, row 1229
 // include/menu.php, row 134
-// include/slice.class.php, row 649
+// include/slice.class.php, row 647
 // include/sliceadd.php, row 54, 79
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
@@ -854,7 +871,7 @@ return [
 // src/Optimize/CheckDiscussionRefusals.php, row 74
 // src/Optimize/CheckFileReadRefusals.php, row 79
 // src/Optimize/CheckFormRobotRefusals.php, row 74
-// src/Optimize/CheckImports.php, row 390
+// src/Optimize/CheckImports.php, row 400
 // src/Optimize/CheckIsdsRegistry.php, row 179
 // src/Optimize/CheckIsdsViews.php, row 163
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 87
@@ -1020,9 +1037,9 @@ return [
 "ActionApps Anonymous form" => "Анонимен формуляр на ActionApps", // ai 2026-06
 
 // admin/anonym_wizard.php, row 129
-// admin/write_mail.php, row 306
+// admin/write_mail.php, row 311
 // include/menu_util.php, row 630
-// include/stringexpand.php, row 10309, 10388
+// include/stringexpand.php, row 10322, 10401
 "Send" => "Изпрати", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1091,6 +1108,7 @@ return [
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
+// src/Search/ConditionsInput.php, row 35, 54
 // src/Util/ChangesMonitor.php, row 450
 "Field" => "Поле", // ai 2026-06
 
@@ -1103,7 +1121,7 @@ return [
 // include/constants.php, row 458
 // include/modutils.php, row 146
 // src/Central/FindingText.php, row 186, 192
-// src/Optimize/CheckImports.php, row 220
+// src/Optimize/CheckImports.php, row 230
 "Id" => "ID", // ai 2026-06
 
 // admin/anonym_wizard.php, row 224
@@ -1128,8 +1146,8 @@ return [
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
 // include/stringexpand.php, row 99
-// src/Import/DetailPage.php, row 1076, 1142
-// src/Optimize/CheckImports.php, row 239, 241
+// src/Import/DetailPage.php, row 1101, 1167
+// src/Optimize/CheckImports.php, row 249, 251
 "Code" => "Код", // ai 2026-06
 
 // admin/console.php, row 71
@@ -1205,7 +1223,7 @@ return [
 
 // admin/discedit.php, row 170
 // admin/related_sel.php, row 170
-// admin/se_views.php, row 153
+// admin/se_views.php, row 161
 // src/Import/DetailPage.php, row 337
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
@@ -1216,18 +1234,18 @@ return [
 
 // admin/discedit.php, row 199
 // admin/prev_navigation.php, row 47
-// admin/se_views.php, row 164
+// admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
 // admin/um_uedit.php, row 277
 // include/field.class.php, row 752
 // include/filedit.php, row 113
-// include/formutil.php, row 1825, 3435
-// include/metabase.class.php, row 1614
+// include/formutil.php, row 1828, 3440
+// include/metabase.class.php, row 1618
 // include/mlx.php, row 371
 // include/statestore.php, row 1208
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 155
-// src/Optimize/CheckImports.php, row 215
+// src/Optimize/CheckImports.php, row 225
 // src/Util/Notes.php, row 136
 "Edit" => "Редактиране", // ai 2026-06
 
@@ -1238,14 +1256,14 @@ return [
 // admin/se_inter_export.php, row 132
 // admin/se_inter_import.php, row 82, 103
 // admin/se_showif.php, row 187
-// admin/se_views.php, row 167
+// admin/se_views.php, row 177
 // admin/slicedel.php, row 71
 // admin/um_gedit.php, row 237
 // admin/um_passkeys.php, row 158
 // admin/um_uedit.php, row 280
 // central/include/actionapps.class.php, row 274
 // include/field.class.php, row 756
-// include/formutil.php, row 1836, 1973
+// include/formutil.php, row 1839, 1976
 // include/menu_util.php, row 61
 // include/profile.php, row 70
 // include/searchbar.class.php, row 1126
@@ -1269,7 +1287,7 @@ return [
 "Delete All Unhidden" => "Изтрий всички нескрити", // ai 2026-06
 
 // admin/discedit2.php, row 111, 166
-// admin/write_mail.php, row 135, 283
+// admin/write_mail.php, row 137, 285
 // include/logs.php, row 1076
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
@@ -1540,7 +1558,7 @@ return [
 // admin/se_admin.php, row 101
 // admin/se_compact.php, row 128
 // admin/se_fulltext.php, row 107
-// admin/se_view.php, row 175, 405
+// admin/se_view.php, row 175, 421
 "Can't change slice settings" => "Настройките на рубриката не могат да бъдат променени", // ai 2026-06
 
 // admin/se_admin.php, row 113
@@ -1594,7 +1612,7 @@ return [
 // admin/se_admin.php, row 241
 // admin/se_compact.php, row 269
 // admin/se_fulltext.php, row 232
-// admin/se_view.php, row 663
+// admin/se_view.php, row 701
 "Use these aliases for database fields" => "Използвайте тези алиаси за полетата от базата данни", // ai 2026-06
 
 // admin/se_compact.php, row 84
@@ -1682,7 +1700,7 @@ return [
 // admin/se_constant.php, row 189, 392
 // admin/se_showif.php, row 162
 // admin/se_users.php, row 205
-// admin/se_views.php, row 151
+// admin/se_views.php, row 157
 // admin/um_gedit.php, row 316, 319
 // admin/um_passkeys.php, row 149, 153
 // central/installapp.php, row 831, 846
@@ -1694,10 +1712,11 @@ return [
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
 // src/AA_Plannedtask.php, row 182
-// src/Import/DetailCatalog.php, row 169
+// src/Import/DetailCatalog.php, row 170
 // src/Optimize/AbstractOptimize.php, row 176
 // src/Optimize/CheckRequiredSettings.php, row 69
 // src/Optimize/CheckServerRefusals.php, row 67
+// src/Search/ConditionsInput.php, row 35
 "Name" => "Име", // ai 2026-06
 
 // admin/se_constant.php, row 190, 393
@@ -1708,6 +1727,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
+// src/Search/ConditionsInput.php, row 36, 64
 "Value" => "Стойност", // ai 2026-06
 
 // admin/se_constant.php, row 191, 394
@@ -1853,6 +1873,7 @@ return [
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
 // include/logs.php, row 1246
+// src/Import/UploadPage.php, row 252
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
 // src/Optimize/CheckIsdsAccounts.php, row 262, 331
@@ -1939,11 +1960,11 @@ return [
 
 // admin/se_csv_import2.php, row 449
 // admin/search_replace.php, row 207
-// include/metabase.class.php, row 1639
+// include/metabase.class.php, row 1643
 // include/statestore.php, row 1146, 1483
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 136, 166
-// src/Import/DetailCatalog.php, row 169
+// src/Import/DetailCatalog.php, row 170
 // src/Optimize/CheckIsdsAccounts.php, row 203
 "Action" => "Действие", // ai 2026-06
 
@@ -2015,23 +2036,29 @@ return [
 "Admin - Import CSV (2/2) - Mapping and Actions" => "Админ - Импорт на CSV (2/2) - Съпоставяне и действия", // ai 2026-06
 
 // admin/se_dataimport.php, row 59
-// admin/se_dataimports.php, row 35
+// admin/se_dataimports.php, row 41
 "You do not have permissions to manage the imports of this slice" => "Нямате право да управлявате импортите на тази рубрика", // ai 2026-10
 
 // admin/se_dataimport.php, row 66
+// src/Import/UploadPage.php, row 203
 "There is no such import in this slice." => "В тази рубрика няма такъв импорт.", // ai 2026-10
 
 // admin/se_dataimport.php, row 77
+// src/Import/UploadPage.php, row 297
 "Import: %1" => "Импорт: %1", // ai 2026-10
 
-// admin/se_dataimports.php, row 40
+// admin/se_dataimports.php, row 63
+"An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "Импортът попълва рубриката с данни от друг източник – веднага или чрез планирана задача. Бутонът „Изпълни“ го стартира; импортът продължава във фонов режим, а в детайлите му виждате как протича.", // ai 2026-10
+
+// admin/se_dataimports.php, row 76
+// src/Import/DetailPage.php, row 556
+"No such run of this import." => "Няма такова изпълнение на този импорт.", // ai 2026-10
+
+// admin/se_dataimports.php, row 84
 // include/menu.php, row 157
 // include/menu_util.php, row 92
-// src/Optimize/CheckImports.php, row 35, 215
+// src/Optimize/CheckImports.php, row 36, 225
 "Imports" => "Импорти", // ai 2026-10
-
-// admin/se_dataimports.php, row 41
-"An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "Импортът попълва рубриката с данни от друг източник – веднага или чрез планирана задача. Бутонът „Изпълни“ го стартира; импортът продължава във фонов режим, а в детайлите му виждате как протича.", // ai 2026-10
 
 // admin/se_export.php, row 79
 "You do not have permissions to export" => "Нямате право да експортирате", // ai 2026-06
@@ -2099,7 +2126,7 @@ return [
 // admin/se_export.php, row 164
 // admin/se_history.php, row 142
 // admin/se_users.php, row 205
-// admin/se_views.php, row 152
+// admin/se_views.php, row 158
 // admin/sliceexp_text.php, row 365
 // central/installapp.php, row 831, 1271
 // include/exporter.class.php, row 537
@@ -2134,6 +2161,7 @@ return [
 "conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "условията са във формата \"d-...\" или \"conds[]\" - например:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (операторът по подразбиране тук е RLIKE!)", // ai 2026-06
 
 // admin/se_export.php, row 168
+// admin/se_view.php, row 583
 // include/exporter.class.php, row 554
 // include/searchlib.php, row 1175
 "Sort" => "Сортиране", // ai 2026-06
@@ -2235,7 +2263,6 @@ return [
 "Required" => "Задължително", // ai 2026-06
 
 // admin/se_fields.php, row 386
-// admin/se_view.php, row 232
 // include/stringexpand.php, row 113
 "Aliases" => "Алиаси", // ai 2026-06
 
@@ -2255,9 +2282,9 @@ return [
 // admin/um_gedit.php, row 297
 // admin/um_uedit.php, row 411
 // central/include/actionapps.class.php, row 279
-// include/formutil.php, row 206, 2993
+// include/formutil.php, row 206, 2998
 // modules/jump/modedit.php, row 193
-// src/Import/DetailCatalog.php, row 179
+// src/Import/DetailCatalog.php, row 180
 "Update" => "Обнови", // ai 2026-06
 
 // admin/se_filters.php, row 174
@@ -2351,7 +2378,7 @@ return [
 
 // admin/se_history.php, row 144
 // src/AA_Plannedtask.php, row 182
-// src/Optimize/CheckImports.php, row 290
+// src/Optimize/CheckImports.php, row 300
 // src/Optimize/CheckQueue.php, row 88, 98
 "Time" => "Време", // ai 2026-06
 
@@ -2441,8 +2468,8 @@ return [
 "Update & Edit" => "Обнови и редактирай", // ai 2026-06
 
 // admin/se_inputform.php, row 394
-// admin/se_view.php, row 562
-// include/slice.class.php, row 1500
+// admin/se_view.php, row 560
+// include/slice.class.php, row 1493
 "Show History" => "Покажи историята", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2463,7 +2490,7 @@ return [
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
 // include/logs.php, row 641
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Параметри", // ai 2026-06
 
@@ -2494,7 +2521,7 @@ return [
 // admin/se_inputform.php, row 475
 // admin/sliceimp.php, row 436
 // include/form.class.php, row 474, 476
-// include/formutil.php, row 225, 3003
+// include/formutil.php, row 225, 3008
 "Insert" => "Вмъкни", // ai 2026-06
 
 // admin/se_inputform.php, row 478
@@ -2595,7 +2622,7 @@ return [
 // admin/se_inter_import.php, row 103
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailConfig.php, row 283
 // src/Import/DetailPage.php, row 401
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
@@ -3185,7 +3212,7 @@ return [
 "Save the changes to this condition. They apply to every field that uses it." => "Запишете промените в това условие. Те важат за всяко поле, което го използва.", // ai 2026-11
 
 // admin/se_showif.php, row 186
-// admin/se_view.php, row 563
+// admin/se_view.php, row 561
 "Save as new" => "Запази като нов", // ai 2026-06
 
 // admin/se_showif.php, row 186
@@ -3198,7 +3225,7 @@ return [
 "Delete the condition? The fields that use it will be shown always." => "Да се изтрие ли условието? Полетата, които го използват, ще се показват винаги.", // ai 2026-11
 
 // admin/se_showif.php, row 191
-// include/formutil.php, row 223, 228, 3016, 3020
+// include/formutil.php, row 223, 228, 3021, 3025
 // include/searchbar.class.php, row 771
 // src/Widget/LupWidget.php, row 118
 "Cancel" => "Отказ", // ai 2026-06
@@ -3331,6 +3358,9 @@ return [
 // admin/se_view.php, row 208
 "grouping by an alias is slow as well - the alias is computed for all the items of the listing" => "групирането по алиас също е бавно – алиасът се изчислява за всички статии от списъка", // ai 2026-11
 
+// admin/se_view.php, row 232
+"Aliases (careful - slow)" => "Алиаси (внимание – бавно)", // ai 2026-12
+
 // admin/se_view.php, row 245
 "Ascending (numeric)" => "Възходящо (числово)", // ai 2026-06
 
@@ -3340,112 +3370,135 @@ return [
 // admin/se_view.php, row 250
 "you can sort items by alias instead of fields, but it is very slow (computed for all the items)" => "можете да сортирате статиите по алиас вместо по полета, но е много бавно (изчислява се за всички статии)", // ai 2026-06
 
-// admin/se_view.php, row 314
-// admin/se_views.php, row 57
+// admin/se_view.php, row 297
+// src/Util/Paramwizard.php, row 175
+"more" => "още", // ai 2026-11
+
+// admin/se_view.php, row 323
+// admin/se_views.php, row 54
+// src/Manageraction/View_Flag.php, row 62
 "You do not have permission to change views" => "Нямате право да променяте изгледи", // ai 2026-06
 
-// admin/se_view.php, row 352
+// admin/se_view.php, row 368
 "A condition was not read - its field or operator is not allowed here - so the view was not saved. The conditions are shown as they are stored." => "Едно от условията не беше прочетено – полето или операторът му не са разрешени тук – затова изгледът не беше записан. Условията са показани така, както са съхранени.", // ai 2026-11
 
-// admin/se_view.php, row 409
+// admin/se_view.php, row 425
 // admin/sliceimp_xml.php, row 260
 "Can't insert into view." => "Не може да се вмъкне в изгледа.", // ai 2026-06
 
-// admin/se_view.php, row 424
+// admin/se_view.php, row 440
 "View successfully changed" => "Изгледът е успешно променен", // ai 2026-06
 
-// admin/se_view.php, row 549
-// admin/se_views.php, row 117
+// admin/se_view.php, row 551
+// admin/se_views.php, row 104
 "Admin - design View" => "Администрация - дизайн на Изглед", // ai 2026-06
 
-// admin/se_view.php, row 571
+// admin/se_view.php, row 569
 "Defined Views" => "Дефинирани изгледи", // ai 2026-06
 
-// admin/se_view.php, row 607
-// admin/se_views.php, row 165
+// admin/se_view.php, row 583
+"Grouping" => "Групиране", // ai 2026-12
+
+// admin/se_view.php, row 583
+// include/constants.php, row 909
+"Calendar" => "Календар", // ai 2026-06
+
+// admin/se_view.php, row 583
+// src/Optimize/CheckAlerts.php, row 173
+"Selection" => "Избор", // ai 2026-11
+
+// admin/se_view.php, row 583
+// include/constants.php, row 660
+"Show only if" => "Показвай само ако", // ai 2026-11
+
+// admin/se_view.php, row 583
+// include/menu_util.php, row 632
+// src/Import/Definition.php, row 87
+"Settings" => "Настройки", // ai 2026-06
+
+// admin/se_view.php, row 594
+// include/searchbar.class.php, row 54
+// src/AA_Plannedtask.php, row 72, 182
+"Condition" => "Условие", // ai 2026-06
+
+// admin/se_view.php, row 644
+// admin/se_views.php, row 175
 "show this view" => "покажи този изглед", // ai 2026-06
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1811, 1889, 1893, 1895
+// include/slice.class.php, row 1877, 1881, 1883
 // include/stringexpand.php, row 1891
 "No" => "Не", // ai 2026-06
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 "Accept {xpage}" => "Приемане на {xpage}", // ai 2026-06
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 "Use infinite scrolling" => "Използване на безкрайно превъртане", // ai 2026-06
 
-// admin/se_view.php, row 681
+// admin/se_view.php, row 719
 "To include view in your sitemodule webpage use" => "За включване на изгледа в страница на site модула използвайте", // ai 2026-06
 
-// admin/se_view.php, row 687
+// admin/se_view.php, row 725
 "See documentation" => "Вижте документацията", // ai 2026-06
 
-// admin/se_view.php, row 691
+// admin/se_view.php, row 729
 "Last from log" => "Последно от дневника", // ai 2026-06
 
-// admin/se_views.php, row 74
+// admin/se_views.php, row 71
 "View successfully deleted" => "Изгледът е успешно изтрит", // ai 2026-06
 
-// admin/se_views.php, row 76
+// admin/se_views.php, row 73
 "The view was not found in this slice." => "Изгледът не е намерен в тази рубрика.", // ai 2026-10
 
-// admin/se_views.php, row 84
-"The views of this slice now work only inside pages." => "Изгледите на тази рубрика вече работят само вътре в страници.", // ai 2026-11
+// admin/se_views.php, row 131
+"conditional" => "условен", // ai 2026-12
 
-// admin/se_views.php, row 84
-"The views of this slice are shown by their own addresses again." => "Изгледите на тази рубрика отново се показват на собствените си адреси.", // ai 2026-11
+// admin/se_views.php, row 132
+"not cached" => "без кеширане", // ai 2026-12
 
-// admin/se_views.php, row 139
+// admin/se_views.php, row 133
 "not used since marked" => "неизползван от маркирането", // ai 2026-11
 
-// admin/se_views.php, row 139
-"only inside pages" => "само вътре в страници", // ai 2026-11
+// admin/se_views.php, row 159, 171
+// include/constants.php, row 667
+"Disabled view" => "Изключен изглед", // ai 2026-06
 
-// admin/se_views.php, row 166, 255
+// admin/se_views.php, row 160, 172
+// include/constants.php, row 681
+"Only inside pages" => "Само вътре в страници", // ai 2026-11
+
+// admin/se_views.php, row 176, 261
 "Create new view from this one" => "Създаване на нов изглед от този", // ai 2026-06
 
-// admin/se_views.php, row 166, 235, 255
-// include/formutil.php, row 1822, 1829
-// src/Import/DetailPage.php, row 353, 706
+// admin/se_views.php, row 176, 241, 261
+// include/formutil.php, row 1825, 1832
+// src/Import/DetailPage.php, row 353, 724
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Нов", // ai 2026-06
 
-// admin/se_views.php, row 167
+// admin/se_views.php, row 177
 "Are you sure you want to delete selected view?" => "Наистина ли искате да изтриете избрания изглед?", // ai 2026-06
 
-// admin/se_views.php, row 200
-// include/slice.class.php, row 1811, 1893
+// admin/se_views.php, row 210
+// include/slice.class.php, row 1881
 "Views only inside pages" => "Изгледи само вътре в страници", // ai 2026-11
 
-// admin/se_views.php, row 202
-"The views of this slice work only inside pages and other templates ({view:...}, {view.php?...}). Their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing." => "Изгледите на тази рубрика работят само вътре в страници и други шаблони ({view:...}, {view.php?...}). Собствените им адреси (view.php?vid=..., jsview.php?vid=...) не показват нищо.", // ai 2026-11
-
-// admin/se_views.php, row 203
-"Every view of this slice is also shown by its own address (view.php?vid=..., jsview.php?vid=...), unless the view is set otherwise." => "Всеки изглед на тази рубрика се показва и на собствения си адрес (view.php?vid=..., jsview.php?vid=...), освен ако изгледът не е настроен другояче.", // ai 2026-11
-
-// admin/se_views.php, row 204
+// admin/se_views.php, row 211
 "The site %1 uses this slice and lets views work only inside pages, so the addresses show nothing whatever is set here." => "Сайтът %1 използва тази рубрика и позволява изгледите да работят само вътре в страници, затова адресите не показват нищо, независимо от настройката тук.", // ai 2026-11
 
-// admin/se_views.php, row 205
+// admin/se_views.php, row 212
 "Before you switch it on, check that no page loads a view of this slice by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is one of the views. A refused call is listed in State Check." => "Преди да го включите, проверете дали никоя страница не зарежда изглед на тази рубрика чрез адреса му (AJAX, отложено зареждане, включване в .shtml страница) и дали никой RSS или друг канал не е някой от изгледите. Отказаното извикване се показва в „Проверка на състоянието“.", // ai 2026-11
 
-// admin/se_views.php, row 206
-"Show views by their addresses again" => "Покажи изгледите отново на адресите им", // ai 2026-11
-
-// admin/se_views.php, row 206
-"Let views work only inside pages" => "Ограничи изгледите само до страници", // ai 2026-11
-
-// admin/se_views.php, row 225
+// admin/se_views.php, row 231
 "Create new view" => "Създаване на нов изглед", // ai 2026-06
 
-// admin/se_views.php, row 228
+// admin/se_views.php, row 234
 "by&nbsp;type:" => "по&nbsp;тип:", // ai 2026-06
 
-// admin/se_views.php, row 240
+// admin/se_views.php, row 246
 "by&nbsp;template:" => "по&nbsp;шаблон:", // ai 2026-06
 
 // admin/search_replace.php, row 81, 127
@@ -3462,12 +3515,12 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 832
-// include/slice.class.php, row 751
+// include/slice.class.php, row 734
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Статии", // ai 2026-06
 
 // admin/search_replace.php, row 189
-// admin/write_mail.php, row 273
+// admin/write_mail.php, row 275
 "Stored searches for " => "Запазени търсения за ", // ai 2026-06
 
 // admin/search_replace.php, row 191
@@ -3494,7 +3547,7 @@ return [
 
 // admin/search_replace.php, row 213
 // admin/usershow.php, row 179
-// admin/write_mail.php, row 307
+// admin/write_mail.php, row 312
 // src/Widget/RichtextMarkup.php, row 87
 "Close" => "Затвори", // ai 2026-06
 
@@ -3521,7 +3574,7 @@ return [
 "Password" => "Парола", // ai 2026-06
 
 // admin/setup.php, row 104, 242
-// include/formutil.php, row 2248
+// include/formutil.php, row 2251
 "Retype Password" => "Повторете паролата", // ai 2026-06
 
 // admin/setup.php, row 105, 244
@@ -3592,11 +3645,11 @@ return [
 // admin/sliceadd.php, row 95
 // admin/um_gedit.php, row 290
 // admin/um_uedit.php, row 401
-// include/formutil.php, row 1819
+// include/formutil.php, row 1822
 // include/mlx.php, row 375
 // include/profile.php, row 171
 // include/sliceadd.php, row 71, 85
-// src/Import/DetailCatalog.php, row 179
+// src/Import/DetailCatalog.php, row 180
 // src/Manager.php, row 239, 1268
 "Add" => "Добави", // ai 2026-06
 
@@ -3653,7 +3706,7 @@ return [
 "Hold bin" => "Изчакващи", // ai 2026-06
 
 // admin/slicedit.php, row 159
-// include/formutil.php, row 3349
+// include/formutil.php, row 3354
 // src/Central/FindingText.php, row 417
 "All items" => "Всички статии", // ai 2026-06
 
@@ -4117,7 +4170,7 @@ return [
 "Added" => "Добавен", // ai 2026-11
 
 // admin/um_passkeys.php, row 149
-// include/formutil.php, row 3341
+// include/formutil.php, row 3346
 "Last used" => "Последно използвано", // ai 2026-06
 
 // admin/um_passkeys.php, row 149
@@ -4269,111 +4322,111 @@ return [
 // admin/usershow.php, row 122
 "Show selected users" => "Показване на избраните потребители", // ai 2026-06
 
-// admin/write_mail.php, row 136, 290
+// admin/write_mail.php, row 138, 295
 // include/mail.php, row 752
 "Body" => "Текст", // ai 2026-06
 
-// admin/write_mail.php, row 137, 291
+// admin/write_mail.php, row 139, 296
 "From (email)" => "От (имейл)", // ai 2026-06
 
-// admin/write_mail.php, row 138, 292
+// admin/write_mail.php, row 140, 297
 // include/mail.php, row 754
 "Reply to (email)" => "Отговор до (имейл)", // ai 2026-06
 
-// admin/write_mail.php, row 139, 293
+// admin/write_mail.php, row 141, 298
 // include/mail.php, row 755
 "Errors to (email)" => "Грешки до (имейл)", // ai 2026-06
 
-// admin/write_mail.php, row 140, 294
+// admin/write_mail.php, row 142, 299
 "Sender (email)" => "Подател (имейл)", // ai 2026-06
 
-// admin/write_mail.php, row 141, 295
+// admin/write_mail.php, row 143, 300
 // include/mail.php, row 746
 "Language (charset)" => "Език (кодировка)", // ai 2026-06
 
-// admin/write_mail.php, row 142, 296
+// admin/write_mail.php, row 144, 301
 // include/mail.php, row 744
 "Use HTML" => "Използване на HTML", // ai 2026-06
 
-// admin/write_mail.php, row 143, 287
+// admin/write_mail.php, row 145, 291, 292
 "Email template" => "Шаблон за имейл", // ai 2026-06
 
-// admin/write_mail.php, row 170
+// admin/write_mail.php, row 172
 "Manually selected" => "Избрани ръчно", // ai 2026-06
 
-// admin/write_mail.php, row 176
+// admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 385
+// src/Import/DetailConfig.php, row 386
 "Filter" => "Филтър", // ai 2026-06
 
-// admin/write_mail.php, row 201
+// admin/write_mail.php, row 203
 "This email (the same subject and text) already went to the same group on %1, to %2 recipients. If it should go out once more, tick \"%3\" and send it." => "Този имейл (същата тема и текст) вече е изпратен на същата група на %1 (получатели: %2). Ако трябва да бъде изпратен още веднъж, отметнете „%3“ и го изпратете.", // ai 2026-11
 
-// admin/write_mail.php, row 201, 301
+// admin/write_mail.php, row 203, 306
 "Send again" => "Изпрати отново", // ai 2026-11
 
-// admin/write_mail.php, row 208
+// admin/write_mail.php, row 210
 "No template set (which is strange - template was just written to the database)" => "Не е зададен шаблон (което е странно - шаблонът току-що беше записан в базата данни)", // ai 2026-06
 
-// admin/write_mail.php, row 217
+// admin/write_mail.php, row 219
 "Email successfully sent (Users: %1, Emails sent (valid e-mails...): %2, template id: %3)" => "Имейлът е успешно изпратен (Потребители: %1, Изпратени имейли (валидни адреси...): %2, ID на шаблон: %3)", // ai 2026-06
 
-// admin/write_mail.php, row 231
+// admin/write_mail.php, row 233
 "The email is queued for %1 recipients. AA sends it in the background, so the first copies may take several minutes to arrive." => "Имейлът е поставен в опашка (получатели: %1). AA го изпраща във фонов режим, затова първите копия може да пристигнат след няколко минути.", // ai 2026-11
 
-// admin/write_mail.php, row 231
+// admin/write_mail.php, row 233
 "You can close the window and log out; it does not stop the sending." => "Можете да затворите прозореца и да излезете; това не спира изпращането.", // ai 2026-11
 
-// admin/write_mail.php, row 232
+// admin/write_mail.php, row 234
 "The selected group has no recipients - nothing was sent." => "Избраната група няма получатели – нищо не е изпратено.", // ai 2026-11
 
-// admin/write_mail.php, row 239
+// admin/write_mail.php, row 241
 "Can't update email template" => "Шаблонът за имейл не може да бъде актуализиран", // ai 2026-06
 
-// admin/write_mail.php, row 246
+// admin/write_mail.php, row 248
 "Bulk Email Wizard" => "Помощник за масов имейл", // ai 2026-06
 
-// admin/write_mail.php, row 247
+// admin/write_mail.php, row 249
 "Write email to users" => "Писане на имейл до потребителите", // ai 2026-06
 
-// admin/write_mail.php, row 266
+// admin/write_mail.php, row 268
 "Send this email to other recipients" => "Изпращане на този имейл до други получатели", // ai 2026-11
 
-// admin/write_mail.php, row 273
+// admin/write_mail.php, row 275
 // include/logs.php, row 1075
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "Получатели", // ai 2026-06
 
-// admin/write_mail.php, row 275
+// admin/write_mail.php, row 277
 "View Recipients" => "Преглед на получателите", // ai 2026-06
 
-// admin/write_mail.php, row 276
+// admin/write_mail.php, row 278
 "Selected users" => "Избрани потребители", // ai 2026-06
 
-// admin/write_mail.php, row 277
+// admin/write_mail.php, row 279
 "Test email address(es)" => "Тестов имейл адрес(и)", // ai 2026-06
 
-// admin/write_mail.php, row 281
+// admin/write_mail.php, row 283
 "Write the email" => "Напишете имейла", // ai 2026-06
 
-// admin/write_mail.php, row 296
+// admin/write_mail.php, row 301
 // include/sliceadd.php, row 93
 // src/Optimize/CheckPhpFatals.php, row 66
 "no" => "не", // ai 2026-06
 
-// admin/write_mail.php, row 296
+// admin/write_mail.php, row 301
 // include/sliceadd.php, row 93
 // src/Optimize/CheckPhpFatals.php, row 66
 "yes" => "да", // ai 2026-06
 
-// admin/write_mail.php, row 297
+// admin/write_mail.php, row 302
 "Attachment 1" => "Прикачен файл 1", // ai 2026-06
 
-// admin/write_mail.php, row 298
+// admin/write_mail.php, row 303
 "Attachment 2" => "Прикачен файл 2", // ai 2026-06
 
-// admin/write_mail.php, row 299
+// admin/write_mail.php, row 304
 "Attachment 3" => "Прикачен файл 3", // ai 2026-06
 
 // admin/xmlclient.php, row 130
@@ -4428,7 +4481,7 @@ return [
 // central/installapp.php, row 1357
 // include/menu.php, row 235
 // include/menu_util.php, row 449, 759
-// include/slice.class.php, row 1589
+// include/slice.class.php, row 1583
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4573,8 +4626,8 @@ return [
 // include/feeding.php, row 452, 488
 // include/logs.php, row 1218
 // src/Import/Definition.php, row 86, 114
-// src/Import/DetailConfig.php, row 171, 185
-// src/Optimize/CheckImports.php, row 177, 179
+// src/Import/DetailConfig.php, row 172, 186
+// src/Optimize/CheckImports.php, row 186, 188
 // src/Widget/RichtextMarkup.php, row 84
 "Source" => "Източник", // ai 2026-06
 
@@ -4600,7 +4653,7 @@ return [
 "slices and Alerts" => "рубрики и известия", // ai 2026-10
 
 // central/installapp.php, row 484, 1357
-// include/slice.class.php, row 1288
+// include/slice.class.php, row 1281
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4865,6 +4918,7 @@ return [
 
 // central/installapp.php, row 1089
 // include/searchlib.php, row 232
+// src/Search/ConditionsInput.php, row 36, 63
 "Operator" => "Оператор", // ai 2026-06
 
 // central/installapp.php, row 1089
@@ -4918,7 +4972,7 @@ return [
 "keep the value of the app" => "запази стойността на приложението", // ai 2026-10
 
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1811, 1889, 1893, 1895
+// include/slice.class.php, row 1877, 1881, 1883
 // include/stringexpand.php, row 1891
 "Yes" => "Да", // ai 2026-06
 
@@ -5013,7 +5067,7 @@ return [
 // include/logs.php, row 803
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
-// src/Optimize/CheckImports.php, row 207, 210
+// src/Optimize/CheckImports.php, row 216, 219
 "Finished" => "Завършено", // ai 2026-10
 
 // central/installapp.php, row 1369
@@ -5082,13 +5136,13 @@ return [
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 312
-// src/Import/DetailPage.php, row 989, 998
+// src/Import/DetailPage.php, row 1013, 1022
 // src/Mailbulk/Gate.php, row 468
 "Continue" => "Продължи", // ai 2026-06
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 313
-// src/Import/DetailPage.php, row 1009
+// src/Import/DetailPage.php, row 1033
 "End" => "Прекрати", // ai 2026-10
 
 // central/installapp.php, row 1437, 1472
@@ -5179,7 +5233,7 @@ return [
 // include/logs.php, row 802
 // src/Import/DetailPage.php, row 353
 // src/Mailbulk/StatsView.php, row 63
-// src/Optimize/CheckImports.php, row 151, 155
+// src/Optimize/CheckImports.php, row 154, 162
 // src/Optimize/CheckInstallRuns.php, row 54
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Optimize/CheckMailbulkRuns.php, row 94
@@ -5209,7 +5263,7 @@ return [
 
 // central/optimize.php, row 319
 // include/logs.php, row 1100
-// src/Import/DetailPage.php, row 1076
+// src/Import/DetailPage.php, row 1101
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Съобщение", // ai 2026-06
 
@@ -5271,7 +5325,7 @@ return [
 "Waiting to ask an AA again" => "Изчаква повторно запитване към AA", // ai 2026-11
 
 // central/optimize.php, row 405
-// src/Import/RunView.php, row 75, 177
+// src/Import/RunView.php, row 77, 183
 "Running" => "Изпълнява се", // ai 2026-10
 
 // central/optimize.php, row 415
@@ -5494,19 +5548,16 @@ return [
 "vid" => "",
 
 // include/constants.php, row 647
-"Name of the view, usable instead of its number: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (also fview, dview). The name is looked up in the slices of the site or of the page, so a URL that loads view.php directly (lazy, AJAX) still needs the number. Use only small letters and _, starting with a letter." => "Име на изгледа, използваемо вместо номера му: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (също fview, dview). Името се търси в рубриките на сайта или на страницата, затова URL, който зарежда view.php директно (отложено зареждане, AJAX), все пак се нуждае от номера. Използвайте само малки латински букви и _, като започвате с буква.", // ai 2026-11
+"A name to use instead of the number: <code>{view:photo_list}</code>, <code>{view.php?vid=photo_list}</code>, also in iview, fview and dview of slice.php. Small letters, digits and _, starting with a letter.<br>The name is looked up in the slices of the site or page, so a direct view.php address (AJAX, lazy loading) still needs the number." => "Име вместо номера: <code>{view:photo_list}</code>, <code>{view.php?vid=photo_list}</code>, също и в iview, fview и dview на slice.php. Малки букви, цифри и _, започва с буква.<br>Името се търси в рубриките на сайта или страницата, затова директният адрес view.php (AJAX, отложено зареждане) все пак изисква номера.", // ai 2026-12
 
 // include/constants.php, row 650
-"The conditions of the view, each under its name: a number, or up to 6 small letters and digits. A call gives a condition its value by the name: cmd[]=c-1-value, cmd[]=c-author-value. A name used twice or not allowed is replaced by a number. With more fields in one condition, the condition holds when any of the fields matches. A condition without a value waits for the value of the call - without it, it is left out. A dash in a value of a call is written twice (c-4-2020--05)." => "Условията на изгледа, всяко под своето име: число или до 6 малки букви и цифри. Извикването дава стойност на условието чрез името му: cmd[]=c-1-value, cmd[]=c-author-value. Име, използвано два пъти или непозволено, се заменя с число. При повече полета в едно условие то е изпълнено, когато съвпадне което и да е от полетата. Условие без стойност чака стойността от извикването – без нея се пропуска. Тире в стойност от извикването се пише двойно (c-4-2020--05).", // ai 2026-11
+"Each condition has a name: a number, or up to 6 small letters and digits (a name used twice or not allowed becomes a number). With more fields, one matching field is enough.<br>A call sets the value by the name: <code>cmd[]=c-author-value</code>, a dash in the value doubled (<code>c-4-2020--05</code>). A condition without a value takes it from the call; without one it is left out." => "Всяко условие има име: число или до 6 малки букви и цифри (име, използвано два пъти или непозволено, се превръща в число). При повече полета е достатъчно да отговаря едно от тях.<br>Извикването задава стойността по името: <code>cmd[]=c-author-value</code>, като тирето в стойността се удвоява (<code>c-4-2020--05</code>). Условие без стойност я взема от извикването; ако извикването не я дава, условието се пропуска.", // ai 2026-12
 
 // include/constants.php, row 655
-"The value a condition works with is in the alias _#C_ followed by the name in capitals, filled with _ to ten characters: _#C_AUTHOR, _#C_1_____. A name whose alias the slice has for a field is replaced by a number. The value may come from the call (a URL): print it as {safe:{_#C_AUTHOR}} - with the inner braces, without them it is not escaped." => "Стойността, с която работи условието, е в алиаса _#C_, следван от името с главни букви, допълнено с _ до десет знака: _#C_AUTHOR, _#C_1_____. Име, чийто алиас рубриката вече използва за поле, се заменя с число. Стойността може да идва от извикването (URL): извеждайте я като {safe:{_#C_AUTHOR}} – с вътрешните скоби; без тях тя не се екранира.", // ai 2026-11
-
-// include/constants.php, row 660
-"Show only if" => "Показвай само ако", // ai 2026-11
+"In the templates the value is in the alias _#C_ + the name in capitals, padded with _ to ten characters: <code>_#C_AUTHOR</code>, <code>_#C_1_____</code> (when the slice already has that alias for a field, the name becomes a number). It may come from the URL, so print it as <code>{safe:{_#C_AUTHOR}}</code> - without the inner braces it is not escaped." => "В шаблоните стойността е в алиаса _#C_ + името с главни букви, допълнено с _ до десет знака: <code>_#C_AUTHOR</code>, <code>_#C_1_____</code> (ако рубриката вече има такъв алиас за поле, името става число). Тя може да дойде от URL адреса, затова я извеждайте като <code>{safe:{_#C_AUTHOR}}</code> – без вътрешните скоби не се екранира.", // ai 2026-12
 
 // include/constants.php, row 661
-"An expression that decides whether the view shows anything. When it gives no text (the rule of {ifset:...}), the view lists nothing, asks the database for no items and shows the code below instead. Empty - always shown. Example: {qs:id} - only when the address has the parameter id. Asked for by its own address (view.php), a view with a condition is not stored in the page cache." => "Израз, който решава дали изгледът показва нещо. Когато не дава текст (правилото на {ifset:...}), изгледът не показва нищо, не иска статии от базата данни и вместо това показва кода по-долу. Празно – показва се винаги. Пример: {qs:id} – само когато адресът съдържа параметъра id. Когато е поискан на собствения си адрес (view.php), изглед с условие не се съхранява в кеша на страниците.", // ai 2026-11
+"The view is shown only when this expression gives some text, e.g. <code>{qs:id}</code> - only when the address has the parameter id. Empty - always shown.<br>Otherwise the view does not ask the database at all and shows the code below. Called by its own address (view.php), a view with a condition is not stored in the page cache." => "Изгледът се показва само когато този израз дава някакъв текст, напр. <code>{qs:id}</code> – само когато адресът съдържа параметъра id. Празно – показва се винаги.<br>Иначе изгледът изобщо не се обръща към базата данни и показва кода по-долу. Изглед с условие, извикан чрез собствения си адрес (view.php), не се записва в кеша на страниците.", // ai 2026-12
 
 // include/constants.php, row 664
 "Shown instead" => "Показва се вместо това", // ai 2026-11
@@ -5514,32 +5565,26 @@ return [
 // include/constants.php, row 665
 "HTML code shown when the condition above does not hold. Empty - nothing." => "HTML код, показван, когато горното условие не е изпълнено. Празно – нищо.", // ai 2026-11
 
-// include/constants.php, row 667
-"Disabled view" => "Изключен изглед", // ai 2026-06
-
 // include/constants.php, row 669
 "Log view usage" => "Записване на употребата на изгледа", // ai 2026-06
 
 // include/constants.php, row 670
-"Be careful with this. It really logs every view use! Good for debugging and checking, if disabled view is not used anymore..." => "Внимавайте с това. Наистина се записва всяка употреба на изгледа! Полезно за дебъгване и за проверка дали изключеният изглед вече не се използва...", // ai 2026-06
+"Writes every use of the view to the log - for debugging, or to check that a disabled view is no longer used. The log grows fast, so switch it off again." => "Записва в дневника всяко използване на изгледа – за отстраняване на грешки или за проверка, че изключеният изглед вече не се използва. Дневникът расте бързо, затова после го изключете отново.", // ai 2026-12
 
 // include/constants.php, row 673
 "Probably unused - log the first use" => "Вероятно неизползван – запиши първото използване", // ai 2026-11
 
 // include/constants.php, row 674
-"For a view you think nobody uses. It works as before; its first use is written to the log (\"Last from log\" below shows when and on which page) and unchecks this box. A view still checked after some months is safe to disable or delete. A page served from the cache does not use the view." => "За изглед, който според Вас никой не използва. Работи както досега; първото му използване се записва в дневника („Последно от дневника“ по-долу показва кога и на коя страница) и премахва отметката от това поле. Изглед, който е все още отметнат след няколко месеца, може спокойно да бъде изключен или изтрит. Страница, обслужена от кеша, не използва изгледа.", // ai 2026-11
+"For a view you think nobody uses. It keeps working; its first use is written to the log and unchecks this box (\"Last from log\" below shows when and on which page).<br>Still checked after a few months - the view can be disabled or deleted. A page served from the cache does not run the view, so it is not logged." => "За изглед, който според Вас никой не използва. Той продължава да работи; първото му използване се записва в дневника и премахва отметката от това поле („Последно от дневника“ по-долу показва кога и на коя страница).<br>Ако отметката е все още поставена след няколко месеца, изгледът може да бъде изключен или изтрит. Страница, обслужена от кеша, не изпълнява изгледа, затова използването не се записва.", // ai 2026-12
 
 // include/constants.php, row 677
 "Do not cache" => "Без кеширане", // ai 2026-11
 
 // include/constants.php, row 678
-"The output is never stored in the page cache, so every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. A whole page that includes such a view is not cached either, so it is slower for every visitor." => "Изходът никога не се съхранява в кеша на страниците, затова всяка заявка изпълнява изгледа отново – за изглед, който прави нещо (изпраща имейл, брои) или трябва винаги да е актуален. Цяла страница, която включва такъв изглед, също не се кешира, затова е по-бавна за всеки посетител.", // ai 2026-11
-
-// include/constants.php, row 681
-"Only inside pages" => "Само вътре в страници", // ai 2026-11
+"Every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. The page that includes it is not cached either, so it is slower for every visitor." => "Всяка заявка изпълнява изгледа отново – за изглед, който извършва нещо (изпраща имейл, брои) или трябва винаги да е актуален. Страницата, която го включва, също не се кешира, затова е по-бавна за всеки посетител.", // ai 2026-12
 
 // include/constants.php, row 682
-"The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. The same can be set for all views of the slice on the list of views, or for all slices of a site in the settings of the site. A refused call is listed in State Check." => "Изгледът работи само вътре в страници и други шаблони ({view:...}, {view.php?...}). Собственият му адрес (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) не показва нищо и връща 404. Не го отмятайте за изглед, който страница зарежда чрез адреса му (AJAX, отложено зареждане, включване в .shtml страница), нито за RSS и други канали. Същото може да се зададе за всички изгледи на рубриката в списъка с изгледи или за всички рубрики на сайт в настройките на сайта. Отказаното извикване се показва в „Проверка на състоянието“.", // ai 2026-11
+"The view works only inside pages and templates ({view:...}, {view.php?...}); its own address (view.php, jsview.php, discussion.php) answers 404.<br>Leave it off for views loaded by their address: AJAX, lazy loading, an include in an .shtml page, RSS and other feeds. Several views at once can be set on the list of views, all slices of a site in the settings of the site. Refused calls are listed in State Check." => "Изгледът работи само вътре в страници и шаблони ({view:...}, {view.php?...}); собственият му адрес (view.php, jsview.php, discussion.php) връща 404.<br>Не го включвайте за изгледи, зареждани чрез адреса си: AJAX, отложено зареждане, include в страница .shtml, RSS и други канали. Няколко изгледа наведнъж могат да се настроят в списъка с изгледи, всички рубрики на сайта – в настройките на сайта. Отказаните извиквания са изброени в „Проверка на състоянието“.", // ai 2026-12
 
 // include/constants.php, row 690
 "Item listing" => "Списък на статии", // ai 2026-06
@@ -5575,10 +5620,10 @@ return [
 "Accept site module paging - {xpage}" => "Приемане на странициране от модула site - {xpage}", // ai 2026-06
 
 // include/constants.php, row 730
-"if 'Accept {xpage}', no need to pass page-{xpage} param to the view<br>if 'Use infinite...' the invisible scroller is added to the view and the content is loaded by AJAX by observing the scroll position" => "при 'Приемане на {xpage}' не е нужно да подавате на изгледа параметъра page-{xpage}<br>при 'Използване на безкрайно...' към изгледа се добавя невидим скролер и съдържанието се зарежда чрез AJAX според позицията на превъртане", // ai 2026-06
+"Accept {xpage}: the view takes the page number from the site module itself, no page-{xpage} parameter needed.<br>Infinite scrolling: more items are loaded by AJAX as the visitor scrolls down." => "Приемане на {xpage}: изгледът сам взема номера на страницата от модула на сайта, параметърът page-{xpage} не е нужен.<br>Безкрайно превъртане: още статии се зареждат с AJAX, докато посетителят превърта надолу.", // ai 2026-12
 
 // include/constants.php, row 734
-"use {#} if you do not want print anything" => "използвайте {#}, ако не искате да се извежда нищо", // ai 2026-06
+"Empty - the default \"No item found\". <code>{#}</code> - nothing at all." => "Празно – подразбиращото се „Не е намерена статия“. <code>{#}</code> – нищо.", // ai 2026-12
 
 // include/constants.php, row 736, 758, 847, 879, 939, 973, 1004, 1039, 1074, 1087
 "Add view ID as HTML comment" => "Добавяне на ID на изгледа като HTML коментар", // ai 2026-06
@@ -5669,9 +5714,6 @@ return [
 
 // include/constants.php, row 885
 "Javascript item exchange" => "Обмен на статии чрез JavaScript", // ai 2026-06
-
-// include/constants.php, row 909
-"Calendar" => "Календар", // ai 2026-06
 
 // include/constants.php, row 910
 "Calendar Type" => "Тип календар", // ai 2026-06
@@ -5789,7 +5831,7 @@ return [
 "Save all changes to database" => "Запиши всички промени в базата данни", // ai 2026-06
 
 // include/constedit.php, row 96
-// src/Optimize/CheckViewDirectRefusals.php, row 86
+// src/Optimize/CheckViewDirectRefusals.php, row 85
 // src/Optimize/CheckViewSliceRefusals.php, row 132
 "View settings" => "Показване", // ai 2026-06
 
@@ -6054,6 +6096,7 @@ return [
 "Parent" => "Родителска папка", // ai 2026-06
 
 // include/fileman.php, row 167, 195
+// src/Mail/TemplateChoice.php, row 52
 "Other" => "Друго", // ai 2026-06
 
 // include/fileman.php, row 382
@@ -6147,6 +6190,7 @@ return [
 // include/form.class.php, row 212
 // include/logs.php, row 1310
 // src/Manageraction/Item_Move2Slice.php, row 54
+// src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "ID на рубриката", // ai 2026-06
 
 // include/form.class.php, row 232
@@ -6173,7 +6217,7 @@ return [
 // include/formutil.php, row 216
 "Insert as new" => "Вмъкни като нова", // ai 2026-06
 
-// include/formutil.php, row 220, 3024
+// include/formutil.php, row 220, 3029
 "Reset form" => "Изчисти формуляра", // ai 2026-06
 
 // include/formutil.php, row 226
@@ -6214,79 +6258,79 @@ return [
 // include/transformation.class.php, row 662
 "Translate" => "Преведи", // ai 2026-06
 
-// include/formutil.php, row 1829, 1833
+// include/formutil.php, row 1832, 1836
 "Enter the value" => "Въведете стойността", // ai 2026-06
 
-// include/formutil.php, row 1833
+// include/formutil.php, row 1836
 // include/menu.php, row 141
-// src/Import/DetailCatalog.php, row 140
+// src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Промени", // ai 2026-06
 
-// include/formutil.php, row 1976, 2163
+// include/formutil.php, row 1979, 2166
 // src/Widget/MchWidget.php, row 135
 // src/Widget/Widget.php, row 859
 "Selected" => "Избрани", // ai 2026-06
 
-// include/formutil.php, row 2162
+// include/formutil.php, row 2165
 "Offer" => "Налични", // ai 2026-06
 
-// include/formutil.php, row 2227
-// include/stringexpand.php, row 11585, 11608
-// src/Import/DetailCatalog.php, row 178
+// include/formutil.php, row 2230
+// include/stringexpand.php, row 11598, 11621
+// src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
 "new" => "нов", // ai 2026-06
 
-// include/formutil.php, row 2247
+// include/formutil.php, row 2250
 "Change Password" => "Смени паролата", // ai 2026-06
 
-// include/formutil.php, row 2249
+// include/formutil.php, row 2252
 "Delete Password" => "Изтрий паролата", // ai 2026-06
 
-// include/formutil.php, row 2258
+// include/formutil.php, row 2261
 // include/searchlib.php, row 61, 186, 189, 192, 195, 198
 // src/Central/FindingText.php, row 412
 // src/Credential/Store.php, row 53
 "not set" => "не е зададено", // ai 2026-06
 
-// include/formutil.php, row 3027
+// include/formutil.php, row 3032
 "Submit" => "Изпрати", // ai 2026-06
 
-// include/formutil.php, row 3335
+// include/formutil.php, row 3340
 "Group Name" => "Име на групата", // ai 2026-06
 
-// include/formutil.php, row 3336
+// include/formutil.php, row 3341
 // include/logs.php, row 758, 858, 1127
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Брой", // ai 2026-06
 
-// include/formutil.php, row 3337
+// include/formutil.php, row 3342
 "Created on" => "Създадено на", // ai 2026-06
 
-// include/formutil.php, row 3338
+// include/formutil.php, row 3343
 "Created by" => "Създадено от", // ai 2026-06
 
-// include/formutil.php, row 3339
+// include/formutil.php, row 3344
 "Last updated" => "Последна промяна", // ai 2026-06
 
-// include/formutil.php, row 3340
+// include/formutil.php, row 3345
 "Updated by" => "Променено от", // ai 2026-06
 
-// include/formutil.php, row 3348
+// include/formutil.php, row 3353
 "All active items" => "Всички активни статии", // ai 2026-06
 
-// include/formutil.php, row 3350
+// include/formutil.php, row 3355
 "All pending items" => "Всички предстоящи статии", // ai 2026-06
 
-// include/formutil.php, row 3351
+// include/formutil.php, row 3356
 "All expired items" => "Всички изтекли статии", // ai 2026-06
 
-// include/formutil.php, row 3352
+// include/formutil.php, row 3357
 "All items in holding bin" => "Всички статии в Изчакващи", // ai 2026-06
 
-// include/formutil.php, row 3353
+// include/formutil.php, row 3358
 "All items in trash bin" => "Всички статии в Кошчето", // ai 2026-06
 
 // include/init_page.php, row 85
@@ -6494,7 +6538,7 @@ return [
 "Short ID" => "Кратко ID", // ai 2026-06
 
 // include/itemfunc.php, row 204
-// src/Import/DetailCatalog.php, row 169
+// src/Import/DetailCatalog.php, row 170
 "Details" => "Подробности", // ai 2026-06
 
 // include/itemfunc.php, row 245
@@ -6901,7 +6945,7 @@ return [
 "Checks" => "Проверки", // ai 2026-10
 
 // include/logs.php, row 800, 831
-// src/Import/DetailPage.php, row 324, 391, 840
+// src/Import/DetailPage.php, row 324, 391, 864
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 // src/Optimize/CheckMailbulkRuns.php, row 90
@@ -7132,10 +7176,11 @@ return [
 
 // include/menu.php, row 159
 // src/Import/Definition.php, row 88
-// src/Import/DetailConfig.php, row 350
+// src/Import/DetailConfig.php, row 351
 "Mapping" => "Съпоставяне", // ai 2026-06
 
-// include/menu.php, row 160, 224
+// include/menu.php, row 160
+// src/Import/UploadPage.php, row 233
 "Import CSV" => "Импорт на CSV", // ai 2026-06
 
 // include/menu.php, row 161
@@ -7184,6 +7229,14 @@ return [
 // include/menu_util.php, row 131
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "Изпразване на кошчето", // ai 2026-06
+
+// include/menu.php, row 224
+// include/menu_util.php, row 96
+// src/Import/Definition.php, row 136, 162
+// src/Import/UploadPage.php, row 297
+// src/Optimize/CheckImportStores.php, row 53
+// src/Optimize/CheckImports.php, row 186, 188, 300, 400
+"Import" => "Импорт", // ai 2026-06
 
 // include/menu.php, row 225
 "Set Debug OFF" => "Изключване на Debug", // ai 2026-06
@@ -7240,12 +7293,6 @@ return [
 // include/menu_util.php, row 94
 "Slice structure" => "Структура на рубриката", // ai 2026-06
 
-// include/menu_util.php, row 96
-// src/Import/Definition.php, row 136, 162
-// src/Optimize/CheckImportStores.php, row 53
-// src/Optimize/CheckImports.php, row 177, 179, 290, 390
-"Import" => "Импорт", // ai 2026-06
-
 // include/menu_util.php, row 98
 "Wizard" => "Съветник", // ai 2026-06
 
@@ -7295,7 +7342,7 @@ return [
 "Jump inside control panel" => "Преход в контролния панел", // ai 2026-06
 
 // include/menu_util.php, row 451
-// include/slice.class.php, row 1624
+// include/slice.class.php, row 1618
 // src/Central/FindingText.php, row 311
 "Links" => "Връзки", // ai 2026-06
 
@@ -7324,10 +7371,6 @@ return [
 // include/menu_util.php, row 629
 "What's working, what isn't — tell the AA team." => "Какво работи и какво не — кажете на екипа на AA.", // ai 2026-06
 
-// include/menu_util.php, row 632
-// src/Import/Definition.php, row 87
-"Settings" => "Настройки", // ai 2026-06
-
 // include/menu_util.php, row 635
 "Theme" => "Тема", // ai 2026-06
 
@@ -7335,7 +7378,7 @@ return [
 "Feedback" => "Обратна връзка", // ai 2026-06
 
 // include/menu_util.php, row 763
-// include/slice.class.php, row 752
+// include/slice.class.php, row 735
 "Reader management" => "Управление на читатели", // ai 2026-06
 
 // include/menu_util.php, row 775
@@ -7350,7 +7393,7 @@ return [
 // include/menu_util.php, row 872
 "Collapse / expand menu" => "Свиване / разгъване на менюто", // ai 2026-06
 
-// include/metabase.class.php, row 1634
+// include/metabase.class.php, row 1638
 "More" => "Още", // ai 2026-06
 
 // include/mlx.php, row 385
@@ -7384,10 +7427,10 @@ return [
 // include/modutils.php, row 266
 "Select owner" => "Избор на собственик", // ai 2026-06
 
-// include/perm_core.php, row 1451, 1481
+// include/perm_core.php, row 1461, 1491
 "Reader Slice" => "Рубрика с читатели", // ai 2026-06
 
-// include/perm_core.php, row 1466, 1483
+// include/perm_core.php, row 1476, 1493
 "Reader Set" => "Набор от читатели", // ai 2026-06
 
 // include/profile.class.php, row 356, 366, 375, 384, 393, 402, 410
@@ -7433,10 +7476,6 @@ return [
 
 // include/se_users.php, row 196
 "More users found. Refine your search." => "Намерени са повече потребители. Прецизирайте търсенето.", // ai 2026-06
-
-// include/searchbar.class.php, row 54
-// src/AA_Plannedtask.php, row 72, 182
-"Condition" => "Условие", // ai 2026-06
 
 // include/searchbar.class.php, row 55
 "Readonly" => "Само за четене", // ai 2026-06
@@ -7571,220 +7610,220 @@ return [
 // include/searchlib.php, row 505
 "Limit" => "Лимит", // ai 2026-06
 
-// include/slice.class.php, row 484
+// include/slice.class.php, row 483
 "Error while loading module settings form:" => "Грешка при зареждане на формуляра за настройки на модула:", // ai 2026-06
 
-// include/slice.class.php, row 753
+// include/slice.class.php, row 736
 "Code - Pages" => "Код - Страници", // ai 2026-06
 
-// include/slice.class.php, row 754
+// include/slice.class.php, row 737
 "Code - Views / Snippets" => "Код - Изгледи / Фрагменти", // ai 2026-06
 
-// include/slice.class.php, row 755
-// src/Optimize/CheckImports.php, row 275
+// include/slice.class.php, row 738
+// src/Optimize/CheckImports.php, row 285
 "Constant" => "Константа", // ai 2026-06
 
-// include/slice.class.php, row 756
+// include/slice.class.php, row 739
 // include/transformation.class.php, row 753
 "Translations" => "Преводи", // ai 2026-06
 
-// include/slice.class.php, row 757
+// include/slice.class.php, row 740
 "Field definitions" => "Дефиниции на полета", // ai 2026-06
 
-// include/slice.class.php, row 1031
+// include/slice.class.php, row 1024
 // include/util.php, row 1001
 "Error: Missing Reading Password" => "Грешка: Липсва парола за четене", // ai 2026-06
 
-// include/slice.class.php, row 1490
+// include/slice.class.php, row 1483
 "Spot ID" => "ID на спота", // ai 2026-06
 
-// include/slice.class.php, row 1490
+// include/slice.class.php, row 1483
 "You can include this spot code in another spot by using {sitespot:%1}" => "Можете да вмъкнете кода на този спот в друг спот чрез {sitespot:%1}", // ai 2026-06
 
-// include/slice.class.php, row 1509
+// include/slice.class.php, row 1502
 "Spot name" => "Име на спота", // ai 2026-06
 
-// include/slice.class.php, row 1652
+// include/slice.class.php, row 1646
 "Jump inside AA control panel" => "Преход вътре в администрацията на AA", // ai 2026-06
 
-// include/slice.class.php, row 1677
+// include/slice.class.php, row 1671
 "Polls for AA" => "Анкети за AA", // ai 2026-06
 
-// include/slice.class.php, row 1804
+// include/slice.class.php, row 1794
 "Languages for translation" => "Езици за превод", // ai 2026-06
 
-// include/slice.class.php, row 1804
+// include/slice.class.php, row 1794
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "задайте кодовете на езиците, на които искате да превеждате съдържанието - малки букви, две букви - напр.: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1805
+// include/slice.class.php, row 1795
 "Automatic field creation" => "Автоматично създаване на полета", // ai 2026-06
 
-// include/slice.class.php, row 1805
+// include/slice.class.php, row 1795
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Ако е отметнато, рубриката позволява запазване на стойности в поле text....*, дори ако съответното text....* не е дефинирано в рубриката. Полето ще бъде създадено с използване на полето text............ като шаблон.", // ai 2026-06
 
-// include/slice.class.php, row 1806
+// include/slice.class.php, row 1796
 "Fields defined by another slice" => "Полета, дефинирани от друга рубрика", // ai 2026-06
 
-// include/slice.class.php, row 1806
+// include/slice.class.php, row 1796
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Можете да използвате специална рубрика за дефиниране на допълнителни полета. Тук напишете ID на рубриката, която дефинира полетата.<br>Може да се използва за рубрика с данни, която съхранява стойности от потребителски създадени формуляри.", // ai 2026-06
 
-// include/slice.class.php, row 1807
+// include/slice.class.php, row 1797
 "Store item history for N days" => "Съхранявай историята на статиите N дни", // ai 2026-06
 
-// include/slice.class.php, row 1807
+// include/slice.class.php, row 1797
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - не изтривай дневника на историята (по подразбиране)<br>0 - не съхранявай история на статиите (нито събитията ITEM_UPD/ITEM_NEW в Дневника)<br><em>число</em> - дни, след които историята на статиите ще бъде изтрита", // ai 2026-06
 
-// include/slice.class.php, row 1808
+// include/slice.class.php, row 1798
 "No pending items" => "Без предстоящи статии", // ai 2026-06
 
-// include/slice.class.php, row 1808
+// include/slice.class.php, row 1798
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - изцяло изключва папка \"Предстоящи\" в тази рубрика (полето publish_date действа като обикновено)<br>{aa-expression} - ако се оцени като 1, изключва проверката за предстоящи (за изглед, рубрика, {ids...}) (използвайте тук изрази {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1799
 "No expired items" => "Без изтекли статии", // ai 2026-06
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1799
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - изцяло изключва папка \"Изтекли\" в тази рубрика (полето expiry_date действа като обикновено)<br>{aa-expression} - ако се оцени като 1, изключва проверката на датата на изтичане (за изглед, рубрика, {ids...}) (използвайте тук изрази {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1876
+// include/slice.class.php, row 1864
 "Slice with translations" => "Рубрика с преводи", // ai 2026-06
 
-// include/slice.class.php, row 1876
+// include/slice.class.php, row 1864
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "рубриката, използвана за преводите {tr:text...} (рубриката трябва да има 'Allow translation' зададено само за полето headline........)", // ai 2026-06
 
-// include/slice.class.php, row 1877
+// include/slice.class.php, row 1865
 "Additional aliases" => "Допълнителни алиаси", // ai 2026-06
 
-// include/slice.class.php, row 1877
+// include/slice.class.php, row 1865
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Изберете сайт-модул, в който да се търсят допълнителни алиаси {_:...}", // ai 2026-06
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 1866
 "sitemap.xml alias" => "Алиас за sitemap.xml", // ai 2026-06
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 1866
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Файлът sitemap.xml ще се генерира от всички рубрики (в реда по-горе), в които съществува зададеният алиас (напр. _#SMAP_URL). Алиасът трябва да генерира пълния URL на статията във всяка рубрика. За частни/скрити статии той трябва да генерира празен низ, за да не се показва техният URL.", // ai 2026-06
 
-// include/slice.class.php, row 1879
+// include/slice.class.php, row 1867
 "Permission alias" => "Алиас за права", // ai 2026-06
 
-// include/slice.class.php, row 1879
+// include/slice.class.php, row 1867
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Можете да дефинирате алиас, който ще се проверява за всички показвани {xid} (=страници). Ако стойността е думата \"Valid\", страницата ще се покаже. В противен случай ще се покаже формулярът за вход (вижте по-долу). Разбира се, не е нужно да използвате тази функция и можете да правите всичко по стария начин - директно в дървото на сайт-модула.", // ai 2026-06
 
-// include/slice.class.php, row 1880
+// include/slice.class.php, row 1868
 "HTML code for \"Login page\"" => "HTML код за \"Страница за вход\"", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 434
 "User login databases" => "Бази данни за вход на потребителите", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "първата рубрика за управление на читатели, посочена в \"Използва рубрики\"", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "всички рубрики за управление на читатели, посочени в \"Използва рубрики\"", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + всички рубрики за управление на читатели в AA (старо поведение)", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Препоръчителната опция е \"първата рубрика за управление на читатели\" - само хората от тази рубрика могат да влизат в публичните страници. Ако не е избрано, се използва опцията \"AA + всички рубрики за управление на читатели\".", // ai 2026-06
 
-// include/slice.class.php, row 1882
+// include/slice.class.php, row 1870
 "Google analytics tracking id" => "ID за проследяване в Google Analytics", // ai 2026-06
 
-// include/slice.class.php, row 1882
+// include/slice.class.php, row 1870
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Ако в кода на сайт-модула използвате {generate:HEAD} и {generate:FOOT}, кодът на Google Analytics се генерира с този проследяващ ID. Генерираният код може да се промени в бъдеще, когато Google промени снипета.<br>За лента за съгласие с бисквитките добавете в сайта {eucookies} или {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top}.", // ai 2026-06
 
-// include/slice.class.php, row 1883
+// include/slice.class.php, row 1871
 "Alternate URL" => "Алтернативен URL", // ai 2026-06
 
-// include/slice.class.php, row 1883
+// include/slice.class.php, row 1871
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Друг домейн (или домейни), на който сайтът трябва да е достъпен, например https://www.example.org. Един адрес за всяка страница е по-добър за SEO – вижте „Пренасочване към основния URL“.", // ai 2026-11
 
-// include/slice.class.php, row 1885
+// include/slice.class.php, row 1873
 "Redirect to the main URL" => "Пренасочване към основния URL", // ai 2026-11
 
-// include/slice.class.php, row 1885
+// include/slice.class.php, row 1873
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Ако е отметнато – посещение на „Алтернативен URL“ се пренасочва трайно (301) към същата страница на URL на сайта, така че всяка страница има един адрес. URL на сайта трябва да е попълнен с https:// (или http://) и да е адресът, от който уеб сървърът не пренасочва другаде – иначе пренасочването не прави нищо или зацикля. Браузърите запомнят 301, затова махането на отметката не го отменя за посетителите, които вече са го получили. Изпращането на формуляри (POST) не се пренасочва; формата с www. на URL на сайта се оставя на уеб сървъра.", // ai 2026-11
 
-// include/slice.class.php, row 1886
+// include/slice.class.php, row 1874
 "Languages on website" => "Езици на сайта", // ai 2026-06
 
-// include/slice.class.php, row 1886
+// include/slice.class.php, row 1874
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Избройте всички езици, за които искате да използвате сайт-модула - en, es, cz, ..<br>Моля, <b>направете го</b> дори ако използвате само 1 език. <br>Това е необходимо, ако искате да извиквате сайт-модула по новия начин от Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 1887
+// include/slice.class.php, row 1875
 "Allowed {xflag} values" => "Разрешени стойности на {xflag}", // ai 2026-11
 
-// include/slice.class.php, row 1887
+// include/slice.class.php, row 1875
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Регулярен израз, на който частта {xflag} от URL адреса трябва да отговаря изцяло (^ и \$ не са нужни), иначе страницата отговаря с 404. {xflag} са знаците веднага след езика и незадължителния номер на страница {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Никога не съдържа цифра или „-“ – те я прекратяват.<br>Страниците без {xflag} също трябва да минат – завършете израза с ? или добавете празна алтернатива.<br><b>Празно</b> – всяка стойност без „=“.<br><b>^\$</b> – {xflag} не се използва, само страници без него.<br>Примери:<br>[a-z]? – една буква или нищо<br>[tp]? – „t“ или „p“, или нищо<br>(print|pdf)? – една от изброените думи или нищо", // ai 2026-11
 
-// include/slice.class.php, row 1888
+// include/slice.class.php, row 1876
 "Allowed {xcat} values" => "Разрешени стойности на {xcat}", // ai 2026-11
 
-// include/slice.class.php, row 1888
+// include/slice.class.php, row 1876
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Регулярен израз, на който частта {xcat} от URL адреса трябва да отговаря изцяло (^ и \$ не са нужни), иначе страницата отговаря с 404. {xcat} е всичко след първото „-“ в първата директория: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Може да съдържа всичко освен „/“.<br>Страниците без {xcat} също трябва да минат – завършете израза с ? или добавете празна алтернатива.<br><b>Празно</b> – всяка стойност без „=“.<br><b>^\$</b> – {xcat} не се използва, само страници без него.<br>Примери:<br>[a-z0-9-]* – малки букви, цифри и тирета или нищо<br>([0-9]+)? – число или нищо<br>(bioplyn|kompost)? – една от изброените думи или нищо", // ai 2026-11
 
-// include/slice.class.php, row 1889
+// include/slice.class.php, row 1877
 "Check the page path" => "Проверка на пътя на страницата", // ai 2026-11
 
-// include/slice.class.php, row 1889
+// include/slice.class.php, row 1877
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Отговаря с 404, когато някоя част от пътя ({xseo1}, {xseo2}, ...) не е публикувана статия, така че /cz/nonsense/about-us не показва страницата about-us. Отговаря с 404 и когато „Страницата не е намерена“ е настроено на „Без значение“.", // ai 2026-11
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Page not Found (404)" => "Страницата не е намерена (404)", // ai 2026-06
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Do not care" => "Без значение", // ai 2026-06
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Send standard 404 page, when {xid} is empty" => "Изпрати стандартна страница 404, когато {xid} е празно", // ai 2026-06
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Send code below" => "Изпрати кода по-долу", // ai 2026-06
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Когато е избрана първата опция \"Без значение\" (старо поведение), трябва сами да проверявате непопълненото {xid} във вашия сайт-модул", // ai 2026-06
 
-// include/slice.class.php, row 1891
+// include/slice.class.php, row 1879
 "HTML code for \"Page not Found\" (404)" => "HTML код за \"Страницата не е намерена\" (404)", // ai 2026-06
 
-// include/slice.class.php, row 1893
+// include/slice.class.php, row 1881
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Да – изгледите на всички рубрики, които този сайт използва, работят само вътре в страници и други шаблони ({view:...}, {view.php?...}); собствените им адреси (view.php?vid=..., jsview.php?vid=...) не показват нищо и връщат 404. Първо проверете дали никоя страница не зарежда изглед чрез адреса му (AJAX, отложено зареждане, включване в .shtml страница) и дали никой RSS или друг канал не е изглед. Отказаното извикване се показва в „Проверка на състоянието“.", // ai 2026-11
 
-// include/slice.class.php, row 1895
+// include/slice.class.php, row 1883
 "Publish in the app store" => "Публикувай в каталога с приложения", // ai 2026-10
 
-// include/slice.class.php, row 1895
+// include/slice.class.php, row 1883
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Всяко AA може след това да инсталира този сайт с рубриките и Известията, които той използва – техните шаблони, полета и изгледи, никога статиите. Групите константи на други рубрики също трябва да принадлежат на публикуван сайт.", // ai 2026-10
 
-// include/slice.class.php, row 1896
+// include/slice.class.php, row 1884
 "App description" => "Описание на приложението", // ai 2026-10
 
-// include/slice.class.php, row 1896
+// include/slice.class.php, row 1884
 "What the app does, for the list of the app store." => "Какво прави приложението – за списъка в каталога с приложения.", // ai 2026-10
 
-// include/slice.class.php, row 1897
+// include/slice.class.php, row 1885
 "App version" => "Версия на приложението", // ai 2026-10
 
-// include/slice.class.php, row 1897
+// include/slice.class.php, row 1885
 "Like 1.2.0." => "Например 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 1899
+// include/slice.class.php, row 1887
 "Published modules" => "Публикувани модули", // ai 2026-10
 
-// include/slice.class.php, row 1908
+// include/slice.class.php, row 1896
 "Page address (URL)" => "Адрес на страницата (URL)", // ai 2026-11
 
-// include/slice.class.php, row 1909
+// include/slice.class.php, row 1897
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} е число, {xflag} – буквите след него, {xcat} – всичко след първото „-“; и трите са незадължителни. {xlang} може да се пропусне, когато са зададени „Езици на сайта“.<br>Например /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 1935
+// include/slice.class.php, row 1923
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Версията на приложението е най-много 32 букви, цифри и . + - (например 1.2.0), описанието – най-много %1 знака.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -7903,84 +7942,84 @@ return [
 // include/stringexpand.php, row 6287
 "No module for dictionary slice" => "Няма модул за речниковата рубрика", // ai 2026-06
 
-// include/stringexpand.php, row 8213
+// include/stringexpand.php, row 8226
 "version" => "версия", // ai 2026-06
 
-// include/stringexpand.php, row 8401
+// include/stringexpand.php, row 8414
 "show" => "покажи", // ai 2026-06
 
-// include/stringexpand.php, row 8402
+// include/stringexpand.php, row 8415
 "hide" => "скрий", // ai 2026-06
 
-// include/stringexpand.php, row 8403
+// include/stringexpand.php, row 8416
 "loading" => "зареждане", // ai 2026-06
 
-// include/stringexpand.php, row 9554
+// include/stringexpand.php, row 9567
 "E-mail confirmed." => "Имейлът е потвърден.", // ai 2026-06
 
-// include/stringexpand.php, row 9563
+// include/stringexpand.php, row 9576
 "E-mail unsubscribed" => "Имейлът е отписан", // ai 2026-06
 
-// include/stringexpand.php, row 10304
+// include/stringexpand.php, row 10317
 "Forgot your password? Fill in your email." => "Забравили сте паролата си? Въведете своя имейл.", // ai 2026-06
 
-// include/stringexpand.php, row 10306
+// include/stringexpand.php, row 10319
 // src/Central/FindingText.php, row 457
 "e-mail" => "имейл", // ai 2026-06
 
-// include/stringexpand.php, row 10324, 10328
+// include/stringexpand.php, row 10337, 10341
 "Unable to find user - please check if it has been misspelled." => "Потребителят не може да бъде намерен - моля, проверете за правописни грешки.", // ai 2026-06
 
-// include/stringexpand.php, row 10342
+// include/stringexpand.php, row 10355
 "Password link" => "Връзка за парола", // ai 2026-06
 
-// include/stringexpand.php, row 10343
+// include/stringexpand.php, row 10356
 "Password change url parameter" => "URL параметър за смяна на паролата", // ai 2026-06
 
-// include/stringexpand.php, row 10355
+// include/stringexpand.php, row 10368
 "Password change" => "Смяна на парола", // ai 2026-06
 
-// include/stringexpand.php, row 10356
+// include/stringexpand.php, row 10369
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "За да смените паролата, моля посетете следния адрес:<br>%1<br>Смяната ще бъде възможна в продължение на два часа - след това ключът ще изтече и ще трябва да поискате нов.", // ai 2026-06
 
-// include/stringexpand.php, row 10365
+// include/stringexpand.php, row 10378
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "Имейл с ключ за смяна на паролата току-що беше изпратен на адрес: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10376, 10405
+// include/stringexpand.php, row 10389, 10418
 "Bad or expired key." => "Грешен или изтекъл ключ.", // ai 2026-06
 
-// include/stringexpand.php, row 10381
+// include/stringexpand.php, row 10394
 "Fill in the new password" => "Въведете новата парола", // ai 2026-06
 
-// include/stringexpand.php, row 10383
+// include/stringexpand.php, row 10396
 "New password" => "Нова парола", // ai 2026-06
 
-// include/stringexpand.php, row 10384
+// include/stringexpand.php, row 10397
 "Retype New Password" => "Повторете новата парола", // ai 2026-06
 
-// include/stringexpand.php, row 10408
+// include/stringexpand.php, row 10421
 "Passwords do not match - please try again." => "Паролите не съвпадат - моля, опитайте отново.", // ai 2026-06
 
-// include/stringexpand.php, row 10411
+// include/stringexpand.php, row 10424
 "The password must be at least 6 characters long." => "Паролата трябва да е дълга поне 6 знака.", // ai 2026-06
 
-// include/stringexpand.php, row 10417
+// include/stringexpand.php, row 10430
 "Password changed." => "Паролата е сменена.", // ai 2026-06
 
-// include/stringexpand.php, row 10419
+// include/stringexpand.php, row 10432
 "An error occurred during password change - please contact: %1." => "Възникна грешка при смяната на паролата - моля, свържете се с: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11582, 11605
+// include/stringexpand.php, row 11595, 11618
 "Are you sure you want to permanently DELETE this record?" => "Наистина ли искате окончателно да ИЗТРИЕТЕ този запис?", // ai 2026-06
 
-// include/stringexpand.php, row 11588, 11591, 11611, 11614
+// include/stringexpand.php, row 11601, 11604, 11624, 11627
 // src/Widget/RimWidget.php, row 270
 "edit" => "редактирай", // ai 2026-06
 
-// include/stringexpand.php, row 11594, 11617
+// include/stringexpand.php, row 11607, 11630
 "back" => "назад", // ai 2026-06
 
-// include/stringexpand.php, row 11597, 11620
+// include/stringexpand.php, row 11610, 11633
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "пуснете файловете тук или кликнете за качване", // ai 2026-06
 
@@ -8048,7 +8087,7 @@ return [
 "No translations specified." => "Не са зададени преводи.", // ai 2026-06
 
 // include/transformation.class.php, row 741
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 "Unchanged" => "Непроменено", // ai 2026-06
 
 // include/transformation.class.php, row 758
@@ -9261,7 +9300,7 @@ return [
 "Correct the condition, or empty its field to transfer all the items of the slice, then check the changes again." => "Поправете условието или изпразнете полето му, за да се прехвърлят всички статии на рубриката, след което проверете промените отново.", // ai 2026-10
 
 // src/Central/FindingText.php, row 303
-// src/Optimize/CheckImports.php, row 177, 179
+// src/Optimize/CheckImports.php, row 186, 188
 // src/Optimize/ImgMeasuring.php, row 55
 "Why" => "Причина", // ai 2026-10
 
@@ -9711,12 +9750,12 @@ return [
 
 // src/IO/Grabber/CSV.php, row 94
 // src/IO/Grabber/JsonLD.php, row 104
-// src/IO/Grabber/XML.php, row 108
+// src/IO/Grabber/XML.php, row 110
 // src/Import/Source/CsvurlSource.php, row 54
 "URL of the file" => "URL на файла", // ai 2026-06
 
 // src/IO/Grabber/CSV.php, row 95
-// src/IO/Grabber/XML.php, row 110
+// src/IO/Grabber/XML.php, row 112
 "use direct text instead of file" => "използване на директен текст вместо файл", // ai 2026-06
 
 // src/IO/Grabber/CSV.php, row 96
@@ -9733,6 +9772,12 @@ return [
 
 // src/IO/Grabber/CTK.php, row 59
 "Process import xml file exported from CTK" => "Обработва импортен xml файл, експортиран от ЧТК", // ai 2026-06
+
+// src/IO/Grabber/CtkNewsML.php, row 30
+"ČTK news (NewsML)" => "Новини на ČTK (NewsML)", // ai 2026-12
+
+// src/IO/Grabber/CtkNewsML.php, row 35
+"News exported from ČTK as a NewsML file" => "Новини, експортирани от ČTK като файл NewsML", // ai 2026-12
 
 // src/IO/Grabber/Discussion.php, row 39
 "Discussion from slice" => "Дискусия от рубрика", // ai 2026-06
@@ -9856,22 +9901,22 @@ return [
 // src/IO/Grabber/Slice.php, row 58
 "grabs items from some slice" => "изтегля статии от някоя рубрика", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 82
+// src/IO/Grabber/XML.php, row 84
 "XML" => "",
 
-// src/IO/Grabber/XML.php, row 90
+// src/IO/Grabber/XML.php, row 92
 "General XML file" => "Общ XML файл", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 109
+// src/IO/Grabber/XML.php, row 111
 "POST request body" => "Тяло на POST заявката", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 111
+// src/IO/Grabber/XML.php, row 113
 "XPath to one item" => "XPath към една статия", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 111
+// src/IO/Grabber/XML.php, row 113
 "Specify, how to grab one item from the file using XPath expression" => "Посочете как да се извлече една статия от файла чрез XPath израз", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 111
+// src/IO/Grabber/XML.php, row 113
 "//item" => "",
 
 // src/IO/Grabber/XMLIekis.php, row 33
@@ -9887,23 +9932,23 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "Няма права - не е удостоверен потребител. Моля, опитайте да влезете отново.", // ai 2026-06
 
 // src/Import/Definition.php, row 89
-// src/Import/DetailConfig.php, row 381
+// src/Import/DetailConfig.php, row 382
 "Key fields" => "Ключови полета", // ai 2026-10
 
 // src/Import/Definition.php, row 90
-// src/Import/DetailConfig.php, row 382
+// src/Import/DetailConfig.php, row 383
 "Store mode" => "Начин на запис", // ai 2026-10
 
 // src/Import/Definition.php, row 91
-// src/Import/DetailConfig.php, row 383
+// src/Import/DetailConfig.php, row 384
 "Validation" => "Валидиране", // ai 2026-10
 
 // src/Import/Definition.php, row 92
-// src/Import/DetailConfig.php, row 384
+// src/Import/DetailConfig.php, row 385
 "After a stream" => "След потока", // ai 2026-10
 
 // src/Import/Definition.php, row 94
-// src/Optimize/CheckImports.php, row 215
+// src/Optimize/CheckImports.php, row 225
 "Enabled" => "Включен", // ai 2026-10
 
 // src/Import/Definition.php, row 114
@@ -9916,7 +9961,7 @@ return [
 "Next plan" => "Следващо изпълнение", // ai 2026-10
 
 // src/Import/Definition.php, row 372
-// src/Import/DetailPage.php, row 766, 772
+// src/Import/DetailPage.php, row 790, 796
 "Not planned" => "Не е планиран", // ai 2026-10
 
 // src/Import/Definition.php, row 375
@@ -9935,7 +9980,7 @@ return [
 "Change the source in the import detail." => "Променете източника в детайлите на импорта.", // ai 2026-10
 
 // src/Import/Definition.php, row 451
-// src/Import/DetailPage.php, row 584
+// src/Import/DetailPage.php, row 593
 "Imports cannot run here: their database tables (object_text, toexecute) do not support transactions (InnoDB)." => "Импортите не могат да се изпълняват тук: техните таблици в базата данни (object_text, toexecute) не поддържат транзакции (InnoDB).", // ai 2026-10
 
 // src/Import/Definition.php, row 460
@@ -9954,36 +9999,39 @@ return [
 "This import uses API keys, so only a superadmin may change or delete it." => "Този импорт използва API ключове, затова само суперадминистратор може да го променя или изтрива.", // ai 2026-10
 
 // src/Import/Definition.php, row 487
-"The import was not saved - it is not an import of this slice." => "Импортът не беше записан – това не е импорт на тази рубрика.", // ai 2026-10
+"Only a superadmin may add or change an import from this source." => "Само суперадминистратор може да добавя или променя импорт от този източник.", // ai 2026-12
 
 // src/Import/Definition.php, row 488
-// src/Import/DetailPage.php, row 585
-"The import source is not available." => "Източникът на импорта не е достъпен.", // ai 2026-10
+"The import was not saved - it is not an import of this slice." => "Импортът не беше записан – това не е импорт на тази рубрика.", // ai 2026-10
 
 // src/Import/Definition.php, row 489
-"The import source did not give its mapping." => "Източникът на импорта не предостави своето съпоставяне.", // ai 2026-10
+// src/Import/DetailPage.php, row 594
+"The import source is not available." => "Източникът на импорта не е достъпен.", // ai 2026-10
 
 // src/Import/Definition.php, row 490
+"The import source did not give its mapping." => "Източникът на импорта не предостави своето съпоставяне.", // ai 2026-10
+
+// src/Import/Definition.php, row 491
 "The mapping of the import does not fit the slice." => "Съпоставянето на импорта не отговаря на рубриката.", // ai 2026-10
 
-// src/Import/Definition.php, row 491
-// src/Import/DetailPage.php, row 587
+// src/Import/Definition.php, row 492
+// src/Import/DetailPage.php, row 596
 "A setting of the import source is not valid." => "Настройка на източника на импорта не е валидна.", // ai 2026-10
 
-// src/Import/Definition.php, row 491
+// src/Import/Definition.php, row 492
 "The setting \"%1\" of the import source is not valid." => "Настройката „%1“ на източника на импорта не е валидна.", // ai 2026-10
 
-// src/Import/Definition.php, row 492
-// src/Import/DetailPage.php, row 588
+// src/Import/Definition.php, row 493
+// src/Import/DetailPage.php, row 597
 "The settings name a slice whose feeding you do not manage." => "Настройките посочват рубрика, чийто обмен на статии не управлявате.", // ai 2026-10
 
-// src/Import/Definition.php, row 492
+// src/Import/Definition.php, row 493
 "The setting \"%1\" names a slice whose feeding you do not manage." => "Настройката „%1“ посочва рубрика, чийто обмен на статии не управлявате.", // ai 2026-10
 
-// src/Import/Definition.php, row 493
+// src/Import/Definition.php, row 494
 "The settings of the import changed meanwhile. Reload the page and set them again." => "Настройките на импорта междувременно са променени. Презаредете страницата и ги задайте отново.", // ai 2026-10
 
-// src/Import/Definition.php, row 494
+// src/Import/Definition.php, row 495
 "The import source refused these settings." => "Източникът на импорта отхвърли тези настройки.", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 33
@@ -9992,94 +10040,94 @@ return [
 // src/Import/DetailCatalog.php, row 39
 "The stored catalog cannot be read. The next check of the source lists it again." => "Съхраненият каталог не може да бъде прочетен. Следващата проверка на източника ще го изброи отново.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 48
+// src/Import/DetailCatalog.php, row 49
 "The catalog is incomplete: the last check did not list all of it (%1 entries so far). Nothing is reported missing at the source until a check lists it whole." => "Каталогът е непълен: последната проверка не го изброи целия (записи досега: %1). Докато проверка не го изброи изцяло, нищо не се отчита като липсващо в източника.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 49
+// src/Import/DetailCatalog.php, row 50
 "Listed by the check of %1: %2 entries." => "Проверката от %1 изброи записи: %2.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 54
+// src/Import/DetailCatalog.php, row 55
 "Pages of the catalog" => "Страници на каталога", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 55
+// src/Import/DetailCatalog.php, row 56
 "%1 entries, %2 can be added" => "записи: %1, могат да се добавят: %2", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 55
+// src/Import/DetailCatalog.php, row 56
 "%1 entries" => "записи: %1", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 58
+// src/Import/DetailCatalog.php, row 59
 "%1 missing at the source" => "липсват в източника: %1", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 61
+// src/Import/DetailCatalog.php, row 62
 "%1 renamed at the source" => "преименувани в източника: %1", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 90
+// src/Import/DetailCatalog.php, row 91
 "The stream is added or updated from the catalog. The streams of the import show it after the next check of the source." => "Потокът беше добавен или обновен от каталога. Потоците на импорта ще го покажат след следващата проверка на източника.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 91
+// src/Import/DetailCatalog.php, row 92
 "The catalog has no such entry. Check the source to list its catalog again." => "Каталогът няма такъв запис. Проверете източника, за да се изброи каталогът му отново.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 92, 93
+// src/Import/DetailCatalog.php, row 93, 94
 "Nothing was added from the catalog:" => "От каталога не беше добавено нищо:", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 101
+// src/Import/DetailCatalog.php, row 102
 "This import uses API keys, so only a superadmin may add streams from its catalog." => "Този импорт използва API ключове, затова само суперадминистратор може да добавя потоци от неговия каталог.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 102
+// src/Import/DetailCatalog.php, row 103
 "Adding from the catalog needs the permission to edit all items of the slice the source adds its streams to." => "Добавянето от каталога изисква право за редактиране на всички статии на рубриката, в която източникът добавя своите потоци.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 103
+// src/Import/DetailCatalog.php, row 104
 "The import source cannot add streams from its catalog." => "Източникът на импорта не може да добавя потоци от своя каталог.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 104
+// src/Import/DetailCatalog.php, row 105
 "The import source could not be reached or did not answer. Try again later." => "Източникът на импорта е недостъпен или не отговори. Опитайте отново по-късно.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 118
+// src/Import/DetailCatalog.php, row 119
 "1 entry is new at the source - no stream comes from it." => "1 запис е нов в източника – от него не идва никакъв поток.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 119
+// src/Import/DetailCatalog.php, row 120
 "%1 entries are new at the source - no stream comes from them." => "Нови записи в източника: %1 – от тях не идва никакъв поток.", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 127
+// src/Import/DetailCatalog.php, row 128
 "Missing at the source" => "Липсва в източника", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 127
+// src/Import/DetailCatalog.php, row 128
 "Renamed at the source" => "Преименуван в източника", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 140, 169
-// src/Import/DetailPage.php, row 401, 1076, 1097
+// src/Import/DetailCatalog.php, row 141, 170
+// src/Import/DetailPage.php, row 401, 1101, 1122
 "Stream" => "Поток", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 140
+// src/Import/DetailCatalog.php, row 141
 "Catalog key" => "Ключ в каталога", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 140
+// src/Import/DetailCatalog.php, row 141
 "Name of the stream" => "Име на потока", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 140
+// src/Import/DetailCatalog.php, row 141
 "Name in the catalog" => "Име в каталога", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 166
+// src/Import/DetailCatalog.php, row 167
 "%1 entries on this page cannot be added or updated: %2" => "Записи на тази страница, които не могат да се добавят или обновят: %1. Причина: %2", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 169
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailCatalog.php, row 170
+// src/Import/DetailConfig.php, row 283
 "Key" => "Ключ", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 169
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailCatalog.php, row 170
+// src/Import/DetailPage.php, row 353, 724
 "Updated" => "Обновени", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 198
+// src/Import/DetailCatalog.php, row 199
 "%1 of %2 entries on this page" => "Записи на тази страница: %1 от %2", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 199
+// src/Import/DetailCatalog.php, row 200
 "Filter this page" => "Филтър за страницата", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 200
+// src/Import/DetailCatalog.php, row 201
 "Only entries that can be added" => "Само записи, които могат да се добавят", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 207
+// src/Import/DetailCatalog.php, row 208
 "Catalog of the source" => "Каталог на източника", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 119
@@ -10113,99 +10161,99 @@ return [
 // src/Import/DetailConfig.php, row 144
 "Change the settings or the source in %1 below." => "Променете настройките или източника в %1 по-долу.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 171
+// src/Import/DetailConfig.php, row 172
 "No other source is available." => "Няма друг наличен източник.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 175
+// src/Import/DetailConfig.php, row 176
 "(current)" => "(текущ)", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 186
+// src/Import/DetailConfig.php, row 187
 "Show its settings" => "Покажи настройките му", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 187
+// src/Import/DetailConfig.php, row 188
 "Keep the current source" => "Запази текущия източник", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 196
+// src/Import/DetailConfig.php, row 197
 "This source is not available, so its settings cannot be shown. Choose another source above." => "Този източник не е наличен, затова настройките му не могат да бъдат показани. Изберете друг източник по-горе.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 204
+// src/Import/DetailConfig.php, row 205
 "The stored settings cannot be read; saving the form stores them again." => "Запазените настройки не могат да бъдат прочетени; запазването на формуляра ще ги запише отново.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 209
+// src/Import/DetailConfig.php, row 210
 "The source did not describe its settings, so they cannot be changed now." => "Източникът не е описал настройките си, затова те не могат да бъдат променени сега.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 214
+// src/Import/DetailConfig.php, row 215
 "You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source." => "Променяте източника от %1 на %2. Запазването ще прекрати отвореното изпълнение, ще изтрие това, което импортът знае за потоците и каталога, и ще вземе съпоставянето от новия източник.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 215
+// src/Import/DetailConfig.php, row 216
 "Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source." => "Да се смени ли източникът? Отвореното изпълнение ще бъде прекратено, това, което импортът знае за потоците, ще бъде изтрито, а съпоставянето ще бъде взето от новия източник.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 216
+// src/Import/DetailConfig.php, row 217
 "Change the source and save" => "Смени източника и запази", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 218
+// src/Import/DetailConfig.php, row 219
 "Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "Запазването на променени настройки прекратява отвореното изпълнение, изтрива това, което импортът знае за потоците и каталога, и задава отново съпоставянето от източника. Непроменените настройки не променят нищо.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 219
+// src/Import/DetailConfig.php, row 220
 "Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "Да се запазят ли настройките? Ако са променени, отвореното изпълнение ще бъде прекратено, това, което импортът знае за потоците, ще бъде изтрито, а съпоставянето ще бъде зададено отново от източника.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 220
+// src/Import/DetailConfig.php, row 221
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Запази настройките", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 263
+// src/Import/DetailConfig.php, row 264
 "The source has no settings." => "Източникът няма настройки.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 274
+// src/Import/DetailConfig.php, row 275
 "Keys" => "Ключове", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 276
+// src/Import/DetailConfig.php, row 277
 "The source did not say which keys it needs." => "Източникът не е посочил кои ключове са му нужни.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 279
+// src/Import/DetailConfig.php, row 280
 "The source needs no key." => "Източникът не се нуждае от ключ.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailConfig.php, row 283
 // src/Widget/Widget.php, row 871
 "Hint" => "Подсказка", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 288
+// src/Import/DetailConfig.php, row 289
 "Key is set" => "Ключът е зададен", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 289
+// src/Import/DetailConfig.php, row 290
 "Key is damaged" => "Ключът е повреден", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 290
+// src/Import/DetailConfig.php, row 291
 "Key is missing" => "Ключът липсва", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 296
+// src/Import/DetailConfig.php, row 297
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "Ключовете се задават от администратора на сървъра в config.php, никога тук. Без ключа си източникът се проваля, когато има нужда от него; повреденият ключ съдържа нов ред и никога не се изпраща.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 318
+// src/Import/DetailConfig.php, row 319
 "define one of %1 in config.php" => "задайте една от %1 в config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 341
+// src/Import/DetailConfig.php, row 342
 "The mapping of the import cannot be read. Reset it from the source." => "Съпоставянето на импорта не може да бъде прочетено. Възстановете го от източника.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 347
+// src/Import/DetailConfig.php, row 348
 "Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Да се възстанови ли съпоставянето от източника? Съпоставянето, ключовите полета, режимът на запис, валидирането, изразът след поток и филтърът ще бъдат заменени с това, което дава източникът.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 348
+// src/Import/DetailConfig.php, row 349
 "Reset mapping from the source" => "Възстанови съпоставянето от източника", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 349
+// src/Import/DetailConfig.php, row 350
 "Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "Задава отново съпоставянето, ключовите полета, режима на запис, валидирането, израза след поток и филтъра така, както ги дава източникът за запазените настройки. Новото съпоставяне изтрива това, което импортът знаеше за потоците, така че следващото изпълнение ще ги прочете всички отново. Не е възможно, докато има отворено изпълнение, спряно от грешка или все още завършващо.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 357
+// src/Import/DetailConfig.php, row 358
 "The mapping has no rows." => "Съпоставянето няма редове.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 "Target" => "Цел", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 "Transformation" => "Преобразуване", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 370
+// src/Import/DetailConfig.php, row 371
 "the field the job parameter names" => "полето, посочено от параметъра на задачата", // ai 2026-10
 
 // src/Import/DetailPage.php, row 293
@@ -10226,13 +10274,13 @@ return [
 // src/Import/DetailPage.php, row 324
 "Imports every stream." => "Импортира всички потоци.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 325, 841
+// src/Import/DetailPage.php, row 325, 865
 "Run changed only" => "Стартирай само променените", // ai 2026-10
 
 // src/Import/DetailPage.php, row 325
 "Skips the streams the source says did not change." => "Пропуска потоците, които според източника не са променени.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 326, 391, 842
+// src/Import/DetailPage.php, row 326, 391, 866
 "Check source" => "Провери източника", // ai 2026-10
 
 // src/Import/DetailPage.php, row 326
@@ -10250,20 +10298,20 @@ return [
 // src/Import/DetailPage.php, row 351
 "No run yet." => "Все още няма изпълнение.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353
+// src/Import/DetailPage.php, row 353, 730
 "Took" => "Времетраене", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 "Read" => "Прочетени", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Пропуснати", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 "Filtered out" => "Филтрирани", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 "Item errors" => "Грешки в статии", // ai 2026-10
 
 // src/Import/DetailPage.php, row 366
@@ -10318,6 +10366,7 @@ return [
 "At most (items) takes a whole number greater than 0, or nothing for all items (500 in a dry run)." => "„Най-много (статии)“ приема цяло число, по-голямо от 0, или празно за всички статии (500 при пробно изпълнение).", // ai 2026-11
 
 // src/Import/DetailPage.php, row 552
+// src/Import/UploadPage.php, row 204
 "Not started." => "Не е стартирано.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 554
@@ -10326,439 +10375,469 @@ return [
 // src/Import/DetailPage.php, row 555
 "This import no longer exists in this slice." => "Този импорт вече не съществува в тази рубрика.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 556
-"No such run of this import." => "Няма такова изпълнение на този импорт.", // ai 2026-10
-
 // src/Import/DetailPage.php, row 557
 "The run is finished already." => "Изпълнението вече е приключило.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 559
 "The action failed. The log of import failures has its cause." => "Действието не успя. Причината е в дневника с грешки на импорта.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 570
-"The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Последното изпълнение спря поради грешка. Първо изберете „Продължи“ или „Прекрати“. Планираното стартиране го прекратява само; ръчното стартиране – не.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 570
+// src/Import/DetailPage.php, row 572
 "The last run stopped by an error. Continue it or End it first." => "Последното изпълнение спря поради грешка. Първо изберете „Продължи“ или „Прекрати“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 571
-"No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Отдавна никоя стъпка не е работила по последното изпълнение. Първо изберете „Продължи“ или „Прекрати“. Планираното стартиране го прекратява само; ръчното стартиране – не.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 571
-"No step has worked on the last run for a long time. Continue it or End it first." => "Отдавна никоя стъпка не е работила по последното изпълнение. Първо изберете „Продължи“ или „Прекрати“.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 572
-"The last step of the previous run is still finishing. Try again in a few minutes." => "Последната стъпка на предишното изпълнение все още завършва. Опитайте отново след няколко минути.", // ai 2026-10
-
 // src/Import/DetailPage.php, row 573
-"Its next step is already on its way." => "Следващата му стъпка вече е на път.", // ai 2026-10
+"The last run stopped by an error. The next upload replaces it once its last step has finished." => "Последното изпълнение спря поради грешка. Следващото качване ще го замени, щом приключи последната му стъпка.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 574
-"The last run is still running." => "Последното изпълнение все още работи.", // ai 2026-10
+"The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Последното изпълнение спря поради грешка. Първо изберете „Продължи“ или „Прекрати“. Планираното стартиране го прекратява само; ръчното стартиране – не.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 577
+"No step has worked on the last run for a long time. Continue it or End it first." => "Отдавна никоя стъпка не е работила по последното изпълнение. Първо изберете „Продължи“ или „Прекрати“.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 578
+"No step has worked on the last run for a long time. The next upload replaces it once its last step has finished." => "По последното изпълнение отдавна не работи нито една стъпка. Следващото качване ще го замени, щом приключи последната му стъпка.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 579
+"No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Отдавна никоя стъпка не е работила по последното изпълнение. Първо изберете „Продължи“ или „Прекрати“. Планираното стартиране го прекратява само; ръчното стартиране – не.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 581
+"The last step of the previous run is still finishing. Try again in a few minutes." => "Последната стъпка на предишното изпълнение все още завършва. Опитайте отново след няколко минути.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 582
+"Its next step is already on its way." => "Следващата му стъпка вече е на път.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 583
-"Only a user who manages the feeding of the slice may run its imports." => "Само потребител, който управлява обмена на статии на рубриката, може да стартира нейните импорти.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 586
-"The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "Дефиницията на импорта не може да бъде използвана – съпоставянето ѝ не отговаря на рубриката или не може да бъде прочетено (DEFINITION).", // ai 2026-10
-
-// src/Import/DetailPage.php, row 589
-"The source has no such stream now." => "Източникът в момента няма такъв поток.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 590
-"The code of the import source failed (SOURCE). The log of import failures has its class and line." => "Кодът на източника на импорта се провали (SOURCE). Класът и редът са в дневника с грешки на импорта.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 591
-"The first row of the file lacks columns the mapping needs." => "В първия ред на файла липсват колони, нужни за съпоставянето.", // ai 2026-10
+"The last run is still running." => "Последното изпълнение все още работи.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 592
-"The source did not accept the key." => "Източникът не прие ключа.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 593
-"The key of the source is damaged in the configuration." => "Ключът на източника е повреден в конфигурацията.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 594
-"The source could not be reached." => "Няма връзка с източника.", // ai 2026-10
+"Only a user who manages the feeding of the slice may run its imports." => "Само потребител, който управлява обмена на статии на рубриката, може да стартира нейните импорти.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 595
-"The database did not store the imported items; the source is not at fault." => "Базата данни не съхрани импортираните статии; вината не е в източника.", // ai 2026-11
-
-// src/Import/DetailPage.php, row 596
-"The run is finished; it cannot go on." => "Изпълнението е приключило; не може да продължи.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 597
-"The import runs only by hand, so a planned task does not start it." => "Импортът се стартира само ръчно, затова планирана задача не го стартира.", // ai 2026-11
+"The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "Дефиницията на импорта не може да бъде използвана – съпоставянето ѝ не отговаря на рубриката или не може да бъде прочетено (DEFINITION).", // ai 2026-10
 
 // src/Import/DetailPage.php, row 598
-"This import uses API keys, so only a superadmin may do this." => "Този импорт използва API ключове, затова само суперадминистратор може да направи това.", // ai 2026-10
+"The source has no such stream now." => "Източникът в момента няма такъв поток.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 599
-"The import source cannot tell the versions of its streams, so there is no state of it to record." => "Източникът на импорта не може да посочи версиите на потоците си, затова няма състояние, което да бъде записано.", // ai 2026-10
+"The code of the import source failed (SOURCE). The log of import failures has its class and line." => "Кодът на източника на импорта се провали (SOURCE). Класът и редът са в дневника с грешки на импорта.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 600
-"The import source refused: %1" => "Източникът на импорта отказа: %1", // ai 2026-10
+"The first row of the file lacks columns the mapping needs." => "В първия ред на файла липсват колони, нужни за съпоставянето.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 601
+"The source did not accept the key." => "Източникът не прие ключа.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 602
+"The key of the source is damaged in the configuration." => "Ключът на източника е повреден в конфигурацията.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 603
+"The source could not be reached." => "Няма връзка с източника.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 604
+"The database did not store the imported items; the source is not at fault." => "Базата данни не съхрани импортираните статии; вината не е в източника.", // ai 2026-11
+
+// src/Import/DetailPage.php, row 605
+"The run is finished; it cannot go on." => "Изпълнението е приключило; не може да продължи.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 606
+"The import runs only by hand, so a planned task does not start it." => "Импортът се стартира само ръчно, затова планирана задача не го стартира.", // ai 2026-11
+
+// src/Import/DetailPage.php, row 607
+"This import uses API keys, so only a superadmin may do this." => "Този импорт използва API ключове, затова само суперадминистратор може да направи това.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 609
+"The import source cannot tell the versions of its streams, so there is no state of it to record." => "Източникът на импорта не може да посочи версиите на потоците си, затова няма състояние, което да бъде записано.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 610
+"This import reads an uploaded file, so it starts only when a file is uploaded." => "Този импорт чете качен файл, затова започва само когато бъде качен файл.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 611
-"The request to the source failed." => "Заявката към източника не успя.", // ai 2026-10
+"This import does not read an uploaded file." => "Този импорт не чете качен файл.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 612
-"The source is not available now." => "Източникът в момента не е достъпен.", // ai 2026-10
+"The file did not arrive whole, is empty or is too large." => "Файлът не пристигна цял, празен е или е твърде голям.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 613
+"The uploaded file of the run is missing." => "Каченият файл на изпълнението липсва.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 614
+"The uploaded file is not in the format this import reads." => "Каченият файл не е във формата, който този импорт чете.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 615
+"The import source refused: %1" => "Източникът на импорта отказа: %1", // ai 2026-10
+
+// src/Import/DetailPage.php, row 626
+"The source did not answer with the data." => "Източникът не отговори с данните.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 627
+"The request to the source failed." => "Заявката към източника не успя.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 628
-// src/Import/RunView.php, row 183
+"The source is not available now." => "Източникът в момента не е достъпен.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 644
+// src/Import/RunView.php, row 189
 "No import yet" => "Все още няма импорт", // ai 2026-10
 
-// src/Import/DetailPage.php, row 629
+// src/Import/DetailPage.php, row 645
 "Latest run: %1" => "Последно изпълнение: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 635
+// src/Import/DetailPage.php, row 651
 "Since then: %1" => "Оттогава: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 660
 "Source: %1" => "Източник: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 660
 "this source is not available" => "този източник не е наличен", // ai 2026-10
 
-// src/Import/DetailPage.php, row 666
+// src/Import/DetailPage.php, row 682
 "First item error:" => "Първа грешка в статия:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 693
+// src/Import/DetailPage.php, row 709
 "Latest runs" => "Последни изпълнения", // ai 2026-10
 
-// src/Import/DetailPage.php, row 693
+// src/Import/DetailPage.php, row 709
 "Outcomes of the latest runs, newest first" => "Резултати от последните изпълнения, най-новите първи", // ai 2026-10
 
-// src/Import/DetailPage.php, row 694
+// src/Import/DetailPage.php, row 710
 "Newest first. A dashed circle is a run that stored nothing: a check, a dry run or a baseline. A filled square %1 is a run ended before it finished." => "Най-новите първи. Пунктираният кръг е изпълнение, което не е записало нищо: проверка на източника, пробно изпълнение или записване на състоянието. Плътният квадрат %1 е изпълнение, прекратено преди да завърши.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 719
+// src/Import/DetailPage.php, row 741
 "The open run" => "Отвореното изпълнение", // ai 2026-10
 
-// src/Import/DetailPage.php, row 721
+// src/Import/DetailPage.php, row 743
 "Streams done: %1 of %2." => "Завършени потоци: %1 от %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 724
+// src/Import/DetailPage.php, row 746
 "Now at: %1." => "В момента обработва: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 726
+// src/Import/DetailPage.php, row 748
 "Last progress: %1." => "Последен напредък: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 729
+// src/Import/DetailPage.php, row 751
+"Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "Нищо повече от качения файл няма да бъде импортирано, докато не предприемете действие; следващото качване ще замени това изпълнение.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 751
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Нищо повече няма да се импортира, докато не предприемете действие или планирана задача не стартира импорта отново (с това изпълнението се прекратява).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 730
+// src/Import/DetailPage.php, row 752
 "Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported." => "„Продължи“ продължава оттам, където е спряло, след като причината бъде отстранена; „Прекрати“ го спира окончателно и запазва импортираното.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 731
+// src/Import/DetailPage.php, row 754
+"No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run." => "Отдавна никоя стъпка не работи по него – проверете дали cron изпълнява опашката със задачи и дали циклите ѝ са достатъчно дълги за една стъпка (TOEXECUTE_ALLOWED_TIME в config.php). „Продължи“ го опитва отново сега; „Прекрати“ го спира окончателно и запазва импортираното. Следващото качване ще замени това изпълнение.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 755
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run." => "Отдавна никоя стъпка не е работила по него – проверете дали cron стартира опашката със задачи и дали циклите ѝ са достатъчно дълги за една стъпка (TOEXECUTE_ALLOWED_TIME в config.php). „Продължи“ опитва отново сега; „Прекрати“ го спира окончателно и запазва импортираното. Планираното стартиране на импорта го прекратява и стартира ново изпълнение.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 732
+// src/Import/DetailPage.php, row 756
 "A step is working now." => "В момента работи стъпка.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 734
+// src/Import/DetailPage.php, row 758
 "Waiting to try again at %1 after 1 failed try." => "Очаква нов опит в %1 след 1 неуспешен опит.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 735
+// src/Import/DetailPage.php, row 759
 "Waiting to try again at %1 after %2 failed tries." => "Очаква нов опит в %1 след неуспешни опити: %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 736
+// src/Import/DetailPage.php, row 760
 "Waiting to try again at %1." => "Очаква нов опит в %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 738, 995
+// src/Import/DetailPage.php, row 762, 1019
 "Its last step may still be working." => "Последната му стъпка може все още да работи.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 739
+// src/Import/DetailPage.php, row 763
 "Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once." => "Последната му стъпка спря, без да завърши. Опашката със задачи ще я опита отново до %1 минути; „Опитай сега“ го прави веднага.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 748
+// src/Import/DetailPage.php, row 772
 "Its next step waits in the task queue until %1." => "Следващата му стъпка чака в опашката със задачи до %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 748
+// src/Import/DetailPage.php, row 772
 "Its next step waits in the task queue." => "Следващата му стъпка чака в опашката със задачи.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 766
+// src/Import/DetailPage.php, row 790
 "Planned tasks start it only once Enabled is ticked (Edit in the list of imports)." => "„Планирани задачи“ го стартират едва когато е отметнато „Включен“ („Редактиране“ в списъка с импорти).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 773
+// src/Import/DetailPage.php, row 797
 "A planned task calls it, but none has a time to start it." => "Планирана задача го извиква, но никоя няма зададено време за стартиране.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 774
+// src/Import/DetailPage.php, row 798
 "It runs only when you start it. To run it on a schedule, add a planned task." => "Изпълнява се само когато го стартирате. За изпълнение по график добавете планирана задача.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 785
+// src/Import/DetailPage.php, row 809
 "Written by hand, a planned task starts it with %1." => "Ръчно написана планирана задача го стартира с %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 796
+// src/Import/DetailPage.php, row 820
 "Planned tasks need the Forms permission" => "Планираните задачи изискват право „Формуляри“", // ai 2026-10
 
-// src/Import/DetailPage.php, row 800
+// src/Import/DetailPage.php, row 824
 "Planned tasks: %1" => "Планирани задачи: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 801
+// src/Import/DetailPage.php, row 825
 "Planned tasks: %1, next %2" => "Планирани задачи: %1, следваща %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 803, 818
+// src/Import/DetailPage.php, row 827, 842
 "Schedule" => "Планирай", // ai 2026-10
 
-// src/Import/DetailPage.php, row 806
+// src/Import/DetailPage.php, row 830
 "(does not start it now)" => "(засега не го стартира)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 813
+// src/Import/DetailPage.php, row 837
 "next %1" => "следващо %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 813
+// src/Import/DetailPage.php, row 837
 "no time set" => "без зададено време", // ai 2026-10
 
-// src/Import/DetailPage.php, row 814
+// src/Import/DetailPage.php, row 838
 "save the task again to let it start the import" => "запазете задачата отново, за да може да стартира импорта", // ai 2026-10
 
-// src/Import/DetailPage.php, row 815
+// src/Import/DetailPage.php, row 839
 "queued" => "в опашката", // ai 2026-10
 
-// src/Import/DetailPage.php, row 815
+// src/Import/DetailPage.php, row 839
 "not queued" => "не е в опашката", // ai 2026-10
 
-// src/Import/DetailPage.php, row 833
+// src/Import/DetailPage.php, row 857
 "Import %1" => "Импорт %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 843
+// src/Import/DetailPage.php, row 867
 "mode set by an expression" => "режим, зададен чрез израз", // ai 2026-10
 
-// src/Import/DetailPage.php, row 843
+// src/Import/DetailPage.php, row 867
 "unknown mode %1" => "неизвестен режим %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 866, 873
+// src/Import/DetailPage.php, row 890, 897
 "Passed" => "Успешно", // ai 2026-10
 
-// src/Import/DetailPage.php, row 866, 873
+// src/Import/DetailPage.php, row 890, 897
 // src/Mailbulk/StatsView.php, row 120
 "Failed" => "Неуспешно", // ai 2026-10
 
-// src/Import/DetailPage.php, row 868
+// src/Import/DetailPage.php, row 892
 "Taken from the run list: the stream state holds no newer check result." => "Взето от списъка с изпълнения: състоянието на потоците не съдържа по-нов резултат от проверка.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 871
+// src/Import/DetailPage.php, row 895
 "The stored result cannot be read." => "Запазеният резултат не може да бъде прочетен.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 871
+// src/Import/DetailPage.php, row 895
 "Never checked" => "Никога не е проверяван", // ai 2026-10
 
-// src/Import/DetailPage.php, row 893
+// src/Import/DetailPage.php, row 917
 "The mapping of the import cannot be read; no run starts until it is set again." => "Съпоставянето на импорта не може да бъде прочетено; няма да стартира изпълнение, докато не бъде зададено отново.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 900
+// src/Import/DetailPage.php, row 924
 "The mapping does not fit the slice; no run starts until it is fixed:" => "Съпоставянето не отговаря на рубриката; няма да стартира изпълнение, докато не бъде поправено:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 912
+// src/Import/DetailPage.php, row 936
 "The source is not set up yet." => "Източникът още не е настроен.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 948
+// src/Import/DetailPage.php, row 972
 "No stream is known yet - run the import or check the source first." => "Все още няма известен поток – първо стартирайте импорта или проверете източника.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 952
+// src/Import/DetailPage.php, row 976
 "One stream" => "Един поток", // ai 2026-10
 
-// src/Import/DetailPage.php, row 953
+// src/Import/DetailPage.php, row 977
 "At most (items)" => "Най-много (статии)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 955
+// src/Import/DetailPage.php, row 979
 "Dry run of the stream" => "Пробно изпълнение на потока", // ai 2026-10
 
-// src/Import/DetailPage.php, row 956
+// src/Import/DetailPage.php, row 980
 "Run the stream" => "Стартирай потока", // ai 2026-10
 
-// src/Import/DetailPage.php, row 969
+// src/Import/DetailPage.php, row 993
 "Record the versions the source has now, as if they were imported? Streams that do not change afterwards will not be imported." => "Да се запишат ли версиите, които източникът има сега, все едно са импортирани? Потоците, които не се променят след това, няма да бъдат импортирани.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 970
+// src/Import/DetailPage.php, row 994
 "Record the current state of the source" => "Запиши текущото състояние на източника", // ai 2026-10
 
-// src/Import/DetailPage.php, row 972
+// src/Import/DetailPage.php, row 996
 "Saves the version each stream has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Запазва версията, която всеки поток има сега, без да импортира, така че „Стартирай само променените“ след това взема само това, което се промени по-късно. Използвайте го само когато данните от източника вече са в рубриката.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 988
+// src/Import/DetailPage.php, row 1012
 "No run is open." => "Няма отворено изпълнение.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 994
+// src/Import/DetailPage.php, row 1018
 "Its step is working now." => "Стъпката му работи в момента.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 998
+// src/Import/DetailPage.php, row 1022
 "Try now" => "Опитай сега", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1008
+// src/Import/DetailPage.php, row 1032
 "End the run for good? What it imported stays; the next run starts from the beginning." => "Да се прекрати ли изпълнението окончателно? Импортираното от него остава; следващото изпълнение започва отначало.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1075
+// src/Import/DetailPage.php, row 1100
 "The first item errors (%1)" => "Първите грешки в статии (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1076, 1097
+// src/Import/DetailPage.php, row 1101, 1122
 "Job" => "Задача", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1087
+// src/Import/DetailPage.php, row 1112
 "Skipped - the key came out empty (%1)" => "Пропуснати – ключът е празен (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1097
+// src/Import/DetailPage.php, row 1122
 "Source value" => "Стойност от източника", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1107
+// src/Import/DetailPage.php, row 1132
 "The filter kept no item of 1 job." => "Филтърът не запази нито една статия от 1 задача.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1107
+// src/Import/DetailPage.php, row 1132
 "The filter kept no item of %1 jobs." => "Филтърът не запази нито една статия от задачите (%1).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1108
+// src/Import/DetailPage.php, row 1133
 "If those items should be imported, check the filter in Mapping." => "Ако тези статии трябва да бъдат импортирани, проверете филтъра в „Съпоставяне“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1117
+// src/Import/DetailPage.php, row 1142
 "The source went round in 1 stream; the rest of it was skipped." => "Източникът се зацикли в 1 поток; останалата част от него беше пропусната.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1117
+// src/Import/DetailPage.php, row 1142
 "The source went round in %1 streams; the rest of each was skipped." => "Източникът се зацикли в потоци (%1); останалата част от всеки беше пропусната.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1118
+// src/Import/DetailPage.php, row 1143
 "The source pages wrongly or changed its paging; check the source, then run the import again." => "Източникът странира грешно или е променил странирането си; проверете източника и след това стартирайте импорта отново.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1133
+// src/Import/DetailPage.php, row 1158
 "Remarks of the source (%1)" => "Бележки на източника (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1142
+// src/Import/DetailPage.php, row 1167
 "Remark" => "Бележка", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1150
+// src/Import/DetailPage.php, row 1175
 "The dry run found no item to store." => "Пробното изпълнение не намери статия за записване.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1152
+// src/Import/DetailPage.php, row 1177
 "What the dry run would store - the first %1 items" => "Какво би записало пробното изпълнение – първите статии (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1174
+// src/Import/DetailPage.php, row 1200
 "Last try failed:" => "Последният опит не успя:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1174
+// src/Import/DetailPage.php, row 1200
 "Error:" => "Грешка:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1175
+// src/Import/DetailPage.php, row 1201
 "At: %1" => "Място: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1177
+// src/Import/DetailPage.php, row 1203
 "What to do:" => "Какво да направите:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1187
+// src/Import/DetailPage.php, row 1213
 "Check the address of the source in its settings, then Continue or End the run." => "Проверете адреса на източника в настройките му, след което изберете „Продължи“ или „Прекрати“ за изпълнението.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1191
+// src/Import/DetailPage.php, row 1217
 "Fix the column mapping or the file so that the missing columns exist, then run Check source again." => "Поправете съпоставянето на колоните или файла, така че липсващите колони да съществуват, след което стартирайте отново „Провери източника“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1192
+// src/Import/DetailPage.php, row 1218
 "Check the key of the source in its settings, then run Check source." => "Проверете ключа на източника в настройките му, след което стартирайте „Провери източника“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1193
+// src/Import/DetailPage.php, row 1219
 "Enter the key of the source again in its settings, then run Check source." => "Въведете отново ключа на източника в настройките му, след което стартирайте „Провери източника“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1194
+// src/Import/DetailPage.php, row 1220
 "The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "Няма връзка с източника. Проверете адреса му в настройките; ако е правилен, изберете „Продължи“ за изпълнението по-късно.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1195
+// src/Import/DetailPage.php, row 1221
 "Correct the settings of the source, then run Check source." => "Поправете настройките на източника, след което стартирайте „Провери източника“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1196
+// src/Import/DetailPage.php, row 1222
 "Choose a stream the source still has, then start the import again." => "Изберете поток, който източникът все още има, след което стартирайте импорта отново.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1197
+// src/Import/DetailPage.php, row 1223
 "Check that every mapped field exists in the slice, then start the import again." => "Проверете дали всяко съпоставено поле съществува в рубриката, след което стартирайте импорта отново.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1198
+// src/Import/DetailPage.php, row 1224
 "Look the failure up in the log of import failures, then Continue or End the run." => "Потърсете грешката в дневника с грешки на импорта, след което изберете „Продължи“ или „Прекрати“ за изпълнението.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1199
+// src/Import/DetailPage.php, row 1225
+"Upload the file again in the right format; the next upload replaces this run." => "Качете файла отново в правилния формат; следващото качване ще замени това изпълнение.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1226
 "Continue the run later; if the database keeps refusing, tell its administrator." => "Продължете изпълнението по-късно; ако базата данни продължава да отказва, уведомете нейния администратор.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1213
+// src/Import/DetailPage.php, row 1240
 "full run" => "пълно изпълнение", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1214
+// src/Import/DetailPage.php, row 1241
 "one stream: %1" => "един поток: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1215
+// src/Import/DetailPage.php, row 1242
 "%1 streams" => "потоци: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1251
+// src/Import/DetailPage.php, row 1278
 "Baseline only" => "Само записано състояние", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1251
+// src/Import/DetailPage.php, row 1278
 "Nothing imported yet. Run changed only takes what changes after this." => "Все още нищо не е импортирано. „Стартирай само променените“ взема това, което се промени след това.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1259, 1260
+// src/Import/DetailPage.php, row 1286, 1287
 "Imported with item errors" => "Импортирано с грешки в статии", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1259
+// src/Import/DetailPage.php, row 1286
 "1 item error in the run that imported it - see Runs." => "1 грешка в статия при изпълнението, което го импортира – вижте „Изпълнения“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1260
+// src/Import/DetailPage.php, row 1287
 "%1 item errors in the run that imported it - see Runs." => "Грешки в статии (%1) при изпълнението, което го импортира – вижте „Изпълнения“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1289
 "Imported" => "Импортиран", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1289
 "The source was asked again after the import." => "Източникът беше попитан отново след импорта.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1289
 "The source has not been asked since." => "Източникът не е питан оттогава.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1266
+// src/Import/DetailPage.php, row 1293
 "Checked, not imported yet" => "Проверен, още не е импортиран", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1266
+// src/Import/DetailPage.php, row 1293
 "Run imports it; Run changed only too, as it has no version to compare." => "„Стартирай“ го импортира; „Стартирай само променените“ – също, тъй като няма версия за сравнение.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1267
+// src/Import/DetailPage.php, row 1294
 "Not seen yet" => "Още не е открит", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1267
+// src/Import/DetailPage.php, row 1294
 "No run has imported or checked it." => "Нито едно изпълнение не го е импортирало или проверило.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1280
+// src/Import/DetailPage.php, row 1307
 "%1 read" => "прочетени: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1281
+// src/Import/DetailPage.php, row 1308
 "%1 new, %2 updated, %3 skipped" => "нови: %1, обновени: %2, пропуснати: %3", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1282
+// src/Import/DetailPage.php, row 1309
 "%1 unchanged" => "без промяна: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1283
+// src/Import/DetailPage.php, row 1310
 "%1 filtered out" => "филтрирани: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1284
+// src/Import/DetailPage.php, row 1311
 "dry run - nothing stored" => "пробно изпълнение – нищо не е записано", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1284
+// src/Import/DetailPage.php, row 1311
 "all streams of the run together" => "всички потоци на изпълнението заедно", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1303
+// src/Import/DetailPage.php, row 1330
 "None yet - an import records it" => "Все още няма – импортът ще я запише", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1304
+// src/Import/DetailPage.php, row 1331
 "None - the source gives no version" => "Няма – източникът не дава версия", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1357
+// src/Import/DetailPage.php, row 1384
 "took %1" => "отне %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1357
+// src/Import/DetailPage.php, row 1384
 "took %1, working %2" => "отне %1, в т.ч. работа %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1363
+// src/Import/DetailPage.php, row 1390
 "%1 s" => "%1 сек", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1366
+// src/Import/DetailPage.php, row 1393
 "%1 min %2 s" => "%1 мин %2 сек", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1366, 1368
+// src/Import/DetailPage.php, row 1393, 1395
 // src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "%1 мин", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1368
+// src/Import/DetailPage.php, row 1395
 // src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "%1 ч", // ai 2026-10
 
@@ -10802,217 +10881,235 @@ return [
 "then ended - a planned run started" => "след това прекратено – стартира планово изпълнение", // ai 2026-10
 
 // src/Import/RunView.php, row 66
+"then ended - a new file was uploaded" => "след това прекратено – беше качен нов файл", // ai 2026-12
+
+// src/Import/RunView.php, row 67
 "then ended by hand" => "след това прекратено ръчно", // ai 2026-10
 
-// src/Import/RunView.php, row 69
+// src/Import/RunView.php, row 70
 "Ended - the settings changed" => "Прекратено – настройките бяха променени", // ai 2026-10
 
-// src/Import/RunView.php, row 70
+// src/Import/RunView.php, row 71
 "Ended - a planned run started" => "Прекратено – стартира планово изпълнение", // ai 2026-10
 
-// src/Import/RunView.php, row 71
+// src/Import/RunView.php, row 72
+"Ended - a new file was uploaded" => "Прекратено – беше качен нов файл", // ai 2026-12
+
+// src/Import/RunView.php, row 73
 "Ended by hand" => "Прекратено ръчно", // ai 2026-10
 
-// src/Import/RunView.php, row 74
+// src/Import/RunView.php, row 76
 "Stuck — see State Check" => "Блокирано – вижте „Проверка на състоянието“", // ai 2026-10
 
-// src/Import/RunView.php, row 76
+// src/Import/RunView.php, row 78
 "Waiting to retry" => "Изчаква нов опит", // ai 2026-10
 
-// src/Import/RunView.php, row 77
+// src/Import/RunView.php, row 79
 "Queued" => "В опашката", // ai 2026-10
 
-// src/Import/RunView.php, row 97
+// src/Import/RunView.php, row 99
 "Ended before reading anything" => "Прекратено, преди да е прочетено каквото и да е", // ai 2026-10
 
-// src/Import/RunView.php, row 97
+// src/Import/RunView.php, row 99
 "Stopped before reading anything" => "Спряно, преди да е прочетено каквото и да е", // ai 2026-10
 
-// src/Import/RunView.php, row 106
+// src/Import/RunView.php, row 108
 "The source answered %1." => "Източникът отговори с код %1.", // ai 2026-10
 
-// src/Import/RunView.php, row 109
-"The address of the source could not be resolved (DNS)." => "Адресът на източника не може да бъде разрешен (DNS).", // ai 2026-10
-
-// src/Import/RunView.php, row 110
-"The source did not answer in time." => "Източникът не отговори навреме.", // ai 2026-10
+// src/Import/RunView.php, row 111
+"It is not valid XML: the first error is on line %1, column %2." => "Не е валиден XML: първата грешка е на ред %1, колона %2.", // ai 2026-12
 
 // src/Import/RunView.php, row 111
-"The secure connection to the source failed (TLS)." => "Защитената връзка с източника се провали (TLS).", // ai 2026-10
-
-// src/Import/RunView.php, row 112
-"The source refused the connection." => "Източникът отказа връзката.", // ai 2026-10
-
-// src/Import/RunView.php, row 113
-"The address of the source is not allowed or not valid." => "Адресът на източника не е разрешен или не е валиден.", // ai 2026-10
+"It is not valid XML: the first error is on line %1." => "Не е валиден XML: първата грешка е на ред %1.", // ai 2026-12
 
 // src/Import/RunView.php, row 114
-"The answer of the source is too large." => "Отговорът на източника е твърде голям.", // ai 2026-10
+"The address of the source could not be resolved (DNS)." => "Адресът на източника не може да бъде разрешен (DNS).", // ai 2026-10
 
 // src/Import/RunView.php, row 115
+"The source did not answer in time." => "Източникът не отговори навреме.", // ai 2026-10
+
+// src/Import/RunView.php, row 116
+"The secure connection to the source failed (TLS)." => "Защитената връзка с източника се провали (TLS).", // ai 2026-10
+
+// src/Import/RunView.php, row 117
+"The source refused the connection." => "Източникът отказа връзката.", // ai 2026-10
+
+// src/Import/RunView.php, row 118
+"The address of the source is not allowed or not valid." => "Адресът на източника не е разрешен или не е валиден.", // ai 2026-10
+
+// src/Import/RunView.php, row 119
+"The answer of the source is too large." => "Отговорът на източника е твърде голям.", // ai 2026-10
+
+// src/Import/RunView.php, row 120
 "The source redirected too many times." => "Източникът пренасочи твърде много пъти.", // ai 2026-10
 
-// src/Import/RunView.php, row 127
+// src/Import/RunView.php, row 121
+"It is XML, but has none of the records the import reads." => "Това е XML, но не съдържа нито един от записите, които импортът чете.", // ai 2026-12
+
+// src/Import/RunView.php, row 133
 // src/Optimize/StateCheckModel.php, row 259
 "just now" => "току-що", // ai 2026-10
 
-// src/Import/RunView.php, row 128
+// src/Import/RunView.php, row 134
 "%1 min ago" => "преди %1 мин", // ai 2026-10
 
-// src/Import/RunView.php, row 129
+// src/Import/RunView.php, row 135
 "%1 h ago" => "преди %1 ч", // ai 2026-10
 
-// src/Import/RunView.php, row 130
+// src/Import/RunView.php, row 136
 "1 day ago" => "преди 1 ден", // ai 2026-10
 
-// src/Import/RunView.php, row 131
+// src/Import/RunView.php, row 137
 "%1 days ago" => "преди %1 дни", // ai 2026-10
 
-// src/Import/RunView.php, row 162, 168, 171, 175
+// src/Import/RunView.php, row 168, 174, 177, 181
 "Failing" => "Неуспешен", // ai 2026-10
 
-// src/Import/RunView.php, row 162
+// src/Import/RunView.php, row 168
 "The source of this import is not available, so it cannot run." => "Източникът на този импорт не е наличен, затова импортът не може да се изпълни.", // ai 2026-10
 
-// src/Import/RunView.php, row 165
+// src/Import/RunView.php, row 171
 "Not set up" => "Не е настроен", // ai 2026-11
 
-// src/Import/RunView.php, row 165
+// src/Import/RunView.php, row 171
 "Fill in these settings of the source: %1." => "Попълнете тези настройки на източника: %1.", // ai 2026-11
 
-// src/Import/RunView.php, row 168
+// src/Import/RunView.php, row 174
 "The mapping does not fit the slice, so no run can start until it is fixed." => "Съпоставянето не отговаря на рубриката, затова никое изпълнение не може да стартира, докато не бъде поправено.", // ai 2026-10
 
-// src/Import/RunView.php, row 175
+// src/Import/RunView.php, row 181
 "A run has made no progress for a long time - cron may not be running its steps." => "Едно изпълнение отдавна не напредва – възможно е cron да не изпълнява стъпките му.", // ai 2026-10
 
-// src/Import/RunView.php, row 176, 184, 187, 188, 189
+// src/Import/RunView.php, row 182, 190, 193, 194, 195
 "Needs attention" => "Изисква внимание", // ai 2026-10
 
-// src/Import/RunView.php, row 176
+// src/Import/RunView.php, row 182
 "A run failed a step and waits to try again." => "Едно изпълнение се провали на стъпка и изчаква нов опит.", // ai 2026-10
 
-// src/Import/RunView.php, row 177
+// src/Import/RunView.php, row 183
 "A run is in progress: %1." => "Тече изпълнение: %1.", // ai 2026-10
 
-// src/Import/RunView.php, row 182
+// src/Import/RunView.php, row 188
 "Never ran" => "Никога не е стартиран", // ai 2026-10
 
-// src/Import/RunView.php, row 182
+// src/Import/RunView.php, row 188
 "No run yet. Run starts the first import." => "Все още няма изпълнение. „Стартирай“ започва първия импорт.", // ai 2026-10
 
-// src/Import/RunView.php, row 183
+// src/Import/RunView.php, row 189
 "Only source checks or dry runs so far - nothing was imported." => "Досега само проверки на източника или пробни изпълнения – нищо не е импортирано.", // ai 2026-10
 
-// src/Import/RunView.php, row 185
+// src/Import/RunView.php, row 191
 "The last import stopped by an error and was then ended, so the data may be incomplete." => "Последният импорт спря поради грешка и след това беше прекратен, затова данните може да са непълни.", // ai 2026-10
 
-// src/Import/RunView.php, row 186
+// src/Import/RunView.php, row 192
 "The last import was ended before it finished, so the data may be incomplete." => "Последният импорт беше прекратен преди да завърши, затова данните може да са непълни.", // ai 2026-10
 
-// src/Import/RunView.php, row 187
+// src/Import/RunView.php, row 193
 "The last import finished, but 1 item could not be stored." => "Последният импорт завърши, но 1 статия не можа да бъде запазена.", // ai 2026-10
 
-// src/Import/RunView.php, row 188
+// src/Import/RunView.php, row 194
 "The last import finished, but %1 items could not be stored." => "Последният импорт завърши, но някои статии не можаха да бъдат запазени: %1.", // ai 2026-10
 
-// src/Import/RunView.php, row 189
+// src/Import/RunView.php, row 195
 "The last full import read nothing - the source may be empty." => "Последният пълен импорт не прочете нищо – възможно е източникът да е празен.", // ai 2026-10
 
-// src/Import/RunView.php, row 190, 191
+// src/Import/RunView.php, row 196, 197
 "Healthy" => "В изправност", // ai 2026-10
 
-// src/Import/RunView.php, row 190
+// src/Import/RunView.php, row 196
 "The last import finished without errors; nothing had changed." => "Последният импорт завърши без грешки; нищо не беше променено.", // ai 2026-10
 
-// src/Import/RunView.php, row 191
+// src/Import/RunView.php, row 197
 "The last import finished without errors (%1 read)." => "Последният импорт завърши без грешки (прочетени: %1).", // ai 2026-10
 
-// src/Import/RunView.php, row 198
+// src/Import/RunView.php, row 204
 "The source refuses its settings." => "Източникът отхвърля настройките си.", // ai 2026-11
 
-// src/Import/RunView.php, row 198
+// src/Import/RunView.php, row 204
 "The source refuses its settings: %1" => "Източникът отхвърля настройките си: %1", // ai 2026-11
 
-// src/Import/RunView.php, row 213
+// src/Import/RunView.php, row 219
 "The last dry run stopped by an error. Nothing more is imported until you act." => "Последното пробно изпълнение спря поради грешка. Нищо повече не се импортира, докато не предприемете действие.", // ai 2026-10
 
-// src/Import/RunView.php, row 214
+// src/Import/RunView.php, row 220
 "The last source check stopped by an error. Nothing more is imported until you act." => "Последната проверка на източника спря поради грешка. Нищо повече не се импортира, докато не предприемете действие.", // ai 2026-10
 
-// src/Import/RunView.php, row 215
+// src/Import/RunView.php, row 221
 "Recording the state of the source stopped by an error. Nothing more is imported until you act." => "Записването на състоянието на източника спря поради грешка. Нищо повече не се импортира, докато не предприемете действие.", // ai 2026-10
 
-// src/Import/RunView.php, row 216
+// src/Import/RunView.php, row 222
 "The last import stopped by an error. Nothing more is imported until you act." => "Последният импорт спря поради грешка. Нищо повече не се импортира, докато не предприемете действие.", // ai 2026-10
 
-// src/Import/RunView.php, row 228
+// src/Import/RunView.php, row 234
 "Source check failed - nothing imported" => "Проверката на източника се провали – нищо не е импортирано", // ai 2026-10
 
-// src/Import/RunView.php, row 229
+// src/Import/RunView.php, row 235
 "Source check under way" => "Тече проверка на източника", // ai 2026-10
 
-// src/Import/RunView.php, row 231
+// src/Import/RunView.php, row 237
 "Source reachable - nothing imported" => "Източникът е достъпен – нищо не е импортирано", // ai 2026-10
 
-// src/Import/RunView.php, row 233
+// src/Import/RunView.php, row 239
 "Nothing had changed" => "Нищо не беше променено", // ai 2026-10
 
-// src/Import/RunView.php, row 234
+// src/Import/RunView.php, row 240
 "Nothing read" => "Нищо не е прочетено", // ai 2026-10
 
-// src/Import/RunView.php, row 235
+// src/Import/RunView.php, row 241
 "%1 read, %2 new, %3 changed" => "Прочетени: %1, нови: %2, променени: %3", // ai 2026-10
 
-// src/Import/RunView.php, row 237
+// src/Import/RunView.php, row 243
 "%1 (nothing stored)" => "%1 (нищо не е запазено)", // ai 2026-10
 
-// src/Import/RunView.php, row 243
+// src/Import/RunView.php, row 249
 "Recorded the state of 1 stream - nothing imported" => "Записано е състоянието на 1 поток – нищо не е импортирано", // ai 2026-10
 
-// src/Import/RunView.php, row 243
+// src/Import/RunView.php, row 249
 "Recorded the state of %1 streams - nothing imported" => "Записано е състоянието на потоци: %1 – нищо не е импортирано", // ai 2026-10
 
-// src/Import/RunView.php, row 244
+// src/Import/RunView.php, row 250
 "%1 without a version" => "Без версия: %1", // ai 2026-10
 
-// src/Import/RunView.php, row 254
+// src/Import/RunView.php, row 260
 "changed only" => "само променените", // ai 2026-10
 
-// src/Import/RunView.php, row 255
+// src/Import/RunView.php, row 261
 "check" => "проверка", // ai 2026-10
 
-// src/Import/RunView.php, row 256
+// src/Import/RunView.php, row 262
 "recording the state of the source" => "записване на състоянието на източника", // ai 2026-10
 
-// src/Import/RunView.php, row 259
+// src/Import/RunView.php, row 265
 "dry run" => "пробно изпълнение", // ai 2026-10
 
-// src/Import/RunView.php, row 261
+// src/Import/RunView.php, row 267
 "first %1 items" => "първите %1 статии", // ai 2026-11
 
-// src/Import/RunView.php, row 263
+// src/Import/RunView.php, row 269
 "by hand" => "ръчно", // ai 2026-10
 
-// src/Import/RunView.php, row 264
+// src/Import/RunView.php, row 270
+"uploaded file" => "качен файл", // ai 2026-12
+
+// src/Import/RunView.php, row 271
 "planned" => "планово", // ai 2026-10
 
-// src/Import/RunView.php, row 265
+// src/Import/RunView.php, row 272
 "on an event" => "при събитие", // ai 2026-10
 
-// src/Import/RunView.php, row 285
+// src/Import/RunView.php, row 292
 "Runs only by hand." => "Стартира се само ръчно.", // ai 2026-10
 
-// src/Import/RunView.php, row 294
+// src/Import/RunView.php, row 301
 "No run yet" => "Все още няма изпълнение", // ai 2026-10
 
-// src/Import/RunView.php, row 306
+// src/Import/RunView.php, row 313
 "1 item error" => "1 грешка в статия", // ai 2026-10
 
-// src/Import/RunView.php, row 307
+// src/Import/RunView.php, row 314
 "%1 item errors" => "Грешки в статии: %1", // ai 2026-10
 
-// src/Import/RunView.php, row 310
+// src/Import/RunView.php, row 317
 "Last import: %1" => "Последен импорт: %1", // ai 2026-10
 
 // src/Import/SliceIdSetting.php, row 22
@@ -11060,6 +11157,36 @@ return [
 
 // src/Import/Source/CsvurlSource.php, row 57
 "The column that identifies the item; it must be one of the columns" => "Колоната, която идентифицира статията; трябва да е една от колоните", // ai 2026-10
+
+// src/Import/Source/CtkSource.php, row 26
+"ČTK news (XML file)" => "Новини на ČTK (XML файл)", // ai 2026-12
+
+// src/Import/Source/CtkSource.php, row 31
+"Imports the news of an XML file exported from ČTK into the holding bin; news already in the slice, outside the trash, are skipped." => "Импортира новините от XML файл, експортиран от ČTK, в „Изчакващи“; новините, които вече са в рубриката извън кошчето, се пропускат.", // ai 2026-12
+
+// src/Import/UploadPage.php, row 205
+"You do not have permissions to import into this slice" => "Нямате права да импортирате в тази рубрика", // ai 2026-12
+
+// src/Import/UploadPage.php, row 216
+"Show the last run" => "Покажи последното изпълнение", // ai 2026-12
+
+// src/Import/UploadPage.php, row 247, 291
+"Import from a file" => "Импорт от файл", // ai 2026-12
+
+// src/Import/UploadPage.php, row 249
+"Importer" => "Импорт", // ai 2026-12
+
+// src/Import/UploadPage.php, row 254
+"Import the file" => "Импортирай файла", // ai 2026-12
+
+// src/Import/UploadPage.php, row 283
+"The page looks again in a few seconds, until the run ends." => "Страницата се опреснява на всеки няколко секунди, докато изпълнението приключи.", // ai 2026-12
+
+// src/Import/UploadPage.php, row 287
+"Open the holding bin" => "Отвори „Изчакващи“", // ai 2026-12
+
+// src/Import/UploadPage.php, row 288
+"Import another file" => "Импортирай друг файл", // ai 2026-12
 
 // src/Isds/Advice.php, row 48
 "The form has expired, or it does not belong to this page. Load the page again." => "Формулярът е изтекъл или не принадлежи на тази страница. Заредете страницата отново.", // ai 2026-11
@@ -11687,7 +11814,7 @@ return [
 // src/Isds/SliceRules.php, row 179
 // src/Optimize/CheckSiteStateFiles.php, row 81
 // src/Optimize/CheckUniversalAnalytics.php, row 71
-// src/Optimize/CheckViewDirectRefusals.php, row 90
+// src/Optimize/CheckViewDirectRefusals.php, row 87
 "Site settings" => "Настройки на сайта", // ai 2026-10
 
 // src/Isds/SliceRules.php, row 225
@@ -12073,7 +12200,7 @@ return [
 // src/Manageraction/Table_Row_Delete.php, row 40
 "This action does not work on this page." => "Това действие не работи на тази страница.", // ai 2026-10
 
-// src/Manageraction/Import_Delete.php, row 58
+// src/Manageraction/Import_Delete.php, row 60
 "Some of the selected imports were not deleted." => "Някои от избраните импорти не бяха изтрити.", // ai 2026-10
 
 // src/Manageraction/Import_Delete.php, row 64
@@ -12213,6 +12340,21 @@ return [
 
 // src/Manageraction/Taskmanager_Execute.php, row 17
 "Execute" => "Изпълнение", // ai 2026-06
+
+// src/Manageraction/View_Flag.php, row 42
+"Disable views" => "Изключи изгледите", // ai 2026-12
+
+// src/Manageraction/View_Flag.php, row 42
+"Enable views" => "Включи изгледите", // ai 2026-12
+
+// src/Manageraction/View_Flag.php, row 43
+"Let views work only inside pages" => "Ограничи изгледите само до страници", // ai 2026-11
+
+// src/Manageraction/View_Flag.php, row 43
+"Show views by their addresses again" => "Покажи изгледите отново на адресите им", // ai 2026-11
+
+// src/Manageraction/View_Flag.php, row 53
+"Flag" => "Флаг", // ai 2026-06
 
 // src/Manageraction/View_Move2slice.php, row 25
 "Move view to another slice" => "Преместване на изгледа в друга рубрика", // ai 2026-06
@@ -12646,7 +12788,7 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 104
 // src/Optimize/CheckUploadRefusals.php, row 95
 // src/Optimize/CheckUserAliasFunctionLog.php, row 88
-// src/Optimize/CheckViewDirectRefusals.php, row 101
+// src/Optimize/CheckViewDirectRefusals.php, row 98
 // src/Optimize/CheckViewSliceRefusals.php, row 163, 195
 "Days seen" => "Дни с поява", // ai 2026-10
 
@@ -12672,7 +12814,7 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 105
 // src/Optimize/CheckUploadRefusals.php, row 96
 // src/Optimize/CheckUserAliasFunctionLog.php, row 89
-// src/Optimize/CheckViewDirectRefusals.php, row 102
+// src/Optimize/CheckViewDirectRefusals.php, row 99
 // src/Optimize/CheckViewSliceRefusals.php, row 164, 196
 // src/Optimize/StateCheckModel.php, row 273
 "Last" => "Последно", // ai 2026-10
@@ -12751,9 +12893,6 @@ return [
 
 // src/Optimize/CheckAlerts.php, row 137
 "The header is built from the URL in the Alerts settings, and mail services use it only when the URL is https. Set an https URL there." => "Заглавката се създава от URL адреса в „Настройки на известията“, а пощенските услуги я използват само когато адресът е https. Задайте там https адрес.", // ai 2026-11
-
-// src/Optimize/CheckAlerts.php, row 173
-"Selection" => "Избор", // ai 2026-11
 
 // src/Optimize/CheckAlerts.php, row 175
 "the selection was deleted" => "изборът беше изтрит", // ai 2026-11
@@ -13117,7 +13256,7 @@ return [
 "Reads the stored stream versions and catalogs of the imports and lists those that cannot be read." => "Чете записаните версии на потоците и каталозите на импортите и изброява тези, които не могат да бъдат прочетени.", // ai 2026-10
 
 // src/Optimize/CheckImportStores.php, row 48
-// src/Optimize/CheckImports.php, row 81
+// src/Optimize/CheckImports.php, row 82
 "No import is defined" => "Няма дефиниран импорт", // ai 2026-10
 
 // src/Optimize/CheckImportStores.php, row 60
@@ -13135,19 +13274,19 @@ return [
 // src/Optimize/CheckImportStores.php, row 71
 "The stream states and catalogs of %1 imports can be read" => "Състоянията на потоците и каталозите на импортите могат да бъдат прочетени (импорти: %1)", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 40
+// src/Optimize/CheckImports.php, row 41
 "Lists imports stopped by an error or not moving on, imports that cannot run, damaged keys, failures in the log and records left by deleted imports." => "Изброява импортите, спрени поради грешка или без напредък, импортите, които не могат да се изпълнят, повредените ключове, грешките в дневника и записите, останали от изтрити импорти.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 81
+// src/Optimize/CheckImports.php, row 82
 "%1 imports, none needs attention" => "Импорти: %1, никой не изисква внимание", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 94
+// src/Optimize/CheckImports.php, row 95
 "Removed %1 runs and %2 stream states and catalogs of deleted imports." => "Премахнати от изтрити импорти – изпълнения: %1, състояния на потоци и каталози: %2.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 151
+// src/Optimize/CheckImports.php, row 154
 "An import stopped by an error" => "Импорт, спрян поради грешка", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 151, 290
+// src/Optimize/CheckImports.php, row 154, 300
 // src/Optimize/CheckInstallRuns.php, row 62
 // src/Optimize/CheckIsdsRegistry.php, row 142
 // src/Optimize/CheckIsdsRuns.php, row 163, 200
@@ -13156,128 +13295,137 @@ return [
 // src/Optimize/CheckQueue.php, row 88, 98
 "Error" => "Грешка", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 151
+// src/Optimize/CheckImports.php, row 155
+"The uploaded file is not in the format the import reads; the next upload replaces this run. If right files fail as well, the format of the source has changed." => "Каченият файл не е във формата, който импортът чете; следващото качване ще замени това изпълнение. Ако и правилните файлове завършват с грешка, форматът на източника се е променил.", // ai 2026-12
+
+// src/Optimize/CheckImports.php, row 156
+"Nothing more of the uploaded file is imported until someone acts; the next upload replaces this run. Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported." => "Нищо повече от качения файл няма да бъде импортирано, докато някой не предприеме действие; следващото качване ще замени това изпълнение. Отворете импорта, вижте грешката, отстранете причината ѝ и изберете „Продължи“ – или „Прекрати“, което запазва импортираното.", // ai 2026-12
+
+// src/Optimize/CheckImports.php, row 157
 "Nothing more is imported until someone acts or a planned task starts the import again (that ends this run). Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported." => "Нищо повече не се импортира, докато някой не предприеме действие или планова задача не стартира импорта отново (това прекратява това изпълнение). Отворете импорта, вижте грешката, отстранете причината ѝ и изберете „Продължи“ – или „Прекрати“, което запазва импортираното.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 155
+// src/Optimize/CheckImports.php, row 162
 "An import has not moved on for %1 hours" => "Импорт не е напреднал от %1 ч", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 155
+// src/Optimize/CheckImports.php, row 162
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Idle since" => "Неактивен от", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 155
+// src/Optimize/CheckImports.php, row 163
+"No queue step works on it. Check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php), then choose Continue on the import. The next upload replaces this run." => "Никоя стъпка от опашката не работи по него. Проверете дали cron изпълнява опашката със задачи и дали циклите ѝ са достатъчно дълги за една стъпка (TOEXECUTE_ALLOWED_TIME в config.php), след това изберете „Продължи“ при импорта. Следващото качване ще замени това изпълнение.", // ai 2026-12
+
+// src/Optimize/CheckImports.php, row 164
 "No queue step works on it. Check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php), then choose Continue on the import. A planned start of the import ends it and starts a new run." => "Никоя стъпка от опашката не работи по него. Проверете дали cron изпълнява опашката със задачи и дали циклите ѝ са достатъчно дълги за една стъпка (TOEXECUTE_ALLOWED_TIME в config.php), след това изберете „Продължи“ при импорта. Планово стартиране на импорта го прекратява и започва ново изпълнение.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 172
+// src/Optimize/CheckImports.php, row 181
 "Imports cannot run: a table does not support transactions" => "Импортите не могат да се изпълняват: таблица не поддържа транзакции", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 172
+// src/Optimize/CheckImports.php, row 181
 "Table" => "Таблица", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 172
+// src/Optimize/CheckImports.php, row 181
 "Every run is refused. Convert the table to InnoDB or ask the server administrator." => "Всяко изпълнение се отказва. Преобразувайте таблицата в InnoDB или се обърнете към администратора на сървъра.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 177
+// src/Optimize/CheckImports.php, row 186
 "not found" => "не е намерен", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 181
+// src/Optimize/CheckImports.php, row 190
 "%1 imports have a source that is not available" => "Импорти с източник, който не е наличен: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 181
+// src/Optimize/CheckImports.php, row 190
 "A run of such an import stops in error at once. Fix or put back the source file, or delete the import." => "Изпълнението на такъв импорт веднага спира с грешка. Поправете или върнете файла на източника, или изтрийте импорта.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 198
+// src/Optimize/CheckImports.php, row 207
 "Another record holds the place of the stream state or catalog of an import" => "Друг запис заема мястото на състоянието на потоците или на каталога на импорт", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 198
+// src/Optimize/CheckImports.php, row 207
 "The end of each step of its runs fails on it, and deleting the import leaves it. Delete the object at the id of its stream state or catalog." => "Краят на всяка стъпка от изпълненията му се проваля заради него, а изтриването на импорта го оставя. Изтрийте обекта с id на състоянието на потоците или каталога му.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 207
+// src/Optimize/CheckImports.php, row 216
 "The last run of an import skipped 1 stream: the source went round" => "Последното изпълнение на импорт пропусна 1 поток: източникът се зацикли", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 207
+// src/Optimize/CheckImports.php, row 216
 "The last run of an import skipped %1 streams: the source went round" => "Последното изпълнение на импорт пропусна потоци (%1): източникът се зацикли", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 207
+// src/Optimize/CheckImports.php, row 216
 "The source handed out the same job again, or more jobs than it allows, so the run skipped the rest of those streams and their data may be missing. The source pages wrongly or changed its paging; check the source, then run the import again. The import detail names the streams." => "Източникът върна същата задача отново или повече задачи, отколкото сам позволява, затова изпълнението пропусна останалата част от тези потоци и данните им може да липсват. Източникът странира грешно или е променил странирането си; проверете източника, след това стартирайте импорта отново. Потоците са посочени в детайлите на импорта.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 210
+// src/Optimize/CheckImports.php, row 219
 "The last run of an import had %1 item errors" => "Последното изпълнение на импорт имаше грешки в статии: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 210
+// src/Optimize/CheckImports.php, row 219
 "The other items were stored. The import detail lists the first errors; fix the data or the mapping and run the import again." => "Останалите статии бяха запазени. Детайлите на импорта изброяват първите грешки; поправете данните или съпоставянето и стартирайте импорта отново.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 215
+// src/Optimize/CheckImports.php, row 225
 "An enabled import has no planned task" => "Включен импорт няма планова задача", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 215
+// src/Optimize/CheckImports.php, row 225
 "No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch the import off: in \"%1\" of the slice click \"%2\" at the import and untick \"%3\"." => "Никоя планирана задача на рубриката не извиква {import} с името или id на импорта, така че импортът се изпълнява само ръчно. Планирайте задача или изключете импорта: в „%1“ на рубриката щракнете „%2“ при импорта и махнете отметката „%3“.", // ai 2026-11
 
-// src/Optimize/CheckImports.php, row 220
+// src/Optimize/CheckImports.php, row 230
 "%1 imports of one slice have the same name" => "Импорти от една рубрика с еднакво име: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 220
+// src/Optimize/CheckImports.php, row 230
 "{import} cannot tell them apart and refuses the name, so a planned task with it fails. Rename all but one." => "{import} не може да ги различи и отказва името, затова планирана задача с него се проваля. Преименувайте всички освен един.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 236
+// src/Optimize/CheckImports.php, row 246
 "The last check of an import source cannot be read" => "Последната проверка на източник за импорт не може да бъде прочетена", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 236
+// src/Optimize/CheckImports.php, row 246
 "Its stored result is damaged. The next check of the source stores it again." => "Съхраненият ѝ резултат е повреден. Следващата проверка на източника ще го запише отново.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 239
+// src/Optimize/CheckImports.php, row 249
 "The last check of an import source failed" => "Последната проверка на източник за импорт е неуспешна", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 239, 241
+// src/Optimize/CheckImports.php, row 249, 251
 "Checked" => "Проверено", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 239
+// src/Optimize/CheckImports.php, row 249
 "A live run stops in error when the source fails its check. The import detail shows what the source said; fix the key or the settings and check the source again." => "Реалното изпълнение спира с грешка, когато източникът не премине проверката. „Детайли на импорта“ показва какво е отговорил източникът; поправете ключа или настройките и проверете източника отново.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 241
+// src/Optimize/CheckImports.php, row 251
 "The last check of an import source passed with a remark" => "Последната проверка на източник за импорт е преминала със забележка", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 241
+// src/Optimize/CheckImports.php, row 251
 "The import runs, but the source points at something to fix - for example definitions it leaves out. The import detail shows what the source said." => "Импортът работи, но източникът сочи нещо за поправяне - например дефиниции, които пропуска. „Детайли на импорта“ показва какво е отговорил източникът.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 247
+// src/Optimize/CheckImports.php, row 257
 "The catalog of an import source is incomplete" => "Каталогът на източник за импорт е непълен", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 247
+// src/Optimize/CheckImports.php, row 257
 "The last check did not finish listing the source, so the import detail cannot tell which streams the source no longer has. Check the source again." => "Последната проверка не довърши списъка на източника, така че „Детайли на импорта“ не може да покаже кои потоци източникът вече няма. Проверете източника отново.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 263
+// src/Optimize/CheckImports.php, row 273
 "%1 records of deleted imports are left: runs, stream states, catalogs" => "Остават записи от изтрити импорти (%1): изпълнения, състояния на потоци, каталози", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 265
+// src/Optimize/CheckImports.php, row 275
 "A step of a deleted import is still working and may store items until its time runs out. Repair deletes the records; the step then writes nothing back." => "Стъпка на изтрит импорт все още работи и може да записва статии, докато времето ѝ не изтече. „Поправи“ изтрива записите; след това стъпката не записва нищо обратно.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 265
+// src/Optimize/CheckImports.php, row 275
 "Nothing uses them and nothing else removes them. Repair deletes them with their queued steps." => "Нищо не ги използва и нищо друго не ги премахва. „Поправи“ ги изтрива заедно с техните стъпки в опашката.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 275
+// src/Optimize/CheckImports.php, row 285
 "A key in config.php is damaged" => "Ключ в config.php е повреден", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 275
+// src/Optimize/CheckImports.php, row 285
 "The key holds a line break or NUL, so no import source may use it. Fix the constant in config.php." => "Ключът съдържа нов ред или NUL, затова никой източник за импорт не може да го използва. Поправете константата в config.php.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 275
+// src/Optimize/CheckImports.php, row 285
 "A JSON key (a Google service account) fits on one line: paste the line that %1 prints." => "JSON ключ (служебен акаунт на Google) се побира на един ред: поставете реда, който извежда %1.", // ai 2026-11
 
-// src/Optimize/CheckImports.php, row 294
+// src/Optimize/CheckImports.php, row 304
 "Imports logged %1 failures in the last 7 days" => "Неуспехи, записани от импортите през последните 7 дни: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 298
+// src/Optimize/CheckImports.php, row 308
 "A failed queue step stops its import in error; the other rows are failures outside a step, such as refreshing cached pages after an import was deleted. Only the error class and place, or the code of a refusal, are logged - the message may hold a key." => "Неуспешна стъпка от опашката спира своя импорт с грешка; останалите редове са грешки извън стъпка, например опресняване на кешираните страници след изтриване на импорт. Записват се само класът и мястото на грешката или кодът на отказа - съобщението може да съдържа ключ.", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 299
+// src/Optimize/CheckImports.php, row 309
 "Failed steps" => "Неуспешни стъпки", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 299
+// src/Optimize/CheckImports.php, row 309
 "Other failures" => "Други грешки", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 397
+// src/Optimize/CheckImports.php, row 407
 "Import detail" => "Детайли на импорта", // ai 2026-10
 
 // src/Optimize/CheckInstallRuns.php, row 16
@@ -14923,40 +15071,34 @@ return [
 "Views asked for by their address, set to work only inside pages" => "Изгледи, поискани чрез адреса им, макар да са настроени да работят само вътре в страници", // ai 2026-11
 
 // src/Optimize/CheckViewDirectRefusals.php, row 31
-"Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, its slice or a site using the slice lets views work only inside pages - with the page that asked." => "Показва изгледите, които view.php или jsview.php е трябвало да покаже през последните 30 дни, но не ги е показал, защото изгледът, рубриката му или сайт, използващ рубриката, позволява изгледите да работят само вътре в страници – заедно със страницата, която ги е поискала.", // ai 2026-11
+"Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, or a site using its slice, lets views work only inside pages - with the page that asked." => "Изброява изгледите, поискани от view.php или jsview.php през последните 30 дни и непоказани, защото изгледът или сайт, използващ рубриката му, позволява на изгледите да работят само вътре в страници – заедно със страницата, която ги е поискала.", // ai 2026-12
 
 // src/Optimize/CheckViewDirectRefusals.php, row 82
-"the slice %1 (list of its views)" => "рубриката %1 (списък с изгледите ѝ)", // ai 2026-11
-
-// src/Optimize/CheckViewDirectRefusals.php, row 83
 "the site %1 (settings of the site)" => "сайтът %1 (настройки на сайта)", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 84
+// src/Optimize/CheckViewDirectRefusals.php, row 83
 "the view (\"Only inside pages\")" => "изгледът („Само вътре в страници“)", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 88
-"Views of the slice" => "Изгледи на рубриката", // ai 2026-11
-
-// src/Optimize/CheckViewDirectRefusals.php, row 94
+// src/Optimize/CheckViewDirectRefusals.php, row 91
 "View %1 was asked for by its address and showed nothing: it works only inside pages" => "Изгледът %1 беше поискан чрез адреса си и не показа нищо: работи само вътре в страници", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 98
+// src/Optimize/CheckViewDirectRefusals.php, row 95
 "Set by" => "Зададено от", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 99
+// src/Optimize/CheckViewDirectRefusals.php, row 96
 "Address asked for" => "Поискан адрес", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 100
+// src/Optimize/CheckViewDirectRefusals.php, row 97
 // src/Optimize/CheckViewSliceRefusals.php, row 194
 "Link on page" => "Връзка на страница", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 104
+// src/Optimize/CheckViewDirectRefusals.php, row 101
 "Something asked view.php or jsview.php for the view: a page that loads it by its address (AJAX, lazy loading - see \"Link on page\"), a link, a feed reader or a robot with an old address. If one of your pages needs it, put the view into the template of the page ({view:...}), or let this view be shown by its address again, where \"Set by\" says. If you do not know the page, nothing needs to change." => "Нещо е поискало изгледа от view.php или jsview.php: страница, която го зарежда чрез адреса му (AJAX, отложено зареждане – вижте „Връзка на страница“), връзка, четец на канали или робот със стар адрес. Ако някоя от Вашите страници се нуждае от него, вмъкнете изгледа в шаблона на страницата ({view:...}) или позволете този изглед отново да се показва на адреса си там, където посочва „Зададено от“. Ако не знаете страницата, нищо не трябва да се променя.", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 108
+// src/Optimize/CheckViewDirectRefusals.php, row 105
 "View not shown" => "Изгледът не е показан", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 111
+// src/Optimize/CheckViewDirectRefusals.php, row 108
 "No view set to work only inside pages was asked for by its address in the last 30 days" => "През последните 30 дни не е поискан чрез адреса си нито един изглед, настроен да работи само вътре в страници", // ai 2026-11
 
 // src/Optimize/CheckViewSliceRefusals.php, row 35
@@ -16221,16 +16363,19 @@ return [
 // src/Passkey/Notice.php, row 61
 "Address: %1, browser: %2" => "Адрес: %1, браузър: %2", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 36
+// src/Search/ConditionsInput.php, row 37, 56
+"or" => "или", // ai 2026-12
+
+// src/Search/ConditionsInput.php, row 39
 "Add a condition" => "Добави условие", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 53
+// src/Search/ConditionsInput.php, row 57
 "Name of the condition: a number, or up to 6 small letters and digits" => "Име на условието: число или до 6 малки букви и цифри", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 58
+// src/Search/ConditionsInput.php, row 62
 "Another field - the condition holds when any of the fields matches" => "Още поле – условието е изпълнено, когато съвпадне което и да е от полетата", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 61
+// src/Search/ConditionsInput.php, row 65
 "Remove the condition" => "Премахни условието", // ai 2026-11
 
 // src/Security/LoginThrottle.php, row 156
@@ -16467,9 +16612,6 @@ return [
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "(по подразбиране)", // ai 2026-11
-
-// src/Util/Paramwizard.php, row 175
-"more" => "още", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 176
 "less" => "по-малко", // ai 2026-11

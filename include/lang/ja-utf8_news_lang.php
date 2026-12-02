@@ -18,6 +18,24 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "The views of this slice now work only inside pages." => "このスライスのビューは、今後ページ内でのみ動作します。", // ai 2026-11
+// "The views of this slice are shown by their own addresses again." => "このスライスのビューは、再び独自のアドレスで表示されます。", // ai 2026-11
+// "only inside pages" => "ページ内のみ", // ai 2026-11
+// "The views of this slice work only inside pages and other templates ({view:...}, {view.php?...}). Their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing." => "このスライスのビューは、ページおよび他のテンプレート（{view:...}、{view.php?...}）内でのみ動作します。独自のアドレス（view.php?vid=...、jsview.php?vid=...）では何も表示されません。", // ai 2026-11
+// "Every view of this slice is also shown by its own address (view.php?vid=..., jsview.php?vid=...), unless the view is set otherwise." => "このスライスの各ビューは、独自のアドレス（view.php?vid=...、jsview.php?vid=...）でも表示されます（ビュー側で別の設定がある場合を除く）。", // ai 2026-11
+// "Name of the view, usable instead of its number: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (also fview, dview). The name is looked up in the slices of the site or of the page, so a URL that loads view.php directly (lazy, AJAX) still needs the number. Use only small letters and _, starting with a letter." => "ビューの名前です。番号の代わりに使用できます: {view:photo_list}、{view.php?vid=photo_list}、slice.php?iview=photo_list（fview、dview も同様）。名前はサイトまたはページのスライス内で検索されるため、view.php を直接読み込む URL（遅延読み込み、AJAX）には引き続き番号が必要です。小文字の英字と _ のみを使用し、英字で始めてください。", // ai 2026-11
+// "The conditions of the view, each under its name: a number, or up to 6 small letters and digits. A call gives a condition its value by the name: cmd[]=c-1-value, cmd[]=c-author-value. A name used twice or not allowed is replaced by a number. With more fields in one condition, the condition holds when any of the fields matches. A condition without a value waits for the value of the call - without it, it is left out. A dash in a value of a call is written twice (c-4-2020--05)." => "ビューの条件で、それぞれに名前があります: 番号、または最大 6 文字の小文字英字と数字。呼び出しは名前で条件に値を渡します: cmd[]=c-1-value、cmd[]=c-author-value。重複した名前や使用できない名前は番号に置き換えられます。1 つの条件に複数のフィールドがある場合、いずれかのフィールドが一致すれば条件が成立します。値のない条件は呼び出しからの値を待ちます - 値がなければ省略されます。呼び出しの値に含まれるダッシュは 2 つ重ねて書きます（c-4-2020--05）。", // ai 2026-11
+// "The value a condition works with is in the alias _#C_ followed by the name in capitals, filled with _ to ten characters: _#C_AUTHOR, _#C_1_____. A name whose alias the slice has for a field is replaced by a number. The value may come from the call (a URL): print it as {safe:{_#C_AUTHOR}} - with the inner braces, without them it is not escaped." => "条件が使う値は、_#C_ に大文字の名前を続け、_ で 10 文字まで埋めた別名に入ります: _#C_AUTHOR、_#C_1_____。スライスがフィールドの別名として持っている名前は番号に置き換えられます。値は呼び出し（URL）から来ることがあります: {safe:{_#C_AUTHOR}} として出力してください - 内側の波括弧を付けます。付けないとエスケープされません。", // ai 2026-11
+// "An expression that decides whether the view shows anything. When it gives no text (the rule of {ifset:...}), the view lists nothing, asks the database for no items and shows the code below instead. Empty - always shown. Example: {qs:id} - only when the address has the parameter id. Asked for by its own address (view.php), a view with a condition is not stored in the page cache." => "ビューが何かを表示するかどうかを決める式です。式がテキストを返さない場合（{ifset:...} の規則）、ビューは何も一覧表示せず、データベースに項目を問い合わせず、代わりに下のコードを表示します。空の場合 - 常に表示。例: {qs:id} - アドレスにパラメーター id がある場合のみ。独自のアドレス（view.php）で要求された場合、条件付きのビューはページキャッシュに保存されません。", // ai 2026-11
+// "Be careful with this. It really logs every view use! Good for debugging and checking, if disabled view is not used anymore..." => "注意して使ってください。本当にビューの使用を毎回記録します! デバッグや、無効化したビューがもう使われていないかの確認に便利です...", // ai 2026-06
+// "For a view you think nobody uses. It works as before; its first use is written to the log (\"Last from log\" below shows when and on which page) and unchecks this box. A view still checked after some months is safe to disable or delete. A page served from the cache does not use the view." => "誰も使っていないと思われるビュー用です。ビューはこれまでどおり動作します。最初の使用がログに書き込まれ（下の「ログの最新記録」に日時とページが表示されます）、このチェックボックスが外れます。数か月後もチェックが付いたままのビューは、無効化または削除しても安全です。キャッシュから配信されるページはビューを使用しません。", // ai 2026-11
+// "The output is never stored in the page cache, so every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. A whole page that includes such a view is not cached either, so it is slower for every visitor." => "出力はページキャッシュに保存されないため、要求のたびにビューが再実行されます - 何かを行う（メールを送信する、数を数える）ビューや、常に最新である必要があるビュー用です。このようなビューを含むページ全体もキャッシュされないため、すべての訪問者にとって遅くなります。", // ai 2026-11
+// "The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. The same can be set for all views of the slice on the list of views, or for all slices of a site in the settings of the site. A refused call is listed in State Check." => "ビューは、ページおよび他のテンプレート（{view:...}、{view.php?...}）内でのみ動作します。独自のアドレス（view.php?vid=...、jsview.php?vid=...、discussion.php?vid=...）では何も表示されず、404 を返します。ページがアドレスで読み込むビュー（AJAX、遅延読み込み、.shtml ページのインクルード）や、RSS などのフィードにはチェックしないでください。同じ設定は、ビュー一覧でスライスのすべてのビューに、またはサイトの設定でサイトのすべてのスライスに対して行えます。拒否された呼び出しは「状態チェック」に表示されます。", // ai 2026-11
+// "if 'Accept {xpage}', no need to pass page-{xpage} param to the view<br>if 'Use infinite...' the invisible scroller is added to the view and the content is loaded by AJAX by observing the scroll position" => "「{xpage} を受け付ける」の場合、ビューに page-{xpage} パラメータを渡す必要はありません<br>「無限...を使用」の場合、ビューに不可視のスクローラーが追加され、スクロール位置を監視して AJAX でコンテンツが読み込まれます", // ai 2026-06
+// "use {#} if you do not want print anything" => "何も出力したくない場合は {#} を使ってください", // ai 2026-06
+// "Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, its slice or a site using the slice lets views work only inside pages - with the page that asked." => "過去 30 日間に view.php または jsview.php で要求されたものの、ビュー、そのスライス、またはスライスを使用するサイトがビューをページ内でのみ動作させる設定のため表示されなかったビューを、要求元のページとともに一覧表示します。", // ai 2026-11
+// "the slice %1 (list of its views)" => "スライス %1（ビュー一覧）", // ai 2026-11
+// "Views of the slice" => "スライスのビュー", // ai 2026-11
 // "e.g. %1" => "例: %1", // ai 2026-11
 // "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. Form submissions (POST) are not redirected. The www. form of the site URL is left to the web server." => "チェックすると、代替URL へのアクセスはサイトの URL の同じページへ恒久的にリダイレクト（301）され、各ページのアドレスが 1 つになります。フォームの送信（POST）はリダイレクトされません。サイト URL の www. 形式はウェブサーバーに任されます。", // ai 2026-11
 // "Each task is a run of its own; the runs go on side by side, in no set order. Each AA runs the task of its own version; an AA without it says so." => "各タスクはそれぞれ独立した実行です。実行は並行して進み、順序は決まっていません。各 AA は自身のバージョンのタスクを実行し、そのタスクがない AA はその旨を報告します。", // ai 2026-11
@@ -245,7 +263,6 @@ return [
 "never" => "未実行", // ai 2026-06
 
 // admin/aa_cron.php, row 100
-// admin/se_views.php, row 139
 // include/field.class.php, row 770
 // src/Util/Adminlink.php, row 31
 "disabled" => "無効", // ai 2026-06
@@ -331,7 +348,6 @@ return [
 // admin/se_profile.php, row 75
 // admin/se_sets.php, row 82
 // admin/se_users.php, row 161
-// admin/se_views.php, row 86
 // admin/search_replace.php, row 122
 // admin/slicedel2.php, row 70
 // admin/slicedit.php, row 194
@@ -340,7 +356,7 @@ return [
 // admin/um_passkeys.php, row 73
 // admin/um_passwd.php, row 80
 // admin/um_uedit.php, row 123
-// admin/write_mail.php, row 129
+// admin/write_mail.php, row 131
 // central/appstore.php, row 67
 // central/installapp.php, row 139, 140
 // central/optimize.php, row 76
@@ -410,8 +426,8 @@ return [
 // admin/console.php, row 66
 // admin/se_fields.php, row 384
 // admin/se_statistics.php, row 82
-// admin/se_views.php, row 165
-// include/formutil.php, row 1479, 1482, 2068
+// admin/se_views.php, row 175
+// include/formutil.php, row 1479, 1482, 2071
 // src/Widget/FilWidget.php, row 157, 243
 // src/Widget/FldWidget.php, row 156
 "Show" => "表示",
@@ -487,11 +503,12 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 109
 // src/Optimize/CheckUploadRefusals.php, row 106
 // src/Optimize/CheckUserAliasFunctionLog.php, row 75
-// src/Optimize/CheckViewDirectRefusals.php, row 105
+// src/Optimize/CheckViewDirectRefusals.php, row 102
 // src/Optimize/CheckViewSliceRefusals.php, row 167, 199
 "Log rows" => "ログ行", // ai 2026-10
 
 // admin/aa_security.php, row 140
+// src/Manageraction/View_Flag.php, row 54
 "On" => "オン", // ai 2026-10
 
 // admin/aa_security.php, row 143
@@ -810,7 +827,7 @@ return [
 // admin/se_forms.php, row 50
 // admin/se_taskmanager.php, row 77
 // admin/se_tasks.php, row 44
-// include/metabase.class.php, row 1672
+// include/metabase.class.php, row 1676
 "Manage %1" => "%1の管理", // ai 2026-06
 
 // admin/aa_tasks.php, row 46
@@ -858,7 +875,7 @@ return [
 // include/itemfunc.php, row 197
 // include/logs.php, row 1229
 // include/menu.php, row 134
-// include/slice.class.php, row 649
+// include/slice.class.php, row 647
 // include/sliceadd.php, row 54, 79
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
@@ -867,7 +884,7 @@ return [
 // src/Optimize/CheckDiscussionRefusals.php, row 74
 // src/Optimize/CheckFileReadRefusals.php, row 79
 // src/Optimize/CheckFormRobotRefusals.php, row 74
-// src/Optimize/CheckImports.php, row 390
+// src/Optimize/CheckImports.php, row 400
 // src/Optimize/CheckIsdsRegistry.php, row 179
 // src/Optimize/CheckIsdsViews.php, row 163
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 87
@@ -1033,9 +1050,9 @@ return [
 "ActionApps Anonymous form" => "ActionApps 匿名フォーム", // ai 2026-06
 
 // admin/anonym_wizard.php, row 129
-// admin/write_mail.php, row 306
+// admin/write_mail.php, row 311
 // include/menu_util.php, row 630
-// include/stringexpand.php, row 10309, 10388
+// include/stringexpand.php, row 10322, 10401
 "Send" => "送信", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1104,6 +1121,7 @@ return [
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
+// src/Search/ConditionsInput.php, row 35, 54
 // src/Util/ChangesMonitor.php, row 450
 "Field" => "フィールド", // ai 2026-06
 
@@ -1116,7 +1134,7 @@ return [
 // include/constants.php, row 458
 // include/modutils.php, row 146
 // src/Central/FindingText.php, row 186, 192
-// src/Optimize/CheckImports.php, row 220
+// src/Optimize/CheckImports.php, row 230
 "Id" => "ID", // ai 2026-06
 
 // admin/anonym_wizard.php, row 224
@@ -1141,8 +1159,8 @@ return [
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
 // include/stringexpand.php, row 99
-// src/Import/DetailPage.php, row 1076, 1142
-// src/Optimize/CheckImports.php, row 239, 241
+// src/Import/DetailPage.php, row 1101, 1167
+// src/Optimize/CheckImports.php, row 249, 251
 "Code" => "コード", // ai 2026-06
 
 // admin/console.php, row 71
@@ -1218,7 +1236,7 @@ return [
 
 // admin/discedit.php, row 170
 // admin/related_sel.php, row 170
-// admin/se_views.php, row 153
+// admin/se_views.php, row 161
 // src/Import/DetailPage.php, row 337
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
@@ -1229,18 +1247,18 @@ return [
 
 // admin/discedit.php, row 199
 // admin/prev_navigation.php, row 47
-// admin/se_views.php, row 164
+// admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
 // admin/um_uedit.php, row 277
 // include/field.class.php, row 752
 // include/filedit.php, row 113
-// include/formutil.php, row 1825, 3435
-// include/metabase.class.php, row 1614
+// include/formutil.php, row 1828, 3440
+// include/metabase.class.php, row 1618
 // include/mlx.php, row 371
 // include/statestore.php, row 1208
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 155
-// src/Optimize/CheckImports.php, row 215
+// src/Optimize/CheckImports.php, row 225
 // src/Util/Notes.php, row 136
 "Edit" => "編集", // ai 2026-06
 
@@ -1251,14 +1269,14 @@ return [
 // admin/se_inter_export.php, row 132
 // admin/se_inter_import.php, row 82, 103
 // admin/se_showif.php, row 187
-// admin/se_views.php, row 167
+// admin/se_views.php, row 177
 // admin/slicedel.php, row 71
 // admin/um_gedit.php, row 237
 // admin/um_passkeys.php, row 158
 // admin/um_uedit.php, row 280
 // central/include/actionapps.class.php, row 274
 // include/field.class.php, row 756
-// include/formutil.php, row 1836, 1973
+// include/formutil.php, row 1839, 1976
 // include/menu_util.php, row 61
 // include/profile.php, row 70
 // include/searchbar.class.php, row 1126
@@ -1282,7 +1300,7 @@ return [
 "Delete All Unhidden" => "非表示以外を全て削除", // ai 2026-06
 
 // admin/discedit2.php, row 111, 166
-// admin/write_mail.php, row 135, 283
+// admin/write_mail.php, row 137, 285
 // include/logs.php, row 1076
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
@@ -1553,7 +1571,7 @@ return [
 // admin/se_admin.php, row 101
 // admin/se_compact.php, row 128
 // admin/se_fulltext.php, row 107
-// admin/se_view.php, row 175, 405
+// admin/se_view.php, row 175, 421
 "Can't change slice settings" => "スライス設定を変更できません", // ai 2026-06
 
 // admin/se_admin.php, row 113
@@ -1607,7 +1625,7 @@ return [
 // admin/se_admin.php, row 241
 // admin/se_compact.php, row 269
 // admin/se_fulltext.php, row 232
-// admin/se_view.php, row 663
+// admin/se_view.php, row 701
 "Use these aliases for database fields" => "データベースフィールドには以下の別名を使用してください", // ai 2026-06
 
 // admin/se_compact.php, row 84
@@ -1695,7 +1713,7 @@ return [
 // admin/se_constant.php, row 189, 392
 // admin/se_showif.php, row 162
 // admin/se_users.php, row 205
-// admin/se_views.php, row 151
+// admin/se_views.php, row 157
 // admin/um_gedit.php, row 316, 319
 // admin/um_passkeys.php, row 149, 153
 // central/installapp.php, row 831, 846
@@ -1707,10 +1725,11 @@ return [
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
 // src/AA_Plannedtask.php, row 182
-// src/Import/DetailCatalog.php, row 169
+// src/Import/DetailCatalog.php, row 170
 // src/Optimize/AbstractOptimize.php, row 176
 // src/Optimize/CheckRequiredSettings.php, row 69
 // src/Optimize/CheckServerRefusals.php, row 67
+// src/Search/ConditionsInput.php, row 35
 "Name" => "名前",
 
 // admin/se_constant.php, row 190, 393
@@ -1721,6 +1740,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
+// src/Search/ConditionsInput.php, row 36, 64
 "Value" => "値", // ai 2026-06
 
 // admin/se_constant.php, row 191, 394
@@ -1866,6 +1886,7 @@ return [
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
 // include/logs.php, row 1246
+// src/Import/UploadPage.php, row 252
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
 // src/Optimize/CheckIsdsAccounts.php, row 262, 331
@@ -1952,11 +1973,11 @@ return [
 
 // admin/se_csv_import2.php, row 449
 // admin/search_replace.php, row 207
-// include/metabase.class.php, row 1639
+// include/metabase.class.php, row 1643
 // include/statestore.php, row 1146, 1483
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 136, 166
-// src/Import/DetailCatalog.php, row 169
+// src/Import/DetailCatalog.php, row 170
 // src/Optimize/CheckIsdsAccounts.php, row 203
 "Action" => "操作", // ai 2026-06
 
@@ -2028,23 +2049,29 @@ return [
 "Admin - Import CSV (2/2) - Mapping and Actions" => "管理 - CSVインポート (2/2) - マッピングとアクション", // ai 2026-06
 
 // admin/se_dataimport.php, row 59
-// admin/se_dataimports.php, row 35
+// admin/se_dataimports.php, row 41
 "You do not have permissions to manage the imports of this slice" => "このスライスのインポートを管理する許可がありません", // ai 2026-10
 
 // admin/se_dataimport.php, row 66
+// src/Import/UploadPage.php, row 203
 "There is no such import in this slice." => "このスライスにそのようなインポートはありません。", // ai 2026-10
 
 // admin/se_dataimport.php, row 77
+// src/Import/UploadPage.php, row 297
 "Import: %1" => "インポート: %1", // ai 2026-10
 
-// admin/se_dataimports.php, row 40
+// admin/se_dataimports.php, row 63
+"An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "インポートは、別のソースのデータでスライスを満たします。すぐに、または計画タスクで実行します。「実行」で開始すると、インポートはバックグラウンドで続き、その詳細で進行状況を確認できます。", // ai 2026-10
+
+// admin/se_dataimports.php, row 76
+// src/Import/DetailPage.php, row 556
+"No such run of this import." => "このインポートにそのような実行はありません。", // ai 2026-10
+
+// admin/se_dataimports.php, row 84
 // include/menu.php, row 157
 // include/menu_util.php, row 92
-// src/Optimize/CheckImports.php, row 35, 215
+// src/Optimize/CheckImports.php, row 36, 225
 "Imports" => "インポート", // ai 2026-10
-
-// admin/se_dataimports.php, row 41
-"An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "インポートは、別のソースのデータでスライスを満たします。すぐに、または計画タスクで実行します。「実行」で開始すると、インポートはバックグラウンドで続き、その詳細で進行状況を確認できます。", // ai 2026-10
 
 // admin/se_export.php, row 79
 "You do not have permissions to export" => "エクスポートする許可がありません", // ai 2026-06
@@ -2112,7 +2139,7 @@ return [
 // admin/se_export.php, row 164
 // admin/se_history.php, row 142
 // admin/se_users.php, row 205
-// admin/se_views.php, row 152
+// admin/se_views.php, row 158
 // admin/sliceexp_text.php, row 365
 // central/installapp.php, row 831, 1271
 // include/exporter.class.php, row 537
@@ -2147,6 +2174,7 @@ return [
 "conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "条件は \"d-...\" または \"conds[]\" の形式です - 例:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (ここでの既定の演算子はRLIKEです!)", // ai 2026-06
 
 // admin/se_export.php, row 168
+// admin/se_view.php, row 583
 // include/exporter.class.php, row 554
 // include/searchlib.php, row 1175
 "Sort" => "並べ替え", // ai 2026-06
@@ -2248,7 +2276,6 @@ return [
 "Required" => "必要",
 
 // admin/se_fields.php, row 386
-// admin/se_view.php, row 232
 // include/stringexpand.php, row 113
 "Aliases" => "別名", // ai 2026-06
 
@@ -2268,9 +2295,9 @@ return [
 // admin/um_gedit.php, row 297
 // admin/um_uedit.php, row 411
 // central/include/actionapps.class.php, row 279
-// include/formutil.php, row 206, 2993
+// include/formutil.php, row 206, 2998
 // modules/jump/modedit.php, row 193
-// src/Import/DetailCatalog.php, row 179
+// src/Import/DetailCatalog.php, row 180
 "Update" => "更新", // ai 2026-06
 
 // admin/se_filters.php, row 174
@@ -2364,7 +2391,7 @@ return [
 
 // admin/se_history.php, row 144
 // src/AA_Plannedtask.php, row 182
-// src/Optimize/CheckImports.php, row 290
+// src/Optimize/CheckImports.php, row 300
 // src/Optimize/CheckQueue.php, row 88, 98
 "Time" => "時刻", // ai 2026-06
 
@@ -2454,8 +2481,8 @@ return [
 "Update & Edit" => "更新して編集", // ai 2026-06
 
 // admin/se_inputform.php, row 394
-// admin/se_view.php, row 562
-// include/slice.class.php, row 1500
+// admin/se_view.php, row 560
+// include/slice.class.php, row 1493
 "Show History" => "履歴を表示", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2476,7 +2503,7 @@ return [
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
 // include/logs.php, row 641
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "パラメータ", // ai 2026-06
 
@@ -2507,7 +2534,7 @@ return [
 // admin/se_inputform.php, row 475
 // admin/sliceimp.php, row 436
 // include/form.class.php, row 474, 476
-// include/formutil.php, row 225, 3003
+// include/formutil.php, row 225, 3008
 "Insert" => "挿入",
 
 // admin/se_inputform.php, row 478
@@ -2608,7 +2635,7 @@ return [
 // admin/se_inter_import.php, row 103
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailConfig.php, row 283
 // src/Import/DetailPage.php, row 401
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
@@ -3198,7 +3225,7 @@ return [
 "Save the changes to this condition. They apply to every field that uses it." => "この条件への変更を保存します。この条件を使うすべてのフィールドに適用されます。", // ai 2026-11
 
 // admin/se_showif.php, row 186
-// admin/se_view.php, row 563
+// admin/se_view.php, row 561
 "Save as new" => "新規として保存", // ai 2026-06
 
 // admin/se_showif.php, row 186
@@ -3211,7 +3238,7 @@ return [
 "Delete the condition? The fields that use it will be shown always." => "条件を削除しますか？この条件を使うフィールドは常に表示されるようになります。", // ai 2026-11
 
 // admin/se_showif.php, row 191
-// include/formutil.php, row 223, 228, 3016, 3020
+// include/formutil.php, row 223, 228, 3021, 3025
 // include/searchbar.class.php, row 771
 // src/Widget/LupWidget.php, row 118
 "Cancel" => "中断",
@@ -3344,6 +3371,9 @@ return [
 // admin/se_view.php, row 208
 "grouping by an alias is slow as well - the alias is computed for all the items of the listing" => "別名によるグループ化も低速です - 別名は一覧のすべての項目について計算されます", // ai 2026-11
 
+// admin/se_view.php, row 232
+"Aliases (careful - slow)" => "別名（注意 - 低速）", // ai 2026-12
+
 // admin/se_view.php, row 245
 "Ascending (numeric)" => "昇順（数値）", // ai 2026-06
 
@@ -3353,112 +3383,135 @@ return [
 // admin/se_view.php, row 250
 "you can sort items by alias instead of fields, but it is very slow (computed for all the items)" => "フィールドの代わりに別名で項目を並べ替えることもできますが、非常に低速です（全項目について計算されます）", // ai 2026-06
 
-// admin/se_view.php, row 314
-// admin/se_views.php, row 57
+// admin/se_view.php, row 297
+// src/Util/Paramwizard.php, row 175
+"more" => "さらに表示", // ai 2026-11
+
+// admin/se_view.php, row 323
+// admin/se_views.php, row 54
+// src/Manageraction/View_Flag.php, row 62
 "You do not have permission to change views" => "ビューを変更する許可がありません", // ai 2026-06
 
-// admin/se_view.php, row 352
+// admin/se_view.php, row 368
 "A condition was not read - its field or operator is not allowed here - so the view was not saved. The conditions are shown as they are stored." => "条件が読み込まれませんでした - そのフィールドまたは演算子はここでは使用できません - そのため、ビューは保存されませんでした。条件は保存されている状態で表示されています。", // ai 2026-11
 
-// admin/se_view.php, row 409
+// admin/se_view.php, row 425
 // admin/sliceimp_xml.php, row 260
 "Can't insert into view." => "ビューに挿入できません。", // ai 2026-06
 
-// admin/se_view.php, row 424
+// admin/se_view.php, row 440
 "View successfully changed" => "ビューは正常に変更されました", // ai 2026-06
 
-// admin/se_view.php, row 549
-// admin/se_views.php, row 117
+// admin/se_view.php, row 551
+// admin/se_views.php, row 104
 "Admin - design View" => "管理 - design View", // ai 2026-06
 
-// admin/se_view.php, row 571
+// admin/se_view.php, row 569
 "Defined Views" => "定義済みビュー", // ai 2026-06
 
-// admin/se_view.php, row 607
-// admin/se_views.php, row 165
+// admin/se_view.php, row 583
+"Grouping" => "グループ化", // ai 2026-12
+
+// admin/se_view.php, row 583
+// include/constants.php, row 909
+"Calendar" => "カレンダー", // ai 2026-06
+
+// admin/se_view.php, row 583
+// src/Optimize/CheckAlerts.php, row 173
+"Selection" => "選択", // ai 2026-11
+
+// admin/se_view.php, row 583
+// include/constants.php, row 660
+"Show only if" => "次の場合のみ表示", // ai 2026-11
+
+// admin/se_view.php, row 583
+// include/menu_util.php, row 632
+// src/Import/Definition.php, row 87
+"Settings" => "設定", // ai 2026-06
+
+// admin/se_view.php, row 594
+// include/searchbar.class.php, row 54
+// src/AA_Plannedtask.php, row 72, 182
+"Condition" => "条件", // ai 2026-06
+
+// admin/se_view.php, row 644
+// admin/se_views.php, row 175
 "show this view" => "このビューを表示", // ai 2026-06
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1811, 1889, 1893, 1895
+// include/slice.class.php, row 1877, 1881, 1883
 // include/stringexpand.php, row 1891
 "No" => "いいえ", // ai 2026-06
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 "Accept {xpage}" => "{xpage} を受け付ける", // ai 2026-06
 
-// admin/se_view.php, row 636
+// admin/se_view.php, row 674
 "Use infinite scrolling" => "無限スクロールを使用", // ai 2026-06
 
-// admin/se_view.php, row 681
+// admin/se_view.php, row 719
 "To include view in your sitemodule webpage use" => "site モジュールのページにビューを含めるには次を使用してください", // ai 2026-06
 
-// admin/se_view.php, row 687
+// admin/se_view.php, row 725
 "See documentation" => "ドキュメントを参照", // ai 2026-06
 
-// admin/se_view.php, row 691
+// admin/se_view.php, row 729
 "Last from log" => "ログの最新記録", // ai 2026-06
 
-// admin/se_views.php, row 74
+// admin/se_views.php, row 71
 "View successfully deleted" => "ビューは正常に削除されました", // ai 2026-06
 
-// admin/se_views.php, row 76
+// admin/se_views.php, row 73
 "The view was not found in this slice." => "このスライスにビューが見つかりません。", // ai 2026-10
 
-// admin/se_views.php, row 84
-"The views of this slice now work only inside pages." => "このスライスのビューは、今後ページ内でのみ動作します。", // ai 2026-11
+// admin/se_views.php, row 131
+"conditional" => "条件付き", // ai 2026-12
 
-// admin/se_views.php, row 84
-"The views of this slice are shown by their own addresses again." => "このスライスのビューは、再び独自のアドレスで表示されます。", // ai 2026-11
+// admin/se_views.php, row 132
+"not cached" => "キャッシュなし", // ai 2026-12
 
-// admin/se_views.php, row 139
+// admin/se_views.php, row 133
 "not used since marked" => "マーク以降未使用", // ai 2026-11
 
-// admin/se_views.php, row 139
-"only inside pages" => "ページ内のみ", // ai 2026-11
+// admin/se_views.php, row 159, 171
+// include/constants.php, row 667
+"Disabled view" => "ビューを無効化", // ai 2026-06
 
-// admin/se_views.php, row 166, 255
+// admin/se_views.php, row 160, 172
+// include/constants.php, row 681
+"Only inside pages" => "ページ内のみ", // ai 2026-11
+
+// admin/se_views.php, row 176, 261
 "Create new view from this one" => "このビューから新規作成", // ai 2026-06
 
-// admin/se_views.php, row 166, 235, 255
-// include/formutil.php, row 1822, 1829
-// src/Import/DetailPage.php, row 353, 706
+// admin/se_views.php, row 176, 241, 261
+// include/formutil.php, row 1825, 1832
+// src/Import/DetailPage.php, row 353, 724
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "新規",
 
-// admin/se_views.php, row 167
+// admin/se_views.php, row 177
 "Are you sure you want to delete selected view?" => "選択したビューを削除してもよろしいですか？", // ai 2026-06
 
-// admin/se_views.php, row 200
-// include/slice.class.php, row 1811, 1893
+// admin/se_views.php, row 210
+// include/slice.class.php, row 1881
 "Views only inside pages" => "ページ内のみのビュー", // ai 2026-11
 
-// admin/se_views.php, row 202
-"The views of this slice work only inside pages and other templates ({view:...}, {view.php?...}). Their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing." => "このスライスのビューは、ページおよび他のテンプレート（{view:...}、{view.php?...}）内でのみ動作します。独自のアドレス（view.php?vid=...、jsview.php?vid=...）では何も表示されません。", // ai 2026-11
-
-// admin/se_views.php, row 203
-"Every view of this slice is also shown by its own address (view.php?vid=..., jsview.php?vid=...), unless the view is set otherwise." => "このスライスの各ビューは、独自のアドレス（view.php?vid=...、jsview.php?vid=...）でも表示されます（ビュー側で別の設定がある場合を除く）。", // ai 2026-11
-
-// admin/se_views.php, row 204
+// admin/se_views.php, row 211
 "The site %1 uses this slice and lets views work only inside pages, so the addresses show nothing whatever is set here." => "サイト %1 はこのスライスを使用し、ビューをページ内でのみ動作させる設定のため、ここでの設定にかかわらず、アドレスでは何も表示されません。", // ai 2026-11
 
-// admin/se_views.php, row 205
+// admin/se_views.php, row 212
 "Before you switch it on, check that no page loads a view of this slice by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is one of the views. A refused call is listed in State Check." => "有効にする前に、このスライスのビューをアドレスで読み込むページ（AJAX、遅延読み込み、.shtml ページのインクルード）がないこと、また RSS などのフィードがビューでないことを確認してください。拒否された呼び出しは「状態チェック」に表示されます。", // ai 2026-11
 
-// admin/se_views.php, row 206
-"Show views by their addresses again" => "ビューを再びアドレスで表示", // ai 2026-11
-
-// admin/se_views.php, row 206
-"Let views work only inside pages" => "ビューをページ内でのみ動作させる", // ai 2026-11
-
-// admin/se_views.php, row 225
+// admin/se_views.php, row 231
 "Create new view" => "新規ビューを作成", // ai 2026-06
 
-// admin/se_views.php, row 228
+// admin/se_views.php, row 234
 "by&nbsp;type:" => "種類別:&nbsp;", // ai 2026-06
 
-// admin/se_views.php, row 240
+// admin/se_views.php, row 246
 "by&nbsp;template:" => "テンプレート別:&nbsp;", // ai 2026-06
 
 // admin/search_replace.php, row 81, 127
@@ -3475,12 +3528,12 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 832
-// include/slice.class.php, row 751
+// include/slice.class.php, row 734
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "項目", // ai 2026-06
 
 // admin/search_replace.php, row 189
-// admin/write_mail.php, row 273
+// admin/write_mail.php, row 275
 "Stored searches for " => "保存済み検索: ", // ai 2026-06
 
 // admin/search_replace.php, row 191
@@ -3507,7 +3560,7 @@ return [
 
 // admin/search_replace.php, row 213
 // admin/usershow.php, row 179
-// admin/write_mail.php, row 307
+// admin/write_mail.php, row 312
 // src/Widget/RichtextMarkup.php, row 87
 "Close" => "閉じる", // ai 2026-06
 
@@ -3534,7 +3587,7 @@ return [
 "Password" => "パスワード",
 
 // admin/setup.php, row 104, 242
-// include/formutil.php, row 2248
+// include/formutil.php, row 2251
 "Retype Password" => "パスワードを繰り返す", // ai 2026-06
 
 // admin/setup.php, row 105, 244
@@ -3605,11 +3658,11 @@ return [
 // admin/sliceadd.php, row 95
 // admin/um_gedit.php, row 290
 // admin/um_uedit.php, row 401
-// include/formutil.php, row 1819
+// include/formutil.php, row 1822
 // include/mlx.php, row 375
 // include/profile.php, row 171
 // include/sliceadd.php, row 71, 85
-// src/Import/DetailCatalog.php, row 179
+// src/Import/DetailCatalog.php, row 180
 // src/Manager.php, row 239, 1268
 "Add" => "追加",
 
@@ -3666,7 +3719,7 @@ return [
 "Hold bin" => "保留箱",
 
 // admin/slicedit.php, row 159
-// include/formutil.php, row 3349
+// include/formutil.php, row 3354
 // src/Central/FindingText.php, row 417
 "All items" => "全ての項目", // ai 2026-06
 
@@ -4130,7 +4183,7 @@ return [
 "Added" => "追加日", // ai 2026-11
 
 // admin/um_passkeys.php, row 149
-// include/formutil.php, row 3341
+// include/formutil.php, row 3346
 "Last used" => "最終使用", // ai 2026-06
 
 // admin/um_passkeys.php, row 149
@@ -4282,111 +4335,111 @@ return [
 // admin/usershow.php, row 122
 "Show selected users" => "選択した利用者を表示", // ai 2026-06
 
-// admin/write_mail.php, row 136, 290
+// admin/write_mail.php, row 138, 295
 // include/mail.php, row 752
 "Body" => "本文", // ai 2026-06
 
-// admin/write_mail.php, row 137, 291
+// admin/write_mail.php, row 139, 296
 "From (email)" => "差出人 (E-メール)", // ai 2026-06
 
-// admin/write_mail.php, row 138, 292
+// admin/write_mail.php, row 140, 297
 // include/mail.php, row 754
 "Reply to (email)" => "返信先 (E-メール)", // ai 2026-06
 
-// admin/write_mail.php, row 139, 293
+// admin/write_mail.php, row 141, 298
 // include/mail.php, row 755
 "Errors to (email)" => "エラー送付先 (E-メール)", // ai 2026-06
 
-// admin/write_mail.php, row 140, 294
+// admin/write_mail.php, row 142, 299
 "Sender (email)" => "送信者 (E-メール)", // ai 2026-06
 
-// admin/write_mail.php, row 141, 295
+// admin/write_mail.php, row 143, 300
 // include/mail.php, row 746
 "Language (charset)" => "言語 (文字セット)", // ai 2026-06
 
-// admin/write_mail.php, row 142, 296
+// admin/write_mail.php, row 144, 301
 // include/mail.php, row 744
 "Use HTML" => "HTMLを使用", // ai 2026-06
 
-// admin/write_mail.php, row 143, 287
+// admin/write_mail.php, row 145, 291, 292
 "Email template" => "E-メールテンプレート", // ai 2026-06
 
-// admin/write_mail.php, row 170
+// admin/write_mail.php, row 172
 "Manually selected" => "手動で選択", // ai 2026-06
 
-// admin/write_mail.php, row 176
+// admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 385
+// src/Import/DetailConfig.php, row 386
 "Filter" => "フィルター", // ai 2026-06
 
-// admin/write_mail.php, row 201
+// admin/write_mail.php, row 203
 "This email (the same subject and text) already went to the same group on %1, to %2 recipients. If it should go out once more, tick \"%3\" and send it." => "このメール（同じ件名と本文）は %1 に同じグループの受信者 %2 人へ送信済みです。もう一度送る場合は「%3」にチェックを入れて送信してください。", // ai 2026-11
 
-// admin/write_mail.php, row 201, 301
+// admin/write_mail.php, row 203, 306
 "Send again" => "再送信", // ai 2026-11
 
-// admin/write_mail.php, row 208
+// admin/write_mail.php, row 210
 "No template set (which is strange - template was just written to the database)" => "テンプレートが設定されていません (奇妙です - テンプレートはたった今データベースに書き込まれたばかりです)", // ai 2026-06
 
-// admin/write_mail.php, row 217
+// admin/write_mail.php, row 219
 "Email successfully sent (Users: %1, Emails sent (valid e-mails...): %2, template id: %3)" => "E-メールを正常に送信しました (利用者: %1、送信メール数 (有効なアドレス...): %2、テンプレート ID: %3)", // ai 2026-06
 
-// admin/write_mail.php, row 231
+// admin/write_mail.php, row 233
 "The email is queued for %1 recipients. AA sends it in the background, so the first copies may take several minutes to arrive." => "メールを受信者 %1 人への送信キューに入れました。AA はバックグラウンドで送信するため、最初のメールが届くまで数分かかることがあります。", // ai 2026-11
 
-// admin/write_mail.php, row 231
+// admin/write_mail.php, row 233
 "You can close the window and log out; it does not stop the sending." => "ウィンドウを閉じてログアウトしても、送信は止まりません。", // ai 2026-11
 
-// admin/write_mail.php, row 232
+// admin/write_mail.php, row 234
 "The selected group has no recipients - nothing was sent." => "選択したグループに受信者がいません。何も送信されていません。", // ai 2026-11
 
-// admin/write_mail.php, row 239
+// admin/write_mail.php, row 241
 "Can't update email template" => "E-メールテンプレートを更新できません", // ai 2026-06
 
-// admin/write_mail.php, row 246
+// admin/write_mail.php, row 248
 "Bulk Email Wizard" => "一括メールウィザード", // ai 2026-06
 
-// admin/write_mail.php, row 247
+// admin/write_mail.php, row 249
 "Write email to users" => "利用者にE-メールを書く", // ai 2026-06
 
-// admin/write_mail.php, row 266
+// admin/write_mail.php, row 268
 "Send this email to other recipients" => "このメールを他の受信者に送信", // ai 2026-11
 
-// admin/write_mail.php, row 273
+// admin/write_mail.php, row 275
 // include/logs.php, row 1075
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "受信者", // ai 2026-06
 
-// admin/write_mail.php, row 275
+// admin/write_mail.php, row 277
 "View Recipients" => "受信者を表示", // ai 2026-06
 
-// admin/write_mail.php, row 276
+// admin/write_mail.php, row 278
 "Selected users" => "選択された利用者", // ai 2026-06
 
-// admin/write_mail.php, row 277
+// admin/write_mail.php, row 279
 "Test email address(es)" => "テスト用E-メールアドレス", // ai 2026-06
 
-// admin/write_mail.php, row 281
+// admin/write_mail.php, row 283
 "Write the email" => "E-メールを書く", // ai 2026-06
 
-// admin/write_mail.php, row 296
+// admin/write_mail.php, row 301
 // include/sliceadd.php, row 93
 // src/Optimize/CheckPhpFatals.php, row 66
 "no" => "いいえ", // ai 2026-06
 
-// admin/write_mail.php, row 296
+// admin/write_mail.php, row 301
 // include/sliceadd.php, row 93
 // src/Optimize/CheckPhpFatals.php, row 66
 "yes" => "はい", // ai 2026-06
 
-// admin/write_mail.php, row 297
+// admin/write_mail.php, row 302
 "Attachment 1" => "添付ファイル 1", // ai 2026-06
 
-// admin/write_mail.php, row 298
+// admin/write_mail.php, row 303
 "Attachment 2" => "添付ファイル 2", // ai 2026-06
 
-// admin/write_mail.php, row 299
+// admin/write_mail.php, row 304
 "Attachment 3" => "添付ファイル 3", // ai 2026-06
 
 // admin/xmlclient.php, row 130
@@ -4441,7 +4494,7 @@ return [
 // central/installapp.php, row 1357
 // include/menu.php, row 235
 // include/menu_util.php, row 449, 759
-// include/slice.class.php, row 1589
+// include/slice.class.php, row 1583
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4586,8 +4639,8 @@ return [
 // include/feeding.php, row 452, 488
 // include/logs.php, row 1218
 // src/Import/Definition.php, row 86, 114
-// src/Import/DetailConfig.php, row 171, 185
-// src/Optimize/CheckImports.php, row 177, 179
+// src/Import/DetailConfig.php, row 172, 186
+// src/Optimize/CheckImports.php, row 186, 188
 // src/Widget/RichtextMarkup.php, row 84
 "Source" => "ソース", // ai 2026-06
 
@@ -4613,7 +4666,7 @@ return [
 "slices and Alerts" => "スライスとアラート", // ai 2026-10
 
 // central/installapp.php, row 484, 1357
-// include/slice.class.php, row 1288
+// include/slice.class.php, row 1281
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4878,6 +4931,7 @@ return [
 
 // central/installapp.php, row 1089
 // include/searchlib.php, row 232
+// src/Search/ConditionsInput.php, row 36, 63
 "Operator" => "演算子", // ai 2026-06
 
 // central/installapp.php, row 1089
@@ -4931,7 +4985,7 @@ return [
 "keep the value of the app" => "アプリの値を保持", // ai 2026-10
 
 // central/installapp.php, row 1167
-// include/slice.class.php, row 1811, 1889, 1893, 1895
+// include/slice.class.php, row 1877, 1881, 1883
 // include/stringexpand.php, row 1891
 "Yes" => "はい", // ai 2026-06
 
@@ -5026,7 +5080,7 @@ return [
 // include/logs.php, row 803
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
-// src/Optimize/CheckImports.php, row 207, 210
+// src/Optimize/CheckImports.php, row 216, 219
 "Finished" => "完了", // ai 2026-10
 
 // central/installapp.php, row 1369
@@ -5095,13 +5149,13 @@ return [
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 312
-// src/Import/DetailPage.php, row 989, 998
+// src/Import/DetailPage.php, row 1013, 1022
 // src/Mailbulk/Gate.php, row 468
 "Continue" => "続行", // ai 2026-06
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 313
-// src/Import/DetailPage.php, row 1009
+// src/Import/DetailPage.php, row 1033
 "End" => "終了", // ai 2026-10
 
 // central/installapp.php, row 1437, 1472
@@ -5192,7 +5246,7 @@ return [
 // include/logs.php, row 802
 // src/Import/DetailPage.php, row 353
 // src/Mailbulk/StatsView.php, row 63
-// src/Optimize/CheckImports.php, row 151, 155
+// src/Optimize/CheckImports.php, row 154, 162
 // src/Optimize/CheckInstallRuns.php, row 54
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Optimize/CheckMailbulkRuns.php, row 94
@@ -5222,7 +5276,7 @@ return [
 
 // central/optimize.php, row 319
 // include/logs.php, row 1100
-// src/Import/DetailPage.php, row 1076
+// src/Import/DetailPage.php, row 1101
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "メッセージ", // ai 2026-06
 
@@ -5284,7 +5338,7 @@ return [
 "Waiting to ask an AA again" => "AA への再問い合わせを待機中", // ai 2026-11
 
 // central/optimize.php, row 405
-// src/Import/RunView.php, row 75, 177
+// src/Import/RunView.php, row 77, 183
 "Running" => "実行中", // ai 2026-10
 
 // central/optimize.php, row 415
@@ -5507,19 +5561,16 @@ return [
 "vid" => "",
 
 // include/constants.php, row 647
-"Name of the view, usable instead of its number: {view:photo_list}, {view.php?vid=photo_list}, slice.php?iview=photo_list (also fview, dview). The name is looked up in the slices of the site or of the page, so a URL that loads view.php directly (lazy, AJAX) still needs the number. Use only small letters and _, starting with a letter." => "ビューの名前です。番号の代わりに使用できます: {view:photo_list}、{view.php?vid=photo_list}、slice.php?iview=photo_list（fview、dview も同様）。名前はサイトまたはページのスライス内で検索されるため、view.php を直接読み込む URL（遅延読み込み、AJAX）には引き続き番号が必要です。小文字の英字と _ のみを使用し、英字で始めてください。", // ai 2026-11
+"A name to use instead of the number: <code>{view:photo_list}</code>, <code>{view.php?vid=photo_list}</code>, also in iview, fview and dview of slice.php. Small letters, digits and _, starting with a letter.<br>The name is looked up in the slices of the site or page, so a direct view.php address (AJAX, lazy loading) still needs the number." => "番号の代わりに使う名前です: <code>{view:photo_list}</code>, <code>{view.php?vid=photo_list}</code>。slice.php の iview、fview、dview でも使えます。小文字の英字、数字、_ を使い、英字で始めます。<br>名前はサイトまたはページのスライスから検索されるため、view.php を直接呼ぶアドレス（AJAX、遅延読み込み）には引き続き番号が必要です。", // ai 2026-12
 
 // include/constants.php, row 650
-"The conditions of the view, each under its name: a number, or up to 6 small letters and digits. A call gives a condition its value by the name: cmd[]=c-1-value, cmd[]=c-author-value. A name used twice or not allowed is replaced by a number. With more fields in one condition, the condition holds when any of the fields matches. A condition without a value waits for the value of the call - without it, it is left out. A dash in a value of a call is written twice (c-4-2020--05)." => "ビューの条件で、それぞれに名前があります: 番号、または最大 6 文字の小文字英字と数字。呼び出しは名前で条件に値を渡します: cmd[]=c-1-value、cmd[]=c-author-value。重複した名前や使用できない名前は番号に置き換えられます。1 つの条件に複数のフィールドがある場合、いずれかのフィールドが一致すれば条件が成立します。値のない条件は呼び出しからの値を待ちます - 値がなければ省略されます。呼び出しの値に含まれるダッシュは 2 つ重ねて書きます（c-4-2020--05）。", // ai 2026-11
+"Each condition has a name: a number, or up to 6 small letters and digits (a name used twice or not allowed becomes a number). With more fields, one matching field is enough.<br>A call sets the value by the name: <code>cmd[]=c-author-value</code>, a dash in the value doubled (<code>c-4-2020--05</code>). A condition without a value takes it from the call; without one it is left out." => "各条件には名前があります: 番号、または 6 文字以内の小文字の英字と数字です（2 回使われた名前や使えない名前は番号になります）。フィールドが複数ある場合は、1 つが一致すれば十分です。<br>呼び出しでは名前で値を設定します: <code>cmd[]=c-author-value</code>。値の中のダッシュは二重にします（<code>c-4-2020--05</code>）。値のない条件は呼び出しから値を受け取り、呼び出しにもなければ省略されます。", // ai 2026-12
 
 // include/constants.php, row 655
-"The value a condition works with is in the alias _#C_ followed by the name in capitals, filled with _ to ten characters: _#C_AUTHOR, _#C_1_____. A name whose alias the slice has for a field is replaced by a number. The value may come from the call (a URL): print it as {safe:{_#C_AUTHOR}} - with the inner braces, without them it is not escaped." => "条件が使う値は、_#C_ に大文字の名前を続け、_ で 10 文字まで埋めた別名に入ります: _#C_AUTHOR、_#C_1_____。スライスがフィールドの別名として持っている名前は番号に置き換えられます。値は呼び出し（URL）から来ることがあります: {safe:{_#C_AUTHOR}} として出力してください - 内側の波括弧を付けます。付けないとエスケープされません。", // ai 2026-11
-
-// include/constants.php, row 660
-"Show only if" => "次の場合のみ表示", // ai 2026-11
+"In the templates the value is in the alias _#C_ + the name in capitals, padded with _ to ten characters: <code>_#C_AUTHOR</code>, <code>_#C_1_____</code> (when the slice already has that alias for a field, the name becomes a number). It may come from the URL, so print it as <code>{safe:{_#C_AUTHOR}}</code> - without the inner braces it is not escaped." => "テンプレートでは、値は別名 _#C_ + 大文字の名前（_ で 10 文字に埋めたもの）に入ります: <code>_#C_AUTHOR</code>, <code>_#C_1_____</code>（スライスがその別名をすでにフィールドに使っている場合、名前は番号になります）。値は URL から来ることがあるため、<code>{safe:{_#C_AUTHOR}}</code> として出力してください。内側の波括弧がないとエスケープされません。", // ai 2026-12
 
 // include/constants.php, row 661
-"An expression that decides whether the view shows anything. When it gives no text (the rule of {ifset:...}), the view lists nothing, asks the database for no items and shows the code below instead. Empty - always shown. Example: {qs:id} - only when the address has the parameter id. Asked for by its own address (view.php), a view with a condition is not stored in the page cache." => "ビューが何かを表示するかどうかを決める式です。式がテキストを返さない場合（{ifset:...} の規則）、ビューは何も一覧表示せず、データベースに項目を問い合わせず、代わりに下のコードを表示します。空の場合 - 常に表示。例: {qs:id} - アドレスにパラメーター id がある場合のみ。独自のアドレス（view.php）で要求された場合、条件付きのビューはページキャッシュに保存されません。", // ai 2026-11
+"The view is shown only when this expression gives some text, e.g. <code>{qs:id}</code> - only when the address has the parameter id. Empty - always shown.<br>Otherwise the view does not ask the database at all and shows the code below. Called by its own address (view.php), a view with a condition is not stored in the page cache." => "この式が何らかのテキストを返すときだけビューを表示します。例: <code>{qs:id}</code> - アドレスにパラメータ id があるときだけ。空 - 常に表示します。<br>それ以外の場合、ビューはデータベースに一切問い合わせず、下のコードを表示します。条件付きのビューを自身のアドレス（view.php）で呼んだ場合、ページキャッシュには保存されません。", // ai 2026-12
 
 // include/constants.php, row 664
 "Shown instead" => "代わりに表示", // ai 2026-11
@@ -5527,32 +5578,26 @@ return [
 // include/constants.php, row 665
 "HTML code shown when the condition above does not hold. Empty - nothing." => "上の条件が成立しない場合に表示される HTMLコードです。空の場合 - 何も表示しません。", // ai 2026-11
 
-// include/constants.php, row 667
-"Disabled view" => "ビューを無効化", // ai 2026-06
-
 // include/constants.php, row 669
 "Log view usage" => "ビューの使用を記録", // ai 2026-06
 
 // include/constants.php, row 670
-"Be careful with this. It really logs every view use! Good for debugging and checking, if disabled view is not used anymore..." => "注意して使ってください。本当にビューの使用を毎回記録します! デバッグや、無効化したビューがもう使われていないかの確認に便利です...", // ai 2026-06
+"Writes every use of the view to the log - for debugging, or to check that a disabled view is no longer used. The log grows fast, so switch it off again." => "ビューが使われるたびにログに書き込みます。デバッグ用、または無効にしたビューがもう使われていないことを確認するためのものです。ログはすぐに大きくなるので、終わったらオフに戻してください。", // ai 2026-12
 
 // include/constants.php, row 673
 "Probably unused - log the first use" => "おそらく未使用 - 最初の使用をログに記録", // ai 2026-11
 
 // include/constants.php, row 674
-"For a view you think nobody uses. It works as before; its first use is written to the log (\"Last from log\" below shows when and on which page) and unchecks this box. A view still checked after some months is safe to disable or delete. A page served from the cache does not use the view." => "誰も使っていないと思われるビュー用です。ビューはこれまでどおり動作します。最初の使用がログに書き込まれ（下の「ログの最新記録」に日時とページが表示されます）、このチェックボックスが外れます。数か月後もチェックが付いたままのビューは、無効化または削除しても安全です。キャッシュから配信されるページはビューを使用しません。", // ai 2026-11
+"For a view you think nobody uses. It keeps working; its first use is written to the log and unchecks this box (\"Last from log\" below shows when and on which page).<br>Still checked after a few months - the view can be disabled or deleted. A page served from the cache does not run the view, so it is not logged." => "誰も使っていないと思われるビュー用です。ビューは引き続き動作し、最初の使用がログに書き込まれてこのチェックが外れます（いつ、どのページで使われたかは下の「ログの最新記録」に表示されます）。<br>数か月後もチェックが入ったままなら、ビューを無効にするか削除してかまいません。キャッシュから配信されたページではビューが実行されないため、ログには記録されません。", // ai 2026-12
 
 // include/constants.php, row 677
 "Do not cache" => "キャッシュしない", // ai 2026-11
 
 // include/constants.php, row 678
-"The output is never stored in the page cache, so every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. A whole page that includes such a view is not cached either, so it is slower for every visitor." => "出力はページキャッシュに保存されないため、要求のたびにビューが再実行されます - 何かを行う（メールを送信する、数を数える）ビューや、常に最新である必要があるビュー用です。このようなビューを含むページ全体もキャッシュされないため、すべての訪問者にとって遅くなります。", // ai 2026-11
-
-// include/constants.php, row 681
-"Only inside pages" => "ページ内のみ", // ai 2026-11
+"Every request runs the view again - for a view that does something (sends a mail, counts) or must always be fresh. The page that includes it is not cached either, so it is slower for every visitor." => "リクエストのたびにビューを再実行します。何かを行う（メールを送る、数える）ビューや、常に最新である必要があるビュー用です。それを含むページもキャッシュされないため、どの訪問者にとっても表示が遅くなります。", // ai 2026-12
 
 // include/constants.php, row 682
-"The view works only inside pages and other templates ({view:...}, {view.php?...}). Its own address (view.php?vid=..., jsview.php?vid=..., discussion.php?vid=...) shows nothing and answers 404. Do not check it for a view that a page loads by its address (AJAX, lazy loading, an include in an .shtml page), for RSS and other feeds. The same can be set for all views of the slice on the list of views, or for all slices of a site in the settings of the site. A refused call is listed in State Check." => "ビューは、ページおよび他のテンプレート（{view:...}、{view.php?...}）内でのみ動作します。独自のアドレス（view.php?vid=...、jsview.php?vid=...、discussion.php?vid=...）では何も表示されず、404 を返します。ページがアドレスで読み込むビュー（AJAX、遅延読み込み、.shtml ページのインクルード）や、RSS などのフィードにはチェックしないでください。同じ設定は、ビュー一覧でスライスのすべてのビューに、またはサイトの設定でサイトのすべてのスライスに対して行えます。拒否された呼び出しは「状態チェック」に表示されます。", // ai 2026-11
+"The view works only inside pages and templates ({view:...}, {view.php?...}); its own address (view.php, jsview.php, discussion.php) answers 404.<br>Leave it off for views loaded by their address: AJAX, lazy loading, an include in an .shtml page, RSS and other feeds. Several views at once can be set on the list of views, all slices of a site in the settings of the site. Refused calls are listed in State Check." => "ビューはページとテンプレートの中（{view:...}, {view.php?...}）でのみ動作し、自身のアドレス（view.php, jsview.php, discussion.php）は 404 を返します。<br>アドレスで読み込まれるビューではオフのままにしてください: AJAX、遅延読み込み、.shtml ページへの include、RSS などのフィード。複数のビューはビューの一覧でまとめて、サイトのすべてのスライスはサイトの設定で設定できます。拒否された呼び出しは状態チェックに一覧表示されます。", // ai 2026-12
 
 // include/constants.php, row 690
 "Item listing" => "項目一覧", // ai 2026-06
@@ -5588,10 +5633,10 @@ return [
 "Accept site module paging - {xpage}" => "siteモジュールのページングを受け付ける - {xpage}", // ai 2026-06
 
 // include/constants.php, row 730
-"if 'Accept {xpage}', no need to pass page-{xpage} param to the view<br>if 'Use infinite...' the invisible scroller is added to the view and the content is loaded by AJAX by observing the scroll position" => "「{xpage} を受け付ける」の場合、ビューに page-{xpage} パラメータを渡す必要はありません<br>「無限...を使用」の場合、ビューに不可視のスクローラーが追加され、スクロール位置を監視して AJAX でコンテンツが読み込まれます", // ai 2026-06
+"Accept {xpage}: the view takes the page number from the site module itself, no page-{xpage} parameter needed.<br>Infinite scrolling: more items are loaded by AJAX as the visitor scrolls down." => "{xpage} を受け付ける: ビューはページ番号をサイトモジュールから自分で受け取るため、page-{xpage} パラメータは不要です。<br>無限スクロール: 訪問者が下へスクロールすると、AJAX で項目が追加で読み込まれます。", // ai 2026-12
 
 // include/constants.php, row 734
-"use {#} if you do not want print anything" => "何も出力したくない場合は {#} を使ってください", // ai 2026-06
+"Empty - the default \"No item found\". <code>{#}</code> - nothing at all." => "空 - 省略値の「項目が見付かりません」。<code>{#}</code> - 何も表示しません。", // ai 2026-12
 
 // include/constants.php, row 736, 758, 847, 879, 939, 973, 1004, 1039, 1074, 1087
 "Add view ID as HTML comment" => "ビューIDをHTMLコメントとして追加", // ai 2026-06
@@ -5682,9 +5727,6 @@ return [
 
 // include/constants.php, row 885
 "Javascript item exchange" => "JavaScriptによる項目交換", // ai 2026-06
-
-// include/constants.php, row 909
-"Calendar" => "カレンダー", // ai 2026-06
 
 // include/constants.php, row 910
 "Calendar Type" => "カレンダーの種類", // ai 2026-06
@@ -5802,7 +5844,7 @@ return [
 "Save all changes to database" => "すべての変更をデータベースに保存", // ai 2026-06
 
 // include/constedit.php, row 96
-// src/Optimize/CheckViewDirectRefusals.php, row 86
+// src/Optimize/CheckViewDirectRefusals.php, row 85
 // src/Optimize/CheckViewSliceRefusals.php, row 132
 "View settings" => "表示設定", // ai 2026-06
 
@@ -6067,6 +6109,7 @@ return [
 "Parent" => "親ディレクトリ", // ai 2026-06
 
 // include/fileman.php, row 167, 195
+// src/Mail/TemplateChoice.php, row 52
 "Other" => "その他", // ai 2026-06
 
 // include/fileman.php, row 382
@@ -6160,6 +6203,7 @@ return [
 // include/form.class.php, row 212
 // include/logs.php, row 1310
 // src/Manageraction/Item_Move2Slice.php, row 54
+// src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "スライス ID", // ai 2026-06
 
 // include/form.class.php, row 232
@@ -6186,7 +6230,7 @@ return [
 // include/formutil.php, row 216
 "Insert as new" => "新規として挿入", // ai 2026-06
 
-// include/formutil.php, row 220, 3024
+// include/formutil.php, row 220, 3029
 "Reset form" => "フォームをリセット", // ai 2026-06
 
 // include/formutil.php, row 226
@@ -6227,79 +6271,79 @@ return [
 // include/transformation.class.php, row 662
 "Translate" => "翻訳", // ai 2026-06
 
-// include/formutil.php, row 1829, 1833
+// include/formutil.php, row 1832, 1836
 "Enter the value" => "値を入力してください", // ai 2026-06
 
-// include/formutil.php, row 1833
+// include/formutil.php, row 1836
 // include/menu.php, row 141
-// src/Import/DetailCatalog.php, row 140
+// src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "変更",
 
-// include/formutil.php, row 1976, 2163
+// include/formutil.php, row 1979, 2166
 // src/Widget/MchWidget.php, row 135
 // src/Widget/Widget.php, row 859
 "Selected" => "選択済み", // ai 2026-06
 
-// include/formutil.php, row 2162
+// include/formutil.php, row 2165
 "Offer" => "候補", // ai 2026-06
 
-// include/formutil.php, row 2227
-// include/stringexpand.php, row 11585, 11608
-// src/Import/DetailCatalog.php, row 178
+// include/formutil.php, row 2230
+// include/stringexpand.php, row 11598, 11621
+// src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
 "new" => "新規", // ai 2026-06
 
-// include/formutil.php, row 2247
+// include/formutil.php, row 2250
 "Change Password" => "パスワードの変更", // ai 2026-06
 
-// include/formutil.php, row 2249
+// include/formutil.php, row 2252
 "Delete Password" => "パスワードの削除", // ai 2026-06
 
-// include/formutil.php, row 2258
+// include/formutil.php, row 2261
 // include/searchlib.php, row 61, 186, 189, 192, 195, 198
 // src/Central/FindingText.php, row 412
 // src/Credential/Store.php, row 53
 "not set" => "未設定", // ai 2026-06
 
-// include/formutil.php, row 3027
+// include/formutil.php, row 3032
 "Submit" => "送信", // ai 2026-06
 
-// include/formutil.php, row 3335
+// include/formutil.php, row 3340
 "Group Name" => "グループ名", // ai 2026-06
 
-// include/formutil.php, row 3336
+// include/formutil.php, row 3341
 // include/logs.php, row 758, 858, 1127
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "件数", // ai 2026-06
 
-// include/formutil.php, row 3337
+// include/formutil.php, row 3342
 "Created on" => "作成日", // ai 2026-06
 
-// include/formutil.php, row 3338
+// include/formutil.php, row 3343
 "Created by" => "作成者", // ai 2026-06
 
-// include/formutil.php, row 3339
+// include/formutil.php, row 3344
 "Last updated" => "最終更新", // ai 2026-06
 
-// include/formutil.php, row 3340
+// include/formutil.php, row 3345
 "Updated by" => "更新者", // ai 2026-06
 
-// include/formutil.php, row 3348
+// include/formutil.php, row 3353
 "All active items" => "全ての活動中の項目", // ai 2026-06
 
-// include/formutil.php, row 3350
+// include/formutil.php, row 3355
 "All pending items" => "全ての待機中の項目", // ai 2026-06
 
-// include/formutil.php, row 3351
+// include/formutil.php, row 3356
 "All expired items" => "全ての期限切れの項目", // ai 2026-06
 
-// include/formutil.php, row 3352
+// include/formutil.php, row 3357
 "All items in holding bin" => "保留箱の全項目", // ai 2026-06
 
-// include/formutil.php, row 3353
+// include/formutil.php, row 3358
 "All items in trash bin" => "ごみ箱の全項目", // ai 2026-06
 
 // include/init_page.php, row 85
@@ -6507,7 +6551,7 @@ return [
 "Short ID" => "短縮ID", // ai 2026-06
 
 // include/itemfunc.php, row 204
-// src/Import/DetailCatalog.php, row 169
+// src/Import/DetailCatalog.php, row 170
 "Details" => "詳細", // ai 2026-06
 
 // include/itemfunc.php, row 245
@@ -6914,7 +6958,7 @@ return [
 "Checks" => "チェック", // ai 2026-10
 
 // include/logs.php, row 800, 831
-// src/Import/DetailPage.php, row 324, 391, 840
+// src/Import/DetailPage.php, row 324, 391, 864
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 // src/Optimize/CheckMailbulkRuns.php, row 90
@@ -7145,10 +7189,11 @@ return [
 
 // include/menu.php, row 159
 // src/Import/Definition.php, row 88
-// src/Import/DetailConfig.php, row 350
+// src/Import/DetailConfig.php, row 351
 "Mapping" => "マッピング", // ai 2026-06
 
-// include/menu.php, row 160, 224
+// include/menu.php, row 160
+// src/Import/UploadPage.php, row 233
 "Import CSV" => "CSVインポート", // ai 2026-06
 
 // include/menu.php, row 161
@@ -7197,6 +7242,14 @@ return [
 // include/menu_util.php, row 131
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "ゴミ箱を空にする",
+
+// include/menu.php, row 224
+// include/menu_util.php, row 96
+// src/Import/Definition.php, row 136, 162
+// src/Import/UploadPage.php, row 297
+// src/Optimize/CheckImportStores.php, row 53
+// src/Optimize/CheckImports.php, row 186, 188, 300, 400
+"Import" => "インポート", // ai 2026-06
 
 // include/menu.php, row 225
 "Set Debug OFF" => "デバッグをオフ", // ai 2026-06
@@ -7253,12 +7306,6 @@ return [
 // include/menu_util.php, row 94
 "Slice structure" => "スライス構造", // ai 2026-06
 
-// include/menu_util.php, row 96
-// src/Import/Definition.php, row 136, 162
-// src/Optimize/CheckImportStores.php, row 53
-// src/Optimize/CheckImports.php, row 177, 179, 290, 390
-"Import" => "インポート", // ai 2026-06
-
 // include/menu_util.php, row 98
 "Wizard" => "ウィザード", // ai 2026-06
 
@@ -7308,7 +7355,7 @@ return [
 "Jump inside control panel" => "管理画面内のジャンプ", // ai 2026-06
 
 // include/menu_util.php, row 451
-// include/slice.class.php, row 1624
+// include/slice.class.php, row 1618
 // src/Central/FindingText.php, row 311
 "Links" => "リンク", // ai 2026-06
 
@@ -7337,10 +7384,6 @@ return [
 // include/menu_util.php, row 629
 "What's working, what isn't — tell the AA team." => "うまくいっていること、いないこと — AAチームにお知らせください。", // ai 2026-06
 
-// include/menu_util.php, row 632
-// src/Import/Definition.php, row 87
-"Settings" => "設定", // ai 2026-06
-
 // include/menu_util.php, row 635
 "Theme" => "テーマ", // ai 2026-06
 
@@ -7348,7 +7391,7 @@ return [
 "Feedback" => "フィードバック", // ai 2026-06
 
 // include/menu_util.php, row 763
-// include/slice.class.php, row 752
+// include/slice.class.php, row 735
 "Reader management" => "読者管理", // ai 2026-06
 
 // include/menu_util.php, row 775
@@ -7363,7 +7406,7 @@ return [
 // include/menu_util.php, row 872
 "Collapse / expand menu" => "メニューの折りたたみ / 展開", // ai 2026-06
 
-// include/metabase.class.php, row 1634
+// include/metabase.class.php, row 1638
 "More" => "その他", // ai 2026-06
 
 // include/mlx.php, row 385
@@ -7397,10 +7440,10 @@ return [
 // include/modutils.php, row 266
 "Select owner" => "所有者を選択", // ai 2026-06
 
-// include/perm_core.php, row 1451, 1481
+// include/perm_core.php, row 1461, 1491
 "Reader Slice" => "読者スライス", // ai 2026-06
 
-// include/perm_core.php, row 1466, 1483
+// include/perm_core.php, row 1476, 1493
 "Reader Set" => "読者セット", // ai 2026-06
 
 // include/profile.class.php, row 356, 366, 375, 384, 393, 402, 410
@@ -7446,10 +7489,6 @@ return [
 
 // include/se_users.php, row 196
 "More users found. Refine your search." => "利用者が多数見つかりました。検索を絞り込んでください。", // ai 2026-06
-
-// include/searchbar.class.php, row 54
-// src/AA_Plannedtask.php, row 72, 182
-"Condition" => "条件", // ai 2026-06
 
 // include/searchbar.class.php, row 55
 "Readonly" => "読み取り専用", // ai 2026-06
@@ -7584,220 +7623,220 @@ return [
 // include/searchlib.php, row 505
 "Limit" => "件数制限", // ai 2026-06
 
-// include/slice.class.php, row 484
+// include/slice.class.php, row 483
 "Error while loading module settings form:" => "モジュール設定フォームの読み込み中にエラー:", // ai 2026-06
 
-// include/slice.class.php, row 753
+// include/slice.class.php, row 736
 "Code - Pages" => "コード - ページ", // ai 2026-06
 
-// include/slice.class.php, row 754
+// include/slice.class.php, row 737
 "Code - Views / Snippets" => "コード - ビュー / スニペット", // ai 2026-06
 
-// include/slice.class.php, row 755
-// src/Optimize/CheckImports.php, row 275
+// include/slice.class.php, row 738
+// src/Optimize/CheckImports.php, row 285
 "Constant" => "定数", // ai 2026-06
 
-// include/slice.class.php, row 756
+// include/slice.class.php, row 739
 // include/transformation.class.php, row 753
 "Translations" => "翻訳", // ai 2026-06
 
-// include/slice.class.php, row 757
+// include/slice.class.php, row 740
 "Field definitions" => "フィールド定義", // ai 2026-06
 
-// include/slice.class.php, row 1031
+// include/slice.class.php, row 1024
 // include/util.php, row 1001
 "Error: Missing Reading Password" => "エラー: 読み取りパスワードがありません", // ai 2026-06
 
-// include/slice.class.php, row 1490
+// include/slice.class.php, row 1483
 "Spot ID" => "スポットID", // ai 2026-06
 
-// include/slice.class.php, row 1490
+// include/slice.class.php, row 1483
 "You can include this spot code in another spot by using {sitespot:%1}" => "このスポットのコードは {sitespot:%1} を使って別のスポットに挿入できます", // ai 2026-06
 
-// include/slice.class.php, row 1509
+// include/slice.class.php, row 1502
 "Spot name" => "スポット名", // ai 2026-06
 
-// include/slice.class.php, row 1652
+// include/slice.class.php, row 1646
 "Jump inside AA control panel" => "AA管理画面内へのジャンプ", // ai 2026-06
 
-// include/slice.class.php, row 1677
+// include/slice.class.php, row 1671
 "Polls for AA" => "AAのアンケート", // ai 2026-06
 
-// include/slice.class.php, row 1804
+// include/slice.class.php, row 1794
 "Languages for translation" => "翻訳する言語", // ai 2026-06
 
-// include/slice.class.php, row 1804
+// include/slice.class.php, row 1794
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "内容を翻訳したい言語のコードを指定してください - 小文字2文字 - 例: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1805
+// include/slice.class.php, row 1795
 "Automatic field creation" => "フィールドの自動作成", // ai 2026-06
 
-// include/slice.class.php, row 1805
+// include/slice.class.php, row 1795
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "チェックすると、該当する text....* フィールドがスライスに定義されていなくても、text....* フィールドへ値を保存できます。フィールドは text............ フィールドをテンプレートとして作成されます。", // ai 2026-06
 
-// include/slice.class.php, row 1806
+// include/slice.class.php, row 1796
 "Fields defined by another slice" => "別のスライスで定義されたフィールド", // ai 2026-06
 
-// include/slice.class.php, row 1806
+// include/slice.class.php, row 1796
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "追加フィールドの定義に特別なスライスを使えます。ここにフィールドを定義するスライスの ID を入力します。<br>利用者が作成したフォームの値を保存するデータスライスに利用できます。", // ai 2026-06
 
-// include/slice.class.php, row 1807
+// include/slice.class.php, row 1797
 "Store item history for N days" => "項目の履歴を N 日間保存", // ai 2026-06
 
-// include/slice.class.php, row 1807
+// include/slice.class.php, row 1797
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - 履歴ログを削除しない (省略値)<br>0 - 項目の履歴を保存しない (ログの ITEM_UPD/ITEM_NEW イベントも保存しない)<br><em>数値</em> - 項目の履歴が削除されるまでの日数", // ai 2026-06
 
-// include/slice.class.php, row 1808
+// include/slice.class.php, row 1798
 "No pending items" => "待機中の項目なし", // ai 2026-06
 
-// include/slice.class.php, row 1808
+// include/slice.class.php, row 1798
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - このスライスで待機箱を完全に無効化 (publish_date フィールドは通常のフィールドとして動作)<br>{aa-expression} - 1 と評価された場合、待機チェックを無効化 (ビュー、スライス、{ids...} 用) (ここでは {if:{qss:..}, {var:..}, {server:..} の式を使用)", // ai 2026-06
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1799
 "No expired items" => "期限切れの項目なし", // ai 2026-06
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1799
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - このスライスで期限切れ箱を完全に無効化 (expiry_date フィールドは通常のフィールドとして動作)<br>{aa-expression} - 1 と評価された場合、期限切れチェックを無効化 (ビュー、スライス、{ids...} 用) (ここでは {if:{qss:..}, {var:..}, {server:..} の式を使用)", // ai 2026-06
 
-// include/slice.class.php, row 1876
+// include/slice.class.php, row 1864
 "Slice with translations" => "翻訳用スライス", // ai 2026-06
 
-// include/slice.class.php, row 1876
+// include/slice.class.php, row 1864
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "{tr:text...} の翻訳に使うスライス (このスライスでは headline........ フィールドのみを「Allow translation」に設定する必要があります)", // ai 2026-06
 
-// include/slice.class.php, row 1877
+// include/slice.class.php, row 1865
 "Additional aliases" => "追加の別名", // ai 2026-06
 
-// include/slice.class.php, row 1877
+// include/slice.class.php, row 1865
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "追加の {_:...} 別名を探すサイトモジュールを選択してください", // ai 2026-06
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 1866
 "sitemap.xml alias" => "sitemap.xml の別名", // ai 2026-06
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 1866
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "sitemap.xml は、指定した別名 (例: _#SMAP_URL) が存在する全てのスライス (上記の順序) から生成されます。この別名は各スライスで項目の完全な URL を生成する必要があります。非公開/隠し項目では、URL が表示されないよう空文字列を生成してください。", // ai 2026-06
 
-// include/slice.class.php, row 1879
+// include/slice.class.php, row 1867
 "Permission alias" => "許可の別名", // ai 2026-06
 
-// include/slice.class.php, row 1879
+// include/slice.class.php, row 1867
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "表示されるすべての {xid}（=ページ）に対して評価される別名を定義できます。値が \"Valid\" という語であればページが表示されます。そうでなければログインフォーム（下記参照）が表示されます。もちろんこの機能を使わず、従来どおり site モジュールのツリーで直接設定することもできます。", // ai 2026-06
 
-// include/slice.class.php, row 1880
+// include/slice.class.php, row 1868
 "HTML code for \"Login page\"" => "「ログインページ」のHTMLコード", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 434
 "User login databases" => "利用者ログイン用データベース", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "「使用するスライス」の最初の読者管理スライス", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "「使用するスライス」のすべての読者管理スライス", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + AA内のすべての読者管理スライス（旧動作）", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 1869
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "推奨は「最初の読者管理スライス」です。このスライスの利用者だけが公開ページにログインできます。選択しない場合は「AA + すべての読者管理スライス」が使われます。", // ai 2026-06
 
-// include/slice.class.php, row 1882
+// include/slice.class.php, row 1870
 "Google analytics tracking id" => "Google Analytics トラッキングID", // ai 2026-06
 
-// include/slice.class.php, row 1882
+// include/slice.class.php, row 1870
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "site モジュールのコードで {generate:HEAD} と {generate:FOOT} を使っている場合、このトラッキングIDでGoogle Analyticsのコードが生成されます。Googleがスニペットを変更すると、生成されるコードも将来変わる可能性があります。<br>Cookie同意バーを使うには、サイトに {eucookies} または {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} を追加してください。", // ai 2026-06
 
-// include/slice.class.php, row 1883
+// include/slice.class.php, row 1871
 "Alternate URL" => "代替URL", // ai 2026-06
 
-// include/slice.class.php, row 1883
+// include/slice.class.php, row 1871
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "ウェブを表示する別のドメイン（例: https://www.example.org）。各ページのアドレスを 1 つにする方が SEO に有利です - 「メイン URL へリダイレクト」を参照してください。", // ai 2026-11
 
-// include/slice.class.php, row 1885
+// include/slice.class.php, row 1873
 "Redirect to the main URL" => "メイン URL へリダイレクト", // ai 2026-11
 
-// include/slice.class.php, row 1885
+// include/slice.class.php, row 1873
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "チェックすると、代替URL へのアクセスはサイトの URL の同じページへ恒久的にリダイレクト（301）され、各ページのアドレスが 1 つになります。サイトの URL は https://（または http://）付きで入力し、ウェブサーバーが別の場所へリダイレクトしないアドレスにする必要があります。そうでないと、リダイレクトが機能しないかループします。ブラウザーは 301 を記憶するため、チェックを外しても、すでにリダイレクトされた訪問者には取り消されません。フォームの送信（POST）はリダイレクトされません。サイト URL の www. 形式はウェブサーバーに任されます。", // ai 2026-11
 
-// include/slice.class.php, row 1886
+// include/slice.class.php, row 1874
 "Languages on website" => "ウェブサイトの言語", // ai 2026-06
 
-// include/slice.class.php, row 1886
+// include/slice.class.php, row 1874
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "サイトモジュールを使用する全ての言語を列挙してください - en, es, cz, ..<br>1 つの言語のみ使用する場合でも<b>必ず記入</b>してください。<br>Apache から新しい方法でサイトモジュールを呼び出す場合に必要です:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 1887
+// include/slice.class.php, row 1875
 "Allowed {xflag} values" => "許可される {xflag} の値", // ai 2026-11
 
-// include/slice.class.php, row 1887
+// include/slice.class.php, row 1875
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "URL の {xflag} の部分が全体として一致しなければならない正規表現です（^ や \$ は不要）。一致しない場合、ページは 404 を返します。{xflag} は言語と省略可能なページ番号 {xpage} の直後の文字です: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... 数字や「-」は含みません（そこで終わります）。<br>{xflag} のないページも通過する必要があります。パターンの末尾に ? を付けるか、空の選択肢を追加してください。<br><b>空</b> - 「=」を含まない任意の値。<br><b>^\$</b> - {xflag} を使わず、それのないページのみ。<br>例:<br>[a-z]? - 1文字、またはなし<br>[tp]? - 「t」か「p」、またはなし<br>(print|pdf)? - 列挙した単語のいずれか、またはなし", // ai 2026-11
 
-// include/slice.class.php, row 1888
+// include/slice.class.php, row 1876
 "Allowed {xcat} values" => "許可される {xcat} の値", // ai 2026-11
 
-// include/slice.class.php, row 1888
+// include/slice.class.php, row 1876
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "URL の {xcat} の部分が全体として一致しなければならない正規表現です（^ や \$ は不要）。一致しない場合、ページは 404 を返します。{xcat} は最初のディレクトリで最初の「-」より後ろのすべてです: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... 「/」以外は何でも含められます。<br>{xcat} のないページも通過する必要があります。パターンの末尾に ? を付けるか、空の選択肢を追加してください。<br><b>空</b> - 「=」を含まない任意の値。<br><b>^\$</b> - {xcat} を使わず、それのないページのみ。<br>例:<br>[a-z0-9-]* - 小文字、数字、ダッシュ、またはなし<br>([0-9]+)? - 数値、またはなし<br>(bioplyn|kompost)? - 列挙した単語のいずれか、またはなし", // ai 2026-11
 
-// include/slice.class.php, row 1889
+// include/slice.class.php, row 1877
 "Check the page path" => "ページのパスを確認", // ai 2026-11
 
-// include/slice.class.php, row 1889
+// include/slice.class.php, row 1877
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "パスのいずれかの部分（{xseo1}, {xseo2}, ...）が公開済みの項目でない場合に 404 を返します。これにより /cz/nonsense/about-us で about-us ページが表示されることはありません。「ページが見つからない場合」が「何もしない」に設定されていても 404 を返します。", // ai 2026-11
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Page not Found (404)" => "ページが見つかりません (404)", // ai 2026-06
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Do not care" => "何もしない", // ai 2026-06
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Send standard 404 page, when {xid} is empty" => "{xid} が空のとき標準の404ページを送信", // ai 2026-06
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "Send code below" => "下記のコードを送信", // ai 2026-06
 
-// include/slice.class.php, row 1890
+// include/slice.class.php, row 1878
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "最初の選択肢「何もしない」を選んだ場合 (従来の動作)、未設定の {xid} はサイトモジュール内で自分でテストする必要があります", // ai 2026-06
 
-// include/slice.class.php, row 1891
+// include/slice.class.php, row 1879
 "HTML code for \"Page not Found\" (404)" => "「ページが見つかりません」(404) 用のHTMLコード", // ai 2026-06
 
-// include/slice.class.php, row 1893
+// include/slice.class.php, row 1881
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "はい - このサイトが使用するすべてのスライスのビューは、ページおよび他のテンプレート（{view:...}、{view.php?...}）内でのみ動作します。独自のアドレス（view.php?vid=...、jsview.php?vid=...）では何も表示されず、404 を返します。まず、ビューをアドレスで読み込むページ（AJAX、遅延読み込み、.shtml ページのインクルード）がないこと、また RSS などのフィードがビューでないことを確認してください。拒否された呼び出しは「状態チェック」に表示されます。", // ai 2026-11
 
-// include/slice.class.php, row 1895
+// include/slice.class.php, row 1883
 "Publish in the app store" => "アプリストアで公開", // ai 2026-10
 
-// include/slice.class.php, row 1895
+// include/slice.class.php, row 1883
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "これにより、どの AA でもこのサイトを、使用しているスライスとアラート（そのテンプレート、フィールド、ビュー。項目は含みません）とともにインストールできます。他のスライスの定数グループも公開済みのサイトに属している必要があります。", // ai 2026-10
 
-// include/slice.class.php, row 1896
+// include/slice.class.php, row 1884
 "App description" => "アプリの説明", // ai 2026-10
 
-// include/slice.class.php, row 1896
+// include/slice.class.php, row 1884
 "What the app does, for the list of the app store." => "アプリの機能（アプリストアの一覧用）。", // ai 2026-10
 
-// include/slice.class.php, row 1897
+// include/slice.class.php, row 1885
 "App version" => "アプリのバージョン", // ai 2026-10
 
-// include/slice.class.php, row 1897
+// include/slice.class.php, row 1885
 "Like 1.2.0." => "例: 1.2.0", // ai 2026-10
 
-// include/slice.class.php, row 1899
+// include/slice.class.php, row 1887
 "Published modules" => "公開モジュール", // ai 2026-10
 
-// include/slice.class.php, row 1908
+// include/slice.class.php, row 1896
 "Page address (URL)" => "ページのアドレス (URL)", // ai 2026-11
 
-// include/slice.class.php, row 1909
+// include/slice.class.php, row 1897
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} は数値、{xflag} はその後ろの文字、{xcat} は最初の「-」より後ろのすべてです。3つとも省略可能です。「ウェブサイトの言語」が設定されていれば {xlang} は省略できます。<br>例えば /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 1935
+// include/slice.class.php, row 1923
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "アプリのバージョンは英字・数字と . + - で 32 文字以内（例: 1.2.0）、説明は %1 文字以内です。", // ai 2026-10
 
 // include/slice.php, row 69
@@ -7916,84 +7955,84 @@ return [
 // include/stringexpand.php, row 6287
 "No module for dictionary slice" => "辞書スライスのモジュールがありません", // ai 2026-06
 
-// include/stringexpand.php, row 8213
+// include/stringexpand.php, row 8226
 "version" => "バージョン", // ai 2026-06
 
-// include/stringexpand.php, row 8401
+// include/stringexpand.php, row 8414
 "show" => "表示", // ai 2026-06
 
-// include/stringexpand.php, row 8402
+// include/stringexpand.php, row 8415
 "hide" => "隠す", // ai 2026-06
 
-// include/stringexpand.php, row 8403
+// include/stringexpand.php, row 8416
 "loading" => "読み込み中", // ai 2026-06
 
-// include/stringexpand.php, row 9554
+// include/stringexpand.php, row 9567
 "E-mail confirmed." => "E-メールが確認されました。", // ai 2026-06
 
-// include/stringexpand.php, row 9563
+// include/stringexpand.php, row 9576
 "E-mail unsubscribed" => "E-メールの購読を解除しました", // ai 2026-06
 
-// include/stringexpand.php, row 10304
+// include/stringexpand.php, row 10317
 "Forgot your password? Fill in your email." => "パスワードをお忘れですか？E-メールを入力してください。", // ai 2026-06
 
-// include/stringexpand.php, row 10306
+// include/stringexpand.php, row 10319
 // src/Central/FindingText.php, row 457
 "e-mail" => "E-メール", // ai 2026-06
 
-// include/stringexpand.php, row 10324, 10328
+// include/stringexpand.php, row 10337, 10341
 "Unable to find user - please check if it has been misspelled." => "利用者が見付かりません。綴りに間違いがないか確認してください。", // ai 2026-06
 
-// include/stringexpand.php, row 10342
+// include/stringexpand.php, row 10355
 "Password link" => "パスワードリンク", // ai 2026-06
 
-// include/stringexpand.php, row 10343
+// include/stringexpand.php, row 10356
 "Password change url parameter" => "パスワード変更のURLパラメータ", // ai 2026-06
 
-// include/stringexpand.php, row 10355
+// include/stringexpand.php, row 10368
 "Password change" => "パスワード変更", // ai 2026-06
 
-// include/stringexpand.php, row 10356
+// include/stringexpand.php, row 10369
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "パスワードを変更するには、次のアドレスにアクセスしてください:<br>%1<br>変更は2時間のみ可能です。その後はキーの有効期限が切れるため、新しいキーを請求する必要があります。", // ai 2026-06
 
-// include/stringexpand.php, row 10365
+// include/stringexpand.php, row 10378
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "パスワード変更用のキーを記載したE-メールを次のアドレスに送信しました: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10376, 10405
+// include/stringexpand.php, row 10389, 10418
 "Bad or expired key." => "キーが不正か期限切れです。", // ai 2026-06
 
-// include/stringexpand.php, row 10381
+// include/stringexpand.php, row 10394
 "Fill in the new password" => "新しいパスワードを入力してください", // ai 2026-06
 
-// include/stringexpand.php, row 10383
+// include/stringexpand.php, row 10396
 "New password" => "新しいパスワード", // ai 2026-06
 
-// include/stringexpand.php, row 10384
+// include/stringexpand.php, row 10397
 "Retype New Password" => "新しいパスワードを繰り返す", // ai 2026-06
 
-// include/stringexpand.php, row 10408
+// include/stringexpand.php, row 10421
 "Passwords do not match - please try again." => "パスワードが一致しません。もう一度お試しください。", // ai 2026-06
 
-// include/stringexpand.php, row 10411
+// include/stringexpand.php, row 10424
 "The password must be at least 6 characters long." => "パスワードは6文字以上にしてください。", // ai 2026-06
 
-// include/stringexpand.php, row 10417
+// include/stringexpand.php, row 10430
 "Password changed." => "パスワードを変更しました。", // ai 2026-06
 
-// include/stringexpand.php, row 10419
+// include/stringexpand.php, row 10432
 "An error occurred during password change - please contact: %1." => "パスワード変更中にエラーが発生しました。%1 までご連絡ください。", // ai 2026-06
 
-// include/stringexpand.php, row 11582, 11605
+// include/stringexpand.php, row 11595, 11618
 "Are you sure you want to permanently DELETE this record?" => "このレコードを完全に削除してもよろしいですか？", // ai 2026-06
 
-// include/stringexpand.php, row 11588, 11591, 11611, 11614
+// include/stringexpand.php, row 11601, 11604, 11624, 11627
 // src/Widget/RimWidget.php, row 270
 "edit" => "編集", // ai 2026-06
 
-// include/stringexpand.php, row 11594, 11617
+// include/stringexpand.php, row 11607, 11630
 "back" => "戻る", // ai 2026-06
 
-// include/stringexpand.php, row 11597, 11620
+// include/stringexpand.php, row 11610, 11633
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "ここにファイルをドロップするか、クリックしてアップロード", // ai 2026-06
 
@@ -8061,7 +8100,7 @@ return [
 "No translations specified." => "翻訳が指定されていません。", // ai 2026-06
 
 // include/transformation.class.php, row 741
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 "Unchanged" => "変更なし", // ai 2026-06
 
 // include/transformation.class.php, row 758
@@ -9274,7 +9313,7 @@ return [
 "Correct the condition, or empty its field to transfer all the items of the slice, then check the changes again." => "条件を修正するか、スライスのすべての項目を転送する場合は条件の欄を空にしてから、変更を再度確認してください。", // ai 2026-10
 
 // src/Central/FindingText.php, row 303
-// src/Optimize/CheckImports.php, row 177, 179
+// src/Optimize/CheckImports.php, row 186, 188
 // src/Optimize/ImgMeasuring.php, row 55
 "Why" => "理由", // ai 2026-10
 
@@ -9724,12 +9763,12 @@ return [
 
 // src/IO/Grabber/CSV.php, row 94
 // src/IO/Grabber/JsonLD.php, row 104
-// src/IO/Grabber/XML.php, row 108
+// src/IO/Grabber/XML.php, row 110
 // src/Import/Source/CsvurlSource.php, row 54
 "URL of the file" => "ファイルのURL", // ai 2026-06
 
 // src/IO/Grabber/CSV.php, row 95
-// src/IO/Grabber/XML.php, row 110
+// src/IO/Grabber/XML.php, row 112
 "use direct text instead of file" => "ファイルの代わりにテキストを直接使用", // ai 2026-06
 
 // src/IO/Grabber/CSV.php, row 96
@@ -9746,6 +9785,12 @@ return [
 
 // src/IO/Grabber/CTK.php, row 59
 "Process import xml file exported from CTK" => "CTKからエクスポートされたインポートXMLファイルを処理します", // ai 2026-06
+
+// src/IO/Grabber/CtkNewsML.php, row 30
+"ČTK news (NewsML)" => "ČTK ニュース（NewsML）", // ai 2026-12
+
+// src/IO/Grabber/CtkNewsML.php, row 35
+"News exported from ČTK as a NewsML file" => "ČTK から NewsML ファイルとしてエクスポートされたニュース", // ai 2026-12
 
 // src/IO/Grabber/Discussion.php, row 39
 "Discussion from slice" => "スライスのディスカッション", // ai 2026-06
@@ -9869,22 +9914,22 @@ return [
 // src/IO/Grabber/Slice.php, row 58
 "grabs items from some slice" => "あるスライスから項目を取得します", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 82
+// src/IO/Grabber/XML.php, row 84
 "XML" => "",
 
-// src/IO/Grabber/XML.php, row 90
+// src/IO/Grabber/XML.php, row 92
 "General XML file" => "汎用XMLファイル", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 109
+// src/IO/Grabber/XML.php, row 111
 "POST request body" => "POSTリクエスト本文", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 111
+// src/IO/Grabber/XML.php, row 113
 "XPath to one item" => "1つの項目へのXPath", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 111
+// src/IO/Grabber/XML.php, row 113
 "Specify, how to grab one item from the file using XPath expression" => "XPath式を使ってファイルから1つの項目を取得する方法を指定してください", // ai 2026-06
 
-// src/IO/Grabber/XML.php, row 111
+// src/IO/Grabber/XML.php, row 113
 "//item" => "",
 
 // src/IO/Grabber/XMLIekis.php, row 33
@@ -9900,23 +9945,23 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "許可がありません - 認証された利用者がいません。再ログインしてください。", // ai 2026-06
 
 // src/Import/Definition.php, row 89
-// src/Import/DetailConfig.php, row 381
+// src/Import/DetailConfig.php, row 382
 "Key fields" => "キーフィールド", // ai 2026-10
 
 // src/Import/Definition.php, row 90
-// src/Import/DetailConfig.php, row 382
+// src/Import/DetailConfig.php, row 383
 "Store mode" => "保存方法", // ai 2026-10
 
 // src/Import/Definition.php, row 91
-// src/Import/DetailConfig.php, row 383
+// src/Import/DetailConfig.php, row 384
 "Validation" => "検証", // ai 2026-10
 
 // src/Import/Definition.php, row 92
-// src/Import/DetailConfig.php, row 384
+// src/Import/DetailConfig.php, row 385
 "After a stream" => "ストリーム終了後", // ai 2026-10
 
 // src/Import/Definition.php, row 94
-// src/Optimize/CheckImports.php, row 215
+// src/Optimize/CheckImports.php, row 225
 "Enabled" => "有効", // ai 2026-10
 
 // src/Import/Definition.php, row 114
@@ -9929,7 +9974,7 @@ return [
 "Next plan" => "次回予定", // ai 2026-10
 
 // src/Import/Definition.php, row 372
-// src/Import/DetailPage.php, row 766, 772
+// src/Import/DetailPage.php, row 790, 796
 "Not planned" => "予定なし", // ai 2026-10
 
 // src/Import/Definition.php, row 375
@@ -9948,7 +9993,7 @@ return [
 "Change the source in the import detail." => "ソースはインポートの詳細で変更してください。", // ai 2026-10
 
 // src/Import/Definition.php, row 451
-// src/Import/DetailPage.php, row 584
+// src/Import/DetailPage.php, row 593
 "Imports cannot run here: their database tables (object_text, toexecute) do not support transactions (InnoDB)." => "ここではインポートを実行できません：データベーステーブル（object_text、toexecute）がトランザクション（InnoDB）に対応していません。", // ai 2026-10
 
 // src/Import/Definition.php, row 460
@@ -9967,36 +10012,39 @@ return [
 "This import uses API keys, so only a superadmin may change or delete it." => "このインポートはAPIキーを使用するため、変更・削除できるのはスーパー管理者のみです。", // ai 2026-10
 
 // src/Import/Definition.php, row 487
-"The import was not saved - it is not an import of this slice." => "インポートは保存されませんでした - このスライスのインポートではありません。", // ai 2026-10
+"Only a superadmin may add or change an import from this source." => "このソースのインポートを追加または変更できるのはスーパー管理者だけです。", // ai 2026-12
 
 // src/Import/Definition.php, row 488
-// src/Import/DetailPage.php, row 585
-"The import source is not available." => "インポートのソースを利用できません。", // ai 2026-10
+"The import was not saved - it is not an import of this slice." => "インポートは保存されませんでした - このスライスのインポートではありません。", // ai 2026-10
 
 // src/Import/Definition.php, row 489
-"The import source did not give its mapping." => "インポートのソースがマッピングを返しませんでした。", // ai 2026-10
+// src/Import/DetailPage.php, row 594
+"The import source is not available." => "インポートのソースを利用できません。", // ai 2026-10
 
 // src/Import/Definition.php, row 490
+"The import source did not give its mapping." => "インポートのソースがマッピングを返しませんでした。", // ai 2026-10
+
+// src/Import/Definition.php, row 491
 "The mapping of the import does not fit the slice." => "インポートのマッピングがスライスに適合しません。", // ai 2026-10
 
-// src/Import/Definition.php, row 491
-// src/Import/DetailPage.php, row 587
+// src/Import/Definition.php, row 492
+// src/Import/DetailPage.php, row 596
 "A setting of the import source is not valid." => "インポートのソースの設定が無効です。", // ai 2026-10
 
-// src/Import/Definition.php, row 491
+// src/Import/Definition.php, row 492
 "The setting \"%1\" of the import source is not valid." => "インポートのソースの設定「%1」が無効です。", // ai 2026-10
 
-// src/Import/Definition.php, row 492
-// src/Import/DetailPage.php, row 588
+// src/Import/Definition.php, row 493
+// src/Import/DetailPage.php, row 597
 "The settings name a slice whose feeding you do not manage." => "設定に、フィードを管理していないスライスが指定されています。", // ai 2026-10
 
-// src/Import/Definition.php, row 492
+// src/Import/Definition.php, row 493
 "The setting \"%1\" names a slice whose feeding you do not manage." => "設定「%1」に、フィードを管理していないスライスが指定されています。", // ai 2026-10
 
-// src/Import/Definition.php, row 493
+// src/Import/Definition.php, row 494
 "The settings of the import changed meanwhile. Reload the page and set them again." => "インポートの設定がその間に変更されました。ページを再読み込みして、もう一度設定してください。", // ai 2026-10
 
-// src/Import/Definition.php, row 494
+// src/Import/Definition.php, row 495
 "The import source refused these settings." => "インポートのソースがこれらの設定を拒否しました。", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 33
@@ -10005,94 +10053,94 @@ return [
 // src/Import/DetailCatalog.php, row 39
 "The stored catalog cannot be read. The next check of the source lists it again." => "保存されたカタログを読み取れません。次回のソース確認で再度一覧表示されます。", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 48
+// src/Import/DetailCatalog.php, row 49
 "The catalog is incomplete: the last check did not list all of it (%1 entries so far). Nothing is reported missing at the source until a check lists it whole." => "カタログが不完全です：前回の確認ですべてが一覧表示されませんでした（現在 %1 件）。確認で全体が一覧表示されるまで、ソース側の欠落は報告されません。", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 49
+// src/Import/DetailCatalog.php, row 50
 "Listed by the check of %1: %2 entries." => "%1 の確認で一覧表示: %2 件。", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 54
+// src/Import/DetailCatalog.php, row 55
 "Pages of the catalog" => "カタログのページ", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 55
+// src/Import/DetailCatalog.php, row 56
 "%1 entries, %2 can be added" => "%1 件、うち %2 件を追加可能", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 55
+// src/Import/DetailCatalog.php, row 56
 "%1 entries" => "エントリ %1 件", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 58
+// src/Import/DetailCatalog.php, row 59
 "%1 missing at the source" => "ソースにない: %1 件", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 61
+// src/Import/DetailCatalog.php, row 62
 "%1 renamed at the source" => "ソースで名前変更: %1 件", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 90
+// src/Import/DetailCatalog.php, row 91
 "The stream is added or updated from the catalog. The streams of the import show it after the next check of the source." => "ストリームをカタログから追加または更新しました。インポートのストリームには、次回のソース確認後に表示されます。", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 91
+// src/Import/DetailCatalog.php, row 92
 "The catalog has no such entry. Check the source to list its catalog again." => "カタログにそのエントリーはありません。「ソース確認」でカタログを再度一覧表示してください。", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 92, 93
+// src/Import/DetailCatalog.php, row 93, 94
 "Nothing was added from the catalog:" => "カタログから何も追加されませんでした:", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 101
+// src/Import/DetailCatalog.php, row 102
 "This import uses API keys, so only a superadmin may add streams from its catalog." => "このインポートはAPIキーを使用するため、カタログからストリームを追加できるのはスーパー管理者のみです。", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 102
+// src/Import/DetailCatalog.php, row 103
 "Adding from the catalog needs the permission to edit all items of the slice the source adds its streams to." => "カタログから追加するには、ソースがストリームを追加するスライスのすべての項目を編集する許可が必要です。", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 103
+// src/Import/DetailCatalog.php, row 104
 "The import source cannot add streams from its catalog." => "インポートのソースはカタログからストリームを追加できません。", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 104
+// src/Import/DetailCatalog.php, row 105
 "The import source could not be reached or did not answer. Try again later." => "インポート元のソースに接続できないか、応答がありませんでした。後でもう一度お試しください。", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 118
+// src/Import/DetailCatalog.php, row 119
 "1 entry is new at the source - no stream comes from it." => "ソースに新しいエントリが1件あります。このエントリから来るストリームはありません。", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 119
+// src/Import/DetailCatalog.php, row 120
 "%1 entries are new at the source - no stream comes from them." => "ソースの新しいエントリ: %1 件。これらから来るストリームはありません。", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 127
+// src/Import/DetailCatalog.php, row 128
 "Missing at the source" => "ソースにありません", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 127
+// src/Import/DetailCatalog.php, row 128
 "Renamed at the source" => "ソースで名前変更", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 140, 169
-// src/Import/DetailPage.php, row 401, 1076, 1097
+// src/Import/DetailCatalog.php, row 141, 170
+// src/Import/DetailPage.php, row 401, 1101, 1122
 "Stream" => "ストリーム", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 140
+// src/Import/DetailCatalog.php, row 141
 "Catalog key" => "カタログキー", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 140
+// src/Import/DetailCatalog.php, row 141
 "Name of the stream" => "ストリーム名", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 140
+// src/Import/DetailCatalog.php, row 141
 "Name in the catalog" => "カタログ上の名前", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 166
+// src/Import/DetailCatalog.php, row 167
 "%1 entries on this page cannot be added or updated: %2" => "このページの %1 件は追加も更新もできません: %2", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 169
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailCatalog.php, row 170
+// src/Import/DetailConfig.php, row 283
 "Key" => "キー", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 169
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailCatalog.php, row 170
+// src/Import/DetailPage.php, row 353, 724
 "Updated" => "更新", // ai 2026-10
 
-// src/Import/DetailCatalog.php, row 198
+// src/Import/DetailCatalog.php, row 199
 "%1 of %2 entries on this page" => "このページの %2 件中 %1 件", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 199
+// src/Import/DetailCatalog.php, row 200
 "Filter this page" => "このページを絞り込み", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 200
+// src/Import/DetailCatalog.php, row 201
 "Only entries that can be added" => "追加可能なエントリのみ", // ai 2026-11
 
-// src/Import/DetailCatalog.php, row 207
+// src/Import/DetailCatalog.php, row 208
 "Catalog of the source" => "ソースのカタログ", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 119
@@ -10126,99 +10174,99 @@ return [
 // src/Import/DetailConfig.php, row 144
 "Change the settings or the source in %1 below." => "下の %1 で設定またはソースを変更してください。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 171
+// src/Import/DetailConfig.php, row 172
 "No other source is available." => "他に利用できるソースはありません。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 175
+// src/Import/DetailConfig.php, row 176
 "(current)" => "（現在）", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 186
+// src/Import/DetailConfig.php, row 187
 "Show its settings" => "設定を表示", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 187
+// src/Import/DetailConfig.php, row 188
 "Keep the current source" => "現在のソースを維持", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 196
+// src/Import/DetailConfig.php, row 197
 "This source is not available, so its settings cannot be shown. Choose another source above." => "このソースは利用できないため、設定を表示できません。上で別のソースを選択してください。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 204
+// src/Import/DetailConfig.php, row 205
 "The stored settings cannot be read; saving the form stores them again." => "保存済みの設定を読み取れません。フォームを保存すると設定が保存し直されます。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 209
+// src/Import/DetailConfig.php, row 210
 "The source did not describe its settings, so they cannot be changed now." => "ソースが設定を提示しなかったため、現在は変更できません。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 214
+// src/Import/DetailConfig.php, row 215
 "You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source." => "ソースを %1 から %2 に変更しようとしています。保存すると実行中の処理は終了し、インポートが把握しているストリームとカタログの情報は破棄され、マッピングは新しいソースから取得されます。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 215
+// src/Import/DetailConfig.php, row 216
 "Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source." => "ソースを変更しますか？実行中の処理は終了し、インポートが把握しているストリームの情報は破棄され、マッピングは新しいソースから取得されます。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 216
+// src/Import/DetailConfig.php, row 217
 "Change the source and save" => "ソースを変更して保存", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 218
+// src/Import/DetailConfig.php, row 219
 "Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "変更した設定を保存すると、実行中の処理は終了し、インポートが把握しているストリームとカタログの情報は破棄され、マッピングがソースから再設定されます。設定が変わっていなければ何も変わりません。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 219
+// src/Import/DetailConfig.php, row 220
 "Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "設定を保存しますか？変更がある場合、実行中の処理は終了し、インポートが把握しているストリームの情報は破棄され、マッピングがソースから再設定されます。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 220
+// src/Import/DetailConfig.php, row 221
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "設定を保存", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 263
+// src/Import/DetailConfig.php, row 264
 "The source has no settings." => "このソースには設定がありません。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 274
+// src/Import/DetailConfig.php, row 275
 "Keys" => "キー", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 276
+// src/Import/DetailConfig.php, row 277
 "The source did not say which keys it needs." => "ソースは必要なキーを示しませんでした。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 279
+// src/Import/DetailConfig.php, row 280
 "The source needs no key." => "このソースにキーは不要です。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 282
+// src/Import/DetailConfig.php, row 283
 // src/Widget/Widget.php, row 871
 "Hint" => "ヒント", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 288
+// src/Import/DetailConfig.php, row 289
 "Key is set" => "キー設定済み", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 289
+// src/Import/DetailConfig.php, row 290
 "Key is damaged" => "キーが破損", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 290
+// src/Import/DetailConfig.php, row 291
 "Key is missing" => "キーがありません", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 296
+// src/Import/DetailConfig.php, row 297
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "キーはサーバー管理者が config.php で設定します。ここでは設定しません。キーがないと、ソースはキーが必要な時点で失敗します。破損したキーは改行を含んでおり、送信されることはありません。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 318
+// src/Import/DetailConfig.php, row 319
 "define one of %1 in config.php" => "config.php で %1 のいずれかを定義してください", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 341
+// src/Import/DetailConfig.php, row 342
 "The mapping of the import cannot be read. Reset it from the source." => "インポートのマッピングを読み取れません。ソースからリセットしてください。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 347
+// src/Import/DetailConfig.php, row 348
 "Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "マッピングをソースからリセットしますか？マッピング、キーフィールド、保存方法、検証、ストリーム終了後の式、フィルターが、ソースの提供するものに置き換えられます。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 348
+// src/Import/DetailConfig.php, row 349
 "Reset mapping from the source" => "マッピングをソースからリセット", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 349
+// src/Import/DetailConfig.php, row 350
 "Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "保存済みの設定に対してソースが提供するとおりに、マッピング、キーフィールド、保存方法、検証、ストリーム終了後の式、フィルターを再設定します。新しいマッピングではインポートが把握していたストリームの情報が破棄されるため、次回の実行ですべて読み直します。実行中、エラーで停止中、または終了処理中は実行できません。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 357
+// src/Import/DetailConfig.php, row 358
 "The mapping has no rows." => "マッピングに行がありません。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 "Target" => "対象", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 360
+// src/Import/DetailConfig.php, row 361
 "Transformation" => "変換", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 370
+// src/Import/DetailConfig.php, row 371
 "the field the job parameter names" => "ジョブのパラメーターが指定するフィールド", // ai 2026-10
 
 // src/Import/DetailPage.php, row 293
@@ -10239,13 +10287,13 @@ return [
 // src/Import/DetailPage.php, row 324
 "Imports every stream." => "すべてのストリームをインポートします。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 325, 841
+// src/Import/DetailPage.php, row 325, 865
 "Run changed only" => "変更分のみ実行", // ai 2026-10
 
 // src/Import/DetailPage.php, row 325
 "Skips the streams the source says did not change." => "ソースが変更なしとするストリームを飛ばします。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 326, 391, 842
+// src/Import/DetailPage.php, row 326, 391, 866
 "Check source" => "ソース確認", // ai 2026-10
 
 // src/Import/DetailPage.php, row 326
@@ -10263,20 +10311,20 @@ return [
 // src/Import/DetailPage.php, row 351
 "No run yet." => "まだ実行はありません。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353
+// src/Import/DetailPage.php, row 353, 730
 "Took" => "所要時間", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 "Read" => "読込", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "スキップ", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 "Filtered out" => "除外", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 706
+// src/Import/DetailPage.php, row 353, 724
 "Item errors" => "項目エラー", // ai 2026-10
 
 // src/Import/DetailPage.php, row 366
@@ -10331,6 +10379,7 @@ return [
 "At most (items) takes a whole number greater than 0, or nothing for all items (500 in a dry run)." => "「最大（項目数）」には 1 以上の整数を入力するか、すべての項目を対象にする場合は空欄にしてください（試験実行では 500）。", // ai 2026-11
 
 // src/Import/DetailPage.php, row 552
+// src/Import/UploadPage.php, row 204
 "Not started." => "開始されませんでした。", // ai 2026-10
 
 // src/Import/DetailPage.php, row 554
@@ -10339,439 +10388,469 @@ return [
 // src/Import/DetailPage.php, row 555
 "This import no longer exists in this slice." => "このインポートはこのスライスにもう存在しません。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 556
-"No such run of this import." => "このインポートにそのような実行はありません。", // ai 2026-10
-
 // src/Import/DetailPage.php, row 557
 "The run is finished already." => "実行はすでに完了しています。", // ai 2026-10
 
 // src/Import/DetailPage.php, row 559
 "The action failed. The log of import failures has its cause." => "操作に失敗しました。原因はインポート失敗ログで確認できます。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 570
-"The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "前回の実行はエラーで停止しました。先に「続行」または「終了」を選んでください。予定された開始では自動的に終了されますが、手動の開始では終了されません。", // ai 2026-10
-
-// src/Import/DetailPage.php, row 570
+// src/Import/DetailPage.php, row 572
 "The last run stopped by an error. Continue it or End it first." => "前回の実行はエラーで停止しました。先に「続行」または「終了」を選んでください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 571
-"No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "前回の実行では長い間ステップが進んでいません。先に「続行」または「終了」を選んでください。予定された開始では自動的に終了されますが、手動の開始では終了されません。", // ai 2026-10
-
-// src/Import/DetailPage.php, row 571
-"No step has worked on the last run for a long time. Continue it or End it first." => "前回の実行では長い間ステップが進んでいません。先に「続行」または「終了」を選んでください。", // ai 2026-10
-
-// src/Import/DetailPage.php, row 572
-"The last step of the previous run is still finishing. Try again in a few minutes." => "前回の実行の最後のステップがまだ終了処理中です。数分後にもう一度お試しください。", // ai 2026-10
-
 // src/Import/DetailPage.php, row 573
-"Its next step is already on its way." => "次のステップはすでに進行中です。", // ai 2026-10
+"The last run stopped by an error. The next upload replaces it once its last step has finished." => "前回の実行はエラーで停止しました。次のアップロードは、その最後のステップが終わり次第、この実行を置き換えます。", // ai 2026-12
 
 // src/Import/DetailPage.php, row 574
-"The last run is still running." => "前回の実行はまだ実行中です。", // ai 2026-10
+"The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "前回の実行はエラーで停止しました。先に「続行」または「終了」を選んでください。予定された開始では自動的に終了されますが、手動の開始では終了されません。", // ai 2026-10
+
+// src/Import/DetailPage.php, row 577
+"No step has worked on the last run for a long time. Continue it or End it first." => "前回の実行では長い間ステップが進んでいません。先に「続行」または「終了」を選んでください。", // ai 2026-10
+
+// src/Import/DetailPage.php, row 578
+"No step has worked on the last run for a long time. The next upload replaces it once its last step has finished." => "前回の実行では長い間どのステップも動いていません。次のアップロードは、その最後のステップが終わり次第、この実行を置き換えます。", // ai 2026-12
+
+// src/Import/DetailPage.php, row 579
+"No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "前回の実行では長い間ステップが進んでいません。先に「続行」または「終了」を選んでください。予定された開始では自動的に終了されますが、手動の開始では終了されません。", // ai 2026-10
+
+// src/Import/DetailPage.php, row 581
+"The last step of the previous run is still finishing. Try again in a few minutes." => "前回の実行の最後のステップがまだ終了処理中です。数分後にもう一度お試しください。", // ai 2026-10
+
+// src/Import/DetailPage.php, row 582
+"Its next step is already on its way." => "次のステップはすでに進行中です。", // ai 2026-10
 
 // src/Import/DetailPage.php, row 583
-"Only a user who manages the feeding of the slice may run its imports." => "スライスのインポートを実行できるのは、そのスライスのフィードを管理する利用者だけです。", // ai 2026-10
-
-// src/Import/DetailPage.php, row 586
-"The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "インポートの定義を使用できません。マッピングがスライスに合わないか、読み取れません (DEFINITION)。", // ai 2026-10
-
-// src/Import/DetailPage.php, row 589
-"The source has no such stream now." => "ソースには現在そのストリームがありません。", // ai 2026-10
-
-// src/Import/DetailPage.php, row 590
-"The code of the import source failed (SOURCE). The log of import failures has its class and line." => "インポートソースのコードが失敗しました (SOURCE)。クラスと行はインポート失敗ログで確認できます。", // ai 2026-10
-
-// src/Import/DetailPage.php, row 591
-"The first row of the file lacks columns the mapping needs." => "ファイルの1行目に、マッピングに必要な列がありません。", // ai 2026-10
+"The last run is still running." => "前回の実行はまだ実行中です。", // ai 2026-10
 
 // src/Import/DetailPage.php, row 592
-"The source did not accept the key." => "ソースがキーを受け付けませんでした。", // ai 2026-10
-
-// src/Import/DetailPage.php, row 593
-"The key of the source is damaged in the configuration." => "設定内のソースのキーが破損しています。", // ai 2026-10
-
-// src/Import/DetailPage.php, row 594
-"The source could not be reached." => "ソースに接続できませんでした。", // ai 2026-10
+"Only a user who manages the feeding of the slice may run its imports." => "スライスのインポートを実行できるのは、そのスライスのフィードを管理する利用者だけです。", // ai 2026-10
 
 // src/Import/DetailPage.php, row 595
-"The database did not store the imported items; the source is not at fault." => "データベースがインポートした項目を保存しませんでした。ソースの問題ではありません。", // ai 2026-11
-
-// src/Import/DetailPage.php, row 596
-"The run is finished; it cannot go on." => "実行は完了しているため、続行できません。", // ai 2026-10
-
-// src/Import/DetailPage.php, row 597
-"The import runs only by hand, so a planned task does not start it." => "このインポートは手動でのみ実行されるため、予定タスクでは開始されません。", // ai 2026-11
+"The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "インポートの定義を使用できません。マッピングがスライスに合わないか、読み取れません (DEFINITION)。", // ai 2026-10
 
 // src/Import/DetailPage.php, row 598
-"This import uses API keys, so only a superadmin may do this." => "このインポートは API キーを使用するため、この操作はスーパー管理者のみ行えます。", // ai 2026-10
+"The source has no such stream now." => "ソースには現在そのストリームがありません。", // ai 2026-10
 
 // src/Import/DetailPage.php, row 599
-"The import source cannot tell the versions of its streams, so there is no state of it to record." => "インポートソースはストリームのバージョンを判別できないため、記録する状態がありません。", // ai 2026-10
+"The code of the import source failed (SOURCE). The log of import failures has its class and line." => "インポートソースのコードが失敗しました (SOURCE)。クラスと行はインポート失敗ログで確認できます。", // ai 2026-10
 
 // src/Import/DetailPage.php, row 600
-"The import source refused: %1" => "インポートソースが拒否しました: %1", // ai 2026-10
+"The first row of the file lacks columns the mapping needs." => "ファイルの1行目に、マッピングに必要な列がありません。", // ai 2026-10
+
+// src/Import/DetailPage.php, row 601
+"The source did not accept the key." => "ソースがキーを受け付けませんでした。", // ai 2026-10
+
+// src/Import/DetailPage.php, row 602
+"The key of the source is damaged in the configuration." => "設定内のソースのキーが破損しています。", // ai 2026-10
+
+// src/Import/DetailPage.php, row 603
+"The source could not be reached." => "ソースに接続できませんでした。", // ai 2026-10
+
+// src/Import/DetailPage.php, row 604
+"The database did not store the imported items; the source is not at fault." => "データベースがインポートした項目を保存しませんでした。ソースの問題ではありません。", // ai 2026-11
+
+// src/Import/DetailPage.php, row 605
+"The run is finished; it cannot go on." => "実行は完了しているため、続行できません。", // ai 2026-10
+
+// src/Import/DetailPage.php, row 606
+"The import runs only by hand, so a planned task does not start it." => "このインポートは手動でのみ実行されるため、予定タスクでは開始されません。", // ai 2026-11
+
+// src/Import/DetailPage.php, row 607
+"This import uses API keys, so only a superadmin may do this." => "このインポートは API キーを使用するため、この操作はスーパー管理者のみ行えます。", // ai 2026-10
+
+// src/Import/DetailPage.php, row 609
+"The import source cannot tell the versions of its streams, so there is no state of it to record." => "インポートソースはストリームのバージョンを判別できないため、記録する状態がありません。", // ai 2026-10
+
+// src/Import/DetailPage.php, row 610
+"This import reads an uploaded file, so it starts only when a file is uploaded." => "このインポートはアップロードされたファイルを読み込むため、ファイルがアップロードされたときにだけ開始します。", // ai 2026-12
 
 // src/Import/DetailPage.php, row 611
-"The request to the source failed." => "ソースへのリクエストが失敗しました。", // ai 2026-10
+"This import does not read an uploaded file." => "このインポートはアップロードされたファイルを読み込みません。", // ai 2026-12
 
 // src/Import/DetailPage.php, row 612
-"The source is not available now." => "ソースは現在利用できません。", // ai 2026-10
+"The file did not arrive whole, is empty or is too large." => "ファイルが完全に届かなかったか、空か、大きすぎます。", // ai 2026-12
+
+// src/Import/DetailPage.php, row 613
+"The uploaded file of the run is missing." => "この実行のアップロードファイルがありません。", // ai 2026-12
+
+// src/Import/DetailPage.php, row 614
+"The uploaded file is not in the format this import reads." => "アップロードされたファイルは、このインポートが読み込める形式ではありません。", // ai 2026-12
+
+// src/Import/DetailPage.php, row 615
+"The import source refused: %1" => "インポートソースが拒否しました: %1", // ai 2026-10
+
+// src/Import/DetailPage.php, row 626
+"The source did not answer with the data." => "ソースは期待したデータを返しませんでした。", // ai 2026-12
+
+// src/Import/DetailPage.php, row 627
+"The request to the source failed." => "ソースへのリクエストが失敗しました。", // ai 2026-10
 
 // src/Import/DetailPage.php, row 628
-// src/Import/RunView.php, row 183
+"The source is not available now." => "ソースは現在利用できません。", // ai 2026-10
+
+// src/Import/DetailPage.php, row 644
+// src/Import/RunView.php, row 189
 "No import yet" => "まだインポートはありません", // ai 2026-10
 
-// src/Import/DetailPage.php, row 629
+// src/Import/DetailPage.php, row 645
 "Latest run: %1" => "最新の実行: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 635
+// src/Import/DetailPage.php, row 651
 "Since then: %1" => "それ以降: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 660
 "Source: %1" => "ソース: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 660
 "this source is not available" => "このソースは利用できません", // ai 2026-10
 
-// src/Import/DetailPage.php, row 666
+// src/Import/DetailPage.php, row 682
 "First item error:" => "最初の項目エラー:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 693
+// src/Import/DetailPage.php, row 709
 "Latest runs" => "最近の実行", // ai 2026-10
 
-// src/Import/DetailPage.php, row 693
+// src/Import/DetailPage.php, row 709
 "Outcomes of the latest runs, newest first" => "最近の実行結果（新しい順）", // ai 2026-10
 
-// src/Import/DetailPage.php, row 694
+// src/Import/DetailPage.php, row 710
 "Newest first. A dashed circle is a run that stored nothing: a check, a dry run or a baseline. A filled square %1 is a run ended before it finished." => "新しい順です。破線の円は何も保存しなかった実行（ソース確認、試験実行、基準記録）です。塗りつぶした四角 %1 は完了前に終了された実行です。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 719
+// src/Import/DetailPage.php, row 741
 "The open run" => "実行中の処理", // ai 2026-10
 
-// src/Import/DetailPage.php, row 721
+// src/Import/DetailPage.php, row 743
 "Streams done: %1 of %2." => "完了したストリーム: %1 / %2。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 724
+// src/Import/DetailPage.php, row 746
 "Now at: %1." => "処理中: %1。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 726
+// src/Import/DetailPage.php, row 748
 "Last progress: %1." => "最終進捗: %1。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 729
+// src/Import/DetailPage.php, row 751
+"Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "操作するまで、アップロードされたファイルの残りはインポートされません。次のアップロードがこの実行を置き換えます。", // ai 2026-12
+
+// src/Import/DetailPage.php, row 751
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "操作を行うか、予定タスクが再びインポートを開始するまで（その場合この実行は終了します）、これ以上インポートされません。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 730
+// src/Import/DetailPage.php, row 752
 "Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported." => "「続行」は原因を解消したあと停止した箇所から再開します。「終了」は実行を完全に停止し、インポート済みのデータを残します。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 731
+// src/Import/DetailPage.php, row 754
+"No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run." => "長い間どのステップも動いていません。cron がタスクキューを実行していること、またその各回がステップに十分な長さであること（config.php の TOEXECUTE_ALLOWED_TIME）を確認してください。「続行」は今すぐ再試行し、「終了」は完全に停止してインポート済みの分を残します。次のアップロードがこの実行を置き換えます。", // ai 2026-12
+
+// src/Import/DetailPage.php, row 755
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run." => "長い間ステップが進んでいません。cron がタスクキューを実行していること、そしてその1回分の時間がステップに十分であること（config.php の TOEXECUTE_ALLOWED_TIME）を確認してください。「続行」は今すぐ再試行します。「終了」は実行を完全に停止し、インポート済みのデータを残します。インポートの予定された開始ではこの実行が終了され、新しい実行が始まります。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 732
+// src/Import/DetailPage.php, row 756
 "A step is working now." => "現在ステップを処理中です。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 734
+// src/Import/DetailPage.php, row 758
 "Waiting to try again at %1 after 1 failed try." => "1回失敗したため、%1 に再試行を待っています。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 735
+// src/Import/DetailPage.php, row 759
 "Waiting to try again at %1 after %2 failed tries." => "%2 回失敗したため、%1 に再試行を待っています。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 736
+// src/Import/DetailPage.php, row 760
 "Waiting to try again at %1." => "%1 に再試行を待っています。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 738, 995
+// src/Import/DetailPage.php, row 762, 1019
 "Its last step may still be working." => "最後のステップがまだ処理中の可能性があります。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 739
+// src/Import/DetailPage.php, row 763
 "Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once." => "最後のステップが完了せずに停止しました。タスクキューが %1 分以内に再試行します。「今すぐ再試行」を押すとすぐに実行します。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 748
+// src/Import/DetailPage.php, row 772
 "Its next step waits in the task queue until %1." => "次のステップは %1 までタスクキューで待機します。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 748
+// src/Import/DetailPage.php, row 772
 "Its next step waits in the task queue." => "次のステップはタスクキューで待機しています。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 766
+// src/Import/DetailPage.php, row 790
 "Planned tasks start it only once Enabled is ticked (Edit in the list of imports)." => "予定タスクは「有効」にチェックが入っている場合にのみ開始します（インポート一覧の「編集」）。", // ai 2026-11
 
-// src/Import/DetailPage.php, row 773
+// src/Import/DetailPage.php, row 797
 "A planned task calls it, but none has a time to start it." => "予定タスクから呼び出されますが、開始時刻が設定されたタスクがありません。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 774
+// src/Import/DetailPage.php, row 798
 "It runs only when you start it. To run it on a schedule, add a planned task." => "手動で開始した場合のみ実行されます。スケジュールに従って実行するには、予定タスクを追加してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 785
+// src/Import/DetailPage.php, row 809
 "Written by hand, a planned task starts it with %1." => "手動で記述する場合、予定タスクは %1 で開始します。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 796
+// src/Import/DetailPage.php, row 820
 "Planned tasks need the Forms permission" => "予定タスクには「フォーム」の許可が必要です", // ai 2026-10
 
-// src/Import/DetailPage.php, row 800
+// src/Import/DetailPage.php, row 824
 "Planned tasks: %1" => "予定タスク: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 801
+// src/Import/DetailPage.php, row 825
 "Planned tasks: %1, next %2" => "予定タスク: %1、次回 %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 803, 818
+// src/Import/DetailPage.php, row 827, 842
 "Schedule" => "スケジュール", // ai 2026-10
 
-// src/Import/DetailPage.php, row 806
+// src/Import/DetailPage.php, row 830
 "(does not start it now)" => "（現在は開始されません）", // ai 2026-11
 
-// src/Import/DetailPage.php, row 813
+// src/Import/DetailPage.php, row 837
 "next %1" => "次回 %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 813
+// src/Import/DetailPage.php, row 837
 "no time set" => "時刻未設定", // ai 2026-10
 
-// src/Import/DetailPage.php, row 814
+// src/Import/DetailPage.php, row 838
 "save the task again to let it start the import" => "インポートを開始できるよう、タスクを保存し直してください", // ai 2026-10
 
-// src/Import/DetailPage.php, row 815
+// src/Import/DetailPage.php, row 839
 "queued" => "キュー登録済み", // ai 2026-10
 
-// src/Import/DetailPage.php, row 815
+// src/Import/DetailPage.php, row 839
 "not queued" => "キュー未登録", // ai 2026-10
 
-// src/Import/DetailPage.php, row 833
+// src/Import/DetailPage.php, row 857
 "Import %1" => "インポート %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 843
+// src/Import/DetailPage.php, row 867
 "mode set by an expression" => "式で設定されたモード", // ai 2026-10
 
-// src/Import/DetailPage.php, row 843
+// src/Import/DetailPage.php, row 867
 "unknown mode %1" => "不明なモード %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 866, 873
+// src/Import/DetailPage.php, row 890, 897
 "Passed" => "成功", // ai 2026-10
 
-// src/Import/DetailPage.php, row 866, 873
+// src/Import/DetailPage.php, row 890, 897
 // src/Mailbulk/StatsView.php, row 120
 "Failed" => "失敗", // ai 2026-10
 
-// src/Import/DetailPage.php, row 868
+// src/Import/DetailPage.php, row 892
 "Taken from the run list: the stream state holds no newer check result." => "実行一覧から取得: ストリームの状態には、これより新しい確認結果がありません。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 871
+// src/Import/DetailPage.php, row 895
 "The stored result cannot be read." => "保存済みの結果を読み取れません。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 871
+// src/Import/DetailPage.php, row 895
 "Never checked" => "未確認", // ai 2026-10
 
-// src/Import/DetailPage.php, row 893
+// src/Import/DetailPage.php, row 917
 "The mapping of the import cannot be read; no run starts until it is set again." => "インポートのマッピングを読み取れません。再設定されるまで実行は開始されません。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 900
+// src/Import/DetailPage.php, row 924
 "The mapping does not fit the slice; no run starts until it is fixed:" => "マッピングがスライスに合いません。修正されるまで実行は開始されません:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 912
+// src/Import/DetailPage.php, row 936
 "The source is not set up yet." => "ソースはまだ設定されていません。", // ai 2026-11
 
-// src/Import/DetailPage.php, row 948
+// src/Import/DetailPage.php, row 972
 "No stream is known yet - run the import or check the source first." => "まだ既知のストリームはありません。先にインポートを実行するか、ソースを確認してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 952
+// src/Import/DetailPage.php, row 976
 "One stream" => "単一ストリーム", // ai 2026-10
 
-// src/Import/DetailPage.php, row 953
+// src/Import/DetailPage.php, row 977
 "At most (items)" => "最大（項目数）", // ai 2026-11
 
-// src/Import/DetailPage.php, row 955
+// src/Import/DetailPage.php, row 979
 "Dry run of the stream" => "ストリームの試験実行", // ai 2026-10
 
-// src/Import/DetailPage.php, row 956
+// src/Import/DetailPage.php, row 980
 "Run the stream" => "ストリームを実行", // ai 2026-10
 
-// src/Import/DetailPage.php, row 969
+// src/Import/DetailPage.php, row 993
 "Record the versions the source has now, as if they were imported? Streams that do not change afterwards will not be imported." => "ソースの現在のバージョンを、インポート済みとして記録しますか？その後変更されないストリームはインポートされません。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 970
+// src/Import/DetailPage.php, row 994
 "Record the current state of the source" => "ソースの現在の状態を記録", // ai 2026-10
 
-// src/Import/DetailPage.php, row 972
+// src/Import/DetailPage.php, row 996
 "Saves the version each stream has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "インポートせずに各ストリームの現在のバージョンを保存します。以後「変更分のみ実行」は、それ以降に変更された分だけを取り込みます。ソースのデータがすでにスライスにある場合にのみ使用してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 988
+// src/Import/DetailPage.php, row 1012
 "No run is open." => "実行中の処理はありません。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 994
+// src/Import/DetailPage.php, row 1018
 "Its step is working now." => "ステップを現在処理中です。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 998
+// src/Import/DetailPage.php, row 1022
 "Try now" => "今すぐ再試行", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1008
+// src/Import/DetailPage.php, row 1032
 "End the run for good? What it imported stays; the next run starts from the beginning." => "実行を完全に終了しますか？インポート済みのデータは残り、次回の実行は最初から始まります。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1075
+// src/Import/DetailPage.php, row 1100
 "The first item errors (%1)" => "最初の項目エラー (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1076, 1097
+// src/Import/DetailPage.php, row 1101, 1122
 "Job" => "ジョブ", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1087
+// src/Import/DetailPage.php, row 1112
 "Skipped - the key came out empty (%1)" => "スキップ - キーが空でした (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1097
+// src/Import/DetailPage.php, row 1122
 "Source value" => "ソースの値", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1107
+// src/Import/DetailPage.php, row 1132
 "The filter kept no item of 1 job." => "フィルターにより、1件のジョブの項目はすべて除外されました。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1107
+// src/Import/DetailPage.php, row 1132
 "The filter kept no item of %1 jobs." => "フィルターにより、%1 件のジョブの項目はすべて除外されました。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1108
+// src/Import/DetailPage.php, row 1133
 "If those items should be imported, check the filter in Mapping." => "これらの項目をインポートすべき場合は、「マッピング」のフィルターを確認してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1117
+// src/Import/DetailPage.php, row 1142
 "The source went round in 1 stream; the rest of it was skipped." => "ソースが1件のストリームでループしたため、その残りはスキップされました。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1117
+// src/Import/DetailPage.php, row 1142
 "The source went round in %1 streams; the rest of each was skipped." => "ソースが %1 件のストリームでループしたため、それぞれの残りはスキップされました。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1118
+// src/Import/DetailPage.php, row 1143
 "The source pages wrongly or changed its paging; check the source, then run the import again." => "ソースのページ送りが誤っているか、ページ送りの方式が変わりました。ソースを確認してから、インポートを再実行してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1133
+// src/Import/DetailPage.php, row 1158
 "Remarks of the source (%1)" => "ソースからの注記 (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1142
+// src/Import/DetailPage.php, row 1167
 "Remark" => "注記", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1150
+// src/Import/DetailPage.php, row 1175
 "The dry run found no item to store." => "試験実行では保存する項目が見つかりませんでした。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1152
+// src/Import/DetailPage.php, row 1177
 "What the dry run would store - the first %1 items" => "試験実行で保存される内容 - 最初の %1 件の項目", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1174
+// src/Import/DetailPage.php, row 1200
 "Last try failed:" => "前回の試行は失敗しました:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1174
+// src/Import/DetailPage.php, row 1200
 "Error:" => "エラー:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1175
+// src/Import/DetailPage.php, row 1201
 "At: %1" => "場所: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1177
+// src/Import/DetailPage.php, row 1203
 "What to do:" => "対処方法:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1187
+// src/Import/DetailPage.php, row 1213
 "Check the address of the source in its settings, then Continue or End the run." => "ソースの設定でアドレスを確認してから、実行を「続行」または「終了」してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1191
+// src/Import/DetailPage.php, row 1217
 "Fix the column mapping or the file so that the missing columns exist, then run Check source again." => "不足している列が存在するよう列のマッピングまたはファイルを修正してから、「ソース確認」を再度実行してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1192
+// src/Import/DetailPage.php, row 1218
 "Check the key of the source in its settings, then run Check source." => "ソースの設定でキーを確認してから、「ソース確認」を実行してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1193
+// src/Import/DetailPage.php, row 1219
 "Enter the key of the source again in its settings, then run Check source." => "ソースの設定でキーを再入力してから、「ソース確認」を実行してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1194
+// src/Import/DetailPage.php, row 1220
 "The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "ソースに接続できませんでした。設定でアドレスを確認し、正しければ後で実行を「続行」してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1195
+// src/Import/DetailPage.php, row 1221
 "Correct the settings of the source, then run Check source." => "ソースの設定を修正してから、「ソース確認」を実行してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1196
+// src/Import/DetailPage.php, row 1222
 "Choose a stream the source still has, then start the import again." => "ソースにまだ存在するストリームを選択してから、インポートを再度開始してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1197
+// src/Import/DetailPage.php, row 1223
 "Check that every mapped field exists in the slice, then start the import again." => "マッピングされたフィールドがすべてスライスに存在することを確認してから、インポートを再度開始してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1198
+// src/Import/DetailPage.php, row 1224
 "Look the failure up in the log of import failures, then Continue or End the run." => "インポート失敗ログで失敗内容を確認してから、実行を「続行」または「終了」してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1199
+// src/Import/DetailPage.php, row 1225
+"Upload the file again in the right format; the next upload replaces this run." => "正しい形式でファイルを再度アップロードしてください。次のアップロードがこの実行を置き換えます。", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1226
 "Continue the run later; if the database keeps refusing, tell its administrator." => "実行は後で続行してください。データベースが引き続き拒否する場合は、その管理者に連絡してください。", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1213
+// src/Import/DetailPage.php, row 1240
 "full run" => "全体実行", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1214
+// src/Import/DetailPage.php, row 1241
 "one stream: %1" => "ストリーム 1 件: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1215
+// src/Import/DetailPage.php, row 1242
 "%1 streams" => "ストリーム: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1251
+// src/Import/DetailPage.php, row 1278
 "Baseline only" => "基準記録のみ", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1251
+// src/Import/DetailPage.php, row 1278
 "Nothing imported yet. Run changed only takes what changes after this." => "まだ何もインポートされていません。「変更分のみ実行」は、これ以降に変更された分を取り込みます。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1259, 1260
+// src/Import/DetailPage.php, row 1286, 1287
 "Imported with item errors" => "項目エラーありでインポート済み", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1259
+// src/Import/DetailPage.php, row 1286
 "1 item error in the run that imported it - see Runs." => "インポートした実行で項目エラーが1件あります。「実行履歴」を参照してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1260
+// src/Import/DetailPage.php, row 1287
 "%1 item errors in the run that imported it - see Runs." => "インポートした実行で項目エラーが %1 件あります。「実行履歴」を参照してください。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1289
 "Imported" => "インポート済み", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1289
 "The source was asked again after the import." => "インポート後にソースへ再度問い合わせました。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1289
 "The source has not been asked since." => "それ以降ソースへの問い合わせはありません。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1266
+// src/Import/DetailPage.php, row 1293
 "Checked, not imported yet" => "確認済み、未インポート", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1266
+// src/Import/DetailPage.php, row 1293
 "Run imports it; Run changed only too, as it has no version to compare." => "「実行」でインポートされます。比較するバージョンがないため、「変更分のみ実行」でもインポートされます。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1267
+// src/Import/DetailPage.php, row 1294
 "Not seen yet" => "未検出", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1267
+// src/Import/DetailPage.php, row 1294
 "No run has imported or checked it." => "まだどの実行でもインポートも確認もされていません。", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1280
+// src/Import/DetailPage.php, row 1307
 "%1 read" => "読込 %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1281
+// src/Import/DetailPage.php, row 1308
 "%1 new, %2 updated, %3 skipped" => "新規 %1、更新 %2、スキップ %3", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1282
+// src/Import/DetailPage.php, row 1309
 "%1 unchanged" => "変更なし: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1283
+// src/Import/DetailPage.php, row 1310
 "%1 filtered out" => "除外 %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1284
+// src/Import/DetailPage.php, row 1311
 "dry run - nothing stored" => "試験実行 - 保存なし", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1284
+// src/Import/DetailPage.php, row 1311
 "all streams of the run together" => "実行内の全ストリームの合計", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1303
+// src/Import/DetailPage.php, row 1330
 "None yet - an import records it" => "まだありません - インポート時に記録されます", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1304
+// src/Import/DetailPage.php, row 1331
 "None - the source gives no version" => "なし - ソースがバージョンを提供しません", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1357
+// src/Import/DetailPage.php, row 1384
 "took %1" => "所要 %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1357
+// src/Import/DetailPage.php, row 1384
 "took %1, working %2" => "所要 %1、うち処理 %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1363
+// src/Import/DetailPage.php, row 1390
 "%1 s" => "%1 秒", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1366
+// src/Import/DetailPage.php, row 1393
 "%1 min %2 s" => "%1 分 %2 秒", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1366, 1368
+// src/Import/DetailPage.php, row 1393, 1395
 // src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "%1 分", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1368
+// src/Import/DetailPage.php, row 1395
 // src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "%1 時間", // ai 2026-10
 
@@ -10815,217 +10894,235 @@ return [
 "then ended - a planned run started" => "その後終了 - 予定された実行が開始されました", // ai 2026-10
 
 // src/Import/RunView.php, row 66
+"then ended - a new file was uploaded" => "その後終了 - 新しいファイルがアップロードされました", // ai 2026-12
+
+// src/Import/RunView.php, row 67
 "then ended by hand" => "その後手動で終了", // ai 2026-10
 
-// src/Import/RunView.php, row 69
+// src/Import/RunView.php, row 70
 "Ended - the settings changed" => "終了 - 設定が変更されました", // ai 2026-10
 
-// src/Import/RunView.php, row 70
+// src/Import/RunView.php, row 71
 "Ended - a planned run started" => "終了 - 予定された実行が開始されました", // ai 2026-10
 
-// src/Import/RunView.php, row 71
+// src/Import/RunView.php, row 72
+"Ended - a new file was uploaded" => "終了 - 新しいファイルがアップロードされました", // ai 2026-12
+
+// src/Import/RunView.php, row 73
 "Ended by hand" => "手動で終了", // ai 2026-10
 
-// src/Import/RunView.php, row 74
+// src/Import/RunView.php, row 76
 "Stuck — see State Check" => "停止状態 — 状態チェックを参照", // ai 2026-10
 
-// src/Import/RunView.php, row 76
+// src/Import/RunView.php, row 78
 "Waiting to retry" => "再試行待ち", // ai 2026-10
 
-// src/Import/RunView.php, row 77
+// src/Import/RunView.php, row 79
 "Queued" => "待機中", // ai 2026-10
 
-// src/Import/RunView.php, row 97
+// src/Import/RunView.php, row 99
 "Ended before reading anything" => "何も読み込む前に終了", // ai 2026-10
 
-// src/Import/RunView.php, row 97
+// src/Import/RunView.php, row 99
 "Stopped before reading anything" => "何も読み込む前に停止", // ai 2026-10
 
-// src/Import/RunView.php, row 106
+// src/Import/RunView.php, row 108
 "The source answered %1." => "ソースの応答: %1。", // ai 2026-10
 
-// src/Import/RunView.php, row 109
-"The address of the source could not be resolved (DNS)." => "ソースのアドレスを解決できませんでした (DNS)。", // ai 2026-10
-
-// src/Import/RunView.php, row 110
-"The source did not answer in time." => "ソースが時間内に応答しませんでした。", // ai 2026-10
+// src/Import/RunView.php, row 111
+"It is not valid XML: the first error is on line %1, column %2." => "有効な XML ではありません。最初のエラーは %1 行目、%2 列目です。", // ai 2026-12
 
 // src/Import/RunView.php, row 111
-"The secure connection to the source failed (TLS)." => "ソースとの安全な接続に失敗しました (TLS)。", // ai 2026-10
-
-// src/Import/RunView.php, row 112
-"The source refused the connection." => "ソースが接続を拒否しました。", // ai 2026-10
-
-// src/Import/RunView.php, row 113
-"The address of the source is not allowed or not valid." => "ソースのアドレスが許可されていないか、無効です。", // ai 2026-10
+"It is not valid XML: the first error is on line %1." => "有効な XML ではありません。最初のエラーは %1 行目です。", // ai 2026-12
 
 // src/Import/RunView.php, row 114
-"The answer of the source is too large." => "ソースの応答が大きすぎます。", // ai 2026-10
+"The address of the source could not be resolved (DNS)." => "ソースのアドレスを解決できませんでした (DNS)。", // ai 2026-10
 
 // src/Import/RunView.php, row 115
+"The source did not answer in time." => "ソースが時間内に応答しませんでした。", // ai 2026-10
+
+// src/Import/RunView.php, row 116
+"The secure connection to the source failed (TLS)." => "ソースとの安全な接続に失敗しました (TLS)。", // ai 2026-10
+
+// src/Import/RunView.php, row 117
+"The source refused the connection." => "ソースが接続を拒否しました。", // ai 2026-10
+
+// src/Import/RunView.php, row 118
+"The address of the source is not allowed or not valid." => "ソースのアドレスが許可されていないか、無効です。", // ai 2026-10
+
+// src/Import/RunView.php, row 119
+"The answer of the source is too large." => "ソースの応答が大きすぎます。", // ai 2026-10
+
+// src/Import/RunView.php, row 120
 "The source redirected too many times." => "ソースのリダイレクト回数が多すぎます。", // ai 2026-10
 
-// src/Import/RunView.php, row 127
+// src/Import/RunView.php, row 121
+"It is XML, but has none of the records the import reads." => "XML ですが、インポートが読み込むレコードが含まれていません。", // ai 2026-12
+
+// src/Import/RunView.php, row 133
 // src/Optimize/StateCheckModel.php, row 259
 "just now" => "たった今", // ai 2026-10
 
-// src/Import/RunView.php, row 128
+// src/Import/RunView.php, row 134
 "%1 min ago" => "%1 分前", // ai 2026-10
 
-// src/Import/RunView.php, row 129
+// src/Import/RunView.php, row 135
 "%1 h ago" => "%1 時間前", // ai 2026-10
 
-// src/Import/RunView.php, row 130
+// src/Import/RunView.php, row 136
 "1 day ago" => "1 日前", // ai 2026-10
 
-// src/Import/RunView.php, row 131
+// src/Import/RunView.php, row 137
 "%1 days ago" => "%1 日前", // ai 2026-10
 
-// src/Import/RunView.php, row 162, 168, 171, 175
+// src/Import/RunView.php, row 168, 174, 177, 181
 "Failing" => "失敗中", // ai 2026-10
 
-// src/Import/RunView.php, row 162
+// src/Import/RunView.php, row 168
 "The source of this import is not available, so it cannot run." => "このインポートのソースが利用できないため、実行できません。", // ai 2026-10
 
-// src/Import/RunView.php, row 165
+// src/Import/RunView.php, row 171
 "Not set up" => "未設定", // ai 2026-11
 
-// src/Import/RunView.php, row 165
+// src/Import/RunView.php, row 171
 "Fill in these settings of the source: %1." => "ソースの次の設定を入力してください: %1。", // ai 2026-11
 
-// src/Import/RunView.php, row 168
+// src/Import/RunView.php, row 174
 "The mapping does not fit the slice, so no run can start until it is fixed." => "マッピングがスライスに合っていないため、修正するまで実行を開始できません。", // ai 2026-10
 
-// src/Import/RunView.php, row 175
+// src/Import/RunView.php, row 181
 "A run has made no progress for a long time - cron may not be running its steps." => "実行が長時間進んでいません - cron がそのステップを実行していない可能性があります。", // ai 2026-10
 
-// src/Import/RunView.php, row 176, 184, 187, 188, 189
+// src/Import/RunView.php, row 182, 190, 193, 194, 195
 "Needs attention" => "要確認", // ai 2026-10
 
-// src/Import/RunView.php, row 176
+// src/Import/RunView.php, row 182
 "A run failed a step and waits to try again." => "実行がステップで失敗し、再試行を待っています。", // ai 2026-10
 
-// src/Import/RunView.php, row 177
+// src/Import/RunView.php, row 183
 "A run is in progress: %1." => "実行中です: %1。", // ai 2026-10
 
-// src/Import/RunView.php, row 182
+// src/Import/RunView.php, row 188
 "Never ran" => "未実行", // ai 2026-10
 
-// src/Import/RunView.php, row 182
+// src/Import/RunView.php, row 188
 "No run yet. Run starts the first import." => "まだ実行がありません。「実行」で最初のインポートを開始します。", // ai 2026-10
 
-// src/Import/RunView.php, row 183
+// src/Import/RunView.php, row 189
 "Only source checks or dry runs so far - nothing was imported." => "これまではソース確認か試験実行のみで、何もインポートされていません。", // ai 2026-10
 
-// src/Import/RunView.php, row 185
+// src/Import/RunView.php, row 191
 "The last import stopped by an error and was then ended, so the data may be incomplete." => "前回のインポートはエラーで停止した後に終了したため、データが不完全な可能性があります。", // ai 2026-10
 
-// src/Import/RunView.php, row 186
+// src/Import/RunView.php, row 192
 "The last import was ended before it finished, so the data may be incomplete." => "前回のインポートは完了前に終了したため、データが不完全な可能性があります。", // ai 2026-10
 
-// src/Import/RunView.php, row 187
+// src/Import/RunView.php, row 193
 "The last import finished, but 1 item could not be stored." => "前回のインポートは完了しましたが、1 件の項目を保存できませんでした。", // ai 2026-10
 
-// src/Import/RunView.php, row 188
+// src/Import/RunView.php, row 194
 "The last import finished, but %1 items could not be stored." => "前回のインポートは完了しましたが、保存できなかった項目: %1 件。", // ai 2026-10
 
-// src/Import/RunView.php, row 189
+// src/Import/RunView.php, row 195
 "The last full import read nothing - the source may be empty." => "前回の完全インポートでは何も読み込まれませんでした - ソースが空の可能性があります。", // ai 2026-10
 
-// src/Import/RunView.php, row 190, 191
+// src/Import/RunView.php, row 196, 197
 "Healthy" => "正常", // ai 2026-10
 
-// src/Import/RunView.php, row 190
+// src/Import/RunView.php, row 196
 "The last import finished without errors; nothing had changed." => "前回のインポートはエラーなく完了しました。変更はありませんでした。", // ai 2026-10
 
-// src/Import/RunView.php, row 191
+// src/Import/RunView.php, row 197
 "The last import finished without errors (%1 read)." => "前回のインポートはエラーなく完了しました（読込 %1 件）。", // ai 2026-10
 
-// src/Import/RunView.php, row 198
+// src/Import/RunView.php, row 204
 "The source refuses its settings." => "ソースが設定を拒否しています。", // ai 2026-11
 
-// src/Import/RunView.php, row 198
+// src/Import/RunView.php, row 204
 "The source refuses its settings: %1" => "ソースが設定を拒否しています: %1", // ai 2026-11
 
-// src/Import/RunView.php, row 213
+// src/Import/RunView.php, row 219
 "The last dry run stopped by an error. Nothing more is imported until you act." => "前回の試験実行はエラーで停止しました。対処するまで、これ以上インポートされません。", // ai 2026-10
 
-// src/Import/RunView.php, row 214
+// src/Import/RunView.php, row 220
 "The last source check stopped by an error. Nothing more is imported until you act." => "前回のソース確認はエラーで停止しました。対処するまで、これ以上インポートされません。", // ai 2026-10
 
-// src/Import/RunView.php, row 215
+// src/Import/RunView.php, row 221
 "Recording the state of the source stopped by an error. Nothing more is imported until you act." => "ソースの状態の記録がエラーで停止しました。対処するまで、これ以上インポートされません。", // ai 2026-10
 
-// src/Import/RunView.php, row 216
+// src/Import/RunView.php, row 222
 "The last import stopped by an error. Nothing more is imported until you act." => "前回のインポートはエラーで停止しました。対処するまで、これ以上インポートされません。", // ai 2026-10
 
-// src/Import/RunView.php, row 228
+// src/Import/RunView.php, row 234
 "Source check failed - nothing imported" => "ソース確認失敗 - インポートなし", // ai 2026-10
 
-// src/Import/RunView.php, row 229
+// src/Import/RunView.php, row 235
 "Source check under way" => "ソース確認中", // ai 2026-10
 
-// src/Import/RunView.php, row 231
+// src/Import/RunView.php, row 237
 "Source reachable - nothing imported" => "ソースに接続可能 - インポートなし", // ai 2026-10
 
-// src/Import/RunView.php, row 233
+// src/Import/RunView.php, row 239
 "Nothing had changed" => "変更なし", // ai 2026-10
 
-// src/Import/RunView.php, row 234
+// src/Import/RunView.php, row 240
 "Nothing read" => "読込なし", // ai 2026-10
 
-// src/Import/RunView.php, row 235
+// src/Import/RunView.php, row 241
 "%1 read, %2 new, %3 changed" => "読込 %1、新規 %2、変更 %3", // ai 2026-10
 
-// src/Import/RunView.php, row 237
+// src/Import/RunView.php, row 243
 "%1 (nothing stored)" => "%1（何も保存されていません）", // ai 2026-10
 
-// src/Import/RunView.php, row 243
+// src/Import/RunView.php, row 249
 "Recorded the state of 1 stream - nothing imported" => "1 ストリームの状態を記録 - インポートなし", // ai 2026-10
 
-// src/Import/RunView.php, row 243
+// src/Import/RunView.php, row 249
 "Recorded the state of %1 streams - nothing imported" => "%1 ストリームの状態を記録 - インポートなし", // ai 2026-10
 
-// src/Import/RunView.php, row 244
+// src/Import/RunView.php, row 250
 "%1 without a version" => "バージョンなし: %1", // ai 2026-10
 
-// src/Import/RunView.php, row 254
+// src/Import/RunView.php, row 260
 "changed only" => "変更分のみ", // ai 2026-10
 
-// src/Import/RunView.php, row 255
+// src/Import/RunView.php, row 261
 "check" => "ソース確認", // ai 2026-10
 
-// src/Import/RunView.php, row 256
+// src/Import/RunView.php, row 262
 "recording the state of the source" => "ソースの状態の記録", // ai 2026-10
 
-// src/Import/RunView.php, row 259
+// src/Import/RunView.php, row 265
 "dry run" => "試験実行", // ai 2026-10
 
-// src/Import/RunView.php, row 261
+// src/Import/RunView.php, row 267
 "first %1 items" => "最初の %1 項目", // ai 2026-11
 
-// src/Import/RunView.php, row 263
+// src/Import/RunView.php, row 269
 "by hand" => "手動", // ai 2026-10
 
-// src/Import/RunView.php, row 264
+// src/Import/RunView.php, row 270
+"uploaded file" => "アップロードファイル", // ai 2026-12
+
+// src/Import/RunView.php, row 271
 "planned" => "予定", // ai 2026-10
 
-// src/Import/RunView.php, row 265
+// src/Import/RunView.php, row 272
 "on an event" => "イベント時", // ai 2026-10
 
-// src/Import/RunView.php, row 285
+// src/Import/RunView.php, row 292
 "Runs only by hand." => "手動でのみ実行します。", // ai 2026-10
 
-// src/Import/RunView.php, row 294
+// src/Import/RunView.php, row 301
 "No run yet" => "まだ実行がありません", // ai 2026-10
 
-// src/Import/RunView.php, row 306
+// src/Import/RunView.php, row 313
 "1 item error" => "項目エラー 1 件", // ai 2026-10
 
-// src/Import/RunView.php, row 307
+// src/Import/RunView.php, row 314
 "%1 item errors" => "項目エラー %1 件", // ai 2026-10
 
-// src/Import/RunView.php, row 310
+// src/Import/RunView.php, row 317
 "Last import: %1" => "前回のインポート: %1", // ai 2026-10
 
 // src/Import/SliceIdSetting.php, row 22
@@ -11073,6 +11170,36 @@ return [
 
 // src/Import/Source/CsvurlSource.php, row 57
 "The column that identifies the item; it must be one of the columns" => "項目を識別する列。列のいずれかである必要があります", // ai 2026-10
+
+// src/Import/Source/CtkSource.php, row 26
+"ČTK news (XML file)" => "ČTK ニュース（XML ファイル）", // ai 2026-12
+
+// src/Import/Source/CtkSource.php, row 31
+"Imports the news of an XML file exported from ČTK into the holding bin; news already in the slice, outside the trash, are skipped." => "ČTK からエクスポートされた XML ファイルのニュースを保留箱にインポートします。スライスにすでにある（ごみ箱以外の）ニュースはスキップされます。", // ai 2026-12
+
+// src/Import/UploadPage.php, row 205
+"You do not have permissions to import into this slice" => "このスライスにインポートする許可がありません", // ai 2026-12
+
+// src/Import/UploadPage.php, row 216
+"Show the last run" => "前回の実行を表示", // ai 2026-12
+
+// src/Import/UploadPage.php, row 247, 291
+"Import from a file" => "ファイルからインポート", // ai 2026-12
+
+// src/Import/UploadPage.php, row 249
+"Importer" => "インポート", // ai 2026-12
+
+// src/Import/UploadPage.php, row 254
+"Import the file" => "ファイルをインポート", // ai 2026-12
+
+// src/Import/UploadPage.php, row 283
+"The page looks again in a few seconds, until the run ends." => "実行が終わるまで、このページは数秒ごとに自動で更新されます。", // ai 2026-12
+
+// src/Import/UploadPage.php, row 287
+"Open the holding bin" => "保留箱を開く", // ai 2026-12
+
+// src/Import/UploadPage.php, row 288
+"Import another file" => "別のファイルをインポート", // ai 2026-12
 
 // src/Isds/Advice.php, row 48
 "The form has expired, or it does not belong to this page. Load the page again." => "フォームの有効期限が切れたか、このページのものではありません。ページを再読み込みしてください。", // ai 2026-11
@@ -11700,7 +11827,7 @@ return [
 // src/Isds/SliceRules.php, row 179
 // src/Optimize/CheckSiteStateFiles.php, row 81
 // src/Optimize/CheckUniversalAnalytics.php, row 71
-// src/Optimize/CheckViewDirectRefusals.php, row 90
+// src/Optimize/CheckViewDirectRefusals.php, row 87
 "Site settings" => "サイトの設定", // ai 2026-10
 
 // src/Isds/SliceRules.php, row 225
@@ -12086,7 +12213,7 @@ return [
 // src/Manageraction/Table_Row_Delete.php, row 40
 "This action does not work on this page." => "この操作はこのページでは使えません。", // ai 2026-10
 
-// src/Manageraction/Import_Delete.php, row 58
+// src/Manageraction/Import_Delete.php, row 60
 "Some of the selected imports were not deleted." => "選択したインポートの一部は削除されませんでした。", // ai 2026-10
 
 // src/Manageraction/Import_Delete.php, row 64
@@ -12226,6 +12353,21 @@ return [
 
 // src/Manageraction/Taskmanager_Execute.php, row 17
 "Execute" => "実行", // ai 2026-06
+
+// src/Manageraction/View_Flag.php, row 42
+"Disable views" => "ビューを無効化", // ai 2026-12
+
+// src/Manageraction/View_Flag.php, row 42
+"Enable views" => "ビューを有効化", // ai 2026-12
+
+// src/Manageraction/View_Flag.php, row 43
+"Let views work only inside pages" => "ビューをページ内でのみ動作させる", // ai 2026-11
+
+// src/Manageraction/View_Flag.php, row 43
+"Show views by their addresses again" => "ビューを再びアドレスで表示", // ai 2026-11
+
+// src/Manageraction/View_Flag.php, row 53
+"Flag" => "フラグ", // ai 2026-06
 
 // src/Manageraction/View_Move2slice.php, row 25
 "Move view to another slice" => "ビューを別のスライスへ移動", // ai 2026-06
@@ -12659,7 +12801,7 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 104
 // src/Optimize/CheckUploadRefusals.php, row 95
 // src/Optimize/CheckUserAliasFunctionLog.php, row 88
-// src/Optimize/CheckViewDirectRefusals.php, row 101
+// src/Optimize/CheckViewDirectRefusals.php, row 98
 // src/Optimize/CheckViewSliceRefusals.php, row 163, 195
 "Days seen" => "発生日数", // ai 2026-10
 
@@ -12685,7 +12827,7 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 105
 // src/Optimize/CheckUploadRefusals.php, row 96
 // src/Optimize/CheckUserAliasFunctionLog.php, row 89
-// src/Optimize/CheckViewDirectRefusals.php, row 102
+// src/Optimize/CheckViewDirectRefusals.php, row 99
 // src/Optimize/CheckViewSliceRefusals.php, row 164, 196
 // src/Optimize/StateCheckModel.php, row 273
 "Last" => "最終発生", // ai 2026-10
@@ -12764,9 +12906,6 @@ return [
 
 // src/Optimize/CheckAlerts.php, row 137
 "The header is built from the URL in the Alerts settings, and mail services use it only when the URL is https. Set an https URL there." => "ヘッダーはアラートの設定の URL から作られ、メールサービスは URL が https の場合にのみ使用します。そこで https の URL を設定してください。", // ai 2026-11
-
-// src/Optimize/CheckAlerts.php, row 173
-"Selection" => "選択", // ai 2026-11
 
 // src/Optimize/CheckAlerts.php, row 175
 "the selection was deleted" => "選択は削除されました", // ai 2026-11
@@ -13130,7 +13269,7 @@ return [
 "Reads the stored stream versions and catalogs of the imports and lists those that cannot be read." => "保存されているインポートのストリームのバージョンとカタログを読み込み、読めないものを一覧表示します。", // ai 2026-10
 
 // src/Optimize/CheckImportStores.php, row 48
-// src/Optimize/CheckImports.php, row 81
+// src/Optimize/CheckImports.php, row 82
 "No import is defined" => "インポートは定義されていません", // ai 2026-10
 
 // src/Optimize/CheckImportStores.php, row 60
@@ -13148,19 +13287,19 @@ return [
 // src/Optimize/CheckImportStores.php, row 71
 "The stream states and catalogs of %1 imports can be read" => "インポートのストリーム状態とカタログは読み取り可能です（インポート数: %1）", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 40
+// src/Optimize/CheckImports.php, row 41
 "Lists imports stopped by an error or not moving on, imports that cannot run, damaged keys, failures in the log and records left by deleted imports." => "エラーで停止した、または進まないインポート、実行できないインポート、破損したキー、ログ内の失敗、削除済みインポートが残した記録を一覧表示します。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 81
+// src/Optimize/CheckImports.php, row 82
 "%1 imports, none needs attention" => "インポート: %1、対応が必要なものはありません", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 94
+// src/Optimize/CheckImports.php, row 95
 "Removed %1 runs and %2 stream states and catalogs of deleted imports." => "削除済みインポートの実行 %1 件と、ストリーム状態・カタログ %2 件を削除しました。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 151
+// src/Optimize/CheckImports.php, row 154
 "An import stopped by an error" => "エラーで停止したインポート", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 151, 290
+// src/Optimize/CheckImports.php, row 154, 300
 // src/Optimize/CheckInstallRuns.php, row 62
 // src/Optimize/CheckIsdsRegistry.php, row 142
 // src/Optimize/CheckIsdsRuns.php, row 163, 200
@@ -13169,128 +13308,137 @@ return [
 // src/Optimize/CheckQueue.php, row 88, 98
 "Error" => "エラー", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 151
+// src/Optimize/CheckImports.php, row 155
+"The uploaded file is not in the format the import reads; the next upload replaces this run. If right files fail as well, the format of the source has changed." => "アップロードされたファイルは、インポートが読み込める形式ではありません。次のアップロードがこの実行を置き換えます。正しいファイルでも失敗する場合は、ソースの形式が変わっています。", // ai 2026-12
+
+// src/Optimize/CheckImports.php, row 156
+"Nothing more of the uploaded file is imported until someone acts; the next upload replaces this run. Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported." => "誰かが操作するまで、アップロードされたファイルの残りはインポートされません。次のアップロードがこの実行を置き換えます。インポートを開いてエラーを確認し、原因を直してから「続行」を選んでください。「終了」を選ぶと、インポート済みの分を残して終わります。", // ai 2026-12
+
+// src/Optimize/CheckImports.php, row 157
 "Nothing more is imported until someone acts or a planned task starts the import again (that ends this run). Open the import, see the error, fix its cause and choose Continue - or End, which keeps what was imported." => "誰かが対処するか、予定されたタスクがインポートを再び開始する（それによりこの実行は終了します）まで、何もインポートされません。インポートを開いてエラーを確認し、原因を取り除いて「続行」を選んでください。または「終了」を選ぶと、インポート済みのものは残ります。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 155
+// src/Optimize/CheckImports.php, row 162
 "An import has not moved on for %1 hours" => "インポートが %1 時間進んでいません", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 155
+// src/Optimize/CheckImports.php, row 162
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Idle since" => "停滞開始日時", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 155
+// src/Optimize/CheckImports.php, row 163
+"No queue step works on it. Check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php), then choose Continue on the import. The next upload replaces this run." => "どのキューのステップも処理していません。cron がタスクキューを実行していること、またその各回がステップに十分な長さであること（config.php の TOEXECUTE_ALLOWED_TIME）を確認してから、インポートで「続行」を選んでください。次のアップロードがこの実行を置き換えます。", // ai 2026-12
+
+// src/Optimize/CheckImports.php, row 164
 "No queue step works on it. Check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php), then choose Continue on the import. A planned start of the import ends it and starts a new run." => "キューのどのステップも処理していません。cron がタスクキューを実行していること、各ラウンドがステップに十分な長さであること（config.php の TOEXECUTE_ALLOWED_TIME）を確認し、インポートで「続行」を選んでください。インポートの予定された開始は、これを終了して新しい実行を始めます。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 172
+// src/Optimize/CheckImports.php, row 181
 "Imports cannot run: a table does not support transactions" => "インポートを実行できません: テーブルがトランザクションに対応していません", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 172
+// src/Optimize/CheckImports.php, row 181
 "Table" => "テーブル", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 172
+// src/Optimize/CheckImports.php, row 181
 "Every run is refused. Convert the table to InnoDB or ask the server administrator." => "すべての実行が拒否されます。テーブルを InnoDB に変換するか、サーバー管理者に相談してください。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 177
+// src/Optimize/CheckImports.php, row 186
 "not found" => "見つかりません", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 181
+// src/Optimize/CheckImports.php, row 190
 "%1 imports have a source that is not available" => "ソースが利用できないインポート: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 181
+// src/Optimize/CheckImports.php, row 190
 "A run of such an import stops in error at once. Fix or put back the source file, or delete the import." => "このようなインポートの実行は直ちにエラーで停止します。ソースファイルを修正するか元に戻すか、インポートを削除してください。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 198
+// src/Optimize/CheckImports.php, row 207
 "Another record holds the place of the stream state or catalog of an import" => "インポートのストリーム状態またはカタログの場所を別の記録が占めています", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 198
+// src/Optimize/CheckImports.php, row 207
 "The end of each step of its runs fails on it, and deleting the import leaves it. Delete the object at the id of its stream state or catalog." => "その実行の各ステップの終了処理がこれで失敗し、インポートを削除してもこれは残ります。ストリーム状態またはカタログの ID にあるオブジェクトを削除してください。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 207
+// src/Optimize/CheckImports.php, row 216
 "The last run of an import skipped 1 stream: the source went round" => "インポートの前回の実行で 1 個のストリームをスキップしました: ソースが循環しました", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 207
+// src/Optimize/CheckImports.php, row 216
 "The last run of an import skipped %1 streams: the source went round" => "インポートの前回の実行でスキップしたストリーム: %1（ソースが循環しました）", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 207
+// src/Optimize/CheckImports.php, row 216
 "The source handed out the same job again, or more jobs than it allows, so the run skipped the rest of those streams and their data may be missing. The source pages wrongly or changed its paging; check the source, then run the import again. The import detail names the streams." => "ソースが同じジョブを再度渡したか、許容数を超えるジョブを渡したため、実行はそれらのストリームの残りをスキップし、データが欠けている可能性があります。ソースのページ送りが誤っているか、変更されています。ソースをチェックしてから、インポートを再度実行してください。該当ストリームはインポートの詳細に表示されます。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 210
+// src/Optimize/CheckImports.php, row 219
 "The last run of an import had %1 item errors" => "インポートの前回の実行での項目エラー: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 210
+// src/Optimize/CheckImports.php, row 219
 "The other items were stored. The import detail lists the first errors; fix the data or the mapping and run the import again." => "その他の項目は保存されました。インポートの詳細に最初のエラーが表示されます。データまたはマッピングを修正して、インポートを再度実行してください。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 215
+// src/Optimize/CheckImports.php, row 225
 "An enabled import has no planned task" => "有効なインポートに予定されたタスクがありません", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 215
+// src/Optimize/CheckImports.php, row 225
 "No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch the import off: in \"%1\" of the slice click \"%2\" at the import and untick \"%3\"." => "スライスの名前または ID で {import} を呼び出す予定タスクがないため、このインポートは手動でしか実行されません。タスクを予定するか、インポートを無効にしてください: スライスの「%1」でインポートの「%2」をクリックし、「%3」のチェックを外します。", // ai 2026-11
 
-// src/Optimize/CheckImports.php, row 220
+// src/Optimize/CheckImports.php, row 230
 "%1 imports of one slice have the same name" => "同じ名前を持つ、1つのスライスのインポート: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 220
+// src/Optimize/CheckImports.php, row 230
 "{import} cannot tell them apart and refuses the name, so a planned task with it fails. Rename all but one." => "{import} はそれらを区別できずにその名前を拒否するため、その名前を使う予定タスクは失敗します。1つを残して名前を変更してください。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 236
+// src/Optimize/CheckImports.php, row 246
 "The last check of an import source cannot be read" => "インポートソースの前回のチェック結果を読み込めません", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 236
+// src/Optimize/CheckImports.php, row 246
 "Its stored result is damaged. The next check of the source stores it again." => "保存されている結果が破損しています。次回のソースのチェックで再び保存されます。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 239
+// src/Optimize/CheckImports.php, row 249
 "The last check of an import source failed" => "インポートソースの前回のチェックが失敗しました", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 239, 241
+// src/Optimize/CheckImports.php, row 249, 251
 "Checked" => "チェック日時", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 239
+// src/Optimize/CheckImports.php, row 249
 "A live run stops in error when the source fails its check. The import detail shows what the source said; fix the key or the settings and check the source again." => "ソースがチェックに通らないと、本番の実行はエラーで停止します。ソースの応答内容はインポートの詳細に表示されます。キーまたは設定を修正し、ソースをもう一度チェックしてください。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 241
+// src/Optimize/CheckImports.php, row 251
 "The last check of an import source passed with a remark" => "インポートソースの前回のチェックは注意事項付きで通りました", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 241
+// src/Optimize/CheckImports.php, row 251
 "The import runs, but the source points at something to fix - for example definitions it leaves out. The import detail shows what the source said." => "インポートは実行されますが、ソースが修正すべき点を指摘しています（たとえば省略されている定義）。ソースの応答内容はインポートの詳細に表示されます。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 247
+// src/Optimize/CheckImports.php, row 257
 "The catalog of an import source is incomplete" => "インポートソースのカタログが不完全です", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 247
+// src/Optimize/CheckImports.php, row 257
 "The last check did not finish listing the source, so the import detail cannot tell which streams the source no longer has. Check the source again." => "前回のチェックでソースの一覧取得が終わらなかったため、インポートの詳細では、ソースからなくなったストリームを判別できません。ソースをもう一度チェックしてください。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 263
+// src/Optimize/CheckImports.php, row 273
 "%1 records of deleted imports are left: runs, stream states, catalogs" => "削除済みインポートの記録が残っています（%1 件）: 実行、ストリーム状態、カタログ", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 265
+// src/Optimize/CheckImports.php, row 275
 "A step of a deleted import is still working and may store items until its time runs out. Repair deletes the records; the step then writes nothing back." => "削除済みインポートのステップがまだ動いており、時間切れまで項目を保存する可能性があります。「修復」で記録を削除します。その後、ステップは何も書き戻しません。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 265
+// src/Optimize/CheckImports.php, row 275
 "Nothing uses them and nothing else removes them. Repair deletes them with their queued steps." => "何も使っておらず、ほかに削除するものもありません。「修復」で、キュー内のステップとともに削除します。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 275
+// src/Optimize/CheckImports.php, row 285
 "A key in config.php is damaged" => "config.php のキーが破損しています", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 275
+// src/Optimize/CheckImports.php, row 285
 "The key holds a line break or NUL, so no import source may use it. Fix the constant in config.php." => "キーに改行または NUL が含まれているため、どのインポートソースも使えません。config.php の定数を修正してください。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 275
+// src/Optimize/CheckImports.php, row 285
 "A JSON key (a Google service account) fits on one line: paste the line that %1 prints." => "JSON キー（Google のサービスアカウント）は1行に収まります: %1 が出力する行を貼り付けてください。", // ai 2026-11
 
-// src/Optimize/CheckImports.php, row 294
+// src/Optimize/CheckImports.php, row 304
 "Imports logged %1 failures in the last 7 days" => "過去7日間にインポートが記録した失敗: %1", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 298
+// src/Optimize/CheckImports.php, row 308
 "A failed queue step stops its import in error; the other rows are failures outside a step, such as refreshing cached pages after an import was deleted. Only the error class and place, or the code of a refusal, are logged - the message may hold a key." => "キューのステップが失敗すると、そのインポートはエラーで停止します。その他の行はステップ外の失敗です（インポート削除後のキャッシュ済みページの更新など）。記録されるのはエラーのクラスと発生箇所、または拒否のコードだけです - メッセージにはキーが含まれる可能性があるためです。", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 299
+// src/Optimize/CheckImports.php, row 309
 "Failed steps" => "失敗したステップ", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 299
+// src/Optimize/CheckImports.php, row 309
 "Other failures" => "その他の失敗", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 397
+// src/Optimize/CheckImports.php, row 407
 "Import detail" => "インポートの詳細", // ai 2026-10
 
 // src/Optimize/CheckInstallRuns.php, row 16
@@ -14936,40 +15084,34 @@ return [
 "Views asked for by their address, set to work only inside pages" => "ページ内のみに設定されているのにアドレスで要求されたビュー", // ai 2026-11
 
 // src/Optimize/CheckViewDirectRefusals.php, row 31
-"Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, its slice or a site using the slice lets views work only inside pages - with the page that asked." => "過去 30 日間に view.php または jsview.php で要求されたものの、ビュー、そのスライス、またはスライスを使用するサイトがビューをページ内でのみ動作させる設定のため表示されなかったビューを、要求元のページとともに一覧表示します。", // ai 2026-11
+"Lists the views that view.php or jsview.php was asked for in the last 30 days and did not show, because the view, or a site using its slice, lets views work only inside pages - with the page that asked." => "過去 30 日間に view.php または jsview.php で要求されたものの表示されなかったビューを、要求したページとともに一覧表示します。ビュー自体、またはそのスライスを使うサイトが、ビューをページ内のみで動作させているためです。", // ai 2026-12
 
 // src/Optimize/CheckViewDirectRefusals.php, row 82
-"the slice %1 (list of its views)" => "スライス %1（ビュー一覧）", // ai 2026-11
-
-// src/Optimize/CheckViewDirectRefusals.php, row 83
 "the site %1 (settings of the site)" => "サイト %1（サイトの設定）", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 84
+// src/Optimize/CheckViewDirectRefusals.php, row 83
 "the view (\"Only inside pages\")" => "ビュー（「ページ内のみ」）", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 88
-"Views of the slice" => "スライスのビュー", // ai 2026-11
-
-// src/Optimize/CheckViewDirectRefusals.php, row 94
+// src/Optimize/CheckViewDirectRefusals.php, row 91
 "View %1 was asked for by its address and showed nothing: it works only inside pages" => "ビュー %1 はアドレスで要求されましたが、何も表示されませんでした: ページ内でのみ動作します", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 98
+// src/Optimize/CheckViewDirectRefusals.php, row 95
 "Set by" => "設定元", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 99
+// src/Optimize/CheckViewDirectRefusals.php, row 96
 "Address asked for" => "要求されたアドレス", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 100
+// src/Optimize/CheckViewDirectRefusals.php, row 97
 // src/Optimize/CheckViewSliceRefusals.php, row 194
 "Link on page" => "リンク元ページ", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 104
+// src/Optimize/CheckViewDirectRefusals.php, row 101
 "Something asked view.php or jsview.php for the view: a page that loads it by its address (AJAX, lazy loading - see \"Link on page\"), a link, a feed reader or a robot with an old address. If one of your pages needs it, put the view into the template of the page ({view:...}), or let this view be shown by its address again, where \"Set by\" says. If you do not know the page, nothing needs to change." => "何かが view.php または jsview.php にビューを要求しました: アドレスでビューを読み込むページ（AJAX、遅延読み込み - 「リンク元ページ」を参照）、リンク、フィードリーダー、または古いアドレスを使うロボットです。自分のページで必要な場合は、ビューをページのテンプレートに入れる（{view:...}）か、「設定元」に示された場所で、このビューを再びアドレスで表示できるようにしてください。ページに心当たりがなければ、何も変更する必要はありません。", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 108
+// src/Optimize/CheckViewDirectRefusals.php, row 105
 "View not shown" => "表示されなかったビュー", // ai 2026-11
 
-// src/Optimize/CheckViewDirectRefusals.php, row 111
+// src/Optimize/CheckViewDirectRefusals.php, row 108
 "No view set to work only inside pages was asked for by its address in the last 30 days" => "過去 30 日間に、ページ内のみに設定されたビューがアドレスで要求されたことはありません", // ai 2026-11
 
 // src/Optimize/CheckViewSliceRefusals.php, row 35
@@ -16234,16 +16376,19 @@ return [
 // src/Passkey/Notice.php, row 61
 "Address: %1, browser: %2" => "アドレス: %1、ブラウザ: %2", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 36
+// src/Search/ConditionsInput.php, row 37, 56
+"or" => "または", // ai 2026-12
+
+// src/Search/ConditionsInput.php, row 39
 "Add a condition" => "条件を追加", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 53
+// src/Search/ConditionsInput.php, row 57
 "Name of the condition: a number, or up to 6 small letters and digits" => "条件の名前: 番号、または最大 6 文字の小文字英字と数字", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 58
+// src/Search/ConditionsInput.php, row 62
 "Another field - the condition holds when any of the fields matches" => "フィールドを追加 - いずれかのフィールドが一致すれば条件が成立します", // ai 2026-11
 
-// src/Search/ConditionsInput.php, row 61
+// src/Search/ConditionsInput.php, row 65
 "Remove the condition" => "条件を削除", // ai 2026-11
 
 // src/Security/LoginThrottle.php, row 156
@@ -16480,9 +16625,6 @@ return [
 
 // src/Util/Paramwizard.php, row 174
 "(default)" => "（省略値）", // ai 2026-11
-
-// src/Util/Paramwizard.php, row 175
-"more" => "さらに表示", // ai 2026-11
 
 // src/Util/Paramwizard.php, row 176
 "less" => "表示を減らす", // ai 2026-11
