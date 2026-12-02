@@ -21,6 +21,9 @@ final class UploadPage
     /** $_SESSION key of a refused upload, per slice, until the page after the redirect shows it */
     private const FLASH = 'aa_dataimport_upload';
 
+    /** RunView::outcome() kinds as the kinds of RunView::chipHtml() */
+    private const CHIPS = ['ok' => 'ok', 'warn' => 'warn', 'error' => 'bad', 'running' => 'run', 'ended' => 'idle'];
+
     /** @var ?list<Definition> read once per page */
     private ?array $importers = null;
 
@@ -32,6 +35,9 @@ final class UploadPage
 
     /** Definition::mayUpload(), asked once per page */
     private ?bool $uploads = null;
+
+    /** the name of the import whose run resultHtml() shows; null on the form */
+    private ?string $runName = null;
 
     /** @param array<mixed> $get */
     private function __construct(private readonly string $slice, private readonly string $uid, private readonly array $get) {}
@@ -225,7 +231,6 @@ final class UploadPage
         }
         // an editor has no other way to the CSV wizard
         $links[] = '<a href="' . safe(get_admin_url('se_csv_import.php', ['change_id' => $this->slice])) . '">' . _m('Import CSV') . '</a>';
-        $rows = [_m('Importer') => '<ul class="aa-import-pick"><li>' . implode('</li><li>', $links) . '</li></ul>'];
         // importers() are of Uploadable sources only; a text failing in the code of a source is left out
         /** @var ?class-string<SourceInterface&Uploadable> $class */
         $class = Registry::sources()[$def->sourceType()] ?? null;
@@ -234,19 +239,20 @@ final class UploadPage
         } catch (Throwable) {
             $about = '';
         }
-        if ($about !== '') {
-            $rows[_m('Source')] = safe($about);
-        }
         try {
             $accept = ($class === null) ? '' : $class::accept();
         } catch (Throwable) {
             $accept = '';
         }
-        $rows['<label for="aa-import-file">' . _m('File') . '</label>'] = '<input' . htmlattr(['type' => 'file', 'id' => 'aa-import-file', 'name' => 'file', 'required' => 'required'] + (($accept === '') ? [] : ['accept' => $accept])) . '>';
+        // label and control in two columns, the button under the controls
         return DetailPage::section('upload', _m('Import from a file'), '<form method="post" enctype="multipart/form-data" action="' . safe($this->url(['imp' => (string) $def->getId()])) . '" class="aa-import-upload">'
             . DetailPage::tokenFields(self::tokenPurpose($this->slice), 'upload') . DetailPage::hiddenInput('imp', (string) $def->getId())
-            . DetailPage::factsHtml($rows)
-            . '<p>' . DetailPage::button(_m('Import'), '', ['class' => 'aa-once']) . '</p></form>', false);
+            . '<span class="aa-import-label" id="aa-import-pick">' . _m('Importer') . '</span>'
+            . '<div><ul class="aa-import-pick" aria-labelledby="aa-import-pick"><li>' . implode('</li><li>', $links) . '</li></ul>'
+            . (($about === '') ? '' : '<small class="aa-import-about">' . safe($about) . '</small>') . '</div>'
+            . '<label class="aa-import-label" for="aa-import-file">' . _m('File') . '</label>'
+            . '<div><input' . htmlattr(['type' => 'file', 'id' => 'aa-import-file', 'name' => 'file', 'required' => 'required'] + (($accept === '') ? [] : ['accept' => $accept])) . '></div>'
+            . '<div class="aa-import-go">' . DetailPage::button(_m('Import the file'), '', ['class' => 'aa-once btn-primary']) . '</div></form>', false);
     }
 
     /**
@@ -267,18 +273,29 @@ final class UploadPage
             $now  = Run::clock();
             $this->refresh = (($wait === null) || ($run->state() !== Run::RUNNING)) ? null : max(1, $wait);
         }
-        $html = '<p class="aa-import-health">' . RunView::markHtml(RunView::outcome($run, $now)['kind']) . ' <strong>' . safe(RunView::outcomeText($run, $now)) . '</strong></p>'
+        $this->runName = (string) $this->importer($run->definitionId())?->getName();
+        $outcome = RunView::outcome($run, $now);
+        $counts  = $run->counts();
+        $html    = '<p class="aa-import-health">' . RunView::chipHtml(self::CHIPS[$outcome['kind']] ?? 'idle', RunView::outcomeText($run, $now))
+            . (($run->state() === Run::DONE) ? ' <span>' . _m('New items: %1, already in the slice and left as they were: %2.', [(int) $counts['new'], (int) $counts['skipped']]) . '</span>' : '') . '</p>'
             // what to do names Continue and End - actions of the import detail, not of this page
             . DetailPage::runErrorHtml($run->lastFailure(), $run->state() === Run::RUNNING, false);
         if ($this->refresh !== null) {
             $html .= '<p>' . _m('The page looks again in a few seconds, until the run ends.') . '</p>';
         }
-        $html .= DetailPage::countsHtml($run, ['read', 'new', 'skipped', 'errors']) . DetailPage::itemErrorsHtml($run->errors(), $runId, true);
+        $html .= DetailPage::countsHtml($run, ['read', 'new', 'skipped', 'errors'], DetailPage::took($run, $now)) . DetailPage::itemErrorsHtml($run->errors(), $runId, true);
         $more  = [
-            '<a href="' . safe(get_admin_url('index.php', ['change_id' => $this->slice, 'Tab2' => '1'])) . '">' . _m('Open the holding bin') . '</a>',
-            '<a href="' . safe($this->url(['imp' => $run->definitionId(), 'upload' => '1'])) . '">' . _m('Import another file') . '</a>',
+            '<a class="btn" href="' . safe(get_admin_url('index.php', ['change_id' => $this->slice, 'Tab2' => '1'])) . '">' . _m('Open the holding bin') . '</a>',
+            '<a class="btn btn-secondary" href="' . safe($this->url(['imp' => $run->definitionId(), 'upload' => '1'])) . '">' . _m('Import another file') . '</a>',
         ];
-        return DetailPage::section('upload', _m('Import from a file'), $html . '<p class="aa-import-open">' . implode(' ', $more) . '</p>', false);
+        // one block: the section paints each of its children as a card of its own
+        return DetailPage::section('upload', _m('Import from a file'), '<div class="aa-import-result">' . $html . '<p class="aa-import-next">' . implode(' ', $more) . '</p></div>', false);
+    }
+
+    /** the title of the page: the name of the import whose run is shown, else plain Import. HTML */
+    public function title(): string
+    {
+        return (($this->runName ?? '') === '') ? _m('Import') : _m('Import: %1', [safe($this->runName)]);
     }
 
     /** seconds till the result page looks again; null = the run does not go on */

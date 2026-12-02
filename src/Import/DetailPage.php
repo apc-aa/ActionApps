@@ -710,8 +710,9 @@ final class DetailPage
     }
 
     /** the counts of an import as numbers under their names; item errors get a mark when there are any
-     *  @param list<string> $keys the counts shown, of Run::counts() */
-    public static function countsHtml(Run $run, array $keys = ['read', 'new', 'updated', 'same', 'skipped', 'filtered', 'errors']): string
+     *  @param list<string> $keys the counts shown, of Run::counts()
+     *  @param string $took took() of the run, shown after the counts; '' = not shown */
+    public static function countsHtml(Run $run, array $keys = ['read', 'new', 'updated', 'same', 'skipped', 'filtered', 'errors'], string $took = ''): string
     {
         $nothing = RunView::nothingReadText($run);
         if ($nothing !== '') {
@@ -723,6 +724,9 @@ final class DetailPage
         foreach (array_intersect_key($labels, array_flip($keys)) as $key => $label) {
             $bad   = (($key === 'errors') && ($counts[$key] > 0));
             $html .= '<div' . ($bad ? ' data-kind="warn"' : '') . '><dt>' . $label . '</dt><dd>' . ($bad ? RunView::markHtml('warn') . ' ' : '') . (int) $counts[$key] . '</dd></div>';
+        }
+        if ($took !== '') {
+            $html .= '<div><dt>' . _m('Took') . '</dt><dd>' . safe($took) . '</dd></div>';
         }
         return '<dl class="aa-import-counts">' . $html . '</dl>';
     }
@@ -1341,7 +1345,7 @@ final class DetailPage
 
     /** how long the run took: till it finished, till its last progress when it stopped by an error,
      *  till now while it runs */
-    private static function took(Run $run, int $now): string
+    public static function took(Run $run, int $now): string
     {
         $seconds = self::tookSeconds($run, $now);
         return ($seconds === null) ? '--' : self::duration($seconds);

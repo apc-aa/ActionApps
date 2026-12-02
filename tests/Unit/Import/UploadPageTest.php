@@ -358,6 +358,23 @@ final class UploadPageTest extends TestCase
         $this->assertStringContainsString('Tab2=1', $html, 'the holding bin');
         $this->assertMatchesRegularExpression('~href="[^"]*se_dataimports\.php[^"]*imp=' . self::DEF . '~', $html, 'another file');
         $this->assertNull($page->refreshAfter(), 'nothing goes on');
+        $this->assertStringContainsString('aa-import-chip" data-kind="ok"', $html, 'the outcome as a chip');
+        $this->assertStringContainsString('New items: 12, already in the slice and left as they were: 5.', $html);
+        $this->assertMatchesRegularExpression('~<dt>Took</dt><dd>[^<]+</dd>~', $html);
+        $this->assertSame('Import: zpravy', $page->title(), 'the name of the import');
+    }
+
+    public function test_title_ofTheForm_isPlain_andTheImportNameIsEscaped(): void
+    {
+        self::definition([], self::DEF, self::SLICE, self::FILE, '<b>ČTK</b>');
+        $page = self::page();
+        $this->assertSame('Import', $page->title());
+
+        $runId = self::upload();
+        self::storedSet($runId, 'state', Run::DONE);
+        $page->resultHtml($runId, time());
+
+        $this->assertSame('Import: &lt;b&gt;ČTK&lt;/b&gt;', $page->title());
     }
 
     public function test_resultHtml_itemErrors_areEscaped(): void

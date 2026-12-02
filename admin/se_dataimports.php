@@ -59,7 +59,6 @@ if ($manages) {
 }
 
 $apage = $manages ? new AA_Adminpageutil('sliceadmin', 'dataimports') : new AA_Adminpageutil('itemmanager', 'CSVimport');
-$apage->setTitle($manages ? _m('Imports') : _m('Import'));
 if ($manages) {
     $apage->setSubtitle(_m("An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes."));
 }
@@ -82,6 +81,7 @@ if ($run_id === null) {
     }
 }
 
+$apage->setTitle($manages ? _m('Imports') : $page->title());
 // each section has its own form
 $apage->setForm();
 $apage->printAllPage($section . $listing, [], '');
