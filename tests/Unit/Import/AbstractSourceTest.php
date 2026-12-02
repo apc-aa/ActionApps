@@ -2,57 +2,89 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Import;
+// include/constants.php (the AA_BIN_* bins) needs these config.php constants
 
-use AA\Import\AbstractSource;
-use AA\Import\Context;
-use AA\Import\RunCursor;
-use AA\Import\SourceInterface;
-use AA\Import\Stream;
-use PHPUnit\Framework\TestCase;
+namespace {
+    foreach ([
+        'AA_INSTAL_URL'   => 'http://localhost/aa/',
+        'AA_INSTAL_PATH'  => '/aa/',
+        'IMG_UPLOAD_PATH' => sys_get_temp_dir() . '/',
+        'AA_BASE_PATH'    => dirname(__DIR__, 3) . '/',
+        'PERM_LIB'        => 'sql',
+        'DB_HOST'         => 'localhost',
+        'DB_NAME'         => 'aa_test',
+        'DB_USER'         => 'aa',
+        'DB_PASSWORD'     => '',
+    ] as $k => $v) {
+        if (!defined($k)) {
+            define($k, $v);
+        }
+    }
+}
 
-final class AbstractSourceTest extends TestCase
-{
-    public function test_abstractSource_defaults(): void
+namespace Tests\Unit\Import {
+
+    use AA\Import\AbstractSource;
+    use AA\Import\Context;
+    use AA\Import\RunCursor;
+    use AA\Import\SourceInterface;
+    use AA\Import\Stream;
+    use PHPUnit\Framework\TestCase;
+
+    final class AbstractSourceTest extends TestCase
     {
-        $source = new class extends AbstractSource {
-            public static function name(): string
-            {
-                return 'Test';
-            }
+        public function test_abstractSource_defaults(): void
+        {
+            $source = self::source();
 
-            public static function description(): string
-            {
-                return 'A source for the test';
-            }
+            self::assertInstanceOf(SourceInterface::class, $source);
+            self::assertSame(15, $source->minJobSeconds());
+            self::assertSame(RunCursor::MAX_PAGES, $source->maxJobsPerStream());
+            self::assertSame([], $source::credentials());
+            // a source of an installation written before defaultMapping() still loads, with no rows
+            self::assertSame([], $source->defaultMapping()->rows);
+            self::assertSame('update/insert', $source->defaultMapping()->storeMode);
+        }
 
-            public static function getClassProperties(): array
-            {
-                return [];
-            }
+        public function test_abstractSource_keyBins_isActive(): void
+        {
+            require_once __DIR__ . '/../../../include/constants.php';
+            self::assertSame(AA_BIN_ACTIVE, self::source()->keyBins());
+        }
 
-            public static function fromSettings(array $settings): static
-            {
-                return new static();
-            }
+        private static function source(): AbstractSource
+        {
+            return new class extends AbstractSource {
+                public static function name(): string
+                {
+                    return 'Test';
+                }
 
-            public function streams(): iterable
-            {
-                return [];
-            }
+                public static function description(): string
+                {
+                    return 'A source for the test';
+                }
 
-            public function jobs(Stream $stream, Context $ctx, ?string $known): iterable
-            {
-                return [];
-            }
-        };
+                public static function getClassProperties(): array
+                {
+                    return [];
+                }
 
-        self::assertInstanceOf(SourceInterface::class, $source);
-        self::assertSame(15, $source->minJobSeconds());
-        self::assertSame(RunCursor::MAX_PAGES, $source->maxJobsPerStream());
-        self::assertSame([], $source::credentials());
-        // a source of an installation written before defaultMapping() still loads, with no rows
-        self::assertSame([], $source->defaultMapping()->rows);
-        self::assertSame('update/insert', $source->defaultMapping()->storeMode);
+                public static function fromSettings(array $settings): static
+                {
+                    return new static();
+                }
+
+                public function streams(): iterable
+                {
+                    return [];
+                }
+
+                public function jobs(Stream $stream, Context $ctx, ?string $known): iterable
+                {
+                    return [];
+                }
+            };
+        }
     }
 }

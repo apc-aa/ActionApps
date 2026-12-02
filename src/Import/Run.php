@@ -1117,7 +1117,7 @@ class Run extends BatchRun
             }
             $first = false;
             $from  = $pos;
-            $halt  = $this->runJob($job, $stream, $mapping, $budget, $ctx, $pos);
+            $halt  = $this->runJob($source, $job, $stream, $mapping, $budget, $ctx, $pos);
             if ($halt !== '') {
                 return $halt;
             }
@@ -1142,7 +1142,7 @@ class Run extends BatchRun
      * stream (its first items changed again) fails prepare() with SOURCE_UNSTABLE.
      * @return string '' = the job is done, STOP = the step stops at $pos (budget or limit)
      */
-    private function runJob(Job $job, Stream $stream, Mapping $mapping, BatchBudget $budget, Context $ctx, array &$pos): string
+    private function runJob(SourceInterface $source, Job $job, Stream $stream, Mapping $mapping, BatchBudget $budget, Context $ctx, array &$pos): string
     {
         $inner = $job->grabber;
         // past the guard of Context::http(), items stored as the source gives them, a wait the budget does not know
@@ -1154,7 +1154,7 @@ class Run extends BatchRun
         $grabber = new ParamsGrabber($inner, $params, $pos['offset'], $pos['fp'], $stream->versionField, $pos['restarts'] < 1, $mapping->filter, $budget);
         $t13s    = $mapping->forJob($params, $this->targetSlice());
         $grabber->setHttp($ctx->http());
-        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setContext($params)->setRedact($ctx->redact(...));
+        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($source->keyBins())->setContext($params)->setRedact($ctx->redact(...));
         foreach ($mapping->validate as $expression) {
             $saver->addValidate($expression);
         }

@@ -78,6 +78,10 @@ interface SourceInterface extends NamedInterface
      */
     public static function credentials(): array;
 
+    /** Bins (AA_BIN_* mask) the key looks for an item already stored in: a source that stores into
+     *  holding, or whose items expire, finds them there instead of inserting them again. */
+    public function keyBins(): int;
+
     /** a job is not started when less of the step is left */
     public function minJobSeconds(): int;
 

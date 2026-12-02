@@ -23,6 +23,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use Tests\Unit\Central\Package\Fixtures\TableDb;
 use Tests\Unit\Import\Fixtures\RunSteps;
+use Tests\Unit\Import\Fixtures\ScriptedSource;
 use Tests\Unit\Import\Fixtures\TestRun;
 
 require_once __DIR__ . '/fixtures/RunSteps.php';
@@ -722,6 +723,22 @@ final class RunWorkTest extends TestCase
         self::assertCount(1, TestRun::$savers, 'the second job does not start');
         self::assertSame(2, TestRun::get($run->getId())?->counts()['read']);
         self::assertSame(0, TestRun::get($run->getId())?->position()['wrote'], 'a dry run writes nothing');
+    }
+
+    public function test_run_saverGetsTheKeyBinsOfTheSource(): void
+    {
+        $source = self::source(streams: 1, jobs: 2, items: 2, source: new class extends ScriptedSource {
+            public function keyBins(): int
+            {
+                return AA_BIN_ALL;
+            }
+        });
+        $run = self::startRun($source);
+
+        self::runAll($run->getId());
+
+        self::assertCount(4, TestRun::$keyBins, 'each item is looked up by its key');
+        self::assertSame([AA_BIN_ALL], array_values(array_unique(TestRun::$keyBins)));
     }
 
     /** @return array<string, array{string}> */

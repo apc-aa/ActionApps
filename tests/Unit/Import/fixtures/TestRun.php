@@ -41,6 +41,8 @@ final class TestRun extends Run
     public static array $current = [];
     /** @var list<RecordingSaver> the savers of the jobs, in order */
     public static array $savers = [];
+    /** @var list<int> the bins of each key lookup of the savers, in order */
+    public static array $keyBins = [];
     /** @var list<BatchBudget> the budget of each work() */
     public static array $budgets = [];
     /** @var list<BatchStepResult> what each step handed to commitStep() */
@@ -68,6 +70,7 @@ final class TestRun extends Run
         self::$existing  = [];
         self::$current   = [];
         self::$savers    = [];
+        self::$keyBins   = [];
         self::$budgets   = [];
         self::$committed = [];
         self::$contextBudgets = [];
@@ -111,6 +114,7 @@ final class TestRun extends Run
             protected function findByKey(AA_Set $set): zids
             {
                 TestRun::$microNow = (TestRun::$microNow ?? 0.0) + TestRun::$itemSeconds;
+                TestRun::$keyBins[] = $set->getBins();
                 return parent::findByKey($set);
             }
         };

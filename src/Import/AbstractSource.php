@@ -22,6 +22,11 @@ abstract class AbstractSource implements SourceInterface
         return RunCursor::MAX_PAGES;
     }
 
+    public function keyBins(): int
+    {
+        return \AA_BIN_ACTIVE;
+    }
+
     public function maxBytes(): int
     {
         return Context::DEFAULT_MAX_BYTES;
