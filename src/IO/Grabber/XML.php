@@ -28,6 +28,7 @@
 
 namespace AA\IO\Grabber;
 
+use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
 use AA_Content;
 use AA_Property;
@@ -141,7 +142,7 @@ class XML extends AbstractGrabber
         // $data = str_replace(array('<rsp:', '</rsp:'), array('<rsp_', '</rsp_'), $data);
         //   - now not necessary - we  registerXPathNamespace so we can use //rsp:xxx  in the xpath ...
         if ($this->hasHttp()) {
-            $xml = self::parseQuietly($data) ?? throw new SourceRefused('SOURCE', 'The answer is not XML');
+            $xml = self::parseQuietly($data, $at) ?? throw new SourceRefused('SOURCE', 'The answer is not XML', $at);
         } elseif (false === ($xml = simplexml_load_string($data))) {
             throw new Exception('xml parse error: ' . $data);
         }
@@ -159,7 +160,7 @@ class XML extends AbstractGrabber
                 }
                 $data = str_replace($search, $replace, $data);
                 if ($this->hasHttp()) {
-                    $xml = self::parseQuietly($data) ?? throw new SourceRefused('SOURCE', 'The answer is not XML once namespaces are renamed');
+                    $xml = self::parseQuietly($data, $at) ?? throw new SourceRefused('SOURCE', 'The answer is not XML once namespaces are renamed', $at);
                 } elseif (false === ($xml = simplexml_load_string($data))) {
                     throw new Exception('xml parse of modified data error: ' . $data);
                 }
@@ -186,12 +187,18 @@ class XML extends AbstractGrabber
         reset($this->_items);
     }
 
-    /** a login page or a proxy error instead of the data must not fill the log with libxml warnings */
-    protected static function parseQuietly(string $data): ?\SimpleXMLElement
+    /** A login page or a proxy error instead of the data must not fill the log with libxml warnings.
+     *  $at gets where the data stop being XML (SourceFailure::xmlAt()), '' when they are XML. */
+    protected static function parseQuietly(string $data, ?string &$at = null): ?\SimpleXMLElement
     {
+        $at       = '';
         $previous = libxml_use_internal_errors(true);
         try {
             $xml = simplexml_load_string($data, null, LIBXML_NONET);
+            $first = libxml_get_errors()[0] ?? null;
+            if (($xml === false) && ($first !== null)) {
+                $at = SourceFailure::xmlAt($first->line, $first->column);
+            }
             libxml_clear_errors();
         } finally {
             libxml_use_internal_errors($previous);

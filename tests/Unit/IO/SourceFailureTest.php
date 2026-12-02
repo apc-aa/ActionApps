@@ -6,6 +6,7 @@ namespace Tests\Unit\IO;
 
 use AA\Http\TransportException;
 use AA\IO\SourceFailure;
+use AA\Later\BatchFailed;
 use AA\IO\SourceRefused;
 use AA\IO\SourceUnavailable;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -67,6 +68,8 @@ final class SourceFailureTest extends TestCase
             'a bare status'   => ['404'],
             'status too big'  => ['http:600'],
             'an unknown word' => ['dns2'],
+            'xml, no line'    => ['xml_'],
+            'xml, text'       => ['xml_3:column'],
         ];
     }
 
@@ -79,9 +82,20 @@ final class SourceFailureTest extends TestCase
     public static function goodDetails(): array
     {
         return array_map(static fn(string $d): array => [$d], array_combine(
-            ['none', 'dns', 'timeout', 'tls', 'refused', 'too_large', 'redirects', 'address', 'status'],
-            ['', 'dns', 'timeout', 'tls', 'refused', 'too_large', 'redirects', 'address', 'http:503'],
+            ['none', 'dns', 'timeout', 'tls', 'refused', 'too_large', 'redirects', 'address', 'status', 'no items', 'xml line', 'xml line and column'],
+            ['', 'dns', 'timeout', 'tls', 'refused', 'too_large', 'redirects', 'address', 'http:503', 'no_items', 'xml_3', 'xml_3:15'],
         ));
+    }
+
+    /** where the data stopped being XML, in the shape a run may store (a word and one number) */
+    public function test_xmlAt_lineAndColumn_columnLeftOutWhenTooLong(): void
+    {
+        self::assertSame('xml_3:15', SourceFailure::xmlAt(3, 15));
+        self::assertSame('xml_1', SourceFailure::xmlAt(1, 123456));
+        self::assertSame('xml_1', SourceFailure::xmlAt(1, 0));
+        foreach (['xml_3:15', 'xml_1'] as $detail) {
+            self::assertSame($detail, (new BatchFailed('FILE', '', $detail))->detail, 'a run can store it');
+        }
     }
 
     public function test_detailOf_bySourceFailureOrTransport(): void

@@ -6,6 +6,7 @@ namespace Tests\Unit\IO\Grabber;
 
 use AA\IO\Grabber\CTK;
 use AA\IO\Grabber\CtkNewsML;
+use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
 use ItemContent;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -133,6 +134,23 @@ final class CtkNewsMLTest extends TestCase
     public function test_prepare_noNewsItem_isRefused(): void
     {
         self::assertRefused(new CtkNewsML('', '<NewsML><Other/></NewsML>'));
+    }
+
+    /** the editor learns what exactly is wrong: where the XML breaks, or that it has no news */
+    public function test_prepare_saysWhatIsWrongWithTheFile(): void
+    {
+        self::assertSame('xml_2:8', self::refusal(new CtkNewsML('', "<NewsML>\n<a></b></NewsML>"))->detail);
+        self::assertSame(SourceFailure::NO_ITEMS, self::refusal(new CtkNewsML('', '<NewsML><Other/></NewsML>'))->detail);
+    }
+
+    private static function refusal(CtkNewsML $grabber): SourceRefused
+    {
+        try {
+            $grabber->prepare();
+        } catch (SourceRefused $e) {
+            return $e;
+        }
+        self::fail('SourceRefused expected');
     }
 
     public function test_prepare_externalEntity_isNotExpanded(): void

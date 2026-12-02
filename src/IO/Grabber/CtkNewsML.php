@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AA\IO\Grabber;
 
+use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
 use AA_Content;
 use AA_Value;
@@ -51,14 +52,14 @@ final class CtkNewsML extends XML
             // loadData() would take '' for a URL
             throw new SourceRefused('SOURCE', 'No file to read');
         }
-        $xml = self::parseQuietly(implode('', $this->getSources())) ?? throw new SourceRefused('FILE', 'The file is not XML');
+        $xml = self::parseQuietly(implode('', $this->getSources()), $at) ?? throw new SourceRefused('FILE', 'The file is not XML', $at);
 
         $this->_items = [];
         foreach ((isset($xml->NewsItem) ? $xml->NewsItem : []) as $item) {
             $this->_items[] = $item;
         }
         if (!$this->_items) {
-            throw new SourceRefused('FILE', 'The file has no NewsItem');
+            throw new SourceRefused('FILE', 'The file has no NewsItem', SourceFailure::NO_ITEMS);
         }
         reset($this->_items);
     }

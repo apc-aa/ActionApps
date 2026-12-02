@@ -59,6 +59,15 @@ final class RunViewTest extends TestCase
         self::assertSame('by hand', RunView::howItRan(new Run(['mode' => 'run', 'trigger' => 'manual'])));
     }
 
+    /** a wrong file says where it breaks or what it lacks */
+    public function test_detailText_wrongFile_saysWhere(): void
+    {
+        self::assertSame('It is not valid XML: the first error is on line 3, column 15.', RunView::detailText('xml_3:15'));
+        self::assertSame('It is not valid XML: the first error is on line 3.', RunView::detailText('xml_3'));
+        self::assertSame('It is XML, but has none of the records the import reads.', RunView::detailText('no_items'));
+        self::assertSame('The uploaded file is not in the format this import reads. It is not valid XML: the first error is on line 3, column 15.', DetailPage::failureText('FILE', 'xml_3:15'));
+    }
+
     /** each refusal of a start by a file says what to do, not the bare code */
     public function test_reasonText_needsFile_hasItsOwnText(): void
     {

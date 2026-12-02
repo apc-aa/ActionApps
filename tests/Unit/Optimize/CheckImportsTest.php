@@ -140,10 +140,11 @@ final class CheckImportsTest extends TestCase
     public function test_errorRun_wrongFile_warnsAndNamesTheFormat(): void
     {
         self::definition(self::DEF, 'news');
-        $run = self::importRun(self::DEF, ['trigger' => Run::UPLOAD, 'state' => Run::ERROR, 'error_code' => 'FILE']);
+        $run = self::importRun(self::DEF, ['trigger' => Run::UPLOAD, 'state' => Run::ERROR, 'error_code' => 'FILE', 'error_detail' => 'xml_1:1']);
 
         $finding = self::only(self::findings(time()), "error:$run");
 
+        $this->assertStringContainsString('FILE It is not valid XML: the first error is on line 1, column 1.', self::text($finding), 'where the file breaks');
         $this->assertSame(Finding::WARNING, $finding->severity);
         $this->assertStringContainsString('format', $finding->advice);
         $this->assertStringContainsString('the next upload replaces this run', $finding->advice);

@@ -107,6 +107,9 @@ final class RunView
             $phrase = Response::$statusTexts[(int) $m[1]] ?? '';
             return _m('The source answered %1.', [trim($m[1] . ' ' . $phrase)]);
         }
+        if (preg_match('/^xml_([0-9]+)(?::([0-9]+))?$/D', $detail, $m) === 1) {
+            return isset($m[2]) ? _m('It is not valid XML: the first error is on line %1, column %2.', [$m[1], $m[2]]) : _m('It is not valid XML: the first error is on line %1.', [$m[1]]);
+        }
         return match ($detail) {
             TransportException::DNS     => _m('The address of the source could not be resolved (DNS).'),
             TransportException::TIMEOUT => _m('The source did not answer in time.'),
@@ -115,6 +118,7 @@ final class RunView
             TransportException::ADDRESS => _m('The address of the source is not allowed or not valid.'),
             SourceFailure::TOO_LARGE    => _m('The answer of the source is too large.'),
             SourceFailure::REDIRECTS    => _m('The source redirected too many times.'),
+            SourceFailure::NO_ITEMS     => _m('It is XML, but has none of the records the import reads.'),
             default                     => '',
         };
     }
