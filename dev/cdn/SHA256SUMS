@@ -21,4 +21,6 @@ fefc5c0d765c26cc5a1779fe4aaab9e0dabb0c14eef068aaf1ad8804592099a1  npm/lightgalle
 6ca44e8cb5996c4439ec9845304cbdc9a04e2d3c4b4af0672997d8cd3d7ee1f3  npm/lightgallery@2.9.0/lightgallery.min.js
 90ba5a3f8c982366e34467af25ce59d1757539391397cc535bd95908831bea05  npm/normalize.css@7.0.0/normalize.min.css
 f0a95a55ad9285f44bd09655f6906b3613b54ce422b1135411ae905afc4f54b8  npm/normalize.css@8.0.1/normalize.min.css
+bc90534ad9dccf334329047777c8dcb681a67102f0f1300b72eae1af62acc3f9  npm/select2@4.2.0/dist/css/select2.min.css
+22436db3e3b9f33dd94bd8fd0ed5a0ae5b5934388ed24cacfbb9d8d51509af0a  npm/select2@4.2.0/dist/js/select2.full.min.js
 3f0fe70eb26ccf28f6887a192e29d38dd7ef7c2f079a73304ad42ddc7bed37de  npm/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js

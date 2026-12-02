@@ -72,6 +72,8 @@ final class StringexpandRequiresTest extends TestCase
         $head = self::headOf('aa-jslib@3', 'select2@4');
         self::assertStringContainsString('javascript/jquery.min.js', $head);
         self::assertStringNotContainsString('cdn/npm/jquery@4', $head);
+        self::assertStringContainsString('cdn/npm/select2@4.2.0/dist/js/select2.full.min.js', $head);
+        self::assertStringContainsString('cdn/npm/select2@4.2.0/dist/css/select2.min.css', $head);
     }
 
     public function test_getHead_jquery4ReplacesJquery3(): void

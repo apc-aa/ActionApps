@@ -8158,7 +8158,7 @@ class AA_Requires {
             'chartjs@4'                   => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/chart.js@4.4.5/dist/chart.umd.js', 'sha256-PO6GSOht0cfQd0geBq94qbrE4Ic+JQjOY4aOPVy0Bvc='),
             'chartjs@2'                   => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js', 'sha256-t9UJPrESBeG2ojKTIcFLPGF7nHi2vEc7f5A2KpH/UBU='),
             'dropzone@5'                  => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/dropzone@5.9.3/dist/min/dropzone.min.js', 'sha256-uCdT6FLkY6+68Xzm4f9O0usHnJPdKv0Q0rsoXvLchP4=', ['_css-dropzone@5']),
-            'select2@4'                   => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.full.min.js', 'sha256-gtZlnMWqbrBdDWvmCQCgfiA3kq8J4FMqQ4a8Tvmgopk=', ['jquery@3|jquery@4','_css-select2@4']),
+            'select2@4'                   => new AA_Req_Lib(self::mirror('npm/select2@4.2.0/dist/js/select2.full.min.js'), '', ['jquery@3|jquery@4','_css-select2@4']),
             'select2@3'                   => new AA_Req_Lib('https://cdn.jsdelivr.net/npm/Select2@3.5.7/select2.min.js', 'sha256-xd6tWPqy/mxhxXcvyda/fncm94RXOR6918/lDx6Ckb8=', ['jquery@3','_css-select2@3']),
             'eucookies@1'                 => new AA_Req_Footlib(self::mirror('gh/honzito/smart-eu-cookies@0.9.2/src/smart-eu-cookies.min.js').' async'),
             'sortable@1'                  => new AA_Req_Footlib(self::mirror('gh/honzito/plain.sortable@1.3.1/sortable.min.js'), '', ['_css-sortable@1']),  // no async - script needs to be loaded to run Sortable.find()... // see orderable for sortablejs
@@ -8202,7 +8202,7 @@ class AA_Requires {
             '_css-tableexport@5'          => new AA_Req_Css('https://cdn.jsdelivr.net/npm/tableexport@5.2.0/dist/css/tableexport.min.css', 'sha256-ljRB06PkvKJLniqOfPxxNfnIGgtF3gSWnLqYuFhWoDY='),
             '_css-tableexport@4'          => new AA_Req_Css('https://cdn.jsdelivr.net/npm/tableexport@4.0.11/dist/css/tableexport.min.css', 'sha256-nopPKGGZlhhMl96BF6etnX8zuKX2NPJbPJqZKXLtLMk='),
             '_css-dropzone@5'             => new AA_Req_Css('https://cdn.jsdelivr.net/npm/dropzone@5.9.3/dist/min/dropzone.min.css', 'sha256-n/Cuyrm+v15Nim0mJ2ZrElHlCk8raJs/57WeCsIzDr4='),
-            '_css-select2@4'              => new AA_Req_Css('https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css', 'sha256-zaSoHBhwFdle0scfGEFUCwggPN7F+ip9XRglo8IWb4w='),
+            '_css-select2@4'              => new AA_Req_Css(self::mirror('npm/select2@4.2.0/dist/css/select2.min.css')),
             '_css-select2@3'              => new AA_Req_Css('https://cdn.jsdelivr.net/npm/Select2@3.5.7/select2.css', 'sha256-YxoY/Ov8dU2zQTW3WNFp25v+U1SBgVrOkiB8w3rupb4='),
             '_css-lightgallery@2'         => new AA_Req_Css(self::mirror('npm/lightgallery@2.9.0/css/lightgallery-bundle.min.css').' async'),
             '_css-lightgallery@1'         => new AA_Req_Css('https://cdn.jsdelivr.net/npm/lightgallery.js@1.2.0/dist/css/lightgallery.min.css', 'sha256-gU66VAEd73/e6tBq5c+WSiRcNH0PSXLnHMPeFIKxtHM='),
