@@ -269,7 +269,12 @@ final class MappingEditor
         if (($kind === 'multi') && ($p['delimiter'] === '')) {
             throw new SourceRefused('NO_DELIMITER', 'Mapping form: a row of more values has no delimiter');
         }
-        if (($stored !== null) && ($stored['t'] === $t) && (self::sorted($stored['p']) === self::sorted($p))) {
+        // the form shows a stored "u" as text: unchanged, it stays as stored
+        $same = $p;
+        if ((($stored['p']['new_flag'] ?? null) === 'u') && (($same['new_flag'] ?? null) === 't')) {
+            $same['new_flag'] = 'u';
+        }
+        if (($stored !== null) && ($stored['t'] === $t) && (self::sorted($stored['p']) === self::sorted($same))) {
             return $stored;
         }
         return ['to' => $id, 't' => $t, 'p' => $p];

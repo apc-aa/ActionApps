@@ -326,13 +326,18 @@ final class MappingEditorTest extends TestCase
         $this->assertSame(['DEFINITION', ''], self::refusal($post), 'no rows at all');
     }
 
-    public function test_fromPost_storedFlagU_isSavedAsText(): void
+    /** a stored "u" is shown as text: sent back unchanged it stays, so the unchanged form changes nothing; changed, it is text */
+    public function test_fromPost_storedFlagU_isSavedAsTextWhenChanged(): void
     {
-        self::definition(['mapping' => self::json([['to' => 'text...........1', 't' => 'value', 'p' => ['new_flag' => 'u', 'new_content' => '{index:x}']], self::KEY_ROW])]);
+        self::definition(['mapping' => self::json([['to' => 'text...........1', 't' => 'value', 'p' => ['new_flag' => 'u', 'new_content' => '{index:x}']], self::KEY_ROW]), 'validate' => '[]']);
         $html = self::form();
         $this->assertSame('t', self::selected($html, 'm[text...........1][flag]'));
 
-        $this->assertSame(['new_flag' => 't', 'new_content' => '{index:x}'], self::read(self::browserPost($html))->rows[0]['p']);
+        $this->assertSame(['new_flag' => 'u', 'new_content' => '{index:x}'], self::read(self::browserPost($html))->rows[0]['p']);
+        $this->assertStringContainsString('nothing changed', self::act(self::browserPost($html)));
+        $post = self::browserPost($html);
+        $post['m']['text...........1']['expr'] = '{index:y}';
+        $this->assertSame(['new_flag' => 't', 'new_content' => '{index:y}'], self::read($post)->rows[0]['p']);
     }
 
     public function test_fromPost_addField_returnsTheFormWithOneMoreRow(): void
