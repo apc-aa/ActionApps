@@ -26,6 +26,8 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Obnovit mapování ze zdroje? Mapování, klíčová políčka, způsob uložení, validace, výraz po skončení proudu a filtr se nahradí tím, co dává zdroj.", // ai 2026-10
+// "Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "Znovu nastaví mapování, klíčová políčka, způsob uložení, validaci, výraz po skončení proudu a filtr tak, jak je zdroj dává pro uložená nastavení. Nové mapování zahodí, co import o proudech věděl, takže příští běh je načte všechny znovu. Nelze to provést, dokud je běh otevřený, zastavený chybou nebo se ještě dokončuje.", // ai 2026-10
 // "The views of this slice now work only inside pages." => "Pohledy tohoto webíku nyní fungují jen uvnitř stránek.", // ai 2026-11
 // "The views of this slice are shown by their own addresses again." => "Pohledy tohoto webíku se opět zobrazují i na vlastních adresách.", // ai 2026-11
 // "only inside pages" => "jen uvnitř stránek", // ai 2026-11
@@ -492,7 +494,7 @@ return [
 
 // admin/aa_cron.php, row 47
 // src/AA_Plannedtask.php, row 82, 182
-// src/Import/Definition.php, row 136, 164
+// src/Import/Definition.php, row 142, 170
 // src/Optimize/CheckCron.php, row 69
 "Last run" => "Poslední spuštění",
 
@@ -598,7 +600,7 @@ return [
 // central/installapp.php, row 139, 140
 // central/optimize.php, row 76
 // modules/jump/modedit.php, row 91
-// src/Import/DetailPage.php, row 548
+// src/Import/DetailPage.php, row 610
 // src/Isds/Registry/Page.php, row 323
 "The form has expired; reload the page and try again." => "Platnost formuláře vypršela; obnovte stránku a zkuste to znovu.", // ai 2026-10
 
@@ -1397,7 +1399,7 @@ return [
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
 // include/stringexpand.php, row 99
-// src/Import/DetailPage.php, row 1101, 1167
+// src/Import/DetailPage.php, row 1163, 1229
 // src/Optimize/CheckImports.php, row 249, 251
 "Code" => "Kód",
 
@@ -1475,7 +1477,7 @@ return [
 // admin/discedit.php, row 170
 // admin/related_sel.php, row 170
 // admin/se_views.php, row 161
-// src/Import/DetailPage.php, row 337
+// src/Import/DetailPage.php, row 399
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
 "Actions" => "Akce",
@@ -1596,6 +1598,7 @@ return [
 // include/menu.php, row 192
 // include/menu_util.php, row 122
 // src/Central/FindingText.php, row 416
+// src/Import/DetailConfig.php, row 542
 // src/Module/Poll/Menu.php, row 61
 "Active" => "Aktuální",
 
@@ -1978,6 +1981,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
+// src/Import/MappingEditor.php, row 436
 // src/Search/ConditionsInput.php, row 36, 64
 "Value" => "Hodnota",
 
@@ -2142,6 +2146,7 @@ return [
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
 // include/searchlib.php, row 136
+// src/Import/MappingEditor.php, row 513
 // src/Util/Note.php, row 63
 "Text" => "Text", // ai 2026-10
 
@@ -2156,7 +2161,7 @@ return [
 
 // admin/se_csv_import.php, row 278
 // include/scroller.php, row 86
-// src/Import/DetailPage.php, row 453
+// src/Import/DetailPage.php, row 515
 "Next" => "Další",
 
 // admin/se_csv_import2.php, row 205
@@ -2207,6 +2212,7 @@ return [
 // admin/se_csv_import2.php, row 448
 // admin/se_filters.php, row 186
 // admin/se_mapping.php, row 178
+// src/Import/MappingEditor.php, row 436
 "From" => "Z",
 
 // admin/se_csv_import2.php, row 449
@@ -2214,7 +2220,7 @@ return [
 // include/metabase.class.php, row 1643
 // include/statestore.php, row 1146, 1483
 // src/AA_Plannedtask.php, row 182
-// src/Import/Definition.php, row 136, 166
+// src/Import/Definition.php, row 142, 172
 // src/Import/DetailCatalog.php, row 170
 // src/Optimize/CheckIsdsAccounts.php, row 203
 "Action" => "Akce",
@@ -2302,7 +2308,7 @@ return [
 "An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "Import naplní webík daty z jiného zdroje, hned nebo naplánovanou úlohou. Tlačítko „Spustit“ ho zahájí; import pak běží na pozadí a v jeho detailu vidíte průběh.", // ai 2026-10
 
 // admin/se_dataimports.php, row 76
-// src/Import/DetailPage.php, row 556
+// src/Import/DetailPage.php, row 618
 "No such run of this import." => "Takový běh tohoto importu neexistuje.", // ai 2026-10
 
 // admin/se_dataimports.php, row 84
@@ -2338,11 +2344,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
+// src/Import/DetailConfig.php, row 542
 "Pending" => "Aktuální - Připravené",
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
+// src/Import/DetailConfig.php, row 542
 "Expired" => "Vypršeno",
 
 // admin/se_export.php, row 134
@@ -2351,11 +2359,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
+// src/Import/DetailConfig.php, row 542
 "Holding" => "Zásobník",
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
+// src/Import/DetailConfig.php, row 542
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Koš",
 
@@ -2744,7 +2754,7 @@ return [
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
 // include/logs.php, row 641
-// src/Import/DetailConfig.php, row 361
+// src/Import/DetailConfig.php, row 553
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Parametry",
 
@@ -2876,8 +2886,8 @@ return [
 // admin/se_inter_import.php, row 103
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 283
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailConfig.php, row 394
+// src/Import/DetailPage.php, row 463
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Util/Note.php, row 64
@@ -3269,6 +3279,7 @@ return [
 // include/formutil.php, row 1274
 // include/transformation.class.php, row 193, 382, 455, 549, 739
 // include/widget.class.php, row 664
+// src/Import/MappingEditor.php, row 516
 "HTML" => "",
 
 // admin/se_profile.php, row 231
@@ -3441,6 +3452,7 @@ return [
 "AA expression (optional)" => "AA výraz (nepovinné)", // ai 2026-11
 
 // admin/se_showif.php, row 171
+// src/Import/MappingEditor.php, row 514
 // src/Optimize/ImgMeasuring.php, row 54
 "Expression" => "Výraz", // ai 2026-10
 
@@ -3667,7 +3679,7 @@ return [
 
 // admin/se_view.php, row 583
 // include/menu_util.php, row 632
-// src/Import/Definition.php, row 87
+// src/Import/Definition.php, row 91
 "Settings" => "Nastavení",
 
 // admin/se_view.php, row 594
@@ -3728,7 +3740,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1825, 1832
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Nový",
@@ -4221,7 +4233,8 @@ return [
 "Import into this slice - whatever file says" => "Importovat do tohoto webíku - bez ohledu na to, co říká soubor",
 
 // admin/sliceimp.php, row 478
-// src/Import/DetailPage.php, row 327
+// src/Import/DetailPage.php, row 389
+// src/Import/MappingEditor.php, row 446
 "Dry run" => "Zkušební běh",
 
 // admin/sliceimp.php, row 480
@@ -4610,8 +4623,8 @@ return [
 
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
-// src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 386
+// src/Import/Definition.php, row 97
+// src/Import/DetailConfig.php, row 580
 "Filter" => "Filtr",
 
 // admin/write_mail.php, row 203
@@ -4879,8 +4892,8 @@ return [
 // central/installapp.php, row 451
 // include/feeding.php, row 452, 488
 // include/logs.php, row 1218
-// src/Import/Definition.php, row 86, 114
-// src/Import/DetailConfig.php, row 172, 186
+// src/Import/Definition.php, row 90, 120
+// src/Import/DetailConfig.php, row 279, 293
 // src/Optimize/CheckImports.php, row 186, 188
 // src/Widget/RichtextMarkup.php, row 84
 "Source" => "Zdroj",
@@ -5390,13 +5403,13 @@ return [
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 312
-// src/Import/DetailPage.php, row 1013, 1022
+// src/Import/DetailPage.php, row 1075, 1084
 // src/Mailbulk/Gate.php, row 468
 "Continue" => "Pokračovat",
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 313
-// src/Import/DetailPage.php, row 1033
+// src/Import/DetailPage.php, row 1095
 "End" => "Ukončit", // ai 2026-10
 
 // central/installapp.php, row 1437, 1472
@@ -5485,7 +5498,7 @@ return [
 
 // central/optimize.php, row 276
 // include/logs.php, row 802
-// src/Import/DetailPage.php, row 353
+// src/Import/DetailPage.php, row 415
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
 // src/Optimize/CheckInstallRuns.php, row 54
@@ -5517,7 +5530,7 @@ return [
 
 // central/optimize.php, row 319
 // include/logs.php, row 1100
-// src/Import/DetailPage.php, row 1101
+// src/Import/DetailPage.php, row 1163
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Zpráva", // ai 2026-06
 
@@ -6102,7 +6115,7 @@ return [
 "Level count" => "Počet úrovní",
 
 // include/constedit_util.php, row 137, 140
-// src/Import/Definition.php, row 141
+// src/Import/Definition.php, row 147
 "Select" => "Zvolit",
 
 // include/constedit_util.php, row 599
@@ -7198,7 +7211,7 @@ return [
 "Checks" => "Kontroly", // ai 2026-10
 
 // include/logs.php, row 800, 831
-// src/Import/DetailPage.php, row 324, 391, 864
+// src/Import/DetailPage.php, row 386, 453, 926
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 // src/Optimize/CheckMailbulkRuns.php, row 90
@@ -7294,13 +7307,13 @@ return [
 "Collection" => "Kolekce", // ai 2026-06
 
 // include/logs.php, row 1128, 1179, 1191, 1326
-// src/Import/Definition.php, row 155
+// src/Import/Definition.php, row 161
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Detail", // ai 2026-10
 
 // include/logs.php, row 1178
-// src/Import/Definition.php, row 136, 163
+// src/Import/Definition.php, row 142, 169
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Stav", // ai 2026-06
 
@@ -7314,7 +7327,7 @@ return [
 "Errors" => "Chyby", // ai 2026-06
 
 // include/logs.php, row 1245
-// src/Import/DetailPage.php, row 353
+// src/Import/DetailPage.php, row 415
 "Outcome" => "Výsledek", // ai 2026-06
 
 // include/logs.php, row 1261
@@ -7428,8 +7441,8 @@ return [
 "Filters" => "Filtry",
 
 // include/menu.php, row 159
-// src/Import/Definition.php, row 88
-// src/Import/DetailConfig.php, row 351
+// src/Import/Definition.php, row 92
+// src/Import/DetailConfig.php, row 476, 485
 "Mapping" => "Mapování",
 
 // include/menu.php, row 160
@@ -7485,7 +7498,7 @@ return [
 
 // include/menu.php, row 224
 // include/menu_util.php, row 96
-// src/Import/Definition.php, row 136, 162
+// src/Import/Definition.php, row 142, 168
 // src/Import/UploadPage.php, row 297
 // src/Optimize/CheckImportStores.php, row 53
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
@@ -7647,6 +7660,7 @@ return [
 "Collapse / expand menu" => "Sbalit / rozbalit menu",
 
 // include/metabase.class.php, row 1638
+// src/Import/MappingEditor.php, row 599
 "More" => "Více",
 
 // include/mlx.php, row 385
@@ -7696,7 +7710,7 @@ return [
 "Array returned" => "Vráceno pole",
 
 // include/scroller.php, row 87
-// src/Import/DetailPage.php, row 451
+// src/Import/DetailPage.php, row 513
 "Previous" => "Předchozí",
 
 // include/scroller.php, row 306
@@ -8337,7 +8351,7 @@ return [
 "No translations specified." => "Nejsou zadány žádné překlady.",
 
 // include/transformation.class.php, row 741
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 "Unchanged" => "Nezměněno",
 
 // include/transformation.class.php, row 758
@@ -10181,107 +10195,117 @@ return [
 // src/IO/OnPageChanger.php, row 55
 "No permission - no user is authenticated. Try to relogin, please." => "Bez práv - žádný uživatel není přihlášen. Zkuste se prosím znovu přihlásit.",
 
-// src/Import/Definition.php, row 89
-// src/Import/DetailConfig.php, row 382
+// src/Import/Definition.php, row 93
+// src/Import/DetailConfig.php, row 575
 "Key fields" => "Klíčová políčka", // ai 2026-10
 
-// src/Import/Definition.php, row 90
-// src/Import/DetailConfig.php, row 383
+// src/Import/Definition.php, row 94
+// src/Import/DetailConfig.php, row 577
 "Store mode" => "Způsob uložení", // ai 2026-10
 
-// src/Import/Definition.php, row 91
-// src/Import/DetailConfig.php, row 384
+// src/Import/Definition.php, row 95
+// src/Import/DetailConfig.php, row 578
 "Validation" => "Validace", // ai 2026-10
 
-// src/Import/Definition.php, row 92
-// src/Import/DetailConfig.php, row 385
+// src/Import/Definition.php, row 96
+// src/Import/DetailConfig.php, row 579
 "After a stream" => "Po skončení proudu", // ai 2026-10
 
-// src/Import/Definition.php, row 94
+// src/Import/Definition.php, row 98
 // src/Optimize/CheckImports.php, row 225
 "Enabled" => "Povoleno", // ai 2026-10
 
-// src/Import/Definition.php, row 114
+// src/Import/Definition.php, row 99
+"Mapping edited" => "Mapování upraveno ručně", // ai 2026-12
+
+// src/Import/Definition.php, row 100
+// src/Import/DetailConfig.php, row 576
+"Key looks in" => "Klíč hledá v", // ai 2026-12
+
+// src/Import/Definition.php, row 120
 "The source is changed in the import detail." => "Zdroj se mění v detailu importu.", // ai 2026-10
 
-// src/Import/Definition.php, row 130
+// src/Import/Definition.php, row 136
 "The slice has no import yet." => "Webík zatím nemá žádný import.", // ai 2026-10
 
-// src/Import/Definition.php, row 136, 165
+// src/Import/Definition.php, row 142, 171
 "Next plan" => "Příští spuštění", // ai 2026-10
 
-// src/Import/Definition.php, row 372
-// src/Import/DetailPage.php, row 790, 796
+// src/Import/Definition.php, row 378
+// src/Import/DetailPage.php, row 852, 858
 "Not planned" => "Neplánováno", // ai 2026-10
 
-// src/Import/Definition.php, row 375
+// src/Import/Definition.php, row 381
 "Not planned - no task starts it" => "Neplánováno – žádná úloha ho nespouští", // ai 2026-10
 
-// src/Import/Definition.php, row 428
+// src/Import/Definition.php, row 434
 "The import needs a name." => "Import potřebuje název.", // ai 2026-10
 
-// src/Import/Definition.php, row 432
+// src/Import/Definition.php, row 438
 "The name of an import may not contain a colon (:) or look like an id." => "Název importu nesmí obsahovat dvojtečku (:) ani vypadat jako id.", // ai 2026-10
 
-// src/Import/Definition.php, row 435
+// src/Import/Definition.php, row 441
 "Another import of the slice has this name." => "Jiný import webíku má tento název.", // ai 2026-10
 
-// src/Import/Definition.php, row 443
+// src/Import/Definition.php, row 449
 "Change the source in the import detail." => "Zdroj změňte v detailu importu.", // ai 2026-10
 
-// src/Import/Definition.php, row 451
-// src/Import/DetailPage.php, row 593
+// src/Import/Definition.php, row 457
+// src/Import/DetailPage.php, row 655
 "Imports cannot run here: their database tables (object_text, toexecute) do not support transactions (InnoDB)." => "Importy zde nemohou běžet: jejich databázové tabulky (object_text, toexecute) nepodporují transakce (InnoDB).", // ai 2026-10
 
-// src/Import/Definition.php, row 460
+// src/Import/Definition.php, row 466
 "The mapping of the import is not valid." => "Mapování importu není platné.", // ai 2026-10
 
-// src/Import/Definition.php, row 482
+// src/Import/Definition.php, row 488
 "The import source refused these settings: %1" => "Zdroj importu odmítl tato nastavení: %1", // ai 2026-10
 
-// src/Import/Definition.php, row 482
+// src/Import/Definition.php, row 488
 "The setting \"%1\" of the import source is not valid: %2" => "Nastavení „%1“ zdroje importu není platné: %2", // ai 2026-11
 
-// src/Import/Definition.php, row 485
+// src/Import/Definition.php, row 491
 "Only a user who manages the feeding of the slice may change its imports." => "Importy webíku smí měnit jen uživatel, který spravuje výměnu zpráv webíku.", // ai 2026-10
 
-// src/Import/Definition.php, row 486
+// src/Import/Definition.php, row 492
 "This import uses API keys, so only a superadmin may change or delete it." => "Tento import používá API klíče, proto ho smí měnit nebo mazat jen superadmin.", // ai 2026-10
 
-// src/Import/Definition.php, row 487
+// src/Import/Definition.php, row 493
 "Only a superadmin may add or change an import from this source." => "Import z tohoto zdroje smí přidat nebo změnit jen superadmin.", // ai 2026-12
 
-// src/Import/Definition.php, row 488
+// src/Import/Definition.php, row 494
 "The import was not saved - it is not an import of this slice." => "Import nebyl uložen – nejde o import tohoto webíku.", // ai 2026-10
 
-// src/Import/Definition.php, row 489
-// src/Import/DetailPage.php, row 594
+// src/Import/Definition.php, row 495
+// src/Import/DetailPage.php, row 656
 "The import source is not available." => "Zdroj importu není k dispozici.", // ai 2026-10
 
-// src/Import/Definition.php, row 490
+// src/Import/Definition.php, row 496
 "The import source did not give its mapping." => "Zdroj importu neposkytl své mapování.", // ai 2026-10
 
-// src/Import/Definition.php, row 491
+// src/Import/Definition.php, row 497
 "The mapping of the import does not fit the slice." => "Mapování importu neodpovídá webíku.", // ai 2026-10
 
-// src/Import/Definition.php, row 492
-// src/Import/DetailPage.php, row 596
+// src/Import/Definition.php, row 498
+// src/Import/DetailPage.php, row 658
 "A setting of the import source is not valid." => "Nastavení zdroje importu není platné.", // ai 2026-10
 
-// src/Import/Definition.php, row 492
+// src/Import/Definition.php, row 498
 "The setting \"%1\" of the import source is not valid." => "Nastavení „%1“ zdroje importu není platné.", // ai 2026-10
 
-// src/Import/Definition.php, row 493
-// src/Import/DetailPage.php, row 597
+// src/Import/Definition.php, row 499
+// src/Import/DetailPage.php, row 659
 "The settings name a slice whose feeding you do not manage." => "Nastavení uvádějí webík, jehož výměnu zpráv nespravujete.", // ai 2026-10
 
-// src/Import/Definition.php, row 493
+// src/Import/Definition.php, row 499
 "The setting \"%1\" names a slice whose feeding you do not manage." => "Nastavení „%1“ uvádí webík, jehož výměnu zpráv nespravujete.", // ai 2026-10
 
-// src/Import/Definition.php, row 494
+// src/Import/Definition.php, row 500
 "The settings of the import changed meanwhile. Reload the page and set them again." => "Nastavení importu se mezitím změnila. Načtěte stránku znovu a nastavte je znovu.", // ai 2026-10
 
-// src/Import/Definition.php, row 495
+// src/Import/Definition.php, row 501
+"The stored mapping of the import cannot be read. Reset it from the source." => "Uložené mapování importu nelze přečíst. Obnovte ho ze zdroje.", // ai 2026-12
+
+// src/Import/Definition.php, row 502
 "The import source refused these settings." => "Zdroj importu tato nastavení odmítl.", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 33
@@ -10345,7 +10369,7 @@ return [
 "Renamed at the source" => "U zdroje přejmenováno", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141, 170
-// src/Import/DetailPage.php, row 401, 1101, 1122
+// src/Import/DetailPage.php, row 463, 1163, 1184
 "Stream" => "Proud", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141
@@ -10361,11 +10385,12 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Záznamy na této stránce, které nelze přidat ani aktualizovat (%1): %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 283
+// src/Import/DetailConfig.php, row 394
+// src/Import/MappingEditor.php, row 436
 "Key" => "Klíč", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 "Updated" => "Aktualizováno", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -10380,714 +10405,791 @@ return [
 // src/Import/DetailCatalog.php, row 208
 "Catalog of the source" => "Katalog zdroje", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 119
-"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "Mapování bylo znovu nastaveno ze zdroje. Zahodilo se, co import o proudech věděl (verze, časy importu a poslední kontrola zdroje), takže příští běh je načte všechny znovu.", // ai 2026-10
+// src/Import/DetailConfig.php, row 102
+"The form did not arrive whole, so nothing was saved. The server takes at most %1 inputs of a form (max_input_vars of PHP), and a mapping of many rows has more - then the administrator of the server has to raise the limit. Otherwise reload the page and try again." => "Formulář nedorazil celý, proto se nic neuložilo. Server přijme z formuláře nejvýše tento počet vstupů: %1 (max_input_vars v PHP), a mapování s mnoha řádky jich má víc – pak musí limit zvýšit správce serveru. Jinak obnovte stránku a zkuste to znovu.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 103
+"The stored mapping cannot be read. Reset it from the source." => "Uložené mapování nelze přečíst. Obnovte ho ze zdroje.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 104
+"The form sent something it does not offer, so nothing was saved. Reload the page and try again." => "Formulář poslal něco, co nenabízí, proto se nic neuložilo. Obnovte stránku a zkuste to znovu.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 106
+"Where the key looks is not a choice of the form." => "Zvolené místo, kde klíč hledá, formulář nenabízí.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 107
+"A row takes its value from a column of the source, but names no column." => "Řádek bere hodnotu ze sloupce zdroje, ale žádný sloupec neuvádí.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 108
+"The mapping is too long to be stored. Shorten its longest texts or expressions." => "Mapování je příliš dlouhé na uložení. Zkraťte jeho nejdelší texty nebo výrazy.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 109
+"A row with more values does not say what splits them." => "Řádek s více hodnotami neuvádí, čím se hodnoty oddělují.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 110
+"%1 is not valid UTF-8 text, so nothing was saved. Type it again." => "%1 není platný text v UTF-8, proto se nic neuložilo. Zadejte text znovu.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 111
+"%1 holds a character the database may not store, such as an emoji, so nothing was saved. Remove it." => "%1 obsahuje znak, který databáze nemusí umět uložit (třeba emoji), proto se nic neuložilo. Odstraňte ho.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 120
-"The mapping is the same as the source gives - nothing changed." => "Mapování je stejné, jaké dává zdroj – nic se nezměnilo.", // ai 2026-10
+"The filter" => "Filtr", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 121, 122
-"The mapping was not reset:" => "Mapování nebylo obnoveno:", // ai 2026-10
+// src/Import/DetailConfig.php, row 121
+"The expression after a stream" => "Výraz po importu proudu", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 122
+"A check before storing" => "Kontrola před uložením", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 123
+"A value of field %1" => "Hodnota políčka %1", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 207
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again. What the import knew of the streams stays." => "Mapování už odpovídá zdroji, proto byla jen zrušena značka ručně upraveného mapování: nová nastavení zdroje ho opět budou měnit. Co import věděl o proudech, zůstává.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 208
+"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "Mapování bylo znovu nastaveno ze zdroje. Zahodilo se, co import o proudech věděl (verze, časy importu a poslední kontrola zdroje), takže příští běh je načte všechny znovu.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 209
+"The mapping is the same as the source gives - nothing changed." => "Mapování je stejné, jaké dává zdroj – nic se nezměnilo.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 210, 211
+"The mapping was not reset:" => "Mapování nebylo obnoveno:", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 212
+"The mapping is saved. New settings of the source no longer change it. What the import knew of the streams is dropped, so the next run reads them all again." => "Mapování je uloženo. Nová nastavení zdroje ho už nemění. Co import věděl o proudech, bylo zahozeno, takže příští běh je načte všechny znovu.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 213
+"The mapping is the same as stored - nothing changed." => "Mapování je stejné jako uložené – nic se nezměnilo.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 217
+"The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended, and what the import knew of the streams is dropped." => "Nastavení je uloženo; ručně upravené mapování zůstává beze změny. Pokud byl otevřený běh, byl ukončen a co import věděl o proudech, bylo zahozeno.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 218
 "The settings are saved and the mapping is set again from the source. If a run was open, it is ended, and what the import knew of the streams is dropped." => "Nastavení byla uložena a mapování bylo znovu nastaveno ze zdroje. Pokud byl otevřený běh, byl ukončen a zahodilo se, co import o proudech věděl.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 124
+// src/Import/DetailConfig.php, row 219
 "The settings are the same as stored - nothing changed." => "Nastavení jsou stejná jako uložená – nic se nezměnilo.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 125
+// src/Import/DetailConfig.php, row 220
 // src/Isds/Registry/Page.php, row 326
 "The settings were not saved:" => "Nastavení nebyla uložena:", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 127
+// src/Import/DetailConfig.php, row 222
 "Choose a source." => "Zvolte zdroj.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 138, 162
+// src/Import/DetailConfig.php, row 232
+"The mapping was changed meanwhile, so it was not saved. The form shows what you sent: check it against the change and save again." => "Mapování se mezitím změnilo, proto nebylo uloženo. Formulář ukazuje, co jste odeslali: porovnejte to se změnou a uložte znovu.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 233, 234
+"The mapping was not saved:" => "Mapování nebylo uloženo:", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 233
+"The form keeps what you sent." => "Formulář zachovává, co jste odeslali.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 245, 269
 "Settings of the source" => "Nastavení zdroje", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 142
+// src/Import/DetailConfig.php, row 249
 "Planned starts still run with the stored settings; to run the import by hand, change them in %1 below." => "Plánovaná spuštění stále běží s uloženými nastaveními; chcete-li import spustit ručně, změňte je v %1 níže.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 144
+// src/Import/DetailConfig.php, row 251
 "Change the settings or the source in %1 below." => "Změňte nastavení nebo zdroj v %1 níže.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 172
+// src/Import/DetailConfig.php, row 279
 "No other source is available." => "Žádný jiný zdroj není k dispozici.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 176
+// src/Import/DetailConfig.php, row 283
 "(current)" => "(aktuální)", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 187
+// src/Import/DetailConfig.php, row 294
 "Show its settings" => "Zobrazit jeho nastavení", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 188
+// src/Import/DetailConfig.php, row 295
 "Keep the current source" => "Ponechat aktuální zdroj", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 197
+// src/Import/DetailConfig.php, row 304
 "This source is not available, so its settings cannot be shown. Choose another source above." => "Tento zdroj není k dispozici, takže jeho nastavení nelze zobrazit. Zvolte výše jiný zdroj.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 205
+// src/Import/DetailConfig.php, row 312
 "The stored settings cannot be read; saving the form stores them again." => "Uložená nastavení nelze přečíst; uložením formuláře se uloží znovu.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 210
+// src/Import/DetailConfig.php, row 317
 "The source did not describe its settings, so they cannot be changed now." => "Zdroj svá nastavení nepopsal, takže je teď nelze změnit.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 215
+// src/Import/DetailConfig.php, row 322
 "You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source." => "Měníte zdroj z %1 na %2. Uložení ukončí otevřený běh, zahodí, co import ví o proudech a katalogu, a převezme mapování z nového zdroje.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 216
+// src/Import/DetailConfig.php, row 323
 "Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source." => "Změnit zdroj? Otevřený běh skončí, co import ví o proudech, se zahodí a mapování se převezme z nového zdroje.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 217
+// src/Import/DetailConfig.php, row 324
 "Change the source and save" => "Změnit zdroj a uložit", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 219
-"Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "Uložení změněných nastavení ukončí otevřený běh, zahodí, co import ví o proudech a katalogu, a znovu nastaví mapování ze zdroje. Nezměněná nastavení nic nemění.", // ai 2026-10
+// src/Import/DetailConfig.php, row 326
+"The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\". Saving changed settings ends the open run and drops what the import knows of the streams and the catalog. Unchanged settings change nothing." => "Mapování bylo upraveno ručně, takže ho nastavení už nemění – pro mapování je použije jen „Obnovit mapování ze zdroje“. Uložení změněného nastavení ukončí otevřený běh a zahodí, co import ví o proudech a katalogu. Nezměněné nastavení nic nemění.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 220
-"Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "Uložit nastavení? Pokud se změnila, otevřený běh skončí, co import ví o proudech, se zahodí a mapování se znovu nastaví ze zdroje.", // ai 2026-10
+// src/Import/DetailConfig.php, row 327
+"Save the settings? If they changed, the open run ends and what the import knows of the streams is dropped; the mapping edited by hand stays." => "Uložit nastavení? Pokud se změnilo, otevřený běh skončí a zahodí se, co import ví o proudech; ručně upravené mapování zůstane.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 221
+// src/Import/DetailConfig.php, row 328, 332
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Uložit nastavení", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 264
+// src/Import/DetailConfig.php, row 330
+"Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "Uložení změněných nastavení ukončí otevřený běh, zahodí, co import ví o proudech a katalogu, a znovu nastaví mapování ze zdroje. Nezměněná nastavení nic nemění.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 331
+"Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "Uložit nastavení? Pokud se změnila, otevřený běh skončí, co import ví o proudech, se zahodí a mapování se znovu nastaví ze zdroje.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 375
 "The source has no settings." => "Zdroj nemá žádná nastavení.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 275
+// src/Import/DetailConfig.php, row 386
 "Keys" => "Klíče", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 277
+// src/Import/DetailConfig.php, row 388
 "The source did not say which keys it needs." => "Zdroj neuvedl, které klíče potřebuje.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 280
+// src/Import/DetailConfig.php, row 391
 "The source needs no key." => "Zdroj nepotřebuje žádný klíč.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 283
+// src/Import/DetailConfig.php, row 394
 // src/Widget/Widget.php, row 871
 "Hint" => "Nápověda",
 
-// src/Import/DetailConfig.php, row 289
+// src/Import/DetailConfig.php, row 400
 "Key is set" => "Klíč je nastaven", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 290
+// src/Import/DetailConfig.php, row 401
 "Key is damaged" => "Klíč je poškozený", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 291
+// src/Import/DetailConfig.php, row 402
 "Key is missing" => "Klíč chybí", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 297
+// src/Import/DetailConfig.php, row 408
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "Klíče nastavuje správce serveru v config.php, nikdy zde. Bez klíče zdroj selže, když ho potřebuje; poškozený klíč obsahuje zalomení řádku a nikdy se neodešle.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 319
+// src/Import/DetailConfig.php, row 430
 "define one of %1 in config.php" => "definujte jednu z %1 v config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 342
+// src/Import/DetailConfig.php, row 464
+"The mapping was edited by hand, so new settings of the source no longer change it." => "Mapování bylo upraveno ručně, takže ho nová nastavení zdroje už nemění.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 465
+"The mapping is as the source gives it for the stored settings." => "Mapování odpovídá tomu, co zdroj dává pro uložené nastavení.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 480
 "The mapping of the import cannot be read. Reset it from the source." => "Mapování importu nelze přečíst. Obnovte ho ze zdroje.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 348
-"Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Obnovit mapování ze zdroje? Mapování, klíčová políčka, způsob uložení, validace, výraz po skončení proudu a filtr se nahradí tím, co dává zdroj.", // ai 2026-10
-
-// src/Import/DetailConfig.php, row 349
+// src/Import/DetailConfig.php, row 483
+// src/Import/MappingEditor.php, row 448
 "Reset mapping from the source" => "Obnovit mapování ze zdroje", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 350
-"Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "Znovu nastaví mapování, klíčová políčka, způsob uložení, validaci, výraz po skončení proudu a filtr tak, jak je zdroj dává pro uložená nastavení. Nové mapování zahodí, co import o proudech věděl, takže příští běh je načte všechny znovu. Nelze to provést, dokud je běh otevřený, zastavený chybou nebo se ještě dokončuje.", // ai 2026-10
+// src/Import/DetailConfig.php, row 491
+"Reset the mapping from the source? The mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Obnovit mapování ze zdroje? Mapování, klíčová políčka, místo, kde klíč hledá, způsob uložení, validace, výraz po importu proudu a filtr se nahradí tím, co dává zdroj.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 358
+// src/Import/DetailConfig.php, row 496
+"Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "„Obnovit mapování ze zdroje“ nastaví mapování, klíčová políčka, místo, kde klíč hledá, způsob uložení, validaci, výraz po importu proudu a filtr znovu tak, jak je zdroj dává pro uložené nastavení. Nové mapování zahodí, co import věděl o proudech, takže příští běh je načte všechny znovu. Uložení i obnovení se odmítne, dokud je běh otevřený, zastavený chybou nebo se ještě dokončuje.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 540
+"as the source says" => "podle zdroje", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 550
 "The mapping has no rows." => "Mapování nemá žádné řádky.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 361
+// src/Import/DetailConfig.php, row 553
 "Target" => "Cíl", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 361
+// src/Import/DetailConfig.php, row 553
 "Transformation" => "Transformace", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 371
+// src/Import/DetailConfig.php, row 563
+// src/Import/MappingEditor.php, row 547
 "the field the job parameter names" => "políčko určené parametrem úlohy", // ai 2026-10
 
-// src/Import/DetailPage.php, row 293
+// src/Import/DetailPage.php, row 289
+"The action failed. The log of import failures has its cause." => "Akce selhala. Příčinu najdete v logu chyb importu.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 355
 "This page is out of date – reload it." => "Tato stránka je zastaralá – načtěte ji znovu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 306
+// src/Import/DetailPage.php, row 368
 "Last import" => "Poslední import", // ai 2026-10
 
-// src/Import/DetailPage.php, row 307
+// src/Import/DetailPage.php, row 369
 "Next start" => "Příští spuštění", // ai 2026-10
 
-// src/Import/DetailPage.php, row 308
+// src/Import/DetailPage.php, row 370
 "Last check of the source" => "Poslední kontrola zdroje", // ai 2026-10
 
-// src/Import/DetailPage.php, row 314
+// src/Import/DetailPage.php, row 376
 "Overview" => "Přehled", // ai 2026-10
 
-// src/Import/DetailPage.php, row 324
+// src/Import/DetailPage.php, row 386
 "Imports every stream." => "Importuje všechny proudy.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 325, 865
+// src/Import/DetailPage.php, row 387, 927
 "Run changed only" => "Spustit jen změněné", // ai 2026-10
 
-// src/Import/DetailPage.php, row 325
+// src/Import/DetailPage.php, row 387
 "Skips the streams the source says did not change." => "Přeskočí proudy, které se podle zdroje nezměnily.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 326, 391, 866
+// src/Import/DetailPage.php, row 388, 453, 928
 "Check source" => "Zkontrolovat zdroj", // ai 2026-10
 
-// src/Import/DetailPage.php, row 326
+// src/Import/DetailPage.php, row 388
 "Asks the source whether it works. Stores nothing." => "Zeptá se zdroje, zda funguje. Nic neukládá.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 327
+// src/Import/DetailPage.php, row 389
 "Reads up to 500 items and shows what it would store. Stores nothing." => "Načte až 500 článků a ukáže, co by uložil. Nic neukládá.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 333
+// src/Import/DetailPage.php, row 395
 "More actions" => "Další akce", // ai 2026-10
 
-// src/Import/DetailPage.php, row 351, 376
+// src/Import/DetailPage.php, row 413, 438
 "Runs" => "Běhy", // ai 2026-10
 
-// src/Import/DetailPage.php, row 351
+// src/Import/DetailPage.php, row 413
 "No run yet." => "Zatím žádný běh.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 730
+// src/Import/DetailPage.php, row 415, 792
 "Took" => "Trvání", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 "Read" => "Načteno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Přeskočeno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 "Filtered out" => "Odfiltrováno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 "Item errors" => "Chyby článků", // ai 2026-10
 
-// src/Import/DetailPage.php, row 366
+// src/Import/DetailPage.php, row 428
 "working %1" => "z toho práce %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 390
+// src/Import/DetailPage.php, row 452
 "The stored state of the streams cannot be read." => "Uložený stav proudů nelze přečíst.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 391
+// src/Import/DetailPage.php, row 453
 "No stream has been imported or checked yet. %1 or %2 (Actions, above) fills this list." => "Zatím nebyl importován ani zkontrolován žádný proud. Seznam naplní tlačítko %1 nebo %2 v části Akce výše.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 392, 421
+// src/Import/DetailPage.php, row 454, 483
 "Streams" => "Proudy", // ai 2026-10
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 463
 "Records" => "Záznamy", // ai 2026-10
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 463
 "Last recorded" => "Poslední zápis", // ai 2026-10
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 463
 "Source checked" => "Kontrola zdroje", // ai 2026-10
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 463
 "Data version" => "Verze dat", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415
+// src/Import/DetailPage.php, row 477
 "by the run started %1" => "v běhu zahájeném %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 420
+// src/Import/DetailPage.php, row 482
 "Pages of the streams" => "Stránky proudů", // ai 2026-10
 
-// src/Import/DetailPage.php, row 452
+// src/Import/DetailPage.php, row 514
 "Page %1 of %2" => "Stránka %1 z %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 545
+// src/Import/DetailPage.php, row 607
 "The run is queued. It goes on in the background; reload the page to see how far it got." => "Běh je zařazen do fronty. Pokračuje na pozadí; jak daleko došel, uvidíte po obnovení stránky.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 546
+// src/Import/DetailPage.php, row 608
 "The run goes on - its next step is queued." => "Běh pokračuje - jeho další krok čeká ve frontě.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 547
+// src/Import/DetailPage.php, row 609
 "The run is ended. What it imported stays." => "Běh je ukončen. Co naimportoval, zůstává.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 549
+// src/Import/DetailPage.php, row 611
 "No such action." => "Taková akce neexistuje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 550
+// src/Import/DetailPage.php, row 612
 "Choose a stream of the source." => "Vyberte proud zdroje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 551
+// src/Import/DetailPage.php, row 613
 "At most (items) takes a whole number greater than 0, or nothing for all items (500 in a dry run)." => "„Nejvýše (článků)“ musí být celé číslo větší než 0, nebo prázdné pro všechny články (při zkušebním běhu 500).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 552
+// src/Import/DetailPage.php, row 614
 // src/Import/UploadPage.php, row 204
 "Not started." => "Nespuštěno.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 554
+// src/Import/DetailPage.php, row 616
 "Its last step may still be working. Try again in a few minutes." => "Jeho poslední krok možná ještě běží. Zkuste to znovu za několik minut.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 555
+// src/Import/DetailPage.php, row 617
 "This import no longer exists in this slice." => "Tento import už v tomto webíku neexistuje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 557
+// src/Import/DetailPage.php, row 619
 "The run is finished already." => "Běh už je dokončen.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 559
-"The action failed. The log of import failures has its cause." => "Akce selhala. Příčinu najdete v logu chyb importu.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 572
+// src/Import/DetailPage.php, row 634
 "The last run stopped by an error. Continue it or End it first." => "Poslední běh skončil chybou. Nejdřív u něj zvolte Pokračovat, nebo Ukončit.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 573
+// src/Import/DetailPage.php, row 635
 "The last run stopped by an error. The next upload replaces it once its last step has finished." => "Poslední běh se zastavil na chybě. Příští nahrání souboru ho nahradí, jakmile skončí jeho poslední krok.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 574
+// src/Import/DetailPage.php, row 636
 "The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Poslední běh skončil chybou. Nejdřív u něj zvolte Pokračovat, nebo Ukončit. Plánované spuštění ho ukončí samo, ruční spuštění ne.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 577
+// src/Import/DetailPage.php, row 639
 "No step has worked on the last run for a long time. Continue it or End it first." => "Na posledním běhu už dlouho nepracoval žádný krok. Nejdřív u něj zvolte Pokračovat, nebo Ukončit.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 578
+// src/Import/DetailPage.php, row 640
 "No step has worked on the last run for a long time. The next upload replaces it once its last step has finished." => "Na posledním běhu dlouho nepracoval žádný krok. Příští nahrání souboru ho nahradí, jakmile skončí jeho poslední krok.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 579
+// src/Import/DetailPage.php, row 641
 "No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Na posledním běhu už dlouho nepracoval žádný krok. Nejdřív u něj zvolte Pokračovat, nebo Ukončit. Plánované spuštění ho ukončí samo, ruční spuštění ne.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 581
+// src/Import/DetailPage.php, row 643
 "The last step of the previous run is still finishing. Try again in a few minutes." => "Poslední krok předchozího běhu se ještě dokončuje. Zkuste to znovu za několik minut.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 582
+// src/Import/DetailPage.php, row 644
 "Its next step is already on its way." => "Jeho další krok už je na cestě.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 583
+// src/Import/DetailPage.php, row 645
 "The last run is still running." => "Poslední běh ještě běží.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 592
+// src/Import/DetailPage.php, row 654
 "Only a user who manages the feeding of the slice may run its imports." => "Importy webíku smí spouštět jen uživatel, který spravuje jeho výměnu zpráv.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 595
+// src/Import/DetailPage.php, row 657
 "The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "Definici importu nelze použít - její mapování neodpovídá webíku nebo ho nelze přečíst (DEFINITION).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 598
+// src/Import/DetailPage.php, row 660
 "The source has no such stream now." => "Zdroj teď takový proud nemá.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 599
+// src/Import/DetailPage.php, row 661
 "The code of the import source failed (SOURCE). The log of import failures has its class and line." => "Kód zdroje importu selhal (SOURCE). Třídu a řádek najdete v logu chyb importu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 600
+// src/Import/DetailPage.php, row 662
 "The first row of the file lacks columns the mapping needs." => "Prvnímu řádku souboru chybí sloupce, které mapování potřebuje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 601
+// src/Import/DetailPage.php, row 663
 "The source did not accept the key." => "Zdroj nepřijal klíč.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 602
+// src/Import/DetailPage.php, row 664
 "The key of the source is damaged in the configuration." => "Klíč zdroje je v konfiguraci poškozený.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 603
+// src/Import/DetailPage.php, row 665
 "The source could not be reached." => "Ke zdroji se nepodařilo připojit.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 604
+// src/Import/DetailPage.php, row 666
 "The database did not store the imported items; the source is not at fault." => "Databáze importované články neuložila; chyba není na straně zdroje.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 605
+// src/Import/DetailPage.php, row 667
 "The run is finished; it cannot go on." => "Běh je dokončen; nemůže pokračovat.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 606
+// src/Import/DetailPage.php, row 668
 "The import runs only by hand, so a planned task does not start it." => "Import se spouští jen ručně, naplánovaná úloha ho proto nespustí.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 607
+// src/Import/DetailPage.php, row 669
 "This import uses API keys, so only a superadmin may do this." => "Tento import používá API klíče, proto to smí udělat jen superadmin.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 609
+// src/Import/DetailPage.php, row 671
 "The import source cannot tell the versions of its streams, so there is no state of it to record." => "Zdroj importu neumí určit verze svých proudů, takže nemá stav, který by šlo zaznamenat.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 610
+// src/Import/DetailPage.php, row 672
 "This import reads an uploaded file, so it starts only when a file is uploaded." => "Tento import čte nahraný soubor, spustí se tedy jen po nahrání souboru.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 611
+// src/Import/DetailPage.php, row 673
 "This import does not read an uploaded file." => "Tento import nečte nahraný soubor.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 612
+// src/Import/DetailPage.php, row 674
 "The file did not arrive whole, is empty or is too large." => "Soubor nedorazil celý, je prázdný nebo je příliš velký.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 613
+// src/Import/DetailPage.php, row 675
 "The uploaded file of the run is missing." => "Nahraný soubor tohoto běhu chybí.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 614
+// src/Import/DetailPage.php, row 676
 "The uploaded file is not in the format this import reads." => "Nahraný soubor není ve formátu, který tento import čte.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 615
+// src/Import/DetailPage.php, row 677
 "The import source refused: %1" => "Zdroj importu odmítl: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 626
+// src/Import/DetailPage.php, row 688
 "The source did not answer with the data." => "Zdroj nevrátil očekávaná data.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 627
+// src/Import/DetailPage.php, row 689
 "The request to the source failed." => "Požadavek na zdroj selhal.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 628
+// src/Import/DetailPage.php, row 690
 "The source is not available now." => "Zdroj teď není dostupný.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 706
 // src/Import/RunView.php, row 189
 "No import yet" => "Zatím žádný import", // ai 2026-10
 
-// src/Import/DetailPage.php, row 645
+// src/Import/DetailPage.php, row 707
 "Latest run: %1" => "Poslední běh: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 651
+// src/Import/DetailPage.php, row 713
 "Since then: %1" => "Od té doby: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 660
+// src/Import/DetailPage.php, row 722
 "Source: %1" => "Zdroj: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 660
+// src/Import/DetailPage.php, row 722
 "this source is not available" => "tento zdroj není dostupný", // ai 2026-10
 
-// src/Import/DetailPage.php, row 682
+// src/Import/DetailPage.php, row 744
 "First item error:" => "První chyba článku:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 709
+// src/Import/DetailPage.php, row 771
 "Latest runs" => "Poslední běhy", // ai 2026-10
 
-// src/Import/DetailPage.php, row 709
+// src/Import/DetailPage.php, row 771
 "Outcomes of the latest runs, newest first" => "Výsledky posledních běhů, nejnovější první", // ai 2026-10
 
-// src/Import/DetailPage.php, row 710
+// src/Import/DetailPage.php, row 772
 "Newest first. A dashed circle is a run that stored nothing: a check, a dry run or a baseline. A filled square %1 is a run ended before it finished." => "Nejnovější první. Čárkovaný kruh je běh, který nic neuložil: kontrola zdroje, zkušební běh nebo zaznamenání stavu. Plný čtverec %1 je běh ukončený před dokončením.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 741
+// src/Import/DetailPage.php, row 803
 "The open run" => "Otevřený běh", // ai 2026-10
 
-// src/Import/DetailPage.php, row 743
+// src/Import/DetailPage.php, row 805
 "Streams done: %1 of %2." => "Hotové proudy: %1 z %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 746
+// src/Import/DetailPage.php, row 808
 "Now at: %1." => "Právě zpracovává: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 748
+// src/Import/DetailPage.php, row 810
 "Last progress: %1." => "Poslední pokrok: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 751
+// src/Import/DetailPage.php, row 813
 "Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "Z nahraného souboru se už nic dalšího neimportuje, dokud nezasáhnete; příští nahrání souboru tento běh nahradí.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 751
+// src/Import/DetailPage.php, row 813
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Nic dalšího se neimportuje, dokud nezasáhnete nebo dokud import znovu nespustí naplánovaná úloha (tím se tento běh ukončí).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 752
+// src/Import/DetailPage.php, row 814
 "Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported." => "„Pokračovat“ naváže tam, kde se běh zastavil, jakmile odstraníte příčinu; „Ukončit“ ho definitivně zastaví a ponechá, co bylo naimportováno.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 754
+// src/Import/DetailPage.php, row 816
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run." => "Dlouho na něm nepracoval žádný krok - ověřte, že cron spouští frontu úloh a že jeho kola jsou dost dlouhá na jeden krok (TOEXECUTE_ALLOWED_TIME v config.php). Tlačítko „Pokračovat“ ho hned zkusí znovu, tlačítko „Ukončit“ ho natrvalo zastaví a ponechá, co se naimportovalo. Příští nahrání souboru tento běh nahradí.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 755
+// src/Import/DetailPage.php, row 817
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run." => "Už dlouho na něm nepracoval žádný krok - ověřte, že cron spouští frontu úloh a že její kola jsou na krok dost dlouhá (TOEXECUTE_ALLOWED_TIME v config.php). „Pokračovat“ to teď zkusí znovu; „Ukončit“ ho definitivně zastaví a ponechá, co bylo naimportováno. Plánované spuštění importu ho ukončí a zahájí nový běh.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 756
+// src/Import/DetailPage.php, row 818
 "A step is working now." => "Právě pracuje krok.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 758
+// src/Import/DetailPage.php, row 820
 "Waiting to try again at %1 after 1 failed try." => "Čeká na nový pokus v %1 po 1 neúspěšném pokusu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 759
+// src/Import/DetailPage.php, row 821
 "Waiting to try again at %1 after %2 failed tries." => "Čeká na nový pokus v %1 po %2 neúspěšných pokusech.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 760
+// src/Import/DetailPage.php, row 822
 "Waiting to try again at %1." => "Čeká na nový pokus v %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 762, 1019
+// src/Import/DetailPage.php, row 824, 1081
 "Its last step may still be working." => "Jeho poslední krok možná ještě běží.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 763
+// src/Import/DetailPage.php, row 825
 "Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once." => "Jeho poslední krok se zastavil před dokončením. Fronta úloh ho zkusí znovu do %1 minut; „Zkusit hned“ to udělá okamžitě.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 772
+// src/Import/DetailPage.php, row 834
 "Its next step waits in the task queue until %1." => "Jeho další krok čeká ve frontě úloh do %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 772
+// src/Import/DetailPage.php, row 834
 "Its next step waits in the task queue." => "Jeho další krok čeká ve frontě úloh.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 790
+// src/Import/DetailPage.php, row 852
 "Planned tasks start it only once Enabled is ticked (Edit in the list of imports)." => "Naplánované úlohy ho spustí, až bude zaškrtnuto „Povoleno“ („Editace“ v seznamu importů).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 797
+// src/Import/DetailPage.php, row 859
 "A planned task calls it, but none has a time to start it." => "Volá ho naplánovaná úloha, ale žádná nemá nastavený čas spuštění.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 798
+// src/Import/DetailPage.php, row 860
 "It runs only when you start it. To run it on a schedule, add a planned task." => "Běží, jen když ho spustíte. Pro spouštění podle plánu přidejte naplánovanou úlohu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 809
+// src/Import/DetailPage.php, row 871
 "Written by hand, a planned task starts it with %1." => "Ručně zapsaná naplánovaná úloha ho spustí pomocí %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 820
+// src/Import/DetailPage.php, row 882
 "Planned tasks need the Forms permission" => "Naplánované úlohy vyžadují oprávnění Formuláře", // ai 2026-10
 
-// src/Import/DetailPage.php, row 824
+// src/Import/DetailPage.php, row 886
 "Planned tasks: %1" => "Naplánované úlohy: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 825
+// src/Import/DetailPage.php, row 887
 "Planned tasks: %1, next %2" => "Naplánované úlohy: %1, příště %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 827, 842
+// src/Import/DetailPage.php, row 889, 904
 "Schedule" => "Naplánovat", // ai 2026-10
 
-// src/Import/DetailPage.php, row 830
+// src/Import/DetailPage.php, row 892
 "(does not start it now)" => "(teď ho nespouští)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 837
+// src/Import/DetailPage.php, row 899
 "next %1" => "příště %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 837
+// src/Import/DetailPage.php, row 899
 "no time set" => "bez nastaveného času", // ai 2026-10
 
-// src/Import/DetailPage.php, row 838
+// src/Import/DetailPage.php, row 900
 "save the task again to let it start the import" => "uložte úlohu znovu, aby mohla import spustit", // ai 2026-10
 
-// src/Import/DetailPage.php, row 839
+// src/Import/DetailPage.php, row 901
 "queued" => "ve frontě", // ai 2026-10
 
-// src/Import/DetailPage.php, row 839
+// src/Import/DetailPage.php, row 901
 "not queued" => "není ve frontě", // ai 2026-10
 
-// src/Import/DetailPage.php, row 857
+// src/Import/DetailPage.php, row 919
 "Import %1" => "Import %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 867
+// src/Import/DetailPage.php, row 929
 "mode set by an expression" => "režim určený výrazem", // ai 2026-10
 
-// src/Import/DetailPage.php, row 867
+// src/Import/DetailPage.php, row 929
 "unknown mode %1" => "neznámý režim %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 890, 897
+// src/Import/DetailPage.php, row 952, 959
 "Passed" => "V pořádku", // ai 2026-10
 
-// src/Import/DetailPage.php, row 890, 897
+// src/Import/DetailPage.php, row 952, 959
 // src/Mailbulk/StatsView.php, row 120
 "Failed" => "Selhalo", // ai 2026-10
 
-// src/Import/DetailPage.php, row 892
+// src/Import/DetailPage.php, row 954
 "Taken from the run list: the stream state holds no newer check result." => "Převzato ze seznamu běhů: stav proudů neobsahuje novější výsledek kontroly.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 895
+// src/Import/DetailPage.php, row 957
 "The stored result cannot be read." => "Uložený výsledek nelze přečíst.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 895
+// src/Import/DetailPage.php, row 957
 "Never checked" => "Nikdy nezkontrolováno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 917
+// src/Import/DetailPage.php, row 979
 "The mapping of the import cannot be read; no run starts until it is set again." => "Mapování importu nelze přečíst; dokud ho znovu nenastavíte, žádný běh se nespustí.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 924
+// src/Import/DetailPage.php, row 986
 "The mapping does not fit the slice; no run starts until it is fixed:" => "Mapování neodpovídá webíku; dokud ho neopravíte, žádný běh se nespustí:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 936
+// src/Import/DetailPage.php, row 998
 "The source is not set up yet." => "Zdroj zatím není nastaven.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 972
+// src/Import/DetailPage.php, row 1034
 "No stream is known yet - run the import or check the source first." => "Zatím není znám žádný proud - nejdřív spusťte import nebo zkontrolujte zdroj.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 976
+// src/Import/DetailPage.php, row 1038
 "One stream" => "Jeden proud", // ai 2026-10
 
-// src/Import/DetailPage.php, row 977
+// src/Import/DetailPage.php, row 1039
 "At most (items)" => "Nejvýše (článků)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 979
+// src/Import/DetailPage.php, row 1041
 "Dry run of the stream" => "Zkušební běh proudu", // ai 2026-10
 
-// src/Import/DetailPage.php, row 980
+// src/Import/DetailPage.php, row 1042
 "Run the stream" => "Spustit proud", // ai 2026-10
 
-// src/Import/DetailPage.php, row 993
+// src/Import/DetailPage.php, row 1055
 "Record the versions the source has now, as if they were imported? Streams that do not change afterwards will not be imported." => "Zaznamenat verze, které zdroj má teď, jako by byly naimportované? Proudy, které se pak nezmění, se importovat nebudou.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 994
+// src/Import/DetailPage.php, row 1056
 "Record the current state of the source" => "Zaznamenat aktuální stav zdroje", // ai 2026-10
 
-// src/Import/DetailPage.php, row 996
+// src/Import/DetailPage.php, row 1058
 "Saves the version each stream has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Uloží verzi, kterou má každý proud teď, aniž by cokoli importoval, takže „Spustit jen změněné“ pak vezme jen to, co se změní později. Použijte to, jen když data zdroje už ve webíku jsou.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1012
+// src/Import/DetailPage.php, row 1074
 "No run is open." => "Žádný běh není otevřený.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1018
+// src/Import/DetailPage.php, row 1080
 "Its step is working now." => "Jeho krok právě pracuje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1022
+// src/Import/DetailPage.php, row 1084
 "Try now" => "Zkusit hned", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1032
+// src/Import/DetailPage.php, row 1094
 "End the run for good? What it imported stays; the next run starts from the beginning." => "Definitivně ukončit běh? Co naimportoval, zůstane; další běh začne od začátku.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1100
+// src/Import/DetailPage.php, row 1162
 "The first item errors (%1)" => "První chyby článků (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1101, 1122
+// src/Import/DetailPage.php, row 1163, 1184
 "Job" => "Úloha", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1112
+// src/Import/DetailPage.php, row 1174
 "Skipped - the key came out empty (%1)" => "Přeskočeno - klíč vyšel prázdný (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1122
+// src/Import/DetailPage.php, row 1184
 "Source value" => "Hodnota ze zdroje", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1132
+// src/Import/DetailPage.php, row 1194
 "The filter kept no item of 1 job." => "Filtr neponechal žádný článek z 1 úlohy.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1132
+// src/Import/DetailPage.php, row 1194
 "The filter kept no item of %1 jobs." => "Filtr neponechal žádný článek z %1 úloh.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1133
+// src/Import/DetailPage.php, row 1195
 "If those items should be imported, check the filter in Mapping." => "Pokud se ty články mají importovat, zkontrolujte filtr v Mapování.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1142
+// src/Import/DetailPage.php, row 1204
 "The source went round in 1 stream; the rest of it was skipped." => "Zdroj se v 1 proudu zacyklil; jeho zbytek byl přeskočen.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1142
+// src/Import/DetailPage.php, row 1204
 "The source went round in %1 streams; the rest of each was skipped." => "Zdroj se zacyklil v %1 proudech; zbytek každého z nich byl přeskočen.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1143
+// src/Import/DetailPage.php, row 1205
 "The source pages wrongly or changed its paging; check the source, then run the import again." => "Zdroj stránkuje chybně nebo změnil stránkování; zkontrolujte zdroj a pak import spusťte znovu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1158
+// src/Import/DetailPage.php, row 1220
 "Remarks of the source (%1)" => "Poznámky zdroje (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1167
+// src/Import/DetailPage.php, row 1229
 "Remark" => "Poznámka", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1175
+// src/Import/DetailPage.php, row 1237
 "The dry run found no item to store." => "Zkušební běh nenašel žádný článek k uložení.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1177
+// src/Import/DetailPage.php, row 1239
 "What the dry run would store - the first %1 items" => "Co by zkušební běh uložil - první články (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1200
+// src/Import/DetailPage.php, row 1262
 "Last try failed:" => "Poslední pokus selhal:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1200
+// src/Import/DetailPage.php, row 1262
 "Error:" => "Chyba:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1201
+// src/Import/DetailPage.php, row 1263
 "At: %1" => "Kde: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1203
+// src/Import/DetailPage.php, row 1265
 "What to do:" => "Co dělat:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1213
+// src/Import/DetailPage.php, row 1275
 "Check the address of the source in its settings, then Continue or End the run." => "Zkontrolujte adresu zdroje v jeho nastavení a pak u běhu zvolte Pokračovat, nebo Ukončit.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1217
+// src/Import/DetailPage.php, row 1279
 "Fix the column mapping or the file so that the missing columns exist, then run Check source again." => "Opravte mapování sloupců nebo soubor tak, aby chybějící sloupce existovaly, a pak znovu spusťte Zkontrolovat zdroj.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1218
+// src/Import/DetailPage.php, row 1280
 "Check the key of the source in its settings, then run Check source." => "Zkontrolujte klíč zdroje v jeho nastavení a pak spusťte Zkontrolovat zdroj.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1219
+// src/Import/DetailPage.php, row 1281
 "Enter the key of the source again in its settings, then run Check source." => "Zadejte klíč zdroje v jeho nastavení znovu a pak spusťte Zkontrolovat zdroj.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1220
+// src/Import/DetailPage.php, row 1282
 "The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "Ke zdroji se nepodařilo připojit. Zkontrolujte jeho adresu v nastavení; pokud je správná, zvolte u běhu později Pokračovat.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1221
+// src/Import/DetailPage.php, row 1283
 "Correct the settings of the source, then run Check source." => "Opravte nastavení zdroje a pak spusťte Zkontrolovat zdroj.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1222
+// src/Import/DetailPage.php, row 1284
 "Choose a stream the source still has, then start the import again." => "Vyberte proud, který zdroj stále má, a pak import spusťte znovu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1223
+// src/Import/DetailPage.php, row 1285
 "Check that every mapped field exists in the slice, then start the import again." => "Ověřte, že každé mapované políčko ve webíku existuje, a pak import spusťte znovu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1224
+// src/Import/DetailPage.php, row 1286
 "Look the failure up in the log of import failures, then Continue or End the run." => "Vyhledejte chybu v logu chyb importu a pak u běhu zvolte Pokračovat, nebo Ukončit.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1225
+// src/Import/DetailPage.php, row 1287
 "Upload the file again in the right format; the next upload replaces this run." => "Nahrajte soubor znovu ve správném formátu; příští nahrání souboru tento běh nahradí.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1226
+// src/Import/DetailPage.php, row 1288
 "Continue the run later; if the database keeps refusing, tell its administrator." => "V běhu pokračujte později; pokud databáze bude dál odmítat, obraťte se na jejího správce.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1240
+// src/Import/DetailPage.php, row 1302
 "full run" => "úplný běh", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1241
+// src/Import/DetailPage.php, row 1303
 "one stream: %1" => "jeden proud: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1242
+// src/Import/DetailPage.php, row 1304
 "%1 streams" => "proudů: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1278
+// src/Import/DetailPage.php, row 1340
 "Baseline only" => "Jen zaznamenaný stav", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1278
+// src/Import/DetailPage.php, row 1340
 "Nothing imported yet. Run changed only takes what changes after this." => "Zatím nic nenaimportováno. Spustit jen změněné vezme jen to, co se změní potom.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1286, 1287
+// src/Import/DetailPage.php, row 1348, 1349
 "Imported with item errors" => "Naimportováno s chybami článků", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1286
+// src/Import/DetailPage.php, row 1348
 "1 item error in the run that imported it - see Runs." => "1 chyba článku v běhu, který ho naimportoval - viz Běhy.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1287
+// src/Import/DetailPage.php, row 1349
 "%1 item errors in the run that imported it - see Runs." => "Chyby článků (%1) v běhu, který ho naimportoval - viz Běhy.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1289
+// src/Import/DetailPage.php, row 1351
 "Imported" => "Naimportováno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1289
+// src/Import/DetailPage.php, row 1351
 "The source was asked again after the import." => "Zdroj byl po importu znovu dotázán.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1289
+// src/Import/DetailPage.php, row 1351
 "The source has not been asked since." => "Zdroj od té doby dotázán nebyl.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1293
+// src/Import/DetailPage.php, row 1355
 "Checked, not imported yet" => "Zkontrolováno, zatím nenaimportováno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1293
+// src/Import/DetailPage.php, row 1355
 "Run imports it; Run changed only too, as it has no version to compare." => "Spustit ho naimportuje; Spustit jen změněné také, protože nemá verzi k porovnání.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1294
+// src/Import/DetailPage.php, row 1356
 "Not seen yet" => "Zatím nezjištěno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1294
+// src/Import/DetailPage.php, row 1356
 "No run has imported or checked it." => "Žádný běh ho nenaimportoval ani nezkontroloval.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1307
+// src/Import/DetailPage.php, row 1369
 "%1 read" => "načteno %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1308
+// src/Import/DetailPage.php, row 1370
 "%1 new, %2 updated, %3 skipped" => "nových %1, aktualizovaných %2, přeskočených %3", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1309
+// src/Import/DetailPage.php, row 1371
 "%1 unchanged" => "beze změny: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1310
+// src/Import/DetailPage.php, row 1372
 "%1 filtered out" => "odfiltrováno %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1311
+// src/Import/DetailPage.php, row 1373
 "dry run - nothing stored" => "zkušební běh - nic neuloženo", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1311
+// src/Import/DetailPage.php, row 1373
 "all streams of the run together" => "všechny proudy běhu dohromady", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1330
+// src/Import/DetailPage.php, row 1392
 "None yet - an import records it" => "Zatím žádná - zaznamená ji import", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1331
+// src/Import/DetailPage.php, row 1393
 "None - the source gives no version" => "Žádná - zdroj verzi neuvádí", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1384
+// src/Import/DetailPage.php, row 1446
 "took %1" => "trvalo %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1384
+// src/Import/DetailPage.php, row 1446
 "took %1, working %2" => "trvalo %1, z toho práce %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1390
+// src/Import/DetailPage.php, row 1452
 "%1 s" => "%1 s", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1393
+// src/Import/DetailPage.php, row 1455
 "%1 min %2 s" => "%1 min %2 s", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1393, 1395
+// src/Import/DetailPage.php, row 1455, 1457
 // src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "%1 min", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1395
+// src/Import/DetailPage.php, row 1457
 // src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "%1 h", // ai 2026-10
 
@@ -11120,6 +11222,165 @@ return [
 
 // src/Import/Mapping.php, row 227
 "The mapping has a problem." => "Mapování má problém.", // ai 2026-10
+
+// src/Import/MappingEditor.php, row 436
+"Field of the slice" => "Políčko webíku", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 436
+"Result for the sample" => "Výsledek pro vzorek", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 438
+"The mapping fills no field of the slice yet. Add one below." => "Mapování zatím neplní žádné políčko webíku. Přidejte nějaké níže.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 445
+"Save mapping" => "Uložit mapování", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 447
+"A dry run and the items of the sample show the saved mapping - save the changes first." => "Zkušební běh i články vzorku ukazují uložené mapování – nejdřív uložte změny.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 496
+"do not import" => "neimportovat", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 496
+"column of the source" => "sloupec zdroje", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 496
+"fixed text" => "pevný text", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 496
+"expression" => "výraz",
+
+// src/Import/MappingEditor.php, row 496
+"expression, more values" => "výraz, více hodnot", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 499
+"keep as it is" => "ponechat beze změny", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 512
+// src/Optimize/CentralTokenColumn.php, row 67
+// src/Optimize/ViewListingColumns.php, row 81
+"Column" => "Sloupec", // ai 2026-11
+
+// src/Import/MappingEditor.php, row 515
+"Split by" => "Oddělovač", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 516
+"Store as" => "Uložit jako", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 516
+"text" => "text", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 518
+"From: %1" => "Odkud: %1", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 520
+"Key: %1" => "Klíč: %1", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 530
+"Not among the columns the dry run showed. If the source has no such column, the field is emptied." => "Není mezi sloupci, které ukázal zkušební běh. Pokud zdroj takový sloupec nemá, políčko se vyprázdní.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 550
+"Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them." => "Řádky, které tento formulář neupravuje. Uloží se beze změny; „Obnovit mapování ze zdroje“ je nahradí.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 569
+"Only insert new items; skip the existing ones" => "Jen vkládat nové články; existující přeskočit", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 569
+"Update existing items and insert new ones" => "Aktualizovat existující články a vkládat nové", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 569
+"Only update existing items" => "Jen aktualizovat existující články", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 574
+"As the source says" => "Podle zdroje", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 574
+"As the source says (%1)" => "Podle zdroje (%1)", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 575
+"Only among active items" => "Jen mezi aktuálními články", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 576
+"Everywhere but the trash" => "Všude kromě koše", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 577
+"As stored: %1" => "Jak je uloženo: %1", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 592
+"Check before storing" => "Kontrola před uložením", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 596
+"What the import does with the items by the key" => "Co import udělá s články podle klíče", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 597
+"Where the key looks" => "Kde klíč hledá", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 600
+"Leave out the items of the source for which this expression gives nothing or 0" => "Vynechat články zdroje, pro které tento výraz nedá nic nebo 0", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 601
+"Checks before storing (an expression each; an empty one is dropped)" => "Kontroly před uložením (každá jeden výraz; prázdná se vypustí)", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 602
+"Expression after a stream is imported" => "Výraz po importu proudu", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 630
+// src/Isds/Registry/Page.php, row 626
+"Choose a field" => "Zvolte políčko", // ai 2026-10
+
+// src/Import/MappingEditor.php, row 634, 635
+"Add field" => "Přidat políčko", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 636
+"The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet." => "Webík má mnoho políček, proto jsou uvedena jen namapovaná. Přidáním políčka se zatím nic neuloží.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 689
+"Source columns" => "Sloupce zdroje", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 693
+"This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Tento import čte nahraný soubor, proto tu zatím není žádný vzorek zdroje. Níže jsou sloupce, které mapování kopíruje.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 694
+"The columns of the source are not known yet. A dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "Sloupce zdroje zatím nejsou známy. Zkušební běh je načte i s ukázkovými hodnotami. Mapování lze napsat i bez něj, jen bez nabízených sloupců a výsledku pro vzorek.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 705
+"Item of the newest dry run" => "Článek posledního zkušebního běhu", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 707
+"The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now." => "Mapování nebo nastavení zdroje se od tohoto zkušebního běhu změnilo, proto zobrazený výsledek odpovídá tehdejšímu stavu. Spusťte zkušební běh znovu, abyste viděli aktuální výsledek.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 724
+"(a brace in the name: it cannot be written in an expression)" => "(složená závorka v názvu: nelze ho zapsat do výrazu)", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 725
+"(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)" => "(název obsahuje %1, což AA používá uvnitř výrazů: nelze ho zapsat do výrazu)", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 753
+"A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}." => "Kliknutím na sloupec ho vložíte do výrazu, v němž byl naposledy kurzor. Hodnota sloupce je text: nepředávejte ji příkazům, které text znovu čtou jako šablonu, například {expand:...} nebo parametrům {view...}.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 760
+"It would be stored." => "Uložil by se.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 761
+"It would stay unchanged: the stored item holds the same." => "Zůstal by beze změny: uložený článek obsahuje totéž.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 762
+"It would be skipped by the store mode." => "Způsob uložení by ho přeskočil.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 763
+"It would be skipped: its key came out empty." => "Přeskočil by se: jeho klíč vyšel prázdný.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 764
+"It would not be stored: it failed a check before storing." => "Neuložil by se: neprošel kontrolou před uložením.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 765
+"It would not be stored: it could not be completed for storing." => "Neuložil by se: nepodařilo se ho doplnit pro uložení.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 766
+"It would not be stored: storing failed, or it is a duplicate that is skipped." => "Neuložil by se: uložení selhalo, nebo jde o duplikát, který se přeskakuje.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 767
+"It would not be stored: %1" => "Neuložil by se: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 60
 "Finished with item errors" => "Dokončeno s chybami článků", // ai 2026-10
@@ -11976,9 +12237,6 @@ return [
 
 // src/Isds/Registry/Page.php, row 616
 "Saving changes only these settings, never the items." => "Uložením se mění jen toto nastavení, nikdy články.", // ai 2026-10
-
-// src/Isds/Registry/Page.php, row 626
-"Choose a field" => "Zvolte políčko", // ai 2026-10
 
 // src/Isds/Registry/Page.php, row 626
 "None" => "Žádné", // ai 2026-10
@@ -12936,10 +13194,6 @@ return [
 
 // src/Optimize/CentralTokenColumn.php, row 66
 "Central cannot keep the login tokens" => "Central nemůže uchovávat přihlašovací tokeny", // ai 2026-11
-
-// src/Optimize/CentralTokenColumn.php, row 67
-// src/Optimize/ViewListingColumns.php, row 81
-"Column" => "Sloupec", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 67
 "Bytes" => "Bajty", // ai 2026-11

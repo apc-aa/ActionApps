@@ -20,7 +20,6 @@ return [
 "owner" => "Vlasnik",
 "sender" => "Pošiljatelj/ica",
 "class" => "Kategorija",
-"text" => "Tekst",
 "time" => "vrijeme",
 "content" => "sadržaj",
 "function" => "funkcija",
@@ -34,6 +33,8 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Ponovno postaviti mapiranje iz izvora? Mapiranje, ključna polja, način spremanja, provjera valjanosti, izraz nakon toka i filtar zamijenit će se onim što daje izvor.", // ai 2026-10
+// "Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "Ponovno postavlja mapiranje, ključna polja, način spremanja, provjeru valjanosti, izraz nakon toka i filtar onako kako ih izvor daje za spremljene postavke. Novo mapiranje odbacuje ono što je uvoz znao o tokovima, pa će ih sljedeće pokretanje sve ponovno učitati. Nije dopušteno dok je pokretanje otvoreno, zaustavljeno greškom ili se još završava.", // ai 2026-10
 // "The views of this slice now work only inside pages." => "Pogledi ove stranice sada rade samo unutar web-stranica.", // ai 2026-11
 // "The views of this slice are shown by their own addresses again." => "Pogledi ove stranice ponovno se prikazuju na svojim adresama.", // ai 2026-11
 // "only inside pages" => "samo unutar web-stranica", // ai 2026-11
@@ -539,7 +540,7 @@ return [
 
 // admin/aa_cron.php, row 47
 // src/AA_Plannedtask.php, row 82, 182
-// src/Import/Definition.php, row 136, 164
+// src/Import/Definition.php, row 142, 170
 // src/Optimize/CheckCron.php, row 69
 "Last run" => "Zadnje pokretanje", // ai 2026-06
 
@@ -645,7 +646,7 @@ return [
 // central/installapp.php, row 139, 140
 // central/optimize.php, row 76
 // modules/jump/modedit.php, row 91
-// src/Import/DetailPage.php, row 548
+// src/Import/DetailPage.php, row 610
 // src/Isds/Registry/Page.php, row 323
 "The form has expired; reload the page and try again." => "Obrazac je istekao; ponovno učitajte stranicu i pokušajte ponovno.", // ai 2026-10
 
@@ -1442,7 +1443,7 @@ return [
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
 // include/stringexpand.php, row 99
-// src/Import/DetailPage.php, row 1101, 1167
+// src/Import/DetailPage.php, row 1163, 1229
 // src/Optimize/CheckImports.php, row 249, 251
 "Code" => "Kod", // ai 2026-06
 
@@ -1520,7 +1521,7 @@ return [
 // admin/discedit.php, row 170
 // admin/related_sel.php, row 170
 // admin/se_views.php, row 161
-// src/Import/DetailPage.php, row 337
+// src/Import/DetailPage.php, row 399
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
 "Actions" => "Akcije",
@@ -1641,6 +1642,7 @@ return [
 // include/menu.php, row 192
 // include/menu_util.php, row 122
 // src/Central/FindingText.php, row 416
+// src/Import/DetailConfig.php, row 542
 // src/Module/Poll/Menu.php, row 61
 "Active" => "Aktivan",
 
@@ -2020,6 +2022,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
+// src/Import/MappingEditor.php, row 436
 // src/Search/ConditionsInput.php, row 36, 64
 "Value" => "Vrijednost",
 
@@ -2184,6 +2187,7 @@ return [
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
 // include/searchlib.php, row 136
+// src/Import/MappingEditor.php, row 513
 // src/Util/Note.php, row 63
 "Text" => "Tekst",
 
@@ -2198,7 +2202,7 @@ return [
 
 // admin/se_csv_import.php, row 278
 // include/scroller.php, row 86
-// src/Import/DetailPage.php, row 453
+// src/Import/DetailPage.php, row 515
 "Next" => "Slijedeći",
 
 // admin/se_csv_import2.php, row 205
@@ -2249,6 +2253,7 @@ return [
 // admin/se_csv_import2.php, row 448
 // admin/se_filters.php, row 186
 // admin/se_mapping.php, row 178
+// src/Import/MappingEditor.php, row 436
 "From" => "Od",
 
 // admin/se_csv_import2.php, row 449
@@ -2256,7 +2261,7 @@ return [
 // include/metabase.class.php, row 1643
 // include/statestore.php, row 1146, 1483
 // src/AA_Plannedtask.php, row 182
-// src/Import/Definition.php, row 136, 166
+// src/Import/Definition.php, row 142, 172
 // src/Import/DetailCatalog.php, row 170
 // src/Optimize/CheckIsdsAccounts.php, row 203
 "Action" => "Akcija",
@@ -2344,7 +2349,7 @@ return [
 "An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "Uvoz puni stranicu podacima iz drugog izvora, odmah ili planiranim zadatkom. Gumb „Pokrenite“ ga započinje; uvoz se zatim izvodi u pozadini, a njegov detalj prikazuje tijek.", // ai 2026-10
 
 // admin/se_dataimports.php, row 76
-// src/Import/DetailPage.php, row 556
+// src/Import/DetailPage.php, row 618
 "No such run of this import." => "Takvo pokretanje ovog uvoza ne postoji.", // ai 2026-10
 
 // admin/se_dataimports.php, row 84
@@ -2380,11 +2385,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
+// src/Import/DetailConfig.php, row 542
 "Pending" => "Na čekanju",
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
+// src/Import/DetailConfig.php, row 542
 "Expired" => "Isteklo",
 
 // admin/se_export.php, row 134
@@ -2393,11 +2400,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
+// src/Import/DetailConfig.php, row 542
 "Holding" => "Na čekanju", // ai 2026-06
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
+// src/Import/DetailConfig.php, row 542
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Smeće",
 
@@ -2780,7 +2789,7 @@ return [
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
 // include/logs.php, row 641
-// src/Import/DetailConfig.php, row 361
+// src/Import/DetailConfig.php, row 553
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Postavke",
 
@@ -2912,8 +2921,8 @@ return [
 // admin/se_inter_import.php, row 103
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 283
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailConfig.php, row 394
+// src/Import/DetailPage.php, row 463
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Util/Note.php, row 64
@@ -3305,6 +3314,7 @@ return [
 // include/formutil.php, row 1274
 // include/transformation.class.php, row 193, 382, 455, 549, 739
 // include/widget.class.php, row 664
+// src/Import/MappingEditor.php, row 516
 "HTML" => "",
 
 // admin/se_profile.php, row 231
@@ -3477,6 +3487,7 @@ return [
 "AA expression (optional)" => "AA izraz (neobavezno)", // ai 2026-11
 
 // admin/se_showif.php, row 171
+// src/Import/MappingEditor.php, row 514
 // src/Optimize/ImgMeasuring.php, row 54
 "Expression" => "Izraz", // ai 2026-10
 
@@ -3703,7 +3714,7 @@ return [
 
 // admin/se_view.php, row 583
 // include/menu_util.php, row 632
-// src/Import/Definition.php, row 87
+// src/Import/Definition.php, row 91
 "Settings" => "Podešavanje",
 
 // admin/se_view.php, row 594
@@ -3764,7 +3775,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1825, 1832
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Novi",
@@ -4257,7 +4268,8 @@ return [
 "Import into this slice - whatever file says" => "Uvezite u ovu stranicu",
 
 // admin/sliceimp.php, row 478
-// src/Import/DetailPage.php, row 327
+// src/Import/DetailPage.php, row 389
+// src/Import/MappingEditor.php, row 446
 "Dry run" => "Probno pokretanje", // ai 2026-06
 
 // admin/sliceimp.php, row 480
@@ -4645,8 +4657,8 @@ return [
 
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
-// src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 386
+// src/Import/Definition.php, row 97
+// src/Import/DetailConfig.php, row 580
 "Filter" => "Filtar", // ai 2026-06
 
 // admin/write_mail.php, row 203
@@ -4914,8 +4926,8 @@ return [
 // central/installapp.php, row 451
 // include/feeding.php, row 452, 488
 // include/logs.php, row 1218
-// src/Import/Definition.php, row 86, 114
-// src/Import/DetailConfig.php, row 172, 186
+// src/Import/Definition.php, row 90, 120
+// src/Import/DetailConfig.php, row 279, 293
 // src/Optimize/CheckImports.php, row 186, 188
 // src/Widget/RichtextMarkup.php, row 84
 "Source" => "Izvor", // ai 2026-06
@@ -5425,13 +5437,13 @@ return [
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 312
-// src/Import/DetailPage.php, row 1013, 1022
+// src/Import/DetailPage.php, row 1075, 1084
 // src/Mailbulk/Gate.php, row 468
 "Continue" => "Nastavite", // ai 2026-06
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 313
-// src/Import/DetailPage.php, row 1033
+// src/Import/DetailPage.php, row 1095
 "End" => "Završite", // ai 2026-10
 
 // central/installapp.php, row 1437, 1472
@@ -5520,7 +5532,7 @@ return [
 
 // central/optimize.php, row 276
 // include/logs.php, row 802
-// src/Import/DetailPage.php, row 353
+// src/Import/DetailPage.php, row 415
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
 // src/Optimize/CheckInstallRuns.php, row 54
@@ -5552,7 +5564,7 @@ return [
 
 // central/optimize.php, row 319
 // include/logs.php, row 1100
-// src/Import/DetailPage.php, row 1101
+// src/Import/DetailPage.php, row 1163
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Poruka", // ai 2026-06
 
@@ -6137,7 +6149,7 @@ return [
 "Level count" => "Broj razine",
 
 // include/constedit_util.php, row 137, 140
-// src/Import/Definition.php, row 141
+// src/Import/Definition.php, row 147
 "Select" => "Odaberite",
 
 // include/constedit_util.php, row 599
@@ -7224,7 +7236,7 @@ return [
 "Checks" => "Provjere", // ai 2026-10
 
 // include/logs.php, row 800, 831
-// src/Import/DetailPage.php, row 324, 391, 864
+// src/Import/DetailPage.php, row 386, 453, 926
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 // src/Optimize/CheckMailbulkRuns.php, row 90
@@ -7320,13 +7332,13 @@ return [
 "Collection" => "Zbirka", // ai 2026-06
 
 // include/logs.php, row 1128, 1179, 1191, 1326
-// src/Import/Definition.php, row 155
+// src/Import/Definition.php, row 161
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Detalj", // ai 2026-06
 
 // include/logs.php, row 1178
-// src/Import/Definition.php, row 136, 163
+// src/Import/Definition.php, row 142, 169
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Status", // ai 2026-10
 
@@ -7340,7 +7352,7 @@ return [
 "Errors" => "Greške", // ai 2026-06
 
 // include/logs.php, row 1245
-// src/Import/DetailPage.php, row 353
+// src/Import/DetailPage.php, row 415
 "Outcome" => "Ishod", // ai 2026-06
 
 // include/logs.php, row 1261
@@ -7454,8 +7466,8 @@ return [
 "Filters" => "Filteri",
 
 // include/menu.php, row 159
-// src/Import/Definition.php, row 88
-// src/Import/DetailConfig.php, row 351
+// src/Import/Definition.php, row 92
+// src/Import/DetailConfig.php, row 476, 485
 "Mapping" => "Mapiranje",
 
 // include/menu.php, row 160
@@ -7511,7 +7523,7 @@ return [
 
 // include/menu.php, row 224
 // include/menu_util.php, row 96
-// src/Import/Definition.php, row 136, 162
+// src/Import/Definition.php, row 142, 168
 // src/Import/UploadPage.php, row 297
 // src/Optimize/CheckImportStores.php, row 53
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
@@ -7673,6 +7685,7 @@ return [
 "Collapse / expand menu" => "Sažmite / proširite izbornik", // ai 2026-06
 
 // include/metabase.class.php, row 1638
+// src/Import/MappingEditor.php, row 599
 "More" => "Više", // ai 2026-06
 
 // include/mlx.php, row 385
@@ -7722,7 +7735,7 @@ return [
 "Array returned" => "Vraćen niz", // ai 2026-06
 
 // include/scroller.php, row 87
-// src/Import/DetailPage.php, row 451
+// src/Import/DetailPage.php, row 513
 "Previous" => "Prethodni",
 
 // include/scroller.php, row 306
@@ -8363,7 +8376,7 @@ return [
 "No translations specified." => "Nisu navedeni prijevodi.", // ai 2026-06
 
 // include/transformation.class.php, row 741
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 "Unchanged" => "Nepromijenjeno", // ai 2026-06
 
 // include/transformation.class.php, row 758
@@ -10207,107 +10220,117 @@ return [
 // src/IO/OnPageChanger.php, row 55
 "No permission - no user is authenticated. Try to relogin, please." => "Nema dozvole - nijedan korisnik nije prijavljen. Pokušajte se ponovno prijaviti.", // ai 2026-06
 
-// src/Import/Definition.php, row 89
-// src/Import/DetailConfig.php, row 382
+// src/Import/Definition.php, row 93
+// src/Import/DetailConfig.php, row 575
 "Key fields" => "Ključna polja", // ai 2026-10
 
-// src/Import/Definition.php, row 90
-// src/Import/DetailConfig.php, row 383
+// src/Import/Definition.php, row 94
+// src/Import/DetailConfig.php, row 577
 "Store mode" => "Način spremanja", // ai 2026-10
 
-// src/Import/Definition.php, row 91
-// src/Import/DetailConfig.php, row 384
+// src/Import/Definition.php, row 95
+// src/Import/DetailConfig.php, row 578
 "Validation" => "Validacija", // ai 2026-10
 
-// src/Import/Definition.php, row 92
-// src/Import/DetailConfig.php, row 385
+// src/Import/Definition.php, row 96
+// src/Import/DetailConfig.php, row 579
 "After a stream" => "Nakon toka", // ai 2026-10
 
-// src/Import/Definition.php, row 94
+// src/Import/Definition.php, row 98
 // src/Optimize/CheckImports.php, row 225
 "Enabled" => "Uključeno", // ai 2026-10
 
-// src/Import/Definition.php, row 114
+// src/Import/Definition.php, row 99
+"Mapping edited" => "Mapiranje uređeno ručno", // ai 2026-12
+
+// src/Import/Definition.php, row 100
+// src/Import/DetailConfig.php, row 576
+"Key looks in" => "Ključ traži u", // ai 2026-12
+
+// src/Import/Definition.php, row 120
 "The source is changed in the import detail." => "Izvor se mijenja u detalju uvoza.", // ai 2026-10
 
-// src/Import/Definition.php, row 130
+// src/Import/Definition.php, row 136
 "The slice has no import yet." => "Stranica još nema uvoz.", // ai 2026-10
 
-// src/Import/Definition.php, row 136, 165
+// src/Import/Definition.php, row 142, 171
 "Next plan" => "Sljedeće izvođenje", // ai 2026-10
 
-// src/Import/Definition.php, row 372
-// src/Import/DetailPage.php, row 790, 796
+// src/Import/Definition.php, row 378
+// src/Import/DetailPage.php, row 852, 858
 "Not planned" => "Nije planirano", // ai 2026-10
 
-// src/Import/Definition.php, row 375
+// src/Import/Definition.php, row 381
 "Not planned - no task starts it" => "Nije planirano – nijedan zadatak ga ne pokreće", // ai 2026-10
 
-// src/Import/Definition.php, row 428
+// src/Import/Definition.php, row 434
 "The import needs a name." => "Uvoz mora imati naziv.", // ai 2026-10
 
-// src/Import/Definition.php, row 432
+// src/Import/Definition.php, row 438
 "The name of an import may not contain a colon (:) or look like an id." => "Naziv uvoza ne smije sadržavati dvotočku (:) niti izgledati kao id.", // ai 2026-10
 
-// src/Import/Definition.php, row 435
+// src/Import/Definition.php, row 441
 "Another import of the slice has this name." => "Drugi uvoz stranice već ima taj naziv.", // ai 2026-10
 
-// src/Import/Definition.php, row 443
+// src/Import/Definition.php, row 449
 "Change the source in the import detail." => "Izvor promijenite u detalju uvoza.", // ai 2026-10
 
-// src/Import/Definition.php, row 451
-// src/Import/DetailPage.php, row 593
+// src/Import/Definition.php, row 457
+// src/Import/DetailPage.php, row 655
 "Imports cannot run here: their database tables (object_text, toexecute) do not support transactions (InnoDB)." => "Uvozi se ovdje ne mogu pokretati: njihove tablice baze podataka (object_text, toexecute) ne podržavaju transakcije (InnoDB).", // ai 2026-10
 
-// src/Import/Definition.php, row 460
+// src/Import/Definition.php, row 466
 "The mapping of the import is not valid." => "Mapiranje uvoza nije valjano.", // ai 2026-10
 
-// src/Import/Definition.php, row 482
+// src/Import/Definition.php, row 488
 "The import source refused these settings: %1" => "Izvor uvoza odbio je ove postavke: %1", // ai 2026-10
 
-// src/Import/Definition.php, row 482
+// src/Import/Definition.php, row 488
 "The setting \"%1\" of the import source is not valid: %2" => "Postavka „%1“ izvora uvoza nije valjana: %2", // ai 2026-11
 
-// src/Import/Definition.php, row 485
+// src/Import/Definition.php, row 491
 "Only a user who manages the feeding of the slice may change its imports." => "Uvoze stranice smije mijenjati samo korisnik koji upravlja razmjenom sadržaja te stranice.", // ai 2026-10
 
-// src/Import/Definition.php, row 486
+// src/Import/Definition.php, row 492
 "This import uses API keys, so only a superadmin may change or delete it." => "Ovaj uvoz koristi API ključeve, pa ga smije mijenjati ili brisati samo superadmin.", // ai 2026-10
 
-// src/Import/Definition.php, row 487
+// src/Import/Definition.php, row 493
 "Only a superadmin may add or change an import from this source." => "Uvoz iz ovog izvora može dodati ili mijenjati samo superadministrator.", // ai 2026-12
 
-// src/Import/Definition.php, row 488
+// src/Import/Definition.php, row 494
 "The import was not saved - it is not an import of this slice." => "Uvoz nije spremljen – to nije uvoz ove stranice.", // ai 2026-10
 
-// src/Import/Definition.php, row 489
-// src/Import/DetailPage.php, row 594
+// src/Import/Definition.php, row 495
+// src/Import/DetailPage.php, row 656
 "The import source is not available." => "Izvor uvoza nije dostupan.", // ai 2026-10
 
-// src/Import/Definition.php, row 490
+// src/Import/Definition.php, row 496
 "The import source did not give its mapping." => "Izvor uvoza nije dao svoje mapiranje.", // ai 2026-10
 
-// src/Import/Definition.php, row 491
+// src/Import/Definition.php, row 497
 "The mapping of the import does not fit the slice." => "Mapiranje uvoza ne odgovara stranici.", // ai 2026-10
 
-// src/Import/Definition.php, row 492
-// src/Import/DetailPage.php, row 596
+// src/Import/Definition.php, row 498
+// src/Import/DetailPage.php, row 658
 "A setting of the import source is not valid." => "Postavka izvora uvoza nije valjana.", // ai 2026-10
 
-// src/Import/Definition.php, row 492
+// src/Import/Definition.php, row 498
 "The setting \"%1\" of the import source is not valid." => "Postavka „%1“ izvora uvoza nije valjana.", // ai 2026-10
 
-// src/Import/Definition.php, row 493
-// src/Import/DetailPage.php, row 597
+// src/Import/Definition.php, row 499
+// src/Import/DetailPage.php, row 659
 "The settings name a slice whose feeding you do not manage." => "Postavke navode stranicu čijom razmjenom sadržaja ne upravljate.", // ai 2026-10
 
-// src/Import/Definition.php, row 493
+// src/Import/Definition.php, row 499
 "The setting \"%1\" names a slice whose feeding you do not manage." => "Postavka „%1“ navodi stranicu čijom razmjenom sadržaja ne upravljate.", // ai 2026-10
 
-// src/Import/Definition.php, row 494
+// src/Import/Definition.php, row 500
 "The settings of the import changed meanwhile. Reload the page and set them again." => "Postavke uvoza su se u međuvremenu promijenile. Ponovno učitajte stranicu i ponovno ih postavite.", // ai 2026-10
 
-// src/Import/Definition.php, row 495
+// src/Import/Definition.php, row 501
+"The stored mapping of the import cannot be read. Reset it from the source." => "Spremljeno mapiranje uvoza ne može se pročitati. Ponovno ga postavite iz izvora.", // ai 2026-12
+
+// src/Import/Definition.php, row 502
 "The import source refused these settings." => "Izvor uvoza odbio je ove postavke.", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 33
@@ -10371,7 +10394,7 @@ return [
 "Renamed at the source" => "Preimenovano u izvoru", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141, 170
-// src/Import/DetailPage.php, row 401, 1101, 1122
+// src/Import/DetailPage.php, row 463, 1163, 1184
 "Stream" => "Tok", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141
@@ -10387,11 +10410,12 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Zapisa na ovoj stranici popisa koji se ne mogu dodati ni ažurirati: %1; razlog: %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 283
+// src/Import/DetailConfig.php, row 394
+// src/Import/MappingEditor.php, row 436
 "Key" => "Ključ", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 "Updated" => "Ažurirano", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -10406,714 +10430,791 @@ return [
 // src/Import/DetailCatalog.php, row 208
 "Catalog of the source" => "Katalog izvora", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 119
-"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "Mapiranje je ponovno postavljeno iz izvora. Odbačeno je ono što je uvoz znao o tokovima - verzije, vremena uvoza i posljednja provjera izvora - pa će ih sljedeće pokretanje sve ponovno učitati.", // ai 2026-10
+// src/Import/DetailConfig.php, row 102
+"The form did not arrive whole, so nothing was saved. The server takes at most %1 inputs of a form (max_input_vars of PHP), and a mapping of many rows has more - then the administrator of the server has to raise the limit. Otherwise reload the page and try again." => "Obrazac nije stigao cijeli, pa ništa nije spremljeno. Poslužitelj prima najviše %1 unosa obrasca (max_input_vars u PHP-u), a mapiranje s mnogo redaka ima ih više - tada administrator poslužitelja mora povećati ograničenje. Inače ponovno učitajte web-stranicu i pokušajte ponovno.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 103
+"The stored mapping cannot be read. Reset it from the source." => "Spremljeno mapiranje ne može se pročitati. Ponovno ga postavite iz izvora.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 104
+"The form sent something it does not offer, so nothing was saved. Reload the page and try again." => "Obrazac je poslao nešto što ne nudi, pa ništa nije spremljeno. Ponovno učitajte web-stranicu i pokušajte ponovno.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 106
+"Where the key looks is not a choice of the form." => "Odabrano mjesto gdje ključ traži nije među ponuđenima u obrascu.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 107
+"A row takes its value from a column of the source, but names no column." => "Redak uzima vrijednost iz stupca izvora, ali ne navodi nijedan stupac.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 108
+"The mapping is too long to be stored. Shorten its longest texts or expressions." => "Mapiranje je predugo za spremanje. Skratite njegove najdulje tekstove ili izraze.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 109
+"A row with more values does not say what splits them." => "Redak s više vrijednosti ne navodi čime su odvojene.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 110
+"%1 is not valid UTF-8 text, so nothing was saved. Type it again." => "%1 nije valjan UTF-8 tekst, pa ništa nije spremljeno. Upišite tekst ponovno.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 111
+"%1 holds a character the database may not store, such as an emoji, so nothing was saved. Remove it." => "%1 sadrži znak koji baza podataka možda ne može spremiti, npr. emoji, pa ništa nije spremljeno. Uklonite ga.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 120
-"The mapping is the same as the source gives - nothing changed." => "Mapiranje je isto kao ono koje daje izvor - ništa se nije promijenilo.", // ai 2026-10
+"The filter" => "Filtar", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 121, 122
-"The mapping was not reset:" => "Mapiranje nije ponovno postavljeno:", // ai 2026-10
+// src/Import/DetailConfig.php, row 121
+"The expression after a stream" => "Izraz nakon toka", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 122
+"A check before storing" => "Provjera prije spremanja", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 123
+"A value of field %1" => "Vrijednost polja %1", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 207
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again. What the import knew of the streams stays." => "Mapiranje je već onakvo kakvo ga daje izvor, pa je uklonjena samo oznaka ručno uređenog mapiranja: nove postavke izvora ponovno će ga mijenjati. Ono što je uvoz znao o tokovima ostaje.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 208
+"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "Mapiranje je ponovno postavljeno iz izvora. Odbačeno je ono što je uvoz znao o tokovima - verzije, vremena uvoza i posljednja provjera izvora - pa će ih sljedeće pokretanje sve ponovno učitati.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 209
+"The mapping is the same as the source gives - nothing changed." => "Mapiranje je isto kao ono koje daje izvor - ništa se nije promijenilo.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 210, 211
+"The mapping was not reset:" => "Mapiranje nije ponovno postavljeno:", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 212
+"The mapping is saved. New settings of the source no longer change it. What the import knew of the streams is dropped, so the next run reads them all again." => "Mapiranje je spremljeno. Nove postavke izvora više ga ne mijenjaju. Ono što je uvoz znao o tokovima odbačeno je, pa će ih sljedeće izvođenje sve ponovno pročitati.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 213
+"The mapping is the same as stored - nothing changed." => "Mapiranje je jednako spremljenom - ništa se nije promijenilo.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 217
+"The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended, and what the import knew of the streams is dropped." => "Postavke su spremljene; ručno uređeno mapiranje ostaje kakvo jest. Ako je izvođenje bilo otvoreno, završeno je, a ono što je uvoz znao o tokovima odbačeno je.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 218
 "The settings are saved and the mapping is set again from the source. If a run was open, it is ended, and what the import knew of the streams is dropped." => "Postavke su spremljene i mapiranje je ponovno postavljeno iz izvora. Ako je pokretanje bilo otvoreno, završeno je, a odbačeno je ono što je uvoz znao o tokovima.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 124
+// src/Import/DetailConfig.php, row 219
 "The settings are the same as stored - nothing changed." => "Postavke su iste kao spremljene - ništa se nije promijenilo.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 125
+// src/Import/DetailConfig.php, row 220
 // src/Isds/Registry/Page.php, row 326
 "The settings were not saved:" => "Postavke nisu spremljene:", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 127
+// src/Import/DetailConfig.php, row 222
 "Choose a source." => "Odaberite izvor.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 138, 162
+// src/Import/DetailConfig.php, row 232
+"The mapping was changed meanwhile, so it was not saved. The form shows what you sent: check it against the change and save again." => "Mapiranje je u međuvremenu promijenjeno, pa nije spremljeno. Obrazac prikazuje ono što ste poslali: usporedite to s promjenom i spremite ponovno.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 233, 234
+"The mapping was not saved:" => "Mapiranje nije spremljeno:", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 233
+"The form keeps what you sent." => "Obrazac zadržava ono što ste poslali.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 245, 269
 "Settings of the source" => "Postavke izvora", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 142
+// src/Import/DetailConfig.php, row 249
 "Planned starts still run with the stored settings; to run the import by hand, change them in %1 below." => "Planirana pokretanja i dalje koriste spremljene postavke; ako želite uvoz pokrenuti ručno, promijenite ih u %1 niže.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 144
+// src/Import/DetailConfig.php, row 251
 "Change the settings or the source in %1 below." => "Promijenite postavke ili izvor u %1 niže.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 172
+// src/Import/DetailConfig.php, row 279
 "No other source is available." => "Nijedan drugi izvor nije dostupan.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 176
+// src/Import/DetailConfig.php, row 283
 "(current)" => "(trenutni)", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 187
+// src/Import/DetailConfig.php, row 294
 "Show its settings" => "Prikažite njegove postavke", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 188
+// src/Import/DetailConfig.php, row 295
 "Keep the current source" => "Zadržite trenutni izvor", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 197
+// src/Import/DetailConfig.php, row 304
 "This source is not available, so its settings cannot be shown. Choose another source above." => "Ovaj izvor nije dostupan, pa se njegove postavke ne mogu prikazati. Odaberite drugi izvor gore.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 205
+// src/Import/DetailConfig.php, row 312
 "The stored settings cannot be read; saving the form stores them again." => "Spremljene postavke ne mogu se pročitati; spremanjem obrasca ponovno će se spremiti.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 210
+// src/Import/DetailConfig.php, row 317
 "The source did not describe its settings, so they cannot be changed now." => "Izvor nije opisao svoje postavke, pa se sada ne mogu mijenjati.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 215
+// src/Import/DetailConfig.php, row 322
 "You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source." => "Mijenjate izvor iz %1 u %2. Spremanje završava otvoreno pokretanje, odbacuje ono što uvoz zna o tokovima i katalogu te preuzima mapiranje iz novog izvora.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 216
+// src/Import/DetailConfig.php, row 323
 "Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source." => "Promijeniti izvor? Otvoreno pokretanje završava, odbacuje se ono što uvoz zna o tokovima, a mapiranje se preuzima iz novog izvora.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 217
+// src/Import/DetailConfig.php, row 324
 "Change the source and save" => "Promijenite izvor i spremite", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 219
-"Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "Spremanje promijenjenih postavki završava otvoreno pokretanje, odbacuje ono što uvoz zna o tokovima i katalogu te ponovno postavlja mapiranje iz izvora. Nepromijenjene postavke ništa ne mijenjaju.", // ai 2026-10
+// src/Import/DetailConfig.php, row 326
+"The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\". Saving changed settings ends the open run and drops what the import knows of the streams and the catalog. Unchanged settings change nothing." => "Mapiranje je uređeno ručno, pa ga postavke više ne mijenjaju - za mapiranje ih koristi samo „Ponovno postavite mapiranje iz izvora“. Spremanje promijenjenih postavki završava otvoreno izvođenje i odbacuje ono što uvoz zna o tokovima i katalogu. Nepromijenjene postavke ništa ne mijenjaju.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 220
-"Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "Spremiti postavke? Ako su se promijenile, otvoreno pokretanje završava, odbacuje se ono što uvoz zna o tokovima, a mapiranje se ponovno postavlja iz izvora.", // ai 2026-10
+// src/Import/DetailConfig.php, row 327
+"Save the settings? If they changed, the open run ends and what the import knows of the streams is dropped; the mapping edited by hand stays." => "Spremiti postavke? Ako su se promijenile, otvoreno izvođenje završava i odbacuje se ono što uvoz zna o tokovima; ručno uređeno mapiranje ostaje.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 221
+// src/Import/DetailConfig.php, row 328, 332
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Spremite postavke", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 264
+// src/Import/DetailConfig.php, row 330
+"Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "Spremanje promijenjenih postavki završava otvoreno pokretanje, odbacuje ono što uvoz zna o tokovima i katalogu te ponovno postavlja mapiranje iz izvora. Nepromijenjene postavke ništa ne mijenjaju.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 331
+"Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "Spremiti postavke? Ako su se promijenile, otvoreno pokretanje završava, odbacuje se ono što uvoz zna o tokovima, a mapiranje se ponovno postavlja iz izvora.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 375
 "The source has no settings." => "Izvor nema postavki.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 275
+// src/Import/DetailConfig.php, row 386
 "Keys" => "Ključevi", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 277
+// src/Import/DetailConfig.php, row 388
 "The source did not say which keys it needs." => "Izvor nije naveo koje ključeve treba.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 280
+// src/Import/DetailConfig.php, row 391
 "The source needs no key." => "Izvoru ne treba ključ.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 283
+// src/Import/DetailConfig.php, row 394
 // src/Widget/Widget.php, row 871
 "Hint" => "Savjet",
 
-// src/Import/DetailConfig.php, row 289
+// src/Import/DetailConfig.php, row 400
 "Key is set" => "Ključ je postavljen", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 290
+// src/Import/DetailConfig.php, row 401
 "Key is damaged" => "Ključ je oštećen", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 291
+// src/Import/DetailConfig.php, row 402
 "Key is missing" => "Ključ nedostaje", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 297
+// src/Import/DetailConfig.php, row 408
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "Ključeve postavlja administrator poslužitelja u config.php, nikada ovdje. Bez ključa izvor ne uspijeva kada ga treba; oštećeni ključ sadrži prijelom retka i nikada se ne šalje.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 319
+// src/Import/DetailConfig.php, row 430
 "define one of %1 in config.php" => "definirajte jedno od %1 u config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 342
+// src/Import/DetailConfig.php, row 464
+"The mapping was edited by hand, so new settings of the source no longer change it." => "Mapiranje je uređeno ručno, pa ga nove postavke izvora više ne mijenjaju.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 465
+"The mapping is as the source gives it for the stored settings." => "Mapiranje je onakvo kakvo ga izvor daje za spremljene postavke.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 480
 "The mapping of the import cannot be read. Reset it from the source." => "Mapiranje uvoza ne može se pročitati. Ponovno ga postavite iz izvora.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 348
-"Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Ponovno postaviti mapiranje iz izvora? Mapiranje, ključna polja, način spremanja, provjera valjanosti, izraz nakon toka i filtar zamijenit će se onim što daje izvor.", // ai 2026-10
-
-// src/Import/DetailConfig.php, row 349
+// src/Import/DetailConfig.php, row 483
+// src/Import/MappingEditor.php, row 448
 "Reset mapping from the source" => "Ponovno postavite mapiranje iz izvora", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 350
-"Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "Ponovno postavlja mapiranje, ključna polja, način spremanja, provjeru valjanosti, izraz nakon toka i filtar onako kako ih izvor daje za spremljene postavke. Novo mapiranje odbacuje ono što je uvoz znao o tokovima, pa će ih sljedeće pokretanje sve ponovno učitati. Nije dopušteno dok je pokretanje otvoreno, zaustavljeno greškom ili se još završava.", // ai 2026-10
+// src/Import/DetailConfig.php, row 491
+"Reset the mapping from the source? The mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Ponovno postaviti mapiranje iz izvora? Mapiranje, ključna polja, mjesto gdje ključ traži, način spremanja, provjera valjanosti, izraz nakon toka i filtar zamijenit će se onim što daje izvor.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 358
+// src/Import/DetailConfig.php, row 496
+"Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "„Ponovno postavite mapiranje iz izvora“ ponovno postavlja mapiranje, ključna polja, mjesto gdje ključ traži, način spremanja, provjeru valjanosti, izraz nakon toka i filtar onako kako ih izvor daje za spremljene postavke. Novo mapiranje odbacuje ono što je uvoz znao o tokovima, pa će ih sljedeće izvođenje sve ponovno pročitati. Spremanje i ponovno postavljanje nisu dopušteni dok je izvođenje otvoreno, zaustavljeno greškom ili se još završava.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 540
+"as the source says" => "prema izvoru", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 550
 "The mapping has no rows." => "Mapiranje nema redaka.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 361
+// src/Import/DetailConfig.php, row 553
 "Target" => "Cilj", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 361
+// src/Import/DetailConfig.php, row 553
 "Transformation" => "Transformacija", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 371
+// src/Import/DetailConfig.php, row 563
+// src/Import/MappingEditor.php, row 547
 "the field the job parameter names" => "polje koje navodi parametar zadatka", // ai 2026-10
 
-// src/Import/DetailPage.php, row 293
+// src/Import/DetailPage.php, row 289
+"The action failed. The log of import failures has its cause." => "Radnja nije uspjela. Uzrok je u zapisniku grešaka uvoza.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 355
 "This page is out of date – reload it." => "Ova stranica je zastarjela – ponovno je učitajte.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 306
+// src/Import/DetailPage.php, row 368
 "Last import" => "Posljednji uvoz", // ai 2026-10
 
-// src/Import/DetailPage.php, row 307
+// src/Import/DetailPage.php, row 369
 "Next start" => "Sljedeće pokretanje", // ai 2026-10
 
-// src/Import/DetailPage.php, row 308
+// src/Import/DetailPage.php, row 370
 "Last check of the source" => "Posljednja provjera izvora", // ai 2026-10
 
-// src/Import/DetailPage.php, row 314
+// src/Import/DetailPage.php, row 376
 "Overview" => "Pregled", // ai 2026-10
 
-// src/Import/DetailPage.php, row 324
+// src/Import/DetailPage.php, row 386
 "Imports every stream." => "Uvozi sve tokove.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 325, 865
+// src/Import/DetailPage.php, row 387, 927
 "Run changed only" => "Pokrenite samo promijenjene", // ai 2026-10
 
-// src/Import/DetailPage.php, row 325
+// src/Import/DetailPage.php, row 387
 "Skips the streams the source says did not change." => "Preskače tokove za koje izvor kaže da se nisu promijenili.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 326, 391, 866
+// src/Import/DetailPage.php, row 388, 453, 928
 "Check source" => "Provjerite izvor", // ai 2026-10
 
-// src/Import/DetailPage.php, row 326
+// src/Import/DetailPage.php, row 388
 "Asks the source whether it works. Stores nothing." => "Pita izvor radi li. Ništa ne sprema.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 327
+// src/Import/DetailPage.php, row 389
 "Reads up to 500 items and shows what it would store. Stores nothing." => "Čita do 500 stavki i prikazuje što bi spremio. Ništa ne sprema.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 333
+// src/Import/DetailPage.php, row 395
 "More actions" => "Više radnji", // ai 2026-10
 
-// src/Import/DetailPage.php, row 351, 376
+// src/Import/DetailPage.php, row 413, 438
 "Runs" => "Izvođenja", // ai 2026-10
 
-// src/Import/DetailPage.php, row 351
+// src/Import/DetailPage.php, row 413
 "No run yet." => "Još nema izvođenja.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 730
+// src/Import/DetailPage.php, row 415, 792
 "Took" => "Trajanje", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 "Read" => "Pročitano", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Preskočeno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 "Filtered out" => "Filtrirano", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 415, 786
 "Item errors" => "Greške stavki", // ai 2026-10
 
-// src/Import/DetailPage.php, row 366
+// src/Import/DetailPage.php, row 428
 "working %1" => "od toga rad %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 390
+// src/Import/DetailPage.php, row 452
 "The stored state of the streams cannot be read." => "Spremljeno stanje tokova ne može se pročitati.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 391
+// src/Import/DetailPage.php, row 453
 "No stream has been imported or checked yet. %1 or %2 (Actions, above) fills this list." => "Još nijedan tok nije uvezen ni provjeren. Popis će ispuniti %1 ili %2 (Radnje, gore).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 392, 421
+// src/Import/DetailPage.php, row 454, 483
 "Streams" => "Tokovi", // ai 2026-10
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 463
 "Records" => "Zapisi", // ai 2026-10
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 463
 "Last recorded" => "Posljednji zapis", // ai 2026-10
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 463
 "Source checked" => "Provjera izvora", // ai 2026-10
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 463
 "Data version" => "Verzija podataka", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415
+// src/Import/DetailPage.php, row 477
 "by the run started %1" => "pokretanjem započetim %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 420
+// src/Import/DetailPage.php, row 482
 "Pages of the streams" => "Stranice tokova", // ai 2026-10
 
-// src/Import/DetailPage.php, row 452
+// src/Import/DetailPage.php, row 514
 "Page %1 of %2" => "Stranica %1 od %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 545
+// src/Import/DetailPage.php, row 607
 "The run is queued. It goes on in the background; reload the page to see how far it got." => "Pokretanje je u redu čekanja. Nastavlja se u pozadini; ponovno učitajte stranicu da vidite dokle je stiglo.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 546
+// src/Import/DetailPage.php, row 608
 "The run goes on - its next step is queued." => "Pokretanje se nastavlja - njegov sljedeći korak je u redu čekanja.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 547
+// src/Import/DetailPage.php, row 609
 "The run is ended. What it imported stays." => "Pokretanje je završeno. Ono što je uvezeno ostaje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 549
+// src/Import/DetailPage.php, row 611
 "No such action." => "Takva radnja ne postoji.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 550
+// src/Import/DetailPage.php, row 612
 "Choose a stream of the source." => "Odaberite tok izvora.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 551
+// src/Import/DetailPage.php, row 613
 "At most (items) takes a whole number greater than 0, or nothing for all items (500 in a dry run)." => "„Najviše (stavki)“ prima cijeli broj veći od 0 ili ništa za sve stavke (500 pri probnom pokretanju).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 552
+// src/Import/DetailPage.php, row 614
 // src/Import/UploadPage.php, row 204
 "Not started." => "Nije pokrenuto.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 554
+// src/Import/DetailPage.php, row 616
 "Its last step may still be working. Try again in a few minutes." => "Njegov posljednji korak možda još radi. Pokušajte ponovno za nekoliko minuta.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 555
+// src/Import/DetailPage.php, row 617
 "This import no longer exists in this slice." => "Ovaj uvoz više ne postoji na ovoj stranici.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 557
+// src/Import/DetailPage.php, row 619
 "The run is finished already." => "Pokretanje je već završeno.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 559
-"The action failed. The log of import failures has its cause." => "Radnja nije uspjela. Uzrok je u zapisniku grešaka uvoza.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 572
+// src/Import/DetailPage.php, row 634
 "The last run stopped by an error. Continue it or End it first." => "Posljednje pokretanje zaustavljeno je greškom. Najprije ga nastavite („Nastavite“) ili završite („Završite“).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 573
+// src/Import/DetailPage.php, row 635
 "The last run stopped by an error. The next upload replaces it once its last step has finished." => "Posljednje izvođenje zaustavila je pogreška. Sljedeće učitavanje zamijenit će ga čim se završi njegov posljednji korak.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 574
+// src/Import/DetailPage.php, row 636
 "The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Posljednje pokretanje zaustavljeno je greškom. Najprije ga nastavite („Nastavite“) ili završite („Završite“). Planirano pokretanje samo ga završava; ručno pokretanje ne.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 577
+// src/Import/DetailPage.php, row 639
 "No step has worked on the last run for a long time. Continue it or End it first." => "Na posljednjem pokretanju dugo nije radio nijedan korak. Najprije ga nastavite („Nastavite“) ili završite („Završite“).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 578
+// src/Import/DetailPage.php, row 640
 "No step has worked on the last run for a long time. The next upload replaces it once its last step has finished." => "Na posljednjem izvođenju dugo nije radio nijedan korak. Sljedeće učitavanje zamijenit će ga čim se završi njegov posljednji korak.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 579
+// src/Import/DetailPage.php, row 641
 "No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Na posljednjem pokretanju dugo nije radio nijedan korak. Najprije ga nastavite („Nastavite“) ili završite („Završite“). Planirano pokretanje samo ga završava; ručno pokretanje ne.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 581
+// src/Import/DetailPage.php, row 643
 "The last step of the previous run is still finishing. Try again in a few minutes." => "Posljednji korak prethodnog pokretanja još se završava. Pokušajte ponovno za nekoliko minuta.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 582
+// src/Import/DetailPage.php, row 644
 "Its next step is already on its way." => "Njegov sljedeći korak već je na putu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 583
+// src/Import/DetailPage.php, row 645
 "The last run is still running." => "Posljednje pokretanje još traje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 592
+// src/Import/DetailPage.php, row 654
 "Only a user who manages the feeding of the slice may run its imports." => "Uvoze stranice smije pokretati samo korisnik koji upravlja razmjenom sadržaja te stranice.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 595
+// src/Import/DetailPage.php, row 657
 "The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "Definicija uvoza ne može se koristiti - njezino mapiranje ne odgovara stranici ili se ne može pročitati (DEFINITION).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 598
+// src/Import/DetailPage.php, row 660
 "The source has no such stream now." => "Izvor sada nema takav tok.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 599
+// src/Import/DetailPage.php, row 661
 "The code of the import source failed (SOURCE). The log of import failures has its class and line." => "Kôd izvora uvoza nije uspio (SOURCE). Klasa i redak su u zapisniku grešaka uvoza.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 600
+// src/Import/DetailPage.php, row 662
 "The first row of the file lacks columns the mapping needs." => "Prvom retku datoteke nedostaju stupci koje mapiranje treba.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 601
+// src/Import/DetailPage.php, row 663
 "The source did not accept the key." => "Izvor nije prihvatio ključ.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 602
+// src/Import/DetailPage.php, row 664
 "The key of the source is damaged in the configuration." => "Ključ izvora oštećen je u konfiguraciji.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 603
+// src/Import/DetailPage.php, row 665
 "The source could not be reached." => "Izvor nije dostupan.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 604
+// src/Import/DetailPage.php, row 666
 "The database did not store the imported items; the source is not at fault." => "Baza podataka nije pohranila uvezene stavke; izvor nije kriv.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 605
+// src/Import/DetailPage.php, row 667
 "The run is finished; it cannot go on." => "Pokretanje je završeno; ne može se nastaviti.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 606
+// src/Import/DetailPage.php, row 668
 "The import runs only by hand, so a planned task does not start it." => "Uvoz se pokreće samo ručno, pa ga planirani zadatak ne pokreće.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 607
+// src/Import/DetailPage.php, row 669
 "This import uses API keys, so only a superadmin may do this." => "Ovaj uvoz koristi API ključeve, pa to smije učiniti samo superadmin.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 609
+// src/Import/DetailPage.php, row 671
 "The import source cannot tell the versions of its streams, so there is no state of it to record." => "Izvor uvoza ne može odrediti verzije svojih tokova, pa nema stanja koje bi se moglo zabilježiti.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 610
+// src/Import/DetailPage.php, row 672
 "This import reads an uploaded file, so it starts only when a file is uploaded." => "Ovaj uvoz čita učitanu datoteku, pa se pokreće tek kad se datoteka učita.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 611
+// src/Import/DetailPage.php, row 673
 "This import does not read an uploaded file." => "Ovaj uvoz ne čita učitanu datoteku.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 612
+// src/Import/DetailPage.php, row 674
 "The file did not arrive whole, is empty or is too large." => "Datoteka nije stigla cijela, prazna je ili je prevelika.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 613
+// src/Import/DetailPage.php, row 675
 "The uploaded file of the run is missing." => "Nedostaje učitana datoteka izvođenja.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 614
+// src/Import/DetailPage.php, row 676
 "The uploaded file is not in the format this import reads." => "Učitana datoteka nije u formatu koji ovaj uvoz čita.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 615
+// src/Import/DetailPage.php, row 677
 "The import source refused: %1" => "Izvor uvoza je odbio: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 626
+// src/Import/DetailPage.php, row 688
 "The source did not answer with the data." => "Izvor nije vratio očekivane podatke.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 627
+// src/Import/DetailPage.php, row 689
 "The request to the source failed." => "Zahtjev prema izvoru nije uspio.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 628
+// src/Import/DetailPage.php, row 690
 "The source is not available now." => "Izvor sada nije dostupan.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 706
 // src/Import/RunView.php, row 189
 "No import yet" => "Još nema uvoza", // ai 2026-10
 
-// src/Import/DetailPage.php, row 645
+// src/Import/DetailPage.php, row 707
 "Latest run: %1" => "Posljednje izvođenje: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 651
+// src/Import/DetailPage.php, row 713
 "Since then: %1" => "Od tada: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 660
+// src/Import/DetailPage.php, row 722
 "Source: %1" => "Izvor: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 660
+// src/Import/DetailPage.php, row 722
 "this source is not available" => "ovaj izvor nije dostupan", // ai 2026-10
 
-// src/Import/DetailPage.php, row 682
+// src/Import/DetailPage.php, row 744
 "First item error:" => "Prva greška stavke:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 709
+// src/Import/DetailPage.php, row 771
 "Latest runs" => "Posljednja izvođenja", // ai 2026-10
 
-// src/Import/DetailPage.php, row 709
+// src/Import/DetailPage.php, row 771
 "Outcomes of the latest runs, newest first" => "Ishodi posljednjih pokretanja, najnovije prvo", // ai 2026-10
 
-// src/Import/DetailPage.php, row 710
+// src/Import/DetailPage.php, row 772
 "Newest first. A dashed circle is a run that stored nothing: a check, a dry run or a baseline. A filled square %1 is a run ended before it finished." => "Najnovije prvo. Isprekidani krug je pokretanje koje ništa nije spremilo: provjera izvora, probno pokretanje ili bilježenje stanja. Puni kvadrat %1 je pokretanje završeno prije dovršetka.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 741
+// src/Import/DetailPage.php, row 803
 "The open run" => "Otvoreno izvođenje", // ai 2026-10
 
-// src/Import/DetailPage.php, row 743
+// src/Import/DetailPage.php, row 805
 "Streams done: %1 of %2." => "Gotovi tokovi: %1 od %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 746
+// src/Import/DetailPage.php, row 808
 "Now at: %1." => "Trenutno obrađuje: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 748
+// src/Import/DetailPage.php, row 810
 "Last progress: %1." => "Posljednji napredak: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 751
+// src/Import/DetailPage.php, row 813
 "Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "Iz učitane datoteke ništa se više ne uvozi dok nešto ne poduzmete; sljedeće učitavanje zamjenjuje ovo izvođenje.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 751
+// src/Import/DetailPage.php, row 813
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Ništa se više ne uvozi dok ne poduzmete nešto ili dok planirani zadatak ponovno ne pokrene uvoz (time se ovo pokretanje završava).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 752
+// src/Import/DetailPage.php, row 814
 "Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported." => "„Nastavite“ nastavlja tamo gdje je stalo, kada se uzrok ukloni; „Završite“ ga trajno zaustavlja i zadržava ono što je uvezeno.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 754
+// src/Import/DetailPage.php, row 816
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run." => "Na njemu dugo nije radio nijedan korak - provjerite pokreće li cron red zadataka i jesu li njegovi krugovi dovoljno dugi za jedan korak (TOEXECUTE_ALLOWED_TIME u config.php). „Nastavite“ ga odmah pokušava ponovno; „Završite“ ga trajno zaustavlja i zadržava ono što je uvezeno. Sljedeće učitavanje zamjenjuje ovo izvođenje.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 755
+// src/Import/DetailPage.php, row 817
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run." => "Na njemu dugo nije radio nijedan korak - provjerite pokreće li cron red zadataka i jesu li njegovi krugovi dovoljno dugi za jedan korak (TOEXECUTE_ALLOWED_TIME u config.php). „Nastavite“ ga sada pokušava ponovno; „Završite“ ga trajno zaustavlja i zadržava ono što je uvezeno. Planirano pokretanje uvoza ga završava i započinje novo pokretanje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 756
+// src/Import/DetailPage.php, row 818
 "A step is working now." => "Upravo radi jedan korak.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 758
+// src/Import/DetailPage.php, row 820
 "Waiting to try again at %1 after 1 failed try." => "Čeka novi pokušaj u %1 nakon 1 neuspjelog pokušaja.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 759
+// src/Import/DetailPage.php, row 821
 "Waiting to try again at %1 after %2 failed tries." => "Čeka novi pokušaj u %1. Neuspjelih pokušaja: %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 760
+// src/Import/DetailPage.php, row 822
 "Waiting to try again at %1." => "Čeka novi pokušaj u %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 762, 1019
+// src/Import/DetailPage.php, row 824, 1081
 "Its last step may still be working." => "Njegov posljednji korak možda još radi.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 763
+// src/Import/DetailPage.php, row 825
 "Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once." => "Njegov posljednji korak zaustavio se prije dovršetka. Red zadataka pokušat će ponovno unutar %1 min; „Pokušajte odmah“ to čini odmah.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 772
+// src/Import/DetailPage.php, row 834
 "Its next step waits in the task queue until %1." => "Njegov sljedeći korak čeka u redu zadataka do %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 772
+// src/Import/DetailPage.php, row 834
 "Its next step waits in the task queue." => "Njegov sljedeći korak čeka u redu zadataka.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 790
+// src/Import/DetailPage.php, row 852
 "Planned tasks start it only once Enabled is ticked (Edit in the list of imports)." => "„Planirani zadaci“ ga pokreću tek kad je označeno „Uključeno“ („Uredite“ u popisu uvoza).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 797
+// src/Import/DetailPage.php, row 859
 "A planned task calls it, but none has a time to start it." => "Poziva ga planirani zadatak, ali nijedan nema vrijeme pokretanja.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 798
+// src/Import/DetailPage.php, row 860
 "It runs only when you start it. To run it on a schedule, add a planned task." => "Pokreće se samo kada ga vi pokrenete. Za pokretanje prema rasporedu dodajte planirani zadatak.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 809
+// src/Import/DetailPage.php, row 871
 "Written by hand, a planned task starts it with %1." => "Ručno napisan planirani zadatak pokreće ga pomoću %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 820
+// src/Import/DetailPage.php, row 882
 "Planned tasks need the Forms permission" => "Planirani zadaci zahtijevaju dozvolu „Forme“", // ai 2026-10
 
-// src/Import/DetailPage.php, row 824
+// src/Import/DetailPage.php, row 886
 "Planned tasks: %1" => "Planirani zadaci: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 825
+// src/Import/DetailPage.php, row 887
 "Planned tasks: %1, next %2" => "Planirani zadaci: %1, sljedeći %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 827, 842
+// src/Import/DetailPage.php, row 889, 904
 "Schedule" => "Zakažite", // ai 2026-10
 
-// src/Import/DetailPage.php, row 830
+// src/Import/DetailPage.php, row 892
 "(does not start it now)" => "(trenutačno ga ne pokreće)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 837
+// src/Import/DetailPage.php, row 899
 "next %1" => "sljedeće %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 837
+// src/Import/DetailPage.php, row 899
 "no time set" => "vrijeme nije postavljeno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 838
+// src/Import/DetailPage.php, row 900
 "save the task again to let it start the import" => "ponovno spremite zadatak kako bi mogao pokrenuti uvoz", // ai 2026-10
 
-// src/Import/DetailPage.php, row 839
+// src/Import/DetailPage.php, row 901
 "queued" => "u redu čekanja", // ai 2026-10
 
-// src/Import/DetailPage.php, row 839
+// src/Import/DetailPage.php, row 901
 "not queued" => "nije u redu čekanja", // ai 2026-10
 
-// src/Import/DetailPage.php, row 857
+// src/Import/DetailPage.php, row 919
 "Import %1" => "Uvoz %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 867
+// src/Import/DetailPage.php, row 929
 "mode set by an expression" => "način određen izrazom", // ai 2026-10
 
-// src/Import/DetailPage.php, row 867
+// src/Import/DetailPage.php, row 929
 "unknown mode %1" => "nepoznat način %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 890, 897
+// src/Import/DetailPage.php, row 952, 959
 "Passed" => "U redu", // ai 2026-10
 
-// src/Import/DetailPage.php, row 890, 897
+// src/Import/DetailPage.php, row 952, 959
 // src/Mailbulk/StatsView.php, row 120
 "Failed" => "Nije uspjelo", // ai 2026-10
 
-// src/Import/DetailPage.php, row 892
+// src/Import/DetailPage.php, row 954
 "Taken from the run list: the stream state holds no newer check result." => "Preuzeto iz popisa pokretanja: stanje tokova ne sadrži noviji rezultat provjere.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 895
+// src/Import/DetailPage.php, row 957
 "The stored result cannot be read." => "Spremljeni rezultat ne može se pročitati.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 895
+// src/Import/DetailPage.php, row 957
 "Never checked" => "Nikad provjereno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 917
+// src/Import/DetailPage.php, row 979
 "The mapping of the import cannot be read; no run starts until it is set again." => "Mapiranje uvoza ne može se pročitati; nijedno pokretanje neće započeti dok se ponovno ne postavi.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 924
+// src/Import/DetailPage.php, row 986
 "The mapping does not fit the slice; no run starts until it is fixed:" => "Mapiranje ne odgovara stranici; nijedno pokretanje neće započeti dok se ne ispravi:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 936
+// src/Import/DetailPage.php, row 998
 "The source is not set up yet." => "Izvor još nije postavljen.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 972
+// src/Import/DetailPage.php, row 1034
 "No stream is known yet - run the import or check the source first." => "Još nije poznat nijedan tok - najprije pokrenite uvoz ili provjerite izvor.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 976
+// src/Import/DetailPage.php, row 1038
 "One stream" => "Jedan tok", // ai 2026-10
 
-// src/Import/DetailPage.php, row 977
+// src/Import/DetailPage.php, row 1039
 "At most (items)" => "Najviše (stavki)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 979
+// src/Import/DetailPage.php, row 1041
 "Dry run of the stream" => "Probno pokretanje toka", // ai 2026-10
 
-// src/Import/DetailPage.php, row 980
+// src/Import/DetailPage.php, row 1042
 "Run the stream" => "Pokrenite tok", // ai 2026-10
 
-// src/Import/DetailPage.php, row 993
+// src/Import/DetailPage.php, row 1055
 "Record the versions the source has now, as if they were imported? Streams that do not change afterwards will not be imported." => "Zabilježiti verzije koje izvor sada ima, kao da su uvezene? Tokovi koji se nakon toga ne promijene neće se uvoziti.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 994
+// src/Import/DetailPage.php, row 1056
 "Record the current state of the source" => "Zabilježite trenutno stanje izvora", // ai 2026-10
 
-// src/Import/DetailPage.php, row 996
+// src/Import/DetailPage.php, row 1058
 "Saves the version each stream has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Sprema verziju koju svaki tok sada ima, bez uvoza, pa „Pokrenite samo promijenjene“ zatim uzima samo ono što se kasnije promijeni. Koristite to samo kada su podaci izvora već na stranici.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1012
+// src/Import/DetailPage.php, row 1074
 "No run is open." => "Nijedno pokretanje nije otvoreno.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1018
+// src/Import/DetailPage.php, row 1080
 "Its step is working now." => "Njegov korak upravo radi.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1022
+// src/Import/DetailPage.php, row 1084
 "Try now" => "Pokušajte odmah", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1032
+// src/Import/DetailPage.php, row 1094
 "End the run for good? What it imported stays; the next run starts from the beginning." => "Trajno završiti pokretanje? Ono što je uvezeno ostaje; sljedeće pokretanje počinje ispočetka.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1100
+// src/Import/DetailPage.php, row 1162
 "The first item errors (%1)" => "Prve greške stavki (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1101, 1122
+// src/Import/DetailPage.php, row 1163, 1184
 "Job" => "Zadatak", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1112
+// src/Import/DetailPage.php, row 1174
 "Skipped - the key came out empty (%1)" => "Preskočeno - ključ je ispao prazan (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1122
+// src/Import/DetailPage.php, row 1184
 "Source value" => "Vrijednost iz izvora", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1132
+// src/Import/DetailPage.php, row 1194
 "The filter kept no item of 1 job." => "Filtar nije zadržao nijednu stavku iz 1 zadatka.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1132
+// src/Import/DetailPage.php, row 1194
 "The filter kept no item of %1 jobs." => "Filtar nije zadržao nijednu stavku iz zadataka: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1133
+// src/Import/DetailPage.php, row 1195
 "If those items should be imported, check the filter in Mapping." => "Ako te stavke treba uvesti, provjerite filtar u „Mapiranje“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1142
+// src/Import/DetailPage.php, row 1204
 "The source went round in 1 stream; the rest of it was skipped." => "Izvor se zavrtio u krug u 1 toku; ostatak je preskočen.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1142
+// src/Import/DetailPage.php, row 1204
 "The source went round in %1 streams; the rest of each was skipped." => "Izvor se zavrtio u krug u tokovima: %1; ostatak svakoga je preskočen.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1143
+// src/Import/DetailPage.php, row 1205
 "The source pages wrongly or changed its paging; check the source, then run the import again." => "Izvor pogrešno straniči ili je promijenio straničenje; provjerite izvor, zatim ponovno pokrenite uvoz.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1158
+// src/Import/DetailPage.php, row 1220
 "Remarks of the source (%1)" => "Napomene izvora (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1167
+// src/Import/DetailPage.php, row 1229
 "Remark" => "Napomena", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1175
+// src/Import/DetailPage.php, row 1237
 "The dry run found no item to store." => "Probno pokretanje nije pronašlo nijednu stavku za spremanje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1177
+// src/Import/DetailPage.php, row 1239
 "What the dry run would store - the first %1 items" => "Što bi probno pokretanje spremilo - prve stavke (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1200
+// src/Import/DetailPage.php, row 1262
 "Last try failed:" => "Posljednji pokušaj nije uspio:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1200
+// src/Import/DetailPage.php, row 1262
 "Error:" => "Greška:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1201
+// src/Import/DetailPage.php, row 1263
 "At: %1" => "Mjesto: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1203
+// src/Import/DetailPage.php, row 1265
 "What to do:" => "Što učiniti:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1213
+// src/Import/DetailPage.php, row 1275
 "Check the address of the source in its settings, then Continue or End the run." => "Provjerite adresu izvora u njegovim postavkama, zatim pokretanje nastavite („Nastavite“) ili završite („Završite“).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1217
+// src/Import/DetailPage.php, row 1279
 "Fix the column mapping or the file so that the missing columns exist, then run Check source again." => "Ispravite mapiranje stupaca ili datoteku tako da stupci koji nedostaju postoje, zatim ponovno pokrenite „Provjerite izvor“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1218
+// src/Import/DetailPage.php, row 1280
 "Check the key of the source in its settings, then run Check source." => "Provjerite ključ izvora u njegovim postavkama, zatim pokrenite „Provjerite izvor“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1219
+// src/Import/DetailPage.php, row 1281
 "Enter the key of the source again in its settings, then run Check source." => "Ponovno unesite ključ izvora u njegovim postavkama, zatim pokrenite „Provjerite izvor“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1220
+// src/Import/DetailPage.php, row 1282
 "The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "Izvor nije dostupan. Provjerite njegovu adresu u postavkama; ako je ispravna, kasnije nastavite pokretanje („Nastavite“).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1221
+// src/Import/DetailPage.php, row 1283
 "Correct the settings of the source, then run Check source." => "Ispravite postavke izvora, zatim pokrenite „Provjerite izvor“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1222
+// src/Import/DetailPage.php, row 1284
 "Choose a stream the source still has, then start the import again." => "Odaberite tok koji izvor još ima, zatim ponovno pokrenite uvoz.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1223
+// src/Import/DetailPage.php, row 1285
 "Check that every mapped field exists in the slice, then start the import again." => "Provjerite postoji li svako mapirano polje na stranici, zatim ponovno pokrenite uvoz.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1224
+// src/Import/DetailPage.php, row 1286
 "Look the failure up in the log of import failures, then Continue or End the run." => "Potražite grešku u zapisniku grešaka uvoza, zatim pokretanje nastavite („Nastavite“) ili završite („Završite“).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1225
+// src/Import/DetailPage.php, row 1287
 "Upload the file again in the right format; the next upload replaces this run." => "Ponovno učitajte datoteku u ispravnom formatu; sljedeće učitavanje zamjenjuje ovo izvođenje.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1226
+// src/Import/DetailPage.php, row 1288
 "Continue the run later; if the database keeps refusing, tell its administrator." => "Nastavite izvođenje kasnije; ako baza podataka i dalje odbija, obavijestite njezina administratora.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1240
+// src/Import/DetailPage.php, row 1302
 "full run" => "potpuno izvođenje", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1241
+// src/Import/DetailPage.php, row 1303
 "one stream: %1" => "jedan tok: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1242
+// src/Import/DetailPage.php, row 1304
 "%1 streams" => "tokova: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1278
+// src/Import/DetailPage.php, row 1340
 "Baseline only" => "Samo zabilježeno stanje", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1278
+// src/Import/DetailPage.php, row 1340
 "Nothing imported yet. Run changed only takes what changes after this." => "Još ništa nije uvezeno. „Pokrenite samo promijenjene“ uzima ono što se promijeni nakon ovoga.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1286, 1287
+// src/Import/DetailPage.php, row 1348, 1349
 "Imported with item errors" => "Uvezeno s greškama stavki", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1286
+// src/Import/DetailPage.php, row 1348
 "1 item error in the run that imported it - see Runs." => "1 greška stavke u pokretanju koje ga je uvezlo - vidi „Izvođenja“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1287
+// src/Import/DetailPage.php, row 1349
 "%1 item errors in the run that imported it - see Runs." => "Greške stavki (%1) u pokretanju koje ga je uvezlo - vidi „Izvođenja“.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1289
+// src/Import/DetailPage.php, row 1351
 "Imported" => "Uvezeno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1289
+// src/Import/DetailPage.php, row 1351
 "The source was asked again after the import." => "Izvor je ponovno upitan nakon uvoza.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1289
+// src/Import/DetailPage.php, row 1351
 "The source has not been asked since." => "Izvor od tada nije upitan.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1293
+// src/Import/DetailPage.php, row 1355
 "Checked, not imported yet" => "Provjereno, još nije uvezeno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1293
+// src/Import/DetailPage.php, row 1355
 "Run imports it; Run changed only too, as it has no version to compare." => "„Pokrenite“ ga uvozi; „Pokrenite samo promijenjene“ također, jer nema verziju za usporedbu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1294
+// src/Import/DetailPage.php, row 1356
 "Not seen yet" => "Još nije viđeno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1294
+// src/Import/DetailPage.php, row 1356
 "No run has imported or checked it." => "Nijedno pokretanje ga nije uvezlo ni provjerilo.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1307
+// src/Import/DetailPage.php, row 1369
 "%1 read" => "pročitano %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1308
+// src/Import/DetailPage.php, row 1370
 "%1 new, %2 updated, %3 skipped" => "novih %1, ažuriranih %2, preskočenih %3", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1309
+// src/Import/DetailPage.php, row 1371
 "%1 unchanged" => "nepromijenjeno: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1310
+// src/Import/DetailPage.php, row 1372
 "%1 filtered out" => "filtrirano %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1311
+// src/Import/DetailPage.php, row 1373
 "dry run - nothing stored" => "probno pokretanje - ništa nije spremljeno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1311
+// src/Import/DetailPage.php, row 1373
 "all streams of the run together" => "svi tokovi izvođenja zajedno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1330
+// src/Import/DetailPage.php, row 1392
 "None yet - an import records it" => "Još nema - bilježi je uvoz", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1331
+// src/Import/DetailPage.php, row 1393
 "None - the source gives no version" => "Nema - izvor ne daje verziju", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1384
+// src/Import/DetailPage.php, row 1446
 "took %1" => "trajalo %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1384
+// src/Import/DetailPage.php, row 1446
 "took %1, working %2" => "trajalo %1, od toga rad %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1390
+// src/Import/DetailPage.php, row 1452
 "%1 s" => "%1 s", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1393
+// src/Import/DetailPage.php, row 1455
 "%1 min %2 s" => "%1 min %2 s", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1393, 1395
+// src/Import/DetailPage.php, row 1455, 1457
 // src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "%1 min", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1395
+// src/Import/DetailPage.php, row 1457
 // src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "%1 h", // ai 2026-10
 
@@ -11146,6 +11247,165 @@ return [
 
 // src/Import/Mapping.php, row 227
 "The mapping has a problem." => "Mapiranje ima problem.", // ai 2026-10
+
+// src/Import/MappingEditor.php, row 436
+"Field of the slice" => "Polje stranice", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 436
+"Result for the sample" => "Rezultat za uzorak", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 438
+"The mapping fills no field of the slice yet. Add one below." => "Mapiranje još ne popunjava nijedno polje stranice. Dodajte jedno u nastavku.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 445
+"Save mapping" => "Spremite mapiranje", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 447
+"A dry run and the items of the sample show the saved mapping - save the changes first." => "Probno pokretanje i stavke uzorka prikazuju spremljeno mapiranje - najprije spremite promjene.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 496
+"do not import" => "ne uvoziti", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 496
+"column of the source" => "stupac izvora", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 496
+"fixed text" => "fiksni tekst", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 496
+"expression" => "izraz", // ai 2026-06
+
+// src/Import/MappingEditor.php, row 496
+"expression, more values" => "izraz, više vrijednosti", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 499
+"keep as it is" => "ostaviti kako jest", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 512
+// src/Optimize/CentralTokenColumn.php, row 67
+// src/Optimize/ViewListingColumns.php, row 81
+"Column" => "Stupac", // ai 2026-11
+
+// src/Import/MappingEditor.php, row 515
+"Split by" => "Razdjelnik", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 516
+"Store as" => "Spremiti kao", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 516
+"text" => "Tekst",
+
+// src/Import/MappingEditor.php, row 518
+"From: %1" => "Odakle dolazi vrijednost polja %1", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 520
+"Key: %1" => "Ključ: %1", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 530
+"Not among the columns the dry run showed. If the source has no such column, the field is emptied." => "Nije među stupcima koje je pokazalo probno pokretanje. Ako izvor nema takav stupac, polje se isprazni.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 550
+"Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them." => "Retci koje ovaj obrazac ne uređuje. Spremaju se nepromijenjeni; „Ponovno postavite mapiranje iz izvora“ ih zamjenjuje.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 569
+"Only insert new items; skip the existing ones" => "Samo dodaje nove stavke; postojeće preskače", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 569
+"Update existing items and insert new ones" => "Ažurira postojeće stavke i dodaje nove", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 569
+"Only update existing items" => "Samo ažurira postojeće stavke", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 574
+"As the source says" => "Prema izvoru", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 574
+"As the source says (%1)" => "Prema izvoru (%1)", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 575
+"Only among active items" => "Samo među aktivnim stavkama", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 576
+"Everywhere but the trash" => "Svugdje osim smeća", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 577
+"As stored: %1" => "Kako je spremljeno: %1", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 592
+"Check before storing" => "Provjera prije spremanja", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 596
+"What the import does with the items by the key" => "Što uvoz radi sa stavkama prema ključu", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 597
+"Where the key looks" => "Gdje ključ traži", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 600
+"Leave out the items of the source for which this expression gives nothing or 0" => "Izostavite stavke izvora za koje ovaj izraz ne daje ništa ili 0", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 601
+"Checks before storing (an expression each; an empty one is dropped)" => "Provjere prije spremanja (svaka je jedan izraz; prazna se odbacuje)", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 602
+"Expression after a stream is imported" => "Izraz nakon uvoza toka", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 630
+// src/Isds/Registry/Page.php, row 626
+"Choose a field" => "Odaberite polje", // ai 2026-11
+
+// src/Import/MappingEditor.php, row 634, 635
+"Add field" => "Dodajte polje", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 636
+"The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet." => "Stranica ima mnogo polja, pa su navedena samo mapirana. Dodavanje polja još ništa ne sprema.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 689
+"Source columns" => "Stupci izvora", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 693
+"This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Ovaj uvoz čita učitanu datoteku, pa ovdje još nema uzorka izvora. Stupci u nastavku su oni koje mapiranje kopira.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 694
+"The columns of the source are not known yet. A dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "Stupci izvora još nisu poznati. Probno pokretanje učitava ih s vrijednostima uzorka. Mapiranje se može napisati i bez njega, samo bez ponuđenih stupaca i rezultata za uzorak.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 705
+"Item of the newest dry run" => "Stavka najnovijeg probnog pokretanja", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 707
+"The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now." => "Mapiranje ili postavke izvora promijenili su se od ovog probnog pokretanja, pa prikazani rezultat odgovara tadašnjem stanju. Pokrenite ga ponovno da biste vidjeli sadašnji rezultat.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 724
+"(a brace in the name: it cannot be written in an expression)" => "(vitičasta zagrada u nazivu: ne može se napisati u izrazu)", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 725
+"(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)" => "(naziv sadrži %1, što AA koristi unutar izraza: ne može se napisati u izrazu)", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 753
+"A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}." => "Klik na stupac umeće ga u izraz u kojem je kursor bio posljednji. Vrijednost stupca je tekst: ne prosljeđujte je naredbama koje tekst ponovno čitaju kao predložak, poput {expand:...} ili parametara {view...}.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 760
+"It would be stored." => "Bila bi spremljena.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 761
+"It would stay unchanged: the stored item holds the same." => "Ostala bi nepromijenjena: spremljena stavka sadrži isto.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 762
+"It would be skipped by the store mode." => "Bila bi preskočena zbog načina spremanja.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 763
+"It would be skipped: its key came out empty." => "Bila bi preskočena: njezin je ključ ispao prazan.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 764
+"It would not be stored: it failed a check before storing." => "Ne bi bila spremljena: nije prošla provjeru prije spremanja.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 765
+"It would not be stored: it could not be completed for storing." => "Ne bi bila spremljena: nije ju bilo moguće dovršiti za spremanje.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 766
+"It would not be stored: storing failed, or it is a duplicate that is skipped." => "Ne bi bila spremljena: spremanje nije uspjelo ili je riječ o duplikatu koji se preskače.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 767
+"It would not be stored: %1" => "Ne bi bila spremljena: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 60
 "Finished with item errors" => "Završeno s greškama stavki", // ai 2026-10
@@ -12002,9 +12262,6 @@ return [
 
 // src/Isds/Registry/Page.php, row 616
 "Saving changes only these settings, never the items." => "Spremanje mijenja samo ove postavke, nikada stavke.", // ai 2026-11
-
-// src/Isds/Registry/Page.php, row 626
-"Choose a field" => "Odaberite polje", // ai 2026-11
 
 // src/Isds/Registry/Page.php, row 626
 "None" => "Nijedno", // ai 2026-11
@@ -12962,10 +13219,6 @@ return [
 
 // src/Optimize/CentralTokenColumn.php, row 66
 "Central cannot keep the login tokens" => "Central ne može čuvati tokene za prijavu", // ai 2026-11
-
-// src/Optimize/CentralTokenColumn.php, row 67
-// src/Optimize/ViewListingColumns.php, row 81
-"Column" => "Stupac", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 67
 "Bytes" => "Bajtovi", // ai 2026-11
