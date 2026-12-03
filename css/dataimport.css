@@ -170,6 +170,7 @@
 .aa-import-fid { display: block; font-size: var(--sz-xs); font-weight: 400; color: var(--import-muted); }
 .aa-import-mapval { min-width: 18em; }
 .aa-import-in { display: block; margin: 0 0 0.3em; }
+.aa-import-in[hidden] { display: none; }
 .aa-import-in > span { display: block; font-size: var(--sz-s); color: var(--import-muted); }
 .aa-import-mapval textarea, .aa-import-mapform .aa-import-more textarea { box-sizing: border-box; width: 100%; max-width: 40em; }
 .aa-import-mapres { overflow-wrap: anywhere; max-width: 20em; }

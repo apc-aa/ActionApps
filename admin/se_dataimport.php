@@ -80,6 +80,8 @@ $apage->setForm();
 $apage->addRequire(get_aa_url('css/dataimport.css', ['v' => AA_JS_VERSION], false));
 // asks before End and before a change of the settings, follows a running run
 $apage->addRequire(get_aa_url('javascript/dataimport.min.js', ['v' => AA_JS_VERSION], false));
+// the mapping form: inputs of the chosen kind, a column put into an expression
+$apage->addRequire(get_aa_url('javascript/dataimport-mapping.js', ['v' => AA_JS_VERSION], false) . ' module');
 // before the head: the widgets of the settings form add the scripts they need
 $body = $page->pageHtml(Run::clock(), $_GET);
 $apage->printHead();
