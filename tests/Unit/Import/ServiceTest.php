@@ -807,6 +807,36 @@ final class ServiceTest extends TestCase
         $this->assertEqualsCanonicalizing([...array_slice($old, 2), $r->runId], self::runIds(), 'the two oldest go, the new run is not counted');
     }
 
+    /** the mapping shows the items of the newest dry run, and the page when the data last changed */
+    public function test_cleanup_keepsTheNewestFinishedDryRun(): void
+    {
+        $def  = self::definition();
+        $runs = [];
+        $make = static function (array $props) use (&$runs): string {
+            $id = self::importRun();
+            foreach ($props + ['state' => 'done', 'finished' => (string) (1000 + count($runs))] as $property => $value) {
+                self::storedSet($id, $property, $value);
+            }
+            return $runs[] = $id;
+        };
+        $olderDry = $make(['dry' => '1']);
+        $dry      = $make(['dry' => '1']);
+        $import   = $make([]);
+        $endedDry = $make(['dry' => '1', 'state' => 'ended']);
+        $dryCheck = $make(['dry' => '1', 'mode' => 'check']);
+        $checks   = [];
+        for ($n = 1; $n <= 22; $n++) {
+            $checks[] = $make(['mode' => 'check']);
+        }
+        TableDb::$tables['toexecute'] = [];
+
+        $r = Service::start($def, 'run', [], 'manual', AuthGetUid());
+
+        $this->assertSame('queued', $r->code);
+        $this->assertEqualsCanonicalizing([$dry, $import, ...array_slice($checks, 2), $r->runId], self::runIds(), 'the newest import and done dry run stay past the 20 newest');
+        $this->assertSame([$olderDry, $endedDry, $dryCheck, $checks[0], $checks[1]], array_values(array_diff($runs, self::runIds())));
+    }
+
     /** a dry run reads 500 source items unless told; a real one all of them */
     public function test_start_dryRunDefaultLimit500(): void
     {

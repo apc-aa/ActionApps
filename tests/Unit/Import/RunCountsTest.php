@@ -32,6 +32,25 @@ final class RunCountsTest extends TestCase
         $this->assertSame($counts, Run::countsOf($json));
     }
 
+    public function test_run_pairs_garbageJson_isEmpty(): void
+    {
+        foreach (['', 'garbage', '{"a":1}', '7', '{"source":{"a":"b"}}'] as $json) {
+            $this->assertSame([], (new Run(['pairs' => $json]))->pairs(), $json);
+        }
+        $run = new Run(['pairs' => json_encode([
+            1,
+            ['source' => ['a' => 'b', 'n' => ['x']], 'result' => ['f' => ['1', ['y']], 'g' => '2'], 'why' => 'SAME'],
+            ['source' => ['first', 'second'], 'result' => 'none', 'why' => ['SKIPPED']],
+            ['source' => 'x'],
+        ], JSON_THROW_ON_ERROR)]);
+
+        $this->assertSame([
+            ['source' => ['a' => 'b', 'n' => ''], 'result' => ['f' => ['1', ''], 'g' => ['2']], 'why' => 'SAME'],
+            ['source' => ['first', 'second'], 'result' => null, 'why' => ''],
+            ['source' => [], 'result' => null, 'why' => ''],
+        ], $run->pairs(), 'columns named 0, 1 come back as a JSON list');
+    }
+
     public function test_states_named(): void
     {
         $this->assertSame(['running', 'error', 'done', 'ended'], [Run::RUNNING, Run::ERROR, Run::DONE, Run::ENDED]);

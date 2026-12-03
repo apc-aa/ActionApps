@@ -289,6 +289,31 @@ final class RunWorkTest extends TestCase
         self::assertSame([], self::$invalidated, 'nothing written, no page to invalidate');
     }
 
+    public function test_run_pairs_addUpAcrossStepsToTheLimit(): void
+    {
+        $source = self::source(streams: 3, jobs: 2, items: 2, seconds: 10.0);
+        $run    = self::startRun($source, ['dry' => '1']);
+
+        self::runAll($run->getId());
+
+        self::assertGreaterThan(2, count(TestRun::$committed), 'a step per job');
+        $pairs = TestRun::get($run->getId())?->pairs() ?? [];
+        self::assertSame(['k-s1:a-1', 'k-s1:a-2', 'k-s1:b-1', 'k-s1:b-2', 'k-s2:a-1'], array_map(static fn(array $p): string => $p['source']['key'] ?? '', $pairs));
+        self::assertSame('v-s1:a-1', $pairs[0]['source']['val'] ?? null);
+        self::assertSame(['k-s1:a-1'], $pairs[0]['result']['relation........'] ?? null);
+        self::assertSame(['', '', '', '', ''], array_column($pairs, 'why'));
+    }
+
+    public function test_run_pairs_importKeepsNone(): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 2));
+
+        self::runAll($run->getId());
+
+        self::assertSame([], TestRun::get($run->getId())?->pairs());
+        self::assertSame('', self::stored($run->getId())['pairs'] ?? '');
+    }
+
     // ------------------------------------------------------------ what a step refuses
 
     public function test_work_refusesGrabberWithoutClient(): void

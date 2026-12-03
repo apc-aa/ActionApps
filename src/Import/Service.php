@@ -166,9 +166,10 @@ final class Service
             return new StartResult('invalid', reason: $e->reason);
         }
         // it refuses to run inside a transaction; the newest import stays, so the page still tells when
-        // the data last changed after many checks
-        $import = Run::newestImportId($id);
-        Run::cleanup($id, self::KEEP_RUNS, ($import === null) ? [] : [$import]);
+        // the data last changed after many checks, and so does the newest dry run, whose items the
+        // mapping shows - runs of a frequent plan would push both out
+        $kept = array_values(array_filter([Run::newestImportId($id), Run::newestDryRunId($id)], is_string(...)));
+        Run::cleanup($id, self::KEEP_RUNS, $kept);
 
         return DB_AA::transaction(static function () use ($id, $slice, $mode, $options, $trigger, $manual, $fromFile, $user, $upload): StartResult {
             $def = Definition::fresh($id, true);

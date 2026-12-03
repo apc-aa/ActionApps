@@ -121,6 +121,8 @@ class Run extends BatchRun
     protected $errors = '';
     /** JSON list of the first items a dry run would store, for its report */
     protected $samples = '';
+    /** JSON list of what the first items of a dry run came from and what the mapping made of them (Saver::pairs()) */
+    protected $pairs = '';
     /** JSON {ok, code, msg} of the run's check(), for the report of a check or a baseline */
     protected $check = '';
     /** JSON list of the runs a planned start ended to make way for this one, for the report */
@@ -152,6 +154,8 @@ class Run extends BatchRun
     private array $streamRecords = [];
     /** @var list<array<string, list<string>>> what the dry run of the step would store */
     private array $stepSamples = [];
+    /** @var list<array{source: array<string, string>, result: ?array<string, list<string>>, why: string}> Saver::pairs() of the step */
+    private array $stepPairs = [];
     /** @var list<array{stream: string, job: string, count: int}> the key collisions of the step */
     private array $stepCollisions = [];
     /** @var array{count: int, samples: list<array{stream: string, job: string, values: array<string, string>}>} */
@@ -170,7 +174,7 @@ class Run extends BatchRun
     public static function getClassProperties(): array
     {
         $props = parent::getClassProperties();
-        foreach (['mode', 'dry', 'limit', 'snapshot', 'stream_keys', 'streams_chosen', 'trigger', 'upload', 'errors', 'samples', 'check', 'collisions', 'replaced', 'empty_keys', 'remarks', 'work_ms'] as $id) {
+        foreach (['mode', 'dry', 'limit', 'snapshot', 'stream_keys', 'streams_chosen', 'trigger', 'upload', 'errors', 'samples', 'pairs', 'check', 'collisions', 'replaced', 'empty_keys', 'remarks', 'work_ms'] as $id) {
             $props[$id] = new AA_Property($id, $id, 'text', false, true, 'text');
         }
         return $props;
@@ -275,6 +279,17 @@ class Run extends BatchRun
         return self::newestIds($id)[1];
     }
 
+    /** the id of the newest dry run of definition $id that is done - the one the mapping shows its pairs of */
+    public static function newestDryRunId(string $id): ?string
+    {
+        foreach (self::recordsOfSubject($id, ['mode', 'dry', 'state']) as $runId => $record) {
+            if ((($record['dry'] ?? '') === '1') && (($record['state'] ?? '') === self::DONE) && !in_array($record['mode'] ?? '', self::SOURCE_ONLY_MODES, true)) {
+                return (string) $runId;
+            }
+        }
+        return null;
+    }
+
     /** @return array{0: ?string, 1: ?string} the ids of the newest run and the newest import */
     private static function newestIds(string $id): array
     {
@@ -337,14 +352,45 @@ class Run extends BatchRun
         $samples = [];
         foreach (self::listOf((string) $this->samples) as $item) {
             if (is_array($item)) {
-                $fields = [];
-                foreach ($item as $field => $values) {
-                    $fields[(string) $field] = array_values(array_map(self::text(...), is_array($values) ? $values : [$values]));
-                }
-                $samples[] = $fields;
+                $samples[] = self::sampleOf($item);
             }
         }
         return $samples;
+    }
+
+    /** @return array<string, list<string>> a stored sample: field id => values */
+    private static function sampleOf(array $item): array
+    {
+        $fields = [];
+        foreach ($item as $field => $values) {
+            $fields[(string) $field] = array_values(array_map(self::text(...), is_array($values) ? $values : [$values]));
+        }
+        return $fields;
+    }
+
+    /** What the first items of a dry run came from (source field => first value) and what the mapping
+     *  made of them (null = nothing), and why ('' = it would be stored, else Saver::pairs()'s code).
+     *  Data of the source - escape it, never expand it.
+     *  @return list<array{source: array<string, string>, result: ?array<string, list<string>>, why: string}> */
+    public function pairs(): array
+    {
+        $pairs = [];
+        foreach (self::listOf((string) $this->pairs) as $pair) {
+            if (!is_array($pair)) {
+                continue;
+            }
+            $source = [];
+            // a source of column names 0, 1, … comes back as a JSON list
+            foreach (is_array($pair['source'] ?? null) ? $pair['source'] : [] as $name => $value) {
+                $source[(string) $name] = self::text($value);
+            }
+            $pairs[] = [
+                'source' => $source,
+                'result' => is_array($pair['result'] ?? null) ? self::sampleOf($pair['result']) : null,
+                'why'    => self::text($pair['why'] ?? ''),
+            ];
+        }
+        return $pairs;
     }
 
     /** Items skipped as their key came out empty, and the source values of the first ones. Data of
@@ -459,6 +505,7 @@ class Run extends BatchRun
         $this->touched        = [];
         $this->streamRecords  = [];
         $this->stepSamples    = [];
+        $this->stepPairs      = [];
         $this->stepCollisions = [];
         $this->stepEmptyKeys  = ['count' => 0, 'samples' => []];
         $this->checkResult    = null;
@@ -514,6 +561,10 @@ class Run extends BatchRun
         if ($extra['samples'] ?? []) {
             $this->samples = self::addUpTo((string) $this->samples, $extra['samples'], self::SAMPLES_KEPT);
             $write[]       = 'samples';
+        }
+        if ($extra['pairs'] ?? []) {
+            $this->pairs = self::addUpTo((string) $this->pairs, $extra['pairs'], self::SAMPLES_KEPT);
+            $write[]     = 'pairs';
         }
         if ($extra['collisions'] ?? []) {
             $this->collisions = self::addCollisions((string) $this->collisions, $extra['collisions']);
@@ -1263,6 +1314,7 @@ class Run extends BatchRun
         }
         if ($this->isDry()) {
             $this->stepSamples = array_slice(array_merge($this->stepSamples, $saver->samples()), 0, self::SAMPLES_KEPT);
+            $this->stepPairs   = array_slice(array_merge($this->stepPairs, $saver->pairs()), 0, self::SAMPLES_KEPT);
         }
         $pos['restarts'] += $grabber->restarted() ? 1 : 0;
         // a job read again from its first item counts its keys anew
@@ -1412,7 +1464,7 @@ class Run extends BatchRun
             count($keys),
             $retry,
             [
-                'errors' => $this->itemErrors, 'streams' => $this->streamRecords, 'samples' => $this->stepSamples, 'check' => $this->checkResult, 'catalog' => $this->catalog,
+                'errors' => $this->itemErrors, 'streams' => $this->streamRecords, 'samples' => $this->stepSamples, 'pairs' => $this->stepPairs, 'check' => $this->checkResult, 'catalog' => $this->catalog,
                 'collisions' => $this->stepCollisions, 'empty_keys' => $this->stepEmptyKeys, 'remarks' => $remarks,
                 // the step ends on a fresh instance of the run, which never saw work() begin
                 'work_ms' => (int) round(max(0.0, static::microNow() - ($this->workFrom ?? static::microNow())) * 1000),

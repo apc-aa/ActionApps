@@ -1206,5 +1206,168 @@ namespace Tests\Unit\IO {
             $this->assertStringStartsWith('SELECT publish_date,id,slice_id FROM item ', $reads[0], 'only the mapped field of the item table');
             $this->assertStringContainsString("field_id IN ( 'relation........','text...........1' )", $reads[1], 'only the mapped fields');
         }
+
+        // ------------------------------------------------------------ pairs of an import dry run
+
+        /** @return list<string> the why of each pair */
+        private static function whys(RecordingSaver $saver): array
+        {
+            return array_column($saver->pairs(), 'why');
+        }
+
+        public function test_pairs_dryRun_keepsSourceAndResultOfTheFirstItems(): void
+        {
+            $this->slice->setFields(new FakeFields(self::SLICE, [$this->field('text...........2', ['input_insert_func' => 'pwd:'])]));
+            $rows  = array_map(static fn(int $n): array => ["k$n", "v$n"], range(1, 7));
+            $saver = $this->importSaver($rows, ['text...........2' => new \AA_Transformation_CopyField(['field2copy' => 'val'])]);
+
+            $this->assertSame([7, 0], $saver->run(false));
+
+            $this->assertCount(Saver::SAMPLES_KEPT, $saver->pairs(100));
+            $this->assertCount(2, $saver->pairs(2));
+            $this->assertSame([
+                // the id the test gives each item is a field of the source too
+                'source' => ['unpacked_id.....' => sprintf('%032x', 1), 'key' => 'k1', 'val' => 'v1', 'relation........' => ''],
+                'result' => ['relation........' => ['k1'], 'text...........1' => ['v1']],
+                'why'    => '',
+            ], $saver->pairs()[0], 'the protected field of the slice is no result, though the slice is set to the item later');
+            $this->assertSame(['k1', 'k2', 'k3', 'k4', 'k5'], array_map(static fn(array $p): string => $p['source']['key'], $saver->pairs()));
+            $this->assertNotFalse(json_encode($saver->pairs()));
+        }
+
+        public function test_pairs_skippedItem_hasItsResultAndSaysWhy(): void
+        {
+            // found, but the mode only inserts; not found, but the mode only updates
+            foreach (['insert' => ['SKIPPED', ''], 'update' => ['', 'SKIPPED']] as $mode => $whys) {
+                $saver = (new RecordingSaver(new ArrayGrabber($this->keyed(['known', 'unknown'])), null, self::SLICE, $mode, '["relation........"]'))->setImportMode();
+                $saver->existing = ['known' => self::ITEM3];
+
+                $saver->run(false);
+
+                $this->assertSame($whys, self::whys($saver), $mode);
+                $this->assertSame([['known'], ['unknown']], array_map(static fn(array $p): array => $p['result']['relation........'], $saver->pairs()), $mode);
+            }
+        }
+
+        public function test_pairs_unchangedItem_hasItsResultAndSaysSame(): void
+        {
+            $saver          = $this->importSaver([['known', '9.4'], ['unknown', '1']]);
+            $saver->current = self::storedItem3(['9.4']);
+
+            $saver->run(false);
+
+            $this->assertSame(['SAME', ''], self::whys($saver));
+            $this->assertSame(['relation........' => ['known'], 'text...........1' => ['9.4']], $saver->pairs()[0]['result'], 'a dry run after the import still shows what it would make');
+            $this->assertCount(1, $saver->samples(), 'samples() as before: only what would be stored');
+        }
+
+        public function test_pairs_emptyKey_saysWhy(): void
+        {
+            $saver = $this->territorySaver(['CZ0100', 'CZ9999']);
+
+            $saver->run(false);
+
+            $this->assertSame(['', 'EMPTY_KEY'], self::whys($saver));
+            $this->assertSame([''], $saver->pairs()[1]['result']['relation........']);
+            $this->assertSame('CZ9999', $saver->pairs()[1]['source']['geo']);
+        }
+
+        public function test_pairs_failedItem_saysItsErrorCode(): void
+        {
+            $saver = $this->importSaver([['a', '1'], ['b', '2']])->addValidate('{ifeq:{index:text...........1}:2:no:1}');
+
+            $this->assertSame([1, 1], $saver->run(false));
+
+            $this->assertSame(['', 'VALIDATE'], self::whys($saver));
+            $this->assertSame(['2'], $saver->pairs()[1]['result']['text...........1'] ?? null);
+        }
+
+        public function test_pairs_storingRun_keepsNone(): void
+        {
+            $saver = $this->importSaver([['a', '1'], ['b', '2']]);
+
+            $this->assertSame([2, 0], $saver->run());
+
+            $this->assertSame([], $saver->pairs());
+        }
+
+        public function test_pairs_clearIds_dropsThem(): void
+        {
+            $saver = $this->importSaver([['a', '1']]);
+            $saver->run(false);
+            $this->assertCount(1, $saver->pairs());
+
+            $saver->clear_ids();
+
+            $this->assertSame([], $saver->pairs());
+        }
+
+        public function test_pairs_outsideImportMode_keepsNone(): void
+        {
+            $saver = new RecordingSaver(new ArrayGrabber($this->items(2)), null, self::SLICE);
+
+            $this->expectOutputRegex('/finish - 2 OK/');
+            $saver->run(false);
+            $this->assertSame([], $saver->pairs());
+        }
+
+        public function test_pairs_secretLikeSourceField_isLeftOut(): void
+        {
+            $saver = $this->importSaver([['a', '1']], extra: ['api_token' => 't', 'Password' => 'p', 'client_secret' => 's', 'password........' => 'p', 'geo' => 'CZ']);
+
+            $saver->run(false);
+
+            $this->assertSame(['unpacked_id.....', 'key', 'val', 'geo', 'relation........'], array_keys($saver->pairs()[0]['source']));
+        }
+
+        public function test_pairs_sourceValue_isRedactedAndCut(): void
+        {
+            $extra = ['long' => str_repeat('é', 500)];
+            for ($f = 0; $f < 60; $f++) {
+                $extra["extra$f"] = 'x';
+            }
+            // the secret ends past SAMPLE_CHARS: masked before the value is cut
+            $saver = $this->importSaver([['a', str_repeat('x', 190) . 'apikey=sekret4242424242']], extra: $extra)
+                ->setRedact(static fn(string $text): string => str_replace('sekret4242424242', '***', $text));
+
+            $saver->run(false);
+
+            $source = $saver->pairs()[0]['source'];
+            $this->assertSame(str_repeat('x', 190) . 'apikey=***', $source['val']);
+            $this->assertSame(Saver::SAMPLE_CHARS, mb_strlen($source['long']));
+            $this->assertCount(Saver::SAMPLE_FIELDS, $source);
+            $this->assertSame(str_repeat('x', 190) . 'apikey=***', $saver->pairs()[0]['result']['text...........1'][0] ?? null, 'the result is masked too');
+        }
+
+        public function test_pairs_contextFields_areLeftOut(): void
+        {
+            $saver = $this->importSaver([['a', '1']], extra: ['territory' => 'T', 'geo' => 'CZ'])->setContext(['territory' => 'T']);
+
+            $saver->run(false);
+
+            $this->assertSame(['unpacked_id.....', 'key', 'val', 'geo', 'relation........'], array_keys($saver->pairs()[0]['source']));
+        }
+
+        public function test_pairs_numericColumnName_kept(): void
+        {
+            $saver = $this->importSaver([['a', '1']], extra: ['2024' => '5']);
+
+            $saver->run(false);
+
+            $this->assertSame('5', $saver->pairs()[0]['source']['2024'] ?? null);
+        }
+
+        public function test_pairs_directFill_sourceBeforeTheTransformations(): void
+        {
+            // the grabber's item is the source and the transformations change it
+            $items = [$this->sourceItem(self::ITEM1, ['relation........' => 'a', 'headline........' => 'as read'])];
+            $t13s  = ['headline........' => new \AA_Transformation_Value(['new_flag' => 'u', 'new_content' => 'mapped'])];
+            $saver = (new RecordingSaver(new ArrayGrabber($items), $t13s, self::SLICE, 'update/insert', '["relation........"]'))->setImportMode();
+
+            $saver->run(false);
+
+            $this->assertSame('as read', $saver->pairs()[0]['source']['headline........']);
+            $this->assertSame(['mapped'], $saver->pairs()[0]['result']['headline........']);
+        }
     }
 }

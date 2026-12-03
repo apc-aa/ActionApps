@@ -125,6 +125,13 @@ class Saver implements AA\Later\LaterInterface
     /** @var list<array<string, list<string>>> the first SAMPLES_KEPT items of an import dry run */
     private array $samples = [];
 
+    /** @var list<array{source: array<string, string>, result: ?array<string, list<string>>, why: string}>
+     *  the first SAMPLES_KEPT items of an import dry run: see pairs() */
+    private array $pairs = [];
+
+    /** the index in $pairs of the item run() works on; null = the item has none */
+    private ?int $pair_at = null;
+
     /** @var array<string, true> hashes of the keys an import met since clear_ids() */
     private array $keys_seen = [];
 
@@ -144,6 +151,9 @@ class Saver implements AA\Later\LaterInterface
     private array $key_reads = [];
 
     private const NO_COUNTS = ['new' => 0, 'updated' => 0, 'same' => 0, 'skipped' => 0, 'errors' => 0];
+
+    /** source field names a preview leaves out - a mapping may read a token to build the key */
+    private const SECRET_NAME = '/pass|pwd|heslo|token|secret|auth|cred|cookie|session|jwt|bearer|(api|private|access).?key/i';
 
     /** set by setItemID() and setSliceID(), never by the mapping */
     private const ID_FIELDS = ['id..............', 'unpacked_id.....', 'short_id........', 'slice_id........', 'u_slice_id......'];
@@ -201,6 +211,7 @@ class Saver implements AA\Later\LaterInterface
         $this->counts  = self::NO_COUNTS;
         $this->errors  = [];
         $this->samples = [];
+        $this->pairs   = [];
         $this->keys_seen  = [];
         $this->collisions = 0;
         $this->empty_keys        = 0;
@@ -261,6 +272,18 @@ class Saver implements AA\Later\LaterInterface
     public function samples(int $max = 5): array
     {
         return array_slice($this->samples, 0, max(0, $max));
+    }
+
+    /** What the first items of an import dry run came from and what the mapping made of them - also
+     *  of an item the import would skip or leave unchanged, so a dry run after the import still shows
+     *  some. why: '' = it would be stored, SAME, SKIPPED, EMPTY_KEY or the code of its error. The result
+     *  is taken right after the transformations, as samples() shows an item; null = there is none.
+     *  The source fields are left out, masked and shortened as in emptyKeySamples(); the job
+     *  parameters are not shown. Data of the source: escape it, never pass it through {…} or unalias.
+     *  @return list<array{source: array<string, string>, result: ?array<string, list<string>>, why: string}> */
+    public function pairs(int $max = 5): array
+    {
+        return array_slice($this->pairs, 0, max(0, $max));
     }
 
     /** skipped = the key lookup found an item the store mode does not update, or found none and it
@@ -364,6 +387,9 @@ class Saver implements AA\Later\LaterInterface
             $taken++;
             $key_found = null;
             $key_desc  = '';
+            // before the transformations: a direct-fill item is the source and they change it
+            $this->pair_at = null;
+            $pair_source   = ($this->import_mode && !$fire && (count($this->pairs) < self::SAMPLES_KEPT)) ? $this->pairSource($source_content4id) : null;
             if ($report) {
                 $this->message("AA\IO\Saver->run(): grabbed item: ", 2);
                 $this->message($source_content4id);
@@ -389,6 +415,12 @@ class Saver implements AA\Later\LaterInterface
                 $field_content->removeDuplicates();
                 $content4id->setAaValue($field_id, $field_content);
                 $mapped[] = (string) $field_id;
+            }
+
+            if ($pair_source !== null) {
+                // the slice is set to the item only below; without it a protected field would show
+                $this->pairs[] = ['source' => $pair_source, 'result' => $this->sample($content4id, is_string($this->slice_id) ? $this->slice_id : null), 'why' => ''];
+                $this->pair_at = array_key_last($this->pairs);
             }
 
             // now the $content4id should be filled in both cases - directfill and indirect
@@ -462,12 +494,14 @@ class Saver implements AA\Later\LaterInterface
                         if (!$zids->isEmpty()) {
                             if (!str_contains($store_mode, 'update')) {
                                 $this->counts['skipped']++;
+                                $this->pairWhy('SKIPPED');
                                 continue 2; // another item
                             }
                             $new_item_id = $zids->longids(0);
                         } else {
                             if (!str_contains($store_mode, 'insert')) {
                                 $this->counts['skipped']++;
+                                $this->pairWhy('SKIPPED');
                                 continue 2; // another item
                             }
                             $new_item_id = new_id();
@@ -516,6 +550,7 @@ class Saver implements AA\Later\LaterInterface
             // import has neither today (Run refuses direct fill, Mapping offers no recompute): a safeguard.
             if ($this->import_mode && $key_found && !$directfill && !$in_place && $this->sameAsStored($content4id, $mapped)) {
                 $this->counts['same']++;
+                $this->pairWhy('SAME');
                 continue;
             }
 
@@ -590,6 +625,7 @@ class Saver implements AA\Later\LaterInterface
     private function itemError(string $code, int $item, string $key_desc, string $report_message, string ...$args): void
     {
         $this->counts['errors']++;
+        $this->pairWhy($code);
         if (count($this->errors) < self::ERRORS_KEPT) {
             $msg            = vsprintf(self::ERROR_MESSAGES[$code], array_map(fn(string $a): string => $this->clip($a, self::KEY_CHARS), $args));
             $this->errors[] = ['code' => $code, 'msg' => "Item $item" . ($key_desc === '' ? '' : " ($key_desc)") . ": $msg"];
@@ -604,9 +640,42 @@ class Saver implements AA\Later\LaterInterface
     {
         $this->counts['skipped']++;
         $this->empty_keys++;
+        $this->pairWhy('EMPTY_KEY');
         if (count($this->empty_key_samples) < self::EMPTY_KEYS_KEPT) {
             $this->empty_key_samples[] = $this->keySource($source, $field);
         }
+    }
+
+    /** why the item run() works on has its pair as it has (see pairs()) */
+    private function pairWhy(string $why): void
+    {
+        if ($this->pair_at !== null) {
+            $this->pairs[$this->pair_at]['why'] = $why;
+        }
+    }
+
+    /** @return array<string, string> the source fields of a pair => their first value, masked and shortened */
+    private function pairSource(AA_Content $source): array
+    {
+        $slice  = is_string($this->slice_id) ? AA_Slice::getModule($this->slice_id) : null;
+        $fields = [];
+        foreach ($source->getContent() as $name => $values) {
+            $name = (string) $name;
+            if (!is_array($values) || $this->unshown($name, $slice)) {
+                continue;
+            }
+            $fields[$this->clip($name, 32)] = $this->clip((string) $source->getValue($name), self::SAMPLE_CHARS);
+            if (count($fields) >= self::SAMPLE_FIELDS) {
+                break;
+            }
+        }
+        return $fields;
+    }
+
+    /** a source field no preview shows: a job parameter, a field hidden() or a name like a secret's */
+    private function unshown(string $name, ?AA_Module $slice): bool
+    {
+        return isset($this->context[$name]) || $this->hidden($name, $slice) || preg_match(self::SECRET_NAME, $name);
     }
 
     /**
@@ -623,8 +692,7 @@ class Saver implements AA\Later\LaterInterface
         $slice   = is_string($this->slice_id) ? AA_Slice::getModule($this->slice_id) : null;
         $sample  = [];
         foreach ($this->key_reads[$field] as $name) {
-            if (!array_key_exists($name, $content) || isset($this->context[$name]) || $this->hidden($name, $slice)
-                || preg_match('/pass|pwd|heslo|token|secret|auth|cred|cookie|session|jwt|bearer|(api|private|access).?key/i', $name)) {
+            if (!array_key_exists($name, $content) || $this->unshown($name, $slice)) {
                 continue;
             }
             // a blank key field beside the fields the expression names would only repeat that the key is empty
@@ -711,10 +779,11 @@ class Saver implements AA\Later\LaterInterface
         return new AA_Item($copy);
     }
 
-    /** @return array<string, list<string>> the item's fields, shortened for a preview */
-    private function sample(ItemContent $content): array
+    /** @param ?string $slice_id the slice whose protected fields are left out; null = the item's
+     *  @return array<string, list<string>> the item's fields, shortened for a preview */
+    private function sample(ItemContent $content, ?string $slice_id = null): array
     {
-        $slice  = AA_Slice::getModule($content->getSliceID());
+        $slice  = AA_Slice::getModule($slice_id ?? $content->getSliceID());
         $sample = [];
         foreach ($content->getContent() as $field_id => $values) {
             $field_id = (string) $field_id;
