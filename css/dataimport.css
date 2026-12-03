@@ -149,6 +149,8 @@
 .aa-import-mapping th, .aa-import-mapping td, .aa-import-keys th, .aa-import-keys td { padding: 0.3em 0.6em; vertical-align: top; }
 .aa-import-mapping code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .aa-import-settings, .aa-import-source { margin: 0.5em 0; }
+/* full-width fields: no side margin, else they stick out of a narrow page */
+.aa-import-settings .aa-w-full { box-sizing: border-box; margin-inline: 0; }
 
 /* mapping form */
 .aa-import-origin { margin: 0.4em 0; color: var(--import-muted); }
@@ -172,7 +174,7 @@
 .aa-import-in { display: block; margin: 0 0 0.3em; }
 .aa-import-in[hidden] { display: none; }
 .aa-import-in > span { display: block; font-size: var(--sz-s); color: var(--import-muted); }
-.aa-import-mapval textarea, .aa-import-mapform .aa-import-more textarea { box-sizing: border-box; width: 100%; max-width: 40em; }
+.aa-import-mapval textarea, .aa-import-mapform .aa-import-more textarea { box-sizing: border-box; width: 100%; max-width: 40em; margin-inline: 0; }
 .aa-import-mapres { overflow-wrap: anywhere; max-width: 20em; }
 .aa-import-kept { margin: 0 0 0.3em; }
 .aa-import-warn { display: block; color: var(--import-warn); }
