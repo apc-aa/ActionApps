@@ -743,6 +743,23 @@ final class MappingEditorTest extends TestCase
         $this->assertStringContainsString(DetailPage::reasonText('NEEDS_FILE'), $html);
     }
 
+    /** a source without settings: no settings could change the mapping, so no text says they no longer do */
+    public function test_handle_mapping_sourceWithoutSettings_saysNothingOfSettings(): void
+    {
+        self::sources('upload');
+        self::definition(['source' => 'custom:file']);
+        $this->assertStringContainsString('The mapping is as the source gives it.', self::pageHtml());
+
+        $saved = self::act(self::changed(['text...........1' => ['kind' => 'text', 'text' => 'x']]));
+
+        $this->assertStringContainsString('The mapping is saved.', $saved);
+        $this->assertStringNotContainsString('settings', $saved);
+        $html = self::pageHtml();
+        $this->assertStringContainsString('The mapping was edited by hand.</p>', $html);
+        $this->assertStringNotContainsString('stored settings', $html, 'the help of the reset');
+        $this->assertStringNotContainsString('settings', DetailConfig::outcomeHtml('mapping_reset', 'MARK_ONLY_NO_SETTINGS'));
+    }
+
     public function test_formHtml_fileSource_offersTheColumnsOfTheStoredRowsAndAsksForNoDryRun(): void
     {
         self::sources('upload');

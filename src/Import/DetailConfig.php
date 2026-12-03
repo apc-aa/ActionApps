@@ -30,7 +30,7 @@ final class DetailConfig
     {
         $r = Service::resetMapping($this->def, $this->uid);
         return match ($r->code) {
-            'CHANGED' => ['mapping_reset', $r->detail],
+            'CHANGED' => ['mapping_reset', (($r->detail === 'MARK_ONLY') && !$this->hasSettings()) ? 'MARK_ONLY_NO_SETTINGS' : $r->detail],
             'SAME'    => ['mapping_same', ''],
             'BUSY'    => ['mapping_busy', $r->detail],
             default   => ['mapping_refused', ...self::refused($r)],
@@ -85,7 +85,7 @@ final class DetailConfig
         }
         $r = Service::changeMapping($this->def, $mapping, $keyBins, $this->uid, $hash);
         return match ($r->code) {
-            'CHANGED' => [['mapping_saved', ''], false],
+            'CHANGED' => [['mapping_saved', $this->hasSettings() ? '' : 'NO_SETTINGS'], false],
             'SAME'    => [['mapping_unchanged', ''], false],
             'STALE'   => [['mapping_stale', ''], true],
             'BUSY'    => [['mapping_in_the_way', $r->detail], true],
@@ -203,13 +203,17 @@ final class DetailConfig
     {
         [$refusal, $detail] = explode(':', $reason, 2) + ['', ''];
         return match ($code) {
-            'mapping_reset'    => MsgOk(($reason === 'MARK_ONLY')
-                ? _m('The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again. What the import knew of the streams stays.')
-                : _m('The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again.')),
+            'mapping_reset'    => MsgOk(match ($reason) {
+                'MARK_ONLY'             => _m('The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again. What the import knew of the streams stays.'),
+                'MARK_ONLY_NO_SETTINGS' => _m('The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped. What the import knew of the streams stays.'),
+                default                 => _m('The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again.'),
+            }),
             'mapping_same'     => MsgOk(_m('The mapping is the same as the source gives - nothing changed.')),
             'mapping_busy'     => MsgErr(_m('The mapping was not reset:') . ' ' . safe(DetailPage::busyText($reason, false))),
             'mapping_refused'  => MsgErr(_m('The mapping was not reset:') . ' ' . safe(Definition::refusal($refusal, $detail, $message)) . self::settingsPointer($refusal, false, $detail)),
-            'mapping_saved'    => MsgOk(_m('The mapping is saved. New settings of the source no longer change it. What the import knew of the streams is dropped, so the next run reads them all again.')),
+            'mapping_saved'    => MsgOk(($reason === 'NO_SETTINGS')
+                ? _m('The mapping is saved. What the import knew of the streams is dropped, so the next run reads them all again.')
+                : _m('The mapping is saved. New settings of the source no longer change it. What the import knew of the streams is dropped, so the next run reads them all again.')),
             'mapping_unchanged' => MsgOk(_m('The mapping is the same as stored - nothing changed.')),
             'mapping_stale', 'mapping_in_the_way', 'mapping_not_saved' => MsgErr(safe(self::mappingOutcomeText($code, $reason, $message))),
             'mapping_field_added' => '',
@@ -463,9 +467,11 @@ final class DetailConfig
         // the mapping as stored now: the form carries it, and it tells whether the dry run ran with it
         $hash      = ($manageWhy === '') ? Service::mappingHash($this->def) : '';
         $editor    = ($manageWhy === '') ? $this->editor(...$this->newestPairs($hash)) : null;
-        $origin    = '<p class="aa-import-origin">' . ($this->def->isMappingEdited()
-            ? _m('The mapping was edited by hand, so new settings of the source no longer change it.')
-            : _m('The mapping is as the source gives it for the stored settings.')) . '</p>';
+        $origin    = '<p class="aa-import-origin">' . match (true) {
+            !$this->hasSettings()            => $this->def->isMappingEdited() ? _m('The mapping was edited by hand.') : _m('The mapping is as the source gives it.'),
+            $this->def->isMappingEdited()    => _m('The mapping was edited by hand, so new settings of the source no longer change it.'),
+            default                          => _m('The mapping is as the source gives it for the stored settings.'),
+        } . '</p>';
         try {
             $mapping = $this->def->mapping();
             // stored bins that are no mask leave the mapping unreadable, also for the form
@@ -475,7 +481,7 @@ final class DetailConfig
                 // a form shown again keeps the hash of the mapping it was made from
                 $hash = is_string($posted['stored'] ?? null) ? $posted['stored'] : $hash;
                 $html = $origin . $editor->formHtml($mapping, $hash, DetailPage::positiveInt($sample) ?? 1, $posted, $error, $off, $stale)
-                    . '<p><small>' . self::resetHelp() . '</small></p>';
+                    . '<p><small>' . $this->resetHelp() . '</small></p>';
                 return DetailPage::section('mapping', _m('Mapping'), $html, false);
             }
             $html = $origin . $this->mappingRowsHtml($mapping) . self::mappingFactsHtml($mapping, $keyBins);
@@ -484,7 +490,7 @@ final class DetailConfig
         }
         $html .= '<form method="post" action="' . safe(DetailPage::urlOf($this->def)) . '" class="aa-import-actions" data-aa-confirm="' . safe(self::resetConfirm()) . '">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping')
             . DetailPage::button(_m('Reset mapping from the source'), $resetWhy, []) . DetailPage::whyHtml($resetWhy) . '</form>'
-            . '<p><small>' . self::resetHelp() . '</small></p>';
+            . '<p><small>' . $this->resetHelp() . '</small></p>';
         return DetailPage::section('mapping', _m('Mapping'), $html, false);
     }
 
@@ -494,9 +500,11 @@ final class DetailConfig
         return _m('Reset the mapping from the source? The mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives.');
     }
 
-    private static function resetHelp(): string
+    private function resetHelp(): string
     {
-        return _m('Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.');
+        return $this->hasSettings()
+            ? _m('Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.')
+            : _m('Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.');
     }
 
     /** why a dry run cannot start from the mapping form; '' = it can (Service decides the rest) */
@@ -508,6 +516,13 @@ final class DetailConfig
             (bool) $this->busy                                       => ($this->busy)(),
             default                                                  => '',
         };
+    }
+
+    /** whether the source of the import has settings - only they may make its mapping; a source that
+     *  cannot say now (missing, its code failed) counts as having them, as the texts said before */
+    private function hasSettings(): bool
+    {
+        return Registry::declaredSettings($this->def->sourceType()) !== [];
     }
 
     /** the form of the mapping over the slice of the import; null when the slice cannot be read
