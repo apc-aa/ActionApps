@@ -160,29 +160,27 @@ namespace Tests\Unit\Legacy {
 
         // ------------------------------------------------------------- what the account form stores
 
-        /** @return array<string, array{bool, bool, bool, string}> */
+        /** @return array<string, array{bool, bool, string}> */
         public static function aaRights(): array
         {
             return [
-                'nothing'                     => [false, false, false, ''],
-                'add modules'                 => [false, true, false, 'Q'],
-                'install apps'                => [false, false, true, 'U'],
-                'both'                        => [false, true, true, 'QU'],
-                'superadmin'                  => [true, false, false, '4'],
-                'superadmin has them anyway'  => [true, true, true, '4'],
+                'nothing'                        => [false, false, ''],
+                'add modules, apps included'     => [false, true, 'QU'],
+                'superadmin'                     => [true, false, '4'],
+                'superadmin has the right anyway' => [true, true, '4'],
             ];
         }
 
         #[DataProvider('aaRights')]
-        public function test_aaRights_theStoredValue(bool $super, bool $add, bool $install, string $stored): void
+        public function test_aaRights_theStoredValue(bool $super, bool $add, string $stored): void
         {
-            self::assertSame($stored, AA_Perm::aaRights($super, $add, $install));
+            self::assertSame($stored, AA_Perm::aaRights($super, $add));
         }
 
         /** the letters work as stored: no role digit, so nothing of a slice role and no superadmin */
         public function test_aaRights_theLettersAlone_areNoRoleOnAnyModule(): void
         {
-            self::loggedIn(AA_Perm::aaRights(false, true, true), [self::SLICE => 'ADMINISTRATOR']);
+            self::loggedIn(AA_Perm::aaRights(false, true), [self::SLICE => 'ADMINISTRATOR']);
 
             self::assertTrue(CheckPerms('7', 'aa', AA_ID, PS_ADD));
             self::assertTrue(CheckPerms('7', 'aa', AA_ID, PS_INSTALL_APP));
@@ -233,19 +231,32 @@ namespace Tests\Unit\Legacy {
          *  as one, so ticking another right does not replace the group's role by the user's own row */
         public function test_aaRightsOf_theOwnRowAndTheSuperRoleOfAGroup(): void
         {
-            // user 32: own row 'U'; user 31: no own row, superadmin through group 40 (ids no other test of
+            // user 32: own row 'QU'; user 31: no own row, superadmin through group 40 (ids no other test of
             // the class asks about - the SQL backend remembers the groups of a user)
             RecordingDb::$answer = static fn(string $sql): array => match (true) {
                 str_contains($sql, 'FROM `membership`') => str_contains($sql, "'31'") ? [['groupid' => '40']] : [],
-                str_contains($sql, "objectid = '")      => [['userid' => '32', 'perm' => 'U']],                              // getObjectsPerms()
+                str_contains($sql, "objectid = '")      => [['userid' => '32', 'perm' => 'QU']],                             // getObjectsPerms()
                 str_contains($sql, "'40'")              => [['userid' => '40', 'objectid' => AA_ID, 'perm' => '4']],          // getJoinedPerms() of user 31
-                str_contains($sql, "'32'")              => [['userid' => '32', 'objectid' => AA_ID, 'perm' => 'U']],
+                str_contains($sql, "'32'")              => [['userid' => '32', 'objectid' => AA_ID, 'perm' => 'QU']],
                 default                                 => [],
             };
 
-            self::assertSame('U', AA::$perm->aaRightsOf('32'));
+            self::assertSame('QU', AA::$perm->aaRightsOf('32'));
+            self::assertSame(AA_Perm::aaRights(false, true), AA::$perm->aaRightsOf('32'));
             self::assertSame(AA_Perm::ROLES['SUPER']['id'], AA::$perm->aaRightsOf('31'));
             self::assertSame('', AA::$perm->aaRightsOf('33'));
+        }
+
+        /** a row with one letter of the pair (older data) differs from both states of the box, so a save writes it */
+        public function test_aaRightsOf_oneLetterAloneIsNeitherStateOfTheForm(): void
+        {
+            RecordingDb::$answer = static fn(string $sql): array => str_contains($sql, "objectid = '")
+                ? [['userid' => '34', 'perm' => 'Q'], ['userid' => '35', 'perm' => 'U']] : [];
+
+            foreach (['34' => 'Q', '35' => 'U'] as $uid => $letter) {
+                self::assertSame($letter, AA::$perm->aaRightsOf((string) $uid));
+                self::assertNotContains($letter, [AA_Perm::aaRights(false, true), AA_Perm::aaRights(false, false)]);
+            }
         }
 
         // ------------------------------------------------------------- what may be copied

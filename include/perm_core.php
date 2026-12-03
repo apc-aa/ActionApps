@@ -73,7 +73,7 @@ const PS_MANAGE_ALL_SLICES   = "S";   // aa    | edit all slices (this
 const PS_HISTORY             = "T";   // slice | access history log
 const PS_INSTALL_APP         = "U";   // aa    | install an app package (Central aa-app, AA\Central\Package\Importer) -
 //         a package is code running with the rights of this AA: part of SUPER,
-//         a superadmin may give it to an account alone (um_uedit.php), as PS_ADD.
+//         a superadmin gives it to an account together with PS_ADD (um_uedit.php).
 //         Check both on the 'aa' object (CheckPerms(uid, 'aa', AA_ID, ...)), not
 //         by IfSlPerm() - that answers by the role in the module, if there is one
 
@@ -912,19 +912,24 @@ class AA_Perm {
     public function delPerm($id, $objectID, string $objectType): bool         { return $this->storage()->delPerm($id, $objectID, $objectType); }
     public function changePerm($id, $objectID, string $objectType, $perm): bool { return $this->storage()->changePerm($id, $objectID, $objectType, $perm); }
 
-    /** The right to the whole AA an account's form stores (object 'aa'): the SUPER role, or the letters of
-     *  the rights a superadmin gives without it; '' = no right, the row is deleted. */
-    public static function aaRights(bool $super, bool $add_modules, bool $install_apps): string
+    /** The right to the whole AA an account's form stores (object 'aa'): the SUPER role, or the letters a
+     *  superadmin gives without it - adding modules and installing apps are one right, an app is a way
+     *  to add modules; '' = no right, the row is deleted. */
+    public static function aaRights(bool $super, bool $add_modules): string
     {
-        return $super ? self::ROLES['SUPER']['id'] : (($add_modules ? PS_ADD : '') . ($install_apps ? PS_INSTALL_APP : ''));
+        return $super ? self::ROLES['SUPER']['id'] : ($add_modules ? PS_ADD . PS_INSTALL_APP : '');
     }
 
-    /** What the account form shows for $uid, as aaRights() stores it: the user's own row of the 'aa'
-     *  object - the SUPER role also when a group gives it. */
+    /** What the account form governs of the rights $uid holds: the SUPER role - also when a group gives
+     *  it - else the letters of aaRights() in the user's own row of the 'aa' object. The form stores
+     *  only what differs from this, so a row holding one of the letters alone is put right by a save. */
     public function aaRightsOf(string $uid): string
     {
+        if ($this->isSuperadminUser($uid)) {
+            return self::aaRights(true, false);
+        }
         $own = (string) ($this->getObjectsPerms(AA_ID, 'aa')[$uid] ?? '');
-        return self::aaRights($this->isSuperadminUser($uid), IsPerm($own, PS_ADD), IsPerm($own, PS_INSTALL_APP));
+        return implode('', array_filter([PS_ADD, PS_INSTALL_APP], static fn(string $letter): bool => IsPerm($own, $letter)));
     }
 
     /** The users and groups given the SUPER role (id => perm) - the only rows of the 'aa' object that are
