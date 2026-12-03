@@ -94,5 +94,53 @@ namespace Tests\Unit\Legacy {
             $this->expectExceptionMessage('addPerm ' . AA_Perm::ROLES['EDITOR']['id']);
             \ChangeRole('7', false, '7e5700000000000000000000000000ab', AA_Perm::ROLES['ADMINISTRATOR']['perm'], 'EDITOR');
         }
+
+        /** an administrator appoints another one - the creator of a module hands it over without a superadmin */
+        public function test_own_role_is_granted(): void
+        {
+            $this->expectExceptionMessage('addPerm ' . AA_Perm::ROLES['ADMINISTRATOR']['id']);
+            \ChangeRole('7', false, '7e5700000000000000000000000000ab', AA_Perm::ROLES['ADMINISTRATOR']['perm'], 'ADMINISTRATOR');
+        }
+
+        /** @return array<string, array{string, string, string, bool}>  role of the user, of who changes it, the new role */
+        public static function roleChanges(): array
+        {
+            return [
+                'administrator appoints an administrator'       => ['', 'ADMINISTRATOR', 'ADMINISTRATOR', true],
+                'administrator promotes an editor'              => ['EDITOR', 'ADMINISTRATOR', 'ADMINISTRATOR', true],
+                'administrator gives a lower role'              => ['', 'ADMINISTRATOR', 'AUTHOR', true],
+                'administrator does not demote an administrator' => ['ADMINISTRATOR', 'ADMINISTRATOR', 'EDITOR', false],
+                'administrator does not touch a superadmin'     => ['SUPER', 'ADMINISTRATOR', 'AUTHOR', false],
+                'editor gives no role above the own'            => ['', 'EDITOR', 'ADMINISTRATOR', false],
+                'editor does not change an editor'              => ['EDITOR', 'EDITOR', 'AUTHOR', false],
+                'superadmin changes an administrator'           => ['ADMINISTRATOR', 'SUPER', 'EDITOR', true],
+            ];
+        }
+
+        #[DataProvider('roleChanges')]
+        public function test_CanChangeRole_upToTheOwnRole_onlyOfUsersBelow(string $user, string $editor, string $role, bool $may): void
+        {
+            $perm = static fn(string $name): string => ($name === '') ? '' : AA_Perm::ROLES[$name]['perm'];
+
+            self::assertSame($may, \CanChangeRole($perm($user), $perm($editor), $perm($role)));
+            // the roles as stored - by their digit
+            $id = static fn(string $name): string => ($name === '') ? '' : AA_Perm::ROLES[$name]['id'];
+            self::assertSame($may, \CanChangeRole($id($user), $id($editor), $id($role)));
+        }
+
+        /** rights that only differ are not more: an editor with one right of an administrator gives no administrator role */
+        public function test_CanChangeRole_theRoleLiesWithinTheOwnRights(): void
+        {
+            $editor_plus = AA_Perm::ROLES['EDITOR']['perm'] . PS_USERS;
+
+            self::assertFalse(\CanChangeRole('', $editor_plus, AA_Perm::ROLES['ADMINISTRATOR']['perm']));
+            self::assertTrue(\CanChangeRole('', $editor_plus, AA_Perm::ROLES['EDITOR']['perm']));
+        }
+
+        /** an account with rights to the whole AA only (to add modules) has no role in the module yet */
+        public function test_CanChangeRole_anAccountWithRightsToTheWholeAaGetsARole(): void
+        {
+            self::assertTrue(\CanChangeRole(AA_Perm::aaRights(false, true), AA_Perm::ROLES['ADMINISTRATOR']['id'], AA_Perm::ROLES['EDITOR']['perm']));
+        }
     }
 }
