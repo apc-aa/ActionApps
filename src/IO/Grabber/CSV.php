@@ -96,17 +96,17 @@ class CSV extends AbstractGrabber
         $properties['delimiter'] = new AA_Property('delimiter', _m("Delimiter of fields"), 'string', false, true, [
             'enum',
             [
-                ',' => ', (comma)',
-                ';' => '; (semicolon)',
-                '\t' => '\t (tabulator)',
-                '|' => '| (pipe)',
-                '~' => '~ (tilde)',
-                '' => 'other',
+                ',' => ', (' . _m('comma') . ')',
+                ';' => '; (' . _m('semicolon') . ')',
+                '\t' => '\t (' . _m('tab character') . ')',
+                '|' => '| (' . _m('vertical bar') . ')',
+                '~' => '~ (' . _m('tilde') . ')',
+                '' => _m('another character'),
             ],
         ], false, '', '', ',');
         $properties['enclosure'] = new AA_Property('enclosure', _m("Enclosure"), 'string', false, true, [
             'enum',
-            ['"' => '" (double quote )', "'" => '\' (single quote)'],
+            ['"' => '" (' . _m('double quote') . ')', "'" => '\' (' . _m('single quote') . ')'],
         ], false, '', '', '"');
         $properties['caption'] = new AA_Property('caption', _m("Use first row as field names"), 'bool', false, true);
         return $properties;
