@@ -1,0 +1,944 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Import;
+
+use AA\Import\Definition;
+use AA\Import\DetailConfig;
+use AA\Import\DetailPage;
+use AA\Import\Mapping;
+use AA\Import\MappingEditor;
+use AA\Import\Registry;
+use AA\Import\Run;
+use AA\Import\RunCursor;
+use AA\Import\Service;
+use AA\Import\Source\CsvurlSource;
+use AA\Import\Source\CtkSource;
+use AA\IO\DB\DB_AA;
+use AA\IO\Saver;
+use AA\IO\SourceRefused;
+use AA\Util\FormToken;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use PHPUnit\Framework\TestCase;
+use Tests\Unit\Central\Package\Fixtures\TableDb;
+use Tests\Unit\Import\Fixtures\RunSteps;
+use Tests\Unit\Legacy\Fixtures\FakeFields;
+
+require_once __DIR__ . '/fixtures/RunSteps.php';
+
+/**
+ * The mapping form of the import detail: which fields get a row, what a post of it saves - only the
+ * choice "from where" and texts come from the request, whatever the form cannot express stays as
+ * stored and in its place, a cut or forged post saves nothing - and that the form posted back
+ * unchanged gives the stored mapping. In separate processes as DetailConfigTest: FakeSlice loads
+ * include/locsess.php.
+ */
+#[RunTestsInSeparateProcesses]
+final class MappingEditorTest extends TestCase
+{
+    use RunSteps {
+        setUp as private stepsSetUp;
+        tearDown as private stepsTearDown;
+    }
+
+    private const SOURCE = 'custom:service';
+    private const POST   = ['REQUEST_METHOD' => 'POST'];
+    /** the row of NO_PARAM_MAPPING, filling the key */
+    private const KEY_ROW = ['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']];
+    /** the fields of the slice of most tests: four the form offers and four it does not */
+    private const SLICE_FIELDS = [
+        'headline........' => 'Headline',
+        'relation........' => 'Relation',
+        'text...........1' => 'Text 1',
+        'text...........2' => 'Text 2',
+        'password.......1' => 'Password',
+        'id..............' => 'Id',
+        'display_count...' => 'Display count',
+        'short_id........' => 'Short id',
+    ];
+
+    protected function setUp(): void
+    {
+        $this->stepsSetUp();
+        session_id('test-session');
+        self::sources('service');
+        \ServiceSource::$credentials = [];
+        \ServiceSource::$mapping     = null;
+        TableDb::$tables['module'] = [['id' => self::SLICE, 'type' => 'S'], ['id' => self::OTHER, 'type' => 'S']];
+        \AA::$module_id = self::SLICE;
+        self::fields(self::SLICE_FIELDS);
+    }
+
+    protected function tearDown(): void
+    {
+        $_SESSION = [];
+        \AA::$module_id = null;
+        unset($GLOBALS['r_superuser']);
+        session_id('');
+        Registry::setCustomRootForTests(null);
+        $this->stepsTearDown();
+    }
+
+    // ------------------------------------------------------------ reading a post
+
+    public function test_fromPost_column_isCopyfield(): void
+    {
+        $post = self::changed(['headline........' => ['kind' => 'column', 'col' => 'Název akce']]);
+
+        $this->assertContains(['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'Název akce']], self::read($post)->rows);
+    }
+
+    public function test_fromPost_fixedText_isExactvalues(): void
+    {
+        $post = self::changed(['text...........1' => ['kind' => 'text', 'text' => "a {b}\r\nc"]]);
+
+        $this->assertContains(['to' => 'text...........1', 't' => 'exactvalues', 'p' => ['new_content' => "a {b}\nc"]], self::read($post)->rows, 'line breaks as \n');
+    }
+
+    public function test_fromPost_expression_isValueWithItsFlag(): void
+    {
+        $post = self::changed(['text...........1' => ['kind' => 'expr', 'expr' => '<p>{index:Popis}</p>', 'flag' => 'h']]);
+
+        $this->assertContains(['to' => 'text...........1', 't' => 'value', 'p' => ['new_flag' => 'h', 'new_content' => '<p>{index:Popis}</p>']], self::read($post)->rows);
+    }
+
+    public function test_fromPost_multi_isParsemultiWithItsDelimiter(): void
+    {
+        $post = self::changed(['text...........2' => ['kind' => 'multi', 'expr' => '{index:Štítky}', 'delim' => ', ', 'flag' => 't']]);
+
+        $this->assertContains(['to' => 'text...........2', 't' => 'parsemulti', 'p' => ['new_flag' => 't', 'source' => '{index:Štítky}', 'delimiter' => ', ']], self::read($post)->rows, 'the delimiter is not trimmed');
+        $this->assertSame(['NO_DELIMITER', ''], self::refusal(self::changed(['text...........2' => ['kind' => 'multi', 'expr' => 'x', 'delim' => '']])));
+        $this->assertSame(['NO_COLUMN', ''], self::refusal(self::changed(['text...........2' => ['kind' => 'column', 'col' => ' ']])));
+    }
+
+    public function test_fromPost_none_dropsTheRow(): void
+    {
+        self::definition(['mapping' => '{"rows":[{"to":"headline........","t":"copyfield","p":{"field2copy":"a"}},{"to":"relation........","t":"copyfield","p":{"field2copy":"key"}}]}']);
+
+        $mapping = self::read(self::changed(['headline........' => ['kind' => 'none']]));
+
+        $this->assertSame([['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']]], $mapping->rows);
+    }
+
+    public function test_fromPost_keep_takesTheStoredRowUnchanged(): void
+    {
+        $row = ['to' => 'text...........1', 't' => 'replace', 'p' => ['searchpattern' => '/a/', 'replacestring' => 'b']];
+        self::definition(['mapping' => self::json([$row, self::KEY_ROW])]);
+        $html = self::form();
+        $this->assertSame('keep', self::selected($html, 'm[text...........1][kind]'));
+        $this->assertStringContainsString('searchpattern', $html, 'the row is shown as text');
+
+        $this->assertSame([$row, self::KEY_ROW], self::read(self::browserPost($html))->rows);
+    }
+
+    public function test_fromPost_paramRows_areKeptFromTheStoredMapping(): void
+    {
+        $param = ['to' => 'param:fld', 't' => 'copyfield', 'p' => ['field2copy' => 'val']];
+        self::definition(['mapping' => self::json([$param, self::KEY_ROW])]);
+        $html = self::form();
+        $this->assertStringContainsString('param:fld', $html, 'listed under the table');
+
+        $post = self::browserPost($html);
+        $this->assertSame([$param, self::KEY_ROW], self::read($post)->rows);
+        $post['m']['param:fld'] = ['kind' => 'column', 'col' => 'x'];
+        $this->assertSame(['DEFINITION', ''], self::refusal($post), 'a param: target from the request');
+    }
+
+    public function test_fromPost_keepsTheStoredOrder_newRowsAfter(): void
+    {
+        $text2 = ['to' => 'text...........2', 't' => 'copyfield', 'p' => ['field2copy' => 'b']];
+        self::definition(['mapping' => self::json([$text2, self::KEY_ROW])]);
+
+        $rows = self::read(self::changed([
+            'text...........1' => ['kind' => 'column', 'col' => 't1'],
+            'headline........' => ['kind' => 'column', 'col' => 'h'],
+        ]))->rows;
+
+        $this->assertSame(['text...........2', 'relation........', 'headline........', 'text...........1'], array_column($rows, 'to'));
+    }
+
+    public function test_fromPost_keysStoreModeFilterValidateAfterStream(): void
+    {
+        $post = self::changed(['headline........' => ['kind' => 'column', 'col' => 'h', 'key' => '1']]);
+        $post['store_mode']   = 'insert';
+        $post['filter']       = "{index:a}\r\n";
+        $post['validate']     = ['{x}', '{y}'];
+        $post['after_stream'] = '{z}';
+
+        $m = self::read($post);
+
+        $this->assertSame(['relation........', 'headline........'], $m->keyFields, 'the stored key first');
+        $this->assertSame('insert', $m->storeMode);
+        $this->assertSame("{index:a}\n", $m->filter);
+        $this->assertSame(['{x}', '{y}'], $m->validate);
+        $this->assertSame('{z}', $m->afterStream);
+
+        unset($post['m']['relation........']['key']);
+        $this->assertSame(['headline........'], self::read($post)->keyFields, 'unchecked');
+        $post['store_mode'] = 'overwrite';
+        $this->assertSame(['DEFINITION', ''], self::refusal($post), 'a store mode the form does not offer');
+    }
+
+    public function test_fromPost_blankValidations_areDropped(): void
+    {
+        $post = self::changed([]);
+        $post['validate'] = ['', ' {x} ', "\r\n", '  '];
+
+        $this->assertSame([' {x} '], self::read($post)->validate);
+        $post['validate'] = [['a']];
+        $this->assertSame(['DEFINITION', ''], self::refusal($post));
+    }
+
+    public function test_fromPost_unknownKind_isRefused(): void
+    {
+        foreach (['addvalue', 'copyfield', '', 'Column'] as $kind) {
+            $this->assertSame(['DEFINITION', ''], self::refusal(self::changed(['headline........' => ['kind' => $kind, 'col' => 'x']])), $kind);
+        }
+        $this->assertSame(['DEFINITION', ''], self::refusal(self::changed(['headline........' => ['kind' => 'column', 'col' => ['x']]])), 'a value not a text');
+        $this->assertSame(['DEFINITION', ''], self::refusal(self::changed(['headline........' => ['kind' => 'column', 'col' => 'x', 't' => 'value']])), 'an input the form has not');
+        $this->assertSame(['DEFINITION', ''], self::refusal(self::changed(['headline........' => ['kind' => 'expr', 'expr' => 'x', 'flag' => 'u']])), 'flag u');
+    }
+
+    public function test_fromPost_fieldNotOfTheSlice_isRefused(): void
+    {
+        $this->assertSame(['DEFINITION', ''], self::refusal(self::changed(['nosuchfield.....' => ['kind' => 'column', 'col' => 'x']])));
+        $this->assertSame(['DEFINITION', ''], self::refusal(self::changed(['password.......1' => ['kind' => 'text', 'text' => 'x']])), 'a protected field');
+    }
+
+    public function test_fromPost_keepForAFieldWithoutAStoredRow_isRefused(): void
+    {
+        $this->assertSame(['DEFINITION', ''], self::refusal(self::changed(['headline........' => ['kind' => 'keep']])));
+    }
+
+    public function test_fromPost_keyBinsChoices(): void
+    {
+        $post = self::changed([]);
+        $this->assertNull(self::readBins($post), 'as the form came: as the source says');
+        foreach (['source' => null, 'active' => AA_BIN_ACTIVE, 'not_trash' => AA_BIN_ALL & ~AA_BIN_TRASH] as $choice => $bins) {
+            $this->assertSame($bins, self::readBins(['key_bins' => $choice] + $post), $choice);
+        }
+        foreach (['stored', '1', (string) AA_BIN_ALL, ''] as $choice) {
+            $this->assertSame(['DEFINITION', ''], self::refusal(['key_bins' => $choice] + $post), $choice);
+        }
+
+        self::storedSet(self::DEF, 'key_bins', (string) AA_BIN_HOLDING);
+        $html = self::form();
+        $this->assertStringContainsString('As stored: Holding', self::text($html));
+        $this->assertSame(AA_BIN_HOLDING, self::readBins(self::browserPost($html)), 'another mask stored by code stays');
+        $this->assertSame(AA_BIN_ACTIVE, self::readBins(['key_bins' => 'active'] + self::browserPost($html)));
+    }
+
+    public function test_fromPost_withoutTheEndMark_isRefusedAsTruncated(): void
+    {
+        $post = self::changed(['headline........' => ['kind' => 'column', 'col' => 'h']]);
+        unset($post['end']);
+
+        $this->assertSame(['TRUNCATED', ''], self::refusal($post));
+        $this->assertSame(['TRUNCATED', ''], self::refusal(['end' => '0'] + $post));
+        $msg = self::act($post);
+        $this->assertStringContainsString('did not arrive whole', $msg);
+        $this->assertSame(self::NO_PARAM_MAPPING, self::stored(self::DEF)['mapping']);
+    }
+
+    /** rows the definition could not read back would stop the import - and leave only Reset */
+    public function test_fromPost_tooLongMapping_isRefused(): void
+    {
+        $post = self::changed(['text...........1' => ['kind' => 'text', 'text' => str_repeat('č', 12000)]]);
+
+        $this->assertSame(['TOO_LONG', ''], self::refusal($post));
+        $this->assertStringContainsString('too long to be stored', self::act($post));
+        $this->assertSame(self::NO_PARAM_MAPPING, self::stored(self::DEF)['mapping']);
+        $this->assertSame(str_repeat('č', 12000), self::valueOf(self::pageHtml(), 'm[text...........1][text]'), 'what was typed stays');
+    }
+
+    public function test_fromPost_idOrCounterField_isRefused(): void
+    {
+        foreach (['id..............', 'display_count...', 'short_id........'] as $id) {
+            $this->assertSame(['DEFINITION', ''], self::refusal(self::changed([$id => ['kind' => 'text', 'text' => '1']])), $id);
+        }
+    }
+
+    public function test_fromPost_storedRowOfAFieldNotOffered_isKept(): void
+    {
+        $count = ['to' => 'display_count...', 't' => 'exactvalues', 'p' => ['new_content' => '0']];
+        $gone  = ['to' => 'gone............', 't' => 'copyfield', 'p' => ['field2copy' => 'g']];
+        self::definition(['mapping' => self::json([$count, self::KEY_ROW, $gone])]);
+
+        $rows = self::read(self::changed(['headline........' => ['kind' => 'column', 'col' => 'h']]))->rows;
+
+        $this->assertSame([$count, self::KEY_ROW, $gone, ['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'h']]], $rows);
+    }
+
+    public function test_fromPost_mappedFieldMissingFromThePost_isRefused(): void
+    {
+        $post = self::changed([]);
+        unset($post['m']['relation........']);
+
+        $this->assertSame(['DEFINITION', ''], self::refusal($post));
+        unset($post['m']);
+        $this->assertSame(['DEFINITION', ''], self::refusal($post), 'no rows at all');
+    }
+
+    public function test_fromPost_storedFlagU_isSavedAsText(): void
+    {
+        self::definition(['mapping' => self::json([['to' => 'text...........1', 't' => 'value', 'p' => ['new_flag' => 'u', 'new_content' => '{index:x}']], self::KEY_ROW])]);
+        $html = self::form();
+        $this->assertSame('t', self::selected($html, 'm[text...........1][flag]'));
+
+        $this->assertSame(['new_flag' => 't', 'new_content' => '{index:x}'], self::read(self::browserPost($html))->rows[0]['p']);
+    }
+
+    public function test_fromPost_addField_returnsTheFormWithOneMoreRow(): void
+    {
+        self::bigSlice(70);
+        self::definition();
+        $html = self::form();
+        $this->assertCount(1, self::rowsOf($html), 'only the mapped field');
+        $post = self::browserPost($html);
+        $post['m']['relation........']['col'] = 'typed';
+        $post['add']       = '1';
+        $post['add_field'] = 'text...........9';
+        TableDb::$log = [];
+
+        $page    = self::page();
+        $outcome = $page->handle($post + ['token' => self::token()], self::POST);
+
+        $this->assertSame(['mapping_field_added', ''], $outcome);
+        $this->assertStringEndsWith('#aa-import-mapping', $page->afterPost($outcome));
+        $this->assertSame('', $page->outcomeOnceHtml());
+        $this->assertSame([], TableDb::writes(), 'nothing saved');
+        $html = self::pageHtml();
+        $this->assertSame(['relation........', 'text...........9'], self::rowsOf($html));
+        $this->assertSame('typed', self::valueOf($html, 'm[relation........][col]'), 'what was typed stays');
+        $this->assertSame(['relation........'], self::rowsOf(self::pageHtml()), 'shown once');
+    }
+
+    public function test_fromPost_kindOutsideTheAllowedOnes_isRefused(): void
+    {
+        $editor = self::editor(kinds: ['column', 'text']);
+        $post   = self::browserPost($editor->formHtml(self::mapping(), null, 'h', 1));
+        $ok     = $post;
+        $ok['m']['headline........'] = ['kind' => 'text', 'text' => 'x'];
+        $this->assertContains(['to' => 'headline........', 't' => 'exactvalues', 'p' => ['new_content' => 'x']], $editor->fromPost($ok, self::mapping())[0]->rows);
+
+        $post['m']['headline........'] = ['kind' => 'expr', 'expr' => '{x}'];
+        $this->assertSame(['DEFINITION', ''], self::refusal($post, $editor));
+    }
+
+    public function test_fromPost_storedRowOfAKindNotAllowed_isKept(): void
+    {
+        $value = ['to' => 'text...........1', 't' => 'value', 'p' => ['new_flag' => 'h', 'new_content' => '{index:a}']];
+        self::definition(['mapping' => self::json([$value, self::KEY_ROW])]);
+        $editor = self::editor(kinds: ['column', 'text']);
+        $html   = $editor->formHtml(self::mapping(), null, 'h', 1);
+
+        $this->assertSame('keep', self::selected($html, 'm[text...........1][kind]'));
+        $this->assertSame([$value, self::KEY_ROW], $editor->fromPost(self::browserPost($html), self::mapping())[0]->rows);
+    }
+
+    // ------------------------------------------------------------ round trip
+
+    /** @return iterable<string, array{list<string>, string, string}> fields, mapping (storedMapping()), key bins */
+    public static function storedMappings(): iterable
+    {
+        yield 'CSV from a URL' => [['headline........', 'text...........1'], 'csv', ''];
+        yield 'addvalue, replace and param: rows' => [['headline........', 'relation........', 'text...........1', 'text...........2', 'category........'], 'mixed', (string) AA_BIN_ACTIVE];
+        yield 'ČTK' => [['headline........', 'place..........3', 'publish_date....', 'full_text......1', 'expiry_date.....', 'source.........1', 'source_href.....', 'status_code.....'], 'ctk', (string) (AA_BIN_ALL & ~AA_BIN_TRASH)];
+    }
+
+    private static function storedMapping(string $name): Mapping
+    {
+        return match ($name) {
+            'csv' => CsvurlSource::fromSettings(['url' => 'https://example.org/a.csv', 'columns' => "Název = headline........\nDatum: od = text...........1", 'key_column' => 'Název'])->defaultMapping(),
+            'ctk' => (new CtkSource())->defaultMapping(),
+            default => new Mapping([
+                ['to' => 'text...........2', 't' => 'parsemulti', 'p' => ['source' => "{index:a}\n{index:b}", 'delimiter' => ';', 'new_flag' => 't']],
+                ['to' => 'param:fld', 't' => 'copyfield', 'p' => ['field2copy' => 'val']],
+                ['to' => 'category........', 't' => 'addvalue', 'p' => ['new_content' => 'x']],
+                ['to' => 'headline........', 't' => 'value', 'p' => ['new_flag' => 'h', 'new_content' => "\n<p>{index:Popis}</p>"]],
+                ['to' => 'text...........1', 't' => 'replace', 'p' => ['searchpattern' => '/a/', 'replacestring' => 'b']],
+                ['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']],
+            ], ['relation........', 'headline........'], 'update', ['{a}', '{b}'], "{after}\n", '{index:keep}'),
+        };
+    }
+
+    /** the form posted back as a browser posts it gives the stored mapping, and saving it changes nothing
+     *  @param list<string> $fields */
+    #[DataProvider('storedMappings')]
+    public function test_formThenPost_storedMapping_comesBackEqual(array $fields, string $name, string $bins): void
+    {
+        self::fields(array_fill_keys($fields, 'F'));
+        $stored = self::storedMapping($name);
+        $def    = self::definition(['mapping' => $stored->toJson(), 'key_fields' => json_encode($stored->keyFields), 'store_mode' => $stored->storeMode,
+            'validate' => json_encode($stored->validate), 'after_stream' => $stored->afterStream, 'filter' => $stored->filter, 'key_bins' => $bins]);
+
+        $post = self::browserPost(self::pageHtml());
+        [$back, $keyBins] = self::editor()->fromPost($post, $stored);
+
+        $this->assertSame($stored->rows, $back->rows);
+        $this->assertSame([$stored->keyFields, $stored->storeMode, $stored->validate, $stored->afterStream, $stored->filter], [$back->keyFields, $back->storeMode, $back->validate, $back->afterStream, $back->filter]);
+        $this->assertSame($bins, ($keyBins === null) ? '' : (string) $keyBins);
+        $this->assertSame('SAME', Service::changeMapping($def, $back, $keyBins, AuthGetUid(), Service::mappingHash($def))->code);
+        $this->assertStringContainsString('nothing changed', self::act($post));
+    }
+
+    // ------------------------------------------------------------ the form
+
+    public function test_formHtml_escapesFieldNamesSourceNamesAndValues(): void
+    {
+        self::fields(['headline........' => '<b>Head</b>', 'relation........' => 'Relation']);
+        self::definition(['mapping' => self::json([['to' => 'headline........', 't' => 'value', 'p' => ['new_flag' => 't', 'new_content' => '</textarea><script>x</script>']], self::KEY_ROW])]);
+        $pairs = [['source' => ['<i>col</i>' => '<script>v</script>', 'a"b' => '"q"'], 'result' => ['headline........' => ['<u>r</u>']], 'why' => '<s>']];
+
+        $html = self::editor($pairs)->formHtml(self::mapping(), null, 'h', 1, ['m' => ['relation........' => ['kind' => 'column', 'col' => '"><img>']]], '<em>err</em>');
+
+        foreach (['<b>Head', '<i>col', '<script>', '<u>r', '<em>err', '<img>', '<s>'] as $raw) {
+            $this->assertStringNotContainsString($raw, $html, $raw);
+        }
+        $this->assertStringContainsString('&lt;/textarea&gt;&lt;script&gt;x&lt;/script&gt;', $html);
+        $this->assertStringContainsString('data-aa-insert="{index:a&quot;b}"', $html);
+        $this->assertStringContainsString('&lt;script&gt;v&lt;/script&gt;', $html);
+    }
+
+    public function test_formHtml_protectedField_hasNoRow(): void
+    {
+        $this->assertNotContains('password.......1', self::rowsOf(self::form()));
+        $this->assertArrayNotHasKey('password.......1', MappingEditor::offered(self::slice()));
+    }
+
+    public function test_formHtml_idAndCounterFields_haveNoRow(): void
+    {
+        $this->assertSame(['headline........', 'relation........', 'text...........1', 'text...........2'], self::rowsOf(self::form()));
+        $this->assertSame(
+            (new \ReflectionClassConstant(Saver::class, 'ID_FIELDS'))->getValue(),
+            (new \ReflectionClassConstant(MappingEditor::class, 'ID_FIELDS'))->getValue(),
+            'the copy of the Saver\'s list',
+        );
+    }
+
+    public function test_formHtml_smallSlice_listsEveryOfferedField(): void
+    {
+        self::bigSlice(MappingEditor::ALL_ROWS_UP_TO);
+        $html = self::form();
+
+        $this->assertCount(MappingEditor::ALL_ROWS_UP_TO, self::rowsOf($html));
+        $this->assertSame('none', self::selected($html, 'm[text...........9][kind]'));
+        $this->assertStringNotContainsString('name="add_field"', $html);
+    }
+
+    public function test_formHtml_bigSlice_listsOnlyMappedFieldsAndOffersToAddOne(): void
+    {
+        self::bigSlice(200);
+        self::definition(['mapping' => self::json([['to' => 'text..........50', 't' => 'copyfield', 'p' => ['field2copy' => 'x']], self::KEY_ROW])]);
+        $html = self::form();
+
+        $this->assertSame(['relation........', 'text..........50'], self::rowsOf($html), 'in the order of the slice');
+        $this->assertLessThan(1000, count(self::controls($html)));
+        $options = [];
+        foreach ((new \DOMXPath(self::dom($html)))->query('//select[@name="add_field"]/option') ?: [] as $option) {
+            $options[] = $option instanceof \DOMElement ? $option->getAttribute('value') : '';
+        }
+        $this->assertCount(199, $options, 'the unmapped ones and the empty choice');
+        $this->assertNotContains('text..........50', $options);
+        $this->assertNotContains('id..............', $options);
+    }
+
+    public function test_formHtml_endMark_isTheLastInput(): void
+    {
+        foreach ([4, 70] as $fields) {
+            self::bigSlice($fields);
+            $controls = self::controls(self::form());
+            $this->assertSame('end', end($controls)?->getAttribute('name'), "$fields fields");
+        }
+    }
+
+    public function test_formHtml_columnNotInTheCurrentSample_isMarked(): void
+    {
+        self::definition(['mapping' => self::json([['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'Titel']], self::KEY_ROW])]);
+        $pairs = [['source' => ['key' => '1', 'Title' => 'A'], 'result' => [], 'why' => '']];
+
+        $html = self::editor($pairs)->formHtml(self::mapping(), null, 'h', 1);
+
+        $values = self::valueCells($html);
+        $this->assertStringContainsString('Not among the columns the dry run showed', $values['headline........']);
+        $this->assertStringNotContainsString('Not among', $values['relation........']);
+        $this->assertStringNotContainsString('Not among', self::editor()->formHtml(self::mapping(), null, 'h', 1), 'no dry run, no warning');
+    }
+
+    public function test_formHtml_noPairs_asksForADryRun(): void
+    {
+        self::definition();
+        $html = self::page()->config()->mappingHtml();
+
+        $this->assertStringContainsString('A dry run reads them', self::text($html));
+        $this->assertFalse(self::submit($html, 'Dry run')->hasAttribute('disabled'));
+        $this->assertSame('aa-import-mapdry', self::submit($html, 'Dry run')->getAttribute('form'));
+        $this->assertStringContainsString('data-aa-insert="{index:key}"', $html, 'the columns the stored rows copy');
+    }
+
+    public function test_formHtml_stalePairs_sayTheMappingChanged(): void
+    {
+        $pairs = [['source' => ['key' => 'k1'], 'result' => ['relation........' => ['k1']], 'why' => '']];
+        self::dryRun($pairs);
+        $html = self::pageHtml();
+        $this->assertStringNotContainsString('The mapping changed since this dry run', $html);
+        $this->assertStringContainsString('data-aa-insert="{index:key}"', $html);
+        $this->assertSame('k1', self::rowCells($html)['relation........'] ?? null, 'the result for the sample');
+
+        self::storedSet(self::DEF, 'filter', '{index:x}');
+
+        $this->assertStringContainsString('The mapping changed since this dry run', self::pageHtml());
+    }
+
+    public function test_formHtml_columnWithABrace_hasNoInsertButton(): void
+    {
+        $pairs = [['source' => ['a{b' => '1', 'c}' => '2', 'Datum: od' => '3', 'Kč (s DPH)' => '4'], 'result' => [], 'why' => '']];
+
+        $html = self::editor($pairs)->formHtml(self::mapping(), null, 'h', 1);
+
+        $inserts = [];
+        foreach ((new \DOMXPath(self::dom($html)))->query('//button[@data-aa-insert]') ?: [] as $b) {
+            $inserts[] = $b instanceof \DOMElement ? $b->getAttribute('data-aa-insert') : '';
+        }
+        $this->assertSame(['{index:Datum#: od}', '{index:Kč (s DPH)}'], $inserts);
+        $this->assertStringContainsString('a{b', self::text($html), 'listed all the same');
+        $this->assertSame('button', (new \DOMXPath(self::dom($html)))->query('//button[@data-aa-insert]')?->item(0)?->attributes?->getNamedItem('type')?->nodeValue, 'it sends nothing');
+        $this->assertGreaterThan(0, (new \DOMXPath(self::dom($html)))->query('//textarea[@data-aa-expr]')?->length, 'the expressions are marked for the script');
+    }
+
+    public function test_formHtml_refusedPost_showsThePostedValues(): void
+    {
+        $post = self::changed(['headline........' => ['kind' => 'expr', 'expr' => "{typed}\r\nline", 'flag' => 'h', 'key' => '1']]);
+        $post['filter'] = '{mine}';
+        $post['m']['relation........']['kind'] = 'none';
+
+        $msg = self::act($post);
+
+        $this->assertStringContainsString('A key field is not filled by the mapping.', $msg);
+        $this->assertSame(self::NO_PARAM_MAPPING, self::stored(self::DEF)['mapping']);
+        $html = self::pageHtml();
+        $this->assertSame('expr', self::selected($html, 'm[headline........][kind]'));
+        $this->assertSame("{typed}\nline", self::valueOf($html, 'm[headline........][expr]'));
+        $this->assertSame('none', self::selected($html, 'm[relation........][kind]'));
+        $this->assertSame('{mine}', self::valueOf($html, 'filter'));
+        $this->assertStringContainsString('A key field is not filled by the mapping.', self::text($html), 'the form says why');
+        $this->assertSame('copyfield', json_decode(self::stored(self::DEF)['mapping'], true)['rows'][0]['t']);
+        $this->assertSame('key', self::valueOf(self::pageHtml(), 'm[relation........][col]'), 'once: then the stored mapping again');
+    }
+
+    public function test_formHtml_resultColumn_showsTheChosenSample(): void
+    {
+        $pairs = [
+            ['source' => ['key' => 'k1'], 'result' => ['relation........' => ['k1']], 'why' => ''],
+            ['source' => ['key' => 'k2'], 'result' => ['relation........' => ['k2', '<b>']], 'why' => 'SAME'],
+        ];
+        $editor = self::editor($pairs);
+
+        $this->assertSame('k1', self::rowCells($editor->formHtml(self::mapping(), null, 'h', 1))['relation........']);
+        $html = $editor->formHtml(self::mapping(), null, 'h', 2);
+        $this->assertSame('k2<b>', self::rowCells($html)['relation........']);
+        $this->assertStringContainsString('It would stay unchanged', self::text($html));
+        $this->assertStringContainsString('sample=1', $html, 'a link to the other');
+        $this->assertSame('k2<b>', self::rowCells($editor->formHtml(self::mapping(), null, 'h', 99))['relation........'], 'past the last: the last');
+    }
+
+    public function test_formHtml_allowedKinds_offersOnlyThose(): void
+    {
+        $options = static function (string $html): array {
+            $values = [];
+            foreach ((new \DOMXPath(self::dom($html)))->query('//select[@name="m[headline........][kind]"]/option') ?: [] as $o) {
+                $values[] = $o instanceof \DOMElement ? $o->getAttribute('value') : '';
+            }
+            return $values;
+        };
+
+        $this->assertSame(['none', 'column', 'text', 'expr', 'multi'], $options(self::form()));
+        $this->assertSame(['none', 'column', 'text'], $options(self::editor(kinds: ['text', 'column'])->formHtml(self::mapping(), null, 'h', 1)));
+    }
+
+    public function test_formHtml_fileSource_dryRunIsOffWithItsReason(): void
+    {
+        self::sources('upload');
+        self::definition(['source' => 'custom:file']);
+
+        $button = self::submit(self::page()->config()->mappingHtml(), 'Dry run');
+
+        $this->assertTrue($button->hasAttribute('disabled'));
+        $this->assertSame(DetailPage::reasonText('NEEDS_FILE'), $button->getAttribute('title'));
+    }
+
+    public function test_formHtml_fileSource_offersTheColumnsOfTheStoredRowsAndAsksForNoDryRun(): void
+    {
+        self::sources('upload');
+        self::definition(['source' => 'custom:file']);
+
+        $html = self::text(self::pageHtml());
+
+        $this->assertStringContainsString('there is no sample of the source here yet', $html);
+        $this->assertStringNotContainsString('A dry run reads them', $html);
+        $this->assertStringContainsString('{index:key}', $html);
+    }
+
+    // ------------------------------------------------------------ the page
+
+    public function test_handle_mapping_whoMayNotManage_isRefused(): void
+    {
+        \ServiceSource::$credentials = [['vendor' => 'm5keys', 'context' => '']];
+        $post = self::changed(['headline........' => ['kind' => 'column', 'col' => 'h']]);
+        TableDb::$log = [];
+
+        $msg = self::act($post);
+
+        $this->assertStringContainsString('only a superadmin may change', $msg);
+        $this->assertSame([], TableDb::writes());
+        $this->assertArrayNotHasKey('aa_dataimport_mapping_post', $_SESSION, 'his post is not kept');
+
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $this->assertNull(DetailPage::forRequest(self::SLICE, self::DEF, AuthGetUid()), 'an uploader does not reach the page at all');
+    }
+
+    public function test_mappingHtml_whoMayNotManage_seesTheReadOnlyList(): void
+    {
+        \ServiceSource::$credentials = [['vendor' => 'm5list', 'context' => '']];
+        self::definition();
+
+        $html = self::page()->config()->mappingHtml();
+
+        $this->assertStringNotContainsString('aa-import-mapform', $html);
+        $this->assertStringNotContainsString('name="m[', $html);
+        $this->assertStringContainsString('aa-import-mapping', $html);
+        $this->assertStringContainsString('as the source gives it', $html);
+        $this->assertTrue(self::submit($html, 'Reset mapping from the source')->hasAttribute('disabled'));
+
+        $GLOBALS['r_superuser'] = [AA_ID => true];
+        $this->assertStringContainsString('aa-import-mapform', self::page()->config()->mappingHtml());
+    }
+
+    /** saved: the definition has the mapping, marked as edited by hand, and the section says so */
+    public function test_handle_mapping_saves(): void
+    {
+        $post = self::changed(['headline........' => ['kind' => 'column', 'col' => 'h']]);
+
+        $page    = self::page();
+        $outcome = $page->handle($post + ['token' => self::token()], self::POST);
+
+        $this->assertSame(['mapping_saved', ''], $outcome);
+        $page->afterPost($outcome);
+        $this->assertStringContainsString('aa-ok', $page->outcomeOnceHtml());
+        $this->assertSame('1', self::stored(self::DEF)['mapping_edited']);
+        $this->assertStringContainsString('edited by hand', self::page()->config()->mappingHtml());
+        $this->assertStringContainsString('changed meanwhile', self::act($post), 'the form of the old mapping');
+    }
+
+    // ------------------------------------------------------------ helpers
+
+    /** the custom sources of fixtures/$dir */
+    private static function sources(string $dir): void
+    {
+        $path = __DIR__ . '/fixtures/' . $dir;
+        Registry::setCustomRootForTests(dirname($path), $path);
+        Registry::sources();
+    }
+
+    /** @param array<string, string> $fields id => name: the fields of SLICE */
+    private static function fields(array $fields): void
+    {
+        $list = [];
+        foreach ($fields as $id => $name) {
+            $list[] = new \AA_Field([
+                'id'                => $id,
+                'name'              => $name,
+                'slice_id'          => self::SLICE,
+                'text_stored'       => 1,
+                'in_item_tbl'       => '',
+                'input_show_func'   => 'fld',
+                'input_insert_func' => str_starts_with($id, 'password') ? 'pwd' : 'qte',
+                'input_validate'    => '',
+                'content_edit'      => 0,
+                'html_default'      => 0,
+                'multiple'          => 0,
+            ]);
+        }
+        self::slice()->setFields(new FakeFields(self::SLICE, $list));
+    }
+
+    /** a slice of $n offered fields - relation and text...........N - and the ones the form never offers */
+    private static function bigSlice(int $n): void
+    {
+        $fields = ['relation........' => 'Relation'];
+        for ($i = 1; count($fields) < $n; $i++) {
+            $fields[str_pad('text', 16 - strlen((string) $i), '.') . $i] = "Text $i";
+        }
+        self::fields($fields + ['id..............' => 'Id', 'password.......1' => 'Password']);
+    }
+
+    private static function slice(): \Tests\Unit\Legacy\Fixtures\FakeSlice
+    {
+        $slice = \AA_Slice::getModule(self::SLICE);
+        self::assertInstanceOf(\Tests\Unit\Legacy\Fixtures\FakeSlice::class, $slice);
+        return $slice;
+    }
+
+    /** @param array<string, string> $props  a stored definition over ServiceSource, replacing one stored before */
+    private static function definition(array $props = []): Definition
+    {
+        TableDb::$tables['object_text'] = array_values(array_filter(TableDb::$tables['object_text'] ?? [], static fn(array $r): bool => $r['object_id'] !== self::DEF));
+        $def = new Definition();
+        $def->setNew(self::DEF, self::SLICE, 'prices');
+        $props += [
+            'source'     => self::SOURCE,
+            'mapping'    => self::NO_PARAM_MAPPING,
+            'key_fields' => '["relation........"]',
+            'store_mode' => 'update/insert',
+            'enabled'    => '1',
+        ];
+        foreach ($props as $property => $value) {
+            $def->setProperty($property, $value);
+        }
+        self::assertSame(self::DEF, $def->save());
+        return $def;
+    }
+
+    private static function def(): Definition
+    {
+        return Definition::fresh(self::DEF) ?? self::definition();
+    }
+
+    private static function mapping(): Mapping
+    {
+        return self::def()->mapping();
+    }
+
+    /** @param list<array<string, mixed>> $rows */
+    private static function json(array $rows): string
+    {
+        return (new Mapping($rows))->toJson();
+    }
+
+    /** @param list<string> $kinds */
+    private static function editor(array $pairs = [], bool $current = true, array $kinds = MappingEditor::KINDS): MappingEditor
+    {
+        return new MappingEditor(self::def(), self::slice(), $pairs, $current, $kinds);
+    }
+
+    /** the form of the stored definition, as its page shows it */
+    private static function form(): string
+    {
+        return self::editor()->formHtml(self::mapping(), self::def()->keyBins(), Service::mappingHash(self::def()), 1);
+    }
+
+    /** the form posted back with the rows of $rows replaced
+     *  @param array<string, array<string, mixed>> $rows  @return array<string, mixed> */
+    private static function changed(array $rows): array
+    {
+        $post = self::browserPost(self::form());
+        foreach ($rows as $id => $in) {
+            $post['m'][$id] = $in;
+        }
+        return $post;
+    }
+
+    private static function read(array $post): Mapping
+    {
+        return self::editor()->fromPost($post, self::mapping())[0];
+    }
+
+    private static function readBins(array $post): ?int
+    {
+        return self::editor()->fromPost($post, self::mapping())[1];
+    }
+
+    /** @return array{string, string} the reason and detail fromPost() refuses $post with */
+    private static function refusal(array $post, ?MappingEditor $editor = null): array
+    {
+        try {
+            ($editor ?? self::editor())->fromPost($post, self::mapping());
+        } catch (SourceRefused $e) {
+            return [$e->reason, $e->detail];
+        }
+        self::fail('Not refused');
+    }
+
+    /** a finished dry run of DEF with $pairs, run with the mapping the definition has now */
+    private static function dryRun(array $pairs): string
+    {
+        $def = self::def();
+        $id  = (string) DB_AA::transaction(static fn() => Run::start([
+            'subject'     => self::DEF,
+            'user'        => self::USER,
+            'position'    => RunCursor::START,
+            'mode'        => 'run',
+            'dry'         => '1',
+            'snapshot'    => json_encode($def->snapshot(), JSON_THROW_ON_ERROR),
+            'stream_keys' => '["s1"]',
+            'trigger'     => 'manual',
+        ]))->getId();
+        self::storedSet($id, 'state', Run::DONE);
+        self::storedSet($id, 'pairs', json_encode($pairs, JSON_THROW_ON_ERROR));
+        return $id;
+    }
+
+    private static function page(): DetailPage
+    {
+        return DetailPage::forRequest(self::SLICE, self::DEF, AuthGetUid()) ?? throw new \LogicException('No page');
+    }
+
+    /** the whole page as after a redirect; the settings form left out, its widgets warn on the fixture's settings */
+    private static function pageHtml(): string
+    {
+        \ServiceSource::$failProperties = new \RuntimeException('not shown');
+        try {
+            return self::page()->pageHtml(self::NOW, []);
+        } finally {
+            \ServiceSource::$failProperties = null;
+        }
+    }
+
+    private static function token(): string
+    {
+        return FormToken::get('import-' . self::DEF);
+    }
+
+    /** posts $post with the token, follows the redirect: the message the GET page shows */
+    private static function act(array $post): string
+    {
+        $page    = self::page();
+        $outcome = $page->handle($post + ['token' => self::token()], self::POST);
+        if ($outcome === null) {
+            return '';
+        }
+        $page->afterPost($outcome);
+        return $page->outcomeOnceHtml();
+    }
+
+    /**
+     * What a browser posts of the mapping form in $html: every control, an unchecked box or radio not,
+     * a select its selected option or the first, a text area its text without the line break after
+     * the tag and with \r\n line ends - as $_POST, without the token and the buttons.
+     * @return array<string, mixed>
+     */
+    private static function browserPost(string $html): array
+    {
+        $pairs = [];
+        foreach (self::controls($html) as $el) {
+            $name = $el->getAttribute('name');
+            if (($name === '') || ($name === 'token') || $el->hasAttribute('disabled')) {
+                continue;
+            }
+            $type = strtolower($el->getAttribute('type') ?: 'text');
+            if (($el->nodeName === 'input') && in_array($type, ['checkbox', 'radio'], true) && !$el->hasAttribute('checked')) {
+                continue;
+            }
+            $value = match ($el->nodeName) {
+                'textarea' => str_replace("\n", "\r\n", (string) preg_replace('/^\n/', '', $el->textContent)),
+                'select'   => self::selectedOf($el),
+                default    => $el->getAttribute('value'),
+            };
+            $pairs[] = rawurlencode($name) . '=' . rawurlencode($value);
+        }
+        parse_str(implode('&', $pairs), $post);
+        return $post;
+    }
+
+    /** @return list<\DOMElement> the controls of the mapping form, in order - a button only when it names a value */
+    private static function controls(string $html): array
+    {
+        $doc  = self::dom($html);
+        $list = [];
+        foreach ((new \DOMXPath($doc))->query('//form[@id="aa-import-mapform"]//*[self::input or self::select or self::textarea]') ?: [] as $el) {
+            if ($el instanceof \DOMElement) {
+                $list[] = $el;
+            }
+        }
+        self::assertNotSame([], $list, 'a mapping form');
+        return $list;
+    }
+
+    private static function selectedOf(\DOMElement $select): string
+    {
+        $first = null;
+        foreach ($select->getElementsByTagName('option') as $option) {
+            $first ??= $option->getAttribute('value');
+            if ($option->hasAttribute('selected')) {
+                return $option->getAttribute('value');
+            }
+        }
+        return $first ?? '';
+    }
+
+    private static function selected(string $html, string $name): string
+    {
+        foreach (self::controls($html) as $el) {
+            if (($el->nodeName === 'select') && ($el->getAttribute('name') === $name)) {
+                return self::selectedOf($el);
+            }
+        }
+        throw new \LogicException("No select $name");
+    }
+
+    /** the value of the input or text area $name, as a browser would send it but with \n line ends */
+    private static function valueOf(string $html, string $name): string
+    {
+        foreach (self::controls($html) as $el) {
+            if ($el->getAttribute('name') === $name) {
+                return ($el->nodeName === 'textarea') ? (string) preg_replace('/^\n/', '', $el->textContent) : $el->getAttribute('value');
+            }
+        }
+        throw new \LogicException("No control $name");
+    }
+
+    /** @return list<string> the fields with a row in the table of the form */
+    private static function rowsOf(string $html): array
+    {
+        return array_keys(self::rowCells($html));
+    }
+
+    /** @return array<string, string> field id => the text of its result cell */
+    private static function rowCells(string $html): array
+    {
+        return self::cellsOf($html, 'aa-import-mapres');
+    }
+
+    /** @return array<string, string> field id => the text of its value cell */
+    private static function valueCells(string $html): array
+    {
+        return self::cellsOf($html, 'aa-import-mapval');
+    }
+
+    /** @return array<string, string> field id => the text of its cell of class $class */
+    private static function cellsOf(string $html, string $class): array
+    {
+        $cells = [];
+        $path  = new \DOMXPath(self::dom($html));
+        foreach ($path->query('//table[@class="aa-import-mapedit"]/tbody/tr') ?: [] as $tr) {
+            if ($tr instanceof \DOMElement) {
+                $cells[$tr->getAttribute('data-aa-field')] = trim((string) $path->query('./td[@class="' . $class . '"]', $tr)?->item(0)?->textContent);
+            }
+        }
+        return $cells;
+    }
+
+    private static function submit(string $html, string $label): \DOMElement
+    {
+        foreach (self::dom($html)->getElementsByTagName('button') as $button) {
+            if (trim($button->textContent) === $label) {
+                return $button;
+            }
+        }
+        throw new \LogicException("No button $label");
+    }
+
+    private static function dom(string $html): \DOMDocument
+    {
+        $doc = new \DOMDocument();
+        @$doc->loadHTML('<?xml encoding="UTF-8"><body>' . $html . '</body>');
+        return $doc;
+    }
+
+    private static function text(string $html): string
+    {
+        return html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5);
+    }
+}

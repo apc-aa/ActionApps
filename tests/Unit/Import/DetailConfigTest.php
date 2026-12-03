@@ -78,9 +78,10 @@ final class DetailConfigTest extends TestCase
 
     // ------------------------------------------------------------ mapping
 
-    /** the mapping holds expressions the queue evaluates - the page shows them as text, never expands them */
+    /** the mapping holds expressions the queue evaluates - the list shows them as text, never expands them */
     public function test_mapping_renderedEscaped(): void
     {
+        self::listOnly();
         self::definition([
             'mapping'      => '{"rows":[{"to":"relation........","t":"value","p":{"new_flag":"t","new_content":"<script>alert(1)</script>{user:password}"}},'
                 . '{"to":"param:fld","t":"copyfield","p":{"field2copy":"a\"b"}}]}',
@@ -138,6 +139,7 @@ final class DetailConfigTest extends TestCase
 
     public function test_mapping_saysWhereTheKeyLooks(): void
     {
+        self::listOnly();
         self::definition();
         $this->assertStringContainsString('<th scope="row">Key looks in</th><td>as the source says</td>', self::config()->mappingHtml());
 
@@ -150,9 +152,10 @@ final class DetailConfigTest extends TestCase
         $this->assertStringNotContainsString('<b>7', $html);
     }
 
-    /** read only: the mapping section is no form of the mapping, only the reset of it */
+    /** read only for whoever may not manage the import: no form of the mapping, only the reset of it */
     public function test_mapping_readOnly(): void
     {
+        self::listOnly();
         self::definition();
 
         $doc = self::dom(self::config()->mappingHtml());
@@ -936,6 +939,12 @@ final class DetailConfigTest extends TestCase
     }
 
     // ------------------------------------------------------------ helpers
+
+    /** a source with keys: the user, no superadmin, gets the mapping as a list */
+    private static function listOnly(): void
+    {
+        \ServiceSource::$credentials = [['vendor' => 'd4list', 'context' => '']];
+    }
 
     private static function page(string $id = self::DEF): DetailPage
     {

@@ -38,6 +38,9 @@ final class DetailPage
     /** $_SESSION key of the outcome of the last action, per import, until its page shows it */
     private const FLASH = 'aa_dataimport_outcome';
 
+    /** $_SESSION key of the values of a refused post of the mapping form, per import, until its page shows them */
+    private const POSTED = 'aa_dataimport_mapping_post';
+
     /** the actions that start a run: action => mode, options of Service::start() */
     private const STARTS = [
         'run'      => ['run', []],
@@ -89,6 +92,9 @@ final class DetailPage
 
     /** the section of the page an action returns to */
     private string $anchor = '';
+
+    /** @var ?array{post: array<string, mixed>, error: string} a refused post of the mapping form, for the page after the redirect */
+    private ?array $posted = null;
 
     private function __construct(private readonly Definition $def, private readonly string $uid) {}
 
@@ -202,6 +208,7 @@ final class DetailPage
                 $action === 'resume'         => $this->resume($post['run'] ?? null),
                 $action === 'end'            => $this->end($post['run'] ?? null),
                 $action === 'reset_mapping'  => $this->config()->resetMapping(),
+                $action === 'mapping'        => $this->changeMapping($post),
                 $action === 'settings'       => $this->changeSettings($post),
                 $action === 'adopt'          => $this->adopt($post),
                 default                      => ['no_action', ''],
@@ -218,6 +225,9 @@ final class DetailPage
     public function afterPost(array $outcome): string
     {
         $_SESSION[self::FLASH][$this->id()] = $outcome;
+        if ($this->posted !== null) {
+            $_SESSION[self::POSTED][$this->id()] = $this->posted;
+        }
         return ($this->picked === null) ? self::urlOf($this->def, $this->back) . $this->anchor : self::urlOf($this->def, ['source' => $this->picked]);
     }
 
@@ -228,6 +238,28 @@ final class DetailPage
         $this->back   = ($page > 1) ? ['catalog_page' => (string) $page] : [];
         $this->anchor = DetailCatalog::ANCHOR;
         return $this->catalog()->adopt($post['key'] ?? null);
+    }
+
+    /** Save mapping; the form comes back with what was sent unless it was saved
+     *  @param array<mixed> $post @return array{0: string, 1: string, 2?: string} */
+    private function changeMapping(array $post): array
+    {
+        $outcome      = $this->config()->changeMapping($post);
+        $this->anchor = '#aa-import-mapping';
+        $sample       = self::positiveInt($post['sample'] ?? null);
+        $this->back   = (($sample ?? 1) > 1) ? ['sample' => (string) $sample] : [];
+        if (DetailConfig::keepsPosted($outcome)) {
+            $error        = ($outcome[0] === 'mapping_field_added') ? '' : self::plainOutcome($outcome);
+            $this->posted = ['post' => MappingEditor::postedValues($post), 'error' => $error];
+        }
+        return $outcome;
+    }
+
+    /** the message of an outcome as plain text, for the form it belongs to
+     *  @param array{0: string, 1: string, 2?: string} $outcome */
+    private static function plainOutcome(array $outcome): string
+    {
+        return trim(html_entity_decode(strip_tags(self::outcomeHtml($outcome[0], $outcome[1], $outcome[2] ?? '')), ENT_QUOTES | ENT_HTML5));
     }
 
     /** @param array<mixed> $post @return array{0: string, 1: string, 2?: string} */
@@ -249,13 +281,16 @@ final class DetailPage
 
     /** The whole page. An import not set up yet starts with the settings of its source - the one thing
      *  it needs; the mapping, made from them, stays below.
-     *  @param array<mixed> $get $_GET: the source picked and the pages of the listings */
+     *  @param array<mixed> $get $_GET: the source picked, the pages of the listings and the sample of the mapping */
     public function pageHtml(int $now, array $get): string
     {
         $config   = $this->config();
         $settings = $config->settingsHtml($get['source'] ?? null);
         $rest     = $this->html($now) . $this->streamsHtml($get['streams_page'] ?? null) . $this->catalog()->html($get['catalog_page'] ?? null);
-        return ($this->notSetUp() ? $settings . $rest : $rest . $settings) . $config->mappingHtml();
+        $posted   = $_SESSION[self::POSTED][$this->id()] ?? null;
+        unset($_SESSION[self::POSTED][$this->id()]);
+        $mapping  = $config->mappingHtml($get['sample'] ?? null, is_array($posted['post'] ?? null) ? $posted['post'] : [], is_string($posted['error'] ?? null) ? $posted['error'] : '');
+        return ($this->notSetUp() ? $settings . $rest : $rest . $settings) . $mapping;
     }
 
     /** the sections that follow a running run - the ones the script of the page replaces */

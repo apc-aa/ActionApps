@@ -1,0 +1,743 @@
+<?php
+
+declare(strict_types=1);
+
+namespace AA\Import;
+
+use AA\IO\SourceRefused;
+
+/**
+ * The mapping of an import as a form: one row per field of the slice, saying where its value comes
+ * from - a column of the source, a fixed text or an AA expression - and whether it is a key, with the
+ * store mode, where the key looks and the rarer settings under it. Above it the columns the newest
+ * dry run read and what the mapping made of them.
+ *
+ * From the request only the choice "from where" and texts are taken: fromPost() writes the names of
+ * the transformations and their parameters itself. Rows the form cannot express (other
+ * transformations, param: targets, fields it does not offer) stay as stored and in their place. A
+ * post that lacks the end mark - PHP drops what is over max_input_vars - or that names anything the
+ * form does not offer is refused whole, so a cut post can never delete rows.
+ *
+ * Whatever came from the source - column names and values - goes out through safe(), and to the
+ * script of the page only in data- attributes.
+ */
+final class MappingEditor
+{
+    /** what a row can be filled from, as the form posts it */
+    public const KINDS = ['column', 'text', 'expr', 'multi'];
+
+    /** a slice with more fields offered gets rows only for the mapped ones, else the post would
+     *  overflow max_input_vars */
+    public const ALL_ROWS_UP_TO = 60;
+
+    public const NONE = 'none';
+    public const KEEP = 'keep';
+
+    /** the ids the Saver sets itself - a copy of its private list */
+    private const ID_FIELDS = ['id..............', 'unpacked_id.....', 'short_id........', 'slice_id........', 'u_slice_id......'];
+
+    /** fields the system keeps counting itself */
+    private const SYSTEM_FIELDS = ['short_id........', 'display_count...', 'disc_count......', 'disc_app........'];
+
+    /** kind => the transformation it writes and its parameters */
+    private const ROWS = [
+        'column' => ['copyfield', ['field2copy']],
+        'text'   => ['exactvalues', ['new_content']],
+        'expr'   => ['value', ['new_flag', 'new_content']],
+        'multi'  => ['parsemulti', ['new_flag', 'source', 'delimiter']],
+    ];
+
+    /** the inputs of one row */
+    private const INPUTS = ['kind', 'col', 'text', 'expr', 'flag', 'delim', 'key'];
+
+    /** what the form posts besides the rows - the only keys a refused post is kept with */
+    private const POSTED = ['m', 'store_mode', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add'];
+
+    private const FORM_ID = 'aa-import-mapform';
+    private const COLUMNS_ID = 'aa-import-columns';
+
+    /** @var array<string, \AA_Field> the fields the form offers, in the order of the slice */
+    private readonly array $offered;
+
+    /** @var list<string> */
+    private readonly array $kinds;
+
+    /**
+     * @param list<array{source: array<string, string>, result: ?array<string, list<string>>, why: string}> $pairs
+     *        Run::pairs() of the newest finished dry run; [] = none
+     * @param bool $pairsCurrent the dry run ran with the mapping the definition has now
+     * @param list<string> $kinds the part of KINDS the form offers and accepts
+     */
+    public function __construct(
+        private readonly Definition $def,
+        private readonly \AA_Slice $slice,
+        private readonly array $pairs,
+        private readonly bool $pairsCurrent,
+        array $kinds = self::KINDS,
+    ) {
+        $this->offered = self::offered($slice);
+        $this->kinds   = array_values(array_intersect(self::KINDS, $kinds));
+    }
+
+    /**
+     * The fields a row of the form may fill: not a protected one (password, secret), nor one the
+     * Saver sets itself, nor one the system counts.
+     * @return array<string, \AA_Field> field id => field, in the order of the slice
+     */
+    public static function offered(\AA_Slice $slice): array
+    {
+        $fields    = $slice->getFields();
+        $protected = \AA_Field::protectedIds($fields);
+        $skip      = array_fill_keys([...self::ID_FIELDS, ...self::SYSTEM_FIELDS], true);
+        $offered   = [];
+        foreach ($fields as $field) {
+            $id = (string) $field->getId();
+            if (!isset($protected[$id]) && !isset($skip[$id])) {
+                $offered[$id] = $field;
+            }
+        }
+        return $offered;
+    }
+
+    /** the post asks to add a row of a field, not to save */
+    public static function isAdd(array $post): bool
+    {
+        return ($post['add'] ?? null) === '1';
+    }
+
+    /** @throws SourceRefused TRUNCATED when the end mark of the form did not arrive */
+    public static function checkEnd(array $post): void
+    {
+        if (($post['end'] ?? null) !== '1') {
+            throw new SourceRefused('TRUNCATED', 'Mapping form: the end mark did not arrive');
+        }
+    }
+
+    /** the values of the form in a post, without the token and the action - what a refused post is shown again with
+     *  @return array<string, mixed> */
+    public static function postedValues(array $post): array
+    {
+        return array_intersect_key($post, array_flip(self::POSTED));
+    }
+
+    // ------------------------------------------------------------ reading the post
+
+    /**
+     * The mapping and the key bins a post of the form asks for. Rows of fields the form does not show
+     * and rows it cannot express are taken from $stored as they are; stored rows keep their order,
+     * new ones follow in the order of the slice. A row whose post means what its stored row says is
+     * that row, so a form saved unchanged changes nothing.
+     * @param array<mixed> $post
+     * @return array{0: Mapping, 1: ?int}
+     * @throws SourceRefused TRUNCATED without the end mark; DEFINITION for anything the form does not
+     *                       offer, a stored row of a field missing from the post, or keep without a stored
+     *                       row; NO_COLUMN or NO_DELIMITER for a row left without them; TOO_LONG for rows
+     *                       the definition could not read back
+     */
+    public function fromPost(array $post, Mapping $stored): array
+    {
+        self::checkEnd($post);
+        $posted = $this->postedRows($post['m'] ?? []);
+        $rows   = [];
+        $done   = [];
+        foreach ($stored->rows as $row) {
+            $id = $row['to'];
+            // param: targets, fields not offered and a second row of a field are not the form's
+            if (!isset($this->offered[$id]) || isset($done[$id])) {
+                $rows[] = $row;
+                continue;
+            }
+            $done[$id] = true;
+            $in  = $posted[$id] ?? throw self::bad('a mapped field is missing from the post');
+            $new = $this->rowOf($id, $in, $row);
+            if ($new !== null) {
+                $rows[] = $new;
+            }
+        }
+        foreach (array_keys($this->offered) as $id) {
+            if (isset($posted[$id]) && !isset($done[$id])) {
+                $new = $this->rowOf($id, $posted[$id], null);
+                if ($new !== null) {
+                    $rows[] = $new;
+                }
+            }
+        }
+        $mapping = new Mapping($rows, $this->keysOf($posted, $stored->keyFields), self::storeModeOf($post), self::validateOf($post), self::textOf($post, 'after_stream'), self::textOf($post, 'filter'));
+        try {
+            // the definition reads its rows back only up to a size - one it cannot read stops the import
+            Mapping::fromJson($mapping->toJson());
+        } catch (SourceRefused) {
+            throw new SourceRefused('TOO_LONG', 'Mapping form: the rows are too long to store');
+        }
+        return [$mapping, $this->keyBinsOf($post)];
+    }
+
+    /** @return array<string, array<string, string>> field id => its inputs, newlines as \n */
+    private function postedRows(mixed $m): array
+    {
+        if (!is_array($m)) {
+            throw self::bad('rows are not a list');
+        }
+        $rows = [];
+        foreach ($m as $id => $in) {
+            $id = (string) $id;
+            if (!isset($this->offered[$id]) || !is_array($in) || array_diff(array_keys($in), self::INPUTS)) {
+                throw self::bad('a row the form does not offer');
+            }
+            foreach ($in as $name => $value) {
+                $rows[$id][(string) $name] = is_string($value) ? self::lines($value) : throw self::bad('a value is not a text');
+            }
+            $key = $rows[$id]['key'] ?? '1';
+            if ($key !== '1') {
+                throw self::bad('a key box is not checked or unchecked');
+            }
+        }
+        return $rows;
+    }
+
+    /**
+     * @param array<string, string> $in the inputs of the row
+     * @param ?array{to:string, t:string, p:array<string, string>} $stored
+     * @return ?array{to:string, t:string, p:array<string, string>} null = the field is not imported
+     */
+    private function rowOf(string $id, array $in, ?array $stored): ?array
+    {
+        $kind = $in['kind'] ?? '';
+        if ($kind === self::NONE) {
+            return null;
+        }
+        if ($kind === self::KEEP) {
+            return $stored ?? throw self::bad('keep without a stored row');
+        }
+        if (!in_array($kind, $this->kinds, true)) {
+            throw self::bad('a kind the form does not offer');
+        }
+        $flag = $in['flag'] ?? 't';
+        if (!in_array($flag, ['t', 'h'], true)) {
+            throw self::bad('a flag the form does not offer');
+        }
+        $p = match ($kind) {
+            'column' => ['field2copy' => $in['col'] ?? ''],
+            'text'   => ['new_content' => $in['text'] ?? ''],
+            'expr'   => ['new_flag' => $flag, 'new_content' => $in['expr'] ?? ''],
+            default  => ['new_flag' => $flag, 'source' => $in['expr'] ?? '', 'delimiter' => $in['delim'] ?? ''],
+        };
+        if (($kind === 'column') && (trim($p['field2copy']) === '')) {
+            throw new SourceRefused('NO_COLUMN', 'Mapping form: a column row names no column');
+        }
+        if (($kind === 'multi') && ($p['delimiter'] === '')) {
+            throw new SourceRefused('NO_DELIMITER', 'Mapping form: a row of more values has no delimiter');
+        }
+        $t = self::ROWS[$kind][0];
+        if (($stored !== null) && ($stored['t'] === $t) && (self::sorted($stored['p']) === self::sorted($p))) {
+            return $stored;
+        }
+        return ['to' => $id, 't' => $t, 'p' => $p];
+    }
+
+    /**
+     * The stored key fields that are still checked, in their order, then the newly checked ones in
+     * the order of the slice. A stored key the form has no box for stays.
+     * @param array<string, array<string, string>> $posted
+     * @param list<string> $stored
+     * @return list<string>
+     */
+    private function keysOf(array $posted, array $stored): array
+    {
+        $keys = [];
+        $new  = [];
+        foreach ($stored as $id) {
+            if (!isset($posted[$id]) || isset($posted[$id]['key'])) {
+                $keys[] = $id;
+            }
+        }
+        foreach ($posted as $id => $in) {
+            if (isset($in['key']) && !in_array($id, $keys, true)) {
+                $new[$id] = true;
+            }
+        }
+        foreach (array_keys($this->offered) as $id) {
+            if (isset($new[$id])) {
+                $keys[] = $id;
+            }
+        }
+        return $keys;
+    }
+
+    private static function storeModeOf(array $post): string
+    {
+        $mode = $post['store_mode'] ?? null;
+        return (is_string($mode) && in_array($mode, Mapping::STORE_MODES, true)) ? $mode : throw self::bad('a store mode the form does not offer');
+    }
+
+    /** @return list<string> the validations, the blank ones dropped */
+    private static function validateOf(array $post): array
+    {
+        $list = $post['validate'] ?? [];
+        if (!is_array($list)) {
+            throw self::bad('validation is not a list');
+        }
+        $validate = [];
+        foreach ($list as $expression) {
+            if (!is_string($expression)) {
+                throw self::bad('a validation is not a text');
+            }
+            if (trim($expression) !== '') {
+                $validate[] = self::lines($expression);
+            }
+        }
+        return $validate;
+    }
+
+    private static function textOf(array $post, string $name): string
+    {
+        $text = $post[$name] ?? '';
+        return is_string($text) ? self::lines($text) : throw self::bad("$name is not a text");
+    }
+
+    private function keyBinsOf(array $post): ?int
+    {
+        $choice  = $post['key_bins'] ?? null;
+        $choices = $this->binsChoices();
+        return (is_string($choice) && array_key_exists($choice, $choices)) ? $choices[$choice] : throw self::bad('a key bins choice the form does not offer');
+    }
+
+    /** @return array<string, ?int> what the form offers for where the key looks: as the source says,
+     *  the active bin, everywhere but the trash, and another mask stored by code */
+    private function binsChoices(): array
+    {
+        $choices = ['source' => null, 'active' => \AA_BIN_ACTIVE, 'not_trash' => \AA_BIN_ALL & ~\AA_BIN_TRASH];
+        $stored  = $this->storedBins();
+        if (($stored !== null) && !in_array($stored, $choices, true)) {
+            $choices['stored'] = $stored;
+        }
+        return $choices;
+    }
+
+    private function storedBins(): ?int
+    {
+        try {
+            return $this->def->keyBins();
+        } catch (SourceRefused) {
+            return null;
+        }
+    }
+
+    /** browsers send the lines of a text area ended by \r\n */
+    private static function lines(string $text): string
+    {
+        return str_replace("\r\n", "\n", $text);
+    }
+
+    /** @param array<string, string> $p  @return array<string, string> */
+    private static function sorted(array $p): array
+    {
+        ksort($p);
+        return $p;
+    }
+
+    private static function bad(string $what): SourceRefused
+    {
+        return new SourceRefused('DEFINITION', 'Mapping form: ' . $what);
+    }
+
+    /**
+     * The kind of the form a stored row is, or null when the form cannot show it whole - another
+     * transformation or parameters, a flag it does not offer, a line break an input would lose, or a
+     * kind this form does not offer.
+     * @param array{to:string, t:string, p:array<string, string>} $row
+     */
+    private function kindOf(array $row): ?string
+    {
+        foreach (self::ROWS as $kind => [$t, $params]) {
+            if ($row['t'] !== $t) {
+                continue;
+            }
+            $p = $row['p'];
+            $names = array_keys($p);
+            sort($names);
+            $expected = $params;
+            sort($expected);
+            $oneLine = static fn(string $name): bool => !isset($p[$name]) || (strpbrk($p[$name], "\r\n") === false);
+            // a text area gives back \r\n for any line break, and drops a lone \r
+            $noCr = static fn(string $name): bool => !isset($p[$name]) || !str_contains($p[$name], "\r");
+            $ok = ($names === $expected)
+                && (!isset($p['new_flag']) || in_array($p['new_flag'], ['t', 'h', 'u'], true))
+                && $oneLine('field2copy') && $oneLine('delimiter') && $noCr('new_content') && $noCr('source')
+                && (($kind !== 'multi') || ($p['delimiter'] !== ''));
+            return ($ok && in_array($kind, $this->kinds, true)) ? $kind : null;
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------ the form
+
+    /**
+     * The section's form: the columns of the source, the table of fields, the rows it does not edit,
+     * the options under it and the buttons. $posted are the values of a refused post - shown instead
+     * of the stored ones, so nothing typed is lost.
+     * @param ?int $keyBins Definition::keyBins()
+     * @param string $hash Service::mappingHash() of the definition - the form carries it back
+     * @param int $sample which item of the dry run the result column shows, from 1
+     * @param array<mixed> $posted
+     * @param string $error why the post was refused, plain text
+     * @param array{dry?: string, reset?: string} $off why Dry run and Reset cannot be used now ('' = they can)
+     */
+    public function formHtml(Mapping $mapping, ?int $keyBins, string $hash, int $sample, array $posted = [], string $error = '', array $off = []): string
+    {
+        $pair   = $this->pairs[max(1, min($sample, count($this->pairs))) - 1] ?? null;
+        $sample = ($pair === null) ? 0 : max(1, min($sample, count($this->pairs)));
+        $in     = is_array($posted['m'] ?? null) ? $posted['m'] : [];
+        $rows   = $this->rowFields($mapping, $posted);
+        $stored = [];
+        foreach ($mapping->rows as $row) {
+            $stored[$row['to']] ??= $row;
+        }
+        $known = $this->knownColumns($mapping);
+        $body  = '';
+        foreach ($rows as $id) {
+            $body .= $this->rowHtml($id, $stored[$id] ?? null, is_array($in[$id] ?? null) ? $in[$id] : null, $posted !== [], in_array($id, $mapping->keyFields, true), $pair);
+        }
+        $url  = DetailPage::urlOf($this->def);
+        $form = '<form method="post" action="' . safe($url) . '" id="' . self::FORM_ID . '" class="aa-import-mapform">'
+            . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'mapping') . DetailPage::hiddenInput('stored', $hash)
+            . (($sample > 1) ? DetailPage::hiddenInput('sample', (string) $sample) : '')
+            . (($error === '') ? '' : '<div class="aa-err">' . safe($error) . '</div>')
+            . '<div class="aa-import-scroll"><table class="aa-import-mapedit"><thead><tr><th scope="col">' . implode('</th><th scope="col">', [_m('Field of the slice'), _m('From'), _m('Value'), _m('Key'), _m('Result for the sample')]) . '</th></tr></thead>'
+            . '<tbody>' . $body . '</tbody></table></div>'
+            . (($rows === []) ? '<p class="aa-empty-note">' . _m('The mapping fills no field of the slice yet. Add one below.') . '</p>' : '')
+            . $this->keptRowsHtml($mapping)
+            . $this->optionsHtml($mapping, $keyBins, $posted)
+            . $this->addFieldHtml($rows)
+            // the last value of the form: a post cut by max_input_vars lacks it and is refused
+            . DetailPage::hiddenInput('end', '1')
+            . '<div class="aa-import-mapacts">'
+            . DetailPage::button(_m('Save mapping'), '', ['class' => 'aa-button-run aa-import-primary'])
+            . ' ' . DetailPage::button(_m('Dry run'), $off['dry'] ?? '', ['form' => 'aa-import-mapdry', 'class' => 'aa-import-quiet'])
+            . ' ' . DetailPage::button(_m('Reset mapping from the source'), $off['reset'] ?? '', ['form' => 'aa-import-mapreset', 'class' => 'aa-import-quiet'])
+            . DetailPage::whyHtml(implode(' ', array_unique(array_filter([$off['dry'] ?? '', $off['reset'] ?? '']))))
+            . '</div></form>';
+        // their own forms: the confirmation of the reset belongs to the reset only, a dry run sends no mapping
+        $form .= '<form method="post" action="' . safe($url) . '" id="aa-import-mapdry" class="aa-import-actions">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'dry') . '</form>'
+            . '<form method="post" action="' . safe($url) . '" id="aa-import-mapreset" class="aa-import-actions" data-aa-confirm="' . safe(DetailConfig::resetConfirm()) . '">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping') . '</form>';
+        return $this->columnsHtml($mapping, $sample, $known) . $form;
+    }
+
+    /** @return list<string> the fields that get a row: every offered one of a small slice; of a big one
+     *  the mapped ones, those of a refused post and the one asked to be added */
+    private function rowFields(Mapping $mapping, array $posted): array
+    {
+        if (count($this->offered) <= self::ALL_ROWS_UP_TO) {
+            return array_keys($this->offered);
+        }
+        $want = [];
+        foreach ($mapping->rows as $row) {
+            $want[$row['to']] = true;
+        }
+        foreach (is_array($posted['m'] ?? null) ? $posted['m'] : [] as $id => $in) {
+            $want[(string) $id] = true;
+        }
+        $add = $posted['add_field'] ?? null;
+        if (self::isAdd($posted) && is_string($add)) {
+            $want[$add] = true;
+        }
+        return array_values(array_filter(array_keys($this->offered), static fn(string $id): bool => isset($want[$id])));
+    }
+
+    /**
+     * @param ?array{to:string, t:string, p:array<string, string>} $stored
+     * @param ?array<mixed> $in the posted inputs of the row
+     * @param bool $fromPost the form shows a post: a row without inputs there was not imported
+     * @param ?array{source: array<string, string>, result: ?array<string, list<string>>, why: string} $pair
+     */
+    private function rowHtml(string $id, ?array $stored, ?array $in, bool $fromPost, bool $isKey, ?array $pair): string
+    {
+        $field = $this->offered[$id];
+        $name  = (string) $field->getName();
+        $kind  = ($stored === null) ? null : $this->kindOf($stored);
+        $keep  = ($stored !== null) && ($kind === null);
+        $p     = (($stored !== null) && !$keep) ? $stored['p'] : [];
+        $v     = [
+            'kind'  => ($stored === null) ? self::NONE : ($kind ?? self::KEEP),
+            'col'   => ($kind === 'column') ? $p['field2copy'] : '',
+            'text'  => ($kind === 'text') ? $p['new_content'] : '',
+            'expr'  => match ($kind) {
+                'expr'  => $p['new_content'],
+                'multi' => $p['source'],
+                default => '',
+            },
+            'delim' => ($kind === 'multi') ? $p['delimiter'] : '',
+            // a stored "u" takes the flag of a source field the item does not have: plain text
+            'flag'  => (($p['new_flag'] ?? 't') === 'h') ? 'h' : 't',
+        ];
+        if ($in !== null) {
+            foreach ($v as $input => $value) {
+                $v[$input] = is_string($in[$input] ?? null) ? $in[$input] : (($input === 'kind') ? self::NONE : '');
+            }
+            $isKey = ($in['key'] ?? null) === '1';
+        } elseif ($fromPost) {
+            $v['kind'] = $keep ? self::KEEP : self::NONE;
+        }
+        $kinds = [self::NONE => _m('do not import'), 'column' => _m('column of the source'), 'text' => _m('fixed text'), 'expr' => _m('expression'), 'multi' => _m('expression, more values')];
+        $kinds = array_intersect_key($kinds, array_flip([self::NONE, ...$this->kinds]));
+        if ($keep) {
+            $kinds[self::KEEP] = _m('keep as it is');
+        }
+        if (!isset($kinds[$v['kind']])) {
+            $v['kind'] = self::NONE;
+        }
+        $n      = 'm[' . $id . ']';
+        $label  = static fn(string $text, string $kinds, string $control): string => '<label class="aa-import-in" data-aa-kind="' . $kinds . '"><span>' . $text . '</span> ' . $control . '</label>';
+        $value  = ($keep ? '<p class="aa-import-kept">' . self::rowText($stored) . '</p>' : '')
+            . $label(_m('Column'), 'column', '<input type="text" name="' . safe($n . '[col]') . '" value="' . safe($v['col']) . '" list="' . self::COLUMNS_ID . '" autocomplete="off">' . $this->columnWarning($v['kind'], $v['col']))
+            . $label(_m('Text'), 'text', self::textarea($n . '[text]', $v['text'], ''))
+            . $label(_m('Expression'), 'expr multi', self::textarea($n . '[expr]', $v['expr'], 'aa-import-expr'))
+            . $label(_m('Split by'), 'multi', '<input type="text" name="' . safe($n . '[delim]') . '" value="' . safe($v['delim']) . '" size="4">')
+            . $label(_m('Store as'), 'expr multi', self::select($n . '[flag]', ['t' => _m('text'), 'h' => _m('HTML')], $v['flag'], ''));
+        return '<tr data-aa-field="' . safe($id) . '"><th scope="row">' . safe($name) . '<span class="aa-import-fid">' . safe($id) . '</span></th>'
+            . '<td>' . self::select($n . '[kind]', $kinds, $v['kind'], _m('From: %1', [$name])) . '</td>'
+            . '<td class="aa-import-mapval">' . $value . '</td>'
+            . '<td><input type="checkbox" name="' . safe($n . '[key]') . '" value="1"' . ($isKey ? ' checked' : '') . ' aria-label="' . safe(_m('Key: %1', [$name])) . '"></td>'
+            . '<td class="aa-import-mapres">' . self::resultHtml($pair, $id) . '</td></tr>';
+    }
+
+    /** a warning when the column is not one the dry run read - copyfield of a missing column stores '' */
+    private function columnWarning(string $kind, string $column): string
+    {
+        if (($kind !== 'column') || ($this->pairs === []) || ($column === '') || isset($this->sourceColumns()[$column])) {
+            return '';
+        }
+        return '<small class="aa-import-warn">' . _m('Not among the columns the dry run showed. If the source has no such column, the field is emptied.') . '</small>';
+    }
+
+    /** the values the mapping made of the field for the sample shown */
+    private static function resultHtml(?array $pair, string $id): string
+    {
+        $values = $pair['result'][$id] ?? null;
+        return is_array($values) ? implode('<br>', array_map(static fn($v): string => safe((string) $v), $values)) : '';
+    }
+
+    /** rows the form does not edit - param: targets and fields it does not offer - saved as they are */
+    private function keptRowsHtml(Mapping $mapping): string
+    {
+        $items = '';
+        foreach ($mapping->rows as $row) {
+            if (!isset($this->offered[$row['to']])) {
+                $param  = str_starts_with($row['to'], 'param:');
+                $items .= '<li><code>' . safe($row['to']) . '</code>' . ($param ? ' <small>' . _m('the field the job parameter names') . '</small>' : '') . ' ' . self::rowText($row) . '</li>';
+            }
+        }
+        return ($items === '') ? '' : '<div class="aa-import-keptrows"><p>' . _m('Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them.') . '</p><ul>' . $items . '</ul></div>';
+    }
+
+    /** a stored row as text: its transformation and parameters
+     *  @param array{to:string, t:string, p:array<string, string>} $row */
+    private static function rowText(array $row): string
+    {
+        $params = [];
+        foreach ($row['p'] as $name => $value) {
+            $params[] = '<code>' . safe((string) $name) . '</code> <code>' . safe($value) . '</code>';
+        }
+        return '<code>' . safe($row['t']) . '</code> ' . implode(', ', $params);
+    }
+
+    /** store mode, where the key looks, and under More the filter, validation and the expression after a stream */
+    private function optionsHtml(Mapping $mapping, ?int $keyBins, array $posted): string
+    {
+        $text = static fn(string $name, string $stored): string => is_string($posted[$name] ?? null) ? $posted[$name] : (($posted === []) ? $stored : '');
+        $mode = $text('store_mode', $mapping->storeMode);
+        $modes = ['insert' => _m('Only insert new items; skip the existing ones'), 'update/insert' => _m('Update existing items and insert new ones'), 'update' => _m('Only update existing items')];
+        $choices = $this->binsChoices();
+        $bins    = $text('key_bins', (string) array_search($keyBins, $choices, true));
+        $source  = $this->sourceBins();
+        $labels  = [
+            'source'    => ($source === null) ? _m('As the source says') : _m('As the source says (%1)', [DetailConfig::binsText($source)]),
+            'active'    => _m('Only among active items'),
+            'not_trash' => _m('Everywhere but the trash'),
+            'stored'    => _m('As stored: %1', [DetailConfig::binsText($choices['stored'] ?? null)]),
+        ];
+        $radios = static function (string $name, array $options, string $checked): string {
+            $html = '';
+            foreach ($options as $value => $label) {
+                $html .= '<label><input type="radio" name="' . $name . '" value="' . safe((string) $value) . '"' . (((string) $value === $checked) ? ' checked' : '') . '> ' . safe($label) . '</label>';
+            }
+            return $html;
+        };
+        $validate = ($posted === []) ? $mapping->validate : array_values(array_filter(is_array($posted['validate'] ?? null) ? $posted['validate'] : [], 'is_string'));
+        $validate = array_values(array_filter($validate, static fn(string $v): bool => trim($v) !== ''));
+        $filter   = $text('filter', $mapping->filter);
+        $after    = $text('after_stream', $mapping->afterStream);
+        $checks   = '';
+        foreach ([...$validate, ''] as $expression) {
+            $checks .= self::textarea('validate[]', $expression, '', _m('Check before storing'));
+        }
+        $open = ($filter !== '') || ($after !== '') || ($validate !== []);
+        return '<div class="aa-import-mapopts">'
+            . '<fieldset><legend>' . _m('What the import does with the items by the key') . '</legend>' . $radios('store_mode', $modes, $mode) . '</fieldset>'
+            . '<fieldset><legend>' . _m('Where the key looks') . '</legend>' . $radios('key_bins', array_intersect_key($labels, $choices), $bins) . '</fieldset>'
+            . '</div>'
+            . '<details class="aa-import-more"' . ($open ? ' open' : '') . '><summary>' . _m('More') . '</summary>'
+            . '<label class="aa-import-in"><span>' . _m('Leave out the items of the source for which this expression gives nothing or 0') . '</span> ' . self::textarea('filter', $filter, 'aa-import-expr') . '</label>'
+            . '<div class="aa-import-in"><span>' . _m('Checks before storing (an expression each; an empty one is dropped)') . '</span> ' . $checks . '</div>'
+            . '<label class="aa-import-in"><span>' . _m('Expression after a stream is imported') . '</span> ' . self::textarea('after_stream', $after, '') . '</label>'
+            . '</details>';
+    }
+
+    /** the key bins the source gives, or null when it cannot say now */
+    private function sourceBins(): ?int
+    {
+        try {
+            return Registry::create($this->def->sourceType(), Definition::settingsOf($this->def->snapshot()))->keyBins();
+        } catch (\Throwable) {
+            // a page that only reads logs nothing - a run asks the source again
+            return null;
+        }
+    }
+
+    /** a big slice: a field not in the table is added by a post that saves nothing
+     *  @param list<string> $rows the fields with a row */
+    private function addFieldHtml(array $rows): string
+    {
+        if (count($this->offered) <= self::ALL_ROWS_UP_TO) {
+            return '';
+        }
+        $options = '<option value="">' . _m('Choose a field') . '</option>';
+        foreach (array_diff_key($this->offered, array_flip($rows)) as $id => $field) {
+            $options .= '<option value="' . safe((string) $id) . '">' . safe((string) $field->getName()) . ' (' . safe((string) $id) . ')</option>';
+        }
+        return '<p class="aa-import-addfield"><label>' . _m('Add field') . ' <select name="add_field">' . $options . '</select></label> '
+            . DetailPage::button(_m('Add field'), '', ['name' => 'add', 'value' => '1', 'class' => 'aa-import-quiet'])
+            . ' <small>' . _m('The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet.') . '</small></p>';
+    }
+
+    // ------------------------------------------------------------ the columns of the source
+
+    /** @return array<string, true> the source columns of all items of the dry run */
+    private function sourceColumns(): array
+    {
+        $columns = [];
+        foreach ($this->pairs as $pair) {
+            foreach (array_keys($pair['source']) as $name) {
+                $columns[(string) $name] = true;
+            }
+        }
+        return $columns;
+    }
+
+    /** @return array<string, true> the columns offered: those of the dry run, else those the stored rows copy */
+    private function knownColumns(Mapping $mapping): array
+    {
+        $columns = $this->sourceColumns();
+        foreach ($mapping->rows as $row) {
+            if (($row['t'] === 'copyfield') && isset($row['p']['field2copy'])) {
+                $columns[$row['p']['field2copy']] = true;
+            }
+        }
+        return $columns;
+    }
+
+    /** What an expression may read: each column of the source as {index:...} with its value in the
+     *  sample shown, a switch of samples, and whether the dry run ran with this mapping.
+     *  @param array<string, true> $known */
+    private function columnsHtml(Mapping $mapping, int $sample, array $known): string
+    {
+        $list = '';
+        foreach ($known as $name => $true) {
+            $list .= '<option value="' . safe((string) $name) . '">';
+        }
+        $html = '<div class="aa-import-columns"><h3>' . _m('Source columns') . '</h3><datalist id="' . self::COLUMNS_ID . '">' . $list . '</datalist>';
+        $file = Definition::sourceUploadable($this->def->sourceType());
+        if ($this->pairs === []) {
+            $html .= '<p>' . ($file
+                ? _m('This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies.')
+                : _m('The columns of the source are not known yet. A dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample.')) . '</p>';
+            $names = [];
+            foreach ($mapping->rows as $row) {
+                if (($row['t'] === 'copyfield') && isset($row['p']['field2copy'])) {
+                    $names[$row['p']['field2copy']] = '';
+                }
+            }
+            return $html . self::columnListHtml($names) . self::hintHtml() . '</div>';
+        }
+        $pair  = $this->pairs[$sample - 1];
+        $links = [];
+        for ($i = 1, $n = count($this->pairs); $i <= $n; $i++) {
+            $links[] = ($i === $sample)
+                ? '<strong aria-current="true">' . $i . '</strong>'
+                : '<a href="' . safe(DetailPage::urlOf($this->def, ['sample' => (string) $i])) . '#aa-import-mapping">' . $i . '</a>';
+        }
+        $html .= '<p class="aa-import-samplenav">' . _m('Item of the newest dry run') . ': ' . implode(' ', $links) . ' <small>' . safe(self::whyText($pair['why'])) . '</small></p>';
+        if (!$this->pairsCurrent) {
+            $html .= '<p class="aa-import-warn">' . _m('The mapping changed since this dry run, so the result shown is that of the mapping then. Run it again to see the result of the mapping now.') . '</p>';
+        }
+        return $html . self::columnListHtml($pair['source']) . self::hintHtml() . '</div>';
+    }
+
+    /** @param array<string, string> $columns name => value of the sample ('' = none) */
+    private static function columnListHtml(array $columns): string
+    {
+        if (!$columns) {
+            return '';
+        }
+        $html = '<ul class="aa-import-cols">';
+        foreach ($columns as $name => $value) {
+            $code = self::indexOf((string) $name);
+            $html .= '<li>' . (($code === null)
+                ? '<code>' . safe((string) $name) . '</code> <small>' . _m('(a brace in the name: it cannot be written in an expression)') . '</small>'
+                : '<button type="button" class="aa-import-col" data-aa-insert="' . safe($code) . '">' . safe($code) . '</button>')
+                . (($value === '') ? '' : ' <span>' . safe($value) . '</span>') . '</li>';
+        }
+        return $html . '</ul>';
+    }
+
+    /** how an expression reads column $name: {index:...} with a colon as #:; null when a brace in the
+     *  name would end or open a command */
+    public static function indexOf(string $name): ?string
+    {
+        return (strpbrk($name, '{}') !== false) ? null : '{index:' . str_replace(':', '#:', $name) . '}';
+    }
+
+    private static function hintHtml(): string
+    {
+        return '<p><small>' . _m('A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}.') . '</small></p>';
+    }
+
+    /** what the import would do with the item of the sample shown */
+    private static function whyText(string $why): string
+    {
+        return match ($why) {
+            ''          => _m('It would be stored.'),
+            'SAME'      => _m('It would stay unchanged: the stored item holds the same.'),
+            'SKIPPED'   => _m('It would be skipped by the store mode.'),
+            'EMPTY_KEY' => _m('It would be skipped: its key came out empty.'),
+            default     => _m('It would not be stored: %1', [$why]),
+        };
+    }
+
+    // ------------------------------------------------------------ controls
+
+    /** a text area; the line break after the tag keeps a value that starts with one */
+    private static function textarea(string $name, string $value, string $class, string $label = ''): string
+    {
+        $attr = ['name' => $name, 'rows' => '2', 'cols' => '40', 'class' => $class, 'aria-label' => $label];
+        if ($class === 'aa-import-expr') {
+            $attr['data-aa-expr'] = '1';
+        }
+        return '<textarea' . htmlattr($attr) . ">\n" . safe($value) . '</textarea>';
+    }
+
+    /** @param array<string, string> $options value => label */
+    private static function select(string $name, array $options, string $selected, string $label): string
+    {
+        $html = '';
+        foreach ($options as $value => $text) {
+            $html .= '<option value="' . safe((string) $value) . '"' . (((string) $value === $selected) ? ' selected' : '') . '>' . safe($text) . '</option>';
+        }
+        return '<select' . htmlattr(['name' => $name, 'aria-label' => $label]) . '>' . $html . '</select>';
+    }
+
+    private function id(): string
+    {
+        return (string) $this->def->getId();
+    }
+}

@@ -71,12 +71,12 @@
 .aa-import-actions .aa-import-why { font-style: italic; }
 .aa-import-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 0.8em 1.2em; align-items: start; }
 .aa-import-act small { display: block; margin-top: 0.3em; max-width: 24em; }
-.aa-import-actions button.aa-import-primary { padding: 0.5em 1.6em; background-color: var(--clr-dark); color: var(--clr-body); border: 1px solid var(--clr-dark); }
-.aa-import-actions button.aa-import-primary:hover:not(:disabled) { background-color: var(--clr-text-accent); border-color: var(--clr-text-accent); }
-.aa-import-actions button.aa-import-quiet { background: transparent; color: var(--clr-text-accent); border: 1px solid var(--clr-text-accent); }
-.aa-import-actions button.aa-import-quiet:hover:not(:disabled) { background: var(--clr-basic); color: var(--clr-dark); }
-.aa-import-actions button:disabled, .aa-import-adopt button:disabled { cursor: not-allowed; background-color: var(--clr-basic-light); color: var(--import-muted); border: 1px dashed var(--clr-basic-darker); }
-.aa-import-actions button:focus-visible, .aa-import-adopt button:focus-visible { outline: 2px solid var(--clr-dark); outline-offset: 2px; }
+.aa-import-actions button.aa-import-primary, .aa-import-mapacts button.aa-import-primary { padding: 0.5em 1.6em; background-color: var(--clr-dark); color: var(--clr-body); border: 1px solid var(--clr-dark); }
+.aa-import-actions button.aa-import-primary:hover:not(:disabled), .aa-import-mapacts button.aa-import-primary:hover:not(:disabled) { background-color: var(--clr-text-accent); border-color: var(--clr-text-accent); }
+.aa-import-actions button.aa-import-quiet, .aa-import-mapacts button.aa-import-quiet, .aa-import-addfield button.aa-import-quiet { background: transparent; color: var(--clr-text-accent); border: 1px solid var(--clr-text-accent); }
+.aa-import-actions button.aa-import-quiet:hover:not(:disabled), .aa-import-mapacts button.aa-import-quiet:hover:not(:disabled), .aa-import-addfield button.aa-import-quiet:hover:not(:disabled) { background: var(--clr-basic); color: var(--clr-dark); }
+.aa-import-actions button:disabled, .aa-import-adopt button:disabled, .aa-import-mapacts button:disabled { cursor: not-allowed; background-color: var(--clr-basic-light); color: var(--import-muted); border: 1px dashed var(--clr-basic-darker); }
+.aa-import-actions button:focus-visible, .aa-import-adopt button:focus-visible, .aa-import-mapacts button:focus-visible { outline: 2px solid var(--clr-dark); outline-offset: 2px; }
 .aa-import-open { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.8em; margin: 0.8em 0 0; padding-top: 0.6em; border-top: 1px solid var(--clr-border); }
 .aa-import-open form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 0.6em; }
 .aa-import-open > .aa-import-why { margin: 0; }
@@ -149,6 +149,40 @@
 .aa-import-mapping th, .aa-import-mapping td, .aa-import-keys th, .aa-import-keys td { padding: 0.3em 0.6em; vertical-align: top; }
 .aa-import-mapping code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .aa-import-settings, .aa-import-source { margin: 0.5em 0; }
+
+/* mapping form */
+.aa-import-origin { margin: 0.4em 0; color: var(--import-muted); }
+.aa-import-columns { margin: 0.6em 0 1em; padding: 0.6em 0.9em; background: var(--clr-basic-light); border: 1px solid var(--clr-border); }
+.aa-import-columns h3 { margin: 0 0 0.3em; }
+.aa-import-samplenav a, .aa-import-samplenav strong { display: inline-block; min-width: 1.6em; text-align: center; }
+.aa-import-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(16em, 1fr)); gap: 0.3em 1.2em; margin: 0.4em 0; padding: 0; list-style: none; }
+.aa-import-cols li { display: flex; gap: 0.5em; align-items: baseline; min-width: 0; }
+.aa-import-cols span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--import-muted); }
+.aa-import-cols button.aa-import-col { flex: none; padding: 0.1em 0.4em; border: 1px solid var(--clr-border); background: var(--clr-body); color: #2f3d99; font: inherit; cursor: pointer; }
+.aa-import-cols button.aa-import-col:hover { background: var(--clr-basic); }
+.aa-import-cols button.aa-import-col:focus-visible { outline: 0; border-color: var(--clr-border-hover); box-shadow: 0 0 0 3px rgba(184, 162, 70, .2); }
+.aa-import-scroll { overflow-x: auto; }
+.aa-import-mapedit { width: 100%; border-collapse: collapse; }
+.aa-import-mapedit th, .aa-import-mapedit td { padding: 0.4em 0.6em; vertical-align: top; text-align: left; }
+.aa-import-mapedit thead th { background: var(--clr-basic); font-weight: 400; white-space: nowrap; }
+.aa-import-mapedit tbody tr:nth-child(even) > * { background: var(--clr-basic-light); }
+.aa-import-mapedit tbody th { font-weight: 600; min-width: 9em; }
+.aa-import-fid { display: block; font-size: var(--sz-xs); font-weight: 400; color: var(--import-muted); }
+.aa-import-mapval { min-width: 18em; }
+.aa-import-in { display: block; margin: 0 0 0.3em; }
+.aa-import-in > span { display: block; font-size: var(--sz-s); color: var(--import-muted); }
+.aa-import-mapval textarea, .aa-import-mapform .aa-import-more textarea { box-sizing: border-box; width: 100%; max-width: 40em; }
+.aa-import-mapres { overflow-wrap: anywhere; max-width: 20em; }
+.aa-import-kept { margin: 0 0 0.3em; }
+.aa-import-warn { display: block; color: var(--import-warn); }
+.aa-import-keptrows { margin: 0.6em 0; }
+.aa-import-keptrows ul { margin: 0.2em 0; padding-left: 1.2em; }
+.aa-import-mapopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: 0.6em 1.6em; margin: 0.8em 0; }
+.aa-import-mapopts fieldset { margin: 0; padding: 0; border: 0; }
+.aa-import-mapopts legend { padding: 0; font-weight: 600; }
+.aa-import-mapopts label { display: block; }
+.aa-import-addfield { margin: 0.6em 0; }
+.aa-import-mapacts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; margin: 0.8em 0 0.4em; }
 
 /* upload */
 /* the form fills the white of its section; only its columns are narrow */
