@@ -878,6 +878,14 @@ namespace Tests\Unit\IO {
             $this->assertEqualsCanonicalizing(['geo', 'gid'], $this->sampledBy('{ifeq:{index:geo:0}:{gid}::}', $fields), '{index:name:…} and {name}');
         }
 
+        public function test_emptyKey_sampleOfANameWithAColon(): void
+        {
+            $fields = ['Datum: od' => '', 'Datum#' => 'x', 'Datum' => 'x', 'geo' => 'x'];
+
+            $this->assertSame(['Datum: od'], $this->sampledBy('{ifset:{index:Datum#: od}:x}', $fields), 'written #: in the expression');
+            $this->assertSame(['Datum: od'], $this->sampledBy('{ifset:{index:Datum#: od:0}:x}', $fields), 'with a parameter after it');
+        }
+
         public function test_emptyKey_secretLookingNamesNotSampled(): void
         {
             $secret = ['api_token', 'Password', 'apikey', 'client_secret', 'user_pwd', 'heslo', 'credentials', 'cookie', 'session_id', 'jwt', 'bearer', 'access_key'];

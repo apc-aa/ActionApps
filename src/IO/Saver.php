@@ -712,7 +712,7 @@ class Saver implements AA\Later\LaterInterface
 
     /**
      * The source fields the transformation of key field $field names the way AA reads a field of
-     * the item: field2copy of copyfield, {index:name} or {index:name:…} and {name} in its other
+     * the item: field2copy of copyfield, {index:name} or {index:name:…} (a colon in the name as #:) and {name} in its other
      * texts (a name may hold spaces); the key field itself always, except for copyfield.
      * @return list<string>
      */
@@ -732,8 +732,9 @@ class Saver implements AA\Later\LaterInterface
         // first the field itself: translate, regexpreplace or addvalue start from the value it has
         $names = [$field];
         foreach (get_object_vars($t13n) as $text) {
-            if (is_string($text) && preg_match_all('/\{(?:index:([^:{}]+)[:}]|([^:{}]+)\})/u', $text, $m)) {
-                $names = [...$names, ...array_filter([...$m[1], ...$m[2]], static fn(string $name): bool => $name !== '')];
+            // a colon in a name of {index:…} is written #:
+            if (is_string($text) && preg_match_all('/\{(?:index:((?:#:|[^:{}])+)[:}]|([^:{}]+)\})/u', $text, $m)) {
+                $names = [...$names, ...array_filter([...str_replace('#:', ':', $m[1]), ...$m[2]], static fn(string $name): bool => $name !== '')];
             }
         }
         return array_values(array_unique($names));
