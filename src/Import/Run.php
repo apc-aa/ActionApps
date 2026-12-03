@@ -273,33 +273,30 @@ class Run extends BatchRun
         }];
     }
 
-    /** the id of the newest import of definition $id - as newestOf(), without reading the run */
-    public static function newestImportId(string $id): ?string
-    {
-        return self::newestIds($id)[1];
-    }
-
     /** the id of the newest dry run of definition $id that is done - the one the mapping shows its pairs of */
     public static function newestDryRunId(string $id): ?string
     {
-        foreach (self::recordsOfSubject($id, ['mode', 'dry', 'state']) as $runId => $record) {
-            if ((($record['dry'] ?? '') === '1') && (($record['state'] ?? '') === self::DONE) && !in_array($record['mode'] ?? '', self::SOURCE_ONLY_MODES, true)) {
-                return (string) $runId;
-            }
-        }
-        return null;
+        return self::newestIds($id)[2];
     }
 
-    /** @return array{0: ?string, 1: ?string} the ids of the newest run and the newest import */
-    private static function newestIds(string $id): array
+    /** The ids of the newest run of definition $id, of its newest import and of its newest dry run that
+     *  is done, from one read of its runs; null = none.
+     *  @return array{0: ?string, 1: ?string, 2: ?string} */
+    public static function newestIds(string $id): array
     {
-        $records = self::recordsOfSubject($id, ['mode', 'dry']);
+        $records = self::recordsOfSubject($id, ['mode', 'dry', 'state']);
+        $import  = null;
+        $dry     = null;
         foreach ($records as $runId => $record) {
-            if (self::stores($record['mode'] ?? '', ($record['dry'] ?? '') === '1')) {
-                return [(string) array_key_first($records), (string) $runId];
+            $mode   = $record['mode'] ?? '';
+            $isDry  = ($record['dry'] ?? '') === '1';
+            $import ??= self::stores($mode, $isDry) ? (string) $runId : null;
+            $dry    ??= ($isDry && (($record['state'] ?? '') === self::DONE) && !in_array($mode, self::SOURCE_ONLY_MODES, true)) ? (string) $runId : null;
+            if (($import !== null) && ($dry !== null)) {
+                break;
             }
         }
-        return [($records === []) ? null : (string) array_key_first($records), null];
+        return [($records === []) ? null : (string) array_key_first($records), $import, $dry];
     }
 
     /** a check or a baseline: nothing goes into the slice */

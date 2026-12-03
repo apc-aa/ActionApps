@@ -168,7 +168,8 @@ final class Service
         // it refuses to run inside a transaction; the newest import stays, so the page still tells when
         // the data last changed after many checks, and so does the newest dry run, whose items the
         // mapping shows - runs of a frequent plan would push both out
-        $kept = array_values(array_filter([Run::newestImportId($id), Run::newestDryRunId($id)], is_string(...)));
+        [, $import, $dry] = Run::newestIds($id);
+        $kept = array_values(array_filter([$import, $dry], is_string(...)));
         Run::cleanup($id, self::KEEP_RUNS, $kept);
 
         return DB_AA::transaction(static function () use ($id, $slice, $mode, $options, $trigger, $manual, $fromFile, $user, $upload): StartResult {
@@ -460,20 +461,13 @@ final class Service
             if ($same && !$edited) {
                 return new ChangeResult('SAME');
             }
-            $def->setProperty('mapping_edited', '');
             if ($same) {
                 // the mark is not in a run's copy: no run is in the way
+                $def->setProperty('mapping_edited', '');
                 $def->update(['mapping_edited']);
                 return new ChangeResult('CHANGED', 'MARK_ONLY');
             }
-            $toEnd = [];
-            $busy  = self::busy($id, 'manual', $toEnd);
-            if ($busy !== null) {
-                return new ChangeResult('BUSY', $busy->reason);
-            }
-            StreamState::deleteFor($id);
-            $def->update([...Definition::MAPPING_PROPS, 'mapping_edited']);
-            return new ChangeResult('CHANGED');
+            return self::storeMapping($def, $id, '');
         });
     }
 
@@ -495,7 +489,7 @@ final class Service
         if ($refused !== null) {
             return $refused;
         }
-        if (($keyBins !== null) && (($keyBins < 1) || ($keyBins > \AA_BIN_ALL))) {
+        if (($keyBins !== null) && !Definition::isKeyBinsMask($keyBins)) {
             return new ChangeResult('MAPPING', Mapping::joinProblems(['KEY_BINS']));
         }
         return DB_AA::transaction(static function () use ($id, $slice, $m, $keyBins, $user, $expected): ChangeResult {
@@ -511,9 +505,9 @@ final class Service
             if (($expected !== null) && !hash_equals(self::mappingHash($def), $expected)) {
                 return new ChangeResult('STALE');
             }
-            $problems = $m->problems($slice);
-            if ($problems) {
-                return new ChangeResult('MAPPING', Mapping::joinProblems($problems, $m->unknownFields($slice)));
+            $misfit = self::misfit($m, $slice);
+            if ($misfit !== null) {
+                return $misfit;
             }
             $stored = self::mappingProps($def);
             $def->applyMapping($m);
@@ -522,16 +516,25 @@ final class Service
             if (self::mappingProps($def) === $stored) {
                 return new ChangeResult('SAME');
             }
-            $toEnd = [];
-            $busy  = self::busy($id, 'manual', $toEnd);
-            if ($busy !== null) {
-                return new ChangeResult('BUSY', $busy->reason);
-            }
-            StreamState::deleteFor($id);
-            $def->setProperty('mapping_edited', '1');
-            $def->update([...Definition::MAPPING_PROPS, 'mapping_edited']);
-            return new ChangeResult('CHANGED');
+            return self::storeMapping($def, $id, '1');
         });
+    }
+
+    /**
+     * Stores the mapping set into $def, marked as edited by hand ('1') or not (''), and drops the
+     * stream state it was read with - unless a run is in the way (BUSY).
+     */
+    private static function storeMapping(Definition $def, string $id, string $edited): ChangeResult
+    {
+        $toEnd = [];
+        $busy  = self::busy($id, 'manual', $toEnd);
+        if ($busy !== null) {
+            return new ChangeResult('BUSY', $busy->reason);
+        }
+        StreamState::deleteFor($id);
+        $def->setProperty('mapping_edited', $edited);
+        $def->update([...Definition::MAPPING_PROPS, 'mapping_edited']);
+        return new ChangeResult('CHANGED');
     }
 
     /**
@@ -690,6 +693,12 @@ final class Service
             // only a reset from the source repairs it
             return new ChangeResult('DEFINITION');
         }
+        return self::misfit($mapping, $slice);
+    }
+
+    /** MAPPING with the problems of $mapping in slice $slice, or null when it fits */
+    private static function misfit(Mapping $mapping, string $slice): ?ChangeResult
+    {
         $problems = $mapping->problems($slice);
         return $problems ? new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->unknownFields($slice))) : null;
     }
@@ -704,9 +713,9 @@ final class Service
             self::sourceFailure((string) $def->getId(), $e);
             return new ChangeResult('NO_MAPPING');
         }
-        $problems = $mapping->problems($slice);
-        if ($problems) {
-            return new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->unknownFields($slice)));
+        $misfit = self::misfit($mapping, $slice);
+        if ($misfit !== null) {
+            return $misfit;
         }
         $def->applyMapping($mapping);
         // the source's mapping looks for the key where the source says

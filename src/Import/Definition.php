@@ -872,10 +872,16 @@ final class Definition extends AA_Object implements InternalExpandInterface
             return null;
         }
         // only the text the definition stores: '7abc' or '07' is no mask it wrote
-        if (!ctype_digit($bins) || ((string) (int) $bins !== $bins) || ((int) $bins < 1) || ((int) $bins > \AA_BIN_ALL)) {
+        if (!ctype_digit($bins) || ((string) (int) $bins !== $bins) || !self::isKeyBinsMask((int) $bins)) {
             throw new SourceRefused('DEFINITION', 'Definition: key bins are not a mask of bins');
         }
         return (int) $bins;
+    }
+
+    /** whether $bins is a mask of AA_BIN_* bins the key can look in */
+    public static function isKeyBinsMask(int $bins): bool
+    {
+        return ($bins >= 1) && ($bins <= \AA_BIN_ALL);
     }
 
     /**
