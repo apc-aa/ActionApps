@@ -50,8 +50,12 @@ final class MappingEditor
     private const INPUTS = ['kind', 'col', 'text', 'expr', 'flag', 'delim', 'key'];
 
     /** what the form posts besides the rows - the only keys a refused post is kept with; with the
-     *  hash of the mapping it was made from, so the form shown again cannot undo a change saved meanwhile */
-    private const POSTED = ['m', 'stored', 'store_mode', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add'];
+     *  hash of the mapping it was made from, so the form shown again cannot undo a change saved meanwhile,
+     *  and STALE once a save was refused so - the form keeps showing what is saved until it saves */
+    private const POSTED = ['m', 'stored', 'store_mode', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add', self::STALE];
+
+    /** the input a form shown after a stale save carries */
+    public const STALE = 'stale';
 
     private const FORM_ID = 'aa-import-mapform';
     private const COLUMNS_ID = 'aa-import-columns';
@@ -409,8 +413,10 @@ final class MappingEditor
      * @param array<mixed> $posted
      * @param string $error why the post was refused, plain text
      * @param array{dry?: string, reset?: string} $off why Dry run and Reset cannot be used now ('' = they can)
+     * @param bool $stale the post was refused because $mapping was saved meanwhile: where the post differs
+     *                    from it, the form shows also what is saved now - another save would undo it
      */
-    public function formHtml(Mapping $mapping, string $hash, int $sample, array $posted = [], string $error = '', array $off = []): string
+    public function formHtml(Mapping $mapping, string $hash, int $sample, array $posted = [], string $error = '', array $off = [], bool $stale = false): string
     {
         $sample = ($this->pairs === []) ? 0 : max(1, min($sample, count($this->pairs)));
         $pair   = ($sample === 0) ? null : $this->pairs[$sample - 1];
@@ -423,7 +429,7 @@ final class MappingEditor
         $known = $this->knownColumns($mapping);
         $body  = '';
         foreach ($rows as $id) {
-            $body .= $this->rowHtml($id, $stored[$id] ?? null, is_array($in[$id] ?? null) ? $in[$id] : null, in_array($id, $mapping->keyFields, true), $pair);
+            $body .= $this->rowHtml($id, $stored[$id] ?? null, is_array($in[$id] ?? null) ? $in[$id] : null, in_array($id, $mapping->keyFields, true), $pair, $stale);
         }
         $url  = DetailPage::urlOf($this->def);
         // the mapping is UTF-8 whatever the charset of the admin page; a page in a single-byte charset would post its own
@@ -432,12 +438,13 @@ final class MappingEditor
             // Enter in a text input clicks the first submit button of the form - Add field would save nothing
             . '<button type="submit" class="aa-import-default" tabindex="-1" aria-hidden="true"></button>'
             . (($sample > 1) ? DetailPage::hiddenInput('sample', (string) $sample) : '')
+            . ($stale ? DetailPage::hiddenInput(self::STALE, '1') : '')
             . (($error === '') ? '' : '<div class="aa-err">' . safe($error) . '</div>')
             . '<div class="aa-import-scroll"><table class="aa-import-mapedit"><thead><tr><th scope="col">' . implode('</th><th scope="col">', [_m('Field of the slice'), _m('From'), _m('Value'), _m('Key'), _m('Result for the sample')]) . '</th></tr></thead>'
             . '<tbody>' . $body . '</tbody></table></div>'
             . (($rows === []) ? '<p class="aa-empty-note">' . _m('The mapping fills no field of the slice yet. Add one below.') . '</p>' : '')
             . $this->keptRowsHtml($mapping)
-            . $this->optionsHtml($mapping, $posted)
+            . $this->optionsHtml($mapping, $posted, $stale)
             . $this->addFieldHtml($rows)
             // the last value of the form: a post cut by max_input_vars lacks it and is refused
             . DetailPage::hiddenInput('end', '1')
@@ -479,8 +486,9 @@ final class MappingEditor
      * @param ?array{to:string, t:string, p:array<string, string>} $stored
      * @param ?array<mixed> $in the posted inputs of the row
      * @param ?array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string} $pair
+     * @param bool $stale show what is saved now when the posted row differs from it
      */
-    private function rowHtml(string $id, ?array $stored, ?array $in, bool $isKey, ?array $pair): string
+    private function rowHtml(string $id, ?array $stored, ?array $in, bool $isKey, ?array $pair, bool $stale = false): string
     {
         $field = $this->offered[$id];
         $name  = (string) $field->getName();
@@ -498,6 +506,9 @@ final class MappingEditor
         if ($keep) {
             $kinds[self::KEEP] = _m('keep as it is');
         }
+        $saved    = $v;
+        $savedKey = $isKey;
+        $gaveWay  = false;
         // posted inputs of a kind the row no longer offers - its stored row changed meanwhile - give way
         // to the stored row; so does a row the post did not have, one mapped meanwhile
         if (($in !== null) && isset($kinds[is_string($in['kind'] ?? null) ? $in['kind'] : self::NONE])) {
@@ -505,7 +516,10 @@ final class MappingEditor
                 $v[$input] = is_string($in[$input] ?? null) ? $in[$input] : (($input === 'kind') ? self::NONE : '');
             }
             $isKey = ($in['key'] ?? null) === '1';
+        } else {
+            $gaveWay = $in !== null;
         }
+        $differs = $stale && ($gaveWay || (self::usedInputs($v) !== self::usedInputs($saved)) || ($isKey !== $savedKey));
         $n      = 'm[' . $id . ']';
         $label  = static fn(string $text, string $kinds, string $control): string => '<label class="aa-import-in" data-aa-kind="' . $kinds . '"><span>' . $text . '</span> ' . $control . '</label>';
         $value  = ($keep ? '<p class="aa-import-kept">' . self::rowText($stored) . '</p>' : '')
@@ -513,12 +527,31 @@ final class MappingEditor
             . $label(_m('Text'), 'text', self::textarea($n . '[text]', $v['text'], ''))
             . $label(_m('Expression'), 'expr multi', self::textarea($n . '[expr]', $v['expr'], 'aa-import-expr'))
             . $label(_m('Split by'), 'multi', '<input type="text" name="' . safe($n . '[delim]') . '" value="' . safe($v['delim']) . '" size="4">')
-            . $label(_m('Store as'), 'expr multi', self::select($n . '[flag]', ['t' => _m('text'), 'h' => _m('HTML')], $v['flag'], ''));
-        return '<tr data-aa-field="' . safe($id) . '"><th scope="row">' . safe($name) . '<span class="aa-import-fid">' . safe($id) . '</span></th>'
+            . $label(_m('Store as'), 'expr multi', self::select($n . '[flag]', ['t' => _m('text'), 'h' => _m('HTML')], $v['flag'], ''))
+            . ($differs ? self::savedHtml((($stored === null) ? _m('do not import') : self::rowText($stored))
+                . (($isKey !== $savedKey) ? ' · ' . ($savedKey ? _m('the key') : _m('not the key')) : '')
+                . ($gaveWay ? ' ' . _m('What you sent for this row does not fit the saved row, so the form shows the saved one.') : '')) : '');
+        return '<tr data-aa-field="' . safe($id) . '"' . ($differs ? ' class="aa-import-differs"' : '') . '><th scope="row">' . safe($name) . '<span class="aa-import-fid">' . safe($id) . '</span></th>'
             . '<td>' . self::select($n . '[kind]', $kinds, $v['kind'], _m('From: %1', [$name])) . '</td>'
             . '<td class="aa-import-mapval">' . $value . '</td>'
             . '<td><input type="checkbox" name="' . safe($n . '[key]') . '" value="1"' . ($isKey ? ' checked' : '') . ' aria-label="' . safe(_m('Key: %1', [$name])) . '"></td>'
             . '<td class="aa-import-mapres">' . self::resultHtml($pair, $id) . '</td></tr>';
+    }
+
+    /** @param array<string, string> $v the inputs of a row  @return array<string, string> those its kind uses, line ends as saved */
+    private static function usedInputs(array $v): array
+    {
+        $used = ['kind' => $v['kind']];
+        foreach (self::ROWS[$v['kind']][1] ?? [] as $input => $param) {
+            $used[$input] = self::lines($v[$input]);
+        }
+        return $used;
+    }
+
+    /** what is saved now beside a value of a stale post, which differs from it  @param string $html */
+    private static function savedHtml(string $html): string
+    {
+        return '<p class="aa-import-saved">' . _m('Saved now:') . ' ' . $html . '</p>';
     }
 
     /** a warning when the column is not one the dry run read - copyfield of a missing column stores '' */
@@ -562,7 +595,7 @@ final class MappingEditor
     }
 
     /** store mode, where the key looks, and under More the filter, validation and the expression after a stream */
-    private function optionsHtml(Mapping $mapping, array $posted): string
+    private function optionsHtml(Mapping $mapping, array $posted, bool $stale = false): string
     {
         $text = static fn(string $name, string $stored): string => is_string($posted[$name] ?? null) ? $posted[$name] : (($posted === []) ? $stored : '');
         $mode = $text('store_mode', $mapping->storeMode);
@@ -591,16 +624,33 @@ final class MappingEditor
         foreach ([...$validate, ''] as $expression) {
             $checks .= self::textarea('validate[]', $expression, '', _m('Check before storing'));
         }
-        $open = ($filter !== '') || ($after !== '') || ($validate !== []);
+        // what is saved now beside an option of a stale post that differs from it
+        $code  = static fn(string $text): string => ($text === '') ? '—' : '<code>' . safe($text) . '</code>';
+        $saved = static fn(bool $differs, string $html): string => ($stale && $differs) ? self::savedHtml($html) : '';
+        $storedBins = (string) array_search($this->storedBins(), $choices, true);
+        $notes = [
+            'mode'     => $saved($mode !== $mapping->storeMode, safe($modes[$mapping->storeMode] ?? $mapping->storeMode)),
+            'bins'     => $saved($bins !== $storedBins, safe($labels[$storedBins] ?? '')),
+            'filter'   => $saved(self::lines($filter) !== self::lines($mapping->filter), $code($mapping->filter)),
+            'validate' => $saved(self::checks($validate) !== self::checks($mapping->validate), implode(' ', array_map($code, $mapping->validate)) ?: '—'),
+            'after'    => $saved(self::lines($after) !== self::lines($mapping->afterStream), $code($mapping->afterStream)),
+        ];
+        $open = ($filter !== '') || ($after !== '') || ($validate !== []) || ($notes['filter'] . $notes['validate'] . $notes['after'] !== '');
         return '<div class="aa-import-mapopts">'
-            . '<fieldset><legend>' . _m('What the import does with the items by the key') . '</legend>' . $radios('store_mode', $modes, $mode) . '</fieldset>'
-            . '<fieldset><legend>' . _m('Where the key looks') . '</legend>' . $radios('key_bins', array_intersect_key($labels, $choices), $bins) . '</fieldset>'
+            . '<fieldset><legend>' . _m('What the import does with the items by the key') . '</legend>' . $radios('store_mode', $modes, $mode) . $notes['mode'] . '</fieldset>'
+            . '<fieldset><legend>' . _m('Where the key looks') . '</legend>' . $radios('key_bins', array_intersect_key($labels, $choices), $bins) . $notes['bins'] . '</fieldset>'
             . '</div>'
             . '<details class="aa-import-more"' . ($open ? ' open' : '') . '><summary>' . _m('More') . '</summary>'
-            . '<label class="aa-import-in"><span>' . _m('Leave out the items of the source for which this expression gives nothing or 0') . '</span> ' . self::textarea('filter', $filter, 'aa-import-expr') . '</label>'
-            . '<div class="aa-import-in"><span>' . _m('Checks before storing (an expression each; an empty one is dropped)') . '</span> ' . $checks . '</div>'
-            . '<label class="aa-import-in"><span>' . _m('Expression after a stream is imported') . '</span> ' . self::textarea('after_stream', $after, '') . '</label>'
+            . '<label class="aa-import-in"><span>' . _m('Leave out the items of the source for which this expression gives nothing or 0') . '</span> ' . self::textarea('filter', $filter, 'aa-import-expr') . '</label>' . $notes['filter']
+            . '<div class="aa-import-in"><span>' . _m('Checks before storing (an expression each; an empty one is dropped)') . '</span> ' . $checks . '</div>' . $notes['validate']
+            . '<label class="aa-import-in"><span>' . _m('Expression after a stream is imported') . '</span> ' . self::textarea('after_stream', $after, '') . '</label>' . $notes['after']
             . '</details>';
+    }
+
+    /** @param list<string> $checks  @return list<string> those a save keeps, as it stores them */
+    private static function checks(array $checks): array
+    {
+        return array_values(array_map(self::lines(...), array_filter($checks, static fn(string $v): bool => trim($v) !== '')));
     }
 
     /** the key bins the source gives, or null when it cannot say now */

@@ -178,6 +178,8 @@
 .aa-import-mapres { overflow-wrap: anywhere; max-width: 20em; }
 .aa-import-kept { margin: 0 0 0.3em; }
 .aa-import-warn { display: block; color: var(--import-warn); }
+.aa-import-saved { margin: 0.2em 0 0.4em; padding: 0.2em 0.5em; background: var(--import-warn-bg); color: var(--import-warn); overflow-wrap: anywhere; }
+.aa-import-mapedit tbody tr.aa-import-differs > th { box-shadow: inset 4px 0 var(--import-warn); }
 .aa-import-keptrows { margin: 0.6em 0; }
 .aa-import-keptrows ul { margin: 0.2em 0; padding-left: 1.2em; }
 .aa-import-mapopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: 0.6em 1.6em; margin: 0.8em 0; }

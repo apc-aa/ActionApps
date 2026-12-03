@@ -316,7 +316,11 @@ final class DetailPage
         $rest     = $this->html($now) . $this->streamsHtml($get['streams_page'] ?? null) . $this->catalog()->html($get['catalog_page'] ?? null);
         $posted   = $_SESSION[self::POSTED][$this->id()] ?? null;
         unset($_SESSION[self::POSTED][$this->id()]);
-        $mapping  = $config->mappingHtml($get['sample'] ?? null, is_array($posted['post'] ?? null) ? $posted['post'] : [], self::formOutcomeText($posted['outcome'] ?? null));
+        $post     = is_array($posted['post'] ?? null) ? $posted['post'] : [];
+        // a form shown after a stale save keeps showing what is saved until it saves; a post without the hash is no change of anyone
+        $stale    = ((($posted['outcome'][0] ?? null) === 'mapping_stale') && (($posted['outcome'][1] ?? null) !== 'NO_HASH'))
+            || (($post[MappingEditor::STALE] ?? null) === '1');
+        $mapping  = $config->mappingHtml($get['sample'] ?? null, $post, self::formOutcomeText($posted['outcome'] ?? null), $stale);
         return ($this->notSetUp() ? $settings . $rest : $rest . $settings) . $mapping;
     }
 

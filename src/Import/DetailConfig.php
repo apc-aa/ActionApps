@@ -81,7 +81,7 @@ final class DetailConfig
         }
         // a form without the hash would skip the check of a change saved meanwhile
         if (!is_string($hash)) {
-            return [['mapping_stale', ''], true];
+            return [['mapping_stale', 'NO_HASH'], true];
         }
         $r = Service::changeMapping($this->def, $mapping, $keyBins, $this->uid, $hash);
         return match ($r->code) {
@@ -229,7 +229,9 @@ final class DetailConfig
     public static function mappingOutcomeText(string $code, string $reason, string $message = ''): string
     {
         return match ($code) {
-            'mapping_stale'      => _m('The mapping was changed meanwhile, so it was not saved. The form shows what you sent: check it against the change and save again.'),
+            'mapping_stale'      => ($reason === 'NO_HASH')
+                ? _m('The form did not say which mapping it was made from, so nothing was saved. Check it and save again.')
+                : _m('The mapping was changed meanwhile, so it was not saved. The form shows what you sent; where it differs from what is saved now, the saved value is shown under it. Check them and save again.'),
             'mapping_in_the_way' => _m('The mapping was not saved:') . ' ' . DetailPage::busyText($reason, false) . ' ' . _m('The form keeps what you sent.'),
             'mapping_not_saved'  => _m('The mapping was not saved:') . ' ' . self::mappingRefusalText($reason, $message),
             default              => '',
@@ -450,8 +452,9 @@ final class DetailConfig
      * @param mixed $sample which item of the newest dry run the form shows, from the request
      * @param array<mixed> $posted the values of a refused post of the form, shown instead of the stored ones
      * @param string $error why that post was refused, plain text
+     * @param bool $stale that post was refused because the mapping was saved meanwhile
      */
-    public function mappingHtml(mixed $sample = null, array $posted = [], string $error = ''): string
+    public function mappingHtml(mixed $sample = null, array $posted = [], string $error = '', bool $stale = false): string
     {
         $hasSource = isset(Registry::sources()[$this->def->sourceType()]);
         $manageWhy = $this->manageWhy(null);
@@ -471,7 +474,7 @@ final class DetailConfig
                 $off  = ['dry' => $this->dryWhy($hasSource), 'reset' => $resetWhy];
                 // a form shown again keeps the hash of the mapping it was made from
                 $hash = is_string($posted['stored'] ?? null) ? $posted['stored'] : $hash;
-                $html = $origin . $editor->formHtml($mapping, $hash, DetailPage::positiveInt($sample) ?? 1, $posted, $error, $off)
+                $html = $origin . $editor->formHtml($mapping, $hash, DetailPage::positiveInt($sample) ?? 1, $posted, $error, $off, $stale)
                     . '<p><small>' . self::resetHelp() . '</small></p>';
                 return DetailPage::section('mapping', _m('Mapping'), $html, false);
             }

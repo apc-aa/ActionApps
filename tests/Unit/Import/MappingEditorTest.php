@@ -575,6 +575,48 @@ final class MappingEditorTest extends TestCase
         $this->assertStringContainsString('The mapping or the settings of the source changed since this dry run', self::pageHtml());
     }
 
+    /** a post refused as stale is shown again: what it changes against the mapping saved meanwhile shows
+     *  also the saved value - another save would undo it */
+    public function test_formHtml_stalePost_showsWhatIsSavedWhereItDiffers(): void
+    {
+        $post = self::changed(['headline........' => ['kind' => 'text', 'text' => "Mine\r\nsecond"]]);
+        $post['filter']     = '{index:x}';
+        $post['store_mode'] = 'insert';
+        unset($post['m']['relation........']['key']);
+
+        $html  = self::editor()->formHtml(self::mapping(), 'h', 1, $post, 'stale', [], true);
+        $cells = self::valueCells($html);
+
+        $this->assertStringContainsString('Saved now: do not import', $cells['headline........']);
+        $this->assertStringContainsString('Saved now: copyfield field2copy key · the key', $cells['relation........'], 'the key box differs');
+        $this->assertStringNotContainsString('Saved now', $cells['text...........1'], 'a row as it is saved');
+        $this->assertSame(2, substr_count($html, 'class="aa-import-differs"'));
+        $text = self::text($html);
+        $this->assertStringContainsString('Saved now: —', $text, 'no filter saved');
+        $this->assertStringContainsString('Saved now: Update existing items and insert new ones', $text);
+        $this->assertSame(4, substr_count($text, 'Saved now:'), 'not where the bins, checks and expression after a stream are as saved');
+    }
+
+    /** a post refused for another reason differs from the stored mapping by the edits it brings */
+    public function test_formHtml_refusedPost_marksNothing(): void
+    {
+        $post = self::changed(['headline........' => ['kind' => 'text', 'text' => 'Mine']]);
+
+        $html = self::editor()->formHtml(self::mapping(), 'h', 1, $post, 'refused');
+
+        $this->assertStringNotContainsString('Saved now', $html);
+        $this->assertStringNotContainsString('aa-import-differs', $html);
+    }
+
+    /** the post of the form as made, refused as stale against the same mapping: nothing differs, also not by the line ends of a text area */
+    public function test_formHtml_stalePostAsStored_marksNothing(): void
+    {
+        self::definition(['mapping' => self::json([['to' => 'headline........', 't' => 'value', 'p' => ['new_flag' => 't', 'new_content' => "{index:a}\n{index:b}"]], self::KEY_ROW]), 'filter' => "{index:x}\n1"]);
+        $post = self::browserPost(self::form());
+
+        $this->assertStringNotContainsString('Saved now', self::editor()->formHtml(self::mapping(), 'h', 1, $post, 'stale', [], true));
+    }
+
     /** the settings make what the source reads: a dry run with others shows other columns */
     public function test_formHtml_pairsOfOtherSettings_sayTheyChanged(): void
     {
@@ -763,9 +805,31 @@ final class MappingEditorTest extends TestCase
         $this->assertStringContainsString('changed meanwhile', self::act($post));
         $this->assertSame('{index:other}', self::stored(self::DEF)['filter'], 'the change of the other one stays');
 
-        $post = self::browserPost(self::pageHtml());
+        $html = self::pageHtml();
+        $this->assertStringContainsString('Saved now: <code>{index:other}</code>', $html, 'the change of the other one is shown');
+        $post = self::browserPost($html);
         $this->assertSame('h', $post['m']['headline........']['col'], 'what was sent is shown');
+
+        // another refusal before the save: the form still shows what is saved
+        $post['m']['text...........1'] = ['kind' => 'column', 'col' => ' '];
+        $this->assertStringContainsString('names no column', self::act($post));
+        $html = self::pageHtml();
+        $this->assertStringContainsString('Saved now: <code>{index:other}</code>', $html, 'still shown');
+
+        $post = self::browserPost($html);
+        $post['m']['text...........1'] = ['kind' => 'none'];
         $this->assertStringContainsString('The mapping is saved', self::act($post));
+        $this->assertStringNotContainsString('Saved now', self::pageHtml(), 'saved: nothing is shown again');
+    }
+
+    /** a post without the hash is refused as stale, but nobody changed anything - nothing is marked */
+    public function test_handle_mapping_postWithoutHash_marksNothing(): void
+    {
+        $post = self::changed(['headline........' => ['kind' => 'text', 'text' => 'Mine']]);
+        unset($post['stored']);
+
+        $this->assertStringContainsString('did not say which mapping it was made from', self::act($post));
+        $this->assertStringNotContainsString('Saved now', self::pageHtml());
     }
 
     /** a big slice: a field mapped meanwhile is not in the form - its post is stale, not forged, and
@@ -799,6 +863,7 @@ final class MappingEditorTest extends TestCase
         $html = self::pageHtml();
         $this->assertSame('column', self::selected($html, 'm[text...........1][kind]'), 'not "do not import"');
         $this->assertSame('theirs', self::valueOf($html, 'm[text...........1][col]'));
+        $this->assertStringContainsString('does not fit the saved row', self::valueCells($html)['text...........1'], 'what was sent gave way, and it says so');
     }
 
     public function test_handle_mapping_failure_keepsThePost(): void
