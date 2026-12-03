@@ -426,7 +426,8 @@ final class MappingEditor
             $body .= $this->rowHtml($id, $stored[$id] ?? null, is_array($in[$id] ?? null) ? $in[$id] : null, in_array($id, $mapping->keyFields, true), $pair);
         }
         $url  = DetailPage::urlOf($this->def);
-        $form = '<form method="post" action="' . safe($url) . '" id="' . self::FORM_ID . '" class="aa-import-mapform">'
+        // the mapping is UTF-8 whatever the charset of the admin page; a page in a single-byte charset would post its own
+        $form = '<form method="post" action="' . safe($url) . '" id="' . self::FORM_ID . '" class="aa-import-mapform" accept-charset="UTF-8">'
             . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'mapping') . DetailPage::hiddenInput('stored', $hash)
             // Enter in a text input clicks the first submit button of the form - Add field would save nothing
             . '<button type="submit" class="aa-import-default" tabindex="-1" aria-hidden="true"></button>'

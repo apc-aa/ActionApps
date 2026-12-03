@@ -494,6 +494,14 @@ final class MappingEditorTest extends TestCase
         }
     }
 
+    /** an admin page in a single-byte charset would post its own, and every text would be refused as not UTF-8 */
+    public function test_formHtml_postsUtf8WhateverThePageCharset(): void
+    {
+        $form = (new \DOMXPath(self::dom(self::form())))->query('//form[@id="aa-import-mapform"]')?->item(0);
+        $this->assertInstanceOf(\DOMElement::class, $form);
+        $this->assertSame('UTF-8', $form->getAttribute('accept-charset'));
+    }
+
     /** Enter in a text input clicks the first submit button of the form: it must save, not add a field */
     public function test_formHtml_defaultButton_saves(): void
     {
