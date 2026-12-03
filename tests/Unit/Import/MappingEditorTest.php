@@ -635,6 +635,78 @@ final class MappingEditorTest extends TestCase
         $this->assertStringContainsString('changed meanwhile', self::act($post), 'the form of the old mapping');
     }
 
+    /** a form shown again after a refusal keeps the mapping it was made from: a change saved
+     *  meanwhile is not overwritten; after that refusal the form is of the mapping now and saves */
+    public function test_handle_mapping_refusedThenChangedMeanwhile_isStaleThenSaves(): void
+    {
+        $this->assertStringContainsString('names no column', self::act(self::changed(['headline........' => ['kind' => 'column', 'col' => ' ']])));
+        self::storedSet(self::DEF, 'filter', '{index:other}');
+
+        $post = self::browserPost(self::pageHtml());
+        $post['m']['headline........']['col'] = 'h';
+        $this->assertStringContainsString('changed meanwhile', self::act($post));
+        $this->assertSame('{index:other}', self::stored(self::DEF)['filter'], 'the change of the other one stays');
+
+        $post = self::browserPost(self::pageHtml());
+        $this->assertSame('h', $post['m']['headline........']['col'], 'what was sent is shown');
+        $this->assertStringContainsString('The mapping is saved', self::act($post));
+    }
+
+    /** a big slice: a field mapped meanwhile is not in the form - its post is stale, not forged, and
+     *  the form shown again has the row as stored */
+    public function test_handle_mapping_fieldMappedMeanwhile_isStaleAndShownAsStored(): void
+    {
+        self::bigSlice(70);
+        self::definition();
+        $post = self::browserPost(self::form());
+        $other = ['to' => 'text...........5', 't' => 'copyfield', 'p' => ['field2copy' => 'theirs']];
+        self::storedSet(self::DEF, 'mapping', self::json([self::KEY_ROW, $other]));
+
+        $this->assertStringContainsString('changed meanwhile', self::act($post));
+
+        $html = self::pageHtml();
+        $this->assertSame('column', self::selected($html, 'm[text...........5][kind]'));
+        $this->assertSame('theirs', self::valueOf($html, 'm[text...........5][col]'));
+        $this->assertStringContainsString('The mapping is saved', self::act(self::browserPost($html) + ['filter' => '{x}']));
+        $this->assertContains($other, json_decode(self::stored(self::DEF)['mapping'], true)['rows']);
+    }
+
+    public function test_handle_mapping_keptRowMadeEditableMeanwhile_isShownAsStored(): void
+    {
+        self::definition(['mapping' => self::json([['to' => 'text...........1', 't' => 'replace', 'p' => ['searchpattern' => '/a/', 'replacestring' => 'b']], self::KEY_ROW])]);
+        $post = self::browserPost(self::form());
+        $this->assertSame('keep', $post['m']['text...........1']['kind']);
+        self::storedSet(self::DEF, 'mapping', self::json([['to' => 'text...........1', 't' => 'copyfield', 'p' => ['field2copy' => 'theirs']], self::KEY_ROW]));
+
+        $this->assertStringContainsString('changed meanwhile', self::act($post));
+
+        $html = self::pageHtml();
+        $this->assertSame('column', self::selected($html, 'm[text...........1][kind]'), 'not "do not import"');
+        $this->assertSame('theirs', self::valueOf($html, 'm[text...........1][col]'));
+    }
+
+    public function test_handle_mapping_failure_keepsThePost(): void
+    {
+        $post = self::changed(['headline........' => ['kind' => 'column', 'col' => 'typed']]);
+        // the write of the definition fails, the log of the failure does not
+        TableDb::$fail = static fn(string $sql): bool => str_contains($sql, '`object_text`') && !str_starts_with($sql, 'SELECT');
+
+        $page    = self::page();
+        $outcome = $page->handle($post + ['token' => self::token()], self::POST);
+        TableDb::$fail = null;
+
+        $this->assertSame(['failed', ''], $outcome);
+        $this->assertStringEndsWith('#aa-import-mapping', $page->afterPost($outcome));
+        $page->outcomeOnceHtml();
+        $html = self::pageHtml();
+        $this->assertSame('typed', self::valueOf($html, 'm[headline........][col]'));
+        $this->assertStringContainsString('The action failed', self::text($html), 'the form says why');
+
+        $expired = self::page();
+        $expired->afterPost((array) $expired->handle($post + ['token' => 'wrong'], self::POST));
+        $this->assertSame('', self::valueOf(self::pageHtml(), 'm[headline........][col]'), 'a post with a wrong token is not shown');
+    }
+
     // ------------------------------------------------------------ helpers
 
     /** the custom sources of fixtures/$dir */

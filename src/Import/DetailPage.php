@@ -215,6 +215,10 @@ final class DetailPage
             };
         } catch (Throwable $e) {
             Definition::logError($id, $e);
+            if ($action === 'mapping') {
+                // the token was right: what was typed is shown again, not lost with the failure
+                $this->backToMapping($post, ['failed', '']);
+            }
             return ['failed', ''];
         }
     }
@@ -244,15 +248,28 @@ final class DetailPage
      *  @param array<mixed> $post @return array{0: string, 1: string, 2?: string} */
     private function changeMapping(array $post): array
     {
-        $outcome      = $this->config()->changeMapping($post);
+        $outcome = $this->config()->changeMapping($post);
+        $this->backToMapping($post, DetailConfig::keepsPosted($outcome) ? $outcome : null);
+        return $outcome;
+    }
+
+    /** Back to the mapping section; the form there shows the values of $post again unless $outcome is
+     *  null. The form carries the hash of the mapping it was made from - after a change saved meanwhile
+     *  the hash of the mapping now, else saving it again would be refused for ever.
+     *  @param array<mixed> $post @param ?array{0: string, 1: string, 2?: string} $outcome */
+    private function backToMapping(array $post, ?array $outcome): void
+    {
         $this->anchor = '#aa-import-mapping';
         $sample       = self::positiveInt($post['sample'] ?? null);
         $this->back   = (($sample ?? 1) > 1) ? ['sample' => (string) $sample] : [];
-        if (DetailConfig::keepsPosted($outcome)) {
-            $error        = ($outcome[0] === 'mapping_field_added') ? '' : self::plainOutcome($outcome);
-            $this->posted = ['post' => MappingEditor::postedValues($post), 'error' => $error];
+        if ($outcome === null) {
+            return;
         }
-        return $outcome;
+        $values = MappingEditor::postedValues($post);
+        if ($outcome[0] === 'mapping_stale') {
+            unset($values['stored']);
+        }
+        $this->posted = ['post' => $values, 'error' => ($outcome[0] === 'mapping_field_added') ? '' : self::plainOutcome($outcome)];
     }
 
     /** the message of an outcome as plain text, for the form it belongs to

@@ -54,6 +54,7 @@ final class DetailConfig
         if ($editor === null) {
             return ['mapping_not_saved', 'NO_SLICE:'];
         }
+        $hash = $post['stored'] ?? null;
         try {
             MappingEditor::checkEnd($post);
             if (MappingEditor::isAdd($post)) {
@@ -66,9 +67,12 @@ final class DetailConfig
             }
             [$mapping, $keyBins] = $editor->fromPost($post, $stored);
         } catch (SourceRefused $e) {
+            // a form of an older mapping lacks the rows mapped since, or keeps a row gone since
+            if (($e->reason === 'DEFINITION') && is_string($hash) && !hash_equals(Service::mappingHash($this->def), $hash)) {
+                return ['mapping_stale', ''];
+            }
             return ['mapping_not_saved', $e->reason . ':' . $e->detail];
         }
-        $hash = $post['stored'] ?? null;
         // a form without the hash would skip the check of a change saved meanwhile
         if (!is_string($hash)) {
             return ['mapping_stale', ''];
@@ -443,7 +447,9 @@ final class DetailConfig
             $keyBins = $this->def->keyBins();
             if ($editor !== null) {
                 $off  = ['dry' => $this->dryWhy($hasSource), 'reset' => $resetWhy];
-                $html = $origin . $editor->formHtml($mapping, $keyBins, Service::mappingHash($this->def), DetailPage::positiveInt($sample) ?? 1, $posted, $error, $off)
+                // a form shown again keeps the hash of the mapping it was made from
+                $hash = is_string($posted['stored'] ?? null) ? $posted['stored'] : Service::mappingHash($this->def);
+                $html = $origin . $editor->formHtml($mapping, $keyBins, $hash, DetailPage::positiveInt($sample) ?? 1, $posted, $error, $off)
                     . '<p><small>' . self::resetHelp() . '</small></p>';
                 return DetailPage::section('mapping', _m('Mapping'), $html, false);
             }

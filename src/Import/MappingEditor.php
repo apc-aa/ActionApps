@@ -50,8 +50,9 @@ final class MappingEditor
     /** the inputs of one row */
     private const INPUTS = ['kind', 'col', 'text', 'expr', 'flag', 'delim', 'key'];
 
-    /** what the form posts besides the rows - the only keys a refused post is kept with */
-    private const POSTED = ['m', 'store_mode', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add'];
+    /** what the form posts besides the rows - the only keys a refused post is kept with; with the
+     *  hash of the mapping it was made from, so the form shown again cannot undo a change saved meanwhile */
+    private const POSTED = ['m', 'stored', 'store_mode', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add'];
 
     private const FORM_ID = 'aa-import-mapform';
     private const COLUMNS_ID = 'aa-import-columns';
@@ -396,7 +397,7 @@ final class MappingEditor
         $known = $this->knownColumns($mapping);
         $body  = '';
         foreach ($rows as $id) {
-            $body .= $this->rowHtml($id, $stored[$id] ?? null, is_array($in[$id] ?? null) ? $in[$id] : null, $posted !== [], in_array($id, $mapping->keyFields, true), $pair);
+            $body .= $this->rowHtml($id, $stored[$id] ?? null, is_array($in[$id] ?? null) ? $in[$id] : null, in_array($id, $mapping->keyFields, true), $pair);
         }
         $url  = DetailPage::urlOf($this->def);
         $form = '<form method="post" action="' . safe($url) . '" id="' . self::FORM_ID . '" class="aa-import-mapform">'
@@ -447,10 +448,9 @@ final class MappingEditor
     /**
      * @param ?array{to:string, t:string, p:array<string, string>} $stored
      * @param ?array<mixed> $in the posted inputs of the row
-     * @param bool $fromPost the form shows a post: a row without inputs there was not imported
      * @param ?array{source: array<string, string>, result: ?array<string, list<string>>, why: string} $pair
      */
-    private function rowHtml(string $id, ?array $stored, ?array $in, bool $fromPost, bool $isKey, ?array $pair): string
+    private function rowHtml(string $id, ?array $stored, ?array $in, bool $isKey, ?array $pair): string
     {
         $field = $this->offered[$id];
         $name  = (string) $field->getName();
@@ -470,21 +470,18 @@ final class MappingEditor
             // a stored "u" takes the flag of a source field the item does not have: plain text
             'flag'  => (($p['new_flag'] ?? 't') === 'h') ? 'h' : 't',
         ];
-        if ($in !== null) {
-            foreach ($v as $input => $value) {
-                $v[$input] = is_string($in[$input] ?? null) ? $in[$input] : (($input === 'kind') ? self::NONE : '');
-            }
-            $isKey = ($in['key'] ?? null) === '1';
-        } elseif ($fromPost) {
-            $v['kind'] = $keep ? self::KEEP : self::NONE;
-        }
         $kinds = [self::NONE => _m('do not import'), 'column' => _m('column of the source'), 'text' => _m('fixed text'), 'expr' => _m('expression'), 'multi' => _m('expression, more values')];
         $kinds = array_intersect_key($kinds, array_flip([self::NONE, ...$this->kinds]));
         if ($keep) {
             $kinds[self::KEEP] = _m('keep as it is');
         }
-        if (!isset($kinds[$v['kind']])) {
-            $v['kind'] = self::NONE;
+        // posted inputs of a kind the row no longer offers - its stored row changed meanwhile - give way
+        // to the stored row; so does a row the post did not have, one mapped meanwhile
+        if (($in !== null) && isset($kinds[is_string($in['kind'] ?? null) ? $in['kind'] : self::NONE])) {
+            foreach ($v as $input => $value) {
+                $v[$input] = is_string($in[$input] ?? null) ? $in[$input] : (($input === 'kind') ? self::NONE : '');
+            }
+            $isKey = ($in['key'] ?? null) === '1';
         }
         $n      = 'm[' . $id . ']';
         $label  = static fn(string $text, string $kinds, string $control): string => '<label class="aa-import-in" data-aa-kind="' . $kinds . '"><span>' . $text . '</span> ' . $control . '</label>';
