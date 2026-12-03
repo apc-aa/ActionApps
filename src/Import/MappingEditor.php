@@ -682,8 +682,11 @@ final class MappingEditor
         $html = '<ul class="aa-import-cols">';
         foreach ($columns as $name => $value) {
             $code = self::indexOf((string) $name);
+            $mark = self::separatorIn((string) $name);
             $html .= '<li>' . (($code === null)
-                ? '<code>' . safe((string) $name) . '</code> <small>' . _m('(a brace in the name: it cannot be written in an expression)') . '</small>'
+                ? '<code>' . safe((string) $name) . '</code> <small>' . (($mark === null)
+                    ? _m('(a brace in the name: it cannot be written in an expression)')
+                    : safe(_m('(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)', [$mark]))) . '</small>'
                 : '<button type="button" class="aa-import-col" data-aa-insert="' . safe($code) . '">' . safe($code) . '</button>')
                 . (($value === '') ? '' : ' <span>' . safe($value) . '</span>') . '</li>';
         }
@@ -691,10 +694,22 @@ final class MappingEditor
     }
 
     /** how an expression reads column $name: {index:...} with a colon as #:; null when a brace in the
-     *  name would end or open a command */
+     *  name would end or open a command, or a separator of ParamExplode() would split it into more
+     *  parameters - the third one of {index} reads any item by its id */
     public static function indexOf(string $name): ?string
     {
-        return (strpbrk($name, '{}') !== false) ? null : '{index:' . str_replace(':', '#:', $name) . '}';
+        return ((strpbrk($name, '{}') !== false) || (self::separatorIn($name) !== null)) ? null : '{index:' . str_replace(':', '#:', $name) . '}';
+    }
+
+    /** the separator ParamExplode() uses inside parameters that $name holds; null = none */
+    private static function separatorIn(string $name): ?string
+    {
+        foreach (['##S', '~@|_'] as $mark) {
+            if (str_contains($name, $mark)) {
+                return $mark;
+            }
+        }
+        return null;
     }
 
     private static function hintHtml(): string

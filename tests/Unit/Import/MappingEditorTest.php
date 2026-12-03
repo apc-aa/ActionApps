@@ -494,7 +494,7 @@ final class MappingEditorTest extends TestCase
 
     public function test_formHtml_columnWithABrace_hasNoInsertButton(): void
     {
-        $pairs = [['source' => ['a{b' => '1', 'c}' => '2', 'Datum: od' => '3', 'Kč (s DPH)' => '4'], 'result' => [], 'why' => '']];
+        $pairs = [['source' => ['a{b' => '1', 'c}' => '2', 'Datum: od' => '3', 'Kč (s DPH)' => '4', 'x##Sx1' => '5', 'y~@|_z' => '6'], 'result' => [], 'why' => '']];
 
         $html = self::editor($pairs)->formHtml(self::mapping(), null, 'h', 1);
 
@@ -502,8 +502,10 @@ final class MappingEditorTest extends TestCase
         foreach ((new \DOMXPath(self::dom($html)))->query('//button[@data-aa-insert]') ?: [] as $b) {
             $inserts[] = $b instanceof \DOMElement ? $b->getAttribute('data-aa-insert') : '';
         }
-        $this->assertSame(['{index:Datum#: od}', '{index:Kč (s DPH)}'], $inserts);
+        $this->assertSame(['{index:Datum#: od}', '{index:Kč (s DPH)}'], $inserts, 'a separator AA uses inside parameters would split the name');
         $this->assertStringContainsString('a{b', self::text($html), 'listed all the same');
+        $this->assertStringContainsString('x##Sx1 (the name holds ##S', self::text($html));
+        $this->assertStringContainsString('y~@|_z (the name holds ~@|_', self::text($html));
         $this->assertSame('button', (new \DOMXPath(self::dom($html)))->query('//button[@data-aa-insert]')?->item(0)?->attributes?->getNamedItem('type')?->nodeValue, 'it sends nothing');
         $this->assertGreaterThan(0, (new \DOMXPath(self::dom($html)))->query('//textarea[@data-aa-expr]')?->length, 'the expressions are marked for the script');
     }

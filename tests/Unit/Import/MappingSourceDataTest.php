@@ -197,5 +197,16 @@ namespace Tests\Unit\Import {
 
             self::assertSame('2026-12-02', self::value('{index:Datum#: od}', $item)->getValue());
         }
+
+        // why the mapping editor offers no {index:…} of such a name: AA splits it into more parameters
+        public function test_index_fieldNameWithTheParameterSeparatorOfAA_isSplit(): void
+        {
+            $name = 'Popis##Sx1';
+            $item = self::sourceItem(['Popis' => new AA_Value(['first', 'second']), $name => new AA_Value('own value')]);
+
+            self::assertSame('second', self::value('{index:' . $name . '}', $item)->getValue(), 'the second value of Popis, not the column');
+            self::assertNull(\AA\Import\MappingEditor::indexOf($name));
+            self::assertNull(\AA\Import\MappingEditor::indexOf('a~@|_b'));
+        }
     }
 }
