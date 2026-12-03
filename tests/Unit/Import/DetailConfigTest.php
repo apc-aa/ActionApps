@@ -136,6 +136,20 @@ final class DetailConfigTest extends TestCase
         $this->assertStringContainsString('cannot be read', self::page()->html(time()), 'the overview too');
     }
 
+    public function test_mapping_saysWhereTheKeyLooks(): void
+    {
+        self::definition();
+        $this->assertStringContainsString('<th scope="row">Key looks in</th><td>as the source says</td>', self::config()->mappingHtml());
+
+        self::storedSet(self::DEF, 'key_bins', (string) (AA_BIN_ALL & ~AA_BIN_TRASH));
+        $this->assertStringContainsString('<td>Active, Pending, Expired, Holding</td>', self::config()->mappingHtml());
+
+        self::storedSet(self::DEF, 'key_bins', '<b>7</b>');
+        $html = self::config()->mappingHtml();
+        $this->assertStringContainsString('cannot be read', $html);
+        $this->assertStringNotContainsString('<b>7', $html);
+    }
+
     /** read only: the mapping section is no form of the mapping, only the reset of it */
     public function test_mapping_readOnly(): void
     {

@@ -741,6 +741,55 @@ final class RunWorkTest extends TestCase
         self::assertSame([AA_BIN_ALL], array_values(array_unique(TestRun::$keyBins)));
     }
 
+    public function test_run_definitionKeyBins_overrideTheSource(): void
+    {
+        $source = self::source(streams: 1, jobs: 2, items: 2, source: self::allBinsSource());
+        $run    = self::startRun($source, [], ['key_bins' => (string) (AA_BIN_ALL & ~AA_BIN_TRASH)]);
+
+        self::runAll($run->getId());
+
+        self::assertCount(4, TestRun::$keyBins);
+        self::assertSame([AA_BIN_ALL & ~AA_BIN_TRASH], array_values(array_unique(TestRun::$keyBins)));
+    }
+
+    /** a run started before the definition could say it goes on as it began - with the source's bins */
+    public function test_run_snapshotFromBeforeKeyBins_usesTheSource(): void
+    {
+        $source   = self::source(streams: 1, jobs: 1, items: 2, source: self::allBinsSource());
+        $run      = self::startRun($source, [], ['key_bins' => (string) AA_BIN_ACTIVE]);
+        $snapshot = json_decode(self::stored($run->getId())['snapshot'], true);
+        self::assertSame((string) AA_BIN_ACTIVE, $snapshot['key_bins']);
+        unset($snapshot['key_bins']);
+        self::storedSet($run->getId(), 'snapshot', json_encode($snapshot, JSON_THROW_ON_ERROR));
+
+        self::runAll($run->getId());
+
+        self::assertSame([AA_BIN_ALL, AA_BIN_ALL], TestRun::$keyBins);
+    }
+
+    /** bins the definition cannot mean stop the run before anything is stored - not as a failure of the source */
+    public function test_run_garbageKeyBins_endsTheRunAsDefinition(): void
+    {
+        $source = self::source(streams: 1, jobs: 1, items: 2);
+        $run    = self::startRun($source, [], ['key_bins' => '7abc']);
+
+        self::runAll($run->getId());
+
+        self::assertSame(['error', 'DEFINITION'], self::errorOf($run->getId()));
+        self::assertSame([], TestRun::$keyBins);
+        self::assertSame([], TestRun::storedValues('relation........'));
+    }
+
+    private static function allBinsSource(): ScriptedSource
+    {
+        return new class extends ScriptedSource {
+            public function keyBins(): int
+            {
+                return AA_BIN_ALL;
+            }
+        };
+    }
+
     /** @return array<string, array{string}> */
     public static function liveModes(): array
     {

@@ -50,11 +50,11 @@ final class Definition extends AA_Object implements InternalExpandInterface
     /** the AA log type of a baseline started - who recorded versions no run imported */
     public const BASELINE_EVENT = 'IMPORT_BL';
 
-    /** what applyMapping() sets */
-    public const MAPPING_PROPS = ['mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter'];
+    /** what applyMapping() sets, and where the key looks - saved, reset and compared as one */
+    public const MAPPING_PROPS = ['mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins'];
 
     /** what a run works with - the same for its whole life, whatever is changed in the meantime */
-    private const SNAPSHOT = ['source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter'];
+    private const SNAPSHOT = ['source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins'];
 
     /** type of the source: core:<name> | custom:<name> */
     protected $source = '';
@@ -77,6 +77,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
     protected $enabled = '';
     /** '1' = the mapping was saved by hand, so new settings of the same source keep it; '' = the source's */
     protected $mapping_edited = '';
+    /** AA_BIN_* mask as text: the bins the key looks for a stored item in; '' = as the source says */
+    protected $key_bins = '';
 
     /** set by factoryFromForm() when the source gave no default mapping */
     private bool $noDefaultMapping = false;
@@ -95,6 +97,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'filter'       => new AA_Property('filter', _m('Filter'), 'text', false, true, 'text'),
             'enabled'      => new AA_Property('enabled', _m('Enabled'), 'string', false, true, 'text'),
             'mapping_edited' => new AA_Property('mapping_edited', _m('Mapping edited'), 'string', false, true, 'text'),
+            'key_bins'     => new AA_Property('key_bins', _m('Key looks in'), 'string', false, true, 'text'),
         ];
     }
 
@@ -844,6 +847,34 @@ final class Definition extends AA_Object implements InternalExpandInterface
             $snapshot['after_stream'] ?? '',
             $snapshot['filter'] ?? '',
         );
+    }
+
+    /**
+     * The bins the key looks in, as stored; null = as the source says.
+     * @throws SourceRefused DEFINITION when they are not a mask of AA_BIN_* bins
+     */
+    public function keyBins(): ?int
+    {
+        return self::keyBinsOf($this->snapshot());
+    }
+
+    /**
+     * The key bins of a snapshot(), so a run reads them the same way as the definition. A run started
+     * before a definition could say them lacks them - it keeps the source's.
+     * @param array<string, string> $snapshot
+     * @throws SourceRefused DEFINITION when they are not a mask of AA_BIN_* bins
+     */
+    public static function keyBinsOf(array $snapshot): ?int
+    {
+        $bins = $snapshot['key_bins'] ?? '';
+        if ($bins === '') {
+            return null;
+        }
+        // only the text the definition stores: '7abc' or '07' is no mask it wrote
+        if (!ctype_digit($bins) || ((string) (int) $bins !== $bins) || ((int) $bins < 1) || ((int) $bins > \AA_BIN_ALL)) {
+            throw new SourceRefused('DEFINITION', 'Definition: key bins are not a mask of bins');
+        }
+        return (int) $bins;
     }
 
     /**

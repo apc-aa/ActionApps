@@ -1188,7 +1188,7 @@ class Run extends BatchRun
         $grabber = new ParamsGrabber($inner, $params, $pos['offset'], $pos['fp'], $stream->versionField, $pos['restarts'] < 1, $mapping->filter, $budget);
         $t13s    = $mapping->forJob($params, $this->targetSlice());
         $grabber->setHttp($ctx->http());
-        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($source->keyBins())->setContext($params)->setRedact($ctx->redact(...));
+        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($this->keyBins($source))->setContext($params)->setRedact($ctx->redact(...));
         foreach ($mapping->validate as $expression) {
             $saver->addValidate($expression);
         }
@@ -1291,6 +1291,17 @@ class Run extends BatchRun
             throw new BatchFailed('DEFINITION', implode(' ', $problems));
         }
         return $mapping;
+    }
+
+    /** the key bins of the snapshot, else the source's; stored ones that are no mask end the run as a fault
+     *  of the definition, not of the source */
+    private function keyBins(SourceInterface $source): int
+    {
+        try {
+            return Definition::keyBinsOf($this->snapshot()) ?? $source->keyBins();
+        } catch (SourceRefused) {
+            throw new BatchFailed('DEFINITION', 'key bins');
+        }
     }
 
     /**

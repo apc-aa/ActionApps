@@ -43,7 +43,7 @@ final class DefinitionTest extends TestCase
     private const PLAIN  = 'custom:definitionplain';
     private const BROKEN = 'custom:definitionbroken';
     private const FIELDS = ['headline........', 'relation........', 'text...........1'];
-    private const HIDDEN = ['settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter'];
+    private const HIDDEN = ['settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins'];
 
     protected function setUp(): void
     {
@@ -250,7 +250,7 @@ final class DefinitionTest extends TestCase
         $before = self::stored($id);
 
         // the form sends three properties - and forged ones, which are ignored
-        $error = self::post($id, 'new prices', self::MAPPED, self::SLICE, ['enabled' => ['0'], 'mapping' => ['{"rows":[]}'], 'store_mode' => ['overwrite'], 'settings' => ['{}']]);
+        $error = self::post($id, 'new prices', self::MAPPED, self::SLICE, ['enabled' => ['0'], 'mapping' => ['{"rows":[]}'], 'store_mode' => ['overwrite'], 'settings' => ['{}'], 'key_bins' => ['31']]);
 
         self::assertNull($error);
         $after = self::stored($id);
@@ -511,7 +511,7 @@ final class DefinitionTest extends TestCase
 
         $snapshot = Definition::fresh($id)?->snapshot();
 
-        self::assertSame(['slice', 'source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter'], array_keys((array) $snapshot));
+        self::assertSame(['slice', 'source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins'], array_keys((array) $snapshot));
         self::assertSame(self::SLICE, $snapshot['slice'] ?? null);
         foreach (array_slice(array_keys((array) $snapshot), 1) as $property) {
             self::assertSame($stored[$property], $snapshot[$property] ?? null, $property);
@@ -565,6 +565,50 @@ final class DefinitionTest extends TestCase
 
         $this->expectException(SourceRefused::class);
         $def->mapping();
+    }
+
+    // ------------------------------------------------------------ keyBins(), keyBinsOf()
+
+    public function test_keyBinsOf_readsTheMask(): void
+    {
+        self::assertNull(Definition::keyBinsOf([]), 'a run started before the definition could say it');
+        self::assertNull(Definition::keyBinsOf(['key_bins' => '']), 'as the source says');
+        self::assertSame(AA_BIN_ACTIVE, Definition::keyBinsOf(['key_bins' => (string) AA_BIN_ACTIVE]));
+        self::assertSame(AA_BIN_ALL, Definition::keyBinsOf(['key_bins' => (string) AA_BIN_ALL]));
+
+        $def = self::definition('prices');
+        self::assertNull($def->keyBins());
+        $def->setProperty('key_bins', '15');
+        self::assertSame(15, $def->keyBins());
+
+        self::assertNull(self::post('', 'forged', self::MAPPED, self::SLICE, ['key_bins' => ['31']]));
+        $forged = Definition::byNameOrId(self::SLICE, 'forged') ?? throw new LogicException('No definition');
+        self::assertNull($forged->keyBins(), 'no form of a new definition sets them');
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function garbageKeyBins(): iterable
+    {
+        yield 'a word'          => ['all'];
+        yield 'digits and more' => ['7abc'];
+        yield 'zero'            => ['0'];
+        yield 'past all bins'   => ['32'];   // AA_BIN_ALL + 1; a provider runs before the constants load
+        yield 'negative'        => ['-1'];
+        yield 'a fraction'      => ['1.5'];
+        yield 'a space'         => [' 1'];
+        yield 'leading zero'    => ['01'];
+    }
+
+    /** the saver would end the run as a failure of the source - bins stored wrong are the definition's */
+    #[DataProvider('garbageKeyBins')]
+    public function test_keyBinsOf_garbage_isRefused(string $stored): void
+    {
+        try {
+            Definition::keyBinsOf(['key_bins' => $stored]);
+            self::fail("'$stored' read as bins");
+        } catch (SourceRefused $e) {
+            self::assertSame('DEFINITION', $e->reason);
+        }
     }
 
     // ------------------------------------------------------------ settingsOf()

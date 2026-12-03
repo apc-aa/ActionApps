@@ -1689,13 +1689,6 @@ final class ServiceTest extends TestCase
         $this->assertSame(['UNKNOWN_FIELD', 'DUPLICATE_TARGET', 'NO_KEY'], Mapping::splitProblems($r->detail));
         $this->assertStringContainsString('text...........9', (string) $r->refusal());
         $this->assertSame($before, TableDb::$tables);
-
-        foreach ([0, AA_BIN_ALL + 1, -1] as $bins) {
-            $r = Service::changeMapping($def, self::editedMapping(), $bins, AuthGetUid());
-            $this->assertSame(['MAPPING', ['KEY_BINS']], [$r->code, Mapping::splitProblems($r->detail)], "bins $bins");
-        }
-        $this->assertSame($before, TableDb::$tables);
-        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), AA_BIN_ALL, AuthGetUid())->code);
     }
 
     /** a run in the way would record versions read with the old mapping after they were dropped */
@@ -1846,6 +1839,94 @@ final class ServiceTest extends TestCase
         }
         // free text next to free text: where one ends must tell
         $this->assertNotSame(Service::mappingHash(self::unsaved(['after_stream' => 'a'])), Service::mappingHash(self::unsaved(['filter' => 'a'])));
+    }
+
+    // ------------------------------------------------------------ key bins
+
+    public function test_changeMapping_storesKeyBins(): void
+    {
+        $def  = self::definition();
+        $bins = AA_BIN_ALL & ~AA_BIN_TRASH;
+
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), $bins, AuthGetUid(), Service::mappingHash($def))->code);
+
+        $this->assertSame((string) $bins, self::stored(self::DEF)['key_bins']);
+        $this->assertSame($bins, Definition::fresh(self::DEF)?->keyBins());
+        self::ownedRecords();
+        $before = TableDb::$tables;
+        $this->assertSame('SAME', Service::changeMapping($def, self::editedMapping(), $bins, AuthGetUid())->code);
+        $this->assertSame($before, TableDb::$tables);
+
+        // where the key looks decides which item it updates, as the mapping does
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code, 'only the bins changed');
+        $this->assertSame('', self::stored(self::DEF)['key_bins'] ?? '');
+        $this->assertNull(Definition::fresh(self::DEF)?->keyBins());
+        $this->assertNull(StreamState::forDefinition(self::DEF));
+    }
+
+    public function test_changeMapping_keyBinsOutOfRange_isRefused(): void
+    {
+        $def    = self::definition();
+        $before = TableDb::$tables;
+
+        foreach ([0, AA_BIN_ALL + 1, -1] as $bins) {
+            $r = Service::changeMapping($def, self::editedMapping(), $bins, AuthGetUid());
+            $this->assertSame(['MAPPING', ['KEY_BINS']], [$r->code, Mapping::splitProblems($r->detail)], "bins $bins");
+        }
+        $this->assertSame($before, TableDb::$tables);
+        foreach ([AA_BIN_ACTIVE, AA_BIN_ALL] as $bins) {
+            $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), $bins, AuthGetUid())->code, "bins $bins");
+            $this->assertSame((string) $bins, self::stored(self::DEF)['key_bins']);
+        }
+    }
+
+    public function test_resetMapping_clearsKeyBins(): void
+    {
+        $def = self::definition();
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), AA_BIN_ALL, AuthGetUid())->code);
+        $this->assertSame('CHANGED', Service::resetMapping($def, AuthGetUid())->code);
+        $this->assertSame('', self::stored(self::DEF)['key_bins'] ?? '');
+
+        // bins stored by code next to the source's mapping, no mark: the reset must still see them
+        self::storedSet(self::DEF, 'key_bins', (string) AA_BIN_ALL);
+        $this->assertFalse(Definition::fresh(self::DEF)?->isMappingEdited());
+        self::ownedRecords();
+
+        $this->assertSame('CHANGED', Service::resetMapping($def, AuthGetUid())->code);
+
+        $this->assertSame('', self::stored(self::DEF)['key_bins'] ?? '');
+        $this->assertNull(StreamState::forDefinition(self::DEF));
+        $this->assertSame('SAME', Service::resetMapping($def, AuthGetUid())->code);
+    }
+
+    public function test_mappingHash_changesWithKeyBins(): void
+    {
+        $hash = Service::mappingHash(self::unsaved([]));
+        $this->assertSame($hash, Service::mappingHash(self::unsaved(['key_bins' => ''])));
+        $this->assertNotSame($hash, Service::mappingHash(self::unsaved(['key_bins' => (string) AA_BIN_ALL])));
+
+        // a run started before the bins existed has the source's bins - as '' says
+        $def      = self::definition();
+        $run      = self::importRun();
+        $snapshot = json_decode(self::stored($run)['snapshot'], true);
+        $this->assertSame('', $snapshot['key_bins']);
+        unset($snapshot['key_bins']);
+        self::storedSet($run, 'snapshot', json_encode($snapshot, JSON_THROW_ON_ERROR));
+        $this->assertSame(Service::mappingHash($def), Service::mappingHash(Run::get($run) ?? throw new \LogicException('No run')));
+    }
+
+    /** new settings keep the bins with the mapping edited by hand; the source's mapping comes with its bins */
+    public function test_changeSettings_keyBins_keptWithTheEditedMappingOnly(): void
+    {
+        $def = self::definition(['settings' => '{"territory":"cz"}']);
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), AA_BIN_ALL, AuthGetUid())->code);
+
+        $this->assertEquals(new ChangeResult('CHANGED', 'MAPPING_KEPT'), Service::changeSettings($def, self::SOURCE, ['territory' => 'sk'], AuthGetUid()));
+        $this->assertSame((string) AA_BIN_ALL, self::stored(self::DEF)['key_bins']);
+
+        self::storedSet(self::DEF, 'mapping_edited', '');
+        $this->assertEquals(new ChangeResult('CHANGED'), Service::changeSettings($def, self::SOURCE, ['territory' => 'cz'], AuthGetUid()));
+        $this->assertSame('', self::stored(self::DEF)['key_bins'] ?? '');
     }
 
     // ------------------------------------------------------------ changeSettings() of a mapping edited by hand

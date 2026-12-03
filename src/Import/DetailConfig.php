@@ -343,7 +343,7 @@ final class DetailConfig
     {
         try {
             $mapping = $this->def->mapping();
-            $html    = $this->mappingRowsHtml($mapping) . self::mappingFactsHtml($mapping);
+            $html    = $this->mappingRowsHtml($mapping) . self::mappingFactsHtml($mapping, $this->def->keyBins());
         } catch (SourceRefused) {
             $html = '<div class="aa-err">' . _m('The mapping of the import cannot be read. Reset it from the source.') . '</div>';
         }
@@ -355,6 +355,16 @@ final class DetailConfig
             . DetailPage::button(_m('Reset mapping from the source'), $why, []) . DetailPage::whyHtml($why) . '</form>'
             . '<p><small>' . _m('Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing.') . '</small></p>';
         return DetailPage::section('mapping', _m('Mapping'), $html, false);
+    }
+
+    /** the bins of an AA_BIN_* mask by name; null = as the source says */
+    private static function binsText(?int $bins): string
+    {
+        if ($bins === null) {
+            return _m('as the source says');
+        }
+        $names = [\AA_BIN_ACTIVE => _m('Active'), \AA_BIN_PENDING => _m('Pending'), \AA_BIN_EXPIRED => _m('Expired'), \AA_BIN_HOLDING => _m('Holding'), \AA_BIN_TRASH => _m('Trash')];
+        return implode(', ', array_filter($names, static fn(int $bin): bool => ($bins & $bin) !== 0, ARRAY_FILTER_USE_KEY));
     }
 
     /** the rows of the mapping: target, transformation, parameters - all as text */
@@ -381,11 +391,13 @@ final class DetailConfig
         return $html . '</tbody></table>';
     }
 
-    private static function mappingFactsHtml(Mapping $mapping): string
+    /** @param ?int $keyBins Definition::keyBins() */
+    private static function mappingFactsHtml(Mapping $mapping, ?int $keyBins): string
     {
         $codes = static fn(array $list, string $glue): string => $list ? implode($glue, array_map(static fn(string $x): string => '<code>' . safe($x) . '</code>', $list)) : '--';
         return DetailPage::factsHtml([
             _m('Key fields')     => $codes($mapping->keyFields, ', '),
+            _m('Key looks in')   => self::binsText($keyBins),
             _m('Store mode')     => '<code>' . safe($mapping->storeMode) . '</code>',
             _m('Validation')     => $codes($mapping->validate, '<br>'),
             _m('After a stream') => $codes(($mapping->afterStream === '') ? [] : [$mapping->afterStream], ''),

@@ -413,11 +413,12 @@ final class Service
 
     /**
      * "Reset mapping": the mapping, key, store mode, validation, expression after a stream and filter the
-     * source gives for the stored settings - which the user must be allowed to set. A new mapping drops
-     * the stream state in the same transaction: its versions were read with the old one, and a changed
-     * run would skip those streams for good. So it waits for a run in the way of a start by hand
-     * (BUSY), which would record them again; the catalog stays. The same mapping changes nothing (SAME),
-     * unless it was edited by hand: the reset drops the mark too, so new settings change it again.
+     * source gives for the stored settings - which the user must be allowed to set - with the key looking
+     * where the source says. A new mapping drops the stream state in the same transaction: its versions
+     * were read with the old one, and a changed run would skip those streams for good. So it waits for a
+     * run in the way of a start by hand (BUSY), which would record them again; the catalog stays. The same
+     * mapping changes nothing (SAME), unless it was edited by hand: the reset drops the mark too, so new
+     * settings change it again.
      */
     public static function resetMapping(Definition $d, string $user): ChangeResult
     {
@@ -472,7 +473,7 @@ final class Service
      * settings of the same source no longer replace it (changeSettings()). As resetMapping(): for
      * whoever may manage the definition; the stream state goes in the same transaction, a run in the
      * way refuses it (BUSY) and an open run keeps working with its own copy. No code of the source runs.
-     * @param ?int $keyBins AA_BIN_* mask the key looks in; null = as the source says
+     * @param ?int $keyBins AA_BIN_* mask the key looks in, stored with the mapping; null = as the source says
      * @param ?string $expected mappingHash() of the definition the form was made from; another one = STALE
      * @return ChangeResult CHANGED, SAME (the stored mapping already), STALE, MAPPING (with the problems
      *                      of $m), BUSY, or a refusal of manageRefusal() / NOT_OF_SLICE
@@ -488,7 +489,7 @@ final class Service
         if (($keyBins !== null) && (($keyBins < 1) || ($keyBins > \AA_BIN_ALL))) {
             return new ChangeResult('MAPPING', Mapping::joinProblems(['KEY_BINS']));
         }
-        return DB_AA::transaction(static function () use ($id, $slice, $m, $user, $expected): ChangeResult {
+        return DB_AA::transaction(static function () use ($id, $slice, $m, $keyBins, $user, $expected): ChangeResult {
             $def = Definition::fresh($id, true);
             if (!self::isOf($def, $slice)) {
                 return new ChangeResult('NOT_OF_SLICE');
@@ -507,6 +508,7 @@ final class Service
             }
             $stored = self::mappingProps($def);
             $def->applyMapping($m);
+            $def->setProperty('key_bins', ($keyBins === null) ? '' : (string) $keyBins);
             // saving the form unchanged must not take the mapping from the source's hands
             if (self::mappingProps($def) === $stored) {
                 return new ChangeResult('SAME');
@@ -664,7 +666,7 @@ final class Service
         return (($rows['aa_type'] ?? '') === \AA_Plannedtask::class) && (strtolower((string) ($rows['aa_owner'] ?? '')) === $slice);
     }
 
-    /** @return array<string, string> what applyMapping() sets, as stored */
+    /** @return array<string, string> the properties of Definition::MAPPING_PROPS, as stored */
     private static function mappingProps(Definition $def): array
     {
         return array_intersect_key($def->snapshot(), array_flip(Definition::MAPPING_PROPS));
@@ -697,6 +699,8 @@ final class Service
             return new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->unknownFields($slice)));
         }
         $def->applyMapping($mapping);
+        // the source's mapping looks for the key where the source says
+        $def->setProperty('key_bins', '');
         return null;
     }
 
