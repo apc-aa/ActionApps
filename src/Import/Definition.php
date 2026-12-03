@@ -579,6 +579,14 @@ final class Definition extends AA_Object implements InternalExpandInterface
         return ($class !== null) && is_subclass_of($class, Uploadable::class);
     }
 
+    /** whether the source of type $type says its data are one stream (OneStream) - its pages then do
+     *  not speak of streams. A source that is gone says nothing, so its pages stay as they were. */
+    public static function sourceOneStream(string $type): bool
+    {
+        $class = Registry::sources()[$type] ?? null;
+        return ($class !== null) && is_subclass_of($class, OneStream::class);
+    }
+
     /** whether $uid is a superadmin - IsSuperadmin() knows the logged-in user only, so any other is not */
     public static function isSuperadmin(string $uid): bool
     {

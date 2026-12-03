@@ -725,15 +725,18 @@ final class MappingEditorTest extends TestCase
         $this->assertSame(['none', 'column', 'text'], $options(self::editor(kinds: ['text', 'column'])->formHtml(self::mapping(), 'h', 1)));
     }
 
-    public function test_formHtml_fileSource_dryRunIsOffWithItsReason(): void
+    /** nothing to read for a dry run until a file is uploaded: no button that would only refuse */
+    public function test_formHtml_fileSource_hasNoDryRun(): void
     {
         self::sources('upload');
         self::definition(['source' => 'custom:file']);
 
-        $button = self::submit(self::page()->config()->mappingHtml(), 'Dry run');
+        $html = self::page()->config()->mappingHtml();
 
-        $this->assertTrue($button->hasAttribute('disabled'));
-        $this->assertSame(DetailPage::reasonText('NEEDS_FILE'), $button->getAttribute('title'));
+        $this->assertStringNotContainsString('>Dry run<', $html);
+        $this->assertStringNotContainsString('aa-import-mapdry', $html);
+        $this->assertStringNotContainsString(DetailPage::reasonText('NEEDS_FILE'), $html);
+        $this->assertFalse(self::submit($html, 'Save mapping')->hasAttribute('disabled'));
     }
 
     /** a start of an import fed by a file would only be refused: the page offers its upload form instead */

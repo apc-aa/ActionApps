@@ -1136,10 +1136,10 @@ final class DetailPageTest extends TestCase
         $button = self::buttons($html)['baseline'];
 
         $this->assertTrue($button['disabled']);
-        $this->assertStringContainsString('cannot tell the versions', $button['title']);
+        $this->assertStringContainsString('cannot tell whether its data changed', $button['title']);
         $this->assertStringContainsString($button['title'], html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5));
         $this->assertFalse(self::buttons($html)['run']['disabled'], 'only the baseline');
-        $this->assertStringContainsString('cannot tell the versions', self::act(['action' => 'baseline']));
+        $this->assertStringContainsString('cannot tell whether its data changed', self::act(['action' => 'baseline']));
         $this->assertSame([], self::runIds());
     }
 
@@ -1478,13 +1478,27 @@ final class DetailPageTest extends TestCase
         self::storedSet($id, 'error_code', 'COLUMNS');
 
         $page = self::page();
-        $html = $page->html(time()) . $page->streamsHtml();
+        $html = $page->html(time()) . $page->streamsHtml() . $page->config()->settingsHtml() . $page->config()->mappingHtml();
 
-        $this->assertStringNotContainsStringIgnoringCase('stream', self::visible($html));
+        // also what is folded and what a confirmation asks; names of inputs and classes are not read
+        $said = html_entity_decode(strip_tags((string) preg_replace('~data-aa-confirm="([^"]*)"~', '>$1<', $html)), ENT_QUOTES | ENT_HTML5);
+        $this->assertStringNotContainsStringIgnoringCase('stream', $said);
         $this->assertStringNotContainsString('id="aa-import-streams"', $html);
         $this->assertStringNotContainsString('name="stream_key"', $html);
         $this->assertArrayHasKey('changed', self::buttons($html), 'changed only stays, among the rare ways to run');
         $this->assertMatchesRegularExpression('~<details id="aa-import-more".*value="changed"~s', $html);
+    }
+
+    /** the errors of a source of one stream are listed without the column that would name it in every row */
+    public function test_itemErrors_ofAOneStreamSource_haveNoStreamColumn(): void
+    {
+        $errors = [['stream' => 'csv', 'job' => 'row 2', 'code' => 'EMPTY', 'msg' => 'no headline']];
+
+        $this->assertStringContainsString('<td>csv</td><td>row 2</td>', DetailPage::itemErrorsHtml($errors, 'r1'));
+        $html = DetailPage::itemErrorsHtml($errors, 'r1', false, false);
+        $this->assertStringNotContainsString('csv', $html);
+        $this->assertStringNotContainsString('Stream', $html);
+        $this->assertStringContainsString('<td>row 2</td><td><code>EMPTY</code></td>', $html);
     }
 
     /** a source read from an uploaded file: no start buttons that would only be refused - the way to its upload form */
@@ -1497,6 +1511,7 @@ final class DetailPageTest extends TestCase
         $this->assertSame([], self::buttons($html));
         $this->assertMatchesRegularExpression('~<a href="[^"]*se_dataimports\.php\?[^"]*\bimp=' . self::DEF . '#aa-import-upload"[^>]*>Upload a file</a>~', $html);
         $this->assertStringNotContainsString('On a schedule', $html, 'no planned task can start it');
+        $this->assertStringNotContainsString('Last check of the source', self::page()->overviewHtml(time()), 'nothing to check between the uploads');
     }
 
     /** an error stops the clock at the last progress, not at now */
@@ -1927,12 +1942,6 @@ final class DetailPageTest extends TestCase
     {
         $rows = array_filter(TableDb::rows('object_text'), static fn(array $r): bool => ($r['property'] === 'aa_type') && ($r['value'] === Run::class));
         return array_values(array_map(static fn(array $r): string => (string) $r['object_id'], $rows));
-    }
-
-    /** the page without what is hidden until asked for or only a title */
-    private static function visible(string $html): string
-    {
-        return html_entity_decode(strip_tags((string) preg_replace('~<details id="aa-import-more".*?</details>~s', '', $html)), ENT_QUOTES | ENT_HTML5);
     }
 
     /** buttons() of the unfinished run: Continue and End, shown with it in the overview

@@ -204,22 +204,22 @@ final class DetailConfig
         [$refusal, $detail] = explode(':', $reason, 2) + ['', ''];
         return match ($code) {
             'mapping_reset'    => MsgOk(match ($reason) {
-                'MARK_ONLY'             => _m('The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again. What the import knew of the streams stays.'),
-                'MARK_ONLY_NO_SETTINGS' => _m('The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped. What the import knew of the streams stays.'),
-                default                 => _m('The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again.'),
+                'MARK_ONLY'             => _m('The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again.'),
+                'MARK_ONLY_NO_SETTINGS' => _m('The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped.'),
+                default                 => _m('The mapping is set again from the source. The next run reads the whole source again.'),
             }),
             'mapping_same'     => MsgOk(_m('The mapping is the same as the source gives - nothing changed.')),
             'mapping_busy'     => MsgErr(_m('The mapping was not reset:') . ' ' . safe(DetailPage::busyText($reason, false))),
             'mapping_refused'  => MsgErr(_m('The mapping was not reset:') . ' ' . safe(Definition::refusal($refusal, $detail, $message)) . self::settingsPointer($refusal, false, $detail)),
             'mapping_saved'    => MsgOk(($reason === 'NO_SETTINGS')
-                ? _m('The mapping is saved. What the import knew of the streams is dropped, so the next run reads them all again.')
-                : _m('The mapping is saved. New settings of the source no longer change it. What the import knew of the streams is dropped, so the next run reads them all again.')),
+                ? _m('The mapping is saved. The next run reads the whole source again.')
+                : _m('The mapping is saved. New settings of the source no longer change it. The next run reads the whole source again.')),
             'mapping_unchanged' => MsgOk(_m('The mapping is the same as stored - nothing changed.')),
             'mapping_stale', 'mapping_in_the_way', 'mapping_not_saved' => MsgErr(safe(self::mappingOutcomeText($code, $reason, $message))),
             'mapping_field_added' => '',
             'settings_saved'   => MsgOk(($reason === 'MAPPING_KEPT')
-                ? _m('The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended, and what the import knew of the streams is dropped.')
-                : _m('The settings are saved and the mapping is set again from the source. If a run was open, it is ended, and what the import knew of the streams is dropped.')),
+                ? _m('The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended. The next run reads the whole source again.')
+                : _m('The settings are saved and the mapping is set again from the source. If a run was open, it is ended. The next run reads the whole source again.')),
             'settings_same'    => MsgOk(_m('The settings are the same as stored - nothing changed.')),
             'settings_refused' => MsgErr(_m('The settings were not saved:') . ' ' . safe(Definition::refusal($refusal, $detail, $message))),
             'settings_stale'   => MsgErr(safe(Definition::refusal('STALE'))),
@@ -326,18 +326,22 @@ final class DetailConfig
             return '<div class="aa-err">' . _m('The source did not describe its settings, so they cannot be changed now.') . '</div>';
         }
         $fields = $this->fieldsHtml($declared, $stored);
+        // nothing to set and nothing to repair: no form whose button would save nothing
+        if (!$change && ($note === '') && !array_filter($declared, static fn(mixed $p): bool => $p instanceof \AA_Property)) {
+            return $fields;
+        }
         $why = $this->manageWhy($change ? $type : null);
         if ($change) {
-            $what    = _m('You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source.', [safe(Definition::sourceName($current)), safe(Definition::sourceName($type))]);
-            $confirm = _m('Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source.');
+            $what    = _m('You are changing the source from %1 to %2. Saving ends the open run and takes the mapping from the new source.', [safe(Definition::sourceName($current)), safe(Definition::sourceName($type))]);
+            $confirm = _m('Change the source? The open run ends and the mapping comes from the new source.');
             $button  = _m('Change the source and save');
         } elseif ($this->def->isMappingEdited()) {
-            $what    = _m('The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by "Reset mapping from the source". Saving changed settings ends the open run and drops what the import knows of the streams and the catalog. Unchanged settings change nothing.');
-            $confirm = _m('Save the settings? If they changed, the open run ends and what the import knows of the streams is dropped; the mapping edited by hand stays.');
+            $what    = _m('The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by "Reset mapping from the source". Saving changed settings ends the open run; the next run then reads the whole source again. Unchanged settings change nothing.');
+            $confirm = _m('Save the settings? If they changed, the open run ends and the next run reads the whole source again; the mapping edited by hand stays.');
             $button  = _m('Save the settings');
         } else {
-            $what    = _m('Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing.');
-            $confirm = _m('Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source.');
+            $what    = _m('Saving changed settings ends the open run and sets the mapping again from the source; the next run then reads the whole source again. Unchanged settings change nothing.');
+            $confirm = _m('Save the settings? If they changed, the open run ends, the mapping is set again from the source and the next run reads the whole source again.');
             $button  = _m('Save the settings');
         }
         return '<form method="post" action="' . safe(DetailPage::urlOf($this->def)) . '" class="aa-import-settings" data-aa-confirm="' . safe($confirm) . '">'
@@ -502,14 +506,14 @@ final class DetailConfig
     /** what the reset of the mapping asks before it replaces the stored one; plain text */
     public static function resetConfirm(): string
     {
-        return _m('Reset the mapping from the source? The mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives.');
+        return _m('Reset the mapping from the source? Everything set in Mapping - the rows, the key, the store mode and what is under More - is replaced by what the source gives.');
     }
 
     private function resetHelp(): string
     {
         return $this->hasSettings()
-            ? _m('Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.')
-            : _m('Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.');
+            ? _m('Reset mapping from the source replaces everything set here - the rows, the key, the store mode and what is under More - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.')
+            : _m('Reset mapping from the source replaces everything set here - the rows, the key, the store mode and what is under More - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.');
     }
 
     /** why a dry run cannot start from the mapping form; '' = it can (Service decides the rest) */

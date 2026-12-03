@@ -370,7 +370,8 @@ final class DetailPage
             . (($open === null) ? '' : $this->openRunHtml($open, $now))
             . '<div class="aa-import-glance">'
             . '<div class="aa-import-last"><h3>' . _m('Last import') . '</h3>' . $this->lastImportHtml($runs, $now) . '</div>'
-            . '<div class="aa-import-check"><h3>' . _m('Last check of the source') . '</h3>' . $this->lastCheckHtml($runs, $now) . '</div>'
+            // a file is checked as it is uploaded: there is no source to ask between the uploads
+            . (Definition::sourceUploadable($this->def->sourceType()) ? '' : '<div class="aa-import-check"><h3>' . _m('Last check of the source') . '</h3>' . $this->lastCheckHtml($runs, $now) . '</div>')
             . '</div>';
         // one child: the section styles each direct child as its own padded block
         return self::section('overview', _m('Overview'), '<div>' . $html . '</div>');
@@ -402,19 +403,17 @@ final class DetailPage
         // the id lets a refreshed page keep it open
         $html .= '<details id="aa-import-more" class="aa-import-more"><summary>' . _m('More ways to run') . '</summary>'
             . ($multi ? $this->streamFormHtml($why) : '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-rare">' . $this->hidden('')
-                . $changed . '<p><small>' . _m('Imports only when the source changed since the last import - what a planned task does.') . '</small></p></form>')
+                . $changed . '<p><small>' . _m('Imports only when the source changed since the last import.') . '</small></p></form>')
             . $this->baselineFormHtml($why)
             . '</details>';
         $html .= '<div class="aa-import-plan"><h3>' . _m('On a schedule') . '</h3>' . $this->nextPlanHtml($now) . $this->plannedTasksHtml($now) . '</div>';
         return self::section('actions', _m('Run the import'), $html);
     }
 
-    /** Whether the page speaks of streams: not for a source that says it has one (OneStream). A
-     *  source that is gone keeps what its import showed. */
+    /** whether the page speaks of streams: not for a source that says it has one */
     private function hasManyStreams(): bool
     {
-        $class = Registry::sources()[$this->def->sourceType()] ?? null;
-        return ($class === null) || !is_subclass_of($class, OneStream::class);
+        return !Definition::sourceOneStream($this->def->sourceType());
     }
 
     /** a button with its one-line hint under it */
@@ -450,7 +449,7 @@ final class DetailPage
                 . self::countCellsHtml($run, $now, array_slice($heads, 4), $errors ? (string) $run->getId() : '')
                 . '</tr>';
             $samples = $run->samples();
-            $more    = self::runErrorHtml($p['error'] ?? null, ($p['role'] ?? '') === 'active') . self::itemErrorsHtml($errors, (string) $run->getId()) . self::emptyKeysHtml($run->emptyKeys(), (string) $run->getId()) . self::filterKeptNoneHtml((int) ($p['warnings'][Run::FILTER_KEPT_NONE] ?? 0)) . self::sourceCycleHtml((int) ($p['warnings'][Run::SOURCE_CYCLE] ?? 0)) . self::remarksHtml($run->remarks(), $p['warnings'][Run::REMARK] ?? [], (string) $run->getId()) . (($samples || ($run->isDry() && ($run->state() === Run::DONE))) ? self::samplesHtml($samples, (string) $run->getId()) : '');
+            $more    = self::runErrorHtml($p['error'] ?? null, ($p['role'] ?? '') === 'active') . self::itemErrorsHtml($errors, (string) $run->getId(), false, $this->hasManyStreams()) . self::emptyKeysHtml($run->emptyKeys(), (string) $run->getId(), $this->hasManyStreams()) . self::filterKeptNoneHtml((int) ($p['warnings'][Run::FILTER_KEPT_NONE] ?? 0)) . self::sourceCycleHtml((int) ($p['warnings'][Run::SOURCE_CYCLE] ?? 0)) . self::remarksHtml($run->remarks(), $p['warnings'][Run::REMARK] ?? [], (string) $run->getId()) . (($samples || ($run->isDry() && ($run->state() === Run::DONE))) ? self::samplesHtml($samples, (string) $run->getId()) : '');
             if ($more !== '') {
                 $html .= '<tr class="aa-import-run-more"><td colspan="' . count($heads) . '">' . $more . '</td></tr>';
             }
@@ -693,7 +692,7 @@ final class DetailPage
             'OFF'            => _m('The import runs only by hand, so a planned task does not start it.'),
             'KEYS'           => _m('This import uses API keys, so only a superadmin may do this.'),
             'RESTRICTED'     => Definition::refusal('RESTRICTED'),
-            'NO_VERSIONS'    => _m('The import source cannot tell the versions of its streams, so there is no state of it to record.'),
+            'NO_VERSIONS'    => _m('The import source cannot tell whether its data changed, so there is no state of it to record.'),
             'NEEDS_FILE'     => _m('This import reads an uploaded file, so it starts only when a file is uploaded.'),
             'NOT_UPLOADABLE' => _m('This import does not read an uploaded file.'),
             'UPLOAD'         => _m('The file did not arrive whole, is empty or is too large.'),
@@ -1065,10 +1064,10 @@ final class DetailPage
     {
         $refused = ($why === '') ? ($this->def->manageRefusal($this->uid) ?? ($this->sourceProbes() ? null : 'NO_VERSIONS')) : null;
         $off     = ($refused === null) ? $why : self::reasonText($refused);
-        return '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-rare" data-aa-confirm="' . safe(_m('Record the versions the source has now, as if they were imported? Streams that do not change afterwards will not be imported.')) . '">' . $this->hidden('baseline')
+        return '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-rare" data-aa-confirm="' . safe(_m('Record the state the source has now, as if it were imported? What does not change afterwards will not be imported.')) . '">' . $this->hidden('baseline')
             . self::button(_m('Record the current state of the source'), $off, ['class' => 'aa-import-quiet'])
             . (($refused === null) ? '' : self::whyHtml($off))
-            . '<p><small>' . _m('Saves the version each stream has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice.') . '</small></p>'
+            . '<p><small>' . _m('Saves the state the source has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice.') . '</small></p>'
             . '</form>';
     }
 
@@ -1150,24 +1149,26 @@ final class DetailPage
 
     /** the ids of the details let a refreshed page keep them open
      *  @param list<array{stream: string, job: string, code: string, msg: string}> $errors
-     *  @param bool $open shown unfolded - the page of one run */
-    public static function itemErrorsHtml(array $errors, string $runId, bool $open = false): string
+     *  @param bool $open shown unfolded - the page of one run
+     *  @param bool $streams with the column of the stream - not for a source of one stream */
+    public static function itemErrorsHtml(array $errors, string $runId, bool $open = false, bool $streams = true): string
     {
         if (!$errors) {
             return '';
         }
         $rows = '';
         foreach ($errors as $e) {
-            $rows .= '<tr><td>' . safe($e['stream']) . '</td><td>' . safe($e['job']) . '</td><td><code>' . safe($e['code']) . '</code></td><td>' . safe($e['msg']) . '</td></tr>';
+            $rows .= '<tr>' . ($streams ? '<td>' . safe($e['stream']) . '</td>' : '') . '<td>' . safe($e['job']) . '</td><td><code>' . safe($e['code']) . '</code></td><td>' . safe($e['msg']) . '</td></tr>';
         }
         return '<details id="aa-import-errors-' . safe($runId) . '"' . ($open ? ' open' : '') . '><summary>' . _m('The first item errors (%1)', [count($errors)]) . '</summary>'
-            . '<table><thead><tr><th scope="col">' . _m('Stream') . '</th><th scope="col">' . _m('Job') . '</th><th scope="col">' . _m('Code') . '</th><th scope="col">' . _m('Message') . '</th></tr></thead>'
+            . '<table><thead><tr>' . ($streams ? '<th scope="col">' . _m('Stream') . '</th>' : '') . '<th scope="col">' . _m('Job') . '</th><th scope="col">' . _m('Code') . '</th><th scope="col">' . _m('Message') . '</th></tr></thead>'
             . '<tbody>' . $rows . '</tbody></table></details>';
     }
 
     /** items skipped as their key came out empty: the source values the key was computed from
-     *  @param array{count: int, samples: list<array{stream: string, job: string, values: array<string, string>}>} $skipped */
-    private static function emptyKeysHtml(array $skipped, string $runId): string
+     *  @param array{count: int, samples: list<array{stream: string, job: string, values: array<string, string>}>} $skipped
+     *  @param bool $streams with the column of the stream - not for a source of one stream */
+    private static function emptyKeysHtml(array $skipped, string $runId, bool $streams): string
     {
         if ($skipped['count'] === 0) {
             return '';
@@ -1179,10 +1180,10 @@ final class DetailPage
         $rows = '';
         foreach ($skipped['samples'] as $s) {
             $values = array_map(static fn(string $field, string $value): string => safe($field) . ' = ' . safe($value), array_keys($s['values']), $s['values']);
-            $rows  .= '<tr><td>' . safe($s['stream']) . '</td><td>' . safe($s['job']) . '</td><td>' . implode('<br>', $values) . '</td></tr>';
+            $rows  .= '<tr>' . ($streams ? '<td>' . safe($s['stream']) . '</td>' : '') . '<td>' . safe($s['job']) . '</td><td>' . implode('<br>', $values) . '</td></tr>';
         }
         return '<details id="aa-import-nokey-' . safe($runId) . '"><summary>' . $summary . '</summary>'
-            . '<table><thead><tr><th scope="col">' . _m('Stream') . '</th><th scope="col">' . _m('Job') . '</th><th scope="col">' . _m('Source value') . '</th></tr></thead>'
+            . '<table><thead><tr>' . ($streams ? '<th scope="col">' . _m('Stream') . '</th>' : '') . '<th scope="col">' . _m('Job') . '</th><th scope="col">' . _m('Source value') . '</th></tr></thead>'
             . '<tbody>' . $rows . '</tbody></table></details>';
     }
 

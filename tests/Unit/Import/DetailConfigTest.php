@@ -233,10 +233,13 @@ final class DetailConfigTest extends TestCase
         $this->assertStringContainsString('nothing changed', $msg);
     }
 
-    public function test_resetMapping_onlyTheMark_saysTheStreamStateStays(): void
+    /** only a reset that changed the mapping makes the next run read everything again - and says so */
+    public function test_resetMapping_onlyTheMark_saysNothingOfReadingAgain(): void
     {
-        $this->assertStringContainsString('only its mark of a mapping edited by hand is dropped', DetailConfig::outcomeHtml('mapping_reset', 'MARK_ONLY'));
-        $this->assertStringContainsString('is dropped, so the next run reads them all again', DetailConfig::outcomeHtml('mapping_reset', ''));
+        $mark = DetailConfig::outcomeHtml('mapping_reset', 'MARK_ONLY');
+        $this->assertStringContainsString('only its mark of a mapping edited by hand is dropped', $mark);
+        $this->assertStringNotContainsString('whole source again', $mark);
+        $this->assertStringContainsString('The next run reads the whole source again.', DetailConfig::outcomeHtml('mapping_reset', ''));
     }
 
     /** only a refusal the settings or the source cause points to them */
@@ -729,6 +732,18 @@ final class DetailConfigTest extends TestCase
         $this->assertStringContainsString('Source: CSV file at a URL', self::text($html), 'the source is a fact of the import');
         $this->assertStringNotContainsString('Change the source', $html);
         $this->assertStringNotContainsString('method="get"', $html);
+    }
+
+    /** a source with nothing to set: a note, not a form whose button would save nothing */
+    public function test_settings_sourceWithoutSettings_hasNoForm(): void
+    {
+        self::definition(['source' => 'core:ctk', 'settings' => '']);
+
+        $html = self::config()->settingsHtml();
+
+        $this->assertStringContainsString('The source has no settings.', $html);
+        $this->assertStringNotContainsString('Save the settings', $html);
+        $this->assertStringNotContainsString('method="post"', $html);
     }
 
     /** the choice of a source is a GET form of the page; an unknown pick shows the current source */
