@@ -18,6 +18,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "The mapping was changed meanwhile, so it was not saved. The form shows what you sent: check it against the change and save again." => "A megfeleltetés időközben megváltozott, ezért nem lett mentve. Az űrlap azt mutatja, amit Ön elküldött: vesse össze a változással, és mentse újra.", // ai 2026-12
 // "Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Visszaállítja a megfeleltetést a forrásból? A megfeleltetést, a kulcsmezőket, a tárolási módot, az ellenőrzést, az adatfolyam utáni kifejezést és a szűrőt felváltja az, amit a forrás ad.", // ai 2026-10
 // "Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "Újra beállítja a megfeleltetést, a kulcsmezőket, a tárolási módot, az ellenőrzést, az adatfolyam utáni kifejezést és a szűrőt úgy, ahogy a forrás a tárolt beállításokhoz adja. Az új megfeleltetés elveti, amit az importálás az adatfolyamokról tudott, így a következő futtatás mindet újra beolvassa. Nem hajtható végre, amíg egy futtatás nyitott, hiba miatt leállt vagy még befejeződik.", // ai 2026-10
 // "The views of this slice now work only inside pages." => "A rovat nézetei mostantól csak oldalakon belül működnek.", // ai 2026-11
@@ -350,7 +351,7 @@ return [
 // central/installapp.php, row 139, 140
 // central/optimize.php, row 76
 // modules/jump/modedit.php, row 91
-// src/Import/DetailPage.php, row 610
+// src/Import/DetailPage.php, row 614
 // src/Isds/Registry/Page.php, row 323
 "The form has expired; reload the page and try again." => "Az űrlap lejárt; töltse újra az oldalt, és próbálja meg ismét.", // ai 2026-10
 
@@ -1148,7 +1149,7 @@ return [
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
 // include/stringexpand.php, row 99
-// src/Import/DetailPage.php, row 1163, 1229
+// src/Import/DetailPage.php, row 1169, 1235
 // src/Optimize/CheckImports.php, row 249, 251
 "Code" => "Kód", // ai 2026-06
 
@@ -1226,7 +1227,7 @@ return [
 // admin/discedit.php, row 170
 // admin/related_sel.php, row 170
 // admin/se_views.php, row 161
-// src/Import/DetailPage.php, row 399
+// src/Import/DetailPage.php, row 403
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
 "Actions" => "Műveletek", // ai 2026-06
@@ -1347,7 +1348,7 @@ return [
 // include/menu.php, row 192
 // include/menu_util.php, row 122
 // src/Central/FindingText.php, row 416
-// src/Import/DetailConfig.php, row 542
+// src/Import/DetailConfig.php, row 560
 // src/Module/Poll/Menu.php, row 61
 "Active" => "Aktív", // ai 2026-06
 
@@ -1730,7 +1731,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
-// src/Import/MappingEditor.php, row 436
+// src/Import/MappingEditor.php, row 448
 // src/Search/ConditionsInput.php, row 36, 64
 "Value" => "Érték", // ai 2026-06
 
@@ -1895,7 +1896,7 @@ return [
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
 // include/searchlib.php, row 136
-// src/Import/MappingEditor.php, row 513
+// src/Import/MappingEditor.php, row 532
 // src/Util/Note.php, row 63
 "Text" => "Szöveg", // ai 2026-06
 
@@ -1910,7 +1911,7 @@ return [
 
 // admin/se_csv_import.php, row 278
 // include/scroller.php, row 86
-// src/Import/DetailPage.php, row 515
+// src/Import/DetailPage.php, row 519
 "Next" => "Következő",
 
 // admin/se_csv_import2.php, row 205
@@ -1961,7 +1962,6 @@ return [
 // admin/se_csv_import2.php, row 448
 // admin/se_filters.php, row 186
 // admin/se_mapping.php, row 178
-// src/Import/MappingEditor.php, row 436
 "From" => "Honnan", // ai 2026-06
 
 // admin/se_csv_import2.php, row 449
@@ -2057,7 +2057,7 @@ return [
 "An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "Az import egy másik forrás adataival tölti fel a rovatot, azonnal vagy ütemezett feladattal. A „Futtatás” gomb elindítja; az import ezután a háttérben fut, előrehaladása a részleteinél látható.", // ai 2026-10
 
 // admin/se_dataimports.php, row 76
-// src/Import/DetailPage.php, row 618
+// src/Import/DetailPage.php, row 622
 "No such run of this import." => "Ennek az importálásnak nincs ilyen futtatása.", // ai 2026-10
 
 // admin/se_dataimports.php, row 84
@@ -2093,13 +2093,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
-// src/Import/DetailConfig.php, row 542
+// src/Import/DetailConfig.php, row 560
 "Pending" => "Időzített", // ai 2026-06
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
-// src/Import/DetailConfig.php, row 542
+// src/Import/DetailConfig.php, row 560
 "Expired" => "Lejárt", // ai 2026-06
 
 // admin/se_export.php, row 134
@@ -2108,13 +2108,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
-// src/Import/DetailConfig.php, row 542
+// src/Import/DetailConfig.php, row 560
 "Holding" => "Várólista", // ai 2026-06
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
-// src/Import/DetailConfig.php, row 542
+// src/Import/DetailConfig.php, row 560
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Lomtár", // ai 2026-06
 
@@ -2500,7 +2500,7 @@ return [
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
 // include/logs.php, row 641
-// src/Import/DetailConfig.php, row 553
+// src/Import/DetailConfig.php, row 571
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Paraméterek", // ai 2026-06
 
@@ -2632,8 +2632,8 @@ return [
 // admin/se_inter_import.php, row 103
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 394
-// src/Import/DetailPage.php, row 463
+// src/Import/DetailConfig.php, row 400
+// src/Import/DetailPage.php, row 467
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Util/Note.php, row 64
@@ -3025,7 +3025,7 @@ return [
 // include/formutil.php, row 1274
 // include/transformation.class.php, row 193, 382, 455, 549, 739
 // include/widget.class.php, row 664
-// src/Import/MappingEditor.php, row 516
+// src/Import/MappingEditor.php, row 535
 "HTML" => "",
 
 // admin/se_profile.php, row 231
@@ -3198,7 +3198,7 @@ return [
 "AA expression (optional)" => "AA-kifejezés (nem kötelező)", // ai 2026-11
 
 // admin/se_showif.php, row 171
-// src/Import/MappingEditor.php, row 514
+// src/Import/MappingEditor.php, row 533
 // src/Optimize/ImgMeasuring.php, row 54
 "Expression" => "Kifejezés", // ai 2026-10
 
@@ -3486,7 +3486,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1825, 1832
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Új", // ai 2026-06
@@ -3979,8 +3979,8 @@ return [
 "Import into this slice - whatever file says" => "Importálás ebbe a rovatba - függetlenül attól, mit mond a fájl", // ai 2026-06
 
 // admin/sliceimp.php, row 478
-// src/Import/DetailPage.php, row 389
-// src/Import/MappingEditor.php, row 446
+// src/Import/DetailPage.php, row 393
+// src/Import/MappingEditor.php, row 458
 "Dry run" => "Próbafuttatás", // ai 2026-06
 
 // admin/sliceimp.php, row 480
@@ -4370,7 +4370,7 @@ return [
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 97
-// src/Import/DetailConfig.php, row 580
+// src/Import/DetailConfig.php, row 598
 "Filter" => "Szűrő", // ai 2026-06
 
 // admin/write_mail.php, row 203
@@ -4639,7 +4639,7 @@ return [
 // include/feeding.php, row 452, 488
 // include/logs.php, row 1218
 // src/Import/Definition.php, row 90, 120
-// src/Import/DetailConfig.php, row 279, 293
+// src/Import/DetailConfig.php, row 285, 299
 // src/Optimize/CheckImports.php, row 186, 188
 // src/Widget/RichtextMarkup.php, row 84
 "Source" => "Forrás", // ai 2026-06
@@ -5149,13 +5149,13 @@ return [
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 312
-// src/Import/DetailPage.php, row 1075, 1084
+// src/Import/DetailPage.php, row 1081, 1090
 // src/Mailbulk/Gate.php, row 468
 "Continue" => "Folytatás", // ai 2026-06
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 313
-// src/Import/DetailPage.php, row 1095
+// src/Import/DetailPage.php, row 1101
 "End" => "Lezárás", // ai 2026-10
 
 // central/installapp.php, row 1437, 1472
@@ -5244,7 +5244,7 @@ return [
 
 // central/optimize.php, row 276
 // include/logs.php, row 802
-// src/Import/DetailPage.php, row 415
+// src/Import/DetailPage.php, row 419
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
 // src/Optimize/CheckInstallRuns.php, row 54
@@ -5276,7 +5276,7 @@ return [
 
 // central/optimize.php, row 319
 // include/logs.php, row 1100
-// src/Import/DetailPage.php, row 1163
+// src/Import/DetailPage.php, row 1169
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Üzenet", // ai 2026-06
 
@@ -6958,7 +6958,7 @@ return [
 "Checks" => "Ellenőrzések", // ai 2026-10
 
 // include/logs.php, row 800, 831
-// src/Import/DetailPage.php, row 386, 453, 926
+// src/Import/DetailPage.php, row 390, 457, 930
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 // src/Optimize/CheckMailbulkRuns.php, row 90
@@ -7074,7 +7074,7 @@ return [
 "Errors" => "Hibák", // ai 2026-06
 
 // include/logs.php, row 1245
-// src/Import/DetailPage.php, row 415
+// src/Import/DetailPage.php, row 419
 "Outcome" => "Eredmény", // ai 2026-06
 
 // include/logs.php, row 1261
@@ -7189,7 +7189,7 @@ return [
 
 // include/menu.php, row 159
 // src/Import/Definition.php, row 92
-// src/Import/DetailConfig.php, row 476, 485
+// src/Import/DetailConfig.php, row 485, 494
 "Mapping" => "Megfeleltetés", // ai 2026-06
 
 // include/menu.php, row 160
@@ -7407,7 +7407,7 @@ return [
 "Collapse / expand menu" => "Menü összecsukása / kibontása", // ai 2026-06
 
 // include/metabase.class.php, row 1638
-// src/Import/MappingEditor.php, row 599
+// src/Import/MappingEditor.php, row 648
 "More" => "Több", // ai 2026-06
 
 // include/mlx.php, row 385
@@ -7457,7 +7457,7 @@ return [
 "Array returned" => "Tömb lett visszaadva", // ai 2026-06
 
 // include/scroller.php, row 87
-// src/Import/DetailPage.php, row 513
+// src/Import/DetailPage.php, row 517
 "Previous" => "Előző",
 
 // include/scroller.php, row 306
@@ -8101,7 +8101,7 @@ return [
 "No translations specified." => "Nincs megadva fordítás.", // ai 2026-06
 
 // include/transformation.class.php, row 741
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 "Unchanged" => "Változatlan", // ai 2026-06
 
 // include/transformation.class.php, row 758
@@ -9775,8 +9775,32 @@ return [
 // src/IO/Grabber/CSV.php, row 96
 "Delimiter of fields" => "Mezőelválasztó", // ai 2026-06
 
+// src/IO/Grabber/CSV.php, row 99
+"comma" => "vessző", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 100
+"semicolon" => "pontosvessző", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 101
+"tab character" => "tabulátorkarakter", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 102
+"vertical bar" => "függőleges vonal", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 103
+"tilde" => "hullámvonal", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 104
+"another character" => "más karakter", // ai 2026-12
+
 // src/IO/Grabber/CSV.php, row 107
 "Enclosure" => "Szövegjelölő (enclosure)", // ai 2026-06
+
+// src/IO/Grabber/CSV.php, row 109
+"double quote" => "kettős idézőjel", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 109
+"single quote" => "egyszeres idézőjel", // ai 2026-12
 
 // src/IO/Grabber/CSV.php, row 111
 "Use first row as field names" => "Az első sor használata mezőnevekként", // ai 2026-06
@@ -9946,19 +9970,19 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "Nincs jogosultság - nincs bejelentkezett felhasználó. Kérjük, jelentkezzen be újra.", // ai 2026-06
 
 // src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 575
+// src/Import/DetailConfig.php, row 593
 "Key fields" => "Kulcsmezők", // ai 2026-10
 
 // src/Import/Definition.php, row 94
-// src/Import/DetailConfig.php, row 577
+// src/Import/DetailConfig.php, row 595
 "Store mode" => "Tárolási mód", // ai 2026-10
 
 // src/Import/Definition.php, row 95
-// src/Import/DetailConfig.php, row 578
+// src/Import/DetailConfig.php, row 596
 "Validation" => "Érvényesítés", // ai 2026-10
 
 // src/Import/Definition.php, row 96
-// src/Import/DetailConfig.php, row 579
+// src/Import/DetailConfig.php, row 597
 "After a stream" => "Adatfolyam után", // ai 2026-10
 
 // src/Import/Definition.php, row 98
@@ -9969,7 +9993,7 @@ return [
 "Mapping edited" => "Megfeleltetés kézzel szerkesztve", // ai 2026-12
 
 // src/Import/Definition.php, row 100
-// src/Import/DetailConfig.php, row 576
+// src/Import/DetailConfig.php, row 594
 "Key looks in" => "Kulcs keresési helye", // ai 2026-12
 
 // src/Import/Definition.php, row 120
@@ -9982,7 +10006,7 @@ return [
 "Next plan" => "Következő futtatás", // ai 2026-10
 
 // src/Import/Definition.php, row 378
-// src/Import/DetailPage.php, row 852, 858
+// src/Import/DetailPage.php, row 856, 862
 "Not planned" => "Nincs ütemezve", // ai 2026-10
 
 // src/Import/Definition.php, row 381
@@ -10001,11 +10025,11 @@ return [
 "Change the source in the import detail." => "A forrást az import részleteinél módosítsa.", // ai 2026-10
 
 // src/Import/Definition.php, row 457
-// src/Import/DetailPage.php, row 655
+// src/Import/DetailPage.php, row 659
 "Imports cannot run here: their database tables (object_text, toexecute) do not support transactions (InnoDB)." => "Az importok itt nem futhatnak: adatbázistábláik (object_text, toexecute) nem támogatják a tranzakciókat (InnoDB).", // ai 2026-10
 
 // src/Import/Definition.php, row 466
-"The mapping of the import is not valid." => "Az import leképezése érvénytelen.", // ai 2026-10
+"The mapping of the import is not valid." => "Az import megfeleltetése érvénytelen.", // ai 2026-12
 
 // src/Import/Definition.php, row 488
 "The import source refused these settings: %1" => "Az import forrása elutasította ezeket a beállításokat: %1", // ai 2026-10
@@ -10026,24 +10050,24 @@ return [
 "The import was not saved - it is not an import of this slice." => "Az import nem lett mentve – nem ennek a rovatnak az importja.", // ai 2026-10
 
 // src/Import/Definition.php, row 495
-// src/Import/DetailPage.php, row 656
+// src/Import/DetailPage.php, row 660
 "The import source is not available." => "Az import forrása nem érhető el.", // ai 2026-10
 
 // src/Import/Definition.php, row 496
-"The import source did not give its mapping." => "Az import forrása nem adta meg a leképezését.", // ai 2026-10
+"The import source did not give its mapping." => "Az import forrása nem adta meg a megfeleltetését.", // ai 2026-12
 
 // src/Import/Definition.php, row 497
-"The mapping of the import does not fit the slice." => "Az import leképezése nem illik a rovathoz.", // ai 2026-10
+"The mapping of the import does not fit the slice." => "Az import megfeleltetése nem illik a rovathoz.", // ai 2026-12
 
 // src/Import/Definition.php, row 498
-// src/Import/DetailPage.php, row 658
+// src/Import/DetailPage.php, row 662
 "A setting of the import source is not valid." => "Az import forrásának egyik beállítása érvénytelen.", // ai 2026-10
 
 // src/Import/Definition.php, row 498
 "The setting \"%1\" of the import source is not valid." => "Az import forrásának „%1” beállítása érvénytelen.", // ai 2026-10
 
 // src/Import/Definition.php, row 499
-// src/Import/DetailPage.php, row 659
+// src/Import/DetailPage.php, row 663
 "The settings name a slice whose feeding you do not manage." => "A beállítások olyan rovatot neveznek meg, amelynek tartalomcseréjét nem Ön kezeli.", // ai 2026-10
 
 // src/Import/Definition.php, row 499
@@ -10119,7 +10143,7 @@ return [
 "Renamed at the source" => "Átnevezve a forrásnál", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141, 170
-// src/Import/DetailPage.php, row 463, 1163, 1184
+// src/Import/DetailPage.php, row 467, 1169, 1190
 "Stream" => "Adatfolyam", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141
@@ -10135,12 +10159,12 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Az oldalon %1 bejegyzés nem adható hozzá és nem frissíthető: %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 394
-// src/Import/MappingEditor.php, row 436
+// src/Import/DetailConfig.php, row 400
+// src/Import/MappingEditor.php, row 448
 "Key" => "Kulcs", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 "Updated" => "Frissítve", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -10198,938 +10222,977 @@ return [
 "The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again. What the import knew of the streams stays." => "A megfeleltetés már olyan, amilyennek a forrás adja, ezért csak a kézi szerkesztés jelölése lett törölve: a forrás új beállításai ismét módosítják. Amit az importálás az adatfolyamokról tudott, megmarad.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 208
-"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "A megfeleltetés újra be lett állítva a forrásból. Elvetettük, amit az importálás az adatfolyamokról tudott – verziókat, importálási időpontokat és a forrás utolsó ellenőrzését –, így a következő futtatás mindet újra beolvassa.", // ai 2026-10
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped. What the import knew of the streams stays." => "A megfeleltetés már olyan, amilyet a forrás ad, ezért csak a „kézzel szerkesztett” jelölése lett eltávolítva. Amit az importálás az adatfolyamokról tudott, megmarad.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 209
+"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "A megfeleltetés újra be lett állítva a forrásból. Elvetettük, amit az importálás az adatfolyamokról tudott – verziókat, importálási időpontokat és a forrás utolsó ellenőrzését –, így a következő futtatás mindet újra beolvassa.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 211
 "The mapping is the same as the source gives - nothing changed." => "A megfeleltetés megegyezik azzal, amit a forrás ad – semmi sem változott.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 210, 211
+// src/Import/DetailConfig.php, row 212, 213
 "The mapping was not reset:" => "A megfeleltetés nem lett visszaállítva:", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 212
+// src/Import/DetailConfig.php, row 215
+"The mapping is saved. What the import knew of the streams is dropped, so the next run reads them all again." => "A megfeleltetés mentve. Elvetettük, amit az importálás az adatfolyamokról tudott, így a következő futtatás mindet újra beolvassa.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 216
 "The mapping is saved. New settings of the source no longer change it. What the import knew of the streams is dropped, so the next run reads them all again." => "A megfeleltetés mentve. A forrás új beállításai már nem módosítják. Amit az importálás az adatfolyamokról tudott, törlődött, így a következő futtatás mindet újra beolvassa.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 213
+// src/Import/DetailConfig.php, row 217
 "The mapping is the same as stored - nothing changed." => "A megfeleltetés megegyezik a tárolttal - semmi sem változott.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 217
+// src/Import/DetailConfig.php, row 221
 "The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended, and what the import knew of the streams is dropped." => "A beállítások mentve; a kézzel szerkesztett megfeleltetés változatlan maradt. Ha volt nyitott futtatás, az lezárult, és amit az importálás az adatfolyamokról tudott, törlődött.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 218
+// src/Import/DetailConfig.php, row 222
 "The settings are saved and the mapping is set again from the source. If a run was open, it is ended, and what the import knew of the streams is dropped." => "A beállítások mentve, és a megfeleltetés újra be lett állítva a forrásból. Ha volt nyitott futtatás, az lezárult, és elvetettük, amit az importálás az adatfolyamokról tudott.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 219
+// src/Import/DetailConfig.php, row 223
 "The settings are the same as stored - nothing changed." => "A beállítások megegyeznek a tároltakkal – semmi sem változott.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 220
+// src/Import/DetailConfig.php, row 224
 // src/Isds/Registry/Page.php, row 326
 "The settings were not saved:" => "A beállítások nem lettek mentve:", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 222
+// src/Import/DetailConfig.php, row 226
 "Choose a source." => "Válasszon forrást.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 232
-"The mapping was changed meanwhile, so it was not saved. The form shows what you sent: check it against the change and save again." => "A megfeleltetés időközben megváltozott, ezért nem lett mentve. Az űrlap azt mutatja, amit Ön elküldött: vesse össze a változással, és mentse újra.", // ai 2026-12
+// src/Import/DetailConfig.php, row 237
+"The form did not say which mapping it was made from, so nothing was saved. Check it and save again." => "Az űrlap nem jelezte, melyik megfeleltetésből készült, ezért semmi sem lett mentve. Ellenőrizze, és mentse újra.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 233, 234
+// src/Import/DetailConfig.php, row 238
+"The mapping was changed meanwhile, so it was not saved. The form shows what you sent; where it differs from what is saved now, the saved value is shown under it. Check them and save again." => "A megfeleltetés közben megváltozott, ezért nem lett mentve. Az űrlap az Ön által elküldött értékeket mutatja; ahol ezek eltérnek a jelenleg mentettől, alattuk a mentett érték látható. Ellenőrizze őket, és mentse újra.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 239, 240
 "The mapping was not saved:" => "A megfeleltetés nem lett mentve:", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 233
+// src/Import/DetailConfig.php, row 239
 "The form keeps what you sent." => "Az űrlap megőrizte, amit elküldött.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 245, 269
+// src/Import/DetailConfig.php, row 251, 275
 "Settings of the source" => "A forrás beállításai", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 249
+// src/Import/DetailConfig.php, row 255
 "Planned starts still run with the stored settings; to run the import by hand, change them in %1 below." => "Az ütemezett indítások továbbra is a tárolt beállításokkal futnak; az importálás kézi futtatásához módosítsa őket lent, itt: %1.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 251
+// src/Import/DetailConfig.php, row 257
 "Change the settings or the source in %1 below." => "Módosítsa a beállításokat vagy a forrást lent, itt: %1.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 279
+// src/Import/DetailConfig.php, row 285
 "No other source is available." => "Más forrás nem érhető el.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 283
+// src/Import/DetailConfig.php, row 289
 "(current)" => "(jelenlegi)", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 294
+// src/Import/DetailConfig.php, row 300
 "Show its settings" => "Beállításainak megjelenítése", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 295
+// src/Import/DetailConfig.php, row 301
 "Keep the current source" => "Jelenlegi forrás megtartása", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 304
+// src/Import/DetailConfig.php, row 310
 "This source is not available, so its settings cannot be shown. Choose another source above." => "Ez a forrás nem érhető el, ezért a beállításai nem jeleníthetők meg. Válasszon fent másik forrást.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 312
+// src/Import/DetailConfig.php, row 318
 "The stored settings cannot be read; saving the form stores them again." => "A tárolt beállítások nem olvashatók; az űrlap mentése újra eltárolja őket.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 317
+// src/Import/DetailConfig.php, row 323
 "The source did not describe its settings, so they cannot be changed now." => "A forrás nem írta le a beállításait, ezért most nem módosíthatók.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 322
+// src/Import/DetailConfig.php, row 328
 "You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source." => "A forrást erről: %1 erre módosítja: %2. A mentés lezárja a nyitott futtatást, elveti, amit az importálás az adatfolyamokról és a katalógusról tud, és a megfeleltetést az új forrásból veszi át.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 323
+// src/Import/DetailConfig.php, row 329
 "Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source." => "Módosítja a forrást? A nyitott futtatás lezárul, elvész, amit az importálás az adatfolyamokról tud, és a megfeleltetés az új forrásból származik majd.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 324
+// src/Import/DetailConfig.php, row 330
 "Change the source and save" => "Forrás módosítása és mentés", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 326
+// src/Import/DetailConfig.php, row 332
 "The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\". Saving changed settings ends the open run and drops what the import knows of the streams and the catalog. Unchanged settings change nothing." => "A megfeleltetést kézzel szerkesztették, ezért a beállítások már nem módosítják - a megfeleltetéshez csak a „Megfeleltetés visszaállítása a forrásból” használja őket. A módosított beállítások mentése lezárja a nyitott futtatást, és törli, amit az importálás az adatfolyamokról és a katalógusról tud. A változatlan beállítások semmit sem módosítanak.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 327
+// src/Import/DetailConfig.php, row 333
 "Save the settings? If they changed, the open run ends and what the import knows of the streams is dropped; the mapping edited by hand stays." => "Menti a beállításokat? Ha megváltoztak, a nyitott futtatás lezárul, és törlődik, amit az importálás az adatfolyamokról tud; a kézzel szerkesztett megfeleltetés megmarad.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 328, 332
+// src/Import/DetailConfig.php, row 334, 338
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Beállítások mentése", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 330
+// src/Import/DetailConfig.php, row 336
 "Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "A módosított beállítások mentése lezárja a nyitott futtatást, elveti, amit az importálás az adatfolyamokról és a katalógusról tud, és a megfeleltetést újra beállítja a forrásból. A változatlan beállítások semmit sem módosítanak.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 331
+// src/Import/DetailConfig.php, row 337
 "Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "Menti a beállításokat? Ha módosultak, a nyitott futtatás lezárul, elvész, amit az importálás az adatfolyamokról tud, és a megfeleltetés újra beállítódik a forrásból.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 375
+// src/Import/DetailConfig.php, row 381
 "The source has no settings." => "A forrásnak nincsenek beállításai.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 386
+// src/Import/DetailConfig.php, row 392
 "Keys" => "Kulcsok", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 388
+// src/Import/DetailConfig.php, row 394
 "The source did not say which keys it needs." => "A forrás nem adta meg, milyen kulcsokra van szüksége.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 391
+// src/Import/DetailConfig.php, row 397
 "The source needs no key." => "A forrásnak nincs szüksége kulcsra.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 394
+// src/Import/DetailConfig.php, row 400
 // src/Widget/Widget.php, row 871
 "Hint" => "Tipp", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 400
+// src/Import/DetailConfig.php, row 406
 "Key is set" => "A kulcs be van állítva", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 401
+// src/Import/DetailConfig.php, row 407
 "Key is damaged" => "A kulcs sérült", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 402
+// src/Import/DetailConfig.php, row 408
 "Key is missing" => "A kulcs hiányzik", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 408
+// src/Import/DetailConfig.php, row 414
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "A kulcsokat a szerver rendszergazdája állítja be a config.php fájlban, sosem itt. Kulcs nélkül a forrás hibát ad, amikor szüksége van rá; a sérült kulcs sortörést tartalmaz, és sosem kerül elküldésre.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 430
+// src/Import/DetailConfig.php, row 436
 "define one of %1 in config.php" => "adja meg ezek egyikét a config.php fájlban: %1", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 464
+// src/Import/DetailConfig.php, row 471
+"The mapping was edited by hand." => "A megfeleltetést kézzel szerkesztették.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 471
+"The mapping is as the source gives it." => "A megfeleltetés olyan, amilyet a forrás ad.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 472
 "The mapping was edited by hand, so new settings of the source no longer change it." => "A megfeleltetést kézzel szerkesztették, ezért a forrás új beállításai már nem módosítják.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 465
+// src/Import/DetailConfig.php, row 473
 "The mapping is as the source gives it for the stored settings." => "A megfeleltetés olyan, amilyennek a forrás a tárolt beállításokhoz adja.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 480
+// src/Import/DetailConfig.php, row 489
 "The mapping of the import cannot be read. Reset it from the source." => "Az importálás megfeleltetése nem olvasható. Állítsa vissza a forrásból.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 483
-// src/Import/MappingEditor.php, row 448
+// src/Import/DetailConfig.php, row 492
+// src/Import/MappingEditor.php, row 460
 "Reset mapping from the source" => "Megfeleltetés visszaállítása a forrásból", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 491
+// src/Import/DetailConfig.php, row 500
 "Reset the mapping from the source? The mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Visszaállítja a megfeleltetést a forrásból? A megfeleltetés, a kulcsmezők, a kulcs keresési helye, a tárolási mód, az érvényesítés, az adatfolyam utáni kifejezés és a szűrő helyére az kerül, amit a forrás ad.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 496
+// src/Import/DetailConfig.php, row 506
 "Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "A „Megfeleltetés visszaállítása a forrásból” a megfeleltetést, a kulcsmezőket, a kulcs keresési helyét, a tárolási módot, az érvényesítést, az adatfolyam utáni kifejezést és a szűrőt ismét úgy állítja be, ahogy a forrás a tárolt beállításokhoz adja. Az új megfeleltetés törli, amit az importálás az adatfolyamokról tudott, így a következő futtatás mindet újra beolvassa. A mentés és a visszaállítás nem lehetséges, amíg egy futtatás nyitva van, hiba miatt leállt, vagy még folyik a befejezése.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 540
+// src/Import/DetailConfig.php, row 507
+"Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "A „Megfeleltetés visszaállítása a forrásból” a megfeleltetést, a kulcsmezőket, a kulcs keresési helyét, a tárolási módot, az érvényesítést, az adatfolyam utáni kifejezést és a szűrőt ismét úgy állítja be, ahogy a forrás adja. Az új megfeleltetés törli, amit az importálás az adatfolyamokról tudott, így a következő futtatás mindet újra beolvassa. A mentés és a visszaállítás nem lehetséges, amíg egy futtatás nyitva van, hiba miatt leállt, vagy még folyik a befejezése.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 558
 "as the source says" => "a forrás szerint", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 550
+// src/Import/DetailConfig.php, row 568
 "The mapping has no rows." => "A megfeleltetésnek nincsenek sorai.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 553
+// src/Import/DetailConfig.php, row 571
 "Target" => "Cél", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 553
+// src/Import/DetailConfig.php, row 571
 "Transformation" => "Átalakítás", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 563
-// src/Import/MappingEditor.php, row 547
+// src/Import/DetailConfig.php, row 581
+// src/Import/MappingEditor.php, row 585
 "the field the job parameter names" => "a feladat paramétere által megnevezett mező", // ai 2026-10
 
 // src/Import/DetailPage.php, row 289
 "The action failed. The log of import failures has its cause." => "A művelet sikertelen. Az okát az importhibák naplója tartalmazza.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 355
+// src/Import/DetailPage.php, row 359
 "This page is out of date – reload it." => "Ez az oldal elavult – töltse be újra.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 368
+// src/Import/DetailPage.php, row 372
 "Last import" => "Utolsó importálás", // ai 2026-10
 
-// src/Import/DetailPage.php, row 369
+// src/Import/DetailPage.php, row 373
 "Next start" => "Következő indítás", // ai 2026-10
 
-// src/Import/DetailPage.php, row 370
+// src/Import/DetailPage.php, row 374
 "Last check of the source" => "A forrás utolsó ellenőrzése", // ai 2026-10
 
-// src/Import/DetailPage.php, row 376
+// src/Import/DetailPage.php, row 380
 "Overview" => "Áttekintés", // ai 2026-10
 
-// src/Import/DetailPage.php, row 386
+// src/Import/DetailPage.php, row 390
 "Imports every stream." => "Az összes adatfolyamot importálja.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 387, 927
+// src/Import/DetailPage.php, row 391, 931
 "Run changed only" => "Csak a változottak", // ai 2026-10
 
-// src/Import/DetailPage.php, row 387
+// src/Import/DetailPage.php, row 391
 "Skips the streams the source says did not change." => "Kihagyja azokat az adatfolyamokat, amelyek a forrás szerint nem változtak.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 388, 453, 928
+// src/Import/DetailPage.php, row 392, 457, 932
 "Check source" => "Forrás ellenőrzése", // ai 2026-10
 
-// src/Import/DetailPage.php, row 388
+// src/Import/DetailPage.php, row 392
 "Asks the source whether it works. Stores nothing." => "Megkérdezi a forrást, hogy működik-e. Semmit sem tárol.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 389
+// src/Import/DetailPage.php, row 393
 "Reads up to 500 items and shows what it would store. Stores nothing." => "Legfeljebb 500 cikket olvas be, és megmutatja, mit tárolna. Semmit sem tárol.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 395
+// src/Import/DetailPage.php, row 399
 "More actions" => "További műveletek", // ai 2026-10
 
-// src/Import/DetailPage.php, row 413, 438
+// src/Import/DetailPage.php, row 417, 442
 "Runs" => "Futtatások", // ai 2026-10
 
-// src/Import/DetailPage.php, row 413
+// src/Import/DetailPage.php, row 417
 "No run yet." => "Még nem volt futtatás.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415, 792
+// src/Import/DetailPage.php, row 419, 796
 "Took" => "Időtartam", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 "Read" => "Beolvasva", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Kihagyva", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 "Filtered out" => "Kiszűrve", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 "Item errors" => "Cikkhibák", // ai 2026-10
 
-// src/Import/DetailPage.php, row 428
+// src/Import/DetailPage.php, row 432
 "working %1" => "ebből munka %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 452
+// src/Import/DetailPage.php, row 456
 "The stored state of the streams cannot be read." => "Az adatfolyamok tárolt állapota nem olvasható.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 453
+// src/Import/DetailPage.php, row 457
 "No stream has been imported or checked yet. %1 or %2 (Actions, above) fills this list." => "Még egyetlen adatfolyam sem lett importálva vagy ellenőrizve. A listát a(z) %1 vagy a(z) %2 gomb tölti fel (fent, a Műveletek részben).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 454, 483
+// src/Import/DetailPage.php, row 458, 487
 "Streams" => "Adatfolyamok", // ai 2026-10
 
-// src/Import/DetailPage.php, row 463
+// src/Import/DetailPage.php, row 467
 "Records" => "Rekordok", // ai 2026-10
 
-// src/Import/DetailPage.php, row 463
+// src/Import/DetailPage.php, row 467
 "Last recorded" => "Utolsó rögzítés", // ai 2026-10
 
-// src/Import/DetailPage.php, row 463
+// src/Import/DetailPage.php, row 467
 "Source checked" => "Forrás ellenőrizve", // ai 2026-10
 
-// src/Import/DetailPage.php, row 463
+// src/Import/DetailPage.php, row 467
 "Data version" => "Adatverzió", // ai 2026-10
 
-// src/Import/DetailPage.php, row 477
+// src/Import/DetailPage.php, row 481
 "by the run started %1" => "a(z) %1-kor indított futtatás által", // ai 2026-10
 
-// src/Import/DetailPage.php, row 482
+// src/Import/DetailPage.php, row 486
 "Pages of the streams" => "Adatfolyamok oldalai", // ai 2026-10
 
-// src/Import/DetailPage.php, row 514
+// src/Import/DetailPage.php, row 518
 "Page %1 of %2" => "%1. oldal / %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 607
+// src/Import/DetailPage.php, row 611
 "The run is queued. It goes on in the background; reload the page to see how far it got." => "A futtatás sorba állítva. A háttérben folytatódik; hogy hol tart, az oldal újratöltése után látja.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 608
+// src/Import/DetailPage.php, row 612
 "The run goes on - its next step is queued." => "A futtatás folytatódik – a következő lépése a sorban várakozik.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 609
+// src/Import/DetailPage.php, row 613
 "The run is ended. What it imported stays." => "A futtatás lezárva. Amit importált, megmarad.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 611
+// src/Import/DetailPage.php, row 615
 "No such action." => "Nincs ilyen művelet.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 612
+// src/Import/DetailPage.php, row 616
 "Choose a stream of the source." => "Válassza ki a forrás egyik adatfolyamát.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 613
+// src/Import/DetailPage.php, row 617
 "At most (items) takes a whole number greater than 0, or nothing for all items (500 in a dry run)." => "A „Legfeljebb (cikk)” mezőbe 0-nál nagyobb egész számot írjon, vagy hagyja üresen az összes cikkhez (próbafuttatásban 500).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 614
+// src/Import/DetailPage.php, row 618
 // src/Import/UploadPage.php, row 204
 "Not started." => "Nem indult el.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 616
+// src/Import/DetailPage.php, row 620
 "Its last step may still be working. Try again in a few minutes." => "Az utolsó lépése talán még dolgozik. Próbálja újra néhány perc múlva.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 617
+// src/Import/DetailPage.php, row 621
 "This import no longer exists in this slice." => "Ez az importálás már nem létezik ebben a rovatban.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 619
+// src/Import/DetailPage.php, row 623
 "The run is finished already." => "A futtatás már befejeződött.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 634
+// src/Import/DetailPage.php, row 638
 "The last run stopped by an error. Continue it or End it first." => "Az utolsó futtatás hiba miatt leállt. Előbb válassza nála a „Folytatás” vagy a „Lezárás” lehetőséget.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 635
+// src/Import/DetailPage.php, row 639
 "The last run stopped by an error. The next upload replaces it once its last step has finished." => "Az utolsó futtatás hiba miatt leállt. A következő feltöltés lecseréli, amint annak utolsó lépése befejeződik.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 636
+// src/Import/DetailPage.php, row 640
 "The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Az utolsó futtatás hiba miatt leállt. Előbb válassza nála a „Folytatás” vagy a „Lezárás” lehetőséget. Az ütemezett indítás magától lezárja, a kézi indítás nem.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 639
+// src/Import/DetailPage.php, row 643
 "No step has worked on the last run for a long time. Continue it or End it first." => "Az utolsó futtatáson már régóta egyetlen lépés sem dolgozott. Előbb válassza nála a „Folytatás” vagy a „Lezárás” lehetőséget.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 640
+// src/Import/DetailPage.php, row 644
 "No step has worked on the last run for a long time. The next upload replaces it once its last step has finished." => "Az utolsó futtatáson már régóta egyetlen lépés sem dolgozott. A következő feltöltés lecseréli, amint annak utolsó lépése befejeződik.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 641
+// src/Import/DetailPage.php, row 645
 "No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Az utolsó futtatáson már régóta egyetlen lépés sem dolgozott. Előbb válassza nála a „Folytatás” vagy a „Lezárás” lehetőséget. Az ütemezett indítás magától lezárja, a kézi indítás nem.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 643
+// src/Import/DetailPage.php, row 647
 "The last step of the previous run is still finishing. Try again in a few minutes." => "Az előző futtatás utolsó lépése még befejeződik. Próbálja újra néhány perc múlva.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 648
 "Its next step is already on its way." => "A következő lépése már úton van.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 645
+// src/Import/DetailPage.php, row 649
 "The last run is still running." => "Az utolsó futtatás még fut.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 654
+// src/Import/DetailPage.php, row 658
 "Only a user who manages the feeding of the slice may run its imports." => "A rovat importálásait csak olyan felhasználó futtathatja, aki a rovat tartalomcseréjét kezeli.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 657
+// src/Import/DetailPage.php, row 661
 "The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "Az importálás definíciója nem használható – a megfeleltetése nem illik a rovathoz, vagy nem olvasható (DEFINITION).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 660
+// src/Import/DetailPage.php, row 664
 "The source has no such stream now." => "A forrásnak jelenleg nincs ilyen adatfolyama.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 661
+// src/Import/DetailPage.php, row 665
 "The code of the import source failed (SOURCE). The log of import failures has its class and line." => "Az importálás forrásának kódja hibát okozott (SOURCE). Az osztályt és a sort az importhibák naplója tartalmazza.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 662
+// src/Import/DetailPage.php, row 666
 "The first row of the file lacks columns the mapping needs." => "A fájl első sorából hiányoznak a megfeleltetéshez szükséges oszlopok.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 663
+// src/Import/DetailPage.php, row 667
 "The source did not accept the key." => "A forrás nem fogadta el a kulcsot.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 664
+// src/Import/DetailPage.php, row 668
 "The key of the source is damaged in the configuration." => "A forrás kulcsa sérült a konfigurációban.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 665
+// src/Import/DetailPage.php, row 669
 "The source could not be reached." => "A forrás nem érhető el.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 666
+// src/Import/DetailPage.php, row 670
 "The database did not store the imported items; the source is not at fault." => "Az adatbázis nem tárolta az importált cikkeket; nem a forrás a hibás.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 667
+// src/Import/DetailPage.php, row 671
 "The run is finished; it cannot go on." => "A futtatás befejeződött; nem folytatható.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 668
+// src/Import/DetailPage.php, row 672
 "The import runs only by hand, so a planned task does not start it." => "Az importálás csak kézzel indítható, ezért ütemezett feladat nem indítja el.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 669
+// src/Import/DetailPage.php, row 673
 "This import uses API keys, so only a superadmin may do this." => "Ez az importálás API-kulcsokat használ, ezért ezt csak szuperadminisztrátor teheti meg.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 671
+// src/Import/DetailPage.php, row 675
 "The import source cannot tell the versions of its streams, so there is no state of it to record." => "Az importálás forrása nem tudja megadni az adatfolyamai verzióit, így nincs rögzíthető állapota.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 672
+// src/Import/DetailPage.php, row 676
 "This import reads an uploaded file, so it starts only when a file is uploaded." => "Ez az importálás feltöltött fájlt olvas, ezért csak fájl feltöltésekor indul el.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 673
+// src/Import/DetailPage.php, row 677
 "This import does not read an uploaded file." => "Ez az importálás nem olvas feltöltött fájlt.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 674
+// src/Import/DetailPage.php, row 678
 "The file did not arrive whole, is empty or is too large." => "A fájl nem érkezett meg teljesen, üres vagy túl nagy.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 675
+// src/Import/DetailPage.php, row 679
 "The uploaded file of the run is missing." => "A futtatás feltöltött fájlja hiányzik.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 676
+// src/Import/DetailPage.php, row 680
 "The uploaded file is not in the format this import reads." => "A feltöltött fájl nem abban a formátumban van, amelyet ez az import beolvas.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 677
+// src/Import/DetailPage.php, row 681
 "The import source refused: %1" => "Az importálás forrása elutasította: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 688
+// src/Import/DetailPage.php, row 692
 "The source did not answer with the data." => "A forrás nem az adatokkal válaszolt.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 689
+// src/Import/DetailPage.php, row 693
 "The request to the source failed." => "A forráshoz intézett kérés sikertelen.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 690
+// src/Import/DetailPage.php, row 694
 "The source is not available now." => "A forrás jelenleg nem érhető el.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 706
+// src/Import/DetailPage.php, row 710
 // src/Import/RunView.php, row 189
 "No import yet" => "Még nem volt importálás", // ai 2026-10
 
-// src/Import/DetailPage.php, row 707
+// src/Import/DetailPage.php, row 711
 "Latest run: %1" => "Legutóbbi futtatás: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 713
+// src/Import/DetailPage.php, row 717
 "Since then: %1" => "Azóta: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 722
+// src/Import/DetailPage.php, row 726
 "Source: %1" => "Forrás: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 722
+// src/Import/DetailPage.php, row 726
 "this source is not available" => "ez a forrás nem érhető el", // ai 2026-10
 
-// src/Import/DetailPage.php, row 744
+// src/Import/DetailPage.php, row 748
 "First item error:" => "Az első cikkhiba:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 771
+// src/Import/DetailPage.php, row 775
 "Latest runs" => "Legutóbbi futtatások", // ai 2026-10
 
-// src/Import/DetailPage.php, row 771
+// src/Import/DetailPage.php, row 775
 "Outcomes of the latest runs, newest first" => "A legutóbbi futtatások eredményei, a legújabb elöl", // ai 2026-10
 
-// src/Import/DetailPage.php, row 772
+// src/Import/DetailPage.php, row 776
 "Newest first. A dashed circle is a run that stored nothing: a check, a dry run or a baseline. A filled square %1 is a run ended before it finished." => "A legújabb elöl. A szaggatott kör olyan futtatás, amely semmit sem tárolt: forrásellenőrzés, próbafuttatás vagy alapállapot rögzítése. A kitöltött négyzet %1 befejezés előtt lezárt futtatás.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 803
+// src/Import/DetailPage.php, row 807
 "The open run" => "A nyitott futtatás", // ai 2026-10
 
-// src/Import/DetailPage.php, row 805
+// src/Import/DetailPage.php, row 809
 "Streams done: %1 of %2." => "Kész adatfolyamok: %1 / %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 808
+// src/Import/DetailPage.php, row 812
 "Now at: %1." => "Jelenleg itt tart: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 810
+// src/Import/DetailPage.php, row 814
 "Last progress: %1." => "Utolsó előrehaladás: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 813
+// src/Import/DetailPage.php, row 817
 "Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "A feltöltött fájlból semmi több nem kerül importálásra, amíg nem intézkedik; a következő feltöltés lecseréli ezt a futtatást.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 813
+// src/Import/DetailPage.php, row 817
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Semmi több nem kerül importálásra, amíg Ön be nem avatkozik, vagy egy ütemezett feladat újra el nem indítja az importálást (ez lezárja ezt a futtatást).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 814
+// src/Import/DetailPage.php, row 818
 "Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported." => "A „Folytatás” onnan folytatja, ahol leállt, miután az okot elhárította; a „Lezárás” véglegesen leállítja, és megtartja, amit importált.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 816
+// src/Import/DetailPage.php, row 820
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run." => "Már régóta egyetlen lépés sem dolgozik rajta - ellenőrizze, hogy a cron futtatja-e a feladatsort, és hogy a körei elég hosszúak-e egy lépéshez (TOEXECUTE_ALLOWED_TIME a config.php-ban). A „Folytatás” most újra megpróbálja; a „Lezárás” végleg leállítja, és megtartja az eddig importáltakat. A következő feltöltés lecseréli ezt a futtatást.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 817
+// src/Import/DetailPage.php, row 821
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run." => "Már régóta egyetlen lépés sem dolgozott rajta – ellenőrizze, hogy a cron futtatja-e a feladatsort, és hogy a körei elég hosszúak-e egy lépéshez (TOEXECUTE_ALLOWED_TIME a config.php fájlban). A „Folytatás” most újra megpróbálja; a „Lezárás” véglegesen leállítja, és megtartja, amit importált. Az importálás ütemezett indítása lezárja, és új futtatást indít.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 818
+// src/Import/DetailPage.php, row 822
 "A step is working now." => "Egy lépés éppen dolgozik.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 820
+// src/Import/DetailPage.php, row 824
 "Waiting to try again at %1 after 1 failed try." => "Új próbálkozás %1-kor, 1 sikertelen próbálkozás után.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 821
+// src/Import/DetailPage.php, row 825
 "Waiting to try again at %1 after %2 failed tries." => "Új próbálkozás %1-kor, %2 sikertelen próbálkozás után.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 822
+// src/Import/DetailPage.php, row 826
 "Waiting to try again at %1." => "Új próbálkozás %1-kor.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 824, 1081
+// src/Import/DetailPage.php, row 828, 1087
 "Its last step may still be working." => "Az utolsó lépése talán még dolgozik.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 825
+// src/Import/DetailPage.php, row 829
 "Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once." => "Az utolsó lépése befejezés nélkül leállt. A feladatsor %1 percen belül újra megpróbálja; az „Azonnali próba” rögtön elvégzi.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 834
+// src/Import/DetailPage.php, row 838
 "Its next step waits in the task queue until %1." => "A következő lépése %1-ig a feladatsorban várakozik.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 834
+// src/Import/DetailPage.php, row 838
 "Its next step waits in the task queue." => "A következő lépése a feladatsorban várakozik.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 852
+// src/Import/DetailPage.php, row 856
 "Planned tasks start it only once Enabled is ticked (Edit in the list of imports)." => "Az „Ütemezett feladatok” csak akkor indítják el, ha be van jelölve az „Engedélyezve” (az importok listájában a „Szerkesztés” alatt).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 859
+// src/Import/DetailPage.php, row 863
 "A planned task calls it, but none has a time to start it." => "Egy ütemezett feladat hívja, de egyiknek sincs indítási időpontja.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 860
+// src/Import/DetailPage.php, row 864
 "It runs only when you start it. To run it on a schedule, add a planned task." => "Csak akkor fut, ha Ön elindítja. Az ütemezett futtatáshoz adjon hozzá egy ütemezett feladatot.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 871
+// src/Import/DetailPage.php, row 875
 "Written by hand, a planned task starts it with %1." => "Kézzel megírt ütemezett feladat ezzel indítja: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 882
+// src/Import/DetailPage.php, row 886
 "Planned tasks need the Forms permission" => "Az „Ütemezett feladatok” használatához „Űrlapok” jogosultság szükséges", // ai 2026-10
 
-// src/Import/DetailPage.php, row 886
+// src/Import/DetailPage.php, row 890
 "Planned tasks: %1" => "Ütemezett feladatok: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 887
+// src/Import/DetailPage.php, row 891
 "Planned tasks: %1, next %2" => "Ütemezett feladatok: %1, a következő: %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 889, 904
+// src/Import/DetailPage.php, row 893, 908
 "Schedule" => "Ütemezés", // ai 2026-10
 
-// src/Import/DetailPage.php, row 892
+// src/Import/DetailPage.php, row 896
 "(does not start it now)" => "(most nem indítja el)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 899
+// src/Import/DetailPage.php, row 903
 "next %1" => "következő: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 899
+// src/Import/DetailPage.php, row 903
 "no time set" => "nincs megadva időpont", // ai 2026-10
 
-// src/Import/DetailPage.php, row 900
+// src/Import/DetailPage.php, row 904
 "save the task again to let it start the import" => "mentse újra a feladatot, hogy elindíthassa az importálást", // ai 2026-10
 
-// src/Import/DetailPage.php, row 901
+// src/Import/DetailPage.php, row 905
 "queued" => "sorban áll", // ai 2026-10
 
-// src/Import/DetailPage.php, row 901
+// src/Import/DetailPage.php, row 905
 "not queued" => "nincs a sorban", // ai 2026-10
 
-// src/Import/DetailPage.php, row 919
+// src/Import/DetailPage.php, row 923
 "Import %1" => "Importálás: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 929
+// src/Import/DetailPage.php, row 933
 "mode set by an expression" => "kifejezéssel megadott mód", // ai 2026-10
 
-// src/Import/DetailPage.php, row 929
+// src/Import/DetailPage.php, row 933
 "unknown mode %1" => "ismeretlen mód: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 952, 959
+// src/Import/DetailPage.php, row 956, 963
 "Passed" => "Rendben", // ai 2026-10
 
-// src/Import/DetailPage.php, row 952, 959
+// src/Import/DetailPage.php, row 956, 963
 // src/Mailbulk/StatsView.php, row 120
 "Failed" => "Sikertelen", // ai 2026-10
 
-// src/Import/DetailPage.php, row 954
+// src/Import/DetailPage.php, row 958
 "Taken from the run list: the stream state holds no newer check result." => "A futtatások listájából átvéve: az adatfolyamok állapota nem tartalmaz újabb ellenőrzési eredményt.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 957
+// src/Import/DetailPage.php, row 961
 "The stored result cannot be read." => "A tárolt eredmény nem olvasható.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 957
+// src/Import/DetailPage.php, row 961
 "Never checked" => "Még nem volt ellenőrizve", // ai 2026-10
 
-// src/Import/DetailPage.php, row 979
+// src/Import/DetailPage.php, row 983
 "The mapping of the import cannot be read; no run starts until it is set again." => "Az importálás megfeleltetése nem olvasható; amíg újra be nem állítja, egyetlen futtatás sem indul el.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 986
+// src/Import/DetailPage.php, row 990
 "The mapping does not fit the slice; no run starts until it is fixed:" => "A megfeleltetés nem illik a rovathoz; amíg ki nem javítja, egyetlen futtatás sem indul el:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 998
+// src/Import/DetailPage.php, row 1002
 "The source is not set up yet." => "A forrás még nincs beállítva.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1034
+// src/Import/DetailPage.php, row 1040
 "No stream is known yet - run the import or check the source first." => "Még egyetlen adatfolyam sem ismert – előbb futtassa az importálást, vagy ellenőrizze a forrást.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1038
+// src/Import/DetailPage.php, row 1044
 "One stream" => "Egy adatfolyam", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1039
+// src/Import/DetailPage.php, row 1045
 "At most (items)" => "Legfeljebb (cikk)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1041
+// src/Import/DetailPage.php, row 1047
 "Dry run of the stream" => "Adatfolyam próbafuttatása", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1042
+// src/Import/DetailPage.php, row 1048
 "Run the stream" => "Adatfolyam futtatása", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1055
+// src/Import/DetailPage.php, row 1061
 "Record the versions the source has now, as if they were imported? Streams that do not change afterwards will not be imported." => "Rögzíti a forrás jelenlegi verzióit, mintha importálva lettek volna? Azokat az adatfolyamokat, amelyek ezután nem változnak, nem importálja.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1056
+// src/Import/DetailPage.php, row 1062
 "Record the current state of the source" => "A forrás jelenlegi állapotának rögzítése", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1058
+// src/Import/DetailPage.php, row 1064
 "Saves the version each stream has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Importálás nélkül elmenti, melyik verzió van most az egyes adatfolyamokon, így a „Csak a változottak” ezután csak a később változókat veszi át. Csak akkor használja, ha a forrás adatai már a rovatban vannak.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1074
+// src/Import/DetailPage.php, row 1080
 "No run is open." => "Nincs nyitott futtatás.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1080
+// src/Import/DetailPage.php, row 1086
 "Its step is working now." => "A lépése éppen dolgozik.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1084
+// src/Import/DetailPage.php, row 1090
 "Try now" => "Azonnali próba", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1094
+// src/Import/DetailPage.php, row 1100
 "End the run for good? What it imported stays; the next run starts from the beginning." => "Véglegesen lezárja a futtatást? Amit importált, megmarad; a következő futtatás elölről kezdődik.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1162
+// src/Import/DetailPage.php, row 1168
 "The first item errors (%1)" => "Az első cikkhibák (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1163, 1184
+// src/Import/DetailPage.php, row 1169, 1190
 "Job" => "Részfeladat", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1174
+// src/Import/DetailPage.php, row 1180
 "Skipped - the key came out empty (%1)" => "Kihagyva – a kulcs üres lett (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1184
+// src/Import/DetailPage.php, row 1190
 "Source value" => "Forrásbeli érték", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1194
+// src/Import/DetailPage.php, row 1200
 "The filter kept no item of 1 job." => "A szűrő 1 részfeladatból egyetlen cikket sem hagyott meg.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1194
+// src/Import/DetailPage.php, row 1200
 "The filter kept no item of %1 jobs." => "A szűrő %1 részfeladatból egyetlen cikket sem hagyott meg.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1195
+// src/Import/DetailPage.php, row 1201
 "If those items should be imported, check the filter in Mapping." => "Ha ezeket a cikkeket importálni kellene, ellenőrizze a szűrőt a „Megfeleltetés” részben.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1204
+// src/Import/DetailPage.php, row 1210
 "The source went round in 1 stream; the rest of it was skipped." => "A forrás 1 adatfolyamban körbe járt; a maradékát kihagytuk.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1204
+// src/Import/DetailPage.php, row 1210
 "The source went round in %1 streams; the rest of each was skipped." => "A forrás %1 adatfolyamban körbe járt; mindegyik maradékát kihagytuk.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1205
+// src/Import/DetailPage.php, row 1211
 "The source pages wrongly or changed its paging; check the source, then run the import again." => "A forrás hibásan lapoz, vagy megváltoztatta a lapozását; ellenőrizze a forrást, majd futtassa újra az importálást.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1220
+// src/Import/DetailPage.php, row 1226
 "Remarks of the source (%1)" => "A forrás megjegyzései (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1229
+// src/Import/DetailPage.php, row 1235
 "Remark" => "Megjegyzés", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1237
+// src/Import/DetailPage.php, row 1243
 "The dry run found no item to store." => "A próbafuttatás nem talált tárolandó cikket.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1239
+// src/Import/DetailPage.php, row 1245
 "What the dry run would store - the first %1 items" => "Amit a próbafuttatás tárolna – az első cikkek (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1268
 "Last try failed:" => "Az utolsó próbálkozás sikertelen:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1268
 "Error:" => "Hiba:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1263
+// src/Import/DetailPage.php, row 1269
 "At: %1" => "Hely: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1265
+// src/Import/DetailPage.php, row 1271
 "What to do:" => "Teendő:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1275
+// src/Import/DetailPage.php, row 1281
 "Check the address of the source in its settings, then Continue or End the run." => "Ellenőrizze a forrás címét a beállításaiban, majd válassza a futtatásnál a „Folytatás” vagy a „Lezárás” lehetőséget.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1279
+// src/Import/DetailPage.php, row 1285
 "Fix the column mapping or the file so that the missing columns exist, then run Check source again." => "Javítsa az oszlopok megfeleltetését vagy a fájlt úgy, hogy a hiányzó oszlopok létezzenek, majd futtassa újra a „Forrás ellenőrzése” műveletet.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1280
+// src/Import/DetailPage.php, row 1286
 "Check the key of the source in its settings, then run Check source." => "Ellenőrizze a forrás kulcsát a beállításaiban, majd futtassa a „Forrás ellenőrzése” műveletet.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1281
+// src/Import/DetailPage.php, row 1287
 "Enter the key of the source again in its settings, then run Check source." => "Adja meg újra a forrás kulcsát a beállításaiban, majd futtassa a „Forrás ellenőrzése” műveletet.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1282
+// src/Import/DetailPage.php, row 1288
 "The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "A forrás nem érhető el. Ellenőrizze a címét a beállításokban; ha helyes, később válassza a futtatásnál a „Folytatás” lehetőséget.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1283
+// src/Import/DetailPage.php, row 1289
 "Correct the settings of the source, then run Check source." => "Javítsa a forrás beállításait, majd futtassa a „Forrás ellenőrzése” műveletet.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1284
+// src/Import/DetailPage.php, row 1290
 "Choose a stream the source still has, then start the import again." => "Válasszon olyan adatfolyamot, amely még megvan a forrásban, majd indítsa újra az importálást.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1285
+// src/Import/DetailPage.php, row 1291
 "Check that every mapped field exists in the slice, then start the import again." => "Ellenőrizze, hogy minden megfeleltetett mező létezik-e a rovatban, majd indítsa újra az importálást.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1286
+// src/Import/DetailPage.php, row 1292
 "Look the failure up in the log of import failures, then Continue or End the run." => "Keresse meg a hibát az importhibák naplójában, majd válassza a futtatásnál a „Folytatás” vagy a „Lezárás” lehetőséget.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1287
+// src/Import/DetailPage.php, row 1293
 "Upload the file again in the right format; the next upload replaces this run." => "Töltse fel újra a fájlt a megfelelő formátumban; a következő feltöltés lecseréli ezt a futtatást.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1288
+// src/Import/DetailPage.php, row 1294
 "Continue the run later; if the database keeps refusing, tell its administrator." => "Folytassa a futtatást később; ha az adatbázis továbbra is elutasítja, szóljon az adminisztrátorának.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1302
+// src/Import/DetailPage.php, row 1308
 "full run" => "teljes futtatás", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1303
+// src/Import/DetailPage.php, row 1309
 "one stream: %1" => "egy adatfolyam: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1304
+// src/Import/DetailPage.php, row 1310
 "%1 streams" => "%1 adatfolyam", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1340
+// src/Import/DetailPage.php, row 1346
 "Baseline only" => "Csak alapállapot", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1340
+// src/Import/DetailPage.php, row 1346
 "Nothing imported yet. Run changed only takes what changes after this." => "Még semmi sincs importálva. A „Csak a változottak” az ezután bekövetkező változásokat veszi át.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1348, 1349
+// src/Import/DetailPage.php, row 1354, 1355
 "Imported with item errors" => "Importálva cikkhibákkal", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1348
+// src/Import/DetailPage.php, row 1354
 "1 item error in the run that imported it - see Runs." => "1 cikkhiba az importáló futtatásban – lásd „Futtatások”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1349
+// src/Import/DetailPage.php, row 1355
 "%1 item errors in the run that imported it - see Runs." => "Cikkhibák az importáló futtatásban: %1 – lásd „Futtatások”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1351
+// src/Import/DetailPage.php, row 1357
 "Imported" => "Importálva", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1351
+// src/Import/DetailPage.php, row 1357
 "The source was asked again after the import." => "Az importálás után a forrás újra le lett kérdezve.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1351
+// src/Import/DetailPage.php, row 1357
 "The source has not been asked since." => "A forrás azóta nem lett lekérdezve.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1355
+// src/Import/DetailPage.php, row 1361
 "Checked, not imported yet" => "Ellenőrizve, még nincs importálva", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1355
+// src/Import/DetailPage.php, row 1361
 "Run imports it; Run changed only too, as it has no version to compare." => "A „Futtatás” importálja; a „Csak a változottak” is, mivel nincs összehasonlítható verziója.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1356
+// src/Import/DetailPage.php, row 1362
 "Not seen yet" => "Még nem észlelve", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1356
+// src/Import/DetailPage.php, row 1362
 "No run has imported or checked it." => "Egyetlen futtatás sem importálta vagy ellenőrizte.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1369
+// src/Import/DetailPage.php, row 1375
 "%1 read" => "beolvasva: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1370
+// src/Import/DetailPage.php, row 1376
 "%1 new, %2 updated, %3 skipped" => "új: %1, frissítve: %2, kihagyva: %3", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1371
+// src/Import/DetailPage.php, row 1377
 "%1 unchanged" => "%1 változatlan", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1372
+// src/Import/DetailPage.php, row 1378
 "%1 filtered out" => "kiszűrve: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1373
+// src/Import/DetailPage.php, row 1379
 "dry run - nothing stored" => "próbafuttatás – semmi sincs tárolva", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1373
+// src/Import/DetailPage.php, row 1379
 "all streams of the run together" => "a futtatás összes adatfolyama együtt", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1392
+// src/Import/DetailPage.php, row 1398
 "None yet - an import records it" => "Még nincs – egy importálás rögzíti", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1393
+// src/Import/DetailPage.php, row 1399
 "None - the source gives no version" => "Nincs – a forrás nem ad meg verziót", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1446
+// src/Import/DetailPage.php, row 1452
 "took %1" => "időtartam: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1446
+// src/Import/DetailPage.php, row 1452
 "took %1, working %2" => "időtartam: %1, ebből munka: %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1452
+// src/Import/DetailPage.php, row 1458
 "%1 s" => "%1 mp", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1455
+// src/Import/DetailPage.php, row 1461
 "%1 min %2 s" => "%1 perc %2 mp", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1455, 1457
+// src/Import/DetailPage.php, row 1461, 1463
 // src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "%1 perc", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1457
+// src/Import/DetailPage.php, row 1463
 // src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "%1 óra", // ai 2026-10
 
-// src/Import/Mapping.php, row 219
+// src/Import/Mapping.php, row 232
 "The slice of the import is not available." => "Az importálás rovata nem érhető el.", // ai 2026-10
 
-// src/Import/Mapping.php, row 220
+// src/Import/Mapping.php, row 233
 "A row of the mapping uses a transformation that does not exist." => "A megfeleltetés egyik sora nem létező átalakítást használ.", // ai 2026-10
 
-// src/Import/Mapping.php, row 221
+// src/Import/Mapping.php, row 234
 "A row of the mapping has parameters its transformation does not take." => "A megfeleltetés egyik sorában olyan paraméterek vannak, amelyeket az átalakítása nem fogad el.", // ai 2026-10
 
-// src/Import/Mapping.php, row 222
+// src/Import/Mapping.php, row 235
 "The mapping fills a field the slice does not have: %1." => "A megfeleltetés olyan mezőt tölt ki, amely a rovatban nincs: %1.", // ai 2026-10
 
-// src/Import/Mapping.php, row 222
+// src/Import/Mapping.php, row 235
 "The mapping fills a field the slice does not have." => "A megfeleltetés olyan mezőt tölt ki, amely a rovatban nincs.", // ai 2026-10
 
-// src/Import/Mapping.php, row 223
+// src/Import/Mapping.php, row 236
 "The mapping fills a field an import may not set." => "A megfeleltetés olyan mezőt tölt ki, amelyet egy importálás nem állíthat be.", // ai 2026-10
 
-// src/Import/Mapping.php, row 224
+// src/Import/Mapping.php, row 237
 "Two rows of the mapping fill the same field." => "A megfeleltetés két sora ugyanazt a mezőt tölti ki.", // ai 2026-10
 
-// src/Import/Mapping.php, row 225
+// src/Import/Mapping.php, row 238
 "The mapping has no key field, so an item cannot be found again." => "A megfeleltetésnek nincs kulcsmezője, így a cikk nem található meg újra.", // ai 2026-10
 
-// src/Import/Mapping.php, row 226
+// src/Import/Mapping.php, row 240
 "A key field is not filled by the mapping." => "Egy kulcsmezőt nem tölt ki a megfeleltetés.", // ai 2026-10
 
-// src/Import/Mapping.php, row 227
+// src/Import/Mapping.php, row 241
+"The mapping does not fill the key field %1." => "A megfeleltetés nem tölti ki ezt a kulcsmezőt: %1.", // ai 2026-12
+
+// src/Import/Mapping.php, row 242
+"The mapping does not fill the key fields %1." => "A megfeleltetés nem tölti ki ezeket a kulcsmezőket: %1.", // ai 2026-12
+
+// src/Import/Mapping.php, row 244
 "The mapping has a problem." => "A megfeleltetéssel probléma van.", // ai 2026-10
 
-// src/Import/MappingEditor.php, row 436
+// src/Import/MappingEditor.php, row 448
 "Field of the slice" => "Rovat mezője", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 436
+// src/Import/MappingEditor.php, row 448
+"Taken from" => "Honnan", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 448
 "Result for the sample" => "Eredmény a mintán", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 438
+// src/Import/MappingEditor.php, row 450
 "The mapping fills no field of the slice yet. Add one below." => "A megfeleltetés még egyetlen rovatmezőt sem tölt ki. Adjon hozzá egyet lent.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 445
+// src/Import/MappingEditor.php, row 457
 "Save mapping" => "Megfeleltetés mentése", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 447
+// src/Import/MappingEditor.php, row 459
 "A dry run and the items of the sample show the saved mapping - save the changes first." => "A próbafuttatás és a minta cikkei a mentett megfeleltetést mutatják - előbb mentse a módosításokat.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 496
+// src/Import/MappingEditor.php, row 509, 536
 "do not import" => "ne importálja", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 496
+// src/Import/MappingEditor.php, row 509
 "column of the source" => "a forrás oszlopa", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 496
+// src/Import/MappingEditor.php, row 509
 "fixed text" => "rögzített szöveg", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 496
+// src/Import/MappingEditor.php, row 509
 "expression" => "kifejezés", // ai 2026-06
 
-// src/Import/MappingEditor.php, row 496
+// src/Import/MappingEditor.php, row 509
 "expression, more values" => "kifejezés, több érték", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 499
+// src/Import/MappingEditor.php, row 512
 "keep as it is" => "maradjon változatlan", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 512
+// src/Import/MappingEditor.php, row 531
 // src/Optimize/CentralTokenColumn.php, row 67
 // src/Optimize/ViewListingColumns.php, row 81
 "Column" => "Oszlop", // ai 2026-11
 
-// src/Import/MappingEditor.php, row 515
+// src/Import/MappingEditor.php, row 534
 "Split by" => "Elválasztó", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 516
+// src/Import/MappingEditor.php, row 535
 "Store as" => "Tárolás formátuma", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 516
+// src/Import/MappingEditor.php, row 535
 "text" => "szöveg", // ai 2026-06
 
-// src/Import/MappingEditor.php, row 518
+// src/Import/MappingEditor.php, row 537
+"the key" => "kulcs", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 537
+"not the key" => "nem kulcs", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 538
+"What you sent for this row does not fit the saved row, so the form shows the saved one." => "Amit ehhez a sorhoz küldött, nem illik a mentett sorhoz, ezért az űrlap a mentettet mutatja.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 540
 "From: %1" => "Mező értékének forrása: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 520
+// src/Import/MappingEditor.php, row 542
 "Key: %1" => "Kulcs: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 530
+// src/Import/MappingEditor.php, row 559
+"Saved now:" => "Jelenleg mentve:", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 568
 "Not among the columns the dry run showed. If the source has no such column, the field is emptied." => "Nincs a próbafuttatás által mutatott oszlopok között. Ha a forrásnak nincs ilyen oszlopa, a mező kiürül.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 550
+// src/Import/MappingEditor.php, row 588
 "Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them." => "Sorok, amelyeket ez az űrlap nem szerkeszt. Változatlanul mentődnek; a „Megfeleltetés visszaállítása a forrásból” lecseréli őket.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 569
+// src/Import/MappingEditor.php, row 607
 "Only insert new items; skip the existing ones" => "Csak új cikkek beszúrása; a meglévők kihagyása", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 569
+// src/Import/MappingEditor.php, row 607
 "Update existing items and insert new ones" => "Meglévő cikkek frissítése és újak beszúrása", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 569
+// src/Import/MappingEditor.php, row 607
 "Only update existing items" => "Csak a meglévő cikkek frissítése", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 574
+// src/Import/MappingEditor.php, row 612
 "As the source says" => "A forrás szerint", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 574
+// src/Import/MappingEditor.php, row 612
 "As the source says (%1)" => "A forrás szerint (%1)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 575
+// src/Import/MappingEditor.php, row 613
 "Only among active items" => "Csak az aktív cikkek között", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 576
+// src/Import/MappingEditor.php, row 614
 "Everywhere but the trash" => "Mindenhol, kivéve a Lomtárat", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 577
+// src/Import/MappingEditor.php, row 615
 "As stored: %1" => "Tárolt beállítás: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 592
+// src/Import/MappingEditor.php, row 630
 "Check before storing" => "Tárolás előtti ellenőrzés", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 596
+// src/Import/MappingEditor.php, row 645
 "What the import does with the items by the key" => "Mit tegyen az importálás a kulcs alapján talált cikkekkel", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 597
+// src/Import/MappingEditor.php, row 646
 "Where the key looks" => "A kulcs keresési helye", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 600
+// src/Import/MappingEditor.php, row 649
 "Leave out the items of the source for which this expression gives nothing or 0" => "A forrás azon cikkeinek kihagyása, amelyekre ez a kifejezés üres értéket vagy 0-t ad", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 601
+// src/Import/MappingEditor.php, row 650
 "Checks before storing (an expression each; an empty one is dropped)" => "Tárolás előtti ellenőrzések (mindegyik egy-egy kifejezés; az üres kimarad)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 602
+// src/Import/MappingEditor.php, row 651
 "Expression after a stream is imported" => "Kifejezés egy adatfolyam importálása után", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 630
+// src/Import/MappingEditor.php, row 685
 // src/Isds/Registry/Page.php, row 626
 "Choose a field" => "Válasszon mezőt", // ai 2026-11
 
-// src/Import/MappingEditor.php, row 634, 635
+// src/Import/MappingEditor.php, row 689, 690
 "Add field" => "Mező hozzáadása", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 636
+// src/Import/MappingEditor.php, row 691
 "The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet." => "A rovatnak sok mezője van, ezért csak a megfeleltetett mezők szerepelnek a listában. Egy mező hozzáadása még nem ment semmit.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 689
+// src/Import/MappingEditor.php, row 744
 "Source columns" => "A forrás oszlopai", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 693
+// src/Import/MappingEditor.php, row 748
 "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Ez az importálás feltöltött fájlt olvas, ezért itt még nincs minta a forrásból. Az alábbi oszlopok azok, amelyeket a megfeleltetés átmásol.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 694
+// src/Import/MappingEditor.php, row 749
 "The columns of the source are not known yet. A dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "A forrás oszlopai még nem ismertek. A próbafuttatás mintaértékekkel együtt beolvassa őket. A megfeleltetés nélküle is megírható, csak a felkínált oszlopok és a minta eredménye nélkül.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 705
+// src/Import/MappingEditor.php, row 760
 "Item of the newest dry run" => "A legutóbbi próbafuttatás cikke", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 707
+// src/Import/MappingEditor.php, row 762
 "The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now." => "A megfeleltetés vagy a forrás beállításai megváltoztak ezen próbafuttatás óta, ezért a látható eredmény az akkori állapotot mutatja. Futtassa újra a jelenlegi eredmény megtekintéséhez.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 724
+// src/Import/MappingEditor.php, row 779
 "(a brace in the name: it cannot be written in an expression)" => "(kapcsos zárójel a névben: kifejezésben nem írható le)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 725
+// src/Import/MappingEditor.php, row 780
 "(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)" => "(a névben szerepel a(z) %1, amelyet az AA a kifejezéseken belül használ: kifejezésben nem írható le)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 753
+// src/Import/MappingEditor.php, row 808
 "A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}." => "Egy oszlopra kattintva az bekerül abba a kifejezésbe, amelyben utoljára a kurzor volt. Az oszlop értéke szöveg: ne adja át olyan parancsoknak, amelyek a szöveget ismét sablonként olvassák, például a {expand:...} parancsnak vagy a {view...} paramétereinek.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 760
+// src/Import/MappingEditor.php, row 815
 "It would be stored." => "Tárolásra kerülne.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 761
+// src/Import/MappingEditor.php, row 816
 "It would stay unchanged: the stored item holds the same." => "Változatlan maradna: a tárolt cikk ugyanezt tartalmazza.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 762
+// src/Import/MappingEditor.php, row 817
 "It would be skipped by the store mode." => "A tárolási mód miatt kimaradna.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 763
+// src/Import/MappingEditor.php, row 818
 "It would be skipped: its key came out empty." => "Kimaradna: a kulcsa üres lett.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 764
+// src/Import/MappingEditor.php, row 819
 "It would not be stored: it failed a check before storing." => "Nem kerülne tárolásra: nem felelt meg egy tárolás előtti ellenőrzésnek.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 765
+// src/Import/MappingEditor.php, row 820
 "It would not be stored: it could not be completed for storing." => "Nem kerülne tárolásra: nem sikerült kiegészíteni a tároláshoz.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 766
+// src/Import/MappingEditor.php, row 821
 "It would not be stored: storing failed, or it is a duplicate that is skipped." => "Nem kerülne tárolásra: a tárolás nem sikerült, vagy kihagyandó duplikátum.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 767
+// src/Import/MappingEditor.php, row 822
 "It would not be stored: %1" => "Nem kerülne tárolásra: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 60
@@ -13608,7 +13671,7 @@ return [
 "The last run of an import had %1 item errors" => "Egy importálás utolsó futtatásában %1 cikkhiba volt", // ai 2026-10
 
 // src/Optimize/CheckImports.php, row 219
-"The other items were stored. The import detail lists the first errors; fix the data or the mapping and run the import again." => "A többi cikk mentésre került. Az importálás részletei felsorolják az első hibákat; javítsa az adatokat vagy a leképezést, és futtassa újra az importálást.", // ai 2026-10
+"The other items were stored. The import detail lists the first errors; fix the data or the mapping and run the import again." => "A többi cikk mentésre került. Az importálás részletei felsorolják az első hibákat; javítsa az adatokat vagy a megfeleltetést, és futtassa újra az importálást.", // ai 2026-12
 
 // src/Optimize/CheckImports.php, row 225
 "An enabled import has no planned task" => "Egy engedélyezett importáláshoz nincs ütemezett feladat", // ai 2026-10

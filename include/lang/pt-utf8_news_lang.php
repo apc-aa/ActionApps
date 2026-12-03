@@ -18,6 +18,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "The mapping was changed meanwhile, so it was not saved. The form shows what you sent: check it against the change and save again." => "A correspondência foi alterada entretanto, pelo que não foi guardada. O formulário mostra o que enviou: compare-o com a alteração e guarde novamente.", // ai 2026-12
 // "Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Repor a correspondência a partir da fonte? A correspondência, os campos-chave, o modo de gravação, a validação, a expressão após um fluxo e o filtro são substituídos pelo que a fonte fornece.", // ai 2026-10
 // "Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "Define novamente a correspondência, os campos-chave, o modo de gravação, a validação, a expressão após um fluxo e o filtro tal como a fonte os fornece para as definições guardadas. Uma nova correspondência descarta o que a importação sabia dos fluxos, pelo que a próxima execução volta a lê-los todos. É recusado enquanto houver uma execução aberta, parada por um erro ou ainda a terminar.", // ai 2026-10
 // "The views of this slice now work only inside pages." => "As vistas desta secção funcionam agora apenas dentro de páginas.", // ai 2026-11
@@ -350,7 +351,7 @@ return [
 // central/installapp.php, row 139, 140
 // central/optimize.php, row 76
 // modules/jump/modedit.php, row 91
-// src/Import/DetailPage.php, row 610
+// src/Import/DetailPage.php, row 614
 // src/Isds/Registry/Page.php, row 323
 "The form has expired; reload the page and try again." => "O formulário expirou; recarregue a página e tente novamente.", // ai 2026-10
 
@@ -1148,7 +1149,7 @@ return [
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
 // include/stringexpand.php, row 99
-// src/Import/DetailPage.php, row 1163, 1229
+// src/Import/DetailPage.php, row 1169, 1235
 // src/Optimize/CheckImports.php, row 249, 251
 "Code" => "Código", // ai 2026-06
 
@@ -1226,7 +1227,7 @@ return [
 // admin/discedit.php, row 170
 // admin/related_sel.php, row 170
 // admin/se_views.php, row 161
-// src/Import/DetailPage.php, row 399
+// src/Import/DetailPage.php, row 403
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
 "Actions" => "Ações", // ai 2026-06
@@ -1347,7 +1348,7 @@ return [
 // include/menu.php, row 192
 // include/menu_util.php, row 122
 // src/Central/FindingText.php, row 416
-// src/Import/DetailConfig.php, row 542
+// src/Import/DetailConfig.php, row 560
 // src/Module/Poll/Menu.php, row 61
 "Active" => "Ativas", // ai 2026-06
 
@@ -1730,7 +1731,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
-// src/Import/MappingEditor.php, row 436
+// src/Import/MappingEditor.php, row 448
 // src/Search/ConditionsInput.php, row 36, 64
 "Value" => "Valor", // ai 2026-06
 
@@ -1895,7 +1896,7 @@ return [
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
 // include/searchlib.php, row 136
-// src/Import/MappingEditor.php, row 513
+// src/Import/MappingEditor.php, row 532
 // src/Util/Note.php, row 63
 "Text" => "Texto", // ai 2026-06
 
@@ -1910,7 +1911,7 @@ return [
 
 // admin/se_csv_import.php, row 278
 // include/scroller.php, row 86
-// src/Import/DetailPage.php, row 515
+// src/Import/DetailPage.php, row 519
 "Next" => "Seguinte", // ai 2026-06
 
 // admin/se_csv_import2.php, row 205
@@ -1961,7 +1962,6 @@ return [
 // admin/se_csv_import2.php, row 448
 // admin/se_filters.php, row 186
 // admin/se_mapping.php, row 178
-// src/Import/MappingEditor.php, row 436
 "From" => "De", // ai 2026-06
 
 // admin/se_csv_import2.php, row 449
@@ -2057,7 +2057,7 @@ return [
 "An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "Uma importação preenche a secção com dados de outra fonte, de imediato ou por uma tarefa planeada. «Executar» inicia-a; a importação continua em segundo plano e o seu detalhe mostra o progresso.", // ai 2026-10
 
 // admin/se_dataimports.php, row 76
-// src/Import/DetailPage.php, row 618
+// src/Import/DetailPage.php, row 622
 "No such run of this import." => "Esta importação não tem essa execução.", // ai 2026-10
 
 // admin/se_dataimports.php, row 84
@@ -2093,13 +2093,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
-// src/Import/DetailConfig.php, row 542
+// src/Import/DetailConfig.php, row 560
 "Pending" => "Pendentes", // ai 2026-06
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
-// src/Import/DetailConfig.php, row 542
+// src/Import/DetailConfig.php, row 560
 "Expired" => "Expirados", // ai 2026-06
 
 // admin/se_export.php, row 134
@@ -2108,13 +2108,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
-// src/Import/DetailConfig.php, row 542
+// src/Import/DetailConfig.php, row 560
 "Holding" => "Por aprovar", // ai 2026-06
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
-// src/Import/DetailConfig.php, row 542
+// src/Import/DetailConfig.php, row 560
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Reciclagem", // ai 2026-06
 
@@ -2500,7 +2500,7 @@ return [
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
 // include/logs.php, row 641
-// src/Import/DetailConfig.php, row 553
+// src/Import/DetailConfig.php, row 571
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Parâmetros", // ai 2026-06
 
@@ -2632,8 +2632,8 @@ return [
 // admin/se_inter_import.php, row 103
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 394
-// src/Import/DetailPage.php, row 463
+// src/Import/DetailConfig.php, row 400
+// src/Import/DetailPage.php, row 467
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Util/Note.php, row 64
@@ -3025,7 +3025,7 @@ return [
 // include/formutil.php, row 1274
 // include/transformation.class.php, row 193, 382, 455, 549, 739
 // include/widget.class.php, row 664
-// src/Import/MappingEditor.php, row 516
+// src/Import/MappingEditor.php, row 535
 "HTML" => "",
 
 // admin/se_profile.php, row 231
@@ -3198,7 +3198,7 @@ return [
 "AA expression (optional)" => "Expressão AA (opcional)", // ai 2026-11
 
 // admin/se_showif.php, row 171
-// src/Import/MappingEditor.php, row 514
+// src/Import/MappingEditor.php, row 533
 // src/Optimize/ImgMeasuring.php, row 54
 "Expression" => "Expressão", // ai 2026-10
 
@@ -3486,7 +3486,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1825, 1832
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Nova", // ai 2026-06
@@ -3979,8 +3979,8 @@ return [
 "Import into this slice - whatever file says" => "Importar para esta secção - independentemente do que diz o ficheiro", // ai 2026-06
 
 // admin/sliceimp.php, row 478
-// src/Import/DetailPage.php, row 389
-// src/Import/MappingEditor.php, row 446
+// src/Import/DetailPage.php, row 393
+// src/Import/MappingEditor.php, row 458
 "Dry run" => "Execução de teste", // ai 2026-06
 
 // admin/sliceimp.php, row 480
@@ -4370,7 +4370,7 @@ return [
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 97
-// src/Import/DetailConfig.php, row 580
+// src/Import/DetailConfig.php, row 598
 "Filter" => "Filtro", // ai 2026-06
 
 // admin/write_mail.php, row 203
@@ -4639,7 +4639,7 @@ return [
 // include/feeding.php, row 452, 488
 // include/logs.php, row 1218
 // src/Import/Definition.php, row 90, 120
-// src/Import/DetailConfig.php, row 279, 293
+// src/Import/DetailConfig.php, row 285, 299
 // src/Optimize/CheckImports.php, row 186, 188
 // src/Widget/RichtextMarkup.php, row 84
 "Source" => "Fonte", // ai 2026-06
@@ -5149,13 +5149,13 @@ return [
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 312
-// src/Import/DetailPage.php, row 1075, 1084
+// src/Import/DetailPage.php, row 1081, 1090
 // src/Mailbulk/Gate.php, row 468
 "Continue" => "Continuar", // ai 2026-06
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 313
-// src/Import/DetailPage.php, row 1095
+// src/Import/DetailPage.php, row 1101
 "End" => "Terminar", // ai 2026-10
 
 // central/installapp.php, row 1437, 1472
@@ -5244,7 +5244,7 @@ return [
 
 // central/optimize.php, row 276
 // include/logs.php, row 802
-// src/Import/DetailPage.php, row 415
+// src/Import/DetailPage.php, row 419
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
 // src/Optimize/CheckInstallRuns.php, row 54
@@ -5276,7 +5276,7 @@ return [
 
 // central/optimize.php, row 319
 // include/logs.php, row 1100
-// src/Import/DetailPage.php, row 1163
+// src/Import/DetailPage.php, row 1169
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Mensagem", // ai 2026-06
 
@@ -6958,7 +6958,7 @@ return [
 "Checks" => "Verificações", // ai 2026-10
 
 // include/logs.php, row 800, 831
-// src/Import/DetailPage.php, row 386, 453, 926
+// src/Import/DetailPage.php, row 390, 457, 930
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 // src/Optimize/CheckMailbulkRuns.php, row 90
@@ -7074,7 +7074,7 @@ return [
 "Errors" => "Erros", // ai 2026-06
 
 // include/logs.php, row 1245
-// src/Import/DetailPage.php, row 415
+// src/Import/DetailPage.php, row 419
 "Outcome" => "Resultado", // ai 2026-06
 
 // include/logs.php, row 1261
@@ -7189,7 +7189,7 @@ return [
 
 // include/menu.php, row 159
 // src/Import/Definition.php, row 92
-// src/Import/DetailConfig.php, row 476, 485
+// src/Import/DetailConfig.php, row 485, 494
 "Mapping" => "Correspondência", // ai 2026-06
 
 // include/menu.php, row 160
@@ -7407,7 +7407,7 @@ return [
 "Collapse / expand menu" => "Recolher / expandir menu", // ai 2026-06
 
 // include/metabase.class.php, row 1638
-// src/Import/MappingEditor.php, row 599
+// src/Import/MappingEditor.php, row 648
 "More" => "Mais", // ai 2026-06
 
 // include/mlx.php, row 385
@@ -7457,7 +7457,7 @@ return [
 "Array returned" => "Devolvida uma matriz", // ai 2026-06
 
 // include/scroller.php, row 87
-// src/Import/DetailPage.php, row 513
+// src/Import/DetailPage.php, row 517
 "Previous" => "Anterior", // ai 2026-06
 
 // include/scroller.php, row 306
@@ -8101,7 +8101,7 @@ return [
 "No translations specified." => "Não foram indicadas traduções.", // ai 2026-06
 
 // include/transformation.class.php, row 741
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 "Unchanged" => "Inalterado", // ai 2026-06
 
 // include/transformation.class.php, row 758
@@ -9775,8 +9775,32 @@ return [
 // src/IO/Grabber/CSV.php, row 96
 "Delimiter of fields" => "Delimitador de campos", // ai 2026-06
 
+// src/IO/Grabber/CSV.php, row 99
+"comma" => "vírgula", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 100
+"semicolon" => "ponto e vírgula", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 101
+"tab character" => "carácter de tabulação", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 102
+"vertical bar" => "barra vertical", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 103
+"tilde" => "til", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 104
+"another character" => "outro carácter", // ai 2026-12
+
 // src/IO/Grabber/CSV.php, row 107
 "Enclosure" => "Carácter de delimitação (enclosure)", // ai 2026-06
+
+// src/IO/Grabber/CSV.php, row 109
+"double quote" => "aspas duplas", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 109
+"single quote" => "aspas simples", // ai 2026-12
 
 // src/IO/Grabber/CSV.php, row 111
 "Use first row as field names" => "Usar a primeira linha como nomes de campos", // ai 2026-06
@@ -9946,19 +9970,19 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "Sem permissões - nenhum utilizador está autenticado. Tente iniciar sessão novamente, por favor.", // ai 2026-06
 
 // src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 575
+// src/Import/DetailConfig.php, row 593
 "Key fields" => "Campos-chave", // ai 2026-10
 
 // src/Import/Definition.php, row 94
-// src/Import/DetailConfig.php, row 577
+// src/Import/DetailConfig.php, row 595
 "Store mode" => "Modo de gravação", // ai 2026-10
 
 // src/Import/Definition.php, row 95
-// src/Import/DetailConfig.php, row 578
+// src/Import/DetailConfig.php, row 596
 "Validation" => "Validação", // ai 2026-10
 
 // src/Import/Definition.php, row 96
-// src/Import/DetailConfig.php, row 579
+// src/Import/DetailConfig.php, row 597
 "After a stream" => "Após um fluxo", // ai 2026-10
 
 // src/Import/Definition.php, row 98
@@ -9969,7 +9993,7 @@ return [
 "Mapping edited" => "Correspondência editada manualmente", // ai 2026-12
 
 // src/Import/Definition.php, row 100
-// src/Import/DetailConfig.php, row 576
+// src/Import/DetailConfig.php, row 594
 "Key looks in" => "Chave procura em", // ai 2026-12
 
 // src/Import/Definition.php, row 120
@@ -9982,7 +10006,7 @@ return [
 "Next plan" => "Próxima execução", // ai 2026-10
 
 // src/Import/Definition.php, row 378
-// src/Import/DetailPage.php, row 852, 858
+// src/Import/DetailPage.php, row 856, 862
 "Not planned" => "Não planeado", // ai 2026-10
 
 // src/Import/Definition.php, row 381
@@ -10001,7 +10025,7 @@ return [
 "Change the source in the import detail." => "Altere a origem no detalhe da importação.", // ai 2026-10
 
 // src/Import/Definition.php, row 457
-// src/Import/DetailPage.php, row 655
+// src/Import/DetailPage.php, row 659
 "Imports cannot run here: their database tables (object_text, toexecute) do not support transactions (InnoDB)." => "As importações não podem ser executadas aqui: as suas tabelas da base de dados (object_text, toexecute) não suportam transações (InnoDB).", // ai 2026-10
 
 // src/Import/Definition.php, row 466
@@ -10026,7 +10050,7 @@ return [
 "The import was not saved - it is not an import of this slice." => "A importação não foi guardada - não é uma importação desta secção.", // ai 2026-10
 
 // src/Import/Definition.php, row 495
-// src/Import/DetailPage.php, row 656
+// src/Import/DetailPage.php, row 660
 "The import source is not available." => "A origem da importação não está disponível.", // ai 2026-10
 
 // src/Import/Definition.php, row 496
@@ -10036,14 +10060,14 @@ return [
 "The mapping of the import does not fit the slice." => "A correspondência da importação não se ajusta à secção.", // ai 2026-10
 
 // src/Import/Definition.php, row 498
-// src/Import/DetailPage.php, row 658
+// src/Import/DetailPage.php, row 662
 "A setting of the import source is not valid." => "Uma definição da origem da importação não é válida.", // ai 2026-10
 
 // src/Import/Definition.php, row 498
 "The setting \"%1\" of the import source is not valid." => "A definição \"%1\" da origem da importação não é válida.", // ai 2026-10
 
 // src/Import/Definition.php, row 499
-// src/Import/DetailPage.php, row 659
+// src/Import/DetailPage.php, row 663
 "The settings name a slice whose feeding you do not manage." => "As definições indicam uma secção cuja partilha de conteúdos não gere.", // ai 2026-10
 
 // src/Import/Definition.php, row 499
@@ -10119,7 +10143,7 @@ return [
 "Renamed at the source" => "Renomeado na fonte", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141, 170
-// src/Import/DetailPage.php, row 463, 1163, 1184
+// src/Import/DetailPage.php, row 467, 1169, 1190
 "Stream" => "Fluxo", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141
@@ -10135,12 +10159,12 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Entradas desta página que não podem ser adicionadas nem atualizadas (%1): %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 394
-// src/Import/MappingEditor.php, row 436
+// src/Import/DetailConfig.php, row 400
+// src/Import/MappingEditor.php, row 448
 "Key" => "Chave", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 "Updated" => "Atualizado", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -10198,938 +10222,977 @@ return [
 "The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again. What the import knew of the streams stays." => "A correspondência já é a fornecida pela fonte, pelo que apenas foi removida a sua marca de correspondência editada manualmente: novas definições da fonte voltarão a alterá-la. O que a importação sabia dos fluxos mantém-se.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 208
-"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "A correspondência foi novamente definida a partir da fonte. O que a importação sabia dos fluxos - versões, horas de importação e a última verificação da fonte - foi descartado, pelo que a próxima execução volta a lê-los todos.", // ai 2026-10
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped. What the import knew of the streams stays." => "A correspondência já é tal como a fonte a fornece, pelo que só foi retirada a sua marca de correspondência editada manualmente. O que a importação sabia dos fluxos mantém-se.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 209
+"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "A correspondência foi novamente definida a partir da fonte. O que a importação sabia dos fluxos - versões, horas de importação e a última verificação da fonte - foi descartado, pelo que a próxima execução volta a lê-los todos.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 211
 "The mapping is the same as the source gives - nothing changed." => "A correspondência é igual à fornecida pela fonte - nada mudou.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 210, 211
+// src/Import/DetailConfig.php, row 212, 213
 "The mapping was not reset:" => "A correspondência não foi reposta:", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 212
+// src/Import/DetailConfig.php, row 215
+"The mapping is saved. What the import knew of the streams is dropped, so the next run reads them all again." => "A correspondência foi guardada. O que a importação sabia dos fluxos foi descartado, pelo que a próxima execução volta a lê-los todos.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 216
 "The mapping is saved. New settings of the source no longer change it. What the import knew of the streams is dropped, so the next run reads them all again." => "A correspondência foi guardada. Novas definições da fonte já não a alteram. O que a importação sabia dos fluxos foi descartado, pelo que a próxima execução volta a lê-los todos.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 213
+// src/Import/DetailConfig.php, row 217
 "The mapping is the same as stored - nothing changed." => "A correspondência é igual à guardada - nada mudou.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 217
+// src/Import/DetailConfig.php, row 221
 "The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended, and what the import knew of the streams is dropped." => "As definições foram guardadas; a correspondência editada manualmente mantém-se como está. Se havia uma execução aberta, foi terminada, e o que a importação sabia dos fluxos foi descartado.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 218
+// src/Import/DetailConfig.php, row 222
 "The settings are saved and the mapping is set again from the source. If a run was open, it is ended, and what the import knew of the streams is dropped." => "As definições foram guardadas e a correspondência foi novamente definida a partir da fonte. Se havia uma execução aberta, foi terminada, e o que a importação sabia dos fluxos foi descartado.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 219
+// src/Import/DetailConfig.php, row 223
 "The settings are the same as stored - nothing changed." => "As definições são iguais às guardadas - nada mudou.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 220
+// src/Import/DetailConfig.php, row 224
 // src/Isds/Registry/Page.php, row 326
 "The settings were not saved:" => "As definições não foram guardadas:", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 222
+// src/Import/DetailConfig.php, row 226
 "Choose a source." => "Escolha uma origem.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 232
-"The mapping was changed meanwhile, so it was not saved. The form shows what you sent: check it against the change and save again." => "A correspondência foi alterada entretanto, pelo que não foi guardada. O formulário mostra o que enviou: compare-o com a alteração e guarde novamente.", // ai 2026-12
+// src/Import/DetailConfig.php, row 237
+"The form did not say which mapping it was made from, so nothing was saved. Check it and save again." => "O formulário não indicava de que correspondência partiu, pelo que nada foi guardado. Verifique-o e guarde novamente.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 233, 234
+// src/Import/DetailConfig.php, row 238
+"The mapping was changed meanwhile, so it was not saved. The form shows what you sent; where it differs from what is saved now, the saved value is shown under it. Check them and save again." => "A correspondência foi alterada entretanto, pelo que não foi guardada. O formulário mostra o que enviou; onde difere do que está atualmente guardado, o valor guardado aparece por baixo. Verifique-os e guarde novamente.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 239, 240
 "The mapping was not saved:" => "A correspondência não foi guardada:", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 233
+// src/Import/DetailConfig.php, row 239
 "The form keeps what you sent." => "O formulário mantém o que enviou.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 245, 269
+// src/Import/DetailConfig.php, row 251, 275
 "Settings of the source" => "Definições da fonte", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 249
+// src/Import/DetailConfig.php, row 255
 "Planned starts still run with the stored settings; to run the import by hand, change them in %1 below." => "As execuções planeadas continuam a usar as definições guardadas; para executar a importação manualmente, altere-as em %1 abaixo.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 251
+// src/Import/DetailConfig.php, row 257
 "Change the settings or the source in %1 below." => "Altere as definições ou a fonte em %1 abaixo.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 279
+// src/Import/DetailConfig.php, row 285
 "No other source is available." => "Não há outra fonte disponível.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 283
+// src/Import/DetailConfig.php, row 289
 "(current)" => "(atual)", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 294
+// src/Import/DetailConfig.php, row 300
 "Show its settings" => "Mostrar as definições", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 295
+// src/Import/DetailConfig.php, row 301
 "Keep the current source" => "Manter a fonte atual", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 304
+// src/Import/DetailConfig.php, row 310
 "This source is not available, so its settings cannot be shown. Choose another source above." => "Esta fonte não está disponível, pelo que as suas definições não podem ser mostradas. Escolha outra fonte acima.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 312
+// src/Import/DetailConfig.php, row 318
 "The stored settings cannot be read; saving the form stores them again." => "Não é possível ler as definições guardadas; ao guardar o formulário, são guardadas de novo.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 317
+// src/Import/DetailConfig.php, row 323
 "The source did not describe its settings, so they cannot be changed now." => "A fonte não descreveu as suas definições, pelo que não podem ser alteradas agora.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 322
+// src/Import/DetailConfig.php, row 328
 "You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source." => "Está a mudar a fonte de %1 para %2. Guardar termina a execução aberta, descarta o que a importação sabe dos fluxos e do catálogo e adota a correspondência da nova fonte.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 323
+// src/Import/DetailConfig.php, row 329
 "Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source." => "Mudar a fonte? A execução aberta termina, o que a importação sabe dos fluxos é descartado e a correspondência passa a vir da nova fonte.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 324
+// src/Import/DetailConfig.php, row 330
 "Change the source and save" => "Mudar a fonte e guardar", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 326
+// src/Import/DetailConfig.php, row 332
 "The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\". Saving changed settings ends the open run and drops what the import knows of the streams and the catalog. Unchanged settings change nothing." => "A correspondência foi editada manualmente, pelo que as definições já não a alteram - só são usadas para a correspondência por «Repor correspondência da fonte». Guardar definições alteradas termina a execução aberta e descarta o que a importação sabe dos fluxos e do catálogo. Definições inalteradas não alteram nada.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 327
+// src/Import/DetailConfig.php, row 333
 "Save the settings? If they changed, the open run ends and what the import knows of the streams is dropped; the mapping edited by hand stays." => "Guardar as definições? Se tiverem mudado, a execução aberta termina e o que a importação sabe dos fluxos é descartado; a correspondência editada manualmente mantém-se.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 328, 332
+// src/Import/DetailConfig.php, row 334, 338
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Guardar as definições", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 330
+// src/Import/DetailConfig.php, row 336
 "Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "Guardar definições alteradas termina a execução aberta, descarta o que a importação sabe dos fluxos e do catálogo e define novamente a correspondência a partir da fonte. Definições inalteradas não mudam nada.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 331
+// src/Import/DetailConfig.php, row 337
 "Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "Guardar as definições? Se foram alteradas, a execução aberta termina, o que a importação sabe dos fluxos é descartado e a correspondência é novamente definida a partir da fonte.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 375
+// src/Import/DetailConfig.php, row 381
 "The source has no settings." => "A fonte não tem definições.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 386
+// src/Import/DetailConfig.php, row 392
 "Keys" => "Chaves", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 388
+// src/Import/DetailConfig.php, row 394
 "The source did not say which keys it needs." => "A fonte não indicou de que chaves precisa.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 391
+// src/Import/DetailConfig.php, row 397
 "The source needs no key." => "A fonte não precisa de chave.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 394
+// src/Import/DetailConfig.php, row 400
 // src/Widget/Widget.php, row 871
 "Hint" => "Sugestão", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 400
+// src/Import/DetailConfig.php, row 406
 "Key is set" => "Chave definida", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 401
+// src/Import/DetailConfig.php, row 407
 "Key is damaged" => "Chave danificada", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 402
+// src/Import/DetailConfig.php, row 408
 "Key is missing" => "Chave em falta", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 408
+// src/Import/DetailConfig.php, row 414
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "O administrador do servidor define as chaves em config.php, nunca aqui. Sem a sua chave, a fonte falha quando precisa dela; uma chave danificada contém uma quebra de linha e nunca é enviada.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 430
+// src/Import/DetailConfig.php, row 436
 "define one of %1 in config.php" => "defina uma de %1 em config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 464
+// src/Import/DetailConfig.php, row 471
+"The mapping was edited by hand." => "A correspondência foi editada manualmente.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 471
+"The mapping is as the source gives it." => "A correspondência é tal como a fonte a fornece.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 472
 "The mapping was edited by hand, so new settings of the source no longer change it." => "A correspondência foi editada manualmente, pelo que novas definições da fonte já não a alteram.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 465
+// src/Import/DetailConfig.php, row 473
 "The mapping is as the source gives it for the stored settings." => "A correspondência é a fornecida pela fonte para as definições guardadas.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 480
+// src/Import/DetailConfig.php, row 489
 "The mapping of the import cannot be read. Reset it from the source." => "Não é possível ler a correspondência da importação. Reponha-a a partir da fonte.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 483
-// src/Import/MappingEditor.php, row 448
+// src/Import/DetailConfig.php, row 492
+// src/Import/MappingEditor.php, row 460
 "Reset mapping from the source" => "Repor correspondência da fonte", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 491
+// src/Import/DetailConfig.php, row 500
 "Reset the mapping from the source? The mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Repor a correspondência a partir da fonte? A correspondência, os campos-chave, onde a chave procura, o modo de gravação, a validação, a expressão após um fluxo e o filtro são substituídos pelo que a fonte fornece.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 496
+// src/Import/DetailConfig.php, row 506
 "Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "«Repor correspondência da fonte» volta a definir a correspondência, os campos-chave, onde a chave procura, o modo de gravação, a validação, a expressão após um fluxo e o filtro tal como a fonte os fornece para as definições guardadas. Uma nova correspondência descarta o que a importação sabia dos fluxos, pelo que a próxima execução volta a lê-los todos. Guardar ou repor é recusado enquanto uma execução estiver aberta, parada por um erro ou ainda a terminar.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 540
+// src/Import/DetailConfig.php, row 507
+"Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "«Repor correspondência da fonte» volta a definir a correspondência, os campos-chave, onde a chave procura, o modo de gravação, a validação, a expressão após um fluxo e o filtro tal como a fonte os fornece. Uma nova correspondência descarta o que a importação sabia dos fluxos, pelo que a próxima execução volta a lê-los todos. Guardar ou repor é recusado enquanto uma execução estiver aberta, parada por um erro ou ainda a terminar.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 558
 "as the source says" => "conforme a fonte indica", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 550
+// src/Import/DetailConfig.php, row 568
 "The mapping has no rows." => "A correspondência não tem linhas.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 553
+// src/Import/DetailConfig.php, row 571
 "Target" => "Destino", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 553
+// src/Import/DetailConfig.php, row 571
 "Transformation" => "Transformação", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 563
-// src/Import/MappingEditor.php, row 547
+// src/Import/DetailConfig.php, row 581
+// src/Import/MappingEditor.php, row 585
 "the field the job parameter names" => "o campo indicado pelo parâmetro da tarefa", // ai 2026-10
 
 // src/Import/DetailPage.php, row 289
 "The action failed. The log of import failures has its cause." => "A ação falhou. A causa está no registo de falhas de importação.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 355
+// src/Import/DetailPage.php, row 359
 "This page is out of date – reload it." => "Esta página está desatualizada – recarregue-a.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 368
+// src/Import/DetailPage.php, row 372
 "Last import" => "Última importação", // ai 2026-10
 
-// src/Import/DetailPage.php, row 369
+// src/Import/DetailPage.php, row 373
 "Next start" => "Próximo início", // ai 2026-10
 
-// src/Import/DetailPage.php, row 370
+// src/Import/DetailPage.php, row 374
 "Last check of the source" => "Última verificação da fonte", // ai 2026-10
 
-// src/Import/DetailPage.php, row 376
+// src/Import/DetailPage.php, row 380
 "Overview" => "Visão geral", // ai 2026-10
 
-// src/Import/DetailPage.php, row 386
+// src/Import/DetailPage.php, row 390
 "Imports every stream." => "Importa todos os fluxos.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 387, 927
+// src/Import/DetailPage.php, row 391, 931
 "Run changed only" => "Executar só alterados", // ai 2026-10
 
-// src/Import/DetailPage.php, row 387
+// src/Import/DetailPage.php, row 391
 "Skips the streams the source says did not change." => "Ignora os fluxos que, segundo a fonte, não mudaram.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 388, 453, 928
+// src/Import/DetailPage.php, row 392, 457, 932
 "Check source" => "Verificar origem", // ai 2026-10
 
-// src/Import/DetailPage.php, row 388
+// src/Import/DetailPage.php, row 392
 "Asks the source whether it works. Stores nothing." => "Pergunta à fonte se funciona. Não guarda nada.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 389
+// src/Import/DetailPage.php, row 393
 "Reads up to 500 items and shows what it would store. Stores nothing." => "Lê até 500 artigos e mostra o que guardaria. Não guarda nada.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 395
+// src/Import/DetailPage.php, row 399
 "More actions" => "Mais ações", // ai 2026-10
 
-// src/Import/DetailPage.php, row 413, 438
+// src/Import/DetailPage.php, row 417, 442
 "Runs" => "Execuções", // ai 2026-10
 
-// src/Import/DetailPage.php, row 413
+// src/Import/DetailPage.php, row 417
 "No run yet." => "Ainda sem execuções.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415, 792
+// src/Import/DetailPage.php, row 419, 796
 "Took" => "Duração", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 "Read" => "Lidos", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Ignorados", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 "Filtered out" => "Filtrados", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415, 786
+// src/Import/DetailPage.php, row 419, 790
 "Item errors" => "Erros de artigos", // ai 2026-10
 
-// src/Import/DetailPage.php, row 428
+// src/Import/DetailPage.php, row 432
 "working %1" => "dos quais %1 de trabalho efetivo", // ai 2026-10
 
-// src/Import/DetailPage.php, row 452
+// src/Import/DetailPage.php, row 456
 "The stored state of the streams cannot be read." => "Não é possível ler o estado guardado dos fluxos.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 453
+// src/Import/DetailPage.php, row 457
 "No stream has been imported or checked yet. %1 or %2 (Actions, above) fills this list." => "Ainda nenhum fluxo foi importado ou verificado. %1 ou %2 (Ações, acima) preenche esta lista.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 454, 483
+// src/Import/DetailPage.php, row 458, 487
 "Streams" => "Fluxos", // ai 2026-10
 
-// src/Import/DetailPage.php, row 463
+// src/Import/DetailPage.php, row 467
 "Records" => "Registos", // ai 2026-10
 
-// src/Import/DetailPage.php, row 463
+// src/Import/DetailPage.php, row 467
 "Last recorded" => "Último registo", // ai 2026-10
 
-// src/Import/DetailPage.php, row 463
+// src/Import/DetailPage.php, row 467
 "Source checked" => "Origem verificada", // ai 2026-10
 
-// src/Import/DetailPage.php, row 463
+// src/Import/DetailPage.php, row 467
 "Data version" => "Versão dos dados", // ai 2026-10
 
-// src/Import/DetailPage.php, row 477
+// src/Import/DetailPage.php, row 481
 "by the run started %1" => "pela execução iniciada em %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 482
+// src/Import/DetailPage.php, row 486
 "Pages of the streams" => "Páginas dos fluxos", // ai 2026-10
 
-// src/Import/DetailPage.php, row 514
+// src/Import/DetailPage.php, row 518
 "Page %1 of %2" => "Página %1 de %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 607
+// src/Import/DetailPage.php, row 611
 "The run is queued. It goes on in the background; reload the page to see how far it got." => "A execução foi colocada na fila. Continua em segundo plano; recarregue a página para ver até onde chegou.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 608
+// src/Import/DetailPage.php, row 612
 "The run goes on - its next step is queued." => "A execução continua - o seu próximo passo está na fila.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 609
+// src/Import/DetailPage.php, row 613
 "The run is ended. What it imported stays." => "A execução foi terminada. O que importou mantém-se.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 611
+// src/Import/DetailPage.php, row 615
 "No such action." => "Ação inexistente.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 612
+// src/Import/DetailPage.php, row 616
 "Choose a stream of the source." => "Escolha um fluxo da fonte.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 613
+// src/Import/DetailPage.php, row 617
 "At most (items) takes a whole number greater than 0, or nothing for all items (500 in a dry run)." => "«No máximo (artigos)» aceita um número inteiro maior que 0, ou vazio para todos os artigos (500 numa execução de teste).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 614
+// src/Import/DetailPage.php, row 618
 // src/Import/UploadPage.php, row 204
 "Not started." => "Não iniciado.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 616
+// src/Import/DetailPage.php, row 620
 "Its last step may still be working. Try again in a few minutes." => "O seu último passo pode ainda estar a decorrer. Tente novamente dentro de alguns minutos.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 617
+// src/Import/DetailPage.php, row 621
 "This import no longer exists in this slice." => "Esta importação já não existe nesta secção.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 619
+// src/Import/DetailPage.php, row 623
 "The run is finished already." => "A execução já está concluída.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 634
+// src/Import/DetailPage.php, row 638
 "The last run stopped by an error. Continue it or End it first." => "A última execução parou devido a um erro. Primeiro escolha «Continuar» ou «Terminar».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 635
+// src/Import/DetailPage.php, row 639
 "The last run stopped by an error. The next upload replaces it once its last step has finished." => "A última execução parou devido a um erro. O próximo carregamento substitui-a assim que o último passo desta terminar.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 636
+// src/Import/DetailPage.php, row 640
 "The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "A última execução parou devido a um erro. Primeiro escolha «Continuar» ou «Terminar». Um início planeado termina-a automaticamente; um início manual não.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 639
+// src/Import/DetailPage.php, row 643
 "No step has worked on the last run for a long time. Continue it or End it first." => "Há muito tempo que nenhum passo trabalha na última execução. Primeiro escolha «Continuar» ou «Terminar».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 640
+// src/Import/DetailPage.php, row 644
 "No step has worked on the last run for a long time. The next upload replaces it once its last step has finished." => "Há muito tempo que nenhum passo trabalha na última execução. O próximo carregamento substitui-a assim que o último passo desta terminar.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 641
+// src/Import/DetailPage.php, row 645
 "No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Há muito tempo que nenhum passo trabalha na última execução. Primeiro escolha «Continuar» ou «Terminar». Um início planeado termina-a automaticamente; um início manual não.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 643
+// src/Import/DetailPage.php, row 647
 "The last step of the previous run is still finishing. Try again in a few minutes." => "O último passo da execução anterior ainda está a terminar. Tente novamente dentro de alguns minutos.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 648
 "Its next step is already on its way." => "O seu próximo passo já está a caminho.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 645
+// src/Import/DetailPage.php, row 649
 "The last run is still running." => "A última execução ainda está a decorrer.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 654
+// src/Import/DetailPage.php, row 658
 "Only a user who manages the feeding of the slice may run its imports." => "Só um utilizador que gere a partilha de conteúdos da secção pode executar as suas importações.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 657
+// src/Import/DetailPage.php, row 661
 "The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "A definição da importação não pode ser usada - a sua correspondência não se ajusta à secção ou não pode ser lida (DEFINITION).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 660
+// src/Import/DetailPage.php, row 664
 "The source has no such stream now." => "A fonte já não tem esse fluxo.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 661
+// src/Import/DetailPage.php, row 665
 "The code of the import source failed (SOURCE). The log of import failures has its class and line." => "O código da fonte da importação falhou (SOURCE). A classe e a linha estão no registo de falhas de importação.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 662
+// src/Import/DetailPage.php, row 666
 "The first row of the file lacks columns the mapping needs." => "A primeira linha do ficheiro não tem colunas de que a correspondência precisa.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 663
+// src/Import/DetailPage.php, row 667
 "The source did not accept the key." => "A fonte não aceitou a chave.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 664
+// src/Import/DetailPage.php, row 668
 "The key of the source is damaged in the configuration." => "A chave da fonte está danificada na configuração.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 665
+// src/Import/DetailPage.php, row 669
 "The source could not be reached." => "Não foi possível contactar a fonte.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 666
+// src/Import/DetailPage.php, row 670
 "The database did not store the imported items; the source is not at fault." => "A base de dados não guardou os artigos importados; a origem não tem culpa.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 667
+// src/Import/DetailPage.php, row 671
 "The run is finished; it cannot go on." => "A execução está concluída; não pode continuar.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 668
+// src/Import/DetailPage.php, row 672
 "The import runs only by hand, so a planned task does not start it." => "A importação só é executada manualmente, pelo que uma tarefa planeada não a inicia.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 669
+// src/Import/DetailPage.php, row 673
 "This import uses API keys, so only a superadmin may do this." => "Esta importação usa chaves de API, por isso só um superadministrador o pode fazer.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 671
+// src/Import/DetailPage.php, row 675
 "The import source cannot tell the versions of its streams, so there is no state of it to record." => "A fonte da importação não consegue indicar as versões dos seus fluxos, pelo que não há estado a registar.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 672
+// src/Import/DetailPage.php, row 676
 "This import reads an uploaded file, so it starts only when a file is uploaded." => "Esta importação lê um ficheiro carregado, por isso só começa quando é carregado um ficheiro.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 673
+// src/Import/DetailPage.php, row 677
 "This import does not read an uploaded file." => "Esta importação não lê ficheiros carregados.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 674
+// src/Import/DetailPage.php, row 678
 "The file did not arrive whole, is empty or is too large." => "O ficheiro não chegou completo, está vazio ou é demasiado grande.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 675
+// src/Import/DetailPage.php, row 679
 "The uploaded file of the run is missing." => "Falta o ficheiro carregado da execução.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 676
+// src/Import/DetailPage.php, row 680
 "The uploaded file is not in the format this import reads." => "O ficheiro carregado não está no formato que esta importação lê.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 677
+// src/Import/DetailPage.php, row 681
 "The import source refused: %1" => "A fonte da importação recusou: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 688
+// src/Import/DetailPage.php, row 692
 "The source did not answer with the data." => "A origem não devolveu os dados esperados.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 689
+// src/Import/DetailPage.php, row 693
 "The request to the source failed." => "O pedido à fonte falhou.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 690
+// src/Import/DetailPage.php, row 694
 "The source is not available now." => "A fonte não está disponível agora.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 706
+// src/Import/DetailPage.php, row 710
 // src/Import/RunView.php, row 189
 "No import yet" => "Ainda sem importações", // ai 2026-10
 
-// src/Import/DetailPage.php, row 707
+// src/Import/DetailPage.php, row 711
 "Latest run: %1" => "Última execução: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 713
+// src/Import/DetailPage.php, row 717
 "Since then: %1" => "Desde então: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 722
+// src/Import/DetailPage.php, row 726
 "Source: %1" => "Origem: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 722
+// src/Import/DetailPage.php, row 726
 "this source is not available" => "esta fonte não está disponível", // ai 2026-10
 
-// src/Import/DetailPage.php, row 744
+// src/Import/DetailPage.php, row 748
 "First item error:" => "Primeiro erro de artigo:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 771
+// src/Import/DetailPage.php, row 775
 "Latest runs" => "Últimas execuções", // ai 2026-10
 
-// src/Import/DetailPage.php, row 771
+// src/Import/DetailPage.php, row 775
 "Outcomes of the latest runs, newest first" => "Resultados das últimas execuções, mais recentes primeiro", // ai 2026-10
 
-// src/Import/DetailPage.php, row 772
+// src/Import/DetailPage.php, row 776
 "Newest first. A dashed circle is a run that stored nothing: a check, a dry run or a baseline. A filled square %1 is a run ended before it finished." => "Mais recentes primeiro. Um círculo tracejado é uma execução que não guardou nada: uma verificação, uma execução de teste ou um registo do estado. Um quadrado cheio %1 é uma execução terminada antes de concluir.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 803
+// src/Import/DetailPage.php, row 807
 "The open run" => "A execução aberta", // ai 2026-10
 
-// src/Import/DetailPage.php, row 805
+// src/Import/DetailPage.php, row 809
 "Streams done: %1 of %2." => "Fluxos concluídos: %1 de %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 808
+// src/Import/DetailPage.php, row 812
 "Now at: %1." => "A processar: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 810
+// src/Import/DetailPage.php, row 814
 "Last progress: %1." => "Último progresso: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 813
+// src/Import/DetailPage.php, row 817
 "Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "Não será importado mais nada do ficheiro carregado até que intervenha; o próximo carregamento substitui esta execução.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 813
+// src/Import/DetailPage.php, row 817
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Nada mais é importado até intervir ou até uma tarefa planeada iniciar de novo a importação (o que termina esta execução).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 814
+// src/Import/DetailPage.php, row 818
 "Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported." => "«Continuar» retoma onde parou, depois de corrigida a causa; «Terminar» para-a definitivamente e mantém o que foi importado.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 816
+// src/Import/DetailPage.php, row 820
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run." => "Há muito tempo que nenhum passo trabalha nela - verifique se o cron executa a fila de tarefas e se as suas rondas são suficientemente longas para um passo (TOEXECUTE_ALLOWED_TIME em config.php). «Continuar» tenta de novo agora; «Terminar» para-a definitivamente e mantém o que foi importado. O próximo carregamento substitui esta execução.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 817
+// src/Import/DetailPage.php, row 821
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run." => "Há muito tempo que nenhum passo trabalha nela - verifique se o cron executa a fila de tarefas e se as suas rondas são suficientemente longas para um passo (TOEXECUTE_ALLOWED_TIME em config.php). «Continuar» tenta de novo agora; «Terminar» para-a definitivamente e mantém o que foi importado. Um início planeado da importação termina-a e inicia uma nova execução.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 818
+// src/Import/DetailPage.php, row 822
 "A step is working now." => "Um passo está a decorrer agora.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 820
+// src/Import/DetailPage.php, row 824
 "Waiting to try again at %1 after 1 failed try." => "À espera de nova tentativa às %1 após 1 tentativa falhada.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 821
+// src/Import/DetailPage.php, row 825
 "Waiting to try again at %1 after %2 failed tries." => "À espera de nova tentativa às %1 após tentativas falhadas: %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 822
+// src/Import/DetailPage.php, row 826
 "Waiting to try again at %1." => "À espera de nova tentativa às %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 824, 1081
+// src/Import/DetailPage.php, row 828, 1087
 "Its last step may still be working." => "O seu último passo pode ainda estar a decorrer.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 825
+// src/Import/DetailPage.php, row 829
 "Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once." => "O seu último passo parou sem terminar. A fila de tarefas tenta de novo dentro de %1 minutos; «Tentar agora» fá-lo de imediato.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 834
+// src/Import/DetailPage.php, row 838
 "Its next step waits in the task queue until %1." => "O seu próximo passo aguarda na fila de tarefas até às %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 834
+// src/Import/DetailPage.php, row 838
 "Its next step waits in the task queue." => "O seu próximo passo aguarda na fila de tarefas.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 852
+// src/Import/DetailPage.php, row 856
 "Planned tasks start it only once Enabled is ticked (Edit in the list of imports)." => "As «Tarefas planeadas» só a iniciam depois de assinalar «Ativo» («Editar» na lista de importações).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 859
+// src/Import/DetailPage.php, row 863
 "A planned task calls it, but none has a time to start it." => "Uma tarefa planeada chama-a, mas nenhuma tem hora de início definida.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 860
+// src/Import/DetailPage.php, row 864
 "It runs only when you start it. To run it on a schedule, add a planned task." => "Só é executada quando a inicia. Para a executar segundo um horário, adicione uma tarefa planeada.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 871
+// src/Import/DetailPage.php, row 875
 "Written by hand, a planned task starts it with %1." => "Escrita manualmente, uma tarefa planeada inicia-a com %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 882
+// src/Import/DetailPage.php, row 886
 "Planned tasks need the Forms permission" => "As Tarefas planeadas exigem a permissão Formulários", // ai 2026-10
 
-// src/Import/DetailPage.php, row 886
+// src/Import/DetailPage.php, row 890
 "Planned tasks: %1" => "Tarefas planeadas: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 887
+// src/Import/DetailPage.php, row 891
 "Planned tasks: %1, next %2" => "Tarefas planeadas: %1, próxima %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 889, 904
+// src/Import/DetailPage.php, row 893, 908
 "Schedule" => "Agendar", // ai 2026-10
 
-// src/Import/DetailPage.php, row 892
+// src/Import/DetailPage.php, row 896
 "(does not start it now)" => "(de momento não a inicia)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 899
+// src/Import/DetailPage.php, row 903
 "next %1" => "próxima %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 899
+// src/Import/DetailPage.php, row 903
 "no time set" => "sem hora definida", // ai 2026-10
 
-// src/Import/DetailPage.php, row 900
+// src/Import/DetailPage.php, row 904
 "save the task again to let it start the import" => "guarde novamente a tarefa para que possa iniciar a importação", // ai 2026-10
 
-// src/Import/DetailPage.php, row 901
+// src/Import/DetailPage.php, row 905
 "queued" => "na fila", // ai 2026-10
 
-// src/Import/DetailPage.php, row 901
+// src/Import/DetailPage.php, row 905
 "not queued" => "fora da fila", // ai 2026-10
 
-// src/Import/DetailPage.php, row 919
+// src/Import/DetailPage.php, row 923
 "Import %1" => "Importação %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 929
+// src/Import/DetailPage.php, row 933
 "mode set by an expression" => "modo definido por uma expressão", // ai 2026-10
 
-// src/Import/DetailPage.php, row 929
+// src/Import/DetailPage.php, row 933
 "unknown mode %1" => "modo desconhecido %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 952, 959
+// src/Import/DetailPage.php, row 956, 963
 "Passed" => "Aprovado", // ai 2026-10
 
-// src/Import/DetailPage.php, row 952, 959
+// src/Import/DetailPage.php, row 956, 963
 // src/Mailbulk/StatsView.php, row 120
 "Failed" => "Falhou", // ai 2026-10
 
-// src/Import/DetailPage.php, row 954
+// src/Import/DetailPage.php, row 958
 "Taken from the run list: the stream state holds no newer check result." => "Obtido da lista de execuções: o estado dos fluxos não contém resultado de verificação mais recente.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 957
+// src/Import/DetailPage.php, row 961
 "The stored result cannot be read." => "Não é possível ler o resultado guardado.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 957
+// src/Import/DetailPage.php, row 961
 "Never checked" => "Nunca verificado", // ai 2026-10
 
-// src/Import/DetailPage.php, row 979
+// src/Import/DetailPage.php, row 983
 "The mapping of the import cannot be read; no run starts until it is set again." => "Não é possível ler a correspondência da importação; nenhuma execução se inicia até ser definida de novo.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 986
+// src/Import/DetailPage.php, row 990
 "The mapping does not fit the slice; no run starts until it is fixed:" => "A correspondência não se ajusta à secção; nenhuma execução se inicia até ser corrigida:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 998
+// src/Import/DetailPage.php, row 1002
 "The source is not set up yet." => "A origem ainda não está configurada.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1034
+// src/Import/DetailPage.php, row 1040
 "No stream is known yet - run the import or check the source first." => "Ainda não se conhece nenhum fluxo - execute primeiro a importação ou verifique a fonte.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1038
+// src/Import/DetailPage.php, row 1044
 "One stream" => "Um fluxo", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1039
+// src/Import/DetailPage.php, row 1045
 "At most (items)" => "No máximo (artigos)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1041
+// src/Import/DetailPage.php, row 1047
 "Dry run of the stream" => "Execução de teste do fluxo", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1042
+// src/Import/DetailPage.php, row 1048
 "Run the stream" => "Executar o fluxo", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1055
+// src/Import/DetailPage.php, row 1061
 "Record the versions the source has now, as if they were imported? Streams that do not change afterwards will not be imported." => "Registar as versões que a fonte tem agora, como se tivessem sido importadas? Os fluxos que não mudarem depois não serão importados.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1056
+// src/Import/DetailPage.php, row 1062
 "Record the current state of the source" => "Registar o estado atual da origem", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1058
+// src/Import/DetailPage.php, row 1064
 "Saves the version each stream has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Guarda a versão que cada fluxo tem agora sem importar nada, para que «Executar só alterados» traga depois apenas o que mudar. Use-o só quando os dados da fonte já estiverem na secção.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1074
+// src/Import/DetailPage.php, row 1080
 "No run is open." => "Nenhuma execução está aberta.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1080
+// src/Import/DetailPage.php, row 1086
 "Its step is working now." => "O seu passo está a decorrer agora.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1084
+// src/Import/DetailPage.php, row 1090
 "Try now" => "Tentar agora", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1094
+// src/Import/DetailPage.php, row 1100
 "End the run for good? What it imported stays; the next run starts from the beginning." => "Terminar a execução definitivamente? O que importou mantém-se; a próxima execução começa do início.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1162
+// src/Import/DetailPage.php, row 1168
 "The first item errors (%1)" => "Primeiros erros de artigos (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1163, 1184
+// src/Import/DetailPage.php, row 1169, 1190
 "Job" => "Tarefa", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1174
+// src/Import/DetailPage.php, row 1180
 "Skipped - the key came out empty (%1)" => "Ignorados - a chave ficou vazia (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1184
+// src/Import/DetailPage.php, row 1190
 "Source value" => "Valor na origem", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1194
+// src/Import/DetailPage.php, row 1200
 "The filter kept no item of 1 job." => "O filtro não manteve nenhum artigo de 1 tarefa.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1194
+// src/Import/DetailPage.php, row 1200
 "The filter kept no item of %1 jobs." => "O filtro não manteve nenhum artigo de %1 tarefas.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1195
+// src/Import/DetailPage.php, row 1201
 "If those items should be imported, check the filter in Mapping." => "Se esses artigos devem ser importados, verifique o filtro em «Correspondência».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1204
+// src/Import/DetailPage.php, row 1210
 "The source went round in 1 stream; the rest of it was skipped." => "A fonte entrou em ciclo em 1 fluxo; o resto dele foi ignorado.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1204
+// src/Import/DetailPage.php, row 1210
 "The source went round in %1 streams; the rest of each was skipped." => "A fonte entrou em ciclo em %1 fluxos; o resto de cada um foi ignorado.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1205
+// src/Import/DetailPage.php, row 1211
 "The source pages wrongly or changed its paging; check the source, then run the import again." => "A fonte pagina incorretamente ou mudou a paginação; verifique a fonte e depois execute de novo a importação.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1220
+// src/Import/DetailPage.php, row 1226
 "Remarks of the source (%1)" => "Observações da origem (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1229
+// src/Import/DetailPage.php, row 1235
 "Remark" => "Observação", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1237
+// src/Import/DetailPage.php, row 1243
 "The dry run found no item to store." => "A execução de teste não encontrou nenhum artigo a guardar.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1239
+// src/Import/DetailPage.php, row 1245
 "What the dry run would store - the first %1 items" => "O que a execução de teste guardaria - os primeiros %1 artigos", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1268
 "Last try failed:" => "A última tentativa falhou:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1262
+// src/Import/DetailPage.php, row 1268
 "Error:" => "Erro:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1263
+// src/Import/DetailPage.php, row 1269
 "At: %1" => "Em: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1265
+// src/Import/DetailPage.php, row 1271
 "What to do:" => "O que fazer:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1275
+// src/Import/DetailPage.php, row 1281
 "Check the address of the source in its settings, then Continue or End the run." => "Verifique o endereço da fonte nas suas definições e depois escolha «Continuar» ou «Terminar» na execução.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1279
+// src/Import/DetailPage.php, row 1285
 "Fix the column mapping or the file so that the missing columns exist, then run Check source again." => "Corrija a correspondência de colunas ou o ficheiro para que as colunas em falta existam e depois execute novamente «Verificar origem».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1280
+// src/Import/DetailPage.php, row 1286
 "Check the key of the source in its settings, then run Check source." => "Verifique a chave da fonte nas suas definições e depois execute «Verificar origem».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1281
+// src/Import/DetailPage.php, row 1287
 "Enter the key of the source again in its settings, then run Check source." => "Introduza novamente a chave da fonte nas suas definições e depois execute «Verificar origem».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1282
+// src/Import/DetailPage.php, row 1288
 "The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "Não foi possível contactar a fonte. Verifique o seu endereço nas definições; se estiver correto, escolha mais tarde «Continuar» na execução.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1283
+// src/Import/DetailPage.php, row 1289
 "Correct the settings of the source, then run Check source." => "Corrija as definições da fonte e depois execute «Verificar origem».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1284
+// src/Import/DetailPage.php, row 1290
 "Choose a stream the source still has, then start the import again." => "Escolha um fluxo que a fonte ainda tenha e depois inicie de novo a importação.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1285
+// src/Import/DetailPage.php, row 1291
 "Check that every mapped field exists in the slice, then start the import again." => "Verifique se cada campo da correspondência existe na secção e depois inicie de novo a importação.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1286
+// src/Import/DetailPage.php, row 1292
 "Look the failure up in the log of import failures, then Continue or End the run." => "Procure a falha no registo de falhas de importação e depois escolha «Continuar» ou «Terminar» na execução.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1287
+// src/Import/DetailPage.php, row 1293
 "Upload the file again in the right format; the next upload replaces this run." => "Carregue novamente o ficheiro no formato correto; o próximo carregamento substitui esta execução.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1288
+// src/Import/DetailPage.php, row 1294
 "Continue the run later; if the database keeps refusing, tell its administrator." => "Continue a execução mais tarde; se a base de dados continuar a recusar, informe o respetivo administrador.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1302
+// src/Import/DetailPage.php, row 1308
 "full run" => "execução completa", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1303
+// src/Import/DetailPage.php, row 1309
 "one stream: %1" => "um fluxo: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1304
+// src/Import/DetailPage.php, row 1310
 "%1 streams" => "fluxos: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1340
+// src/Import/DetailPage.php, row 1346
 "Baseline only" => "Só estado registado", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1340
+// src/Import/DetailPage.php, row 1346
 "Nothing imported yet. Run changed only takes what changes after this." => "Ainda nada importado. «Executar só alterados» traz o que mudar a partir daqui.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1348, 1349
+// src/Import/DetailPage.php, row 1354, 1355
 "Imported with item errors" => "Importado com erros de artigos", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1348
+// src/Import/DetailPage.php, row 1354
 "1 item error in the run that imported it - see Runs." => "1 erro de artigo na execução que o importou - ver «Execuções».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1349
+// src/Import/DetailPage.php, row 1355
 "%1 item errors in the run that imported it - see Runs." => "Erros de artigos (%1) na execução que o importou - ver «Execuções».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1351
+// src/Import/DetailPage.php, row 1357
 "Imported" => "Importado", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1351
+// src/Import/DetailPage.php, row 1357
 "The source was asked again after the import." => "A fonte foi consultada de novo após a importação.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1351
+// src/Import/DetailPage.php, row 1357
 "The source has not been asked since." => "A fonte não foi consultada desde então.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1355
+// src/Import/DetailPage.php, row 1361
 "Checked, not imported yet" => "Verificado, ainda não importado", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1355
+// src/Import/DetailPage.php, row 1361
 "Run imports it; Run changed only too, as it has no version to compare." => "«Executar» importa-o; «Executar só alterados» também, pois não tem versão para comparar.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1356
+// src/Import/DetailPage.php, row 1362
 "Not seen yet" => "Ainda não visto", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1356
+// src/Import/DetailPage.php, row 1362
 "No run has imported or checked it." => "Nenhuma execução o importou nem verificou.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1369
+// src/Import/DetailPage.php, row 1375
 "%1 read" => "lidos: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1370
+// src/Import/DetailPage.php, row 1376
 "%1 new, %2 updated, %3 skipped" => "novos: %1, atualizados: %2, ignorados: %3", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1371
+// src/Import/DetailPage.php, row 1377
 "%1 unchanged" => "inalterados: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1372
+// src/Import/DetailPage.php, row 1378
 "%1 filtered out" => "filtrados: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1373
+// src/Import/DetailPage.php, row 1379
 "dry run - nothing stored" => "execução de teste - nada guardado", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1373
+// src/Import/DetailPage.php, row 1379
 "all streams of the run together" => "todos os fluxos da execução em conjunto", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1392
+// src/Import/DetailPage.php, row 1398
 "None yet - an import records it" => "Ainda nenhuma - uma importação regista-a", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1393
+// src/Import/DetailPage.php, row 1399
 "None - the source gives no version" => "Nenhuma - a fonte não indica versão", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1446
+// src/Import/DetailPage.php, row 1452
 "took %1" => "demorou %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1446
+// src/Import/DetailPage.php, row 1452
 "took %1, working %2" => "demorou %1, dos quais %2 de trabalho efetivo", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1452
+// src/Import/DetailPage.php, row 1458
 "%1 s" => "%1 s", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1455
+// src/Import/DetailPage.php, row 1461
 "%1 min %2 s" => "%1 min %2 s", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1455, 1457
+// src/Import/DetailPage.php, row 1461, 1463
 // src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "%1 min", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1457
+// src/Import/DetailPage.php, row 1463
 // src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "%1 h", // ai 2026-10
 
-// src/Import/Mapping.php, row 219
+// src/Import/Mapping.php, row 232
 "The slice of the import is not available." => "A secção da importação não está disponível.", // ai 2026-10
 
-// src/Import/Mapping.php, row 220
+// src/Import/Mapping.php, row 233
 "A row of the mapping uses a transformation that does not exist." => "Uma linha da correspondência usa uma transformação que não existe.", // ai 2026-10
 
-// src/Import/Mapping.php, row 221
+// src/Import/Mapping.php, row 234
 "A row of the mapping has parameters its transformation does not take." => "Uma linha da correspondência tem parâmetros que a sua transformação não aceita.", // ai 2026-10
 
-// src/Import/Mapping.php, row 222
+// src/Import/Mapping.php, row 235
 "The mapping fills a field the slice does not have: %1." => "A correspondência preenche um campo que a secção não tem: %1.", // ai 2026-10
 
-// src/Import/Mapping.php, row 222
+// src/Import/Mapping.php, row 235
 "The mapping fills a field the slice does not have." => "A correspondência preenche um campo que a secção não tem.", // ai 2026-10
 
-// src/Import/Mapping.php, row 223
+// src/Import/Mapping.php, row 236
 "The mapping fills a field an import may not set." => "A correspondência preenche um campo que uma importação não pode definir.", // ai 2026-10
 
-// src/Import/Mapping.php, row 224
+// src/Import/Mapping.php, row 237
 "Two rows of the mapping fill the same field." => "Duas linhas da correspondência preenchem o mesmo campo.", // ai 2026-10
 
-// src/Import/Mapping.php, row 225
+// src/Import/Mapping.php, row 238
 "The mapping has no key field, so an item cannot be found again." => "A correspondência não tem campo-chave, pelo que não é possível voltar a encontrar um artigo.", // ai 2026-10
 
-// src/Import/Mapping.php, row 226
+// src/Import/Mapping.php, row 240
 "A key field is not filled by the mapping." => "Um campo-chave não é preenchido pela correspondência.", // ai 2026-10
 
-// src/Import/Mapping.php, row 227
+// src/Import/Mapping.php, row 241
+"The mapping does not fill the key field %1." => "A correspondência não preenche o campo-chave %1.", // ai 2026-12
+
+// src/Import/Mapping.php, row 242
+"The mapping does not fill the key fields %1." => "A correspondência não preenche os campos-chave %1.", // ai 2026-12
+
+// src/Import/Mapping.php, row 244
 "The mapping has a problem." => "A correspondência tem um problema.", // ai 2026-10
 
-// src/Import/MappingEditor.php, row 436
+// src/Import/MappingEditor.php, row 448
 "Field of the slice" => "Campo da secção", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 436
+// src/Import/MappingEditor.php, row 448
+"Taken from" => "Proveniência", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 448
 "Result for the sample" => "Resultado da amostra", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 438
+// src/Import/MappingEditor.php, row 450
 "The mapping fills no field of the slice yet. Add one below." => "A correspondência ainda não preenche nenhum campo da secção. Adicione um abaixo.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 445
+// src/Import/MappingEditor.php, row 457
 "Save mapping" => "Guardar correspondência", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 447
+// src/Import/MappingEditor.php, row 459
 "A dry run and the items of the sample show the saved mapping - save the changes first." => "Uma «Execução de teste» e os artigos da amostra mostram a correspondência guardada - guarde primeiro as alterações.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 496
+// src/Import/MappingEditor.php, row 509, 536
 "do not import" => "não importar", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 496
+// src/Import/MappingEditor.php, row 509
 "column of the source" => "coluna da fonte", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 496
+// src/Import/MappingEditor.php, row 509
 "fixed text" => "texto fixo", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 496
+// src/Import/MappingEditor.php, row 509
 "expression" => "expressão", // ai 2026-06
 
-// src/Import/MappingEditor.php, row 496
+// src/Import/MappingEditor.php, row 509
 "expression, more values" => "expressão, vários valores", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 499
+// src/Import/MappingEditor.php, row 512
 "keep as it is" => "manter como está", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 512
+// src/Import/MappingEditor.php, row 531
 // src/Optimize/CentralTokenColumn.php, row 67
 // src/Optimize/ViewListingColumns.php, row 81
 "Column" => "Coluna", // ai 2026-11
 
-// src/Import/MappingEditor.php, row 515
+// src/Import/MappingEditor.php, row 534
 "Split by" => "Separar por", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 516
+// src/Import/MappingEditor.php, row 535
 "Store as" => "Guardar como", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 516
+// src/Import/MappingEditor.php, row 535
 "text" => "texto", // ai 2026-06
 
-// src/Import/MappingEditor.php, row 518
+// src/Import/MappingEditor.php, row 537
+"the key" => "é campo-chave", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 537
+"not the key" => "não é campo-chave", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 538
+"What you sent for this row does not fit the saved row, so the form shows the saved one." => "O que enviou para esta linha não corresponde à linha guardada, pelo que o formulário mostra a guardada.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 540
 "From: %1" => "De onde vem o valor de %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 520
+// src/Import/MappingEditor.php, row 542
 "Key: %1" => "Chave: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 530
+// src/Import/MappingEditor.php, row 559
+"Saved now:" => "Atualmente guardado:", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 568
 "Not among the columns the dry run showed. If the source has no such column, the field is emptied." => "Não está entre as colunas que a execução de teste mostrou. Se a fonte não tiver essa coluna, o campo é esvaziado.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 550
+// src/Import/MappingEditor.php, row 588
 "Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them." => "Linhas que este formulário não edita. São guardadas sem alterações; «Repor correspondência da fonte» substitui-as.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 569
+// src/Import/MappingEditor.php, row 607
 "Only insert new items; skip the existing ones" => "Apenas inserir artigos novos; ignorar os existentes", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 569
+// src/Import/MappingEditor.php, row 607
 "Update existing items and insert new ones" => "Atualizar os artigos existentes e inserir os novos", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 569
+// src/Import/MappingEditor.php, row 607
 "Only update existing items" => "Apenas atualizar os artigos existentes", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 574
+// src/Import/MappingEditor.php, row 612
 "As the source says" => "Conforme a fonte indica", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 574
+// src/Import/MappingEditor.php, row 612
 "As the source says (%1)" => "Conforme a fonte indica (%1)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 575
+// src/Import/MappingEditor.php, row 613
 "Only among active items" => "Apenas entre os artigos ativos", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 576
+// src/Import/MappingEditor.php, row 614
 "Everywhere but the trash" => "Em todo o lado exceto na reciclagem", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 577
+// src/Import/MappingEditor.php, row 615
 "As stored: %1" => "Conforme guardado: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 592
+// src/Import/MappingEditor.php, row 630
 "Check before storing" => "Verificação antes de guardar", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 596
+// src/Import/MappingEditor.php, row 645
 "What the import does with the items by the key" => "O que a importação faz com os artigos encontrados pela chave", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 597
+// src/Import/MappingEditor.php, row 646
 "Where the key looks" => "Onde a chave procura", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 600
+// src/Import/MappingEditor.php, row 649
 "Leave out the items of the source for which this expression gives nothing or 0" => "Omitir os artigos da fonte para os quais esta expressão não devolve nada ou 0", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 601
+// src/Import/MappingEditor.php, row 650
 "Checks before storing (an expression each; an empty one is dropped)" => "Verificações antes de guardar (uma expressão cada; as vazias são descartadas)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 602
+// src/Import/MappingEditor.php, row 651
 "Expression after a stream is imported" => "Expressão após a importação de um fluxo", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 630
+// src/Import/MappingEditor.php, row 685
 // src/Isds/Registry/Page.php, row 626
 "Choose a field" => "Escolha um campo", // ai 2026-11
 
-// src/Import/MappingEditor.php, row 634, 635
+// src/Import/MappingEditor.php, row 689, 690
 "Add field" => "Adicionar campo", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 636
+// src/Import/MappingEditor.php, row 691
 "The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet." => "A secção tem muitos campos, pelo que só são listados os que têm correspondência. Adicionar um campo ainda não guarda nada.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 689
+// src/Import/MappingEditor.php, row 744
 "Source columns" => "Colunas da fonte", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 693
+// src/Import/MappingEditor.php, row 748
 "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Esta importação lê um ficheiro carregado, pelo que ainda não há aqui nenhuma amostra da fonte. As colunas abaixo são as que a correspondência copia.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 694
+// src/Import/MappingEditor.php, row 749
 "The columns of the source are not known yet. A dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "As colunas da fonte ainda não são conhecidas. Uma execução de teste lê-as com valores de exemplo. A correspondência pode ser escrita sem ela, apenas sem as colunas oferecidas e sem o resultado da amostra.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 705
+// src/Import/MappingEditor.php, row 760
 "Item of the newest dry run" => "Artigo da execução de teste mais recente", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 707
+// src/Import/MappingEditor.php, row 762
 "The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now." => "A correspondência ou as definições da fonte mudaram desde esta execução de teste, pelo que o resultado mostrado corresponde ao estado de então. Execute-a novamente para ver o resultado atual.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 724
+// src/Import/MappingEditor.php, row 779
 "(a brace in the name: it cannot be written in an expression)" => "(uma chaveta no nome: não pode ser escrito numa expressão)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 725
+// src/Import/MappingEditor.php, row 780
 "(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)" => "(o nome contém %1, que o AA usa dentro de expressões: não pode ser escrito numa expressão)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 753
+// src/Import/MappingEditor.php, row 808
 "A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}." => "Um clique numa coluna insere-a na expressão onde o cursor esteve por último. O valor de uma coluna é texto: não o passe a comandos que voltam a ler o texto como modelo, como {expand:...} ou os parâmetros de {view...}.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 760
+// src/Import/MappingEditor.php, row 815
 "It would be stored." => "Seria guardado.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 761
+// src/Import/MappingEditor.php, row 816
 "It would stay unchanged: the stored item holds the same." => "Ficaria inalterado: o artigo guardado contém o mesmo.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 762
+// src/Import/MappingEditor.php, row 817
 "It would be skipped by the store mode." => "Seria ignorado pelo modo de gravação.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 763
+// src/Import/MappingEditor.php, row 818
 "It would be skipped: its key came out empty." => "Seria ignorado: a sua chave ficou vazia.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 764
+// src/Import/MappingEditor.php, row 819
 "It would not be stored: it failed a check before storing." => "Não seria guardado: falhou uma verificação antes de guardar.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 765
+// src/Import/MappingEditor.php, row 820
 "It would not be stored: it could not be completed for storing." => "Não seria guardado: não foi possível completá-lo para ser guardado.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 766
+// src/Import/MappingEditor.php, row 821
 "It would not be stored: storing failed, or it is a duplicate that is skipped." => "Não seria guardado: a gravação falhou, ou é um duplicado que é ignorado.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 767
+// src/Import/MappingEditor.php, row 822
 "It would not be stored: %1" => "Não seria guardado: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 60
