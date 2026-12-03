@@ -29,6 +29,8 @@ class Import_Run extends AbstractManageraction
             'label'   => _m('Run'),
             'attr'    => ['class' => 'aa-button-run'],
             'confirm' => _m('Run the import now? It stores the items of the source into the slice. The run goes on in the background; the import detail shows its progress.'),
+            // not for an import fed by a file: only an upload starts it, Run would be refused
+            'cond'    => '{ifeq:{internal:' . Definition::class . ':start}:run:1:0}',
         ];
     }
 

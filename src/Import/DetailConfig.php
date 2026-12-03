@@ -297,7 +297,7 @@ final class DetailConfig
         foreach ($params as $name => $value) {
             $hidden .= is_string($value) ? DetailPage::hiddenInput((string) $name, $value) : '';
         }
-        return $fact . '<details id="aa-import-change-source" class="aa-import-more"' . (($type === $current) ? '' : ' open') . '><summary>' . _m('Change the source') . '</summary>'
+        return $fact . '<details id="aa-import-change-source" class="aa-import-more"' . ((($type === $current) && isset(Registry::sources()[$current])) ? '' : ' open') . '><summary>' . _m('Change the source') . '</summary>'
             . '<form method="get" action="' . safe($path) . '" class="aa-import-source">' . $hidden
             . '<label>' . _m('Source') . ' <select name="source">' . $options . '</select></label> '
             . '<button type="submit">' . _m('Show its settings') . '</button>'
@@ -343,6 +343,9 @@ final class DetailConfig
             $what    = _m('Saving changed settings ends the open run and sets the mapping again from the source; the next run then reads the whole source again. Unchanged settings change nothing.');
             $confirm = _m('Save the settings? If they changed, the open run ends, the mapping is set again from the source and the next run reads the whole source again.');
             $button  = _m('Save the settings');
+        }
+        if (!$change && Definition::sourceIs($current, Cataloged::class)) {
+            $what .= ' ' . _m('What the last check read of the catalog of the source is dropped too, until the next check.');
         }
         return '<form method="post" action="' . safe(DetailPage::urlOf($this->def)) . '" class="aa-import-settings" data-aa-confirm="' . safe($confirm) . '">'
             . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'settings') . DetailPage::hiddenInput('source', $type) . DetailPage::hiddenInput('stored', Service::settingsHash($this->def))
@@ -521,7 +524,6 @@ final class DetailConfig
     {
         return match (true) {
             !$hasSource                                              => DetailPage::reasonText('NO_SOURCE'),
-            Definition::sourceUploadable($this->def->sourceType())   => DetailPage::reasonText('NEEDS_FILE'),
             (bool) $this->busy                                       => ($this->busy)(),
             default                                                  => '',
         };

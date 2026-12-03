@@ -1241,6 +1241,13 @@ class Manager extends AA_Storable
         return is_string($id) ? $id : '';
     }
 
+    /** whether getDisplayPage() gives the form of one record (Edit, Add) instead of the list - for a
+     *  page that puts its own heading over the list */
+    public function showsForm(): bool
+    {
+        return !$this->form_posted && ((self::requestedId() && $this->managed->isAction('edit')) || (($_GET['add'] ?? '') && $this->managed->isAction('add')));
+    }
+
     /**
      * @param zids|null $zids  @deprecated - manager should generate the zids from its own settings
      * @return string
@@ -1253,7 +1260,7 @@ class Manager extends AA_Storable
         $zids = $zids ?? $this->getZids();
         $id   = self::requestedId();
 
-        if (!$this->form_posted && (($id && $this->managed->isAction('edit')) || (($_GET['add'] ?? '') && $this->managed->isAction('add')))) {
+        if ($this->showsForm()) {
 
             if (($refusal = $this->managed->formRefusal($id, $this->module_id)) !== null) {
                 $r_state['manager'][$this->_manager_id] = $this->getState();

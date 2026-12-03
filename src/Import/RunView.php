@@ -154,7 +154,7 @@ final class RunView
      * idle - for CSS and the sign), a word and the reason in a sentence. A run in the way or a source
      * that cannot run weighs more than the last import. An import that never ran and lacks settings is
      * new, not failing: its mapping may come from them. Whether a planned task starts it is another
-     * fact (byHandHtml()). $mappingOk is true where the caller cannot afford to check it.
+     * fact, said where the import starts. $mappingOk is true where the caller cannot afford to check it.
      * @param ?list<string> $lacks Definition::setUpLacks() of the stored settings; null = the source takes them
      * @param ?Run $newest the newest run - the open one, if any, as only one is ever open
      * @param ?Run $import the newest import (Run::storesItems())
@@ -185,7 +185,7 @@ final class RunView
         }
         $errors = $import?->counts()['errors'] ?? 0;
         return match (true) {
-            $newest === null                => $say('idle', _m('Never ran'), _m('No run yet. Run starts the first import.')),
+            $newest === null                => $say('idle', _m('Never ran'), _m('No run yet.')),
             $import === null                => $say('idle', _m('No import yet'), _m('Only source checks or dry runs so far - nothing was imported.')),
             $import->state() === Run::ENDED => $say('warn', _m('Needs attention'), (self::outcome($import, $now)['kind'] === 'error')
                 ? _m('The last import stopped by an error and was then ended, so the data may be incomplete.')
@@ -246,7 +246,10 @@ final class RunView
     /** @param array{streams: int, unversioned: int} $counts */
     private static function baselineText(array $counts): string
     {
-        $text = ($counts['streams'] === 1) ? _m('Recorded the state of 1 stream - nothing imported') : _m('Recorded the state of %1 streams - nothing imported', [$counts['streams']]);
+        if ($counts['streams'] === 1) {
+            return _m('Recorded the state of the source - nothing imported') . (($counts['unversioned'] > 0) ? '. ' . _m('The source gave no version') : '');
+        }
+        $text = _m('Recorded the state of %1 streams - nothing imported', [$counts['streams']]);
         return ($counts['unversioned'] > 0) ? $text . '. ' . _m('%1 without a version', [$counts['unversioned']]) : $text;
     }
 

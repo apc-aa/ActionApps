@@ -31,8 +31,6 @@
 .aa-import-errors { color: var(--import-warn); font-weight: 600; }
 .aa-import-list .aa-import-act { width: 11em; }
 .aa-import-list .aa-import-act > * { margin: 0 0.2em 0.2em 0; }
-/* fed by a file: the upload link stands for Run */
-.aa-import-list tr[data-aa-start="upload"] button[data-aa-akce="Run"] { display: none; }
 
 /* detail */
 .aa-import-facts th { text-align: left; padding-right: 1em; vertical-align: top; }
@@ -47,6 +45,7 @@
 .aa-import-glance h3, .aa-import-plan h3, .aa-import-openrun h3 { margin: 0; font-size: 0.8em; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--import-muted); }
 .aa-import-glance { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em 2em; margin: 0.8em 0; }
 .aa-import-glance > div { min-width: 0; padding-top: 0.5em; border-top: 2px solid var(--clr-border); }
+.aa-import-glance > :only-child { grid-column: 1 / -1; }
 .aa-import-glance code { overflow-wrap: anywhere; }
 /* the unfinished run: what stopped it and the two buttons that act on it, one block */
 .aa-import-openrun { margin: 0.6em 0 1em; padding: 0.6em 0.9em; border: 1px solid var(--clr-border); border-left: 4px solid var(--import-run); }

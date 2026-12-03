@@ -96,7 +96,7 @@ final class RunViewTest extends TestCase
     {
         $now  = 1_900_000_000;
         $done = static fn(string $counts, array $more = []): array => $more + ['state' => Run::DONE, 'counts' => $counts, 'mode' => 'run'];
-        yield 'no run'                    => [true, true, [], 'idle', 'Run starts the first import'];
+        yield 'no run'                    => [true, true, [], 'idle', 'No run yet.'];
         yield 'source gone'               => [false, true, [$done('{"read":3}')], 'bad', 'not available'];
         yield 'mapping refused'           => [true, false, [$done('{"read":3}')], 'bad', 'mapping does not fit'];
         yield 'import done'               => [true, true, [$done('{"read":3,"new":3}')], 'ok', '3 read'];
@@ -208,7 +208,8 @@ final class RunViewTest extends TestCase
     {
         $now = 1_900_000_000;
 
-        self::assertSame('Recorded the state of 1 stream - nothing imported', RunView::resultText(new Run(['state' => Run::DONE, 'mode' => 'baseline', 'counts' => '{"streams":1}']), $now));
+        self::assertSame('Recorded the state of the source - nothing imported', RunView::resultText(new Run(['state' => Run::DONE, 'mode' => 'baseline', 'counts' => '{"streams":1}']), $now));
+        self::assertSame('Recorded the state of the source - nothing imported. The source gave no version', RunView::resultText(new Run(['state' => Run::DONE, 'mode' => 'baseline', 'counts' => '{"streams":1,"unversioned":1}']), $now));
         self::assertSame('Recorded the state of 3 streams - nothing imported. 1 without a version', RunView::resultText(new Run(['state' => Run::DONE, 'mode' => 'baseline', 'counts' => '{"streams":3,"unversioned":1}']), $now));
         self::assertSame('Stopped by an error', RunView::resultText(new Run(['state' => Run::ERROR, 'mode' => 'baseline', 'counts' => '{"streams":2}']), $now));
     }

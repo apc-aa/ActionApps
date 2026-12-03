@@ -153,9 +153,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
 
     /** The name leads and links to the detail. Edit and Detail are links that only read; Run and
      *  Delete are buttons that POST. An import fed by a file gets the link to its upload form in place
-     *  of Run, which would only be refused: the row says how it starts (data-aa-start) and
-     *  css/dataimport.css hides Run there. The slice tells the imports apart on the overview of all
-     *  slices; each cell carries its label for the stacked layout of a narrow screen. */
+     *  of Run, which would only be refused (the condition of the Run button, Import_Run). The slice
+     *  tells the imports apart on the overview of all slices; each cell carries its label for the
+     *  stacked layout of a narrow screen. */
     protected static function getManagerRowHtml($fields, $aliases, $buttons): string
     {
         $url     = get_admin_url('se_dataimport.php', ['change_id=_#AA_OWNER', 'id=_#AA_ID___']);
@@ -165,7 +165,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
         $actions = [$buttons[Import_Run::ID] ?? '', $cell('upload'), $detail, $buttons['Edit'] ?? '', $buttons['DeleteObject'] ?? ''];
         $label   = static fn(string $text): string => ' data-label="' . safe($text) . '"';
         return '
-            <tr data-aa-start="' . $cell('start') . '">
+            <tr>
               <td class="aa-import-sel"><input name="chb[x_#AA_ID___]" value="" type="checkbox"></td>
               <td class="aa-import-lead"' . $label(_m('Import')) . '>' . $name . '<small class="aa-import-sub">' . $cell('source') . ' · <span title="_#AA_OWNER">_#AA_OW_NM</span></small></td>
               <td' . $label(_m('Status')) . '>' . $cell('status') . '</td>
@@ -193,7 +193,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'lastrun'  => RunView::lastRunHtml($now, ...self::latestRuns($id)),
             'nextplan' => $upload ? safe(_m('When a file is uploaded')) : self::nextPlanHtml($content, $now),
             'start'    => $upload ? 'upload' : 'run',
-            'upload'   => $upload ? a_href(get_admin_url('se_dataimports.php', ['change_id' => strtolower((string) $content->getOwnerId()), 'imp' => $id]) . '#aa-import-upload', _m('Upload a file'), ['class' => 'aa-button-run']) : '',
+            'upload'   => ($upload && self::mayUpload(AuthGetUid(), strtolower((string) $content->getOwnerId()))) ? a_href(get_admin_url('se_dataimports.php', ['change_id' => strtolower((string) $content->getOwnerId()), 'imp' => $id]) . '#aa-import-upload', _m('Upload a file'), ['class' => 'aa-button-run']) : '',
             default    => '',
         };
     }
@@ -572,19 +572,26 @@ final class Definition extends AA_Object implements InternalExpandInterface
         }
     }
 
-    /** whether the source of type $type takes an uploaded file - by its class, so no code of the source runs */
-    public static function sourceUploadable(string $type): bool
+    /** whether the source of type $type declares $interface (Uploadable, OneStream, Probeable…) - by
+     *  its class, so no code of the source runs; a source that is gone declares nothing
+     *  @param class-string $interface */
+    public static function sourceIs(string $type, string $interface): bool
     {
         $class = Registry::sources()[$type] ?? null;
-        return ($class !== null) && is_subclass_of($class, Uploadable::class);
+        return ($class !== null) && is_subclass_of($class, $interface);
     }
 
-    /** whether the source of type $type says its data are one stream (OneStream) - its pages then do
-     *  not speak of streams. A source that is gone says nothing, so its pages stay as they were. */
+    /** whether the source of type $type takes an uploaded file */
+    public static function sourceUploadable(string $type): bool
+    {
+        return self::sourceIs($type, Uploadable::class);
+    }
+
+    /** whether the source of type $type says its data are one stream - its pages then do not speak
+     *  of streams. A source that is gone says nothing, so its pages stay as they were. */
     public static function sourceOneStream(string $type): bool
     {
-        $class = Registry::sources()[$type] ?? null;
-        return ($class !== null) && is_subclass_of($class, OneStream::class);
+        return self::sourceIs($type, OneStream::class);
     }
 
     /** whether $uid is a superadmin - IsSuperadmin() knows the logged-in user only, so any other is not */

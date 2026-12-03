@@ -427,6 +427,8 @@ final class MappingEditor
         $pair   = ($sample === 0) ? null : $this->pairs[$sample - 1];
         // a file comes with its upload: nothing to read for a dry run, so no button that only refuses
         $dry    = !Definition::sourceUploadable($this->def->sourceType());
+        // a form shown again with what was typed differs from the saved mapping already; else the script shows the reminder at the first change
+        $pristine = ($posted === []) && ($error === '') && !$stale;
         $in     = is_array($posted['m'] ?? null) ? $posted['m'] : [];
         $rows   = $this->rowFields($mapping, $posted);
         $stored = [];
@@ -461,7 +463,7 @@ final class MappingEditor
             . ' ' . DetailPage::button(_m('Reset mapping from the source'), $off['reset'] ?? '', ['form' => 'aa-import-mapreset', 'class' => 'aa-import-quiet'])
             // why a button is off stands right by it; the reminder to save shows once something was changed (the script)
             . DetailPage::whyHtml(implode(' ', array_unique(array_filter([$dry ? ($off['dry'] ?? '') : '', $off['reset'] ?? '']))))
-            . ($dry ? ' <small class="aa-import-unsaved" hidden>' . _m('A dry run and the items of the sample show the saved mapping - save the changes first.') . '</small>' : '')
+            . ($dry ? ' <small class="aa-import-unsaved"' . ($pristine ? ' hidden' : '') . '>' . _m('A dry run and the items of the sample show the saved mapping - save the changes first.') . '</small>' : '')
             . '</div></form>';
         // their own forms: the confirmation of the reset belongs to the reset only, a dry run sends no mapping
         $form .= ($dry ? '<form method="post" action="' . safe($url) . '" id="aa-import-mapdry" class="aa-import-actions">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'dry') . '</form>' : '')

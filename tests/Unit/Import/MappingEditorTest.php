@@ -698,6 +698,7 @@ final class MappingEditorTest extends TestCase
         $this->assertStringContainsString('It would stay unchanged', self::text($html));
         $this->assertStringContainsString('save the changes first', self::text($html), 'the links and Dry run lose what is not saved');
         $this->assertMatchesRegularExpression('~<small class="aa-import-unsaved" hidden>[^<]*save the changes first~', $html, 'a reminder for a changed form only - the script shows it - not a reason beside a disabled button');
+        $this->assertMatchesRegularExpression('~<small class="aa-import-unsaved">[^<]*save the changes first~', $editor->formHtml(self::mapping(), 'h', 1, ['m' => []]), 'a form shown again with what was typed is changed already');
         $this->assertStringContainsString('sample=1', $html, 'a link to the other');
         $this->assertSame('k2<b>', self::rowCells($editor->formHtml(self::mapping(), 'h', 99))['relation........'], 'past the last: the last');
     }

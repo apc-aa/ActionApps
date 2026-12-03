@@ -356,7 +356,7 @@ final class DetailPageTest extends TestCase
 
         $this->assertStringNotContainsString('Never checked', $html);
         $this->assertStringContainsString('Passed', $html);
-        $this->assertStringContainsString('Taken from the run list', $html);
+        $this->assertStringContainsString('Taken from the list of runs', $html);
     }
 
     /** a check of the settings before a change says nothing of the new ones */
@@ -370,7 +370,7 @@ final class DetailPageTest extends TestCase
         $html = self::page()->overviewHtml(time());
 
         $this->assertStringContainsString('Never checked', $html);
-        $this->assertStringNotContainsString('Taken from the run list', $html);
+        $this->assertStringNotContainsString('Taken from the list of runs', $html);
     }
 
     /** the last import is found however many runs that stored nothing came after it */
@@ -1489,6 +1489,22 @@ final class DetailPageTest extends TestCase
         $this->assertMatchesRegularExpression('~<details id="aa-import-more".*value="changed"~s', $html);
     }
 
+    /** a source of one stream keeps the run of the first items only: its form sends the limit and no stream */
+    public function test_oneStreamSource_runsTheFirstItems(): void
+    {
+        self::definition(['source' => 'core:csvurl', 'settings' => '{"url":"https://example.org/a.csv","columns":"A = headline........","key_column":"A"}', 'mapping' => '{"rows":[{"to":"headline........","t":"copyfield","p":{"field2copy":"A"}}]}', 'key_fields' => '["headline........"]']);
+
+        $html = self::page()->actionsHtml(time());
+        $this->assertMatchesRegularExpression('~<details id="aa-import-more".*name="action" value="stream".*name="limit"[^>]*required.*</details>~s', $html);
+        $this->assertStringNotContainsString('name="stream_key"', $html);
+
+        self::act(['action' => 'stream', 'dry' => '0', 'limit' => '3']);
+
+        $run = Run::unfinished(self::DEF)[0];
+        $this->assertSame([false, 3, null], [$run->isDry(), $run->limit(), $run->chosenStreams()], 'the whole source, cut at three items');
+        $this->assertStringContainsString('>Import<small>first 3 items, by hand</small></td>', self::page()->runsHtml(time()));
+    }
+
     /** the errors of a source of one stream are listed without the column that would name it in every row */
     public function test_itemErrors_ofAOneStreamSource_haveNoStreamColumn(): void
     {
@@ -1512,6 +1528,18 @@ final class DetailPageTest extends TestCase
         $this->assertMatchesRegularExpression('~<a href="[^"]*se_dataimports\.php\?[^"]*\bimp=' . self::DEF . '#aa-import-upload"[^>]*>Upload a file</a>~', $html);
         $this->assertStringNotContainsString('On a schedule', $html, 'no planned task can start it');
         $this->assertStringNotContainsString('Last check of the source', self::page()->overviewHtml(time()), 'nothing to check between the uploads');
+    }
+
+    /** the upload form is for who may edit all items: who may not gets the reason, not a link to no form */
+    public function test_actions_sourceFedByAFile_withoutTheRightToUpload_saysSo(): void
+    {
+        self::definition(['source' => 'core:ctk', 'settings' => '']);
+        $GLOBALS['permission_to']['slice'][self::SLICE] = PS_FEEDING;
+
+        $html = self::page()->actionsHtml(time());
+
+        $this->assertStringNotContainsString('Upload a file', $html);
+        $this->assertStringContainsString('Uploading a file needs the permission to edit all items of the slice.', $html);
     }
 
     /** an error stops the clock at the last progress, not at now */

@@ -56,8 +56,9 @@ $listing = '';
 if ($manages) {
     $manager = new Manager('dataimport' . AA::$module_id, Definition::getManagerConf());
     $manager->performActions();
-    // the heading says what the rows are: saved imports to use again, not a record of what ran
-    $listing = DetailPage::section('list', _m('Saved imports'), '<p class="aa-import-sub">' . _m('Each row is an import saved for this slice - where the data come from and which field each value fills. Use it again whenever there are new data; its detail lists its past runs and how each of them went.') . '</p>'
+    // the heading says what the rows are: saved imports to use again, not a record of what ran;
+    // the form of one import (Edit, Add) is no list
+    $listing = $manager->showsForm() ? $manager->getDisplayPage() : DetailPage::section('list', _m('Saved imports'), '<p class="aa-import-sub">' . _m('Each row is an import saved for this slice - where the data come from and which field each value fills. Use it again whenever there are new data; its detail lists its past runs and how each of them went.') . '</p>'
         . '<div>' . $manager->getDisplayPage() . '</div>', false);
 }
 

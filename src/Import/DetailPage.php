@@ -386,7 +386,9 @@ final class DetailPage
         if (Definition::sourceUploadable($this->def->sourceType())) {
             $upload = get_admin_url('se_dataimports.php', ['change_id' => $this->slice(), 'imp' => $this->id()]) . '#aa-import-upload';
             return self::section('actions', _m('Run the import'), '<div><p>' . _m('This import reads a file: it runs each time you upload one, with the mapping saved here.') . '</p>'
-                . '<p>' . a_href($upload, _m('Upload a file'), ['class' => 'aa-button-run']) . '</p></div>');
+                . (Definition::mayUpload($this->uid, $this->slice())
+                    ? '<p>' . a_href($upload, _m('Upload a file'), ['class' => 'aa-button-run']) . '</p>'
+                    : self::whyHtml(_m('Uploading a file needs the permission to edit all items of the slice.'))) . '</div>');
         }
         $why     = $this->startBlocked($now);
         $multi   = $this->hasManyStreams();
@@ -403,7 +405,8 @@ final class DetailPage
         // the id lets a refreshed page keep it open
         $html .= '<details id="aa-import-more" class="aa-import-more"><summary>' . _m('More ways to run') . '</summary>'
             . ($multi ? $this->streamFormHtml($why) : '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-rare">' . $this->hidden('')
-                . $changed . '<p><small>' . _m('Imports only when the source changed since the last import.') . '</small></p></form>')
+                . $changed . '<p><small>' . _m('Imports only when the source changed since the last import.') . '</small></p></form>'
+                . $this->firstItemsFormHtml($why))
             . $this->baselineFormHtml($why)
             . '</details>';
         $html .= '<div class="aa-import-plan"><h3>' . _m('On a schedule') . '</h3>' . $this->nextPlanHtml($now) . $this->plannedTasksHtml($now) . '</div>';
@@ -414,6 +417,19 @@ final class DetailPage
     private function hasManyStreams(): bool
     {
         return !Definition::sourceOneStream($this->def->sourceType());
+    }
+
+    /** A run or a dry run of the first items only, of a source of one stream - what the form of one
+     *  stream gives the others. */
+    private function firstItemsFormHtml(string $why): string
+    {
+        return '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-rare">' . $this->hidden('stream')
+            . '<label>' . _m('At most (items)') . ' <input' . htmlattr(['type' => 'number', 'name' => 'limit', 'min' => '1', 'required' => 'required']) . '></label> '
+            // first: Enter in the number field sends the form with it, and a dry run stores nothing
+            . self::button(_m('Dry run of the first items'), $why, ['name' => 'dry', 'value' => '1', 'class' => 'aa-import-quiet'])
+            . ' ' . self::button(_m('Run the first items'), $why, ['name' => 'dry', 'value' => '0', 'class' => 'aa-import-quiet'])
+            . '<p><small>' . _m('Takes only the first items of the source - to try the import on a few.') . '</small></p>'
+            . '</form>';
     }
 
     /** a button with its one-line hint under it */
@@ -464,13 +480,13 @@ final class DetailPage
      *  @param mixed $page the page of the listing (?streams_page=), from the request */
     public function streamsHtml(mixed $page = null, ?int $now = null): string
     {
-        $now     = $now ?? Run::clock();
-        $state   = $this->streamState();
-        $streams = $state?->streams() ?? [];
         // one stream is the whole source: its imports are in the history, a list of one would only add a word to learn
         if (!$this->hasManyStreams()) {
             return '';
         }
+        $now     = $now ?? Run::clock();
+        $state   = $this->streamState();
+        $streams = $state?->streams() ?? [];
         if (!$streams) {
             $html = ($state?->streamsDamaged())
                 ? '<p class="aa-empty-note">' . _m('The stored state of the streams cannot be read.') . '</p>'
@@ -547,8 +563,10 @@ final class DetailPage
     {
         [$mode, $opt] = self::STARTS[$action];
         if ($action === 'stream') {
+            // a source of one stream has none to choose: its form sends the limit only
+            $one = Definition::sourceOneStream($this->def->sourceType());
             $key = $post['stream_key'] ?? '';
-            if (!is_string($key) || (preg_match(Stream::KEY, $key) !== 1)) {
+            if (!$one && (!is_string($key) || (preg_match(Stream::KEY, $key) !== 1))) {
                 return ['no_stream', ''];
             }
             // a live run cut by the limit stores at most that many items and leaves the stream unread
@@ -558,7 +576,7 @@ final class DetailPage
             if (!$empty && ($limit === null)) {
                 return ['bad_limit', ''];
             }
-            $opt = ['streams' => [$key]] + ((($post['dry'] ?? '') === '1') ? ['dry' => true] : []) + (($limit === null) ? [] : ['limit' => $limit]);
+            $opt = ($one ? [] : ['streams' => [$key]]) + ((($post['dry'] ?? '') === '1') ? ['dry' => true] : []) + (($limit === null) ? [] : ['limit' => $limit]);
         }
         $r = Service::start($this->def, $mode, $opt, 'manual', $this->uid);
         return match ($r->code) {
@@ -737,8 +755,7 @@ final class DetailPage
             . ((($newest === null) || ((string) $newest->getId() === (string) $import->getId())) ? '' : '<p class="aa-import-sub aa-import-newer">' . _m('Since then: %1', [$about]) . '</p>');
     }
 
-    /** the verdict in words with a mark, whether only a start by hand runs it, why, and what went
-     *  wrong - colour is never the only signal
+    /** the verdict in words with a mark, why, and what went wrong - colour is never the only signal
      *  @param array{kind: string, word: string, reason: string} $health */
     private function healthHtml(array $health): string
     {
@@ -763,7 +780,7 @@ final class DetailPage
         if (($first === null) || ($import->counts()['errors'] === 0)) {
             return '';
         }
-        $where = trim($first['stream'] . ' ' . $first['job']);
+        $where = trim(($this->hasManyStreams() ? $first['stream'] . ' ' : '') . $first['job']);
         return self::alertHtml(_m('First item error:'), $first['code'] . (($first['msg'] === '') ? '' : ': ' . $first['msg']) . (($where === '') ? '' : ' (' . $where . ')'));
     }
 
@@ -855,7 +872,7 @@ final class DetailPage
 
     private function nextPlanHtml(int $now): string
     {
-        // a planned start of a disabled import does nothing; the verdict above says it runs only by hand
+        // a planned start of a disabled import does nothing
         if (!$this->def->isEnabled()) {
             // Enabled is on the form of the import in the list - a link there saves the search for it
             $edit = get_admin_url('se_dataimports.php', ['module_id' => $this->slice(), 'id' => $this->id()]);
@@ -961,7 +978,7 @@ final class DetailPage
             $code = $ok ? '' : (string) ($this->progressOf($fromRun)['error']['code'] ?? '');
             return '<p class="aa-import-value">' . RunView::chipHtml($ok ? 'ok' : 'bad', $ok ? _m('Passed') : _m('Failed')) . '</p>'
                 . '<p class="aa-import-sub">' . RunView::whenText($runTime, $now) . (($code === '') ? '' : ' <code>' . safe($code) . '</code>') . '</p>'
-                . '<p class="aa-import-sub"><small>' . _m('Taken from the run list: the stream state holds no newer check result.') . '</small></p>';
+                . '<p class="aa-import-sub"><small>' . _m('Taken from the list of runs: no newer result of a check is stored.') . '</small></p>';
         }
         if ($check === null) {
             return '<p class="aa-import-value">' . ($state?->checkDamaged() ? _m('The stored result cannot be read.') : _m('Never checked')) . '</p>';
@@ -1007,8 +1024,6 @@ final class DetailPage
             !$this->hasSource()                 => self::reasonText('NO_SOURCE'),
             $this->notSetUp()                   => $this->lacks() ? _m('The source is not set up yet.') : RunView::refusedText($this->refusal),
             $this->problems() !== []            => self::reasonText('DEFINITION'),
-            // a file upload starts it - the buttons would only be refused
-            Definition::sourceUploadable($this->def->sourceType()) => self::reasonText('NEEDS_FILE'),
             default                             => '',
         };
     }
@@ -1074,8 +1089,7 @@ final class DetailPage
     /** whether the source can tell the versions of its streams - by its class, the page does not create it */
     private function sourceProbes(): bool
     {
-        $class = Registry::sources()[$this->def->sourceType()] ?? null;
-        return ($class !== null) && is_subclass_of($class, Probeable::class);
+        return Definition::sourceIs($this->def->sourceType(), Probeable::class);
     }
 
     /** Continue and End of the open run $open - shown with it, as they act on nothing else */
@@ -1352,8 +1366,8 @@ final class DetailPage
                 $bad += ($error['stream'] === $key) ? 1 : 0;
             }
             return match (true) {
-                $bad === 1 => ['warn', 'warn', _m('Imported with item errors'), _m('1 item error in the run that imported it - see Runs.'), $imported],
-                $bad > 1   => ['warn', 'warn', _m('Imported with item errors'), _m('%1 item errors in the run that imported it - see Runs.', [$bad]), $imported],
+                $bad === 1 => ['warn', 'warn', _m('Imported with item errors'), _m('1 item error in the run that imported it - see Past runs.'), $imported],
+                $bad > 1   => ['warn', 'warn', _m('Imported with item errors'), _m('%1 item errors in the run that imported it - see Past runs.', [$bad]), $imported],
                 // a probe in the same second came with the import
                 default    => ['imported', 'ok', _m('Imported'), (($probed > $imported) ? _m('The source was asked again after the import.') : _m('The source has not been asked since.')), $imported],
             };

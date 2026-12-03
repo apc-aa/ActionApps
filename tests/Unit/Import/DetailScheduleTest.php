@@ -300,7 +300,9 @@ final class DetailScheduleTest extends TestCase
         $page = DetailPage::forRequest(self::SLICE, self::DEF, AuthGetUid()) ?? throw new \LogicException('No page');
         // the schedule block of the section - above it stand the buttons that start the import now
         $html = $page->actionsHtml(self::NOW);
-        return substr($html, (int) strpos($html, '<div class="aa-import-plan">'));
+        $pos  = strpos($html, '<div class="aa-import-plan">');
+        self::assertNotFalse($pos, 'the section has its schedule block');
+        return substr($html, $pos);
     }
 
     /** @return array<string, string> the prefill of the Schedule link */

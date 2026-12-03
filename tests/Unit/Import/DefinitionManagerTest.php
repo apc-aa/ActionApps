@@ -92,7 +92,6 @@ final class DefinitionManagerTest extends TestCase
         self::assertMatchesRegularExpression('~href="[^"]*se_dataimport\.php\?[^"]*\bid=' . $id . '~', $html);
         // Run, Detail, Edit, Delete - Run and Delete are POST buttons, the others links that only read
         self::assertMatchesRegularExpression('~data-aa-akce="Run".*>Detail<.*>Edit<.*data-aa-akce="DeleteObject"~s', $html);
-        self::assertStringContainsString('<tr data-aa-start="run">', $html);
         self::assertStringNotContainsString('Upload a file', $html, 'a source read from an address has no upload');
     }
 
@@ -142,7 +141,7 @@ final class DefinitionManagerTest extends TestCase
 
         self::assertStringContainsString('Never ran', $html);
         self::assertStringContainsString('Not planned', $html);
-        self::assertStringContainsString('Run starts the first import', $html);
+        self::assertStringContainsString('No run yet.', $html);
     }
 
     /** the newest run decides, by its start */
@@ -268,17 +267,32 @@ final class DefinitionManagerTest extends TestCase
     }
 
     /** an import fed by a file starts by an upload: its row links to the upload form and says so, and
-     *  marks itself so that the stylesheet hides Run, which would only be refused */
+     *  has no Run, which would only be refused */
     public function test_list_importFedByAFile_linksToItsUpload(): void
     {
         $id = self::definition('news');
         self::storedSet($id, 'source', 'core:ctk');
+        $GLOBALS['permission_to']['slice'][self::SLICE] = PS_FEEDING . PS_EDIT_ALL_ITEMS;
 
         $html = self::rendered($id);
 
-        self::assertStringContainsString('<tr data-aa-start="upload">', $html);
+        self::assertStringNotContainsString('data-aa-akce="Run"', $html, 'Run would only be refused');
+        self::assertStringContainsString('data-aa-akce="DeleteObject"', $html);
         self::assertMatchesRegularExpression('~<a href="[^"]*se_dataimports\.php\?[^"]*imp=' . $id . '#aa-import-upload"[^>]*>Upload a file</a>~', $html);
         self::assertStringContainsString('<td data-label="Starts">When a file is uploaded</td>', $html);
+    }
+
+    /** the upload form is for who may edit all items: no link for who would find no form behind it */
+    public function test_list_importFedByAFile_noUploadLinkWithoutTheRightToUpload(): void
+    {
+        $id = self::definition('news');
+        self::storedSet($id, 'source', 'core:ctk');
+        $GLOBALS['permission_to']['slice'][self::SLICE] = PS_FEEDING;
+
+        $html = self::rendered($id);
+
+        self::assertStringNotContainsString('Upload a file', $html);
+        self::assertStringNotContainsString('data-aa-akce="Run"', $html);
     }
 
     /** the newest run that is the last import is said once - not again as "Last import" */
