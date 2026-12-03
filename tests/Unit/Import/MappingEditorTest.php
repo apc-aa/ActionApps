@@ -730,6 +730,19 @@ final class MappingEditorTest extends TestCase
         $this->assertSame(DetailPage::reasonText('NEEDS_FILE'), $button->getAttribute('title'));
     }
 
+    public function test_actionsHtml_fileSource_startsAreOffWithTheirReason(): void
+    {
+        self::sources('upload');
+        self::definition(['source' => 'custom:file']);
+
+        $html = self::page()->actionsHtml(time());
+
+        foreach (['Run', 'Run changed only', 'Check source', 'Dry run'] as $label) {
+            $this->assertTrue(self::submit($html, $label)->hasAttribute('disabled'), $label);
+        }
+        $this->assertStringContainsString(DetailPage::reasonText('NEEDS_FILE'), $html);
+    }
+
     public function test_formHtml_fileSource_offersTheColumnsOfTheStoredRowsAndAsksForNoDryRun(): void
     {
         self::sources('upload');

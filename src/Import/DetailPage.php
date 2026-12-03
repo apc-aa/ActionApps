@@ -1001,6 +1001,8 @@ final class DetailPage
             !$this->hasSource()                 => self::reasonText('NO_SOURCE'),
             $this->notSetUp()                   => $this->lacks() ? _m('The source is not set up yet.') : RunView::refusedText($this->refusal),
             $this->problems() !== []            => self::reasonText('DEFINITION'),
+            // a file upload starts it - the buttons would only be refused
+            Definition::sourceUploadable($this->def->sourceType()) => self::reasonText('NEEDS_FILE'),
             default                             => '',
         };
     }
