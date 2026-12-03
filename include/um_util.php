@@ -327,18 +327,18 @@ function FillUserRecord(&$err, $user_login, $user_surname, $user_firstname, $use
  * @param $err
  * @param $uid
  * @param $userrecord
- * @param $user_super
+ * @param string $aa_rights the right to the whole AA - AA_Perm::aaRights()
  * @param $um_uedit_no_go_url
  */
-function NewUserData(&$err, $uid, &$userrecord, $user_super, $um_uedit_no_go_url): void
+function NewUserData(&$err, $uid, &$userrecord, string $aa_rights, $um_uedit_no_go_url): void
 {
     $userrecord["uid"] = $uid;
     if (!($newuserid = AA::$perm->addUser($userrecord))) {
         $err["LDAP"] = MsgErr( _m("It is impossible to add user to permission system") );
     }
     if ( !count($err) ) {
-        if ($user_super) {	// set super admin privilege
-            AA::$perm->addPerm($newuserid, AA_ID, "aa", AA_Perm::ROLES["SUPER"]['id']);
+        if ($aa_rights !== '') {
+            AA::$perm->addPerm($newuserid, AA_ID, "aa", $aa_rights);
         }
         if (!$um_uedit_no_go_url) {
             go_url( get_url('', ['UsrSrch'=>1, 'usr'=>$uid, 'Msg'=>_m("User successfully added to permission system")], true));
@@ -349,18 +349,18 @@ function NewUserData(&$err, $uid, &$userrecord, $user_super, $um_uedit_no_go_url
  * @param $err
  * @param $uid
  * @param $userrecord
- * @param $user_super
+ * @param string $aa_rights the right to the whole AA - AA_Perm::aaRights(); 'AA_NO_CHANGE' keeps the stored one
  */
-function ChangeUserData(&$err, $uid, &$userrecord, $user_super): void
+function ChangeUserData(&$err, $uid, &$userrecord, string $aa_rights): void
 {
     $userrecord["uid"] = $uid;
     if (AA::$perm->isUserEditable($uid) && !AA::$perm->changeUser($userrecord)) {
         $err["LDAP"] = MsgErr(_m("Can't change user"));
         return;
     }
-    if ($user_super !== 'AA_NO_CHANGE') {
-        if ($user_super) {		// set or revoke super admin privilege
-            AA::$perm->addPerm($userrecord["uid"], AA_ID, "aa", AA_Perm::ROLES["SUPER"]['id']);
+    if ($aa_rights !== 'AA_NO_CHANGE') {
+        if ($aa_rights !== '') {
+            AA::$perm->addPerm($userrecord["uid"], AA_ID, "aa", $aa_rights);
         } else {
             AA::$perm->delPerm($userrecord["uid"], AA_ID, "aa");
         }
@@ -380,7 +380,7 @@ function ChangeUserData(&$err, $uid, &$userrecord, $user_super): void
  * @param        $user_mail1
  * @param        $user_mail2
  * @param        $user_mail3
- * @param bool        $user_super
+ * @param string      $aa_rights the right to the whole AA - AA_Perm::aaRights()
  * @param bool        $um_uedit_no_go_url
  * @param string|null $posted_groups
  * @param array       $sel_groups
@@ -389,7 +389,7 @@ function ChangeUserData(&$err, $uid, &$userrecord, $user_super): void
  * @param array       $new_module_role
  * @return array
  */
-function ProcessUser(string $submit_action, $selected_user, array $err, bool $add_submit, $user_login, $user_surname, $user_firstname, string $user_password1, string $user_password2, $user_mail1, $user_mail2, $user_mail3, bool $user_super, bool $um_uedit_no_go_url, ?string $posted_groups, array $sel_groups, array $perm_mod, array $new_module, array $new_module_role): array {
+function ProcessUser(string $submit_action, $selected_user, array $err, bool $add_submit, $user_login, $user_surname, $user_firstname, string $user_password1, string $user_password2, $user_mail1, $user_mail2, $user_mail3, string $aa_rights, bool $um_uedit_no_go_url, ?string $posted_groups, array $sel_groups, array $perm_mod, array $new_module, array $new_module_role): array {
     // following code (in do {}) is used also in slice wizard
     do {
         // Procces user data -------------------------------------------------------
@@ -401,9 +401,9 @@ function ProcessUser(string $submit_action, $selected_user, array $err, bool $ad
             break;
         }
         if ($add_submit) {      // -------------------- new user ------------------
-            NewUserData($err, $user_login, $userrecord, $user_super, $um_uedit_no_go_url);
+            NewUserData($err, $user_login, $userrecord, $aa_rights, $um_uedit_no_go_url);
         } else {      // ----------------- update user ------------------
-            ChangeUserData($err, $selected_user, $userrecord, $user_super);
+            ChangeUserData($err, $selected_user, $userrecord, $aa_rights);
         }
 
         // Procces group data ------------------------------------------------------

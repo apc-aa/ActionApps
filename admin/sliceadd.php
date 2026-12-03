@@ -44,20 +44,12 @@ try {
     AA_Adminpageutil::pageParameterError($e);
 }
 
-/** GetModuleTemplateSelecbox function
- * @param $type
- * @param $g_modules
- * @return string - a html select box or false if g_modules is null or not an array
- */
-function GetModuleTemplateSelecbox($type, $g_modules): string
+/** @return string the select of what a new module of $type may be copied from; '' = nothing */
+function GetModuleTemplateSelecbox(string $type): string
 {
     $ret = '';
-    if (isset($g_modules) && is_array($g_modules)) {
-        foreach ($g_modules as $mid => $mod) {
-            if ($mod['type'] == $type) {
-                $ret .=  "\n  <option value=\"x$mid\">" . $mod['name'] . "</option>";
-            }
-        }
+    foreach (AA_Module::copySources($type) as $mid => $name) {
+        $ret .=  "\n  <option value=\"x$mid\">" . safe($name) . "</option>";
     }
     return $ret ? "<select name=\"template[$type]\">$ret\n</select>" : '';
 }
@@ -89,16 +81,20 @@ foreach ($module_types as $type => $conf) {
     if ($type === 'J' && !DB_AA::test('module', [['type','J'],['deleted',0,'i']])) {
         continue;
     }
+    // their modedit.php adds for a superadmin only
+    if (in_array($type, ['J', 'Links'], true) && !IsSuperadmin()) {
+        continue;
+    }
     echo "<tr>
             <th>" . $conf->get('name') . "</th>
-            <td>" . ($conf->get('use_templates') ? GetModuleTemplateSelecbox($type, $g_modules) : "&nbsp;") . "</td>
+            <td>" . ($conf->get('use_templates') ? GetModuleTemplateSelecbox($type) : "&nbsp;") . "</td>
             <td><input type=submit name=\"create[$type]\" value=\"" . _m("Add") . "\"></td>
           </tr>";
 }
 FrmTabEnd();
 echo '<br><br>' . getTabStart();
 
-echo getFrmInputButtons(["cancel" => ["url" => "aafinder.php"]]);
+echo getFrmInputButtons(["cancel" => ["url" => IsSuperadmin() ? "aafinder.php" : "index.php"]]);
 FrmTabEnd();
 
 $apage->printFoot();

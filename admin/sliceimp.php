@@ -65,7 +65,8 @@ try {
 } catch (Exception $e) { AA_Adminpageutil::pageParameterError($e); }
 
 
-if (!CheckPerms( AuthGetUid(), "aa", AA_ID, PS_ADD) ) {
+// an import may overwrite any slice and view of the AA - not for the right to add modules alone
+if (!IsSuperadmin()) {
     MsgPage(_m("You are not allowed to export / import slices"));
     exit;
 }

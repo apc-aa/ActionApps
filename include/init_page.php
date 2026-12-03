@@ -133,6 +133,14 @@ foreach (DB_AA::select([], 'SELECT id, name, type, deleted FROM module', null, [
 
 
 
+// no module yet, but the right to add one: the add page works without a module
+if (!$no_slice_id && !is_array($g_modules) && CheckPerms(AuthGetUid(), 'aa', AA_ID, PS_ADD)) {
+    if (AA_Module::pageScript(get_included_files(), dirname(__DIR__)) !== 'admin/sliceadd.php') {
+        go_url(get_admin_url('sliceadd.php'));
+    }
+    $no_slice_id = true;
+}
+
 if (!$no_slice_id) {
     if (!is_array($g_modules)) {
         $auth->auth_loginform('<div style="color:red;"><b>' . _m("No slice found for you") . '</b></div>');

@@ -72,9 +72,10 @@ const PS_MANAGE_ALL_SLICES   = "S";   // aa    | edit all slices (this
 //         you want credit some rights
 const PS_HISTORY             = "T";   // slice | access history log
 const PS_INSTALL_APP         = "U";   // aa    | install an app package (Central aa-app, AA\Central\Package\Importer) -
-//         SUPER only: a package is code running with the rights of this AA
-//         (design central/balicek-v1.md § 3.3, Q-H2); check it on the 'aa'
-//         object (CheckPerms(uid, 'aa', AA_ID, PS_INSTALL_APP)), not IfSlPerm()
+//         a package is code running with the rights of this AA: part of SUPER,
+//         a superadmin may give it to an account alone (um_uedit.php), as PS_ADD.
+//         Check both on the 'aa' object (CheckPerms(uid, 'aa', AA_ID, ...)), not
+//         by IfSlPerm() - that answers by the role in the module, if there is one
 
 //---------- Polls -----------------
 // author        - possibly letters 'abcdefg'
@@ -910,6 +911,46 @@ class AA_Perm {
     public function addPerm($id, $objectID, string $objectType, $perm): bool  { return $this->storage()->addPerm($id, $objectID, $objectType, $perm); }
     public function delPerm($id, $objectID, string $objectType): bool         { return $this->storage()->delPerm($id, $objectID, $objectType); }
     public function changePerm($id, $objectID, string $objectType, $perm): bool { return $this->storage()->changePerm($id, $objectID, $objectType, $perm); }
+
+    /** The right to the whole AA an account's form stores (object 'aa'): the SUPER role, or the letters of
+     *  the rights a superadmin gives without it; '' = no right, the row is deleted. */
+    public static function aaRights(bool $super, bool $add_modules, bool $install_apps): string
+    {
+        return $super ? self::ROLES['SUPER']['id'] : (($add_modules ? PS_ADD : '') . ($install_apps ? PS_INSTALL_APP : ''));
+    }
+
+    /** What the account form shows for $uid, as aaRights() stores it: the user's own row of the 'aa'
+     *  object - the SUPER role also when a group gives it. */
+    public function aaRightsOf(string $uid): string
+    {
+        $own = (string) ($this->getObjectsPerms(AA_ID, 'aa')[$uid] ?? '');
+        return self::aaRights($this->isSuperadminUser($uid), IsPerm($own, PS_ADD), IsPerm($own, PS_INSTALL_APP));
+    }
+
+    /** The users and groups given the SUPER role (id => perm) - the only rows of the 'aa' object that are
+     *  a role in every module; the others hold single rights to the whole AA (aaRights()). */
+    public function superadmins(): array
+    {
+        return array_filter($this->getObjectsPerms(AA_ID, 'aa'), static fn($perm): bool => IsPerm((string) $perm, self::ROLES['SUPER']['id']));
+    }
+
+    /** The rights of a module just created: its object in the perm storage and the ADMINISTRATOR role of
+     *  $creator - without it only a superadmin could open the module, so a superadmin gets none.
+     *  '' = no role to anyone. */
+    public function addCreatedModule(string $module_id, string $creator): bool
+    {
+        if (!$this->addPermObject($module_id, 'slice')) {
+            return false;
+        }
+        if (($creator === '') || (($creator === (string) AuthGetUid()) ? IsSuperadmin() : $this->isSuperadminUser($creator))) {
+            return true;
+        }
+        if (!$this->addPerm($creator, $module_id, 'slice', self::ROLES['ADMINISTRATOR']['id'])) {
+            return false;
+        }
+        $this->invalidateCache();      // the session's cached perms do not know the new role
+        return true;
+    }
 
     /** Some configured permission system issues ids of this form. Checked against all of them, not only
      *  those restrictPermsTo() leaves: a readers-only site opens the session of an admin, too, and must

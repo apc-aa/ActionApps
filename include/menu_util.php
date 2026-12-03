@@ -41,11 +41,16 @@ function GetCommonMenu(AA_Profile $profile): array {
 
     $menu = [];
 
+    // rights to the whole AA a superadmin may give alone - asked on the 'aa' object as their pages do:
+    // IfSlPerm() answers by the role in the current module, when the user has one
+    $may_add     = CheckPerms(AuthGetUid(), 'aa', AA_ID, PS_ADD);
+    $may_install = \AA\Central\Package\Importer::hasInstallPermission((string) AuthGetUid());
+
     $menu["aaadmin"] = [
         "label"   => GetLabel($profile,'ui_manager','top_aaadmin', _m("AA")),
         "title"   => _m("AA Administration"),
-        "href"    => "admin/aafinder.php",
-        "cond"    => IsSuperadmin() && $profile->getProperty('ui_manager', 'top_aaadmin') !== '',
+        "href"    => IsSuperadmin() ? "admin/aafinder.php" : "admin/sliceadd.php",
+        "cond"    => $may_add && $profile->getProperty('ui_manager', 'top_aaadmin') !== '',
         "level"   => "main",
         "submenu" => "aaadmin_submenu"
     ];
@@ -56,12 +61,12 @@ function GetCommonMenu(AA_Profile $profile): array {
         "items"     => [
 
         "header0"     => _m("Slices / Modules"),
-        "sliceadd"    => ["label"=>_m("Create new"),      "cond"=>IfSlPerm(PS_ADD),      'ico'=>'ico-new-slice.png', "href"=>"admin/sliceadd.php"],
+        "sliceadd"    => ["label"=>_m("Create new"),      "cond"=>$may_add,              'ico'=>'ico-new-slice.png', "href"=>"admin/sliceadd.php"],
         //"slicewiz"    => ["label"=>_m("Create new Wizard"), "cond"=>IfSlPerm(PS_ADD),    "href"=>"admin/slicewiz.php"],
         "slicedel"    => ["label"=>_m("Delete"),          "cond"=>IsSuperadmin(),        "href"=>"admin/slicedel.php"],
         "jumpedit"    => [
             // Jump is a legacy module: hide entirely on installs that have never used it
-            "label"=>_m("Edit Jump"),       "cond"=>IfSlPerm(PS_ADD) && DB_AA::test('module', [['type','J'],['deleted',0,'i']]),      "exact_href" =>
+            "label"=>_m("Edit Jump"),       "cond"=>IsSuperadmin() && DB_AA::test('module', [['type','J'],['deleted',0,'i']]),      "exact_href" =>
                        StateUrl(AA_INSTAL_PATH."modules/jump/modedit.php?edit=1")
         ],
     /*    "delete" => array ("label" => _m("Empty trash"), "cond"=>IfSlPerm(PS_DELETE_ITEMS), "href"=>"admin/index.php?Delete=trash"),*/
@@ -92,8 +97,8 @@ function GetCommonMenu(AA_Profile $profile): array {
         "dataimports" => ["label"=>_m("Imports"),         "cond"=>IsSuperadmin(),        "href"=>"admin/aa_dataimports.php"],
 
         "header5"     =>_m("Slice structure"),
-        "sliceexp"    => ["label"=>_m("Export"),          "cond"=>IfSlPerm(PS_ADD),      "href"=>"admin/sliceexp.php"],
-        "sliceimp"    => ["label"=>_m("Import"),          "cond"=>IfSlPerm(PS_ADD),      "href"=>"admin/sliceimp.php"],
+        "sliceexp"    => ["label"=>_m("Export"),          "cond"=>IsSuperadmin(),        "href"=>"admin/sliceexp.php"],
+        "sliceimp"    => ["label"=>_m("Import"),          "cond"=>IsSuperadmin(),        "href"=>"admin/sliceimp.php"],
 
         "header7"     =>_m("Wizard"),
         "te_wizard_welcome" => ["label"=>_m("Welcomes"),  "cond"=>IsSuperadmin(),        "href"=>"admin/aa_emails.php"],
@@ -108,8 +113,8 @@ function GetCommonMenu(AA_Profile $profile): array {
     $menu["central"] = [
         "label"   => GetLabel($profile,'ui_manager','top_central', _m("Central")),
         "title"   => _m("AA Central"),
-        "href"    => "central/index.php",
-        "cond"    => IsSuperadmin() && $profile->getProperty('ui_manager', 'top_central') !== '',
+        "href"    => IsSuperadmin() ? "central/index.php" : "central/installapp.php",
+        "cond"    => $may_install && $profile->getProperty('ui_manager', 'top_central') !== '',
         "level"   => "main",
         "submenu" => "central_submenu"
     ];
@@ -119,12 +124,12 @@ function GetCommonMenu(AA_Profile $profile): array {
         "level"     => "submenu",
         "items"     => [
             "header1"     => _m("Folders"),
-            "app"         => ["cond"=>1,                           "href"=>"central/index.php?Tab1=1",                                'ico'=>'ico-items.png', "label"=> _m("Active")." <span class='aa-bin-cnt'>". (int)$r_state['bin_cnt']['folder1'] ."</span>"],
-            "hold"        => ["cond"=>1,                           "href"=>"central/index.php?Tab2=1",                                'ico'=>'ico-holdbin.png', "label"=>_m("Hold bin")." <span class='aa-bin-cnt'>". (int)$r_state['bin_cnt']['folder2'] ."</span>"],
-            "trash"       => ["cond"=>1,                           "href"=>"central/index.php?Tab3=1",                                'ico'=>'ico-trashbin.png', "label"=>_m("Trash bin")." <span class='aa-bin-cnt'>". (int)$r_state['bin_cnt']['folder3'] ."</span>"],
+            "app"         => ["cond"=>IsSuperadmin(),              "href"=>"central/index.php?Tab1=1",                                'ico'=>'ico-items.png', "label"=> _m("Active")." <span class='aa-bin-cnt'>". (int)$r_state['bin_cnt']['folder1'] ."</span>"],
+            "hold"        => ["cond"=>IsSuperadmin(),              "href"=>"central/index.php?Tab2=1",                                'ico'=>'ico-holdbin.png', "label"=>_m("Hold bin")." <span class='aa-bin-cnt'>". (int)$r_state['bin_cnt']['folder2'] ."</span>"],
+            "trash"       => ["cond"=>IsSuperadmin(),              "href"=>"central/index.php?Tab3=1",                                'ico'=>'ico-trashbin.png', "label"=>_m("Trash bin")." <span class='aa-bin-cnt'>". (int)$r_state['bin_cnt']['folder3'] ."</span>"],
 
             "header2"     => _m("Misc"),
-            "installapp"  => ["cond"=>\AA\Central\Package\Importer::hasInstallPermission((string) AuthGetUid()), "href"=>"central/installapp.php",   "label"=>_m("Install an app...")],
+            "installapp"  => ["cond"=>$may_install, "href"=>"central/installapp.php",   "label"=>_m("Install an app...")],
             "appstore"    => ["cond"=>IsSuperadmin(),              "href"=>"central/appstore.php",                                      "label"=>_m("App store...")],
             "synchronize" => ["cond"=>IsSuperadmin(),              "href"=>"central/synchronize.php",                                    "label"=>_m("Synchronize...")],
             "optimize"    => ["cond"=>IsSuperadmin(),              "href"=>"central/optimize.php",                                       "label"=>_m("Optimize on several AAs...")],
@@ -941,20 +946,22 @@ function getSubMenuRows(array $aamenuitems, $active ): string {
     if ( !$aamenuitems ) {
        return '';
     }
-    $ret = '';
+    $ret    = '';
+    $header = '';   // printed with the first row under it - a header whose items are not for this user is left out
 
     foreach ($aamenuitems as $itemshow => $item) {
         $ico = ((is_array($item) && ($item['ico'] ?? '')) ? GetAAImage($item['ico'], $item['title'] ?? '', 23,23) : '');
+        $row = '';
 
         if (str_starts_with($itemshow, "text")) {
-            $ret .= "<li class='aa-leftmenu-text aa-menuname-$itemshow'>$item</li>\n";
+            $row = "<li class='aa-leftmenu-text aa-menuname-$itemshow'>$item</li>\n";
         } elseif (str_starts_with($itemshow, "header")) {
             if (is_array($item)) {
                 if (!isset($item["cond"]) || $item["cond"]) {
-                    $ret .= "<li class='aa-leftmenu-header aa-menuname-$itemshow' title='" . safe($item['title'] ?? '') . "'>" . $item['label'] . "</li>\n";  // $ico not shown for design reasons
+                    $header = "<li class='aa-leftmenu-header aa-menuname-$itemshow' title='" . safe($item['title'] ?? '') . "'>" . $item['label'] . "</li>\n";  // $ico not shown for design reasons
                 }
             } elseif ($item !== '') {
-                $ret .= "<li class='aa-leftmenu-header aa-menuname-$itemshow'>$item</li>\n";
+                $header = "<li class='aa-leftmenu-header aa-menuname-$itemshow'>$item</li>\n";
             }
         } elseif ( $item["function"] ?? null ) {
             // call some function to get menu items
@@ -962,7 +969,7 @@ function getSubMenuRows(array $aamenuitems, $active ): string {
             // database access - if we use function, it is called only if
             // submenu should be displayed.
             $function = $item["function"];
-            $ret .= getSubMenuRows( $function($item["func_param"] ?? null), $active );
+            $row = getSubMenuRows( $function($item["func_param"] ?? null), $active );
         } else {
             if (!isset($item["cond"])) {
                 $item["cond"] = 1;
@@ -989,11 +996,15 @@ function getSubMenuRows(array $aamenuitems, $active ): string {
                 // safe() the URL href (it can carry a user-derived id, e.g. the item-context rail);
                 // leave a javascript: href raw so escaping & inside inline JS does not break it.
                 $safe_href = $is_js ? $href : safe($href);
-                $ret .= "<li class='aa-menuname-$itemshow'><a href=\"$safe_href\"$class_attr$title_attr>".$ico. $item["label"]."</a></li>\n";
+                $row = "<li class='aa-menuname-$itemshow'><a href=\"$safe_href\"$class_attr$title_attr>".$ico. $item["label"]."</a></li>\n";
             } elseif ( !($item["hide"] ?? false) ) {
                 // no need to show not active menu items 2023-02-15 HM
                 // $ret .= '<li><span class="leftmenun">'.$ico.$item["label"]."</span></li>\n";
             }
+        }
+        if ($row !== '') {
+            $ret   .= $header . $row;
+            $header = '';
         }
     }
     return $ret;

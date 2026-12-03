@@ -98,7 +98,8 @@ try {
     $Msg = InputVars::messageGETPOST();
 } catch (Exception $e) { AA_Adminpageutil::pageParameterError($e); }
 
-$template_id = $template['W'] ? substr($template['W'],1) : unpack_id(AA_Module_Site::TEMPLATE_ID);
+$template['W'] = AA_Module_Site::templateParam((string) ($template['W'] ?? ''), $no_slice_id);
+$template_id   = substr($template['W'], 1);
 
 if ($cancel) {
     go_url( StateUrl(self_base() . "index.php"));
@@ -114,6 +115,10 @@ $is_add      = (bool) $template['W'];
 if ($is_add) {        // add module
     if (!CheckPerms( AuthGetUid(), "aa", AA_ID, PS_ADD)) {
         MsgPage(_m("You do not have permissions to add slice"));
+        exit;
+    }
+    if (!AA_Module_Site::mayCopyFrom($template_id)) {
+        MsgPage(_m("You may copy only a module you administer."));
         exit;
     }
 } elseif ($module_id && !AA_Module_Site::getOwnModule($module_id)) {   // an id of another module type

@@ -237,6 +237,45 @@ abstract class AA_Module
         return ($module instanceof static) ? $module : null;
     }
 
+    /** the packed id of the module new ones of the type are copied from when none is chosen; '' = the type has none */
+    public const TEMPLATE_ID = '';
+
+    /** May the logged-in user copy a new module of this type from $template_id? A copy hands out the
+     *  definition of the source (fields, views, page code), so only a module of the type (s)he
+     *  administers, or one meant to be copied - isPublicTemplate(). */
+    public static function mayCopyFrom(string $template_id): bool
+    {
+        if (!is_long_id($template_id)) {
+            return false;
+        }
+        return (static::getOwnModule($template_id) && IfSlPerm(PS_EDIT, $template_id)) || static::isPublicTemplate($template_id);
+    }
+
+    /** What the add page offers to copy a new module of $type from (id => name), as mayCopyFrom() of the
+     *  type decides: the modules the user administers and the default template of the type. */
+    public static function copySources(string $type): array
+    {
+        $sources = self::getUserModules($type, PS_EDIT);
+        $default = (string) constant(AA_Moduleregistry::info($type, 'class') . '::TEMPLATE_ID');
+        if (($default !== '') && !isset($sources[unpack_id($default)]) && (($name = self::getModuleName(unpack_id($default))) !== '')) {
+            $sources[unpack_id($default)] = $name;
+        }
+        return $sources;
+    }
+
+    /** a module anybody who may add modules may copy: the default template of the type */
+    protected static function isPublicTemplate(string $template_id): bool
+    {
+        return (static::TEMPLATE_ID !== '') && ($template_id === unpack_id(static::TEMPLATE_ID));
+    }
+
+    /** The template[<type>] parameter of the module's modedit.php ('x' + id): a module created without a
+     *  chosen template ($adding - no_slice_id of the request) is copied from the default one. */
+    public static function templateParam(string $param, bool $adding): string
+    {
+        return (($param === '') && $adding && (static::TEMPLATE_ID !== '')) ? 'x' . unpack_id(static::TEMPLATE_ID) : $param;
+    }
+
 
     /** AA_Module::getModules() function
      * @param string $type      - S | W | Alerts | J | P | Links
@@ -608,6 +647,31 @@ class AA_Slice extends AA_Module
 
     protected const SETTING_CLASS = 'AA_Modulesettings_Slice';
     protected const SETTING_TABLE = 'slice';
+
+    /** slices marked as templates (slice.template, set by a superadmin) are for everybody - unless the
+     *  copy would give its editors the items of a slice the user may not edit (relatedEditTargets()) */
+    protected static function isPublicTemplate(string $template_id): bool
+    {
+        if (!DB_AA::test('slice', [['id', $template_id, 'l'], ['template', 1, 'i'], ['deleted', 1, '<>']])) {
+            return false;
+        }
+        return array_all(self::relatedEditTargets($template_id), static fn(string $target): bool => IfSlPerm(PS_EDIT_ALL_ITEMS, $target));
+    }
+
+    /** The slices whose items the related-item fields of $slice_id edit (RelatedItemEditTarget()): the
+     *  editors of $slice_id - and of its copy - may edit them (IsItemEditable()).
+     *  @return string[] */
+    public static function relatedEditTargets(string $slice_id): array
+    {
+        $slice   = self::getOwnModule($slice_id);
+        $targets = [];
+        foreach (DB_AA::select('id', 'SELECT id FROM `field`', [['slice_id', $slice_id, 'l'], ['input_show_func', '#sLiCe-', 'CONTAIN']]) as $field_id) {
+            if (($target = RelatedItemEditTarget($slice?->getWidget($field_id))) !== '') {
+                $targets[$target] = $target;
+            }
+        }
+        return array_values($targets);
+    }
 
     /** a stored, not deleted slice - unlike getOwnModule() (a class check, an unknown id still builds
      *  an AA_Slice) and AA_Module::getModuleType() (an unknown id is 'S'). The letters of the rights mean
@@ -1606,6 +1670,8 @@ class AA_Module_Alerts extends AA_Module
 
 class AA_Module_Links extends AA_Module
 {
+    public const TEMPLATE_ID = 'LinksTemplate...';
+
     // const SETTING_CLASS = 'AA_Modulesettings_Site';
     // const SETTING_TABLE = 'alerts_collection';
 
@@ -1659,6 +1725,8 @@ class AA_Module_Jump extends AA_Module
 
 class AA_Module_Polls extends AA_Module
 {
+    public const TEMPLATE_ID = 'PollsTemplate...';
+
     // const SETTING_CLASS = 'AA_Modulesettings_Site';
     // const SETTING_TABLE = 'alerts_collection';
 

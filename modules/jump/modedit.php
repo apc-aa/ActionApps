@@ -63,8 +63,8 @@ try {
     AA_Adminpageutil::pageParameterError($e);
 }
 
-// the menu offers the page only to those who may add modules; a Jump module has no permissions of its own
-if (!CheckPerms(AuthGetUid(), "aa", AA_ID, PS_ADD)) {
+// a Jump module has no permissions of its own, and the page edits any of them
+if (!IsSuperadmin()) {
     MsgPage(_m("You do not have permissions to access this page"));
     exit;
 }

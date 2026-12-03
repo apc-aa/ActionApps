@@ -164,7 +164,7 @@ function AddUserForm(string $usr, string $grp, bool $GrpSrch, bool $UsrSrch, $ed
         }
 
         $slice_users = AA::$perm->getObjectsPerms(AA::$module_id, "slice");
-        $aa_users    = AA::$perm->getObjectsPerms(AA_ID, "aa");   // higher than slice
+        $aa_users    = AA::$perm->superadmins();   // higher than slice
 
         // add aa users too
         foreach (array_keys($aa_users) as $usr_id) {

@@ -97,11 +97,16 @@ $module_id   = AA::$module_id;
 // Adding or editing is decided ONCE - for the permission check, for the processing gate and for the
 // write target. They used to be derived separately: "template" + "update" passed the "add" check and
 // then overwrote an existing module, and a bare "insert" created a module with edit rights only.
-$is_add = !empty($template['P']);
+$template['P'] = AA_Module_Polls::templateParam((string) ($template['P'] ?? ''), $no_slice_id);
+$is_add        = ($template['P'] !== '');
 
 if ($is_add) {
     if (!CheckPerms(AuthGetUid(), "aa", AA_ID, PS_ADD)) {
         MsgPage(_m("You do not have permissions to add polls"));
+        exit;
+    }
+    if (!AA_Module_Polls::mayCopyFrom(substr($template['P'], 1))) {
+        MsgPage(_m("You may copy only a module you administer."));
         exit;
     }
 } elseif ($module_id && !AA_Module_Polls::getOwnModule($module_id)) {   // an id of another module type
@@ -179,7 +184,7 @@ if ($write && $may_write) {
                 break;
             }
         } else { // insert (add)
-            $p_template_id = ($template['P'] ? pack_id(substr($template['P'], 1)) : 'PollsTemplate...');
+            $p_template_id = pack_id(substr($template['P'], 1));
 
             if (!($row = DB_AA::select1([], 'SELECT * FROM polls', [['module_id', $p_template_id, 'b'], ['status_code', 0, 'i']]))) {
                 warn("Bad template id");

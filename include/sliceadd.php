@@ -50,10 +50,12 @@ function SliceAddForm(bool $wizard = false, bool $display_views_constants = fals
 
     // 'Action Aplication Core' slice - do not use as template
     unset($temp_slices['41415f436f72655f4669656c64732e2e']);
+    // a copy hands out the fields and settings of its source - as AA_Slice::mayCopyFrom() checks on the insert
+    $temp_slices = array_filter($temp_slices, static fn($id): bool => IfSlPerm(PS_EDIT, (string) $id), ARRAY_FILTER_USE_KEY);
 
     FrmTabCaption(_m("Slice"));
 
-    if ($templates && isset($temp_slices) && is_array($temp_slices)) {
+    if ($templates && $temp_slices) {
         echo "<tr><td colspan=3>" . _m("To create the new Slice, please choose a template.\n        The new slice will inherit the template's default fields.  \n        You can also choose a non-template slice to base the new slice on, \n        if it has the fields you want.") . "</TD></TR>";
     }
     echo '<tr><td colspan="3"><input type="hidden" name="no_slice_id" value="1"></td></tr>';
@@ -75,7 +77,7 @@ function SliceAddForm(bool $wizard = false, bool $display_views_constants = fals
         echo "<tr><td colspan=3>" . _m("No templates") . "</td></tr>";
     }
 
-    if (isset($temp_slices) && is_array($temp_slices)) {
+    if ($temp_slices) {
         echo "<tr><th>" . _m("Slice") . "</th>\n <td>";
         FrmSelectEasy('template_id2', $temp_slices, AA::$module_id);
         echo '</td><td>';
