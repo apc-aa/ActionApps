@@ -149,8 +149,6 @@
 .aa-import-mapping th, .aa-import-mapping td, .aa-import-keys th, .aa-import-keys td { padding: 0.3em 0.6em; vertical-align: top; }
 .aa-import-mapping code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .aa-import-settings, .aa-import-source { margin: 0.5em 0; }
-/* full-width fields: no side margin, else they stick out of a narrow page */
-.aa-import-settings .aa-w-full { box-sizing: border-box; margin-inline: 0; }
 
 /* mapping form */
 .aa-import-origin { margin: 0.4em 0; color: var(--import-muted); }
