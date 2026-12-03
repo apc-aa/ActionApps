@@ -864,10 +864,17 @@ namespace Tests\Unit\IO {
         /** @return list<string> the fields keySource() samples of an item with $fields, key by $expression */
         private function sampledBy(string $expression, array $fields): array
         {
+            return array_keys($this->sampleOf($expression, $fields));
+        }
+
+        /** @param array<string, string> $fields
+         *  @return array<string, string> */
+        private function sampleOf(string $expression, array $fields): array
+        {
             $t13s  = ['relation........' => new \AA_Transformation_Value(['new_flag' => 'u', 'new_content' => $expression])];
             $saver = (new RecordingSaver(new ArrayGrabber([$this->sourceItem(self::ITEM1, $fields)]), $t13s, self::SLICE, 'update/insert', '["relation........"]'))->setImportMode();
             $saver->run();
-            return array_keys($saver->emptyKeySamples()[0]);
+            return $saver->emptyKeySamples()[0];
         }
 
         public function test_emptyKey_sampleOnlyFieldsTheExpressionReads(): void
@@ -886,13 +893,12 @@ namespace Tests\Unit\IO {
             $this->assertSame(['Datum: od'], $this->sampledBy('{ifset:{index:Datum#: od:0}:x}', $fields), 'with a parameter after it');
         }
 
-        public function test_emptyKey_secretLookingNamesNotSampled(): void
+        public function test_emptyKey_secretLookingNameShowsNoValue(): void
         {
-            $secret = ['api_token', 'Password', 'apikey', 'client_secret', 'user_pwd', 'heslo', 'credentials', 'cookie', 'session_id', 'jwt', 'bearer', 'access_key'];
-            $fields = array_fill_keys([...$secret, 'geo', 'key'], 'x');
-            $read   = implode('', array_map(static fn(string $name): string => "{index:$name}", array_keys($fields)));
-
-            $this->assertSame(['geo', 'key'], $this->sampledBy("{ifeq:$read:ok:}", $fields), 'a plain key column stays visible');
+            foreach (['api_token', 'Password', 'apikey', 'client_secret', 'user_pwd', 'heslo', 'credentials', 'cookie', 'session_id', 'jwt', 'bearer', 'access_key'] as $name) {
+                $this->assertSame([$name => '***', 'geo' => 'x'], $this->sampleOf("{ifeq:{index:$name}{index:geo}:ok:}", [$name => 'x', 'geo' => 'x']), $name);
+            }
+            $this->assertSame(['token' => '', 'geo' => 'x'], $this->sampleOf('{ifeq:{index:token}{index:geo}:ok:}', ['token' => '', 'geo' => 'x']), 'an empty one may be the cause');
         }
 
         public function test_emptyKey_replaceAndSetflagReadTheKeyFieldItself(): void
@@ -1320,13 +1326,15 @@ namespace Tests\Unit\IO {
             $this->assertSame([], $saver->pairs());
         }
 
-        public function test_pairs_secretLikeSourceField_isLeftOut(): void
+        public function test_pairs_secretLikeSourceField_showsTheNameNotTheValue(): void
         {
-            $saver = $this->importSaver([['a', '1']], extra: ['api_token' => 't', 'Password' => 'p', 'client_secret' => 's', 'password........' => 'p', 'geo' => 'CZ']);
+            $saver = $this->importSaver([['a', '1']], extra: ['api_token' => 't', 'Password' => 'p', 'author' => 'Novák', 'password........' => 'p', 'geo' => 'CZ']);
 
             $saver->run(false);
 
-            $this->assertSame(['unpacked_id.....', 'key', 'val', 'geo', 'relation........'], array_keys($saver->pairs()[0]['source']));
+            $source = $saver->pairs()[0]['source'];
+            $this->assertSame(['api_token' => '***', 'Password' => '***', 'author' => '***', 'geo' => 'CZ'], array_intersect_key($source, array_flip(['api_token', 'Password', 'author', 'geo'])));
+            $this->assertArrayNotHasKey('password........', $source, 'a protected field of the slice');
         }
 
         public function test_pairs_sourceValue_isRedactedAndCut(): void
@@ -1387,7 +1395,7 @@ namespace Tests\Unit\IO {
 
             $pair = $saver->pairs()[0];
             $this->assertCount(Saver::SAMPLE_FIELDS, $pair['source']);
-            $this->assertArrayNotHasKey('api_token', $pair['source']);
+            $this->assertArrayNotHasKey('col sekret42', $pair['source']);
             $this->assertCount(Saver::PAIR_NAMES, $pair['names']);
             $this->assertSame(['id..............', 'unpacked_id.....', 'key', 'val', 'api_token', 'extra0'], array_slice($pair['names'], 0, 6), 'a name masking or shortening would change is left out');
             $this->assertNotFalse(json_encode($saver->pairs()));

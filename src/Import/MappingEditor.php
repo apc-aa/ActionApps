@@ -651,7 +651,7 @@ final class MappingEditor
     }
 
     /** @return array<string, true> the names of all source fields of the items of the dry run - also of those
-     *          its columns leave out, such as one whose name looks like a secret's */
+     *          its columns leave out, such as one past the sample's limit */
     private function sourceNames(): array
     {
         if ($this->names === null) {

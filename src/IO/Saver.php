@@ -152,7 +152,8 @@ class Saver implements AA\Later\LaterInterface
 
     private const NO_COUNTS = ['new' => 0, 'updated' => 0, 'same' => 0, 'skipped' => 0, 'errors' => 0];
 
-    /** source field names a preview leaves out - a mapping may read a token to build the key */
+    /** a preview shows a source field of such a name, not its value - a mapping may read a token to build
+     *  the key; the name alone is no secret, and the pattern also catches author or session_date */
     private const SECRET_NAME = '/pass|pwd|heslo|token|secret|auth|cred|cookie|session|jwt|bearer|(api|private|access).?key/i';
 
     /** set by setItemID() and setSliceID(), never by the mapping */
@@ -280,7 +281,7 @@ class Saver implements AA\Later\LaterInterface
      *  of an item the import would skip or leave unchanged, so a dry run after the import still shows
      *  some. why: '' = it would be stored, SAME, SKIPPED, EMPTY_KEY or the code of its error. The result
      *  is taken right after the transformations, as samples() shows an item; null = there is none.
-     *  The source fields are left out as in emptyKeySamples(), their values masked and shortened; the
+     *  The source fields are left out and masked as in emptyKeySamples(), their values shortened; the
      *  names stay as the source has them, a name masking or shortening would change is left out; the
      *  job parameters are not shown. names: the names of the source fields but the job parameters, also
      *  of those source leaves out - to tell a column the source has from a typo, never to be shown.
@@ -668,7 +669,7 @@ class Saver implements AA\Later\LaterInterface
             if (!is_array($values) || $this->unshown($name, $slice) || ($this->clip($name, 255) !== $name)) {
                 continue;
             }
-            $fields[$name] = $this->clip((string) $source->getValue($name), self::SAMPLE_CHARS);
+            $fields[$name] = $this->shownValue($name, $source, self::SAMPLE_CHARS);
             if (count($fields) >= self::SAMPLE_FIELDS) {
                 break;
             }
@@ -693,17 +694,28 @@ class Saver implements AA\Later\LaterInterface
         return $names;
     }
 
-    /** a source field no preview shows: a job parameter, a field hidden() or a name like a secret's */
+    /** a source field no preview shows: a job parameter or a field hidden() */
     private function unshown(string $name, ?AA_Module $slice): bool
     {
-        return isset($this->context[$name]) || $this->hidden($name, $slice) || preg_match(self::SECRET_NAME, $name);
+        return isset($this->context[$name]) || $this->hidden($name, $slice);
+    }
+
+    /** the first value of source field $name for a preview: masked and cut, *** for a name like a secret's
+     *  (an empty one stays empty - it may be the cause of an empty key) */
+    private function shownValue(string $name, AA_Content $source, int $chars): string
+    {
+        $value = (string) $source->getValue($name);
+        if (preg_match(self::SECRET_NAME, $name) && (trim($value) !== '')) {
+            return '***';
+        }
+        return $this->clip($value, $chars);
     }
 
     /**
      * The fields of the source item the transformation of key field $field reads, those the job
      * does not give: which of them gave the empty key cannot be told without evaluating the
-     * expression piece by piece. Names that look like a secret are left out - the expression may
-     * read a token to build the key.
+     * expression piece by piece. A name that looks like a secret's shows *** for its value - the
+     * expression may read a token to build the key.
      * @return array<string, string> field => its first value, masked and shortened
      */
     private function keySource(AA_Content $source, string $field): array
@@ -720,7 +732,7 @@ class Saver implements AA\Later\LaterInterface
             if (($name === $field) && (count($this->key_reads[$field]) > 1) && (trim((string) $source->getValue($name)) === '')) {
                 continue;
             }
-            $sample[$this->clip($name, 32)] = $this->clip((string) $source->getValue($name), self::SAMPLE_CHARS);
+            $sample[$this->clip($name, 32)] = $this->shownValue($name, $source, self::SAMPLE_CHARS);
             if (count($sample) >= self::EMPTY_KEY_FIELDS) {
                 break;
             }
