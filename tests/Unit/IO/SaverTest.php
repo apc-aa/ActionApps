@@ -1339,6 +1339,22 @@ namespace Tests\Unit\IO {
             $this->assertSame(str_repeat('x', 190) . 'apikey=***', $saver->pairs()[0]['result']['text...........1'][0] ?? null, 'the result is masked too');
         }
 
+        public function test_pairs_longOrAlteredSourceName_isLeftOut(): void
+        {
+            $whole = str_repeat('n', 40);
+            $saver = $this->importSaver([['a', '1']], extra: [
+                $whole                => 'kept whole',
+                str_repeat('l', 256)  => 'too long',
+                "tab\tname"           => 'control character',
+                "bad\xffname"         => 'invalid UTF-8',
+                'col sekret42'        => 'masked',
+            ])->setRedact(static fn(string $text): string => str_replace('sekret42', '***', $text));
+
+            $saver->run(false);
+
+            $this->assertSame(['unpacked_id.....', 'key', 'val', $whole, 'relation........'], array_keys($saver->pairs()[0]['source']), 'an {index:…} of the name must find the field');
+        }
+
         public function test_pairs_contextFields_areLeftOut(): void
         {
             $saver = $this->importSaver([['a', '1']], extra: ['territory' => 'T', 'geo' => 'CZ'])->setContext(['territory' => 'T']);

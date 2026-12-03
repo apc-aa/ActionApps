@@ -278,8 +278,9 @@ class Saver implements AA\Later\LaterInterface
      *  of an item the import would skip or leave unchanged, so a dry run after the import still shows
      *  some. why: '' = it would be stored, SAME, SKIPPED, EMPTY_KEY or the code of its error. The result
      *  is taken right after the transformations, as samples() shows an item; null = there is none.
-     *  The source fields are left out, masked and shortened as in emptyKeySamples(); the job
-     *  parameters are not shown. Data of the source: escape it, never pass it through {…} or unalias.
+     *  The source fields are left out as in emptyKeySamples(), their values masked and shortened; the
+     *  names stay as the source has them, a name masking or shortening would change is left out; the
+     *  job parameters are not shown. Data of the source: escape it, never pass it through {…} or unalias.
      *  @return list<array{source: array<string, string>, result: ?array<string, list<string>>, why: string}> */
     public function pairs(int $max = 5): array
     {
@@ -654,17 +655,19 @@ class Saver implements AA\Later\LaterInterface
         }
     }
 
-    /** @return array<string, string> the source fields of a pair => their first value, masked and shortened */
+    /** @return array<string, string> the source fields of a pair, named as the source names them => their
+     *          first value, masked and shortened */
     private function pairSource(AA_Content $source): array
     {
         $slice  = is_string($this->slice_id) ? AA_Slice::getModule($this->slice_id) : null;
         $fields = [];
         foreach ($source->getContent() as $name => $values) {
             $name = (string) $name;
-            if (!is_array($values) || $this->unshown($name, $slice)) {
+            // a name shown changed would make a wrong {index:…} of it - one clip() alters is left out
+            if (!is_array($values) || $this->unshown($name, $slice) || ($this->clip($name, 255) !== $name)) {
                 continue;
             }
-            $fields[$this->clip($name, 32)] = $this->clip((string) $source->getValue($name), self::SAMPLE_CHARS);
+            $fields[$name] = $this->clip((string) $source->getValue($name), self::SAMPLE_CHARS);
             if (count($fields) >= self::SAMPLE_FIELDS) {
                 break;
             }
