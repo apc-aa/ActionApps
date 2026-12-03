@@ -726,7 +726,8 @@ final class DetailConfigTest extends TestCase
             rmdir($root);
         }
 
-        $this->assertStringContainsString('No other source is available.', self::text($html));
+        $this->assertStringContainsString('Source: CSV file at a URL', self::text($html), 'the source is a fact of the import');
+        $this->assertStringNotContainsString('Change the source', $html);
         $this->assertStringNotContainsString('method="get"', $html);
     }
 
@@ -931,10 +932,10 @@ final class DetailConfigTest extends TestCase
     public function test_keys_noneOrSourceFailing(): void
     {
         self::definition();
-        $this->assertStringContainsString('needs no key', self::config()->settingsHtml());
+        $this->assertStringNotContainsString('Access keys', self::config()->settingsHtml(), 'a source that needs no key says nothing of keys');
 
         \ServiceSource::$refuse = new \RuntimeException('bug');
-        $this->assertStringContainsString('needs no key', self::config()->settingsHtml(), 'the keys need no instance');
+        $this->assertStringNotContainsString('Access keys', self::config()->settingsHtml(), 'the keys need no instance');
 
         \ServiceSource::$failKeys = new \RuntimeException('bug');
         $this->assertStringContainsString('did not say which keys', self::config()->settingsHtml());

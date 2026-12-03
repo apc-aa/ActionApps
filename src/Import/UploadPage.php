@@ -216,8 +216,9 @@ final class UploadPage
         return (($runId !== '') && ($this->runOfThis($runId) !== null)) ? ' <a href="' . safe($this->url(['run' => $runId])) . '">' . _m('Show the last run') . '</a>' : '';
     }
 
-    /** The form: the imports fed by a file (the CSV wizard last), the description of the one picked,
-     *  the file and the button. '' when the slice has no such import or the user may not upload. */
+    /** The form: the imports fed by a file, the description of the one picked, the file and the
+     *  button; under them the way to the CSV wizard - another page, so no choice of this form. ''
+     *  when the slice has no such import or the user may not upload. */
     public function formHtml(): string
     {
         $def = $this->picked();
@@ -230,7 +231,9 @@ final class UploadPage
             $links[] = '<a href="' . safe($this->url(['imp' => (string) $d->getId()])) . '"' . $current . '>' . safe((string) $d->getName()) . '</a>';
         }
         // an editor has no other way to the CSV wizard
-        $links[] = '<a href="' . safe(get_admin_url('se_csv_import.php', ['change_id' => $this->slice])) . '">' . _m('Import CSV') . '</a>';
+        $csv   = '<p class="aa-import-other">' . _m('A CSV file is imported by its own wizard: %1', ['<a href="' . safe(get_admin_url('se_csv_import.php', ['change_id' => $this->slice])) . '">' . _m('Import CSV') . '</a>']) . '</p>';
+        // whoever manages the imports may look at what the file goes through
+        $saved = $this->manages() ? ' ' . a_href(DetailPage::urlOf($def), _m('Mapping and past runs of this import')) : '';
         // importers() are of Uploadable sources only; a text failing in the code of a source is left out
         /** @var ?class-string<SourceInterface&Uploadable> $class */
         $class = Registry::sources()[$def->sourceType()] ?? null;
@@ -248,10 +251,11 @@ final class UploadPage
             . DetailPage::tokenFields(self::tokenPurpose($this->slice), 'upload') . DetailPage::hiddenInput('imp', (string) $def->getId())
             . '<span class="aa-import-label" id="aa-import-pick">' . _m('Importer') . '</span>'
             . '<div><ul class="aa-import-pick" aria-labelledby="aa-import-pick"><li>' . implode('</li><li>', $links) . '</li></ul>'
-            . (($about === '') ? '' : '<small class="aa-import-about">' . safe($about) . '</small>') . '</div>'
+            . (($about === '') ? '' : '<small class="aa-import-about">' . safe($about) . '</small>')
+            . '<small class="aa-import-about">' . _m('The file is imported with the mapping saved in this import.') . $saved . '</small></div>'
             . '<label class="aa-import-label" for="aa-import-file">' . _m('File') . '</label>'
             . '<div><input' . htmlattr(['type' => 'file', 'id' => 'aa-import-file', 'name' => 'file', 'required' => 'required'] + (($accept === '') ? [] : ['accept' => $accept])) . '></div>'
-            . '<div class="aa-import-go">' . DetailPage::button(_m('Import the file'), '', ['class' => 'aa-once btn-primary']) . '</div></form>', false);
+            . '<div class="aa-import-go">' . DetailPage::button(_m('Import the file'), '', ['class' => 'aa-once btn-primary']) . '</div></form>' . $csv, false);
     }
 
     /**

@@ -697,6 +697,7 @@ final class MappingEditorTest extends TestCase
         $this->assertSame('k2<b>', self::rowCells($html)['relation........']);
         $this->assertStringContainsString('It would stay unchanged', self::text($html));
         $this->assertStringContainsString('save the changes first', self::text($html), 'the links and Dry run lose what is not saved');
+        $this->assertMatchesRegularExpression('~<small class="aa-import-unsaved" hidden>[^<]*save the changes first~', $html, 'a reminder for a changed form only - the script shows it - not a reason beside a disabled button');
         $this->assertStringContainsString('sample=1', $html, 'a link to the other');
         $this->assertSame('k2<b>', self::rowCells($editor->formHtml(self::mapping(), 'h', 99))['relation........'], 'past the last: the last');
     }
@@ -735,17 +736,16 @@ final class MappingEditorTest extends TestCase
         $this->assertSame(DetailPage::reasonText('NEEDS_FILE'), $button->getAttribute('title'));
     }
 
-    public function test_actionsHtml_fileSource_startsAreOffWithTheirReason(): void
+    /** a start of an import fed by a file would only be refused: the page offers its upload form instead */
+    public function test_actionsHtml_fileSource_offersTheUploadNotStarts(): void
     {
         self::sources('upload');
         self::definition(['source' => 'custom:file']);
 
         $html = self::page()->actionsHtml(time());
 
-        foreach (['Run', 'Run changed only', 'Check source', 'Dry run'] as $label) {
-            $this->assertTrue(self::submit($html, $label)->hasAttribute('disabled'), $label);
-        }
-        $this->assertStringContainsString(DetailPage::reasonText('NEEDS_FILE'), $html);
+        $this->assertStringNotContainsString('<button', $html);
+        $this->assertStringContainsString('>Upload a file</a>', $html);
     }
 
     /** a source without settings: no settings could change the mapping, so no text says they no longer do */

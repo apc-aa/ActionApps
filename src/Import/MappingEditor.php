@@ -456,9 +456,10 @@ final class MappingEditor
             . '<div class="aa-import-mapacts">'
             . DetailPage::button(_m('Save mapping'), '', ['class' => 'aa-button-run aa-import-primary'])
             . ' ' . DetailPage::button(_m('Dry run'), $off['dry'] ?? '', ['form' => 'aa-import-mapdry', 'class' => 'aa-import-quiet'])
-            . ' <small>' . _m('A dry run and the items of the sample show the saved mapping - save the changes first.') . '</small>'
             . ' ' . DetailPage::button(_m('Reset mapping from the source'), $off['reset'] ?? '', ['form' => 'aa-import-mapreset', 'class' => 'aa-import-quiet'])
+            // why a button is off stands right by it; the reminder to save shows once something was changed (the script)
             . DetailPage::whyHtml(implode(' ', array_unique(array_filter([$off['dry'] ?? '', $off['reset'] ?? '']))))
+            . ' <small class="aa-import-unsaved" hidden>' . _m('A dry run and the items of the sample show the saved mapping - save the changes first.') . '</small>'
             . '</div></form>';
         // their own forms: the confirmation of the reset belongs to the reset only, a dry run sends no mapping
         $form .= '<form method="post" action="' . safe($url) . '" id="aa-import-mapdry" class="aa-import-actions">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'dry') . '</form>'

@@ -131,19 +131,30 @@ final class RunViewTest extends TestCase
         self::assertNotSame('', $verdict['word']);
     }
 
-    /** whether a planned task starts the import is another fact than whether it is in order */
-    public function test_health_disabledAndHealthy_staysHealthy(): void
+    /** whether a planned task starts the import is another fact than whether it is in order: the
+     *  verdict does not say it, the list has its own column for how an import starts */
+    public function test_health_saysNothingOfHowTheImportStarts(): void
     {
         $import  = new Run(['state' => Run::DONE, 'mode' => 'run', 'counts' => '{"read":3}']);
         $verdict = RunView::health(true, null, true, $import, $import, 1_900_000_000);
 
         self::assertSame(['ok', 'Healthy'], [$verdict['kind'], $verdict['word']]);
         self::assertStringNotContainsString('by hand', $verdict['reason']);
-        $off = RunView::statusHtml($verdict, false);
-        self::assertStringContainsString('data-kind="ok"', $off);
-        self::assertStringContainsString('Runs only by hand.', $off);
-        self::assertStringNotContainsString('Disabled', $off);
-        self::assertStringNotContainsString('Runs only by hand.', RunView::statusHtml($verdict, true));
+        $status = RunView::statusHtml($verdict);
+        self::assertStringContainsString('data-kind="ok"', $status);
+        self::assertStringNotContainsString('by hand', $status);
+    }
+
+    /** the history names the kind of run beside, so the rest leaves it out; changed only stays */
+    public function test_howItRan_withoutTheKind(): void
+    {
+        $dry   = new Run(['mode' => 'run', 'dry' => '1', 'trigger' => 'manual']);
+        $check = new Run(['mode' => 'check', 'trigger' => 'plan:x']);
+        $some  = new Run(['mode' => 'changed', 'trigger' => 'manual']);
+
+        self::assertSame(['dry run, by hand', 'by hand'], [RunView::howItRan($dry), RunView::howItRan($dry, false)]);
+        self::assertSame(['check, planned', 'planned'], [RunView::howItRan($check), RunView::howItRan($check, false)]);
+        self::assertSame('changed only, by hand', RunView::howItRan($some, false));
     }
 
     /** settings the source needs and no run yet: a new import, not a failing one - its mapping comes from them */
@@ -161,7 +172,7 @@ final class RunViewTest extends TestCase
         self::assertSame('The source refuses its settings.', RunView::health(true, [], true, null, null, $now)['reason'], 'refused, yet no blank setting to name');
         $refused = RunView::health(true, [], true, null, null, $now, 'The key column <b>Code</b> must be one of the columns');
         self::assertSame('The source refuses its settings: The key column <b>Code</b> must be one of the columns', $refused['reason'], 'its words say what to fix');
-        self::assertStringContainsString('&lt;b&gt;Code', RunView::statusHtml($refused, true));
+        self::assertStringContainsString('&lt;b&gt;Code', RunView::statusHtml($refused));
         self::assertSame('Fill in these settings of the source: Columns.', RunView::health(true, ['Columns'], true, null, null, $now, 'Columns are missing')['reason'], 'a blank setting says it plainer');
         self::assertSame('Never ran', RunView::health(true, null, true, null, null, $now)['word'], 'settings the source takes');
     }

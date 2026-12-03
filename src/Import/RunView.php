@@ -250,19 +250,21 @@ final class RunView
         return ($counts['unversioned'] > 0) ? $text . '. ' . _m('%1 without a version', [$counts['unversioned']]) : $text;
     }
 
-    /** how $run ran - its mode, dry, a limit of its own, its trigger - in words, plain text */
-    public static function howItRan(Run $run): string
+    /** how $run ran - its mode, dry, a limit of its own, its trigger - in words, plain text
+     *  @param bool $kind with the kind of run (a check, a dry run, recording); false where it is named beside */
+    public static function howItRan(Run $run, bool $kind = true): string
     {
         $trigger = (string) $run->getProperty('trigger');
         $limit   = $run->limit();
         $about   = [
-            match ($run->mode()) {
-                'changed'  => _m('changed only'),
-                'check'    => _m('check'),
-                'baseline' => _m('recording the state of the source'),
-                default    => '',
+            match (true) {
+                $run->mode() === 'changed' => _m('changed only'),
+                !$kind                     => '',
+                $run->mode() === 'check'   => _m('check'),
+                $run->mode() === 'baseline' => _m('recording the state of the source'),
+                default                    => '',
             },
-            $run->isDry() ? _m('dry run') : '',
+            ($kind && $run->isDry()) ? _m('dry run') : '',
             // a run cut short must not look like a full one; the usual cap of a dry run goes unsaid
             (($limit > 0) && !($run->isDry() && ($limit === Service::DRY_LIMIT))) ? _m('first %1 items', [$limit]) : '',
             match (true) {
@@ -276,20 +278,12 @@ final class RunView
         return implode(', ', array_filter($about));
     }
 
-    /** the verdict of health() for a row of the list, beside it whether only a start by hand runs it,
-     *  under it why
+    /** the verdict of health() for a row of the list, under it why
      *  @param array{kind: string, word: string, reason: string} $verdict */
-    public static function statusHtml(array $verdict, bool $enabled): string
+    public static function statusHtml(array $verdict): string
     {
-        return self::chipHtml($verdict['kind'], $verdict['word']) . self::byHandHtml($enabled)
+        return self::chipHtml($verdict['kind'], $verdict['word'])
             . '<small class="aa-import-sub">' . safe($verdict['reason']) . '</small>';
-    }
-
-    /** The one wording of an import no planned task starts, beside its verdict; '' for an enabled
-     *  one, whose next start the schedule shows. Not a verdict: such an import may be in order. */
-    public static function byHandHtml(bool $enabled): string
-    {
-        return $enabled ? '' : ' <span class="aa-import-byhand">' . safe(_m('Runs only by hand.')) . '</span>';
     }
 
     /** The newest run for a row of the list: when, how, what it did; when it stored nothing, also

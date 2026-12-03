@@ -90,8 +90,10 @@ final class DefinitionManagerTest extends TestCase
         $html = self::rendered($id);
         self::assertMatchesRegularExpression('~href="[^"]*se_dataimport\.php\?[^"]*change_id=' . self::SLICE . '[^"]*"~', $html);
         self::assertMatchesRegularExpression('~href="[^"]*se_dataimport\.php\?[^"]*\bid=' . $id . '~', $html);
-        // Edit, Detail, Run, Delete - Run and Delete are POST buttons, the others links that only read
-        self::assertMatchesRegularExpression('~>Edit<.*>Detail<.*data-aa-akce="Run".*data-aa-akce="DeleteObject"~s', $html);
+        // Run, Detail, Edit, Delete - Run and Delete are POST buttons, the others links that only read
+        self::assertMatchesRegularExpression('~data-aa-akce="Run".*>Detail<.*>Edit<.*data-aa-akce="DeleteObject"~s', $html);
+        self::assertStringContainsString('<tr data-aa-start="run">', $html);
+        self::assertStringNotContainsString('Upload a file', $html, 'a source read from an address has no upload');
     }
 
     public function test_rowHtml_escapesDefinitionName(): void
@@ -248,7 +250,7 @@ final class DefinitionManagerTest extends TestCase
         self::assertNull(Definition::fresh($id)?->nextPlanned(self::NOW));
     }
 
-    /** a disabled import that is in order reads as in order, and that it runs only by hand beside it */
+    /** a disabled import that is in order reads as in order; that it runs only by hand is how it starts */
     public function test_list_disabledImport_showsHealthAndByHand(): void
     {
         $id = self::definition('prices');
@@ -262,7 +264,32 @@ final class DefinitionManagerTest extends TestCase
 
         self::assertMatchesRegularExpression('~data-kind="ok">.*?Healthy</span>~', $html);
         self::assertSame(1, substr_count($html, 'Runs only by hand.'), 'said once in the row');
-        self::assertStringContainsString('Not planned', $html, 'a planned task does not start it');
+        self::assertMatchesRegularExpression('~<td data-label="Starts"><span class="aa-import-none">Runs only by hand\.</span></td>~', $html, 'a planned task does not start it');
+    }
+
+    /** an import fed by a file starts by an upload: its row links to the upload form and says so, and
+     *  marks itself so that the stylesheet hides Run, which would only be refused */
+    public function test_list_importFedByAFile_linksToItsUpload(): void
+    {
+        $id = self::definition('news');
+        self::storedSet($id, 'source', 'core:ctk');
+
+        $html = self::rendered($id);
+
+        self::assertStringContainsString('<tr data-aa-start="upload">', $html);
+        self::assertMatchesRegularExpression('~<a href="[^"]*se_dataimports\.php\?[^"]*imp=' . $id . '#aa-import-upload"[^>]*>Upload a file</a>~', $html);
+        self::assertStringContainsString('<td data-label="Starts">When a file is uploaded</td>', $html);
+    }
+
+    /** the newest run that is the last import is said once - not again as "Last import" */
+    public function test_list_newestRunThatImported_isNotSaidTwice(): void
+    {
+        $id  = self::definition('prices');
+        $run = self::startRun($id);
+        self::storedSet($run, 'state', Run::DONE);
+        self::storedSet($run, 'counts', '{"read":3,"new":3}');
+
+        self::assertStringNotContainsString('Last import:', self::rendered($id));
     }
 
     /** a new import whose source needs settings reads as not set up in the list too, until they are given */

@@ -26,6 +26,7 @@
 */
 
 use AA\Import\Definition;
+use AA\Import\DetailPage;
 use AA\Import\Run;
 use AA\Import\UploadPage;
 use AA\Manager;
@@ -55,12 +56,14 @@ $listing = '';
 if ($manages) {
     $manager = new Manager('dataimport' . AA::$module_id, Definition::getManagerConf());
     $manager->performActions();
-    $listing = $manager->getDisplayPage();
+    // the heading says what the rows are: saved imports to use again, not a record of what ran
+    $listing = DetailPage::section('list', _m('Saved imports'), '<p class="aa-import-sub">' . _m('Each row is an import saved for this slice - where the data come from and which field each value fills. Use it again whenever there are new data; its detail lists its past runs and what each of them stored.') . '</p>'
+        . '<div>' . $manager->getDisplayPage() . '</div>', false);
 }
 
 $apage = $manages ? new AA_Adminpageutil('sliceadmin', 'dataimports') : new AA_Adminpageutil('itemmanager', 'CSVimport');
 if ($manages) {
-    $apage->setSubtitle(_m("An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes."));
+    $apage->setSubtitle(_m("An import fills the slice with the data of another source - a file you upload, or an address it reads when you press Run or when a planned task starts it."));
 }
 $apage->addRequire(get_aa_url('css/dataimport.css', ['v' => AA_JS_VERSION], false));
 

@@ -139,7 +139,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
 
     protected static function getManagerTopHtml($fields): string
     {
-        $heads = ['', _m('Import'), _m('Status'), _m('Last run'), _m('Next plan'), _m('Action')];
+        $heads = ['', _m('Import'), _m('Status'), _m('Last run'), _m('Starts'), _m('Action')];
         return '
           <table class="aa-import-list">
           <thead>
@@ -152,42 +152,48 @@ final class Definition extends AA_Object implements InternalExpandInterface
     }
 
     /** The name leads and links to the detail. Edit and Detail are links that only read; Run and
-     *  Delete are buttons that POST. The slice tells the imports apart on the overview of all slices;
-     *  each cell carries its label for the stacked layout of a narrow screen. */
+     *  Delete are buttons that POST. An import fed by a file gets the link to its upload form in place
+     *  of Run, which would only be refused: the row says how it starts (data-aa-start) and
+     *  css/dataimport.css hides Run there. The slice tells the imports apart on the overview of all
+     *  slices; each cell carries its label for the stacked layout of a narrow screen. */
     protected static function getManagerRowHtml($fields, $aliases, $buttons): string
     {
         $url     = get_admin_url('se_dataimport.php', ['change_id=_#AA_OWNER', 'id=_#AA_ID___']);
         $name    = a_href($url, '_#AA_NAME_', ['class' => 'aa-import-name']);
         $detail  = a_href($url, _m('Detail'), ['class' => 'aa-button-show']);
-        $actions = [$buttons['Edit'] ?? '', $detail, $buttons[Import_Run::ID] ?? '', $buttons['DeleteObject'] ?? ''];
         $cell    = static fn(string $info): string => '{internal:' . self::class . ':' . $info . '}';
+        $actions = [$buttons[Import_Run::ID] ?? '', $cell('upload'), $detail, $buttons['Edit'] ?? '', $buttons['DeleteObject'] ?? ''];
         $label   = static fn(string $text): string => ' data-label="' . safe($text) . '"';
         return '
-            <tr>
+            <tr data-aa-start="' . $cell('start') . '">
               <td class="aa-import-sel"><input name="chb[x_#AA_ID___]" value="" type="checkbox"></td>
               <td class="aa-import-lead"' . $label(_m('Import')) . '>' . $name . '<small class="aa-import-sub">' . $cell('source') . ' · <span title="_#AA_OWNER">_#AA_OW_NM</span></small></td>
               <td' . $label(_m('Status')) . '>' . $cell('status') . '</td>
               <td' . $label(_m('Last run')) . '>' . $cell('lastrun') . '</td>
-              <td' . $label(_m('Next plan')) . '>' . $cell('nextplan') . '</td>
+              <td' . $label(_m('Starts')) . '>' . $cell('nextplan') . '</td>
               <td class="aa-import-act"' . $label(_m('Action')) . '>' . implode(' ', array_filter($actions)) . '</td>
             </tr>
             ';
     }
 
-    /** The cells of the imports Manager: source, status, lastrun, nextplan - HTML, every value escaped.
-     *  {internal} works in any template, so it gives only what the list shows. */
+    /** The cells of the imports Manager: source, status, lastrun, nextplan, how it starts (start: run
+     *  or upload) and the link to the upload form of an import fed by a file (upload) - HTML, every
+     *  value escaped. {internal} works in any template, so it gives only what the list shows. */
     public static function internal_expand(?AA_Content $content, ...$params): string
     {
         $id = (string) $content?->getId();
         if (($content === null) || (preg_match('/^[0-9a-f]{32}\z/', $id) !== 1)) {
             return '';
         }
-        $now = Run::clock();
+        $now    = Run::clock();
+        $upload = self::sourceUploadable((string) $content->getValue('source'));
         return match ((string) ($params[0] ?? '')) {
             'source'   => safe(self::sourceName((string) $content->getValue('source'))),
-            'status'   => RunView::statusHtml(self::rowHealth($content, $now), (string) $content->getValue('enabled') === '1'),
+            'status'   => RunView::statusHtml(self::rowHealth($content, $now)),
             'lastrun'  => RunView::lastRunHtml($now, ...self::latestRuns($id)),
-            'nextplan' => self::nextPlanHtml($content, $now),
+            'nextplan' => $upload ? safe(_m('When a file is uploaded')) : self::nextPlanHtml($content, $now),
+            'start'    => $upload ? 'upload' : 'run',
+            'upload'   => $upload ? a_href(get_admin_url('se_dataimports.php', ['change_id' => strtolower((string) $content->getOwnerId()), 'imp' => $id]) . '#aa-import-upload', _m('Upload a file'), ['class' => 'aa-button-run']) : '',
             default    => '',
         };
     }
@@ -350,8 +356,14 @@ final class Definition extends AA_Object implements InternalExpandInterface
      *  @return array{0: ?Run, 1: ?Run} */
     private static function latestRuns(string $id): array
     {
-        $rows = AA::Contentcache()->get_result([self::class, 'latestRunsFromDb'], [$id]);
-        return array_map(static fn(array $props): ?Run => $props ? new Run($props) : null, $rows);
+        [$newest, $import] = AA::Contentcache()->get_result([self::class, 'latestRunsFromDb'], [$id]);
+        $run = $newest ? new Run($newest) : null;
+        // one object when the newest run is the import: a copy gets an id of its own and would read as another run
+        return [$run, match (true) {
+            !$import            => null,
+            $import === $newest => $run,
+            default             => new Run($import),
+        }];
     }
 
     /** For the cache of latestRuns(): the properties of each of Run::newestOf(); [] = none.
@@ -373,9 +385,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
 
     private static function nextPlanHtml(AA_Content $content, int $now): string
     {
-        // a planned start of a disabled import does nothing; the status says it runs only by hand
+        // a planned start of a disabled import does nothing
         if ((string) $content->getValue('enabled') !== '1') {
-            return '<span class="aa-import-none">' . safe(_m('Not planned')) . '</span>';
+            return '<span class="aa-import-none">' . safe(_m('Runs only by hand.')) . '</span>';
         }
         $next = self::nextPlannedOf((string) $content->getOwnerId(), (string) $content->getId(), (string) $content->getName(), $now);
         return ($next === null) ? '<span class="aa-import-none">' . safe(_m('Not planned - no task starts it')) . '</span>' : date('Y-m-d H:i', $next);

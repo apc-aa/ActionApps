@@ -16,7 +16,7 @@ use Tests\Unit\Import\Fixtures\RunSteps;
 require_once __DIR__ . '/fixtures/RunSteps.php';
 
 /**
- * The overview of an import lists the planned tasks of its slice that call it, by its id or its name,
+ * The "Run the import" section of an import's page lists the planned tasks of its slice that call it, by its id or its name,
  * with the mode, the next start and whether the start is queued; "Schedule" opens the form of a new
  * planned task filled in for this import - only for a user who may manage the planned tasks.
  * Each test in its own process, as DetailPageTest: FakeSlice loads include/locsess.php.
@@ -71,7 +71,7 @@ final class DetailScheduleTest extends TestCase
         self::task(self::TASK_B, self::SLICE, 'Prices by id', 'x{import:' . self::DEF . '}', '04:00');
         self::queued('Plannedtask_' . self::TASK_B, self::NOW + 3600);
 
-        $html = self::overview();
+        $html = self::schedule();
 
         $nextA = (new AA_Plannedtask(['time' => '03:00']))->nextStart(self::NOW);
         $this->assertMatchesRegularExpression('~<a href="/aa/admin/se_tasks\.php\?id=' . self::TASK_A . '&amp;module_id=' . self::SLICE . '"[^>]*>Nightly prices</a>[^<]*Run changed only[^<]*' . date('Y-m-d H:i', $nextA) . '[^<]*not queued~', $html);
@@ -87,7 +87,7 @@ final class DetailScheduleTest extends TestCase
         self::task(self::TASK_D, self::SLICE, 'Rents', '{import:rents} {import}', '01:00');
         self::task(self::TASK_E, self::SLICE, 'Clock', '{now}', '02:00');
 
-        $html = self::overview();
+        $html = self::schedule();
 
         foreach (['Prices of the other slice', 'Rents', 'Clock'] as $name) {
             $this->assertStringNotContainsString($name, $html);
@@ -101,7 +101,7 @@ final class DetailScheduleTest extends TestCase
     {
         self::definition('Ceny <b>"A&B"</b> {user:x}');
 
-        $html = self::overview();
+        $html = self::schedule();
 
         $this->assertSame(1, preg_match('~<a href="([^"]*se_tasks\.php[^"]*)"[^>]*>Schedule</a>~', $html, $m), 'a link, not a form');
         $url = html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5);
@@ -122,7 +122,7 @@ final class DetailScheduleTest extends TestCase
         self::perms(PS_FEEDING, PS_FEEDING);
         self::task(self::TASK_B, self::SLICE, 'Morning prices', '{import:prices:changed}', '02:00');
 
-        $html = self::overview();
+        $html = self::schedule();
 
         $this->assertStringNotContainsString('se_tasks.php', $html, 'neither the form nor a task the user cannot open');
         foreach (['Nightly prices', 'Morning prices', 'Run changed only'] as $hidden) {
@@ -139,7 +139,7 @@ final class DetailScheduleTest extends TestCase
         self::definition('Prices');
         self::task(self::TASK_A, self::SLICE, '<script>alert(1)</script> {user:password}', '{import:prices:check}', '03:00');
 
-        $html = self::overview();
+        $html = self::schedule();
 
         $this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt; {user:password}', $html);
         $this->assertStringNotContainsString('<script>', $html);
@@ -152,7 +152,7 @@ final class DetailScheduleTest extends TestCase
         self::definition('Prices');
         self::task(self::TASK_A, self::SLICE, 'Both', '{import:rents:changed}{import:prices:check}', '03:00');
 
-        $this->assertMatchesRegularExpression('~>Both</a>: Check source, next ~', self::overview());
+        $this->assertMatchesRegularExpression('~>Both</a>: Check source, next ~', self::schedule());
     }
 
     /** each mode once, in the order the task calls them, whatever its case */
@@ -161,7 +161,7 @@ final class DetailScheduleTest extends TestCase
         self::definition('Prices');
         self::task(self::TASK_A, self::SLICE, 'Twice', '{import:prices:CHANGED}{import:Prices:changed}{import:prices}{import:' . self::DEF . ':run}', '03:00');
 
-        $this->assertMatchesRegularExpression('~>Twice</a>: Run changed only, Run, next ~', self::overview());
+        $this->assertMatchesRegularExpression('~>Twice</a>: Run changed only, Run, next ~', self::schedule());
     }
 
     /** soonest first, a task with no time last */
@@ -172,7 +172,7 @@ final class DetailScheduleTest extends TestCase
         self::task(self::TASK_B, self::SLICE, 'Untimed', '{import:prices}', '');
         self::task(self::TASK_C, self::SLICE, 'Early', '{import:prices}', '04:00');
 
-        $html = self::overview();
+        $html = self::schedule();
 
         $this->assertMatchesRegularExpression('~>Early</a>.*>Late</a>.*>Untimed</a>: Run, no time set, not queued~s', $html);
     }
@@ -183,7 +183,7 @@ final class DetailScheduleTest extends TestCase
         self::definition('Prices');
         self::task(self::TASK_B, self::SLICE, 'Untimed', '{import:prices}', '');
 
-        $html = self::overview();
+        $html = self::schedule();
 
         $this->assertStringContainsString('Not planned', $html);
         $this->assertStringContainsString('none has a time to start it', $html);
@@ -196,7 +196,7 @@ final class DetailScheduleTest extends TestCase
         self::definition('Prices');
         self::task(self::TASK_A, self::SLICE, 'Spaced', '{import: prices :changed}', '03:00');
 
-        $this->assertMatchesRegularExpression('~>Spaced</a>: Run changed only, next ~', self::overview());
+        $this->assertMatchesRegularExpression('~>Spaced</a>: Run changed only, next ~', self::schedule());
     }
 
     /** {import(prices)} does not reach the import named prices when it runs */
@@ -205,7 +205,7 @@ final class DetailScheduleTest extends TestCase
         self::definition('Prices');
         self::task(self::TASK_A, self::SLICE, 'Parenthesis', '{import(prices)}', '03:00');
 
-        $this->assertStringNotContainsString('Parenthesis', self::overview());
+        $this->assertStringNotContainsString('Parenthesis', self::schedule());
         $this->assertTrue((new AA_Plannedtask(['task' => '{import(prices)}']))->usesImport(), 'saving such a task still asks for feeding');
     }
 
@@ -214,7 +214,7 @@ final class DetailScheduleTest extends TestCase
         self::definition('Prices');
         self::task(self::TASK_A, self::SLICE, 'Computed', '{import:prices:{var:m}}', '03:00');
 
-        $html = self::overview();
+        $html = self::schedule();
 
         $this->assertMatchesRegularExpression('~>Computed</a>: mode set by an expression, next ~', $html);
         $this->assertStringNotContainsString('{var', $html);
@@ -226,7 +226,7 @@ final class DetailScheduleTest extends TestCase
         self::definition('Prices');
         self::task(self::TASK_A, self::SLICE, 'Zero', '{import:prices:0}', '03:00');
 
-        $this->assertMatchesRegularExpression('~>Zero</a>: unknown mode 0, next ~', self::overview());
+        $this->assertMatchesRegularExpression('~>Zero</a>: unknown mode 0, next ~', self::schedule());
     }
 
     /** an import called inside the mode of another call is listed too */
@@ -235,7 +235,7 @@ final class DetailScheduleTest extends TestCase
         self::definition('Prices');
         self::task(self::TASK_A, self::SLICE, 'Nested', '{import:rents:x{import:prices:check}}', '03:00');
 
-        $this->assertMatchesRegularExpression('~>Nested</a>: Check source, next ~', self::overview());
+        $this->assertMatchesRegularExpression('~>Nested</a>: Check source, next ~', self::schedule());
     }
 
     /** a planned start of a disabled import does nothing - the list must not suggest otherwise */
@@ -245,7 +245,7 @@ final class DetailScheduleTest extends TestCase
         self::storedSet(self::DEF, 'enabled', '');
         self::task(self::TASK_A, self::SLICE, 'Nightly prices', '{import:prices}', '03:00');
 
-        $this->assertMatchesRegularExpression('~>Nightly prices</a>: Run, next [^<]*, not queued \(does not start it now\)</li>~', self::overview());
+        $this->assertMatchesRegularExpression('~>Nightly prices</a>: Run, next [^<]*, not queued \(does not start it now\)</li>~', self::schedule());
     }
 
     /** the id goes into the link to the task - an object that is not a task is no task */
@@ -254,7 +254,7 @@ final class DetailScheduleTest extends TestCase
         self::definition('Prices');
         self::task('x"><b>1', self::SLICE, 'Odd', '{import:prices}', '03:00');
 
-        $html = self::overview();
+        $html = self::schedule();
 
         $this->assertStringNotContainsString('Odd', $html);
         $this->assertStringNotContainsString('<b>1', $html);
@@ -267,7 +267,7 @@ final class DetailScheduleTest extends TestCase
         self::task(self::TASK_A, self::SLICE, 'Old task', '{import:prices}', '03:00', '');
         self::task(self::TASK_B, self::SLICE, 'New task', '{import:prices}', '04:00');
 
-        $html = self::overview();
+        $html = self::schedule();
 
         $this->assertMatchesRegularExpression('~>Old task</a>: Run, next [^<]*, not queued - save the task again to let it start the import</li>~', $html);
         $this->assertMatchesRegularExpression('~>New task</a>: Run, next [^<]*, not queued</li>~', $html);
@@ -278,7 +278,7 @@ final class DetailScheduleTest extends TestCase
         self::definition('Prices');
         self::task(self::TASK_A, self::SLICE, '', '{import:prices}', '03:00');
 
-        $this->assertMatchesRegularExpression('~>' . self::TASK_A . '</a>: Run, next ~', self::overview());
+        $this->assertMatchesRegularExpression('~>' . self::TASK_A . '</a>: Run, next ~', self::schedule());
     }
 
     /** the form takes a name of up to 100 characters; a name with nothing left gives the id */
@@ -295,16 +295,18 @@ final class DetailScheduleTest extends TestCase
 
     // ------------------------------------------------------------ helpers
 
-    private static function overview(): string
+    private static function schedule(): string
     {
         $page = DetailPage::forRequest(self::SLICE, self::DEF, AuthGetUid()) ?? throw new \LogicException('No page');
-        return $page->overviewHtml(self::NOW);
+        // the schedule block of the section - above it stand the buttons that start the import now
+        $html = $page->actionsHtml(self::NOW);
+        return substr($html, (int) strpos($html, '<div class="aa-import-plan">'));
     }
 
     /** @return array<string, string> the prefill of the Schedule link */
     private static function prefill(): array
     {
-        preg_match('~<a href="([^"]*se_tasks\.php[^"]*)"[^>]*>Schedule</a>~', self::overview(), $m);
+        preg_match('~<a href="([^"]*se_tasks\.php[^"]*)"[^>]*>Schedule</a>~', self::schedule(), $m);
         parse_str((string) parse_url(html_entity_decode($m[1] ?? '', ENT_QUOTES | ENT_HTML5), PHP_URL_QUERY), $query);
         return $query['prefill'] ?? [];
     }

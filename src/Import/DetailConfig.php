@@ -275,14 +275,16 @@ final class DetailConfig
         return DetailPage::section('settings', _m('Settings of the source'), $html, false);
     }
 
-    /** a GET form: picking a source only shows its settings */
+    /** The source as a fact - it was chosen when the import was made - and, one click away, a GET
+     *  form to change it: picking a source only shows its settings. Open while another one is picked. */
     private function sourceChoiceHtml(string $type): string
     {
         $current = $this->def->sourceType();
+        $fact    = '<p class="aa-import-sourceline">' . _m('Source: %1', ['<strong>' . safe(Definition::sourceName($current)) . '</strong>']) . '</p>';
         // the current source stays listed even when he could not choose it, as it is what the import has
         $sources = array_keys(Definition::sourcesFor($this->uid) + array_intersect_key(Registry::sources(), [$current => true]));
         if (array_diff($sources, [$current]) === []) {
-            return '<p>' . _m('Source') . ': ' . safe(Definition::sourceName($current)) . '. ' . _m('No other source is available.') . '</p>';
+            return $fact;
         }
         $options = '';
         foreach ($sources as $t) {
@@ -295,11 +297,12 @@ final class DetailConfig
         foreach ($params as $name => $value) {
             $hidden .= is_string($value) ? DetailPage::hiddenInput((string) $name, $value) : '';
         }
-        return '<form method="get" action="' . safe($path) . '" class="aa-import-source">' . $hidden
+        return $fact . '<details id="aa-import-change-source" class="aa-import-more"' . (($type === $current) ? '' : ' open') . '><summary>' . _m('Change the source') . '</summary>'
+            . '<form method="get" action="' . safe($path) . '" class="aa-import-source">' . $hidden
             . '<label>' . _m('Source') . ' <select name="source">' . $options . '</select></label> '
             . '<button type="submit">' . _m('Show its settings') . '</button>'
             . (($type === $current) ? '' : ' <a href="' . safe(DetailPage::urlOf($this->def)) . '">' . _m('Keep the current source') . '</a>')
-            . '</form>';
+            . '</form></details>';
     }
 
     /** the settings of source $type, filled with the stored ones when it is the current source */
@@ -389,12 +392,14 @@ final class DetailConfig
             return '';
         }
         $keys = Definition::sourceKeys($type);
-        $html = '<h3>' . _m('Keys') . '</h3>';
+        // not "Keys": the mapping has key fields, another thing
+        $html = '<h3>' . _m('Access keys of the source') . '</h3>';
         if ($keys === null) {
             return $html . '<p>' . _m('The source did not say which keys it needs.') . '</p>';
         }
+        // most sources need none: nothing to show
         if (!$keys) {
-            return $html . '<p class="aa-empty-note">' . _m('The source needs no key.') . '</p>';
+            return '';
         }
         $super = IsSuperadmin();
         $heads = $super ? [_m('Key'), _m('State'), _m('Hint')] : [_m('Key'), _m('State')];

@@ -151,22 +151,26 @@ final class DetailPageTest extends TestCase
         $this->assertStringContainsString('1 of 3', $html, 'how far the open run got');
         $this->assertStringContainsString('TRANSPORT', $html);
         $this->assertStringContainsString('s2:&lt;i&gt;job&lt;/i&gt;', $html);
-        $this->assertMatchesRegularExpression('~Continue.*End~s', $html, 'what to do about it');
+        $this->assertMatchesRegularExpression('~<div class="aa-import-openrun" data-state="error">.*<div class="aa-import-fail">.*TRANSPORT.*value="resume".*value="end"~s', $html, 'why it stopped and what to do about it, in one block');
     }
 
+    /** the verdict is one thing, how the import starts another: the schedule stands with the start buttons */
     public function test_overview_healthAndNextStart(): void
     {
         self::definition();
-        $html = self::page()->overviewHtml(time());
-        $this->assertStringNotContainsString('Runs only by hand.', $html);
+        $this->assertStringNotContainsString('Not planned', self::page()->overviewHtml(time()));
+        $html = self::page()->actionsHtml(time());
+        $this->assertStringContainsString('<h3>On a schedule</h3>', $html);
         $this->assertStringContainsString('Not planned', $html);
         $this->assertSame(1, substr_count($html, 'add a planned task'), 'the reason is said once');
 
         self::definition(['enabled' => '0']);
         $off = self::page()->overviewHtml(time());
         $this->assertStringContainsString('data-kind="idle"', $off, 'never ran - whether a task starts it is another fact');
-        $this->assertSame(1, substr_count($off, 'Runs only by hand.'));
-        $this->assertStringContainsString('Planned tasks start it only once', $off);
+        $this->assertStringNotContainsString('by hand', $off);
+        $plan = self::page()->actionsHtml(time());
+        $this->assertStringContainsString('Planned tasks start it only once', $plan);
+        $this->assertMatchesRegularExpression('~<a href="[^"]*se_dataimports\.php\?[^"]*\bid=' . self::DEF . '[^"]*"\s*>Edit</a>~', $plan, 'a link to the form that has Enabled');
     }
 
     /** a new import of a source that needs settings: they come first, open, and the page says it once */
@@ -253,10 +257,10 @@ final class DetailPageTest extends TestCase
     {
         self::definition();
         $call = '<code>&#123;import:' . self::DEF . ':changed&#125;</code>';
-        $this->assertStringNotContainsString($call, self::page()->overviewHtml(time()));
+        $this->assertStringNotContainsString($call, self::page()->actionsHtml(time()));
         $GLOBALS['r_superuser'] = [AA_ID => true];
         try {
-            $html = self::page()->overviewHtml(time());
+            $html = self::page()->actionsHtml(time());
         } finally {
             unset($GLOBALS['r_superuser']);
         }
@@ -290,8 +294,8 @@ final class DetailPageTest extends TestCase
         $this->assertStringNotContainsString($call, $html, 'the superadmin logged in is not the user of the page');
     }
 
-    /** the ribbon, the runs table and the list read a run ended after an error the same way: failed */
-    public function test_overview_ribbonShowsARunEndedAfterAnErrorAsFailed(): void
+    /** the runs table and the list read a run ended after an error the same way: failed */
+    public function test_runs_showARunEndedAfterAnErrorAsFailed(): void
     {
         self::definition();
         $a = self::start()->runId;
@@ -302,11 +306,9 @@ final class DetailPageTest extends TestCase
         $b = self::startMode('check');
         self::storedSet($b, 'state', Run::DONE);
 
-        $html = self::page()->overviewHtml(time());
+        $html = self::page()->runsHtml(time());
 
-        $this->assertMatchesRegularExpression('~<li data-outcome="error" data-stored="yes">.*Stopped by an error, then ended - the settings changed</span>~', $html);
-        $this->assertMatchesRegularExpression('~A filled square <span class="aa-import-glyph" aria-hidden="true">.*?</span> is a run ended before it finished~', $html, 'the legend names the mark in words');
-        $this->assertStringContainsString('a check, a dry run or a baseline', $html);
+        $this->assertMatchesRegularExpression('~<tr class="aa-import-run" data-outcome="error">.*?<strong>Stopped by an error</strong><small class="aa-import-then">then ended - the settings changed</small>~s', $html);
     }
 
     /** a check or a dry run is not an import: it never fills the last-import block or hides a real result */
@@ -392,7 +394,8 @@ final class DetailPageTest extends TestCase
         $this->assertMatchesRegularExpression('~<dt>Read</dt><dd>4</dd>~', $html);
     }
 
-    public function test_overview_ribbonHasATickPerRunWithItsWords(): void
+    /** the history is a table - a row per run saying when, what ran and how it went; no row of icons to decode */
+    public function test_runs_tableSaysWhatRanInWords(): void
     {
         self::definition();
         $a = self::start()->runId;
@@ -402,12 +405,14 @@ final class DetailPageTest extends TestCase
         $b = self::startMode('check');
         self::storedSet($b, 'state', Run::DONE);
 
-        $html = self::page()->overviewHtml(time());
+        $this->assertStringNotContainsString('aa-import-ribbon', self::page()->overviewHtml(time()));
+        $html = self::page()->runsHtml(time());
 
-        $this->assertSame(2, substr_count($html, 'href="#aa-import-runs"'));
-        $this->assertStringContainsString('data-stored="no"', $html, 'a check is a dashed tick');
-        $this->assertStringContainsString('data-stored="yes"', $html);
-        $this->assertMatchesRegularExpression('~<span class="aa-import-sr">[^<]*check, by hand - Finished</span>~', $html, 'the tick says it in words too');
+        $this->assertSame(2, substr_count($html, '<tr class="aa-import-run"'));
+        $this->assertMatchesRegularExpression('~<th scope="col">Started</th><th scope="col">What ran</th><th scope="col">Outcome</th>~', $html);
+        $this->assertMatchesRegularExpression('~<td data-label="What ran">Source check<small>by hand</small></td><td class="aa-import-outcome" data-label="Outcome">.*?<strong>Finished</strong>~', $html, 'a check is named, not drawn');
+        $this->assertStringContainsString('<td data-label="What ran">Import<small>by hand</small></td>', $html);
+        $this->assertStringContainsString('A run is one start of the import', $html, 'the word is explained where its rows are');
     }
 
     public function test_overview_firstItemErrorIsShownEscaped(): void
@@ -513,16 +518,17 @@ final class DetailPageTest extends TestCase
         $this->assertSame([$mode, $dry, $limit, $streams], [$run['mode'], $run['dry'], $run['limit'], json_decode($run['stream_keys'], true)]);
     }
 
-    /** @return iterable<string, array{array<string, string>, string}> post, the kind of run in the list */
+    /** @return iterable<string, array{array<string, string>, string}> post, what ran as the list says it */
     public static function runKinds(): iterable
     {
-        yield 'run'           => [['action' => 'run'], 'full run, by hand'];
-        yield 'dry'           => [['action' => 'dry'], 'full run, dry run, by hand'];
-        yield 'run of stream' => [['action' => 'stream', 'stream_key' => 's2', 'dry' => '0'], 'one stream: s2, by hand'];
-        yield 'dry of stream' => [['action' => 'stream', 'stream_key' => 's3', 'dry' => '1'], 'one stream: s3, dry run, by hand'];
-        yield 'first items'   => [['action' => 'stream', 'stream_key' => 's2', 'dry' => '0', 'limit' => '3'], 'one stream: s2, first 3 items, by hand'];
-        yield 'dry, first'    => [['action' => 'stream', 'stream_key' => 's2', 'dry' => '1', 'limit' => '7'], 'one stream: s2, dry run, first 7 items, by hand'];
-        yield 'changed'       => [['action' => 'changed'], 'changed only, by hand'];
+        yield 'run'           => [['action' => 'run'], 'Import<small>by hand</small>'];
+        yield 'dry'           => [['action' => 'dry'], 'Dry run<small>by hand</small>'];
+        yield 'check'         => [['action' => 'check'], 'Source check<small>by hand</small>'];
+        yield 'run of stream' => [['action' => 'stream', 'stream_key' => 's2', 'dry' => '0'], 'Import<small>one stream: s2, by hand</small>'];
+        yield 'dry of stream' => [['action' => 'stream', 'stream_key' => 's3', 'dry' => '1'], 'Dry run<small>one stream: s3, by hand</small>'];
+        yield 'first items'   => [['action' => 'stream', 'stream_key' => 's2', 'dry' => '0', 'limit' => '3'], 'Import<small>one stream: s2, first 3 items, by hand</small>'];
+        yield 'dry, first'    => [['action' => 'stream', 'stream_key' => 's2', 'dry' => '1', 'limit' => '7'], 'Dry run<small>one stream: s2, first 7 items, by hand</small>'];
+        yield 'changed'       => [['action' => 'changed'], 'Import<small>changed only, by hand</small>'];
     }
 
     /** @param array<string, string> $post */
@@ -532,7 +538,7 @@ final class DetailPageTest extends TestCase
         self::definition();
         self::act($post);
 
-        $this->assertStringContainsString('<small>' . $kind . '</small></th>', self::page()->runsHtml(time()));
+        $this->assertStringContainsString('<td data-label="What ran">' . $kind . '</td>', self::page()->runsHtml(time()));
     }
 
     /** more than one chosen - only a start from outside the page can choose them */
@@ -542,17 +548,17 @@ final class DetailPageTest extends TestCase
         $r = Service::start(Definition::fresh(self::DEF) ?? throw new \LogicException('No definition'), 'run', ['streams' => ['s1', 's3']], 'manual', AuthGetUid());
         $this->assertSame('queued', $r->code);
 
-        $this->assertStringContainsString('<small>2 streams, by hand</small></th>', self::page()->runsHtml(time()));
+        $this->assertStringContainsString('>Import<small>2 streams, by hand</small></td>', self::page()->runsHtml(time()));
     }
 
-    /** a source of one stream: a run of all it has is still a full run */
-    public function test_runs_fullRunOfOneStreamIsAFullRun(): void
+    /** a source of one stream: a run of all it has names no stream */
+    public function test_runs_fullRunOfOneStreamNamesNoStream(): void
     {
         self::definition();
         $id = self::start()->runId;
         self::storedSet($id, 'stream_keys', '["s1"]');
 
-        $this->assertStringContainsString('<small>full run, by hand</small></th>', self::page()->runsHtml(time()));
+        $this->assertStringContainsString('>Import<small>by hand</small></td>', self::page()->runsHtml(time()));
     }
 
     public function test_post_badStreamOrActionRefused(): void
@@ -664,31 +670,34 @@ final class DetailPageTest extends TestCase
         $state = StreamState::create(self::DEF);
         $state->record('s1', ['v' => '1']);
         $state->store();
-        $free = self::buttons(self::page()->actionsHtml(time()));
+        $free = self::buttons(self::page()->html(time()));
         foreach (self::STARTS as $action) {
             $this->assertFalse($free[$action]['disabled'], $action);
         }
-        $this->assertTrue($free['resume']['disabled'], 'nothing to continue');
-        $this->assertTrue($free['end']['disabled'], 'nothing to end');
-        self::assertReasonShown($free, ['resume', 'end'], self::page()->actionsHtml(time()));
+        $this->assertArrayNotHasKey('resume', $free, 'no run, nothing to continue');
+        $this->assertArrayNotHasKey('end', $free, 'no run, nothing to end');
 
         $id   = self::start()->runId;
         $busy = self::buttons($html = self::page()->actionsHtml(time()));
         self::assertReasonShown($busy, self::STARTS, $html);
         $this->assertStringContainsString('still running', $html);
-        $this->assertTrue($busy['resume']['disabled'], 'its first step is queued');
-        $this->assertFalse($busy['end']['disabled']);
+        $this->assertArrayNotHasKey('resume', $busy, 'Continue and End stand with the run they act on, not among the starts');
+        $open = self::runButtons();
+        $this->assertTrue($open['resume']['disabled'], 'its first step is queued');
+        $this->assertFalse($open['end']['disabled']);
 
         self::storedSet($id, 'state', Run::ERROR);
         $error = self::buttons($html = self::page()->actionsHtml(time()));
         self::assertReasonShown($error, self::STARTS, $html);
         $this->assertMatchesRegularExpression('~stopped by an error.*Continue.*End~s', $html);
-        $this->assertFalse($error['resume']['disabled']);
-        $this->assertSame($id, $error['resume']['run']);
+        $open = self::runButtons();
+        $this->assertFalse($open['resume']['disabled']);
+        $this->assertSame($id, $open['resume']['run']);
+        $this->assertMatchesRegularExpression('~<div class="aa-import-openrun" data-state="error">.*value="resume".*value="end".*?</div></div>~s', self::page()->overviewHtml(time()), 'the stopped run and its two buttons are one block');
 
         self::storedSet($id, 'state', Run::RUNNING);
         self::storedSet($id, 'next_at', (string) (time() + 600));
-        $waiting = self::buttons(self::page()->actionsHtml(time()));
+        $waiting = self::runButtons();
         $this->assertFalse($waiting['resume']['disabled']);
         $this->assertSame('Try now', $waiting['resume']['label']);
 
@@ -698,7 +707,7 @@ final class DetailPageTest extends TestCase
         $finishing = self::buttons($html = self::page()->actionsHtml(time()));
         self::assertReasonShown($finishing, self::STARTS, $html);
         $this->assertStringContainsString('still finishing', $html);
-        $this->assertTrue($finishing['end']['disabled']);
+        $this->assertArrayNotHasKey('end', self::runButtons(), 'an ended run is not open');
     }
 
     /** the page does not call the source: the streams it knows are those of the stream state and of the last runs */
@@ -770,7 +779,7 @@ final class DetailPageTest extends TestCase
         self::catalogStreams([new Stream('s2', 'Počet obyvatel', [], 'e2')]);
         self::act(['action' => 'stream', 'stream_key' => 's2', 'dry' => '0']);
 
-        $this->assertStringContainsString('<small>one stream: Počet obyvatel (s2), by hand</small></th>', self::page()->runsHtml(time()));
+        $this->assertStringContainsString('>Import<small>one stream: Počet obyvatel (s2), by hand</small></td>', self::page()->runsHtml(time()));
     }
 
     // keys that end in a number, by their number
@@ -1143,7 +1152,7 @@ final class DetailPageTest extends TestCase
 
         $text = html_entity_decode(strip_tags(self::page()->runsHtml(time())), ENT_QUOTES | ENT_HTML5);
 
-        $this->assertStringContainsString('recording the state of the source', $text);
+        $this->assertStringContainsString('Recording the state of the source', $text);
         $this->assertStringContainsString('Recorded the state of 3 streams - nothing imported. 1 without a version', $text);
         $this->assertStringNotContainsString('read 0', $text);
     }
@@ -1310,8 +1319,8 @@ final class DetailPageTest extends TestCase
         $overview = self::page()->overviewHtml(time());
         $buttons  = self::buttons($actions);
 
-        $this->assertFalse($buttons['resume']['disabled']);
-        $this->assertSame('Continue', $buttons['resume']['label']);
+        $this->assertFalse(self::runButtons()['resume']['disabled']);
+        $this->assertSame('Continue', self::runButtons()['resume']['label']);
         self::assertReasonShown($buttons, self::STARTS, $actions);
         $this->assertStringContainsString('No step has worked on the last run for a long time. Continue it or End it first', $actions);
         $this->assertMatchesRegularExpression('~No step has worked on it for a long time.*TOEXECUTE_ALLOWED_TIME.*Continue.*End~s', $overview);
@@ -1350,8 +1359,7 @@ final class DetailPageTest extends TestCase
         self::storedSet($id, 'lease', (string) (time() + 600));
         self::storedSet($id, 'lease_tok', 'working');
 
-        $actions = self::page()->actionsHtml(time());
-        $resume  = self::buttons($actions)['resume'];
+        $resume  = self::runButtons()['resume'];
 
         $this->assertSame([true, 'Its step is working now.'], [$resume['disabled'], $resume['title']]);
         $this->assertStringContainsString('A step is working now.', self::page()->overviewHtml(time()));
@@ -1362,9 +1370,9 @@ final class DetailPageTest extends TestCase
         $overview = self::page()->overviewHtml(time());
         $this->assertStringContainsString('Stopped by an error', $overview);
         $this->assertStringNotContainsString('A step is working now.', $overview);
-        $this->assertSame([true, 'Its step is working now.'], [self::buttons(self::page()->actionsHtml(time()))['resume']['disabled'], self::buttons(self::page()->actionsHtml(time()))['resume']['title']]);
+        $this->assertSame([true, 'Its step is working now.'], [self::runButtons()['resume']['disabled'], self::runButtons()['resume']['title']]);
         self::storedSet($id, 'lease', (string) (time() - Run::DEAD_GRACE));
-        $this->assertFalse(self::buttons(self::page()->actionsHtml(time()))['resume']['disabled']);
+        $this->assertFalse(self::runButtons()['resume']['disabled']);
     }
 
     /** its step died holding the lease: the page offers what Continue does - the same rule */
@@ -1374,19 +1382,19 @@ final class DetailPageTest extends TestCase
         $id = self::start()->runId;
         self::storedSet($id, 'lease', (string) (time() - Run::DEAD_GRACE + 60));
         self::storedSet($id, 'lease_tok', 'dead-step');
-        $grace = self::buttons(self::page()->actionsHtml(time()))['resume'];
+        $grace = self::runButtons()['resume'];
         $this->assertSame([true, 'Its last step may still be working.'], [$grace['disabled'], $grace['title']]);
         $this->assertStringContainsString('Its last step may still be working.', self::page()->overviewHtml(time()));
         $this->assertStringNotContainsString('waits in the task queue', self::page()->overviewHtml(time()));
         $this->assertStringContainsString('Its last step may still be working. Try again in a few minutes.', self::act(['action' => 'resume', 'run' => $id]));
         self::storedSet($id, 'lease', (string) (time() - Run::DEAD_GRACE));
 
-        $resume = self::buttons(self::page()->actionsHtml(time()))['resume'];
+        $resume = self::runButtons()['resume'];
         $this->assertSame([false, 'Try now'], [$resume['disabled'], $resume['label']]);
         $this->assertStringContainsString('Its last step stopped without finishing', self::page()->overviewHtml(time()));
 
         $this->assertStringContainsString('its next step is queued', self::act(['action' => 'resume', 'run' => $id]));
-        $again = self::buttons(self::page()->actionsHtml(time()))['resume'];
+        $again = self::runButtons()['resume'];
         $this->assertSame([true, 'Its next step waits in the task queue.'], [$again['disabled'], $again['title']]);
         $this->assertStringNotContainsString('Its last step stopped without finishing', self::page()->overviewHtml(time()));
     }
@@ -1401,7 +1409,7 @@ final class DetailPageTest extends TestCase
 
         $said = 'Its next step waits in the task queue until ' . date('H:i', $until) . '.';
         $this->assertStringContainsString($said, self::page()->overviewHtml(time()));
-        $this->assertSame([true, $said], [self::buttons(self::page()->actionsHtml(time()))['resume']['disabled'], self::buttons(self::page()->actionsHtml(time()))['resume']['title']]);
+        $this->assertSame([true, $said], [self::runButtons()['resume']['disabled'], self::runButtons()['resume']['title']]);
 
         TableDb::$tables['toexecute'] = array_map(static fn(array $row): array => ['execute_after' => time() - 1] + $row, TableDb::rows('toexecute'));
         $this->assertStringContainsString('Its next step waits in the task queue.', self::page()->overviewHtml(time()));
@@ -1419,7 +1427,7 @@ final class DetailPageTest extends TestCase
         $overview = self::page()->overviewHtml(time());
         $this->assertStringContainsString('A step is working now.', $overview);
         $this->assertStringNotContainsString('waits in the task queue', $overview);
-        $this->assertSame('Its step is working now.', self::buttons(self::page()->actionsHtml(time()))['resume']['title']);
+        $this->assertSame('Its step is working now.', self::runButtons()['resume']['title']);
     }
 
     public function test_waitingRun_failedTriesOnlyWhenAny(): void
@@ -1445,11 +1453,50 @@ final class DetailPageTest extends TestCase
         $this->assertStringContainsString('The mapping fills a field the slice does not have: text...........9. <code>UNKNOWN_FIELD</code>', $html);
     }
 
-    public function test_noOpenRun_reasonOnce(): void
+    /** Continue and End act on the unfinished run: without one the page has neither, not two dead buttons */
+    public function test_noOpenRun_noContinueOrEnd(): void
     {
         self::definition();
 
-        $this->assertSame(1, substr_count(self::page()->actionsHtml(time()), '>No run is open.<'));
+        $html = self::page()->html(time());
+
+        $this->assertStringNotContainsString('value="resume"', $html);
+        $this->assertStringNotContainsString('value="end"', $html);
+        $this->assertStringNotContainsString('aa-import-openrun', $html);
+    }
+
+    /** a source of one stream (OneStream): its page has no word about streams */
+    public function test_oneStreamSource_pageDoesNotSpeakOfStreams(): void
+    {
+        self::definition(['source' => 'core:csvurl', 'settings' => '{"url":"https://example.org/a.csv","columns":"A = headline........","key_column":"A"}', 'mapping' => '{"rows":[{"to":"headline........","t":"copyfield","p":{"field2copy":"A"}}]}', 'key_fields' => '["headline........"]']);
+        $state = StreamState::create(self::DEF);
+        $state->record('csv', ['v' => '1']);
+        $state->store();
+        $id = self::start()->runId;
+        self::storedSet($id, 'progress', '{"label":"csv","done":0,"total":1}');
+        self::storedSet($id, 'state', Run::ERROR);
+        self::storedSet($id, 'error_code', 'COLUMNS');
+
+        $page = self::page();
+        $html = $page->html(time()) . $page->streamsHtml();
+
+        $this->assertStringNotContainsStringIgnoringCase('stream', self::visible($html));
+        $this->assertStringNotContainsString('id="aa-import-streams"', $html);
+        $this->assertStringNotContainsString('name="stream_key"', $html);
+        $this->assertArrayHasKey('changed', self::buttons($html), 'changed only stays, among the rare ways to run');
+        $this->assertMatchesRegularExpression('~<details id="aa-import-more".*value="changed"~s', $html);
+    }
+
+    /** a source read from an uploaded file: no start buttons that would only be refused - the way to its upload form */
+    public function test_actions_sourceFedByAFile_linksToTheUpload(): void
+    {
+        self::definition(['source' => 'core:ctk', 'settings' => '']);
+
+        $html = self::page()->actionsHtml(time());
+
+        $this->assertSame([], self::buttons($html));
+        $this->assertMatchesRegularExpression('~<a href="[^"]*se_dataimports\.php\?[^"]*\bimp=' . self::DEF . '#aa-import-upload"[^>]*>Upload a file</a>~', $html);
+        $this->assertStringNotContainsString('On a schedule', $html, 'no planned task can start it');
     }
 
     /** an error stops the clock at the last progress, not at now */
@@ -1880,6 +1927,19 @@ final class DetailPageTest extends TestCase
     {
         $rows = array_filter(TableDb::rows('object_text'), static fn(array $r): bool => ($r['property'] === 'aa_type') && ($r['value'] === Run::class));
         return array_values(array_map(static fn(array $r): string => (string) $r['object_id'], $rows));
+    }
+
+    /** the page without what is hidden until asked for or only a title */
+    private static function visible(string $html): string
+    {
+        return html_entity_decode(strip_tags((string) preg_replace('~<details id="aa-import-more".*?</details>~s', '', $html)), ENT_QUOTES | ENT_HTML5);
+    }
+
+    /** buttons() of the unfinished run: Continue and End, shown with it in the overview
+     *  @return array<string, array{disabled: bool, title: string, label: string, run: string}> */
+    private static function runButtons(): array
+    {
+        return self::buttons(self::page()->overviewHtml(time()));
     }
 
     /** @return array<string, array{disabled: bool, title: string, label: string, run: string}> the action buttons by their action */

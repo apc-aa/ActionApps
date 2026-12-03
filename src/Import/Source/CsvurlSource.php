@@ -10,6 +10,7 @@ use AA\Import\CheckResult;
 use AA\Import\Context;
 use AA\Import\Job;
 use AA\Import\Mapping;
+use AA\Import\OneStream;
 use AA\Import\Probe;
 use AA\Import\Probeable;
 use AA\Import\Stream;
@@ -23,7 +24,7 @@ use AA_Validate;
  * A CSV file at a public http(s) address, its first row naming the columns. It has no mapping editor
  * behind it, so the settings carry the mapping: which column fills which field, and which one is the key.
  */
-final class CsvurlSource extends AbstractSource implements Checkable, Probeable
+final class CsvurlSource extends AbstractSource implements Checkable, OneStream, Probeable
 {
     /** the grabber parses the whole file into memory, several times its size */
     public const MAX_BYTES = 5 * 1024 * 1024;

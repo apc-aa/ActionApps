@@ -139,6 +139,17 @@ final class UploadPageTest extends TestCase
         $this->assertStringContainsString('value="' . FormToken::get('import-upload-' . self::SLICE) . '"', $html);
         $this->assertStringContainsString('value="' . self::DEF . '"', $html, 'the import the file goes to');
         $this->assertMatchesRegularExpression('/<button[^>]*class="[^"]*aa-once/', $html, 'sent once');
+        $this->assertDoesNotMatchRegularExpression('~<ul class="aa-import-pick".*?se_csv_import\.php.*?</ul>~s', $html, 'the wizard is another page, not one of the imports to pick');
+        $this->assertStringContainsString('The file is imported with the mapping saved in this import.', $html);
+        $this->assertStringNotContainsString('se_dataimport.php', $html, 'the detail of the import is for who manages the imports');
+    }
+
+    /** who manages the imports gets from the form to the mapping and the past runs of the import picked */
+    public function test_formHtml_manager_linksTheDetailOfTheImport(): void
+    {
+        self::definition();
+
+        $this->assertMatchesRegularExpression('~<a href="[^"]*se_dataimport\.php\?[^"]*\bid=' . self::DEF . '"[^>]*>Mapping and past runs of this import</a>~', self::page()->formHtml());
     }
 
     public function test_formHtml_twoImporters_linksEachAndImportCsv(): void

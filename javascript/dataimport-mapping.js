@@ -30,6 +30,13 @@ const applyKind = (row) => {
 const form = globalThis.document?.getElementById('aa-import-mapform');
 if (form) {
     form.querySelectorAll('tr[data-aa-field]').forEach(applyKind);
+    // a dry run reads the saved mapping: said only once the form differs from it
+    const unsaved = form.querySelector('.aa-import-unsaved');
+    form.addEventListener('input', () => {
+        if (unsaved) {
+            unsaved.hidden = false;
+        }
+    });
     form.addEventListener('change', (e) => {
         const row = (e.target instanceof Element) && e.target.matches(KIND) ? e.target.closest('tr[data-aa-field]') : null;
         if (row) {
