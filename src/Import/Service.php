@@ -700,7 +700,7 @@ final class Service
     private static function misfit(Mapping $mapping, string $slice): ?ChangeResult
     {
         $problems = $mapping->problems($slice);
-        return $problems ? new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->unknownFields($slice))) : null;
+        return $problems ? new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->problemFields($slice))) : null;
     }
 
     /** The source's default mapping into $def, unless it does not fit the slice - it would only refuse every start.

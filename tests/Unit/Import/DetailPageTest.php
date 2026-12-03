@@ -432,7 +432,7 @@ final class DetailPageTest extends TestCase
         $html = self::page()->overviewHtml(time());
 
         $this->assertStringContainsString('KEY_NOT_TARGET', $html);
-        $this->assertStringContainsString('A key field is not filled by the mapping', $html);
+        $this->assertStringContainsString('The mapping does not fill the key field headline.........', $html);
     }
 
     // ------------------------------------------------------------ actions

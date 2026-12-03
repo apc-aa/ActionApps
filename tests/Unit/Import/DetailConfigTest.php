@@ -263,7 +263,7 @@ final class DetailConfigTest extends TestCase
 
         $this->assertSame('MAPPING', $r->code);
         $this->assertStringContainsString('does not have: text...........9.', (string) $r->refusal());
-        $html = DetailConfig::outcomeHtml('settings_refused', 'MAPPING:' . Mapping::joinProblems(['UNKNOWN_FIELD'], ['<b>x</b>']));
+        $html = DetailConfig::outcomeHtml('settings_refused', 'MAPPING:' . Mapping::joinProblems(['UNKNOWN_FIELD'], ['UNKNOWN_FIELD' => ['<b>x</b>']]));
         $this->assertStringContainsString('does not have: &lt;b&gt;x&lt;/b&gt;.', $html);
         $this->assertStringNotContainsString('<b>x', $html);
     }

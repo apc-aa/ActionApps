@@ -666,7 +666,7 @@ final class MappingEditorTest extends TestCase
 
         $msg = self::act($post);
 
-        $this->assertStringContainsString('A key field is not filled by the mapping.', $msg);
+        $this->assertStringContainsString('The mapping does not fill the key field relation.........', $msg);
         $this->assertSame(self::NO_PARAM_MAPPING, self::stored(self::DEF)['mapping']);
         $html = self::pageHtml();
         $this->assertSame('expr', self::selected($html, 'm[headline........][kind]'));
@@ -674,7 +674,7 @@ final class MappingEditorTest extends TestCase
         $this->assertSame("{typed}\nline", str_replace("\r\n", "\n", self::valueOf($html, 'm[headline........][expr]')));
         $this->assertSame('none', self::selected($html, 'm[relation........][kind]'));
         $this->assertSame('{mine}', self::valueOf($html, 'filter'));
-        $this->assertStringContainsString('A key field is not filled by the mapping.', self::text($html), 'the form says why');
+        $this->assertStringContainsString('The mapping does not fill the key field relation.........', self::text($html), 'the form says why');
         $this->assertSame('copyfield', json_decode(self::stored(self::DEF)['mapping'], true)['rows'][0]['t']);
         $this->assertSame('key', self::valueOf(self::pageHtml(), 'm[relation........][col]'), 'once: then the stored mapping again');
     }

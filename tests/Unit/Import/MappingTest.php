@@ -295,16 +295,27 @@ namespace Tests\Unit\Import {
         {
             $mapping = new Mapping([self::row('text...........9'), self::row('nosuch..........'), self::row('text...........9'), self::row('relation........')], ['relation........']);
 
-            self::assertSame(['text...........9', 'nosuch..........'], $mapping->unknownFields(self::SLICE));
-            self::assertSame([], $mapping->unknownFields('ffffffffffffffffffffffffffffffff'), 'no slice: NO_SLICE says it');
+            self::assertSame(['UNKNOWN_FIELD' => ['text...........9', 'nosuch..........']], $mapping->problemFields(self::SLICE));
+            self::assertSame([], $mapping->problemFields('ffffffffffffffffffffffffffffffff'), 'no slice: NO_SLICE says it');
             $many = new Mapping(array_map(static fn(int $i): array => self::row("nosuch.........$i"), range(1, 6)), ['nosuch.........1']);
-            self::assertCount(5, $many->unknownFields(self::SLICE), 'a message names a few, the mapping shows all');
+            self::assertCount(5, $many->problemFields(self::SLICE)['UNKNOWN_FIELD'], 'a message names a few, the mapping shows all');
 
-            $joined = Mapping::joinProblems(['UNKNOWN_FIELD', 'NO_KEY'], $mapping->unknownFields(self::SLICE));
+            $joined = Mapping::joinProblems(['UNKNOWN_FIELD', 'NO_KEY'], $mapping->problemFields(self::SLICE));
             self::assertSame(['UNKNOWN_FIELD', 'NO_KEY'], Mapping::splitProblems($joined));
             self::assertStringContainsString('The mapping fills a field the slice does not have: text...........9, nosuch........... (UNKNOWN_FIELD)', Mapping::problemsText($joined));
             self::assertSame(Mapping::problemText('UNKNOWN_FIELD') . ' (UNKNOWN_FIELD)', Mapping::problemsText('UNKNOWN_FIELD'), 'a refusal without the names');
-            self::assertSame(['NO_KEY'], Mapping::splitProblems(Mapping::joinProblems(['NO_KEY'], ['a, NO_SLICE | "x"'])), 'a name never reads as a code');
+            self::assertSame(['NO_KEY'], Mapping::splitProblems(Mapping::joinProblems(['NO_KEY'], ['UNKNOWN_FIELD' => ['a, NO_SLICE | "x"']])), 'a name never reads as a code');
+        }
+
+        /** the refusal names the key field no row fills */
+        public function test_keyNotTarget_namedInTheText(): void
+        {
+            $mapping = new Mapping([self::row('relation........')], ['relation........', 'headline........']);
+
+            self::assertSame(['KEY_NOT_TARGET'], $mapping->problems(self::SLICE));
+            self::assertSame(['KEY_NOT_TARGET' => ['headline........']], $mapping->problemFields(self::SLICE));
+            self::assertSame('The mapping does not fill the key field headline......... (KEY_NOT_TARGET)', Mapping::problemsText(Mapping::joinProblems($mapping->problems(self::SLICE), $mapping->problemFields(self::SLICE))));
+            self::assertSame('The mapping does not fill the key fields a, b.', Mapping::problemText('KEY_NOT_TARGET', ['a', 'b']));
         }
 
         public function test_problems_duplicateFixedTarget(): void

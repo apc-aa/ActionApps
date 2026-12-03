@@ -985,8 +985,8 @@ final class DetailPage
         if (!$problems) {
             return '';
         }
-        $unknown = in_array('UNKNOWN_FIELD', $problems, true) ? $this->def->mapping()->unknownFields($this->slice()) : [];
-        $items   = array_map(static fn(string $code): string => '<li>' . safe(Mapping::problemText($code, $unknown)) . ' <code>' . safe($code) . '</code></li>', $problems);
+        $fields  = $this->def->mapping()->problemFields($this->slice());
+        $items   = array_map(static fn(string $code): string => '<li>' . safe(Mapping::problemText($code, $fields[$code] ?? [])) . ' <code>' . safe($code) . '</code></li>', $problems);
         return '<div class="aa-err">' . _m('The mapping does not fit the slice; no run starts until it is fixed:') . '<ul>' . implode('', $items) . '</ul></div>';
     }
 

@@ -461,7 +461,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
         }
         try {
             $problems = $this->mapping()->problems((string) $this->getOwnerId());
-            $unknown  = in_array('UNKNOWN_FIELD', $problems, true) ? $this->mapping()->unknownFields((string) $this->getOwnerId()) : [];
+            $fields   = $problems ? $this->mapping()->problemFields((string) $this->getOwnerId()) : [];
         } catch (SourceRefused) {
             return _m('The mapping of the import is not valid.');
         }
@@ -470,7 +470,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             $problems = array_diff($problems, ['NO_KEY']);
         }
         if ($problems) {
-            return self::refusal('MAPPING', Mapping::joinProblems(array_values($problems), $unknown));
+            return self::refusal('MAPPING', Mapping::joinProblems(array_values($problems), $fields));
         }
         return null;
     }
