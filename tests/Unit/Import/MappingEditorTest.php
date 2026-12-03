@@ -520,7 +520,8 @@ final class MappingEditorTest extends TestCase
         $this->assertSame(self::NO_PARAM_MAPPING, self::stored(self::DEF)['mapping']);
         $html = self::pageHtml();
         $this->assertSame('expr', self::selected($html, 'm[headline........][kind]'));
-        $this->assertSame("{typed}\nline", self::valueOf($html, 'm[headline........][expr]'));
+        // libxml versions differ in whether they normalise the line end of a textarea
+        $this->assertSame("{typed}\nline", str_replace("\r\n", "\n", self::valueOf($html, 'm[headline........][expr]')));
         $this->assertSame('none', self::selected($html, 'm[relation........][kind]'));
         $this->assertSame('{mine}', self::valueOf($html, 'filter'));
         $this->assertStringContainsString('A key field is not filled by the mapping.', self::text($html), 'the form says why');
