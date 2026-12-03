@@ -13,6 +13,10 @@ export const insertAt = (value, start, end, text) => {
 /** the kinds an input belongs to - data-aa-kind is a space-separated list */
 export const kindsOf = (attr) => (attr ?? '').split(' ').filter(Boolean);
 
+/** the expression a column click goes into: the last one with the cursor, unless it is gone or hidden
+ *  now - its row switched to another kind, which would save the text unseen or drop it */
+export const usableExpr = (el) => ((el?.isConnected && !el.closest('[hidden]')) ? el : null);
+
 const KIND = 'select[name$="[kind]"]';
 
 /** shows only the inputs of the row's chosen kind */
@@ -46,13 +50,14 @@ if (form) {
             return;
         }
         e.preventDefault();
-        if (!lastExpr?.isConnected) {
+        const expr = usableExpr(lastExpr);
+        if (!expr) {
             return;
         }
-        const { value, caret } = insertAt(lastExpr.value, lastExpr.selectionStart, lastExpr.selectionEnd, button.dataset.aaInsert ?? '');
-        lastExpr.value = value;
-        lastExpr.focus();
-        lastExpr.setSelectionRange(caret, caret);
-        lastExpr.dispatchEvent(new Event('input', { bubbles: true }));
+        const { value, caret } = insertAt(expr.value, expr.selectionStart, expr.selectionEnd, button.dataset.aaInsert ?? '');
+        expr.value = value;
+        expr.focus();
+        expr.setSelectionRange(caret, caret);
+        expr.dispatchEvent(new Event('input', { bubbles: true }));
     });
 }

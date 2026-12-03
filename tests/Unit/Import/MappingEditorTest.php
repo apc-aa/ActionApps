@@ -16,7 +16,6 @@ use AA\Import\Service;
 use AA\Import\Source\CsvurlSource;
 use AA\Import\Source\CtkSource;
 use AA\IO\DB\DB_AA;
-use AA\IO\Saver;
 use AA\IO\SourceRefused;
 use AA\Util\FormToken;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -457,11 +456,6 @@ final class MappingEditorTest extends TestCase
     public function test_formHtml_idAndCounterFields_haveNoRow(): void
     {
         $this->assertSame(['headline........', 'relation........', 'text...........1', 'text...........2'], self::rowsOf(self::form()));
-        $this->assertSame(
-            (new \ReflectionClassConstant(Saver::class, 'ID_FIELDS'))->getValue(),
-            (new \ReflectionClassConstant(MappingEditor::class, 'ID_FIELDS'))->getValue(),
-            'the copy of the Saver\'s list',
-        );
     }
 
     public function test_formHtml_smallSlice_listsEveryOfferedField(): void
@@ -498,6 +492,29 @@ final class MappingEditorTest extends TestCase
             $controls = self::controls(self::form());
             $this->assertSame('end', end($controls)?->getAttribute('name'), "$fields fields");
         }
+    }
+
+    /** Enter in a text input clicks the first submit button of the form: it must save, not add a field */
+    public function test_formHtml_defaultButton_saves(): void
+    {
+        foreach ([4, 70] as $fields) {
+            self::bigSlice($fields);
+            $first = (new \DOMXPath(self::dom(self::form())))->query('//form[@id="aa-import-mapform"]//button[not(@type) or @type="submit"][not(@form) or @form="aa-import-mapform"]')?->item(0);
+            $this->assertInstanceOf(\DOMElement::class, $first, "$fields fields");
+            $this->assertFalse($first->hasAttribute('name'), "$fields fields: it posts no add");
+            $this->assertSame('-1', $first->getAttribute('tabindex'));
+            $this->assertSame('true', $first->getAttribute('aria-hidden'));
+        }
+    }
+
+    public function test_formHtml_columnRowWithoutAColumn_isKept(): void
+    {
+        $row = ['to' => 'text...........1', 't' => 'copyfield', 'p' => ['field2copy' => ' ']];
+        self::definition(['mapping' => self::json([$row, self::KEY_ROW])]);
+        $html = self::form();
+
+        $this->assertSame('keep', self::selected($html, 'm[text...........1][kind]'), 'as a column row it would be refused on every save');
+        $this->assertSame([$row, self::KEY_ROW], self::read(self::browserPost($html))->rows);
     }
 
     public function test_formHtml_columnNotInTheCurrentSample_isMarked(): void
@@ -589,8 +606,18 @@ final class MappingEditorTest extends TestCase
         $html = $editor->formHtml(self::mapping(), null, 'h', 2);
         $this->assertSame('k2<b>', self::rowCells($html)['relation........']);
         $this->assertStringContainsString('It would stay unchanged', self::text($html));
+        $this->assertStringContainsString('save the changes first', self::text($html), 'the links and Dry run lose what is not saved');
         $this->assertStringContainsString('sample=1', $html, 'a link to the other');
         $this->assertSame('k2<b>', self::rowCells($editor->formHtml(self::mapping(), null, 'h', 99))['relation........'], 'past the last: the last');
+    }
+
+    public function test_formHtml_itemError_isSaidInWords(): void
+    {
+        foreach (['VALIDATE' => 'it failed a check before storing', 'COMPLETE' => 'it could not be completed', 'STORE' => 'storing failed'] as $why => $words) {
+            $html = self::text(self::editor([['source' => ['key' => 'k1'], 'result' => null, 'why' => $why]])->formHtml(self::mapping(), null, 'h', 1));
+            $this->assertStringContainsString("It would not be stored: $words", $html);
+            $this->assertStringNotContainsString($why, $html);
+        }
     }
 
     public function test_formHtml_allowedKinds_offersOnlyThose(): void

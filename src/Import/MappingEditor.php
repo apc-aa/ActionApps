@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AA\Import;
 
+use AA\IO\Saver;
 use AA\IO\SourceRefused;
 
 /**
@@ -32,9 +33,6 @@ final class MappingEditor
 
     public const NONE = 'none';
     public const KEEP = 'keep';
-
-    /** the ids the Saver sets itself - a copy of its private list */
-    private const ID_FIELDS = ['id..............', 'unpacked_id.....', 'short_id........', 'slice_id........', 'u_slice_id......'];
 
     /** fields the system keeps counting itself */
     private const SYSTEM_FIELDS = ['short_id........', 'display_count...', 'disc_count......', 'disc_app........'];
@@ -89,7 +87,7 @@ final class MappingEditor
     {
         $fields    = $slice->getFields();
         $protected = \AA_Field::protectedIds($fields);
-        $skip      = array_fill_keys([...self::ID_FIELDS, ...self::SYSTEM_FIELDS], true);
+        $skip      = array_fill_keys([...Saver::ID_FIELDS, ...self::SYSTEM_FIELDS], true);
         $offered   = [];
         foreach ($fields as $field) {
             $id = (string) $field->getId();
@@ -400,7 +398,9 @@ final class MappingEditor
             $ok = ($names === $expected)
                 && (!isset($p['new_flag']) || in_array($p['new_flag'], ['t', 'h', 'u'], true))
                 && $oneLine('field2copy') && $oneLine('delimiter') && $noCr('new_content') && $noCr('source')
-                && (($kind !== 'multi') || ($p['delimiter'] !== ''));
+                && (($kind !== 'multi') || ($p['delimiter'] !== ''))
+                // a column row must name a column - this one could only be kept
+                && (($kind !== 'column') || (trim($p['field2copy']) !== ''));
             return ($ok && in_array($kind, $this->kinds, true)) ? $kind : null;
         }
         return null;
@@ -437,6 +437,8 @@ final class MappingEditor
         $url  = DetailPage::urlOf($this->def);
         $form = '<form method="post" action="' . safe($url) . '" id="' . self::FORM_ID . '" class="aa-import-mapform">'
             . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'mapping') . DetailPage::hiddenInput('stored', $hash)
+            // Enter in a text input clicks the first submit button of the form - Add field would save nothing
+            . '<button type="submit" class="aa-import-default" tabindex="-1" aria-hidden="true"></button>'
             . (($sample > 1) ? DetailPage::hiddenInput('sample', (string) $sample) : '')
             . (($error === '') ? '' : '<div class="aa-err">' . safe($error) . '</div>')
             . '<div class="aa-import-scroll"><table class="aa-import-mapedit"><thead><tr><th scope="col">' . implode('</th><th scope="col">', [_m('Field of the slice'), _m('From'), _m('Value'), _m('Key'), _m('Result for the sample')]) . '</th></tr></thead>'
@@ -450,6 +452,7 @@ final class MappingEditor
             . '<div class="aa-import-mapacts">'
             . DetailPage::button(_m('Save mapping'), '', ['class' => 'aa-button-run aa-import-primary'])
             . ' ' . DetailPage::button(_m('Dry run'), $off['dry'] ?? '', ['form' => 'aa-import-mapdry', 'class' => 'aa-import-quiet'])
+            . ' <small>' . _m('A dry run and the items of the sample show the saved mapping - save the changes first.') . '</small>'
             . ' ' . DetailPage::button(_m('Reset mapping from the source'), $off['reset'] ?? '', ['form' => 'aa-import-mapreset', 'class' => 'aa-import-quiet'])
             . DetailPage::whyHtml(implode(' ', array_unique(array_filter([$off['dry'] ?? '', $off['reset'] ?? '']))))
             . '</div></form>';
@@ -757,6 +760,9 @@ final class MappingEditor
             'SAME'      => _m('It would stay unchanged: the stored item holds the same.'),
             'SKIPPED'   => _m('It would be skipped by the store mode.'),
             'EMPTY_KEY' => _m('It would be skipped: its key came out empty.'),
+            'VALIDATE'  => _m('It would not be stored: it failed a check before storing.'),
+            'COMPLETE'  => _m('It would not be stored: it could not be completed for storing.'),
+            'STORE'     => _m('It would not be stored: storing failed, or it is a duplicate that is skipped.'),
             default     => _m('It would not be stored: %1', [$why]),
         };
     }

@@ -156,7 +156,7 @@ class Saver implements AA\Later\LaterInterface
     private const SECRET_NAME = '/pass|pwd|heslo|token|secret|auth|cred|cookie|session|jwt|bearer|(api|private|access).?key/i';
 
     /** set by setItemID() and setSliceID(), never by the mapping */
-    private const ID_FIELDS = ['id..............', 'unpacked_id.....', 'short_id........', 'slice_id........', 'u_slice_id......'];
+    public const ID_FIELDS = ['id..............', 'unpacked_id.....', 'short_id........', 'slice_id........', 'u_slice_id......'];
 
     /** errors() and samples() keep this many - the rest is only counted */
     public const ERRORS_KEPT  = 20;
