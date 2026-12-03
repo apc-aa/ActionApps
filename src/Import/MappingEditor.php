@@ -440,7 +440,7 @@ final class MappingEditor
             . (($sample > 1) ? DetailPage::hiddenInput('sample', (string) $sample) : '')
             . ($stale ? DetailPage::hiddenInput(self::STALE, '1') : '')
             . (($error === '') ? '' : '<div class="aa-err">' . safe($error) . '</div>')
-            . '<div class="aa-import-scroll"><table class="aa-import-mapedit"><thead><tr><th scope="col">' . implode('</th><th scope="col">', [_m('Field of the slice'), _m('From'), _m('Value'), _m('Key'), _m('Result for the sample')]) . '</th></tr></thead>'
+            . '<div class="aa-import-scroll"><table class="aa-import-mapedit"><thead><tr><th scope="col">' . implode('</th><th scope="col">', [_m('Field of the slice'), _m('Taken from'), _m('Value'), _m('Key'), _m('Result for the sample')]) . '</th></tr></thead>'
             . '<tbody>' . $body . '</tbody></table></div>'
             . (($rows === []) ? '<p class="aa-empty-note">' . _m('The mapping fills no field of the slice yet. Add one below.') . '</p>' : '')
             . $this->keptRowsHtml($mapping)
