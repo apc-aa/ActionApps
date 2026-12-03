@@ -239,7 +239,53 @@ final class MappingEditorTest extends TestCase
         $this->assertSame(['TRUNCATED', ''], self::refusal(['end' => '0'] + $post));
         $msg = self::act($post);
         $this->assertStringContainsString('did not arrive whole', $msg);
+        $this->assertStringContainsString('at most ' . ini_get('max_input_vars') . ' inputs of a form (max_input_vars', $msg, 'a mapping of many rows is cut every time');
         $this->assertSame(self::NO_PARAM_MAPPING, self::stored(self::DEF)['mapping']);
+    }
+
+    /** the JSON of the mapping holds only UTF-8 - a broken text would make the save fail as a whole */
+    public function test_fromPost_textNotUtf8_isRefusedSayingWhere(): void
+    {
+        $where = static function (array $post): array {
+            try {
+                self::editor()->fromPost($post, self::mapping());
+            } catch (SourceRefused $e) {
+                return [$e->reason, $e->getMessage()];
+            }
+            self::fail('Not refused');
+        };
+        $bad = "a\xC3(";
+
+        $this->assertSame(['NOT_UTF8', 'headline........'], $where(self::changed(['headline........' => ['kind' => 'expr', 'expr' => $bad]])));
+        $this->assertSame(['NOT_UTF8', 'relation........'], $where(self::changed(['relation........' => ['kind' => 'column', 'col' => $bad]])));
+        foreach (['filter', 'after_stream'] as $name) {
+            $this->assertSame(['NOT_UTF8', $name], $where([$name => $bad] + self::changed([])));
+        }
+        $this->assertSame(['NOT_UTF8', 'validate'], $where(['validate' => ['ok', $bad]] + self::changed([])));
+
+        $post = self::changed(['headline........' => ['kind' => 'column', 'col' => 'typed']]);
+        $post['after_stream'] = $bad;
+        $this->assertStringContainsString('The expression after a stream is not valid UTF-8 text, so nothing was saved.', self::act($post));
+        $this->assertSame(self::NO_PARAM_MAPPING, self::stored(self::DEF)['mapping']);
+        $this->assertSame('typed', self::valueOf(self::pageHtml(), 'm[headline........][col]'), 'what was typed stays');
+        $this->assertStringContainsString('A value of field headline........ is not valid', self::act(self::changed(['headline........' => ['kind' => 'expr', 'expr' => $bad]])));
+    }
+
+    /** the filter and the expression after a stream are stored as they are, in a table of 3-byte characters on many installs */
+    public function test_fromPost_characterPastTheBmp_isRefusedInTheTextsStoredAsTheyAre(): void
+    {
+        $emoji = "\u{1F600}";
+        foreach (['filter' => 'The filter', 'after_stream' => 'The expression after a stream'] as $name => $label) {
+            $post = [$name => "{x}$emoji"] + self::changed([]);
+            $this->assertSame(['NOT_BMP', ''], self::refusal($post), $name);
+            $this->assertStringContainsString("$label holds a character the database may not store, such as an emoji", self::act($post));
+        }
+
+        // the rows and the checks are stored as JSON escaped to ASCII
+        $post = ['validate' => [$emoji]] + self::changed(['text...........1' => ['kind' => 'text', 'text' => $emoji]]);
+        $this->assertStringContainsString('The mapping is saved', self::act($post));
+        $this->assertSame([$emoji], self::def()->mapping()->validate);
+        $this->assertStringNotContainsString($emoji, self::stored(self::DEF)['mapping']);
     }
 
     /** rows the definition could not read back would stop the import - and leave only Reset */

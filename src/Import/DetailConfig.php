@@ -71,6 +71,10 @@ final class DetailConfig
             if (($e->reason === 'DEFINITION') && is_string($hash) && !hash_equals(Service::mappingHash($this->def), $hash)) {
                 return ['mapping_stale', ''];
             }
+            if (in_array($e->reason, ['NOT_UTF8', 'NOT_BMP'], true)) {
+                // the message names the input (MappingEditor::fromPost())
+                return ['mapping_not_saved', $e->reason . ':', $e->getMessage()];
+            }
             return ['mapping_not_saved', $e->reason . ':' . $e->detail];
         }
         // a form without the hash would skip the check of a change saved meanwhile
@@ -105,7 +109,7 @@ final class DetailConfig
     {
         [$code, $detail] = explode(':', $reason, 2) + ['', ''];
         return match (true) {
-            $code === 'TRUNCATED'                                   => _m('The form did not arrive whole, so nothing was saved. Reload the page and try again.'),
+            $code === 'TRUNCATED'                                   => _m('The form did not arrive whole, so nothing was saved. The server takes at most %1 inputs of a form (max_input_vars of PHP), and a mapping of many rows has more - then the administrator of the server has to raise the limit. Otherwise reload the page and try again.', [(string) ini_get('max_input_vars')]),
             ($code === 'DEFINITION') && ($detail === 'STORED')      => _m('The stored mapping cannot be read. Reset it from the source.'),
             $code === 'DEFINITION'                                  => _m('The form sent something it does not offer, so nothing was saved. Reload the page and try again.'),
             $code === 'NO_SLICE'                                    => Mapping::problemText('NO_SLICE'),
@@ -113,7 +117,20 @@ final class DetailConfig
             $code === 'NO_COLUMN'                                   => _m('A row takes its value from a column of the source, but names no column.'),
             $code === 'TOO_LONG'                                    => _m('The mapping is too long to be stored. Shorten its longest texts or expressions.'),
             $code === 'NO_DELIMITER'                                => _m('A row with more values does not say what splits them.'),
+            $code === 'NOT_UTF8'                                    => _m('%1 is not valid UTF-8 text, so nothing was saved. Type it again.', [self::inputText($message)]),
+            $code === 'NOT_BMP'                                     => _m('%1 holds a character the database may not store, such as an emoji, so nothing was saved. Remove it.', [self::inputText($message)]),
             default                                                 => Definition::refusal($code, $detail, $message),
+        };
+    }
+
+    /** an input of the mapping form, as MappingEditor::fromPost() names it in a refusal */
+    private static function inputText(string $where): string
+    {
+        return match ($where) {
+            'filter'       => _m('The filter'),
+            'after_stream' => _m('The expression after a stream'),
+            'validate'     => _m('A check before storing'),
+            default        => _m('A value of field %1', [$where]),
         };
     }
 

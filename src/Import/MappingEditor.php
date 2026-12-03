@@ -133,12 +133,14 @@ final class MappingEditor
      * @throws SourceRefused TRUNCATED without the end mark; DEFINITION for anything the form does not
      *                       offer, a stored row of a field missing from the post, or keep without a stored
      *                       row; NO_COLUMN or NO_DELIMITER for a row left without them; TOO_LONG for rows
-     *                       the definition could not read back
+     *                       the definition could not read back; NOT_UTF8 or NOT_BMP (checkTexts()) with the
+     *                       input as the message
      */
     public function fromPost(array $post, Mapping $stored): array
     {
         self::checkEnd($post);
         $posted = $this->postedRows($post['m'] ?? []);
+        self::checkTexts($posted, $post);
         $rows   = [];
         $done   = [];
         foreach ($stored->rows as $row) {
@@ -171,6 +173,39 @@ final class MappingEditor
             throw new SourceRefused('TOO_LONG', 'Mapping form: the rows are too long to store');
         }
         return [$mapping, $this->keyBinsOf($post)];
+    }
+
+    /**
+     * The texts must be UTF-8: the JSON of the mapping cannot hold anything else. The filter and the
+     * expression after a stream are stored as they are, in a table that is cp1250 or utf8mb3 on many
+     * installs, so they must not hold a character past U+FFFF (an emoji).
+     * @param array<string, array<string, string>> $posted the rows of the post
+     * @throws SourceRefused NOT_UTF8 or NOT_BMP; its message is where: filter, after_stream, validate or the field id
+     */
+    private static function checkTexts(array $posted, array $post): void
+    {
+        $texts = [];
+        foreach ($posted as $id => $in) {
+            foreach ($in as $text) {
+                $texts[] = [$id, $text];
+            }
+        }
+        foreach (is_array($post['validate'] ?? null) ? $post['validate'] : [] as $text) {
+            $texts[] = ['validate', $text];
+        }
+        foreach (['filter', 'after_stream'] as $name) {
+            $texts[] = [$name, $post[$name] ?? ''];
+        }
+        foreach ($texts as [$where, $text]) {
+            if (is_string($text) && !mb_check_encoding($text, 'UTF-8')) {
+                throw new SourceRefused('NOT_UTF8', (string) $where);
+            }
+        }
+        foreach (['filter', 'after_stream'] as $name) {
+            if (is_string($post[$name] ?? null) && preg_match('/[\x{10000}-\x{10FFFF}]/u', $post[$name])) {
+                throw new SourceRefused('NOT_BMP', $name);
+            }
+        }
     }
 
     /** @return array<string, array<string, string>> field id => its inputs, newlines as \n */
