@@ -10,7 +10,8 @@ namespace AA\Import;
  * form was made from), or the code of a refusal with its detail. The detail is the label of the
  * setting at fault (SETTINGS, SLICE), the problems of a mapping (MAPPING), the state in the way
  * (BUSY), or - for a failure of the source - its AA\IO\SourceFailure::$detail. New settings that
- * kept a mapping edited by hand are CHANGED with the detail MAPPING_KEPT, so the page can say so.
+ * kept a mapping edited by hand are CHANGED with the detail MAPPING_KEPT, so the page can say so; a
+ * reset that only dropped the mark of a mapping edited by hand is CHANGED with the detail MARK_ONLY.
  */
 final class ChangeResult
 {

@@ -451,6 +451,22 @@ final class ServiceTest extends TestCase
         $this->assertSame([], self::runIds());
     }
 
+    /** the run reads where its key looks at its first step - a mask it cannot read would fail it there */
+    public function test_start_unreadableKeyBins_isRefused(): void
+    {
+        $def = self::definition(['key_bins' => 'all']);
+
+        $this->assertSame(['invalid', 'DEFINITION'], self::codeOf(Service::start($def, 'run', [], 'manual', AuthGetUid())));
+        $this->assertSame([], self::runIds());
+
+        foreach (['', (string) AA_BIN_ACTIVE] as $bins) {
+            self::storedSet(self::DEF, 'key_bins', $bins);
+            $r = Service::start($def, 'run', [], 'manual', AuthGetUid());
+            $this->assertSame('queued', $r->code, "key_bins '$bins'");
+            Service::end((string) $r->runId, AuthGetUid());
+        }
+    }
+
     public function test_start_unknownSource(): void
     {
         $def = self::definition(['source' => 'custom:gone']);
@@ -1829,8 +1845,9 @@ final class ServiceTest extends TestCase
         $this->assertFalse(Definition::fresh(self::DEF)?->isMappingEdited());
     }
 
-    /** a mapping edited back to what the source gives is still edited - the reset must take the mark */
-    public function test_resetMapping_mappingEditedBackToTheDefault_stillClearsTheMark(): void
+    /** a mapping edited back to what the source gives is still edited - the reset must take the mark, and
+     *  only the mark: the stream state was read with this mapping, and a run in the way does not matter */
+    public function test_resetMapping_mappingEditedBackToTheDefault_onlyClearsTheMark(): void
     {
         $def     = self::definition();
         $default = (new \ServiceSource())->defaultMapping();
@@ -1838,9 +1855,13 @@ final class ServiceTest extends TestCase
         $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
         $this->assertSame('CHANGED', Service::changeMapping($def, $default, null, AuthGetUid())->code);
         $this->assertSame('1', self::stored(self::DEF)['mapping_edited']);
+        $run = Service::start($def, 'run', [], 'manual', AuthGetUid())->runId;
+        self::ownedRecords();
 
-        $this->assertSame('CHANGED', Service::resetMapping($def, AuthGetUid())->code);
+        $this->assertEquals(new ChangeResult('CHANGED', 'MARK_ONLY'), Service::resetMapping($def, AuthGetUid()));
 
+        $this->assertNotNull(StreamState::forDefinition(self::DEF), 'the versions stay true');
+        $this->assertSame('running', self::stored((string) $run)['state']);
         $this->assertSame('', self::stored(self::DEF)['mapping_edited'] ?? '');
         $this->assertSame($default->toJson(), self::stored(self::DEF)['mapping']);
         $this->assertSame('SAME', Service::resetMapping($def, AuthGetUid())->code);
@@ -1979,6 +2000,18 @@ final class ServiceTest extends TestCase
     }
 
     /** new settings may take the field the mapping fills away - a mapping that refuses every start is not stored */
+    public function test_changeSettings_editedMapping_unreadable_pointsToTheReset(): void
+    {
+        $def = self::definition(['settings' => '{"territory":"cz"}', 'mapping' => '{not json', 'mapping_edited' => '1']);
+        $before = TableDb::$tables;
+
+        $r = Service::changeSettings($def, self::SOURCE, ['territory' => 'sk'], AuthGetUid());
+
+        $this->assertSame('DEFINITION', $r->code);
+        $this->assertSame('The stored mapping of the import cannot be read. Reset it from the source.', $r->refusal());
+        $this->assertSame($before, TableDb::$tables);
+    }
+
     public function test_changeSettings_editedMapping_thatNoLongerFits_isRefused(): void
     {
         $def = self::definition([

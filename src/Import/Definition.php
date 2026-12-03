@@ -498,6 +498,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'SETTINGS'     => ($detail === '') ? _m('A setting of the import source is not valid.') : _m('The setting "%1" of the import source is not valid.', [$detail]),
             'SLICE'        => ($detail === '') ? _m('The settings name a slice whose feeding you do not manage.') : _m('The setting "%1" names a slice whose feeding you do not manage.', [$detail]),
             'STALE'        => _m('The settings of the import changed meanwhile. Reload the page and set them again.'),
+            'DEFINITION'   => _m('The stored mapping of the import cannot be read. Reset it from the source.'),
             default        => _m('The import source refused these settings.'),
         };
     }

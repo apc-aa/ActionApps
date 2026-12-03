@@ -233,6 +233,12 @@ final class DetailConfigTest extends TestCase
         $this->assertStringContainsString('nothing changed', $msg);
     }
 
+    public function test_resetMapping_onlyTheMark_saysTheStreamStateStays(): void
+    {
+        $this->assertStringContainsString('only its mark of a mapping edited by hand is dropped', DetailConfig::outcomeHtml('mapping_reset', 'MARK_ONLY'));
+        $this->assertStringContainsString('is dropped, so the next run reads them all again', DetailConfig::outcomeHtml('mapping_reset', ''));
+    }
+
     /** only a refusal the settings or the source cause points to them */
     public function test_resetMapping_pointerOnlyForSettingsRefusals(): void
     {

@@ -30,7 +30,7 @@ final class DetailConfig
     {
         $r = Service::resetMapping($this->def, $this->uid);
         return match ($r->code) {
-            'CHANGED' => ['mapping_reset', ''],
+            'CHANGED' => ['mapping_reset', $r->detail],
             'SAME'    => ['mapping_same', ''],
             'BUSY'    => ['mapping_busy', $r->detail],
             default   => ['mapping_refused', ...self::refused($r)],
@@ -213,7 +213,9 @@ final class DetailConfig
     {
         [$refusal, $detail] = explode(':', $reason, 2) + ['', ''];
         return match ($code) {
-            'mapping_reset'    => MsgOk(_m('The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again.')),
+            'mapping_reset'    => MsgOk(($reason === 'MARK_ONLY')
+                ? _m('The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again. What the import knew of the streams stays.')
+                : _m('The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again.')),
             'mapping_same'     => MsgOk(_m('The mapping is the same as the source gives - nothing changed.')),
             'mapping_busy'     => MsgErr(_m('The mapping was not reset:') . ' ' . safe(DetailPage::busyText($reason, false))),
             'mapping_refused'  => MsgErr(_m('The mapping was not reset:') . ' ' . safe(Definition::refusal($refusal, $detail, $message)) . self::settingsPointer($refusal, false, $detail)),

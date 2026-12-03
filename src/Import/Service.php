@@ -197,6 +197,8 @@ final class Service
             try {
                 $settings = Definition::settingsOf($snapshot);
                 $problems = Definition::mappingOf($snapshot)->problems($slice);
+                // a mask the run could not read would fail it at its first step
+                Definition::keyBinsOf($snapshot);
                 $json     = json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
             } catch (SourceRefused|JsonException) {
                 return new StartResult('invalid', reason: 'DEFINITION');
@@ -418,8 +420,8 @@ final class Service
      * where the source says. A new mapping drops the stream state in the same transaction: its versions
      * were read with the old one, and a changed run would skip those streams for good. So it waits for a
      * run in the way of a start by hand (BUSY), which would record them again; the catalog stays. The same
-     * mapping changes nothing (SAME), unless it was edited by hand: the reset drops the mark too, so new
-     * settings change it again.
+     * mapping changes nothing (SAME), unless it was edited by hand: then the reset drops only the mark, so
+     * new settings change it again (CHANGED with the detail MARK_ONLY) - the stream state stays true.
      */
     public static function resetMapping(Definition $d, string $user): ChangeResult
     {
@@ -454,8 +456,15 @@ final class Service
             if ($refused !== null) {
                 return $refused;
             }
-            if (!$edited && (self::mappingProps($def) === $stored)) {
+            $same = (self::mappingProps($def) === $stored);
+            if ($same && !$edited) {
                 return new ChangeResult('SAME');
+            }
+            $def->setProperty('mapping_edited', '');
+            if ($same) {
+                // the mark is not in a run's copy: no run is in the way
+                $def->update(['mapping_edited']);
+                return new ChangeResult('CHANGED', 'MARK_ONLY');
             }
             $toEnd = [];
             $busy  = self::busy($id, 'manual', $toEnd);
@@ -463,7 +472,6 @@ final class Service
                 return new ChangeResult('BUSY', $busy->reason);
             }
             StreamState::deleteFor($id);
-            $def->setProperty('mapping_edited', '');
             $def->update([...Definition::MAPPING_PROPS, 'mapping_edited']);
             return new ChangeResult('CHANGED');
         });
@@ -679,7 +687,8 @@ final class Service
         try {
             $mapping = $def->mapping();
         } catch (SourceRefused) {
-            return new ChangeResult('MAPPING');
+            // only a reset from the source repairs it
+            return new ChangeResult('DEFINITION');
         }
         $problems = $mapping->problems($slice);
         return $problems ? new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->unknownFields($slice))) : null;
