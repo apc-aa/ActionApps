@@ -146,6 +146,9 @@ if ($is_add ? $add : $update) {
         }
         // validate all fields needed for module table (name, slice_url, lang_file, owner)
         ValidateModuleFields( $name, $slice_url, $priority, $lang_file, $owner, $err );
+        if (($taken_url = AA_Module_Site::takenUrl([$slice_url], $is_add ? '' : (string) $module_id)) !== null) {
+            $err['slice_url'] = MsgErr(AA_Module_Site::takenUrlMessage($taken_url));
+        }
         $deleted          = ( $deleted  ? 1 : 0 );
 
         // now validate all module specific fields

@@ -1357,19 +1357,70 @@ class AA_Module_Site extends AA_Module
      */
     public static function getIdFromUrl(): false|string
     {
-        $host2  = str_starts_with($host = $_SERVER['HTTP_HOST'], 'www.') ? substr($host, 4) : 'www.' . $host;
-        $domain_arr = ["http://$host/", "https://$host/","http://$host", "https://$host","http://$host2/", "https://$host2/","http://$host2", "https://$host2"];
-        if ($id = DB_AA::select1('unpackid', "SELECT LOWER(HEX(id)) AS unpackid FROM `module`", [ ['type', 'W'], ['deleted', '0', 'i'], ['slice_url', $domain_arr] ])) {
-            return $id;
-        }
-        return DB_AA::select1(
+        // some proxies send the default port in Host; no address is stored with it
+        $urls = self::hostUrls((string) preg_replace('/:(80|443)\z/', '', (string) $_SERVER['HTTP_HOST']));
+        return self::sitesOfUrl($urls, 1)[0] ?? self::sitesOfAlternateUrl($urls, 1)[0] ?? false;
+    }
+
+    /** The addresses a site is found by for $host: both schemes, with and without "www." and the closing slash.
+     *  @return list<string> */
+    public static function hostUrls(string $host): array
+    {
+        $host  = strtolower($host);
+        $other = str_starts_with($host, 'www.') ? substr($host, 4) : "www.$host";
+        return ["http://$host/", "https://$host/", "http://$host", "https://$host", "http://$other/", "https://$other/", "http://$other", "https://$other"];
+    }
+
+    /** ids of the live sites with one of $urls as their URL
+     *  @return list<string> */
+    private static function sitesOfUrl(array $urls, int $limit = 0): array
+    {
+        return DB_AA::select('unpackid', 'SELECT LOWER(HEX(id)) AS unpackid FROM `module`', [['type', 'W'], ['deleted', '0', 'i'], ['slice_url', $urls]], null, null, $limit);
+    }
+
+    /** ids of the live sites with one of $urls among their Alternate URLs - the settings of a deleted
+     *  site may stay behind, and its address must not stay taken with them
+     *  @return list<string> */
+    private static function sitesOfAlternateUrl(array $urls, int $limit = 0): array
+    {
+        return DB_AA::select(
             'mid',
-            "SELECT `o3`.`value` AS mid FROM `object_text` o1, `object_text` o2, `object_text` o3",
-            [['o2.object_id', 'o1.object_id', 'j'], ['o3.object_id', 'o1.object_id', 'j'],
-                ['o1.property','alternate_url'], ['o1.value', $domain_arr],
-                ['o2.property','aa_type'],['o2.value','AA_Modulesettings_Site'], ['o3.property','aa_owner']],
+            'SELECT `o3`.`value` AS mid FROM `object_text` o1, `object_text` o2, `object_text` o3, `module` m',
+            [['o2.object_id', 'o1.object_id', 'j'], ['o3.object_id', 'o1.object_id', 'j'], ['m.id', 'UNHEX(`o3`.`value`)', 'j'],
+                ['o1.property', 'alternate_url'], ['o1.value', $urls],
+                ['o2.property', 'aa_type'], ['o2.value', 'AA_Modulesettings_Site'], ['o3.property', 'aa_owner'],
+                ['m.type', 'W'], ['m.deleted', '0', 'i']],
             ['o3.id'],
+            null,
+            $limit,
         );
+    }
+
+    /** what the site forms say about an address takenUrl() found (HTML) */
+    public static function takenUrlMessage(string $url): string
+    {
+        return _m('Another site of this AA already answers to the address %1.', [safe($url)]);
+    }
+
+    /** The first of $urls another site of this AA already answers to (its URL or an Alternate URL), null
+     *  when none: two sites with one address would answer for each other. Only the address of a whole
+     *  host counts - getIdFromUrl() finds no site by an address with a path.
+     *  @param array  $urls     the URL and the Alternate URLs meant for the site
+     *  @param string $site_id  the site they are meant for, '' for a new one
+     */
+    public static function takenUrl(array $urls, string $site_id): ?string
+    {
+        foreach ($urls as $url) {
+            $url    = trim((string) $url);
+            $parts  = parse_url(strtolower($url)) ?: [];
+            $host   = ($parts['host'] ?? '') . (isset($parts['port']) ? ':' . $parts['port'] : '');
+            $lookup = self::hostUrls($host);
+            if (($host !== '') && in_array(strtolower($url), $lookup, true)
+                && array_diff([...self::sitesOfUrl($lookup), ...self::sitesOfAlternateUrl($lookup)], [strtolower($site_id)])) {
+                return $url;
+            }
+        }
+        return null;
     }
 
     /** Address of the same page on the main URL when the visit came to one of the Alternate URLs, else null.
@@ -1915,6 +1966,26 @@ class AA_Modulesettings_Site extends AA_AbstractModulesettings
     public const OWN_PAGE_PROPERTIES = self::APP_PROPERTIES;
     public const APP_VERSION_PATTERN = '/^[0-9A-Za-z.+-]{0,32}\z/';
     public const APP_DESCRIPTION_MAX = 2000;
+
+    /** An Alternate URL: a host in plain ASCII with an optional scheme, port and closing slash. The column
+     *  it is stored in compares by a collation, to which other characters (accented, fullwidth, control)
+     *  may equal these - such a value would be found as the address of a host it does not look like. */
+    public const ALTERNATE_URL_PATTERN = '~^(https?://)?[a-z0-9.-]+(:[0-9]+)?/?\z~i';
+
+    /** An Alternate URL which is no address of a host, or one another site answers to
+     *  (AA_Module_Site::takenUrl()), is refused. */
+    public function formRefusal(): ?string
+    {
+        // only spaces go: the database ignores them at the end too, other whitespace it may not
+        $urls = array_filter(array_map(static fn($url): string => trim((string) $url, ' '), (array) $this->alternate_url), 'strlen');
+        foreach ($urls as $url) {
+            if (!preg_match(self::ALTERNATE_URL_PATTERN, $url)) {
+                return _m('An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1', [safe($url)]);
+            }
+        }
+        $taken = AA_Module_Site::takenUrl($urls, (string) $this->aa_owner);
+        return ($taken === null) ? parent::formRefusal() : AA_Module_Site::takenUrlMessage($taken);
+    }
 
     /** check, if the $prop is the property of this object */
     public static function isProperty($prop): bool
