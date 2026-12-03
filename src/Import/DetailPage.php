@@ -38,7 +38,7 @@ final class DetailPage
     /** $_SESSION key of the outcome of the last action, per import, until its page shows it */
     private const FLASH = 'aa_dataimport_outcome';
 
-    /** $_SESSION key of the values of a refused post of the mapping form, per import, until its page shows them */
+    /** $_SESSION key of a post of the mapping form the form shows again, with its outcome, per import, until its page shows them */
     private const POSTED = 'aa_dataimport_mapping_post';
 
     /** the actions that start a run: action => mode, options of Service::start() */
@@ -93,7 +93,8 @@ final class DetailPage
     /** the section of the page an action returns to */
     private string $anchor = '';
 
-    /** @var ?array{post: array<string, mixed>, error: string} a refused post of the mapping form, for the page after the redirect */
+    /** @var ?array{post: array<string, mixed>, outcome: array{0: string, 1: string, 2?: string}} a post of the mapping form shown again, with
+     *       its outcome, for the page after the redirect */
     private ?array $posted = null;
 
     private function __construct(private readonly Definition $def, private readonly string $uid) {}
@@ -248,8 +249,8 @@ final class DetailPage
      *  @param array<mixed> $post @return array{0: string, 1: string, 2?: string} */
     private function changeMapping(array $post): array
     {
-        $outcome = $this->config()->changeMapping($post);
-        $this->backToMapping($post, DetailConfig::keepsPosted($outcome) ? $outcome : null);
+        [$outcome, $keep] = $this->config()->changeMapping($post);
+        $this->backToMapping($post, $keep ? $outcome : null);
         return $outcome;
     }
 
@@ -269,14 +270,23 @@ final class DetailPage
         if ($outcome[0] === 'mapping_stale') {
             unset($values['stored']);
         }
-        $this->posted = ['post' => $values, 'error' => ($outcome[0] === 'mapping_field_added') ? '' : self::plainOutcome($outcome)];
+        $this->posted = ['post' => $values, 'outcome' => $outcome];
     }
 
-    /** the message of an outcome as plain text, for the form it belongs to
-     *  @param array{0: string, 1: string, 2?: string} $outcome */
-    private static function plainOutcome(array $outcome): string
+    /** why the mapping form shows a post again, as plain text: what backToMapping() kept with it
+     *  @param mixed $outcome */
+    private static function formOutcomeText(mixed $outcome): string
     {
-        return trim(html_entity_decode(strip_tags(self::outcomeHtml($outcome[0], $outcome[1], $outcome[2] ?? '')), ENT_QUOTES | ENT_HTML5));
+        if (!is_array($outcome)) {
+            return '';
+        }
+        $code = (string) ($outcome[0] ?? '');
+        return ($code === 'failed') ? self::failedText() : DetailConfig::mappingOutcomeText($code, (string) ($outcome[1] ?? ''), (string) ($outcome[2] ?? ''));
+    }
+
+    private static function failedText(): string
+    {
+        return _m('The action failed. The log of import failures has its cause.');
     }
 
     /** @param array<mixed> $post @return array{0: string, 1: string, 2?: string} */
@@ -306,7 +316,7 @@ final class DetailPage
         $rest     = $this->html($now) . $this->streamsHtml($get['streams_page'] ?? null) . $this->catalog()->html($get['catalog_page'] ?? null);
         $posted   = $_SESSION[self::POSTED][$this->id()] ?? null;
         unset($_SESSION[self::POSTED][$this->id()]);
-        $mapping  = $config->mappingHtml($get['sample'] ?? null, is_array($posted['post'] ?? null) ? $posted['post'] : [], is_string($posted['error'] ?? null) ? $posted['error'] : '');
+        $mapping  = $config->mappingHtml($get['sample'] ?? null, is_array($posted['post'] ?? null) ? $posted['post'] : [], self::formOutcomeText($posted['outcome'] ?? null));
         return ($this->notSetUp() ? $settings . $rest : $rest . $settings) . $mapping;
     }
 
@@ -608,7 +618,7 @@ final class DetailPage
             'no_run'      => MsgErr(_m('No such run of this import.')),
             'finished'    => MsgErr(_m('The run is finished already.')),
             'refused'     => MsgErr(safe(self::failureText($reason, $detail)) . DetailConfig::settingsPointer($reason, true)),
-            'failed'      => MsgErr(_m('The action failed. The log of import failures has its cause.')),
+            'failed'      => MsgErr(self::failedText()),
             'adopted', 'no_entry', 'adopt_busy', 'adopt_refused' => DetailCatalog::outcomeHtml($code, $reason, $detail),
             default       => DetailConfig::outcomeHtml($code, $reason, $detail),
         };

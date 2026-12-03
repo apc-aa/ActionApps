@@ -42,65 +42,55 @@ final class DetailConfig
      * made from. Only for whoever may manage the import - checked before the post is read. Add field
      * saves nothing: the page shows the form again with the posted values.
      * @param array<mixed> $post
-     * @return array{0: string, 1: string, 2?: string} an outcome of DetailPage::handle()
+     * @return array{0: array{0: string, 1: string, 2?: string}, 1: bool} an outcome of DetailPage::handle(), and
+     *         whether the page shows the post in the form again: after anything but a save, a cut post -
+     *         which lacks values - and a refusal of the user, who does not get the form
      */
     public function changeMapping(array $post): array
     {
         $refused = $this->def->manageRefusal($this->uid);
         if ($refused !== null) {
-            return ['mapping_not_saved', $refused . ':'];
+            return [['mapping_not_saved', $refused . ':'], false];
         }
-        $editor = $this->editor([]);
+        $editor = $this->editor();
         if ($editor === null) {
-            return ['mapping_not_saved', 'NO_SLICE:'];
+            return [['mapping_not_saved', 'NO_SLICE:'], false];
         }
         $hash = $post['stored'] ?? null;
         try {
             MappingEditor::checkEnd($post);
             if (MappingEditor::isAdd($post)) {
-                return ['mapping_field_added', ''];
+                return [['mapping_field_added', ''], true];
             }
             try {
                 $stored = $this->def->mapping();
             } catch (SourceRefused) {
-                return ['mapping_not_saved', 'DEFINITION:STORED'];
+                return [['mapping_not_saved', 'DEFINITION:STORED'], true];
             }
             [$mapping, $keyBins] = $editor->fromPost($post, $stored);
         } catch (SourceRefused $e) {
             // a form of an older mapping lacks the rows mapped since, or keeps a row gone since
             if (($e->reason === 'DEFINITION') && is_string($hash) && !hash_equals(Service::mappingHash($this->def), $hash)) {
-                return ['mapping_stale', ''];
+                return [['mapping_stale', ''], true];
             }
             if (in_array($e->reason, ['NOT_UTF8', 'NOT_BMP'], true)) {
                 // the message names the input (MappingEditor::fromPost())
-                return ['mapping_not_saved', $e->reason . ':', $e->getMessage()];
+                return [['mapping_not_saved', $e->reason . ':', $e->getMessage()], true];
             }
-            return ['mapping_not_saved', $e->reason . ':' . $e->detail];
+            return [['mapping_not_saved', $e->reason . ':' . $e->detail], $e->reason !== 'TRUNCATED'];
         }
         // a form without the hash would skip the check of a change saved meanwhile
         if (!is_string($hash)) {
-            return ['mapping_stale', ''];
+            return [['mapping_stale', ''], true];
         }
         $r = Service::changeMapping($this->def, $mapping, $keyBins, $this->uid, $hash);
         return match ($r->code) {
-            'CHANGED' => ['mapping_saved', ''],
-            'SAME'    => ['mapping_unchanged', ''],
-            'STALE'   => ['mapping_stale', ''],
-            'BUSY'    => ['mapping_in_the_way', $r->detail],
-            default   => ['mapping_not_saved', ...self::refused($r)],
-        };
-    }
-
-    /** Whether the page shows a post of the mapping form again: after anything but a save, a cut post
-     *  - which lacks values - and a refusal of the user, who does not get the form.
-     *  @param array{0: string, 1: string, 2?: string} $outcome of changeMapping() */
-    public static function keepsPosted(array $outcome): bool
-    {
-        $code = explode(':', $outcome[1], 2)[0];
-        return match ($outcome[0]) {
-            'mapping_stale', 'mapping_in_the_way', 'mapping_field_added' => true,
-            'mapping_not_saved' => !in_array($code, ['TRUNCATED', 'FORBIDDEN', 'KEYS', 'RESTRICTED', 'NOT_OF_SLICE', 'NO_SLICE'], true),
-            default             => false,
+            'CHANGED' => [['mapping_saved', ''], false],
+            'SAME'    => [['mapping_unchanged', ''], false],
+            'STALE'   => [['mapping_stale', ''], true],
+            'BUSY'    => [['mapping_in_the_way', $r->detail], true],
+            // the problems of the mapping are fixed in the form; not so a refusal of the user or the slice
+            default   => [['mapping_not_saved', ...self::refused($r)], $r->code === 'MAPPING'],
         };
     }
 
@@ -221,9 +211,7 @@ final class DetailConfig
             'mapping_refused'  => MsgErr(_m('The mapping was not reset:') . ' ' . safe(Definition::refusal($refusal, $detail, $message)) . self::settingsPointer($refusal, false, $detail)),
             'mapping_saved'    => MsgOk(_m('The mapping is saved. New settings of the source no longer change it. What the import knew of the streams is dropped, so the next run reads them all again.')),
             'mapping_unchanged' => MsgOk(_m('The mapping is the same as stored - nothing changed.')),
-            'mapping_stale'    => MsgErr(_m('The mapping was changed meanwhile, so it was not saved. The form shows what you sent: check it against the change and save again.')),
-            'mapping_in_the_way' => MsgErr(_m('The mapping was not saved:') . ' ' . safe(DetailPage::busyText($reason, false)) . ' ' . _m('The form keeps what you sent.')),
-            'mapping_not_saved' => MsgErr(_m('The mapping was not saved:') . ' ' . safe(self::mappingRefusalText($reason, $message))),
+            'mapping_stale', 'mapping_in_the_way', 'mapping_not_saved' => MsgErr(safe(self::mappingOutcomeText($code, $reason, $message))),
             'mapping_field_added' => '',
             'settings_saved'   => MsgOk(($reason === 'MAPPING_KEPT')
                 ? _m('The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended, and what the import knew of the streams is dropped.')
@@ -233,6 +221,18 @@ final class DetailConfig
             'settings_stale'   => MsgErr(safe(Definition::refusal('STALE'))),
             'no_source'        => MsgErr(_m('Choose a source.')),
             default            => '',
+        };
+    }
+
+    /** Why a save of the mapping did not save, by DetailPage::handle()'s outcome, as plain text - also
+     *  for the form shown again with the post; '' for any other outcome */
+    public static function mappingOutcomeText(string $code, string $reason, string $message = ''): string
+    {
+        return match ($code) {
+            'mapping_stale'      => _m('The mapping was changed meanwhile, so it was not saved. The form shows what you sent: check it against the change and save again.'),
+            'mapping_in_the_way' => _m('The mapping was not saved:') . ' ' . DetailPage::busyText($reason, false) . ' ' . _m('The form keeps what you sent.'),
+            'mapping_not_saved'  => _m('The mapping was not saved:') . ' ' . self::mappingRefusalText($reason, $message),
+            default              => '',
         };
     }
 
@@ -457,18 +457,21 @@ final class DetailConfig
         $manageWhy = $this->manageWhy(null);
         $resetWhy  = $hasSource ? $manageWhy : DetailPage::reasonText('NO_SOURCE');
         $resetWhy  = (($resetWhy === '') && $this->busy) ? ($this->busy)() : $resetWhy;
-        $editor    = ($manageWhy === '') ? $this->editor() : null;
+        // the mapping as stored now: the form carries it, and it tells whether the dry run ran with it
+        $hash      = ($manageWhy === '') ? Service::mappingHash($this->def) : '';
+        $editor    = ($manageWhy === '') ? $this->editor(...$this->newestPairs($hash)) : null;
         $origin    = '<p class="aa-import-origin">' . ($this->def->isMappingEdited()
             ? _m('The mapping was edited by hand, so new settings of the source no longer change it.')
             : _m('The mapping is as the source gives it for the stored settings.')) . '</p>';
         try {
             $mapping = $this->def->mapping();
+            // stored bins that are no mask leave the mapping unreadable, also for the form
             $keyBins = $this->def->keyBins();
             if ($editor !== null) {
                 $off  = ['dry' => $this->dryWhy($hasSource), 'reset' => $resetWhy];
                 // a form shown again keeps the hash of the mapping it was made from
-                $hash = is_string($posted['stored'] ?? null) ? $posted['stored'] : Service::mappingHash($this->def);
-                $html = $origin . $editor->formHtml($mapping, $keyBins, $hash, DetailPage::positiveInt($sample) ?? 1, $posted, $error, $off)
+                $hash = is_string($posted['stored'] ?? null) ? $posted['stored'] : $hash;
+                $html = $origin . $editor->formHtml($mapping, $hash, DetailPage::positiveInt($sample) ?? 1, $posted, $error, $off)
                     . '<p><small>' . self::resetHelp() . '</small></p>';
                 return DetailPage::section('mapping', _m('Mapping'), $html, false);
             }
@@ -505,27 +508,29 @@ final class DetailConfig
     }
 
     /** the form of the mapping over the slice of the import; null when the slice cannot be read
-     *  @param ?list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> $pairs
-     *         null = those of the newest finished dry run */
-    private function editor(?array $pairs = null): ?MappingEditor
+     *  @param list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> $pairs
+     *         of a dry run the form shows; none for a form that only reads a post
+     *  @param bool $current the dry run ran with the mapping and the settings the definition has now */
+    private function editor(array $pairs = [], bool $current = false): ?MappingEditor
     {
         $slice = \AA_Slice::getModule(strtolower((string) $this->def->getOwnerId()));
-        if (!($slice instanceof \AA_Slice)) {
-            return null;
+        return ($slice instanceof \AA_Slice) ? new MappingEditor($this->def, $slice, $pairs, $current) : null;
+    }
+
+    /** The pairs of the newest finished dry run of the source the definition has, and whether it ran
+     *  with the mapping of hash $hash and the settings the definition has now.
+     *  @param string $hash Service::mappingHash() of the definition
+     *  @return array{0: list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}>, 1: bool} */
+    private function newestPairs(string $hash): array
+    {
+        $runId = Run::newestDryRunId($this->id());
+        $run   = ($runId === null) ? null : Run::get($runId);
+        // the columns of another source would be offered as this one's
+        if (($run === null) || (($run->snapshot()['source'] ?? '') !== $this->def->sourceType())) {
+            return [[], false];
         }
-        $current = false;
-        if ($pairs === null) {
-            $runId = Run::newestDryRunId($this->id());
-            $run   = ($runId === null) ? null : Run::get($runId);
-            // the columns of another source would be offered as this one's
-            if (($run !== null) && (($run->snapshot()['source'] ?? '') !== $this->def->sourceType())) {
-                $run = null;
-            }
-            $pairs = $run?->pairs() ?? [];
-            // the run keeps a copy of the mapping and the settings it ran with
-            $current = ($run !== null) && hash_equals(Service::mappingHash($this->def), Service::mappingHash($run)) && hash_equals(Service::settingsHash($this->def), Service::settingsHash($run));
-        }
-        return new MappingEditor($this->def, $slice, $pairs, $current);
+        // the run keeps a copy of the mapping and the settings it ran with
+        return [$run->pairs(), hash_equals($hash, Service::mappingHash($run)) && hash_equals(Service::settingsHash($this->def), Service::settingsHash($run))];
     }
 
     /** the bins of an AA_BIN_* mask by name; null = as the source says */

@@ -363,7 +363,7 @@ final class MappingEditorTest extends TestCase
     public function test_fromPost_kindOutsideTheAllowedOnes_isRefused(): void
     {
         $editor = self::editor(kinds: ['column', 'text']);
-        $post   = self::browserPost($editor->formHtml(self::mapping(), null, 'h', 1));
+        $post   = self::browserPost($editor->formHtml(self::mapping(), 'h', 1));
         $ok     = $post;
         $ok['m']['headline........'] = ['kind' => 'text', 'text' => 'x'];
         $this->assertContains(['to' => 'headline........', 't' => 'exactvalues', 'p' => ['new_content' => 'x']], $editor->fromPost($ok, self::mapping())[0]->rows);
@@ -377,7 +377,7 @@ final class MappingEditorTest extends TestCase
         $value = ['to' => 'text...........1', 't' => 'value', 'p' => ['new_flag' => 'h', 'new_content' => '{index:a}']];
         self::definition(['mapping' => self::json([$value, self::KEY_ROW])]);
         $editor = self::editor(kinds: ['column', 'text']);
-        $html   = $editor->formHtml(self::mapping(), null, 'h', 1);
+        $html   = $editor->formHtml(self::mapping(), 'h', 1);
 
         $this->assertSame('keep', self::selected($html, 'm[text...........1][kind]'));
         $this->assertSame([$value, self::KEY_ROW], $editor->fromPost(self::browserPost($html), self::mapping())[0]->rows);
@@ -437,7 +437,7 @@ final class MappingEditorTest extends TestCase
         self::definition(['mapping' => self::json([['to' => 'headline........', 't' => 'value', 'p' => ['new_flag' => 't', 'new_content' => '</textarea><script>x</script>']], self::KEY_ROW])]);
         $pairs = [['source' => ['<i>col</i>' => '<script>v</script>', 'a"b' => '"q"'], 'result' => ['headline........' => ['<u>r</u>']], 'why' => '<s>']];
 
-        $html = self::editor($pairs)->formHtml(self::mapping(), null, 'h', 1, ['m' => ['relation........' => ['kind' => 'column', 'col' => '"><img>']]], '<em>err</em>');
+        $html = self::editor($pairs)->formHtml(self::mapping(), 'h', 1, ['m' => ['relation........' => ['kind' => 'column', 'col' => '"><img>']]], '<em>err</em>');
 
         foreach (['<b>Head', '<i>col', '<script>', '<u>r', '<em>err', '<img>', '<s>'] as $raw) {
             $this->assertStringNotContainsString($raw, $html, $raw);
@@ -522,12 +522,12 @@ final class MappingEditorTest extends TestCase
         self::definition(['mapping' => self::json([['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'Titel']], self::KEY_ROW])]);
         $pairs = [['source' => ['key' => '1', 'Title' => 'A'], 'result' => [], 'why' => '']];
 
-        $html = self::editor($pairs)->formHtml(self::mapping(), null, 'h', 1);
+        $html = self::editor($pairs)->formHtml(self::mapping(), 'h', 1);
 
         $values = self::valueCells($html);
         $this->assertStringContainsString('Not among the columns the dry run showed', $values['headline........']);
         $this->assertStringNotContainsString('Not among', $values['relation........']);
-        $this->assertStringNotContainsString('Not among', self::editor()->formHtml(self::mapping(), null, 'h', 1), 'no dry run, no warning');
+        $this->assertStringNotContainsString('Not among', self::editor()->formHtml(self::mapping(), 'h', 1), 'no dry run, no warning');
     }
 
     /** the columns shown leave out some the source has - a name like a secret's, those past the first ones */
@@ -536,7 +536,7 @@ final class MappingEditorTest extends TestCase
         self::definition(['mapping' => self::json([['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'author_token']], self::KEY_ROW])]);
         $pairs = [['source' => ['key' => '1'], 'names' => ['key', 'author_token'], 'result' => [], 'why' => '']];
 
-        $html = self::editor($pairs)->formHtml(self::mapping(), null, 'h', 1);
+        $html = self::editor($pairs)->formHtml(self::mapping(), 'h', 1);
 
         $this->assertStringNotContainsString('Not among', self::valueCells($html)['headline........']);
         $this->assertStringNotContainsString('{index:author_token}', $html, 'the list of columns stays as it was');
@@ -594,7 +594,7 @@ final class MappingEditorTest extends TestCase
     {
         $pairs = [['source' => ['a{b' => '1', 'c}' => '2', 'Datum: od' => '3', 'Kč (s DPH)' => '4', 'x##Sx1' => '5', 'y~@|_z' => '6'], 'result' => [], 'why' => '']];
 
-        $html = self::editor($pairs)->formHtml(self::mapping(), null, 'h', 1);
+        $html = self::editor($pairs)->formHtml(self::mapping(), 'h', 1);
 
         $inserts = [];
         foreach ((new \DOMXPath(self::dom($html)))->query('//button[@data-aa-insert]') ?: [] as $b) {
@@ -637,19 +637,19 @@ final class MappingEditorTest extends TestCase
         ];
         $editor = self::editor($pairs);
 
-        $this->assertSame('k1', self::rowCells($editor->formHtml(self::mapping(), null, 'h', 1))['relation........']);
-        $html = $editor->formHtml(self::mapping(), null, 'h', 2);
+        $this->assertSame('k1', self::rowCells($editor->formHtml(self::mapping(), 'h', 1))['relation........']);
+        $html = $editor->formHtml(self::mapping(), 'h', 2);
         $this->assertSame('k2<b>', self::rowCells($html)['relation........']);
         $this->assertStringContainsString('It would stay unchanged', self::text($html));
         $this->assertStringContainsString('save the changes first', self::text($html), 'the links and Dry run lose what is not saved');
         $this->assertStringContainsString('sample=1', $html, 'a link to the other');
-        $this->assertSame('k2<b>', self::rowCells($editor->formHtml(self::mapping(), null, 'h', 99))['relation........'], 'past the last: the last');
+        $this->assertSame('k2<b>', self::rowCells($editor->formHtml(self::mapping(), 'h', 99))['relation........'], 'past the last: the last');
     }
 
     public function test_formHtml_itemError_isSaidInWords(): void
     {
         foreach (['VALIDATE' => 'it failed a check before storing', 'COMPLETE' => 'it could not be completed', 'STORE' => 'storing failed'] as $why => $words) {
-            $html = self::text(self::editor([['source' => ['key' => 'k1'], 'result' => null, 'why' => $why]])->formHtml(self::mapping(), null, 'h', 1));
+            $html = self::text(self::editor([['source' => ['key' => 'k1'], 'result' => null, 'why' => $why]])->formHtml(self::mapping(), 'h', 1));
             $this->assertStringContainsString("It would not be stored: $words", $html);
             $this->assertStringNotContainsString($why, $html);
         }
@@ -666,7 +666,7 @@ final class MappingEditorTest extends TestCase
         };
 
         $this->assertSame(['none', 'column', 'text', 'expr', 'multi'], $options(self::form()));
-        $this->assertSame(['none', 'column', 'text'], $options(self::editor(kinds: ['text', 'column'])->formHtml(self::mapping(), null, 'h', 1)));
+        $this->assertSame(['none', 'column', 'text'], $options(self::editor(kinds: ['text', 'column'])->formHtml(self::mapping(), 'h', 1)));
     }
 
     public function test_formHtml_fileSource_dryRunIsOffWithItsReason(): void
@@ -909,7 +909,7 @@ final class MappingEditorTest extends TestCase
     /** the form of the stored definition, as its page shows it */
     private static function form(): string
     {
-        return self::editor()->formHtml(self::mapping(), self::def()->keyBins(), Service::mappingHash(self::def()), 1);
+        return self::editor()->formHtml(self::mapping(), Service::mappingHash(self::def()), 1);
     }
 
     /** the form posted back with the rows of $rows replaced

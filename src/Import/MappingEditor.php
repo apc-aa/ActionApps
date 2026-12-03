@@ -404,14 +404,13 @@ final class MappingEditor
      * The section's form: the columns of the source, the table of fields, the rows it does not edit,
      * the options under it and the buttons. $posted are the values of a refused post - shown instead
      * of the stored ones, so nothing typed is lost.
-     * @param ?int $keyBins Definition::keyBins()
      * @param string $hash Service::mappingHash() of the definition - the form carries it back
      * @param int $sample which item of the dry run the result column shows, from 1
      * @param array<mixed> $posted
      * @param string $error why the post was refused, plain text
      * @param array{dry?: string, reset?: string} $off why Dry run and Reset cannot be used now ('' = they can)
      */
-    public function formHtml(Mapping $mapping, ?int $keyBins, string $hash, int $sample, array $posted = [], string $error = '', array $off = []): string
+    public function formHtml(Mapping $mapping, string $hash, int $sample, array $posted = [], string $error = '', array $off = []): string
     {
         $sample = ($this->pairs === []) ? 0 : max(1, min($sample, count($this->pairs)));
         $pair   = ($sample === 0) ? null : $this->pairs[$sample - 1];
@@ -437,7 +436,7 @@ final class MappingEditor
             . '<tbody>' . $body . '</tbody></table></div>'
             . (($rows === []) ? '<p class="aa-empty-note">' . _m('The mapping fills no field of the slice yet. Add one below.') . '</p>' : '')
             . $this->keptRowsHtml($mapping)
-            . $this->optionsHtml($mapping, $keyBins, $posted)
+            . $this->optionsHtml($mapping, $posted)
             . $this->addFieldHtml($rows)
             // the last value of the form: a post cut by max_input_vars lacks it and is refused
             . DetailPage::hiddenInput('end', '1')
@@ -562,13 +561,13 @@ final class MappingEditor
     }
 
     /** store mode, where the key looks, and under More the filter, validation and the expression after a stream */
-    private function optionsHtml(Mapping $mapping, ?int $keyBins, array $posted): string
+    private function optionsHtml(Mapping $mapping, array $posted): string
     {
         $text = static fn(string $name, string $stored): string => is_string($posted[$name] ?? null) ? $posted[$name] : (($posted === []) ? $stored : '');
         $mode = $text('store_mode', $mapping->storeMode);
         $modes = ['insert' => _m('Only insert new items; skip the existing ones'), 'update/insert' => _m('Update existing items and insert new ones'), 'update' => _m('Only update existing items')];
         $choices = $this->binsChoices();
-        $bins    = $text('key_bins', (string) array_search($keyBins, $choices, true));
+        $bins    = $text('key_bins', (string) array_search($this->storedBins(), $choices, true));
         $source  = $this->sourceBins();
         $labels  = [
             'source'    => ($source === null) ? _m('As the source says') : _m('As the source says (%1)', [DetailConfig::binsText($source)]),
