@@ -71,12 +71,12 @@
 .aa-import-actions .aa-import-why { font-style: italic; }
 .aa-import-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); gap: 0.8em 1.2em; align-items: start; }
 .aa-import-act small { display: block; margin-top: 0.3em; max-width: 24em; }
-.aa-import-actions button.aa-import-primary, .aa-import-mapacts button.aa-import-primary { padding: 0.5em 1.6em; background-color: var(--clr-dark); color: var(--clr-body); border: 1px solid var(--clr-dark); }
-.aa-import-actions button.aa-import-primary:hover:not(:disabled), .aa-import-mapacts button.aa-import-primary:hover:not(:disabled) { background-color: var(--clr-text-accent); border-color: var(--clr-text-accent); }
-.aa-import-actions button.aa-import-quiet, .aa-import-mapacts button.aa-import-quiet, .aa-import-addfield button.aa-import-quiet { background: transparent; color: var(--clr-text-accent); border: 1px solid var(--clr-text-accent); }
-.aa-import-actions button.aa-import-quiet:hover:not(:disabled), .aa-import-mapacts button.aa-import-quiet:hover:not(:disabled), .aa-import-addfield button.aa-import-quiet:hover:not(:disabled) { background: var(--clr-basic); color: var(--clr-dark); }
-.aa-import-actions button:disabled, .aa-import-adopt button:disabled, .aa-import-mapacts button:disabled { cursor: not-allowed; background-color: var(--clr-basic-light); color: var(--import-muted); border: 1px dashed var(--clr-basic-darker); }
-.aa-import-actions button:focus-visible, .aa-import-adopt button:focus-visible, .aa-import-mapacts button:focus-visible { outline: 2px solid var(--clr-dark); outline-offset: 2px; }
+:is(.aa-import-actions, .aa-import-mapacts) button.aa-import-primary { padding: 0.5em 1.6em; background-color: var(--clr-dark); color: var(--clr-body); border: 1px solid var(--clr-dark); }
+:is(.aa-import-actions, .aa-import-mapacts) button.aa-import-primary:hover:not(:disabled) { background-color: var(--clr-text-accent); border-color: var(--clr-text-accent); }
+:is(.aa-import-actions, .aa-import-mapacts, .aa-import-addfield) button.aa-import-quiet { background: transparent; color: var(--clr-text-accent); border: 1px solid var(--clr-text-accent); }
+:is(.aa-import-actions, .aa-import-mapacts, .aa-import-addfield) button.aa-import-quiet:hover:not(:disabled) { background: var(--clr-basic); color: var(--clr-dark); }
+:is(.aa-import-actions, .aa-import-adopt, .aa-import-mapacts) button:disabled { cursor: not-allowed; background-color: var(--clr-basic-light); color: var(--import-muted); border: 1px dashed var(--clr-basic-darker); }
+:is(.aa-import-actions, .aa-import-adopt, .aa-import-mapacts) button:focus-visible { outline: 2px solid var(--clr-dark); outline-offset: 2px; }
 .aa-import-open { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.8em; margin: 0.8em 0 0; padding-top: 0.6em; border-top: 1px solid var(--clr-border); }
 .aa-import-open form { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 0.6em; }
 .aa-import-open > .aa-import-why { margin: 0; }

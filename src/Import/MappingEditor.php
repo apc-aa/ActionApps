@@ -37,12 +37,13 @@ final class MappingEditor
     /** fields the system keeps counting itself */
     private const SYSTEM_FIELDS = ['short_id........', 'display_count...', 'disc_count......', 'disc_app........'];
 
-    /** kind => the transformation it writes and its parameters */
+    /** kind => the transformation it writes and its parameters, each filled from an input of the row;
+     *  in the order they are stored */
     private const ROWS = [
-        'column' => ['copyfield', ['field2copy']],
-        'text'   => ['exactvalues', ['new_content']],
-        'expr'   => ['value', ['new_flag', 'new_content']],
-        'multi'  => ['parsemulti', ['new_flag', 'source', 'delimiter']],
+        'column' => ['copyfield', ['col' => 'field2copy']],
+        'text'   => ['exactvalues', ['text' => 'new_content']],
+        'expr'   => ['value', ['flag' => 'new_flag', 'expr' => 'new_content']],
+        'multi'  => ['parsemulti', ['flag' => 'new_flag', 'expr' => 'source', 'delim' => 'delimiter']],
     ];
 
     /** the inputs of one row */
@@ -253,19 +254,17 @@ final class MappingEditor
         if (!in_array($flag, ['t', 'h'], true)) {
             throw self::bad('a flag the form does not offer');
         }
-        $p = match ($kind) {
-            'column' => ['field2copy' => $in['col'] ?? ''],
-            'text'   => ['new_content' => $in['text'] ?? ''],
-            'expr'   => ['new_flag' => $flag, 'new_content' => $in['expr'] ?? ''],
-            default  => ['new_flag' => $flag, 'source' => $in['expr'] ?? '', 'delimiter' => $in['delim'] ?? ''],
-        };
+        [$t, $params] = self::ROWS[$kind];
+        $p = [];
+        foreach ($params as $input => $param) {
+            $p[$param] = ($input === 'flag') ? $flag : ($in[$input] ?? '');
+        }
         if (($kind === 'column') && (trim($p['field2copy']) === '')) {
             throw new SourceRefused('NO_COLUMN', 'Mapping form: a column row names no column');
         }
         if (($kind === 'multi') && ($p['delimiter'] === '')) {
             throw new SourceRefused('NO_DELIMITER', 'Mapping form: a row of more values has no delimiter');
         }
-        $t = self::ROWS[$kind][0];
         if (($stored !== null) && ($stored['t'] === $t) && (self::sorted($stored['p']) === self::sorted($p))) {
             return $stored;
         }
@@ -281,20 +280,10 @@ final class MappingEditor
      */
     private function keysOf(array $posted, array $stored): array
     {
-        $keys = [];
-        $new  = [];
-        foreach ($stored as $id) {
-            if (!isset($posted[$id]) || isset($posted[$id]['key'])) {
-                $keys[] = $id;
-            }
-        }
-        foreach ($posted as $id => $in) {
-            if (isset($in['key']) && !in_array($id, $keys, true)) {
-                $new[$id] = true;
-            }
-        }
+        $keys = array_values(array_filter($stored, static fn(string $id): bool => !isset($posted[$id]) || isset($posted[$id]['key'])));
+        // the post has rows of offered fields only
         foreach (array_keys($this->offered) as $id) {
-            if (isset($new[$id])) {
+            if (isset($posted[$id]['key']) && !in_array($id, $keys, true)) {
                 $keys[] = $id;
             }
         }
@@ -393,7 +382,7 @@ final class MappingEditor
             $p = $row['p'];
             $names = array_keys($p);
             sort($names);
-            $expected = $params;
+            $expected = array_values($params);
             sort($expected);
             $oneLine = static fn(string $name): bool => !isset($p[$name]) || (strpbrk($p[$name], "\r\n") === false);
             // a text area gives back \r\n for any line break, and drops a lone \r
@@ -424,8 +413,8 @@ final class MappingEditor
      */
     public function formHtml(Mapping $mapping, ?int $keyBins, string $hash, int $sample, array $posted = [], string $error = '', array $off = []): string
     {
-        $pair   = $this->pairs[max(1, min($sample, count($this->pairs))) - 1] ?? null;
-        $sample = ($pair === null) ? 0 : max(1, min($sample, count($this->pairs)));
+        $sample = ($this->pairs === []) ? 0 : max(1, min($sample, count($this->pairs)));
+        $pair   = ($sample === 0) ? null : $this->pairs[$sample - 1];
         $in     = is_array($posted['m'] ?? null) ? $posted['m'] : [];
         $rows   = $this->rowFields($mapping, $posted);
         $stored = [];
@@ -462,14 +451,14 @@ final class MappingEditor
         // their own forms: the confirmation of the reset belongs to the reset only, a dry run sends no mapping
         $form .= '<form method="post" action="' . safe($url) . '" id="aa-import-mapdry" class="aa-import-actions">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'dry') . '</form>'
             . '<form method="post" action="' . safe($url) . '" id="aa-import-mapreset" class="aa-import-actions" data-aa-confirm="' . safe(DetailConfig::resetConfirm()) . '">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping') . '</form>';
-        return $this->columnsHtml($mapping, $sample, $known) . $form;
+        return $this->columnsHtml($sample, $known) . $form;
     }
 
     /** @return list<string> the fields that get a row: every offered one of a small slice; of a big one
      *  the mapped ones, those of a refused post and the one asked to be added */
     private function rowFields(Mapping $mapping, array $posted): array
     {
-        if (count($this->offered) <= self::ALL_ROWS_UP_TO) {
+        if (!$this->isBig()) {
             return array_keys($this->offered);
         }
         $want = [];
@@ -498,19 +487,12 @@ final class MappingEditor
         $kind  = ($stored === null) ? null : $this->kindOf($stored);
         $keep  = ($stored !== null) && ($kind === null);
         $p     = (($stored !== null) && !$keep) ? $stored['p'] : [];
-        $v     = [
-            'kind'  => ($stored === null) ? self::NONE : ($kind ?? self::KEEP),
-            'col'   => ($kind === 'column') ? $p['field2copy'] : '',
-            'text'  => ($kind === 'text') ? $p['new_content'] : '',
-            'expr'  => match ($kind) {
-                'expr'  => $p['new_content'],
-                'multi' => $p['source'],
-                default => '',
-            },
-            'delim' => ($kind === 'multi') ? $p['delimiter'] : '',
-            // a stored "u" takes the flag of a source field the item does not have: plain text
-            'flag'  => (($p['new_flag'] ?? 't') === 'h') ? 'h' : 't',
-        ];
+        $v     = ['kind' => ($stored === null) ? self::NONE : ($kind ?? self::KEEP), 'col' => '', 'text' => '', 'expr' => '', 'delim' => '', 'flag' => 't'];
+        foreach (($kind === null) ? [] : self::ROWS[$kind][1] as $input => $param) {
+            $v[$input] = $p[$param];
+        }
+        // a stored "u" takes the flag of a source field the item does not have: plain text
+        $v['flag'] = ($v['flag'] === 'h') ? 'h' : 't';
         $kinds = [self::NONE => _m('do not import'), 'column' => _m('column of the source'), 'text' => _m('fixed text'), 'expr' => _m('expression'), 'multi' => _m('expression, more values')];
         $kinds = array_intersect_key($kinds, array_flip([self::NONE, ...$this->kinds]));
         if ($keep) {
@@ -632,11 +614,17 @@ final class MappingEditor
         }
     }
 
+    /** a slice with more fields offered than ALL_ROWS_UP_TO */
+    private function isBig(): bool
+    {
+        return count($this->offered) > self::ALL_ROWS_UP_TO;
+    }
+
     /** a big slice: a field not in the table is added by a post that saves nothing
      *  @param list<string> $rows the fields with a row */
     private function addFieldHtml(array $rows): string
     {
-        if (count($this->offered) <= self::ALL_ROWS_UP_TO) {
+        if (!$this->isBig()) {
             return '';
         }
         $options = '<option value="">' . _m('Choose a field') . '</option>';
@@ -692,7 +680,7 @@ final class MappingEditor
     /** What an expression may read: each column of the source as {index:...} with its value in the
      *  sample shown, a switch of samples, and whether the dry run ran with this mapping.
      *  @param array<string, true> $known */
-    private function columnsHtml(Mapping $mapping, int $sample, array $known): string
+    private function columnsHtml(int $sample, array $known): string
     {
         $list = '';
         foreach ($known as $name => $true) {
@@ -704,13 +692,8 @@ final class MappingEditor
             $html .= '<p>' . ($file
                 ? _m('This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies.')
                 : _m('The columns of the source are not known yet. A dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample.')) . '</p>';
-            $names = [];
-            foreach ($mapping->rows as $row) {
-                if (($row['t'] === 'copyfield') && isset($row['p']['field2copy'])) {
-                    $names[$row['p']['field2copy']] = '';
-                }
-            }
-            return $html . self::columnListHtml($names) . self::hintHtml() . '</div>';
+            // without a dry run the known columns are those the stored rows copy
+            return $html . self::columnListHtml(array_fill_keys(array_keys($known), '')) . self::hintHtml() . '</div>';
         }
         $pair  = $this->pairs[$sample - 1];
         $links = [];

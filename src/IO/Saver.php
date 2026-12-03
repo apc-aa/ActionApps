@@ -129,8 +129,8 @@ class Saver implements AA\Later\LaterInterface
      *  the first SAMPLES_KEPT items of an import dry run: see pairs() */
     private array $pairs = [];
 
-    /** the index in $pairs of the item run() works on; null = the item has none */
-    private ?int $pair_at = null;
+    /** the item run() works on has a pair: the last of $pairs */
+    private bool $paired = false;
 
     /** @var array<string, true> hashes of the keys an import met since clear_ids() */
     private array $keys_seen = [];
@@ -393,7 +393,7 @@ class Saver implements AA\Later\LaterInterface
             $key_found = null;
             $key_desc  = '';
             // before the transformations: a direct-fill item is the source and they change it
-            $this->pair_at = null;
+            $this->paired  = false;
             $pair_source   = ($this->import_mode && !$fire && (count($this->pairs) < self::SAMPLES_KEPT)) ? $this->pairSource($source_content4id) : null;
             $pair_names    = ($pair_source === null) ? [] : $this->pairNames($source_content4id);
             if ($report) {
@@ -426,7 +426,7 @@ class Saver implements AA\Later\LaterInterface
             if ($pair_source !== null) {
                 // the slice is set to the item only below; without it a protected field would show
                 $this->pairs[] = ['source' => $pair_source, 'names' => $pair_names, 'result' => $this->sample($content4id, is_string($this->slice_id) ? $this->slice_id : null), 'why' => ''];
-                $this->pair_at = array_key_last($this->pairs);
+                $this->paired  = true;
             }
 
             // now the $content4id should be filled in both cases - directfill and indirect
@@ -499,15 +499,13 @@ class Saver implements AA\Later\LaterInterface
                         }
                         if (!$zids->isEmpty()) {
                             if (!str_contains($store_mode, 'update')) {
-                                $this->counts['skipped']++;
-                                $this->pairWhy('SKIPPED');
+                                $this->tally('skipped', 'SKIPPED');
                                 continue 2; // another item
                             }
                             $new_item_id = $zids->longids(0);
                         } else {
                             if (!str_contains($store_mode, 'insert')) {
-                                $this->counts['skipped']++;
-                                $this->pairWhy('SKIPPED');
+                                $this->tally('skipped', 'SKIPPED');
                                 continue 2; // another item
                             }
                             $new_item_id = new_id();
@@ -555,8 +553,7 @@ class Saver implements AA\Later\LaterInterface
             // A direct-fill item or one changed in place has no known set of fields - it is stored. An
             // import has neither today (Run refuses direct fill, Mapping offers no recompute): a safeguard.
             if ($this->import_mode && $key_found && !$directfill && !$in_place && $this->sameAsStored($content4id, $mapped)) {
-                $this->counts['same']++;
-                $this->pairWhy('SAME');
+                $this->tally('same', 'SAME');
                 continue;
             }
 
@@ -630,8 +627,7 @@ class Saver implements AA\Later\LaterInterface
      *  @param string ...$args  for the code's message - names from the definition */
     private function itemError(string $code, int $item, string $key_desc, string $report_message, string ...$args): void
     {
-        $this->counts['errors']++;
-        $this->pairWhy($code);
+        $this->tally('errors', $code);
         if (count($this->errors) < self::ERRORS_KEPT) {
             $msg            = vsprintf(self::ERROR_MESSAGES[$code], array_map(fn(string $a): string => $this->clip($a, self::KEY_CHARS), $args));
             $this->errors[] = ['code' => $code, 'msg' => "Item $item" . ($key_desc === '' ? '' : " ($key_desc)") . ": $msg"];
@@ -644,19 +640,19 @@ class Saver implements AA\Later\LaterInterface
     /** an item of an import skipped for its empty key, with what the key came from */
     private function skipEmptyKey(AA_Content $source, string $field): void
     {
-        $this->counts['skipped']++;
+        $this->tally('skipped', 'EMPTY_KEY');
         $this->empty_keys++;
-        $this->pairWhy('EMPTY_KEY');
         if (count($this->empty_key_samples) < self::EMPTY_KEYS_KEPT) {
             $this->empty_key_samples[] = $this->keySource($source, $field);
         }
     }
 
-    /** why the item run() works on has its pair as it has (see pairs()) */
-    private function pairWhy(string $why): void
+    /** counts the item run() works on under $count, and says $why in its pair (see pairs()) */
+    private function tally(string $count, string $why): void
     {
-        if ($this->pair_at !== null) {
-            $this->pairs[$this->pair_at]['why'] = $why;
+        $this->counts[$count]++;
+        if ($this->paired) {
+            $this->pairs[array_key_last($this->pairs)]['why'] = $why;
         }
     }
 
