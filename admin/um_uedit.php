@@ -361,7 +361,7 @@ if ( !($usr_edit || ($submit_action === "update_submit")) || AA::$perm->isUserEd
 FrmInputChBox("user_super",   _m("Superadmin account"), $user_super);
 // rights to the whole AA below the superadmin - who has the box above ticked has them anyway
 FrmInputChBox("user_may_add",     _m("May add slices and modules"), $user_may_add, false, '', 1, false, _m("New ones are copied from a slice marked as a template or from a module the user administers; the user becomes the administrator of the new module."));
-FrmInputChBox("user_may_install", _m("May install apps"), $user_may_install, false, '', 1, false, _m("From the modules of this AA the user administers."));
+FrmInputChBox("user_may_install", _m("May install apps"), $user_may_install, false, '', 1, false, _m("From the modules of this AA the user administers and from the app store."));
 
 if ( !$add_submit && !$usr_new) {
 

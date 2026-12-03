@@ -270,6 +270,13 @@ final class InstallRun extends CentralRun
 
     /** the user who started the run and any superadmin - End is for both, Continue for that user only
      *  (TransferProgress) */
+    /** Is $source one only a superadmin installs from? The run of another AA keeps a token of that AA's
+     *  superadmin; this AA and the app store (asked by its public account) are for whoever may install apps. */
+    public static function needsSuperadmin(string $source): bool
+    {
+        return !in_array($source, [self::LOCAL, self::STORE], true);
+    }
+
     public function mayControl(string $uid): bool
     {
         return ($uid !== '') && (($uid === $this->user()) || self::isSuperadmin($uid));
