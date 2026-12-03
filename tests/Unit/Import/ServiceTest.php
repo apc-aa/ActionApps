@@ -1611,6 +1611,291 @@ final class ServiceTest extends TestCase
         $this->assertSame([['stream' => 's1', 'known' => null], ['stream' => 's2', 'known' => null], ['stream' => 's3', 'known' => null]], \ServiceSource::$jobCalls);
     }
 
+    // ------------------------------------------------------------ changeMapping(), mappingHash()
+
+    public function test_changeMapping_storesTheMappingAndMarksItEdited(): void
+    {
+        $def = self::definition();
+        $m   = self::editedMapping();
+
+        $this->assertSame('CHANGED', Service::changeMapping($def, $m, null, AuthGetUid(), Service::mappingHash($def))->code);
+
+        $stored = self::stored(self::DEF);
+        $this->assertSame([$m->toJson(), '["relation........"]', 'update', '["{ids:x}"]', '{recompute:y}', '{index:id}'], [$stored['mapping'], $stored['key_fields'], $stored['store_mode'], $stored['validate'], $stored['after_stream'], $stored['filter']]);
+        $this->assertSame('1', $stored['mapping_edited']);
+        $this->assertTrue(Definition::fresh(self::DEF)?->isMappingEdited());
+        $this->assertSame([], \ServiceSource::$created, 'no code of the source ran');
+    }
+
+    /** the versions were read with the old mapping - a changed run must not skip a stream by them */
+    public function test_changeMapping_dropsTheStreamState(): void
+    {
+        $def = self::definition();
+        self::ownedRecords();
+        $entries = Catalog::forDefinition(self::DEF)?->entries();
+
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+
+        $this->assertNull(StreamState::forDefinition(self::DEF));
+        $this->assertEquals($entries, Catalog::forDefinition(self::DEF)?->entries(), 'the catalog lists the source, whatever the mapping');
+    }
+
+    public function test_changeMapping_sameMapping_isSame(): void
+    {
+        $def = self::definition();
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+        self::ownedRecords();
+        $before = TableDb::$tables;
+
+        $this->assertSame('SAME', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+        $this->assertSame($before, TableDb::$tables, 'the versions stay true');
+
+        // the form of a mapping the source gave, saved unchanged, leaves it the source's
+        $plain = self::definition([], self::SIBLING);
+        $this->assertSame('CHANGED', Service::resetMapping($plain, AuthGetUid())->code);
+        $fresh = Definition::fresh(self::SIBLING) ?? throw new \LogicException('No definition');
+        $this->assertSame('SAME', Service::changeMapping($fresh, $fresh->mapping(), null, AuthGetUid(), Service::mappingHash($fresh))->code);
+        $this->assertFalse(Definition::fresh(self::SIBLING)?->isMappingEdited());
+    }
+
+    public function test_changeMapping_staleHash_isStale(): void
+    {
+        $def  = self::definition();
+        $hash = Service::mappingHash($def);
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid(), $hash)->code);
+        $before = TableDb::$tables;
+
+        $other = self::editedMapping('update/insert');
+        $this->assertSame('STALE', Service::changeMapping($def, $other, null, AuthGetUid(), $hash)->code, 'the form would undo the change saved meanwhile');
+        $this->assertSame($before, TableDb::$tables);
+
+        $fresh = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
+        $this->assertSame('CHANGED', Service::changeMapping($fresh, $other, null, AuthGetUid(), Service::mappingHash($fresh))->code);
+    }
+
+    public function test_changeMapping_problems_areRefusedWithTheirCodes(): void
+    {
+        $def    = self::definition();
+        $before = TableDb::$tables;
+        $bad    = new Mapping([
+            ['to' => 'text...........9', 't' => 'copyfield', 'p' => ['field2copy' => 'key']],
+            ['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'title']],
+            ['to' => 'headline........', 't' => 'exactvalues', 'p' => ['new_content' => 'x']],
+        ]);
+
+        $r = Service::changeMapping($def, $bad, null, AuthGetUid());
+
+        $this->assertSame('MAPPING', $r->code);
+        $this->assertSame(['UNKNOWN_FIELD', 'DUPLICATE_TARGET', 'NO_KEY'], Mapping::splitProblems($r->detail));
+        $this->assertStringContainsString('text...........9', (string) $r->refusal());
+        $this->assertSame($before, TableDb::$tables);
+
+        foreach ([0, AA_BIN_ALL + 1, -1] as $bins) {
+            $r = Service::changeMapping($def, self::editedMapping(), $bins, AuthGetUid());
+            $this->assertSame(['MAPPING', ['KEY_BINS']], [$r->code, Mapping::splitProblems($r->detail)], "bins $bins");
+        }
+        $this->assertSame($before, TableDb::$tables);
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), AA_BIN_ALL, AuthGetUid())->code);
+    }
+
+    /** a run in the way would record versions read with the old mapping after they were dropped */
+    public function test_changeMapping_runInTheWay_isBusy(): void
+    {
+        $def = self::definition();
+        $run = Service::start($def, 'run', [], 'manual', AuthGetUid())->runId;
+        self::ownedRecords();
+        $before = TableDb::$tables;
+
+        $this->assertEquals(new ChangeResult('BUSY', 'running'), Service::changeMapping($def, self::editedMapping(), null, AuthGetUid()));
+        $this->assertSame($before, TableDb::$tables);
+
+        self::storedSet($run, 'state', 'error');
+        $before = TableDb::$tables;
+        $this->assertEquals(new ChangeResult('BUSY', 'error'), Service::changeMapping($def, self::editedMapping(), null, AuthGetUid()), 'a stopped run would go on with the old mapping too');
+        $this->assertSame($before, TableDb::$tables);
+
+        Service::end($run, AuthGetUid());
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+        $this->assertNull(StreamState::forDefinition(self::DEF));
+    }
+
+    public function test_changeMapping_whoMayNotManage_isForbidden(): void
+    {
+        $def = self::definition();
+        self::perms(PS_EDIT_ALL_ITEMS . PS_EDIT, PS_FEEDING);
+        $before = TableDb::$tables;
+
+        $r = Service::changeMapping($def, self::editedMapping(), null, AuthGetUid());
+
+        $this->assertSame('FORBIDDEN', $r->code);
+        $this->assertSame('Only a user who manages the feeding of the slice may change its imports.', $r->refusal());
+        $this->assertSame($before, TableDb::$tables);
+    }
+
+    /** the settings decide where the keys go, and the expressions of the mapping read the source's data */
+    public function test_changeMapping_keyedSource_nonSuperadmin_isKeys(): void
+    {
+        $def = self::definition();
+        \ServiceSource::$credentials = [['vendor' => 'csu', 'context' => '']];
+        $before = TableDb::$tables;
+
+        $this->assertSame('KEYS', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+        $this->assertSame($before, TableDb::$tables);
+
+        $GLOBALS['r_superuser'] = [AA_ID => true];
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+    }
+
+    public function test_changeMapping_restrictedSource_nonSuperadmin_isRestricted(): void
+    {
+        $dir = __DIR__ . '/fixtures/keys';
+        Registry::setCustomRootForTests(dirname($dir), $dir);
+        Registry::sources();
+        \RestrictedSource::$fail = null;
+        $def    = self::definition(['source' => 'custom:restricted']);
+        $before = TableDb::$tables;
+
+        $this->assertSame('RESTRICTED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+        $this->assertSame($before, TableDb::$tables);
+
+        $GLOBALS['r_superuser'] = [AA_ID => true];
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+    }
+
+    public function test_changeMapping_definitionOfAnotherSlice_isRefused(): void
+    {
+        self::definition();
+        $posing = new Definition();
+        $posing->setNew(self::DEF, self::OTHER, 'prices');
+        self::perms(PS_FEEDING, PS_FEEDING);
+        $before = TableDb::$tables;
+
+        $this->assertSame('NOT_OF_SLICE', Service::changeMapping($posing, self::editedMapping(), null, AuthGetUid())->code);
+        $this->assertSame($before, TableDb::$tables);
+    }
+
+    /** a run works with its own copy of the mapping, whatever is saved later */
+    public function test_changeMapping_openRunKeepsItsSnapshot(): void
+    {
+        $def  = self::definition();
+        $run  = Service::start($def, 'run', [], 'manual', AuthGetUid())->runId;
+        $copy = self::stored($run)['snapshot'];
+        $hash = Service::mappingHash(Run::get($run) ?? throw new \LogicException('No run'));
+        $this->assertSame(Service::mappingHash($def), $hash);
+
+        $this->assertSame('BUSY', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+        $this->assertSame($copy, self::stored($run)['snapshot']);
+
+        Service::end($run, AuthGetUid());
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+
+        $this->assertSame($copy, self::stored($run)['snapshot']);
+        $this->assertSame($hash, Service::mappingHash(Run::get($run) ?? throw new \LogicException('No run')));
+        $this->assertNotSame($hash, Service::mappingHash(Definition::fresh(self::DEF) ?? throw new \LogicException('No definition')));
+    }
+
+    public function test_resetMapping_clearsTheEditedMark(): void
+    {
+        $def = self::definition();
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+
+        $this->assertSame('CHANGED', Service::resetMapping($def, AuthGetUid())->code);
+
+        $this->assertSame((new \ServiceSource())->defaultMapping()->toJson(), self::stored(self::DEF)['mapping']);
+        $this->assertSame('', self::stored(self::DEF)['mapping_edited'] ?? '');
+        $this->assertFalse(Definition::fresh(self::DEF)?->isMappingEdited());
+    }
+
+    /** a mapping edited back to what the source gives is still edited - the reset must take the mark */
+    public function test_resetMapping_mappingEditedBackToTheDefault_stillClearsTheMark(): void
+    {
+        $def     = self::definition();
+        $default = (new \ServiceSource())->defaultMapping();
+        $this->assertSame('CHANGED', Service::resetMapping($def, AuthGetUid())->code);
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+        $this->assertSame('CHANGED', Service::changeMapping($def, $default, null, AuthGetUid())->code);
+        $this->assertSame('1', self::stored(self::DEF)['mapping_edited']);
+
+        $this->assertSame('CHANGED', Service::resetMapping($def, AuthGetUid())->code);
+
+        $this->assertSame('', self::stored(self::DEF)['mapping_edited'] ?? '');
+        $this->assertSame($default->toJson(), self::stored(self::DEF)['mapping']);
+        $this->assertSame('SAME', Service::resetMapping($def, AuthGetUid())->code);
+    }
+
+    /** a run started before a property existed must not look like one of another mapping */
+    public function test_mappingHash_snapshotWithoutAProperty_readsItAsEmpty(): void
+    {
+        $def      = self::definition();
+        $run      = self::importRun();
+        $snapshot = json_decode(self::stored($run)['snapshot'], true);
+        $this->assertSame('', $snapshot['filter']);
+        unset($snapshot['filter']);
+        self::storedSet($run, 'snapshot', json_encode($snapshot, JSON_THROW_ON_ERROR));
+
+        $this->assertSame(Service::mappingHash($def), Service::mappingHash(Run::get($run) ?? throw new \LogicException('No run')));
+    }
+
+    public function test_mappingHash_changesWithAnyMappingProperty(): void
+    {
+        $hash = Service::mappingHash(self::unsaved([]));
+        $this->assertSame($hash, Service::mappingHash(self::unsaved([])));
+        $this->assertSame($hash, Service::mappingHash(self::unsaved(['settings' => '{"territory":"sk"}', 'enabled' => '', 'mapping_edited' => '1'])), 'only the mapping counts');
+        foreach (Definition::MAPPING_PROPS as $property) {
+            $this->assertNotSame($hash, Service::mappingHash(self::unsaved([$property => 'x'])), $property);
+        }
+        // free text next to free text: where one ends must tell
+        $this->assertNotSame(Service::mappingHash(self::unsaved(['after_stream' => 'a'])), Service::mappingHash(self::unsaved(['filter' => 'a'])));
+    }
+
+    // ------------------------------------------------------------ changeSettings() of a mapping edited by hand
+
+    public function test_changeSettings_editedMapping_sameSource_keepsIt(): void
+    {
+        $def = self::definition(['settings' => '{"territory":"cz"}']);
+        $this->assertSame('CHANGED', Service::changeMapping($def, self::editedMapping(), null, AuthGetUid())->code);
+        $run = Service::start($def, 'run', [], 'manual', AuthGetUid())->runId;
+        self::ownedRecords();
+
+        $r = Service::changeSettings($def, self::SOURCE, ['territory' => 'sk'], AuthGetUid());
+
+        $this->assertEquals(new ChangeResult('CHANGED', 'MAPPING_KEPT'), $r);
+        $stored = self::stored(self::DEF);
+        $this->assertSame([self::editedMapping()->toJson(), '1', '{"territory":"sk"}'], [$stored['mapping'], $stored['mapping_edited'], $stored['settings']]);
+        $this->assertSame('ended', self::stored($run)['state'], 'new settings end the run as before');
+        $this->assertNull(StreamState::forDefinition(self::DEF));
+        $this->assertNull(Catalog::forDefinition(self::DEF));
+    }
+
+    /** new settings may take the field the mapping fills away - a mapping that refuses every start is not stored */
+    public function test_changeSettings_editedMapping_thatNoLongerFits_isRefused(): void
+    {
+        $def = self::definition([
+            'settings'       => '{"territory":"cz"}',
+            'mapping'        => '{"rows":[{"to":"text...........9","t":"copyfield","p":{"field2copy":"key"}}]}',
+            'key_fields'     => '["text...........9"]',
+            'mapping_edited' => '1',
+        ]);
+        $before = TableDb::$tables;
+
+        $r = Service::changeSettings($def, self::SOURCE, ['territory' => 'sk'], AuthGetUid());
+
+        $this->assertSame('MAPPING', $r->code);
+        $this->assertSame(['UNKNOWN_FIELD'], Mapping::splitProblems($r->detail));
+        $this->assertSame($before, TableDb::$tables, 'the default mapping, which fits, is not taken either');
+    }
+
+    public function test_changeSettings_editedMapping_otherSource_takesTheDefault(): void
+    {
+        $def = self::definition(['source' => 'custom:gone', 'mapping_edited' => '1']);
+
+        $r = Service::changeSettings($def, self::SOURCE, ['territory' => 'cz'], AuthGetUid());
+
+        $this->assertEquals(new ChangeResult('CHANGED'), $r);
+        $this->assertSame((new \ServiceSource())->defaultMapping()->toJson(), self::stored(self::DEF)['mapping']);
+        $this->assertSame('', self::stored(self::DEF)['mapping_edited'] ?? '');
+    }
+
     // ------------------------------------------------------------ helpers
 
     /** a changed run of $def started and stepped to its end */
@@ -1684,6 +1969,27 @@ final class ServiceTest extends TestCase
             $def->setProperty($property, $value);
         }
         self::assertSame($id, $def->save());
+        return $def;
+    }
+
+    /** a mapping as the mapping form saves it, unlike the one ServiceSource gives */
+    private static function editedMapping(string $storeMode = 'update'): Mapping
+    {
+        return new Mapping([
+            ['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']],
+            ['to' => 'text...........1', 't' => 'copyfield', 'p' => ['field2copy' => 'title']],
+        ], ['relation........'], $storeMode, ['{ids:x}'], '{recompute:y}', '{index:id}');
+    }
+
+    /** @param array<string, string> $props  a definition over ServiceSource, not stored */
+    private static function unsaved(array $props): Definition
+    {
+        $def = new Definition();
+        $def->setNew(self::DEF, self::SLICE, 'prices');
+        $props += ['source' => self::SOURCE, 'mapping' => self::NO_PARAM_MAPPING, 'key_fields' => '["relation........"]', 'store_mode' => 'update/insert'];
+        foreach ($props as $property => $value) {
+            $def->setProperty($property, $value);
+        }
         return $def;
     }
 

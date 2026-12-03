@@ -313,8 +313,9 @@ final class Service
      * the catalog go, the definition takes them with the source's default mapping for them - its
      * expressions may hold a setting - all in one transaction under the lock of the definition, so
      * stream versions of the old settings never decide what the new ones import. Unchanged ones
-     * change nothing (SAME), and the run goes on. Every change rebuilds the mapping from
-     * defaultMapping() - a mapping edited by hand would be replaced.
+     * change nothing (SAME), and the run goes on. A mapping edited by hand (changeMapping()) stays
+     * when the source stays and it still fits the slice - CHANGED with the detail MAPPING_KEPT; it is
+     * refused (MAPPING) when it no longer fits. Any other change takes defaultMapping() again.
      * @param array<mixed> $settings setting => text, only those the source declares
      * @param ?string $expected settingsHash() of the definition the form was made from; another one = STALE
      * @throws BatchFailed FORBIDDEN when an open run cannot be ended by this user
@@ -357,9 +358,13 @@ final class Service
             if (($def->sourceType() === $source) && self::sameSettings($def, $settings)) {
                 return new ChangeResult('SAME');
             }
-            $refused = self::takeDefaultMapping($def, $new, $slice);
+            $kept    = ($def->sourceType() === $source) && $def->isMappingEdited();
+            $refused = $kept ? self::editedMappingRefusal($def, $slice) : self::takeDefaultMapping($def, $new, $slice);
             if ($refused !== null) {
                 return $refused;
+            }
+            if (!$kept) {
+                $def->setProperty('mapping_edited', '');
             }
             foreach (Run::unfinished($id) as $open) {
                 try {
@@ -374,8 +379,8 @@ final class Service
             StreamState::deleteFor($id);
             Catalog::deleteFor($id);
             $def->setProperty('source', $source)->setProperty('settings', $json);
-            $def->update([...Definition::MAPPING_PROPS, 'source', 'settings']);
-            return new ChangeResult('CHANGED');
+            $def->update([...Definition::MAPPING_PROPS, 'mapping_edited', 'source', 'settings']);
+            return new ChangeResult('CHANGED', $kept ? 'MAPPING_KEPT' : '');
         });
     }
 
@@ -386,6 +391,17 @@ final class Service
     {
         $snapshot = $of->snapshot();
         return hash('sha256', ($snapshot['source'] ?? '') . "\0" . ($snapshot['settings'] ?? ''));
+    }
+
+    /** The mapping of a definition as stored, or of the copy a run works with: what the mapping form
+     *  carries to tell the definition it was made from. A property a run's older copy lacks reads as
+     *  '' - else the same mapping would look like another one. */
+    public static function mappingHash(Definition|Run $of): string
+    {
+        $snapshot = $of->snapshot();
+        $values   = array_map(static fn(string $p): string => $snapshot[$p] ?? '', Definition::MAPPING_PROPS);
+        // the expressions are free text - no separator could tell where one ends
+        return hash('sha256', json_encode($values, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE));
     }
 
     /** Definition::manageRefusal() as a result */
@@ -400,7 +416,8 @@ final class Service
      * source gives for the stored settings - which the user must be allowed to set. A new mapping drops
      * the stream state in the same transaction: its versions were read with the old one, and a changed
      * run would skip those streams for good. So it waits for a run in the way of a start by hand
-     * (BUSY), which would record them again; the catalog stays. The same mapping changes nothing (SAME).
+     * (BUSY), which would record them again; the catalog stays. The same mapping changes nothing (SAME),
+     * unless it was edited by hand: the reset drops the mark too, so new settings change it again.
      */
     public static function resetMapping(Definition $d, string $user): ChangeResult
     {
@@ -430,10 +447,67 @@ final class Service
                 return self::settingsRefused($id, $def->sourceType(), $e, 'NO_MAPPING');
             }
             $stored  = self::mappingProps($def);
+            $edited  = $def->isMappingEdited();
             $refused = self::takeDefaultMapping($def, $source, $slice);
             if ($refused !== null) {
                 return $refused;
             }
+            if (!$edited && (self::mappingProps($def) === $stored)) {
+                return new ChangeResult('SAME');
+            }
+            $toEnd = [];
+            $busy  = self::busy($id, 'manual', $toEnd);
+            if ($busy !== null) {
+                return new ChangeResult('BUSY', $busy->reason);
+            }
+            StreamState::deleteFor($id);
+            $def->setProperty('mapping_edited', '');
+            $def->update([...Definition::MAPPING_PROPS, 'mapping_edited']);
+            return new ChangeResult('CHANGED');
+        });
+    }
+
+    /**
+     * "Save mapping": $m becomes the mapping of the definition, marked as edited by hand, so new
+     * settings of the same source no longer replace it (changeSettings()). As resetMapping(): for
+     * whoever may manage the definition; the stream state goes in the same transaction, a run in the
+     * way refuses it (BUSY) and an open run keeps working with its own copy. No code of the source runs.
+     * @param ?int $keyBins AA_BIN_* mask the key looks in; null = as the source says
+     * @param ?string $expected mappingHash() of the definition the form was made from; another one = STALE
+     * @return ChangeResult CHANGED, SAME (the stored mapping already), STALE, MAPPING (with the problems
+     *                      of $m), BUSY, or a refusal of manageRefusal() / NOT_OF_SLICE
+     */
+    public static function changeMapping(Definition $d, Mapping $m, ?int $keyBins, string $user, ?string $expected = null): ChangeResult
+    {
+        $id    = (string) $d->getId();
+        $slice = strtolower((string) $d->getOwnerId());
+        $refused = self::manageRefusal($d, $user);
+        if ($refused !== null) {
+            return $refused;
+        }
+        if (($keyBins !== null) && (($keyBins < 1) || ($keyBins > \AA_BIN_ALL))) {
+            return new ChangeResult('MAPPING', Mapping::joinProblems(['KEY_BINS']));
+        }
+        return DB_AA::transaction(static function () use ($id, $slice, $m, $user, $expected): ChangeResult {
+            $def = Definition::fresh($id, true);
+            if (!self::isOf($def, $slice)) {
+                return new ChangeResult('NOT_OF_SLICE');
+            }
+            // the source may have changed meanwhile to one only a superadmin manages
+            $refused = self::manageRefusal($def, $user);
+            if ($refused !== null) {
+                return $refused;
+            }
+            if (($expected !== null) && !hash_equals(self::mappingHash($def), $expected)) {
+                return new ChangeResult('STALE');
+            }
+            $problems = $m->problems($slice);
+            if ($problems) {
+                return new ChangeResult('MAPPING', Mapping::joinProblems($problems, $m->unknownFields($slice)));
+            }
+            $stored = self::mappingProps($def);
+            $def->applyMapping($m);
+            // saving the form unchanged must not take the mapping from the source's hands
             if (self::mappingProps($def) === $stored) {
                 return new ChangeResult('SAME');
             }
@@ -443,7 +517,8 @@ final class Service
                 return new ChangeResult('BUSY', $busy->reason);
             }
             StreamState::deleteFor($id);
-            $def->update(Definition::MAPPING_PROPS);
+            $def->setProperty('mapping_edited', '1');
+            $def->update([...Definition::MAPPING_PROPS, 'mapping_edited']);
             return new ChangeResult('CHANGED');
         });
     }
@@ -593,6 +668,18 @@ final class Service
     private static function mappingProps(Definition $def): array
     {
         return array_intersect_key($def->snapshot(), array_flip(Definition::MAPPING_PROPS));
+    }
+
+    /** Why the mapping edited by hand that $def keeps does not fit the slice (any more); null = it fits */
+    private static function editedMappingRefusal(Definition $def, string $slice): ?ChangeResult
+    {
+        try {
+            $mapping = $def->mapping();
+        } catch (SourceRefused) {
+            return new ChangeResult('MAPPING');
+        }
+        $problems = $mapping->problems($slice);
+        return $problems ? new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->unknownFields($slice))) : null;
     }
 
     /** The source's default mapping into $def, unless it does not fit the slice - it would only refuse every start.

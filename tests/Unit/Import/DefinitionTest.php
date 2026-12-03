@@ -616,6 +616,19 @@ final class DefinitionTest extends TestCase
         self::assertFalse($def->isEnabled());
     }
 
+    /** the mark belongs to the definition, not to what a run works with; no form sets it */
+    public function test_mappingEdited_notInTheSnapshotNorFromTheForm(): void
+    {
+        $def = self::definition('prices');
+        self::assertFalse($def->isMappingEdited());
+        $def->setProperty('mapping_edited', '1');
+        self::assertTrue($def->isMappingEdited());
+        self::assertArrayNotHasKey('mapping_edited', $def->snapshot());
+
+        self::assertNull(self::post('', 'forged', self::MAPPED, self::SLICE, ['mapping_edited' => ['1']]));
+        self::assertFalse(Definition::byNameOrId(self::SLICE, 'forged')?->isMappingEdited());
+    }
+
     // ------------------------------------------------------------ helpers
 
     /** the permission letters of the (anonymous) test user on SLICE and OTHER */

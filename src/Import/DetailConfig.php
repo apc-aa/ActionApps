@@ -61,7 +61,7 @@ final class DetailConfig
             $r = new ChangeResult($e->reason);
         }
         return match ($r->code) {
-            'CHANGED' => ['settings_saved', ''],
+            'CHANGED' => ['settings_saved', $r->detail],
             'SAME'    => ['settings_same', ''],
             'STALE'   => ['settings_stale', ''],
             default   => ['settings_refused', ...self::refused($r)],
@@ -120,7 +120,9 @@ final class DetailConfig
             'mapping_same'     => MsgOk(_m('The mapping is the same as the source gives - nothing changed.')),
             'mapping_busy'     => MsgErr(_m('The mapping was not reset:') . ' ' . safe(DetailPage::busyText($reason, false))),
             'mapping_refused'  => MsgErr(_m('The mapping was not reset:') . ' ' . safe(Definition::refusal($refusal, $detail, $message)) . self::settingsPointer($refusal, false, $detail)),
-            'settings_saved'   => MsgOk(_m('The settings are saved and the mapping is set again from the source. If a run was open, it is ended, and what the import knew of the streams is dropped.')),
+            'settings_saved'   => MsgOk(($reason === 'MAPPING_KEPT')
+                ? _m('The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended, and what the import knew of the streams is dropped.')
+                : _m('The settings are saved and the mapping is set again from the source. If a run was open, it is ended, and what the import knew of the streams is dropped.')),
             'settings_same'    => MsgOk(_m('The settings are the same as stored - nothing changed.')),
             'settings_refused' => MsgErr(_m('The settings were not saved:') . ' ' . safe(Definition::refusal($refusal, $detail, $message))),
             'settings_stale'   => MsgErr(safe(Definition::refusal('STALE'))),
@@ -215,6 +217,10 @@ final class DetailConfig
             $what    = _m('You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source.', [safe(Definition::sourceName($current)), safe(Definition::sourceName($type))]);
             $confirm = _m('Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source.');
             $button  = _m('Change the source and save');
+        } elseif ($this->def->isMappingEdited()) {
+            $what    = _m('The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by "Reset mapping from the source". Saving changed settings ends the open run and drops what the import knows of the streams and the catalog. Unchanged settings change nothing.');
+            $confirm = _m('Save the settings? If they changed, the open run ends and what the import knows of the streams is dropped; the mapping edited by hand stays.');
+            $button  = _m('Save the settings');
         } else {
             $what    = _m('Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing.');
             $confirm = _m('Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source.');

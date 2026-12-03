@@ -75,6 +75,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
     protected $filter = '';
     /** '1' = a planned task starts it; by hand it runs always */
     protected $enabled = '';
+    /** '1' = the mapping was saved by hand, so new settings of the same source keep it; '' = the source's */
+    protected $mapping_edited = '';
 
     /** set by factoryFromForm() when the source gave no default mapping */
     private bool $noDefaultMapping = false;
@@ -92,6 +94,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'after_stream' => new AA_Property('after_stream', _m('After a stream'), 'text', false, true, 'text'),
             'filter'       => new AA_Property('filter', _m('Filter'), 'text', false, true, 'text'),
             'enabled'      => new AA_Property('enabled', _m('Enabled'), 'string', false, true, 'text'),
+            'mapping_edited' => new AA_Property('mapping_edited', _m('Mapping edited'), 'string', false, true, 'text'),
         ];
     }
 
@@ -885,6 +888,12 @@ final class Definition extends AA_Object implements InternalExpandInterface
     public function isEnabled(): bool
     {
         return (string) $this->enabled === '1';
+    }
+
+    /** whether the mapping was saved by hand (Service::changeMapping()) rather than taken from the source */
+    public function isMappingEdited(): bool
+    {
+        return (string) $this->mapping_edited === '1';
     }
 
     /** @param array<string, string> $rows of textRows() */

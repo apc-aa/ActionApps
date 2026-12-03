@@ -491,6 +491,27 @@ final class DetailConfigTest extends TestCase
         $this->assertSame((new \ServiceSource())->defaultMapping()->toJson(), self::stored(self::DEF)['mapping'], 'the mapping is rebuilt');
     }
 
+    /** a mapping edited by hand is not set again from new settings - the form says so before, the message after */
+    public function test_settingsFormHtml_editedMapping_saysTheSettingsNoLongerChangeIt(): void
+    {
+        $def   = self::definition(['settings' => '{"territory":"cz"}']);
+        $plain = self::text(self::config()->settingsHtml());
+        $this->assertStringContainsString('sets the mapping again from the source', $plain);
+        $this->assertStringNotContainsString('no longer change', $plain);
+
+        $edited = new Mapping([['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']]], ['relation........'], 'update');
+        $this->assertSame('CHANGED', Service::changeMapping($def, $edited, null, AuthGetUid())->code);
+        $edited = self::text(self::config()->settingsHtml());
+        $this->assertStringContainsString('the settings no longer change it', $edited);
+        $this->assertStringContainsString('Reset mapping from the source', $edited);
+        $this->assertStringNotContainsString('sets the mapping again from the source', $edited);
+
+        $msg = self::act(self::settingsPost(['territory' => 'sk']));
+        $this->assertStringContainsString('aa-ok', $msg);
+        $this->assertStringContainsString('the mapping edited by hand stays', $msg);
+        $this->assertSame(['["relation........"]', 'update'], [self::stored(self::DEF)['key_fields'], self::stored(self::DEF)['store_mode']]);
+    }
+
     /** a setting the page only shows keeps its stored value - whatever is posted for it */
     public function test_settings_fixedSettingsKept(): void
     {
