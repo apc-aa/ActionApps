@@ -154,7 +154,7 @@ class Run extends BatchRun
     private array $streamRecords = [];
     /** @var list<array<string, list<string>>> what the dry run of the step would store */
     private array $stepSamples = [];
-    /** @var list<array{source: array<string, string>, result: ?array<string, list<string>>, why: string}> Saver::pairs() of the step */
+    /** @var list<array{source: array<string, string>, names: list<string>, result: ?array<string, list<string>>, why: string}> Saver::pairs() of the step */
     private array $stepPairs = [];
     /** @var list<array{stream: string, job: string, count: int}> the key collisions of the step */
     private array $stepCollisions = [];
@@ -369,9 +369,10 @@ class Run extends BatchRun
     }
 
     /** What the first items of a dry run came from (source field => first value) and what the mapping
-     *  made of them (null = nothing), and why ('' = it would be stored, else Saver::pairs()'s code).
+     *  made of them (null = nothing), and why ('' = it would be stored, else Saver::pairs()'s code);
+     *  names = all source field names, absent in a run of a version that did not keep them.
      *  Data of the source - escape it, never expand it.
-     *  @return list<array{source: array<string, string>, result: ?array<string, list<string>>, why: string}> */
+     *  @return list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> */
     public function pairs(): array
     {
         $pairs = [];
@@ -384,11 +385,15 @@ class Run extends BatchRun
             foreach (is_array($pair['source'] ?? null) ? $pair['source'] : [] as $name => $value) {
                 $source[(string) $name] = self::text($value);
             }
-            $pairs[] = [
+            $read = [
                 'source' => $source,
                 'result' => is_array($pair['result'] ?? null) ? self::sampleOf($pair['result']) : null,
                 'why'    => self::text($pair['why'] ?? ''),
             ];
+            if (is_array($pair['names'] ?? null)) {
+                $read['names'] = array_values(array_map(self::text(...), array_filter($pair['names'], static fn($name): bool => is_scalar($name))));
+            }
+            $pairs[] = $read;
         }
         return $pairs;
     }

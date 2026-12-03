@@ -1236,6 +1236,7 @@ namespace Tests\Unit\IO {
             $this->assertSame([
                 // the id the test gives each item is a field of the source too
                 'source' => ['unpacked_id.....' => sprintf('%032x', 1), 'key' => 'k1', 'val' => 'v1', 'relation........' => ''],
+                'names'  => ['id..............', 'unpacked_id.....', 'key', 'val', 'relation........'],
                 'result' => ['relation........' => ['k1'], 'text...........1' => ['v1']],
                 'why'    => '',
             ], $saver->pairs()[0], 'the protected field of the slice is no result, though the slice is set to the item later');
@@ -1370,6 +1371,26 @@ namespace Tests\Unit\IO {
             $saver->run(false);
 
             $this->assertSame(['unpacked_id.....', 'key', 'val', 'geo', 'relation........'], array_keys($saver->pairs()[0]['source']));
+            $this->assertSame(['id..............', 'unpacked_id.....', 'key', 'val', 'geo', 'relation........'], $saver->pairs()[0]['names']);
+        }
+
+        /** a column the mapping copies is not a typo just because the preview leaves it out */
+        public function test_pairs_names_holdTheFieldsTheSourceLeavesOut(): void
+        {
+            $extra = ['api_token' => 't', 'col sekret42' => 'masked name', str_repeat('l', 256) => 'too long'];
+            for ($f = 0; $f < Saver::PAIR_NAMES; $f++) {
+                $extra["extra$f"] = 'x';
+            }
+            $saver = $this->importSaver([['a', '1']], extra: $extra)->setRedact(static fn(string $text): string => str_replace('sekret42', '***', $text));
+
+            $saver->run(false);
+
+            $pair = $saver->pairs()[0];
+            $this->assertCount(Saver::SAMPLE_FIELDS, $pair['source']);
+            $this->assertArrayNotHasKey('api_token', $pair['source']);
+            $this->assertCount(Saver::PAIR_NAMES, $pair['names']);
+            $this->assertSame(['id..............', 'unpacked_id.....', 'key', 'val', 'api_token', 'extra0'], array_slice($pair['names'], 0, 6), 'a name masking or shortening would change is left out');
+            $this->assertNotFalse(json_encode($saver->pairs()));
         }
 
         public function test_pairs_numericColumnName_kept(): void

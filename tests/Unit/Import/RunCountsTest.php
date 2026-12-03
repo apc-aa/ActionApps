@@ -51,6 +51,19 @@ final class RunCountsTest extends TestCase
         ], $run->pairs(), 'columns named 0, 1 come back as a JSON list');
     }
 
+    public function test_run_pairs_names_readAsTexts(): void
+    {
+        $run = new Run(['pairs' => json_encode([
+            ['source' => ['a' => 'b'], 'names' => ['a', 'api_token', 2024, ['x'], null], 'result' => null, 'why' => ''],
+            ['source' => ['a' => 'b'], 'names' => 'a', 'result' => null, 'why' => ''],
+        ], JSON_THROW_ON_ERROR)]);
+
+        $pairs = $run->pairs();
+
+        $this->assertSame(['a', 'api_token', '2024'], $pairs[0]['names'] ?? null);
+        $this->assertArrayNotHasKey('names', $pairs[1], 'not a list: as a run that kept none');
+    }
+
     public function test_states_named(): void
     {
         $this->assertSame(['running', 'error', 'done', 'ended'], [Run::RUNNING, Run::ERROR, Run::DONE, Run::ENDED]);

@@ -503,7 +503,7 @@ final class DetailConfig
     }
 
     /** the form of the mapping over the slice of the import; null when the slice cannot be read
-     *  @param ?list<array{source: array<string, string>, result: ?array<string, list<string>>, why: string}> $pairs
+     *  @param ?list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> $pairs
      *         null = those of the newest finished dry run */
     private function editor(?array $pairs = null): ?MappingEditor
     {
@@ -515,9 +515,13 @@ final class DetailConfig
         if ($pairs === null) {
             $runId = Run::newestDryRunId($this->id());
             $run   = ($runId === null) ? null : Run::get($runId);
+            // the columns of another source would be offered as this one's
+            if (($run !== null) && (($run->snapshot()['source'] ?? '') !== $this->def->sourceType())) {
+                $run = null;
+            }
             $pairs = $run?->pairs() ?? [];
-            // the run keeps a copy of the mapping it ran with
-            $current = ($run !== null) && hash_equals(Service::mappingHash($this->def), Service::mappingHash($run));
+            // the run keeps a copy of the mapping and the settings it ran with
+            $current = ($run !== null) && hash_equals(Service::mappingHash($this->def), Service::mappingHash($run)) && hash_equals(Service::settingsHash($this->def), Service::settingsHash($run));
         }
         return new MappingEditor($this->def, $slice, $pairs, $current);
     }

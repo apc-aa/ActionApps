@@ -125,7 +125,7 @@ class Saver implements AA\Later\LaterInterface
     /** @var list<array<string, list<string>>> the first SAMPLES_KEPT items of an import dry run */
     private array $samples = [];
 
-    /** @var list<array{source: array<string, string>, result: ?array<string, list<string>>, why: string}>
+    /** @var list<array{source: array<string, string>, names: list<string>, result: ?array<string, list<string>>, why: string}>
      *  the first SAMPLES_KEPT items of an import dry run: see pairs() */
     private array $pairs = [];
 
@@ -170,6 +170,8 @@ class Saver implements AA\Later\LaterInterface
     /** emptyKeySamples() keeps this many, each with at most this many source fields */
     public const EMPTY_KEYS_KEPT  = 20;
     public const EMPTY_KEY_FIELDS = 5;
+    /** a pair keeps the names of at most this many source fields */
+    public const PAIR_NAMES = 500;
 
     /** the messages of errors() - never the validation output or the text of an exception, which
      *  may carry a key or a URL with one */
@@ -280,8 +282,10 @@ class Saver implements AA\Later\LaterInterface
      *  is taken right after the transformations, as samples() shows an item; null = there is none.
      *  The source fields are left out as in emptyKeySamples(), their values masked and shortened; the
      *  names stay as the source has them, a name masking or shortening would change is left out; the
-     *  job parameters are not shown. Data of the source: escape it, never pass it through {…} or unalias.
-     *  @return list<array{source: array<string, string>, result: ?array<string, list<string>>, why: string}> */
+     *  job parameters are not shown. names: the names of the source fields but the job parameters, also
+     *  of those source leaves out - to tell a column the source has from a typo, never to be shown.
+     *  Data of the source: escape it, never pass it through {…} or unalias.
+     *  @return list<array{source: array<string, string>, names: list<string>, result: ?array<string, list<string>>, why: string}> */
     public function pairs(int $max = 5): array
     {
         return array_slice($this->pairs, 0, max(0, $max));
@@ -391,6 +395,7 @@ class Saver implements AA\Later\LaterInterface
             // before the transformations: a direct-fill item is the source and they change it
             $this->pair_at = null;
             $pair_source   = ($this->import_mode && !$fire && (count($this->pairs) < self::SAMPLES_KEPT)) ? $this->pairSource($source_content4id) : null;
+            $pair_names    = ($pair_source === null) ? [] : $this->pairNames($source_content4id);
             if ($report) {
                 $this->message("AA\IO\Saver->run(): grabbed item: ", 2);
                 $this->message($source_content4id);
@@ -420,7 +425,7 @@ class Saver implements AA\Later\LaterInterface
 
             if ($pair_source !== null) {
                 // the slice is set to the item only below; without it a protected field would show
-                $this->pairs[] = ['source' => $pair_source, 'result' => $this->sample($content4id, is_string($this->slice_id) ? $this->slice_id : null), 'why' => ''];
+                $this->pairs[] = ['source' => $pair_source, 'names' => $pair_names, 'result' => $this->sample($content4id, is_string($this->slice_id) ? $this->slice_id : null), 'why' => ''];
                 $this->pair_at = array_key_last($this->pairs);
             }
 
@@ -673,6 +678,23 @@ class Saver implements AA\Later\LaterInterface
             }
         }
         return $fields;
+    }
+
+    /** @return list<string> the names of the source fields but the job parameters, at most PAIR_NAMES; a name
+     *          clip() would change is left out, as in pairSource() */
+    private function pairNames(AA_Content $source): array
+    {
+        $names = [];
+        foreach (array_keys($source->getContent()) as $name) {
+            $name = (string) $name;
+            if (!isset($this->context[$name]) && ($this->clip($name, 255) === $name)) {
+                $names[] = $name;
+                if (count($names) >= self::PAIR_NAMES) {
+                    break;
+                }
+            }
+        }
+        return $names;
     }
 
     /** a source field no preview shows: a job parameter, a field hidden() or a name like a secret's */

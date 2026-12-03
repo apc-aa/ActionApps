@@ -530,6 +530,18 @@ final class MappingEditorTest extends TestCase
         $this->assertStringNotContainsString('Not among', self::editor()->formHtml(self::mapping(), null, 'h', 1), 'no dry run, no warning');
     }
 
+    /** the columns shown leave out some the source has - a name like a secret's, those past the first ones */
+    public function test_formHtml_columnTheSourceHasButTheListLeavesOut_isNotMarked(): void
+    {
+        self::definition(['mapping' => self::json([['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'author_token']], self::KEY_ROW])]);
+        $pairs = [['source' => ['key' => '1'], 'names' => ['key', 'author_token'], 'result' => [], 'why' => '']];
+
+        $html = self::editor($pairs)->formHtml(self::mapping(), null, 'h', 1);
+
+        $this->assertStringNotContainsString('Not among', self::valueCells($html)['headline........']);
+        $this->assertStringNotContainsString('{index:author_token}', $html, 'the list of columns stays as it was');
+    }
+
     public function test_formHtml_noPairs_asksForADryRun(): void
     {
         self::definition();
@@ -546,13 +558,36 @@ final class MappingEditorTest extends TestCase
         $pairs = [['source' => ['key' => 'k1'], 'result' => ['relation........' => ['k1']], 'why' => '']];
         self::dryRun($pairs);
         $html = self::pageHtml();
-        $this->assertStringNotContainsString('The mapping changed since this dry run', $html);
+        $this->assertStringNotContainsString('changed since this dry run', $html);
         $this->assertStringContainsString('data-aa-insert="{index:key}"', $html);
         $this->assertSame('k1', self::rowCells($html)['relation........'] ?? null, 'the result for the sample');
 
         self::storedSet(self::DEF, 'filter', '{index:x}');
 
-        $this->assertStringContainsString('The mapping changed since this dry run', self::pageHtml());
+        $this->assertStringContainsString('The mapping or the settings of the source changed since this dry run', self::pageHtml());
+    }
+
+    /** the settings make what the source reads: a dry run with others shows other columns */
+    public function test_formHtml_pairsOfOtherSettings_sayTheyChanged(): void
+    {
+        self::dryRun([['source' => ['key' => 'k1'], 'result' => [], 'why' => '']]);
+        $this->assertStringNotContainsString('changed since this dry run', self::pageHtml());
+
+        self::storedSet(self::DEF, 'settings', '{"region":"other"}');
+
+        $this->assertStringContainsString('The mapping or the settings of the source changed since this dry run', self::pageHtml());
+    }
+
+    public function test_formHtml_pairsOfAnotherSource_areNotShown(): void
+    {
+        $run      = self::dryRun([['source' => ['theirs' => 'v'], 'result' => [], 'why' => '']]);
+        $snapshot = json_decode(self::stored($run)['snapshot'], true);
+        self::storedSet($run, 'snapshot', json_encode(['source' => 'custom:other'] + $snapshot, JSON_THROW_ON_ERROR));
+
+        $html = self::pageHtml();
+
+        $this->assertStringNotContainsString('theirs', $html);
+        $this->assertStringContainsString('A dry run reads them', self::text($html), 'as without a dry run');
     }
 
     public function test_formHtml_columnWithABrace_hasNoInsertButton(): void

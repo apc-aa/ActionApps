@@ -61,10 +61,13 @@ final class MappingEditor
     /** @var list<string> */
     private readonly array $kinds;
 
+    /** @var ?array<string, true> sourceNames(), once known */
+    private ?array $names = null;
+
     /**
-     * @param list<array{source: array<string, string>, result: ?array<string, list<string>>, why: string}> $pairs
+     * @param list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> $pairs
      *        Run::pairs() of the newest finished dry run; [] = none
-     * @param bool $pairsCurrent the dry run ran with the mapping the definition has now
+     * @param bool $pairsCurrent the dry run ran with the mapping and the settings the definition has now
      * @param list<string> $kinds the part of KINDS the form offers and accepts
      */
     public function __construct(
@@ -486,7 +489,7 @@ final class MappingEditor
     /**
      * @param ?array{to:string, t:string, p:array<string, string>} $stored
      * @param ?array<mixed> $in the posted inputs of the row
-     * @param ?array{source: array<string, string>, result: ?array<string, list<string>>, why: string} $pair
+     * @param ?array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string} $pair
      */
     private function rowHtml(string $id, ?array $stored, ?array $in, bool $isKey, ?array $pair): string
     {
@@ -539,7 +542,7 @@ final class MappingEditor
     /** a warning when the column is not one the dry run read - copyfield of a missing column stores '' */
     private function columnWarning(string $kind, string $column): string
     {
-        if (($kind !== 'column') || ($this->pairs === []) || ($column === '') || isset($this->sourceColumns()[$column])) {
+        if (($kind !== 'column') || ($this->pairs === []) || ($column === '') || isset($this->sourceNames()[$column])) {
             return '';
         }
         return '<small class="aa-import-warn">' . _m('Not among the columns the dry run showed. If the source has no such column, the field is emptied.') . '</small>';
@@ -659,6 +662,21 @@ final class MappingEditor
         return $columns;
     }
 
+    /** @return array<string, true> the names of all source fields of the items of the dry run - also of those
+     *          its columns leave out, such as one whose name looks like a secret's */
+    private function sourceNames(): array
+    {
+        if ($this->names === null) {
+            $this->names = [];
+            foreach ($this->pairs as $pair) {
+                foreach ([...($pair['names'] ?? []), ...array_keys($pair['source'])] as $name) {
+                    $this->names[(string) $name] = true;
+                }
+            }
+        }
+        return $this->names;
+    }
+
     /** @return array<string, true> the columns offered: those of the dry run, else those the stored rows copy */
     private function knownColumns(Mapping $mapping): array
     {
@@ -703,7 +721,7 @@ final class MappingEditor
         }
         $html .= '<p class="aa-import-samplenav">' . _m('Item of the newest dry run') . ': ' . implode(' ', $links) . ' <small>' . safe(self::whyText($pair['why'])) . '</small></p>';
         if (!$this->pairsCurrent) {
-            $html .= '<p class="aa-import-warn">' . _m('The mapping changed since this dry run, so the result shown is that of the mapping then. Run it again to see the result of the mapping now.') . '</p>';
+            $html .= '<p class="aa-import-warn">' . _m('The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now.') . '</p>';
         }
         return $html . self::columnListHtml($pair['source']) . self::hintHtml() . '</div>';
     }
