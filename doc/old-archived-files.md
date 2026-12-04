@@ -237,3 +237,7 @@ inputs and can be deleted on a server (see INSTALL); the built files stay in
 /misc/file2slice/**importer.php**, /src/IO/Grabber/**CTK.php** - upload form for the daily ČTK news export (NewsML) of one newsroom and the grabber that stored its news into one hard-coded slice
   The form checked no login, so the import was open to anyone who knew the address. Replaced by an import of the slice (Slice Admin - Imports, source "ČTK news (XML file)", AA\Import\Source\CtkSource with the grabber AA\IO\Grabber\CtkNewsML): editors upload the file on the "Import from a file" page after login, the news already in the slice are skipped. The other scripts of misc/file2slice stay out of the distribution as before.
   _No longer maintained. Removed 2026-12-04 - honzam_
+
+/dev/aajslib/**aajslib-vanilla-src.js** - an early snapshot of the aajslib functions (2023), meant to become the variant without jQuery
+  Never built and never registered, and not vanilla either: 132 calls of `$()`, 14 of `$.post`/`$.ajax`. The real vanilla code is dev/aajslib/aajslib-common.js, which now holds every function of the library and is all that the built variants (javascript/aajslib-jquery.js, aajslib-legacy.js) contain besides Prototype in the latter.
+  _No longer maintained. Removed 2026-12-04 - honzam_
