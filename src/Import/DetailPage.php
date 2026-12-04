@@ -596,7 +596,7 @@ final class DetailPage
      *  @param bool $heads with the visible heads of the columns - the table of the older runs continues the first one */
     private function runsTableHtml(array $runs, int $now, bool $heads): string
     {
-        $names = [_m('Started'), _m('What ran'), _m('Outcome'), _m('Took'), _m('Read'), _m('New'), _m('Updated'), _m('Unchanged'), _m('Skipped'), _m('Filtered out'), _m('Item errors')];
+        $names = [_m('Started'), _m('What ran'), _m('Outcome'), _m('Took'), _m('Read'), _m('New items'), _m('Updated'), _m('Unchanged'), _m('Skipped'), _m('Filtered out'), _m('Item errors')];
         $html  = '<table class="aa-import-runs"><thead' . ($heads ? '' : ' class="aa-import-conthead"') . '><tr><th scope="col">' . implode('</th><th scope="col">', $names) . '</th></tr></thead><tbody>';
         $open  = $this->openRun();
         foreach ($runs as $run) {
@@ -954,7 +954,7 @@ final class DetailPage
         }
         $counts = $run->counts();
         $html   = '';
-        $labels = ['read' => _m('Read'), 'new' => _m('New'), 'updated' => _m('Updated'), 'same' => _m('Unchanged'), 'skipped' => _m('Skipped'), 'filtered' => _m('Filtered out'), 'errors' => _m('Item errors')];
+        $labels = ['read' => _m('Read'), 'new' => _m('New items'), 'updated' => _m('Updated'), 'same' => _m('Unchanged'), 'skipped' => _m('Skipped'), 'filtered' => _m('Filtered out'), 'errors' => _m('Item errors')];
         foreach (array_intersect_key($labels, array_flip($keys)) as $key => $label) {
             $bad   = (($key === 'errors') && ($counts[$key] > 0));
             $html .= '<div' . ($bad ? ' data-kind="warn"' : '') . '><dt>' . $label . '</dt><dd>' . ($bad ? RunView::markHtml('warn') . ' ' : '') . (int) $counts[$key] . '</dd></div>';
@@ -1569,8 +1569,8 @@ final class DetailPage
                 $bad += ($error['stream'] === $key) ? 1 : 0;
             }
             return match (true) {
-                $bad === 1 => ['warn', 'warn', _m('Imported with item errors'), _m('1 item error in the run that imported it - see Past runs.'), $imported],
-                $bad > 1   => ['warn', 'warn', _m('Imported with item errors'), _m('%1 item errors in the run that imported it - see Past runs.', [$bad]), $imported],
+                $bad === 1 => ['warn', 'warn', _m('Imported with item errors'), _m('1 item error in the run that imported it - see Runs.'), $imported],
+                $bad > 1   => ['warn', 'warn', _m('Imported with item errors'), _m('%1 item errors in the run that imported it - see Runs.', [$bad]), $imported],
                 // a probe in the same second came with the import
                 default    => ['imported', 'ok', _m('Imported'), (($probed > $imported) ? _m('The source was asked again after the import.') : _m('The source has not been asked since.')), $imported],
             };

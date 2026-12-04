@@ -312,10 +312,12 @@ final class ProgressEndpointTest extends TestCase
         $id = self::start();
         $_SESSION['aa_dataimport_outcome'][self::DEF] = ['queued', ''];
 
-        $html = DetailPage::sectionsAnswer(self::SLICE, self::DEF, AuthGetUid(), time());
+        // one moment for both renders: "5 s ago" must not differ between them
+        $now  = time();
+        $html = DetailPage::sectionsAnswer(self::SLICE, self::DEF, AuthGetUid(), $now);
 
         $this->assertIsString($html);
-        $this->assertSame(self::page()->html(time()), $html);
+        $this->assertSame(self::page()->html($now), $html);
         $this->assertStringContainsString('progress=' . $id, $html, 'the run it follows');
         $this->assertStringNotContainsString('The run is queued', $html);
         $this->assertSame(['queued', ''], $_SESSION['aa_dataimport_outcome'][self::DEF]);
@@ -463,7 +465,7 @@ final class ProgressEndpointTest extends TestCase
 
         $html = DetailLive::answer(['change_id' => self::SLICE, 'id' => self::DEF, 'sections' => '1']);
         $this->assertIsString($html);
-        $this->assertStringContainsString('>Nový<', $html, 'Status in the language of the slice page');
+        $this->assertStringContainsString('>Načteno<', $html, 'Status in the language of the slice page');
         \AA::$module_id = self::SLICE;
         $this->assertSame(self::links(self::page()->html(time())), self::links($html));
         $this->assertContains(get_admin_url('se_dataimport.php', ['change_id' => self::SLICE, 'id' => self::DEF, 'progress' => $id]), self::links($html));

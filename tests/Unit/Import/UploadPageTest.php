@@ -370,7 +370,7 @@ final class UploadPageTest extends TestCase
         $html = $page->resultHtml($runId, time()) ?? '';
 
         $this->assertStringContainsString('Finished', $html);
-        foreach (['Read' => 17, 'New' => 12, 'Skipped' => 5, 'Item errors' => 0] as $label => $count) {
+        foreach (['Read' => 17, 'New items' => 12, 'Skipped' => 5, 'Item errors' => 0] as $label => $count) {
             $this->assertMatchesRegularExpression('~<dt>' . $label . '</dt><dd>' . $count . '</dd>~', $html, $label);
         }
         $this->assertStringContainsString('Tab2=1', $html, 'the holding bin');
