@@ -354,13 +354,15 @@ final class DB_AA
 
     /** static
      *  used as: DB_AA::sql("INSERT SELECT id FROM `change` WHERE ...");
+     * @param ?string $nohalt 'nohalt': an SQL error returns false and does not end the request (as in Metabase)
      * @return false|int - number of affected rows (useful for INSERT/UPDATE/DELETE) or false on problem
     */
-    public static function sql($query, $where = null): false|int
+    public static function sql($query, $where = null, ?string $nohalt = null): false|int
     {
         $db = getDB();
         $query .= is_array($where) ? ' ' . self::makeWhere($where) : '';
-        $ret = $db->query($query) ? $db->affected_rows() : false;
+        $done = ($nohalt === 'nohalt') ? $db->query_halt($query, 'no') : $db->query($query);
+        $ret  = $done ? $db->affected_rows() : false;
         freeDB($db);
         return $ret;
     }

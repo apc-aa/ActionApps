@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Optimize;
 
-use AA\Cache\PageCache;
 use AA\Optimize\CheckPagecacheInvalidation;
 use AA\Optimize\Finding;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -52,20 +51,28 @@ final class CheckPagecacheInvalidationTest extends TestCase
 
     public function test_assessMarks_nothing_logged_is_no_finding(): void
     {
-        $this->assertNull(CheckPagecacheInvalidation::assessMarks([]));
+        $this->assertNull(CheckPagecacheInvalidation::assessMarks(null));
+        $this->assertNull(CheckPagecacheInvalidation::assessPasses(null));
     }
 
-    public function test_assessMarks_tells_on_how_many_days_and_when(): void
+    /** @return array<string, array{string, string}>  method, key of the finding */
+    public static function logged(): array
     {
-        $finding = CheckPagecacheInvalidation::assessMarks([
-            ['selector' => 'mark', 'days' => '3', 'first' => '1800000000', 'last' => '1800200000', 'params' => 'M=aa'],
-        ]);
+        return ['a mark not written' => ['assessMarks', 'marks'], 'pages stored faster than deleted' => ['assessPasses', 'passes']];
+    }
+
+    #[DataProvider('logged')]
+    public function test_a_logged_failure_tells_on_how_many_days_and_when(string $method, string $key): void
+    {
+        $finding = CheckPagecacheInvalidation::$method(['selector' => 'x', 'days' => '3', 'first' => '1800000000', 'last' => '1800200000', 'params' => 'M=aa']);
 
         $this->assertSame(Finding::WARNING, $finding->severity);
+        $this->assertSame($key, $finding->key);
         $this->assertSame(3, $finding->count);
         $this->assertSame(1800000000, $finding->since);
         $this->assertSame(1800200000, $finding->last);
         $this->assertStringContainsString('3 days', $finding->title);
+        $this->assertNotSame('', $finding->advice);
     }
 
     public function test_is_a_cheap_cache_check(): void

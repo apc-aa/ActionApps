@@ -10,9 +10,10 @@ use AA\Util\LogOnce;
 
 /** What the page cache needs to keep a page made of old data out. A page is not stored when one of its
  *  slices was invalidated after its render began, so the time of the invalidation must get written (by
- *  the database server's clock - the web servers' clocks play no role there). The nightly cleanup of
- *  pages changed by a date (PagecacheDateSweep) compares times written by the web servers, so their
- *  clocks must roughly agree. Both fail without anything to see: an old page just stays until it expires.
+ *  the database server's clock - the web servers' clocks need not agree for that), and the delete of
+ *  the slice's pages must not be outrun by new ones. The nightly cleanup of pages changed by a date
+ *  (PagecacheDateSweep) compares times written by the web servers, so their clocks must roughly agree.
+ *  All of it fails without anything to see: an old page just stays until it expires.
  */
 class CheckPagecacheInvalidation extends AbstractOptimize
 {
@@ -52,9 +53,11 @@ class CheckPagecacheInvalidation extends AbstractOptimize
         // the database server is the clock every web server of the database can be compared with
         $db_now = DB_AA::select1('now', 'SELECT ' . PageCache::DB_NOW . ' AS now');
         $here   = microtime(true);   // read right away - a later query would count as this server being ahead
+        $log    = array_column(LogOnce::recent(PageCache::MARK_FAILED_EVENT, now() - self::WINDOW_SECONDS), null, 'selector');
         return array_values(array_filter([
             is_numeric($db_now) ? self::assessClock($here - (float) $db_now) : null,
-            self::assessMarks(LogOnce::recent(PageCache::MARK_FAILED_EVENT, now() - self::WINDOW_SECONDS)),
+            self::assessMarks($log['mark'] ?? null),
+            self::assessPasses($log['passes'] ?? null),
         ]));
     }
 
@@ -75,21 +78,37 @@ class CheckPagecacheInvalidation extends AbstractOptimize
         );
     }
 
-    /** @param list<array{selector:string, days:string, first:string, last:string, params:string}> $rows LogOnce::recent() */
-    public static function assessMarks(array $rows): ?Finding
+    /** @param ?array{selector:string, days:string, first:string, last:string, params:string} $row LogOnce::recent() */
+    public static function assessMarks(?array $row): ?Finding
     {
-        if (!$rows) {
+        if (!$row) {
             return null;
         }
-        $days = (int) max(array_column($rows, 'days'));
         return new Finding(
             Finding::WARNING,
-            _m('The time of a page cache invalidation could not be written on %1 days of the last 30', [$days]),
-            count: $days,
-            since: (int) min(array_column($rows, 'first')),
+            _m('The time of a page cache invalidation could not be written on %1 days of the last 30', [(int) $row['days']]),
+            count: (int) $row['days'],
+            since: (int) $row['first'],
             advice: _m('The database refused the row twice in a row, usually a lock wait on the pagecache table. A page rendered while its slice was changing may then be stored from the old data and served until it expires.'),
             key: 'marks',
-            last: (int) max(array_column($rows, 'last')),
+            last: (int) $row['last'],
+        );
+    }
+
+    /** @param ?array{selector:string, days:string, first:string, last:string, params:string} $row LogOnce::recent() */
+    public static function assessPasses(?array $row): ?Finding
+    {
+        if (!$row) {
+            return null;
+        }
+        return new Finding(
+            Finding::WARNING,
+            _m('An invalidation of the page cache was outrun by newly stored pages on %1 days of the last 30', [(int) $row['days']]),
+            count: (int) $row['days'],
+            since: (int) $row['first'],
+            advice: _m('While the pages of a slice were being deleted, new ones were stored, three times in a row. One of them may be made of an old part and stay until it expires. Deleting takes too long - look at the size of the pagecache table and at the load of the database.'),
+            key: 'passes',
+            last: (int) $row['last'],
         );
     }
 }

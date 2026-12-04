@@ -149,8 +149,8 @@ namespace Tests\Unit\Cache {
                 'a render begun right after the mark'      => [$margin + 0.1, 0.05, false],
                 'the clock of the request went back'       => [$margin + 0.01, -3.0, false],
                 '... which does not shorten the margin'    => [$margin, -3.0, true],
-                // a mark with the tag as its content, written before the times were precise, reads as 1970
-                'a mark of the older form'                 => [1_800_000_000.0, 5.0, false],
+                // content that is no time (the tag, as a development version wrote it) reads as 1970
+                'a mark without a time'                    => [1_800_000_000.0, 5.0, false],
             ];
         }
 
@@ -175,14 +175,13 @@ namespace Tests\Unit\Cache {
         {
             $mark = PageCache::markId('M=' . self::SLICE);
             RecordingDb::$answer = static fn(string $sql): array => match (true) {
-                str_starts_with($sql, 'SELECT ' . PageCache::DB_NOW . ' AS now')       => [['now' => '1800000000.250000']],
                 str_starts_with($sql, self::ASK_AGE) && str_contains($sql, $mark) => [['age' => '0.004000']],
                 str_starts_with($sql, self::ASK_AGE)                              => [['age' => null]],
                 default                                                           => [],
             };
             $cache = new PageCache(600);
             $cache->invalidateFor(self::SLICE);
-            $this->assertSame(1, RecordingDb::count('REPLACE INTO `pagecache`'));
+            $this->assertSame(1, RecordingDb::count("INSERT INTO `pagecache` (`id`, `content`, `stored`, `flag`) VALUES ('$mark'"));
             $sent = count(RecordingDb::$log);
 
             $this->assertFalse($cache->store('page1', 'content', new CacheStr2find([self::SLICE]), true));
