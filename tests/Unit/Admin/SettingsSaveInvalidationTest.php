@@ -49,6 +49,14 @@ final class SettingsSaveInvalidationTest extends TestCase
         $this->assertMatchesRegularExpression('~if \(\$saved_id !== \'\'\) \{\s+AA::Pagecache\(\)->invalidateFor\(\$saved_id\);~', $src);
     }
 
+    /** the settings object of a slice is saved also by a form sent without add/update */
+    public function test_slice_invalidates_after_settings_saved_without_update(): void
+    {
+        $src = self::source('include/slicedit.php');
+        // four spaces: the level of the function body, outside the add/update block
+        $this->assertMatchesRegularExpression('~\n    if \(\$slice_id && \(\$add \|\| \$update \|\| !empty\(\$_POST\[\'aa\'\]\)\)\) \{[^\n]*\n        AA::Pagecache\(\)->invalidateFor\(\$slice_id\);~', $src);
+    }
+
     private static function source(string $file): string
     {
         return (string) file_get_contents(dirname(__DIR__, 3) . '/' . $file);
