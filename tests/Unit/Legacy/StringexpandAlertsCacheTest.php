@@ -109,13 +109,15 @@ namespace Tests\Unit\Legacy {
             $this->assertStringContainsString('if (!$nocache and $cache_sids) {', $src, 'and nothing is stored');
         }
 
-        /** jsview.php and the listing of slice.php build their keys the same way */
-        public function test_jsview_and_slice_listing_skip_the_cache_read_too(): void
+        /** jsview.php, discussion.php and the listing of slice.php build their keys the same way */
+        public function test_jsview_discussion_and_slice_listing_skip_the_cache_read_too(): void
         {
-            $jsview = (string) file_get_contents(dirname(__DIR__, 3) . '/jsview.php');
-            $bypass = strpos($jsview, "if (AA_Stringexpand_Alerts::actsOn(\$_GET)) {\n    \$nocache |= 1;");
-            $this->assertNotFalse($bypass);
-            $this->assertLessThan(strpos($jsview, 'AA::Pagecache()->getPage($cache_key, $nocache & 1)'), $bypass);
+            foreach (['jsview.php', 'discussion.php'] as $script) {
+                $src    = (string) file_get_contents(dirname(__DIR__, 3) . "/$script");
+                $bypass = strpos($src, "if (AA_Stringexpand_Alerts::actsOn(\$_GET)) {\n    \$nocache |= 1;");
+                $this->assertNotFalse($bypass, $script);
+                $this->assertLessThan(strpos($src, 'AA::Pagecache()->getPage($cache_key, $nocache & 1)'), $bypass, $script);
+            }
 
             $itemview = (string) file_get_contents(dirname(__DIR__, 3) . '/include/itemview.php');
             $this->assertStringContainsString("!AA_Stringexpand_Alerts::actsOn(\$_GET) && (\$res = AA::Pagecache()->get(\$key))", $itemview);
