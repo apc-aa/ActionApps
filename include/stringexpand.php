@@ -3972,7 +3972,8 @@ class AA_Stringexpand_Oitem extends AA_Stringexpand {
     function additionalCacheParam(array $params= []): string
     {
         // if we use {var} in the code, we can't cache the result based on the parameters only
-        return str_contains($params[1], '{var:') ? mt_rand() : '';
+        // (the format is the third parameter here: type, ids, format)
+        return str_contains((string) ($params[2] ?? ''), '{var:') ? mt_rand() : '';
     }
 
     /**
