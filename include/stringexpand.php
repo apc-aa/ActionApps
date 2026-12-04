@@ -1298,7 +1298,7 @@ class   AA_Stringexpand_Livesearch extends AA_Stringexpand_Nevercache {
                   <input type=search class=itemsearch name=itemsearch oninput=\"AA__liveSearch('$id', '$view_param', '$def')\" placeholder=\"$placeholder\"><i class=aa-utiltag></i>
                 </form>
               </header>
-              <section class=itemgroup onkeydown=AA__Keynavigate>";
+              <section class=itemgroup onkeydown=\"AA__Keynavigate(event)\">";
         $ret .= ($default === '-') ? '' : AA::Un("{view.php?vid=". str_replace('AA_LS_QUERY', $def, $view_param). "}");
         $ret .= "      </section>
             </article>";
