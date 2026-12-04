@@ -85,11 +85,11 @@
 .aa-import-acts button { min-width: 11em; }
 .aa-import-lastly { color: var(--import-muted); overflow-wrap: anywhere; }
 .aa-import-lastly strong { color: var(--clr-dark); font-weight: 600; }
-:is(.aa-import-actions, .aa-import-mapacts, .aa-import-savebar) button.aa-import-primary { padding: 0.5em 1.6em; background-color: var(--clr-dark); color: var(--clr-body); border: 1px solid var(--clr-dark); }
-:is(.aa-import-actions, .aa-import-mapacts, .aa-import-savebar) button.aa-import-primary:hover:not(:disabled) { background-color: var(--clr-text-accent); border-color: var(--clr-text-accent); }
+:is(.aa-import-actions, .aa-import-mapacts) button.aa-import-primary { padding: 0.5em 1.6em; background-color: var(--clr-dark); color: var(--clr-body); border: 1px solid var(--clr-dark); }
+:is(.aa-import-actions, .aa-import-mapacts) button.aa-import-primary:hover:not(:disabled) { background-color: var(--clr-text-accent); border-color: var(--clr-text-accent); }
 :is(.aa-import-actions, .aa-import-mapacts, .aa-import-addfield) button.aa-import-quiet { background: transparent; color: var(--clr-text-accent); border: 1px solid var(--clr-text-accent); }
 :is(.aa-import-actions, .aa-import-mapacts, .aa-import-addfield) button.aa-import-quiet:hover:not(:disabled) { background: var(--clr-basic); color: var(--clr-dark); }
-:is(.aa-import-actions, .aa-import-adopt, .aa-import-mapacts, .aa-import-savebar) button:disabled { cursor: not-allowed; background-color: var(--clr-basic-light); color: var(--import-muted); border: 1px dashed var(--clr-basic-darker); }
+:is(.aa-import-actions, .aa-import-adopt, .aa-import-mapacts) button:disabled, :is(.aa-import-settings, .aa-import-mapform) .aa-tab-buttons input:disabled { cursor: not-allowed; background-color: var(--clr-basic-light); color: var(--import-muted); border: 1px dashed var(--clr-basic-darker); }
 :is(.aa-import-actions, .aa-import-adopt, .aa-import-mapacts) button:focus-visible { outline: 2px solid var(--clr-dark); outline-offset: 2px; }
 .aa-import-more { margin-top: 0.6em; }
 .aa-import-more > summary, .aa-import-older > summary { cursor: pointer; display: list-item; padding: 0.4em 0; border: 0; background: none; color: var(--clr-text-accent); }
@@ -183,9 +183,6 @@
 .aa-import-row .aa-import-more { margin-top: 0.3em; }
 .aa-import-row .aa-import-sub { margin-top: 0.4em; }
 .aa-import-settings { margin: 0; }
-.aa-import-savebar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6em 1.4em; padding: 0.9em 0 0; border-top: 1px solid var(--clr-border); }
-.aa-import-savebar button { flex: none; }
-.aa-import-savebar .aa-import-sub { flex: 1 1 24em; margin: 0; }
 
 /* mapping form */
 .aa-import-origin { margin: 0.4em 0; color: var(--import-muted); }

@@ -355,8 +355,9 @@ final class DetailConfig
         return '<form method="post" action="' . safe(DetailPage::urlOf($this->def, ['tab' => 'source'])) . '" class="aa-import-settings" data-aa-confirm="' . safe($confirm) . '">'
             . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'settings') . DetailPage::hiddenInput('source', $type) . DetailPage::hiddenInput('stored', Service::settingsHash($this->def))
             . $note . $fields
-            . '<div class="aa-import-savebar">' . DetailPage::button($button, $why, ['class' => 'aa-button-run aa-import-primary'])
-            . '<p class="aa-import-sub">' . $what . '</p></div>' . DetailPage::whyHtml($why)
+            // one bar: the form asks before it is sent, and Ctrl+S with two bars would ask twice
+            . DetailPage::saveButtonsHtml($button, $why, DetailPage::urlOf($this->def, ['tab' => 'source']))
+            . '<p class="aa-import-sub">' . $what . '</p>' . DetailPage::whyHtml($why)
             . '</form>';
     }
 

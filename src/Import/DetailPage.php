@@ -1333,6 +1333,35 @@ final class DetailPage
         return htmltag('button', safe($label), $attr);
     }
 
+    /**
+     * The saving buttons as the forms of the administration have them: the save with Ctrl+S, and Cancel,
+     * which shows the page again as it is stored. A save that is off ($why) is a plain disabled button -
+     * no shortcut leads to it.
+     * @param array<string, array{value: string, why?: string, form?: string}> $more other submit buttons of
+     *        the bar by name; "form" = the id of the form the button sends instead of the one it stands in
+     * @param string $prefix of the ids when a page has two bars; 'top' = the bar stays in the window while the form scrolls
+     */
+    public static function saveButtonsHtml(string $label, string $why, string $cancelUrl, array $more = [], string $prefix = ''): string
+    {
+        // every key the helper reads, so that it meets no undefined one
+        $blank   = ['title' => '', 'type' => '', 'value' => '', 'js' => '', 'url' => '', 'accesskey' => '', 'add' => ''];
+        $off     = static fn(string $why): string => ($why === '') ? '' : ' disabled';
+        $buttons = ($why === '')
+            ? ['update' => ['value' => $label] + $blank]
+            : ['save' => ['type' => 'submit', 'value' => $label, 'title' => $why, 'add' => $off($why)] + $blank];
+        $buttons['cancel'] = ['url' => $cancelUrl] + $blank;
+        foreach ($more as $name => $b) {
+            $buttons[$name] = [
+                'type'  => 'submit',
+                'value' => $b['value'],
+                'title' => $b['why'] ?? '',
+                'add'   => (isset($b['form']) ? ' form="' . safe($b['form']) . '"' : '') . $off($b['why'] ?? ''),
+                'once'  => true,
+            ] + $blank;
+        }
+        return getFrmInputButtons($buttons, false, $prefix);
+    }
+
     // ------------------------------------------------------------ runs parts
 
     /** the ids of the details let a refreshed page keep them open

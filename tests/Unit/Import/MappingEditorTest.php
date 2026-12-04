@@ -526,7 +526,8 @@ final class MappingEditorTest extends TestCase
     {
         foreach ([4, 70] as $fields) {
             self::bigSlice($fields);
-            $controls = self::controls(self::form());
+            // the buttons of the bar under it carry no value of the mapping
+            $controls = array_filter(self::controls(self::form()), static fn(\DOMElement $el): bool => !in_array($el->getAttribute('type'), ['submit', 'button'], true));
             $this->assertSame('end', end($controls)?->getAttribute('name'), "$fields fields");
         }
     }
@@ -1249,9 +1250,16 @@ final class MappingEditorTest extends TestCase
 
     private static function submit(string $html, string $label): \DOMElement
     {
-        foreach (self::dom($html)->getElementsByTagName('button') as $button) {
+        $dom = self::dom($html);
+        foreach ($dom->getElementsByTagName('button') as $button) {
             if (trim($button->textContent) === $label) {
                 return $button;
+            }
+        }
+        // the saving buttons are inputs, the save with its shortcut in the label
+        foreach ($dom->getElementsByTagName('input') as $input) {
+            if (($input->getAttribute('type') === 'submit') && (trim(str_replace('[^S]', '', $input->getAttribute('value'))) === $label)) {
+                return $input;
             }
         }
         throw new \LogicException("No button $label");

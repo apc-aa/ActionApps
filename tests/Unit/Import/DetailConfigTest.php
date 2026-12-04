@@ -754,6 +754,20 @@ final class DetailConfigTest extends TestCase
         $this->assertSame('1', $stored['active'] ?? null);
     }
 
+    /** the save of the settings is the button of the other forms of the administration - Ctrl+S, sent once -
+     *  with Cancel back to the tab; one bar, since the form asks before it is sent */
+    public function test_settings_saveButtonsOfTheAdministration(): void
+    {
+        self::definition(['source' => 'core:csvurl']);
+        self::perms(PS_FEEDING, PS_FEEDING);
+
+        $html = self::config()->settingsHtml();
+        $save = self::submit($html, 'Save the settings');
+        $this->assertSame(['update', 'S', 'btn-l aa-once'], [$save->getAttribute('name'), $save->getAttribute('accesskey'), $save->getAttribute('class')]);
+        $this->assertSame(1, substr_count($html, 'class="aa-tab-buttons"'));
+        $this->assertMatchesRegularExpression('~<input type="button" name="cancel"[^>]* data-url="[^"]*tab=source"~', $html);
+    }
+
     public function test_settings_noOtherSourceToPick(): void
     {
         $root = sys_get_temp_dir() . '/aa-detailconfig-' . getmypid();
@@ -1166,9 +1180,16 @@ final class DetailConfigTest extends TestCase
 
     private static function submit(string $html, string $label): \DOMElement
     {
-        foreach (self::dom($html)->getElementsByTagName('button') as $button) {
+        $dom = self::dom($html);
+        foreach ($dom->getElementsByTagName('button') as $button) {
             if (trim($button->textContent) === $label) {
                 return $button;
+            }
+        }
+        // the saving buttons are inputs, the save with its shortcut in the label
+        foreach ($dom->getElementsByTagName('input') as $input) {
+            if (($input->getAttribute('type') === 'submit') && (trim(str_replace('[^S]', '', $input->getAttribute('value'))) === $label)) {
+                return $input;
             }
         }
         throw new \LogicException("No button $label");
