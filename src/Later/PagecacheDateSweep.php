@@ -78,8 +78,6 @@ use AA_Slice;
  *  - a fragment cached at DB level for CACHE_TTL ({dictionary:...} pairs) can be
  *    stale when a page is rendered after the transition but before the sweep
  *  - a render taking longer than SETTLE is stored past the bound and survives
- *  - a render that read the slice before an item was created and is stored after
- *    the creation invalidated the slice lacks the item - as after any other write
  *  - post_date is set on insert only; an edit or import moving it past a pending
  *    publish / expiry date hides that transition from the sweep
  *

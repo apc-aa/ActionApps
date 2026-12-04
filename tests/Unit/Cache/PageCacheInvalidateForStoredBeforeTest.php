@@ -149,10 +149,11 @@ final class PageCacheInvalidateForStoredBeforeTest extends TestCase
     {
         $src = file_get_contents(self::SOURCE);
         $this->assertIsString($src);
-        $body = substr($src, (int) strpos($src, 'function invalidateFor'));
+        $this->assertStringContainsString("function invalidateFor(\$strings, \$type = 'M', ?int \$stored_before = null): int", $src, 'optional third parameter, count returned');
+        // the lookup itself: invalidateFor() runs it at once, or after the commit of the open transaction
+        $body = substr($src, (int) strpos($src, 'function invalidateTags'));
         $body = substr($body, 0, (int) strpos($body, "\n    }"));
 
-        $this->assertStringContainsString('?int $stored_before = null): int', $body, 'optional third parameter, count returned');
         $this->assertStringContainsString('SELECT pagecache_id FROM pagecache_str2find', $body, 'the unbounded branch is unchanged');
         $this->assertStringContainsString('JOIN pagecache p ON p.id = s.pagecache_id', $body, 'the bound needs pagecache.stored');
         $this->assertStringContainsString("['p.stored', \$stored_before, '<']", $body, 'strict: a page stored at the bound was rendered after the transition');

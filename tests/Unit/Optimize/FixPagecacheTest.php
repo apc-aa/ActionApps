@@ -25,6 +25,7 @@ namespace {
 
 namespace Tests\Unit\Optimize {
 
+    use AA\Cache\PageCache;
     use AA\Optimize\FixPagecache;
     use PHPUnit\Framework\TestCase;
     use Tests\Unit\Legacy\Fixtures\RecordingDb;
@@ -53,6 +54,17 @@ namespace Tests\Unit\Optimize {
         {
             $GLOBALS['spareDBs'] = [];
             RecordingDb::reset();
+        }
+
+        /** the mark of a slice's last invalidation is a pagecache row without tags by design */
+        public function test_invalidation_marks_are_not_pages_without_tags(): void
+        {
+            (new FixPagecache())->repair4ids(['p:untagged']);
+
+            $lookup = array_values(array_filter(RecordingDb::$log, static fn(string $sql): bool => str_starts_with($sql, 'SELECT pagecache.*')));
+            $this->assertCount(1, $lookup);
+            $this->assertStringContainsString('pagecache_str2find.id IS NULL', $lookup[0]);
+            $this->assertMatchesRegularExpression('/\(pagecache\.flag IS NULL\s+OR pagecache\.flag <> ' . PageCache::FLAG_INVALIDATED . '\)/', $lookup[0]);
         }
 
         public function test_repair4ids_removes_both_kinds_and_counts_them(): void

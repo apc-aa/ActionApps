@@ -256,6 +256,159 @@ final class DbAaTransactionTest extends TestCase
         $this->assertCount(1, $GLOBALS['spareDBs'], 'the caller keeps its handle - it does not go to the pool');
         $this->assertNotSame($kept, $GLOBALS['spareDBs'][0]);
     }
+
+    // --- afterCommit() ------------------------------------------------------
+
+    public function test_afterCommit_outside_a_transaction_runs_at_once(): void
+    {
+        $ran = 0;
+        DB_AA::afterCommit(static function () use (&$ran): void {
+            $ran++;
+        });
+
+        $this->assertSame(1, $ran);
+        $this->assertFalse(DB_AA::waitsForCommit(''));
+    }
+
+    public function test_afterCommit_inside_runs_after_the_commit_on_a_free_handle(): void
+    {
+        DB_AA::transaction(static function (): void {
+            DB_AA::afterCommit(static function (): void {
+                Assert::assertFalse(DB_AA::inTransaction(), 'the work is not part of the block');
+                $db = getDB();
+                $db->query('AFTER');
+                freeDB($db);
+            });
+            $db = getDB();
+            $db->query('INSIDE');
+            freeDB($db);
+        });
+
+        $this->assertSame(['begin', 'INSIDE', 'commit', 'AFTER'], FakeDb::$log);
+        $this->assertCount(1, $GLOBALS['spareDBs']);
+    }
+
+    public function test_afterCommit_is_dropped_by_a_rollback(): void
+    {
+        $ran = 0;
+        try {
+            DB_AA::transaction(static function () use (&$ran): void {
+                DB_AA::afterCommit(static function () use (&$ran): void {
+                    $ran++;
+                });
+                throw new RuntimeException('boom');
+            });
+        } catch (RuntimeException) {
+            // expected
+        }
+        $this->assertSame(0, $ran);
+
+        // and it does not come back with the next transaction
+        DB_AA::transaction(static fn() => null);
+        $this->assertSame(0, $ran);
+    }
+
+    public function test_afterCommit_is_dropped_by_a_failed_commit(): void
+    {
+        FakeDb::$commit_fails = true;
+        $ran = 0;
+        try {
+            DB_AA::transaction(static function () use (&$ran): void {
+                DB_AA::afterCommit(static function () use (&$ran): void {
+                    $ran++;
+                });
+            });
+        } catch (TransactionFailed) {
+            // expected
+        }
+        $this->assertSame(0, $ran);
+    }
+
+    public function test_afterCommit_of_a_nested_call_waits_for_the_outer_commit(): void
+    {
+        DB_AA::transaction(static function (): void {
+            DB_AA::transaction(static function (): void {
+                DB_AA::afterCommit(static function (): void {
+                    FakeDb::$log[] = 'after';
+                });
+            });
+            FakeDb::$log[] = 'outer goes on';
+        });
+
+        $this->assertSame(['begin', 'outer goes on', 'commit', 'after'], FakeDb::$log);
+    }
+
+    public function test_afterCommit_same_key_runs_once_the_last_one(): void
+    {
+        $ran = [];
+        DB_AA::transaction(static function () use (&$ran): void {
+            foreach (['first', 'second'] as $name) {
+                DB_AA::afterCommit(static function () use (&$ran, $name): void {
+                    $ran[] = $name;
+                }, 'cache:a');
+            }
+            DB_AA::afterCommit(static function () use (&$ran): void {
+                $ran[] = 'other key';
+            }, '17');     // a numeric key must not meet the unkeyed ones
+            DB_AA::afterCommit(static function () use (&$ran): void {
+                $ran[] = 'no key';
+            });
+            DB_AA::afterCommit(static function () use (&$ran): void {
+                $ran[] = 'no key again';
+            });
+        });
+
+        $this->assertSame(['second', 'other key', 'no key', 'no key again'], $ran);
+    }
+
+    public function test_waitsForCommit_tells_the_keys_of_the_open_transaction(): void
+    {
+        $seen = [];
+        DB_AA::transaction(static function () use (&$seen): void {
+            $seen[] = DB_AA::waitsForCommit('cache:');
+            DB_AA::afterCommit(static fn() => null, 'cache:a');
+            $seen[] = DB_AA::waitsForCommit('cache:');
+            $seen[] = DB_AA::waitsForCommit('mail:');
+        });
+        $seen[] = DB_AA::waitsForCommit('cache:');
+
+        $this->assertSame([false, true, false, false], $seen);
+    }
+
+    public function test_afterCommit_failure_does_not_fail_the_committed_block(): void
+    {
+        $log = ini_set('error_log', '/dev/null');   // the failure is written there
+        try {
+            $ran = [];
+            $ret = DB_AA::transaction(static function () use (&$ran): string {
+                DB_AA::afterCommit(static fn() => throw new RuntimeException('cache down'));
+                DB_AA::afterCommit(static function () use (&$ran): void {
+                    $ran[] = 'the next one';
+                });
+                return 'stored';
+            });
+        } finally {
+            ini_set('error_log', (string) $log);
+        }
+
+        $this->assertSame('stored', $ret);
+        $this->assertSame(['the next one'], $ran);
+        $this->assertSame(['begin', 'commit'], FakeDb::$log);
+    }
+
+    public function test_afterCommit_without_a_transaction_available_runs_at_once(): void
+    {
+        FakeDb::$begin_fails = true;
+        $order = [];
+        DB_AA::transaction(static function () use (&$order): void {
+            DB_AA::afterCommit(static function () use (&$order): void {
+                $order[] = 'work';
+            });
+            $order[] = 'block goes on';
+        });
+
+        $this->assertSame(['work', 'block goes on'], $order);
+    }
 }
 
 /** Stands in for a DB_PDO handle; records what was asked of it. Never connects. */

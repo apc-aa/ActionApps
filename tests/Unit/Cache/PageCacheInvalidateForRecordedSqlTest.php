@@ -27,6 +27,7 @@ namespace {
 namespace Tests\Unit\Cache {
 
     use AA\Cache\PageCache;
+    use AA\IO\DB\DB_AA;
     use PHPUnit\Framework\TestCase;
     use Tests\Unit\Legacy\Fixtures\RecordingDb;
 
@@ -34,11 +35,13 @@ namespace Tests\Unit\Cache {
      * The real PageCache::invalidateFor() executed against a recording DB handle:
      * pins the SQL the optional $stored_before bound emits (JOIN on pagecache,
      * strict `<`), that the key list is deduplicated and counted, and that the
-     * unbounded call still issues the historical statement.
+     * unbounded call still issues the historical statement - after the mark of the
+     * invalidation - and that inside a transaction all of it waits for the commit.
      */
     final class PageCacheInvalidateForRecordedSqlTest extends TestCase
     {
         private const SLICE = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+        private const OTHER = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
 
         public static function setUpBeforeClass(): void
         {
@@ -128,7 +131,137 @@ namespace Tests\Unit\Cache {
             $deleted = (new PageCache(10800))->invalidateFor(self::SLICE);
 
             $this->assertSame(1, $deleted);
-            $this->assertSame("SELECT pagecache_id FROM pagecache_str2find WHERE str2find = 'M=" . self::SLICE . "'", RecordingDb::$log[0]);
+            $this->assertSame("SELECT pagecache_id FROM pagecache_str2find WHERE str2find = 'M=" . self::SLICE . "'", RecordingDb::$log[1]);
+        }
+
+        /** a render that read the old data stores its page after the lookup - store() must find the mark by then */
+        public function test_unbounded_invalidation_marks_the_tag_before_it_looks_the_pages_up(): void
+        {
+            $before = time();
+            (new PageCache(10800))->invalidateFor(self::SLICE);
+
+            $tag = 'M=' . self::SLICE;
+            $this->assertMatchesRegularExpression(
+                "/^REPLACE INTO `pagecache` \\(`id`,`content`,`stored`,`flag`\\) VALUES \\('" . PageCache::markId($tag) . "','" . $tag . "',(\\d+)," . PageCache::FLAG_INVALIDATED . "\\)$/",
+                RecordingDb::$log[0],
+            );
+            preg_match('/,(\d+),\d+\)$/', RecordingDb::$log[0], $m);
+            $this->assertGreaterThanOrEqual($before, (int) $m[1]);
+            $this->assertStringStartsWith('SELECT pagecache_id FROM pagecache_str2find', RecordingDb::$log[1]);
+        }
+
+        public function test_each_tag_gets_its_mark(): void
+        {
+            (new PageCache(10800))->invalidateFor([self::SLICE, self::OTHER]);
+
+            $this->assertSame(2, RecordingDb::count('REPLACE INTO `pagecache`'));
+            $this->assertStringContainsString("'" . PageCache::markId('M=' . self::OTHER) . "'", RecordingDb::$log[1]);
+            $this->assertNotSame(PageCache::markId('M=' . self::SLICE), PageCache::markId('M=' . self::OTHER));
+            $this->assertSame(32, strlen(PageCache::markId('M=' . self::SLICE)), 'fits pagecache.id');
+        }
+
+        /** an import stores hundreds of items of one slice a second - the mark is one row with a time in seconds */
+        public function test_the_same_tag_is_marked_once_a_second(): void
+        {
+            $cache = new PageCache(10800);
+            for ($i = 0; $i < 5; $i++) {
+                $cache->invalidateFor(self::SLICE);
+            }
+
+            $this->assertSame(5, RecordingDb::count('SELECT pagecache_id FROM pagecache_str2find'), 'the pages are looked up every time');
+            $this->assertLessThanOrEqual(2, RecordingDb::count('REPLACE INTO `pagecache`'), 'two when the second changed meanwhile');
+        }
+
+        /** the purge of expired rows picks its newest old page - a mark has no tags to anchor the purge of the tags */
+        public function test_the_purge_does_not_anchor_on_a_mark(): void
+        {
+            PageCache::invalidateOlder(5000);
+
+            $this->assertMatchesRegularExpression('/^SELECT `id` FROM `pagecache` WHERE `stored` < 5000 AND \(flag IS NULL\s+OR flag <> ' . PageCache::FLAG_INVALIDATED . '\) ORDER BY `stored` DESC/', RecordingDb::$log[0]);
+        }
+
+        /** the date sweep asks only after the renders in flight had time to store - and a mark with every
+         *  run would keep pages of the slice out of the cache again and again */
+        public function test_bounded_invalidation_writes_no_mark(): void
+        {
+            (new PageCache(10800))->invalidateFor([self::SLICE], 'M', 2000);
+
+            $this->assertSame(0, RecordingDb::count('REPLACE'));
+        }
+
+        public function test_a_failed_mark_does_not_stop_the_invalidation(): void
+        {
+            RecordingDb::$fail_if = static fn(string $sql) => str_starts_with($sql, 'REPLACE') ? 'Lock wait timeout exceeded' : null;
+            RecordingDb::$answer  = static fn(string $sql) => [['pagecache_id' => 'k1']];
+
+            $this->assertSame(1, (new PageCache(10800))->invalidateFor(self::SLICE));
+            $this->assertSame(2, RecordingDb::count('DELETE'));
+        }
+
+        // --- inside DB_AA::transaction() ---
+
+        /** nobody else sees the change before the commit: a page rendered until then would be stored from
+         *  the old data after the invalidation */
+        public function test_inside_a_transaction_the_invalidation_waits_for_the_commit(): void
+        {
+            $cache  = new PageCache(10800);
+            $inside = null;
+            $ret    = DB_AA::transaction(static function () use ($cache, &$inside): int {
+                $ret    = $cache->invalidateFor(self::SLICE);
+                $inside = RecordingDb::$log;
+                return $ret;
+            });
+
+            $this->assertSame(0, $ret, 'nothing selected yet');
+            $this->assertSame(['BEGIN'], $inside, 'no statement of the cache inside the transaction');
+            $this->assertSame(1, RecordingDb::count('REPLACE INTO `pagecache`'));
+            $this->assertSame(1, RecordingDb::count('SELECT pagecache_id FROM pagecache_str2find'));
+        }
+
+        public function test_a_transaction_storing_many_items_of_a_slice_invalidates_it_once(): void
+        {
+            $cache = new PageCache(10800);
+            DB_AA::transaction(static function () use ($cache): void {
+                $cache->invalidateFor(self::SLICE);
+                $cache->invalidateFor([self::SLICE, self::OTHER]);
+                $cache->invalidateFor(self::SLICE);
+            });
+
+            $this->assertSame(2, RecordingDb::count('SELECT pagecache_id FROM pagecache_str2find'), 'one lookup per tag');
+            $this->assertSame(2, RecordingDb::count('REPLACE INTO `pagecache`'));
+        }
+
+        public function test_a_rolled_back_transaction_invalidates_nothing(): void
+        {
+            $cache = new PageCache(10800);
+            try {
+                DB_AA::transaction(static function () use ($cache): void {
+                    $cache->invalidateFor(self::SLICE);
+                    throw new \RuntimeException('the item was not stored');
+                });
+            } catch (\RuntimeException) {
+                // expected
+            }
+
+            $this->assertSame(['BEGIN', 'ROLLBACK'], RecordingDb::$log);
+        }
+
+        /** what the transaction changed is not invalidated yet - a cached row may be the one it replaces */
+        public function test_the_cache_is_not_read_while_an_invalidation_waits(): void
+        {
+            RecordingDb::$answer = static fn(string $sql) => [['stored' => time(), 'content' => 'cached', 'flag' => 0]];
+            $cache = new PageCache(10800);
+            $this->assertSame('cached', $cache->getById('k1'), 'sanity: read outside a transaction');
+
+            $seen = [];
+            DB_AA::transaction(static function () use ($cache, &$seen): void {
+                $seen[] = $cache->getById('k1');      // nothing waits yet
+                $cache->invalidateFor(self::SLICE);
+                $seen[] = $cache->getById('k1');
+            });
+            $seen[] = $cache->getById('k1');
+
+            $this->assertSame(['cached', false, 'cached'], $seen);
         }
 
         public function test_nothing_selected_issues_no_delete(): void
