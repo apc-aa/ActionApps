@@ -49,11 +49,16 @@ namespace Tests\Unit\Legacy {
             require_once __DIR__ . '/fixtures/store_fixtures.php';
         }
 
+        private ?AA_Perm $perm = null;
+        private ?PageCache $pagecache = null;
+
         protected function setUp(): void
         {
             RecordingDb::reset();
             $GLOBALS['spareDBs'] = [new RecordingDb()];
             self::$invalidated   = [];
+            $this->perm          = AA::$perm;
+            $this->pagecache     = (new \ReflectionProperty(AA::class, 'pagecache'))->getValue();
 
             $cache = new class extends PageCache {
                 public function invalidateFor($strings, $type = 'M', ?int $stored_before = null): int
@@ -75,8 +80,8 @@ namespace Tests\Unit\Legacy {
         protected function tearDown(): void
         {
             $GLOBALS['spareDBs'] = [];
-            AA::$perm            = null;
-            (new \ReflectionProperty(AA::class, 'pagecache'))->setValue(null, null);
+            AA::$perm            = $this->perm;
+            (new \ReflectionProperty(AA::class, 'pagecache'))->setValue(null, $this->pagecache);
             RecordingDb::reset();
         }
 
