@@ -1334,13 +1334,14 @@ function AA_SendWidgetAjax(base_id) {
     if (!valdiv) {
         return;
     }
+    // CodeMirror writes into its textarea on form submit - and we never submit, we serialize.
+    // CodWidget saves on every change, MflWidget does not, so flush them all first - before
+    // the validity check, which reads the textarea (a required one was empty until now).
+    AA_$$('.CodeMirror', valdiv).forEach(el => el.CodeMirror?.save());
     if (AA_$$('input, select, textarea, button', valdiv).some(el => !el.checkValidity())) {
         AA_StateChange(base_id, 'invalid');
         return;
     }
-    // CodeMirror writes into its textarea on form submit - and we never submit, we serialize.
-    // CodWidget saves on every change, MflWidget does not, so flush them all first.
-    AA_$$('.CodeMirror', valdiv).forEach(el => el.CodeMirror?.save());
 
     const data = AA__Serialize(valdiv) + '&inline=1&ret_code_enc=' + valdiv.getAttribute('data-aa-alias');
     AA_StateChange(base_id, 'updating');
@@ -1364,7 +1365,17 @@ function AA_ReloadAjaxResponse(id, responseText) {
     if (!el) {
         return;
     }
-    const items = (typeof responseText === 'string') ? JSON.parse(responseText) : responseText;
+    let   items = responseText;
+    if (typeof responseText === 'string') {
+        try {
+            items = JSON.parse(responseText);
+        } catch (e) {
+            // not JSON (a PHP warning printed before it): what was saved is not known,
+            // so SAVE is offered again instead of a loader which never ends
+            AA_StateChange(id, 'dirty');
+            return;
+        }
+    }
     let   res;
     let   i;
     let   scripts;
