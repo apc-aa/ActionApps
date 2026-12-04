@@ -709,7 +709,8 @@ class PageCache
     /** Removes the pages with the given keys and their tags.
      *  Tags go first: a page stored between the two DELETEs is then removed by the second one and
      *  at most its tags are left (store() of the key or invalidateOlder() sweeps them); a page
-     *  left without tags would outlive every invalidation until CACHE_TTL.
+     *  left without tags would outlive every invalidation until CACHE_TTL - accepted only when both
+     *  pages DELETEs fail or the request dies between the statements.
      *  Cvarset for 'nohalt': a failed invalidation must not stop the item save.
      * @param string|string[] $keys
      */
