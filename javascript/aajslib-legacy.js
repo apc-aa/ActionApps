@@ -17,7 +17,7 @@
 
 // AA__LEGACY is not a variable: merge_common_js.sh writes true (aa-jslib@1, the build with
 // Prototype) or false in its place. In aa-jslib@1 a few functions behave as they always did
-// in that version - its pages count on it; the minifier drops the branch a build does not use.
+// in that version - its pages count on it. The minifier of aa-jslib@2/@3 drops the branches of aa-jslib@1.
 
 // polyfills - will be removed when the incompatible browsers are not supported by its creator
 if (window.NodeList && !NodeList.prototype.forEach) { NodeList.prototype.forEach = Array.prototype.forEach; }
@@ -1311,8 +1311,8 @@ function AA_SendWidgetAjax(base_id) {
     if (!valdiv) {
         return;
     }
-    // CodeMirror writes into its textarea on form submit - and we never submit, we serialize.
-    // CodWidget saves on every change, MflWidget does not, so flush them all first - before
+    // CodeMirror 5 (a page loads it itself, AA widgets use <aa-code>) writes into its textarea
+    // on form submit - and we never submit, we serialize. So flush them all first - before
     // the validity check, which reads the textarea (a required one was empty until now).
     AA_$$('.CodeMirror', valdiv).forEach(el => el.CodeMirror?.save());
     if (AA_$$('input, select, textarea, button', valdiv).some(el => !el.checkValidity())) {

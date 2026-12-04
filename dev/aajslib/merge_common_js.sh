@@ -14,10 +14,11 @@
 # This only produces the readable build. What actually loads is the minified
 # file, so follow up with:
 #
-#   uglifyjs javascript/aajslib-jquery.js -c -m -o javascript/aajslib-jquery.min.js
-#   uglifyjs javascript/aajslib-legacy.js       -o javascript/aajslib-legacy.min.js
+#   uglifyjs javascript/aajslib-jquery.js -c directives=false -m -o javascript/aajslib-jquery.min.js
+#   uglifyjs javascript/aajslib-legacy.js                          -o javascript/aajslib-legacy.min.js
 #
-# (no -c -m for the legacy build: Prototype reads the names of function arguments
+# (directives=false: -c alone removes "use strict" and the library would run sloppy;
+# no -c -m for the legacy build: Prototype reads the names of function arguments
 # from the source) and bump AA_JS_VERSION in include/constants.php.
 #
 set -euo pipefail
