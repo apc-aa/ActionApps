@@ -12,6 +12,7 @@ use AA\Import\Registry;
 use AA\Import\Run;
 use AA\Import\RunCursor;
 use AA\Import\Service;
+use AA\Import\Source\CsvurlSource;
 use AA\Import\StreamState;
 use AA\IO\DB\DB_AA;
 use AA\IO\SourceRefused;
@@ -679,26 +680,24 @@ final class DetailConfigTest extends TestCase
         $this->assertStringNotContainsString('source=', $page->afterPost($outcome), 'the current source needs no pick');
     }
 
-    /** a new CSV import has no delimiter stored, which the grabber reads as a comma - the form shows the comma */
+    /** a new CSV import has no delimiter stored, which the grabber reads as a comma - the form shows the comma,
+     *  in a text field with the usual delimiters to choose from */
     public function test_settings_csvDelimiterShowsTheComma(): void
     {
         self::definition(['source' => 'core:csvurl']);
 
-        $select = null;
-        foreach (self::dom(self::config()->settingsHtml())->getElementsByTagName('select') as $el) {
-            $select = str_contains($el->getAttribute('name'), '[delimiter]') ? $el : $select;
+        $dom   = self::dom(self::config()->settingsHtml());
+        $input = null;
+        foreach ($dom->getElementsByTagName('input') as $el) {
+            $input = str_contains($el->getAttribute('name'), '[delimiter]') ? $el : $input;
         }
-        $this->assertNotNull($select);
-        $values   = [];
-        $selected = [];
-        foreach ($select->getElementsByTagName('option') as $option) {
-            $values[] = $option->getAttribute('value');
-            if ($option->hasAttribute('selected')) {
-                $selected[] = $option->getAttribute('value');
-            }
+        $this->assertNotNull($input);
+        $this->assertSame(['text', ','], [$input->getAttribute('type'), $input->getAttribute('value')]);
+        $presets = [];
+        foreach ($dom->getElementById($input->getAttribute('list'))?->getElementsByTagName('option') ?? [] as $option) {
+            $presets[] = $option->getAttribute('value');
         }
-        $this->assertSame([','], $selected);
-        $this->assertNotContains('other', array_map(static fn(\DOMElement $o): string => trim($o->textContent), iterator_to_array($select->getElementsByTagName('option'))), 'nothing to type another one into');
+        $this->assertSame([',', ';', '\t', '|', '~'], $presets);
 
         // the form sent back as shown changes nothing
         self::perms(PS_FEEDING, PS_FEEDING);
@@ -708,6 +707,33 @@ final class DetailConfigTest extends TestCase
         $def = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
         $this->assertSame('SAME', Service::changeSettings($def, 'core:csvurl', $settings + ['delimiter' => ','], AuthGetUid())->code);
         $this->assertSame('CHANGED', Service::changeSettings($def, 'core:csvurl', $settings + ['delimiter' => ';'], AuthGetUid())->code);
+    }
+
+    /** another delimiter can be typed: one character the CSV reader takes, or \t */
+    #[DataProvider('delimiters')]
+    public function test_settings_csvDelimiterTyped(string $delimiter, bool $taken): void
+    {
+        $settings = ['url' => 'https://example.org/data.csv', 'columns' => '{"Code": "relation........"}', 'key_column' => 'Code', 'delimiter' => $delimiter];
+        try {
+            CsvurlSource::fromSettings($settings);
+            $this->assertTrue($taken);
+        } catch (SourceRefused $e) {
+            $this->assertFalse($taken, $e->getMessage());
+            $this->assertSame('SETTINGS', $e->reason);
+        }
+    }
+
+    /** @return iterable<string, array{string, bool}> */
+    public static function delimiters(): iterable
+    {
+        yield 'a preset'            => [';', true];
+        yield 'the tab, as written' => ['\t', true];
+        yield 'another character'   => ['#', true];
+        yield 'blank = the comma'   => ['', true];
+        yield 'two characters'      => [';;', false];
+        yield 'the quote'           => ['"', false];
+        yield 'not one byte'        => ['§', false];
+        yield 'a space before it'   => [' ;', false];
     }
 
     /** a bool default on could never be switched off - blank is off, so it is neither shown nor taken as unchanged */

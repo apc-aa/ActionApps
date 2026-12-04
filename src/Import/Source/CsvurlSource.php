@@ -36,6 +36,9 @@ final class CsvurlSource extends AbstractSource implements Checkable, OneStream,
      */
     private const URL = '~^https?://[^\/?#@\s]+([\/?#]\S*)?(?![\s\S])~';
 
+    /** \t as the grabber takes a tab, or one printable ASCII character but the double quote */
+    private const DELIMITER = '/^(\\\\t|[!#-~])(?![\s\S])/';
+
     /** @param array<string, string> $columns column => field id */
     private function __construct(private readonly string $url, private readonly string $delimiter, private readonly array $columns, private readonly string $keyColumn) {}
 
@@ -59,12 +62,17 @@ final class CsvurlSource extends AbstractSource implements Checkable, OneStream,
         ];
     }
 
-    /** The delimiters of the CSV grabber, the comma shown for a blank one - as it is read - and without
-     *  "other": the form has no field to type another delimiter into. */
+    /**
+     * The delimiters of the CSV grabber are presets of a text field, so another character can be typed
+     * - one byte, fgetcsv() takes no other, and not the quote that encloses the values. A blank one is
+     * shown as the comma it is read as.
+     */
     private static function delimiterProperty(): AA_Property
     {
-        $property = CSV::getClassProperties()['delimiter'];
-        $property->setConstants(array_diff_key((array) $property->getConstants(), ['' => true]));
+        $presets  = array_diff_key((array) CSV::getClassProperties()['delimiter']->getConstants(), ['' => true]);
+        $property = new AA_Property('delimiter', _m('Delimiter of fields'), 'string', false, true, ['enum', $presets], false, _m('Choose one of the list or type another character.'));
+        // after the presets: as an enum they would refuse a typed character
+        $property->setValidator(['regexp', ['pattern' => self::DELIMITER, 'maxlength' => 2]]);
         return $property->setDefault(',');
     }
 

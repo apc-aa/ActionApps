@@ -8,6 +8,7 @@ use AA\Credential\Store;
 use AA\IO\SourceRefused;
 use AA\Later\BatchFailed;
 use AA\Widget\CodWidget;
+use AA\Widget\PreWidget;
 use AA\Widget\TxtWidget;
 use AA\Widget\Widget;
 
@@ -390,6 +391,9 @@ final class DetailConfig
                 $property = clone $property;
                 $property->content_type_switch_default = 0;
                 $widget   = new TxtWidget(['rows' => 6]);
+            } elseif ($property->getConstants() && !($validator instanceof \AA_Validate_Enum)) {
+                // constants that do not bind the value are presets of a text field: another value can be typed
+                $widget = new PreWidget(['const_arr' => $property->getConstants()]);
             }
             $form = new \AA_Form();
             $property->addPropertyFormrows($form, $widget);
