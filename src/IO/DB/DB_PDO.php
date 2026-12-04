@@ -32,8 +32,8 @@ class DB_PDO
     protected $Halt_On_Error = 'yes'; // "yes" (halt with message), "no" (ignore errors quietly), "report" (ignore error, but spit a warning)
 
     /** MariaDB/MySQL errors after which the server has rolled back the whole transaction, not the statement:
-     *  1213 deadlock, 1020 "Record has changed since last read" (innodb_snapshot_isolation, on by default
-     *  since MariaDB 11.8). A lock wait timeout (1205) takes back only its statement, unless
+     *  1213 deadlock, 1020 "Record has changed since last read" (innodb_snapshot_isolation, the default
+     *  of newer MariaDB). A lock wait timeout (1205) takes back only its statement, unless
      *  innodb_rollback_on_timeout is on. */
     private const LOSES_TRANSACTION = [1213, 1020];
 
