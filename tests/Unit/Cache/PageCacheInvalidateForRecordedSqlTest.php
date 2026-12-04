@@ -43,6 +43,9 @@ namespace Tests\Unit\Cache {
     {
         private const SLICE = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
         private const OTHER = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
+        /** the database server's clock, as PageCache::DB_NOW reads it */
+        private const DB_NOW  = '1800000000.250000';
+        private const ASK_NOW = 'SELECT UNIX_TIMESTAMP() + MICROSECOND(NOW(6)) / 1000000 AS now';
 
         public static function setUpBeforeClass(): void
         {
@@ -53,6 +56,38 @@ namespace Tests\Unit\Cache {
         {
             RecordingDb::reset();
             $GLOBALS['spareDBs'] = [new RecordingDb()];
+            self::database();
+        }
+
+        /** @param list<list<string>> $found the pages each lookup of an invalidation finds, the last one for all the later
+         *  @param ?callable         $then  runs with every lookup - the time the delete after it takes */
+        private static function database(array $found = [[]], ?string $now = self::DB_NOW, ?callable $then = null): void
+        {
+            $lookup = 0;
+            RecordingDb::$answer = static function (string $sql) use ($found, $now, $then, &$lookup): array {
+                if (str_starts_with($sql, self::ASK_NOW)) {
+                    return ($now === null) ? [] : [['now' => $now]];
+                }
+                if (!str_starts_with($sql, 'SELECT pagecache_id FROM pagecache_str2find')) {
+                    return [];
+                }
+                $then && $then();
+                $keys = $found[min($lookup++, count($found) - 1)];
+                return array_map(static fn(string $key): array => ['pagecache_id' => $key], $keys);
+            };
+        }
+
+        /** a cache whose clock the test moves */
+        private static function cache(): PageCache
+        {
+            return new class (10800) extends PageCache {
+                public float $now = 1000.0;
+
+                protected function clock(): float
+                {
+                    return $this->now;
+                }
+            };
         }
 
         protected function tearDown(): void
@@ -127,12 +162,12 @@ namespace Tests\Unit\Cache {
 
         public function test_unbounded_lookup_is_the_historical_statement(): void
         {
-            RecordingDb::$answer = static fn(string $sql) => [['pagecache_id' => 'k1']];
+            self::database([['k1']]);
 
             $deleted = (new PageCache(10800))->invalidateFor(self::SLICE);
 
             $this->assertSame(1, $deleted);
-            $this->assertSame("SELECT pagecache_id FROM pagecache_str2find WHERE str2find = 'M=" . self::SLICE . "'", RecordingDb::$log[1]);
+            $this->assertSame("SELECT pagecache_id FROM pagecache_str2find WHERE str2find = 'M=" . self::SLICE . "'", RecordingDb::$log[2]);
         }
 
         /** a render that read the old data stores its page after the lookup - store() must find the mark by then */
@@ -141,36 +176,109 @@ namespace Tests\Unit\Cache {
             $before = time();
             (new PageCache(10800))->invalidateFor(self::SLICE);
 
-            $tag = 'M=' . self::SLICE;
+            $this->assertStringStartsWith(self::ASK_NOW, RecordingDb::$log[0], 'the time of the mark is the database server\'s');
             $this->assertMatchesRegularExpression(
-                "/^REPLACE INTO `pagecache` \\(`id`,`content`,`stored`,`flag`\\) VALUES \\('" . PageCache::markId($tag) . "','" . $tag . "',(\\d+)," . PageCache::FLAG_INVALIDATED . "\\)$/",
-                RecordingDb::$log[0],
+                "/^REPLACE INTO `pagecache` \\(`id`,`content`,`stored`,`flag`\\) VALUES \\('" . PageCache::markId('M=' . self::SLICE) . "','" . preg_quote(self::DB_NOW, '/') . "',(\\d+)," . PageCache::FLAG_INVALIDATED . "\\)$/",
+                RecordingDb::$log[1],
             );
-            preg_match('/,(\d+),\d+\)$/', RecordingDb::$log[0], $m);
-            $this->assertGreaterThanOrEqual($before, (int) $m[1]);
-            $this->assertStringStartsWith('SELECT pagecache_id FROM pagecache_str2find', RecordingDb::$log[1]);
+            preg_match('/,(\d+),\d+\)$/', RecordingDb::$log[1], $m);
+            $this->assertGreaterThanOrEqual($before, (int) $m[1], 'the purge of old rows takes the mark by this');
+            $this->assertStringStartsWith('SELECT pagecache_id FROM pagecache_str2find', RecordingDb::$log[2]);
         }
 
         public function test_each_tag_gets_its_mark(): void
         {
             (new PageCache(10800))->invalidateFor([self::SLICE, self::OTHER]);
 
+            $this->assertSame(1, RecordingDb::count(self::ASK_NOW), 'one reading of the clock for all');
             $this->assertSame(2, RecordingDb::count('REPLACE INTO `pagecache`'));
-            $this->assertStringContainsString("'" . PageCache::markId('M=' . self::OTHER) . "'", RecordingDb::$log[1]);
+            $this->assertStringContainsString("'" . PageCache::markId('M=' . self::OTHER) . "'", RecordingDb::$log[2]);
             $this->assertNotSame(PageCache::markId('M=' . self::SLICE), PageCache::markId('M=' . self::OTHER));
             $this->assertSame(32, strlen(PageCache::markId('M=' . self::SLICE)), 'fits pagecache.id');
         }
 
-        /** an import stores hundreds of items of one slice a second - the mark is one row with a time in seconds */
-        public function test_the_same_tag_is_marked_once_a_second(): void
+        /** an import stores hundreds of items of one slice a second - they would write the same row again and again */
+        public function test_the_same_tag_is_marked_once_in_a_while(): void
         {
-            $cache = new PageCache(10800);
+            $cache = self::cache();
             for ($i = 0; $i < 5; $i++) {
                 $cache->invalidateFor(self::SLICE);
+                $cache->now += 0.01;
             }
-
             $this->assertSame(5, RecordingDb::count('SELECT pagecache_id FROM pagecache_str2find'), 'the pages are looked up every time');
-            $this->assertLessThanOrEqual(2, RecordingDb::count('REPLACE INTO `pagecache`'), 'two when the second changed meanwhile');
+            $this->assertSame(1, RecordingDb::count('REPLACE INTO `pagecache`'));
+
+            $cache->now += 0.1;
+            $cache->invalidateFor(self::SLICE);
+            $this->assertSame(2, RecordingDb::count('REPLACE INTO `pagecache`'), 'store() takes a mark for the render\'s only that long');
+        }
+
+        // --- pages stored while the delete ran ---
+
+        /** A render that began during the delete may have read a part not deleted yet. When it began long
+         *  after the mark, store() lets its page in - so the invalidation marks and looks again. */
+        public function test_after_a_long_delete_the_invalidation_marks_and_looks_again(): void
+        {
+            $cache = self::cache();
+            self::database([['k1'], ['k2'], []], then: static function () use ($cache): void {
+                $cache->now += 0.5;
+            });
+
+            $this->assertSame(2, $cache->invalidateFor(self::SLICE));
+            $kinds = array_map(static fn(string $sql): string => substr($sql, 0, 6), RecordingDb::$log);
+            $this->assertSame(
+                ['SELECT', 'REPLAC', 'SELECT', 'DELETE', 'DELETE', 'SELECT', 'REPLAC', 'SELECT', 'DELETE', 'DELETE', 'SELECT', 'REPLAC', 'SELECT'],
+                $kinds,
+                'the mark first in every pass; the last pass found nothing',
+            );
+            $this->assertStringContainsString("'k2'", RecordingDb::$log[8]);
+        }
+
+        public function test_after_a_quick_delete_the_invalidation_is_done(): void
+        {
+            self::database([['k1']]);
+
+            $this->assertSame(1, self::cache()->invalidateFor(self::SLICE));
+            $this->assertSame(1, RecordingDb::count('SELECT pagecache_id FROM pagecache_str2find'));
+        }
+
+        /** the mark this process wrote a while ago stands for this invalidation too - its age counts */
+        public function test_a_quick_delete_after_an_older_mark_looks_again(): void
+        {
+            $cache = self::cache();
+            $cache->invalidateFor(self::SLICE);
+            $cache->now += 0.09;
+            self::database([['k1'], []], then: static function () use ($cache): void {
+                $cache->now += 0.02;
+            });
+            $sent = count(RecordingDb::$log);
+
+            $cache->invalidateFor(self::SLICE);
+
+            $this->assertSame(2, RecordingDb::count('SELECT pagecache_id FROM pagecache_str2find') - 1);
+            $this->assertStringStartsWith('SELECT pagecache_id', RecordingDb::$log[$sent], 'no new mark for the first pass');
+        }
+
+        public function test_when_nothing_was_deleted_no_part_could_be_read_meanwhile(): void
+        {
+            $cache = self::cache();
+            self::database([[]], then: static function () use ($cache): void {
+                $cache->now += 5;
+            });
+
+            $this->assertSame(0, $cache->invalidateFor(self::SLICE));
+            $this->assertSame(1, RecordingDb::count('SELECT pagecache_id FROM pagecache_str2find'));
+        }
+
+        public function test_the_invalidation_does_not_chase_new_pages_for_ever(): void
+        {
+            $cache = self::cache();
+            self::database([['k1'], ['k2'], ['k3'], ['k4']], then: static function () use ($cache): void {
+                $cache->now += 0.5;
+            });
+
+            $this->assertSame(3, $cache->invalidateFor(self::SLICE));
+            $this->assertSame(3, RecordingDb::count('SELECT pagecache_id FROM pagecache_str2find'));
         }
 
         /** the purge of expired rows picks its newest old page - a mark has no tags to anchor the purge of the tags */
@@ -188,6 +296,7 @@ namespace Tests\Unit\Cache {
             (new PageCache(10800))->invalidateFor([self::SLICE], 'M', 2000);
 
             $this->assertSame(0, RecordingDb::count('REPLACE'));
+            $this->assertSame(0, RecordingDb::count(self::ASK_NOW));
         }
 
         public function test_a_failed_mark_does_not_stop_the_invalidation(): void
@@ -200,14 +309,25 @@ namespace Tests\Unit\Cache {
                 $tried++;
                 return 'Lock wait timeout exceeded';
             };
-            RecordingDb::$answer  = static fn(string $sql) => str_contains($sql, 'pagecache_str2find') ? [['pagecache_id' => 'k1']] : [];
+            self::database([['k1']]);
             LogOnce::reset();
 
             $this->assertSame(1, (new PageCache(10800))->invalidateFor(self::SLICE));
             $this->assertSame(2, RecordingDb::count('DELETE'));
             $this->assertSame(2, $tried, 'tried once more');
+            $this->assertSame(2, RecordingDb::count(self::ASK_NOW), 'with the time of the second try - the first may have waited long, and a mark must not go back');
             $this->assertSame(1, RecordingDb::count("INSERT INTO `log` (`time`,`user`,`type`,`selector`,`params`) VALUES"), 'State Check shows it');
             $this->assertStringContainsString("'" . PageCache::MARK_FAILED_EVENT . "','mark','M=" . self::SLICE . "'", implode("\n", RecordingDb::$log));
+        }
+
+        public function test_without_the_time_of_the_database_no_mark_is_written(): void
+        {
+            self::database([['k1']], now: null);
+            LogOnce::reset();
+
+            $this->assertSame(1, (new PageCache(10800))->invalidateFor(self::SLICE));
+            $this->assertSame(0, RecordingDb::count('REPLACE'));
+            $this->assertSame(1, RecordingDb::count("INSERT INTO `log` (`time`,`user`,`type`,`selector`,`params`) VALUES"));
         }
 
         // --- inside DB_AA::transaction() ---

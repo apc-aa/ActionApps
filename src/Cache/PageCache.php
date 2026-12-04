@@ -76,19 +76,33 @@ class PageCache
     /** pagecache.flag: the row holds the names of what a varied page read, not content */
     private const FLAG_VARY = 1;
 
-    /** pagecache.flag: the row is the mark of a tag's last invalidation - `stored` is its time, the
-     *  content the tag - not a page. It has no tags of its own and goes with the purge like a page.
-     *  An older AA on the same database takes it for a page without tags (FixPagecache deletes it). */
+    /** pagecache.flag: the row is the mark of a tag's last invalidation, not a page - the content is
+     *  its time by the database server's clock (DB_NOW). It has no tags of its own and goes with the
+     *  purge like a page. An older AA on the same database takes it for a page without tags
+     *  (FixPagecache deletes it). */
     public const FLAG_INVALIDATED = 2;
 
     /** log.type: the mark of an invalidation could not be written - once a day (LogOnce), State Check shows it */
     public const MARK_FAILED_EVENT = 'PCACHE_ERR';
 
-    /** Seconds a render's start and an invalidation may seem apart without being so: `stored` counts
-     *  whole seconds and the clocks of two web servers differ a little. Within it a page is not stored. */
-    public const CLOCK_MARGIN = 2;
+    /** SQL: the database server's clock in seconds with microseconds. Marks are written and read by it
+     *  alone, so the clocks of the web servers do not matter. UNIX_TIMESTAMP(NOW(6)) would be wrong
+     *  in the repeated hour of a time change. */
+    public const DB_NOW = 'UNIX_TIMESTAMP() + MICROSECOND(NOW(6)) / 1000000';
 
-    /** @var array<string, int> tag => the second this object marked its invalidation */
+    /** Seconds within which this object writes the mark of a tag once: an import storing hundreds of
+     *  items a second would write the same row again and again. */
+    private const MARK_STEP = 0.1;
+
+    /** Seconds a mark may be older than the render and still refuse its page. MARK_STEP of it is used
+     *  up by design: an invalidation relies on a mark that old, and does not look again after a delete
+     *  that short. The rest is for a mark that reached the table later than one with a newer time. */
+    public const MARK_MARGIN = 0.25;
+
+    /** invalidateTags(): how many times it looks for pages stored while it was deleting */
+    private const MAX_PASSES = 3;
+
+    /** @var array<string, float> tag => clock() just before this object marked its invalidation */
     private array $marked = [];
 
     /** $vary_reads names other than a cookie's; cookie() refuses names starting with NUL */
@@ -817,53 +831,67 @@ class PageCache
         if (!$tags) {
             return 0;
         }
-        if ($stored_before === null) {
-            // first - a render that read the old data and stores its page after the SELECT below finds the mark.
-            // Not with a bound: its caller leaves the renders in flight time to store before it asks.
-            $this->markInvalidated($tags);
-            $keys = DB_AA::select('pagecache_id', "SELECT pagecache_id FROM pagecache_str2find", [['str2find', $tags]]);
-        } else {
-            // never touches `content`: s via the str2find(20) prefix index, p via PRIMARY (only the inline `stored`)
-            $keys = DB_AA::select('pagecache_id', 'SELECT s.pagecache_id FROM pagecache_str2find s JOIN pagecache p ON p.id = s.pagecache_id', [['s.str2find', $tags], ['p.stored', $stored_before, '<']]);
+        if ($stored_before !== null) {
+            // never touches `content`: s via the str2find(20) prefix index, p via PRIMARY (only the inline `stored`).
+            // No mark: the caller leaves the renders in flight time to store before it asks.
+            $keys = array_unique(DB_AA::select('pagecache_id', 'SELECT s.pagecache_id FROM pagecache_str2find s JOIN pagecache p ON p.id = s.pagecache_id', [['s.str2find', $tags], ['p.stored', $stored_before, '<']]));
+            $this->invalidateById($keys);
+            return count($keys);
         }
-        $keys = array_unique($keys);
 
-        // A DELETE below may fail (1213 deadlock) and is not reported: a page left in the cache is a
-        // smaller problem than a halted save.
-        // invalidateById() is quite slow - mainly if we have to delete more rows,
-        // I do not know how to make it quicker. I tried to refine the SQL
-        // command, but following SQL does not help either:
-        //
-        //   DELETE pagecache, pagecache_str2find FROM pagecache, pagecache_str2find
-        //    WHERE pagecache.id = pagecache_str2find.pagecache_id AND pagecache_str2find.str2find = '".quote($cond)."'";
+        $deleted = 0;
+        for ($pass = 0; $pass < self::MAX_PASSES; $pass++) {
+            // first - a render that read the old data and stores its page after the SELECT below finds the mark
+            $marked = $this->markInvalidated($tags);
+            $keys   = array_unique(DB_AA::select('pagecache_id', "SELECT pagecache_id FROM pagecache_str2find", [['str2find', $tags]]));
 
-        $this->invalidateById($keys);
-        return count($keys);
+            // A DELETE below may fail (1213 deadlock) and is not reported: a page left in the cache is a
+            // smaller problem than a halted save. It is slow when it deletes many rows.
+            $this->invalidateById($keys);
+            $deleted += count($keys);
+
+            // A render that began while the delete ran may have read a part not deleted yet, and the
+            // mark refuses its page only for a moment (MARK_MARGIN) - after a longer delete mark and look again.
+            if (!$keys || (($this->clock() - $marked) <= self::MARK_STEP)) {
+                break;
+            }
+        }
+        return $deleted;
     }
 
     /** Writes the time of the invalidation of each tag - what store() compares with the start of its render.
-     *  'nohalt': a failed mark must not stop the item save. */
-    private function markInvalidated(array $tags): void
+     *  'nohalt': a failed mark must not stop the item save.
+     * @return float clock() of the oldest mark the tags have now */
+    private function markInvalidated(array $tags): float
     {
-        $now = time();
-        foreach ($tags as $tag) {
-            if (($this->marked[$tag] ?? 0) === $now) {
-                continue;   // an import storing hundreds of items a second writes the same row again and again
-            }
-            $row = ['id' => self::markId($tag), 'content' => $tag, 'stored' => $now, 'flag' => self::FLAG_INVALIDATED];
-            // one more try, as invalidateById(): the purge of old rows locks the same index
-            for ($written = false, $try = 0; !$written && ($try < 2); $try++) {
-                $written = AA::Metabase()->doReplace('pagecache', $row, 'nohalt') !== false;
-            }
-            if ($written) {
-                $this->marked[$tag] = $now;
-            } else {
-                LogOnce::daily(self::MARK_FAILED_EVENT, 'mark', $tag);
+        $began = $this->clock();
+        $todo  = array_filter($tags, fn($tag) => ($began - ($this->marked[$tag] ?? -INF)) >= self::MARK_STEP);
+        // one more try, as invalidateById(): the purge of old rows locks the same index
+        for ($try = 0; $todo && ($try < 2); $try++) {
+            // read for each try: the first may have waited for a lock, and a mark must not go back in time
+            $sent = $this->clock();
+            $now  = DB_AA::select1('now', 'SELECT ' . self::DB_NOW . ' AS now');
+            foreach (is_numeric($now) ? $todo : [] as $i => $tag) {
+                $row = ['id' => self::markId($tag), 'content' => (string) $now, 'stored' => time(), 'flag' => self::FLAG_INVALIDATED];
+                if (AA::Metabase()->doReplace('pagecache', $row, 'nohalt') !== false) {
+                    $this->marked[$tag] = $sent;
+                    unset($todo[$i]);
+                }
             }
         }
+        foreach ($todo as $tag) {
+            LogOnce::daily(self::MARK_FAILED_EVENT, 'mark', $tag);
+        }
+        return min($began, ...array_map(fn($tag) => $this->marked[$tag] ?? $began, $tags));
     }
 
-    /** Whether one of the tags was invalidated after this request began (CLOCK_MARGIN earlier counts too).
+    /** seconds of a clock that never goes back - for the time between two moments of this process */
+    protected function clock(): float
+    {
+        return hrtime(true) / 1e9;
+    }
+
+    /** Whether one of the tags was invalidated after this request began (MARK_MARGIN earlier counts too).
      *  The request's start stands for the start of the render, also for a part of it: values read earlier
      *  in the request stay in its memory. A long process (cron) so refuses more than it has to; less only
      *  when it runs longer than the cache time, after which the purge takes the mark. */
@@ -872,8 +900,19 @@ class PageCache
         if (!$tags) {
             return false;
         }
-        $last = DB_AA::select1('last', 'SELECT MAX(`stored`) AS last FROM `pagecache`', [['id', array_map(self::markId(...), $tags)]]);
-        return (int) $last >= (int) ($_SERVER['REQUEST_TIME'] ?? time()) - self::CLOCK_MARGIN;
+        // the database tells the age of the newest mark, so two durations are compared, not two clocks.
+        // A mark of the older form (the tag as content) counts as written in 1970.
+        $age = DB_AA::select1('age', 'SELECT ' . self::DB_NOW . ' - MAX(CAST(`content` AS DECIMAL(20,6))) AS age FROM `pagecache`', [['id', array_map(self::markId(...), $tags)]]);
+        // the request's own clock is read after the database's: a slow answer only makes the render look longer
+        $began = (float) ($_SERVER['REQUEST_TIME_FLOAT'] ?? $_SERVER['REQUEST_TIME'] ?? 0);
+        return self::refusedByMark(is_numeric($age) ? (float) $age : null, microtime(true) - $began);
+    }
+
+    /** @param ?float $mark_age   seconds since the newest invalidation of the page's tags, null = never
+     *  @param float  $render_age seconds since the render began */
+    public static function refusedByMark(?float $mark_age, float $render_age): bool
+    {
+        return ($mark_age !== null) && ($mark_age <= max(0.0, $render_age) + self::MARK_MARGIN);
     }
 
     /** row id of the invalidation mark of $tag */

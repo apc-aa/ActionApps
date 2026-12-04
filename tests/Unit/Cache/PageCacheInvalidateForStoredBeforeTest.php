@@ -158,6 +158,6 @@ final class PageCacheInvalidateForStoredBeforeTest extends TestCase
         $this->assertStringContainsString('JOIN pagecache p ON p.id = s.pagecache_id', $body, 'the bound needs pagecache.stored');
         $this->assertStringContainsString("['p.stored', \$stored_before, '<']", $body, 'strict: a page stored at the bound was rendered after the transition');
         $this->assertStringNotContainsString('content', str_replace('// never touches `content`', '', $body), 'the lookup must never read the blob');
-        $this->assertStringContainsString('array_unique($keys)', $body);
+        $this->assertSame(2, substr_count($body, 'array_unique('), 'both lookups count a page once');
     }
 }

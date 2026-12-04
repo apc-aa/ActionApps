@@ -22,14 +22,14 @@ final class CheckPagecacheInvalidationTest extends TestCase
     /** @return array<string, array{float, string}>  seconds ahead of the database server, severity */
     public static function skews(): array
     {
-        $half = PageCache::CLOCK_MARGIN / 2;
+        $max = (float) CheckPagecacheInvalidation::MAX_SKEW;
         return [
-            'the same time'           => [0.004, Finding::OK],
-            'half the margin ahead'   => [$half, Finding::OK],
-            'half the margin behind'  => [-$half, Finding::OK],
-            'past half the margin'    => [$half + 0.2, Finding::WARNING],
-            'behind past half of it'  => [-$half - 0.2, Finding::WARNING],
-            'a minute behind'         => [-60.0, Finding::WARNING],
+            'the same time'          => [0.004, Finding::OK],
+            'at the bound ahead'     => [$max, Finding::OK],
+            'at the bound behind'    => [-$max, Finding::OK],
+            'past the bound'         => [$max + 0.2, Finding::WARNING],
+            'behind past the bound'  => [-$max - 0.2, Finding::WARNING],
+            'two minutes behind'     => [-120.0, Finding::WARNING],
         ];
     }
 
@@ -41,11 +41,11 @@ final class CheckPagecacheInvalidationTest extends TestCase
 
     public function test_assessClock_tells_the_direction_and_what_to_do(): void
     {
-        $ahead  = CheckPagecacheInvalidation::assessClock(5.26);
-        $behind = CheckPagecacheInvalidation::assessClock(-5.26);
+        $ahead  = CheckPagecacheInvalidation::assessClock(25.26);
+        $behind = CheckPagecacheInvalidation::assessClock(-25.26);
 
-        $this->assertStringContainsString('5.3 s ahead', $ahead->title);
-        $this->assertStringContainsString('5.3 s behind', $behind->title);
+        $this->assertStringContainsString('25.3 s ahead', $ahead->title);
+        $this->assertStringContainsString('25.3 s behind', $behind->title);
         $this->assertNotSame('', $ahead->advice);
         $this->assertSame('clock', $ahead->key);
     }
