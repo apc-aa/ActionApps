@@ -6,8 +6,10 @@ namespace Tests\Unit\Cache;
 
 use AA;
 use AA\Cache\PageCache;
+use AA\IO\DB\DB_AA;
 use AA\Util\DebugAccess;
 use PHPUnit\Framework\TestCase;
+use Tests\Unit\Legacy\Fixtures\RecordingDb;
 
 /** A debug render the request was granted is never stored; AA::$debug alone ({debug:N} in a template) does not stop it */
 final class PageCacheMayStoreTest extends TestCase
@@ -30,6 +32,20 @@ final class PageCacheMayStoreTest extends TestCase
     {
         AA::$debug = $this->debug;
         DebugAccess::fromRequest(null, null, '', '');
+    }
+
+    public function test_mayStore_insideATransactionNeverStores(): void
+    {
+        DebugAccess::fromRequest(null, null, '', '');
+        $GLOBALS['spareDBs'] = [new RecordingDb()];
+        try {
+            $inside = DB_AA::transaction(static fn(): bool => (new PageCache())->mayStore(true));
+        } finally {
+            $GLOBALS['spareDBs'] = [];
+            RecordingDb::reset();
+        }
+
+        $this->assertFalse($inside);
     }
 
     public function test_mayStore_ordinaryRequestStores(): void

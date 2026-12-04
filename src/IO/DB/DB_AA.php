@@ -3,6 +3,7 @@
 namespace AA\IO\DB;
 
 use AA;
+use AA\Util\FatalLogger;
 
 /** proxy class for other db engines */
 final class DB_AA
@@ -13,7 +14,7 @@ final class DB_AA
     /** is the transaction's handle currently checked out by getDB()? */
     private static bool $tx_db_out = false;
 
-    /** @var array<int|string, callable> work waiting for the commit of the open transaction - @see afterCommit() */
+    /** @var array<array-key, callable> work waiting for the commit of the open transaction - @see afterCommit() */
     private static array $after_commit = [];
 
     /** connection holding the named locks of this request - @see lock() */
@@ -33,8 +34,6 @@ final class DB_AA
      *  transaction, so an inner failure rolls the whole block back.
      *
      * @usage DB_AA::transaction(static function () { ...several writes... });
-     *  Work given to afterCommit() inside runs after the commit, on handles of its own.
-     *
      * @param DB_PDO|null $db a handle the caller keeps (and goes on using directly); null = one from getDB()
      * @return mixed whatever $work returned
      */
@@ -53,7 +52,6 @@ final class DB_AA
         }
         self::$tx_db     = $db;
         self::$tx_db_out = false;
-        $after           = [];
         try {
             $ret = $work();
             if (!$db->commit()) {
@@ -61,7 +59,6 @@ final class DB_AA
                 // The writes are gone, so the caller must not be told the block succeeded.
                 throw new TransactionFailed('DB_AA::transaction(): commit failed, the block was not stored');
             }
-            $after = self::$after_commit;
         } catch (\Throwable $e) {
             try {
                 $db->rollback();
@@ -70,7 +67,8 @@ final class DB_AA
             }
             throw $e;
         } finally {
-            self::$after_commit = [];     // a rollback drops the work that waited for the commit
+            $after              = self::$after_commit;   // run below - not reached after a rollback, which so drops it
+            self::$after_commit = [];
             self::$tx_db        = null;   // unpin first - only then freeDB() returns the handle to the pool
             self::$tx_db_out    = false;
             if ($own) {
@@ -82,40 +80,25 @@ final class DB_AA
                 $job();
             } catch (\Throwable $e) {
                 // the block is stored - its caller must not be told it failed (and store it again)
-                error_log('DB_AA::afterCommit(): ' . $e::class . ' at ' . basename($e->getFile()) . ':' . $e->getLine() . ': ' . $e->getMessage());
+                FatalLogger::caught('DB_AA::afterCommit()', $e);
             }
         }
         return $ret;
     }
 
-    /** Runs $work once the open transaction has committed - at once when there is none. A rollback
-     *  drops it. For what must not happen before others see the change, or must not run on the
-     *  transaction's handle: clearing a cache, a write that may fail without failing the block.
-     *  $work runs outside the transaction on handles of its own; what it throws is only written to
-     *  the PHP error log.
+    /** Runs $work once the open transaction has committed - at once when there is none; a rollback
+     *  drops it. For what others must not see before the change (clearing a cache) or what may fail
+     *  without failing the block. It runs on handles of its own; what it throws goes to the PHP error log.
      *
      * @param string $key work of one key runs once - a later call replaces the earlier one
      */
-    public static function afterCommit(callable $work, string $key = ''): void
+    public static function afterCommit(callable $work, string $key): void
     {
-        if (!self::$tx_db) {
-            $work();
-        } elseif ($key === '') {
-            self::$after_commit[] = $work;
+        if (self::$tx_db) {
+            self::$after_commit[$key] = $work;
         } else {
-            self::$after_commit["k:$key"] = $work;
+            $work();
         }
-    }
-
-    /** whether work with a key starting with $prefix waits for the commit - @see afterCommit() */
-    public static function waitsForCommit(string $prefix): bool
-    {
-        foreach (self::$after_commit as $key => $work) {
-            if (is_string($key) && str_starts_with($key, "k:$prefix")) {
-                return true;
-            }
-        }
-        return false;
     }
 
     /** true inside transaction() - a caller that must own its transaction (a commit of its own) refuses to join */

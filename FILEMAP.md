@@ -323,12 +323,12 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Optimize/CheckCkeditorUse.php | State Check: where CKEditor 4 is still required | CheckCkeditorUse | S |
 | Optimize/CheckCron.php | State Check: cron table rows unreadable, doubled, stale or belonging to the queue | CheckCron | S |
 | Optimize/CheckEnvironment.php | State Check: AA, PHP and database versions and when they changed | CheckEnvironment | S |
-| Optimize/CheckPagecacheClock.php | State Check: page cache rows stamped ahead of this server's clock (web servers of one database disagree on the time) | CheckPagecacheClock::assess() | S |
 | Optimize/CheckImgHostPrefix.php | State Check (extended): templates writing a web address in front of {img:...}, which now gives the whole address (doubled address, broken image) | CheckImgHostPrefix | S |
 | Optimize/CheckImports.php | State Check: imports stopped, stuck, unable to run, damaged keys, leftovers | CheckImports | M |
 | Optimize/CheckImportStores.php | State Check: unreadable import stream states and catalogs | CheckImportStores | S |
 | Optimize/CheckInstallRuns.php | State Check: hanging or failed app transfers | CheckInstallRuns | S |
 | Optimize/CheckOptimizeRuns.php | State Check: hanging or failed Optimize runs of Central | CheckOptimizeRuns | S |
+| Optimize/CheckPagecacheInvalidation.php | State Check: this web server's clock against the database server, times of page cache invalidations not written | CheckPagecacheInvalidation::assessClock(), assessMarks() | S |
 | Optimize/CheckIsdsConf.php | State Check: misc/datovka/datovka_conf.php unreadable or broken, settings left out or not read, keys written twice, permissions, copies; problems other sites met and unknown installations, logged | CheckIsdsConf::notChecked() | S |
 | Optimize/CheckObjectFormRefusals.php | State Check: settings/Manager forms refused for posting a foreign object | CheckObjectFormRefusals | S |
 | Optimize/CheckPhpFatals.php | State Check: PHP fatal errors of the last 7 days by file and line | CheckPhpFatals | S |

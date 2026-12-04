@@ -48,9 +48,12 @@ class FixPagecache extends AbstractOptimizeById
             $bad_ids["s:$id"] = ['table' => 'pagecache_str2find', ...$row];
         }
 
-        // 2. pagecache records without pagecache_str2find - but for the marks of invalidations, which never have any
-        $pagecaches = DB_AA::select(['id' => []], "SELECT pagecache.* FROM pagecache LEFT JOIN pagecache_str2find ON pagecache.id = pagecache_str2find.pagecache_id", [['pagecache_str2find.id', '', 'ISNULL'], PageCache::notAMark('pagecache.flag')]);
+        // 2. pagecache records without pagecache_str2find
+        $pagecaches = DB_AA::select(['id' => []], "SELECT pagecache.* FROM pagecache LEFT JOIN pagecache_str2find ON pagecache.id = pagecache_str2find.pagecache_id", [['pagecache_str2find.id', '', 'ISNULL']]);
         foreach ($pagecaches as $id => $row) {
+            if ((int) $row['flag'] === PageCache::FLAG_INVALIDATED) {
+                continue;   // the mark of an invalidation never has tags
+            }
             if (isset($row['content'])) {
                 $row['content'] = Txt::substr($row['content'], 0, 200) . '...';
             }

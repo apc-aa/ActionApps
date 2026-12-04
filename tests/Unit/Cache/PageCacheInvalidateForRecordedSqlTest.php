@@ -28,6 +28,7 @@ namespace Tests\Unit\Cache {
 
     use AA\Cache\PageCache;
     use AA\IO\DB\DB_AA;
+    use AA\Util\LogOnce;
     use PHPUnit\Framework\TestCase;
     use Tests\Unit\Legacy\Fixtures\RecordingDb;
 
@@ -191,11 +192,22 @@ namespace Tests\Unit\Cache {
 
         public function test_a_failed_mark_does_not_stop_the_invalidation(): void
         {
-            RecordingDb::$fail_if = static fn(string $sql) => str_starts_with($sql, 'REPLACE') ? 'Lock wait timeout exceeded' : null;
-            RecordingDb::$answer  = static fn(string $sql) => [['pagecache_id' => 'k1']];
+            $tried = 0;
+            RecordingDb::$fail_if = static function (string $sql) use (&$tried): ?string {
+                if (!str_starts_with($sql, 'REPLACE')) {
+                    return null;
+                }
+                $tried++;
+                return 'Lock wait timeout exceeded';
+            };
+            RecordingDb::$answer  = static fn(string $sql) => str_contains($sql, 'pagecache_str2find') ? [['pagecache_id' => 'k1']] : [];
+            LogOnce::reset();
 
             $this->assertSame(1, (new PageCache(10800))->invalidateFor(self::SLICE));
             $this->assertSame(2, RecordingDb::count('DELETE'));
+            $this->assertSame(2, $tried, 'tried once more');
+            $this->assertSame(1, RecordingDb::count("INSERT INTO `log` (`time`,`user`,`type`,`selector`,`params`) VALUES"), 'State Check shows it');
+            $this->assertStringContainsString("'" . PageCache::MARK_FAILED_EVENT . "','mark','M=" . self::SLICE . "'", implode("\n", RecordingDb::$log));
         }
 
         // --- inside DB_AA::transaction() ---
@@ -246,22 +258,30 @@ namespace Tests\Unit\Cache {
             $this->assertSame(['BEGIN', 'ROLLBACK'], RecordingDb::$log);
         }
 
-        /** what the transaction changed is not invalidated yet - a cached row may be the one it replaces */
-        public function test_the_cache_is_not_read_while_an_invalidation_waits(): void
+        /** cached.php serves a row by an id from the request - the mark of a tag is not a cached file */
+        public function test_a_mark_is_never_read_as_content(): void
         {
-            RecordingDb::$answer = static fn(string $sql) => [['stored' => time(), 'content' => 'cached', 'flag' => 0]];
+            RecordingDb::$answer = static fn(string $sql) => [['stored' => time(), 'content' => 'M=' . self::SLICE, 'flag' => PageCache::FLAG_INVALIDATED]];
+
+            $this->assertFalse((new PageCache(10800))->getById(PageCache::markId('M=' . self::SLICE)));
+        }
+
+        /** what the transaction changes is invalidated only after its commit - a cached row may be the one it replaces */
+        public function test_the_cache_is_not_read_inside_a_transaction(): void
+        {
+            RecordingDb::$answer = static fn(string $sql) => str_contains($sql, '`content`') ? [['stored' => time(), 'content' => 'cached', 'flag' => 0]] : [];
             $cache = new PageCache(10800);
             $this->assertSame('cached', $cache->getById('k1'), 'sanity: read outside a transaction');
 
             $seen = [];
             DB_AA::transaction(static function () use ($cache, &$seen): void {
-                $seen[] = $cache->getById('k1');      // nothing waits yet
+                $seen[] = $cache->getById('k1');
                 $cache->invalidateFor(self::SLICE);
                 $seen[] = $cache->getById('k1');
             });
             $seen[] = $cache->getById('k1');
 
-            $this->assertSame(['cached', false, 'cached'], $seen);
+            $this->assertSame([false, false, 'cached'], $seen);
         }
 
         public function test_nothing_selected_issues_no_delete(): void

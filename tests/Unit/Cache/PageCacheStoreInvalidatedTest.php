@@ -62,18 +62,27 @@ namespace Tests\Unit\Cache {
 
         protected function tearDown(): void
         {
-            $_SERVER['REQUEST_TIME'] = $this->request_time;
+            if ($this->request_time === null) {
+                unset($_SERVER['REQUEST_TIME']);
+            } else {
+                $_SERVER['REQUEST_TIME'] = $this->request_time;
+            }
             $GLOBALS['spareDBs']     = [];
             RecordingDb::reset();
             mt_srand();
         }
 
-        /** the newest mark of the page's tags, as the lookup after the commit finds it; null = no tag was ever invalidated */
-        private static function lastInvalidation(?int $time): void
+        /** the newest mark of the page's tags, as the lookups find it; null = no tag was ever invalidated
+         *  @param ?int $before what the lookup before the write finds, when it differs */
+        private static function lastInvalidation(?int $time, ?int $before = null): void
         {
-            RecordingDb::$answer = static fn(string $sql): array => str_starts_with($sql, 'SELECT MAX(`stored`) AS last FROM `pagecache`')
-                ? [['last' => $time]]
-                : [];
+            $asked = 0;
+            RecordingDb::$answer = static function (string $sql) use ($time, $before, &$asked): array {
+                if (!str_starts_with($sql, 'SELECT MAX(`stored`) AS last FROM `pagecache`')) {
+                    return [];
+                }
+                return [['last' => ($asked++ === 0 && $before !== null) ? $before : $time]];
+            };
         }
 
         private static function store(string $key = 'page1', array $tags = [self::SLICE]): bool
@@ -118,8 +127,35 @@ namespace Tests\Unit\Cache {
             self::lastInvalidation($invalidated);
 
             $this->assertSame($stays, self::store());
-            $this->assertSame($stays ? 0 : 1, RecordingDb::count("DELETE FROM `pagecache` WHERE id IN ('page1')"));
-            $this->assertSame($stays ? 1 : 2, RecordingDb::count('DELETE FROM `pagecache_str2find`'), 'its tags go with it');
+            if (!$stays) {
+                $this->assertCount(1, RecordingDb::$log, 'known before the write: the page is not written at all');
+            }
+            $this->assertSame(0, RecordingDb::count("DELETE FROM `pagecache` WHERE id IN ('page1')"));
+        }
+
+        /** the invalidation came between the lookup before the write and the commit */
+        public function test_store_takes_the_page_back_when_a_tag_was_invalidated_while_it_was_written(): void
+        {
+            self::lastInvalidation(self::BEGAN + 1, self::BEGAN - 3600);
+
+            $this->assertFalse(self::store());
+            $this->assertSame(1, RecordingDb::count("DELETE FROM `pagecache` WHERE id IN ('page1')"));
+            $this->assertSame(2, RecordingDb::count('DELETE FROM `pagecache_str2find`'), 'its tags go with it');
+        }
+
+        /** a page that changes an item of its slice while it renders ({updateitem}) is not stored */
+        public function test_store_after_an_invalidation_of_the_same_request_writes_nothing(): void
+        {
+            $_SERVER['REQUEST_TIME'] = time();
+            $cache = new PageCache(600);
+            $cache->invalidateFor(self::SLICE);
+            $mark = PageCache::markId('M=' . self::SLICE);
+            RecordingDb::$answer = static fn(string $sql): array => str_contains($sql, $mark) ? [['last' => time()]] : [];
+            $sent = count(RecordingDb::$log);
+
+            $this->assertFalse($cache->store('page1', 'content', new CacheStr2find([self::SLICE]), true));
+            $this->assertCount($sent + 1, RecordingDb::$log, 'the lookup only');
+            $this->assertTrue($cache->store('page2', 'content', new CacheStr2find([self::OTHER]), true), 'a page of another slice is stored');
         }
 
         public function test_store_without_tags_asks_nothing(): void

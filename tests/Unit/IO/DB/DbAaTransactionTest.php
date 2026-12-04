@@ -264,10 +264,9 @@ final class DbAaTransactionTest extends TestCase
         $ran = 0;
         DB_AA::afterCommit(static function () use (&$ran): void {
             $ran++;
-        });
+        }, 'job');
 
         $this->assertSame(1, $ran);
-        $this->assertFalse(DB_AA::waitsForCommit(''));
     }
 
     public function test_afterCommit_inside_runs_after_the_commit_on_a_free_handle(): void
@@ -278,7 +277,7 @@ final class DbAaTransactionTest extends TestCase
                 $db = getDB();
                 $db->query('AFTER');
                 freeDB($db);
-            });
+            }, 'job');
             $db = getDB();
             $db->query('INSIDE');
             freeDB($db);
@@ -295,7 +294,7 @@ final class DbAaTransactionTest extends TestCase
             DB_AA::transaction(static function () use (&$ran): void {
                 DB_AA::afterCommit(static function () use (&$ran): void {
                     $ran++;
-                });
+                }, 'job');
                 throw new RuntimeException('boom');
             });
         } catch (RuntimeException) {
@@ -316,7 +315,7 @@ final class DbAaTransactionTest extends TestCase
             DB_AA::transaction(static function () use (&$ran): void {
                 DB_AA::afterCommit(static function () use (&$ran): void {
                     $ran++;
-                });
+                }, 'job');
             });
         } catch (TransactionFailed) {
             // expected
@@ -330,7 +329,7 @@ final class DbAaTransactionTest extends TestCase
             DB_AA::transaction(static function (): void {
                 DB_AA::afterCommit(static function (): void {
                     FakeDb::$log[] = 'after';
-                });
+                }, 'job');
             });
             FakeDb::$log[] = 'outer goes on';
         });
@@ -342,37 +341,14 @@ final class DbAaTransactionTest extends TestCase
     {
         $ran = [];
         DB_AA::transaction(static function () use (&$ran): void {
-            foreach (['first', 'second'] as $name) {
+            foreach (['first', 'other key', 'second'] as $name) {
                 DB_AA::afterCommit(static function () use (&$ran, $name): void {
                     $ran[] = $name;
-                }, 'cache:a');
+                }, ($name === 'other key') ? 'cache:b' : 'cache:a');
             }
-            DB_AA::afterCommit(static function () use (&$ran): void {
-                $ran[] = 'other key';
-            }, '17');     // a numeric key must not meet the unkeyed ones
-            DB_AA::afterCommit(static function () use (&$ran): void {
-                $ran[] = 'no key';
-            });
-            DB_AA::afterCommit(static function () use (&$ran): void {
-                $ran[] = 'no key again';
-            });
         });
 
-        $this->assertSame(['second', 'other key', 'no key', 'no key again'], $ran);
-    }
-
-    public function test_waitsForCommit_tells_the_keys_of_the_open_transaction(): void
-    {
-        $seen = [];
-        DB_AA::transaction(static function () use (&$seen): void {
-            $seen[] = DB_AA::waitsForCommit('cache:');
-            DB_AA::afterCommit(static fn() => null, 'cache:a');
-            $seen[] = DB_AA::waitsForCommit('cache:');
-            $seen[] = DB_AA::waitsForCommit('mail:');
-        });
-        $seen[] = DB_AA::waitsForCommit('cache:');
-
-        $this->assertSame([false, true, false, false], $seen);
+        $this->assertSame(['second', 'other key'], $ran, 'in the order the keys came');
     }
 
     public function test_afterCommit_failure_does_not_fail_the_committed_block(): void
@@ -381,10 +357,10 @@ final class DbAaTransactionTest extends TestCase
         try {
             $ran = [];
             $ret = DB_AA::transaction(static function () use (&$ran): string {
-                DB_AA::afterCommit(static fn() => throw new RuntimeException('cache down'));
+                DB_AA::afterCommit(static fn() => throw new RuntimeException('cache down'), 'fails');
                 DB_AA::afterCommit(static function () use (&$ran): void {
                     $ran[] = 'the next one';
-                });
+                }, 'next');
                 return 'stored';
             });
         } finally {
@@ -403,7 +379,7 @@ final class DbAaTransactionTest extends TestCase
         DB_AA::transaction(static function () use (&$order): void {
             DB_AA::afterCommit(static function () use (&$order): void {
                 $order[] = 'work';
-            });
+            }, 'job');
             $order[] = 'block goes on';
         });
 
