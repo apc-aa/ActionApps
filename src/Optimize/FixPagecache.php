@@ -79,11 +79,11 @@ class FixPagecache extends AbstractOptimizeById
         $p_rows = 0;
         if ($s_ids) {
             $s_rows = DB_AA::delete("pagecache_str2find", [['id', $s_ids, 'i']]);
-            $this->message(_m('%1 inconsistent rows in pagecache_str2find removed', [$del_rows]));
+            $this->message(_m('%1 inconsistent rows in pagecache_str2find removed', [$s_rows]));
         }
         if ($p_ids) {
             $p_rows = DB_AA::delete("pagecache", [['id', $p_ids, 's']]);
-            $this->message(_m('%1 inconsistent rows in pagecache removed', [$del_rows]));
+            $this->message(_m('%1 inconsistent rows in pagecache removed', [$p_rows]));
         }
         return "del $s_rows + $p_rows";
     }

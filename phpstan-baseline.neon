@@ -625,12 +625,6 @@ parameters:
 			path: src/Optimize/FixContentColumn.php
 
 		-
-			message: '#^Undefined variable\: \$del_rows$#'
-			identifier: variable.undefined
-			count: 2
-			path: src/Optimize/FixPagecache.php
-
-		-
 			message: '#^Negated boolean expression is always false\.$#'
 			identifier: booleanNot.alwaysFalse
 			count: 2
