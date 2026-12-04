@@ -851,7 +851,7 @@ class Run extends BatchRun
             };
             return $this->stopped($pos, $from, $keys, $retry, ($retry === '') ? '' : SourceFailure::detailOf($e));
         } catch (TransactionFailed $e) {
-            // the database refused a commit, not the source: the job goes again from the cursor (what
+            // the database refused a commit or rolled the block back, not the source: the job goes again from the cursor (what
             // it stored before is stored once more) and three refusals in a row end the run
             AA_Log::write(Toexecute::FAILED_EVENT, $this->selector(), Toexecute::failureParams($this->getId(), $e));
             return $this->stopped($pos, $from, $keys, self::COMMIT, where: RunCursor::where($keys[$pos['i']] ?? '', $pos['job'], $ctx));

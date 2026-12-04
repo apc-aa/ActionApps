@@ -116,6 +116,7 @@ final class DB_AA
         if (!self::$tx_db) {
             return null;
         }
+        self::$tx_db->failIfTransactionLost();   // its last statement threw and so never gave the handle back
         if (self::$tx_db_out) {
             throw new \RuntimeException('DB_AA::transaction(): a second database handle was requested inside a transaction - its statements would fall outside it. Rework the block so it uses one handle at a time.');
         }

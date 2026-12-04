@@ -31,6 +31,7 @@ namespace Tests\Unit\IO\DB {
     use PDO;
     use PDOException;
     use PDOStatement;
+    use PHPUnit\Framework\Attributes\DataProvider;
     use PHPUnit\Framework\TestCase;
     use ReflectionProperty;
 
@@ -41,6 +42,7 @@ namespace Tests\Unit\IO\DB {
     final class DbPdoDeadlockTest extends TestCase
     {
         private const DEADLOCK  = "INSERT INTO t VALUES ('deadlock')";
+        private const CHANGED   = "INSERT INTO t VALUES ('changed')";
         private const DUPLICATE = "INSERT INTO t VALUES ('duplicate')";
 
         private DB_PDO $db;
@@ -52,12 +54,13 @@ namespace Tests\Unit\IO\DB {
 
         protected function setUp(): void
         {
-            // SQLite cannot deadlock on demand: the two statements above fail the way MariaDB reports them
+            // SQLite cannot deadlock on demand: the statements above fail the way MariaDB reports them
             $pdo = new class ('sqlite::memory:') extends PDO {
                 public function query(string $query, ?int $fetchMode = null, mixed ...$fetchModeArgs): PDOStatement|false
                 {
                     $errors = [
                         "INSERT INTO t VALUES ('deadlock')"  => ['40001', 1213, 'Deadlock found when trying to get lock; try restarting transaction'],
+                        "INSERT INTO t VALUES ('changed')"   => ['HY000', 1020, "Record has changed since last read in table 't'"],
                         "INSERT INTO t VALUES ('duplicate')" => ['23000', 1062, "Duplicate entry 'duplicate' for key 'PRIMARY'"],
                     ];
                     if (isset($errors[$query])) {
@@ -80,13 +83,30 @@ namespace Tests\Unit\IO\DB {
             return $this->db->fetch_first_column();
         }
 
-        public function test_a_deadlock_inside_a_transaction_throws_also_with_halting_off(): void
+        /** a transaction the server has just rolled back */
+        private function loseTransaction(): void
+        {
+            $this->db->beginTransaction();
+            try {
+                $this->db->query_halt(self::DEADLOCK, 'no');
+            } catch (TransactionFailed) {
+            }
+        }
+
+        /** @return array<string, array{string}> */
+        public static function errorsThatRollTheTransactionBack(): array
+        {
+            return ['deadlock' => [self::DEADLOCK], 'row changed since the snapshot' => [self::CHANGED]];
+        }
+
+        #[DataProvider('errorsThatRollTheTransactionBack')]
+        public function test_query_halt_in_a_transaction_throws_also_with_halting_off(string $sql): void
         {
             $this->db->beginTransaction();
             $this->db->query("INSERT INTO t VALUES ('first')");
 
             try {
-                $this->db->query_halt(self::DEADLOCK, 'no');
+                $this->db->query_halt($sql, 'no');
                 $this->fail('the block would go on without its transaction');
             } catch (TransactionFailed $e) {
                 $this->assertStringNotContainsString('INSERT', $e->getMessage(), 'a statement may carry a password');
@@ -94,13 +114,25 @@ namespace Tests\Unit\IO\DB {
             $this->db->rollback();
         }
 
-        public function test_outside_a_transaction_the_statement_just_fails(): void
+        /** the handle goes back to the pool: left quiet, the errors of the next user would be ignored */
+        public function test_query_halt_puts_the_halt_mode_back_when_it_throws(): void
+        {
+            $this->db->beginTransaction();
+            try {
+                $this->db->query_halt(self::DEADLOCK, 'no');
+            } catch (TransactionFailed) {
+            }
+
+            $this->assertSame('yes', $this->db->get_halt());
+        }
+
+        public function test_query_halt_outside_a_transaction_just_fails(): void
         {
             $this->assertFalse($this->db->query_halt(self::DEADLOCK, 'no'));
             $this->assertTrue($this->db->query("INSERT INTO t VALUES ('next')"));
         }
 
-        public function test_another_error_fails_only_its_statement(): void
+        public function test_query_halt_another_error_fails_only_its_statement(): void
         {
             $this->db->beginTransaction();
 
@@ -110,33 +142,45 @@ namespace Tests\Unit\IO\DB {
             $this->assertSame(['kept'], $this->stored());
         }
 
-        /** a block that swallowed the exception must not store the rest of its statements one by one */
-        public function test_nothing_more_runs_on_the_handle_until_the_rollback(): void
+        public function test_tryQuery_in_a_transaction_throws_too(): void
         {
             $this->db->beginTransaction();
-            try {
-                $this->db->query_halt(self::DEADLOCK, 'no');
-            } catch (TransactionFailed) {
-            }
 
-            try {
-                $this->db->query("INSERT INTO t VALUES ('alone')");
-                $this->fail('stored outside the transaction');
-            } catch (TransactionFailed) {
-            }
-            $this->assertFalse($this->db->commit(), 'nothing of the block is stored');
+            $this->expectException(TransactionFailed::class);
+            $this->db->tryQuery(self::DEADLOCK);
+        }
 
+        /** a block that swallowed the exception must not store the rest of its statements one by one */
+        public function test_query_after_a_lost_transaction_throws_until_the_rollback(): void
+        {
+            $this->loseTransaction();
+
+            foreach (['query', 'tryQuery'] as $method) {
+                try {
+                    $this->db->$method("INSERT INTO t VALUES ('alone')");
+                    $this->fail("$method(): stored outside the transaction");
+                } catch (TransactionFailed) {
+                }
+            }
             $this->db->rollback();
             $this->assertSame([], $this->stored(), 'the handle works again');
         }
 
-        public function test_the_handle_works_again_after_the_rollback(): void
+        public function test_commit_after_a_lost_transaction_throws(): void
         {
-            $this->db->beginTransaction();
+            $this->loseTransaction();
+
             try {
-                $this->db->query_halt(self::DEADLOCK, 'no');
-            } catch (TransactionFailed) {
+                $this->db->commit();
+                $this->fail('nothing of the block is stored');
+            } catch (TransactionFailed $e) {
+                $this->assertStringContainsString('rolled the transaction back', $e->getMessage(), 'not "commit failed"');
             }
+        }
+
+        public function test_beginTransaction_after_the_rollback_starts_clean(): void
+        {
+            $this->loseTransaction();
             $this->db->rollback();
 
             $this->db->beginTransaction();
@@ -145,7 +189,7 @@ namespace Tests\Unit\IO\DB {
             $this->assertSame(['second try'], $this->stored());
         }
 
-        public function test_DB_AA_transaction_stores_nothing_and_drops_the_work_waiting_for_the_commit(): void
+        public function test_transaction_of_DB_AA_stores_nothing_and_drops_the_work_waiting_for_the_commit(): void
         {
             $db  = $this->db;
             $ran = false;
@@ -167,6 +211,23 @@ namespace Tests\Unit\IO\DB {
             $this->assertFalse($ran);
             $this->assertFalse(DB_AA::inTransaction());
             $this->assertSame([], $this->stored());
+        }
+
+        /** the statement that threw never gave the handle back: the next one must tell what happened,
+         *  not that a second handle was asked for */
+        public function test_transactionDb_of_DB_AA_after_a_lost_transaction_tells_it(): void
+        {
+            $db = $this->db;
+
+            $this->expectException(TransactionFailed::class);
+            DB_AA::transaction(static function () use ($db): void {
+                try {
+                    $handle = DB_AA::transactionDb();
+                    $handle->query_halt(self::DEADLOCK, 'no');
+                } catch (TransactionFailed) {
+                }
+                DB_AA::transactionDb();
+            }, $db);
         }
     }
 }
