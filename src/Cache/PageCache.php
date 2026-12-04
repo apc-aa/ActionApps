@@ -262,6 +262,12 @@ class PageCache
         if (isset($GLOBALS['slice_pwd'])) {
             $ks['slice_pwd'] = $GLOBALS['slice_pwd'];
         }
+        // what a logged-in user is shown must not reach anybody else; "nobody" is a visitor as any other.
+        // No AuthGetUid() = include/locsess.php not loaded, so no login
+        $uid = function_exists('AuthGetUid') ? \AuthGetUid() : '';
+        if (($uid !== '') && ($uid !== 'nobody')) {
+            $ks['uid'] = $uid;
+        }
 
         if ($with_cookies) {
             foreach (self::keyCookies($_COOKIE) as $name => $value) {
