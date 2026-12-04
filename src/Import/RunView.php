@@ -243,6 +243,31 @@ final class RunView
         return $run->isDry() ? _m('%1 (nothing stored)', [$text]) : $text;
     }
 
+    /** the counts of a run in words, those that are not zero: "3 read, 1 new, 2 skipped"; plain text */
+    public static function countsText(Run $run): string
+    {
+        $nothing = self::nothingReadText($run);
+        if ($nothing !== '') {
+            return $nothing;
+        }
+        $counts = $run->counts();
+        $errors = (int) $counts['errors'];
+        $parts  = array_filter([
+            _m('%1 read', [(int) $counts['read']]),
+            ($counts['new'] > 0) ? _m('%1 new', [(int) $counts['new']]) : '',
+            ($counts['updated'] > 0) ? _m('%1 updated', [(int) $counts['updated']]) : '',
+            ($counts['same'] > 0) ? _m('%1 unchanged', [(int) $counts['same']]) : '',
+            ($counts['skipped'] > 0) ? _m('%1 skipped', [(int) $counts['skipped']]) : '',
+            ($counts['filtered'] > 0) ? _m('%1 filtered out', [(int) $counts['filtered']]) : '',
+            match (true) {
+                $errors === 1 => _m('1 item error'),
+                $errors > 1   => _m('%1 item errors', [$errors]),
+                default       => '',
+            },
+        ]);
+        return implode(', ', $parts);
+    }
+
     /** @param array{streams: int, unversioned: int} $counts */
     private static function baselineText(array $counts): string
     {
@@ -289,6 +314,34 @@ final class RunView
             . '<small class="aa-import-sub">' . safe($verdict['reason']) . '</small>';
     }
 
+    /** how many runs an import has, and what they were: "5 runs: 3 imports, 2 dry runs"; '' for none
+     *  @param array{all: int, imports: int, dry: int, checks: int} $kinds of Run::overviewOf() */
+    public static function runKindsHtml(array $kinds): string
+    {
+        if ($kinds['all'] === 0) {
+            return '';
+        }
+        $parts = array_filter([
+            match ($kinds['imports']) {
+                0       => '',
+                1       => _m('1 import'),
+                default => _m('%1 imports', [$kinds['imports']]),
+            },
+            match ($kinds['dry']) {
+                0       => '',
+                1       => _m('1 dry run'),
+                default => _m('%1 dry runs', [$kinds['dry']]),
+            },
+            match ($kinds['checks']) {
+                0       => '',
+                1       => _m('1 check'),
+                default => _m('%1 checks', [$kinds['checks']]),
+            },
+        ]);
+        $all = ($kinds['all'] === 1) ? _m('1 run') : _m('%1 runs', [$kinds['all']]);
+        return '<strong>' . safe($all) . '</strong>' . ($parts ? ': ' . safe(implode(', ', $parts)) : '') . '<br>';
+    }
+
     /** The newest run for a row of the list: when, how, what it did; when it stored nothing, also
      *  when the last import was, as that is when the data last changed.
      *  @param ?Run $import the newest import (Run::storesItems()) */
@@ -302,7 +355,7 @@ final class RunView
         $how     = self::howItRan($run);
         $errors  = $run->counts()['errors'];
         $sub     = static fn(string $text, string $class = ''): string => '<small class="aa-import-sub' . $class . '">' . safe($text) . '</small>';
-        return ($started ? date('Y-m-d H:i', $started) : '--')
+        return _m('the last one') . ' <span class="aa-import-nobr">' . ($started ? date('Y-m-d H:i', $started) : '--') . '</span>'
             . (($age === '') ? '' : ' ' . $sub($age))
             . (($how === '') ? '' : $sub($how))
             . $sub(self::resultText($run, $now))

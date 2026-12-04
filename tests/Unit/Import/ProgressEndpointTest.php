@@ -273,13 +273,18 @@ final class ProgressEndpointTest extends TestCase
 
         $this->assertSame(['div', 'status', ''], [$live->nodeName, $live->getAttribute('role'), $live->textContent], 'empty until the script has something to say');
         $this->assertSame(get_admin_url('se_dataimport.php', ['change_id' => self::SLICE, 'id' => self::DEF, 'progress' => $id]), $live->getAttribute('data-aa-progress'));
-        $this->assertSame(get_admin_url('se_dataimport.php', ['change_id' => self::SLICE, 'id' => self::DEF, 'sections' => '1']), $live->getAttribute('data-aa-sections'));
+        $this->assertSame(get_admin_url('se_dataimport.php', ['change_id' => self::SLICE, 'id' => self::DEF, 'sections' => '1', 'tab' => 'status']), $live->getAttribute('data-aa-sections'));
+        $this->assertStringContainsString('tab=mapping', self::element(self::page()->pageHtml(time(), ['tab' => 'mapping']), 'aa-import-live')->getAttribute('data-aa-sections'), 'the page asks for what its tab shows');
         $this->assertSame('This page is out of date – reload it.', $live->getAttribute('data-aa-stale'));
         ['body' => $now] = JsonResponseReader::read(DetailPage::progressJson(self::SLICE, self::DEF, $id, AuthGetUid()));
         $this->assertSame($now, json_decode($live->getAttribute('data-aa-shown'), true), 'what the page was rendered with');
         $this->assertStringNotContainsString('</div><b>', $html);
-        foreach (['overview', 'actions', 'runs'] as $section) {
+        $this->assertStringNotContainsString('id="aa-import-plan"', $html, 'no run changes the schedule');
+        foreach (['actions', 'runs'] as $section) {
             $this->assertMatchesRegularExpression('~<details id="aa-import-' . $section . '"[^>]* data-aa-live~', $html, $section);
+        }
+        foreach (['head', 'open'] as $part) {
+            $this->assertMatchesRegularExpression('~<(?:div|details) id="aa-import-' . $part . '"[^>]* data-aa-live~', $html, $part);
         }
 
         self::storedSet($id, 'state', Run::ERROR);

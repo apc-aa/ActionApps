@@ -214,6 +214,22 @@ final class RunViewTest extends TestCase
         self::assertSame('Stopped by an error', RunView::resultText(new Run(['state' => Run::ERROR, 'mode' => 'baseline', 'counts' => '{"streams":2}']), $now));
     }
 
+    public function test_countsText_onlyWhatIsNotZero(): void
+    {
+        self::assertSame('3 read, 1 new, 2 skipped', RunView::countsText(new Run(['counts' => '{"read":3,"new":1,"skipped":2}'])));
+        self::assertSame('0 read', RunView::countsText(new Run(['counts' => '{}'])));
+        self::assertSame('5 read, 2 updated, 1 unchanged, 1 filtered out, 1 item error', RunView::countsText(new Run(['counts' => '{"read":5,"updated":2,"same":1,"filtered":1,"errors":1}'])));
+        self::assertStringEndsWith('3 item errors', RunView::countsText(new Run(['counts' => '{"read":5,"errors":3}'])));
+    }
+
+    public function test_runKindsHtml_saysHowManyAndWhat(): void
+    {
+        self::assertSame('', RunView::runKindsHtml(['all' => 0, 'imports' => 0, 'dry' => 0, 'checks' => 0]));
+        self::assertSame('<strong>1 run</strong>: 1 import<br>', RunView::runKindsHtml(['all' => 1, 'imports' => 1, 'dry' => 0, 'checks' => 0]));
+        self::assertSame('<strong>6 runs</strong>: 3 imports, 2 dry runs<br>', RunView::runKindsHtml(['all' => 6, 'imports' => 3, 'dry' => 2, 'checks' => 0]), 'a baseline is counted, not named');
+        self::assertSame('<strong>2 runs</strong>: 1 dry run, 1 check<br>', RunView::runKindsHtml(['all' => 2, 'imports' => 0, 'dry' => 1, 'checks' => 1]));
+    }
+
     public function test_lastRun_itemErrorsCounted(): void
     {
         $now = 1_900_000_000;

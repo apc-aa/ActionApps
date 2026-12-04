@@ -204,7 +204,7 @@ final class DetailConfigTest extends TestCase
 
         $this->assertStringContainsString('aa-err', $msg);
         $this->assertStringContainsString('The setting &quot;Slice of definitions&quot; names a slice whose feeding you do not manage.', $msg);
-        $this->assertStringContainsString('href="#aa-import-settings"', $msg);
+        $this->assertMatchesRegularExpression('~<a href="[^"]*tab=source">Source</a>~', $msg, 'the tab where the settings are');
         $this->assertSame([], TableDb::writes());
     }
 
@@ -214,19 +214,32 @@ final class DetailConfigTest extends TestCase
         $def = self::definition();
         $run = Service::start($def, 'run', [], 'manual', AuthGetUid())->runId;
 
-        $button = self::submit(self::page()->config()->mappingHtml(), 'Reset mapping from the source');
+        $html   = self::page()->config()->mappingHtml();
+        $button = self::submit($html, 'Reset mapping from the source');
         $this->assertTrue($button->hasAttribute('disabled'));
         $this->assertSame('The last run is still running.', $button->getAttribute('title'));
+        // the page does not follow the end of the run here: a Save turned off would stay off over what was filled in meanwhile
+        $this->assertFalse(self::submit($html, 'Save mapping')->hasAttribute('disabled'));
+        $this->assertSame(1, substr_count(self::text($html), 'The last run is still running.'), 'the common reason once');
+        $this->assertStringContainsString('The last run is still running. Until it ends a save is refused; the form keeps what you filled in.', self::text($html));
+        $this->assertMatchesRegularExpression('~<a href="[^"]*tab=status#aa-import-open" >See it on the tab Status and runs</a>~', $html);
         $msg = self::act(['action' => 'reset_mapping']);
         $this->assertStringContainsString('aa-err', $msg);
         $this->assertStringContainsString('The mapping was not reset: The last run is still running.', $msg);
         $this->assertSame(self::NO_PARAM_MAPPING, self::stored(self::DEF)['mapping']);
 
         self::storedSet($run, 'state', 'error');
-        $this->assertSame('The last run stopped by an error. Continue it or End it first.', self::submit(self::page()->config()->mappingHtml(), 'Reset mapping from the source')->getAttribute('title'), 'no word of planned starts');
+        $html = self::page()->config()->mappingHtml();
+        $this->assertSame('The last run stopped by an error. Continue it or End it first.', self::submit($html, 'Reset mapping from the source')->getAttribute('title'), 'no word of planned starts');
+        $save = self::submit($html, 'Save mapping');
+        $this->assertSame([true, 'The last run stopped by an error. Continue it or End it first.'], [$save->hasAttribute('disabled'), $save->getAttribute('title')], 'a run that waits for a decision: said before the work');
+        $this->assertMatchesRegularExpression('~<a href="[^"]*tab=status#aa-import-open" >Resolve it on the tab Status and runs</a>~', $html);
+        $this->assertStringNotContainsString('Until it ends', $html);
         Service::end($run, AuthGetUid());
 
         $this->assertFalse(self::submit(self::page()->config()->mappingHtml(), 'Reset mapping from the source')->hasAttribute('disabled'));
+        $this->assertFalse(self::submit(self::page()->config()->mappingHtml(), 'Save mapping')->hasAttribute('disabled'));
+        $this->assertStringNotContainsString('Resolve it on the tab', self::page()->config()->mappingHtml());
         $this->assertStringContainsString('aa-ok', self::act(['action' => 'reset_mapping']));
         $msg = self::act(['action' => 'reset_mapping']);
         $this->assertStringContainsString('aa-ok', $msg);
@@ -246,13 +259,13 @@ final class DetailConfigTest extends TestCase
     public function test_resetMapping_pointerOnlyForSettingsRefusals(): void
     {
         foreach (['SETTINGS:', 'SLICE:Slice', 'NO_MAPPING:', 'SOURCE:'] as $reason) {
-            $this->assertStringContainsString('aa-import-settings', DetailConfig::outcomeHtml('mapping_refused', $reason), $reason);
+            $this->assertStringContainsString('on the tab Source', DetailConfig::outcomeHtml('mapping_refused', $reason), $reason);
         }
         foreach (['KEYS:', 'FORBIDDEN:', 'MAPPING:UNKNOWN_FIELD', 'NOT_OF_SLICE:'] as $reason) {
-            $this->assertStringNotContainsString('aa-import-settings', DetailConfig::outcomeHtml('mapping_refused', $reason), $reason);
+            $this->assertStringNotContainsString('the tab Source', DetailConfig::outcomeHtml('mapping_refused', $reason), $reason);
         }
         $this->assertStringContainsString('UNKNOWN_FIELD', DetailConfig::outcomeHtml('mapping_refused', 'MAPPING:UNKNOWN_FIELD'));
-        $this->assertStringContainsString('aa-import-settings', DetailConfig::outcomeHtml('mapping_refused', 'MAPPING:UNKNOWN_FIELD, NO_KEY'), 'the settings give the key');
+        $this->assertStringContainsString('the tab Source', DetailConfig::outcomeHtml('mapping_refused', 'MAPPING:UNKNOWN_FIELD, NO_KEY'), 'the settings give the key');
     }
 
     /** the field the slice lacks is named, as text */
@@ -296,9 +309,9 @@ final class DetailConfigTest extends TestCase
         $id  = (string) $def->getId();
         $this->assertSame([], TableDb::rows('toexecute'));
         $page = DetailPage::forRequest(self::SLICE, $id, AuthGetUid()) ?? throw new \LogicException('No page');
-        $this->assertStringContainsString('Not set up', $page->overviewHtml(time()));
-        $this->assertStringNotContainsString('The mapping has no key field', $page->overviewHtml(time()), 'the settings give it');
-        $this->assertStringContainsString('The source is not set up yet.', $page->actionsHtml(time()), 'the start buttons say why they are off');
+        $this->assertStringContainsString('Not set up', self::overview($page, time()));
+        $this->assertStringNotContainsString('The mapping has no key field', self::overview($page, time()), 'the settings give it');
+        $this->assertStringContainsString('The source is not set up yet.', self::actions($page, time()), 'the start buttons say why they are off');
         $refused = Service::start($def, 'run', [], 'manual', AuthGetUid());
         $this->assertSame(['invalid', 'DEFINITION'], [$refused->code, $refused->reason]);
 
@@ -416,7 +429,7 @@ final class DetailConfigTest extends TestCase
             $msg = self::act($post);
 
             $this->assertStringContainsString('The settings name a slice whose feeding you do not manage.', $msg, $case);
-            $this->assertStringContainsString('href="#aa-import-settings"', $msg, $case);
+            $this->assertMatchesRegularExpression('~<a href="[^"]*tab=source">Source</a>~', $msg, $case);
             $this->assertStringContainsString('Planned starts', $msg, $case);
         }
         $this->assertNotContains('Import_' . self::DEF, array_column(self::queue(), 'selector'), 'no step queued');
@@ -425,9 +438,9 @@ final class DetailConfigTest extends TestCase
     /** other refusals say no more than before */
     public function test_refusal_otherReasonsNoPointer(): void
     {
-        $this->assertStringNotContainsString('aa-import-settings', DetailPage::outcomeHtml('refused', 'FORBIDDEN'));
-        $this->assertStringNotContainsString('aa-import-settings', DetailPage::outcomeHtml('refused', 'NO_MAPPING'));
-        $this->assertStringContainsString('aa-import-settings', DetailPage::outcomeHtml('refused', 'SETTINGS'));
+        $this->assertStringNotContainsString('the tab Source', DetailPage::outcomeHtml('refused', 'FORBIDDEN'));
+        $this->assertStringNotContainsString('the tab Source', DetailPage::outcomeHtml('refused', 'NO_MAPPING'));
+        $this->assertStringContainsString('the tab Source', DetailPage::outcomeHtml('refused', 'SETTINGS'));
     }
 
     // ------------------------------------------------------------ settings
@@ -462,9 +475,9 @@ final class DetailConfigTest extends TestCase
         foreach (['fixed', 'object'] as $name) {
             $this->assertSame([], preg_grep('/\[' . $name . '\]/', array_keys($inputs)), $name);
         }
-        $this->assertStringContainsString('Fixed: <i>F</i>', self::text($html));
+        $this->assertStringContainsString('Fixed<i>F</i>', self::text($html));
         $this->assertStringContainsString('&lt;i&gt;F&lt;/i&gt;', $html);
-        $this->assertStringContainsString('Object: O1', self::text($html));
+        $this->assertStringContainsString('ObjectO1', self::text($html));
 
         // before it is sent, the form says what a change does
         $text = self::text($html);
@@ -605,7 +618,7 @@ final class DetailConfigTest extends TestCase
 
         $msg = self::act(['action' => 'reset_mapping']);
         $this->assertStringContainsString('The mapping was not reset: The import source refused these settings: &lt;b&gt;missing: importer', $msg);
-        $this->assertStringContainsString('aa-import-settings', $msg);
+        $this->assertStringContainsString('tab=source">Source</a>', $msg);
 
         \ServiceSource::$refuse = new SourceRefused('SETTINGS');
         $this->assertStringContainsString('The settings were not saved: A setting of the import source is not valid.', self::act(self::settingsPost(['territory' => 'sk'])));
@@ -729,8 +742,8 @@ final class DetailConfigTest extends TestCase
             rmdir($root);
         }
 
-        $this->assertStringContainsString('Source: CSV file at a URL', self::text($html), 'the source is a fact of the import');
-        $this->assertStringNotContainsString('Change the source', $html);
+        $this->assertStringContainsString('Kind of sourceCSV file at a URL', self::text($html), 'the source is a fact of the import');
+        $this->assertStringNotContainsString('Change the kind of source', $html);
         $this->assertStringNotContainsString('method="get"', $html);
     }
 
@@ -862,6 +875,10 @@ final class DetailConfigTest extends TestCase
 
         $this->assertStringContainsString('did not describe its settings', $html);
         $this->assertStringNotContainsString('bug', $html);
+        $this->assertStringNotContainsString('Access keys', $html, 'the source declares none');
+        \ServiceSource::$credentials = [['vendor' => 'd4keys', 'context' => '']];
+        $this->assertStringContainsString('<code>d4keys</code>', self::config()->settingsHtml(), 'a missing key may be why: its state is still shown');
+        \ServiceSource::$credentials = [];
         $this->assertSame([], TableDb::writes(), 'a page that only reads logs nothing');
     }
 
@@ -880,6 +897,8 @@ final class DetailConfigTest extends TestCase
             $this->assertSame($reason, $button->getAttribute('title'), $label);
         }
         $this->assertStringContainsString($reason, self::text($html), 'said on the page, not only in a title');
+        $this->assertMatchesRegularExpression('~name="aa\[[^"]*\]\[tags\].*<div class="aa-import-rowname">Access keys</div>.*<code>d4keys</code>.*Save the settings~s', $html, 'the keys are a row of the settings, under their fields and above the button');
+        $this->assertStringNotContainsString('<h3>', $config->settingsHtml(), 'no section of their own');
         $this->assertStringContainsString($reason, self::act(self::settingsPost(['territory' => 'sk'])));
         $this->assertStringContainsString($reason, self::act(['action' => 'reset_mapping']));
         $this->assertSame(['territory' => 'cz'], json_decode(self::stored(self::DEF)['settings'], true));
@@ -1127,5 +1146,17 @@ final class DetailConfigTest extends TestCase
             }
         }
         throw new \LogicException("No button $label");
+    }
+
+    /** what says how the import is now: the head and the unfinished run */
+    private static function overview(DetailPage $page, int $now): string
+    {
+        return $page->headHtml($now) . $page->openRunHtml($now);
+    }
+
+    /** how the import starts: now, and when by itself */
+    private static function actions(DetailPage $page, int $now): string
+    {
+        return $page->startHtml($now) . $page->planHtml($now);
     }
 }

@@ -2,8 +2,9 @@
  * The import detail page (admin/se_dataimport.php): asks before a form marked data-aa-confirm is sent,
  * opens the closed section the address points at, filters the rows of a table by a box marked
  * data-aa-filter, and follows a running run - while the page is visible it asks for the run's progress every 5 s and,
- * when it differs from what the page shows, replaces the sections marked data-aa-live by freshly
- * rendered ones. Nothing of the progress JSON goes into the page: the server renders and escapes it.
+ * when it differs from what the page shows, replaces the parts marked data-aa-live it has - each tab of
+ * the page shows only some - by freshly rendered ones. Nothing of the progress JSON goes into the page:
+ * the server renders and escapes it.
  *
  * Copyright (C) 2026 Association for Progressive Communications, https://www.apc.org/
  * GNU General Public License version 2 or later.
@@ -94,7 +95,10 @@
 
     /** what the user set in a section stays in its fresh copy: open details, chosen options */
     const keepState = (old, fresh) => {
-        fresh.open = old.open;
+        // the place of the unfinished run is a section only while there is one
+        if ((old instanceof HTMLDetailsElement) && (fresh instanceof HTMLDetailsElement)) {
+            fresh.open = old.open;
+        }
         old.querySelectorAll('details[id]').forEach((d) => {
             const twin = fresh.querySelector('#' + CSS.escape(d.id));
             if (twin) {
@@ -170,14 +174,14 @@
                 return false;
             }
             const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-            if (!doc.querySelector('details[data-aa-live]')) {
+            if (!doc.querySelector('[data-aa-live]')) {
                 return false;
             }
             const active = document.activeElement;
             let skipped  = false;
-            document.querySelectorAll('details[data-aa-live]').forEach((old) => {
+            document.querySelectorAll('[data-aa-live]').forEach((old) => {
                 const fresh = doc.getElementById(old.id);
-                if (!fresh?.matches('details[data-aa-live]')) {
+                if (!fresh?.matches('[data-aa-live]')) {
                     return;
                 }
                 const focused = old.contains(active) ? active : null;

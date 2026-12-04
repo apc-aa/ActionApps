@@ -159,7 +159,7 @@ final class DetailCatalogTest extends TestCase
 
         // the streams read first, so the record is damaged before the overview asks for the check
         $this->assertStringContainsString('cannot be read', $page->streamsHtml());
-        $overview = $page->overviewHtml(self::NOW);
+        $overview = self::overview($page, self::NOW) . self::actions($page, self::NOW);
 
         $this->assertStringContainsString('Never checked', $overview);
         $this->assertStringNotContainsString('The stored result cannot be read.', $overview);
@@ -472,7 +472,7 @@ final class DetailCatalogTest extends TestCase
         $page = self::page();
         $outcome = $page->handle(['action' => 'adopt', 'key' => 'e3', 'token' => self::token()], self::POST);
         $this->assertNotNull($outcome);
-        $this->assertSame(DetailPage::urlOf(self::page()->definition()) . '#aa-import-catalog', $page->afterPost($outcome), 'back to the GET page, at the catalog');
+        $this->assertSame(DetailPage::urlOf(self::page()->definition(), ['tab' => 'source']) . '#aa-import-catalog', $page->afterPost($outcome), 'back to the GET page, at the catalog on its tab');
         $this->assertStringContainsString('aa-ok', $page->outcomeOnceHtml());
         $this->assertSame('', $page->outcomeOnceHtml(), 'once');
         $this->assertSame(['fromSettings', 'adoptSlice', 'adopt'], \AdoptSource::$calls);
@@ -544,7 +544,7 @@ final class DetailCatalogTest extends TestCase
         $outcome = $page->handle(['action' => 'adopt', 'key' => 'e3', 'catalog_page' => '2', 'token' => self::token()], self::POST);
         $this->assertNotNull($outcome);
 
-        $this->assertSame(DetailPage::urlOf($page->definition(), ['catalog_page' => '2']) . '#aa-import-catalog', $page->afterPost($outcome));
+        $this->assertSame(DetailPage::urlOf($page->definition(), ['tab' => 'source', 'catalog_page' => '2']) . '#aa-import-catalog', $page->afterPost($outcome));
     }
 
     /** a run goes through the streams it started with - a new one waits till it is over */
@@ -799,5 +799,17 @@ final class DetailCatalogTest extends TestCase
             }
         }
         return $rows;
+    }
+
+    /** what says how the import is now: the head and the unfinished run */
+    private static function overview(DetailPage $page, int $now): string
+    {
+        return $page->headHtml($now) . $page->openRunHtml($now);
+    }
+
+    /** how the import starts: now, and when by itself */
+    private static function actions(DetailPage $page, int $now): string
+    {
+        return $page->startHtml($now) . $page->planHtml($now);
     }
 }

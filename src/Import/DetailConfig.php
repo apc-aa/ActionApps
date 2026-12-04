@@ -20,7 +20,8 @@ use AA\Widget\Widget;
  */
 final class DetailConfig
 {
-    /** @param ?\Closure(): string $busy why a run is in the way of a reset ('' = none), asked only when the page is shown */
+    /** @param ?\Closure(): array{why: string, goesOn: bool, where: string} $busy the run in the way of a change of the mapping
+     *                  (DetailPage::mappingBlock()), asked only when the page is shown */
     public function __construct(private readonly Definition $def, private readonly string $uid, private readonly ?\Closure $busy = null) {}
 
     // ------------------------------------------------------------ actions
@@ -199,7 +200,7 @@ final class DetailConfig
 
     /** What reset_mapping, mapping and settings did, by DetailPage::handle()'s outcome; '' for any other outcome.
      *  A refusal comes as "CODE:detail" with the source's words in $message (refused()). */
-    public static function outcomeHtml(string $code, string $reason, string $message = ''): string
+    public static function outcomeHtml(string $code, string $reason, string $message = '', string $sourceUrl = ''): string
     {
         [$refusal, $detail] = explode(':', $reason, 2) + ['', ''];
         return match ($code) {
@@ -210,7 +211,7 @@ final class DetailConfig
             }),
             'mapping_same'     => MsgOk(_m('The mapping is the same as the source gives - nothing changed.')),
             'mapping_busy'     => MsgErr(_m('The mapping was not reset:') . ' ' . safe(DetailPage::busyText($reason, false))),
-            'mapping_refused'  => MsgErr(_m('The mapping was not reset:') . ' ' . safe(Definition::refusal($refusal, $detail, $message)) . self::settingsPointer($refusal, false, $detail)),
+            'mapping_refused'  => MsgErr(_m('The mapping was not reset:') . ' ' . safe(Definition::refusal($refusal, $detail, $message)) . self::settingsPointer($refusal, false, $detail, $sourceUrl)),
             'mapping_saved'    => MsgOk(($reason === 'NO_SETTINGS')
                 ? _m('The mapping is saved. The next run reads the whole source again.')
                 : _m('The mapping is saved. New settings of the source no longer change it. The next run reads the whole source again.')),
@@ -245,16 +246,17 @@ final class DetailConfig
     /** Where to fix what refused an action, for the refusals the settings or the source cause; ''
      *  for others. $start: a start or Continue by hand - a planned start does not check the settings
      *  for its user, so it goes on.
-     *  @param string $detail of the refusal - a mapping without a key gets it from the settings */
-    public static function settingsPointer(string $code, bool $start, string $detail = ''): string
+     *  @param string $detail of the refusal - a mapping without a key gets it from the settings
+     *  @param string $url the tab with the settings; '' = it is only named */
+    public static function settingsPointer(string $code, bool $start, string $detail = '', string $url = ''): string
     {
-        $link   = '<a href="#aa-import-settings">' . _m('Settings of the source') . '</a>';
+        $tab    = ($url === '') ? _m('Source') : '<a href="' . safe($url) . '">' . _m('Source') . '</a>';
         $no_key = ($code === 'MAPPING') && in_array('NO_KEY', Mapping::splitProblems($detail), true);
         return match (true) {
             $start && in_array($code, ['SETTINGS', 'SLICE'], true)
-                => ' ' . _m('Planned starts still run with the stored settings; to run the import by hand, change them in %1 below.', [$link]),
+                => ' ' . _m('Planned starts still run with the stored settings; to run the import by hand, change them on the tab %1.', [$tab]),
             !$start && ($no_key || in_array($code, ['SETTINGS', 'SLICE', 'NO_MAPPING', 'SOURCE'], true))
-                => ' ' . _m('Change the settings or the source in %1 below.', [$link]),
+                => ' ' . _m('Change the settings or the source on the tab %1.', [$tab]),
             default => '',
         };
     }
@@ -271,38 +273,40 @@ final class DetailConfig
     {
         $current = $this->def->sourceType();
         $type    = (is_string($chosen) && isset(Registry::sources()[$chosen])) ? $chosen : $current;
-        $html    = $this->sourceChoiceHtml($type) . $this->settingsFormHtml($type) . $this->keysHtml($type);
-        return DetailPage::section('settings', _m('Settings of the source'), $html, false);
+        $html    = '<div class="aa-import-rows">' . $this->sourceChoiceHtml($type) . $this->settingsFormHtml($type) . '</div>';
+        return DetailPage::section('settings', _m('Where the import takes the data from'), $html, false);
     }
 
-    /** The source as a fact - it was chosen when the import was made - and, one click away, a GET
-     *  form to change it: picking a source only shows its settings. Open while another one is picked. */
+    /** The source as a fact - it was chosen when the import was made - with what it is in a sentence
+     *  and, one click away, a GET form to change it: picking a source only shows its settings. Open
+     *  while another one is picked. */
     private function sourceChoiceHtml(string $type): string
     {
         $current = $this->def->sourceType();
-        $fact    = '<p class="aa-import-sourceline">' . _m('Source: %1', ['<strong>' . safe(Definition::sourceName($current)) . '</strong>']) . '</p>';
+        $about   = isset(Registry::sources()[$current]) ? Definition::sourceDescription($current) : _m('This source is not available.');
+        $fact    = '<p class="aa-import-sourceline"><strong>' . safe(Definition::sourceName($current)) . '</strong>' . (($about === '') ? '' : ' &ndash; ' . safe($about)) . '</p>';
         // the current source stays listed even when he could not choose it, as it is what the import has
         $sources = array_keys(Definition::sourcesFor($this->uid) + array_intersect_key(Registry::sources(), [$current => true]));
         if (array_diff($sources, [$current]) === []) {
-            return $fact;
+            return DetailPage::rowHtml(_m('Kind of source'), $fact);
         }
         $options = '';
         foreach ($sources as $t) {
             $options .= '<option value="' . safe($t) . '"' . (($t === $type) ? ' selected' : '') . '>' . safe(Definition::sourceName($t)) . (($t === $current) ? ' ' . _m('(current)') : '') . '</option>';
         }
         // a GET form drops the query of its action: the parameters of the page go as fields
-        [$path, $query] = explode('?', DetailPage::urlOf($this->def), 2) + ['', ''];
+        [$path, $query] = explode('?', DetailPage::urlOf($this->def, ['tab' => 'source']), 2) + ['', ''];
         parse_str($query, $params);
         $hidden = '';
         foreach ($params as $name => $value) {
             $hidden .= is_string($value) ? DetailPage::hiddenInput((string) $name, $value) : '';
         }
-        return $fact . '<details id="aa-import-change-source" class="aa-import-more"' . ((($type === $current) && isset(Registry::sources()[$current])) ? '' : ' open') . '><summary>' . _m('Change the source') . '</summary>'
+        return DetailPage::rowHtml(_m('Kind of source'), $fact . '<details id="aa-import-change-source" class="aa-import-more"' . ((($type === $current) && isset(Registry::sources()[$current])) ? '' : ' open') . '><summary>' . _m('Change the kind of source') . '</summary>'
             . '<form method="get" action="' . safe($path) . '" class="aa-import-source">' . $hidden
             . '<label>' . _m('Source') . ' <select name="source">' . $options . '</select></label> '
             . '<button type="submit">' . _m('Show its settings') . '</button>'
-            . (($type === $current) ? '' : ' <a href="' . safe(DetailPage::urlOf($this->def)) . '">' . _m('Keep the current source') . '</a>')
-            . '</form></details>';
+            . (($type === $current) ? '' : ' <a href="' . safe(DetailPage::urlOf($this->def, ['tab' => 'source'])) . '">' . _m('Keep the current source') . '</a>')
+            . '</form></details>');
     }
 
     /** the settings of source $type, filled with the stored ones when it is the current source */
@@ -310,7 +314,7 @@ final class DetailConfig
     {
         $current = $this->def->sourceType();
         if (!isset(Registry::sources()[$type])) {
-            return '<p class="aa-import-why">' . _m('This source is not available, so its settings cannot be shown. Choose another source above.') . '</p>';
+            return DetailPage::rowHtml(_m('Settings'), _m('This source is not available, so its settings cannot be shown. Choose another kind of source above.'));
         }
         $change = ($type !== $current);
         $note   = '';
@@ -322,10 +326,10 @@ final class DetailConfig
         }
         $declared = Registry::declaredSettings($type);
         if ($declared === null) {
-            // a page that only reads logs nothing - a save asks the source again and logs it
-            return '<div class="aa-err">' . _m('The source did not describe its settings, so they cannot be changed now.') . '</div>';
+            // a page that only reads logs nothing - a save asks the source again and logs it; a missing key may be the cause
+            return '<div class="aa-err">' . _m('The source did not describe its settings, so they cannot be changed now.') . '</div>' . $this->keysHtml($type);
         }
-        $fields = $this->fieldsHtml($declared, $stored);
+        $fields = $this->fieldsHtml($declared, $stored, $this->keysHtml($type));
         // nothing to set and nothing to repair: no form whose button would save nothing
         if (!$change && ($note === '') && !array_filter($declared, static fn(mixed $p): bool => $p instanceof \AA_Property)) {
             return $fields;
@@ -347,25 +351,28 @@ final class DetailConfig
         if (!$change && Definition::sourceIs($current, Cataloged::class)) {
             $what .= ' ' . _m('What the last check read of the catalog of the source is dropped too, until the next check.');
         }
-        return '<form method="post" action="' . safe(DetailPage::urlOf($this->def)) . '" class="aa-import-settings" data-aa-confirm="' . safe($confirm) . '">'
+        return '<form method="post" action="' . safe(DetailPage::urlOf($this->def, ['tab' => 'source'])) . '" class="aa-import-settings" data-aa-confirm="' . safe($confirm) . '">'
             . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'settings') . DetailPage::hiddenInput('source', $type) . DetailPage::hiddenInput('stored', Service::settingsHash($this->def))
             . $note . $fields
-            . '<p class="aa-import-why">' . $what . '</p>'
-            . DetailPage::button($button, $why, ['class' => 'aa-button-run']) . DetailPage::whyHtml($why)
+            . '<div class="aa-import-savebar">' . DetailPage::button($button, $why, ['class' => 'aa-button-run aa-import-primary'])
+            . '<p class="aa-import-sub">' . $what . '</p></div>' . DetailPage::whyHtml($why)
             . '</form>';
     }
 
-    /** @param array<mixed> $properties of the source  @param array<string, string> $stored */
-    private function fieldsHtml(array $properties, array $stored): string
+    /** @param array<mixed> $properties of the source  @param array<string, string> $stored
+     *  @param string $keys the row of the access keys: it goes right under the address they open - the setting "url" - else last */
+    private function fieldsHtml(array $properties, array $stored, string $keys = ''): string
     {
         $content = (new \AA_Content())->setId($this->id());
         $html    = '';
-        foreach ($properties as $name => $property) {
-            if (!($property instanceof \AA_Property)) {
-                continue;
-            }
+        $settings = array_filter($properties, static fn(mixed $p): bool => $p instanceof \AA_Property);
+        if (!$settings) {
+            return DetailPage::rowHtml(_m('Settings'), _m('The source has no settings.')) . $keys;
+        }
+        $after   = isset($settings['url']) ? 'url' : array_key_last($settings);
+        foreach ($settings as $name => $property) {
             if (!Registry::isEditable($property)) {
-                $html .= '<p class="aa-import-fixed">' . safe((string) $property->getName()) . ': ' . (isset($stored[$name]) ? '<code>' . safe($stored[$name]) . '</code>' : '--') . '</p>';
+                $html .= DetailPage::rowHtml(safe((string) $property->getName()), isset($stored[$name]) ? '<code>' . safe($stored[$name]) . '</code>' : '--') . (($name === $after) ? $keys : '');
                 continue;
             }
             $default   = Service::settingDefault($property);
@@ -386,9 +393,9 @@ final class DetailConfig
             }
             $form = new \AA_Form();
             $property->addPropertyFormrows($form, $widget);
-            $html .= $form->getRowsHtml($content);
+            $html .= $form->getRowsHtml($content) . (($name === $after) ? $keys : '');
         }
-        return ($html === '') ? '<p class="aa-empty-note">' . _m('The source has no settings.') . '</p>' : $html;
+        return $html;
     }
 
     /** The keys source $type needs: set, missing or damaged, to all who see the page. The end of a set
@@ -399,10 +406,10 @@ final class DetailConfig
             return '';
         }
         $keys = Definition::sourceKeys($type);
-        // not "Keys": the mapping has key fields, another thing
-        $html = '<h3>' . _m('Access keys of the source') . '</h3>';
+        // not "Keys": the mapping matches items by fields, another thing
+        $name = _m('Access keys');
         if ($keys === null) {
-            return $html . '<p>' . _m('The source did not say which keys it needs.') . '</p>';
+            return DetailPage::rowHtml($name, _m('The source did not say which keys it needs.'));
         }
         // most sources need none: nothing to show
         if (!$keys) {
@@ -422,8 +429,8 @@ final class DetailConfig
                 . ($super ? '<td>' . safe(self::keyHint($vendor, $context, $state)) . '</td>' : '')
                 . '</tr>';
         }
-        return $html . '<table class="aa-import-keys"><thead><tr><th scope="col">' . implode('</th><th scope="col">', $heads) . '</th></tr></thead><tbody>' . $rows . '</tbody></table>'
-            . '<p><small>' . _m('The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent.') . '</small></p>';
+        return DetailPage::rowHtml($name, '<table class="aa-import-keys"><thead><tr><th scope="col">' . implode('</th><th scope="col">', $heads) . '</th></tr></thead><tbody>' . $rows . '</tbody></table>'
+            . '<p class="aa-import-sub">' . _m('The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent.') . '</p>');
     }
 
     /** set, missing or damaged - a damaged key would put a line break into a request */
@@ -475,58 +482,51 @@ final class DetailConfig
         $hasSource = isset(Registry::sources()[$this->def->sourceType()]);
         $manageWhy = $this->manageWhy(null);
         $resetWhy  = $hasSource ? $manageWhy : DetailPage::reasonText('NO_SOURCE');
-        $resetWhy  = (($resetWhy === '') && $this->busy) ? ($this->busy)() : $resetWhy;
+        $busy      = (($manageWhy === '') && $this->busy) ? ($this->busy)() : ['why' => '', 'goesOn' => false, 'where' => ''];
+        $resetWhy  = ($resetWhy === '') ? $busy['why'] : $resetWhy;
         // the mapping as stored now: the form carries it, and it tells whether the dry run ran with it
         $hash      = ($manageWhy === '') ? Service::mappingHash($this->def) : '';
         $editor    = ($manageWhy === '') ? $this->editor(...$this->newestPairs($hash)) : null;
-        $origin    = '<p class="aa-import-origin">' . match (true) {
+        $origin    = match (true) {
             !$this->hasSettings()            => $this->def->isMappingEdited() ? _m('The mapping was edited by hand.') : _m('The mapping is as the source gives it.'),
             $this->def->isMappingEdited()    => _m('The mapping was edited by hand, so new settings of the source no longer change it.'),
             default                          => _m('The mapping is as the source gives it for the stored settings.'),
-        } . '</p>';
+        };
         try {
             $mapping = $this->def->mapping();
             // stored bins that are no mask leave the mapping unreadable, also for the form
             $keyBins = $this->def->keyBins();
             if ($editor !== null) {
-                $off  = ['dry' => $this->dryWhy($hasSource), 'reset' => $resetWhy];
+                // a run in the way refuses a save as it refuses a start: said before the work, with the way out
+                $off  = $busy + ['dry' => $hasSource ? $busy['why'] : DetailPage::reasonText('NO_SOURCE'), 'reset' => $resetWhy];
                 // a form shown again keeps the hash of the mapping it was made from
                 $hash = is_string($posted['stored'] ?? null) ? $posted['stored'] : $hash;
-                $html = $origin . $editor->formHtml($mapping, $hash, DetailPage::positiveInt($sample) ?? 1, $posted, $error, $off, $stale)
-                    . '<p><small>' . $this->resetHelp() . '</small></p>';
-                return DetailPage::section('mapping', _m('Mapping'), $html, false);
+                $n    = DetailPage::positiveInt($sample) ?? 1;
+                return DetailPage::section('sourcecols', _m('Columns of the source'), $editor->columnsHtml($mapping, $n), false)
+                    . DetailPage::section('mapping', _m('What the import fills the fields of the slice with'), $editor->formHtml($mapping, $hash, $n, $posted, $error, $off, $stale)
+                        . '<p class="aa-import-sub">' . $origin . ' ' . $this->resetHelp() . '</p>', false);
             }
-            $html = $origin . $this->mappingRowsHtml($mapping) . self::mappingFactsHtml($mapping, $keyBins);
+            $html = '<p class="aa-import-origin">' . $origin . '</p>' . $this->mappingRowsHtml($mapping) . self::mappingFactsHtml($mapping, $keyBins);
         } catch (SourceRefused) {
             $html = '<div class="aa-err">' . _m('The mapping of the import cannot be read. Reset it from the source.') . '</div>';
         }
-        $html .= '<form method="post" action="' . safe(DetailPage::urlOf($this->def)) . '" class="aa-import-actions" data-aa-confirm="' . safe(self::resetConfirm()) . '">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping')
+        $html .= '<form method="post" action="' . safe(DetailPage::urlOf($this->def, ['tab' => 'mapping'])) . '" class="aa-import-actions" data-aa-confirm="' . safe(self::resetConfirm()) . '">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping')
             . DetailPage::button(_m('Reset mapping from the source'), $resetWhy, []) . DetailPage::whyHtml($resetWhy) . '</form>'
-            . '<p><small>' . $this->resetHelp() . '</small></p>';
-        return DetailPage::section('mapping', _m('Mapping'), $html, false);
+            . '<p class="aa-import-sub">' . $this->resetHelp() . '</p>';
+        return DetailPage::section('mapping', _m('What the import fills the fields of the slice with'), $html, false);
     }
 
     /** what the reset of the mapping asks before it replaces the stored one; plain text */
     public static function resetConfirm(): string
     {
-        return _m('Reset the mapping from the source? Everything set in Mapping - the rows, the key, the store mode and what is under More - is replaced by what the source gives.');
+        return _m('Reset the mapping from the source? Everything set on this tab - the rows, what the items are matched by, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives.');
     }
 
     private function resetHelp(): string
     {
         return $this->hasSettings()
-            ? _m('Reset mapping from the source replaces everything set here - the rows, the key, the store mode and what is under More - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.')
-            : _m('Reset mapping from the source replaces everything set here - the rows, the key, the store mode and what is under More - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.');
-    }
-
-    /** why a dry run cannot start from the mapping form; '' = it can (Service decides the rest) */
-    private function dryWhy(bool $hasSource): string
-    {
-        return match (true) {
-            !$hasSource                                              => DetailPage::reasonText('NO_SOURCE'),
-            (bool) $this->busy                                       => ($this->busy)(),
-            default                                                  => '',
-        };
+            ? _m('Reset mapping from the source replaces everything set on this tab - the rows, what the items are matched by, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.')
+            : _m('Reset mapping from the source replaces everything set on this tab - the rows, what the items are matched by, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.');
     }
 
     /** whether the source of the import has settings - only they may make its mapping; a source that

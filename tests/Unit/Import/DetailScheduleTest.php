@@ -299,8 +299,8 @@ final class DetailScheduleTest extends TestCase
     {
         $page = DetailPage::forRequest(self::SLICE, self::DEF, AuthGetUid()) ?? throw new \LogicException('No page');
         // the schedule block of the section - above it stand the buttons that start the import now
-        $html = $page->actionsHtml(self::NOW);
-        $pos  = strpos($html, '<div class="aa-import-plan">');
+        $html = self::actions($page, self::NOW);
+        $pos  = strpos($html, '<details id="aa-import-plan"');
         self::assertNotFalse($pos, 'the section has its schedule block');
         return substr($html, $pos);
     }
@@ -338,5 +338,11 @@ final class DetailScheduleTest extends TestCase
     private static function queued(string $selector, int $at): void
     {
         TableDb::$tables['toexecute'][] = ['id' => 700000 + count(TableDb::rows('toexecute')), 'created' => self::NOW, 'execute_after' => $at, 'aa_user' => '', 'priority' => 100, 'selector' => $selector, 'object' => '', 'params' => ''];
+    }
+
+    /** how the import starts: now, and when by itself */
+    private static function actions(DetailPage $page, int $now): string
+    {
+        return $page->startHtml($now) . $page->planHtml($now);
     }
 }

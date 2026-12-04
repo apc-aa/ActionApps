@@ -35,7 +35,7 @@ final class DetailLive
         if (isset($get['progress'])) {
             return DetailPage::progressJson($slice, $get['id'] ?? null, $get['progress'], $uid);
         }
-        return DetailPage::sectionsAnswer($slice, $get['id'] ?? null, $uid, Run::clock(), self::useModule(...));
+        return DetailPage::sectionsAnswer($slice, $get['id'] ?? null, $uid, Run::clock(), self::useModule(...), $get['tab'] ?? null);
     }
 
     /** sends what answer() gave: JSON with its status, or the HTML of the sections */

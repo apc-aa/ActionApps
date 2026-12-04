@@ -361,6 +361,7 @@ final class MappingEditorTest extends TestCase
         $this->assertSame([], TableDb::writes(), 'nothing saved');
         $html = self::pageHtml();
         $this->assertSame(['relation........', 'text...........9'], self::rowsOf($html));
+        $this->assertStringNotContainsString('aa-import-unfilled', $html, 'the field asked for is in sight, not folded away');
         $this->assertSame('typed', self::valueOf($html, 'm[relation........][col]'), 'what was typed stays');
         $this->assertSame(['relation........'], self::rowsOf(self::pageHtml()), 'shown once');
     }
@@ -442,7 +443,7 @@ final class MappingEditorTest extends TestCase
         self::definition(['mapping' => self::json([['to' => 'headline........', 't' => 'value', 'p' => ['new_flag' => 't', 'new_content' => '</textarea><script>x</script>']], self::KEY_ROW])]);
         $pairs = [['source' => ['<i>col</i>' => '<script>v</script>', 'a"b' => '"q"'], 'result' => ['headline........' => ['<u>r</u>']], 'why' => '<s>']];
 
-        $html = self::editor($pairs)->formHtml(self::mapping(), 'h', 1, ['m' => ['relation........' => ['kind' => 'column', 'col' => '"><img>']]], '<em>err</em>');
+        $html = self::editor($pairs)->columnsHtml(self::mapping(), 1) . self::editor($pairs)->formHtml(self::mapping(), 'h', 1, ['m' => ['relation........' => ['kind' => 'column', 'col' => '"><img>']]], '<em>err</em>');
 
         foreach (['<b>Head', '<i>col', '<script>', '<u>r', '<em>err', '<img>', '<s>'] as $raw) {
             $this->assertStringNotContainsString($raw, $html, $raw);
@@ -458,9 +459,40 @@ final class MappingEditorTest extends TestCase
         $this->assertArrayNotHasKey('password.......1', MappingEditor::offered(self::slice()));
     }
 
+    /** the fields the import fills lead; the others wait in the same form, one click away */
+    public function test_formHtml_unfilledFields_areFolded(): void
+    {
+        $html = self::form();
+
+        [$filled, $rest] = explode('<details id="aa-import-unfilled"', $html);
+        $this->assertSame(['relation........'], self::rowsOf($filled . '</form>'));
+        $this->assertStringContainsString('The import fills 1 of the 4 fields of the slice', $html);
+        $this->assertStringContainsString('<summary>Fields the import does not fill (3)</summary>', $rest);
+        $this->assertStringContainsString('name="m[headline........][kind]"', $rest, 'still fields of the form');
+
+        // a refused post keeps what was typed for an unfilled field in sight
+        $typed = self::editor()->formHtml(self::mapping(), 'h', 1, ['m' => ['headline........' => ['kind' => 'text', 'text' => 'x']]], 'refused');
+        $this->assertContains('headline........', self::rowsOf(explode('<details id="aa-import-unfilled"', $typed)[0] . '</form>'));
+    }
+
+    /** each column of the source says which fields the mapping stores it in */
+    public function test_columnsHtml_saysWhereAColumnGoes(): void
+    {
+        self::definition(['mapping' => self::json([self::KEY_ROW, ['to' => 'headline........', 't' => 'value', 'p' => ['new_flag' => 't', 'new_content' => 'x {index:title} y']]])]);
+        $pairs = [['source' => ['key' => 'k1', 'title' => 'T', 'spare' => 's'], 'result' => [], 'why' => '']];
+
+        $html = self::editor($pairs)->columnsHtml(self::mapping(), 1);
+
+        $cells = [];
+        foreach ((new \DOMXPath(self::dom($html)))->query('//table[@class="aa-import-cols"]/tbody/tr') ?: [] as $tr) {
+            $cells[] = array_map(static fn(\DOMNode $td): string => trim($td->textContent), iterator_to_array($tr->childNodes));
+        }
+        $this->assertSame([['{index:key}', 'k1', 'Relation'], ['{index:title}', 'T', 'Headline'], ['{index:spare}', 's', 'nowhere']], $cells);
+    }
+
     public function test_formHtml_idAndCounterFields_haveNoRow(): void
     {
-        $this->assertSame(['headline........', 'relation........', 'text...........1', 'text...........2'], self::rowsOf(self::form()));
+        $this->assertEqualsCanonicalizing(['headline........', 'relation........', 'text...........1', 'text...........2'], self::rowsOf(self::form()));
     }
 
     public function test_formHtml_smallSlice_listsEveryOfferedField(): void
@@ -649,7 +681,7 @@ final class MappingEditorTest extends TestCase
     {
         $pairs = [['source' => ['a{b' => '1', 'c}' => '2', 'Datum: od' => '3', 'Kč (s DPH)' => '4', 'x##Sx1' => '5', 'y~@|_z' => '6'], 'result' => [], 'why' => '']];
 
-        $html = self::editor($pairs)->formHtml(self::mapping(), 'h', 1);
+        $html = self::editor($pairs)->columnsHtml(self::mapping(), 1);
 
         $inserts = [];
         foreach ((new \DOMXPath(self::dom($html)))->query('//button[@data-aa-insert]') ?: [] as $b) {
@@ -660,7 +692,7 @@ final class MappingEditorTest extends TestCase
         $this->assertStringContainsString('x##Sx1 (the name holds ##S', self::text($html));
         $this->assertStringContainsString('y~@|_z (the name holds ~@|_', self::text($html));
         $this->assertSame('button', (new \DOMXPath(self::dom($html)))->query('//button[@data-aa-insert]')?->item(0)?->attributes?->getNamedItem('type')?->nodeValue, 'it sends nothing');
-        $this->assertGreaterThan(0, (new \DOMXPath(self::dom($html)))->query('//textarea[@data-aa-expr]')?->length, 'the expressions are marked for the script');
+        $this->assertGreaterThan(0, (new \DOMXPath(self::dom(self::editor($pairs)->formHtml(self::mapping(), 'h', 1))))->query('//textarea[@data-aa-expr]')?->length, 'the expressions are marked for the script');
     }
 
     public function test_formHtml_refusedPost_showsThePostedValues(): void
@@ -693,7 +725,7 @@ final class MappingEditorTest extends TestCase
         $editor = self::editor($pairs);
 
         $this->assertSame('k1', self::rowCells($editor->formHtml(self::mapping(), 'h', 1))['relation........']);
-        $html = $editor->formHtml(self::mapping(), 'h', 2);
+        $html = $editor->columnsHtml(self::mapping(), 2) . $editor->formHtml(self::mapping(), 'h', 2);
         $this->assertSame('k2<b>', self::rowCells($html)['relation........']);
         $this->assertStringContainsString('It would stay unchanged', self::text($html));
         $this->assertStringContainsString('save the changes first', self::text($html), 'the links and Dry run lose what is not saved');
@@ -706,7 +738,7 @@ final class MappingEditorTest extends TestCase
     public function test_formHtml_itemError_isSaidInWords(): void
     {
         foreach (['VALIDATE' => 'it failed a check before storing', 'COMPLETE' => 'it could not be completed', 'STORE' => 'storing failed'] as $why => $words) {
-            $html = self::text(self::editor([['source' => ['key' => 'k1'], 'result' => null, 'why' => $why]])->formHtml(self::mapping(), 'h', 1));
+            $html = self::text(self::editor([['source' => ['key' => 'k1'], 'result' => null, 'why' => $why]])->columnsHtml(self::mapping(), 1));
             $this->assertStringContainsString("It would not be stored: $words", $html);
             $this->assertStringNotContainsString($why, $html);
         }
@@ -741,15 +773,15 @@ final class MappingEditorTest extends TestCase
     }
 
     /** a start of an import fed by a file would only be refused: the page offers its upload form instead */
-    public function test_actionsHtml_fileSource_offersTheUploadNotStarts(): void
+    public function test_startHtml_fileSource_offersTheUploadNotStarts(): void
     {
         self::sources('upload');
         self::definition(['source' => 'custom:file']);
 
-        $html = self::page()->actionsHtml(time());
+        $html = self::actions(self::page(), time());
 
-        $this->assertStringNotContainsString('<button', $html);
-        $this->assertStringContainsString('>Upload a file</a>', $html);
+        $this->assertStringNotContainsString('value="run"', $html);
+        $this->assertStringContainsString('<input type="file"', $html);
     }
 
     /** a source without settings: no settings could change the mapping, so no text says they no longer do */
@@ -764,7 +796,7 @@ final class MappingEditorTest extends TestCase
         $this->assertStringContainsString('The mapping is saved.', $saved);
         $this->assertStringNotContainsString('settings', $saved);
         $html = self::pageHtml();
-        $this->assertStringContainsString('The mapping was edited by hand.</p>', $html);
+        $this->assertStringContainsString('The mapping was edited by hand. ', $html);
         $this->assertStringNotContainsString('stored settings', $html, 'the help of the reset');
         $this->assertStringNotContainsString('settings', DetailConfig::outcomeHtml('mapping_reset', 'MARK_ONLY_NO_SETTINGS'));
     }
@@ -1080,12 +1112,12 @@ final class MappingEditorTest extends TestCase
         return DetailPage::forRequest(self::SLICE, self::DEF, AuthGetUid()) ?? throw new \LogicException('No page');
     }
 
-    /** the whole page as after a redirect; the settings form left out, its widgets warn on the fixture's settings */
+    /** the mapping tab of the page, as after a redirect */
     private static function pageHtml(): string
     {
         \ServiceSource::$failProperties = new \RuntimeException('not shown');
         try {
-            return self::page()->pageHtml(self::NOW, []);
+            return self::page()->pageHtml(self::NOW, ['tab' => 'mapping']);
         } finally {
             \ServiceSource::$failProperties = null;
         }
@@ -1235,5 +1267,11 @@ final class MappingEditorTest extends TestCase
     private static function text(string $html): string
     {
         return html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5);
+    }
+
+    /** how the import starts: now, and when by itself */
+    private static function actions(DetailPage $page, int $now): string
+    {
+        return $page->startHtml($now) . $page->planHtml($now);
     }
 }

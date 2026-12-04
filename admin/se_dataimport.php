@@ -1,8 +1,8 @@
 <?php
 
 /**
- * The detail of one import of the slice: overview, actions, runs, streams, catalog, settings of
- * the source and mapping (AA\Import\DetailPage).
+ * The detail of one import of the slice in three tabs: how it runs and ran, its source, its mapping
+ * (AA\Import\DetailPage).
  *
  * PHP version 8.2+
  *
@@ -68,7 +68,7 @@ if ($page === null) {
 }
 
 // an action is answered by a redirect to this page, so a reload never repeats it
-$outcome = $page->handle($_POST, $_SERVER);
+$outcome = $page->handle($_POST, $_SERVER, $_GET);
 if ($outcome !== null) {
     go_url($page->afterPost($outcome), '', false, 303);
 }

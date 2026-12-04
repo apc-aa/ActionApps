@@ -124,7 +124,8 @@ final class DefinitionManagerTest extends TestCase
 
         $html = self::rendered($id);
 
-        self::assertStringContainsString('>Mapped · <', $html, 'the name of the source');
+        self::assertStringContainsString('<strong>Mapped</strong>', $html, 'the name of the source');
+        self::assertStringContainsString('<strong>1 run</strong>: 1 check<br>', $html, 'how many runs and what they were');
         self::assertStringContainsString('title="' . self::SLICE . '"', $html, 'the slice - the overview lists the imports of all');
         self::assertStringNotContainsString('Disabled', $html);
         self::assertStringContainsString('class="aa-import-name">prices</a>', $html, 'the name leads and links to the detail');

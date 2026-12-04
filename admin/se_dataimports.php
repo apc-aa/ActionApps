@@ -58,13 +58,12 @@ if ($manages) {
     $manager->performActions();
     // the heading says what the rows are: saved imports to use again, not a record of what ran;
     // the form of one import (Edit, Add) is no list
-    $listing = $manager->showsForm() ? $manager->getDisplayPage() : DetailPage::section('list', _m('Saved imports'), '<p class="aa-import-sub">' . _m('Each row is an import saved for this slice - where the data come from and which field each value fills. Use it again whenever there are new data; its detail lists its past runs and how each of them went.') . '</p>'
-        . '<div>' . $manager->getDisplayPage() . '</div>', false);
+    $listing = $manager->showsForm() ? $manager->getDisplayPage() : DetailPage::section('list', _m('Saved imports'), $manager->getDisplayPage(), false);
 }
 
 $apage = $manages ? new AA_Adminpageutil('sliceadmin', 'dataimports') : new AA_Adminpageutil('itemmanager', 'CSVimport');
 if ($manages) {
-    $apage->setSubtitle(_m("An import fills the slice with the data of another source - a file you upload, or an address it reads when you press Run or when a planned task starts it."));
+    $apage->setSubtitle(_m("An import brings items from another source into this slice. A saved import remembers where the data come from and which fields they fill, so you start it again without setting it up. Each start is one run; the detail of an import shows all its runs and how they went."));
 }
 $apage->addRequire(get_aa_url('css/dataimport.css', ['v' => AA_JS_VERSION], false));
 

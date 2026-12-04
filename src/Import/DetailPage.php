@@ -35,6 +35,9 @@ final class DetailPage
     /** where the streams section starts, for a link back to it */
     public const STREAMS_ANCHOR = '#aa-import-streams';
 
+    /** the tabs of the page (?tab=), the first one the default: how it runs, where from, what into */
+    public const TABS = ['status', 'source', 'mapping'];
+
     /** $_SESSION key of the outcome of the last action, per import, until its page shows it */
     private const FLASH = 'aa_dataimport_outcome';
 
@@ -60,8 +63,8 @@ final class DetailPage
     /** @var ?list<Run> newest first, read once per page */
     private ?array $runs = null;
 
-    /** the newest import (Run::storesItems()), read once per page; false = not read yet */
-    private Run|false|null $import = false;
+    /** @var ?array{0: ?Run, 1: ?Run, 2: array{all: int, imports: int, dry: int, checks: int}} Run::overviewOf(), read once per page */
+    private ?array $overview = null;
 
     /** read once per page; false = not read yet */
     private StreamState|false|null $state = false;
@@ -135,9 +138,10 @@ final class DetailPage
      * as the page; never the outcome of an action, which its own page shows once. Reads only.
      * @param string $uid '' = nobody is logged in
      * @param ?\Closure(string): void $prepare sets up the rendering for the slice, once the user may see it
+     * @param mixed $tab the tab the asking page shows
      * @return JsonResponse|string the refusal, or the HTML
      */
-    public static function sectionsAnswer(mixed $slice, mixed $id, string $uid, int $now, ?\Closure $prepare = null): JsonResponse|string
+    public static function sectionsAnswer(mixed $slice, mixed $id, string $uid, int $now, ?\Closure $prepare = null, mixed $tab = null): JsonResponse|string
     {
         if ($uid === '') {
             return self::loggedOut();
@@ -149,7 +153,7 @@ final class DetailPage
         if ($prepare !== null) {
             $prepare($page->slice());
         }
-        return $page->html($now);
+        return $page->html($now, $tab);
     }
 
     /** forRequest() of a slice id from the request */
@@ -185,14 +189,17 @@ final class DetailPage
      * anything. A GET, or a POST without an action, does nothing.
      * @param array<mixed> $post   $_POST
      * @param array<mixed> $server $_SERVER
+     * @param array<mixed> $get    $_GET: the tab the form was on, where its answer returns
      * @return ?array{0: string, 1: string, 2?: string} the outcome - a code of outcomeHtml(), a reason code and maybe the detail of a
      *         refusal of the source or its words on refused settings; null = nothing asked
      */
-    public function handle(array $post, array $server): ?array
+    public function handle(array $post, array $server, array $get = []): ?array
     {
         if ((($server['REQUEST_METHOD'] ?? '') !== 'POST') || !isset($post['action'])) {
             return null;
         }
+        // the forms name their tab; an address without one opens the tab it came from
+        $this->back = in_array($get['tab'] ?? null, self::TABS, true) ? ['tab' => $get['tab']] : [];
         $id    = $this->id();
         $token = $post['token'] ?? '';
         if (!FormToken::checkPost(self::tokenPurpose($id), is_string($token) ? $token : '', $server)) {
@@ -233,14 +240,14 @@ final class DetailPage
         if ($this->posted !== null) {
             $_SESSION[self::POSTED][$this->id()] = $this->posted;
         }
-        return ($this->picked === null) ? self::urlOf($this->def, $this->back) . $this->anchor : self::urlOf($this->def, ['source' => $this->picked]);
+        return ($this->picked === null) ? self::urlOf($this->def, $this->back) . $this->anchor : self::urlOf($this->def, ['tab' => 'source', 'source' => $this->picked]);
     }
 
     /** @param array<mixed> $post @return array{0: string, 1: string, 2?: string} */
     private function adopt(array $post): array
     {
         $page       = self::pageOf($post['catalog_page'] ?? null, PHP_INT_MAX);
-        $this->back   = ($page > 1) ? ['catalog_page' => (string) $page] : [];
+        $this->back   = ['tab' => 'source'] + (($page > 1) ? ['catalog_page' => (string) $page] : []);
         $this->anchor = DetailCatalog::ANCHOR;
         return $this->catalog()->adopt($post['key'] ?? null);
     }
@@ -262,7 +269,7 @@ final class DetailPage
     {
         $this->anchor = '#aa-import-mapping';
         $sample       = self::positiveInt($post['sample'] ?? null);
-        $this->back   = (($sample ?? 1) > 1) ? ['sample' => (string) $sample] : [];
+        $this->back   = ['tab' => 'mapping'] + ((($sample ?? 1) > 1) ? ['sample' => (string) $sample] : []);
         if ($outcome === null) {
             return;
         }
@@ -303,31 +310,71 @@ final class DetailPage
     {
         $outcome = $_SESSION[self::FLASH][$this->id()] ?? null;
         unset($_SESSION[self::FLASH][$this->id()]);
-        return is_array($outcome) ? self::outcomeHtml((string) ($outcome[0] ?? ''), (string) ($outcome[1] ?? ''), (string) ($outcome[2] ?? '')) : '';
+        return is_array($outcome) ? self::outcomeHtml((string) ($outcome[0] ?? ''), (string) ($outcome[1] ?? ''), (string) ($outcome[2] ?? ''), self::urlOf($this->def, ['tab' => 'source'])) : '';
     }
 
-    /** The whole page. An import not set up yet starts with the settings of its source - the one thing
-     *  it needs; the mapping, made from them, stays below.
-     *  @param array<mixed> $get $_GET: the source picked, the pages of the listings and the sample of the mapping */
+    /** The whole page: what the import is and whether it is in order, then one of its tabs - how it
+     *  runs and ran (the default), its source, its mapping. An import not set up yet opens on its
+     *  source, the one thing it needs.
+     *  @param array<mixed> $get $_GET: the tab, the source picked, the pages of the listings and the sample of the mapping */
     public function pageHtml(int $now, array $get): string
     {
-        $config   = $this->config();
-        $settings = $config->settingsHtml($get['source'] ?? null);
-        $rest     = $this->html($now) . $this->streamsHtml($get['streams_page'] ?? null) . $this->catalog()->html($get['catalog_page'] ?? null);
-        $posted   = $_SESSION[self::POSTED][$this->id()] ?? null;
-        unset($_SESSION[self::POSTED][$this->id()]);
-        $post     = is_array($posted['post'] ?? null) ? $posted['post'] : [];
-        // a form shown after a stale save keeps showing what is saved until it saves; a post without the hash is no change of anyone
-        $stale    = ((($posted['outcome'][0] ?? null) === 'mapping_stale') && (($posted['outcome'][1] ?? null) !== 'NO_HASH'))
-            || (($post[MappingEditor::STALE] ?? null) === '1');
-        $mapping  = $config->mappingHtml($get['sample'] ?? null, $post, self::formOutcomeText($posted['outcome'] ?? null), $stale);
-        return ($this->notSetUp() ? $settings . $rest : $rest . $settings) . $mapping;
+        $tab = $this->tabOf($get['tab'] ?? null);
+        return $this->liveHtml($now, $tab) . $this->headHtml($now) . $this->tabsHtml($tab) . match ($tab) {
+            'source'  => $this->config()->settingsHtml($get['source'] ?? null) . $this->catalog()->html($get['catalog_page'] ?? null),
+            'mapping' => $this->mappingTabHtml($get),
+            default   => $this->statusHtml($now, $this->streamsHtml($get['streams_page'] ?? null) . $this->planHtml($now)),
+        };
     }
 
-    /** the sections that follow a running run - the ones the script of the page replaces */
-    public function html(int $now): string
+    /** the tab the request asks for; without one the first - the source of an import not set up yet */
+    public function tabOf(mixed $tab): string
     {
-        return $this->liveHtml($now) . $this->overviewHtml($now) . $this->actionsHtml($now) . $this->runsHtml($now);
+        return match (true) {
+            in_array($tab, self::TABS, true) => $tab,
+            $this->notSetUp()                => 'source',
+            default                          => self::TABS[0],
+        };
+    }
+
+    /** the tabs as links - each is a page of its own, so a form half filled in on one is never lost by a look at another */
+    private function tabsHtml(string $current): string
+    {
+        $names = ['status' => _m('Status and runs'), 'source' => _m('Source'), 'mapping' => _m('Mapping to fields')];
+        $html  = '';
+        foreach ($names as $tab => $name) {
+            $html .= a_href(self::urlOf($this->def, ['tab' => $tab]), $name, ['aria-current' => ($tab === $current) ? 'page' : '']);
+        }
+        return '<nav class="aa-import-tabs" aria-label="' . safe(_m('Parts of the import')) . '">' . $html . '</nav>';
+    }
+
+    /** the mapping tab; a post of its form the form shows again is taken from the session here, where it is shown
+     *  @param array<mixed> $get */
+    private function mappingTabHtml(array $get): string
+    {
+        $posted = $_SESSION[self::POSTED][$this->id()] ?? null;
+        unset($_SESSION[self::POSTED][$this->id()]);
+        $post   = is_array($posted['post'] ?? null) ? $posted['post'] : [];
+        // a form shown after a stale save keeps showing what is saved until it saves; a post without the hash is no change of anyone
+        $stale  = ((($posted['outcome'][0] ?? null) === 'mapping_stale') && (($posted['outcome'][1] ?? null) !== 'NO_HASH'))
+            || (($post[MappingEditor::STALE] ?? null) === '1');
+        return $this->config()->mappingHtml($get['sample'] ?? null, $post, self::formOutcomeText($posted['outcome'] ?? null), $stale);
+    }
+
+    /** What the script of the page replaces while a run goes on: the verdict above the tabs and, for
+     *  a page showing the first tab, its sections.
+     *  @param mixed $tab the tab of the page that asks */
+    public function html(int $now, mixed $tab = null): string
+    {
+        $tab = $this->tabOf($tab);
+        return $this->liveHtml($now, $tab) . $this->headHtml($now) . (($tab === self::TABS[0]) ? $this->statusHtml($now) : '');
+    }
+
+    /** the sections of the first tab that follow a running run; $still: the streams of the source
+     *  and the schedule, which no run changes, in their place among them */
+    private function statusHtml(int $now, string $still = ''): string
+    {
+        return $this->openRunHtml($now) . $this->startHtml($now) . $still . $this->runsHtml($now);
     }
 
     /** the catalog of the source: a section no run but a check changes, and only at its end */
@@ -339,13 +386,33 @@ final class DetailPage
     /** the settings of the source and the mapping: the sections no run changes */
     public function config(): DetailConfig
     {
-        return new DetailConfig($this->def, $this->uid, fn(): string => $this->runInTheWay(Run::clock(), false));
+        return new DetailConfig($this->def, $this->uid, $this->mappingBlock(...));
+    }
+
+    /** What is in the way of a change of the mapping now: why ('' = nothing), whether it goes on by
+     *  itself - not a run that waits for Continue or End - and where that run is decided about.
+     *  @return array{why: string, goesOn: bool, where: string} */
+    private function mappingBlock(): array
+    {
+        $now  = Run::clock();
+        $open = $this->openRun();
+        return [
+            'why'    => $this->runInTheWay($now, false),
+            'goesOn' => ($open === null) || (($open->state() === Run::RUNNING) && !$open->isStuck($now)),
+            'where'  => ($open === null) ? '' : $this->openRunUrl(),
+        ];
+    }
+
+    /** the address of the unfinished run on the page */
+    private function openRunUrl(): string
+    {
+        return self::urlOf($this->def, ['tab' => self::TABS[0]]) . '#aa-import-open';
     }
 
     /** What the script of the page follows a running run by (javascript/dataimport.js): where to ask,
      *  what the page shows now, what to say when the page cannot follow any more - it fills the empty
      *  live region then. Nothing when no run goes on by itself. */
-    private function liveHtml(int $now): string
+    private function liveHtml(int $now, string $tab): string
     {
         $open = $this->openRun();
         if (($open === null) || ($open->state() !== Run::RUNNING) || (($facts = $this->liveFacts($open, $now)) === null)) {
@@ -354,63 +421,128 @@ final class DetailPage
         $ask = ['change_id' => $this->slice(), 'id' => $this->id()];
         return '<div id="aa-import-live" role="status"'
             . ' data-aa-progress="' . safe(get_admin_url('se_dataimport.php', $ask + ['progress' => (string) $open->getId()])) . '"'
-            . ' data-aa-sections="' . safe(get_admin_url('se_dataimport.php', $ask + ['sections' => '1'])) . '"'
+            . ' data-aa-sections="' . safe(get_admin_url('se_dataimport.php', $ask + ['sections' => '1', 'tab' => $tab])) . '"'
             . ' data-aa-shown="' . safe((string) json_encode($facts, JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE)) . '"'
             . ' data-aa-stale="' . safe(_m('This page is out of date – reload it.')) . '"></div>';
     }
 
-    /** the verdict and any mapping problems at the top, then the unfinished run with the buttons that
-     *  act on it, the last import with its counts and the last check of the source */
-    public function overviewHtml(int $now): string
+    /** What stands above the tabs, on each of them: what the import is, the verdict on it with the
+     *  last import, and any mapping problems. The script of the page keeps it fresh while a run goes on. */
+    public function headHtml(int $now): string
     {
         $runs   = $this->runs();
-        $open   = $this->openRun();
         $health = RunView::health($this->hasSource(), $this->lacks(), $this->problems() === [], $runs[0] ?? null, $this->lastImport(), $now, $this->refusal);
-        $html   = $this->healthHtml($health) . $this->problemsHtml()
-            . (($open === null) ? '' : $this->openRunHtml($open, $now))
-            . '<div class="aa-import-glance">'
-            . '<div class="aa-import-last"><h3>' . _m('Last import') . '</h3>' . $this->lastImportHtml($runs, $now) . '</div>'
-            // a file is checked as it is uploaded: there is no source to ask between the uploads
-            . (Definition::sourceUploadable($this->def->sourceType()) ? '' : '<div class="aa-import-check"><h3>' . _m('Last check of the source') . '</h3>' . $this->lastCheckHtml($runs, $now) . '</div>')
+        return '<div id="aa-import-head" class="aa-import-head" data-aa-live>'
+            . '<p class="aa-import-what">' . $this->whatHtml() . '</p>'
+            . $this->healthHtml($health, $now) . $this->lastImportHtml($now) . $this->problemsHtml()
             . '</div>';
-        // one child: the section styles each direct child as its own padded block
-        return self::section('overview', _m('Overview'), '<div>' . $html . '</div>');
     }
 
-    /** How the import starts: now by a button - or, for a source read from a file, by an upload - and
-     *  on a schedule. A button that cannot be used now is disabled and says why. Run is the one loud
-     *  button, the rest is quieter, the rare ones are one click away. Streams are named only for a
-     *  source that has several. */
-    public function actionsHtml(int $now): string
+    /** The import in a sentence: where the data come from, where they go, and whether a run reads
+     *  the source again or waits for a file - so nobody has to guess what Run remembers. */
+    private function whatHtml(): string
+    {
+        $type   = $this->def->sourceType();
+        $source = '<strong>' . safe(Definition::sourceName($type)) . '</strong>';
+        // a source read from an address names it in the setting "url"
+        $url    = $this->storedSetting('url');
+        if (preg_match('~^https?://~i', $url) === 1) {
+            $source .= ' <a href="' . safe($url) . '">' . safe($url) . '</a>';
+        }
+        $name  = \AA_Slice::getModuleName($this->slice());
+        $slice = '<strong>' . safe(($name === '') ? $this->slice() : $name) . '</strong>';
+        return _m('Takes the data from %1 and stores them in the slice %2.', [$source, $slice]) . ' ' . match (true) {
+            !$this->hasSource()               => _m('This source is not available.'),
+            Definition::sourceUploadable($type) => _m('It reads a file you upload: every upload is one run, with the mapping saved here.'),
+            default                           => _m('Every run reads the source again.'),
+        };
+    }
+
+    /** a stored setting of the source as text; '' when it has none or the settings cannot be read */
+    private function storedSetting(string $name): string
+    {
+        try {
+            return Definition::settingsOf($this->def->snapshot())[$name] ?? '';
+        } catch (SourceRefused) {
+            return '';
+        }
+    }
+
+    /** How the import starts now: a button for each way with what it does and how it went last time -
+     *  or, for a source read from a file, an upload. A button that cannot be used now is disabled
+     *  and says why. Streams are named only for a source that has several. */
+    public function startHtml(int $now): string
     {
         if (Definition::sourceUploadable($this->def->sourceType())) {
-            $upload = get_admin_url('se_dataimports.php', ['change_id' => $this->slice(), 'imp' => $this->id()]) . '#aa-import-upload';
-            return self::section('actions', _m('Run the import'), '<div><p>' . _m('This import reads a file: it runs each time you upload one, with the mapping saved here.') . '</p>'
-                . (Definition::mayUpload($this->uid, $this->slice())
-                    ? '<p>' . a_href($upload, _m('Upload a file'), ['class' => 'aa-button-run']) . '</p>'
-                    : self::whyHtml(_m('Uploading a file needs the permission to edit all items of the slice.'))) . '</div>');
+            $form = UploadPage::formOf($this->def, $this->uid);
+            return self::section('actions', _m('Upload a file'), (($form === '') ? self::whyHtml(_m('Uploading a file needs the permission to edit all items of the slice.')) : $form)
+                . '<p class="aa-import-sub">' . _m('The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too.') . '</p>');
         }
         $why     = $this->startBlocked($now);
         $multi   = $this->hasManyStreams();
+        $runs    = $this->runs();
+        $last    = static fn(\Closure $is): ?Run => array_values(array_filter($runs, $is))[0] ?? null;
+        $all     = count($runs) < self::RUNS_SHOWN;
         $changed = self::button(_m('Run changed only'), $why, ['name' => 'action', 'value' => 'changed', 'class' => 'aa-import-quiet']);
-        $html    = '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-start">' . $this->hidden('');
-        $html   .= '<div class="aa-import-acts">'
-            . self::actHtml(self::button(_m('Run'), $why, ['name' => 'action', 'value' => 'run', 'class' => 'aa-button-run aa-import-primary']), _m('Reads the source now and stores its items as the mapping says.'))
-            . ($multi ? self::actHtml($changed, _m('Skips the streams the source says did not change.')) : '')
-            . self::actHtml(self::button(_m('Dry run'), $why, ['name' => 'action', 'value' => 'dry', 'class' => 'aa-import-quiet']), _m('Reads up to 500 items and shows what it would store. Stores nothing.'))
-            . self::actHtml(self::button(_m('Check source'), $why, ['name' => 'action', 'value' => 'check', 'class' => 'aa-import-quiet']), _m('Asks the source whether it works. Stores nothing.'))
-            . '</div>';
-        $html .= ($why === '') ? '' : '<p class="aa-import-why">' . safe($why) . '</p>';
+        $html    = ($why === '') ? '' : '<p class="aa-import-why aa-import-whybox">' . safe($why) . '</p>';
+        $html   .= '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-start">' . $this->hidden('');
+        $html   .= '<table class="aa-import-acts"><tbody>'
+            . self::actHtml(
+                self::button(_m('Run'), $why, ['name' => 'action', 'value' => 'run', 'class' => 'aa-button-run aa-import-primary']),
+                _m('Reads the source now and stores its items as the mapping says.'),
+                $this->lastlyHtml($last(static fn(Run $r): bool => $r->storesItems() && ($r->mode() === 'run')), $now, $all),
+            )
+            . ($multi ? self::actHtml($changed, _m('Skips the streams the source says did not change.'), $this->lastlyHtml($last(static fn(Run $r): bool => $r->storesItems() && ($r->mode() === 'changed')), $now, $all)) : '')
+            . self::actHtml(
+                self::button(_m('Dry run'), $why, ['name' => 'action', 'value' => 'dry', 'class' => 'aa-import-quiet']),
+                _m('Reads up to 500 items and shows what it would store. Stores nothing.'),
+                $this->lastlyHtml($last(static fn(Run $r): bool => $r->isDry()), $now, $all),
+            )
+            . self::actHtml(self::button(_m('Check source'), $why, ['name' => 'action', 'value' => 'check', 'class' => 'aa-import-quiet']), _m('Asks the source whether it works. Stores nothing.'), $this->lastCheckHtml($runs, $now))
+            . '</tbody></table>';
         $html .= '</form>';
         // the id lets a refreshed page keep it open
-        $html .= '<details id="aa-import-more" class="aa-import-more"><summary>' . _m('More ways to run') . '</summary>'
+        $html .= '<details id="aa-import-more" class="aa-import-more"><summary>' . ($multi
+                ? _m('More ways to run: one stream, recording the state of the source')
+                : _m('More ways to run: changed only, the first items only, recording the state of the source')) . '</summary>'
             . ($multi ? $this->streamFormHtml($why) : '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-rare">' . $this->hidden('')
                 . $changed . '<p><small>' . _m('Imports only when the source changed since the last import.') . '</small></p></form>'
                 . $this->firstItemsFormHtml($why))
             . $this->baselineFormHtml($why)
             . '</details>';
-        $html .= '<div class="aa-import-plan"><h3>' . _m('On a schedule') . '</h3>' . $this->nextPlanHtml($now) . $this->plannedTasksHtml($now) . '</div>';
-        return self::section('actions', _m('Run the import'), $html);
+        return self::section('actions', _m('Run now'), $html);
+    }
+
+    /** when the import starts: by hand, and by the planned tasks that call it; a source read from a
+     *  file starts by its upload only */
+    public function planHtml(int $now): string
+    {
+        if (Definition::sourceUploadable($this->def->sourceType())) {
+            return '';
+        }
+        return self::section('plan', _m('When it runs'), '<dl class="aa-import-when">'
+            . '<dt>' . _m('By hand') . '</dt><dd>' . _m('By the button Run, here or in the list of imports.') . '</dd>'
+            . '<dt>' . _m('On a schedule') . '</dt><dd>' . $this->nextPlanHtml($now) . $this->plannedTasksHtml($now) . '</dd>'
+            . '</dl>', false);
+    }
+
+    /** how the newest run of a kind went, beside the button that starts one: when and what it did; a
+     *  dry run links to what it would store
+     *  @param ?Run $run null = none among the runs the page reads  @param bool $all whether those are all the runs of the import */
+    private function lastlyHtml(?Run $run, int $now, bool $all): string
+    {
+        if ($run === null) {
+            return self::lastly($all ? _m('not yet') : _m('not among the last %1 runs', [self::RUNS_SHOWN]));
+        }
+        $started = (int) $run->getProperty('started');
+        $samples = ($run->isDry() && $run->samples()) ? ' <a href="#aa-import-samples-' . safe((string) $run->getId()) . '" data-aa-open>' . _m('What it would store') . '</a>' : '';
+        return self::lastly(($started ? date('Y-m-d H:i', $started) : '--') . ': ' . safe(RunView::resultText($run, $now)) . $samples);
+    }
+
+    /** @param string $html what happened last time */
+    private static function lastly(string $html): string
+    {
+        return '<strong>' . _m('Last time') . '</strong> ' . $html;
     }
 
     /** whether the page speaks of streams: not for a source that says it has one */
@@ -432,46 +564,68 @@ final class DetailPage
             . '</form>';
     }
 
-    /** a button with its one-line hint under it */
-    private static function actHtml(string $button, string $hint): string
+    /** a button, what it does and how it went last time - one row
+     *  @param string $lastly HTML */
+    private static function actHtml(string $button, string $hint, string $lastly): string
     {
-        return '<div class="aa-import-act">' . $button . '<small>' . safe($hint) . '</small></div>';
+        return '<tr><td>' . $button . '</td><td>' . safe($hint) . '</td><td class="aa-import-lastly">' . $lastly . '</td></tr>';
     }
 
+    /** how many of the newest runs the history shows unfolded */
+    private const RUNS_OPEN = 5;
+
     /** The history: the last runs as a table, newest first - when, what ran, how it went and its
-     *  counts; under a run its failure, its item errors and what a dry run would store */
+     *  counts; under a run its failure, its item errors and what a dry run would store. The older
+     *  ones are one click away. */
     public function runsHtml(int $now): string
     {
-        $runs  = array_slice($this->runs(), 0, self::RUNS_SHOWN);
-        $intro = '<p class="aa-import-sub">' . _m('A run is one start of the import - also a dry run or a check of the source, which store nothing. Newest first, the last %1.', [self::RUNS_SHOWN]) . '</p>';
+        $runs = array_slice($this->runs(), 0, self::RUNS_SHOWN);
         if (!$runs) {
-            return self::section('runs', _m('Past runs'), '<p class="aa-empty-note">' . _m('No run yet.') . '</p>');
+            return self::section('runs', _m('Runs'), '<p class="aa-empty-note">' . _m('No run yet.') . '</p>');
         }
-        $heads = [_m('Started'), _m('What ran'), _m('Outcome'), _m('Took'), _m('Read'), _m('New'), _m('Updated'), _m('Unchanged'), _m('Skipped'), _m('Filtered out'), _m('Item errors')];
-        $html  = $intro . '<table class="aa-import-runs"><thead><tr><th scope="col">' . implode('</th><th scope="col">', $heads) . '</th></tr></thead><tbody>';
+        $older = array_slice($runs, self::RUNS_OPEN);
+        $html  = $this->runsTableHtml(array_slice($runs, 0, self::RUNS_OPEN), $now, true)
+            // the id lets a refreshed page keep it open
+            . ($older ? '<details id="aa-import-older" class="aa-import-older"><summary>' . _m('Older runs (%1)', [count($older)]) . '</summary>' . $this->runsTableHtml($older, $now, false) . '</details>' : '')
+            . '<p class="aa-import-sub">' . _m('A run is one start of the import - also a dry run or a check of the source, which store nothing. Newest first, the last %1.', [self::RUNS_SHOWN]) . '</p>';
+        $count = (count($runs) < self::RUNS_SHOWN) ? count($runs) : $this->overview()[2]['all'];
+        return self::section('runs', _m('Runs') . ' <span class="aa-import-count">' . $count . '</span>', $html);
+    }
+
+    /** @param list<Run> $runs
+     *  @param bool $heads with the visible heads of the columns - the table of the older runs continues the first one */
+    private function runsTableHtml(array $runs, int $now, bool $heads): string
+    {
+        $names = [_m('Started'), _m('What ran'), _m('Outcome'), _m('Took'), _m('Read'), _m('New'), _m('Updated'), _m('Unchanged'), _m('Skipped'), _m('Filtered out'), _m('Item errors')];
+        $html  = '<table class="aa-import-runs"><thead' . ($heads ? '' : ' class="aa-import-conthead"') . '><tr><th scope="col">' . implode('</th><th scope="col">', $names) . '</th></tr></thead><tbody>';
+        $open  = $this->openRun();
         foreach ($runs as $run) {
             $p       = $this->progressOf($run);
             $started = (int) $run->getProperty('started');
             $outcome = RunView::outcome($run, $now);
             $errors  = $run->errors();
             $worked  = self::worked($run, $now);
+            $isOpen  = ($open !== null) && ((string) $open->getId() === (string) $run->getId());
             [$what, $how] = $this->kindOfRun($run);
             $html   .= '<tr class="aa-import-run" data-outcome="' . $outcome['kind'] . '">'
                 . '<th scope="row">' . ($started ? date('Y-m-d H:i:s', $started) . self::ageHtml($started, $now) : '--') . '</th>'
-                . '<td data-label="' . safe($heads[1]) . '">' . safe($what) . (($how === '') ? '' : '<small>' . safe($how) . '</small>') . '</td>'
-                . '<td class="aa-import-outcome" data-label="' . safe($heads[2]) . '">' . RunView::markHtml($outcome['kind']) . ' <strong>' . safe($outcome['word']) . '</strong>'
+                . '<td data-label="' . safe($names[1]) . '">' . safe($what) . (($how === '') ? '' : '<small>' . safe($how) . '</small>') . '</td>'
+                . '<td class="aa-import-outcome" data-label="' . safe($names[2]) . '">' . RunView::markHtml($outcome['kind']) . ' <strong>' . safe($outcome['word']) . '</strong>'
                 . (($outcome['then'] === '') ? '' : '<small class="aa-import-then">' . safe($outcome['then']) . '</small>') . '</td>'
-                . '<td data-label="' . safe($heads[3]) . '">' . self::took($run, $now) . (($worked === '') ? '' : '<small>' . _m('working %1', [$worked]) . '</small>') . '</td>'
-                . self::countCellsHtml($run, $now, array_slice($heads, 4), $errors ? (string) $run->getId() : '')
+                . '<td data-label="' . safe($names[3]) . '">' . self::took($run, $now) . (($worked === '') ? '' : '<small>' . _m('working %1', [$worked]) . '</small>') . '</td>'
+                . self::countCellsHtml($run, $now, array_slice($names, 4), $errors ? (string) $run->getId() : '')
                 . '</tr>';
             $samples = $run->samples();
-            $more    = self::runErrorHtml($p['error'] ?? null, ($p['role'] ?? '') === 'active') . self::itemErrorsHtml($errors, (string) $run->getId(), false, $this->hasManyStreams()) . self::emptyKeysHtml($run->emptyKeys(), (string) $run->getId(), $this->hasManyStreams()) . self::filterKeptNoneHtml((int) ($p['warnings'][Run::FILTER_KEPT_NONE] ?? 0)) . self::sourceCycleHtml((int) ($p['warnings'][Run::SOURCE_CYCLE] ?? 0)) . self::remarksHtml($run->remarks(), $p['warnings'][Run::REMARK] ?? [], (string) $run->getId()) . (($samples || ($run->isDry() && ($run->state() === Run::DONE))) ? self::samplesHtml($samples, (string) $run->getId()) : '');
+            // what to do about the run that stands is said with it, above; a run long closed has nothing to do
+            $failure = ($isOpen && ($run->state() === Run::ERROR))
+                ? self::runErrorHtml($p['error'] ?? null, false, false, _m('The run is stopped; decide about it above, in "The stopped run".'))
+                : self::runErrorHtml($p['error'] ?? null, ($p['role'] ?? '') === 'active');
+            $more    = $failure . self::itemErrorsHtml($errors, (string) $run->getId(), false, $this->hasManyStreams()) . self::emptyKeysHtml($run->emptyKeys(), (string) $run->getId(), $this->hasManyStreams()) . self::filterKeptNoneHtml((int) ($p['warnings'][Run::FILTER_KEPT_NONE] ?? 0)) . self::sourceCycleHtml((int) ($p['warnings'][Run::SOURCE_CYCLE] ?? 0)) . self::remarksHtml($run->remarks(), $p['warnings'][Run::REMARK] ?? [], (string) $run->getId()) . (($samples || ($run->isDry() && ($run->state() === Run::DONE))) ? self::samplesHtml($samples, (string) $run->getId()) : '');
             if ($more !== '') {
-                $html .= '<tr class="aa-import-run-more"><td colspan="' . count($heads) . '">' . $more . '</td></tr>';
+                $html .= '<tr class="aa-import-run-more"' . ($isOpen ? ' data-open' : '') . '><td colspan="' . count($names) . '">' . $more . '</td></tr>';
             }
         }
-        $html .= '</tbody></table>';
-        return self::section('runs', _m('Past runs'), $html);
+        return $html . '</tbody></table>';
     }
 
     /** What the imports know of each stream: a verdict, the volume of the run that imported it, when it was
@@ -542,13 +696,14 @@ final class DetailPage
         return max(1, intdiv($count + self::PAGE_SIZE - 1, self::PAGE_SIZE));
     }
 
-    /** links to the page before and after of a listing of the page of $def, by its GET parameter $param */
-    public static function pagerHtml(Definition $def, string $param, string $anchor, string $label, int $page, int $pages): string
+    /** links to the page before and after of a listing of the page of $def, by its GET parameter $param
+     *  @param array<string, string> $more further parameters of the links - the tab of the listing */
+    public static function pagerHtml(Definition $def, string $param, string $anchor, string $label, int $page, int $pages, array $more = []): string
     {
         if ($pages < 2) {
             return '';
         }
-        $link = static fn(int $to, string $text): string => '<a href="' . safe(self::urlOf($def, [$param => (string) $to]) . $anchor) . '">' . $text . '</a>';
+        $link = static fn(int $to, string $text): string => '<a href="' . safe(self::urlOf($def, $more + [$param => (string) $to]) . $anchor) . '">' . $text . '</a>';
         return '<nav class="aa-import-pages" aria-label="' . safe($label) . '">'
             . (($page > 1) ? $link($page - 1, _m('Previous')) . ' ' : '')
             . _m('Page %1 of %2', [$page, $pages])
@@ -642,8 +797,9 @@ final class DetailPage
      *  source's own words may carry its data - but for settings the source refused, whose words say
      *  what to fix (DetailConfig::outcomeHtml()).
      *  @param string $detail of a failure of the source, as AA\IO\SourceFailure::$detail, or for a
-     *                        settings or mapping outcome the source's words */
-    public static function outcomeHtml(string $code, string $reason, string $detail = ''): string
+     *                        settings or mapping outcome the source's words
+     *  @param string $sourceUrl the tab with the settings of the source, for a refusal they cause; '' = no link */
+    public static function outcomeHtml(string $code, string $reason, string $detail = '', string $sourceUrl = ''): string
     {
         return match ($code) {
             'queued'      => MsgOk(_m('The run is queued. It goes on in the background; reload the page to see how far it got.')),
@@ -659,10 +815,10 @@ final class DetailPage
             'gone'        => MsgErr(_m('This import no longer exists in this slice.')),
             'no_run'      => MsgErr(_m('No such run of this import.')),
             'finished'    => MsgErr(_m('The run is finished already.')),
-            'refused'     => MsgErr(safe(self::failureText($reason, $detail)) . DetailConfig::settingsPointer($reason, true)),
+            'refused'     => MsgErr(safe(self::failureText($reason, $detail)) . DetailConfig::settingsPointer($reason, true, '', $sourceUrl)),
             'failed'      => MsgErr(self::failedText()),
             'adopted', 'no_entry', 'adopt_busy', 'adopt_refused' => DetailCatalog::outcomeHtml($code, $reason, $detail),
-            default       => DetailConfig::outcomeHtml($code, $reason, $detail),
+            default       => DetailConfig::outcomeHtml($code, $reason, $detail, $sourceUrl),
         };
     }
 
@@ -737,35 +893,32 @@ final class DetailPage
 
     // ------------------------------------------------------------ overview parts
 
-    /** the last import with its counts; a newer run that stored nothing (a check, a dry run) is told apart under it
-     *  @param list<Run> $runs newest first */
-    private function lastImportHtml(array $runs, int $now): string
+    /** the last import in a line under the verdict: when, how it ran, how long it took and its counts;
+     *  '' before the first one */
+    private function lastImportHtml(int $now): string
     {
         $import = $this->lastImport();
-        $newest = $runs[0] ?? null;
-        $about  = ($newest === null) ? '' : safe(RunView::howItRan($newest)) . ', ' . RunView::whenText((int) $newest->getProperty('started'), $now) . ' - ' . safe(RunView::resultText($newest, $now));
-        if ($import === null) {
-            return '<p class="aa-import-value">' . _m('No import yet') . '</p>'
-                . (($about === '') ? '' : '<p class="aa-import-sub aa-import-newer">' . _m('Latest run: %1', [$about]) . '</p>');
+        // the import that still stands is said by the verdict and has its own section
+        if (($import === null) || ((string) $import->getId() === (string) $this->openRun()?->getId())) {
+            return '';
         }
-        $how = RunView::howItRan($import);
-        return '<p class="aa-import-value">' . RunView::whenText((int) $import->getProperty('started'), $now) . '</p>'
-            . '<p class="aa-import-sub">' . (($import->state() === Run::DONE) ? '' : safe(RunView::outcomeText($import, $now)) . ' &middot; ') . (($how === '') ? '' : safe($how) . ' &middot; ') . self::tookText($import, $now) . '</p>'
-            . self::countsHtml($import)
-            . ((($newest === null) || ((string) $newest->getId() === (string) $import->getId())) ? '' : '<p class="aa-import-sub aa-import-newer">' . _m('Since then: %1', [$about]) . '</p>');
+        $how     = RunView::howItRan($import);
+        $about   = array_filter([RunView::whenText((int) $import->getProperty('started'), $now), $how, ($import->state() === Run::DONE) ? '' : RunView::outcomeText($import, $now), self::tookText($import, $now)]);
+        return '<p class="aa-import-sub aa-import-lastimport">' . _m('Last import: %1', [safe(implode(', ', $about))]) . ' &ndash; ' . safe(RunView::countsText($import)) . '</p>';
     }
 
     /** the verdict in words with a mark, why, and what went wrong - colour is never the only signal
      *  @param array{kind: string, word: string, reason: string} $health */
-    private function healthHtml(array $health): string
+    private function healthHtml(array $health, int $now): string
     {
-        $source = safe(Definition::sourceName($this->def->sourceType()));
-        $line   = _m('Source: %1', [$source]) . ($this->hasSource() ? '' : ' - ' . _m('this source is not available'));
+        // a run that waits for a decision: the way to it from any tab
+        $open = $this->openRun();
+        $link = (($open !== null) && (($open->state() === Run::ERROR) || $open->isStuck($now)))
+            ? ' <a href="' . safe($this->openRunUrl()) . '" data-aa-open>' . _m('Decide about the run') . '</a>' : '';
         return '<div class="aa-import-health" data-kind="' . $health['kind'] . '">'
             . RunView::chipHtml($health['kind'], $health['word'])
-            . '<p class="aa-import-reason">' . safe($health['reason']) . '</p></div>'
-            . $this->firstErrorHtml()
-            . '<p class="aa-import-sub">' . $line . '</p>';
+            . '<p class="aa-import-reason">' . safe($health['reason']) . $link . '</p></div>'
+            . $this->firstErrorHtml();
     }
 
     /** The first item error of the last import, in the source's words; why an open run stopped is
@@ -812,18 +965,23 @@ final class DetailPage
         return '<dl class="aa-import-counts">' . $html . '</dl>';
     }
 
-    /** The run that is not finished - one at most: why it stopped or how far it is, and Continue and
-     *  End, the two buttons that act on it. Streams are counted only when the run has several. */
-    private function openRunHtml(Run $run, int $now): string
+    /** The run that is not finished - one at most - as the first section: why it stopped or how far
+     *  it is, and Continue and End, each beside what it is for. Streams are counted only when the run
+     *  has several. Without such a run an empty place of the same id, which the script fills when one starts. */
+    public function openRunHtml(int $now): string
     {
-        $p = $this->progressOf($run);
-        if ($p === null) {
-            return '';
+        $run = $this->openRun();
+        $p   = ($run === null) ? null : $this->progressOf($run);
+        if (($run === null) || ($p === null)) {
+            return '<div id="aa-import-open" data-aa-live hidden></div>';
         }
         $started = (int) $run->getProperty('started');
-        $html = '<div class="aa-import-openrun" data-state="' . safe($run->state()) . '"><h3>' . _m('The unfinished run') . '</h3>'
-            . self::runErrorHtml($p['error'] ?? null, $run->state() !== Run::ERROR)
-            . '<p>' . ($started ? _m('Started %1.', [RunView::whenText($started, $now)]) . ' ' : '');
+        $stopped = ($run->state() === Run::ERROR);
+        $how     = RunView::howItRan($run);
+        // what the run is and how far it got: its counts stand nowhere else above the list of runs
+        $html = '<div class="aa-import-openrun">'
+            . '<p>' . ($started ? _m('Started %1.', [safe(implode(', ', array_filter([RunView::whenText($started, $now), $how])))]) . ' ' : '')
+            . safe(RunView::outcomeText($run, $now)) . ': ' . safe(RunView::countsText($run)) . '. ';
         if ($this->hasManyStreams()) {
             if ($p['total'] > 0) {
                 $html .= _m('Streams done: %1 of %2.', [$p['done'], $p['total']]) . ' ';
@@ -832,14 +990,13 @@ final class DetailPage
                 $html .= _m('Now at: %1.', [safe($p['label'])]) . ' ';
             }
         }
-        $html .= _m('Last progress: %1.', [$p['moved'] ? date('Y-m-d H:i', $p['moved']) : '--']) . '</p>';
+        $html .= _m('Last progress: %1.', [$p['moved'] ? date('Y-m-d H:i', $p['moved']) : '--']) . '</p>'
+            // missing columns: the two ways out below say what to do, each by its button
+            . self::runErrorHtml($p['error'] ?? null, !$stopped, ($p['error']['code'] ?? '') !== 'COLUMNS');
         // an error first: a step of it may still hold its lease
         $html .= match (true) {
-            $run->state() === Run::ERROR => '<p>' . ($run->isUpload() ? _m('Nothing more of the uploaded file is imported until you act; the next upload replaces this run.') : _m('Nothing more is imported until you act or a planned task starts the import again (that ends this run).')) . '</p>'
-                . '<p>' . _m('Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported.') . '</p>',
-            $run->isStuck($now)   => '<p>' . ($run->isUpload()
-                ? _m('No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run.')
-                : _m('No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run.')) . '</p>',
+            $stopped              => '',
+            $run->isStuck($now)   => '<p>' . _m('No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php).') . '</p>',
             $p['running']         => '<p>' . _m('A step is working now.') . '</p>',
             $run->isWaiting($now) => '<p>' . match (true) {
                 $p['failures'] === 1 => _m('Waiting to try again at %1 after 1 failed try.', [date('H:i', $p['next_at'])]),
@@ -850,7 +1007,14 @@ final class DetailPage
             $run->hasDeadStep($now) => '<p>' . _m('Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once.', [intdiv(Toexecute::CLAIM_LEASE, 60)]) . '</p>',
             default               => '<p>' . $this->queuedText($run, $now) . '</p>',
         };
-        return $html . $this->controlFormHtml($run, $now) . '</div>';
+        $html .= $this->controlFormHtml($run, $now, (string) ($p['error']['code'] ?? ''));
+        if ($stopped || $run->isStuck($now)) {
+            $html .= '<p class="aa-import-sub">' . ($run->isUpload()
+                ? _m('Nothing more of the uploaded file is imported until you act; the next upload replaces this run.')
+                : _m('Nothing more is imported until you act or a planned task starts the import again (that ends this run).')) . '</p>';
+        }
+        $title = ($stopped || $run->isStuck($now)) ? _m('The stopped run: decide what to do') : _m('The run in progress');
+        return self::section('open', $title, $html . '</div>');
     }
 
     private function queuedText(Run $run, int $now): string
@@ -957,8 +1121,9 @@ final class DetailPage
         };
     }
 
-    /** The newer of the result the stream state holds and the newest finished check run of the
-     *  settings in force: saving other settings resets the state, while the run list keeps the history.
+    /** How the last check of the source went, beside its button: the newer of the result the stream
+     *  state holds and the newest finished check run of the settings in force - saving other settings
+     *  resets the state, while the run list keeps the history.
      *  @param list<Run> $runs newest first */
     private function lastCheckHtml(array $runs, int $now): string
     {
@@ -972,26 +1137,19 @@ final class DetailPage
                 break;
             }
         }
+        $word    = static fn(bool $ok): string => RunView::markHtml($ok ? 'ok' : 'error') . ' ' . ($ok ? _m('Passed') : _m('Failed'));
         $runTime = ($fromRun === null) ? 0 : ((int) $fromRun->getProperty('finished') ?: (int) $fromRun->getProperty('started'));
         if (($fromRun !== null) && ($runTime > (int) ($check['time'] ?? 0))) {
             $ok   = ($fromRun->state() === Run::DONE);
             $code = $ok ? '' : (string) ($this->progressOf($fromRun)['error']['code'] ?? '');
-            return '<p class="aa-import-value">' . RunView::chipHtml($ok ? 'ok' : 'bad', $ok ? _m('Passed') : _m('Failed')) . '</p>'
-                . '<p class="aa-import-sub">' . RunView::whenText($runTime, $now) . (($code === '') ? '' : ' <code>' . safe($code) . '</code>') . '</p>'
-                . '<p class="aa-import-sub"><small>' . _m('Taken from the list of runs: no newer result of a check is stored.') . '</small></p>';
+            return self::lastly(date('Y-m-d H:i', $runTime) . ': ' . $word($ok) . (($code === '') ? '' : ' <code>' . safe($code) . '</code>'));
         }
         if ($check === null) {
-            return '<p class="aa-import-value">' . ($state?->checkDamaged() ? _m('The stored result cannot be read.') : _m('Never checked')) . '</p>';
+            return self::lastly($state?->checkDamaged() ? _m('The stored result cannot be read.') : _m('Never checked'));
         }
-        $html = '<p class="aa-import-value">' . RunView::chipHtml($check['ok'] ? 'ok' : 'bad', $check['ok'] ? _m('Passed') : _m('Failed')) . '</p>'
-            . '<p class="aa-import-sub">' . RunView::whenText($check['time'], $now);
-        if ($check['code'] !== '') {
-            $html .= ' <code>' . safe($check['code']) . '</code>';
-        }
-        if ($check['msg'] !== '') {
-            $html .= ': ' . safe($check['msg']);
-        }
-        return $html . '</p>';
+        return self::lastly(date('Y-m-d H:i', $check['time']) . ': ' . $word($check['ok'])
+            . (($check['code'] === '') ? '' : ' <code>' . safe($check['code']) . '</code>')
+            . (($check['msg'] === '') ? '' : ': ' . safe($check['msg'])));
     }
 
     /** the problems of the mapping in words - each refuses every start (DEFINITION); none before the
@@ -1092,8 +1250,10 @@ final class DetailPage
         return Definition::sourceIs($this->def->sourceType(), Probeable::class);
     }
 
-    /** Continue and End of the open run $open - shown with it, as they act on nothing else */
-    private function controlFormHtml(Run $open, int $now): string
+    /** Continue and End of the open run $open - shown with it, as they act on nothing else - each
+     *  beside the case it is for
+     *  @param string $code of the error the run stopped by; '' = none */
+    private function controlFormHtml(Run $open, int $now, string $code = ''): string
     {
         $whyGo  = match (true) {
             $open->mayResume($now)    => '',
@@ -1101,15 +1261,29 @@ final class DetailPage
             $open->stepMayStillWork($now) => _m('Its last step may still be working.'),
             default                   => $this->queuedText($open, $now),
         };
-        $resume = ($open->isWaiting($now) || $open->continueKeepsCount($now)) ? _m('Try now') : _m('Continue');
+        $retry  = ($open->isWaiting($now) || $open->continueKeepsCount($now));
+        $resume = $retry ? _m('Try now') : _m('Continue');
         $run    = self::hiddenInput('run', (string) $open->getId());
-        return '<div class="aa-import-open">'
+        $go     = match (true) {
+            $whyGo !== '' => safe($whyGo),
+            $retry        => _m('Tries the step that failed again at once, without waiting.'),
+            default       => _m('Continue goes on from where the run stopped - use it once the cause is fixed.'),
+        };
+        $end    = _m('End stops the run for good. What it imported stays; the next run starts from the beginning.');
+        if ($code === 'COLUMNS') {
+            $file = '<strong>' . _m('Was the file wrong?') . '</strong> ' . _m('Fix it at the address of the source and press Continue. The import goes on from where it stopped.');
+            $go   = (($whyGo !== '') || $retry) ? $go . ' ' . $file : $file;
+            // the columns the check asks for are a setting of the source; a mapping edited by hand names them too
+            $end  = '<strong>' . _m('Are the columns named wrongly here?') . '</strong> ' . _m('End the run, correct them on the tab %1 - and on the tab %2, when the mapping was edited by hand - and run the import again. What was imported stays.', [
+                a_href(self::urlOf($this->def, ['tab' => 'source']), _m('Source')),
+                a_href(self::urlOf($this->def, ['tab' => 'mapping']), _m('Mapping to fields')),
+            ]);
+        }
+        return '<div class="aa-import-decide">'
             . '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions">' . $this->hidden('resume') . $run
-            . self::button($resume, $whyGo, ['class' => 'aa-import-quiet']) . self::whyHtml($whyGo)
-            . '</form>'
+            . self::button($resume, $whyGo, ['class' => 'aa-import-primary']) . '</form><p>' . $go . '</p>'
             . '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions" data-aa-confirm="' . safe(_m('End the run for good? What it imported stays; the next run starts from the beginning.')) . '">' . $this->hidden('end') . $run
-            . self::button(_m('End'), '', ['class' => 'aa-import-quiet'])
-            . '</form>'
+            . self::button(_m('End'), '', ['class' => 'aa-import-primary']) . '</form><p>' . $end . '</p>'
             . '</div>';
     }
 
@@ -1246,35 +1420,64 @@ final class DetailPage
             . '<tbody>' . $rows . '</tbody></table></details>';
     }
 
-    /** @param list<array<string, list<string>>> $samples */
+    /** What a dry run would store: its first items side by side, a row per field any of them fills -
+     *  the fields left empty are only counted.
+     *  @param list<array<string, list<string>>> $samples */
     private static function samplesHtml(array $samples, string $runId): string
     {
         if (!$samples) {
             return '<p><small>' . _m('The dry run found no item to store.') . '</small></p>';
         }
-        $html = '<details id="aa-import-samples-' . safe($runId) . '"><summary>' . _m('What the dry run would store - the first %1 items', [count($samples)]) . '</summary>';
+        $fields = [];
+        $empty  = [];
         foreach ($samples as $item) {
-            $html .= '<table class="aa-import-sample"><tbody>';
             foreach ($item as $field => $values) {
-                $html .= '<tr><th scope="row">' . safe($field) . '</th><td>' . implode('<br>', array_map(safe(...), $values)) . '</td></tr>';
+                $filled = (implode('', $values) !== '');
+                $fields[$field] = ($fields[$field] ?? false) || $filled;
             }
-            $html .= '</tbody></table>';
         }
-        return $html . '</details>';
+        $heads = '';
+        foreach (array_keys($samples) as $i) {
+            $heads .= '<th scope="col">' . _m('Item %1', [$i + 1]) . '</th>';
+        }
+        $rows = '';
+        foreach ($fields as $field => $filled) {
+            if (!$filled) {
+                $empty[] = $field;
+                continue;
+            }
+            $rows .= '<tr><th scope="row">' . safe((string) $field) . '</th>';
+            foreach ($samples as $item) {
+                $rows .= '<td>' . implode('<br>', array_map(safe(...), $item[$field] ?? [])) . '</td>';
+            }
+            $rows .= '</tr>';
+        }
+        $rest = match (count($empty)) {
+            0       => '',
+            1       => '<p><small>' . _m('1 more field would stay empty.') . '</small></p>',
+            default => '<p><small>' . _m('%1 more fields would stay empty.', [count($empty)]) . '</small></p>',
+        };
+        return '<details id="aa-import-samples-' . safe($runId) . '"><summary>' . _m('What the dry run would store - the first %1 items', [count($samples)]) . '</summary>'
+            . '<table class="aa-import-sample"><thead><tr><th scope="col">' . _m('Field') . '</th>' . $heads . '</tr></thead><tbody>' . $rows . '</tbody></table>' . $rest . '</details>';
     }
 
     /** The failure of a stopped run in words, what to do about it, and where it stopped; the code is
      *  for the log. A run that still tries again shows why its last try failed, with nothing to do yet.
      *  @param ?array{code: string, where: string, detail?: string} $error
-     *  @param bool $todo with what to do - not for whoever has none of the actions it names */
-    public static function runErrorHtml(?array $error, bool $retrying = false, bool $todo = true): string
+     *  @param bool $todo with what to do - not for whoever has none of the actions it names
+     *  @param string $advice what to do, in place of the advice for the error; plain text */
+    public static function runErrorHtml(?array $error, bool $retrying = false, bool $todo = true, string $advice = ''): string
     {
         if ($error === null) {
             return '';
         }
         $detail  = (string) ($error['detail'] ?? '');
         $message = self::failureText($error['code'], $detail);
-        $todo    = ($retrying || !$todo) ? '' : self::nextStep($error['code'], $detail);
+        $todo    = match (true) {
+            $advice !== ''       => $advice,
+            $retrying || !$todo  => '',
+            default              => self::nextStep($error['code'], $detail),
+        };
         return '<div class="aa-import-fail"><p>' . RunView::markHtml('error') . ' <strong>' . ($retrying ? _m('Last try failed:') : _m('Error:')) . '</strong> ' . safe($message)
             . (($error['where'] === '') ? '' : ' <span class="aa-import-where">' . _m('At: %1', ['<code>' . safe($error['where']) . '</code>']) . '</span>')
             . (str_contains($message, $error['code']) ? '' : ' <code class="aa-import-code">' . safe($error['code']) . '</code>') . '</p>'
@@ -1509,12 +1712,16 @@ final class DetailPage
     }
 
     /** the newest import, however many runs that stored nothing came after it */
+    /** Run::overviewOf() of the import, read once
+     *  @return array{0: ?Run, 1: ?Run, 2: array{all: int, imports: int, dry: int, checks: int}} */
+    private function overview(): array
+    {
+        return $this->overview ??= Run::overviewOf($this->id());
+    }
+
     private function lastImport(): ?Run
     {
-        if ($this->import === false) {
-            $this->import = Run::newestOf($this->id())[1];
-        }
-        return $this->import;
+        return $this->overview()[1];
     }
 
     /** the catalog record; its entries are read only when the catalog section needs them, not on a refresh */
@@ -1614,14 +1821,28 @@ final class DetailPage
 
     private function url(): string
     {
-        return self::urlOf($this->def);
+        return self::urlOf($this->def, ['tab' => self::TABS[0]]);
     }
 
     /** the page of definition $def
      *  @param array<string, string> $more further parameters of the page */
     public static function urlOf(Definition $def, array $more = []): string
     {
-        return get_admin_url('se_dataimport.php', ['change_id' => strtolower((string) $def->getOwnerId()), 'id' => (string) $def->getId()] + $more);
+        return self::urlFor(strtolower((string) $def->getOwnerId()), (string) $def->getId(), $more);
+    }
+
+    /** the page of import $id of slice $slice
+     *  @param array<string, string> $more further parameters of the page */
+    public static function urlFor(string $slice, string $id, array $more = []): string
+    {
+        return get_admin_url('se_dataimport.php', ['change_id' => $slice, 'id' => $id] + $more);
+    }
+
+    /** a row of facts that is no table: its name, a note under it and what is to be said
+     *  @param string $name HTML  @param string $html  @param string $note HTML */
+    public static function rowHtml(string $name, string $html, string $note = ''): string
+    {
+        return '<div class="aa-import-row"><div class="aa-import-rowname">' . $name . (($note === '') ? '' : '<small class="aa-import-about">' . $note . '</small>') . '</div><div>' . $html . '</div></div>';
     }
 
     private function id(): string
@@ -1637,6 +1858,7 @@ final class DetailPage
     /** $live: the script replaces the section by the one of a fresh page while a run moves */
     public static function section(string $name, string $title, string $body, bool $live = true, bool $open = true): string
     {
-        return '<details id="aa-import-' . $name . '" class="aa-page-section"' . ($open ? ' open' : '') . ($live ? ' data-aa-live' : '') . '><summary><h2 class="aa-tab-title">' . $title . '</h2></summary>' . $body . '</details>';
+        // one child: the stylesheet of the admin pads each direct child of a section as a block of its own
+        return '<details id="aa-import-' . $name . '" class="aa-page-section"' . ($open ? ' open' : '') . ($live ? ' data-aa-live' : '') . '><summary><h2 class="aa-tab-title">' . $title . '</h2></summary><div>' . $body . '</div></details>';
     }
 }

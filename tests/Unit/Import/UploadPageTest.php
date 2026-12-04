@@ -140,8 +140,10 @@ final class UploadPageTest extends TestCase
         $this->assertStringContainsString('value="' . self::DEF . '"', $html, 'the import the file goes to');
         $this->assertMatchesRegularExpression('/<button[^>]*class="[^"]*aa-once/', $html, 'sent once');
         $this->assertDoesNotMatchRegularExpression('~<ul class="aa-import-pick".*?se_csv_import\.php.*?</ul>~s', $html, 'the wizard is another page, not one of the imports to pick');
-        $this->assertStringContainsString('The file is imported with the mapping saved in this import.', $html);
+        $this->assertStringContainsString('the same mapping as last time', $html);
         $this->assertStringNotContainsString('se_dataimport.php', $html, 'the detail of the import is for who manages the imports');
+        $this->assertStringNotContainsString('table below', $html, 'and so is their list');
+        $this->assertStringNotContainsString('add=1', $html, 'a new import too');
     }
 
     /** who manages the imports gets from the form to the mapping and the past runs of the import picked */
@@ -149,7 +151,8 @@ final class UploadPageTest extends TestCase
     {
         self::definition();
 
-        $this->assertMatchesRegularExpression('~<a href="[^"]*se_dataimport\.php\?[^"]*\bid=' . self::DEF . '"[^>]*>Mapping and past runs of this import</a>~', self::page()->formHtml());
+        $this->assertMatchesRegularExpression('~<a href="[^"]*se_dataimport\.php\?[^"]*\bid=' . self::DEF . '"[^>]*>The runs, source and mapping of this import</a>~', self::page()->formHtml());
+        $this->assertStringContainsString('starts by Run in the table below', self::page()->formHtml());
     }
 
     public function test_formHtml_twoImporters_linksEachAndImportCsv(): void
@@ -178,12 +181,16 @@ final class UploadPageTest extends TestCase
     }
 
     /** a feeding admin without the right to edit all items has nothing to upload with */
-    public function test_formHtml_noUploadRight_isEmpty(): void
+    public function test_formHtml_noUploadRight_offersOnlyANewImport(): void
     {
         self::definition();
         self::perms(PS_FEEDING, '');
 
-        $this->assertSame('', self::page()->formHtml());
+        $html = self::page()->formHtml();
+
+        $this->assertStringNotContainsString('<form', $html);
+        $this->assertStringNotContainsString('se_csv_import.php', $html);
+        $this->assertMatchesRegularExpression('~<a href="[^"]*se_dataimports\.php\?[^"]*add=1"[^>]*>Add import</a>~', $html, 'who manages the imports adds one');
     }
 
     public function test_picked_idOfAnotherSlice_fallsBackToTheFirst(): void

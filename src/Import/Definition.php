@@ -139,7 +139,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
 
     protected static function getManagerTopHtml($fields): string
     {
-        $heads = ['', _m('Import'), _m('Status'), _m('Last run'), _m('Starts'), _m('Action')];
+        $heads = ['', _m('Import'), _m('Where the data come from'), _m('Status'), _m('Runs'), _m('Starts'), _m('Action')];
         return '
           <table class="aa-import-list">
           <thead>
@@ -167,18 +167,20 @@ final class Definition extends AA_Object implements InternalExpandInterface
         return '
             <tr>
               <td class="aa-import-sel"><input name="chb[x_#AA_ID___]" value="" type="checkbox"></td>
-              <td class="aa-import-lead"' . $label(_m('Import')) . '>' . $name . '<small class="aa-import-sub">' . $cell('source') . ' · <span title="_#AA_OWNER">_#AA_OW_NM</span></small></td>
+              <td class="aa-import-lead"' . $label(_m('Import')) . '>' . $name . '<small class="aa-import-sub">' . _m('into the slice %1', ['<span title="_#AA_OWNER">_#AA_OW_NM</span>']) . '</small></td>
+              <td' . $label(_m('Where the data come from')) . '>' . $cell('from') . '</td>
               <td' . $label(_m('Status')) . '>' . $cell('status') . '</td>
-              <td' . $label(_m('Last run')) . '>' . $cell('lastrun') . '</td>
+              <td' . $label(_m('Runs')) . '>' . $cell('runs') . $cell('lastrun') . '</td>
               <td' . $label(_m('Starts')) . '>' . $cell('nextplan') . '</td>
               <td class="aa-import-act"' . $label(_m('Action')) . '>' . implode(' ', array_filter($actions)) . '</td>
             </tr>
             ';
     }
 
-    /** The cells of the imports Manager: source, status, lastrun, nextplan, how it starts (start: run
-     *  or upload) and the link to the upload form of an import fed by a file (upload) - HTML, every
-     *  value escaped. {internal} works in any template, so it gives only what the list shows. */
+    /** The cells of the imports Manager: source, where the data come from (from), status, how many runs
+     *  (runs), lastrun, nextplan, how it starts (start: run or upload) and the link to the upload form
+     *  of an import fed by a file (upload) - HTML, every value escaped. {internal} works in any
+     *  template, so it gives only what the list shows. */
     public static function internal_expand(?AA_Content $content, ...$params): string
     {
         $id = (string) $content?->getId();
@@ -189,13 +191,35 @@ final class Definition extends AA_Object implements InternalExpandInterface
         $upload = self::sourceUploadable((string) $content->getValue('source'));
         return match ((string) ($params[0] ?? '')) {
             'source'   => safe(self::sourceName((string) $content->getValue('source'))),
-            'status'   => RunView::statusHtml(self::rowHealth($content, $now)),
+            'from'     => self::fromHtml($content, $upload),
+            'status'   => self::statusCellHtml($content, $now),
+            'runs'     => RunView::runKindsHtml(AA::Contentcache()->get_result([self::class, 'latestRunsFromDb'], [$id])[2]),
             'lastrun'  => RunView::lastRunHtml($now, ...self::latestRuns($id)),
             'nextplan' => $upload ? safe(_m('When a file is uploaded')) : self::nextPlanHtml($content, $now),
             'start'    => $upload ? 'upload' : 'run',
             'upload'   => ($upload && self::mayUpload(AuthGetUid(), strtolower((string) $content->getOwnerId()))) ? a_href(get_admin_url('se_dataimports.php', ['change_id' => strtolower((string) $content->getOwnerId()), 'imp' => $id]) . '#aa-import-upload', _m('Upload a file'), ['class' => 'aa-button-run']) : '',
             default    => '',
         };
+    }
+
+    /** where the data of the import of a row come from: the source and how it gets them */
+    private static function fromHtml(AA_Content $content, bool $upload): string
+    {
+        $type = (string) $content->getValue('source');
+        $html = '<strong>' . safe(self::sourceName($type)) . '</strong>';
+        if (!isset(Registry::sources()[$type])) {
+            return $html . '<small class="aa-import-sub">' . safe(_m('This source is not available.')) . '</small>';
+        }
+        // no setting of the source here: {internal} works in any template
+        return $html . '<small class="aa-import-sub">' . safe($upload ? _m('you upload the file; each upload is imported') : _m('read again at every run')) . '</small>';
+    }
+
+    /** the verdict on the import of a row; one that needs a hand links to where it is given */
+    private static function statusCellHtml(AA_Content $content, int $now): string
+    {
+        $health = self::rowHealth($content, $now);
+        $url    = DetailPage::urlFor(strtolower((string) $content->getOwnerId()), (string) $content->getId());
+        return RunView::statusHtml($health) . (($health['kind'] === 'bad') ? '<small class="aa-import-sub">' . a_href($url, _m('Resolve it in the detail')) . '</small>' : '');
     }
 
     /** Whether a planned task of $slice calls import $id named $name - as plannedTasks() lists them,
@@ -366,8 +390,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
         }];
     }
 
-    /** For the cache of latestRuns(): the properties of each of Run::newestOf(); [] = none.
-     *  @return array{0: array<string, string>, 1: array<string, string>} */
+    /** For the cache of latestRuns(): the properties of each run of Run::overviewOf(), [] = none, and its kinds.
+     *  @return array{0: array<string, string>, 1: array<string, string>, 2: array{all: int, imports: int, dry: int, checks: int}} */
     public static function latestRunsFromDb(string $id): array
     {
         $props = static function (?Run $run): array {
@@ -379,8 +403,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
             }
             return $props;
         };
-        [$newest, $import] = Run::newestOf($id);
-        return [$props($newest), $props($import)];
+        [$newest, $import, $kinds] = Run::overviewOf($id);
+        return [$props($newest), $props($import), $kinds];
     }
 
     private static function nextPlanHtml(AA_Content $content, int $now): string
@@ -391,6 +415,17 @@ final class Definition extends AA_Object implements InternalExpandInterface
         }
         $next = self::nextPlannedOf((string) $content->getOwnerId(), (string) $content->getId(), (string) $content->getName(), $now);
         return ($next === null) ? '<span class="aa-import-none">' . safe(_m('Not planned - no task starts it')) . '</span>' : date('Y-m-d H:i', $next);
+    }
+
+    /** what source $type is, in a sentence; '' when the source is not available or its code fails */
+    public static function sourceDescription(string $type): string
+    {
+        $class = Registry::sources()[$type] ?? null;
+        try {
+            return ($class === null) ? '' : $class::description();
+        } catch (\Throwable) {
+            return '';
+        }
     }
 
     /** the name of source $type, or the type when the source is not available */

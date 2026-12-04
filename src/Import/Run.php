@@ -264,13 +264,45 @@ class Run extends BatchRun
      *  @return array{0: ?self, 1: ?self} */
     public static function newestOf(string $id): array
     {
-        [$newest, $import] = self::newestIds($id);
+        return array_slice(self::overviewOf($id), 0, 2);
+    }
+
+    /** newestOf() of definition $id and how many runs of which kind it has, from one read of their records
+     *  @return array{0: ?self, 1: ?self, 2: array{all: int, imports: int, dry: int, checks: int}} */
+    public static function overviewOf(string $id): array
+    {
+        $records = self::recordsOfSubject($id, ['mode', 'dry', 'state']);
+        [$newest, $import] = self::newestAmong($records);
         $run = ($newest === null) ? null : self::get($newest);
         return [$run, match ($import) {
             null    => null,
             $newest => $run,
             default => self::get($import),
-        }];
+        }, self::kindsAmong($records)];
+    }
+
+    /** how many runs there are and what they were
+     *  @param array<array<string, string>> $records of the runs
+     *  @return array{all: int, imports: int, dry: int, checks: int} */
+    private static function kindsAmong(array $records): array
+    {
+        $kinds = ['all' => 0, 'imports' => 0, 'dry' => 0, 'checks' => 0];
+        foreach ($records as $record) {
+            $mode = $record['mode'] ?? '';
+            $dry  = ($record['dry'] ?? '') === '1';
+            $kinds['all']++;
+            // a baseline is neither: it only records the state of the source
+            $kind = match (true) {
+                self::stores($mode, $dry) => 'imports',
+                $mode === 'check'         => 'checks',
+                $dry && ($mode !== 'baseline') => 'dry',
+                default                   => null,
+            };
+            if ($kind !== null) {
+                $kinds[$kind]++;
+            }
+        }
+        return $kinds;
     }
 
     /** the id of the newest dry run of definition $id that is done - the one the mapping shows its pairs of */
@@ -284,7 +316,13 @@ class Run extends BatchRun
      *  @return array{0: ?string, 1: ?string, 2: ?string} */
     public static function newestIds(string $id): array
     {
-        $records = self::recordsOfSubject($id, ['mode', 'dry', 'state']);
+        return self::newestAmong(self::recordsOfSubject($id, ['mode', 'dry', 'state']));
+    }
+
+    /** @param array<array<string, string>> $records of the runs, newest first
+     *  @return array{0: ?string, 1: ?string, 2: ?string} */
+    private static function newestAmong(array $records): array
+    {
         $import  = null;
         $dry     = null;
         foreach ($records as $runId => $record) {
