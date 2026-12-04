@@ -708,6 +708,19 @@ final class DetailConfigTest extends TestCase
         $this->assertSame('CHANGED', Service::changeSettings($def, 'core:csvurl', $settings + ['delimiter' => ';'], AuthGetUid())->code);
     }
 
+    /** a delimiter that is not among the presets goes the way of the form: posted, validated, stored */
+    public function test_settings_csvDelimiterTypedIsStored(): void
+    {
+        self::definition(['source' => 'core:csvurl']);
+        self::perms(PS_FEEDING, PS_FEEDING);
+
+        $fields = ['url' => 'https://example.org/data.csv', 'columns' => 'Code = relation........', 'key_column' => 'Code'];
+        $this->assertStringContainsString('aa-ok', self::act(['source' => 'core:csvurl'] + self::settingsPost($fields + ['delimiter' => '#'])));
+        $this->assertSame('#', json_decode(self::stored(self::DEF)['settings'], true)['delimiter']);
+        $this->assertStringContainsString('aa-err', self::act(['source' => 'core:csvurl'] + self::settingsPost($fields + ['delimiter' => '##'])));
+        $this->assertSame('#', json_decode(self::stored(self::DEF)['settings'], true)['delimiter']);
+    }
+
     /** a bool default on could never be switched off - blank is off, so it is neither shown nor taken as unchanged */
     public function test_settings_boolDefaultIgnored(): void
     {
