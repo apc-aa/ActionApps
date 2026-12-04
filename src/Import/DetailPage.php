@@ -494,7 +494,7 @@ final class DetailPage
             )
             . ($multi ? self::actHtml($changed, _m('Skips the streams the source says did not change.'), $this->lastlyHtml($last(static fn(Run $r): bool => $r->storesItems() && ($r->mode() === 'changed')), $now, $all)) : '')
             . self::actHtml(
-                self::button(_m('Dry run'), $why, ['name' => 'action', 'value' => 'dry', 'class' => 'aa-import-quiet']),
+                self::button(_m('Dry run'), $this->startBlocked($now, true), ['name' => 'action', 'value' => 'dry', 'class' => 'aa-import-quiet']),
                 _m('Reads up to 500 items and shows what it would store. Stores nothing.'),
                 $this->lastlyHtml($last(static fn(Run $r): bool => $r->isDry()), $now, $all),
             )
@@ -1163,7 +1163,8 @@ final class DetailPage
         if ($problems === null) {
             return '<div class="aa-err">' . _m('The mapping of the import cannot be read; no run starts until it is set again.') . '</div>';
         }
-        if (!$problems) {
+        // a mapping that only lacks its key before the first import is not written yet: the verdict says so
+        if (!$problems || (($problems === ['NO_KEY']) && ($this->lastImport() === null))) {
             return '';
         }
         $fields  = $this->def->mapping()->problemFields($this->slice());
@@ -1173,15 +1174,18 @@ final class DetailPage
 
     // ------------------------------------------------------------ action parts
 
-    /** why a new run cannot start now - what Service would refuse it with; '' = it can */
-    private function startBlocked(int $now): string
+    /** why a new run cannot start now - what Service would refuse it with; '' = it can
+     *  @param bool $dry a dry run, which needs no key (Mapping::runProblems()) */
+    private function startBlocked(int $now, bool $dry = false): string
     {
-        $busy = $this->runInTheWay($now);
+        $busy     = $this->runInTheWay($now);
+        $problems = $this->problems();
         return match (true) {
             $busy !== ''                        => $busy,
             !$this->hasSource()                 => self::reasonText('NO_SOURCE'),
             $this->notSetUp()                   => $this->lacks() ? _m('The source is not set up yet.') : RunView::refusedText($this->refusal),
-            $this->problems() !== []            => self::reasonText('DEFINITION'),
+            $problems === ['NO_KEY']            => $dry ? '' : _m('The mapping does not say yet what the items are matched by - set it on the tab Mapping to fields.'),
+            $problems !== []                    => self::reasonText('DEFINITION'),
             default                             => '',
         };
     }
@@ -1273,9 +1277,8 @@ final class DetailPage
         if ($code === 'COLUMNS') {
             $file = '<strong>' . _m('Was the file wrong?') . '</strong> ' . _m('Fix it at the address of the source and press Continue. The import goes on from where it stopped.');
             $go   = (($whyGo !== '') || $retry) ? $go . ' ' . $file : $file;
-            // the columns the check asks for are a setting of the source; a mapping edited by hand names them too
-            $end  = '<strong>' . _m('Are the columns named wrongly here?') . '</strong> ' . _m('End the run, correct them on the tab %1 - and on the tab %2, when the mapping was edited by hand - and run the import again. What was imported stays.', [
-                a_href(self::urlOf($this->def, ['tab' => 'source']), _m('Source')),
+            // the columns the check asks for are those the mapping copies
+            $end  = '<strong>' . _m('Are the columns named wrongly here?') . '</strong> ' . _m('End the run, correct them on the tab %1 and run the import again. What was imported stays.', [
                 a_href(self::urlOf($this->def, ['tab' => 'mapping']), _m('Mapping to fields')),
             ]);
         }
@@ -1523,7 +1526,7 @@ final class DetailPage
                 : '';
         }
         return match ($code) {
-            'COLUMNS'       => _m('If the file was wrong, fix it and Continue. If the columns are named wrongly here, End the run, correct them in the settings of the source and in Mapping, and run the import again.'),
+            'COLUMNS'       => _m('If the file was wrong, fix it and Continue. If the columns are named wrongly here, End the run, correct them in Mapping, and run the import again.'),
             'AUTH'          => _m('Check the key of the source in its settings, then run Check source.'),
             'NO_CREDENTIAL' => _m('Enter the key of the source again in its settings, then run Check source.'),
             'TRANSPORT'     => _m('The source could not be reached. Check its address in the settings; if it is right, Continue the run later.'),

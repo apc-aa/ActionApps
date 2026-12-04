@@ -947,7 +947,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
     }
 
     /**
-     * The settings of a snapshot() as the source gets them: text values only.
+     * The settings of a snapshot() as the source gets them: text values only, and of a snapshot that
+     * names its source only those the source declares.
      * @param array<string, string> $snapshot
      * @return array<string, string>
      * @throws SourceRefused DEFINITION when they are not a JSON object
@@ -967,7 +968,10 @@ final class Definition extends AA_Object implements InternalExpandInterface
         if (!is_array($settings) || array_filter(array_keys($settings), 'is_int')) {
             throw new SourceRefused('DEFINITION', 'Definition: settings are not a JSON object');
         }
-        return array_map('strval', array_filter($settings, 'is_scalar'));
+        $settings = array_map('strval', array_filter($settings, 'is_scalar'));
+        // a setting only an older version of the source declared is not read: it must not refuse the stored ones
+        $declared = Registry::declaredSettings($snapshot['source'] ?? '');
+        return ($declared === null) ? $settings : array_intersect_key($settings, $declared);
     }
 
     public function applyMapping(Mapping $m): void

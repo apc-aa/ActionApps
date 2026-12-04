@@ -110,7 +110,7 @@ final class TestRun extends Run
 
     protected function saver(AbstractGrabber $g, array $transformations, Mapping $mapping): Saver
     {
-        $saver = new class ($g, $transformations, $this->targetSlice(), $mapping->storeMode, $mapping->idMode()) extends RecordingSaver {
+        $saver = new class ($g, $transformations, $this->targetSlice(), $mapping->storeMode, $this->idMode($mapping)) extends RecordingSaver {
             protected function findByKey(AA_Set $set): zids
             {
                 TestRun::$microNow = (TestRun::$microNow ?? 0.0) + TestRun::$itemSeconds;

@@ -458,7 +458,9 @@ final class MappingEditor
         $busy   = $off['why'] ?? '';
         // a run that goes on leaves Save on: the page does not follow its end here, and a refused save keeps the form
         $goesOn = ($busy !== '') && ($off['goesOn'] ?? false);
-        $whys   = array_unique(array_filter([$busy, $dry ? ($off['dry'] ?? '') : '', $off['reset'] ?? '']));
+        // a source that gives no mapping has nothing to reset it from
+        $reset  = !Definition::sourceIs($this->def->sourceType(), MappingByHand::class);
+        $whys   = array_unique(array_filter([$busy, $dry ? ($off['dry'] ?? '') : '', $reset ? ($off['reset'] ?? '') : '']));
         $saveOff = $goesOn ? '' : $busy;
         $url  = DetailPage::urlOf($this->def, ['tab' => 'mapping']);
         // Cancel shows the same sample item again
@@ -486,7 +488,7 @@ final class MappingEditor
             . DetailPage::hiddenInput('end', '1')
             . '<div class="aa-import-mapacts">'
             . DetailPage::saveButtonsHtml(_m('Save mapping'), $saveOff, $cancel, ($dry ? ['mapdry' => ['value' => _m('Dry run'), 'why' => $off['dry'] ?? '', 'form' => 'aa-import-mapdry']] : [])
-                + ['mapreset' => ['value' => _m('Reset mapping from the source'), 'why' => $off['reset'] ?? '', 'form' => 'aa-import-mapreset']], 'bottom')
+                + ($reset ? ['mapreset' => ['value' => _m('Reset mapping from the source'), 'why' => $off['reset'] ?? '', 'form' => 'aa-import-mapreset']] : []), 'bottom')
             // why a button is off stands right by it, with the way out; the reminder to save shows once something was changed (the script)
             . ($whys ? '<p class="aa-import-why aa-import-whybox">' . safe(implode(' ', $whys))
                 . ($goesOn ? ' ' . _m('Until it ends a save is refused; the form keeps what you filled in.') : '')
@@ -495,7 +497,7 @@ final class MappingEditor
             . '</div></form>';
         // their own forms: the confirmation of the reset belongs to the reset only, a dry run sends no mapping
         $form .= ($dry ? '<form method="post" action="' . safe($url) . '" id="aa-import-mapdry" class="aa-import-actions">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'dry') . '</form>' : '')
-            . '<form method="post" action="' . safe($url) . '" id="aa-import-mapreset" class="aa-import-actions" data-aa-confirm="' . safe(DetailConfig::resetConfirm()) . '">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping') . '</form>';
+            . ($reset ? '<form method="post" action="' . safe($url) . '" id="aa-import-mapreset" class="aa-import-actions" data-aa-confirm="' . safe(DetailConfig::resetConfirm()) . '">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping') . '</form>' : '');
         return $form;
     }
 
@@ -756,13 +758,7 @@ final class MappingEditor
     /** @return array<string, true> the columns offered: those of the dry run, else those the stored rows copy */
     private function knownColumns(Mapping $mapping): array
     {
-        $columns = $this->sourceColumns();
-        foreach ($mapping->rows as $row) {
-            if (($row['t'] === 'copyfield') && isset($row['p']['field2copy'])) {
-                $columns[$row['p']['field2copy']] = true;
-            }
-        }
-        return $columns;
+        return $this->sourceColumns() + array_fill_keys($mapping->copiedColumns(), true);
     }
 
     /** What the source gives: each column as {index:...} - a click puts it into an expression - with
@@ -871,6 +867,7 @@ final class MappingEditor
             'EMPTY_KEY' => _m('It would be skipped: its key came out empty.'),
             'VALIDATE'  => _m('It would not be stored: it failed a check before storing.'),
             'COMPLETE'  => _m('It would not be stored: it could not be completed for storing.'),
+            'NO_KEY'    => _m('It would not be stored: the mapping does not say yet what the items are matched by.'),
             'STORE'     => _m('It would not be stored: storing failed, or it is a duplicate that is skipped.'),
             default     => _m('It would not be stored: %1', [$why]),
         };

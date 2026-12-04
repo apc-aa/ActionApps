@@ -171,7 +171,10 @@ final class RunView
             return $say('idle', _m('Not set up'), $lacks ? _m('Fill in these settings of the source: %1.', [implode(', ', $lacks)]) : self::refusedText($refusal));
         }
         if (!$mappingOk) {
-            return $say('bad', _m('Failing'), _m('The mapping does not fit the slice, so no run can start until it is fixed.'));
+            // nothing imported yet: the mapping is still being written, nothing fails
+            return ($import === null)
+                ? $say('idle', _m('Not set up'), _m('The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and what the items are matched by.'))
+                : $say('bad', _m('Failing'), _m('The mapping does not fit the slice, so no run can start until it is fixed.'));
         }
         if ($newest?->state() === Run::ERROR) {
             return $say('bad', _m('Failing'), self::stoppedText($newest));

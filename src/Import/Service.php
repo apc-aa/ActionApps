@@ -197,7 +197,7 @@ final class Service
             $snapshot = $def->snapshot();
             try {
                 $settings = Definition::settingsOf($snapshot);
-                $problems = Definition::mappingOf($snapshot)->problems($slice);
+                $problems = Definition::mappingOf($snapshot)->runProblems($slice, $options['dry']);
                 // a mask the run could not read would fail it at its first step
                 Definition::keyBinsOf($snapshot);
                 $json     = json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
@@ -319,7 +319,9 @@ final class Service
      * stream versions of the old settings never decide what the new ones import. Unchanged ones
      * change nothing (SAME), and the run goes on. A mapping edited by hand (changeMapping()) stays
      * when the source stays and it still fits the slice - CHANGED with the detail MAPPING_KEPT; it is
-     * refused (MAPPING) when it no longer fits. Any other change takes defaultMapping() again.
+     * refused (MAPPING) when it no longer fits. Any other change takes defaultMapping() again. The
+     * mapping of a source that gives none (MappingByHand) stays as it is, complete or not - CHANGED
+     * with the detail MAPPING_BY_HAND; coming from another source it starts empty (MAPPING_EMPTIED).
      * @param array<mixed> $settings setting => text, only those the source declares
      * @param ?string $expected settingsHash() of the definition the form was made from; another one = STALE
      * @throws BatchFailed FORBIDDEN when an open run cannot be ended by this user
@@ -337,10 +339,9 @@ final class Service
             return $refused;
         }
         $bad      = '';
-        $why      = '';
-        $settings = self::checkSettings($id, $source, $settings, $user, $bad, $why);
+        $settings = self::checkSettings($id, $source, $settings, $user, $bad);
         if (is_string($settings)) {
-            return new ChangeResult($settings, $bad, $why);
+            return new ChangeResult($settings, $bad);
         }
         try {
             $new = Registry::create($source, $settings);
@@ -362,8 +363,14 @@ final class Service
             if (($def->sourceType() === $source) && self::sameSettings($def, $settings)) {
                 return new ChangeResult('SAME');
             }
-            $kept    = ($def->sourceType() === $source) && $def->isMappingEdited();
-            $refused = $kept ? self::editedMappingRefusal($def, $slice) : self::takeDefaultMapping($def, $new, $slice);
+            $byHand  = ($new instanceof MappingByHand);
+            $kept    = ($def->sourceType() === $source) && ($byHand || $def->isMappingEdited());
+            $refused = match (true) {
+                // set on the page, and a run checks it at its start
+                $kept && $byHand => null,
+                $kept            => self::editedMappingRefusal($def, $slice),
+                default          => self::takeDefaultMapping($def, $new, $slice),
+            };
             if ($refused !== null) {
                 return $refused;
             }
@@ -384,7 +391,12 @@ final class Service
             Catalog::deleteFor($id);
             $def->setProperty('source', $source)->setProperty('settings', $json);
             $def->update([...Definition::MAPPING_PROPS, 'mapping_edited', 'source', 'settings']);
-            return new ChangeResult('CHANGED', $kept ? 'MAPPING_KEPT' : '');
+            return new ChangeResult('CHANGED', match (true) {
+                $kept && $byHand => 'MAPPING_BY_HAND',
+                $kept            => 'MAPPING_KEPT',
+                $byHand          => 'MAPPING_EMPTIED',
+                default          => '',
+            });
         });
     }
 
@@ -423,6 +435,7 @@ final class Service
      * run in the way of a start by hand (BUSY), which would record them again; the catalog stays. The same
      * mapping changes nothing (SAME), unless it was edited by hand: then the reset drops only the mark, so
      * new settings change it again (CHANGED with the detail MARK_ONLY) - the stream state stays true.
+     * A source that gives no mapping (MappingByHand) has nothing to reset it from: NO_MAPPING.
      */
     public static function resetMapping(Definition $d, string $user): ChangeResult
     {
@@ -450,6 +463,9 @@ final class Service
                 $source = Registry::create($def->sourceType(), $settings);
             } catch (Throwable $e) {
                 return self::settingsRefused($id, $def->sourceType(), $e, 'NO_MAPPING');
+            }
+            if ($source instanceof MappingByHand) {
+                return new ChangeResult('NO_MAPPING');
             }
             $stored  = self::mappingProps($def);
             $edited  = $def->isMappingEdited();
@@ -704,6 +720,7 @@ final class Service
     }
 
     /** The source's default mapping into $def, unless it does not fit the slice - it would only refuse every start.
+     *  The empty one of a source that gives none (MappingByHand) is taken as it is: the page completes it.
      *  @return ?ChangeResult why not */
     private static function takeDefaultMapping(Definition $def, SourceInterface $source, string $slice): ?ChangeResult
     {
@@ -713,7 +730,7 @@ final class Service
             self::sourceFailure((string) $def->getId(), $e);
             return new ChangeResult('NO_MAPPING');
         }
-        $misfit = self::misfit($mapping, $slice);
+        $misfit = ($source instanceof MappingByHand) ? null : self::misfit($mapping, $slice);
         if ($misfit !== null) {
             return $misfit;
         }
@@ -730,11 +747,10 @@ final class Service
      * has, and the stored settings must not change only by the empty ones.
      * @param array<mixed> $settings
      * @param string $bad set to the label of the setting refused with SETTINGS or SLICE
-     * @param string $why set to what its validator said of a refused setting, as it said it; '' = nothing
      * @return array<string, string>|string the settings to store, or why not: NO_SOURCE, SETTINGS, SLICE,
      *                                      SOURCE (the source's code failed)
      */
-    private static function checkSettings(string $id, string $source, array $settings, string $user, string &$bad = '', string &$why = ''): array|string
+    private static function checkSettings(string $id, string $source, array $settings, string $user, string &$bad = ''): array|string
     {
         $class = Registry::sources()[$source] ?? null;
         if ($class === null) {
@@ -759,8 +775,6 @@ final class Service
             // a validator that fails without a word must not pass on the one before
             \AA_Validate::lastErr(0, '');
             if (!$validator->validate($value)) {
-                // such a validator names the line at fault in words of the page
-                $why = ($validator instanceof EditedAsText) ? \AA_Validate::lastErrMsg() : '';
                 return 'SETTINGS';
             }
             // int, bool and date validators hand back an int
@@ -870,11 +884,6 @@ final class Service
             if (($property instanceof \AA_Property) ? self::isUnset($property, $value) : (trim($value) === '')) {
                 unset($stored[$name]);
                 continue;
-            }
-            // an older version stored it as typed; checkSettings() turned the new one into the stored form
-            $validator = ($property instanceof \AA_Property) ? $property->getValidator() : null;
-            if (($validator instanceof EditedAsText) && $validator->validate($value)) {
-                $stored[$name] = (string) $value;
             }
         }
         $stored   = self::withoutDefaults($stored, $declared);

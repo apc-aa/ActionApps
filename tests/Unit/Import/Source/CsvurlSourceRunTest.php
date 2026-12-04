@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Import\Source;
 
 use AA\Import\Definition;
+use AA\Import\Mapping;
 use AA\Import\RunCursor;
 use AA\Import\Source\CsvurlSource;
 use AA\Import\StreamState;
@@ -28,14 +29,21 @@ final class CsvurlSourceRunTest extends TestCase
 
     private const URL = 'https://1.1.1.1/data.csv';
 
-    private const SETTINGS = ['url' => self::URL, 'columns' => '{"Name": "headline........", "Code": "relation........", "Note": "text...........1"}', 'key_column' => 'Code'];
+    private const SETTINGS = ['url' => self::URL];
 
-    /** a definition of the source's default mapping and a run of it, started as Service starts one */
-    private static function startCsv(string $csv, string $mode = 'run', bool $dry = false): TestRun
+    /** the mapping made on the page: three columns copied, Code the key */
+    private static function mapping(): Mapping
+    {
+        $copy = static fn(string $field, string $column): array => ['to' => $field, 't' => 'copyfield', 'p' => ['field2copy' => $column]];
+        return new Mapping([$copy('headline........', 'Name'), $copy('relation........', 'Code'), $copy('text...........1', 'Note')], ['relation........']);
+    }
+
+    /** a definition with $mapping and a run of it, started as Service starts one */
+    private static function startCsv(string $csv, string $mode = 'run', bool $dry = false, ?Mapping $mapping = null): TestRun
     {
         TestRun::$http   = static fn(): MockResponse => new MockResponse($csv);
-        TestRun::$source = $source = CsvurlSource::fromSettings(self::SETTINGS);
-        $mapping         = $source->defaultMapping();
+        TestRun::$source = CsvurlSource::fromSettings(self::SETTINGS);
+        $mapping       ??= self::mapping();
         $def             = new Definition();
         $def->setNew(self::DEF, self::SLICE, 'csv');
         foreach (['source' => 'core:csvurl', 'settings' => json_encode(self::SETTINGS, JSON_THROW_ON_ERROR), 'mapping' => $mapping->toJson(), 'key_fields' => json_encode($mapping->keyFields, JSON_THROW_ON_ERROR), 'store_mode' => 'update/insert', 'enabled' => '1'] as $property => $value) {
@@ -47,6 +55,41 @@ final class CsvurlSourceRunTest extends TestCase
             'subject' => self::DEF, 'user' => self::USER, 'position' => RunCursor::START, 'mode' => $mode, 'dry' => $dry ? '1' : '', 'limit' => '',
             'snapshot' => json_encode($def->snapshot(), JSON_THROW_ON_ERROR), 'stream_keys' => '["csv"]', 'trigger' => 'manual',
         ]));
+    }
+
+    /** the first row lacks a column the mapping copies: the run stops before it stores '' into that field of every item */
+    public function test_run_copiedColumnMissing_stopsOnTheCheck(): void
+    {
+        $run = self::startCsv("Name,Kod,Note\nA,K1,a\n");
+
+        self::runAll($run->getId());
+
+        self::assertSame(['error', 'COLUMNS'], self::errorOf($run->getId()));
+        self::assertSame([], TestRun::storedValues('headline........'));
+    }
+
+    /** a dry run needs no key: it reads the columns of the source for a mapping that is not written yet */
+    public function test_dryRun_mappingNotWrittenYet_readsTheColumns(): void
+    {
+        $run = self::startCsv("Name,Code,Note\nA,K1,a\nB,K2,b\n", 'run', true, new Mapping([]));
+
+        self::runAll($run->getId());
+
+        self::assertSame(['done', ''], self::errorOf($run->getId()));
+        $pairs = TestRun::get((string) $run->getId())?->pairs() ?? [];
+        self::assertSame([['Name' => 'A', 'Code' => 'K1', 'Note' => 'a'], ['Name' => 'B', 'Code' => 'K2', 'Note' => 'b']], array_column($pairs, 'source'));
+        self::assertSame(['NO_KEY', 'NO_KEY'], array_column($pairs, 'why'));
+        self::assertSame([], TestRun::storedValues('headline........'));
+    }
+
+    /** an import is not a dry run: without a key it does not start */
+    public function test_run_mappingWithoutKey_stopsAsBefore(): void
+    {
+        $run = self::startCsv("Name,Code,Note\nA,K1,a\n", 'run', false, new Mapping([]));
+
+        self::runAll($run->getId());
+
+        self::assertSame(['error', 'DEFINITION'], self::errorOf($run->getId()));
     }
 
     public function test_run_overSeveralSteps(): void

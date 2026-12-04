@@ -496,7 +496,13 @@ class Run extends BatchRun
     /** the Saver of one job; the run sets the import mode, the job parameters and the validation */
     protected function saver(AbstractGrabber $g, array $transformations, Mapping $mapping): Saver
     {
-        return new Saver($g, $transformations, $this->targetSlice(), $mapping->storeMode, $mapping->idMode());
+        return new Saver($g, $transformations, $this->targetSlice(), $mapping->storeMode, $this->idMode($mapping));
+    }
+
+    /** how the Saver finds the item: by the key fields; only a dry run comes here without them (mapping()) */
+    protected function idMode(Mapping $mapping): string
+    {
+        return ($this->isDry() && ($mapping->keyFields === [])) ? Saver::ID_NONE : $mapping->idMode();
     }
 
     /** the way out of the step, with its keys and its budget */
@@ -1042,7 +1048,7 @@ class Run extends BatchRun
         if ($source instanceof Checkable) {
             $first = false;
             try {
-                $check = $source->check($ctx);
+                $check = ($source instanceof ColumnsCheckable) ? $source->checkColumns($ctx, $this->copiedColumns()) : $source->check($ctx);
             } catch (SourceRefused $e) {
                 $check = new CheckResult(false, $e->reason, '', $e->detail);
             }
@@ -1370,6 +1376,17 @@ class Run extends BatchRun
         $pos['fp']        = $grabber->fingerprint();
     }
 
+    /** @return list<string> the columns the mapping of the snapshot copies; none of one that cannot be
+     *  read - the run then stops on it, not on the check */
+    private function copiedColumns(): array
+    {
+        try {
+            return Definition::mappingOf($this->snapshot())->copiedColumns();
+        } catch (SourceRefused) {
+            return [];
+        }
+    }
+
     /** the mapping of the snapshot, refused as a whole when it does not fit the slice - not item by item */
     private function mapping(): Mapping
     {
@@ -1378,7 +1395,7 @@ class Run extends BatchRun
         } catch (SourceRefused) {
             throw new BatchFailed('DEFINITION', 'mapping');
         }
-        $problems = $mapping->problems($this->targetSlice());
+        $problems = $mapping->runProblems($this->targetSlice(), $this->isDry());
         if ($problems) {
             throw new BatchFailed('DEFINITION', implode(' ', $problems));
         }

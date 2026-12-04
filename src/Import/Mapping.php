@@ -245,6 +245,27 @@ final class Mapping
         };
     }
 
+    /** problems() that stop a run. A dry run stores nothing, so it needs no key: it reads the columns of
+     *  the source before the mapping is written.
+     *  @return list<string> */
+    public function runProblems(string $sliceId, bool $dry): array
+    {
+        $problems = $this->problems($sliceId);
+        return $dry ? array_values(array_diff($problems, ['NO_KEY'])) : $problems;
+    }
+
+    /** @return list<string> the columns of the source the rows copy as they are */
+    public function copiedColumns(): array
+    {
+        $columns = [];
+        foreach ($this->rows as $row) {
+            if (($row['t'] === 'copyfield') && isset($row['p']['field2copy'])) {
+                $columns[(string) $row['p']['field2copy']] = true;
+            }
+        }
+        return array_map('strval', array_keys($columns));
+    }
+
     /** The id mode of the Saver: the item is found by the key fields (Saver reads them as a JSON list). */
     public function idMode(): string
     {

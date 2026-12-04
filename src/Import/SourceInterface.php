@@ -40,8 +40,8 @@ interface SourceInterface extends NamedInterface
      * A required setting left blank is refused with SourceRefused('SETTINGS'): the definition then
      * reads as not set up, and a new one, created without settings, starts with an empty mapping
      * until its settings are saved. Any other throw on [] means the source cannot be created
-     * (NO_MAPPING). The mapping of complete settings may still lack rows or a key: no run starts
-     * until the settings give them.
+     * (NO_MAPPING). The mapping of complete settings may still lack rows or a key: no run but a dry
+     * one starts until the settings - or, for a MappingByHand source, the page - give them.
      * @param array<string, string> $settings
      */
     public static function fromSettings(array $settings): static;

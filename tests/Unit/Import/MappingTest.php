@@ -243,6 +243,28 @@ namespace Tests\Unit\Import {
 
         // ------------------------------------------------------------ problems()
 
+        /** a dry run stores nothing, so the missing key does not stop it - anything else does */
+        public function test_runProblems_dryRunNeedsNoKey(): void
+        {
+            $unkeyed = new Mapping([self::row('relation........')]);
+            $unknown = new Mapping([self::row('text...........9')]);
+
+            self::assertSame(['NO_KEY'], $unkeyed->runProblems(self::SLICE, false));
+            self::assertSame([], $unkeyed->runProblems(self::SLICE, true));
+            self::assertSame([], (new Mapping([]))->runProblems(self::SLICE, true), 'a mapping that is not written yet');
+            self::assertSame(['UNKNOWN_FIELD'], $unknown->runProblems(self::SLICE, true));
+        }
+
+        /** the columns copied as they are - each once, a name of digits as text; an expression names none */
+        public function test_copiedColumns(): void
+        {
+            $copy    = static fn(string $to, string $column): array => ['to' => $to, 't' => 'copyfield', 'p' => ['field2copy' => $column]];
+            $mapping = new Mapping([$copy('relation........', 'Code'), self::row('headline........', '{index:Name}'), $copy('publish_date....', '2024'), $copy('param:fld', 'Code')], ['relation........']);
+
+            self::assertSame(['Code', '2024'], $mapping->copiedColumns());
+            self::assertSame([], (new Mapping([]))->copiedColumns());
+        }
+
         public function test_problems_none(): void
         {
             $mapping = new Mapping([self::row('relation........'), self::row('publish_date....'), self::row('param:fld')], ['relation........', 'publish_date....']);

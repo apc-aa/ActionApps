@@ -314,9 +314,9 @@ final class DefinitionManagerTest extends TestCase
         self::storedSet($id, 'source', 'core:csvurl');
 
         self::assertStringContainsString('Not set up', self::rendered($id));
-        self::assertStringContainsString('Fill in these settings of the source: URL of the file, Columns, Key column.', self::rendered($id));
+        self::assertStringContainsString('Fill in these settings of the source: URL of the file.', self::rendered($id));
 
-        self::storedSet($id, 'settings', '{"url":"https://example.org/a.csv","columns":"A = headline........","key_column":"A"}');
+        self::storedSet($id, 'settings', '{"url":"https://example.org/a.csv"}');
         self::assertStringNotContainsString('Not set up', self::rendered($id));
     }
 

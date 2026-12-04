@@ -13,7 +13,6 @@ use AA\Import\Registry;
 use AA\Import\Run;
 use AA\Import\RunCursor;
 use AA\Import\Service;
-use AA\Import\Source\CsvurlSource;
 use AA\Import\Source\CtkSource;
 use AA\IO\DB\DB_AA;
 use AA\IO\SourceRefused;
@@ -402,7 +401,7 @@ final class MappingEditorTest extends TestCase
     private static function storedMapping(string $name): Mapping
     {
         return match ($name) {
-            'csv' => CsvurlSource::fromSettings(['url' => 'https://example.org/a.csv', 'columns' => "Název = headline........\nDatum: od = text...........1", 'key_column' => 'Název'])->defaultMapping(),
+            'csv' => new Mapping([['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'Název']], ['to' => 'text...........1', 't' => 'copyfield', 'p' => ['field2copy' => 'Datum: od']]], ['headline........']),
             'ctk' => (new CtkSource())->defaultMapping(),
             default => new Mapping([
                 ['to' => 'text...........2', 't' => 'parsemulti', 'p' => ['source' => "{index:a}\n{index:b}", 'delimiter' => ';', 'new_flag' => 't']],

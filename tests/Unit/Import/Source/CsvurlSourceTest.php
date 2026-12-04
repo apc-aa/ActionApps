@@ -7,8 +7,6 @@ namespace Tests\Unit\Import\Source;
 use AA\Import\Context;
 use AA\Import\Probe;
 use AA\Import\Registry;
-use AA\Import\EditedAsText;
-use AA\Import\Source\CsvColumnsSetting;
 use AA\Import\Source\CsvurlSource;
 use AA\Import\Stream;
 use AA\IO\Grabber\CSV;
@@ -33,7 +31,8 @@ final class CsvurlSourceTest extends TestCase
 
     private const CSV = "Name,Code,Note\nPraha,CZ010,a\nBrno,CZ064,b\n";
 
-    private const COLUMNS = '{"Name": "headline........", "Code": "text...........1"}';
+    /** the columns a mapping copies */
+    private const COPIED = ['Name', 'Code'];
 
     /** @var list<string> requested URLs */
     private array $requests = [];
@@ -68,7 +67,7 @@ final class CsvurlSourceTest extends TestCase
     /** @param array<string, string> $settings */
     private static function source(array $settings = []): CsvurlSource
     {
-        return CsvurlSource::fromSettings($settings + ['url' => self::URL, 'columns' => self::COLUMNS, 'key_column' => 'Code']);
+        return CsvurlSource::fromSettings($settings + ['url' => self::URL]);
     }
 
     /** @param list<MockResponse> $responses */
@@ -146,9 +145,9 @@ final class CsvurlSourceTest extends TestCase
         self::assertSame([], $this->requests);
     }
 
-    public function test_check_okWhenMappedColumnsPresent(): void
+    public function test_checkColumns_okWhenCopiedColumnsPresent(): void
     {
-        $check = self::source()->check($this->context([new MockResponse(self::CSV)]));
+        $check = self::source()->checkColumns($this->context([new MockResponse(self::CSV)]), self::COPIED);
 
         self::assertTrue($check->ok);
         self::assertSame(['GET ' . self::URL], $this->requests);
@@ -158,7 +157,7 @@ final class CsvurlSourceTest extends TestCase
     #[DataProvider('delimited')]
     public function test_check_readsTheHeaderAsTheJobDoes(string $delimiter, string $csv): void
     {
-        self::assertTrue(self::source(['delimiter' => $delimiter])->check($this->context([new MockResponse($csv)]))->ok);
+        self::assertTrue(self::source(['delimiter' => $delimiter])->checkColumns($this->context([new MockResponse($csv)]), self::COPIED)->ok);
     }
 
     public static function delimited(): array
@@ -196,18 +195,25 @@ final class CsvurlSourceTest extends TestCase
         yield 'a space before it'   => [' ;', false];
     }
 
-    public function test_check_missingColumnFails(): void
+    public function test_checkColumns_missingColumnFails(): void
     {
-        $check = self::source()->check($this->context([new MockResponse("Name,Kod\nPraha,CZ010\n")]));
+        $check = self::source()->checkColumns($this->context([new MockResponse("Name,Kod\nPraha,CZ010\n")]), self::COPIED);
 
         self::assertFalse($check->ok);
         self::assertSame('COLUMNS', $check->code);
         self::assertStringContainsString('Code', $check->message);
     }
 
+    /** a mapping that copies no column yet needs only the first row: a dry run reads the columns from it */
+    public function test_check_noColumnAskedFor_firstRowIsEnough(): void
+    {
+        self::assertTrue(self::source()->check($this->context([new MockResponse("Name,Kod\nPraha,CZ010\n")]))->ok);
+    }
+
     public function test_check_emptyFileFails(): void
     {
         self::assertSame('COLUMNS', self::source()->check($this->context([new MockResponse('')]))->code);
+        self::assertSame('COLUMNS', self::source()->checkColumns($this->context([new MockResponse('')]), self::COPIED)->code);
     }
 
     public function test_check_httpErrorsByTheCommonRule(): void
@@ -224,114 +230,26 @@ final class CsvurlSourceTest extends TestCase
         self::assertRefused(fn() => CsvurlSource::fromSettings([])->check($this->context([])));
     }
 
-    public function test_defaultMapping_fromColumns(): void
+    /** which column fills which field is set on the page, not by the source */
+    public function test_defaultMapping_isEmpty(): void
     {
         $mapping = self::source()->defaultMapping();
 
-        self::assertSame([
-            ['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'Name']],
-            ['to' => 'text...........1', 't' => 'copyfield', 'p' => ['field2copy' => 'Code']],
-        ], $mapping->rows);
-        self::assertSame(['text...........1'], $mapping->keyFields);
+        self::assertSame([], $mapping->rows);
+        self::assertSame([], $mapping->keyFields);
     }
 
-    // copyfield expands nothing, so a column name needs no quoting
-    public function test_defaultMapping_columnNamesAsTheyAre(): void
+    /** settings of an older version are not read, and do not refuse the source */
+    public function test_fromSettings_columnsOfAnOlderVersionIgnored(): void
     {
-        $mapping = self::source(['columns' => '{"2024": "number.........1", "Cena (Kč): {x} _#A": "text...........2"}', 'key_column' => '2024'])->defaultMapping();
-
-        self::assertSame(['2024', 'Cena (Kč): {x} _#A'], array_map(static fn(array $row): string => $row['p']['field2copy'], $mapping->rows));
-        self::assertSame(['number.........1'], $mapping->keyFields);
+        self::assertInstanceOf(CsvurlSource::class, self::source(['columns' => 'not a mapping', 'key_column' => 'Nowhere']));
     }
 
-    // a new import without them is not set up: the page shows its settings first
+    // a new import without it is not set up: the page shows its settings first
     public function test_fromSettings_requiredMissingRefused(): void
     {
         self::assertRefused(fn() => CsvurlSource::fromSettings([]), 'SETTINGS');
         self::assertRefused(fn() => self::source(['url' => '']), 'SETTINGS');
-    }
-
-    #[DataProvider('badColumns')]
-    public function test_settings_badColumnsRefused(string $columns): void
-    {
-        self::assertNull(CsvColumnsSetting::parse($columns));
-        self::assertRefused(fn() => self::source(['columns' => $columns, 'key_column' => '']));
-    }
-
-    /** typed as lines, stored as a JSON object, shown as lines again - a name with = or digits only too */
-    public function test_columns_storedAsJson_shownAsLines(): void
-    {
-        $validator = CsvurlSource::getClassProperties()['columns']->getValidator();
-        $value     = "a=b = headline........\n\n2024 = number.........1";
-
-        self::assertTrue($validator->validate($value));
-        self::assertSame('{"a=b":"headline........","2024":"number.........1"}', $value);
-        self::assertInstanceOf(EditedAsText::class, $validator);
-        self::assertSame("a=b = headline........\n2024 = number.........1", $validator->formText($value));
-        self::assertSame('not JSON', $validator->formText('not JSON'));
-    }
-
-    /** a bad line is refused naming its number, on save and from stored settings */
-    public function test_columns_badLine_isRefusedWithItsNumber(): void
-    {
-        $bad = [
-            "Name = headline........\nCode text...........1"      => 'Line 2',
-            "Name = headline........\n\nCode = headline"          => 'Line 3',
-            "Name = status_code.....\n"                           => 'Line 1',
-            " = headline........"                                 => 'Line 1',
-            "Name = headline........\nName = text...........1"    => 'Line 2',
-        ];
-        foreach ($bad as $columns => $line) {
-            try {
-                self::source(['columns' => $columns, 'key_column' => '']);
-                self::fail("not refused: $columns");
-            } catch (SourceRefused $e) {
-                self::assertSame('SETTINGS', $e->reason);
-                self::assertStringContainsString("columns is not valid: $line:", $e->getMessage(), $columns);
-            }
-        }
-        $value = "Name = headline........\nCode text";
-        self::assertFalse(CsvurlSource::getClassProperties()['columns']->getValidator()->validate($value), 'refused on save already');
-        self::assertSame('Line 2: expected "column = field id"', \AA_Validate::lastErrMsg());
-        self::assertSame(['a=b' => 'headline........', 'Code' => 'text...........1'], CsvColumnsSetting::parse("a=b = headline........\r\n  Code=text...........1  "), 'the last = splits; spaces around go');
-    }
-
-    public static function badColumns(): array
-    {
-        $many = [];
-        for ($i = 0; $i <= CsvColumnsSetting::MAX_COLUMNS; $i++) {
-            $many["c$i"] = 'text...........1';
-        }
-        return [
-            'not JSON'          => ['{Name: headline........}'],
-            'a list'            => ['["headline........"]'],
-            'empty object'      => ['{}'],
-            'not a text'        => ['{"Name": 1}'],
-            'nested'            => ['{"Name": {"a": "headline........"}}'],
-            'not a field id'    => ['{"Name": "headline"}'],
-            'status field'      => ['{"Name": "status_code....."}'],
-            'author field'      => ['{"Name": "posted_by......."}'],
-            'item id field'     => ['{"Name": "id.............."}'],
-            'edge space'        => ['{" Name": "headline........"}'],
-            'edge nbsp'         => ['{"Name ": "headline........"}'],
-            'control character' => ['{"Na\u001eme": "headline........"}'],
-            'format character'  => ['{"Na​me": "headline........"}'],
-            'empty column'      => ['{"": "headline........"}'],
-            'too long column'   => ['{"' . str_repeat('a', CsvColumnsSetting::MAX_NAME + 1) . '": "headline........"}'],
-            'too many columns'  => [json_encode($many, JSON_THROW_ON_ERROR)],
-        ];
-    }
-
-    public function test_settings_longestColumnNameAccepted(): void
-    {
-        $name = str_repeat('á', CsvColumnsSetting::MAX_NAME);
-
-        self::assertSame([$name => 'headline........'], CsvColumnsSetting::parse(json_encode([$name => 'headline........'], JSON_THROW_ON_ERROR)));
-    }
-
-    public function test_settings_keyColumnMustBeMapped(): void
-    {
-        self::assertRefused(fn() => self::source(['key_column' => 'Note']));
     }
 
     #[DataProvider('badUrls')]

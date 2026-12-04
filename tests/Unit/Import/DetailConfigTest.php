@@ -272,10 +272,12 @@ final class DetailConfigTest extends TestCase
     public function test_unknownField_namedEscaped(): void
     {
         self::perms(PS_FEEDING, PS_FEEDING);
-        self::definition(['source' => 'core:csvurl']);
-        $def = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
+        self::definition();
+        $def  = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
+        $copy = static fn(string $field, string $column): array => ['to' => $field, 't' => 'copyfield', 'p' => ['field2copy' => $column]];
+        \ServiceSource::$mapping = new Mapping([$copy('relation........', 'Code'), $copy('text...........9', 'X')], ['relation........']);
 
-        $r = Service::changeSettings($def, 'core:csvurl', ['url' => 'https://example.org/data.csv', 'columns' => '{"Code": "relation........", "X": "text...........9"}', 'key_column' => 'Code'], AuthGetUid());
+        $r = Service::changeSettings($def, self::SOURCE, ['territory' => 'cz'], AuthGetUid());
 
         $this->assertSame('MAPPING', $r->code);
         $this->assertStringContainsString('does not have: text...........9.', (string) $r->refusal());
@@ -294,92 +296,117 @@ final class DetailConfigTest extends TestCase
         $this->assertStringContainsString('The import source is not available.', self::text($html));
     }
 
-    // ------------------------------------------------------------ a new import of a source mapped by its settings
+    // ------------------------------------------------------------ a new import of a source mapped on the page
 
-    /** The Manager form has no settings, so the new definition has no key yet: it is saved, the
-     *  detail says why it cannot start, and the settings give it the key. */
-    public function test_newCsvImport_savedWithoutKeyStartsOnceSettingsGiveIt(): void
+    /** a new definition of the CSV source: 'prices', stored by the form of the Manager */
+    private static function newCsvImport(): Definition
     {
         self::perms(PS_FEEDING, PS_FEEDING);
         $_POST['aa'] = ['n1_' . self::SLICE => ['aa_name' => ['prices'], 'source' => ['core:csvurl'], 'enabled' => ['1']]];
+        self::assertNull((new Managed_Object(Definition::class))->save(self::SLICE, ''));
+        return Definition::byNameOrId(self::SLICE, 'prices') ?? throw new \LogicException('No definition');
+    }
 
-        $this->assertNull((new Managed_Object(Definition::class))->save(self::SLICE, ''));
-
-        $def = Definition::byNameOrId(self::SLICE, 'prices') ?? throw new \LogicException('No definition');
+    /** The Manager form has neither settings nor mapping: the new definition is saved, the detail says
+     *  what it still needs, the address alone leaves the mapping to the page, and the saved mapping lets it run. */
+    public function test_newCsvImport_runsOnceTheMappingIsWritten(): void
+    {
+        $def = self::newCsvImport();
         $id  = (string) $def->getId();
         $this->assertSame([], TableDb::rows('toexecute'));
         $page = DetailPage::forRequest(self::SLICE, $id, AuthGetUid()) ?? throw new \LogicException('No page');
         $this->assertStringContainsString('Not set up', self::overview($page, time()));
-        $this->assertStringNotContainsString('The mapping has no key field', self::overview($page, time()), 'the settings give it');
         $this->assertStringContainsString('The source is not set up yet.', self::actions($page, time()), 'the start buttons say why they are off');
+
+        $saved = Service::changeSettings($def, 'core:csvurl', ['url' => 'https://example.org/data.csv'], AuthGetUid());
+        $this->assertSame(['CHANGED', 'MAPPING_BY_HAND'], [$saved->code, $saved->detail]);
+
+        $def = Definition::fresh($id) ?? throw new \LogicException('No definition');
+        $this->assertSame([], $def->mapping()->rows, 'the source gives no mapping');
+        $page     = DetailPage::forRequest(self::SLICE, $id, AuthGetUid()) ?? throw new \LogicException('No page');
+        $overview = self::overview($page, time());
+        $this->assertStringContainsString('Not set up', $overview);
+        $this->assertStringContainsString('The mapping is not complete yet', $overview);
+        $this->assertStringNotContainsString('The mapping has no key field', $overview, 'nothing fails yet');
+        $this->assertStringContainsString('The mapping does not say yet what the items are matched by', self::actions($page, time()));
         $refused = Service::start($def, 'run', [], 'manual', AuthGetUid());
         $this->assertSame(['invalid', 'DEFINITION'], [$refused->code, $refused->reason]);
 
-        $settings = ['url' => 'https://example.org/data.csv', 'columns' => '{"Name": "headline........", "Code": "text...........1"}', 'key_column' => 'Code'];
-        $this->assertSame('CHANGED', Service::changeSettings($def, 'core:csvurl', $settings, AuthGetUid())->code);
+        $mapping = new Mapping([['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'Name']], ['to' => 'text...........1', 't' => 'copyfield', 'p' => ['field2copy' => 'Code']]], ['text...........1']);
+        $this->assertSame('CHANGED', Service::changeMapping($def, $mapping, null, AuthGetUid())->code);
 
         $def = Definition::fresh($id) ?? throw new \LogicException('No definition');
-        $this->assertSame(['text...........1'], $def->mapping()->keyFields);
-        $this->assertSame([], $def->mapping()->problems(self::SLICE));
         $this->assertSame('queued', Service::start($def, 'run', [], 'manual', AuthGetUid())->code);
         $this->assertContains('Import_' . $id, array_column(self::queue(), 'selector'));
     }
 
-    /** the columns are typed as lines "column = field"; a JSON object, as stored before, reads the same */
-    /** typed as lines, stored as JSON - one form in the database, which an older version reads too */
-    public function test_columns_linesAndJson_storeTheSame(): void
+    /** the columns of the source come from a dry run, so it starts before the mapping says a key */
+    public function test_newCsvImport_dryRunStartsBeforeTheMappingIsWritten(): void
+    {
+        $def = self::newCsvImport();
+        $this->assertSame('CHANGED', Service::changeSettings($def, 'core:csvurl', ['url' => 'https://example.org/data.csv'], AuthGetUid())->code);
+        $def  = Definition::fresh((string) $def->getId()) ?? throw new \LogicException('No definition');
+        $page = DetailPage::forRequest(self::SLICE, (string) $def->getId(), AuthGetUid()) ?? throw new \LogicException('No page');
+
+        $start = self::dom($page->startHtml(time()));
+        $off   = [];
+        foreach ($start->getElementsByTagName('button') as $button) {
+            $off[$button->getAttribute('value')] = $button->hasAttribute('disabled');
+        }
+        $this->assertSame(['run' => true, 'dry' => false], array_intersect_key($off, ['run' => 0, 'dry' => 0]));
+        $this->assertSame('queued', Service::start($def, 'run', ['dry' => true], 'manual', AuthGetUid())->code);
+    }
+
+    /** the mapping of the CSV source is set on the page only: its tab offers no reset from the source,
+     *  and a forged one is refused */
+    public function test_csvImport_noResetOfTheMapping(): void
     {
         self::perms(PS_FEEDING, PS_FEEDING);
-        self::definition(['source' => 'core:csvurl']);
-        $settings = ['url' => 'https://example.org/data.csv', 'key_column' => 'Kód'];
-        $def      = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
+        self::definition(['source' => 'core:csvurl', 'settings' => '{"url":"https://example.org/data.csv"}']);
 
-        $this->assertSame('CHANGED', Service::changeSettings($def, 'core:csvurl', $settings + ['columns' => "Název = headline........\n{id} = text...........1\nKód = text...........2\n"], AuthGetUid())->code);
-        $def = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
-        $this->assertSame('{"Název":"headline........","{id}":"text...........1","Kód":"text...........2"}', Definition::settingsOf($def->snapshot())['columns'], 'a line may start with {');
-        $this->assertSame('SAME', Service::changeSettings($def, 'core:csvurl', $settings + ['columns' => '{"Název": "headline........", "{id}": "text...........1", "Kód": "text...........2"}'], AuthGetUid())->code);
-        $this->assertSame(['text...........2'], $def->mapping()->keyFields);
+        $html = self::config()->mappingHtml();
 
-        $doc       = self::dom(self::config()->settingsHtml());
-        $textareas = iterator_to_array($doc->getElementsByTagName('textarea'));
-        $this->assertSame(0, $doc->getElementsByTagName('aa-code')->length, 'a plain text area: lines of data, not code');
-        $this->assertContains("Název = headline........\n{id} = text...........1\nKód = text...........2", array_map(static fn(\DOMElement $t): string => $t->textContent, $textareas), 'shown as the lines typed');
+        $this->assertStringNotContainsString('Reset mapping from the source', $html);
+        $this->assertStringNotContainsString('as the source gives it', $html);
+        $this->assertSame('NO_MAPPING', Service::resetMapping(Definition::fresh(self::DEF) ?? throw new \LogicException('No definition'), AuthGetUid())->code);
     }
 
-    /** columns stored by an older version, sent back as the form shows them, change nothing - the
-     *  open run, the state of the streams and the mapping stay */
-    #[DataProvider('olderColumns')]
-    public function test_columns_olderStoredFormSentBack_same(string $stored): void
+    /** a change to the CSV source drops the mapping of the old source: the new one gives none, and
+     *  the form says so before it is sent */
+    public function test_changeToCsvSource_emptiesTheMapping(): void
     {
         self::perms(PS_FEEDING, PS_FEEDING);
-        $settings = ['url' => 'https://example.org/data.csv', 'key_column' => 'Code'];
-        self::definition(['source' => 'core:csvurl', 'settings' => json_encode($settings + ['columns' => $stored])]);
+        self::definition();
         $def = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
 
-        $shown = (new \AA\Import\Source\CsvColumnsSetting())->formText($stored);
-        $this->assertSame('SAME', Service::changeSettings($def, 'core:csvurl', $settings + ['columns' => $shown], AuthGetUid())->code);
-        $this->assertSame('SAME', Service::changeSettings($def, 'core:csvurl', $settings + ['columns' => $stored], AuthGetUid())->code);
-        $this->assertSame('CHANGED', Service::changeSettings($def, 'core:csvurl', $settings + ['columns' => "Name = headline........\nCode = text...........2"], AuthGetUid())->code);
+        $this->assertStringContainsString('empties the mapping', self::text(self::config()->settingsHtml('core:csvurl')));
+        $changed = Service::changeSettings($def, 'core:csvurl', ['url' => 'https://example.org/data.csv'], AuthGetUid());
+
+        $this->assertSame(['CHANGED', 'MAPPING_EMPTIED'], [$changed->code, $changed->detail]);
+        $def = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
+        $this->assertSame([[], []], [$def->mapping()->rows, $def->mapping()->keyFields]);
+        $this->assertStringContainsString('the mapping is empty', self::text(DetailConfig::outcomeHtml('settings_saved', 'MAPPING_EMPTIED')));
     }
 
-    /** @return array<string, array{string}> */
-    public static function olderColumns(): array
+    /** an import of an older version stored the columns among its settings: they are not shown, the
+     *  form sent back as shown changes nothing, the import starts, and a new address keeps the mapping */
+    public function test_csvImport_olderStoredColumns_ignored(): void
     {
-        return [
-            'JSON as typed' => ['{"Name": "headline........", "Code": "text...........1"}'],
-            'lines'         => ["Name = headline........\nCode = text...........1\n"],
-        ];
-    }
+        self::perms(PS_FEEDING, PS_FEEDING);
+        $url = 'https://example.org/data.csv';
+        self::definition(['source' => 'core:csvurl', 'settings' => json_encode(['url' => $url, 'columns' => '{"Code": "relation........"}', 'key_column' => 'Code'])]);
+        $def     = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
+        $mapping = $def->snapshot()['mapping'];
 
-    // the columns of a new import are empty: still a plain text area
-    public function test_columns_emptyIsPlainText(): void
-    {
-        self::definition(['source' => 'core:csvurl', 'mapping' => '', 'key_fields' => '']);
+        $this->assertStringNotContainsString('Key column', self::text(self::config()->settingsHtml()));
+        $this->assertSame('SAME', Service::changeSettings($def, 'core:csvurl', ['url' => $url], AuthGetUid())->code);
+        $changed = Service::changeSettings($def, 'core:csvurl', ['url' => $url . '?v=2'], AuthGetUid());
+        $this->assertSame(['CHANGED', 'MAPPING_BY_HAND'], [$changed->code, $changed->detail]);
 
-        $doc = self::dom(self::config()->settingsHtml());
-
-        $this->assertSame(0, $doc->getElementsByTagName('aa-code')->length);
-        $this->assertGreaterThan(0, $doc->getElementsByTagName('textarea')->length);
+        $def = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
+        $this->assertSame($mapping, $def->snapshot()['mapping'], 'the mapping stays');
+        $this->assertSame(['url' => $url . '?v=2'], json_decode(self::stored(self::DEF)['settings'], true));
+        $this->assertSame('queued', Service::start($def, 'run', [], 'manual', AuthGetUid())->code);
     }
 
     // only a single text setting without a list of values loses the code editor - not a list nor a choice
@@ -395,19 +422,6 @@ final class DetailConfigTest extends TestCase
         $this->assertStringContainsString('aa-widget-txt aa-stdwidget" id="widget-aa-u' . self::DEF . '-note"', $html);
         $this->assertStringContainsString('aa-widget-mfl aa-stdwidget" id="widget-aa-u' . self::DEF . '-lines"', $html);
         $this->assertStringContainsString('aa-widget-sel aa-stdwidget" id="widget-aa-u' . self::DEF . '-choice"', $html);
-    }
-
-    /** a bad line is refused on save, by its number and in words of the page */
-    public function test_columns_badLine_refusedOnSave(): void
-    {
-        self::perms(PS_FEEDING, PS_FEEDING);
-        self::definition(['source' => 'core:csvurl']);
-        $def = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
-
-        $r = Service::changeSettings($def, 'core:csvurl', ['url' => 'https://example.org/data.csv', 'columns' => "Name = headline........\nCode = status_code.....", 'key_column' => 'Name'], AuthGetUid());
-
-        $this->assertSame(['SETTINGS', 'Columns'], [$r->code, $r->detail]);
-        $this->assertSame('The setting "Columns" of the import source is not valid: Line 2: not a field the import may fill', $r->refusal());
     }
 
     // ------------------------------------------------------------ refused starts point to the settings
@@ -701,7 +715,7 @@ final class DetailConfigTest extends TestCase
         // the form sent back as shown changes nothing
         self::perms(PS_FEEDING, PS_FEEDING);
         $def      = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
-        $settings = ['url' => 'https://example.org/data.csv', 'columns' => '{"Code": "relation........"}', 'key_column' => 'Code'];
+        $settings = ['url' => 'https://example.org/data.csv'];
         $this->assertSame('CHANGED', Service::changeSettings($def, 'core:csvurl', $settings, AuthGetUid())->code);
         $def = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
         $this->assertSame('SAME', Service::changeSettings($def, 'core:csvurl', $settings + ['delimiter' => ','], AuthGetUid())->code);
@@ -714,7 +728,7 @@ final class DetailConfigTest extends TestCase
         self::definition(['source' => 'core:csvurl']);
         self::perms(PS_FEEDING, PS_FEEDING);
 
-        $fields = ['url' => 'https://example.org/data.csv', 'columns' => 'Code = relation........', 'key_column' => 'Code'];
+        $fields = ['url' => 'https://example.org/data.csv'];
         $this->assertStringContainsString('aa-ok', self::act(['source' => 'core:csvurl'] + self::settingsPost($fields + ['delimiter' => '#'])));
         $this->assertSame('#', json_decode(self::stored(self::DEF)['settings'], true)['delimiter']);
         $this->assertStringContainsString('aa-err', self::act(['source' => 'core:csvurl'] + self::settingsPost($fields + ['delimiter' => '##'])));

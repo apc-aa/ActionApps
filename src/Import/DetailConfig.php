@@ -219,9 +219,12 @@ final class DetailConfig
             'mapping_unchanged' => MsgOk(_m('The mapping is the same as stored - nothing changed.')),
             'mapping_stale', 'mapping_in_the_way', 'mapping_not_saved' => MsgErr(safe(self::mappingOutcomeText($code, $reason, $message))),
             'mapping_field_added' => '',
-            'settings_saved'   => MsgOk(($reason === 'MAPPING_KEPT')
-                ? _m('The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended. The next run reads the whole source again.')
-                : _m('The settings are saved and the mapping is set again from the source. If a run was open, it is ended. The next run reads the whole source again.')),
+            'settings_saved'   => MsgOk(match ($reason) {
+                'MAPPING_KEPT'    => _m('The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended. The next run reads the whole source again.'),
+                'MAPPING_BY_HAND' => _m('The settings are saved. If a run was open, it is ended. The next run reads the whole source again.'),
+                'MAPPING_EMPTIED' => _m('The source is changed and the mapping is empty: set it on the tab Mapping to fields. If a run was open, it is ended.'),
+                default           => _m('The settings are saved and the mapping is set again from the source. If a run was open, it is ended. The next run reads the whole source again.'),
+            }),
             'settings_same'    => MsgOk(_m('The settings are the same as stored - nothing changed.')),
             'settings_refused' => MsgErr(_m('The settings were not saved:') . ' ' . safe(Definition::refusal($refusal, $detail, $message))),
             'settings_stale'   => MsgErr(safe(Definition::refusal('STALE'))),
@@ -336,10 +339,19 @@ final class DetailConfig
             return $fields;
         }
         $why = $this->manageWhy($change ? $type : null);
-        if ($change) {
+        $byHand = Definition::sourceIs($type, MappingByHand::class);
+        if ($change && $byHand) {
+            $what    = _m('You are changing the source from %1 to %2. Saving ends the open run and empties the mapping: the new source gives none, it is set on the tab Mapping to fields.', [safe(Definition::sourceName($current)), safe(Definition::sourceName($type))]);
+            $confirm = _m('Change the source? The open run ends and the mapping is emptied.');
+            $button  = _m('Change the source and save');
+        } elseif ($change) {
             $what    = _m('You are changing the source from %1 to %2. Saving ends the open run and takes the mapping from the new source.', [safe(Definition::sourceName($current)), safe(Definition::sourceName($type))]);
             $confirm = _m('Change the source? The open run ends and the mapping comes from the new source.');
             $button  = _m('Change the source and save');
+        } elseif ($byHand) {
+            $what    = _m('Saving changed settings ends the open run; the next run then reads the whole source again. The mapping stays as it is. Unchanged settings change nothing.');
+            $confirm = _m('Save the settings? If they changed, the open run ends and the next run reads the whole source again.');
+            $button  = _m('Save the settings');
         } elseif ($this->def->isMappingEdited()) {
             $what    = _m('The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by "Reset mapping from the source". Saving changed settings ends the open run; the next run then reads the whole source again. Unchanged settings change nothing.');
             $confirm = _m('Save the settings? If they changed, the open run ends and the next run reads the whole source again; the mapping edited by hand stays.');
@@ -380,7 +392,7 @@ final class DetailConfig
             $default   = Service::settingDefault($property);
             $validator = $property->getValidator();
             if (isset($stored[$name])) {
-                $content->setAaValue($property->getId(), new \AA_Value(($validator instanceof EditedAsText) ? $validator->formText($stored[$name]) : $stored[$name]));
+                $content->setAaValue($property->getId(), new \AA_Value($stored[$name]));
             } elseif ($default !== null) {
                 // a blank setting is not stored, so its default is what the source reads
                 $content->setAaValue($property->getId(), new \AA_Value($default));
@@ -486,6 +498,8 @@ final class DetailConfig
     {
         $hasSource = isset(Registry::sources()[$this->def->sourceType()]);
         $manageWhy = $this->manageWhy(null);
+        // a source that gives no mapping has nothing to reset it from
+        $byHand    = Definition::sourceIs($this->def->sourceType(), MappingByHand::class);
         $resetWhy  = $hasSource ? $manageWhy : DetailPage::reasonText('NO_SOURCE');
         $busy      = (($manageWhy === '') && $this->busy) ? ($this->busy)() : ['why' => '', 'goesOn' => false, 'where' => ''];
         $resetWhy  = ($resetWhy === '') ? $busy['why'] : $resetWhy;
@@ -493,6 +507,7 @@ final class DetailConfig
         $hash      = ($manageWhy === '') ? Service::mappingHash($this->def) : '';
         $editor    = ($manageWhy === '') ? $this->editor(...$this->newestPairs($hash)) : null;
         $origin    = match (true) {
+            $byHand                          => '',
             !$this->hasSettings()            => $this->def->isMappingEdited() ? _m('The mapping was edited by hand.') : _m('The mapping is as the source gives it.'),
             $this->def->isMappingEdited()    => _m('The mapping was edited by hand, so new settings of the source no longer change it.'),
             default                          => _m('The mapping is as the source gives it for the stored settings.'),
@@ -509,11 +524,14 @@ final class DetailConfig
                 $n    = DetailPage::positiveInt($sample) ?? 1;
                 return DetailPage::section('sourcecols', _m('Columns of the source'), $editor->columnsHtml($mapping, $n), false)
                     . DetailPage::section('mapping', _m('What the import fills the fields of the slice with'), $editor->formHtml($mapping, $hash, $n, $posted, $error, $off, $stale)
-                        . '<p class="aa-import-sub">' . $origin . ' ' . $this->resetHelp() . '</p>', false);
+                        . ($byHand ? '' : '<p class="aa-import-sub">' . $origin . ' ' . $this->resetHelp() . '</p>'), false);
             }
-            $html = '<p class="aa-import-origin">' . $origin . '</p>' . $this->mappingRowsHtml($mapping) . self::mappingFactsHtml($mapping, $keyBins);
+            $html = (($origin === '') ? '' : '<p class="aa-import-origin">' . $origin . '</p>') . $this->mappingRowsHtml($mapping) . self::mappingFactsHtml($mapping, $keyBins);
         } catch (SourceRefused) {
-            $html = '<div class="aa-err">' . _m('The mapping of the import cannot be read. Reset it from the source.') . '</div>';
+            $html = '<div class="aa-err">' . ($byHand ? _m('The mapping of the import cannot be read.') : _m('The mapping of the import cannot be read. Reset it from the source.')) . '</div>';
+        }
+        if ($byHand) {
+            return DetailPage::section('mapping', _m('What the import fills the fields of the slice with'), $html, false);
         }
         $html .= '<form method="post" action="' . safe(DetailPage::urlOf($this->def, ['tab' => 'mapping'])) . '" class="aa-import-actions" data-aa-confirm="' . safe(self::resetConfirm()) . '">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping')
             . DetailPage::button(_m('Reset mapping from the source'), $resetWhy, []) . DetailPage::whyHtml($resetWhy) . '</form>'
@@ -534,11 +552,12 @@ final class DetailConfig
             : _m('Reset mapping from the source replaces everything set on this tab - the rows, what the items are matched by, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.');
     }
 
-    /** whether the source of the import has settings - only they may make its mapping; a source that
-     *  cannot say now (missing, its code failed) counts as having them, as the texts said before */
+    /** whether the settings of the source may make its mapping: it has some and gives a mapping; a source
+     *  that cannot say now (missing, its code failed) counts as having them, as the texts said before */
     private function hasSettings(): bool
     {
-        return Registry::declaredSettings($this->def->sourceType()) !== [];
+        $type = $this->def->sourceType();
+        return (Registry::declaredSettings($type) !== []) && !Definition::sourceIs($type, MappingByHand::class);
     }
 
     /** the form of the mapping over the slice of the import; null when the slice cannot be read

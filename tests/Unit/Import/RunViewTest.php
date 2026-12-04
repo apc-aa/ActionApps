@@ -99,6 +99,8 @@ final class RunViewTest extends TestCase
         yield 'no run'                    => [true, true, [], 'idle', 'No run yet.'];
         yield 'source gone'               => [false, true, [$done('{"read":3}')], 'bad', 'not available'];
         yield 'mapping refused'           => [true, false, [$done('{"read":3}')], 'bad', 'mapping does not fit'];
+        yield 'mapping not written yet'   => [true, false, [], 'idle', 'mapping is not complete yet'];
+        yield 'mapping after a dry run'   => [true, false, [$done('{"read":2}', ['dry' => '1'])], 'idle', 'mapping is not complete yet'];
         yield 'import done'               => [true, true, [$done('{"read":3,"new":3}')], 'ok', '3 read'];
         yield 'changed run, nothing new'  => [true, true, [$done('{"read":0}', ['mode' => 'changed'])], 'ok', 'nothing had changed'];
         yield 'full run read nothing'     => [true, true, [$done('{"read":0}')], 'warn', 'read nothing'];

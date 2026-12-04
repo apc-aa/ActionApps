@@ -90,6 +90,7 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Import/Cataloged.php | Source that lists what it offers page by page | Cataloged::catalog() | S |
 | Import/ChangeResult.php | Outcome of changing settings, source or mapping of a definition | ChangeResult | S |
 | Import/Checkable.php | Source that can tell whether it is reachable and its keys work | Checkable::check() | S |
+| Import/ColumnsCheckable.php | Checkable source whose check is told the columns the mapping copies | ColumnsCheckable::checkColumns() | S |
 | Import/CheckResult.php | Result of a source check | CheckResult | S |
 | Import/Context.php | What a source gets for a step: the network, its keys, the step's end | Context::http() | M |
 | Import/Definition.php | Import definition: source, settings and mapping for the owning slice | Definition | L |
@@ -99,6 +100,7 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Import/DetailPage.php | Import detail page (admin/se_dataimport.php): overview, actions, runs, streams | DetailPage | L |
 | Import/FieldMaxProbeable.php | Probeable source that can give the maximum of a stream's version field | FieldMaxProbeable | S |
 | Import/Job.php | One download within a stream, alive only during a step | Job | S |
+| Import/MappingByHand.php | Marker: a source that gives no mapping - it is set on the import's page | MappingByHand | S |
 | Import/Mapping.php | How a source item becomes a slice item: target <- transformation rows, key, store mode | Mapping | M |
 | Import/OwnedByDefinition.php | Trait: a record owned once per import definition (derived id) | OwnedByDefinition | S |
 | Import/ParamsGrabber.php | Wraps a job's grabber for the Saver, keeps the place within the job | ParamsGrabber | M |
@@ -110,8 +112,7 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Import/RunView.php | Words and marks for runs and their verdicts in lists and details | RunView | M |
 | Import/Service.php | The one way to start, continue, end a run and change source/settings/mapping | Service | L |
 | Import/SliceIdSetting.php | Validator of a source setting that names a slice | SliceIdSetting | S |
-| Import/Source/CsvColumnsSetting.php | Validator of the CSV source's column-to-field JSON | CsvColumnsSetting | S |
-| Import/Source/CsvurlSource.php | Import source: CSV at a public http(s) URL, mapping in the settings | CsvurlSource | S |
+| Import/Source/CsvurlSource.php | Import source: CSV at a public http(s) URL, mapped on the import's page | CsvurlSource | S |
 | Import/SourceInterface.php | Contract of a pluggable import source | SourceInterface | S |
 | Import/StartResult.php | Outcome of Service::start()/resume() | StartResult | S |
 | Import/Stream.php | One part of a source a run goes through | Stream | S |

@@ -178,7 +178,7 @@ final class DetailPageTest extends TestCase
     public function test_detail_newImport_opensOnItsSource_messageOnce(): void
     {
         self::definition(['source' => 'core:csvurl', 'mapping' => '', 'key_fields' => '']);
-        $reason = 'Fill in these settings of the source: URL of the file, Columns, Key column.';
+        $reason = 'Fill in these settings of the source: URL of the file.';
 
         $html = self::page()->pageHtml(time(), []);
 
@@ -197,12 +197,15 @@ final class DetailPageTest extends TestCase
         $this->assertSame(1, substr_count($status, 'The source is not set up yet.</p>'), 'the actions say their common reason once');
         $this->assertStringNotContainsString('id="aa-import-settings"', $status);
 
-        self::definition(['source' => 'core:csvurl', 'mapping' => '', 'key_fields' => '', 'settings' => '{"url":"https://example.org/a.csv","columns":"A = headline........","key_column":"A"}'], self::SIBLING);
+        // the address is given, the mapping not yet: the import is still new, and nothing fails
+        self::definition(['source' => 'core:csvurl', 'mapping' => '', 'key_fields' => '', 'settings' => '{"url":"https://example.org/a.csv"}'], self::SIBLING);
         $set = (DetailPage::forRequest(self::SLICE, self::SIBLING, AuthGetUid()) ?? throw new \LogicException('No page'))->pageHtml(time(), []);
-        $this->assertMatchesRegularExpression('~<a href="[^"]*"\s+aria-current="page">Status and runs</a>~', $set, 'set up, how it runs leads');
+        $this->assertMatchesRegularExpression('~<a href="[^"]*"\s+aria-current="page">Status and runs</a>~', $set, 'the source is set up, how it runs leads');
         $this->assertStringContainsString('id="aa-import-actions"', $set);
         $this->assertStringNotContainsString('id="aa-import-settings"', $set);
-        $this->assertStringNotContainsString('Not set up', $set);
+        $this->assertStringContainsString('The mapping is not complete yet', $set);
+        $this->assertStringNotContainsString('Failing', $set);
+        $this->assertStringNotContainsString('The mapping does not fit', $set);
         $this->assertStringContainsString('<a href="https://example.org/a.csv">https://example.org/a.csv</a>', $set, 'what the import reads, above the tabs');
     }
 
@@ -1323,7 +1326,7 @@ final class DetailPageTest extends TestCase
 
         $html = self::page()->openRunHtml(time());
         $this->assertStringContainsString('<strong>Was the file wrong?</strong>', $html);
-        $this->assertMatchesRegularExpression('~Are the columns named wrongly here\?</strong> End the run, correct them on the tab <a href="[^"]*tab=source" >Source</a> - and on the tab <a href="[^"]*tab=mapping" >Mapping to fields</a>, when the mapping was edited by hand~', $html);
+        $this->assertMatchesRegularExpression('~Are the columns named wrongly here\?</strong> End the run, correct them on the tab <a href="[^"]*tab=mapping" >Mapping to fields</a> and run the import again~', $html);
         $this->assertStringNotContainsString('What to do:', $html, 'said once, by the buttons');
 
         self::storedSet($id, 'lease', (string) (time() - Run::DEAD_GRACE + 60));
@@ -1585,7 +1588,7 @@ final class DetailPageTest extends TestCase
     /** a source of one stream (OneStream): its page has no word about streams */
     public function test_oneStreamSource_pageDoesNotSpeakOfStreams(): void
     {
-        self::definition(['source' => 'core:csvurl', 'settings' => '{"url":"https://example.org/a.csv","columns":"A = headline........","key_column":"A"}', 'mapping' => '{"rows":[{"to":"headline........","t":"copyfield","p":{"field2copy":"A"}}]}', 'key_fields' => '["headline........"]']);
+        self::definition(['source' => 'core:csvurl', 'settings' => '{"url":"https://example.org/a.csv"}', 'mapping' => '{"rows":[{"to":"headline........","t":"copyfield","p":{"field2copy":"A"}}]}', 'key_fields' => '["headline........"]']);
         $state = StreamState::create(self::DEF);
         $state->record('csv', ['v' => '1']);
         $state->store();
@@ -1609,7 +1612,7 @@ final class DetailPageTest extends TestCase
     /** a source of one stream keeps the run of the first items only: its form sends the limit and no stream */
     public function test_oneStreamSource_runsTheFirstItems(): void
     {
-        self::definition(['source' => 'core:csvurl', 'settings' => '{"url":"https://example.org/a.csv","columns":"A = headline........","key_column":"A"}', 'mapping' => '{"rows":[{"to":"headline........","t":"copyfield","p":{"field2copy":"A"}}]}', 'key_fields' => '["headline........"]']);
+        self::definition(['source' => 'core:csvurl', 'settings' => '{"url":"https://example.org/a.csv"}', 'mapping' => '{"rows":[{"to":"headline........","t":"copyfield","p":{"field2copy":"A"}}]}', 'key_fields' => '["headline........"]']);
 
         $html = self::actions(self::page(), time());
         $this->assertMatchesRegularExpression('~<details id="aa-import-more".*name="action" value="stream".*name="limit"[^>]*required.*</details>~s', $html);

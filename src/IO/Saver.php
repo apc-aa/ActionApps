@@ -150,6 +150,9 @@ class Saver implements AA\Later\LaterInterface
     /** @var array<string, list<string>> key field => the source fields its transformation reads */
     private array $key_reads = [];
 
+    /** id mode of a dry run of an import whose mapping has no key yet: every item is skipped */
+    public const ID_NONE = 'none';
+
     private const NO_COUNTS = ['new' => 0, 'updated' => 0, 'same' => 0, 'skipped' => 0, 'errors' => 0];
 
     /** a preview shows a source field of such a name, not its value - a mapping may read a token to build
@@ -460,6 +463,11 @@ class Saver implements AA\Later\LaterInterface
                 case 'new':
                     $new_item_id = new_id();
                     break;
+
+                    // nothing tells which item it is: it only shows what the source gives (pairs())
+                case self::ID_NONE:
+                    $this->tally('skipped', 'NO_KEY');
+                    continue 2;
 
                     // ["relation.......1","year............"]
                 default:

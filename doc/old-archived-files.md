@@ -241,3 +241,7 @@ inputs and can be deleted on a server (see INSTALL); the built files stay in
 /dev/aajslib/**aajslib-vanilla-src.js** - an early snapshot of the aajslib functions (2023), meant to become the variant without jQuery
   Never built and never registered, and not vanilla either: 132 calls of `$()`, 14 of `$.post`/`$.ajax`. The real vanilla code is dev/aajslib/aajslib-common.js, which now holds every function of the library and is all that the built variants (javascript/aajslib-jquery.js, aajslib-legacy.js) contain besides Prototype in the latter.
   _No longer maintained. Removed 2026-12-04 - honzam_
+
+/src/Import/Source/**CsvColumnsSetting.php**, /src/Import/**EditedAsText.php** - the setting "Columns" of the import source "CSV file at a URL" (lines `column = field id`, stored as JSON) and the interface of a setting shown in the form in another shape than stored
+  The CSV source no longer takes its mapping from settings: its settings are the address and the delimiter, which column fills which field is set on the tab "Mapping to fields" of the import (the columns are read by a dry run). Stored `columns` and `key_column` of older imports are ignored, their mapping stays.
+  _No longer maintained. Removed 2026-12-04 - honzam_
