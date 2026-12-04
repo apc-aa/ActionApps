@@ -388,8 +388,13 @@ function SliceEditProcess($slice_id, $user_firstname, $user_surname, $err, $add_
             }
             //        $slice->setSliceField('_upload_url.....', $upload_url);
 
-            AA::Pagecache()->invalidateFor($slice_id);  // invalidate old cached values for this slice
         } while (false);
+
+        // also after a refused form: the settings are stored before the other fields are checked, and a
+        // break keeps what was written before it
+        if ($slice_id) {   // none when a new slice was refused
+            AA::Pagecache()->invalidateFor($slice_id);
+        }
 
         if (!count($err)) {
             go_return_or_url(StateUrl(self_base() . "slicedit.php"), 0, 0);
