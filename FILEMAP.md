@@ -328,9 +328,9 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Optimize/CheckImportStores.php | State Check: unreadable import stream states and catalogs | CheckImportStores | S |
 | Optimize/CheckInstallRuns.php | State Check: hanging or failed app transfers | CheckInstallRuns | S |
 | Optimize/CheckOptimizeRuns.php | State Check: hanging or failed Optimize runs of Central | CheckOptimizeRuns | S |
-| Optimize/CheckPagecacheInvalidation.php | State Check: this web server's clock against the database server, times of page cache invalidations not written | CheckPagecacheInvalidation::assessClock(), assessMarks() | S |
 | Optimize/CheckIsdsConf.php | State Check: misc/datovka/datovka_conf.php unreadable or broken, settings left out or not read, keys written twice, permissions, copies; problems other sites met and unknown installations, logged | CheckIsdsConf::notChecked() | S |
 | Optimize/CheckObjectFormRefusals.php | State Check: settings/Manager forms refused for posting a foreign object | CheckObjectFormRefusals | S |
+| Optimize/CheckPagecacheInvalidation.php | State Check: this web server's clock against the database server, times of page cache invalidations not written | CheckPagecacheInvalidation::assessClock(), assessMarks() | S |
 | Optimize/CheckPhpFatals.php | State Check: PHP fatal errors of the last 7 days by file and line | CheckPhpFatals | S |
 | Optimize/CheckQueuedClassMissing.php | State Check: queued tasks of a class this AA does not have | CheckQueuedClassMissing | S |
 | Optimize/CheckQueue.php | State Check: task queue runs, who drives it, time-limit overruns, given-up tasks | CheckQueue | M |

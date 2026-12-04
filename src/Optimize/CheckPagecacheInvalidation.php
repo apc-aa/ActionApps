@@ -47,10 +47,10 @@ class CheckPagecacheInvalidation extends AbstractOptimize
         // the database server is the clock every web server of the database can be compared with;
         // UNIX_TIMESTAMP(NOW(6)) would be an hour off in the repeated hour at the end of summer time
         $db_now = DB_AA::select1('now', 'SELECT UNIX_TIMESTAMP() + MICROSECOND(NOW(6)) / 1000000 AS now');
-        $marks  = LogOnce::recent(PageCache::MARK_FAILED_EVENT, now() - self::WINDOW_SECONDS);
+        $here   = microtime(true);   // read right away - a later query would count as this server being ahead
         return array_values(array_filter([
-            is_numeric($db_now) ? self::assessClock(microtime(true) - (float) $db_now) : null,
-            self::assessMarks($marks),
+            is_numeric($db_now) ? self::assessClock($here - (float) $db_now) : null,
+            self::assessMarks(LogOnce::recent(PageCache::MARK_FAILED_EVENT, now() - self::WINDOW_SECONDS)),
         ]));
     }
 
