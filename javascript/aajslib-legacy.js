@@ -1424,7 +1424,10 @@ function AA_Rotator(id, interval, max, speed, effect) {
  */
 function AA__liveSearch(id, viewparam, deflt) {
     const box = AA__el(id);
-    let   val = box.querySelector('input.itemsearch').value;
+    // % & # + of the typed text would end or change the parameter. The rest is left to the
+    // browser, which encodes it in the charset of the page - encodeURIComponent() would send
+    // UTF-8 to a windows-1250 site. The default phrase comes from the template as it is.
+    let   val = box.querySelector('input.itemsearch').value.replace(/[%&#+]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
     if (!val.length && deflt.length) {
         val = deflt;
     }
@@ -1437,7 +1440,7 @@ function AA__liveSearch(id, viewparam, deflt) {
     AA__liveSearch.searchval = val;
     AA__liveSearch.timer     = setTimeout(() => {
         // not AA_AjaxCss(): a space in the searched text is not its "url selector"
-        AA__load(AA_$$('.itemgroup', box).slice(0, 1), AA_GetConf('path') + 'view.php?vid=' + viewparam.replace('AA_LS_QUERY', val), {});
+        AA__load(AA_$$('.itemgroup', box).slice(0, 1), AA_GetConf('path') + 'view.php?vid=' + viewparam.replace('AA_LS_QUERY', () => val), {});
     }, 200);
 }
 
