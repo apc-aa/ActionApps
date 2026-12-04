@@ -109,6 +109,27 @@ namespace Tests\Unit\Legacy {
             $this->assertStringContainsString('if (!$nocache and $cache_sids) {', $src, 'and nothing is stored');
         }
 
+        /** jsview.php and the listing of slice.php build their keys the same way */
+        public function test_jsview_and_slice_listing_skip_the_cache_read_too(): void
+        {
+            $jsview = (string) file_get_contents(dirname(__DIR__, 3) . '/jsview.php');
+            $bypass = strpos($jsview, "if (AA_Stringexpand_Alerts::actsOn(\$_GET)) {\n    \$nocache |= 1;");
+            $this->assertNotFalse($bypass);
+            $this->assertLessThan(strpos($jsview, 'AA::Pagecache()->getPage($cache_key, $nocache & 1)'), $bypass);
+
+            $itemview = (string) file_get_contents(dirname(__DIR__, 3) . '/include/itemview.php');
+            $this->assertStringContainsString("!AA_Stringexpand_Alerts::actsOn(\$_GET) && (\$res = AA::Pagecache()->get(\$key))", $itemview);
+        }
+
+        /** expand() and actsOn() decide by the same test - a request that skips the cache is the one that acts */
+        public function test_expand_and_actsOn_read_the_parameters_alike(): void
+        {
+            $src = (string) file_get_contents(dirname(__DIR__, 3) . '/include/stringexpand.php');
+            $this->assertStringContainsString("if ((\$_GET['aw'] ?? '') !== '') {", $src);
+            $this->assertStringContainsString("if ((\$_GET['au'] ?? '') !== '') {", $src);
+            $this->assertTrue(AA_Stringexpand_Alerts::actsOn(['au' => '0']));
+        }
+
         #[WithoutErrorHandler]   // the legacy item query reads unset globals (searchlib.php getSQLcomment())
         public function test_expand_confirmation_keeps_the_answer_out_of_the_cache(): void
         {

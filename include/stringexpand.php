@@ -9581,7 +9581,7 @@ class AA_Stringexpand_Alerts  extends AA_Stringexpand_Nevercache {
                 // @todo get messages from alerts module
             }
         }
-        if ($_GET['au'] ?? '') {
+        if (($_GET['au'] ?? '') !== '') {   // as actsOn() - view.php skips its cache by it
             $unsubscribed = unsubscribe_request($reader_slice_id, $_GET['au'], $_GET['c'] ?? '', $_GET[ALERTS_ONE_CLICK_PARAM] ?? '', $_SERVER, $_POST);
             if ($unsubscribed === null) {
                 return unsubscribe_ask();
