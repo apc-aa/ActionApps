@@ -3411,7 +3411,7 @@ class AA_Stringexpand_Item extends AA_Stringexpand {
     function additionalCacheParam(array $params= []): string
     {
         // if we use {var} in the code, we can't cache the result based on the parameters only
-        return str_contains($params[1], '{var:') ? mt_rand() : '';
+        return str_contains((string) ($params[1] ?? ''), '{var:') ? mt_rand() : '';
     }
 
     /** expand function
@@ -3934,10 +3934,10 @@ class AA_Stringexpand_Oids extends AA_Stringexpand
 
 /**
  * Display formatted output using fields/aliases of object (like datovka or others in stored in object_* table)
- *   {oitem:<ids>:<aa_expression>[:<delimiter>]}
+ *   {oitem:<type>:<ids>:<aa_expression>[:<delimiter>]}
  *
  * Main usage is to display some field or alias of given object:
- *   {oitem:{oids:datovka}:_#STATE___ {stateTxt}:<br>}
+ *   {oitem:datovka:{oids:datovka}:_#STATE___ {stateTxt}:<br>}
  *
  * possible aliases / fields for datovka object:
  *     - _#AA_NAME_ - {aa_name}

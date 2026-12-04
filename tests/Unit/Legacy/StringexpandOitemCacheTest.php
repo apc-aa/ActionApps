@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Legacy;
 
+use AA_Stringexpand_Item;
 use AA_Stringexpand_Oitem;
 use PHPUnit\Framework\TestCase;
 
@@ -46,5 +47,15 @@ final class StringexpandOitemCacheTest extends TestCase
     {
         $this->assertSame('', self::key(['datovka']));
         $this->assertSame('', self::key([]));
+    }
+
+    /** {item:<ids>} without a format - the same test of the format read a missing parameter */
+    public function test_item_without_format_is_cached_without_a_warning(): void
+    {
+        $item = new AA_Stringexpand_Item([]);
+
+        $this->assertSame('', $item->additionalCacheParam(['171055']));
+        $this->assertSame('', $item->additionalCacheParam([]));
+        $this->assertNotSame('', $item->additionalCacheParam(['171055', '{var:x}']));
     }
 }
