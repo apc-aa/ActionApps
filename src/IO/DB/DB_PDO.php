@@ -30,6 +30,15 @@ class DB_PDO
     protected $Row;
 
     protected $Halt_On_Error = 'yes'; // "yes" (halt with message), "no" (ignore errors quietly), "report" (ignore error, but spit a warning)
+
+    /** MariaDB/MySQL error "Deadlock found": the server rolled back the whole transaction, not the statement.
+     *  A lock wait timeout (1205) takes back only its statement, unless innodb_rollback_on_timeout is on. */
+    private const ER_LOCK_DEADLOCK = 1213;
+
+    /** a transaction begun on this handle is not finished yet */
+    private bool $in_transaction = false;
+    /** ... and the server has rolled it back: a statement sent now would be stored alone */
+    private bool $transaction_lost = false;
     protected $Errno  = 0;
     protected $Error  = "";
     protected $ErrCode = 0;
@@ -110,7 +119,8 @@ class DB_PDO
         if (!$this->connect()) {
             return false;
         }
-        return $this->dbh->beginTransaction();
+        $this->transaction_lost = false;
+        return $this->in_transaction = $this->dbh->beginTransaction();
     }
 
     public function prepare($query = ""): false|PDOStatement
@@ -122,14 +132,37 @@ class DB_PDO
         return $this->sth;
     }
 
+    /** @return bool false also when the server rolled the transaction back meanwhile - nothing is stored */
     public function commit(): bool
     {
-        return $this->dbh->commit();
+        $lost                   = $this->transaction_lost;
+        $this->in_transaction   = false;
+        $this->transaction_lost = false;
+        return !$lost && $this->dbh->commit();
     }
 
     public function rollback(): bool
     {
+        $this->in_transaction   = false;
+        $this->transaction_lost = false;
         return $this->dbh->rollback();
+    }
+
+    /** With halting off a failed statement returns false and its caller goes on. After a deadlock inside
+     *  a transaction there is nothing to go on with: what the block wrote is gone and what it writes next
+     *  would be stored alone. The message names no statement - one may carry a password.
+     * @throws TransactionFailed */
+    private function failIfTransactionLost(?int $errno = null): void
+    {
+        if ($this->in_transaction && ((int) ($errno ?? $this->Errno) === self::ER_LOCK_DEADLOCK)) {
+            $this->transaction_lost = true;
+            throw self::transactionLost();
+        }
+    }
+
+    private static function transactionLost(): TransactionFailed
+    {
+        return new TransactionFailed('The database rolled the transaction back (deadlock), the block was not stored');
     }
 
     public function execute(array $param = []): bool
@@ -354,11 +387,15 @@ class DB_PDO
             echo "Still Connected, ";
             printf("Debug: query = %s<br>\n", $Query_String);
         }
+        if ($this->transaction_lost) {
+            throw self::transactionLost();   // a block that caught the exception and went on
+        }
 
         try {
             $this->sth = $this->dbh->query($Query_String, PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
             $this->halt("SQL Query Failed: $Query_String " . $e->getMessage());
+            $this->failIfTransactionLost(isset($e->errorInfo[1]) ? (int) $e->errorInfo[1] : null);
             return false;
         }
         #if ($this->sth->rowCount()) {
@@ -368,6 +405,7 @@ class DB_PDO
         // $this->getErrorInfo();  // commented out - rewritten in halt() - HM - 2026-09-01
         if (!$this->sth) {
             $this->halt("SQL Query Failed: " . $Query_String);
+            $this->failIfTransactionLost();
             return false;
         }
 
