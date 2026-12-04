@@ -12,7 +12,6 @@ use AA\Import\Registry;
 use AA\Import\Run;
 use AA\Import\RunCursor;
 use AA\Import\Service;
-use AA\Import\Source\CsvurlSource;
 use AA\Import\StreamState;
 use AA\IO\DB\DB_AA;
 use AA\IO\SourceRefused;
@@ -707,33 +706,6 @@ final class DetailConfigTest extends TestCase
         $def = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
         $this->assertSame('SAME', Service::changeSettings($def, 'core:csvurl', $settings + ['delimiter' => ','], AuthGetUid())->code);
         $this->assertSame('CHANGED', Service::changeSettings($def, 'core:csvurl', $settings + ['delimiter' => ';'], AuthGetUid())->code);
-    }
-
-    /** another delimiter can be typed: one character the CSV reader takes, or \t */
-    #[DataProvider('delimiters')]
-    public function test_settings_csvDelimiterTyped(string $delimiter, bool $taken): void
-    {
-        $settings = ['url' => 'https://example.org/data.csv', 'columns' => '{"Code": "relation........"}', 'key_column' => 'Code', 'delimiter' => $delimiter];
-        try {
-            CsvurlSource::fromSettings($settings);
-            $this->assertTrue($taken);
-        } catch (SourceRefused $e) {
-            $this->assertFalse($taken, $e->getMessage());
-            $this->assertSame('SETTINGS', $e->reason);
-        }
-    }
-
-    /** @return iterable<string, array{string, bool}> */
-    public static function delimiters(): iterable
-    {
-        yield 'a preset'            => [';', true];
-        yield 'the tab, as written' => ['\t', true];
-        yield 'another character'   => ['#', true];
-        yield 'blank = the comma'   => ['', true];
-        yield 'two characters'      => [';;', false];
-        yield 'the quote'           => ['"', false];
-        yield 'not one byte'        => ['§', false];
-        yield 'a space before it'   => [' ;', false];
     }
 
     /** a bool default on could never be switched off - blank is off, so it is neither shown nor taken as unchanged */

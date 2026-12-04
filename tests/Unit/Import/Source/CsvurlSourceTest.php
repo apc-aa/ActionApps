@@ -166,8 +166,34 @@ final class CsvurlSourceTest extends TestCase
         return [
             'semicolon'           => [';', "Name;Code\nPraha;CZ010\n"],
             'tab'                 => ['\t', "Name\tCode\nPraha\tCZ010\n"],
+            'a typed one'         => ['#', "Name#Code\nPraha#CZ010\n"],
             'BOM and blank first' => [',', "\xEF\xBB\xBF\nName,Code\n"],
         ];
+    }
+
+    /** another delimiter can be typed: one character the CSV reader takes, or \t */
+    #[DataProvider('delimiters')]
+    public function test_fromSettings_delimiter(string $delimiter, bool $taken): void
+    {
+        if ($taken) {
+            self::assertInstanceOf(CsvurlSource::class, self::source(['delimiter' => $delimiter]));
+        } else {
+            self::assertRefused(fn() => self::source(['delimiter' => $delimiter]), 'SETTINGS');
+        }
+    }
+
+    /** @return iterable<string, array{string, bool}> */
+    public static function delimiters(): iterable
+    {
+        yield 'a preset'            => [';', true];
+        yield 'the tab, as written' => ['\t', true];
+        yield 'another character'   => ['#', true];
+        yield 'blank = the comma'   => ['', true];
+        yield 'two characters'      => [';;', false];
+        yield 'the quote'           => ['"', false];
+        yield 'the backslash'       => ['\\', false];
+        yield 'not one byte'        => ['§', false];
+        yield 'a space before it'   => [' ;', false];
     }
 
     public function test_check_missingColumnFails(): void
