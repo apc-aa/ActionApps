@@ -133,10 +133,10 @@
 .aa-import-run-more:not([data-open]) .aa-import-fail strong:first-of-type, .aa-import-run-more:not([data-open]) .aa-import-fail .aa-import-glyph { color: var(--import-bad); }
 .aa-import-runs { table-layout: fixed; }
 .aa-import-runs thead th { white-space: normal; vertical-align: bottom; }
-.aa-import-runs thead th:nth-child(1), .aa-import-runs thead th:nth-child(3) { width: 10.5em; }
-.aa-import-runs thead th:nth-child(2), .aa-import-runs thead th:nth-child(4) { width: 7.5em; }
+.aa-import-runs thead th:nth-child(1), .aa-import-runs thead th:nth-child(3) { width: 10em; }
+.aa-import-runs thead th:nth-child(2), .aa-import-runs thead th:nth-child(4) { width: 7.2em; }
 /* seven counts share the rest: their names may be long in a translation */
-.aa-import-runs thead th:nth-child(n+5) { padding-inline: 0.2em 0.5em; font-size: 0.92em; overflow-wrap: anywhere; }
+.aa-import-runs thead th:nth-child(n+5) { padding-inline: 0.2em 0.5em; font-size: 0.85em; overflow-wrap: anywhere; }
 /* zero height, still read aloud */
 .aa-import-conthead th { height: 0; padding-block: 0; border-block: 0; line-height: 0; color: transparent; white-space: nowrap; overflow: hidden; }
 .aa-import-count { margin-left: 0.4em; }
