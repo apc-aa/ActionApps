@@ -233,3 +233,7 @@ inputs and can be deleted on a server (see INSTALL); the built files stay in
 /src/Doit/**RequestMonitor.php**, /misc/test/**request_monitor_results.php** - developer tool that recorded every admin request (page, GET, POST, cookies, session) into the non-standard table `tmp_request_monitor`, and a page that summarised which request variables the pages use
   Called from include/init_page.php before the login, so wherever the table existed it stored login passwords, session cookies and session contents in plain text (found 2026-10-15 in three production databases, written by the staging tree). It served only a one-off analysis (dropping the addslashes loop over $_REQUEST). No replacement; drop `tmp_request_monitor` where it exists.
   _No longer maintained. Removed 2026-10-15 - honzam_
+
+/misc/file2slice/**importer.php**, /src/IO/Grabber/**CTK.php** - upload form for the daily ČTK news export (NewsML) of one newsroom and the grabber that stored its news into one hard-coded slice
+  The form checked no login, so the import was open to anyone who knew the address. Replaced by an import of the slice (Slice Admin - Imports, source "ČTK news (XML file)", AA\Import\Source\CtkSource with the grabber AA\IO\Grabber\CtkNewsML): editors upload the file on the "Import from a file" page after login, the news already in the slice are skipped. The other scripts of misc/file2slice stay out of the distribution as before.
+  _No longer maintained. Removed 2026-12-04 - honzam_

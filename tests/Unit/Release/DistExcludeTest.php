@@ -150,7 +150,7 @@ final class DistExcludeTest extends TestCase
             'site control file'    => ['modules/site/sites/site_mine.php', true],
             'site example'         => ['modules/site/sites/site_ecn_as_example.php', false],
             'site external example' => ['modules/site/sites/external_controlfile_example.php', false],
-            'editorial importer'   => ['misc/file2slice/importer.php', false],
+            'upload without login' => ['misc/file2slice/importer.php', true],
             'developer one-off'    => ['misc/file2slice/array2constants.php', true],
             'install own import'   => ['misc/file2slice/mine.php', true],
             'datovka config'       => ['misc/datovka/datovka_conf.php', true],

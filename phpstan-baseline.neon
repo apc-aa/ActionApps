@@ -240,18 +240,6 @@ parameters:
 			path: src/IO/Grabber/CSV.php
 
 		-
-			message: '#^Parameter \#2 \$val of method AA_Content\:\:setValue\(\) expects string, \(int\|false\) given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/IO/Grabber/CTK.php
-
-		-
-			message: '#^Parameter \#2 \$val of method AA_Content\:\:setValue\(\) expects string, int given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/IO/Grabber/CTK.php
-
-		-
 			message: '#^Parameter \#2 \$val of method AA_Content\:\:setValue\(\) expects string, int given\.$#'
 			identifier: argument.type
 			count: 2

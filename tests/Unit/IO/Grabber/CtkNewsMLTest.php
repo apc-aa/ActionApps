@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Unit\IO\Grabber;
 
-use AA\IO\Grabber\CTK;
 use AA\IO\Grabber\CtkNewsML;
 use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
@@ -13,10 +12,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The new grabber must give the source fields of exactly what the old one stored, so the editors
- * see no difference after the switch. Each test in its own process: util.php loads
- * include/locsess.php, whose getDB() collides with the stub tests/Unit/IO/DB loads when that
- * directory runs first.
+ * The values are pinned whole: the news slice and its editors rely on exactly this shape of the
+ * source fields. Each test in its own process: util.php loads include/locsess.php, whose getDB()
+ * collides with the stub tests/Unit/IO/DB loads when that directory runs first.
  */
 #[RunTestsInSeparateProcesses]
 final class CtkNewsMLTest extends TestCase
@@ -27,7 +25,7 @@ final class CtkNewsMLTest extends TestCase
 
     protected function setUp(): void
     {
-        // ItemContent, AA_Value and new_id() for the old grabber; not in setUpBeforeClass(), which runs in the parent process too
+        // ItemContent and AA_Value; not in setUpBeforeClass(), which runs in the parent process too
         foreach ([
             'AA_INSTAL_URL'   => 'http://localhost/aa/',
             'AA_INSTAL_PATH'  => '/aa/',
@@ -59,34 +57,24 @@ final class CtkNewsMLTest extends TestCase
         }
     }
 
-    public function test_newGrabber_givesWhatTheOldOneStored(): void
+    public function test_getItem_givesTheFieldsOfEveryNews(): void
     {
-        $old = new CTK(self::FIXTURE);
-        $old->prepare();
-        $new = self::items((string) file_get_contents(self::FIXTURE));
+        $expected = [
+            ['Brněnská knihovna prodlouží otevírací dobu', 'BRNO', '2026-12-01T09:30:00+01:00', "<p>Knihovna bude od ledna otevřená až do osmi večer.</p>\n<p>Čtenáři si změnu vyžádali v anketě, říká ředitelka.</p>\n"],
+            ['Vláda projedná rozpočet na příští rok', '', '2026-12-01T10:15:00+01:00', "<p>Jednání začne ve středu ráno.</p>\n"],
+            ['Ústecký zoopark ukáže mláďata žirafy', 'ÚSTÍ NAD LABEM', '2026-12-01T12:00:00+01:00', "<p>Návštěvníci uvidí mláďata od soboty.</p>\n<p>Více na <a href=\"https://www.example.org/zoo\">stránkách zoo</a> v sekci novinky.</p>\n"],
+        ];
+        $items = self::items((string) file_get_contents(self::FIXTURE));
 
-        self::assertCount(3, $new);
-        foreach ($new as $i => $item) {
-            $stored = $old->getItem();
-            self::assertInstanceOf(ItemContent::class, $stored, "news $i");
-            self::assertSame((string) $stored->getValue('headline........'), $item->getValue('headline'), "headline of news $i");
-            self::assertSame((string) $stored->getValue('place..........3'), $item->getValue('city'), "city of news $i");
-            self::assertSame((string) $stored->getValue('publish_date....'), (string) $item->getValue('created'), "date of news $i");
-            self::assertSame((string) $stored->getValue('full_text......1'), $item->getValue('body'), "text of news $i");
-            self::assertSame($stored->getFlag('full_text......1'), $item->getFlag('body'), "text flag of news $i");
+        self::assertCount(count($expected), $items);
+        foreach ($expected as $i => [$headline, $city, $created, $body]) {
+            self::assertSame($headline, $items[$i]->getValue('headline'), "headline of news $i");
+            self::assertSame($city, $items[$i]->getValue('city'), "city of news $i");
+            self::assertSame((string) strtotime($created), $items[$i]->getValue('created'), "date of news $i");
+            self::assertSame($body, $items[$i]->getValue('body'), "text of news $i");
+            self::assertSame(FLAG_HTML, $items[$i]->getFlag('body'), "text flag of news $i");
+            self::assertSame(0, $items[$i]->getFlag('headline'), "headline flag of news $i");
         }
-        self::assertNull($old->getItem());
-    }
-
-    public function test_getItem_givesTheFieldsOfTheNews(): void
-    {
-        $item = self::items((string) file_get_contents(self::FIXTURE))[0];
-
-        self::assertSame('Brněnská knihovna prodlouží otevírací dobu', $item->getValue('headline'));
-        self::assertSame((string) strtotime('2026-12-01T09:30:00+01:00'), $item->getValue('created'));
-        self::assertSame("<p>Knihovna bude od ledna otevřená až do osmi večer.</p>\n<p>Čtenáři si změnu vyžádali v anketě, říká ředitelka.</p>\n", $item->getValue('body'));
-        self::assertSame(FLAG_HTML, $item->getFlag('body'));
-        self::assertSame(0, $item->getFlag('headline'));
     }
 
     public function test_getItem_cityIsUppercased(): void

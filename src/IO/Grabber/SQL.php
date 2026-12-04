@@ -17,7 +17,7 @@ use PDO;
 use PDOException;
 
 /** SQL database query grabber
- *  // ----- example of importer.php for this grabber ----
+ *  // ----- example of an import script for this grabber (misc/file2slice/importer_sql_example.php) ----
  *  $t13s = [];
  *  $t13s['headline........'] = new AA_Transformation_Value(['new_content'=>'{index:name}']);
  *  $t13s['date...........2'] = new AA_Transformation_Value(['new_content'=>'{date}']);

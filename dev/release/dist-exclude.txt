@@ -48,8 +48,7 @@
 + /modules/site/sites/site_ecn_as_example.php
 + /modules/site/sites/site_greenpages.php
 - /modules/site/sites/site_*.php
-# the other scripts there are developer one-offs without a login check; an editorial import uses importer.php
-+ /misc/file2slice/importer.php
+# developer one-offs and imports of one install, without a login check
 - /misc/file2slice/*
 - /misc/datovka/datovka_conf.php
 + /misc/datovka/datovka_conf.php.default

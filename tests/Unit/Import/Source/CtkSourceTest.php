@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The mapping is fixed in code, so the test pins it row by row: it is what the old script stored.
+ * The mapping is fixed in code, so the test pins it row by row: the news slice is set up for it.
  * Each test in its own process: util.php loads include/locsess.php, whose getDB() collides with
  * the stub tests/Unit/IO/DB loads when that directory runs first.
  */

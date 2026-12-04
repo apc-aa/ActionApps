@@ -22,6 +22,5 @@
 !/modules/site/sites/site_bayfm.php
 !/modules/site/sites/site_ecn_as_example.php
 !/modules/site/sites/site_greenpages.php
-!/misc/file2slice/importer.php
 !/misc/datovka/datovka_conf.php.default
 !/config/certs/README
