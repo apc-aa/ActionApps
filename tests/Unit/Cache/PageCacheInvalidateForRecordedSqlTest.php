@@ -176,7 +176,7 @@ namespace Tests\Unit\Cache {
             $now = preg_quote(PageCache::DB_NOW, '/');
             $this->assertMatchesRegularExpression(
                 '/^' . preg_quote(self::MARK, '/') . "\\('" . PageCache::markId('M=' . self::SLICE) . "', $now, (\\d+), " . PageCache::FLAG_INVALIDATED . '\\)'
-                . " ON DUPLICATE KEY UPDATE `content` = GREATEST\\($now, CAST\\(`content` AS DECIMAL\\(20,6\\)\\)\\), `stored` = \\1, `flag` = " . PageCache::FLAG_INVALIDATED . '$/',
+                . " ON DUPLICATE KEY UPDATE `content` = GREATEST\\($now, CAST\\(`content` AS DECIMAL\\(20,6\\)\\)\\), `stored` = \\1$/",
                 RecordingDb::$log[0],
                 'the time is the database server\'s, read by the statement that writes it, and never older than the mark already there',
             );

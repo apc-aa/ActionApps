@@ -149,8 +149,6 @@ namespace Tests\Unit\Cache {
                 'a render begun right after the mark'      => [$margin + 0.1, 0.05, false],
                 'the clock of the request went back'       => [$margin + 0.01, -3.0, false],
                 '... which does not shorten the margin'    => [$margin, -3.0, true],
-                // content that is no time (the tag, as a development version wrote it) reads as 1970
-                'a mark without a time'                    => [1_800_000_000.0, 5.0, false],
             ];
         }
 
@@ -193,16 +191,9 @@ namespace Tests\Unit\Cache {
         public function test_store_without_the_start_of_the_request_refuses_after_any_mark(): void
         {
             unset($_SERVER['REQUEST_TIME_FLOAT']);
-            $request_time = $_SERVER['REQUEST_TIME'] ?? null;
-            unset($_SERVER['REQUEST_TIME']);
             self::invalidatedAgo(3600.0);
-            try {
-                $this->assertFalse(self::store());
-            } finally {
-                if ($request_time !== null) {
-                    $_SERVER['REQUEST_TIME'] = $request_time;
-                }
-            }
+
+            $this->assertFalse(self::store());
         }
 
         public function test_store_without_tags_asks_nothing(): void

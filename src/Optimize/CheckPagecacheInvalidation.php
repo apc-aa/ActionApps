@@ -6,6 +6,7 @@ namespace AA\Optimize;
 
 use AA\Cache\PageCache;
 use AA\IO\DB\DB_AA;
+use AA\Later\PagecacheDateSweep;
 use AA\Util\LogOnce;
 
 /** What the page cache needs to keep a page made of old data out. A page is not stored when one of its
@@ -19,9 +20,9 @@ class CheckPagecacheInvalidation extends AbstractOptimize
 {
     private const WINDOW_SECONDS = 30 * 86400;
 
-    /** Seconds a web server may differ from the database server: two such servers are 20 s apart, which
-     *  leaves a render 40 s of PagecacheDateSweep::SETTLE. */
-    public const MAX_SKEW = 10;
+    /** Seconds a web server may differ from the database server: two such servers are a third of the
+     *  sweep's SETTLE apart, which leaves a render the other two thirds. */
+    public const MAX_SKEW = PagecacheDateSweep::SETTLE / 6;
 
     public static function name(): string
     {
@@ -81,34 +82,27 @@ class CheckPagecacheInvalidation extends AbstractOptimize
     /** @param ?array{selector:string, days:string, first:string, last:string, params:string} $row LogOnce::recent() */
     public static function assessMarks(?array $row): ?Finding
     {
-        if (!$row) {
-            return null;
-        }
-        return new Finding(
-            Finding::WARNING,
-            _m('The time of a page cache invalidation could not be written on %1 days of the last 30', [(int) $row['days']]),
-            count: (int) $row['days'],
-            since: (int) $row['first'],
-            advice: _m('The database refused the row twice in a row, usually a lock wait on the pagecache table. A page rendered while its slice was changing may then be stored from the old data and served until it expires.'),
-            key: 'marks',
-            last: (int) $row['last'],
+        return self::logged(
+            $row,
+            'marks',
+            _m('The time of a page cache invalidation could not be written on %1 days of the last 30', [(int) ($row['days'] ?? 0)]),
+            _m('The database refused the row twice in a row, usually a lock wait on the pagecache table. A page rendered while its slice was changing may then be stored from the old data and served until it expires.'),
         );
     }
 
     /** @param ?array{selector:string, days:string, first:string, last:string, params:string} $row LogOnce::recent() */
     public static function assessPasses(?array $row): ?Finding
     {
-        if (!$row) {
-            return null;
-        }
-        return new Finding(
-            Finding::WARNING,
-            _m('An invalidation of the page cache was outrun by newly stored pages on %1 days of the last 30', [(int) $row['days']]),
-            count: (int) $row['days'],
-            since: (int) $row['first'],
-            advice: _m('While the pages of a slice were being deleted, new ones were stored, three times in a row. One of them may be made of an old part and stay until it expires. Deleting takes too long - look at the size of the pagecache table and at the load of the database.'),
-            key: 'passes',
-            last: (int) $row['last'],
+        return self::logged(
+            $row,
+            'passes',
+            _m('An invalidation of the page cache was outrun by newly stored pages on %1 days of the last 30', [(int) ($row['days'] ?? 0)]),
+            _m('While the pages of a slice were being deleted, new ones were stored, three times in a row. One of them may be made of an old part and stay until it expires. Deleting takes too long - look at the size of the pagecache table and at the load of the database.'),
         );
+    }
+
+    private static function logged(?array $row, string $key, string $title, string $advice): ?Finding
+    {
+        return $row ? new Finding(Finding::WARNING, $title, count: (int) $row['days'], since: (int) $row['first'], advice: $advice, key: $key, last: (int) $row['last']) : null;
     }
 }
