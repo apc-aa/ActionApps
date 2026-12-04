@@ -414,6 +414,8 @@ abstract class AA_Module
             // delete module from module table
             DB_AA::delete_low_priority('module', [['id', $module_id, 'l']]);
             AA::$perm->delPermObject($module_id, "slice");   // delete module from permission system
+            // last: a page rendered while the rows were still there is stored with the module's tag
+            AA::Pagecache()->invalidateFor($module_id);
         }
         return true;
     }
