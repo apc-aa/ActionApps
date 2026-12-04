@@ -522,6 +522,20 @@ final class MappingEditorTest extends TestCase
         $this->assertNotContains('id..............', $options);
     }
 
+    /** the save is the button of the other forms, in a bar above and under the long form, with Cancel back
+     *  to the tab; the buttons of the other forms are not marked as sent once - the mark would stay in this
+     *  form and refuse its save */
+    public function test_formHtml_saveBars(): void
+    {
+        self::bigSlice(4);
+        $html = self::form();
+
+        $this->assertSame(2, substr_count($html, ' name="update"'));
+        $this->assertSame(1, substr_count($html, 'class="aa-tab-buttons-wrap"'));
+        $this->assertSame(2, preg_match_all('~<input type="button" name="cancel"[^>]* data-url="[^"]*tab=mapping"~', $html));
+        $this->assertMatchesRegularExpression('~<input type="submit" name="mapreset"[^>]* form="aa-import-mapreset"[^>]* class="btn-l btn-secondary"~', $html);
+    }
+
     public function test_formHtml_endMark_isTheLastInput(): void
     {
         foreach ([4, 70] as $fields) {

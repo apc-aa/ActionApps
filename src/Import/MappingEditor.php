@@ -461,13 +461,15 @@ final class MappingEditor
         $whys   = array_unique(array_filter([$busy, $dry ? ($off['dry'] ?? '') : '', $off['reset'] ?? '']));
         $saveOff = $goesOn ? '' : $busy;
         $url  = DetailPage::urlOf($this->def, ['tab' => 'mapping']);
+        // Cancel shows the same sample item again
+        $cancel = ($sample > 1) ? DetailPage::urlOf($this->def, ['tab' => 'mapping', 'sample' => (string) $sample]) : $url;
         // the mapping is UTF-8 whatever the charset of the admin page; a page in a single-byte charset would post its own
         $form = '<form method="post" action="' . safe($url) . '" id="' . self::FORM_ID . '" class="aa-import-mapform" accept-charset="UTF-8">'
             . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'mapping') . DetailPage::hiddenInput('stored', $hash)
             // Enter in a text input clicks the first submit button of the form - Add field would save nothing
             . '<button type="submit" class="aa-import-default" tabindex="-1" aria-hidden="true"></button>'
             // the form is long: the save stays in the window, as on the other forms of the administration
-            . DetailPage::saveButtonsHtml(_m('Save mapping'), $saveOff, $url, [], 'top')
+            . DetailPage::saveButtonsHtml(_m('Save mapping'), $saveOff, $cancel, [], 'top')
             . (($sample > 1) ? DetailPage::hiddenInput('sample', (string) $sample) : '')
             . ($stale ? DetailPage::hiddenInput(self::STALE, '1') : '')
             . (($error === '') ? '' : '<div class="aa-err">' . safe($error) . '</div>')
@@ -483,7 +485,7 @@ final class MappingEditor
             // the last value of the form: a post cut by max_input_vars lacks it and is refused
             . DetailPage::hiddenInput('end', '1')
             . '<div class="aa-import-mapacts">'
-            . DetailPage::saveButtonsHtml(_m('Save mapping'), $saveOff, $url, ($dry ? ['mapdry' => ['value' => _m('Dry run'), 'why' => $off['dry'] ?? '', 'form' => 'aa-import-mapdry']] : [])
+            . DetailPage::saveButtonsHtml(_m('Save mapping'), $saveOff, $cancel, ($dry ? ['mapdry' => ['value' => _m('Dry run'), 'why' => $off['dry'] ?? '', 'form' => 'aa-import-mapdry']] : [])
                 + ['mapreset' => ['value' => _m('Reset mapping from the source'), 'why' => $off['reset'] ?? '', 'form' => 'aa-import-mapreset']], 'bottom')
             // why a button is off stands right by it, with the way out; the reminder to save shows once something was changed (the script)
             . ($whys ? '<p class="aa-import-why aa-import-whybox">' . safe(implode(' ', $whys))

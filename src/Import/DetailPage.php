@@ -1356,7 +1356,6 @@ final class DetailPage
                 'value' => $b['value'],
                 'title' => $b['why'] ?? '',
                 'add'   => (isset($b['form']) ? ' form="' . safe($b['form']) . '"' : '') . $off($b['why'] ?? ''),
-                'once'  => true,
             ] + $blank;
         }
         return getFrmInputButtons($buttons, false, $prefix);
