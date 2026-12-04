@@ -30,8 +30,6 @@ https://www.apc.org/
 
 "use strict";
 
-var AA__LEGACY = false;
-
 /** Common part of aajslib-* library - the one in vanilla JS
  *
  *  @package UserOutput
@@ -40,9 +38,9 @@ var AA__LEGACY = false;
  *  @copyright Ecn Studio, Honza Malik, 2023-07-12
  */
 
-// Set by the build which keeps Prototype (aa-jslib@1): there a few functions behave as they
-// always did in that version - its pages count on it. See the places which read it.
-if (typeof AA__LEGACY === 'undefined') { var AA__LEGACY = false; }
+// AA__LEGACY is not a variable: merge_common_js.sh writes true (aa-jslib@1, the build with
+// Prototype) or false in its place. In aa-jslib@1 a few functions behave as they always did
+// in that version - its pages count on it; the minifier drops the branch a build does not use.
 
 // polyfills - will be removed when the incompatible browsers are not supported by its creator
 if (window.NodeList && !NodeList.prototype.forEach) { NodeList.prototype.forEach = Array.prototype.forEach; }
@@ -89,7 +87,7 @@ function AA_AjaxInsert(a_obj, form_url) {
     const new_div_id = a_obj.id + '_ins';
     const open       = AA__el(new_div_id);
     // in aa-jslib@1 the icon was the loader picture with another file, so it has its class too
-    a_obj.innerHTML  = '<img src="' + AA_GetConf('path') + 'images/icon_' + (open ? 'new' : 'close') + '.gif" width=16 height=16' + (AA__LEGACY ? ' class="aa-loader"' : '') + '>';
+    a_obj.innerHTML  = '<img src="' + AA_GetConf('path') + 'images/icon_' + (open ? 'new' : 'close') + '.gif" width=16 height=16' + (false ? ' class="aa-loader"' : '') + '>';
     if (open) {
         open.remove();
     } else {
@@ -715,7 +713,7 @@ function AA__els(sel) {
         return Array.prototype.slice.call(document.querySelectorAll(sel));
     } catch (e) {
         // a selector only the library of the page knows (:first, :visible, ...)
-        if (AA__LEGACY && typeof window.$$ === 'function') {
+        if (false && typeof window.$$ === 'function') {
             return window.$$(sel);
         }
         if (window.jQuery) {
@@ -745,7 +743,7 @@ function AA__hide(el) {
  *  jQuery hid by a 200 ms animation and a second call within it - a click which reaches two
  *  handlers - still found the first element shown: both calls opened. aa-jslib@1 toggles twice. */
 function AA__toggleOpen(el) {
-    return !!el && (AA__visible(el) || (!AA__LEGACY && (Date.now() - el.aaHidden) < 200));
+    return !!el && (AA__visible(el) || (!false && (Date.now() - el.aaHidden) < 200));
 }
 
 /** @param {number} [ms]  fades in for that long - opacity only, the layout is final at once */
@@ -869,7 +867,7 @@ function AA__eval(AA__code) {
  *  @returns {Promise|undefined}  for AA__after()
  */
 function AA__scripts(scripts, mode) {
-    mode = mode || (AA__LEGACY ? 'eval' : 'run');
+    mode = mode || (false ? 'eval' : 'run');
     if (mode === 'run') {
         return AA__runScripts(scripts);
     }
@@ -890,12 +888,12 @@ function AA__scripts(scripts, mode) {
  */
 function AA__fill(els, html, mode) {
     let run = [];
-    mode = mode || (AA__LEGACY ? 'eval' : 'run');
+    mode = mode || (false ? 'eval' : 'run');
     html = (html === null || html === undefined) ? '' : String(html);
     // jQuery parsed an answer whose first tag is a part of a table out of its place, so that
     // rows put into a div stayed rows; innerHTML of the div would keep their text only
     const first = /<([a-z][^\/\0>\x20\t\r\n\f]*)/i.exec(html);
-    const loose = !AA__LEGACY && !!first && /^(thead|tbody|tfoot|colgroup|caption|col|tr|td|th)$/i.test(first[1]);
+    const loose = !false && !!first && /^(thead|tbody|tfoot|colgroup|caption|col|tr|td|th)$/i.test(first[1]);
     els.forEach((el, i) => {
         if (loose) {
             el.textContent = '';
@@ -937,7 +935,7 @@ function AA__load(els, url, o) {
     if (!o.keep) {
         els.forEach(el => {
             el.innerHTML = AA_GetConf('loader');
-            if (!AA__LEGACY) {
+            if (!false) {
                 AA__show(el, 200);
             }
         });
@@ -997,13 +995,13 @@ function AA__sendForm(id, done) {
     // aa-jslib@1 sent the form as Prototype's Form.request() did: not validated (a hidden
     // required field would block it with no message), by GET if the form says so, and with
     // its first submit button
-    if (!AA__LEGACY && typeof form.checkValidity === 'function' && !form.checkValidity()) {
+    if (!false && typeof form.checkValidity === 'function' && !form.checkValidity()) {
         return;
     }
-    const get = AA__LEGACY && (form.getAttribute('method') || '').toLowerCase() === 'get';
+    const get = false && (form.getAttribute('method') || '').toLowerCase() === 'get';
     const url = form.getAttribute('action') || location.href;
     form.insertAdjacentHTML('beforeend', AA_GetConf('loader'));
-    const data = AA__Serialize(form, AA__LEGACY);
+    const data = AA__Serialize(form, false);
     AA__request(get ? 'GET' : 'POST', get ? AA__urlAdd(url, data) : url, get ? null : data, xhr => done(xhr, form));
 }
 
@@ -1014,7 +1012,7 @@ function AA__sendForm(id, done) {
 
 /** older name of AA_GetConf() - AA_Config.AA_INSTAL_PATH, AA_Config.loader.
  *  Later versions did not have it: an AA_Config of the page itself stays there. */
-if (AA__LEGACY || typeof AA_Config === 'undefined') {
+if (false || typeof AA_Config === 'undefined') {
     var AA_Config = {
         get AA_INSTAL_PATH() { return AA_GetConf('path'); },
         get loader()         { return AA_GetConf('loader'); },
@@ -1064,7 +1062,7 @@ function AA_AjaxCss(selector, url, param, onload) {
     const o = {};
     url = String(url);
     // aa-jslib@1 never split the url: a space in it was just a space
-    const space = AA__LEGACY ? -1 : url.indexOf(' ');
+    const space = false ? -1 : url.indexOf(' ');
     if (space > -1) {
         o.pick = url.slice(space + 1).trim();
         url    = url.slice(0, space);
@@ -1089,7 +1087,7 @@ function AA_Ajax(div_id, url, param, onload) {
     if (!el) {
         return;
     }
-    if (!AA__LEGACY) {
+    if (!false) {
         AA_AjaxCss(el, url, param, onload);
         return;
     }
@@ -1178,7 +1176,7 @@ function AA_HtmlAjaxToggle(link_id, link_text_1, div_id_1, link_text_2, div_id_2
     AA_HtmlToggle(link_id, link_text_1, div_id_1, link_text_2, div_id_2);
     if (open && div_2 && div_2.getAttribute('data-aa-loaded') !== '1') {
         div_2.setAttribute('data-aa-loaded', '1');
-        AA_Ajax(div_2, url, AA__LEGACY ? {evalScripts: true} : null);
+        AA_Ajax(div_2, url, false ? {evalScripts: true} : null);
     }
 }
 
@@ -1196,7 +1194,7 @@ function AA_HtmlAjaxToggleCss(link_id, link_text_1, link_text_2, selector_hide, 
     // On close the content which was there before the load comes back (a summary) and the loaded
     // one waits in data-aa-oldval. aa-jslib@1 never did that: it hides the loaded content.
     const swap   = () => {
-        if (!AA__LEGACY && update.length) {
+        if (!false && update.length) {
             const now = update[0].innerHTML;
             AA__fill(update, link.getAttribute('data-aa-oldval'));
             link.setAttribute('data-aa-oldval', now);
@@ -1206,7 +1204,7 @@ function AA_HtmlAjaxToggleCss(link_id, link_text_1, link_text_2, selector_hide, 
         hide.forEach(el => AA__show(el, 200));
         if (!link.classList.contains('aa-loaded')) {
             link.classList.add('aa-loaded');
-            if (!AA__LEGACY && update.length) {
+            if (!false && update.length) {
                 link.setAttribute('data-aa-oldval', update[0].innerHTML);
             }
             AA_AjaxCss(update, url);
@@ -1216,7 +1214,7 @@ function AA_HtmlAjaxToggleCss(link_id, link_text_1, link_text_2, selector_hide, 
         link.innerHTML = link_text_2;
     } else {
         swap();
-        if (AA__LEGACY || !(link.getAttribute('data-aa-oldval') || '').trim()) {
+        if (false || !(link.getAttribute('data-aa-oldval') || '').trim()) {
             hide.forEach(AA__hide);
         }
         link.innerHTML = link_text_1;
@@ -1254,7 +1252,7 @@ function AA_Refresh(id, inside, ok_func) {
         return;
     }
     const url = target.getAttribute('data-aa-url');
-    if (!AA__LEGACY) {
+    if (!false) {
         AA_AjaxCss(target, url, '', ok_func);
         return;
     }
@@ -1307,7 +1305,7 @@ function AA_AjaxSendForm(form_id, url) {
     if (!form) {
         return;
     }
-    const data = AA__Serialize(form, AA__LEGACY);
+    const data = AA__Serialize(form, false);
     form.insertAdjacentHTML('beforeend', AA_GetConf('loader'));
     AA__request('POST', filler_url, data, (xhr, ok) => {
         if (ok) {
@@ -1512,7 +1510,7 @@ function AA_GalleryGoto(photo_div, viewid, sitemid, galeryid, thumb_id) {
     const url   = AA_GetConf('path') + 'view.php?vid=' + viewid + '&cmd[' + viewid + ']=x-' + viewid + '-' + sitemid + '&convertto=utf-8&als[GALERYID]=' + galeryid;
     const photo = AA__el(photo_div);
     const thumb = AA__el(thumb_id);
-    if (AA__LEGACY) {
+    if (false) {
         // aa-jslib@1 took the mark from pictures only, moved the strip of thumbnails to the new
         // one and showed the photo box with the loader in it
         AA_$$('div.switcher img.active').forEach(el => el.classList.remove('active'));
@@ -1576,7 +1574,7 @@ function aa_maketags(id, slice_id, field_id, max_values, item_id ) {
  * ------------------------------------------------------------------------ */
 
 function AA__global(name, fn) {
-    if (AA__LEGACY || typeof window[name] !== 'function') {
+    if (false || typeof window[name] !== 'function') {
         window[name] = fn;
     }
 }

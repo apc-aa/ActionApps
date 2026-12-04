@@ -6,9 +6,9 @@
  *  @copyright Ecn Studio, Honza Malik, 2023-07-12
  */
 
-// Set by the build which keeps Prototype (aa-jslib@1): there a few functions behave as they
-// always did in that version - its pages count on it. See the places which read it.
-if (typeof AA__LEGACY === 'undefined') { var AA__LEGACY = false; }
+// AA__LEGACY is not a variable: merge_common_js.sh writes true (aa-jslib@1, the build with
+// Prototype) or false in its place. In aa-jslib@1 a few functions behave as they always did
+// in that version - its pages count on it; the minifier drops the branch a build does not use.
 
 // polyfills - will be removed when the incompatible browsers are not supported by its creator
 if (window.NodeList && !NodeList.prototype.forEach) { NodeList.prototype.forEach = Array.prototype.forEach; }

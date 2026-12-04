@@ -30,6 +30,4 @@ https://www.apc.org/
 
 "use strict";
 
-var AA__LEGACY = false;
-
-INCLUDE_AAJSLIB_COMMON
+INCLUDE_AAJSLIB_COMMON AA__LEGACY=false

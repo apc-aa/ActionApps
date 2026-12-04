@@ -7,9 +7,7 @@
 /*--------------------------------------------------------------------------*/
 
 // aa-jslib@1: the AA functions below keep what its pages count on
-var AA__LEGACY = true;
-
-INCLUDE_AAJSLIB_COMMON
+INCLUDE_AAJSLIB_COMMON AA__LEGACY=true
 
 /*  Prototype JavaScript framework, version 1.7.2
  *  (c) 2005-2010 Sam Stephenson
