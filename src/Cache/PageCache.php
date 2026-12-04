@@ -879,6 +879,7 @@ class PageCache
             }
             // One statement, so the time is the database's own at the write and a mark never goes back:
             // a process that waited for a lock must not put its older time over a newer mark.
+            // Metabase cannot write ON DUPLICATE KEY UPDATE; the values are a hash and a number.
             $stored = time();
             $sql    = "INSERT INTO `pagecache` (`id`, `content`, `stored`, `flag`) VALUES ('" . self::markId($tag) . "', " . self::DB_NOW . ", $stored, " . self::FLAG_INVALIDATED . ')'
                 . ' ON DUPLICATE KEY UPDATE `content` = GREATEST(' . self::DB_NOW . ", CAST(`content` AS DECIMAL(20,6))), `stored` = $stored, `flag` = " . self::FLAG_INVALIDATED;
@@ -915,7 +916,7 @@ class PageCache
         // A mark of the older form (the tag as content) counts as written in 1970.
         $age = DB_AA::select1('age', 'SELECT ' . self::DB_NOW . ' - MAX(CAST(`content` AS DECIMAL(20,6))) AS age FROM `pagecache`', [['id', array_map(self::markId(...), $tags)]]);
         // The age of the render is by this web server's clock, read after the database's: a slow answer
-        // only makes the render look longer. A step of the clock during the render is what MARK_MARGIN is for.
+        // only makes the render look longer. A small step of that clock during the render fits in MARK_MARGIN.
         $began = (float) ($_SERVER['REQUEST_TIME_FLOAT'] ?? $_SERVER['REQUEST_TIME'] ?? 0);
         return self::refusedByMark(is_numeric($age) ? (float) $age : null, microtime(true) - $began);
     }

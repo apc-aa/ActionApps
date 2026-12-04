@@ -49,7 +49,7 @@ final class CheckPagecacheInvalidationTest extends TestCase
         $this->assertSame('clock', $ahead->key);
     }
 
-    public function test_assessMarks_nothing_logged_is_no_finding(): void
+    public function test_assess_nothing_logged_is_no_finding(): void
     {
         $this->assertNull(CheckPagecacheInvalidation::assessMarks(null));
         $this->assertNull(CheckPagecacheInvalidation::assessPasses(null));
@@ -62,7 +62,7 @@ final class CheckPagecacheInvalidationTest extends TestCase
     }
 
     #[DataProvider('logged')]
-    public function test_a_logged_failure_tells_on_how_many_days_and_when(string $method, string $key): void
+    public function test_assess_logged_failure_tells_on_how_many_days_and_when(string $method, string $key): void
     {
         $finding = CheckPagecacheInvalidation::$method(['selector' => 'x', 'days' => '3', 'first' => '1800000000', 'last' => '1800200000', 'params' => 'M=aa']);
 
