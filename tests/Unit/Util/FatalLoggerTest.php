@@ -39,6 +39,22 @@ final class FatalLoggerTest extends TestCase
      *  back with it (the request died there) - error_log() instead. A booted AA played in its own process. */
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]
+    public function testCaughtKeepsTheLogEntryOnOneLine(): void
+    {
+        $log    = (string) tempnam(sys_get_temp_dir(), 'aa-caught');
+        $before = ini_set('error_log', $log);
+        try {
+            FatalLogger::caught("AA API /v1/x\ny", new \RuntimeException("a\r\nb"));
+            $line = (string) file_get_contents($log);
+        } finally {
+            ini_set('error_log', (string) $before);
+            @unlink($log);
+        }
+
+        $this->assertStringContainsString('AA API /v1/x y: RuntimeException: a b at ', $line);
+        $this->assertSame(1, substr_count(rtrim($line), "\n") + 1);
+    }
+
     public function testNoDbRowInsideATransaction(): void
     {
         require_once __DIR__ . '/fixtures/booted_aa_stub.php';
