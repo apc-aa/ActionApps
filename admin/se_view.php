@@ -425,14 +425,14 @@ if ( $update ) {
             $err["DB"] = MsgErr( _m("Can't insert into view.") );
             break;   // not necessary - we have set the halt_on_error
         }
-        AA::Pagecache()->invalidateFor(AA::$module_id);  // invalidate old cached values
-
         foreach ($view_field_names as $k => $v) {
             if (str_starts_with($k, "function:")) {
                 $show_fn = "store_".substr($k,strlen("function:"));
                 $show_fn();
             }
         }
+        // after the last write: a page rendered in between would be cached from the old settings
+        AA::Pagecache()->invalidateFor(AA::$module_id);
         // go_url( $back_url );
     } while(false);
 

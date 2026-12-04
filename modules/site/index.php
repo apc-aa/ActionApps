@@ -151,12 +151,10 @@ if ($addcond) {
 
 }
 
-if ($addcond || $delcond || $content || $name || $akce) {
-    AA::Pagecache()->invalidateFor($module_id);  // invalidate old cached values
-}
-
 if ($addcond || $delcond || $content || $name || $akce || $addvar || $delvar) {
     $module->saveTree($tree, $akce === 'r');  // delete unused spots after we delete one spot
+    // after the save: a page rendered in between would be cached from the old tree
+    AA::Pagecache()->invalidateFor($module_id);
 }
 
 $apage = new AA_Adminpageutil('modadmin', 'codemanager');
