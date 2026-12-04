@@ -254,7 +254,8 @@ final class RunView
         $errors = (int) $counts['errors'];
         $parts  = array_filter([
             _m('%1 read', [(int) $counts['read']]),
-            ($counts['new'] > 0) ? _m('%1 new', [(int) $counts['new']]) : '',
+            // not "%1 new": State Check starts a sentence with that text, a list needs it in another form
+            ($counts['new'] > 0) ? _m('%1 added', [(int) $counts['new']]) : '',
             ($counts['updated'] > 0) ? _m('%1 updated', [(int) $counts['updated']]) : '',
             ($counts['same'] > 0) ? _m('%1 unchanged', [(int) $counts['same']]) : '',
             ($counts['skipped'] > 0) ? _m('%1 skipped', [(int) $counts['skipped']]) : '',

@@ -146,7 +146,7 @@ final class DetailPageTest extends TestCase
 
         $this->assertStringContainsString('Stopped by an error', $html);
         $this->assertStringContainsString('by hand', $html);
-        $this->assertStringContainsString('Stopped by an error: 7 read, 3 new, 2 updated, 5 unchanged, 1 skipped, 4 filtered out, 1 item error. ', $html, 'how far the run got: its counts that are not zero');
+        $this->assertStringContainsString('Stopped by an error: 7 read, 3 added, 2 updated, 5 unchanged, 1 skipped, 4 filtered out, 1 item error. ', $html, 'how far the run got: its counts that are not zero');
         $this->assertStringNotContainsString('Last import:', $html, 'the import that still stands is not told twice');
         $this->assertStringContainsString('data-kind="bad"', $html, 'a stopped run is marked, not only worded');
         $this->assertStringContainsString('1 of 3', $html, 'how far the open run got');
@@ -335,7 +335,7 @@ final class DetailPageTest extends TestCase
         $html = self::overview(self::page(), time());
 
         $this->assertStringContainsString('Healthy', $html);
-        $this->assertMatchesRegularExpression('~Last import: [^<]*2 h ago[^<]*31 read, 1 new, 30 updated</p>~', $html, 'the time and the counts are the import\'s');
+        $this->assertMatchesRegularExpression('~Last import: [^<]*2 h ago[^<]*31 read, 1 added, 30 updated</p>~', $html, 'the time and the counts are the import\'s');
         $this->assertMatchesRegularExpression('~value="check".*?Last time</strong> [-0-9: ]+: <span[^>]*>.*?</span> Passed~s', self::actions(self::page(), time()), 'the newer check is told by its button');
     }
 
@@ -396,7 +396,7 @@ final class DetailPageTest extends TestCase
 
         $this->assertStringNotContainsString('No import yet', $html);
         $this->assertStringContainsString('Healthy', $html);
-        $this->assertStringContainsString('4 read, 4 new</p>', $html);
+        $this->assertStringContainsString('4 read, 4 added</p>', $html);
     }
 
     /** the history is a table - a row per run saying when, what ran and how it went; no row of icons to decode */

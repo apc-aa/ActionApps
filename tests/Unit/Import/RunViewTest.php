@@ -216,7 +216,7 @@ final class RunViewTest extends TestCase
 
     public function test_countsText_onlyWhatIsNotZero(): void
     {
-        self::assertSame('3 read, 1 new, 2 skipped', RunView::countsText(new Run(['counts' => '{"read":3,"new":1,"skipped":2}'])));
+        self::assertSame('3 read, 1 added, 2 skipped', RunView::countsText(new Run(['counts' => '{"read":3,"new":1,"skipped":2}'])));
         self::assertSame('0 read', RunView::countsText(new Run(['counts' => '{}'])));
         self::assertSame('5 read, 2 updated, 1 unchanged, 1 filtered out, 1 item error', RunView::countsText(new Run(['counts' => '{"read":5,"updated":2,"same":1,"filtered":1,"errors":1}'])));
         self::assertStringEndsWith('3 item errors', RunView::countsText(new Run(['counts' => '{"read":5,"errors":3}'])));
