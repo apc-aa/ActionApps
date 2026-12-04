@@ -1476,7 +1476,12 @@ function AA__Keynavigate(e) {
     } else if (e.key === 'ArrowUp' && from?.matches('.move')) {
         li = from.closest('li')?.previousElementSibling;
     }
-    li?.querySelector('a.move')?.focus();
+    const to = li?.querySelector('a.move');
+    if (to) {
+        // the arrow would scroll the page as well
+        e.preventDefault?.();
+        to.focus();
+    }
 }
 
 /** Box of the library (message, toolbar), made on first use. An empty text hides it. */
