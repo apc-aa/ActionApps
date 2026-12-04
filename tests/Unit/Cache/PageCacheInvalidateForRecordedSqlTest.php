@@ -75,8 +75,7 @@ namespace Tests\Unit\Cache {
             $this->assertMatchesRegularExpression("/^DELETE .*`?pagecache`? .*\\bid IN \\('old1','old2'\\)/", RecordingDb::$log[2]);
         }
 
-        /** A page stored between the two DELETEs must not lose its tags and keep its row - it would
-         *  then outlive every invalidation. Tags first: such a page is deleted by the second DELETE. */
+        /** a page stored between the two DELETEs is removed by the second one, never left untagged */
         public function test_invalidateById_deletes_the_tags_before_the_pages(): void
         {
             (new PageCache(10800))->invalidateById(['k1', 'k2']);

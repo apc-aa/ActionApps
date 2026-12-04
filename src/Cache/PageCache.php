@@ -708,8 +708,9 @@ class PageCache
 
     /** Removes the pages with the given keys and their tags.
      *  Tags go first: a page stored between the two DELETEs is then removed by the second one and
-     *  at most its tags are left (store() of the key or invalidateOlder() sweeps them). The other
-     *  order let such a page lose its tags - no invalidation found it until CACHE_TTL.
+     *  at most its tags are left (store() of the key or invalidateOlder() sweeps them); a page
+     *  left without tags would outlive every invalidation until CACHE_TTL.
+     *  Cvarset for 'nohalt': a failed invalidation must not stop the item save.
      * @param string|string[] $keys
      */
     public function invalidateById($keys): void
@@ -720,7 +721,7 @@ class PageCache
             if ($keystring !== '') {
                 $varset = new Cvarset();
                 $varset->doDeleteWhere('pagecache_str2find', "pagecache_id IN ('$keystring')", 'nohalt');
-                // a page left now would have no tags - retry once (deadlock with a concurrent store)
+                // the tags are gone, so a page left now would be untagged - one more try (lock wait timeout)
                 $varset->doDeleteWhere('pagecache', "id IN ('$keystring')", 'nohalt')
                     || $varset->doDeleteWhere('pagecache', "id IN ('$keystring')", 'nohalt');
             }
