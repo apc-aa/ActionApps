@@ -71,8 +71,55 @@ namespace Tests\Unit\Cache {
                 RecordingDb::$log[0],
             );
             $this->assertCount(3, RecordingDb::$log, 'one lookup + one DELETE per table');
-            $this->assertMatchesRegularExpression("/^DELETE .*`?pagecache`? .*id IN \\('old1','old2'\\)/", RecordingDb::$log[1]);
-            $this->assertMatchesRegularExpression("/^DELETE .*pagecache_str2find.*pagecache_id IN \\('old1','old2'\\)/", RecordingDb::$log[2]);
+            $this->assertMatchesRegularExpression("/^DELETE .*pagecache_str2find.*pagecache_id IN \\('old1','old2'\\)/", RecordingDb::$log[1]);
+            $this->assertMatchesRegularExpression("/^DELETE .*`?pagecache`? .*\\bid IN \\('old1','old2'\\)/", RecordingDb::$log[2]);
+        }
+
+        /** A page stored between the two DELETEs must not lose its tags and keep its row - it would
+         *  then outlive every invalidation. Tags first: such a page is deleted by the second DELETE. */
+        public function test_invalidateById_deletes_the_tags_before_the_pages(): void
+        {
+            (new PageCache(10800))->invalidateById(['k1', 'k2']);
+
+            $this->assertCount(2, RecordingDb::$log);
+            $this->assertStringContainsString('pagecache_str2find', RecordingDb::$log[0]);
+            $this->assertStringNotContainsString('pagecache_str2find', RecordingDb::$log[1]);
+            $this->assertMatchesRegularExpression("/^DELETE .*`?pagecache`? .*\\bid IN \\('k1','k2'\\)/", RecordingDb::$log[1]);
+        }
+
+        public function test_invalidateById_deletes_the_pages_even_when_the_tags_delete_fails(): void
+        {
+            RecordingDb::$fail_if = static fn(string $sql) => str_contains($sql, 'pagecache_str2find') ? 'Deadlock found' : null;
+
+            (new PageCache(10800))->invalidateById(['k1']);
+
+            $this->assertSame(1, RecordingDb::count('DELETE'), 'the failed tags DELETE is not logged, the pages DELETE is');
+            $this->assertStringNotContainsString('pagecache_str2find', RecordingDb::$log[0]);
+        }
+
+        /** the tags are gone by then - pages left behind would be untagged */
+        public function test_invalidateById_retries_a_failed_pages_delete_once(): void
+        {
+            $fails = 1;
+            RecordingDb::$fail_if = static function (string $sql) use (&$fails): ?string {
+                if (!str_contains($sql, 'pagecache_str2find') && ($fails > 0)) {
+                    $fails--;
+                    return 'Deadlock found';
+                }
+                return null;
+            };
+
+            (new PageCache(10800))->invalidateById(['k1']);
+
+            $this->assertCount(2, RecordingDb::$log, 'tags DELETE + the retried pages DELETE');
+            $this->assertStringNotContainsString('pagecache_str2find', RecordingDb::$log[1]);
+        }
+
+        public function test_invalidateById_with_no_keys_sends_nothing(): void
+        {
+            (new PageCache(10800))->invalidateById([]);
+
+            $this->assertSame([], RecordingDb::$log);
         }
 
         public function test_unbounded_lookup_is_the_historical_statement(): void

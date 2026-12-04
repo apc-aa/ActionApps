@@ -706,22 +706,23 @@ class PageCache
     }
 
 
-    /** invalidateById function
-     *  Remove specified ids from cache
-     * @param $keys
+    /** Removes the pages with the given keys and their tags.
+     *  Tags go first: a page stored between the two DELETEs is then removed by the second one and
+     *  at most its tags are left (store() of the key or invalidateOlder() sweeps them). The other
+     *  order let such a page lose its tags - no invalidation found it until CACHE_TTL.
+     * @param string|string[] $keys
      */
     public function invalidateById($keys): void
     {
-        // we will delete it in chunks in order we do not get max_packet_size error from MySQL
-        $chunks = array_chunk((array) $keys, 10000);
-        foreach ($chunks as $chunk) {
+        // chunks keep the statement under max_allowed_packet
+        foreach (array_chunk((array) $keys, 10000) as $chunk) {
             $keystring = implode("','", $chunk);
             if ($keystring !== '') {
                 $varset = new Cvarset();
-                if ($varset->doDeleteWhere('pagecache', "id IN ('$keystring')", 'nohalt')) {
-                    // delete keys only in case the pagecache deletion was successful
-                    $varset->doDeleteWhere('pagecache_str2find', " pagecache_id IN ('$keystring')", 'nohalt');
-                }
+                $varset->doDeleteWhere('pagecache_str2find', "pagecache_id IN ('$keystring')", 'nohalt');
+                // a page left now would have no tags - retry once (deadlock with a concurrent store)
+                $varset->doDeleteWhere('pagecache', "id IN ('$keystring')", 'nohalt')
+                    || $varset->doDeleteWhere('pagecache', "id IN ('$keystring')", 'nohalt');
             }
         }
     }
