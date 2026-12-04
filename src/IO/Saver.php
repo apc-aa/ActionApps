@@ -282,7 +282,7 @@ class Saver implements AA\Later\LaterInterface
 
     /** What the first items of an import dry run came from and what the mapping made of them - also
      *  of an item the import would skip or leave unchanged, so a dry run after the import still shows
-     *  some. why: '' = it would be stored, SAME, SKIPPED, EMPTY_KEY or the code of its error. The result
+     *  some. why: '' = it would be stored, SAME, SKIPPED, EMPTY_KEY, NO_KEY (the id mode ID_NONE) or the code of its error. The result
      *  is taken right after the transformations, as samples() shows an item; null = there is none.
      *  The source fields are left out and masked as in emptyKeySamples(), their values shortened; the
      *  names stay as the source has them, a name masking or shortening would change is left out; the
@@ -296,7 +296,7 @@ class Saver implements AA\Later\LaterInterface
     }
 
     /** skipped = the key lookup found an item the store mode does not update, or found none and it
-     *  does not insert; same = an import found the item with the values it has (see setImportMode())
+     *  does not insert - or there is no key to look by (ID_NONE); same = an import found the item with the values it has (see setImportMode())
      *  @return array{new: int, updated: int, same: int, skipped: int, errors: int} items since clear_ids(), dry runs included */
     public function counts(): array
     {

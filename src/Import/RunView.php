@@ -153,15 +153,18 @@ final class RunView
      * Is the import in order? One verdict for the list and the detail: its kind (ok, warn, bad, run,
      * idle - for CSS and the sign), a word and the reason in a sentence. A run in the way or a source
      * that cannot run weighs more than the last import. An import that never ran and lacks settings is
-     * new, not failing: its mapping may come from them. Whether a planned task starts it is another
-     * fact, said where the import starts. $mappingOk is true where the caller cannot afford to check it.
+     * new, not failing: its mapping may come from them. Nor is one whose mapping only lacks its key
+     * before the first import ($unwritten): it is still being written - a dry run that goes on or
+     * stopped meanwhile is said first. Whether a planned task starts it is another fact, said where
+     * the import starts. $mappingOk is true where the caller cannot afford to check it.
      * @param ?list<string> $lacks Definition::setUpLacks() of the stored settings; null = the source takes them
      * @param ?Run $newest the newest run - the open one, if any, as only one is ever open
      * @param ?Run $import the newest import (Run::storesItems())
      * @param string $refusal the source's words setUpLacks() gives with no setting lacking
+     * @param bool $unwritten the mapping only lacks what the items are matched by (Mapping::onlyKeyMissing())
      * @return array{kind: string, word: string, reason: string}
      */
-    public static function health(bool $hasSource, ?array $lacks, bool $mappingOk, ?Run $newest, ?Run $import, int $now, string $refusal = ''): array
+    public static function health(bool $hasSource, ?array $lacks, bool $mappingOk, ?Run $newest, ?Run $import, int $now, string $refusal = '', bool $unwritten = false): array
     {
         $say = static fn(string $kind, string $word, string $reason): array => ['kind' => $kind, 'word' => $word, 'reason' => $reason];
         if (!$hasSource) {
@@ -170,11 +173,9 @@ final class RunView
         if (self::notSetUp($lacks, $newest)) {
             return $say('idle', _m('Not set up'), $lacks ? _m('Fill in these settings of the source: %1.', [implode(', ', $lacks)]) : self::refusedText($refusal));
         }
-        if (!$mappingOk) {
-            // nothing imported yet: the mapping is still being written, nothing fails
-            return ($import === null)
-                ? $say('idle', _m('Not set up'), _m('The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and what the items are matched by.'))
-                : $say('bad', _m('Failing'), _m('The mapping does not fit the slice, so no run can start until it is fixed.'));
+        $unwritten = $unwritten && ($import === null);
+        if (!$mappingOk && !$unwritten) {
+            return $say('bad', _m('Failing'), _m('The mapping does not fit the slice, so no run can start until it is fixed.'));
         }
         if ($newest?->state() === Run::ERROR) {
             return $say('bad', _m('Failing'), self::stoppedText($newest));
@@ -185,6 +186,9 @@ final class RunView
                 $newest->isWaiting($now) => $say('warn', _m('Needs attention'), _m('A run failed a step and waits to try again.')),
                 default                  => $say('run', _m('Running'), _m('A run is in progress: %1.', [self::outcome($newest, $now)['word']])),
             };
+        }
+        if ($unwritten) {
+            return $say('idle', _m('Not set up'), _m('The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and what the items are matched by.'));
         }
         $errors = $import?->counts()['errors'] ?? 0;
         return match (true) {

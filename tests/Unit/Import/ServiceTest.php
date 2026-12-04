@@ -2008,7 +2008,7 @@ final class ServiceTest extends TestCase
         $r = Service::changeSettings($def, self::SOURCE, ['territory' => 'sk'], AuthGetUid());
 
         $this->assertSame('DEFINITION', $r->code);
-        $this->assertSame('The stored mapping of the import cannot be read. Reset it from the source.', $r->refusal());
+        $this->assertSame('The stored mapping of the import cannot be read. Reset it on the tab Mapping to fields.', $r->refusal());
         $this->assertSame($before, TableDb::$tables);
     }
 

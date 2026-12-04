@@ -312,6 +312,9 @@ final class RunFailureTest extends TestCase
         self::assertSame(['JOB_FAILED' => 1], self::warnings($run->getId()));
         self::assertSame(1, TestRun::get($run->getId())?->counts()['skipped_jobs']);
         self::assertSame([false, false], array_column($source->checkCalls, 'tx'), 'at the start and by the hook, outside any transaction');
+        $copied = \AA\Import\Definition::mappingOf(TestRun::get($run->getId())?->snapshot() ?? [])->copiedColumns();
+        self::assertNotSame([], $copied);
+        self::assertSame([$copied, $copied], $source->columnsAsked, 'both checks are told the columns the mapping copies');
         $skip = TestRun::$committed[3];
         self::assertSame('', $skip->retry);
         self::assertSame(

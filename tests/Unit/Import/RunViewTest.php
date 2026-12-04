@@ -99,8 +99,6 @@ final class RunViewTest extends TestCase
         yield 'no run'                    => [true, true, [], 'idle', 'No run yet.'];
         yield 'source gone'               => [false, true, [$done('{"read":3}')], 'bad', 'not available'];
         yield 'mapping refused'           => [true, false, [$done('{"read":3}')], 'bad', 'mapping does not fit'];
-        yield 'mapping not written yet'   => [true, false, [], 'idle', 'mapping is not complete yet'];
-        yield 'mapping after a dry run'   => [true, false, [$done('{"read":2}', ['dry' => '1'])], 'idle', 'mapping is not complete yet'];
         yield 'import done'               => [true, true, [$done('{"read":3,"new":3}')], 'ok', '3 read'];
         yield 'changed run, nothing new'  => [true, true, [$done('{"read":0}', ['mode' => 'changed'])], 'ok', 'nothing had changed'];
         yield 'full run read nothing'     => [true, true, [$done('{"read":0}')], 'warn', 'read nothing'];
@@ -157,6 +155,25 @@ final class RunViewTest extends TestCase
         self::assertSame(['dry run, by hand', 'by hand'], [RunView::howItRan($dry), RunView::howItRan($dry, false)]);
         self::assertSame(['check, planned', 'planned'], [RunView::howItRan($check), RunView::howItRan($check, false)]);
         self::assertSame('changed only, by hand', RunView::howItRan($some, false));
+    }
+
+    /** A mapping that only lacks its key before the first import is still being written: not set up,
+     *  not failing - but a dry run that goes on or stopped is said first, and any import makes it a failure. */
+    public function test_health_mappingNotWrittenYet_isNotSetUp(): void
+    {
+        $now    = 1_900_000_000;
+        $health = static fn(?Run $newest, ?Run $import = null, bool $unwritten = true): array => RunView::health(true, null, false, $newest, $import, $now, '', $unwritten);
+        $dry    = static fn(string $state, array $more = []): Run => new Run(['state' => $state, 'mode' => 'run', 'dry' => '1', 'started' => (string) ($now - 5)] + $more);
+
+        self::assertSame(['idle', 'Not set up'], [$health(null)['kind'], $health(null)['word']]);
+        self::assertStringContainsString('mapping is not complete yet', $health(null)['reason']);
+        self::assertSame('Not set up', $health($dry(Run::DONE, ['counts' => '{"read":2}']))['word'], 'after the dry run that read the columns');
+        self::assertSame('bad', $health($dry(Run::ERROR))['kind'], 'a dry run that stopped is said first');
+        self::assertStringContainsString('dry run stopped', $health($dry(Run::ERROR))['reason']);
+        self::assertSame('run', $health($dry(Run::RUNNING, ['lease' => (string) ($now + 20), 'lease_tok' => 't']))['kind']);
+        $import = new Run(['state' => Run::DONE, 'mode' => 'run', 'counts' => '{"read":3}']);
+        self::assertSame('bad', $health($import, $import)['kind'], 'once it imported, a missing key fails');
+        self::assertSame('bad', $health(null, null, false)['kind'], 'any other problem of the mapping fails');
     }
 
     /** settings the source needs and no run yet: a new import, not a failing one - its mapping comes from them */

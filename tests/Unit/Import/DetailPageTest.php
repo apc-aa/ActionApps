@@ -198,7 +198,7 @@ final class DetailPageTest extends TestCase
         $this->assertStringNotContainsString('id="aa-import-settings"', $status);
 
         // the address is given, the mapping not yet: the import is still new, and nothing fails
-        self::definition(['source' => 'core:csvurl', 'mapping' => '', 'key_fields' => '', 'settings' => '{"url":"https://example.org/a.csv"}'], self::SIBLING);
+        self::definition(['source' => 'core:csvurl', 'mapping' => '{"rows":[]}', 'key_fields' => '', 'settings' => '{"url":"https://example.org/a.csv"}'], self::SIBLING);
         $set = (DetailPage::forRequest(self::SLICE, self::SIBLING, AuthGetUid()) ?? throw new \LogicException('No page'))->pageHtml(time(), []);
         $this->assertMatchesRegularExpression('~<a href="[^"]*"\s+aria-current="page">Status and runs</a>~', $set, 'the source is set up, how it runs leads');
         $this->assertStringContainsString('id="aa-import-actions"', $set);

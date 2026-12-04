@@ -431,7 +431,7 @@ final class DetailPage
     public function headHtml(int $now): string
     {
         $runs   = $this->runs();
-        $health = RunView::health($this->hasSource(), $this->lacks(), $this->problems() === [], $runs[0] ?? null, $this->lastImport(), $now, $this->refusal);
+        $health = RunView::health($this->hasSource(), $this->lacks(), $this->problems() === [], $runs[0] ?? null, $this->lastImport(), $now, $this->refusal, Mapping::onlyKeyMissing($this->problems()));
         return '<div id="aa-import-head" class="aa-import-head" data-aa-live>'
             . '<p class="aa-import-what">' . $this->whatHtml() . '</p>'
             . $this->healthHtml($health, $now) . $this->lastImportHtml($now) . $this->problemsHtml()
@@ -478,7 +478,7 @@ final class DetailPage
             return self::section('actions', _m('Upload a file'), (($form === '') ? self::whyHtml(_m('Uploading a file needs the permission to edit all items of the slice.')) : $form)
                 . '<p class="aa-import-sub">' . _m('The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too.') . '</p>');
         }
-        $why     = $this->startBlocked($now);
+        [$why, $whyNoStore] = $this->startBlocked($now);
         $multi   = $this->hasManyStreams();
         $runs    = $this->runs();
         $last    = static fn(\Closure $is): ?Run => array_values(array_filter($runs, $is))[0] ?? null;
@@ -494,21 +494,21 @@ final class DetailPage
             )
             . ($multi ? self::actHtml($changed, _m('Skips the streams the source says did not change.'), $this->lastlyHtml($last(static fn(Run $r): bool => $r->storesItems() && ($r->mode() === 'changed')), $now, $all)) : '')
             . self::actHtml(
-                self::button(_m('Dry run'), $this->startBlocked($now, true), ['name' => 'action', 'value' => 'dry', 'class' => 'aa-import-quiet']),
+                self::button(_m('Dry run'), $whyNoStore, ['name' => 'action', 'value' => 'dry', 'class' => 'aa-import-quiet']),
                 _m('Reads up to 500 items and shows what it would store. Stores nothing.'),
                 $this->lastlyHtml($last(static fn(Run $r): bool => $r->isDry()), $now, $all),
             )
-            . self::actHtml(self::button(_m('Check source'), $why, ['name' => 'action', 'value' => 'check', 'class' => 'aa-import-quiet']), _m('Asks the source whether it works. Stores nothing.'), $this->lastCheckHtml($runs, $now))
+            . self::actHtml(self::button(_m('Check source'), $whyNoStore, ['name' => 'action', 'value' => 'check', 'class' => 'aa-import-quiet']), _m('Asks the source whether it works. Stores nothing.'), $this->lastCheckHtml($runs, $now))
             . '</tbody></table>';
         $html .= '</form>';
         // the id lets a refreshed page keep it open
         $html .= '<details id="aa-import-more" class="aa-import-more"><summary>' . ($multi
                 ? _m('More ways to run: one stream, recording the state of the source')
                 : _m('More ways to run: changed only, the first items only, recording the state of the source')) . '</summary>'
-            . ($multi ? $this->streamFormHtml($why) : '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-rare">' . $this->hidden('')
+            . ($multi ? $this->streamFormHtml($why, $whyNoStore) : '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-rare">' . $this->hidden('')
                 . $changed . '<p><small>' . _m('Imports only when the source changed since the last import.') . '</small></p></form>'
-                . $this->firstItemsFormHtml($why))
-            . $this->baselineFormHtml($why)
+                . $this->firstItemsFormHtml($why, $whyNoStore))
+            . $this->baselineFormHtml($whyNoStore)
             . '</details>';
         return self::section('actions', _m('Run now'), $html);
     }
@@ -553,12 +553,12 @@ final class DetailPage
 
     /** A run or a dry run of the first items only, of a source of one stream - what the form of one
      *  stream gives the others. */
-    private function firstItemsFormHtml(string $why): string
+    private function firstItemsFormHtml(string $why, string $whyDry): string
     {
         return '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-rare">' . $this->hidden('stream')
             . '<label>' . _m('At most (items)') . ' <input' . htmlattr(['type' => 'number', 'name' => 'limit', 'min' => '1', 'required' => 'required']) . '></label> '
             // first: Enter in the number field sends the form with it, and a dry run stores nothing
-            . self::button(_m('Dry run of the first items'), $why, ['name' => 'dry', 'value' => '1', 'class' => 'aa-import-quiet'])
+            . self::button(_m('Dry run of the first items'), $whyDry, ['name' => 'dry', 'value' => '1', 'class' => 'aa-import-quiet'])
             . ' ' . self::button(_m('Run the first items'), $why, ['name' => 'dry', 'value' => '0', 'class' => 'aa-import-quiet'])
             . '<p><small>' . _m('Takes only the first items of the source - to try the import on a few.') . '</small></p>'
             . '</form>';
@@ -1164,7 +1164,7 @@ final class DetailPage
             return '<div class="aa-err">' . _m('The mapping of the import cannot be read; no run starts until it is set again.') . '</div>';
         }
         // a mapping that only lacks its key before the first import is not written yet: the verdict says so
-        if (!$problems || (($problems === ['NO_KEY']) && ($this->lastImport() === null))) {
+        if (!$problems || (Mapping::onlyKeyMissing($problems) && ($this->lastImport() === null))) {
             return '';
         }
         $fields  = $this->def->mapping()->problemFields($this->slice());
@@ -1174,20 +1174,22 @@ final class DetailPage
 
     // ------------------------------------------------------------ action parts
 
-    /** why a new run cannot start now - what Service would refuse it with; '' = it can
-     *  @param bool $dry a dry run, which needs no key (Mapping::runProblems()) */
-    private function startBlocked(int $now, bool $dry = false): string
+    /** Why a new run cannot start now - what Service would refuse it with; '' = it can. A run that
+     *  stores nothing (a dry run, a check of the source) needs no key (Mapping::runProblems()).
+     *  @return array{string, string} for a run that stores items, for one that stores nothing */
+    private function startBlocked(int $now): array
     {
         $busy     = $this->runInTheWay($now);
         $problems = $this->problems();
-        return match (true) {
-            $busy !== ''                        => $busy,
-            !$this->hasSource()                 => self::reasonText('NO_SOURCE'),
-            $this->notSetUp()                   => $this->lacks() ? _m('The source is not set up yet.') : RunView::refusedText($this->refusal),
-            $problems === ['NO_KEY']            => $dry ? '' : _m('The mapping does not say yet what the items are matched by - set it on the tab Mapping to fields.'),
-            $problems !== []                    => self::reasonText('DEFINITION'),
-            default                             => '',
+        $noKey    = Mapping::onlyKeyMissing($problems);
+        $why      = match (true) {
+            $busy !== ''                 => $busy,
+            !$this->hasSource()          => self::reasonText('NO_SOURCE'),
+            $this->notSetUp()            => $this->lacks() ? _m('The source is not set up yet.') : RunView::refusedText($this->refusal),
+            ($problems !== []) && !$noKey => self::reasonText('DEFINITION'),
+            default                      => '',
         };
+        return [(($why === '') && $noKey) ? _m('The mapping does not say yet what the items are matched by - set it on the tab Mapping to fields.') : $why, $why];
     }
 
     /** why a run is in the way of a start by hand ($start) or a reset of the mapping; '' = none */
@@ -1203,7 +1205,7 @@ final class DetailPage
 
     /** One stream, chosen from those the page knows without asking the source: the stream state and
      *  the last runs. */
-    private function streamFormHtml(string $why): string
+    private function streamFormHtml(string $why, string $whyDry): string
     {
         $keys = array_map('strval', array_keys($this->streamState()?->streams() ?? []));
         foreach ($this->runs() as $run) {
@@ -1221,14 +1223,14 @@ final class DetailPage
         }
         Langs::sortLocale($labels, numeric: true);
         $none = $labels ? '' : _m('No stream is known yet - run the import or check the source first.');
-        $off  = ($why !== '') ? $why : $none;
+        $off  = static fn(string $why): string => ($why !== '') ? $why : $none;
         $options = implode('', array_map(static fn(string $k, string $label): string => '<option value="' . safe($k) . '">' . safe($label) . '</option>', array_map('strval', array_keys($labels)), $labels));
         return '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-rare">' . $this->hidden('stream')
             . '<label>' . _m('One stream') . ' <select name="stream_key"' . ($labels ? '' : ' disabled') . '>' . $options . '</select></label> '
             . '<label>' . _m('At most (items)') . ' <input' . htmlattr(['type' => 'number', 'name' => 'limit', 'min' => '1', 'disabled' => $labels ? '' : 'disabled']) . '></label> '
             // first: Enter in the number field sends the form with it, and a dry run stores nothing
-            . self::button(_m('Dry run of the stream'), $off, ['name' => 'dry', 'value' => '1', 'class' => 'aa-import-quiet'])
-            . ' ' . self::button(_m('Run the stream'), $off, ['name' => 'dry', 'value' => '0', 'class' => 'aa-import-quiet'])
+            . self::button(_m('Dry run of the stream'), $off($whyDry), ['name' => 'dry', 'value' => '1', 'class' => 'aa-import-quiet'])
+            . ' ' . self::button(_m('Run the stream'), $off($why), ['name' => 'dry', 'value' => '0', 'class' => 'aa-import-quiet'])
             // a run in the way is said above the form already
             . ((($why === '') && ($none !== '')) ? '<p class="aa-import-why">' . safe($none) . '</p>' : '')
             . '</form>';

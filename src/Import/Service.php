@@ -197,7 +197,7 @@ final class Service
             $snapshot = $def->snapshot();
             try {
                 $settings = Definition::settingsOf($snapshot);
-                $problems = Definition::mappingOf($snapshot)->runProblems($slice, $options['dry']);
+                $problems = Definition::mappingOf($snapshot)->runProblems($slice, Run::stores($mode, $options['dry']));
                 // a mask the run could not read would fail it at its first step
                 Definition::keyBinsOf($snapshot);
                 $json     = json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
@@ -365,11 +365,14 @@ final class Service
             }
             $byHand  = ($new instanceof MappingByHand);
             $kept    = ($def->sourceType() === $source) && ($byHand || $def->isMappingEdited());
-            $refused = match (true) {
+            // what happens to the mapping, and the detail of the change that says so
+            [$refused, $detail] = match (true) {
                 // set on the page, and a run checks it at its start
-                $kept && $byHand => null,
-                $kept            => self::editedMappingRefusal($def, $slice),
-                default          => self::takeDefaultMapping($def, $new, $slice),
+                $kept && $byHand => [null, 'MAPPING_BY_HAND'],
+                $kept            => [self::editedMappingRefusal($def, $slice), 'MAPPING_KEPT'],
+                // the empty mapping of a source that gives none
+                $byHand          => [self::takeDefaultMapping($def, $new, $slice), 'MAPPING_EMPTIED'],
+                default          => [self::takeDefaultMapping($def, $new, $slice), ''],
             };
             if ($refused !== null) {
                 return $refused;
@@ -391,12 +394,7 @@ final class Service
             Catalog::deleteFor($id);
             $def->setProperty('source', $source)->setProperty('settings', $json);
             $def->update([...Definition::MAPPING_PROPS, 'mapping_edited', 'source', 'settings']);
-            return new ChangeResult('CHANGED', match (true) {
-                $kept && $byHand => 'MAPPING_BY_HAND',
-                $kept            => 'MAPPING_KEPT',
-                $byHand          => 'MAPPING_EMPTIED',
-                default          => '',
-            });
+            return new ChangeResult('CHANGED', $detail);
         });
     }
 
@@ -435,7 +433,8 @@ final class Service
      * run in the way of a start by hand (BUSY), which would record them again; the catalog stays. The same
      * mapping changes nothing (SAME), unless it was edited by hand: then the reset drops only the mark, so
      * new settings change it again (CHANGED with the detail MARK_ONLY) - the stream state stays true.
-     * A source that gives no mapping (MappingByHand) has nothing to reset it from: NO_MAPPING.
+     * A source that gives no mapping (MappingByHand) has nothing to reset it from: BY_HAND - unless the
+     * stored mapping cannot be read, which the reset then replaces by the empty one.
      */
     public static function resetMapping(Definition $d, string $user): ChangeResult
     {
@@ -450,6 +449,11 @@ final class Service
             if (!self::isOf($def, $slice)) {
                 return new ChangeResult('NOT_OF_SLICE');
             }
+            // a mapping set on the page is not replaced by the empty one of its source - unless it
+            // cannot be read, when that is the one way to set it again
+            if (Definition::sourceMappingByHand($def->sourceType()) && self::mappingReadable($def)) {
+                return new ChangeResult('BY_HAND');
+            }
             $bad = '';
             try {
                 $settings = self::checkSettings($id, $def->sourceType(), Definition::settingsOf($def->snapshot()), $user, $bad);
@@ -463,9 +467,6 @@ final class Service
                 $source = Registry::create($def->sourceType(), $settings);
             } catch (Throwable $e) {
                 return self::settingsRefused($id, $def->sourceType(), $e, 'NO_MAPPING');
-            }
-            if ($source instanceof MappingByHand) {
-                return new ChangeResult('NO_MAPPING');
             }
             $stored  = self::mappingProps($def);
             $edited  = $def->isMappingEdited();
@@ -719,6 +720,18 @@ final class Service
         return $problems ? new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->problemFields($slice))) : null;
     }
 
+    /** whether the stored mapping and the bins of its key can be read */
+    private static function mappingReadable(Definition $def): bool
+    {
+        try {
+            $def->mapping();
+            $def->keyBins();
+            return true;
+        } catch (SourceRefused) {
+            return false;
+        }
+    }
+
     /** The source's default mapping into $def, unless it does not fit the slice - it would only refuse every start.
      *  The empty one of a source that gives none (MappingByHand) is taken as it is: the page completes it.
      *  @return ?ChangeResult why not */
@@ -883,7 +896,6 @@ final class Service
             $property = $declared[$name] ?? null;
             if (($property instanceof \AA_Property) ? self::isUnset($property, $value) : (trim($value) === '')) {
                 unset($stored[$name]);
-                continue;
             }
         }
         $stored   = self::withoutDefaults($stored, $declared);

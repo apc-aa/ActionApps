@@ -243,25 +243,28 @@ namespace Tests\Unit\Import {
 
         // ------------------------------------------------------------ problems()
 
-        /** a dry run stores nothing, so the missing key does not stop it - anything else does */
+        /** a run that stores nothing needs no key - anything else stops it too */
         public function test_runProblems_dryRunNeedsNoKey(): void
         {
             $unkeyed = new Mapping([self::row('relation........')]);
             $unknown = new Mapping([self::row('text...........9')]);
 
-            self::assertSame(['NO_KEY'], $unkeyed->runProblems(self::SLICE, false));
-            self::assertSame([], $unkeyed->runProblems(self::SLICE, true));
-            self::assertSame([], (new Mapping([]))->runProblems(self::SLICE, true), 'a mapping that is not written yet');
-            self::assertSame(['UNKNOWN_FIELD'], $unknown->runProblems(self::SLICE, true));
+            self::assertSame(['NO_KEY'], $unkeyed->runProblems(self::SLICE, true));
+            self::assertSame([], $unkeyed->runProblems(self::SLICE, false));
+            self::assertSame([], (new Mapping([]))->runProblems(self::SLICE, false), 'a mapping that is not written yet');
+            self::assertSame(['UNKNOWN_FIELD'], $unknown->runProblems(self::SLICE, false));
+            self::assertTrue(Mapping::onlyKeyMissing($unkeyed->problems(self::SLICE)));
+            self::assertFalse(Mapping::onlyKeyMissing($unknown->problems(self::SLICE)), 'another problem fails');
+            self::assertFalse(Mapping::onlyKeyMissing(null), 'a mapping that cannot be read');
         }
 
         /** the columns copied as they are - each once, a name of digits as text; an expression names none */
         public function test_copiedColumns(): void
         {
             $copy    = static fn(string $to, string $column): array => ['to' => $to, 't' => 'copyfield', 'p' => ['field2copy' => $column]];
-            $mapping = new Mapping([$copy('relation........', 'Code'), self::row('headline........', '{index:Name}'), $copy('publish_date....', '2024'), $copy('param:fld', 'Code')], ['relation........']);
+            $mapping = new Mapping([$copy('relation........', 'Code'), self::row('headline........', '{index:Name}'), $copy('publish_date....', '2024'), $copy('param:fld', 'Code'), ['t' => 'CopyField'] + $copy('text...........1', 'Note')], ['relation........']);
 
-            self::assertSame(['Code', '2024'], $mapping->copiedColumns());
+            self::assertSame(['Code', '2024', 'Note'], $mapping->copiedColumns(), 'the name of the transformation in any case');
             self::assertSame([], (new Mapping([]))->copiedColumns());
         }
 

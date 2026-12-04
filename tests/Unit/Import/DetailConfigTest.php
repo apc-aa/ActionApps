@@ -351,10 +351,26 @@ final class DetailConfigTest extends TestCase
         $start = self::dom($page->startHtml(time()));
         $off   = [];
         foreach ($start->getElementsByTagName('button') as $button) {
-            $off[$button->getAttribute('value')] = $button->hasAttribute('disabled');
+            $off[trim($button->textContent)] = $button->hasAttribute('disabled');
         }
-        $this->assertSame(['run' => true, 'dry' => false], array_intersect_key($off, ['run' => 0, 'dry' => 0]));
-        $this->assertSame('queued', Service::start($def, 'run', ['dry' => true], 'manual', AuthGetUid())->code);
+        // what stores nothing starts, what stores items waits for the key
+        $this->assertSame(
+            ['Run' => true, 'Dry run' => false, 'Check source' => false, 'Run changed only' => true, 'Dry run of the first items' => false, 'Run the first items' => true],
+            array_intersect_key($off, ['Run' => 0, 'Dry run' => 0, 'Check source' => 0, 'Run changed only' => 0, 'Dry run of the first items' => 0, 'Run the first items' => 0]),
+        );
+        $this->assertSame(1, substr_count($page->startHtml(time()), 'aa-import-whybox">The mapping does not say yet what the items are matched by'), 'said once, above the buttons');
+        $this->assertSame(['invalid', 'DEFINITION'], [($r = Service::start($def, 'run', ['limit' => 5], 'manual', AuthGetUid()))->code, $r->reason]);
+        $this->assertSame('queued', Service::start($def, 'check', [], 'manual', AuthGetUid())->code, 'a check asks the source only');
+    }
+
+    /** as the plain dry run, the one of the first items starts without a key */
+    public function test_newCsvImport_dryRunOfTheFirstItemsStartsToo(): void
+    {
+        $def = self::newCsvImport();
+        $this->assertSame('CHANGED', Service::changeSettings($def, 'core:csvurl', ['url' => 'https://example.org/data.csv'], AuthGetUid())->code);
+        $def = Definition::fresh((string) $def->getId()) ?? throw new \LogicException('No definition');
+
+        $this->assertSame('queued', Service::start($def, 'run', ['dry' => true, 'limit' => 5], 'manual', AuthGetUid())->code);
     }
 
     /** the mapping of the CSV source is set on the page only: its tab offers no reset from the source,
@@ -368,7 +384,27 @@ final class DetailConfigTest extends TestCase
 
         $this->assertStringNotContainsString('Reset mapping from the source', $html);
         $this->assertStringNotContainsString('as the source gives it', $html);
-        $this->assertSame('NO_MAPPING', Service::resetMapping(Definition::fresh(self::DEF) ?? throw new \LogicException('No definition'), AuthGetUid())->code);
+        $refused = Service::resetMapping(Definition::fresh(self::DEF) ?? throw new \LogicException('No definition'), AuthGetUid());
+        $this->assertSame('BY_HAND', $refused->code);
+        $this->assertStringContainsString('is set on this tab', DetailConfig::outcomeHtml('mapping_refused', 'BY_HAND:'));
+        $this->assertStringNotContainsString('the tab Source', DetailConfig::outcomeHtml('mapping_refused', 'BY_HAND:'));
+    }
+
+    /** a stored mapping that cannot be read has one way out, also where the source gives none: the reset to the empty one */
+    public function test_csvImport_unreadableMapping_isResetToTheEmptyOne(): void
+    {
+        self::perms(PS_FEEDING, PS_FEEDING);
+        self::definition(['source' => 'core:csvurl', 'settings' => '{"url":"https://example.org/data.csv"}', 'mapping' => '{not json']);
+
+        $html = self::config()->mappingHtml();
+        $this->assertStringContainsString('cannot be read. Reset it and set it again.', self::text($html));
+        $this->assertFalse(self::submit($html, 'Reset the mapping')->hasAttribute('disabled'));
+
+        $this->assertSame(['mapping_reset', 'EMPTIED'], self::config()->resetMapping());
+        $this->assertStringContainsString('The mapping is empty again', DetailConfig::outcomeHtml('mapping_reset', 'EMPTIED'));
+        $def = Definition::fresh(self::DEF) ?? throw new \LogicException('No definition');
+        $this->assertSame([[], []], [$def->mapping()->rows, $def->mapping()->keyFields]);
+        $this->assertStringNotContainsString('Reset the mapping', self::config()->mappingHtml(), 'readable again: set on the page');
     }
 
     /** a change to the CSV source drops the mapping of the old source: the new one gives none, and

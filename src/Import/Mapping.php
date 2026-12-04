@@ -245,13 +245,20 @@ final class Mapping
         };
     }
 
-    /** problems() that stop a run. A dry run stores nothing, so it needs no key: it reads the columns of
-     *  the source before the mapping is written.
+    /** problems() that stop a run. One that stores nothing (Run::stores(): a dry run, a check of the
+     *  source) needs no key: it reads the columns of the source before the mapping is written.
      *  @return list<string> */
-    public function runProblems(string $sliceId, bool $dry): array
+    public function runProblems(string $sliceId, bool $stores): array
     {
         $problems = $this->problems($sliceId);
-        return $dry ? array_values(array_diff($problems, ['NO_KEY'])) : $problems;
+        return $stores ? $problems : array_values(array_diff($problems, ['NO_KEY']));
+    }
+
+    /** the mapping only lacks what the items are matched by - of a new import, it is not written yet
+     *  @param ?list<string> $problems problems() */
+    public static function onlyKeyMissing(?array $problems): bool
+    {
+        return $problems === ['NO_KEY'];
     }
 
     /** @return list<string> the columns of the source the rows copy as they are */
@@ -259,7 +266,8 @@ final class Mapping
     {
         $columns = [];
         foreach ($this->rows as $row) {
-            if (($row['t'] === 'copyfield') && isset($row['p']['field2copy'])) {
+            // the name of a transformation is stored in any case, as checkRows() takes it
+            if ((strtolower($row['t']) === 'copyfield') && isset($row['p']['field2copy'])) {
                 $columns[(string) $row['p']['field2copy']] = true;
             }
         }

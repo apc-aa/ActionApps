@@ -32,7 +32,12 @@ final class DetailConfig
     {
         $r = Service::resetMapping($this->def, $this->uid);
         return match ($r->code) {
-            'CHANGED' => ['mapping_reset', (($r->detail === 'MARK_ONLY') && !$this->hasSettings()) ? 'MARK_ONLY_NO_SETTINGS' : $r->detail],
+            'CHANGED' => ['mapping_reset', match (true) {
+                // the reset of a mapping that could not be read, of a source that gives none
+                Definition::sourceMappingByHand($this->def->sourceType()) => 'EMPTIED',
+                ($r->detail === 'MARK_ONLY') && !$this->hasSettings()     => 'MARK_ONLY_NO_SETTINGS',
+                default                                                   => $r->detail,
+            }],
             'SAME'    => ['mapping_same', ''],
             'BUSY'    => ['mapping_busy', $r->detail],
             default   => ['mapping_refused', ...self::refused($r)],
@@ -102,7 +107,7 @@ final class DetailConfig
         [$code, $detail] = explode(':', $reason, 2) + ['', ''];
         return match (true) {
             $code === 'TRUNCATED'                                   => _m('The form did not arrive whole, so nothing was saved. The server takes at most %1 inputs of a form (max_input_vars of PHP), and a mapping of many rows has more - then the administrator of the server has to raise the limit. Otherwise reload the page and try again.', [(string) ini_get('max_input_vars')]),
-            ($code === 'DEFINITION') && ($detail === 'STORED')      => _m('The stored mapping cannot be read. Reset it from the source.'),
+            ($code === 'DEFINITION') && ($detail === 'STORED')      => _m('The stored mapping cannot be read. Reset it with the button below.'),
             $code === 'DEFINITION'                                  => _m('The form sent something it does not offer, so nothing was saved. Reload the page and try again.'),
             $code === 'NO_SLICE'                                    => Mapping::problemText('NO_SLICE'),
             ($code === 'MAPPING') && ($detail === 'KEY_BINS')       => _m('Where the key looks is not a choice of the form.'),
@@ -208,6 +213,7 @@ final class DetailConfig
             'mapping_reset'    => MsgOk(match ($reason) {
                 'MARK_ONLY'             => _m('The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again.'),
                 'MARK_ONLY_NO_SETTINGS' => _m('The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped.'),
+                'EMPTIED'               => _m('The mapping is empty again: set on this tab what fills the fields and what the items are matched by.'),
                 default                 => _m('The mapping is set again from the source. The next run reads the whole source again.'),
             }),
             'mapping_same'     => MsgOk(_m('The mapping is the same as the source gives - nothing changed.')),
@@ -339,7 +345,7 @@ final class DetailConfig
             return $fields;
         }
         $why = $this->manageWhy($change ? $type : null);
-        $byHand = Definition::sourceIs($type, MappingByHand::class);
+        $byHand = Definition::sourceMappingByHand($type);
         if ($change && $byHand) {
             $what    = _m('You are changing the source from %1 to %2. Saving ends the open run and empties the mapping: the new source gives none, it is set on the tab Mapping to fields.', [safe(Definition::sourceName($current)), safe(Definition::sourceName($type))]);
             $confirm = _m('Change the source? The open run ends and the mapping is emptied.');
@@ -499,7 +505,7 @@ final class DetailConfig
         $hasSource = isset(Registry::sources()[$this->def->sourceType()]);
         $manageWhy = $this->manageWhy(null);
         // a source that gives no mapping has nothing to reset it from
-        $byHand    = Definition::sourceIs($this->def->sourceType(), MappingByHand::class);
+        $byHand    = Definition::sourceMappingByHand($this->def->sourceType());
         $resetWhy  = $hasSource ? $manageWhy : DetailPage::reasonText('NO_SOURCE');
         $busy      = (($manageWhy === '') && $this->busy) ? ($this->busy)() : ['why' => '', 'goesOn' => false, 'where' => ''];
         $resetWhy  = ($resetWhy === '') ? $busy['why'] : $resetWhy;
@@ -528,14 +534,17 @@ final class DetailConfig
             }
             $html = (($origin === '') ? '' : '<p class="aa-import-origin">' . $origin . '</p>') . $this->mappingRowsHtml($mapping) . self::mappingFactsHtml($mapping, $keyBins);
         } catch (SourceRefused) {
-            $html = '<div class="aa-err">' . ($byHand ? _m('The mapping of the import cannot be read.') : _m('The mapping of the import cannot be read. Reset it from the source.')) . '</div>';
+            $unreadable = true;
+            $html       = '<div class="aa-err">' . ($byHand ? _m('The mapping of the import cannot be read. Reset it and set it again.') : _m('The mapping of the import cannot be read. Reset it from the source.')) . '</div>';
         }
-        if ($byHand) {
-            return DetailPage::section('mapping', _m('What the import fills the fields of the slice with'), $html, false);
-        }
-        $html .= '<form method="post" action="' . safe(DetailPage::urlOf($this->def, ['tab' => 'mapping'])) . '" class="aa-import-actions" data-aa-confirm="' . safe(self::resetConfirm()) . '">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping')
-            . DetailPage::button(_m('Reset mapping from the source'), $resetWhy, []) . DetailPage::whyHtml($resetWhy) . '</form>'
-            . '<p class="aa-import-sub">' . $this->resetHelp() . '</p>';
+        $form = fn(string $confirm, string $button): string => '<form method="post" action="' . safe(DetailPage::urlOf($this->def, ['tab' => 'mapping'])) . '" class="aa-import-actions" data-aa-confirm="' . safe($confirm) . '">'
+            . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping') . DetailPage::button($button, $resetWhy, []) . DetailPage::whyHtml($resetWhy) . '</form>';
+        $html .= match (true) {
+            !$byHand                 => $form(self::resetConfirm(), _m('Reset mapping from the source')) . '<p class="aa-import-sub">' . $this->resetHelp() . '</p>',
+            // a mapping set on the page has nothing to be reset from; one that cannot be read starts empty again
+            isset($unreadable)       => $form(_m('Reset the mapping? It cannot be read, so it starts empty and is set again on this tab.'), _m('Reset the mapping')),
+            default                  => '',
+        };
         return DetailPage::section('mapping', _m('What the import fills the fields of the slice with'), $html, false);
     }
 
@@ -557,7 +566,7 @@ final class DetailConfig
     private function hasSettings(): bool
     {
         $type = $this->def->sourceType();
-        return (Registry::declaredSettings($type) !== []) && !Definition::sourceIs($type, MappingByHand::class);
+        return (Registry::declaredSettings($type) !== []) && !Definition::sourceMappingByHand($type);
     }
 
     /** the form of the mapping over the slice of the import; null when the slice cannot be read

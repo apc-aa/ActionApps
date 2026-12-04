@@ -459,7 +459,7 @@ final class MappingEditor
         // a run that goes on leaves Save on: the page does not follow its end here, and a refused save keeps the form
         $goesOn = ($busy !== '') && ($off['goesOn'] ?? false);
         // a source that gives no mapping has nothing to reset it from
-        $reset  = !Definition::sourceIs($this->def->sourceType(), MappingByHand::class);
+        $reset  = !Definition::sourceMappingByHand($this->def->sourceType());
         $whys   = array_unique(array_filter([$busy, $dry ? ($off['dry'] ?? '') : '', $reset ? ($off['reset'] ?? '') : '']));
         $saveOff = $goesOn ? '' : $busy;
         $url  = DetailPage::urlOf($this->def, ['tab' => 'mapping']);

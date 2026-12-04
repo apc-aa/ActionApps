@@ -512,8 +512,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
         } catch (SourceRefused) {
             return _m('The mapping of the import is not valid.');
         }
-        // the key may come with the settings, which only a stored definition can have; no run starts without it
-        if (self::hasSettings((string) $this->source)) {
+        // the key comes later - with the settings or on the page of the import -, which only a stored
+        // definition can have; no run starts without it
+        if (self::hasSettings((string) $this->source) || self::sourceMappingByHand((string) $this->source)) {
             $problems = array_diff($problems, ['NO_KEY']);
         }
         if ($problems) {
@@ -541,11 +542,12 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'NOT_OF_SLICE' => _m('The import was not saved - it is not an import of this slice.'),
             'NO_SOURCE'    => _m('The import source is not available.'),
             'NO_MAPPING'   => _m('The import source did not give its mapping.'),
+            'BY_HAND'      => _m('The mapping of this import is set on this tab; its source gives none to reset it from.'),
             'MAPPING'      => ($detail === '') ? _m('The mapping of the import does not fit the slice.') : Mapping::problemsText($detail),
             'SETTINGS'     => ($detail === '') ? _m('A setting of the import source is not valid.') : _m('The setting "%1" of the import source is not valid.', [$detail]),
             'SLICE'        => ($detail === '') ? _m('The settings name a slice whose feeding you do not manage.') : _m('The setting "%1" names a slice whose feeding you do not manage.', [$detail]),
             'STALE'        => _m('The settings of the import changed meanwhile. Reload the page and set them again.'),
-            'DEFINITION'   => _m('The stored mapping of the import cannot be read. Reset it from the source.'),
+            'DEFINITION'   => _m('The stored mapping of the import cannot be read. Reset it on the tab Mapping to fields.'),
             default        => _m('The import source refused these settings.'),
         };
     }
@@ -620,6 +622,12 @@ final class Definition extends AA_Object implements InternalExpandInterface
     public static function sourceUploadable(string $type): bool
     {
         return self::sourceIs($type, Uploadable::class);
+    }
+
+    /** whether the mapping of the source of type $type is set on the page of the import - the source gives none */
+    public static function sourceMappingByHand(string $type): bool
+    {
+        return self::sourceIs($type, MappingByHand::class);
     }
 
     /** whether the source of type $type says its data are one stream - its pages then do not speak
@@ -1018,7 +1026,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
     {
         $refusal = '';
         try {
-            $settings = self::settingsOf(['settings' => $json]);
+            $settings = self::settingsOf(['source' => $type, 'settings' => $json]);
         } catch (SourceRefused) {
             // the settings section says the stored settings cannot be read
             return null;

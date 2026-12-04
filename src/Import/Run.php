@@ -253,7 +253,8 @@ class Run extends BatchRun
         return self::stores($this->mode(), $this->isDry());
     }
 
-    private static function stores(string $mode, bool $dry): bool
+    /** whether a run of mode $mode stores items: not a dry one, nor one that only asks the source */
+    public static function stores(string $mode, bool $dry): bool
     {
         return !$dry && !in_array($mode, self::SOURCE_ONLY_MODES, true);
     }
@@ -731,7 +732,7 @@ class Run extends BatchRun
             $deadline = min(static::microNow() + self::DECIDE_SECONDS, (float) $this->lease - 30);
             $budget   = new BatchBudget($deadline, 0, 0, static::microNow(...));
             $ctx      = $this->context($source, $budget);
-            $check    = $source->check($ctx);
+            $check    = $this->checkOf($source, $ctx);
             if (!$check->ok) {
                 // its code tells the cause (an expired token: AUTH), the last try only how it failed
                 throw new BatchFailed($check->code, 'check', $check->detail);
@@ -1048,7 +1049,7 @@ class Run extends BatchRun
         if ($source instanceof Checkable) {
             $first = false;
             try {
-                $check = ($source instanceof ColumnsCheckable) ? $source->checkColumns($ctx, $this->copiedColumns()) : $source->check($ctx);
+                $check = $this->checkOf($source, $ctx);
             } catch (SourceRefused $e) {
                 $check = new CheckResult(false, $e->reason, '', $e->detail);
             }
@@ -1376,15 +1377,19 @@ class Run extends BatchRun
         $pos['fp']        = $grabber->fingerprint();
     }
 
-    /** @return list<string> the columns the mapping of the snapshot copies; none of one that cannot be
-     *  read - the run then stops on it, not on the check */
-    private function copiedColumns(): array
+    /** The check of the source; one that looks at columns is told those the mapping of the snapshot
+     *  copies - none of a mapping that cannot be read: the run then stops on it, not on the check. */
+    private function checkOf(Checkable $source, Context $ctx): CheckResult
     {
-        try {
-            return Definition::mappingOf($this->snapshot())->copiedColumns();
-        } catch (SourceRefused) {
-            return [];
+        if (!($source instanceof ColumnsCheckable)) {
+            return $source->check($ctx);
         }
+        try {
+            $columns = Definition::mappingOf($this->snapshot())->copiedColumns();
+        } catch (SourceRefused) {
+            $columns = [];
+        }
+        return $source->checkColumns($ctx, $columns);
     }
 
     /** the mapping of the snapshot, refused as a whole when it does not fit the slice - not item by item */
@@ -1395,7 +1400,7 @@ class Run extends BatchRun
         } catch (SourceRefused) {
             throw new BatchFailed('DEFINITION', 'mapping');
         }
-        $problems = $mapping->runProblems($this->targetSlice(), $this->isDry());
+        $problems = $mapping->runProblems($this->targetSlice(), $this->storesItems());
         if ($problems) {
             throw new BatchFailed('DEFINITION', implode(' ', $problems));
         }
