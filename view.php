@@ -130,6 +130,9 @@ if ($convertto) {
 $cache_key = get_hash($view_param, PageCache::globalKeyArray(), $GLOBALS['apc_state']['xpage']);
 
 $nocache = (int) ($nocache ?? 0);   // a non-numeric string or an array from the request makes `&` throw a TypeError
+if (AA_Stringexpand_Alerts::actsOn($_GET)) {
+    $nocache |= 1;   // the key leaves these parameters out - the cached page would skip the action
+}
 if ($nocache & 2) {  // nocache=2 or nocache=3, ... - second bit set
     AA_Stringexpand::switchCacheOff();
 }

@@ -9549,6 +9549,15 @@ class AA_Stringexpand_Filelink extends AA_Stringexpand {
  */
 class AA_Stringexpand_Alerts  extends AA_Stringexpand_Nevercache {
 
+    /** Whether the request asks {alerts} to act (confirm an e-mail, unsubscribe). A page whose cache key
+     *  does not hold these parameters (view.php) must then skip the cache: a stored page would be served
+     *  without the action, and the answer would be stored as the page of everyone.
+     *  @param array $get $_GET
+     */
+    public static function actsOn(array $get): bool {
+        return (($get['aw'] ?? '') !== '') || (($get['au'] ?? '') !== '');
+    }
+
     /** expand function
      * @param $module_id - alerts module id
      * @return string
@@ -9563,9 +9572,13 @@ class AA_Stringexpand_Alerts  extends AA_Stringexpand_Nevercache {
             return '';
         }
         $reader_slice_id = $collectionprop['slice_id'];
-        if ($_GET["aw"] && confirm_email($reader_slice_id, $_GET["aw"])) {
-            return '<div class="aa-ok">'._m('E-mail confirmed.').'</div>';
-            // @todo get messages from alerts module
+        if (($_GET['aw'] ?? '') !== '') {
+            // as unsubscribe_request(): the answer is the page of this reader only
+            AA::Pagecache()->switchCacheNostore();
+            if (confirm_email($reader_slice_id, $_GET['aw'])) {
+                return '<div class="aa-ok">'._m('E-mail confirmed.').'</div>';
+                // @todo get messages from alerts module
+            }
         }
         if ($_GET['au'] ?? '') {
             $unsubscribed = unsubscribe_request($reader_slice_id, $_GET['au'], $_GET['c'] ?? '', $_GET[ALERTS_ONE_CLICK_PARAM] ?? '', $_SERVER, $_POST);
