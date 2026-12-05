@@ -432,8 +432,9 @@ final class MappingEditor
         $suggest = (($posted === []) && ($error === '') && !$stale) ? $this->suggested($mapping) : [];
         // a form shown again with what was typed differs from the saved mapping already; else the script shows the reminder at the first change
         $pristine = ($posted === []) && ($error === '') && !$stale && ($suggest === []);
-        $in     = ($suggest !== []) ? $suggest : (is_array($posted['m'] ?? null) ? $posted['m'] : []);
-        $rows   = $this->rowFields($mapping, ($suggest !== []) ? ['m' => $suggest] : $posted);
+        $shown  = ($suggest !== []) ? ['m' => $suggest] : $posted;
+        $in     = is_array($shown['m'] ?? null) ? $shown['m'] : [];
+        $rows   = $this->rowFields($mapping, $shown);
         $stored = [];
         foreach ($mapping->rows as $row) {
             $stored[$row['to']] ??= $row;

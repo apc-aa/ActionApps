@@ -42,19 +42,11 @@ final class MappingSuggest
         'year'         => ['rok'],
     ];
 
-    private const ACCENTS = [
-        'á' => 'a', 'ä' => 'a', 'à' => 'a', 'â' => 'a', 'ã' => 'a', 'å' => 'a', 'č' => 'c', 'ć' => 'c', 'ç' => 'c', 'ď' => 'd',
-        'é' => 'e', 'ě' => 'e', 'ë' => 'e', 'è' => 'e', 'ê' => 'e', 'í' => 'i', 'ï' => 'i', 'ì' => 'i', 'î' => 'i', 'ľ' => 'l',
-        'ĺ' => 'l', 'ł' => 'l', 'ň' => 'n', 'ñ' => 'n', 'ń' => 'n', 'ó' => 'o', 'ö' => 'o', 'ô' => 'o', 'ò' => 'o', 'õ' => 'o',
-        'ø' => 'o', 'ř' => 'r', 'ŕ' => 'r', 'š' => 's', 'ś' => 's', 'ß' => 'ss', 'ť' => 't', 'ú' => 'u', 'ů' => 'u', 'ü' => 'u',
-        'ù' => 'u', 'û' => 'u', 'ý' => 'y', 'ÿ' => 'y', 'ž' => 'z', 'ź' => 'z', 'ż' => 'z',
-    ];
-
     /** a date written so that it reads one way only: 2026-12-01, with a time, with a zone (RFC 3339), or 1.12.2026 with a
      *  time - not 1/12/2026, which PHP reads as the 12th of January */
     private const DATE = '/^(\d{4}-\d{2}-\d{2}([ T]\d{1,2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?|\d{1,2}\.\d{1,2}\.\d{4}( \d{1,2}:\d{2}(:\d{2})?)?)\z/';
 
-    /** seconds since 1970 of a day between 2001 and 2286 - not a year, nor a date written 20261201 */
+    /** seconds since 1970 of a day from 1973 on - not a year, nor a date written 20261201 */
     private const TIMESTAMP = '/^\d{9,10}\z/';
 
     /**
@@ -72,25 +64,25 @@ final class MappingSuggest
         foreach ($columns as $column => $values) {
             $free[] = ['name' => (string) $column, 'norm' => self::norm((string) $column), 'values' => $values];
         }
-        // the surest match first, over all fields: a column called as a later field must not go to an earlier one by a weaker rule
-        $rules = [
-            static fn(string $id, array $f, string $col, string $norm): bool => $col === $id,
-            static fn(string $id, array $f, string $col, string $norm): bool => ($norm !== '') && ($norm === self::norm($f['name'])),
-            static fn(string $id, array $f, string $col, string $norm): bool => ($norm !== '') && ($norm === self::norm(self::idWords($id))),
-            static fn(string $id, array $f, string $col, string $norm): bool => in_array($norm, self::WORDS[self::base($id)] ?? [], true),
-        ];
+        // what a column may be called to fill the field, the surest first: its id, its name, its id without the dots, a usual word
+        $names = [];
+        foreach ($fields as $id => $field) {
+            $id         = (string) $id;
+            $names[$id] = [[$id], [self::norm($field['name'])], [self::norm(self::idWords($id))], self::WORDS[self::base($id)] ?? []];
+        }
+        // one way of naming over all fields before the next: a column called as a later field must not go to an earlier one by a weaker match
         $rows = [];
-        foreach ($rules as $rule) {
-            foreach ($fields as $id => $field) {
-                $id = (string) $id;
+        foreach ([0, 1, 2, 3] as $tier) {
+            foreach ($names as $id => $tiers) {
                 if (isset($rows[$id])) {
                     continue;
                 }
                 foreach ($free as $i => $column) {
-                    if (!$rule($id, $field, $column['name'], $column['norm'])) {
+                    $called = ($tier === 0) ? $column['name'] : $column['norm'];
+                    if (($called === '') || !in_array($called, $tiers[$tier], true)) {
                         continue;
                     }
-                    $row = $field['date'] ? self::dateRow($column['name'], $column['values']) : ['kind' => 'column', 'col' => $column['name'], 'expr' => ''];
+                    $row = $fields[$id]['date'] ? self::dateRow($column['name'], $column['values']) : ['kind' => 'column', 'col' => $column['name'], 'expr' => ''];
                     // a column that gives the field no row stays free for another field
                     if (($row !== null) && in_array($row['kind'], $kinds, true)) {
                         $rows[$id] = $row;
@@ -101,7 +93,7 @@ final class MappingSuggest
             }
         }
         // in the order of the slice
-        return array_intersect_key(array_replace(array_fill_keys(array_map('strval', array_keys($fields)), null), $rows), $rows);
+        return array_replace(array_intersect_key($names, $rows), $rows);
     }
 
     /**
@@ -140,6 +132,8 @@ final class MappingSuggest
     /** lower case, no accents, letters and digits of any script only: "Datum zveřejnění" => "datumzverejneni" */
     private static function norm(string $name): string
     {
-        return (string) preg_replace('/[^\p{L}\p{N}]+/u', '', strtr(mb_strtolower($name, 'UTF-8'), self::ACCENTS));
+        $plain = \Normalizer::normalize(mb_strtolower($name, 'UTF-8'), \Normalizer::FORM_D);
+        // false = not UTF-8: such a name matches nothing
+        return ($plain === false) ? '' : (string) preg_replace(['/\p{Mn}+/u', '/[^\p{L}\p{N}]+/u'], '', $plain);
     }
 }
