@@ -214,6 +214,7 @@ final class TxtTest extends TestCase
             'windows-1250'            => ['windows-1250', "<p>P\xF8\xEDli\xB9\xA0 \x9Elu\x9Dou\xE8k\xFD &scaron; &#8222;x&ldquo;</p>", "P\xF8\xEDli\xB9 \x9Elu\x9Dou\xE8k\xFD \x9A \x84x\x93"],
             'iso-8859-1'              => ['iso-8859-1', "caf\xE9 &eacute; &amp; &copy;", "caf\xE9 \xE9 &amp; \xA9"],
             'EUC-JP'                  => ['EUC-JP', "\xC6\xFC\xCB\xDC &#26085;", "\xC6\xFC\xCB\xDC \xC6\xFC"],
+            'C1 byte is no space'     => ['iso-8859-1', "V\xEDce\x85  a &hellip;", "V\xEDce\x85 a &#8230;"],
             'missing in the charset'  => ['windows-1250', "\xE8 &#9786; &hearts;", "\xE8 &#9786; &#9829;"],
             'no look-alike of markup' => ['iso-8859-1', '&#65308;b&#65310; &ldquo;x&rdquo; &#8243;', '&#65308;b&#65310; &#8220;x&#8221; &#8243;'],
             'syntax as entities'      => ['windows-1250', "\xE8 &#123;a&#125; _&#35;HEADLINE _#HEAD&#76;INE", "\xE8 &#123;a&#125; _&#35;HEADLINE _&#35;HEADLINE"],

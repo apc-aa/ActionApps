@@ -112,8 +112,10 @@ class Txt
         // strip_tags() leaves no NUL byte and no entity decodes to one: NUL marks the braces typed in the text
         $text = str_replace(['{', '}'], ["\0{", "\0}"], strip_tags($text));
         $text = str_replace("\u{a0}", ' ', html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        // byte 0x85 of an iso-8859 page is U+0085, a space for /u - but the browser shows it as the ellipsis of windows-1252
+        $space = ($utf === null) ? '/\s+/u' : '/[^\S\x{85}]+/u';
         // the /u pattern refuses invalid UTF-8 - the text must not get lost for that
-        $text = trim(preg_replace('/\s+/u', ' ', $text) ?? preg_replace('/\s+/', ' ', $text) ?? $text, ' ');
+        $text = trim(preg_replace($space, ' ', $text) ?? preg_replace('/\s+/', ' ', $text) ?? $text, ' ');
         $text = strtr(self::safe($text), ["\0{" => '{', "\0}" => '}', '{' => '&#123;', '}' => '&#125;']);
         if ($utf !== null) {
             $text = self::utf8ToCharset($text, $charset);
@@ -142,10 +144,14 @@ class Txt
      *  Not iconv //TRANSLIT: it writes '<' for a full-width '<' and '"' for a typographic quote - into an escaped text. */
     private static function utf8ToCharset(string $text, string $charset): string
     {
-        return preg_replace_callback('/[^\x00-\x7F]/u', static function (array $m) use ($charset): string {
-            $char = @iconv('UTF-8', $charset, $m[0]);
-            // only bytes above ASCII may come in: no charset may slip a markup character into the text
-            return is_string($char) && preg_match('/^[\x80-\xFF]+$/', $char) ? $char : '&#' . mb_ord($m[0], 'UTF-8') . ';';
+        static $known = [];    // iconv once for a character, not for each one of every text
+        return preg_replace_callback('/[^\x00-\x7F]/u', static function (array $m) use ($charset, &$known): string {
+            if (!isset($known[$charset][$m[0]])) {
+                $char = @iconv('UTF-8', $charset, $m[0]);
+                // only bytes above ASCII may come in: no charset may slip a markup character into the text
+                $known[$charset][$m[0]] = is_string($char) && preg_match('/^[\x80-\xFF]+$/', $char) ? $char : '&#' . mb_ord($m[0], 'UTF-8') . ';';
+            }
+            return $known[$charset][$m[0]];
         }, $text) ?? $text;
     }
 

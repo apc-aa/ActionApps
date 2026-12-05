@@ -2650,7 +2650,8 @@ class AA_Stringexpand_Safetext extends AA_Stringexpand_Nevercache {
      */
     function expand($text=''): string
     {
-        return Txt::htmlToSafeText((string)$text, (string)AA::$encoding);
+        // the charset the page is sent in - the same one as its Content-Type header names
+        return Txt::htmlToSafeText((string)$text, (string)(AA::$encoding ?: Langs::getCharset()));
     }
 }
 

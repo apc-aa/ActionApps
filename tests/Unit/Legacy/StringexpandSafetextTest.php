@@ -25,6 +25,9 @@ final class StringexpandSafetextTest extends TestCase
         } finally {
             restore_error_handler();
         }
+        if (!defined('DEFAULT_LANG_INCLUDE')) {   // the charset of a page which sets none is the one of its language
+            define('DEFAULT_LANG_INCLUDE', 'en-utf8_news_lang.php');
+        }
     }
 
     private static function safetext(string $text): string
@@ -86,15 +89,25 @@ final class StringexpandSafetextTest extends TestCase
         );
     }
 
-    /** as the other commands, {safetext} writes the charset of the page: the entity must not come out as UTF-8 */
-    public function test_expand_onAPageInAnotherCharset_staysInIt(): void
+    /** @return array<string, array{?string, ?string}> */
+    public static function pagesInWindows1250(): array
     {
-        $before = \AA::$encoding;
-        \AA::$encoding = 'windows-1250';
+        return [
+            'site module page, charset of the module'              => ['windows-1250', 'en-utf8'],
+            'view.php or slice.php, charset of the bound language' => [null, 'cz'],
+        ];
+    }
+
+    /** as the other commands, {safetext} writes the charset of the page: the entity must not come out as UTF-8 */
+    #[DataProvider('pagesInWindows1250')]
+    public function test_expand_onAPageInAnotherCharset_staysInIt(?string $encoding, ?string $lang): void
+    {
+        $before = [\AA::$encoding, $GLOBALS['mgettext_lang'] ?? null];
+        [\AA::$encoding, $GLOBALS['mgettext_lang']] = [$encoding, $lang];
         try {
             $this->assertSame("P\xF8\xEDli\xB9 \x9A &#9786; _&#35;HEADLINE", self::safetext("<b>P\xF8\xEDli\xB9</b>&nbsp;&scaron; &#9786; _&#35;HEADLINE"));
         } finally {
-            \AA::$encoding = $before;
+            [\AA::$encoding, $GLOBALS['mgettext_lang']] = $before;
         }
     }
 
