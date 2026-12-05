@@ -118,12 +118,16 @@ class Txt
         if ($utf !== null) {
             $text = self::utf8ToCharset($text, $charset);
         }
-        // an alias is '_#' and the 8 bytes after it; decoding or a dropped tag can put one together ("_#HEAD&#76;INE")
-        return preg_replace_callback(
-            '/_#(?=(.{0,8}))/s',
-            static fn(array $m): string => strlen($m[1]) === 8 && str_contains($html, '_#' . $m[1]) ? '_#' : '_&#35;',
-            $text,
-        ) ?? self::aliasesAsText($text);
+        // an alias is '_#' and the 8 bytes after it; decoding or a dropped tag can put one together ("_#HEAD&#76;INE").
+        // From the end: the 8 bytes are judged as they will be printed, with every '_#' after it rewritten already.
+        $parts = explode('_#', $text);
+        $after = '';
+        for ($i = count($parts) - 1; $i > 0; $i--) {
+            $name      = substr($parts[$i] . $after, 0, 8);
+            $parts[$i] = ((strlen($name) === 8 && str_contains($html, '_#' . $name)) ? '_#' : '_&#35;') . $parts[$i];
+            $after     = substr($parts[$i] . $after, 0, 8);
+        }
+        return implode('', $parts);
     }
 
     /** $text in UTF-8, or null when it is not a text of $charset or the conversion would change its ASCII bytes

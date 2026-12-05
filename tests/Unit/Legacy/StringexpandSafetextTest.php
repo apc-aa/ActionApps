@@ -106,6 +106,7 @@ final class StringexpandSafetextTest extends TestCase
             'alias, expanded again'  => ['_&#35;FULLTEXT', '{foreach:{safetext:{q}}:[_#1]}', '[_&#35;FULLTEXT]'],
             'alias, entity inside'   => ['_#FULL&#84;EXT', '<m c="{safetext:{q}}">', '<m c="_&#35;FULLTEXT">'],
             'alias, around a tag'    => ['_<b></b>#FULLTEXT', '<m c="{safetext:{q}}">', '<m c="_&#35;FULLTEXT">'],
+            'alias, made by the one dropped behind it' => ['_#X_#ABCDE', '<m c="{safetext:{q}}">', '<m c="_&#35;X_&#35;ABCDE">'],
             'alias, around a NUL'    => ["_#FULL\0TEXT", '{foreach:{safetext:{q}}:[_#1]}', '[_&#35;FULLTEXT]'],
             'command, in an attribute' => ['&#123;now&#125;', '<m c="{safetext:{q}}">', '<m c="&#123;now&#125;">'],
             'command, expanded again'  => ['&#123;now&#125;', '{foreach:{safetext:{q}}:[_#1]}', '[&#123;now&#125;]'],
@@ -117,7 +118,9 @@ final class StringexpandSafetextTest extends TestCase
     #[DataProvider('urlValues')]
     public function test_expand_ofAUrlValue_bringsNoTemplateCode(string $value, string $template, string $expected): void
     {
-        $aliases = (new \AA_Aliases())->addAlias(new \AA_Alias('_#FULLTEXT', 'f_h', 'full_text.......'));
+        // als[X_&#35;A] of the URL makes an alias of any name (AA_View::getAliasesFromUrl())
+        $aliases = (new \AA_Aliases())->addAlias(new \AA_Alias('_#FULLTEXT', 'f_h', 'full_text.......'))
+            ->addAlias(new \AA_Alias('_#X_&#35;A', 'f_h', 'full_text.......'));
         $item    = new \AA_Item([
             'id..............' => [['value' => md5('x'), 'flag' => 0]],
             'full_text.......' => [['value' => 'MARK"', 'flag' => 1]],
