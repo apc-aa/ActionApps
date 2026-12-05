@@ -164,35 +164,45 @@ final class TxtTest extends TestCase
         );
     }
 
-    // --- htmlToText(): the text of an HTML fragment on one line, not escaped ---
+    // --- htmlToSafeText(): the text of an HTML fragment on one line, escaped once ---
 
     /** @return array<string, array{string, string}> */
     public static function htmlFragments(): array
     {
         return [
-            'plain text'           => ['Tom & Jerry', 'Tom & Jerry'],
-            'tags'                 => ['<a href="x">Tom</a> <b>&amp;</b> Jerry', 'Tom & Jerry'],
-            'entities'             => ['&quot;A&quot;&nbsp;&lt;b&gt; &#39;c&#39; &euro;', '"A" <b> \'c\' €'],
+            'plain text'           => ['Tom & Jerry', 'Tom &amp; Jerry'],
+            'tags'                 => ['<a href="x">Tom</a> <b>&amp;</b> Jerry', 'Tom &amp; Jerry'],
+            'entities'             => ['&quot;A&quot;&nbsp;&lt;b&gt; &#39;c&#39; &euro;', '&quot;A&quot; &lt;b&gt; &apos;c&apos; €'],
             'blocks become spaces' => ['<p>one</p><p>two</p><ul><li>three</li><li>four</li></ul>five<br>six', 'one two three four five six'],
+            'more blocks'          => ['<select><option>A</option><option>B</option></select>a<img src=x alt="Foto">b', 'A B a b'],
             'inline keeps a word'  => ['<strong>N</strong>ázev H<sub>2</sub>O', 'Název H2O'],
             'whitespace'           => ["  a \n\t b\u{a0}\u{a0}c  ", 'a b c'],
             'script and style'     => ['a<style>p {color: red}</style><script>alert("x")</script>b <!-- c --> d', 'a b d'],
-            'lone less-than'       => ['5 < 6 & 7 > 3', '5 < 6 & 7 > 3'],
-            'escaped twice'        => ['&amp;quot;x&amp;quot;', '&quot;x&quot;'],
+            'lone less-than'       => ['5 < 6 & 7 > 3', '5 &lt; 6 &amp; 7 &gt; 3'],
+            'less-than, no tag'    => ['<100 Kč <<Akce>> I <3', '&lt;100 Kč &lt;&gt; I &lt;3'],
+            'escaped twice'        => ['&amp;quot;x&amp;quot;', '&amp;quot;x&amp;quot;'],
+            'typed syntax stays'   => ['{a} _#HEADLINE {b}', '{a} _#HEADLINE {b}'],
+            'syntax as entities'   => ['&#123;a&rbrace; _&num;HEADLINE &#x5f;#B', '&#123;a&#125; _&#35;HEADLINE _&#35;B'],
+            'tag between _ and #'  => ['_<b></b>#HEADLINE _<!---->#HEADLINE', '_&#35;HEADLINE _&#35;HEADLINE'],
+            'entity in the alias'  => ['_#HEAD&#76;INE _#&#72;EADLINE', '_&#35;HEADLINE _&#35;HEADLINE'],
+            'alias in an alias'    => ['_#ABC_#HEA&#68;LINE', '_#ABC_&#35;HEADLINE'],
+            'NUL in the alias'     => ["_\0#HEADLINE _#HEAD\0LINE", '_&#35;HEADLINE _&#35;HEADLINE'],
+            'short alias'          => ['a _#HEAD', 'a _&#35;HEAD'],
+            'NUL typed or entity'  => ["\0&#123;a _\0&#35;B &#0;&#125; &#x0;&#123;", '&#123;a _&#35;B &amp;#0;&#125; &amp;#x0;&#123;'],
             'empty'                => ['', ''],
         ];
     }
 
     #[DataProvider('htmlFragments')]
-    public function test_htmlToText_givesOneLineOfPlainText(string $html, string $expected): void
+    public function test_htmlToSafeText_givesOneEscapedLine(string $html, string $expected): void
     {
-        $this->assertSame($expected, Txt::htmlToText($html));
+        $this->assertSame($expected, Txt::htmlToSafeText($html));
     }
 
-    public function test_htmlToText_keepsTextWhichIsNotUtf8(): void
+    public function test_htmlToSafeText_keepsTextWhichIsNotUtf8(): void
     {
         // windows-1250 bytes: the /u whitespace pattern refuses them, the text must survive
-        $this->assertSame("P\xF8\xEDli\xB9 \x9Elu\x9Doud\xFD", Txt::htmlToText("<p>P\xF8\xEDli\xB9  \x9Elu\x9Doud\xFD</p>"));
+        $this->assertSame("P\xF8\xEDli\xB9 \x9Elu\x9Doud\xFD", Txt::htmlToSafeText("<p>P\xF8\xEDli\xB9  \x9Elu\x9Doud\xFD</p>"));
     }
 
     public function test_safe_preserves_multibyte_passthrough(): void

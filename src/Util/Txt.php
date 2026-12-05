@@ -94,15 +94,28 @@ class Txt
         return htmlspecialchars((string) ($var ?? ''), ENT_QUOTES | ENT_SUBSTITUTE | ENT_XML1, 'UTF-8');
     }
 
-    /** The text of an HTML fragment on one line: no tags, entities decoded, whitespace collapsed. Not escaped. */
-    public static function htmlToText(string $html): string
+    /** Text of an HTML fragment for <title> or an attribute: no tags, entities decoded (to UTF-8), one line, escaped once.
+     *  The value must not bring template code in: a '{' or '}' which only an entity spelled stays an entity,
+     *  and so does the '_#' of an alias which the value does not spell itself, letter by letter. */
+    public static function htmlToSafeText(string $html): string
     {
-        $html = preg_replace('~<(script|style)\b.*?(?:</\1\s*>|\z)~is', ' ', $html) ?? $html;
+        $text = preg_replace('~<(script|style)\b.*?(?:</\1\s*>|\z)~is', ' ', $html) ?? $html;
         // a tag which breaks the line stands for a space (<p>a</p><p>b</p> is not "ab"), <b>N</b>ame stays one word
-        $html = preg_replace('~<(?=/?(?:br|p|div|li|ul|ol|h[1-6]|tr|td|th|table|blockquote|hr|dt|dd|pre|section|article|header|footer|figure|figcaption)\b)~i', ' <', $html) ?? $html;
-        $text = str_replace("\u{a0}", ' ', html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        $text = preg_replace('~<(?=/?(?:br|p|div|li|ul|ol|dl|dt|dd|h[1-6]|table|caption|tr|td|th|blockquote|hr|pre|img|option|address|section|article|header|footer|nav|aside|main|figure|figcaption|details|summary)\b)~i', ' <', $text) ?? $text;
+        // '<' which starts no tag is text ("<100", "I <3"): strip_tags() would drop the rest of the value
+        $text = preg_replace('~<(?![a-z/!?])~i', '&lt;', $text) ?? $text;
+        // strip_tags() leaves no NUL byte and no entity decodes to one: NUL marks the braces typed in the text
+        $text = str_replace(['{', '}'], ["\0{", "\0}"], strip_tags($text));
+        $text = str_replace("\u{a0}", ' ', html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         // the /u pattern refuses invalid UTF-8 - the text must not get lost for that
-        return trim(preg_replace('/\s+/u', ' ', $text) ?? preg_replace('/\s+/', ' ', $text) ?? $text);
+        $text = trim(preg_replace('/\s+/u', ' ', $text) ?? preg_replace('/\s+/', ' ', $text) ?? $text, ' ');
+        $text = strtr(self::safe($text), ["\0{" => '{', "\0}" => '}', '{' => '&#123;', '}' => '&#125;']);
+        // an alias is '_#' and the 8 bytes after it; decoding or a dropped tag can put one together ("_#HEAD&#76;INE")
+        return preg_replace_callback(
+            '/_#(?=(.{0,8}))/s',
+            static fn(array $m): string => strlen($m[1]) === 8 && str_contains($html, '_#' . $m[1]) ? '_#' : '_&#35;',
+            $text,
+        ) ?? self::aliasesAsText($text);
     }
 
     /** HTML in which no enclosing template substitutes an _#ALIAS - the browser shows '_#' again

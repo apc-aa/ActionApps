@@ -43,6 +43,13 @@ final class StringexpandSafetextTest extends TestCase
             'multi-line by f_t' => ["první<br />\ndruhý", 'první druhý'],
             'escaped tag stays' => ['a &lt;b&gt; c', 'a &lt;b&gt; c'],
             'attribute breaker' => ['x" onmouseover="alert(1)', 'x&quot; onmouseover=&quot;alert(1)'],
+            'less-than is text' => ['Ceny <100 Kč, I <3 Praha, a<b', 'Ceny &lt;100 Kč, I &lt;3 Praha, a'],
+            'typed braces stay' => ['{a} b _#HEADLINE c {d}', '{a} b _#HEADLINE c {d}'],
+            'typed alias stays' => ['_#HEADLINE b _#ABSTRACT', '_#HEADLINE b _#ABSTRACT'],
+            'brace as entity'   => ['&#123;now&#125; a &lbrace;now&rcub;', '&#123;now&#125; a &#123;now&#125;'],
+            'alias as entity'   => ['_&#35;HEADLINE &#95;#HEADLINE &lowbar;&num;HEADLINE _#HEAD&#76;INE', '_&#35;HEADLINE _&#35;HEADLINE _&#35;HEADLINE _&#35;HEADLINE'],
+            'NUL marks nothing' => ["_\0&#35;HEADLINE \0&#123;now&#125;\0", '_&#35;HEADLINE &#123;now&#125;'],
+            'not UTF-8'         => ["P\xF8\xEDli\xB9  \x9Elu\x9Doud\xFD &#123;now&#125;", "P\xF8\xEDli\xB9 \x9Elu\x9Doud\xFD &#123;now&#125;"],
             'empty'             => ['', ''],
         ];
     }
@@ -62,7 +69,7 @@ final class StringexpandSafetextTest extends TestCase
     #[DataProvider('values')]
     public function test_expand_neverLeavesMarkupCharacters(string $text): void
     {
-        $this->assertDoesNotMatchRegularExpression('/[<>"\']/', self::safetext($text));
+        $this->assertDoesNotMatchRegularExpression('/[<>"\'\0]/', self::safetext($text));
     }
 
     /** the template is expanded as a whole: the alias is escaped by f_t before {safetext} gets it */
@@ -77,5 +84,38 @@ final class StringexpandSafetextTest extends TestCase
             '<meta name="description" content="Kniha &quot;Válka&quot; &amp; mír - Web">',
             \AA::Un('<meta name="description" content="{safetext:{_#HEADLINE}} - Web">', '', $item),
         );
+    }
+
+    /** @return array<string, array{string, string, string}> */
+    public static function urlValues(): array
+    {
+        return [
+            'alias, in an attribute' => ['_&#35;FULLTEXT', '<m c="{safetext:{q}}">', '<m c="_&#35;FULLTEXT">'],
+            'alias, expanded again'  => ['_&#35;FULLTEXT', '{foreach:{safetext:{q}}:[_#1]}', '[_&#35;FULLTEXT]'],
+            'alias, entity inside'   => ['_#FULL&#84;EXT', '<m c="{safetext:{q}}">', '<m c="_&#35;FULLTEXT">'],
+            'alias, around a tag'    => ['_<b></b>#FULLTEXT', '<m c="{safetext:{q}}">', '<m c="_&#35;FULLTEXT">'],
+            'alias, around a NUL'    => ["_#FULL\0TEXT", '{foreach:{safetext:{q}}:[_#1]}', '[_&#35;FULLTEXT]'],
+            'command, in an attribute' => ['&#123;now&#125;', '<m c="{safetext:{q}}">', '<m c="&#123;now&#125;">'],
+            'command, expanded again'  => ['&#123;now&#125;', '{foreach:{safetext:{q}}:[_#1]}', '[&#123;now&#125;]'],
+            'command, in {expand}'     => ['&#123;now&#125;', '{expand:{safetext:{q}}}', '&#123;now&#125;'],
+        ];
+    }
+
+    /** a value from the URL spells template syntax as entities: decoding must not make it work */
+    #[DataProvider('urlValues')]
+    public function test_expand_ofAUrlValue_bringsNoTemplateCode(string $value, string $template, string $expected): void
+    {
+        $aliases = (new \AA_Aliases())->addAlias(new \AA_Alias('_#FULLTEXT', 'f_h', 'full_text.......'));
+        $item    = new \AA_Item([
+            'id..............' => [['value' => md5('x'), 'flag' => 0]],
+            'full_text.......' => [['value' => 'MARK"', 'flag' => 1]],
+        ], $aliases);
+        $before = $GLOBALS['als'] ?? null;
+        $GLOBALS['als'] = ['q' => $value];
+        try {
+            $this->assertSame($expected, \AA::Un($template, '', $item));
+        } finally {
+            $GLOBALS['als'] = $before;
+        }
     }
 }

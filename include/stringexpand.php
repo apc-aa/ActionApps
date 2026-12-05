@@ -2649,7 +2649,7 @@ class AA_Stringexpand_Safetext extends AA_Stringexpand_Nevercache {
      */
     function expand($text=''): string
     {
-        return safe(Txt::htmlToText((string)$text));
+        return Txt::htmlToSafeText((string)$text);
     }
 }
 
