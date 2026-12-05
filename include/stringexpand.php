@@ -2620,8 +2620,9 @@ class AA_Stringexpand_Xmlfield extends AA_Stringexpand_Nevercache {
     }
 }
 
-/** Escapes the HTML special chars (>,<,&,...) and also prevents to double_encode
- *  already encoded entities (like &amp;quote;) - as opposite to {htmlspecialchars}
+/** Escapes the HTML special chars (>,<,&,...).
+ *  An entity already in the text is escaped again (&quot; -> &amp;quot;): onclick="f({safe:{jsonstring:...}})"
+ *  relies on it. For a text which may be escaped already (an alias in <title> or content="") use {safetext}.
  */
 class AA_Stringexpand_Safe extends AA_Stringexpand_Nevercache {
     // Never cached (extends AA_Stringexpand_Nevercache)
@@ -2633,6 +2634,22 @@ class AA_Stringexpand_Safe extends AA_Stringexpand_Nevercache {
     function expand($text=''): string
     {
         return safe($text);
+    }
+}
+
+/** Text of a value for <title>, content="..." or alt="...": no tags, escaped exactly once.
+ *  The same result for an alias which returns escaped text, for a raw value and for an HTML field:
+ *    <meta name="description" content="{safetext:{_#ABSTRACT}}">
+ *  Not for JS or JSON in an attribute - there the entities must stay: {safe:{jsonstring:...}}
+ */
+class AA_Stringexpand_Safetext extends AA_Stringexpand_Nevercache {
+    /** expand function
+     * @param $text string - text or HTML, escaped or not
+     * @return string
+     */
+    function expand($text=''): string
+    {
+        return safe(Txt::htmlToText((string)$text));
     }
 }
 

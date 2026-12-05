@@ -164,6 +164,37 @@ final class TxtTest extends TestCase
         );
     }
 
+    // --- htmlToText(): the text of an HTML fragment on one line, not escaped ---
+
+    /** @return array<string, array{string, string}> */
+    public static function htmlFragments(): array
+    {
+        return [
+            'plain text'           => ['Tom & Jerry', 'Tom & Jerry'],
+            'tags'                 => ['<a href="x">Tom</a> <b>&amp;</b> Jerry', 'Tom & Jerry'],
+            'entities'             => ['&quot;A&quot;&nbsp;&lt;b&gt; &#39;c&#39; &euro;', '"A" <b> \'c\' €'],
+            'blocks become spaces' => ['<p>one</p><p>two</p><ul><li>three</li><li>four</li></ul>five<br>six', 'one two three four five six'],
+            'inline keeps a word'  => ['<strong>N</strong>ázev H<sub>2</sub>O', 'Název H2O'],
+            'whitespace'           => ["  a \n\t b\u{a0}\u{a0}c  ", 'a b c'],
+            'script and style'     => ['a<style>p {color: red}</style><script>alert("x")</script>b <!-- c --> d', 'a b d'],
+            'lone less-than'       => ['5 < 6 & 7 > 3', '5 < 6 & 7 > 3'],
+            'escaped twice'        => ['&amp;quot;x&amp;quot;', '&quot;x&quot;'],
+            'empty'                => ['', ''],
+        ];
+    }
+
+    #[DataProvider('htmlFragments')]
+    public function test_htmlToText_givesOneLineOfPlainText(string $html, string $expected): void
+    {
+        $this->assertSame($expected, Txt::htmlToText($html));
+    }
+
+    public function test_htmlToText_keepsTextWhichIsNotUtf8(): void
+    {
+        // windows-1250 bytes: the /u whitespace pattern refuses them, the text must survive
+        $this->assertSame("P\xF8\xEDli\xB9 \x9Elu\x9Doud\xFD", Txt::htmlToText("<p>P\xF8\xEDli\xB9  \x9Elu\x9Doud\xFD</p>"));
+    }
+
     public function test_safe_preserves_multibyte_passthrough(): void
     {
         // ISO-8859-1 charset escapes only <>&"'; other bytes pass through unchanged

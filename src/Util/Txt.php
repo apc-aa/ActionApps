@@ -94,6 +94,17 @@ class Txt
         return htmlspecialchars((string) ($var ?? ''), ENT_QUOTES | ENT_SUBSTITUTE | ENT_XML1, 'UTF-8');
     }
 
+    /** The text of an HTML fragment on one line: no tags, entities decoded, whitespace collapsed. Not escaped. */
+    public static function htmlToText(string $html): string
+    {
+        $html = preg_replace('~<(script|style)\b.*?(?:</\1\s*>|\z)~is', ' ', $html) ?? $html;
+        // a tag which breaks the line stands for a space (<p>a</p><p>b</p> is not "ab"), <b>N</b>ame stays one word
+        $html = preg_replace('~<(?=/?(?:br|p|div|li|ul|ol|h[1-6]|tr|td|th|table|blockquote|hr|dt|dd|pre|section|article|header|footer|figure|figcaption)\b)~i', ' <', $html) ?? $html;
+        $text = str_replace("\u{a0}", ' ', html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        // the /u pattern refuses invalid UTF-8 - the text must not get lost for that
+        return trim(preg_replace('/\s+/u', ' ', $text) ?? preg_replace('/\s+/', ' ', $text) ?? $text);
+    }
+
     /** HTML in which no enclosing template substitutes an _#ALIAS - the browser shows '_#' again
      *  (not inside <script> or <style>, which it does not decode) */
     public static function aliasesAsText(string $html): string
