@@ -291,6 +291,13 @@ final class Definition extends AA_Object implements InternalExpandInterface
         return array_values(array_filter($tasks, static fn(array $t): bool => ($t['slice'] === strtolower($slice)) && is_long_id($t['id'])));
     }
 
+    /** whether a planned task of the slice calls the import by its name: a call that giving the import another name breaks */
+    public function calledByName(): bool
+    {
+        $name = self::nameKey((string) $this->aa_name);
+        return (bool) array_filter(self::plannedTasksOf((string) $this->getOwnerId()), static fn(array $task): bool => in_array($name, array_column($task['calls'], 0), true));
+    }
+
     /** the modes planned task $task calls import $id named $name with; [] = it does not call it
      *  @return list<string> */
     private static function modesCalling(array $task, string $id, string $name): array

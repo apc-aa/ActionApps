@@ -258,7 +258,7 @@ final class DetailPage
     private function changeBasics(array $post): array
     {
         $outcome = $this->config()->changeBasics($post);
-        if ($outcome[0] === 'basics_refused') {
+        if (in_array($outcome[0], ['basics_refused', 'basics_stale'], true)) {
             $this->back   = ['tab' => self::TABS[0]];
             $this->anchor = '#aa-import-basics';
         }

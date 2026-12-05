@@ -1065,7 +1065,7 @@ final class DetailConfigTest extends TestCase
         $def = self::definition();
 
         $this->assertStringContainsString('The import needs a name.', self::act(['action' => 'basics', 'stored' => Service::basicsHash($def)]));
-        $this->assertStringContainsString('The import changed meanwhile.', self::act(['action' => 'basics']), 'nor one that does not say what it was made from');
+        $this->assertStringContainsString('it changed meanwhile', self::act(['action' => 'basics']), 'nor one that does not say what it was made from');
         $this->assertSame('1', self::stored(self::DEF)['enabled']);
     }
 
@@ -1080,7 +1080,7 @@ final class DetailConfigTest extends TestCase
 
         $shown = self::act($old);
 
-        $this->assertStringContainsString('The import changed meanwhile. Reload the page and set it again.', $shown);
+        $this->assertStringContainsString('The import was not saved: it changed meanwhile.', $shown);
         $this->assertSame('', self::stored(self::DEF)['enabled'] ?? '', 'still off');
     }
 
@@ -1118,12 +1118,15 @@ final class DetailConfigTest extends TestCase
 
         $this->assertStringNotContainsString('aa-err', $rename('Prices "two"'), 'called by the id');
 
-        $task(str_repeat('8', 32), '{import:prices "two"}');
+        // one task calls it by both, another calls the name the import gets: as many tasks call it after as before
+        $task(str_repeat('8', 32), '{import:prices "two"} {import:' . self::DEF . '}');
+        $task(str_repeat('9', 32), '{import:prices 3}');
         \AA::Contentcache()->clear();
+        $this->assertStringNotContainsString('aa-err', $rename('PRICES "TWO" '), 'the same name to {import}');
         $shown = $rename('prices 3');
 
         $this->assertStringContainsString('The name and "Enabled" are saved.', $shown);
-        $this->assertStringContainsString('calls the import by its old name &quot;Prices &quot;two&quot;&quot; and no longer starts it', $shown);
+        $this->assertStringContainsString('calls the import by its old name &quot;PRICES &quot;TWO&quot;&quot; and no longer starts it', $shown);
     }
 
     /** an import whose stored name the slice would no longer take - two of one name - can still be switched off */
