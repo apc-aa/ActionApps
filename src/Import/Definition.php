@@ -107,18 +107,12 @@ final class Definition extends AA_Object implements InternalExpandInterface
         return new Import_Delete('DeleteObject');
     }
 
-    /** The rest is edited in the import detail, which knows the source. The source of a stored
-     *  definition is offered alone: changing it ends the run and drops the state, which the detail
-     *  says before it does it. The Manager opens the form only for a definition of its slice. */
+    /** The form that adds an import. The rest - and all of a stored import - is edited in the import
+     *  detail, which knows the source. */
     public static function addFormrows(AA_Form $form): void
     {
         self::getPropertyObject('aa_name')?->addPropertyFormrows($form);
         $properties = self::getClassProperties();
-        $stored     = self::fresh((string) $form->object_id);
-        if ($stored !== null) {
-            $source = $stored->sourceType();
-            $properties['source'] = new AA_Property('source', _m('Source'), 'string', false, true, ['enum', [$source => self::sourceName($source)]], true, _m('The source is changed in the import detail.'));
-        }
         $properties['source']->addPropertyFormrows($form);
         $properties['enabled']->addPropertyFormrows($form, new ChbWidget());
     }
@@ -130,6 +124,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
         $actions ??= new Manageractions();
         $actions->addAction(new Import_Run(Import_Run::ID));
         $managed    = parent::getManagerConf($actions, $switches);
+        // a stored import is renamed and switched in its detail (Service::changeBasics()): the form here only adds one
+        $managed->setAction('edit', false);
         $settings   = $managed->getSettings();
         $properties = self::getClassProperties();
         $settings['searchbar']['fields'] = Searchfields::factoryFromProperties(['aa_name' => self::getPropertyObject('aa_name'), 'source' => $properties['source'], 'enabled' => $properties['enabled']]);
@@ -522,6 +518,10 @@ final class Definition extends AA_Object implements InternalExpandInterface
     {
         if ($name === '') {
             return _m('The import needs a name.');
+        }
+        // object_text is cp1250 or utf8mb3 on many installs: a character past U+FFFF would cut the name or fail the write
+        if (!mb_check_encoding($name, 'UTF-8') || (preg_match('/[\x{10000}-\x{10FFFF}]/u', $name) === 1)) {
+            return _m('The name of an import may not contain an emoji or another character outside the basic set.');
         }
         // {import:<name>:<mode>} - and a name like an id would hide the definition of that id
         if (str_contains($name, ':') || (preg_match('/^[0-9a-f]{32}\z/i', $name) === 1)) {

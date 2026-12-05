@@ -168,16 +168,22 @@ final class DetailConfig
      *  @return array{0: string, 1: string, 2?: string} */
     public function changeBasics(array $post): array
     {
-        $name = $this->postedValue(self::nameProperty(), $post);
-        if (!is_string($name)) {
-            return ['basics_refused', 'NAME:', Definition::nameRefusal('', '', '') ?? ''];
-        }
+        $name   = $this->postedValue(self::nameProperty(), $post);
+        $stored = $post['stored'] ?? null;
         // an import fed by a file is started by its upload, never by a plan: its form has no switch
-        $enabled = self::hasSwitch($this->def) ? ($this->postedValue(Definition::getClassProperties()['enabled'], $post) === '1') : $this->def->isEnabled();
-        $r = Service::changeBasics($this->def, $name, $enabled, $this->uid);
+        $switch  = self::hasSwitch($this->def);
+        $enabled = $switch ? ($this->postedValue(Definition::getClassProperties()['enabled'], $post) === '1') : null;
+        // the planned tasks that call the import by its name stop calling it once it has another one
+        $old   = (string) $this->def->getName();
+        $tasks = $switch ? count($this->def->plannedTasks(time())) : 0;
+        // a post without the name is refused as a blank one - after the check of who may change the import
+        $r = Service::changeBasics($this->def, is_string($name) ? $name : '', $enabled, $this->uid, is_string($stored) ? $stored : '');
+        if (($r->code === 'CHANGED') && ($tasks > count(Definition::fresh($this->id())?->plannedTasks(time()) ?? []))) {
+            return ['basics_saved', 'UNPLANNED', $old];
+        }
         return match ($r->code) {
-            'CHANGED' => ['basics_saved', ''],
-            'SAME'    => ['basics_same', ''],
+            'CHANGED' => ['basics_saved', $switch ? '' : 'NAME_ONLY'],
+            'SAME'    => ['basics_same', $switch ? '' : 'NAME_ONLY'],
             default   => ['basics_refused', ...self::refused($r)],
         };
     }
@@ -281,9 +287,10 @@ final class DetailConfig
             'settings_refused' => MsgErr(_m('The settings were not saved:') . ' ' . safe(Definition::refusal($refusal, $detail, $message))),
             'settings_stale'   => MsgErr(safe(Definition::refusal('STALE'))),
             'no_source'        => MsgErr(_m('Choose a source.')),
-            'basics_saved'     => MsgOk(_m('The name and "Enabled" are saved.')),
-            'basics_same'      => MsgOk(_m('The name and "Enabled" are the same as stored - nothing changed.')),
-            'basics_refused'   => MsgErr(_m('The import was not saved:') . ' ' . safe(Definition::refusal($refusal, $detail, $message))),
+            'basics_saved'     => MsgOk(($reason === 'NAME_ONLY') ? _m('The name is saved.') : _m('The name and "Enabled" are saved.'))
+                . (($reason === 'UNPLANNED') ? MsgErr(safe(_m('A planned task of the slice calls the import by its old name "%1" and no longer starts it. Put the new name into the task, or give the import its old name back.', [$message]))) : ''),
+            'basics_same'      => MsgOk(($reason === 'NAME_ONLY') ? _m('The name is the same as stored - nothing changed.') : _m('The name and "Enabled" are the same as stored - nothing changed.')),
+            'basics_refused'   => MsgErr(_m('The import was not saved:') . ' ' . safe(($refusal === 'STALE') ? _m('The import changed meanwhile. Reload the page and set it again.') : Definition::refusal($refusal, $detail, $message))),
             default            => '',
         };
     }
@@ -453,7 +460,7 @@ final class DetailConfig
             'basics',
             $switch ? _m('Name and "Enabled"') : _m('Name'),
             '<form method="post" action="' . safe($url) . '" class="aa-import-settings aa-import-rows">'
-            . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'basics')
+            . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'basics') . DetailPage::hiddenInput('stored', Service::basicsHash($this->def))
             . $form->getRowsHtml($content)
             . DetailPage::saveButtonsHtml(_m('Save'), $why, $url)
             . DetailPage::whyHtml($why)

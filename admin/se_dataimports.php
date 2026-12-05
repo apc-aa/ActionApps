@@ -52,7 +52,7 @@ if ($outcome !== null) {
 
 // an editor of the items gets the upload only - never the list of the imports or its actions
 $manages = $page->manages();
-// a stored import is renamed and switched in its detail: the form here only adds one
+// a stored import is renamed and switched in its detail: an old link to its form here leads there
 $stored = ($manages && (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') && is_string($_GET['id'] ?? null)) ? Definition::fresh(strtolower($_GET['id'])) : null;
 if (($stored !== null) && (strtolower((string) $stored->getOwnerId()) === strtolower($slice))) {
     go_url(DetailPage::urlOf($stored, ['tab' => DetailPage::TABS[0]]) . '#aa-import-basics');

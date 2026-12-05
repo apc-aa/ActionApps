@@ -218,7 +218,7 @@ final class DetailPage
                 $action === 'reset_mapping'  => $this->config()->resetMapping(),
                 $action === 'mapping'        => $this->changeMapping($post),
                 $action === 'settings'       => $this->changeSettings($post),
-                $action === 'basics'         => $this->config()->changeBasics($post),
+                $action === 'basics'         => $this->changeBasics($post),
                 $action === 'adopt'          => $this->adopt($post),
                 default                      => ['no_action', ''],
             };
@@ -251,6 +251,18 @@ final class DetailPage
         $this->back   = ['tab' => 'source'] + (($page > 1) ? ['catalog_page' => (string) $page] : []);
         $this->anchor = DetailCatalog::ANCHOR;
         return $this->catalog()->adopt($post['key'] ?? null);
+    }
+
+    /** Save of the name and "Enabled"; a refused one comes back to its form - the address opens the closed section
+     *  @param array<mixed> $post @return array{0: string, 1: string, 2?: string} */
+    private function changeBasics(array $post): array
+    {
+        $outcome = $this->config()->changeBasics($post);
+        if ($outcome[0] === 'basics_refused') {
+            $this->back   = ['tab' => self::TABS[0]];
+            $this->anchor = '#aa-import-basics';
+        }
+        return $outcome;
     }
 
     /** Save mapping; the form comes back with what was sent unless it was saved

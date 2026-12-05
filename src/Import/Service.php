@@ -402,9 +402,12 @@ final class Service
      * The name of the import and whether planned tasks may start it - what else a stored import has
      * besides its source and mapping. No run is touched: a run carries the id, and a start by hand
      * needs no "enabled". The same values change nothing (SAME); a name the slice cannot take is NAME
-     * with why in the message.
+     * with why in the message - asked only of a new name, so an import whose stored name is no longer
+     * allowed can still be switched off.
+     * @param ?bool $enabled null = as stored: the form of an import started by uploads has no switch
+     * @param ?string $expected basicsHash() of the definition the form was made from; another one = STALE
      */
-    public static function changeBasics(Definition $d, string $name, bool $enabled, string $user): ChangeResult
+    public static function changeBasics(Definition $d, string $name, ?bool $enabled, string $user, ?string $expected = null): ChangeResult
     {
         $id    = (string) $d->getId();
         $slice = strtolower((string) $d->getOwnerId());
@@ -418,15 +421,21 @@ final class Service
         }
         $name = trim($name);
 
-        return DB_AA::transaction(static function () use ($id, $slice, $name, $enabled): ChangeResult {
+        return DB_AA::transaction(static function () use ($id, $slice, $name, $enabled, $expected): ChangeResult {
             $def = Definition::fresh($id, true);
             if (!self::isOf($def, $slice)) {
                 return new ChangeResult('NOT_OF_SLICE');
             }
-            if (((string) $def->getName() === $name) && ($def->isEnabled() === $enabled)) {
+            // a page left open must not undo what another user saved meanwhile
+            if (($expected !== null) && !hash_equals(self::basicsHash($def), $expected)) {
+                return new ChangeResult('STALE');
+            }
+            $enabled ??= $def->isEnabled();
+            $renamed   = (string) $def->getName() !== $name;
+            if (!$renamed && ($def->isEnabled() === $enabled)) {
                 return new ChangeResult('SAME');
             }
-            $why = Definition::nameRefusal($slice, $id, $name);
+            $why = $renamed ? Definition::nameRefusal($slice, $id, $name) : null;
             if ($why !== null) {
                 return new ChangeResult('NAME', '', $why);
             }
@@ -434,6 +443,13 @@ final class Service
             $def->update(['aa_name', 'enabled']);
             return new ChangeResult('CHANGED');
         });
+    }
+
+    /** the name, "Enabled" and the source of a definition as stored: what the form of the name carries
+     *  to tell the definition it was made from - the source decides whether the form has the switch */
+    public static function basicsHash(Definition $def): string
+    {
+        return hash('sha256', $def->getName() . "\0" . ($def->isEnabled() ? '1' : '') . "\0" . $def->sourceType());
     }
 
     /** The source and settings of a definition as stored, or of the copy a run works with: what a

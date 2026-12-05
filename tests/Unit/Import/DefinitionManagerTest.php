@@ -418,16 +418,16 @@ final class DefinitionManagerTest extends TestCase
         self::assertSame(['aa_name', 'source', 'enabled'], array_keys(iterator_to_array($fields)));
     }
 
-    public function test_form_existingOffersOnlyItsSource(): void
+    /** the list adds an import; a stored one is changed in its detail only - also by a form left open or a made-up post */
+    public function test_form_addsOnly(): void
     {
-        $id = self::definition('prices');
+        $id  = self::definition('prices');
+        $new = AA_Form::factoryForm(Definition::class, '', self::SLICE)->getRowsHtml((new AA_Content())->setOwnerId(self::SLICE));
 
-        $edit = AA_Form::factoryForm(Definition::class, $id, self::SLICE)->getRowsHtml(self::content($id));
-        $new  = AA_Form::factoryForm(Definition::class, '', self::SLICE)->getRowsHtml((new AA_Content())->setOwnerId(self::SLICE));
-
-        self::assertStringContainsString('value="' . self::MAPPED . '"', $edit);
-        self::assertStringNotContainsString('value="' . self::PLAIN . '"', $edit, 'the source changes in the import detail');
         self::assertStringContainsString('value="' . self::PLAIN . '"', $new, 'a new import chooses any source');
+        $_POST['aa'] = ["u$id" => ['aa_name' => ['renamed'], 'source' => [self::MAPPED], 'enabled' => ['']]];
+        self::assertSame('You can not save this object here.', Definition::getManagerConf()->save(self::SLICE, $id));
+        self::assertSame('prices', (string) Definition::fresh($id)?->getName());
     }
 
     /** the Manager opens the form of a definition of its own slice only */

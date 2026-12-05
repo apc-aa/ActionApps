@@ -1038,6 +1038,8 @@ final class DetailConfigTest extends TestCase
             'colon'      => ['prices: daily', 'may not contain a colon'],
             'like an id' => ['0123456789abcdef0123456789abcdef', 'may not contain a colon'],
             'taken'      => ['prices ' . self::OTHER_DEF, 'Another import of the slice has this name.'],
+            'an emoji'   => ["news \u{1F4F0}", 'may not contain an emoji'],
+            'not UTF-8'  => ["news \xE9", 'may not contain an emoji'],
         ];
     }
 
@@ -1060,12 +1062,81 @@ final class DetailConfigTest extends TestCase
     /** a post without the name - a forged or cut one - saves nothing */
     public function test_basics_postWithoutName_refused(): void
     {
-        self::definition();
+        $def = self::definition();
 
-        $shown = self::act(['action' => 'basics']);
-
-        $this->assertStringContainsString('The import needs a name.', $shown);
+        $this->assertStringContainsString('The import needs a name.', self::act(['action' => 'basics', 'stored' => Service::basicsHash($def)]));
+        $this->assertStringContainsString('The import changed meanwhile.', self::act(['action' => 'basics']), 'nor one that does not say what it was made from');
         $this->assertSame('1', self::stored(self::DEF)['enabled']);
+    }
+
+    /** a page left open does not undo what another user saved meanwhile */
+    public function test_basics_formOfAnOlderState_refused(): void
+    {
+        self::definition();
+        $old = self::browserPost(self::config()->basicsHtml(), 'basics');
+        $off = $old;
+        unset($off['aa']['u' . self::DEF][array_key_last($off['aa']['u' . self::DEF])]);
+        $this->assertStringContainsString('aa-ok', self::act($off));
+
+        $shown = self::act($old);
+
+        $this->assertStringContainsString('The import changed meanwhile. Reload the page and set it again.', $shown);
+        $this->assertSame('', self::stored(self::DEF)['enabled'] ?? '', 'still off');
+    }
+
+    /** a refused save comes back to its form: the address opens the closed section */
+    public function test_basics_refused_returnsToTheForm(): void
+    {
+        self::definition();
+        $post = self::browserPost(self::config()->basicsHtml(), 'basics');
+        $key  = array_key_first($post['aa']['u' . self::DEF]);
+        $post['aa']['u' . self::DEF][$key] = ['a: b'];
+        $page = self::page();
+
+        $this->assertStringEndsWith('#aa-import-basics', $page->afterPost($page->handle($post + ['token' => self::token()], self::POST)));
+
+        $post['aa']['u' . self::DEF][$key] = ['fine'];
+        $page = self::page();
+        $this->assertStringNotContainsString('#', $page->afterPost($page->handle($post + ['token' => self::token()], self::POST)));
+    }
+
+    /** a planned task that calls the import by its name stops calling it: the rename says so; one calling the id goes on */
+    public function test_basics_renamed_plannedTaskCallingTheOldName_warned(): void
+    {
+        self::definition();
+        $task = static function (string $id, string $call): void {
+            foreach (['aa_type' => 'AA_Plannedtask', 'aa_owner' => self::SLICE, 'aa_name' => 'nightly', 'task' => $call, 'time' => '0 3 * * *', 'shift' => '0'] as $property => $value) {
+                TableDb::$tables['object_text'][] = ['id' => 800000 + count(TableDb::rows('object_text')), 'object_id' => $id, 'property' => $property, 'priority' => 0, 'value' => $value, 'flag' => null];
+            }
+        };
+        $task(str_repeat('7', 32), '{import:' . self::DEF . '}');
+        $rename = static function (string $name): string {
+            $post = self::browserPost(self::config()->basicsHtml(), 'basics');
+            $post['aa']['u' . self::DEF][array_key_first($post['aa']['u' . self::DEF])] = [$name];
+            return self::act($post);
+        };
+
+        $this->assertStringNotContainsString('aa-err', $rename('Prices "two"'), 'called by the id');
+
+        $task(str_repeat('8', 32), '{import:prices "two"}');
+        \AA::Contentcache()->clear();
+        $shown = $rename('prices 3');
+
+        $this->assertStringContainsString('The name and "Enabled" are saved.', $shown);
+        $this->assertStringContainsString('calls the import by its old name &quot;Prices &quot;two&quot;&quot; and no longer starts it', $shown);
+    }
+
+    /** an import whose stored name the slice would no longer take - two of one name - can still be switched off */
+    public function test_basics_storedNameNoLongerAllowed_switchedOff(): void
+    {
+        self::definition();
+        self::definition(['aa_name' => 'prices ' . self::DEF], self::OTHER_DEF);
+        $this->assertSame('prices ' . self::DEF, self::stored(self::OTHER_DEF)['aa_name']);
+        $post = self::browserPost(self::config()->basicsHtml(), 'basics');
+        unset($post['aa']['u' . self::DEF][array_key_last($post['aa']['u' . self::DEF])]);
+
+        $this->assertStringContainsString('aa-ok', self::act($post));
+        $this->assertSame('', self::stored(self::DEF)['enabled'] ?? '');
     }
 
     /** an import that uses API keys is renamed or switched by a superadmin only, as its old form had it */
@@ -1121,7 +1192,7 @@ final class DetailConfigTest extends TestCase
         $post = self::browserPost($html, 'basics');
         $key  = array_key_first($post['aa']['u' . self::DEF]);
         $post['aa']['u' . self::DEF][$key] = ['news'];
-        $this->assertStringContainsString('aa-ok', self::act($post));
+        $this->assertStringContainsString('The name is saved.', self::act($post), 'no word of a switch the form does not have');
         $this->assertSame('news', self::stored(self::DEF)['aa_name']);
         $this->assertSame('1', self::stored(self::DEF)['enabled']);
     }
