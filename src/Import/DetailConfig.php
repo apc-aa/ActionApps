@@ -7,6 +7,7 @@ namespace AA\Import;
 use AA\Credential\Store;
 use AA\IO\SourceRefused;
 use AA\Later\BatchFailed;
+use AA\Widget\ChbWidget;
 use AA\Widget\CodWidget;
 use AA\Widget\PreWidget;
 use AA\Widget\TxtWidget;
@@ -162,6 +163,54 @@ final class DetailConfig
         };
     }
 
+    /** Saves the name and "Enabled" of the form basicsHtml() made.
+     *  @param array<mixed> $post
+     *  @return array{0: string, 1: string, 2?: string} */
+    public function changeBasics(array $post): array
+    {
+        $name = $this->postedValue(self::nameProperty(), $post);
+        if (!is_string($name)) {
+            return ['basics_refused', 'NAME:', Definition::nameRefusal('', '', '') ?? ''];
+        }
+        // an import fed by a file is started by its upload, never by a plan: its form has no switch
+        $enabled = self::hasSwitch($this->def) ? ($this->postedValue(Definition::getClassProperties()['enabled'], $post) === '1') : $this->def->isEnabled();
+        $r = Service::changeBasics($this->def, $name, $enabled, $this->uid);
+        return match ($r->code) {
+            'CHANGED' => ['basics_saved', ''],
+            'SAME'    => ['basics_same', ''],
+            default   => ['basics_refused', ...self::refused($r)],
+        };
+    }
+
+    /** whether planned tasks can start the import at all, so that "Enabled" means something */
+    private static function hasSwitch(Definition $def): bool
+    {
+        return !Definition::sourceUploadable($def->sourceType());
+    }
+
+    /** the name every stored object has, as the form of an import asks for it */
+    private static function nameProperty(): \AA_Property
+    {
+        $name = clone (Definition::getPropertyObject('aa_name') ?? throw new \LogicException('An import has a name'));
+        $name->name     = _m('Name');
+        $name->required = true;
+        return $name;
+    }
+
+    /** what the widget of $property posted (ObjectForm's format): the value - text, unless the post
+     *  was forged -, a list when there are more, null when the form did not send it
+     *  @param array<mixed> $post */
+    private function postedValue(\AA_Property $property, array $post): mixed
+    {
+        $fields = $post['aa']['u' . $this->id()] ?? null;
+        $key    = rawurlencode(\AA_Fields::getVarFromFieldId((string) $property->getId()));
+        if (!is_array($fields) || !isset($fields[$key])) {
+            return null;
+        }
+        $values = Widget::getValue((array) $fields[$key])->getValues();
+        return (count($values) > 1) ? array_values($values) : ($values ? reset($values) : '');
+    }
+
     /**
      * What the widgets of the form posted (ObjectForm's format) for each setting source $source
      * declares and the page lets edit. A setting the page only shows keeps its stored value; one
@@ -174,8 +223,6 @@ final class DetailConfig
     {
         // a source not available or failing: Service asks again, logs it and says why
         $declared = Registry::declaredSettings($source) ?? [];
-        $fields   = $post['aa']['u' . $this->id()] ?? null;
-        $fields   = is_array($fields) ? $fields : [];
         $stored   = ($source === $this->def->sourceType()) ? $this->storedSettings() : [];
         $settings = [];
         foreach ($declared as $name => $property) {
@@ -188,10 +235,9 @@ final class DetailConfig
                 }
                 continue;
             }
-            $key = rawurlencode(\AA_Fields::getVarFromFieldId((string) $property->getId()));
-            if (isset($fields[$key])) {
-                $values = Widget::getValue((array) $fields[$key])->getValues();
-                $settings[(string) $name] = (count($values) > 1) ? array_values($values) : ($values ? reset($values) : '');
+            $value = $this->postedValue($property, $post);
+            if ($value !== null) {
+                $settings[(string) $name] = $value;
             }
         }
         return $settings;
@@ -235,6 +281,9 @@ final class DetailConfig
             'settings_refused' => MsgErr(_m('The settings were not saved:') . ' ' . safe(Definition::refusal($refusal, $detail, $message))),
             'settings_stale'   => MsgErr(safe(Definition::refusal('STALE'))),
             'no_source'        => MsgErr(_m('Choose a source.')),
+            'basics_saved'     => MsgOk(_m('The name and "Enabled" are saved.')),
+            'basics_same'      => MsgOk(_m('The name and "Enabled" are the same as stored - nothing changed.')),
+            'basics_refused'   => MsgErr(_m('The import was not saved:') . ' ' . safe(Definition::refusal($refusal, $detail, $message))),
             default            => '',
         };
     }
@@ -377,6 +426,41 @@ final class DetailConfig
             . DetailPage::saveButtonsHtml($button, $why, DetailPage::urlOf($this->def, ['tab' => 'source']))
             . '<p class="aa-import-sub">' . $what . '</p>' . DetailPage::whyHtml($why)
             . '</form>';
+    }
+
+    /**
+     * The name of the import and "Enabled" - the switch of its planned starts - with the save bar of
+     * the administration; closed until asked for, as they change rarely. Shown for every import,
+     * whatever state its source is in: a broken one can still be renamed or switched off.
+     */
+    public function basicsHtml(): string
+    {
+        $content = (new \AA_Content())->setId($this->id());
+        $form    = new \AA_Form();
+        $name    = self::nameProperty();
+        $content->setAaValue($name->getId(), new \AA_Value((string) $this->def->getName()));
+        $name->addPropertyFormrows($form);
+        $switch = self::hasSwitch($this->def);
+        if ($switch) {
+            $enabled = clone Definition::getClassProperties()['enabled'];
+            $enabled->input_help = _m('Planned tasks start the import only while it is enabled. By hand it starts either way.');
+            $content->setAaValue($enabled->getId(), new \AA_Value($this->def->isEnabled() ? '1' : ''));
+            $enabled->addPropertyFormrows($form, new ChbWidget());
+        }
+        $why = $this->manageWhy(null);
+        $url = DetailPage::urlOf($this->def, ['tab' => DetailPage::TABS[0]]);
+        return DetailPage::section(
+            'basics',
+            $switch ? _m('Name and "Enabled"') : _m('Name'),
+            '<form method="post" action="' . safe($url) . '" class="aa-import-settings aa-import-rows">'
+            . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'basics')
+            . $form->getRowsHtml($content)
+            . DetailPage::saveButtonsHtml(_m('Save'), $why, $url)
+            . DetailPage::whyHtml($why)
+            . '</form>',
+            false,
+            false,
+        );
     }
 
     /** @param array<mixed> $properties of the source  @param array<string, string> $stored

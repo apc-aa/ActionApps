@@ -171,7 +171,7 @@ final class DetailPageTest extends TestCase
         $this->assertStringNotContainsString('by hand', $off);
         $plan = self::actions(self::page(), time());
         $this->assertStringContainsString('Planned tasks start it only once', $plan);
-        $this->assertMatchesRegularExpression('~<a href="[^"]*se_dataimports\.php\?[^"]*\bid=' . self::DEF . '[^"]*"\s*>Edit</a>~', $plan, 'a link to the form that has Enabled');
+        $this->assertMatchesRegularExpression('~<a href="#aa-import-basics"\s+data-aa-open="1"\s*>Tick "Enabled"</a>~', $plan, 'a link that opens the section with the switch');
     }
 
     /** a new import of a source that needs settings: they come first, open, and the page says it once */

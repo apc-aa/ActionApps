@@ -90,8 +90,9 @@ final class DefinitionManagerTest extends TestCase
         $html = self::rendered($id);
         self::assertMatchesRegularExpression('~href="[^"]*se_dataimport\.php\?[^"]*change_id=' . self::SLICE . '[^"]*"~', $html);
         self::assertMatchesRegularExpression('~href="[^"]*se_dataimport\.php\?[^"]*\bid=' . $id . '~', $html);
-        // Run, Detail, Edit, Delete - Run and Delete are POST buttons, the others links that only read
-        self::assertMatchesRegularExpression('~data-aa-akce="Run".*>Detail<.*>Edit<.*data-aa-akce="DeleteObject"~s', $html);
+        // Run, Detail, Delete - Run and Delete are POST buttons, Detail a link that only reads
+        self::assertMatchesRegularExpression('~data-aa-akce="Run".*>Detail<.*data-aa-akce="DeleteObject"~s', $html);
+        self::assertStringNotContainsString('>Edit<', $html, 'the import is renamed and switched in its detail');
         self::assertStringNotContainsString('Upload a file', $html, 'a source read from an address has no upload');
     }
 

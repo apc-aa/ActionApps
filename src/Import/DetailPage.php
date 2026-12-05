@@ -218,6 +218,7 @@ final class DetailPage
                 $action === 'reset_mapping'  => $this->config()->resetMapping(),
                 $action === 'mapping'        => $this->changeMapping($post),
                 $action === 'settings'       => $this->changeSettings($post),
+                $action === 'basics'         => $this->config()->changeBasics($post),
                 $action === 'adopt'          => $this->adopt($post),
                 default                      => ['no_action', ''],
             };
@@ -323,7 +324,7 @@ final class DetailPage
         return $this->liveHtml($now, $tab) . $this->headHtml($now) . $this->tabsHtml($tab) . match ($tab) {
             'source'  => $this->config()->settingsHtml($get['source'] ?? null) . $this->catalog()->html($get['catalog_page'] ?? null),
             'mapping' => $this->mappingTabHtml($get),
-            default   => $this->statusHtml($now, $this->streamsHtml($get['streams_page'] ?? null) . $this->planHtml($now)),
+            default   => $this->statusHtml($now, $this->streamsHtml($get['streams_page'] ?? null) . $this->planHtml($now) . $this->config()->basicsHtml()),
         };
     }
 
@@ -1038,9 +1039,8 @@ final class DetailPage
     {
         // a planned start of a disabled import does nothing
         if (!$this->def->isEnabled()) {
-            // Enabled is on the form of the import in the list - a link there saves the search for it
-            $edit = get_admin_url('se_dataimports.php', ['module_id' => $this->slice(), 'id' => $this->id()]);
-            return '<p class="aa-import-value">' . _m('Not planned') . '</p><p class="aa-import-sub">' . _m('Planned tasks start it only once Enabled is ticked (Edit in the list of imports).') . ' ' . a_href($edit, _m('Edit')) . '</p>';
+            // the switch is in a closed section below: the link opens it
+            return '<p class="aa-import-value">' . _m('Not planned') . '</p><p class="aa-import-sub">' . _m('Planned tasks start it only once "Enabled" is ticked.') . ' ' . a_href('#aa-import-basics', _m('Tick "Enabled"'), ['data-aa-open' => '1']) . '</p>';
         }
         $next = $this->def->nextPlanned($now);
         if ($next !== null) {

@@ -995,6 +995,137 @@ final class DetailConfigTest extends TestCase
         $this->assertSame([['d4unread', 'Key is missing']], self::tableRows($html, 'aa-import-keys'));
     }
 
+    // ------------------------------------------------------------ name and "Enabled"
+
+    /** the form a browser posts back unchanged changes nothing; closed until asked for, with the save bar of the administration */
+    public function test_basics_formRoundTripUnchanged(): void
+    {
+        self::definition();
+        $html = self::config()->basicsHtml();
+
+        $this->assertMatchesRegularExpression('~<details id="aa-import-basics" class="aa-page-section">~', $html, 'closed, and not replaced while a run goes on');
+        $this->assertStringContainsString('value="prices ' . self::DEF . '"', $html);
+        $this->assertStringContainsString('Planned tasks start the import only while it is enabled', self::text($html));
+        $this->assertFalse(self::submit($html, 'Save')->hasAttribute('disabled'));
+        $this->assertStringContainsString('nothing changed', self::act(self::browserPost($html, 'basics')));
+        $this->assertSame('1', self::stored(self::DEF)['enabled']);
+    }
+
+    /** the name and the switch are saved; the open run goes on - it carries the id */
+    public function test_basics_renamedAndSwitchedOff(): void
+    {
+        self::definition();
+        $run  = self::openRun();
+        $post = self::browserPost(self::config()->basicsHtml(), 'basics');
+        $key  = array_key_first($post['aa']['u' . self::DEF]);
+        $post['aa']['u' . self::DEF] = [$key => ['  Prices of <b>today</b> ']];
+
+        $this->assertStringContainsString('The name and "Enabled" are saved.', self::act($post));
+
+        $stored = self::stored(self::DEF);
+        $this->assertSame('Prices of <b>today</b>', $stored['aa_name'], 'trimmed, stored as typed');
+        $this->assertSame('', $stored['enabled'] ?? '', 'an unticked box is not posted');
+        $this->assertNotNull(Run::unfinished(self::DEF)[0] ?? null);
+        $this->assertSame($run, (string) Run::unfinished(self::DEF)[0]->getId());
+        $this->assertStringContainsString('value="Prices of &lt;b&gt;today&lt;/b&gt;"', self::config()->basicsHtml(), 'escaped in the form');
+    }
+
+    /** @return array<string, array{string, string}> */
+    public static function badNames(): array
+    {
+        return [
+            'empty'      => ['   ', 'The import needs a name.'],
+            'colon'      => ['prices: daily', 'may not contain a colon'],
+            'like an id' => ['0123456789abcdef0123456789abcdef', 'may not contain a colon'],
+            'taken'      => ['prices ' . self::OTHER_DEF, 'Another import of the slice has this name.'],
+        ];
+    }
+
+    #[DataProvider('badNames')]
+    public function test_basics_nameRefused(string $name, string $why): void
+    {
+        self::definition();
+        self::definition([], self::OTHER_DEF);
+        $post = self::browserPost(self::config()->basicsHtml(), 'basics');
+        $key  = array_key_first($post['aa']['u' . self::DEF]);
+        $post['aa']['u' . self::DEF][$key] = [$name];
+
+        $shown = self::act($post);
+
+        $this->assertStringContainsString('The import was not saved:', $shown);
+        $this->assertStringContainsString($why, $shown);
+        $this->assertSame('prices ' . self::DEF, self::stored(self::DEF)['aa_name']);
+    }
+
+    /** a post without the name - a forged or cut one - saves nothing */
+    public function test_basics_postWithoutName_refused(): void
+    {
+        self::definition();
+
+        $shown = self::act(['action' => 'basics']);
+
+        $this->assertStringContainsString('The import needs a name.', $shown);
+        $this->assertSame('1', self::stored(self::DEF)['enabled']);
+    }
+
+    /** an import that uses API keys is renamed or switched by a superadmin only, as its old form had it */
+    public function test_basics_keysSourceForSuperadminOnly(): void
+    {
+        \ServiceSource::$credentials = [['vendor' => 'd4keys', 'context' => '']];
+        self::definition();
+        $reason = 'This import uses API keys, so only a superadmin may change or delete it.';
+        $html   = self::config()->basicsHtml();
+        $post   = self::browserPost($html, 'basics');
+        unset($post['aa']['u' . self::DEF][array_key_last($post['aa']['u' . self::DEF])]);
+
+        $this->assertTrue(self::submit($html, 'Save')->hasAttribute('disabled'));
+        $this->assertStringContainsString($reason, self::text($html));
+        $this->assertStringContainsString($reason, self::act($post));
+        $this->assertSame('1', self::stored(self::DEF)['enabled'], 'not switched off');
+
+        $GLOBALS['r_superuser'] = [AA_ID => true];
+        $this->assertStringContainsString('aa-ok', self::act($post));
+        $this->assertSame('', self::stored(self::DEF)['enabled'] ?? '');
+    }
+
+    /** @return array<string, array{array<string, string>}> */
+    public static function brokenImports(): array
+    {
+        return ['a source no longer installed' => [['source' => self::GONE]], 'settings that cannot be read' => [['settings' => '{"broken"']]];
+    }
+
+    /** a broken import can still be renamed or switched off: the form does not ask its source
+     *  @param array<string, string> $props */
+    #[DataProvider('brokenImports')]
+    public function test_basics_shownWhateverTheSource(array $props): void
+    {
+        self::definition($props);
+        $html = self::config()->basicsHtml();
+        $this->assertStringContainsString('name="aa[u' . self::DEF . ']', $html);
+        $post = self::browserPost($html, 'basics');
+        $key  = array_key_first($post['aa']['u' . self::DEF]);
+        $post['aa']['u' . self::DEF][$key] = ['renamed'];
+        $this->assertStringContainsString('aa-ok', self::act($post));
+        $this->assertSame('renamed', self::stored(self::DEF)['aa_name']);
+    }
+
+    /** an import fed by a file starts by its upload, never by a plan: only its name is asked, the switch stays as stored */
+    public function test_basics_uploadSource_nameOnly(): void
+    {
+        self::definition(['source' => 'core:ctk', 'settings' => '', 'enabled' => '1']);
+        $GLOBALS['r_superuser'] = [AA_ID => true];
+        $html = self::config()->basicsHtml();
+
+        $this->assertStringNotContainsString('type="checkbox"', $html);
+        $this->assertStringContainsString('<h2 class="aa-tab-title">Name</h2>', $html);
+        $post = self::browserPost($html, 'basics');
+        $key  = array_key_first($post['aa']['u' . self::DEF]);
+        $post['aa']['u' . self::DEF][$key] = ['news'];
+        $this->assertStringContainsString('aa-ok', self::act($post));
+        $this->assertSame('news', self::stored(self::DEF)['aa_name']);
+        $this->assertSame('1', self::stored(self::DEF)['enabled']);
+    }
+
     // ------------------------------------------------------------ keys
 
     public function test_keys_hintOnlyForSuperadmin(): void
@@ -1104,7 +1235,7 @@ final class DetailConfigTest extends TestCase
     /** What a browser posts of the settings form in $html: every field, an unchecked box not, the
      *  token too - as $_POST.
      *  @return array<string, mixed> */
-    private static function browserPost(string $html): array
+    private static function browserPost(string $html, string $action = 'settings'): array
     {
         $doc = self::dom($html);
         foreach ($doc->getElementsByTagName('form') as $form) {
@@ -1129,12 +1260,12 @@ final class DetailConfigTest extends TestCase
                 $pairs[] = rawurlencode($name) . '=' . rawurlencode($value);
             }
             parse_str(implode('&', $pairs), $post);
-            if (($post['action'] ?? '') === 'settings') {
+            if (($post['action'] ?? '') === $action) {
                 unset($post['token']);
                 return $post;
             }
         }
-        throw new \LogicException('No settings form');
+        throw new \LogicException("No $action form");
     }
 
     /** @param array<string, string> $props  a stored definition over ServiceSource */

@@ -151,7 +151,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
             ';
     }
 
-    /** The name leads and links to the detail. Edit and Detail are links that only read; Run and
+    /** The name leads and links to the detail, where the import is also renamed and switched on or
+     *  off - the form here only adds one. Detail is a link that only reads; Run and
      *  Delete are buttons that POST. An import fed by a file gets the link to its upload form in place
      *  of Run, which would only be refused (the condition of the Run button, Import_Run). The slice
      *  tells the imports apart on the overview of all slices; each cell carries its label for the
@@ -162,7 +163,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
         $name    = a_href($url, '_#AA_NAME_', ['class' => 'aa-import-name']);
         $detail  = a_href($url, _m('Detail'), ['class' => 'aa-button-show']);
         $cell    = static fn(string $info): string => '{internal:' . self::class . ':' . $info . '}';
-        $actions = [$buttons[Import_Run::ID] ?? '', $cell('upload'), $detail, $buttons['Edit'] ?? '', $buttons['DeleteObject'] ?? ''];
+        $actions = [$buttons[Import_Run::ID] ?? '', $cell('upload'), $detail, $buttons['DeleteObject'] ?? ''];
         $label   = static fn(string $text): string => ' data-label="' . safe($text) . '"';
         return '
             <tr>
@@ -476,16 +477,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
         if ($refused !== null) {
             return self::refusal($refused);
         }
-        $name = (string) $this->aa_name;
-        if ($name === '') {
-            return _m('The import needs a name.');
-        }
-        // {import:<name>:<mode>} - and a name like an id would hide the definition of that id
-        if (str_contains($name, ':') || (preg_match('/^[0-9a-f]{32}\z/i', $name) === 1)) {
-            return _m('The name of an import may not contain a colon (:) or look like an id.');
-        }
-        if (array_diff(self::named((string) $this->getOwnerId(), $name), [$this->getId()])) {
-            return _m('Another import of the slice has this name.');
+        $refused = self::nameRefusal((string) $this->getOwnerId(), (string) $this->getId(), (string) $this->aa_name);
+        if ($refused !== null) {
+            return $refused;
         }
         $stored = self::textRows((string) $this->getId(), false, ['aa_type', 'aa_owner', 'source']);
         if ($stored) {
@@ -523,11 +517,27 @@ final class Definition extends AA_Object implements InternalExpandInterface
         return null;
     }
 
+    /** Why import $id of slice $slice cannot be called $name, plain text; null = it can */
+    public static function nameRefusal(string $slice, string $id, string $name): ?string
+    {
+        if ($name === '') {
+            return _m('The import needs a name.');
+        }
+        // {import:<name>:<mode>} - and a name like an id would hide the definition of that id
+        if (str_contains($name, ':') || (preg_match('/^[0-9a-f]{32}\z/i', $name) === 1)) {
+            return _m('The name of an import may not contain a colon (:) or look like an id.');
+        }
+        if (array_diff(self::named($slice, $name), [$id])) {
+            return _m('Another import of the slice has this name.');
+        }
+        return null;
+    }
+
     /**
      * Why a definition or a change of it is refused, for the user - plain text.
      * @param string $code FORBIDDEN, KEYS, RESTRICTED, NOT_OF_SLICE, NO_SOURCE, NO_MAPPING, MAPPING (with the problem
      *                     codes in $detail), SETTINGS and SLICE (with the label of the setting in $detail,
-     *                     if known), STALE; any other = the source refused the settings
+     *                     if known), STALE, NAME (with why in $message); any other = the source refused the settings
      * @param string $message the source's own words on refused SETTINGS (ChangeResult::$message)
      */
     public static function refusal(string $code, string $detail = '', string $message = ''): string
@@ -548,6 +558,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'SLICE'        => ($detail === '') ? _m('The settings name a slice whose feeding you do not manage.') : _m('The setting "%1" names a slice whose feeding you do not manage.', [$detail]),
             'STALE'        => _m('The settings of the import changed meanwhile. Reload the page and set them again.'),
             'DEFINITION'   => _m('The stored mapping of the import cannot be read. Reset it on the tab Mapping to fields.'),
+            'NAME'         => $message,
             default        => _m('The import source refused these settings.'),
         };
     }

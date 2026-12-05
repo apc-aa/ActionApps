@@ -398,6 +398,44 @@ final class Service
         });
     }
 
+    /**
+     * The name of the import and whether planned tasks may start it - what else a stored import has
+     * besides its source and mapping. No run is touched: a run carries the id, and a start by hand
+     * needs no "enabled". The same values change nothing (SAME); a name the slice cannot take is NAME
+     * with why in the message.
+     */
+    public static function changeBasics(Definition $d, string $name, bool $enabled, string $user): ChangeResult
+    {
+        $id    = (string) $d->getId();
+        $slice = strtolower((string) $d->getOwnerId());
+        // one answer, so the page learns nothing of other slices' imports
+        if (!self::isOf(Definition::fresh($id), $slice)) {
+            return new ChangeResult('FORBIDDEN');
+        }
+        $refused = self::manageRefusal($d, $user);
+        if ($refused !== null) {
+            return $refused;
+        }
+        $name = trim($name);
+
+        return DB_AA::transaction(static function () use ($id, $slice, $name, $enabled): ChangeResult {
+            $def = Definition::fresh($id, true);
+            if (!self::isOf($def, $slice)) {
+                return new ChangeResult('NOT_OF_SLICE');
+            }
+            if (((string) $def->getName() === $name) && ($def->isEnabled() === $enabled)) {
+                return new ChangeResult('SAME');
+            }
+            $why = Definition::nameRefusal($slice, $id, $name);
+            if ($why !== null) {
+                return new ChangeResult('NAME', '', $why);
+            }
+            $def->setName($name)->setProperty('enabled', $enabled ? '1' : '');
+            $def->update(['aa_name', 'enabled']);
+            return new ChangeResult('CHANGED');
+        });
+    }
+
     /** The source and settings of a definition as stored, or of the copy a run works with: what a
      *  settings form carries to tell the definition it was made from, and what tells a run of the
      *  settings in force from one of older ones. */
