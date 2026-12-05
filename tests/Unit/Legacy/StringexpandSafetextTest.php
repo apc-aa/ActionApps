@@ -86,6 +86,18 @@ final class StringexpandSafetextTest extends TestCase
         );
     }
 
+    /** as the other commands, {safetext} writes the charset of the page: the entity must not come out as UTF-8 */
+    public function test_expand_onAPageInAnotherCharset_staysInIt(): void
+    {
+        $before = \AA::$encoding;
+        \AA::$encoding = 'windows-1250';
+        try {
+            $this->assertSame("P\xF8\xEDli\xB9 \x9A &#9786; _&#35;HEADLINE", self::safetext("<b>P\xF8\xEDli\xB9</b>&nbsp;&scaron; &#9786; _&#35;HEADLINE"));
+        } finally {
+            \AA::$encoding = $before;
+        }
+    }
+
     /** @return array<string, array{string, string, string}> */
     public static function urlValues(): array
     {

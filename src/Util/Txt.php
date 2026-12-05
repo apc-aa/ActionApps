@@ -94,12 +94,17 @@ class Txt
         return htmlspecialchars((string) ($var ?? ''), ENT_QUOTES | ENT_SUBSTITUTE | ENT_XML1, 'UTF-8');
     }
 
-    /** Text of an HTML fragment for <title> or an attribute: no tags, entities decoded (to UTF-8), one line, escaped once.
+    /** Text of an HTML fragment for <title> or an attribute: no tags, entities decoded, one line, escaped once.
+     *  $charset is the charset of the page (and of $html): the result stays in it, a character which it lacks
+     *  stays a numeric entity.
      *  The value must not bring template code in: a '{' or '}' which only an entity spelled stays an entity,
      *  and so does the '_#' of an alias which the value does not spell itself, letter by letter. */
-    public static function htmlToSafeText(string $html): string
+    public static function htmlToSafeText(string $html, string $charset = 'UTF-8'): string
     {
-        $text = preg_replace('~<(script|style)\b.*?(?:</\1\s*>|\z)~is', ' ', $html) ?? $html;
+        // entities decode to UTF-8, so a text in another charset is worked on in UTF-8 and converted back
+        $utf  = preg_match('/^(utf-?8)?$/i', $charset) ? null : self::charsetToUtf8($html, $charset);
+        $text = $utf ?? $html;
+        $text = preg_replace('~<(script|style)\b.*?(?:</\1\s*>|\z)~is', ' ', $text) ?? $text;
         // a tag which breaks the line stands for a space (<p>a</p><p>b</p> is not "ab"), <b>N</b>ame stays one word
         $text = preg_replace('~<(?=/?(?:br|p|div|li|ul|ol|dl|dt|dd|h[1-6]|table|caption|tr|td|th|blockquote|hr|pre|img|option|address|section|article|header|footer|nav|aside|main|figure|figcaption|details|summary)\b)~i', ' <', $text) ?? $text;
         // '<' which starts no tag is text ("<100", "I <3"): strip_tags() would drop the rest of the value
@@ -110,12 +115,34 @@ class Txt
         // the /u pattern refuses invalid UTF-8 - the text must not get lost for that
         $text = trim(preg_replace('/\s+/u', ' ', $text) ?? preg_replace('/\s+/', ' ', $text) ?? $text, ' ');
         $text = strtr(self::safe($text), ["\0{" => '{', "\0}" => '}', '{' => '&#123;', '}' => '&#125;']);
+        if ($utf !== null) {
+            $text = self::utf8ToCharset($text, $charset);
+        }
         // an alias is '_#' and the 8 bytes after it; decoding or a dropped tag can put one together ("_#HEAD&#76;INE")
         return preg_replace_callback(
             '/_#(?=(.{0,8}))/s',
             static fn(array $m): string => strlen($m[1]) === 8 && str_contains($html, '_#' . $m[1]) ? '_#' : '_&#35;',
             $text,
         ) ?? self::aliasesAsText($text);
+    }
+
+    /** $text in UTF-8, or null when it is not a text of $charset or the conversion would change its ASCII bytes
+     *  (UTF-7, Shift_JIS...) - such a text is better left alone */
+    private static function charsetToUtf8(string $text, string $charset): ?string
+    {
+        $utf = @iconv($charset, 'UTF-8', $text);    // false with a notice for a wrong byte or an unknown charset
+        return is_string($utf) && (preg_replace('/[\x80-\xFF]+/', '', $text) === preg_replace('/[^\x00-\x7F]+/u', '', $utf)) ? $utf : null;
+    }
+
+    /** Escaped UTF-8 text in the charset of the page; a character which the charset lacks stays a numeric entity.
+     *  Not iconv //TRANSLIT: it writes '<' for a full-width '<' and '"' for a typographic quote - into an escaped text. */
+    private static function utf8ToCharset(string $text, string $charset): string
+    {
+        return preg_replace_callback('/[^\x00-\x7F]/u', static function (array $m) use ($charset): string {
+            $char = @iconv('UTF-8', $charset, $m[0]);
+            // only bytes above ASCII may come in: no charset may slip a markup character into the text
+            return is_string($char) && preg_match('/^[\x80-\xFF]+$/', $char) ? $char : '&#' . mb_ord($m[0], 'UTF-8') . ';';
+        }, $text) ?? $text;
     }
 
     /** HTML in which no enclosing template substitutes an _#ALIAS - the browser shows '_#' again

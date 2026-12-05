@@ -205,6 +205,38 @@ final class TxtTest extends TestCase
         $this->assertSame("P\xF8\xEDli\xB9 \x9Elu\x9Doud\xFD", Txt::htmlToSafeText("<p>P\xF8\xEDli\xB9  \x9Elu\x9Doud\xFD</p>"));
     }
 
+    /** @return array<string, array{string, string, string}> */
+    public static function htmlFragmentsOfACharset(): array
+    {
+        return [
+            'windows-1250'            => ['windows-1250', "<p>P\xF8\xEDli\xB9\xA0 \x9Elu\x9Dou\xE8k\xFD &scaron; &#8222;x&ldquo;</p>", "P\xF8\xEDli\xB9 \x9Elu\x9Dou\xE8k\xFD \x9A \x84x\x93"],
+            'iso-8859-1'              => ['iso-8859-1', "caf\xE9 &eacute; &amp; &copy;", "caf\xE9 \xE9 &amp; \xA9"],
+            'EUC-JP'                  => ['EUC-JP', "\xC6\xFC\xCB\xDC &#26085;", "\xC6\xFC\xCB\xDC \xC6\xFC"],
+            'missing in the charset'  => ['windows-1250', "\xE8 &#9786; &hearts;", "\xE8 &#9786; &#9829;"],
+            'no look-alike of markup' => ['iso-8859-1', '&#65308;b&#65310; &ldquo;x&rdquo; &#8243;', '&#65308;b&#65310; &#8220;x&#8221; &#8243;'],
+            'syntax as entities'      => ['windows-1250', "\xE8 &#123;a&#125; _&#35;HEADLINE _#HEAD&#76;INE", "\xE8 &#123;a&#125; _&#35;HEADLINE _&#35;HEADLINE"],
+            'typed syntax stays'      => ['windows-1250', "{a} _#HEADLINE \xE8 _#\xC8\xC8\xC8\xC8\xC8\xC8\xC8\xC8", "{a} _#HEADLINE \xE8 _#\xC8\xC8\xC8\xC8\xC8\xC8\xC8\xC8"],
+            'alias of decoded bytes'  => ['windows-1250', '_#&#268;&#268;&#268;&#268;&#268;&#268;&#268;&#268;', "_&#35;\xC8\xC8\xC8\xC8\xC8\xC8\xC8\xC8"],
+            'not of that charset'     => ['windows-1250', "a\x81b  &scaron;", "a\x81b š"],
+            'charset not over ASCII'  => ['UTF-16', 'a  &scaron;', 'a š'],
+            'unknown charset'         => ['no-such-charset', 'a  &scaron;', 'a š'],
+            'UTF-8 by another name'   => ['utf8', 'a  &scaron;', 'a š'],
+            'no charset set'          => ['', 'a  &scaron;', 'a š'],
+        ];
+    }
+
+    #[DataProvider('htmlFragmentsOfACharset')]
+    public function test_htmlToSafeText_ofAPageInAnotherCharset_staysInIt(string $charset, string $html, string $expected): void
+    {
+        $this->assertSame($expected, Txt::htmlToSafeText($html, $charset));
+    }
+
+    #[DataProvider('htmlFragmentsOfACharset')]
+    public function test_htmlToSafeText_ofAPageInAnotherCharset_twiceIsTheSameAsOnce(string $charset, string $html, string $expected): void
+    {
+        $this->assertSame($expected, Txt::htmlToSafeText(Txt::htmlToSafeText($html, $charset), $charset));
+    }
+
     public function test_safe_preserves_multibyte_passthrough(): void
     {
         // ISO-8859-1 charset escapes only <>&"'; other bytes pass through unchanged

@@ -2640,6 +2640,7 @@ class AA_Stringexpand_Safe extends AA_Stringexpand_Nevercache {
 /** Text of a value for <title>, content="..." or alt="...": no tags, escaped exactly once.
  *  The same result for an alias which returns escaped text, for a raw value and for an HTML field:
  *    <meta name="description" content="{safetext:{_#ABSTRACT}}">
+ *  The text stays in the charset of the page; a character which that charset lacks stays an entity (&#9786;).
  *  Not for JS or JSON in an attribute - there the entities must stay: {safe:{jsonstring:...}}
  */
 class AA_Stringexpand_Safetext extends AA_Stringexpand_Nevercache {
@@ -2649,7 +2650,7 @@ class AA_Stringexpand_Safetext extends AA_Stringexpand_Nevercache {
      */
     function expand($text=''): string
     {
-        return Txt::htmlToSafeText((string)$text);
+        return Txt::htmlToSafeText((string)$text, (string)AA::$encoding);
     }
 }
 
