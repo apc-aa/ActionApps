@@ -451,7 +451,7 @@ final class CheckImportsTest extends TestCase
         $plan = self::only($findings, 'plan:' . self::DEF);
         $this->assertSame(safe('Price <b>list</b>'), $plan->evidence[0]['Slice']);
         $this->assertSame(self::SLICE2, self::only($findings, 'plan:' . self::DEF2)->evidence[0]['Slice'], 'no name known - the id');
-        $this->assertStringContainsString('in the import detail open "Name and "Enabled"" and untick "Enabled"', $plan->advice);
+        $this->assertStringContainsString('in the import detail, part "When it runs", press "Switch planned starts off"', $plan->advice);
         $this->assertStringEndsWith('admin/se_dataimport.php?change_id=' . self::SLICE . '&id=' . self::DEF, $plan->links['Import detail']);
         $this->assertSame(['Import detail'], array_keys($plan->links), 'the list of imports has no form of a stored import');
         $this->assertCount(1, array_filter(TableDb::$log, static fn(string $sql): bool => str_contains($sql, 'FROM `module`')), 'both slices in one read');

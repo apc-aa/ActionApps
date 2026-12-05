@@ -52,15 +52,20 @@ if ($outcome !== null) {
 
 // an editor of the items gets the upload only - never the list of the imports or its actions
 $manages = $page->manages();
-// a stored import is renamed and switched in its detail: an old link to its form here leads there
+// a stored import is renamed in its detail: an old link to its form here leads there
 $stored = ($manages && (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') && is_string($_GET['id'] ?? null)) ? Definition::fresh(strtolower($_GET['id'])) : null;
 if (($stored !== null) && (strtolower((string) $stored->getOwnerId()) === strtolower($slice))) {
-    go_url(DetailPage::urlOf($stored, ['tab' => DetailPage::TABS[0]]) . '#aa-import-basics');
+    go_url(DetailPage::urlOf($stored, ['tab' => DetailPage::TABS[0]]));
 }
 $listing = '';
 if ($manages) {
     $manager = new Manager('dataimport' . AA::$module_id, Definition::getManagerConf());
     $manager->performActions();
+    // a new import is set up in its detail, its source first
+    $added = Definition::lastAdded();
+    if ($added !== null) {
+        go_url(DetailPage::urlFor($slice, $added), '', false, 303);
+    }
     // the heading says what the rows are: saved imports to use again, not a record of what ran;
     // the form of one import (Edit, Add) is no list
     $listing = $manager->showsForm() ? $manager->getDisplayPage() : DetailPage::section('list', _m('Saved imports'), $manager->getDisplayPage(), false);

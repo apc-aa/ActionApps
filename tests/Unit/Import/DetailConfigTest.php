@@ -317,9 +317,19 @@ final class DetailConfigTest extends TestCase
         $page = DetailPage::forRequest(self::SLICE, $id, AuthGetUid()) ?? throw new \LogicException('No page');
         $this->assertStringContainsString('Not set up', self::overview($page, time()));
         $this->assertStringContainsString('The source is not set up yet.', self::actions($page, time()), 'the start buttons say why they are off');
+        $this->assertSame($id, Definition::lastAdded(), 'the page that added it goes on to its detail');
+        // the first save of the settings: nothing runs, nothing is lost - no question, no word of a run
+        $form = $page->config()->settingsHtml();
+        $this->assertStringNotContainsString('data-aa-confirm', $form);
+        $this->assertStringNotContainsString(' run', self::text($form));
+        $post = self::browserPost($form);
+        $post['aa']['u' . $id]['url'] = ['https://example.org/data.csv'];
+        $outcome = $page->handle($post + ['token' => FormToken::get('import-' . $id)], self::POST);
+        $this->assertSame(['settings_saved', 'MAPPING_BY_HAND', ''], $outcome);
+        $this->assertSame('The settings are saved.', self::text(DetailPage::outcomeHtml(...$outcome)));
 
         $saved = Service::changeSettings($def, 'core:csvurl', ['url' => 'https://example.org/data.csv'], AuthGetUid());
-        $this->assertSame(['CHANGED', 'MAPPING_BY_HAND'], [$saved->code, $saved->detail]);
+        $this->assertSame('SAME', $saved->code);
 
         $def = Definition::fresh($id) ?? throw new \LogicException('No definition');
         $this->assertSame([], $def->mapping()->rows, 'the source gives no mapping');
@@ -355,7 +365,8 @@ final class DetailConfigTest extends TestCase
         }
         // what stores nothing starts, what stores items waits for the key
         $this->assertSame(
-            ['Run' => true, 'Dry run' => false, 'Check source' => false, 'Run changed only' => true, 'Dry run of the first items' => false, 'Run the first items' => true],
+            // in the order a new import is set up
+            ['Check source' => false, 'Dry run' => false, 'Run' => true, 'Run changed only' => true, 'Dry run of the first items' => false, 'Run the first items' => true],
             array_intersect_key($off, ['Run' => 0, 'Dry run' => 0, 'Check source' => 0, 'Run changed only' => 0, 'Dry run of the first items' => 0, 'Run the first items' => 0]),
         );
         $this->assertSame(1, substr_count($page->startHtml(time()), 'aa-import-whybox">The mapping does not say yet what the items are matched by'), 'said once, above the buttons');
@@ -529,15 +540,16 @@ final class DetailConfigTest extends TestCase
         $this->assertStringContainsString('&lt;i&gt;F&lt;/i&gt;', $html);
         $this->assertStringContainsString('ObjectO1', self::text($html));
 
-        // before it is sent, the form says what a change does
+        // before it is sent, the form says what a change does - and nothing of a run while none is open
         $text = self::text($html);
-        $this->assertStringContainsString('ends the open run', $text);
+        $this->assertStringNotContainsString('run of the import is open', $text);
         $this->assertStringContainsString('the mapping', $text);
         $this->assertStringNotContainsString('No other source is available.', $text, 'a core source is always there to pick');
         // besides the GET form choosing another source
-        $forms = array_values(array_filter(iterator_to_array($doc->getElementsByTagName('form')), fn(\DOMElement $f): bool => $f->getAttribute('method') !== 'get'));
+        $posts = static fn(string $html): array => array_values(array_filter(iterator_to_array(self::dom($html)->getElementsByTagName('form')), fn(\DOMElement $f): bool => $f->getAttribute('method') !== 'get'));
+        $forms = $posts($html);
         $this->assertCount(1, $forms);
-        $this->assertNotSame('', $forms[0]->getAttribute('data-aa-confirm'));
+        $this->assertFalse($forms[0]->hasAttribute('data-aa-confirm'), 'nothing is lost: nothing to ask');
         $this->assertSame('post', $forms[0]->getAttribute('method'));
 
         // a pick that is no source shows the current one
@@ -569,11 +581,15 @@ final class DetailConfigTest extends TestCase
     {
         self::definition(['settings' => '{"territory":"cz"}']);
         $run = Service::start(Definition::fresh(self::DEF) ?? throw new \LogicException('No definition'), 'run', [], 'manual', AuthGetUid())->runId;
+        $form = self::text(self::config()->settingsHtml());
+        $this->assertStringContainsString('A run of the import is open now: saving changed settings ends it.', $form);
+        $this->assertStringContainsString('data-aa-confirm="Save the settings? A run of the import is open now: if the settings changed, it ends."', self::config()->settingsHtml(), 'asked only when a run would end');
 
         $msg = self::act(self::settingsPost(['territory' => 'sk', 'from_year' => '2006']));
 
         $this->assertStringContainsString('aa-ok', $msg);
         $this->assertStringContainsString('saved', $msg);
+        $this->assertStringContainsString('The run that was open is ended.', $msg, 'said because it happened');
         $this->assertSame(['territory' => 'sk', 'from_year' => '2006'], json_decode(self::stored(self::DEF)['settings'], true));
         $this->assertSame(Run::ENDED, self::stored($run)['state']);
         $this->assertSame('SETTINGS_CHANGED', json_decode(self::stored($run)['progress'], true)['note']);
@@ -585,7 +601,7 @@ final class DetailConfigTest extends TestCase
     {
         $def   = self::definition(['settings' => '{"territory":"cz"}']);
         $plain = self::text(self::config()->settingsHtml());
-        $this->assertStringContainsString('sets the mapping again from the source', $plain);
+        $this->assertStringContainsString('set the mapping again from the source', $plain);
         $this->assertStringNotContainsString('no longer change', $plain);
 
         $edited = new Mapping([['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']]], ['relation........'], 'update');
@@ -593,7 +609,7 @@ final class DetailConfigTest extends TestCase
         $edited = self::text(self::config()->settingsHtml());
         $this->assertStringContainsString('the settings no longer change it', $edited);
         $this->assertStringContainsString('Reset mapping from the source', $edited);
-        $this->assertStringNotContainsString('sets the mapping again from the source', $edited);
+        $this->assertStringNotContainsString('set the mapping again from the source', $edited);
 
         $msg = self::act(self::settingsPost(['territory' => 'sk']));
         $this->assertStringContainsString('aa-ok', $msg);
@@ -995,24 +1011,26 @@ final class DetailConfigTest extends TestCase
         $this->assertSame([['d4unread', 'Key is missing']], self::tableRows($html, 'aa-import-keys'));
     }
 
-    // ------------------------------------------------------------ name and "Enabled"
+    // ------------------------------------------------------------ the name and the switch of planned starts
 
-    /** the form a browser posts back unchanged changes nothing; closed until asked for, with the save bar of the administration */
+    /** the form a browser posts back unchanged changes nothing; open, the first thing of the page, with the save bar of the administration */
     public function test_basics_formRoundTripUnchanged(): void
     {
         self::definition();
         $html = self::config()->basicsHtml();
 
-        $this->assertMatchesRegularExpression('~<details id="aa-import-basics" class="aa-page-section">~', $html, 'closed, and not replaced while a run goes on');
+        $this->assertMatchesRegularExpression('~<details id="aa-import-basics" class="aa-page-section" open>~', $html, 'open, and not replaced while a run goes on');
         $this->assertStringContainsString('value="prices ' . self::DEF . '"', $html);
-        $this->assertStringContainsString('Planned tasks start the import only while it is enabled', self::text($html));
+        $this->assertStringNotContainsString('type="checkbox"', $html, 'the switch of planned starts stands with the plan');
         $this->assertFalse(self::submit($html, 'Save')->hasAttribute('disabled'));
         $this->assertStringContainsString('nothing changed', self::act(self::browserPost($html, 'basics')));
+        $page = self::page()->pageHtml(time(), ['tab' => 'status']);
+        $this->assertStringStartsWith('<details id="aa-import-basics"', substr($page, (int) strpos($page, '<details')), 'the first section of the first tab');
         $this->assertSame('1', self::stored(self::DEF)['enabled']);
     }
 
-    /** the name and the switch are saved; the open run goes on - it carries the id */
-    public function test_basics_renamedAndSwitchedOff(): void
+    /** the name is saved, the switch stays; the open run goes on - it carries the id */
+    public function test_basics_renamed(): void
     {
         self::definition();
         $run  = self::openRun();
@@ -1020,11 +1038,11 @@ final class DetailConfigTest extends TestCase
         $key  = array_key_first($post['aa']['u' . self::DEF]);
         $post['aa']['u' . self::DEF] = [$key => ['  Prices of <b>today</b> ']];
 
-        $this->assertStringContainsString('The name and "Enabled" are saved.', self::act($post));
+        $this->assertStringContainsString('The name is saved.', self::act($post));
 
         $stored = self::stored(self::DEF);
         $this->assertSame('Prices of <b>today</b>', $stored['aa_name'], 'trimmed, stored as typed');
-        $this->assertSame('', $stored['enabled'] ?? '', 'an unticked box is not posted');
+        $this->assertSame('1', $stored['enabled'], 'the form of the name has no switch');
         $this->assertNotNull(Run::unfinished(self::DEF)[0] ?? null);
         $this->assertSame($run, (string) Run::unfinished(self::DEF)[0]->getId());
         $this->assertStringContainsString('value="Prices of &lt;b&gt;today&lt;/b&gt;"', self::config()->basicsHtml(), 'escaped in the form');
@@ -1069,23 +1087,21 @@ final class DetailConfigTest extends TestCase
         $this->assertSame('1', self::stored(self::DEF)['enabled']);
     }
 
-    /** a page left open does not undo what another user saved meanwhile */
+    /** a page left open does not undo what another user saved meanwhile - the name by an old switch, the switch by an old name form */
     public function test_basics_formOfAnOlderState_refused(): void
     {
         self::definition();
-        $old = self::browserPost(self::config()->basicsHtml(), 'basics');
-        $off = $old;
-        unset($off['aa']['u' . self::DEF][array_key_last($off['aa']['u' . self::DEF])]);
-        $this->assertStringContainsString('aa-ok', self::act($off));
+        $name   = self::browserPost(self::config()->basicsHtml(), 'basics');
+        $switch = self::browserPost(self::page()->planHtml(time()), 'enabled');
+        $this->assertStringContainsString('Planned starts are switched off.', self::act($switch));
 
-        $shown = self::act($old);
-
-        $this->assertStringContainsString('The import was not saved: it changed meanwhile.', $shown);
+        $this->assertStringContainsString('The import was not saved: it changed meanwhile.', self::act($name));
+        $this->assertStringContainsString('The import was not saved: it changed meanwhile.', self::act($switch), 'pressed twice on an old page');
         $this->assertSame('', self::stored(self::DEF)['enabled'] ?? '', 'still off');
     }
 
-    /** a refused save comes back to its form: the address opens the closed section */
-    public function test_basics_refused_returnsToTheForm(): void
+    /** a save of the name comes back to the tab of its form, the switch to the plan it stands in */
+    public function test_basics_returnsToItsPlace(): void
     {
         self::definition();
         $post = self::browserPost(self::config()->basicsHtml(), 'basics');
@@ -1093,11 +1109,10 @@ final class DetailConfigTest extends TestCase
         $post['aa']['u' . self::DEF][$key] = ['a: b'];
         $page = self::page();
 
-        $this->assertStringEndsWith('#aa-import-basics', $page->afterPost($page->handle($post + ['token' => self::token()], self::POST)));
+        $this->assertStringEndsWith('tab=status', $page->afterPost($page->handle($post + ['token' => self::token()], self::POST, ['tab' => 'mapping'])));
 
-        $post['aa']['u' . self::DEF][$key] = ['fine'];
         $page = self::page();
-        $this->assertStringNotContainsString('#', $page->afterPost($page->handle($post + ['token' => self::token()], self::POST)));
+        $this->assertStringEndsWith('tab=status#aa-import-plan', $page->afterPost($page->handle(self::browserPost(self::page()->planHtml(time()), 'enabled') + ['token' => self::token()], self::POST)));
     }
 
     /** a planned task that calls the import by its name stops calling it: the rename says so; one calling the id goes on */
@@ -1125,20 +1140,36 @@ final class DetailConfigTest extends TestCase
         $this->assertStringNotContainsString('aa-err', $rename('PRICES "TWO" '), 'the same name to {import}');
         $shown = $rename('prices 3');
 
-        $this->assertStringContainsString('The name and "Enabled" are saved.', $shown);
+        $this->assertStringContainsString('The name is saved.', $shown);
         $this->assertStringContainsString('calls the import by its old name &quot;PRICES &quot;TWO&quot;&quot; and no longer starts it', $shown);
     }
 
+    /** the switch stands with the plan: one button, saying what it does; pressed, it says what happened */
+    public function test_switch_offAndOnAgain(): void
+    {
+        self::definition();
+        $plan = self::page()->planHtml(time());
+        $this->assertSame('', self::submit($plan, 'Switch planned starts off')->getAttribute('disabled'));
+
+        $this->assertStringContainsString('Planned starts are switched off. By hand the import starts as before.', self::act(self::browserPost($plan, 'enabled')));
+        $this->assertSame('', self::stored(self::DEF)['enabled'] ?? '');
+        $this->assertSame('prices ' . self::DEF, self::stored(self::DEF)['aa_name'], 'the name stays');
+
+        $plan = self::page()->planHtml(time());
+        $this->assertStringContainsString('Switched off', self::text($plan));
+        $this->assertStringContainsString('Planned starts are switched on.', self::act(self::browserPost($plan, 'enabled')));
+        $this->assertSame('1', self::stored(self::DEF)['enabled']);
+        $this->assertStringContainsString('No such action.', self::act(['action' => 'enabled', 'stored' => Service::basicsHash(Definition::fresh(self::DEF) ?? throw new \LogicException('No definition'))]), 'a post that does not say which way');
+    }
+
     /** an import whose stored name the slice would no longer take - two of one name - can still be switched off */
-    public function test_basics_storedNameNoLongerAllowed_switchedOff(): void
+    public function test_switch_storedNameNoLongerAllowed_switchedOff(): void
     {
         self::definition();
         self::definition(['aa_name' => 'prices ' . self::DEF], self::OTHER_DEF);
         $this->assertSame('prices ' . self::DEF, self::stored(self::OTHER_DEF)['aa_name']);
-        $post = self::browserPost(self::config()->basicsHtml(), 'basics');
-        unset($post['aa']['u' . self::DEF][array_key_last($post['aa']['u' . self::DEF])]);
 
-        $this->assertStringContainsString('aa-ok', self::act($post));
+        $this->assertStringContainsString('aa-ok', self::act(self::browserPost(self::page()->planHtml(time()), 'enabled')));
         $this->assertSame('', self::stored(self::DEF)['enabled'] ?? '');
     }
 
@@ -1146,14 +1177,15 @@ final class DetailConfigTest extends TestCase
     public function test_basics_keysSourceForSuperadminOnly(): void
     {
         \ServiceSource::$credentials = [['vendor' => 'd4keys', 'context' => '']];
-        self::definition();
+        $def    = self::definition();
         $reason = 'This import uses API keys, so only a superadmin may change or delete it.';
         $html   = self::config()->basicsHtml();
-        $post   = self::browserPost($html, 'basics');
-        unset($post['aa']['u' . self::DEF][array_key_last($post['aa']['u' . self::DEF])]);
+        $plan   = self::page()->planHtml(time());
+        $post   = ['action' => 'enabled', 'enabled' => '0', 'stored' => Service::basicsHash($def)];
 
         $this->assertTrue(self::submit($html, 'Save')->hasAttribute('disabled'));
         $this->assertStringContainsString($reason, self::text($html));
+        $this->assertTrue(self::submit($plan, 'Switch planned starts off')->hasAttribute('disabled'));
         $this->assertStringContainsString($reason, self::act($post));
         $this->assertSame('1', self::stored(self::DEF)['enabled'], 'not switched off');
 
@@ -1168,12 +1200,12 @@ final class DetailConfigTest extends TestCase
         return ['a source no longer installed' => [['source' => self::GONE]], 'settings that cannot be read' => [['settings' => '{"broken"']]];
     }
 
-    /** a broken import can still be renamed or switched off: the form does not ask its source
+    /** a broken import can still be renamed or switched off: neither asks its source
      *  @param array<string, string> $props */
     #[DataProvider('brokenImports')]
     public function test_basics_shownWhateverTheSource(array $props): void
     {
-        self::definition($props);
+        $def  = self::definition($props);
         $html = self::config()->basicsHtml();
         $this->assertStringContainsString('name="aa[u' . self::DEF . ']', $html);
         $post = self::browserPost($html, 'basics');
@@ -1181,22 +1213,25 @@ final class DetailConfigTest extends TestCase
         $post['aa']['u' . self::DEF][$key] = ['renamed'];
         $this->assertStringContainsString('aa-ok', self::act($post));
         $this->assertSame('renamed', self::stored(self::DEF)['aa_name']);
+        $this->assertStringContainsString('aa-ok', self::act(['action' => 'enabled', 'enabled' => '0', 'stored' => Service::basicsHash(Definition::fresh(self::DEF) ?? $def)]));
+        $this->assertSame('', self::stored(self::DEF)['enabled'] ?? '');
     }
 
-    /** an import fed by a file starts by its upload, never by a plan: only its name is asked, the switch stays as stored */
+    /** an import fed by a file starts by its upload, never by a plan: it has a name and no switch */
     public function test_basics_uploadSource_nameOnly(): void
     {
-        self::definition(['source' => 'core:ctk', 'settings' => '', 'enabled' => '1']);
+        $def = self::definition(['source' => 'core:ctk', 'settings' => '', 'enabled' => '1']);
         $GLOBALS['r_superuser'] = [AA_ID => true];
         $html = self::config()->basicsHtml();
 
-        $this->assertStringNotContainsString('type="checkbox"', $html);
         $this->assertStringContainsString('<h2 class="aa-tab-title">Name</h2>', $html);
+        $this->assertSame('', self::config()->switchHtml());
         $post = self::browserPost($html, 'basics');
         $key  = array_key_first($post['aa']['u' . self::DEF]);
         $post['aa']['u' . self::DEF][$key] = ['news'];
-        $this->assertStringContainsString('The name is saved.', self::act($post), 'no word of a switch the form does not have');
+        $this->assertStringContainsString('The name is saved.', self::act($post));
         $this->assertSame('news', self::stored(self::DEF)['aa_name']);
+        $this->assertStringContainsString('No such action.', self::act(['action' => 'enabled', 'enabled' => '0', 'stored' => Service::basicsHash($def)]));
         $this->assertSame('1', self::stored(self::DEF)['enabled']);
     }
 

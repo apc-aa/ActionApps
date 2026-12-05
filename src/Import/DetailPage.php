@@ -219,6 +219,7 @@ final class DetailPage
                 $action === 'mapping'        => $this->changeMapping($post),
                 $action === 'settings'       => $this->changeSettings($post),
                 $action === 'basics'         => $this->changeBasics($post),
+                $action === 'enabled'        => $this->changeEnabled($post),
                 $action === 'adopt'          => $this->adopt($post),
                 default                      => ['no_action', ''],
             };
@@ -253,16 +254,21 @@ final class DetailPage
         return $this->catalog()->adopt($post['key'] ?? null);
     }
 
-    /** Save of the name and "Enabled"; a refused one comes back to its form - the address opens the closed section
+    /** Save of the name; it comes back to the tab of its form
      *  @param array<mixed> $post @return array{0: string, 1: string, 2?: string} */
     private function changeBasics(array $post): array
     {
-        $outcome = $this->config()->changeBasics($post);
-        if (in_array($outcome[0], ['basics_refused', 'basics_stale'], true)) {
-            $this->back   = ['tab' => self::TABS[0]];
-            $this->anchor = '#aa-import-basics';
-        }
-        return $outcome;
+        $this->back = ['tab' => self::TABS[0]];
+        return $this->config()->changeBasics($post);
+    }
+
+    /** The switch of the planned starts; it comes back to where the switch is
+     *  @param array<mixed> $post @return array{0: string, 1: string, 2?: string} */
+    private function changeEnabled(array $post): array
+    {
+        $this->back   = ['tab' => self::TABS[0]];
+        $this->anchor = '#aa-import-plan';
+        return $this->config()->changeEnabled($post);
     }
 
     /** Save mapping; the form comes back with what was sent unless it was saved
@@ -336,7 +342,7 @@ final class DetailPage
         return $this->liveHtml($now, $tab) . $this->headHtml($now) . $this->tabsHtml($tab) . match ($tab) {
             'source'  => $this->config()->settingsHtml($get['source'] ?? null) . $this->catalog()->html($get['catalog_page'] ?? null),
             'mapping' => $this->mappingTabHtml($get),
-            default   => $this->statusHtml($now, $this->streamsHtml($get['streams_page'] ?? null) . $this->planHtml($now) . $this->config()->basicsHtml()),
+            default   => $this->config()->basicsHtml() . $this->statusHtml($now, $this->streamsHtml($get['streams_page'] ?? null) . $this->planHtml($now)),
         };
     }
 
@@ -403,16 +409,20 @@ final class DetailPage
     }
 
     /** What is in the way of a change of the mapping now: why ('' = nothing), whether it goes on by
-     *  itself - not a run that waits for Continue or End - and where that run is decided about.
-     *  @return array{why: string, goesOn: bool, where: string} */
+     *  itself - not a run that waits for Continue or End - and where that run is decided about; and
+     *  why Run and Dry run cannot start now, as on the first tab.
+     *  @return array{why: string, goesOn: bool, where: string, run: string, dry: string} */
     private function mappingBlock(): array
     {
         $now  = Run::clock();
         $open = $this->openRun();
+        [$run, $dry] = $this->startBlocked($now);
         return [
             'why'    => $this->runInTheWay($now, false),
             'goesOn' => ($open === null) || (($open->state() === Run::RUNNING) && !$open->isStuck($now)),
             'where'  => ($open === null) ? '' : $this->openRunUrl(),
+            'run'    => $run,
+            'dry'    => $dry,
         ];
     }
 
@@ -499,19 +509,20 @@ final class DetailPage
         $changed = self::button(_m('Run changed only'), $why, ['name' => 'action', 'value' => 'changed', 'class' => 'aa-import-quiet']);
         $html    = ($why === '') ? '' : '<p class="aa-import-why aa-import-whybox">' . safe($why) . '</p>';
         $html   .= '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-start">' . $this->hidden('');
+        // in the order a new import is set up: the source, a try, the import
         $html   .= '<table class="aa-import-acts"><tbody>'
+            . self::actHtml(self::button(_m('Check source'), $whyNoStore, ['name' => 'action', 'value' => 'check', 'class' => 'aa-import-quiet']), _m('Asks the source whether it works. Stores nothing.'), $this->lastCheckHtml($runs, $now))
+            . self::actHtml(
+                self::button(_m('Dry run'), $whyNoStore, ['name' => 'action', 'value' => 'dry', 'class' => 'aa-import-quiet']),
+                _m('Reads up to 500 items and shows what it would store. Stores nothing.'),
+                $this->lastlyHtml($last(static fn(Run $r): bool => $r->isDry()), $now, $all),
+            )
             . self::actHtml(
                 self::button(_m('Run'), $why, ['name' => 'action', 'value' => 'run', 'class' => 'aa-button-run aa-import-primary']),
                 _m('Reads the source now and stores its items as the mapping says.'),
                 $this->lastlyHtml($last(static fn(Run $r): bool => $r->storesItems() && ($r->mode() === 'run')), $now, $all),
             )
             . ($multi ? self::actHtml($changed, _m('Skips the streams the source says did not change.'), $this->lastlyHtml($last(static fn(Run $r): bool => $r->storesItems() && ($r->mode() === 'changed')), $now, $all)) : '')
-            . self::actHtml(
-                self::button(_m('Dry run'), $whyNoStore, ['name' => 'action', 'value' => 'dry', 'class' => 'aa-import-quiet']),
-                _m('Reads up to 500 items and shows what it would store. Stores nothing.'),
-                $this->lastlyHtml($last(static fn(Run $r): bool => $r->isDry()), $now, $all),
-            )
-            . self::actHtml(self::button(_m('Check source'), $whyNoStore, ['name' => 'action', 'value' => 'check', 'class' => 'aa-import-quiet']), _m('Asks the source whether it works. Stores nothing.'), $this->lastCheckHtml($runs, $now))
             . '</tbody></table>';
         $html .= '</form>';
         // the id lets a refreshed page keep it open
@@ -535,7 +546,7 @@ final class DetailPage
         }
         return self::section('plan', _m('When it runs'), '<dl class="aa-import-when">'
             . '<dt>' . _m('By hand') . '</dt><dd>' . _m('By the button Run, here or in the list of imports.') . '</dd>'
-            . '<dt>' . _m('On a schedule') . '</dt><dd>' . $this->nextPlanHtml($now) . $this->plannedTasksHtml($now) . '</dd>'
+            . '<dt>' . _m('On a schedule') . '</dt><dd>' . $this->nextPlanHtml($now) . $this->plannedTasksHtml($now) . $this->config()->switchHtml() . '</dd>'
             . '</dl>', false);
     }
 
@@ -747,6 +758,11 @@ final class DetailPage
             $opt = ($one ? [] : ['streams' => [$key]]) + ((($post['dry'] ?? '') === '1') ? ['dry' => true] : []) + (($limit === null) ? [] : ['limit' => $limit]);
         }
         $r = Service::start($this->def, $mode, $opt, 'manual', $this->uid);
+        // an import started from the mapping is watched where the runs are
+        if (($r->code === 'queued') && Run::stores($mode, $opt['dry'] ?? false) && (($this->back['tab'] ?? self::TABS[0]) !== self::TABS[0])) {
+            $this->back   = ['tab' => self::TABS[0]];
+            $this->anchor = '#aa-import-open';
+        }
         return match ($r->code) {
             'queued'  => ['queued', ''],
             'busy'    => ['busy', $this->busyReason($r)],
@@ -1049,10 +1065,9 @@ final class DetailPage
 
     private function nextPlanHtml(int $now): string
     {
-        // a planned start of a disabled import does nothing
+        // a planned start of a disabled import does nothing; the switch stands under the tasks
         if (!$this->def->isEnabled()) {
-            // the switch is in a closed section below: the link opens it
-            return '<p class="aa-import-value">' . _m('Not planned') . '</p><p class="aa-import-sub">' . _m('Planned tasks start it only once "Enabled" is ticked.') . ' ' . a_href('#aa-import-basics', _m('Tick "Enabled"'), ['data-aa-open' => '1']) . '</p>';
+            return '<p class="aa-import-value">' . _m('Switched off') . '</p><p class="aa-import-sub">' . _m('Planned tasks do not start the import now. By hand it starts as before.') . '</p>';
         }
         $next = $this->def->nextPlanned($now);
         if ($next !== null) {

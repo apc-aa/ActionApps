@@ -7,7 +7,6 @@ namespace AA\Import;
 use AA\Credential\Store;
 use AA\IO\SourceRefused;
 use AA\Later\BatchFailed;
-use AA\Widget\ChbWidget;
 use AA\Widget\CodWidget;
 use AA\Widget\PreWidget;
 use AA\Widget\TxtWidget;
@@ -22,8 +21,8 @@ use AA\Widget\Widget;
  */
 final class DetailConfig
 {
-    /** @param ?\Closure(): array{why: string, goesOn: bool, where: string} $busy the run in the way of a change of the mapping
-     *                  (DetailPage::mappingBlock()), asked only when the page is shown */
+    /** @param ?\Closure(): array{why: string, goesOn: bool, where: string, dry?: string, run?: string} $busy the run in the way of a change
+     *                  of the mapping and why a start is off (DetailPage::mappingBlock()), asked only when the page is shown */
     public function __construct(private readonly Definition $def, private readonly string $uid, private readonly ?\Closure $busy = null) {}
 
     // ------------------------------------------------------------ actions
@@ -149,6 +148,9 @@ final class DetailConfig
         if (!is_string($stored)) {
             return ['settings_stale', ''];
         }
+        // what the save will have done besides storing: said only when it happened
+        $ended   = (bool) Run::unfinished($this->id());
+        $rereads = Run::newestIds($this->id())[1] !== null;
         try {
             $r = Service::changeSettings($this->def, $source, $this->postedSettings($source, $post), $this->uid, $stored);
         } catch (BatchFailed $e) {
@@ -156,40 +158,56 @@ final class DetailConfig
             $r = new ChangeResult($e->reason);
         }
         return match ($r->code) {
-            'CHANGED' => ['settings_saved', $r->detail],
+            'CHANGED' => ['settings_saved', $r->detail, implode(',', array_keys(array_filter(['RUN_ENDED' => $ended, 'REREADS' => $rereads])))],
             'SAME'    => ['settings_same', ''],
             'STALE'   => ['settings_stale', ''],
             default   => ['settings_refused', ...self::refused($r)],
         };
     }
 
-    /** Saves the name and "Enabled" of the form basicsHtml() made.
+    /** Saves the name of the form basicsHtml() made.
      *  @param array<mixed> $post
      *  @return array{0: string, 1: string, 2?: string} */
     public function changeBasics(array $post): array
     {
         $name   = $this->postedValue(self::nameProperty(), $post);
         $stored = $post['stored'] ?? null;
-        // an import fed by a file is started by its upload, never by a plan: its form has no switch
-        $switch  = self::hasSwitch($this->def);
-        $enabled = $switch ? ($this->postedValue(Definition::getClassProperties()['enabled'], $post) === '1') : null;
-        $name    = is_string($name) ? trim($name) : '';
-        $old     = (string) $this->def->getName();
+        $name   = is_string($name) ? trim($name) : '';
+        $old    = (string) $this->def->getName();
         // a post without the name is refused as a blank one - after the check of who may change the import
-        $r = Service::changeBasics($this->def, $name, $enabled, $this->uid, is_string($stored) ? $stored : '');
+        $r = Service::changeBasics($this->def, $name, null, $this->uid, is_string($stored) ? $stored : '');
         // a planned task that calls the import by its name stops calling it once it has another one
-        if (($r->code === 'CHANGED') && $switch && (Definition::nameKey($name) !== Definition::nameKey($old)) && $this->def->calledByName()) {
+        if (($r->code === 'CHANGED') && self::hasSwitch($this->def) && (Definition::nameKey($name) !== Definition::nameKey($old)) && $this->def->calledByName()) {
             return ['basics_saved', 'UNPLANNED', $old];
         }
         return match ($r->code) {
-            'CHANGED' => ['basics_saved', $switch ? '' : 'NAME_ONLY'],
-            'SAME'    => ['basics_same', $switch ? '' : 'NAME_ONLY'],
+            'CHANGED' => ['basics_saved', ''],
+            'SAME'    => ['basics_same', ''],
             'STALE'   => ['basics_stale', ''],
             default   => ['basics_refused', ...self::refused($r)],
         };
     }
 
-    /** whether planned tasks can start the import at all, so that "Enabled" means something */
+    /** Switches the planned starts on or off, by the button switchHtml() made.
+     *  @param array<mixed> $post
+     *  @return array{0: string, 1: string, 2?: string} */
+    public function changeEnabled(array $post): array
+    {
+        $on     = $post['enabled'] ?? null;
+        $stored = $post['stored'] ?? null;
+        // an import fed by a file is started by its upload, never by a plan: it has no switch
+        if (!self::hasSwitch($this->def) || !in_array($on, ['0', '1'], true)) {
+            return ['no_action', ''];
+        }
+        $r = Service::changeBasics($this->def, null, $on === '1', $this->uid, is_string($stored) ? $stored : '');
+        return match ($r->code) {
+            'CHANGED', 'SAME' => ['enabled_saved', ($on === '1') ? 'ON' : 'OFF'],
+            'STALE'           => ['basics_stale', ''],
+            default           => ['basics_refused', ...self::refused($r)],
+        };
+    }
+
+    /** whether planned tasks can start the import at all, so that the switch means something */
     private static function hasSwitch(Definition $def): bool
     {
         return !Definition::sourceUploadable($def->sourceType());
@@ -279,19 +297,22 @@ final class DetailConfig
             'mapping_stale', 'mapping_in_the_way', 'mapping_not_saved' => MsgErr(safe(self::mappingOutcomeText($code, $reason, $message))),
             'mapping_field_added' => '',
             'settings_saved'   => MsgOk(match ($reason) {
-                'MAPPING_KEPT'    => _m('The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended. The next run reads the whole source again.'),
-                'MAPPING_BY_HAND' => _m('The settings are saved. If a run was open, it is ended. The next run reads the whole source again.'),
-                'MAPPING_EMPTIED' => _m('The source is changed and the mapping is empty: set it on the tab Mapping to fields. If a run was open, it is ended.'),
-                default           => _m('The settings are saved and the mapping is set again from the source. If a run was open, it is ended. The next run reads the whole source again.'),
-            }),
+                'MAPPING_KEPT'    => _m('The settings are saved; the mapping edited by hand stays as it is.'),
+                'MAPPING_BY_HAND' => _m('The settings are saved.'),
+                'MAPPING_EMPTIED' => _m('The source is changed and the mapping is empty: set it on the tab Mapping to fields.'),
+                default           => _m('The settings are saved and the mapping is set again from the source.'),
+            }
+                . (str_contains($message, 'RUN_ENDED') ? ' ' . _m('The run that was open is ended.') : '')
+                . (str_contains($message, 'REREADS') ? ' ' . _m('The next run reads the whole source again.') : '')),
             'settings_same'    => MsgOk(_m('The settings are the same as stored - nothing changed.')),
             'settings_refused' => MsgErr(_m('The settings were not saved:') . ' ' . safe(Definition::refusal($refusal, $detail, $message))),
             'settings_stale'   => MsgErr(safe(Definition::refusal('STALE'))),
             'no_source'        => MsgErr(_m('Choose a source.')),
-            'basics_saved'     => MsgOk(($reason === 'NAME_ONLY') ? _m('The name is saved.') : _m('The name and "Enabled" are saved.'))
+            'basics_saved'     => MsgOk(_m('The name is saved.'))
                 . (($reason === 'UNPLANNED') ? MsgErr(safe(_m('A planned task of the slice calls the import by its old name "%1" and no longer starts it. Put the new name into the task, or give the import its old name back.', [$message]))) : ''),
-            'basics_same'      => MsgOk(($reason === 'NAME_ONLY') ? _m('The name is the same as stored - nothing changed.') : _m('The name and "Enabled" are the same as stored - nothing changed.')),
-            'basics_stale'     => MsgErr(_m('The import was not saved: it changed meanwhile. The form below shows it as it is now - set it again.')),
+            'basics_same'      => MsgOk(_m('The name is the same as stored - nothing changed.')),
+            'enabled_saved'    => MsgOk(($reason === 'ON') ? _m('Planned starts are switched on.') : _m('Planned starts are switched off. By hand the import starts as before.')),
+            'basics_stale'     => MsgErr(_m('The import was not saved: it changed meanwhile. The page shows it as it is now - set it again.')),
             'basics_refused'   => MsgErr(_m('The import was not saved:') . ' ' . safe(Definition::refusal($refusal, $detail, $message))),
             default            => '',
         };
@@ -404,43 +425,65 @@ final class DetailConfig
         }
         $why = $this->manageWhy($change ? $type : null);
         $byHand = Definition::sourceMappingByHand($type);
+        // the page knows whether a run is open: nothing is said of one, nor asked, when there is none
+        $open   = $this->runIsOpen();
+        $names  = [safe(Definition::sourceName($current)), safe(Definition::sourceName($type))];
         if ($change && $byHand) {
-            $what    = _m('You are changing the source from %1 to %2. Saving ends the open run and empties the mapping: the new source gives none, it is set on the tab Mapping to fields.', [safe(Definition::sourceName($current)), safe(Definition::sourceName($type))]);
-            $confirm = _m('Change the source? The open run ends and the mapping is emptied.');
+            $what    = $this->hasMappingRows() ? _m('You are changing the source from %1 to %2. Saving empties the mapping: the new source gives none, it is set on the tab Mapping to fields.', $names) : _m('You are changing the source from %1 to %2.', $names);
+            $confirm = $this->hasMappingRows() ? _m('Change the source? The mapping is emptied.') : '';
             $button  = _m('Change the source and save');
         } elseif ($change) {
-            $what    = _m('You are changing the source from %1 to %2. Saving ends the open run and takes the mapping from the new source.', [safe(Definition::sourceName($current)), safe(Definition::sourceName($type))]);
-            $confirm = _m('Change the source? The open run ends and the mapping comes from the new source.');
+            $what    = _m('You are changing the source from %1 to %2. Saving takes the mapping from the new source.', $names);
+            $confirm = $this->hasMappingRows() ? _m('Change the source? The mapping comes from the new source.') : '';
             $button  = _m('Change the source and save');
         } elseif ($byHand) {
-            $what    = _m('Saving changed settings ends the open run; the next run then reads the whole source again. The mapping stays as it is. Unchanged settings change nothing.');
-            $confirm = _m('Save the settings? If they changed, the open run ends and the next run reads the whole source again.');
+            $what    = '';
+            $confirm = '';
             $button  = _m('Save the settings');
         } elseif ($this->def->isMappingEdited()) {
-            $what    = _m('The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by "Reset mapping from the source". Saving changed settings ends the open run; the next run then reads the whole source again. Unchanged settings change nothing.');
-            $confirm = _m('Save the settings? If they changed, the open run ends and the next run reads the whole source again; the mapping edited by hand stays.');
+            $what    = _m('The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by "Reset mapping from the source".');
+            $confirm = '';
             $button  = _m('Save the settings');
         } else {
-            $what    = _m('Saving changed settings ends the open run and sets the mapping again from the source; the next run then reads the whole source again. Unchanged settings change nothing.');
-            $confirm = _m('Save the settings? If they changed, the open run ends, the mapping is set again from the source and the next run reads the whole source again.');
+            $what    = _m('Changed settings set the mapping again from the source.');
+            $confirm = '';
             $button  = _m('Save the settings');
+        }
+        if ($open) {
+            $what    = trim($what . ' ' . _m('A run of the import is open now: saving changed settings ends it.'));
+            $confirm = trim((($confirm === '') ? _m('Save the settings?') : $confirm) . ' ' . _m('A run of the import is open now: if the settings changed, it ends.'));
         }
         if (!$change && Definition::sourceIs($current, Cataloged::class)) {
             $what .= ' ' . _m('What the last check read of the catalog of the source is dropped too, until the next check.');
         }
-        return '<form method="post" action="' . safe(DetailPage::urlOf($this->def, ['tab' => 'source'])) . '" class="aa-import-settings" data-aa-confirm="' . safe($confirm) . '">'
+        return '<form' . htmlattr(['method' => 'post', 'action' => DetailPage::urlOf($this->def, ['tab' => 'source']), 'class' => 'aa-import-settings', 'data-aa-confirm' => $confirm]) . '>'
             . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'settings') . DetailPage::hiddenInput('source', $type) . DetailPage::hiddenInput('stored', Service::settingsHash($this->def))
             . $note . $fields
             // one bar: the form asks before it is sent, and Ctrl+S with two bars would ask twice
             . DetailPage::saveButtonsHtml($button, $why, DetailPage::urlOf($this->def, ['tab' => 'source']))
-            . '<p class="aa-import-sub">' . $what . '</p>' . DetailPage::whyHtml($why)
+            . ((trim($what) === '') ? '' : '<p class="aa-import-sub">' . trim($what) . '</p>') . DetailPage::whyHtml($why)
             . '</form>';
     }
 
+    /** whether a run of the import is unfinished now - a save of changed settings would end it */
+    private function runIsOpen(): bool
+    {
+        return ($this->busy !== null) && (($this->busy)()['where'] !== '');
+    }
+
+    /** whether a change of the source would throw away rows of the mapping */
+    private function hasMappingRows(): bool
+    {
+        try {
+            return $this->def->mapping()->rows !== [];
+        } catch (SourceRefused) {
+            return false;
+        }
+    }
+
     /**
-     * The name of the import and "Enabled" - the switch of its planned starts - with the save bar of
-     * the administration; closed until asked for, as they change rarely. Shown for every import,
-     * whatever state its source is in: a broken one can still be renamed or switched off.
+     * The name of the import, with the save bar of the administration - the first thing of the page.
+     * Shown for every import, whatever state its source is in: a broken one can still be renamed.
      */
     public function basicsHtml(): string
     {
@@ -449,18 +492,11 @@ final class DetailConfig
         $name    = self::nameProperty();
         $content->setAaValue($name->getId(), new \AA_Value((string) $this->def->getName()));
         $name->addPropertyFormrows($form);
-        $switch = self::hasSwitch($this->def);
-        if ($switch) {
-            $enabled = clone Definition::getClassProperties()['enabled'];
-            $enabled->input_help = _m('Planned tasks start the import only while it is enabled. By hand it starts either way.');
-            $content->setAaValue($enabled->getId(), new \AA_Value($this->def->isEnabled() ? '1' : ''));
-            $enabled->addPropertyFormrows($form, new ChbWidget());
-        }
         $why = $this->manageWhy(null);
         $url = DetailPage::urlOf($this->def, ['tab' => DetailPage::TABS[0]]);
         return DetailPage::section(
             'basics',
-            $switch ? _m('Name and "Enabled"') : _m('Name'),
+            _m('Name'),
             '<form method="post" action="' . safe($url) . '" class="aa-import-settings aa-import-rows">'
             . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'basics') . DetailPage::hiddenInput('stored', Service::basicsHash($this->def))
             . $form->getRowsHtml($content)
@@ -468,8 +504,27 @@ final class DetailConfig
             . DetailPage::whyHtml($why)
             . '</form>',
             false,
-            false,
         );
+    }
+
+    /**
+     * The switch of the planned starts, one button: what it does now is said beside it. '' for an
+     * import fed by a file - no plan starts it.
+     */
+    public function switchHtml(): string
+    {
+        if (!self::hasSwitch($this->def)) {
+            return '';
+        }
+        $on  = $this->def->isEnabled();
+        $why = $this->manageWhy(null);
+        return '<form method="post" action="' . safe(DetailPage::urlOf($this->def, ['tab' => DetailPage::TABS[0]])) . '" class="aa-import-actions aa-import-switch">'
+            . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'enabled') . DetailPage::hiddenInput('stored', Service::basicsHash($this->def))
+            . DetailPage::hiddenInput('enabled', $on ? '0' : '1')
+            . DetailPage::button($on ? _m('Switch planned starts off') : _m('Switch planned starts on'), $why, ['class' => 'aa-import-quiet'])
+            . DetailPage::whyHtml($why)
+            . ' <small>' . ($on ? _m('Planned tasks then stop starting the import; by hand it starts as before.') : _m('Planned tasks then start the import again.')) . '</small>'
+            . '</form>';
     }
 
     /** @param array<mixed> $properties of the source  @param array<string, string> $stored
@@ -617,7 +672,8 @@ final class DetailConfig
             $keyBins = $this->def->keyBins();
             if ($editor !== null) {
                 // a run in the way refuses a save as it refuses a start: said before the work, with the way out
-                $off  = $busy + ['dry' => $hasSource ? $busy['why'] : DetailPage::reasonText('NO_SOURCE'), 'reset' => $resetWhy];
+                $noSource = $hasSource ? $busy['why'] : DetailPage::reasonText('NO_SOURCE');
+                $off  = $busy + ['dry' => $noSource, 'run' => $noSource, 'reset' => $resetWhy];
                 // a form shown again keeps the hash of the mapping it was made from
                 $hash = is_string($posted['stored'] ?? null) ? $posted['stored'] : $hash;
                 $n    = DetailPage::positiveInt($sample) ?? 1;

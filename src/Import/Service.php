@@ -404,10 +404,11 @@ final class Service
      * needs no "enabled". The same values change nothing (SAME); a name the slice cannot take is NAME
      * with why in the message - asked only of a new name, so an import whose stored name is no longer
      * allowed can still be switched off.
-     * @param ?bool $enabled null = as stored: the form of an import started by uploads has no switch
+     * @param ?string $name null = as stored: the switch of the planned starts sends no name
+     * @param ?bool $enabled null = as stored: the form of the name has no switch
      * @param ?string $expected basicsHash() of the definition the form was made from; another one = STALE
      */
-    public static function changeBasics(Definition $d, string $name, ?bool $enabled, string $user, ?string $expected = null): ChangeResult
+    public static function changeBasics(Definition $d, ?string $name, ?bool $enabled, string $user, ?string $expected = null): ChangeResult
     {
         $id    = (string) $d->getId();
         $slice = strtolower((string) $d->getOwnerId());
@@ -419,7 +420,7 @@ final class Service
         if ($refused !== null) {
             return $refused;
         }
-        $name = trim($name);
+        $name = ($name === null) ? null : trim($name);
 
         return DB_AA::transaction(static function () use ($id, $slice, $name, $enabled, $expected): ChangeResult {
             $def = Definition::fresh($id, true);
@@ -431,6 +432,7 @@ final class Service
                 return new ChangeResult('STALE');
             }
             $enabled ??= $def->isEnabled();
+            $name    ??= (string) $def->getName();
             $renamed   = (string) $def->getName() !== $name;
             if (!$renamed && ($def->isEnabled() === $enabled)) {
                 return new ChangeResult('SAME');

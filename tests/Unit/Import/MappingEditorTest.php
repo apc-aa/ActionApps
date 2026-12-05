@@ -720,6 +720,54 @@ final class MappingEditorTest extends TestCase
         $this->assertStringContainsString('data-aa-insert="{index:key}"', $html, 'the columns the stored rows copy');
     }
 
+    /** the column of a row is chosen from the columns the page knows; one the row names that the source no longer has stays an option */
+    public function test_formHtml_column_isChosenFromTheKnownOnes(): void
+    {
+        self::definition(['mapping' => self::json([['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'gone']], self::KEY_ROW])]);
+        $pairs = [['source' => ['key' => '1', '2024' => 'x'], 'names' => ['key', '2024', 'past the sample'], 'result' => [], 'why' => '']];
+
+        $html = self::editor($pairs)->formHtml(self::mapping(), 'h', 1);
+
+        $options = static function (string $name) use ($html): array {
+            foreach (self::controls($html) as $el) {
+                if ($el->getAttribute('name') === $name) {
+                    self::assertSame('select', $el->nodeName);
+                    return array_map(static fn(\DOMElement $o): string => $o->getAttribute('value'), iterator_to_array($el->getElementsByTagName('option')));
+                }
+            }
+            throw new \LogicException("No control $name");
+        };
+        $this->assertSame(['', 'key', '2024', 'past the sample', 'gone'], $options('m[headline........][col]'));
+        $this->assertSame('gone', self::valueOf($html, 'm[headline........][col]'), 'a look at the form does not change the row');
+        $this->assertSame('key', self::valueOf($html, 'm[relation........][col]'));
+        $this->assertSame('', self::valueOf($html, 'm[text...........1][col]'), 'a row not filled yet names none');
+        $this->assertSame(self::mapping()->toJson(), self::read(self::browserPost($html))->toJson(), 'posted back unchanged, it is the stored mapping');
+    }
+
+    /** no column is known - nothing was read yet, nothing copies one: the name is typed */
+    public function test_formHtml_column_isTypedWhileNoneIsKnown(): void
+    {
+        self::definition(['mapping' => self::json([]), 'key_fields' => '[]']);
+        $html = self::editor()->formHtml(self::mapping(), 'h', 1);
+
+        $this->assertMatchesRegularExpression('~<input type="text" name="m\[headline\.{8}\]\[col\]" autocomplete="off">~', $html);
+    }
+
+    /** the last step of setting an import up is its start: Run stands with the mapping, and its run is watched where the runs are */
+    public function test_formHtml_run_startsFromTheMappingAndGoesToTheRuns(): void
+    {
+        self::definition();
+        $html = self::page()->config()->mappingHtml();
+
+        $this->assertFalse(self::submit($html, 'Run')->hasAttribute('disabled'));
+        $this->assertSame('aa-import-maprun', self::submit($html, 'Run')->getAttribute('form'));
+        $this->assertMatchesRegularExpression('~<form method="post" action="[^"]*" id="aa-import-maprun" class="aa-import-actions">.*name="action" value="run"~', $html);
+
+        $page = self::page();
+        $this->assertStringEndsWith('tab=status#aa-import-open', $page->afterPost((array) $page->handle(['action' => 'run', 'token' => self::token()], self::POST, ['tab' => 'mapping'])));
+        $this->assertSame('', self::submit($html, 'Dry run')->getAttribute('disabled'));
+    }
+
     public function test_formHtml_stalePairs_sayTheMappingChanged(): void
     {
         $pairs = [['source' => ['key' => 'k1'], 'result' => ['relation........' => ['k1']], 'why' => '']];
@@ -1332,7 +1380,11 @@ final class MappingEditorTest extends TestCase
     {
         foreach (self::controls($html) as $el) {
             if ($el->getAttribute('name') === $name) {
-                return ($el->nodeName === 'textarea') ? (string) preg_replace('/^\n/', '', $el->textContent) : $el->getAttribute('value');
+                return match ($el->nodeName) {
+                    'textarea' => (string) preg_replace('/^\n/', '', $el->textContent),
+                    'select'   => self::selectedOf($el),
+                    default    => $el->getAttribute('value'),
+                };
             }
         }
         throw new \LogicException("No control $name");

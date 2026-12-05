@@ -58,7 +58,6 @@ final class MappingEditor
     public const STALE = 'stale';
 
     private const FORM_ID = 'aa-import-mapform';
-    private const COLUMNS_ID = 'aa-import-columns';
 
     /** @var array<string, \AA_Field> the fields the form offers, in the order of the slice */
     private readonly array $offered;
@@ -68,6 +67,9 @@ final class MappingEditor
 
     /** @var ?array<string, true> sourceNames(), once known */
     private ?array $names = null;
+
+    /** @var list<string> the columns a row can choose from: set by formHtml() for its rows */
+    private array $known = [];
 
     /**
      * @param list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> $pairs
@@ -417,8 +419,8 @@ final class MappingEditor
      * @param int $sample which item of the dry run the result column shows, from 1
      * @param array<mixed> $posted
      * @param string $error why the post was refused, plain text
-     * @param array{why?: string, goesOn?: bool, where?: string, dry?: string, reset?: string} $off the run in the way of a save
-     *                    (DetailPage::mappingBlock()) and why Dry run and Reset cannot be used now ('' = they can)
+     * @param array{why?: string, goesOn?: bool, where?: string, dry?: string, run?: string, reset?: string} $off the run in the way of a save
+     *                    (DetailPage::mappingBlock()) and why Dry run, Run and Reset cannot be used now ('' = they can)
      * @param bool $stale the post was refused because $mapping was saved meanwhile: where the post differs
      *                    from it, the form shows also what is saved now - another save would undo it
      */
@@ -426,6 +428,7 @@ final class MappingEditor
     {
         $sample = ($this->pairs === []) ? 0 : max(1, min($sample, count($this->pairs)));
         $pair   = ($sample === 0) ? null : $this->pairs[$sample - 1];
+        $this->known = array_map('strval', array_keys($this->sourceNames() + array_fill_keys($mapping->copiedColumns(), true)));
         // a file comes with its upload: nothing to read for a dry run, so no button that only refuses
         $dry    = !Definition::sourceUploadable($this->def->sourceType());
         // an empty mapping starts with the columns named as the fields - shown as if typed, saved only by the user
@@ -454,7 +457,7 @@ final class MappingEditor
                 $empty++;
             }
         }
-        $heads = '<thead><tr><th scope="col">' . implode('</th><th scope="col">', [_m('Field of the slice'), _m('Filled with'), _m('Value'), _m('Match by'), _m('Result for the sample item')]) . '</th></tr></thead>';
+        $heads = '<thead><tr><th scope="col">' . implode('</th><th scope="col">', [_m('Field of the slice'), _m('Filled with'), _m('Value'), _m('Key'), _m('Result for the sample item')]) . '</th></tr></thead>';
         $intro  = $this->isBig()
             ? _m('Listed are the fields of the slice the import fills; the others it leaves as they are.')
             // suggested rows fill nothing until they are saved
@@ -464,7 +467,7 @@ final class MappingEditor
         $goesOn = ($busy !== '') && ($off['goesOn'] ?? false);
         // a source that gives no mapping has nothing to reset it from
         $reset  = !Definition::sourceMappingByHand($this->def->sourceType());
-        $whys   = array_unique(array_filter([$busy, $dry ? ($off['dry'] ?? '') : '', $reset ? ($off['reset'] ?? '') : '']));
+        $whys   = array_unique(array_filter([$busy, $dry ? ($off['dry'] ?? '') : '', $dry ? ($off['run'] ?? '') : '', $reset ? ($off['reset'] ?? '') : '']));
         $saveOff = $goesOn ? '' : $busy;
         $url  = DetailPage::urlOf($this->def, ['tab' => 'mapping']);
         // Cancel shows the same sample item again
@@ -479,8 +482,8 @@ final class MappingEditor
             . (($sample > 1) ? DetailPage::hiddenInput('sample', (string) $sample) : '')
             . ($stale ? DetailPage::hiddenInput(self::STALE, '1') : '')
             . (($error === '') ? '' : '<div class="aa-err">' . safe($error) . '</div>')
-            . '<p class="aa-import-mapintro">' . $intro . ' ' . _m('A tick in "Match by" marks the fields by which the import knows an item that is already in the slice.') . '</p>'
-            . (($suggest === []) ? '' : '<p class="aa-import-whybox">' . _m('Filled in by the names of the columns of the source: %1. Nothing of it is saved yet - check the rows, tick "Match by" and save.', [count($suggest)]) . '</p>')
+            . '<p class="aa-import-mapintro">' . $intro . ' ' . _m('A tick in "Key" marks the fields by which the import knows an item that is already in the slice.') . '</p>'
+            . (($suggest === []) ? '' : '<p class="aa-import-whybox">' . _m('Filled in by the names of the columns of the source: %1. Nothing of it is saved yet - check the rows, tick "Key" and save.', [count($suggest)]) . '</p>')
             . (($body === '') ? '<p class="aa-empty-note">' . _m('The mapping fills no field of the slice yet. Add one below.') . '</p>'
                 : '<div class="aa-import-scroll"><table class="aa-import-mapedit">' . $heads . '<tbody>' . $body . '</tbody></table></div>')
             // the id lets a page shown again keep it open
@@ -492,16 +495,21 @@ final class MappingEditor
             // the last value of the form: a post cut by max_input_vars lacks it and is refused
             . DetailPage::hiddenInput('end', '1')
             . '<div class="aa-import-mapacts">'
-            . DetailPage::saveButtonsHtml(_m('Save mapping'), $saveOff, $cancel, ($dry ? ['mapdry' => ['value' => _m('Dry run'), 'why' => $off['dry'] ?? '', 'form' => 'aa-import-mapdry']] : [])
+            // the last step of setting an import up is its start: no need to look for it on another tab
+            . DetailPage::saveButtonsHtml(_m('Save mapping'), $saveOff, $cancel, ($dry ? [
+                'mapdry' => ['value' => _m('Dry run'), 'why' => $off['dry'] ?? '', 'form' => 'aa-import-mapdry'],
+                'maprun' => ['value' => _m('Run'), 'why' => $off['run'] ?? '', 'form' => 'aa-import-maprun'],
+            ] : [])
                 + ($reset ? ['mapreset' => ['value' => _m('Reset mapping from the source'), 'why' => $off['reset'] ?? '', 'form' => 'aa-import-mapreset']] : []), 'bottom')
             // why a button is off stands right by it, with the way out; the reminder to save shows once something was changed (the script)
             . ($whys ? '<p class="aa-import-why aa-import-whybox">' . safe(implode(' ', $whys))
                 . ($goesOn ? ' ' . _m('Until it ends a save is refused; the form keeps what you filled in.') : '')
                 . ((($off['where'] ?? '') === '') ? '' : ' ' . a_href($off['where'], $goesOn ? _m('See it on the tab Status and runs') : _m('Resolve it on the tab Status and runs'))) . '</p>' : '')
-            . ($dry ? ' <small class="aa-import-unsaved"' . ($pristine ? ' hidden' : '') . '>' . _m('A dry run and the items of the sample show the saved mapping - save the changes first.') . '</small>' : '')
+            . ($dry ? ' <small class="aa-import-unsaved"' . ($pristine ? ' hidden' : '') . '>' . _m('Dry run, Run and the items of the sample use the saved mapping - save the changes first.') . '</small>' : '')
             . '</div></form>';
         // their own forms: the confirmation of the reset belongs to the reset only, a dry run sends no mapping
-        $form .= ($dry ? '<form method="post" action="' . safe($url) . '" id="aa-import-mapdry" class="aa-import-actions">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'dry') . '</form>' : '')
+        $form .= ($dry ? '<form method="post" action="' . safe($url) . '" id="aa-import-mapdry" class="aa-import-actions">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'dry') . '</form>'
+                . '<form method="post" action="' . safe($url) . '" id="aa-import-maprun" class="aa-import-actions">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'run') . '</form>' : '')
             . ($reset ? '<form method="post" action="' . safe($url) . '" id="aa-import-mapreset" class="aa-import-actions" data-aa-confirm="' . safe(DetailConfig::resetConfirm()) . '">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping') . '</form>' : '');
         return $form;
     }
@@ -594,7 +602,7 @@ final class MappingEditor
         $n      = 'm[' . $id . ']';
         $label  = static fn(string $text, string $kinds, string $control): string => '<label class="aa-import-in" data-aa-kind="' . $kinds . '"><span>' . $text . '</span> ' . $control . '</label>';
         $value  = ($keep ? '<p class="aa-import-kept">' . self::rowText($stored) . '</p>' : '')
-            . $label(_m('Column'), 'column', '<input type="text" name="' . safe($n . '[col]') . '" value="' . safe($v['col']) . '" list="' . self::COLUMNS_ID . '" autocomplete="off">' . $this->columnWarning($v['kind'], $v['col']))
+            . $label(_m('Column'), 'column', $this->columnControl($n . '[col]', $v['col']) . $this->columnWarning($v['kind'], $v['col']))
             . $label(_m('Text'), 'text', self::textarea($n . '[text]', $v['text'], ''))
             . $label(_m('Expression'), 'expr multi', self::textarea($n . '[expr]', $v['expr'], 'aa-import-expr'))
             . $label(_m('Split by'), 'multi', '<input type="text" name="' . safe($n . '[delim]') . '" value="' . safe($v['delim']) . '" size="4">')
@@ -605,8 +613,22 @@ final class MappingEditor
         return '<tr data-aa-field="' . safe($id) . '"' . ($differs ? ' class="aa-import-differs"' : '') . '><th scope="row">' . safe($name) . '<span class="aa-import-fid">' . safe($id) . '</span></th>'
             . '<td>' . self::select($n . '[kind]', $kinds, $v['kind'], _m('From: %1', [$name])) . '</td>'
             . '<td class="aa-import-mapval">' . $value . '</td>'
-            . '<td><input type="checkbox" name="' . safe($n . '[key]') . '" value="1"' . ($isKey ? ' checked' : '') . ' aria-label="' . safe(_m('Match by: %1', [$name])) . '"></td>'
+            . '<td><input type="checkbox" name="' . safe($n . '[key]') . '" value="1"' . ($isKey ? ' checked' : '') . ' aria-label="' . safe(_m('Key: %1', [$name])) . '"></td>'
             . '<td class="aa-import-mapres">' . self::resultHtml($pair, $id) . '</td></tr>';
+    }
+
+    /** The column a row copies: chosen from the columns the page knows; one the row names that is not among
+     *  them stays an option, so a look at the form never changes it. A text input while no column is known. */
+    private function columnControl(string $name, string $value): string
+    {
+        if ($this->known === []) {
+            return '<input' . htmlattr(['type' => 'text', 'name' => $name, 'value' => $value, 'autocomplete' => 'off']) . '>';
+        }
+        $options = ['' => _m('- choose -')] + array_combine($this->known, $this->known);
+        if (!isset($options[$value])) {
+            $options[$value] = $value;
+        }
+        return self::select($name, $options, $value, '');
     }
 
     /** @param array<string, string> $v the inputs of a row  @return array<string, string> those its kind uses, line ends as saved */
@@ -799,11 +821,7 @@ final class MappingEditor
     {
         $known  = $this->knownColumns($mapping);
         $sample = ($this->pairs === []) ? 0 : max(1, min($sample, count($this->pairs)));
-        $list   = '';
-        foreach ($known as $name => $true) {
-            $list .= '<option value="' . safe((string) $name) . '">';
-        }
-        $html = '<div class="aa-import-columns"><datalist id="' . self::COLUMNS_ID . '">' . $list . '</datalist>';
+        $html = '<div class="aa-import-columns">';
         $file = Definition::sourceUploadable($this->def->sourceType());
         if ($this->pairs === []) {
             $html .= '<p>' . ($file

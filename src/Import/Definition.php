@@ -83,6 +83,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
     /** set by factoryFromForm() when the source gave no default mapping */
     private bool $noDefaultMapping = false;
 
+    /** lastAdded() */
+    private static ?string $added = null;
+
     public static function getClassProperties(): array
     {
         $sources = static fn(): array => array_map(static fn(string $class): string => $class::name(), self::sourcesFor(AuthGetUid()));
@@ -739,6 +742,12 @@ final class Definition extends AA_Object implements InternalExpandInterface
         return ($fresh || ($uid !== AuthGetUid())) ? AA::$perm->hasSlicePerm($uid, $slice, $perm) : CheckPerms($uid, 'slice', $slice, $perm);
     }
 
+    /** the definition this request stored as a new one - the page that added it goes on to its detail; null = none */
+    public static function lastAdded(): ?string
+    {
+        return self::$added;
+    }
+
     /**
      * A new definition is stored whole. An existing one of this slice changes only its name and
      * "enabled" - the rest changes through update() in the import detail; false when the id holds an
@@ -752,7 +761,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
             $stored = self::textRows((string) $this->getId(), DB_AA::inTransaction());
             if (!$stored) {
                 if (!self::ownsRecords((string) $this->getId())) {
-                    return parent::save();
+                    $new = parent::save();
+                    self::$added = is_string($new) ? $new : self::$added;
+                    return $new;
                 }
                 // what a deleted definition left at the id would become this one's - a stale form or a forged id
                 AA_Log::write(self::ERROR_EVENT, 'Import_' . $this->getId(), '#' . $this->getId() . ' LEFTOVERS');

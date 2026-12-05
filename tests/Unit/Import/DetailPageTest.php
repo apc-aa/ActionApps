@@ -170,8 +170,8 @@ final class DetailPageTest extends TestCase
         $this->assertStringContainsString('data-kind="idle"', $off, 'never ran - whether a task starts it is another fact');
         $this->assertStringNotContainsString('by hand', $off);
         $plan = self::actions(self::page(), time());
-        $this->assertStringContainsString('Planned tasks start it only once', $plan);
-        $this->assertMatchesRegularExpression('~<a href="#aa-import-basics"\s+data-aa-open="1"\s*>Tick "Enabled"</a>~', $plan, 'a link that opens the section with the switch');
+        $this->assertStringContainsString('Planned tasks do not start the import now.', $plan);
+        $this->assertMatchesRegularExpression('~<button type="submit" class="aa-import-quiet">Switch planned starts on</button>~', $plan, 'the switch stands right there');
     }
 
     /** a new import of a source that needs settings: they come first, open, and the page says it once */
@@ -1246,7 +1246,6 @@ final class DetailPageTest extends TestCase
         $this->assertStringContainsString('id="aa-import-runs"', $page->html(time()));
         $this->assertStringContainsString('id="aa-import-head"', $page->html(time(), 'mapping'));
         $this->assertStringNotContainsString('id="aa-import-runs"', $page->html(time(), 'mapping'), 'a page of another tab gets only the head it shows');
-        $this->assertSame(1, substr_count($mapping, 'id="aa-import-columns"'), 'the list of columns the inputs of the form point at');
 
         $outcome = $page->handle(['action' => 'check', 'token' => self::token()], self::POST, ['tab' => 'mapping']);
         $this->assertStringContainsString('tab=mapping', $page->afterPost((array) $outcome));
