@@ -221,7 +221,7 @@ class CheckImports extends AbstractOptimize
             }
             // a planned start of an import fed by a file is refused anyway
             if ((($r['enabled'] ?? '') === '1') && !isset($planned[$id]) && !Definition::sourceUploadable((string) ($r['source'] ?? ''))) {
-                // the switch is on the first tab of the detail the finding links to, in a closed section
+                // the switch is on the first tab of the detail the finding links to, in the section When it runs
                 $findings[] = new Finding(Finding::INFO, _m('An enabled import has no planned task'), evidence: [$about()], advice: _m('No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch its planned starts off: in the import detail, part "%1", press "%2".', [_m('When it runs'), _m('Switch planned starts off')]), links: $links, key: "plan:$id");
             }
         }

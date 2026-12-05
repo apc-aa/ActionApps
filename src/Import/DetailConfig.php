@@ -150,7 +150,7 @@ final class DetailConfig
         }
         // what the save will have done besides storing: said only when it happened
         $ended   = (bool) Run::unfinished($this->id());
-        $rereads = Run::newestIds($this->id())[1] !== null;
+        $rereads = $this->remembersSource();
         try {
             $r = Service::changeSettings($this->def, $source, $this->postedSettings($source, $post), $this->uid, $stored);
         } catch (BatchFailed $e) {
@@ -284,7 +284,7 @@ final class DetailConfig
             'mapping_reset'    => MsgOk(match ($reason) {
                 'MARK_ONLY'             => _m('The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again.'),
                 'MARK_ONLY_NO_SETTINGS' => _m('The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped.'),
-                'EMPTIED'               => _m('The mapping is empty again: set on this tab what fills the fields and what the items are matched by.'),
+                'EMPTIED'               => _m('The mapping is empty again: set on this tab what fills the fields and which of them are the key.'),
                 default                 => _m('The mapping is set again from the source. The next run reads the whole source again.'),
             }),
             'mapping_same'     => MsgOk(_m('The mapping is the same as the source gives - nothing changed.')),
@@ -453,6 +453,9 @@ final class DetailConfig
             $what    = trim($what . ' ' . _m('A run of the import is open now: saving changed settings ends it.'));
             $confirm = trim((($confirm === '') ? _m('Save the settings?') : $confirm) . ' ' . _m('A run of the import is open now: if the settings changed, it ends.'));
         }
+        if ($this->remembersSource()) {
+            $what = trim($what . ' ' . _m('After a save of changed settings the next run reads the whole source again.'));
+        }
         if (!$change && Definition::sourceIs($current, Cataloged::class)) {
             $what .= ' ' . _m('What the last check read of the catalog of the source is dropped too, until the next check.');
         }
@@ -469,6 +472,23 @@ final class DetailConfig
     private function runIsOpen(): bool
     {
         return ($this->busy !== null) && (($this->busy)()['where'] !== '');
+    }
+
+    /** Whether the import remembers what it read of the source - it imported once, or the state of the
+     *  source is recorded (a baseline writes it without an import). A save of changed settings drops it:
+     *  the next run, also one of changed streams only, reads the whole source again. */
+    private function remembersSource(): bool
+    {
+        if (Run::newestIds($this->id())[1] !== null) {
+            return true;
+        }
+        // a check only notes when it asked the stream: nothing a run would read less by
+        foreach (StreamState::forDefinition($this->id())?->streams() ?? [] as $stream) {
+            if (array_intersect_key($stream, ['v' => 0, 'imported' => 0, 'baseline' => 0])) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** whether a change of the source would throw away rows of the mapping */
@@ -521,7 +541,7 @@ final class DetailConfig
         return '<form method="post" action="' . safe(DetailPage::urlOf($this->def, ['tab' => DetailPage::TABS[0]])) . '" class="aa-import-actions aa-import-switch">'
             . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'enabled') . DetailPage::hiddenInput('stored', Service::basicsHash($this->def))
             . DetailPage::hiddenInput('enabled', $on ? '0' : '1')
-            . DetailPage::button($on ? _m('Switch planned starts off') : _m('Switch planned starts on'), $why, ['class' => 'aa-import-quiet'])
+            . DetailPage::button($on ? _m('Switch planned starts off') : _m('Switch planned starts on'), $why, ['class' => 'aa-import-quiet aa-once'])
             . DetailPage::whyHtml($why)
             . ' <small>' . ($on ? _m('Planned tasks then stop starting the import; by hand it starts as before.') : _m('Planned tasks then start the import again.')) . '</small>'
             . '</form>';
@@ -700,14 +720,14 @@ final class DetailConfig
     /** what the reset of the mapping asks before it replaces the stored one; plain text */
     public static function resetConfirm(): string
     {
-        return _m('Reset the mapping from the source? Everything set on this tab - the rows, what the items are matched by, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives.');
+        return _m('Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives.');
     }
 
     private function resetHelp(): string
     {
         return $this->hasSettings()
-            ? _m('Reset mapping from the source replaces everything set on this tab - the rows, what the items are matched by, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.')
-            : _m('Reset mapping from the source replaces everything set on this tab - the rows, what the items are matched by, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.');
+            ? _m('Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.')
+            : _m('Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing.');
     }
 
     /** whether the settings of the source may make its mapping: it has some and gives a mapping; a source
@@ -721,27 +741,36 @@ final class DetailConfig
     /** the form of the mapping over the slice of the import; null when the slice cannot be read
      *  @param list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> $pairs
      *         of a dry run the form shows; none for a form that only reads a post
-     *  @param bool $current the dry run ran with the mapping and the settings the definition has now */
-    private function editor(array $pairs = [], bool $current = false): ?MappingEditor
+     *  @param bool $current the dry run ran with the mapping and the settings the definition has now
+     *  @param bool $columns it read the source with the settings the definition has now */
+    private function editor(array $pairs = [], bool $current = false, bool $columns = true): ?MappingEditor
     {
         $slice = \AA_Slice::getModule(strtolower((string) $this->def->getOwnerId()));
-        return ($slice instanceof \AA_Slice) ? new MappingEditor($this->def, $slice, $pairs, $current) : null;
+        return ($slice instanceof \AA_Slice) ? new MappingEditor($this->def, $slice, $pairs, $current, columnsCurrent: $columns) : null;
     }
 
-    /** The pairs of the newest finished dry run of the source the definition has, and whether it ran
-     *  with the mapping of hash $hash and the settings the definition has now.
+    /** What the mapping is written from: the pairs of the newest finished dry run of the source and settings
+     *  the definition has - they show the result too; else the rows its newest check read (no result, see
+     *  Run::SOURCE_ONLY); else those of a dry run of other settings. One of them, never a mix. And whether
+     *  they are of the mapping of hash $hash and the settings the definition has now, and whether of these settings.
      *  @param string $hash Service::mappingHash() of the definition
-     *  @return array{0: list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}>, 1: bool} */
+     *  @return array{0: list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}>, 1: bool, 2: bool} */
     private function newestPairs(string $hash): array
     {
-        $runId = Run::newestDryRunId($this->id());
-        $run   = ($runId === null) ? null : Run::get($runId);
+        [, , $dryId, $checkId] = Run::newestIds($this->id());
         // the columns of another source would be offered as this one's
-        if (($run === null) || (($run->snapshot()['source'] ?? '') !== $this->def->sourceType())) {
-            return [[], false];
-        }
+        $ofSource = fn(?string $runId): ?Run => (($run = ($runId === null) ? null : Run::get($runId)) && (($run->snapshot()['source'] ?? '') === $this->def->sourceType())) ? $run : null;
         // the run keeps a copy of the mapping and the settings it ran with
-        return [$run->pairs(), hash_equals($hash, Service::mappingHash($run)) && hash_equals(Service::settingsHash($this->def), Service::settingsHash($run))];
+        $current  = fn(Run $run): bool => hash_equals(Service::settingsHash($this->def), Service::settingsHash($run));
+        $dry      = $ofSource($dryId);
+        if (($dry !== null) && $current($dry) && $dry->pairs()) {
+            return [$dry->pairs(), hash_equals($hash, Service::mappingHash($dry)), true];
+        }
+        $check = $ofSource($checkId);
+        if (($check !== null) && $current($check) && $check->pairs()) {
+            return [$check->pairs(), true, true];
+        }
+        return ($dry === null) ? [[], false, true] : [$dry->pairs(), false, false];
     }
 
     /** the bins of an AA_BIN_* mask by name; null = as the source says */

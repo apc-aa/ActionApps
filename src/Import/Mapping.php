@@ -127,9 +127,10 @@ final class Mapping
      * What is wrong whatever the job: a transformation imports may not use or one missing a
      * parameter, a fixed target that is not a field of the slice, is protected or is filled twice,
      * no key, a key field no fixed row fills (a field reached only through a parameter cannot be the
-     * key - it changes from job to job).
+     * key - it changes from job to job), a key field filled by an empty fixed text (the Saver skips an
+     * item with an empty part of its key: no item would ever be stored).
      * @return list<string> codes, each once: NO_SLICE, UNKNOWN_TRANSFORMATION, BAD_PARAMS,
-     *                      UNKNOWN_FIELD, PROTECTED_FIELD, DUPLICATE_TARGET, NO_KEY, KEY_NOT_TARGET
+     *                      UNKNOWN_FIELD, PROTECTED_FIELD, DUPLICATE_TARGET, NO_KEY, KEY_NOT_TARGET, KEY_EMPTY
      */
     public function problems(string $sliceId): array
     {
@@ -137,28 +138,33 @@ final class Mapping
     }
 
     /** The fields problems() are about, for a message: UNKNOWN_FIELD the fixed targets the slice has no
-     *  field of, KEY_NOT_TARGET the key fields no fixed row fills - the first FIELDS_NAMED of each, cut
-     *  to FIELD_CHARS; the mapping shows the rest.
+     *  field of, KEY_NOT_TARGET the key fields no fixed row fills, KEY_EMPTY those filled by an empty
+     *  fixed text - the first FIELDS_NAMED of each, cut to FIELD_CHARS; the mapping shows the rest.
      *  @return array<string, list<string>> code => fields, only codes with some */
     public function problemFields(string $sliceId): array
     {
-        [, $unknown, $keys] = $this->examine($sliceId);
+        [, $unknown, $keys, $empty] = $this->examine($sliceId);
         $named = static fn(array $fields): array => array_map(static fn(string $f): string => mb_substr($f, 0, self::FIELD_CHARS), array_slice($fields, 0, self::FIELDS_NAMED));
-        return array_filter(['UNKNOWN_FIELD' => $named($unknown), 'KEY_NOT_TARGET' => $named($keys)]);
+        return array_filter(['UNKNOWN_FIELD' => $named($unknown), 'KEY_NOT_TARGET' => $named($keys), 'KEY_EMPTY' => $named($empty)]);
     }
 
-    /** @return array{list<string>, list<string>, list<string>} problems(), the targets the slice has no
-     *          field of, and the key fields no fixed row fills */
+    /** @return array{list<string>, list<string>, list<string>, list<string>} problems(), the targets the
+     *          slice has no field of, the key fields no fixed row fills and those filled by an empty fixed text */
     private function examine(string $sliceId): array
     {
         $slice = self::slice($sliceId);
         if ($slice === null) {
-            return [['NO_SLICE'], [], []];
+            return [['NO_SLICE'], [], [], []];
         }
         $problems = [];
         $targets  = [];
         $unknown  = [];
+        $empty    = [];
         foreach ($this->rows as $row) {
+            if (in_array($row['to'], $this->keyFields, true) && (strtolower($row['t']) === 'exactvalues') && (trim($row['p']['new_content'] ?? '') === '')) {
+                $problems[] = 'KEY_EMPTY';
+                $empty[]    = $row['to'];
+            }
             $problem = self::transformationProblem($row);
             if ($problem !== null) {
                 $problems[] = $problem;
@@ -185,7 +191,7 @@ final class Mapping
         if ($keys) {
             $problems[] = 'KEY_NOT_TARGET';
         }
-        return [array_values(array_unique($problems)), array_values(array_unique($unknown)), $keys];
+        return [array_values(array_unique($problems)), array_values(array_unique($unknown)), $keys, array_values(array_unique($empty))];
     }
 
     /** @param list<string> $codes of problems(), as one text a refusal carries - splitProblems() reads it
@@ -235,12 +241,15 @@ final class Mapping
             'UNKNOWN_FIELD'          => $fields ? _m('The mapping fills a field the slice does not have: %1.', [implode(', ', $fields)]) : _m('The mapping fills a field the slice does not have.'),
             'PROTECTED_FIELD'        => _m('The mapping fills a field an import may not set.'),
             'DUPLICATE_TARGET'       => _m('Two rows of the mapping fill the same field.'),
-            'NO_KEY'                 => _m('The mapping does not say what the items are matched by, so an item already in the slice could not be found again. Tick "Match by" at one field at least, on the tab Mapping to fields.'),
+            'NO_KEY'                 => _m('The mapping has no key, so an item already in the slice could not be found again. Tick "Key" at one field at least, on the tab Mapping to fields.'),
             'KEY_NOT_TARGET'         => match (count($fields)) {
                 0       => _m('A key field is not filled by the mapping.'),
                 1       => _m('The mapping does not fill the key field %1.', $fields),
                 default => _m('The mapping does not fill the key fields %1.', [implode(', ', $fields)]),
             },
+            'KEY_EMPTY'              => $fields
+                ? _m('A field of the key is filled by an empty fixed text (%1), so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source.', [implode(', ', $fields)])
+                : _m('A field of the key is filled by an empty fixed text, so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source.'),
             default                  => _m('The mapping has a problem.'),
         };
     }
@@ -254,7 +263,7 @@ final class Mapping
         return $stores ? $problems : array_values(array_diff($problems, ['NO_KEY']));
     }
 
-    /** the mapping only lacks what the items are matched by - of a new import, it is not written yet
+    /** the mapping only lacks its key - of a new import, it is not written yet
      *  @param ?list<string> $problems problems() */
     public static function onlyKeyMissing(?array $problems): bool
     {

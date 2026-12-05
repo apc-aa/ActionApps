@@ -64,6 +64,12 @@ class Run extends BatchRun
     /** items a dry run shows */
     private const SAMPLES_KEPT = 5;
 
+    /** rows a check of a source of columns shows */
+    public const CHECK_ROWS = 3;
+
+    /** why a pair of a check has no result: no mapping was asked (see pairs()) */
+    public const SOURCE_ONLY = 'SOURCE_ONLY';
+
     /** jobs whose key collisions the run lists; the rest it only counts */
     private const COLLISIONS_KEPT = 20;
 
@@ -204,10 +210,12 @@ class Run extends BatchRun
         return (string) $this->trigger === self::UPLOAD;
     }
 
-    /** the user who uploaded the file waits on the page for the result */
+    /** The user who uploaded the file waits on the page for the result; so does the one who asked for a
+     *  check of the source - it evaluates no expression of the mapping, so whose rights the step runs in
+     *  changes nothing. A dry run and an import stay with the queue: their expressions get its rights only. */
     protected function stepsFromPage(): bool
     {
-        return $this->isUpload();
+        return $this->isUpload() || ($this->mode() === 'check');
     }
 
     /** a deleted slice deletes its definitions, not their runs - those would go on writing into it */
@@ -312,30 +320,39 @@ class Run extends BatchRun
         return self::newestIds($id)[2];
     }
 
-    /** The ids of the newest run of definition $id, of its newest import and of its newest dry run that
-     *  is done, from one read of its runs; null = none.
-     *  @return array{0: ?string, 1: ?string, 2: ?string} */
+    /** the id of the newest check of definition $id that is done - the one that shows what the source gives */
+    public static function newestCheckId(string $id): ?string
+    {
+        return self::newestIds($id)[3];
+    }
+
+    /** The ids of the newest run of definition $id, of its newest import, of its newest dry run that
+     *  is done and of its newest check that is done, from one read of its runs; null = none.
+     *  @return array{0: ?string, 1: ?string, 2: ?string, 3: ?string} */
     public static function newestIds(string $id): array
     {
         return self::newestAmong(self::recordsOfSubject($id, ['mode', 'dry', 'state']));
     }
 
     /** @param array<array<string, string>> $records of the runs, newest first
-     *  @return array{0: ?string, 1: ?string, 2: ?string} */
+     *  @return array{0: ?string, 1: ?string, 2: ?string, 3: ?string} */
     private static function newestAmong(array $records): array
     {
         $import  = null;
         $dry     = null;
+        $check   = null;
         foreach ($records as $runId => $record) {
             $mode   = $record['mode'] ?? '';
             $isDry  = ($record['dry'] ?? '') === '1';
+            $done   = (($record['state'] ?? '') === self::DONE);
             $import ??= self::stores($mode, $isDry) ? (string) $runId : null;
-            $dry    ??= ($isDry && (($record['state'] ?? '') === self::DONE) && !in_array($mode, self::SOURCE_ONLY_MODES, true)) ? (string) $runId : null;
-            if (($import !== null) && ($dry !== null)) {
+            $dry    ??= ($isDry && $done && !in_array($mode, self::SOURCE_ONLY_MODES, true)) ? (string) $runId : null;
+            $check  ??= ($done && ($mode === 'check')) ? (string) $runId : null;
+            if (($import !== null) && ($dry !== null) && ($check !== null)) {
                 break;
             }
         }
-        return [($records === []) ? null : (string) array_key_first($records), $import, $dry];
+        return [($records === []) ? null : (string) array_key_first($records), $import, $dry, $check];
     }
 
     /** a check or a baseline: nothing goes into the slice */
@@ -1008,12 +1025,56 @@ class Run extends BatchRun
                 $this->catalog->addPage(self::redactedPage($ctx, $page), static::now());
                 $pos = RunCursor::pageRead($pos, $page->next);
             }
+            if (!$baseline && ($source instanceof ColumnsCheckable)) {
+                if (!$first && ($budget->secondsLeft() < $source->minJobSeconds())) {
+                    return $this->stopped($pos, $from, $keys, '');
+                }
+                $this->sampleRows($source, $ctx, $budget);
+            }
         } catch (SourceRefused $e) {
             $pos['ccode']   = $e->reason;
             $pos['cdetail'] = $e->detail;
             return $this->result($pos, false, $keys);
+        } catch (SourceUnavailable|TransportException $e) {
+            // a check asked for by hand says how the source is now: no answer is its result, not a step to
+            // try again while the one who asked waits - unless the step itself ran out of time
+            if (($this->mode() !== 'check') || ((string) $this->getProperty('trigger') !== 'manual') || ($budget->secondsLeft() < 1)) {
+                throw $e;
+            }
+            $pos['ccode']   = ($e instanceof SourceUnavailable) ? $e->reason : 'TRANSPORT';
+            $pos['cdetail'] = SourceFailure::detailOf($e);
+            return $this->result($pos, false, $keys);
         }
         return $this->result($pos, true, $keys);
+    }
+
+    /**
+     * What a check shows of a source of columns: the first rows of its first job and how many rows it
+     * has, up to the limit of a dry run. Read as a dry run reads them - masked and cut by the Saver -
+     * but with no mapping, filter or validation: nothing of the definition is evaluated, nothing stored.
+     */
+    private function sampleRows(SourceInterface $source, Context $ctx, BatchBudget $budget): void
+    {
+        foreach (self::streamsOf($source) as $stream) {
+            foreach ($source->jobs($stream, $ctx, null) as $job) {
+                $inner = $job->grabber;
+                // as runJob(): only what goes through the guard of Context::http() and waits for nothing
+                if (!$inner->fetchesViaLoadData() || $inner->isDirectfill() || (($inner->loadFrequency() ?? 0.0) > 0)) {
+                    return;
+                }
+                $params  = $job->params($stream);
+                $grabber = new ParamsGrabber($inner, $params, budget: $budget);
+                $grabber->setHttp($ctx->http());
+                $saver = (new Saver($grabber, [], $this->targetSlice(), 'insert', Saver::ID_NONE))->setImportMode()->setContext($params)->setRedact($ctx->redact(...));
+                $saver->run(false, $budget, Service::DRY_LIMIT);
+                // counted only when the count says something: the whole source, or the limit - not where the time of the step cut it
+                $this->tally['read'] += ($saver->reachedEnd() || ($grabber->offset() >= Service::DRY_LIMIT)) ? $grabber->offset() : 0;
+                foreach ($saver->pairs(self::CHECK_ROWS) as $pair) {
+                    $this->stepPairs[] = ['result' => null, 'why' => self::SOURCE_ONLY] + $pair;
+                }
+                return;
+            }
+        }
     }
 
     /**

@@ -343,6 +343,22 @@ namespace Tests\Unit\Import {
             self::assertSame('The mapping does not fill the key fields a, b.', Mapping::problemText('KEY_NOT_TARGET', ['a', 'b']));
         }
 
+        /** a key field filled by an empty fixed text: the Saver skips an item with an empty part of its key,
+         *  so no run would store anything - said when the mapping is saved, not after the first run */
+        public function test_keyEmpty_fixedTextOfAKeyField(): void
+        {
+            $text    = static fn(string $to, string $content): array => ['to' => $to, 't' => 'exactvalues', 'p' => ['new_content' => $content]];
+            $mapping = new Mapping([self::row('relation........'), $text('headline........', " \n")], ['relation........', 'headline........']);
+
+            self::assertSame(['KEY_EMPTY'], $mapping->problems(self::SLICE));
+            self::assertSame(['KEY_EMPTY' => ['headline........']], $mapping->problemFields(self::SLICE));
+            self::assertStringContainsString('(headline........), so the key of every item would be empty', Mapping::problemsText(Mapping::joinProblems($mapping->problems(self::SLICE), $mapping->problemFields(self::SLICE))));
+            self::assertSame(['KEY_EMPTY'], $mapping->runProblems(self::SLICE, false), 'a dry run would show nothing either');
+
+            self::assertSame([], (new Mapping([self::row('relation........'), $text('headline........', '')], ['relation........']))->problems(self::SLICE), 'an empty text outside the key is a value');
+            self::assertSame([], (new Mapping([self::row('relation........'), $text('headline........', 'x')], ['relation........', 'headline........']))->problems(self::SLICE));
+        }
+
         public function test_problems_duplicateFixedTarget(): void
         {
             $mapping = new Mapping([self::row('relation........'), self::row('relation........')], ['relation........']);
@@ -513,7 +529,7 @@ namespace Tests\Unit\Import {
 
         public function test_problemText_ownWordsForEachCode(): void
         {
-            $codes = ['NO_SLICE', 'UNKNOWN_TRANSFORMATION', 'BAD_PARAMS', 'UNKNOWN_FIELD', 'PROTECTED_FIELD', 'DUPLICATE_TARGET', 'NO_KEY', 'KEY_NOT_TARGET'];
+            $codes = ['NO_SLICE', 'UNKNOWN_TRANSFORMATION', 'BAD_PARAMS', 'UNKNOWN_FIELD', 'PROTECTED_FIELD', 'DUPLICATE_TARGET', 'NO_KEY', 'KEY_NOT_TARGET', 'KEY_EMPTY'];
 
             $texts = array_map(Mapping::problemText(...), $codes);
 

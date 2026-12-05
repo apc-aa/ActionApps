@@ -171,7 +171,7 @@ final class DetailPageTest extends TestCase
         $this->assertStringNotContainsString('by hand', $off);
         $plan = self::actions(self::page(), time());
         $this->assertStringContainsString('Planned tasks do not start the import now.', $plan);
-        $this->assertMatchesRegularExpression('~<button type="submit" class="aa-import-quiet">Switch planned starts on</button>~', $plan, 'the switch stands right there');
+        $this->assertMatchesRegularExpression('~<button type="submit" class="aa-import-quiet aa-once">Switch planned starts on</button>~', $plan, 'the switch stands right there');
     }
 
     /** a new import of a source that needs settings: they come first, open, and the page says it once */
@@ -1342,7 +1342,7 @@ final class DetailPageTest extends TestCase
         self::definition([], self::SIBLING);
         $page = self::page();
 
-        $outcome = $page->handle(['action' => 'check', 'token' => self::token()], self::POST);
+        $outcome = $page->handle(['action' => 'dry', 'token' => self::token()], self::POST);
         $url     = $page->afterPost((array) $outcome);
 
         $this->assertSame(['queued', ''], $outcome);
@@ -1354,6 +1354,140 @@ final class DetailPageTest extends TestCase
         $this->assertStringContainsString('queued', self::page()->outcomeOnceHtml());
         $this->assertSame('', self::page()->outcomeOnceHtml(), 'once');
         $this->assertCount(1, self::runIds());
+    }
+
+    /** a check of the source does not wait for the queue: its step runs in the request that asked for
+     *  it, and the page after the redirect says how it went */
+    public function test_post_check_isAnsweredAtOnce(): void
+    {
+        self::definition();
+        $page = self::page();
+
+        $outcome = $page->handle(['action' => 'check', 'token' => self::token()], self::POST);
+        $url     = $page->afterPost((array) $outcome);
+        $page->stepStarted();
+
+        [$runId] = self::runIds();
+        $this->assertSame(['checked', $runId], $outcome);
+        $this->assertStringNotContainsString($runId, $url);
+        $this->assertSame(Run::DONE, Run::get($runId)?->state());
+        $shown = self::page()->outcomeOnceHtml();
+        $this->assertStringContainsString('The source was checked: it works.', $shown);
+        $this->assertStringNotContainsString('queued', $shown);
+        $this->assertSame('', self::page()->outcomeOnceHtml(), 'once');
+    }
+
+    /** the run of another import is never read as the check this one started */
+    public function test_post_check_runOfAnotherImport_showsNothing(): void
+    {
+        self::definition();
+        self::definition([], self::SIBLING);
+        $other = self::start(self::SIBLING)->runId;
+        $page  = self::page();
+
+        $page->afterPost(['checked', $other]);
+
+        $this->assertSame('', self::page()->outcomeOnceHtml());
+    }
+
+    /** a check that failed says so and why, with the code */
+    public function test_post_check_failed_saysWhy(): void
+    {
+        self::definition();
+        $page = self::page();
+        $page->handle(['action' => 'check', 'token' => self::token()], self::POST);
+        [$runId] = self::runIds();
+        self::storedSet($runId, 'state', Run::ERROR);
+        self::storedSet($runId, 'error_code', 'TRANSPORT');
+
+        $page->afterPost(['checked', $runId]);
+        $shown = self::page()->outcomeOnceHtml();
+
+        $this->assertStringContainsString('The source was checked: it does not work.', $shown);
+        $this->assertStringContainsString(DetailPage::failureText('TRANSPORT', ''), self::text($shown));
+    }
+
+    /** A check that failed stored nothing to go on with: the page that ran it ends it, so the next save
+     *  or start meets no open run and nothing asks to "Continue it or End it first" - only the result stays. */
+    public function test_post_check_failedInTheRequest_isOverAndNotInTheWay(): void
+    {
+        self::definition();
+        $page    = self::page();
+        $outcome = $page->handle(['action' => 'check', 'token' => self::token()], self::POST, ['tab' => 'source']);
+        $url     = $page->afterPost((array) $outcome);
+        \ServiceSource::$failStreams = new \AA\IO\SourceRefused('SOURCE', 'HTTP 404 from https://1.1.1.1/x?token=tok3n6262', 'http:404');
+        try {
+            $page->stepStarted();
+        } finally {
+            \ServiceSource::$failStreams = null;
+        }
+
+        [$runId] = self::runIds();
+        $this->assertStringEndsWith('tab=source#aa-import-check', $url);
+        $this->assertSame(Run::ENDED, Run::get($runId)?->state());
+        $this->assertSame([], Run::unfinished(self::DEF));
+        $shown = self::page()->outcomeOnceHtml();
+        $this->assertStringContainsString('The source was checked: it does not work.', $shown);
+        $this->assertStringNotContainsString('tok3n6262', $shown);
+        $fresh = self::page();
+        $this->assertStringNotContainsString('Failing', self::overview($fresh, time()));
+        $this->assertFalse(self::buttons($fresh->startHtml(time()))['check']['disabled']);
+        $check = $fresh->checkHtml(time());
+        $this->assertStringContainsString('aa-import-fail', $check);
+        $this->assertStringContainsString('Failed', $check);
+        $this->assertFalse(self::buttons($check)['check']['disabled']);
+        $this->assertStringNotContainsString('data-aa-confirm="Save', $fresh->pageHtml(time(), ['tab' => 'source']), 'no run is open for the save to end');
+    }
+
+    /** the tab of the source has the check and what it read: the rows counted, the columns, the first
+     *  rows - data of the source, escaped - and the way on to the mapping */
+    public function test_checkHtml_showsWhatTheCheckRead(): void
+    {
+        self::definition();
+        $run = self::start()->runId;
+        self::storedSet($run, 'mode', 'check');
+        self::storedSet($run, 'state', Run::DONE);
+        self::storedSet($run, 'counts', '{"read":12,"new":0,"updated":0,"same":0,"skipped":0,"filtered":0,"errors":0}');
+        self::storedSet($run, 'pairs', json_encode([
+            ['source' => ['Name' => '<b>A</b>', 'Code' => 'K1'], 'names' => ['Name', 'Code', 'Secret'], 'result' => null, 'why' => Run::SOURCE_ONLY],
+            ['source' => ['Name' => 'B', 'Code' => 'K2'], 'names' => ['Name', 'Code', 'Secret'], 'result' => null, 'why' => Run::SOURCE_ONLY],
+        ], JSON_THROW_ON_ERROR));
+
+        $html = self::page()->checkHtml(time());
+
+        $this->assertStringContainsString('id="aa-import-check"', $html);
+        $text = self::text($html);
+        $this->assertStringContainsString('Rows: 12.', $text);
+        $this->assertStringContainsString('&lt;b&gt;A&lt;/b&gt;', $html);
+        $this->assertStringNotContainsString('<b>A</b>', $html);
+        $text = self::text(str_replace('&lt;', '', $html));
+        $this->assertMatchesRegularExpression('~<th scope="row">Name</th><td>.*?</td><td>B</td></tr><tr><th scope="row">Code</th><td>K1</td><td>K2</td>~s', $html);
+        $this->assertStringContainsString('And 1 more columns the sample does not show.', $text);
+        $this->assertStringContainsString('tab=mapping', $html);
+        $this->assertSame(['check'], array_keys(self::buttons($html)));
+        $this->assertStringContainsString($html, self::page()->pageHtml(time(), ['tab' => 'source']));
+        $this->assertStringNotContainsString('aa-import-check"', self::page()->pageHtml(time(), ['tab' => 'mapping']));
+    }
+
+    /** the rows of a check of other settings are not those of this source any more; a failed check shows its error */
+    public function test_checkHtml_otherSettingsOrFailed_noRows(): void
+    {
+        self::definition();
+        $run = self::start()->runId;
+        self::storedSet($run, 'mode', 'check');
+        self::storedSet($run, 'state', Run::DONE);
+        self::storedSet($run, 'pairs', json_encode([['source' => ['Name' => 'A'], 'result' => null, 'why' => Run::SOURCE_ONLY]], JSON_THROW_ON_ERROR));
+        $this->assertStringContainsString('Its columns and first rows', self::page()->checkHtml(time()));
+
+        self::storedSet($run, 'state', Run::ERROR);
+        self::storedSet($run, 'error_code', 'TRANSPORT');
+        $failed = self::page()->checkHtml(time());
+        $this->assertStringNotContainsString('Its columns and first rows', $failed);
+        $this->assertStringContainsString('aa-import-fail', $failed);
+
+        self::storedSet($run, 'state', Run::DONE);
+        self::storedSet(self::DEF, 'settings', '{"region":"other"}');
+        $this->assertStringNotContainsString('Its columns and first rows', self::page()->checkHtml(time()));
     }
 
     public function test_outcome_unknownCodeShowsNothing(): void
@@ -1985,6 +2119,12 @@ final class DetailPageTest extends TestCase
     private static function token(): string
     {
         return FormToken::get('import-' . self::DEF);
+    }
+
+    /** the text of $html, entities decoded */
+    private static function text(string $html): string
+    {
+        return html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5);
     }
 
     private static function post(string $action): string

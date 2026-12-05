@@ -32,9 +32,15 @@ if (form) {
     form.querySelectorAll('tr[data-aa-field]').forEach(applyKind);
     // a dry run reads the saved mapping: said only once the form differs from it
     const unsaved = form.querySelector('.aa-import-unsaved');
+    // Run stores items with the saved mapping: off once the form differs from it, a save brings it back
+    const run = form.querySelector('[form="aa-import-maprun"]');
     form.addEventListener('input', () => {
         if (unsaved) {
             unsaved.hidden = false;
+        }
+        if (run && !run.disabled) {
+            run.disabled = true;
+            run.title = unsaved?.textContent ?? '';
         }
     });
     form.addEventListener('change', (e) => {

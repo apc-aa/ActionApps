@@ -158,6 +158,71 @@ final class RunCheckTest extends TestCase
         self::assertSame(['ok' => true, 'code' => '', 'msg' => 'fine now'], json_decode(self::stored($run->getId())['report'], true)['check']);
     }
 
+    /** a check of a source of columns shows its first rows and counts them all - read as a dry run reads
+     *  them, but with nothing of the mapping: no expression is evaluated, nothing is stored */
+    public function test_check_sourceOfColumns_keepsTheFirstRowsAndCountsThem(): void
+    {
+        $source = self::source(streams: 1, jobs: 2, items: 5, source: new CheckedSource());
+        $source->jobs['s1'][0]['items'][0] = ['key' => 'k1', 'val' => str_repeat('long ', 200), 'api_token' => 'secret-1'];
+        $run    = self::startRun($source, ['mode' => 'check']);
+
+        self::runAll($run->getId());
+
+        self::assertSame(['done', ''], self::errorOf($run->getId()));
+        $done  = TestRun::get($run->getId()) ?? throw new \LogicException('No run');
+        $pairs = $done->pairs();
+        self::assertCount(Run::CHECK_ROWS, $pairs);
+        self::assertSame([null, Run::SOURCE_ONLY], [$pairs[0]['result'], $pairs[0]['why']], 'no mapping was asked');
+        self::assertSame('k1', $pairs[0]['source']['key']);
+        self::assertLessThan(1000, strlen($pairs[0]['source']['val']), 'cut as a sample of a dry run');
+        self::assertNotSame('secret-1', $pairs[0]['source']['api_token'] ?? '', 'masked as a sample of a dry run');
+        self::assertContains('api_token', $pairs[0]['names']);
+        self::assertSame(5, $done->counts()['read'], 'the rows of the first job');
+        self::assertSame(0, $done->counts()['skipped'] + $done->counts()['new'], 'nothing an import would count');
+        self::assertSame([], TestRun::$savers, 'no Saver of the mapping');
+        self::assertSame([], self::$invalidated);
+        self::assertSame($run->getId(), TestRun::newestCheckId(self::DEF));
+        self::assertNull(TestRun::newestDryRunId(self::DEF), 'a check is no dry run');
+    }
+
+    /** a failed check shows no rows: the source did not pass */
+    public function test_check_sourceOfColumns_failedCheck_noRows(): void
+    {
+        $source        = self::source(streams: 1, jobs: 1, items: 2, source: new CheckedSource());
+        $source->check = new CheckResult(false, 'COLUMNS', 'no first row');
+        $run           = self::startRun($source, ['mode' => 'check']);
+
+        self::runAll($run->getId());
+
+        self::assertSame(['error', 'COLUMNS'], self::errorOf($run->getId()));
+        self::assertSame([], TestRun::get($run->getId())?->pairs());
+        self::assertSame([], $source->jobCalls);
+        self::assertNull(TestRun::newestCheckId(self::DEF), 'only a check that passed');
+    }
+
+    /** the one who asked for a check waits on the page: its step runs in the request; an import and a
+     *  dry run stay with the queue, whose rights their expressions get */
+    public function test_check_stepsFromThePage_importAndDryRunDoNot(): void
+    {
+        $source = self::source(streams: 1, jobs: 1, items: 2, source: new CheckedSource());
+        $check  = self::startRun($source, ['mode' => 'check']);
+        self::perms(PS_FEEDING, '');
+
+        self::assertNull(TestRun::pageLook([$check->getId()], AuthGetUid()), 'done in the one look');
+        self::assertCount(1, $source->checkCalls, 'the page ran the step');
+        self::assertSame('done', TestRun::get($check->getId())?->state());
+
+        TableDb::$tables['toexecute'] = [];
+        $source->checkCalls           = [];
+        foreach ([['mode' => 'run', 'dry' => '1'], ['mode' => 'run']] as $props) {
+            $run = self::startRun($source, $props);
+            TestRun::pageLook([$run->getId()], AuthGetUid());
+            self::assertSame(['running', 0], [TestRun::get($run->getId())?->state(), TestRun::get($run->getId())?->counts()['read']], json_encode($props));
+            TableDb::$tables['toexecute'] = [];
+        }
+        self::assertSame([], $source->checkCalls);
+    }
+
     public function test_check_writesNothingToSlice(): void
     {
         $source        = self::cataloged(streams: 2);
@@ -413,11 +478,26 @@ final class RunCheckTest extends TestCase
         self::assertSame(($mode === 'run') ? ['k-s1:a-1'] : [], TestRun::storedValues('relation........'));
     }
 
-    public function test_check_passedCheckThenProbeDown_isProgress(): void
+    /** a check a person asked for says how the source is now: no answer is its result at once, not a
+     *  step tried again while they wait */
+    public function test_check_byHand_sourceDown_failsAtOnce(): void
     {
         $source                  = self::cataloged(streams: 1);
         $source->failProbe['s1'] = new SourceUnavailable('TRANSPORT', 'No answer');
         $run                     = self::startRun($source, ['mode' => 'check']);
+
+        self::runAll($run->getId());
+
+        self::assertSame(['error', 'TRANSPORT'], self::errorOf($run->getId()));
+        self::assertSame(['check', 'probe:s1'], $source->calls, 'asked once');
+    }
+
+    /** a planned check tries again, and what it got through counts as progress */
+    public function test_check_passedCheckThenProbeDown_isProgress(): void
+    {
+        $source                  = self::cataloged(streams: 1);
+        $source->failProbe['s1'] = new SourceUnavailable('TRANSPORT', 'No answer');
+        $run                     = self::startRun($source, ['mode' => 'check', 'trigger' => 'plan:0123456789abcdef0123456789abcdef']);
 
         self::runOne();
         self::assertSame(['0', 1], [self::stored($run->getId())['failures'], TestRun::get($run->getId())?->position()['checked']], 'a check keeps its check()');

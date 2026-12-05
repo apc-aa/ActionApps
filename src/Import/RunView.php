@@ -161,7 +161,7 @@ final class RunView
      * @param ?Run $newest the newest run - the open one, if any, as only one is ever open
      * @param ?Run $import the newest import (Run::storesItems())
      * @param string $refusal the source's words setUpLacks() gives with no setting lacking
-     * @param bool $unwritten the mapping only lacks what the items are matched by (Mapping::onlyKeyMissing())
+     * @param bool $unwritten the mapping only lacks its key (Mapping::onlyKeyMissing())
      * @return array{kind: string, word: string, reason: string}
      */
     public static function health(bool $hasSource, ?array $lacks, bool $mappingOk, ?Run $newest, ?Run $import, int $now, string $refusal = '', bool $unwritten = false): array
@@ -188,7 +188,7 @@ final class RunView
             };
         }
         if ($unwritten) {
-            return $say('idle', _m('Not set up'), _m('The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and what the items are matched by.'));
+            return $say('idle', _m('Not set up'), _m('The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and which of them are the key.'));
         }
         $errors = $import?->counts()['errors'] ?? 0;
         return match (true) {

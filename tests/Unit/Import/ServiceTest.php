@@ -1551,7 +1551,7 @@ final class ServiceTest extends TestCase
         $def    = self::definition();
         $before = TableDb::$tables;
         \ServiceSource::$mapping = new Mapping([['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']]], []);
-        $no_key = 'The mapping does not say what the items are matched by, so an item already in the slice could not be found again. Tick "Match by" at one field at least, on the tab Mapping to fields. (NO_KEY)';
+        $no_key = 'The mapping has no key, so an item already in the slice could not be found again. Tick "Key" at one field at least, on the tab Mapping to fields. (NO_KEY)';
 
         $this->assertSame($no_key, Service::changeSettings($def, self::SOURCE, ['territory' => 'sk'], AuthGetUid())->refusal());
         $this->assertSame($before, TableDb::$tables);

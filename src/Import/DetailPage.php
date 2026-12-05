@@ -96,6 +96,15 @@ final class DetailPage
     /** the section of the page an action returns to */
     private string $anchor = '';
 
+    /** @var ?array{why: string, goesOn: bool, where: string, run: string, dry: string} mappingBlock(), read once per page */
+    private ?array $mappingBlock = null;
+
+    /** the check of the source the action started: its step runs in this request (stepStarted()) */
+    private ?string $started = null;
+
+    /** seconds stepStarted() goes on taking the steps that are due at once */
+    private const LOOK_SECONDS = 20;
+
     /** @var ?array{post: array<string, mixed>, outcome: array{0: string, 1: string, 2?: string}} a post of the mapping form shown again, with
      *       its outcome, for the page after the redirect */
     private ?array $posted = null;
@@ -245,6 +254,34 @@ final class DetailPage
         return ($this->picked === null) ? self::urlOf($this->def, $this->back) . $this->anchor : self::urlOf($this->def, ['tab' => 'source', 'source' => $this->picked]);
     }
 
+    /**
+     * The check of the source the action started takes its steps in this request, so the page after
+     * the redirect shows its result - the one who asked does not wait for the queue. Only a check: it
+     * evaluates nothing of the mapping (Run::stepsFromPage()). Call it after afterPost(): the session is
+     * closed first, as a step may take a while and the other pages of the user must not wait for it.
+     * A check of more steps than fit LOOK_SECONDS goes on in the queue.
+     */
+    public function stepStarted(): void
+    {
+        if ($this->started === null) {
+            return;
+        }
+        try {
+            $until = microtime(true) + self::LOOK_SECONDS;
+            do {
+                $wait = UploadPage::stepOf($this->started, $this->uid);
+            } while (($wait === 0) && (microtime(true) < $until));
+            // a check that failed stored nothing to go on with: it is over and said so, not a run in the
+            // way of the next save or start until someone ends it
+            if (Run::get($this->started)?->state() === Run::ERROR) {
+                Service::end($this->started, $this->uid);
+            }
+        } catch (Throwable $e) {
+            // the run is queued - the queue goes on with it
+            Definition::logError($this->id(), $e);
+        }
+    }
+
     /** @param array<mixed> $post @return array{0: string, 1: string, 2?: string} */
     private function adopt(array $post): array
     {
@@ -321,7 +358,26 @@ final class DetailPage
         $outcome = $this->config()->changeSettings($post);
         $source       = $post['source'] ?? null;
         $this->picked = (($outcome[0] === 'settings_refused') && is_string($source) && ($source !== $this->def->sourceType())) ? $source : null;
+        if ($outcome[0] === 'settings_saved') {
+            $this->checkSaved();
+        }
         return $outcome;
+    }
+
+    /** New settings of a source of columns are checked right away: the page after the save shows whether
+     *  the source works, its columns and first rows - what the mapping is written from. A start refused
+     *  (a run in the way) is no failure of the save; the button of the check says why then. */
+    private function checkSaved(): void
+    {
+        $def = Definition::fresh($this->id());
+        if (($def === null) || !Definition::sourceIs($def->sourceType(), ColumnsCheckable::class) || Definition::sourceUploadable($def->sourceType())) {
+            return;
+        }
+        $r = Service::start($def, 'check', [], 'manual', $this->uid);
+        if ($r->code === 'queued') {
+            $this->started = $r->runId;
+            $this->anchor  = '#aa-import-check';
+        }
     }
 
     /** the outcome of the last action on this import, once; '' = none */
@@ -329,7 +385,56 @@ final class DetailPage
     {
         $outcome = $_SESSION[self::FLASH][$this->id()] ?? null;
         unset($_SESSION[self::FLASH][$this->id()]);
-        return is_array($outcome) ? self::outcomeHtml((string) ($outcome[0] ?? ''), (string) ($outcome[1] ?? ''), (string) ($outcome[2] ?? ''), self::urlOf($this->def, ['tab' => 'source'])) : '';
+        if (!is_array($outcome)) {
+            return '';
+        }
+        if (($outcome[0] ?? '') === 'checked') {
+            return $this->checkedHtml($outcome[1] ?? null);
+        }
+        return self::outcomeHtml((string) ($outcome[0] ?? ''), (string) ($outcome[1] ?? ''), (string) ($outcome[2] ?? ''), self::urlOf($this->def, ['tab' => 'source']));
+    }
+
+    /** how the check the action started went - read from its run, which ran before this page */
+    private function checkedHtml(mixed $runId): string
+    {
+        $run = $this->runOfThis($runId);
+        if ($run === null) {
+            return '';
+        }
+        if ($run->state() === Run::DONE) {
+            $rows = $run->pairs() ? ' ' . safe(self::rowsText($run)) : '';
+            return MsgOk(trim(_m('The source was checked: it works.') . $rows));
+        }
+        if (self::checkOutcome($run) === false) {
+            $error = $this->progressOf($run)['error'] ?? [];
+            return MsgErr(_m('The source was checked: it does not work.') . ' ' . safe(self::failureText((string) ($error['code'] ?? ''), (string) ($error['detail'] ?? '')))
+                . DetailConfig::settingsPointer((string) ($error['code'] ?? ''), true, '', self::urlOf($this->def, ['tab' => 'source'])));
+        }
+        return MsgOk(_m('The check of the source goes on in the background - it takes more steps. Its result shows on this page once it is done.'));
+    }
+
+    /** how many rows the check read: all of them, or the first ones of a longer source; '' when it did not count them */
+    private static function rowsText(Run $run): string
+    {
+        $read = $run->counts()['read'];
+        return match (true) {
+            $read === 0                  => '',
+            $read >= Service::DRY_LIMIT  => _m('It has %1 rows or more.', [(string) $read]),
+            default                      => _m('Rows: %1.', [(string) $read]),
+        };
+    }
+
+    /** How a check of the source went: true = it passed, false = it failed - stopped by an error, and
+     *  ended since (the page ends a failed check it ran itself, stepStarted()) or not; null = it says
+     *  nothing (yet): it runs, or was ended before it found out. */
+    private static function checkOutcome(Run $run): ?bool
+    {
+        return match ($run->state()) {
+            Run::DONE  => true,
+            Run::ERROR => false,
+            Run::ENDED => ($run->lastFailure() === null) ? null : false,
+            default    => null,
+        };
     }
 
     /** The whole page: what the import is and whether it is in order, then one of its tabs - how it
@@ -340,7 +445,7 @@ final class DetailPage
     {
         $tab = $this->tabOf($get['tab'] ?? null);
         return $this->liveHtml($now, $tab) . $this->headHtml($now) . $this->tabsHtml($tab) . match ($tab) {
-            'source'  => $this->config()->settingsHtml($get['source'] ?? null) . $this->catalog()->html($get['catalog_page'] ?? null),
+            'source'  => $this->config()->settingsHtml($get['source'] ?? null) . $this->checkHtml($now) . $this->catalog()->html($get['catalog_page'] ?? null),
             'mapping' => $this->mappingTabHtml($get),
             default   => $this->config()->basicsHtml() . $this->statusHtml($now, $this->streamsHtml($get['streams_page'] ?? null) . $this->planHtml($now)),
         };
@@ -414,11 +519,16 @@ final class DetailPage
      *  @return array{why: string, goesOn: bool, where: string, run: string, dry: string} */
     private function mappingBlock(): array
     {
+        if ($this->mappingBlock !== null) {
+            return $this->mappingBlock;
+        }
         $now  = Run::clock();
         $open = $this->openRun();
-        [$run, $dry] = $this->startBlocked($now);
-        return [
-            'why'    => $this->runInTheWay($now, false),
+        $why  = $this->runInTheWay($now, false);
+        // a run in the way is said once, in the words of a change of the mapping
+        [$run, $dry] = ($why === '') ? $this->startBlocked($now, true) : [$why, $why];
+        return $this->mappingBlock = [
+            'why'    => $why,
             'goesOn' => ($open === null) || (($open->state() === Run::RUNNING) && !$open->isStuck($now)),
             'where'  => ($open === null) ? '' : $this->openRunUrl(),
             'run'    => $run,
@@ -511,7 +621,7 @@ final class DetailPage
         $html   .= '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-start">' . $this->hidden('');
         // in the order a new import is set up: the source, a try, the import
         $html   .= '<table class="aa-import-acts"><tbody>'
-            . self::actHtml(self::button(_m('Check source'), $whyNoStore, ['name' => 'action', 'value' => 'check', 'class' => 'aa-import-quiet']), _m('Asks the source whether it works. Stores nothing.'), $this->lastCheckHtml($runs, $now))
+            . self::actHtml(self::button(_m('Check source'), $whyNoStore, ['name' => 'action', 'value' => 'check', 'class' => 'aa-import-quiet aa-once']), _m('Asks the source whether it works. Stores nothing.'), $this->lastCheckHtml($runs, $now))
             . self::actHtml(
                 self::button(_m('Dry run'), $whyNoStore, ['name' => 'action', 'value' => 'dry', 'class' => 'aa-import-quiet']),
                 _m('Reads up to 500 items and shows what it would store. Stores nothing.'),
@@ -762,6 +872,12 @@ final class DetailPage
         if (($r->code === 'queued') && Run::stores($mode, $opt['dry'] ?? false) && (($this->back['tab'] ?? self::TABS[0]) !== self::TABS[0])) {
             $this->back   = ['tab' => self::TABS[0]];
             $this->anchor = '#aa-import-open';
+        }
+        if (($r->code === 'queued') && ($mode === 'check')) {
+            // answered in this request: the page after it says how the check went, not that it waits
+            $this->started = $r->runId;
+            $this->anchor  = (($this->back['tab'] ?? '') === 'source') ? '#aa-import-check' : '';
+            return ['checked', $r->runId];
         }
         return match ($r->code) {
             'queued'  => ['queued', ''],
@@ -1159,7 +1275,7 @@ final class DetailPage
         $current = Service::settingsHash($this->def);
         $fromRun = null;
         foreach ($runs as $run) {
-            if (($run->mode() === 'check') && in_array($run->state(), [Run::DONE, Run::ERROR], true) && hash_equals($current, Service::settingsHash($run))) {
+            if (($run->mode() === 'check') && (self::checkOutcome($run) !== null) && hash_equals($current, Service::settingsHash($run))) {
                 $fromRun = $run;
                 break;
             }
@@ -1167,7 +1283,7 @@ final class DetailPage
         $word    = static fn(bool $ok): string => RunView::markHtml($ok ? 'ok' : 'error') . ' ' . ($ok ? _m('Passed') : _m('Failed'));
         $runTime = ($fromRun === null) ? 0 : ((int) $fromRun->getProperty('finished') ?: (int) $fromRun->getProperty('started'));
         if (($fromRun !== null) && ($runTime > (int) ($check['time'] ?? 0))) {
-            $ok   = ($fromRun->state() === Run::DONE);
+            $ok   = (bool) self::checkOutcome($fromRun);
             $code = $ok ? '' : (string) ($this->progressOf($fromRun)['error']['code'] ?? '');
             return self::lastly(date('Y-m-d H:i', $runTime) . ': ' . $word($ok) . (($code === '') ? '' : ' <code>' . safe($code) . '</code>'));
         }
@@ -1177,6 +1293,65 @@ final class DetailPage
         return self::lastly(date('Y-m-d H:i', $check['time']) . ': ' . $word($check['ok'])
             . (($check['code'] === '') ? '' : ' <code>' . safe($check['code']) . '</code>')
             . (($check['msg'] === '') ? '' : ': ' . safe($check['msg'])));
+    }
+
+    /**
+     * The check of the source where its settings are: the button, how it went last time and - of a
+     * source of columns - what it read: how many rows, and the first ones column by column. Data of
+     * the source: escaped, never expanded. '' for a source fed by a file or not set up yet.
+     */
+    public function checkHtml(int $now): string
+    {
+        if (Definition::sourceUploadable($this->def->sourceType()) || !$this->hasSource() || $this->notSetUp()) {
+            return '';
+        }
+        [, $why] = $this->startBlocked($now);
+        $runs    = $this->runs();
+        $html    = '<form method="post" action="' . safe(self::urlOf($this->def, ['tab' => 'source'])) . '" class="aa-import-actions">' . $this->hidden('')
+            . self::button(_m('Check source'), $why, ['name' => 'action', 'value' => 'check', 'class' => 'aa-import-quiet aa-once'])
+            . ' <span class="aa-import-lastly">' . $this->lastCheckHtml($runs, $now) . '</span>' . self::whyHtml($why) . '</form>';
+        $current = Service::settingsHash($this->def);
+        foreach ($runs as $run) {
+            if (($run->mode() !== 'check') || (self::checkOutcome($run) === null) || !hash_equals($current, Service::settingsHash($run))) {
+                continue;
+            }
+            // the newest check of these settings: one that failed shows no rows of an older one
+            $pairs = ($run->state() === Run::DONE) ? $run->pairs() : [];
+            if (self::checkOutcome($run) === false) {
+                $html .= self::runErrorHtml($this->progressOf($run)['error'] ?? null);
+            }
+            if ($pairs) {
+                $html .= '<p>' . safe(self::rowsText($run)) . ' ' . _m('Its columns and first rows:') . '</p>' . self::sampleRowsHtml($pairs)
+                    . '<p>' . a_href(self::urlOf($this->def, ['tab' => 'mapping']), _m('Go on to the mapping to fields')) . '</p>';
+            }
+            break;
+        }
+        return self::section('check', _m('What the source gives'), $html, false);
+    }
+
+    /** the rows of a check, a column of the source on each line - a source may have many columns and long values
+     *  @param list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> $pairs */
+    private static function sampleRowsHtml(array $pairs): string
+    {
+        $columns = [];
+        foreach ($pairs as $pair) {
+            $columns += array_fill_keys(array_map('strval', array_keys($pair['source'])), true);
+        }
+        $head = '';
+        foreach (array_keys($pairs) as $n) {
+            $head .= '<th scope="col">' . _m('Row %1', [(string) ($n + 1)]) . '</th>';
+        }
+        $body = '';
+        foreach (array_keys($columns) as $name) {
+            $body .= '<tr><th scope="row">' . safe((string) $name) . '</th>';
+            foreach ($pairs as $pair) {
+                $body .= '<td>' . safe($pair['source'][$name] ?? '') . '</td>';
+            }
+            $body .= '</tr>';
+        }
+        $more = count(array_unique(array_merge(...array_map(static fn(array $pair): array => $pair['names'] ?? [], $pairs)))) - count($columns);
+        return '<div class="aa-import-scroll"><table class="aa-import-cols aa-import-samplerows"><thead><tr><th scope="col">' . _m('Column') . '</th>' . $head . '</tr></thead><tbody>' . $body . '</tbody></table></div>'
+            . (($more > 0) ? '<p><small>' . _m('And %1 more columns the sample does not show.', [(string) $more]) . '</small></p>' : '');
     }
 
     /** the problems of the mapping in words - each refuses every start (DEFINITION); none before the
@@ -1203,8 +1378,9 @@ final class DetailPage
 
     /** Why a new run cannot start now - what Service would refuse it with; '' = it can. A run that
      *  stores nothing (a dry run, a check of the source) needs no key (Mapping::runProblems()).
+     *  @param bool $onMapping said on the tab of the mapping, where the key is set
      *  @return array{string, string} for a run that stores items, for one that stores nothing */
-    private function startBlocked(int $now): array
+    private function startBlocked(int $now, bool $onMapping = false): array
     {
         $busy     = $this->runInTheWay($now);
         $problems = $this->problems();
@@ -1216,7 +1392,10 @@ final class DetailPage
             ($problems !== []) && !$noKey => self::reasonText('DEFINITION'),
             default                      => '',
         };
-        return [(($why === '') && $noKey) ? _m('The mapping does not say yet what the items are matched by - set it on the tab Mapping to fields.') : $why, $why];
+        $key = $onMapping
+            ? _m('The mapping has no key yet - tick "Key" at one field at least and save.')
+            : _m('The mapping has no key yet - tick "Key" at one field at least, on the tab Mapping to fields.');
+        return [(($why === '') && $noKey) ? $key : $why, $why];
     }
 
     /** why a run is in the way of a start by hand ($start) or a reset of the mapping; '' = none */
@@ -1388,6 +1567,8 @@ final class DetailPage
                 'value' => $b['value'],
                 'title' => $b['why'] ?? '',
                 'add'   => (isset($b['form']) ? ' form="' . safe($b['form']) . '"' : '') . $off($b['why'] ?? ''),
+                // a start or a reset sent twice would answer the second click, not the first
+                'once'  => true,
             ] + $blank;
         }
         return getFrmInputButtons($buttons, false, $prefix);

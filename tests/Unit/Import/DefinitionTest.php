@@ -185,7 +185,7 @@ final class DefinitionTest extends TestCase
     /** a source without settings has nothing that could give the key later */
     public function test_formRefusal_newWithoutKeyRefusedWhenSourceHasNoSettings(): void
     {
-        self::assertSame('The mapping does not say what the items are matched by, so an item already in the slice could not be found again. Tick &quot;Match by&quot; at one field at least, on the tab Mapping to fields. (NO_KEY)', self::post('', 'prices', 'custom:definitionunkeyed'));
+        self::assertSame('The mapping has no key, so an item already in the slice could not be found again. Tick &quot;Key&quot; at one field at least, on the tab Mapping to fields. (NO_KEY)', self::post('', 'prices', 'custom:definitionunkeyed'));
         self::assertSame([], TableDb::writes());
     }
 

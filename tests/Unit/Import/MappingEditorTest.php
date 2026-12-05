@@ -640,7 +640,7 @@ final class MappingEditorTest extends TestCase
         $this->assertSame(2, substr_count($html, ' name="update"'));
         $this->assertSame(1, substr_count($html, 'class="aa-tab-buttons-wrap"'));
         $this->assertSame(2, preg_match_all('~<input type="button" name="cancel"[^>]* data-url="[^"]*tab=mapping"~', $html));
-        $this->assertMatchesRegularExpression('~<input type="submit" name="mapreset"[^>]* form="aa-import-mapreset"[^>]* class="btn-l btn-secondary"~', $html);
+        $this->assertMatchesRegularExpression('~<input type="submit" name="mapreset"[^>]* form="aa-import-mapreset"[^>]* class="btn-l btn-secondary aa-once"~', $html);
     }
 
     public function test_formHtml_endMark_isTheLastInput(): void
@@ -692,7 +692,7 @@ final class MappingEditorTest extends TestCase
         $html = self::editor($pairs)->formHtml(self::mapping(), 'h', 1);
 
         $values = self::valueCells($html);
-        $this->assertStringContainsString('Not among the columns the dry run showed', $values['headline........']);
+        $this->assertStringContainsString('Not among the columns the source showed last time', $values['headline........']);
         $this->assertStringNotContainsString('Not among', $values['relation........']);
         $this->assertStringNotContainsString('Not among', self::editor()->formHtml(self::mapping(), 'h', 1), 'no dry run, no warning');
     }
@@ -714,7 +714,7 @@ final class MappingEditorTest extends TestCase
         self::definition();
         $html = self::page()->config()->mappingHtml();
 
-        $this->assertStringContainsString('A dry run reads them', self::text($html));
+        $this->assertStringContainsString('a dry run reads them', self::text($html));
         $this->assertFalse(self::submit($html, 'Dry run')->hasAttribute('disabled'));
         $this->assertSame('aa-import-mapdry', self::submit($html, 'Dry run')->getAttribute('form'));
         $this->assertStringContainsString('data-aa-insert="{index:key}"', $html, 'the columns the stored rows copy');
@@ -750,7 +750,33 @@ final class MappingEditorTest extends TestCase
         self::definition(['mapping' => self::json([]), 'key_fields' => '[]']);
         $html = self::editor()->formHtml(self::mapping(), 'h', 1);
 
-        $this->assertMatchesRegularExpression('~<input type="text" name="m\[headline\.{8}\]\[col\]" autocomplete="off">~', $html);
+        $this->assertMatchesRegularExpression('~<input type="text" name="m\[headline\.{8}\]\[col\]" list="aa-import-columns" autocomplete="off">~', $html);
+    }
+
+    /** without a sample of the source - an import fed by a file, a source never read - the page knows only
+     *  the columns the stored rows copy: another one can be typed, those offered as hints */
+    public function test_formHtml_column_isTypedWithoutASample_theStoredOnesOffered(): void
+    {
+        self::definition();
+        $html = self::editor()->formHtml(self::mapping(), 'h', 1);
+
+        $this->assertMatchesRegularExpression('~<input type="text" name="m\[relation\.{8}\]\[col\]" value="key" list="aa-import-columns" autocomplete="off">~', $html);
+        $this->assertSame(1, substr_count($html, '<datalist id="aa-import-columns"><option value="key"></datalist>'));
+        $this->assertStringNotContainsString('<datalist', self::editor([['source' => ['key' => '1'], 'result' => [], 'why' => '']])->formHtml(self::mapping(), 'h', 1), 'a select needs no list');
+    }
+
+    /** Run stores items with the saved mapping: a form that shows another one - sent and refused - has it off */
+    public function test_formHtml_run_isOffWhileTheFormDiffersFromTheSavedMapping(): void
+    {
+        self::definition();
+        $post = self::changed(['headline........' => ['kind' => 'text', 'text' => 'Mine']]);
+
+        $html = self::editor()->formHtml(self::mapping(), 'h', 1, $post, 'refused');
+
+        $this->assertSame('Save the mapping first.', self::submit($html, 'Run')->getAttribute('title'));
+        $this->assertTrue(self::submit($html, 'Run')->hasAttribute('disabled'));
+        $this->assertFalse(self::submit($html, 'Dry run')->hasAttribute('disabled'));
+        $this->assertStringContainsString('aa-once', self::submit($html, 'Run')->getAttribute('class'));
     }
 
     /** the last step of setting an import up is its start: Run stands with the mapping, and its run is watched where the runs are */
@@ -844,7 +870,44 @@ final class MappingEditorTest extends TestCase
         $html = self::pageHtml();
 
         $this->assertStringNotContainsString('theirs', $html);
-        $this->assertStringContainsString('A dry run reads them', self::text($html), 'as without a dry run');
+        $this->assertStringContainsString('a dry run reads them', self::text($html), 'as without a dry run');
+    }
+
+    /** a check of the source reads its first rows: the mapping is written from them before any dry run */
+    public function test_formHtml_rowsOfACheck_giveTheColumns(): void
+    {
+        $check = self::dryRun([['source' => ['fromcheck' => 'v'], 'result' => null, 'why' => Run::SOURCE_ONLY]]);
+        self::storedSet($check, 'mode', 'check');
+        self::storedSet($check, 'dry', '');
+
+        $html = self::pageHtml();
+
+        $this->assertStringContainsString('{index:fromcheck}', $html);
+        $text = self::text($html);
+        $this->assertStringContainsString('Sample row of the last check of the source', $text);
+        $this->assertStringContainsString('A dry run shows what the mapping makes of it.', $text);
+        $this->assertStringNotContainsString('changed since this dry run', $text);
+        $this->assertStringNotContainsString('a dry run reads them', $text);
+    }
+
+    /** a dry run of the settings the import has shows the result too, so it goes first; the rows of a
+     *  check of other settings are of another source */
+    public function test_formHtml_rowsOfACheck_afterADryRunOfTheseSettingsOnly(): void
+    {
+        $check = self::dryRun([['source' => ['fromcheck' => 'v'], 'result' => null, 'why' => Run::SOURCE_ONLY]]);
+        self::storedSet($check, 'mode', 'check');
+        self::storedSet($check, 'dry', '');
+        self::dryRun([['source' => ['fromdry' => 'v'], 'result' => [], 'why' => '']]);
+
+        $html = self::pageHtml();
+        $this->assertStringContainsString('{index:fromdry}', $html);
+        $this->assertStringNotContainsString('fromcheck', $html);
+
+        self::storedSet(self::DEF, 'settings', '{"region":"other"}');
+        $html = self::pageHtml();
+        $this->assertStringContainsString('{index:fromdry}', $html, 'no check of the new settings yet: the old dry run, marked');
+        $this->assertStringContainsString('changed since this dry run', $html);
+        $this->assertStringNotContainsString('fromcheck', $html);
     }
 
     public function test_formHtml_columnWithABrace_hasNoInsertButton(): void
@@ -979,7 +1042,7 @@ final class MappingEditorTest extends TestCase
         $html = self::text(self::pageHtml());
 
         $this->assertStringContainsString('there is no sample of the source here yet', $html);
-        $this->assertStringNotContainsString('A dry run reads them', $html);
+        $this->assertStringNotContainsString('a dry run reads them', $html);
         $this->assertStringContainsString('{index:key}', $html);
     }
 

@@ -327,6 +327,12 @@ final class DetailConfigTest extends TestCase
         $outcome = $page->handle($post + ['token' => FormToken::get('import-' . $id)], self::POST);
         $this->assertSame(['settings_saved', 'MAPPING_BY_HAND', ''], $outcome);
         $this->assertSame('The settings are saved.', self::text(DetailPage::outcomeHtml(...$outcome)));
+        // the saved source is checked at once - the page after the save shows its columns and first rows
+        [$newest, , , ] = Run::newestIds($id);
+        $this->assertSame('check', Run::get((string) $newest)?->mode());
+        $this->assertStringEndsWith('#aa-import-check', $page->afterPost($outcome));
+        self::storedSet((string) $newest, 'state', Run::DONE);
+        TableDb::$tables['toexecute'] = [];
 
         $saved = Service::changeSettings($def, 'core:csvurl', ['url' => 'https://example.org/data.csv'], AuthGetUid());
         $this->assertSame('SAME', $saved->code);
@@ -338,7 +344,7 @@ final class DetailConfigTest extends TestCase
         $this->assertStringContainsString('Not set up', $overview);
         $this->assertStringContainsString('The mapping is not complete yet', $overview);
         $this->assertStringNotContainsString('could not be found again', $overview, 'nothing fails yet');
-        $this->assertStringContainsString('The mapping does not say yet what the items are matched by', self::actions($page, time()));
+        $this->assertStringContainsString('The mapping has no key yet', self::actions($page, time()));
         $refused = Service::start($def, 'run', [], 'manual', AuthGetUid());
         $this->assertSame(['invalid', 'DEFINITION'], [$refused->code, $refused->reason]);
 
@@ -369,7 +375,7 @@ final class DetailConfigTest extends TestCase
             ['Check source' => false, 'Dry run' => false, 'Run' => true, 'Run changed only' => true, 'Dry run of the first items' => false, 'Run the first items' => true],
             array_intersect_key($off, ['Run' => 0, 'Dry run' => 0, 'Check source' => 0, 'Run changed only' => 0, 'Dry run of the first items' => 0, 'Run the first items' => 0]),
         );
-        $this->assertSame(1, substr_count($page->startHtml(time()), 'aa-import-whybox">The mapping does not say yet what the items are matched by'), 'said once, above the buttons');
+        $this->assertSame(1, substr_count($page->startHtml(time()), 'aa-import-whybox">The mapping has no key yet'), 'said once, above the buttons');
         $this->assertSame(['invalid', 'DEFINITION'], [($r = Service::start($def, 'run', ['limit' => 5], 'manual', AuthGetUid()))->code, $r->reason]);
         $this->assertSame('queued', Service::start($def, 'check', [], 'manual', AuthGetUid())->code, 'a check asks the source only');
     }
@@ -594,6 +600,26 @@ final class DetailConfigTest extends TestCase
         $this->assertSame(Run::ENDED, self::stored($run)['state']);
         $this->assertSame('SETTINGS_CHANGED', json_decode(self::stored($run)['progress'], true)['note']);
         $this->assertSame((new \ServiceSource())->defaultMapping()->toJson(), self::stored(self::DEF)['mapping'], 'the mapping is rebuilt');
+    }
+
+    /** What a change of the settings drops is said only when there is something to drop: a check alone
+     *  notes when it asked the stream, a baseline records its state without any import. */
+    public function test_settings_rereadSaidOnlyWhenTheSourceIsRemembered(): void
+    {
+        self::definition(['settings' => '{"territory":"cz"}']);
+        $state = StreamState::create(self::DEF);
+        $state->record('s1', ['probed' => 1700000000]);
+        $state->store();
+        $this->assertStringNotContainsString('reads the whole source again', self::text(self::config()->settingsHtml()));
+
+        $state = StreamState::forDefinition(self::DEF) ?? throw new \LogicException('No state');
+        $state->record('s1', ['baseline' => 1700000000]);
+        $state->store();
+        $this->assertStringContainsString('After a save of changed settings the next run reads the whole source again.', self::text(self::config()->settingsHtml()));
+        $this->assertStringNotContainsString('data-aa-confirm="Save', self::config()->settingsHtml(), 'said, not asked');
+
+        $msg = self::act(self::settingsPost(['territory' => 'sk', 'from_year' => '2006']));
+        $this->assertStringContainsString('The next run reads the whole source again.', $msg);
     }
 
     /** a mapping edited by hand is not set again from new settings - the form says so before, the message after */

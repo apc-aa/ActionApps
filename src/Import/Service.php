@@ -447,8 +447,8 @@ final class Service
         });
     }
 
-    /** the name, "Enabled" and the source of a definition as stored: what the form of the name carries
-     *  to tell the definition it was made from - the source decides whether the form has the switch */
+    /** the name, "Enabled" and the source of a definition as stored: what the form of the name and the
+     *  switch of the planned starts carry to tell the definition they were made from */
     public static function basicsHash(Definition $def): string
     {
         return hash('sha256', $def->getName() . "\0" . ($def->isEnabled() ? '1' : '') . "\0" . $def->sourceType());

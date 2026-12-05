@@ -59,6 +59,12 @@ final class MappingEditor
 
     private const FORM_ID = 'aa-import-mapform';
 
+    /** the list of the known columns the typed column inputs point at */
+    private const COLUMNS_ID = 'aa-import-columns';
+
+    /** a source of more columns has them typed: a select of each row would carry them all */
+    private const SELECT_UP_TO = 100;
+
     /** @var array<string, \AA_Field> the fields the form offers, in the order of the slice */
     private readonly array $offered;
 
@@ -73,9 +79,11 @@ final class MappingEditor
 
     /**
      * @param list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> $pairs
-     *        Run::pairs() of the newest finished dry run; [] = none
-     * @param bool $pairsCurrent the dry run ran with the mapping and the settings the definition has now
+     *        Run::pairs() of the newest finished dry run, or the rows the newest check of the source read (why
+     *        Run::SOURCE_ONLY, no result); [] = none
+     * @param bool $pairsCurrent the run ran with the mapping and the settings the definition has now (a check: the settings)
      * @param list<string> $kinds the part of KINDS the form offers and accepts
+     * @param bool $columnsCurrent the run read the source with the settings the definition has now: its columns are those of the source
      */
     public function __construct(
         private readonly Definition $def,
@@ -83,6 +91,7 @@ final class MappingEditor
         private readonly array $pairs,
         private readonly bool $pairsCurrent,
         array $kinds = self::KINDS,
+        private readonly bool $columnsCurrent = true,
     ) {
         $this->offered = self::offered($slice);
         $this->kinds   = array_values(array_intersect(self::KINDS, $kinds));
@@ -492,20 +501,22 @@ final class MappingEditor
             . $this->keptRowsHtml($mapping)
             . $this->optionsHtml($mapping, $posted, $stale)
             . $this->addFieldHtml($rows)
+            . ($this->columnsTyped() ? $this->columnListHtml() : '')
             // the last value of the form: a post cut by max_input_vars lacks it and is refused
             . DetailPage::hiddenInput('end', '1')
             . '<div class="aa-import-mapacts">'
             // the last step of setting an import up is its start: no need to look for it on another tab
             . DetailPage::saveButtonsHtml(_m('Save mapping'), $saveOff, $cancel, ($dry ? [
                 'mapdry' => ['value' => _m('Dry run'), 'why' => $off['dry'] ?? '', 'form' => 'aa-import-mapdry'],
-                'maprun' => ['value' => _m('Run'), 'why' => $off['run'] ?? '', 'form' => 'aa-import-maprun'],
+                // Run stores items with the saved mapping: never while the form shows another one (the script keeps it so)
+                'maprun' => ['value' => _m('Run'), 'why' => (($off['run'] ?? '') !== '') ? $off['run'] : ($pristine ? '' : _m('Save the mapping first.')), 'form' => 'aa-import-maprun'],
             ] : [])
                 + ($reset ? ['mapreset' => ['value' => _m('Reset mapping from the source'), 'why' => $off['reset'] ?? '', 'form' => 'aa-import-mapreset']] : []), 'bottom')
             // why a button is off stands right by it, with the way out; the reminder to save shows once something was changed (the script)
             . ($whys ? '<p class="aa-import-why aa-import-whybox">' . safe(implode(' ', $whys))
                 . ($goesOn ? ' ' . _m('Until it ends a save is refused; the form keeps what you filled in.') : '')
                 . ((($off['where'] ?? '') === '') ? '' : ' ' . a_href($off['where'], $goesOn ? _m('See it on the tab Status and runs') : _m('Resolve it on the tab Status and runs'))) . '</p>' : '')
-            . ($dry ? ' <small class="aa-import-unsaved"' . ($pristine ? ' hidden' : '') . '>' . _m('Dry run, Run and the items of the sample use the saved mapping - save the changes first.') . '</small>' : '')
+            . ($dry ? ' <small class="aa-import-unsaved"' . ($pristine ? ' hidden' : '') . '>' . _m('Dry run and the items of the sample use the saved mapping, and Run waits for it - save the changes first.') . '</small>' : '')
             . '</div></form>';
         // their own forms: the confirmation of the reset belongs to the reset only, a dry run sends no mapping
         $form .= ($dry ? '<form method="post" action="' . safe($url) . '" id="aa-import-mapdry" class="aa-import-actions">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'dry') . '</form>'
@@ -617,18 +628,35 @@ final class MappingEditor
             . '<td class="aa-import-mapres">' . self::resultHtml($pair, $id) . '</td></tr>';
     }
 
-    /** The column a row copies: chosen from the columns the page knows; one the row names that is not among
-     *  them stays an option, so a look at the form never changes it. A text input while no column is known. */
+    /** The column a row copies: chosen from the columns the source showed; one the row names that is not among
+     *  them stays an option, so a look at the form never changes it. Typed - the known ones offered - when
+     *  the page has no sample of the source, so that a column it does not know can be named. */
     private function columnControl(string $name, string $value): string
     {
-        if ($this->known === []) {
-            return '<input' . htmlattr(['type' => 'text', 'name' => $name, 'value' => $value, 'autocomplete' => 'off']) . '>';
+        if ($this->columnsTyped()) {
+            return '<input' . htmlattr(['type' => 'text', 'name' => $name, 'value' => $value, 'list' => self::COLUMNS_ID, 'autocomplete' => 'off']) . '>';
         }
         $options = ['' => _m('- choose -')] + array_combine($this->known, $this->known);
         if (!isset($options[$value])) {
             $options[$value] = $value;
         }
         return self::select($name, $options, $value, '');
+    }
+
+    /** No sample of the source as it is set now, or more columns than a select in every row should carry */
+    private function columnsTyped(): bool
+    {
+        return ($this->pairs === []) || !$this->columnsCurrent || (count($this->known) > self::SELECT_UP_TO);
+    }
+
+    /** the known columns as the hints of the typed inputs (columnControl()), once for the form */
+    private function columnListHtml(): string
+    {
+        $list = '';
+        foreach ($this->known as $name) {
+            $list .= '<option value="' . safe($name) . '">';
+        }
+        return '<datalist id="' . self::COLUMNS_ID . '">' . $list . '</datalist>';
     }
 
     /** @param array<string, string> $v the inputs of a row  @return array<string, string> those its kind uses, line ends as saved */
@@ -653,7 +681,7 @@ final class MappingEditor
         if (($kind !== 'column') || ($this->pairs === []) || ($column === '') || isset($this->sourceNames()[$column])) {
             return '';
         }
-        return '<small class="aa-import-warn">' . _m('Not among the columns the dry run showed. If the source has no such column, the field is emptied.') . '</small>';
+        return '<small class="aa-import-warn">' . _m('Not among the columns the source showed last time. If the source has no such column, the field is emptied.') . '</small>';
     }
 
     /** the values the mapping made of the field for the sample shown */
@@ -826,7 +854,7 @@ final class MappingEditor
         if ($this->pairs === []) {
             $html .= '<p>' . ($file
                 ? _m('This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies.')
-                : _m('The columns of the source are not known yet. A dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample.')) . '</p>';
+                : _m('The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample.')) . '</p>';
             // without a dry run the known columns are those the stored rows copy
             return $html . $this->columnTableHtml(array_fill_keys(array_keys($known), ''), $mapping, false) . self::hintHtml() . '</div>';
         }
@@ -837,7 +865,10 @@ final class MappingEditor
                 ? '<strong aria-current="true">' . $i . '</strong>'
                 : '<a href="' . safe(DetailPage::urlOf($this->def, ['tab' => 'mapping', 'sample' => (string) $i])) . '">' . $i . '</a>';
         }
-        $html .= '<p class="aa-import-samplenav">' . _m('Sample item of the newest dry run') . ': ' . implode(' ', $links) . ' <small>' . safe(self::whyText($pair['why'])) . '</small></p>';
+        // rows a check of the source read have no result: the mapping was not asked
+        $checked = ($pair['why'] === Run::SOURCE_ONLY);
+        $html .= '<p class="aa-import-samplenav">' . ($checked ? _m('Sample row of the last check of the source') : _m('Sample item of the newest dry run')) . ': ' . implode(' ', $links)
+            . ' <small>' . safe($checked ? _m('A dry run shows what the mapping makes of it.') : self::whyText($pair['why'])) . '</small></p>';
         if (!$this->pairsCurrent) {
             $html .= '<p class="aa-import-warn">' . _m('The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now.') . '</p>';
         }
@@ -916,7 +947,7 @@ final class MappingEditor
             'EMPTY_KEY' => _m('It would be skipped: its key came out empty.'),
             'VALIDATE'  => _m('It would not be stored: it failed a check before storing.'),
             'COMPLETE'  => _m('It would not be stored: it could not be completed for storing.'),
-            'NO_KEY'    => _m('It would not be stored: the mapping does not say yet what the items are matched by.'),
+            'NO_KEY'    => _m('It would not be stored: the mapping has no key yet.'),
             'STORE'     => _m('It would not be stored: storing failed, or it is a duplicate that is skipped.'),
             default     => _m('It would not be stored: %1', [$why]),
         };

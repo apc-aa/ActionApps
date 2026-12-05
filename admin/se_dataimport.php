@@ -70,7 +70,10 @@ if ($page === null) {
 // an action is answered by a redirect to this page, so a reload never repeats it
 $outcome = $page->handle($_POST, $_SERVER, $_GET);
 if ($outcome !== null) {
-    go_url($page->afterPost($outcome), '', false, 303);
+    $after = $page->afterPost($outcome);
+    // a check of the source is answered at once: its step runs here, the page after the redirect shows the result
+    $page->stepStarted();
+    go_url($after, '', false, 303);
 }
 
 $apage = new AA_Adminpageutil('sliceadmin', 'dataimports');

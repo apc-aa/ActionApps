@@ -357,16 +357,23 @@ final class UploadPage
         return $run;
     }
 
-    /** the due step of the run, in this request - the session closed first, as the step may take the
-     *  whole round and the other pages of the user must not wait for it */
+    /** the due step of the run, in this request */
     private function look(string $runId): ?int
+    {
+        return self::stepOf($runId, $this->uid);
+    }
+
+    /** The due step of run $runId, in this request, for the page of $uid that waits for it - the session
+     *  closed first, as the step may take the whole round and the other pages of the user must not wait for it.
+     *  @return ?int Run::pageLook(): seconds till the next look, null = the run does not go on */
+    public static function stepOf(string $runId, string $uid): ?int
     {
         if (DB_AA::inTransaction()) {
             throw new \LogicException('A step of the page does not run inside a transaction');
         }
         Session::page_close();
         session_write_close();
-        return Run::pageLook([$runId], $this->uid);
+        return Run::pageLook([$runId], $uid);
     }
 
     /** @param array<string, string> $more further parameters of the page */
