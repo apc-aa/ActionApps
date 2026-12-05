@@ -101,6 +101,7 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Import/FieldMaxProbeable.php | Probeable source that can give the maximum of a stream's version field | FieldMaxProbeable | S |
 | Import/Job.php | One download within a stream, alive only during a step | Job | S |
 | Import/MappingByHand.php | Marker: a source that gives no mapping - it is set on the import's page | MappingByHand | S |
+| Import/MappingSuggest.php | Rows an empty mapping starts with: source columns named as the slice fields (id, name, usual words) | MappingSuggest | S |
 | Import/Mapping.php | How a source item becomes a slice item: target <- transformation rows, key, store mode | Mapping | M |
 | Import/OwnedByDefinition.php | Trait: a record owned once per import definition (derived id) | OwnedByDefinition | S |
 | Import/ParamsGrabber.php | Wraps a job's grabber for the Saver, keeps the place within the job | ParamsGrabber | M |

@@ -428,10 +428,12 @@ final class MappingEditor
         $pair   = ($sample === 0) ? null : $this->pairs[$sample - 1];
         // a file comes with its upload: nothing to read for a dry run, so no button that only refuses
         $dry    = !Definition::sourceUploadable($this->def->sourceType());
+        // an empty mapping starts with the columns named as the fields - shown as if typed, saved only by the user
+        $suggest = (($posted === []) && ($error === '') && !$stale) ? $this->suggested($mapping) : [];
         // a form shown again with what was typed differs from the saved mapping already; else the script shows the reminder at the first change
-        $pristine = ($posted === []) && ($error === '') && !$stale;
-        $in     = is_array($posted['m'] ?? null) ? $posted['m'] : [];
-        $rows   = $this->rowFields($mapping, $posted);
+        $pristine = ($posted === []) && ($error === '') && !$stale && ($suggest === []);
+        $in     = ($suggest !== []) ? $suggest : (is_array($posted['m'] ?? null) ? $posted['m'] : []);
+        $rows   = $this->rowFields($mapping, ($suggest !== []) ? ['m' => $suggest] : $posted);
         $stored = [];
         foreach ($mapping->rows as $row) {
             $stored[$row['to']] ??= $row;
@@ -476,6 +478,7 @@ final class MappingEditor
             . ($stale ? DetailPage::hiddenInput(self::STALE, '1') : '')
             . (($error === '') ? '' : '<div class="aa-err">' . safe($error) . '</div>')
             . '<p class="aa-import-mapintro">' . $intro . ' ' . _m('A tick in "Match by" marks the fields by which the import knows an item that is already in the slice.') . '</p>'
+            . (($suggest === []) ? '' : '<p class="aa-import-whybox">' . _m('Filled in by the names of the columns of the source: %1. Nothing of it is saved yet - check the rows, tick "Match by" and save.', [count($suggest)]) . '</p>')
             . (($body === '') ? '<p class="aa-empty-note">' . _m('The mapping fills no field of the slice yet. Add one below.') . '</p>'
                 : '<div class="aa-import-scroll"><table class="aa-import-mapedit">' . $heads . '<tbody>' . $body . '</tbody></table></div>')
             // the id lets a page shown again keep it open
@@ -499,6 +502,30 @@ final class MappingEditor
         $form .= ($dry ? '<form method="post" action="' . safe($url) . '" id="aa-import-mapdry" class="aa-import-actions">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'dry') . '</form>' : '')
             . ($reset ? '<form method="post" action="' . safe($url) . '" id="aa-import-mapreset" class="aa-import-actions" data-aa-confirm="' . safe(DetailConfig::resetConfirm()) . '">' . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping') . '</form>' : '');
         return $form;
+    }
+
+    /**
+     * The rows an empty mapping is offered to start with: the columns of the current dry run by the
+     * fields named as they are (MappingSuggest). None once the mapping has a row, nor from a dry run
+     * of other settings - its columns may be gone.
+     * @return array<string, array<string, string>> field id => the inputs of its row, as a post has them
+     */
+    private function suggested(Mapping $mapping): array
+    {
+        if (($mapping->rows !== []) || ($this->pairs === []) || !$this->pairsCurrent) {
+            return [];
+        }
+        $columns = [];
+        foreach ($this->pairs as $pair) {
+            foreach ($pair['source'] as $name => $value) {
+                $columns[(string) $name][] = (string) $value;
+            }
+        }
+        $fields = [];
+        foreach ($this->offered as $id => $field) {
+            $fields[$id] = ['name' => (string) $field->getName(), 'date' => $field->getType() === 'date'];
+        }
+        return array_map(static fn(array $row): array => $row + ['text' => '', 'delim' => '', 'flag' => 't'], MappingSuggest::rows($fields, $columns, $this->kinds));
     }
 
     /** @return list<string> the fields that get a row: every offered one of a small slice; of a big one

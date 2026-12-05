@@ -198,6 +198,14 @@ namespace Tests\Unit\Import {
             self::assertSame('2026-12-02', self::value('{index:Datum#: od}', $item)->getValue());
         }
 
+        /** what the mapping editor suggests for a date field: the time of day has colons, which must not split the parameter */
+        public function test_timestampOfAColumn_readsADateWithTime(): void
+        {
+            $item = self::rawItem(['Datum' => new AA_Value('2026-12-02 10:30:15')]);
+
+            self::assertSame((string) strtotime('2026-12-02 10:30:15'), self::value('{timestamp:{index:Datum}}', $item)->getValue());
+        }
+
         // why the mapping editor offers no {index:…} of such a name: AA splits it into more parameters
         public function test_index_fieldNameWithTheParameterSeparatorOfAA_isSplit(): void
         {

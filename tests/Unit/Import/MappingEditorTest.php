@@ -521,6 +521,93 @@ final class MappingEditorTest extends TestCase
         $this->assertNotContains('id..............', $options);
     }
 
+    // ------------------------------------------------------------ an empty mapping starts with the columns named as the fields
+
+    /** the form of an empty mapping over the sample $pairs of a current dry run */
+    private static function emptyForm(array $pairs, bool $current = true, array $posted = []): string
+    {
+        self::definition(['mapping' => self::json([]), 'key_fields' => '[]']);
+        return self::editor($pairs, $current)->formHtml(self::mapping(), Service::mappingHash(self::def()), 1, $posted);
+    }
+
+    /** shown as if typed - the row is among the filled ones, the reminder to save is on - and nothing is ticked as the key */
+    public function test_formHtml_emptyMapping_startsWithTheColumnsNamedAsTheFields(): void
+    {
+        $pairs = [['source' => ['code' => 'A-1', 'Headline' => 'First', 'text...........2' => 'x'], 'result' => null, 'why' => 'NO_KEY']];
+
+        $html = self::emptyForm($pairs);
+
+        $this->assertSame('column', self::selected($html, 'm[headline........][kind]'));
+        $this->assertSame('Headline', self::valueOf($html, 'm[headline........][col]'));
+        $this->assertSame('text...........2', self::valueOf($html, 'm[text...........2][col]'), 'a column called as the field id');
+        $this->assertSame('none', self::selected($html, 'm[text...........1][kind]'));
+        $this->assertStringContainsString('Filled in by the names of the columns of the source: 2. Nothing of it is saved yet', self::text($html));
+        $this->assertDoesNotMatchRegularExpression('~\[key\]" value="1" checked~', $html, 'the key is left to the user');
+        $this->assertDoesNotMatchRegularExpression('~class="aa-import-unsaved" hidden~', $html, 'what the form shows is not what is saved');
+        $this->assertMatchesRegularExpression('~<tbody>.*data-aa-field="headline\.{8}".*</tbody></table></div><details id="aa-import-unfilled"~s', $html, 'among the fields the import fills');
+        $this->assertSame('[]', json_encode(self::mapping()->rows), 'nothing is saved by showing the form');
+    }
+
+    /** a post of the form as it came saves the suggested rows - with the key the user ticked */
+    public function test_formThenPost_emptyMapping_savesTheSuggestedRows(): void
+    {
+        $pairs = [['source' => ['Headline' => 'First'], 'result' => null, 'why' => 'NO_KEY']];
+        $post  = self::browserPost(self::emptyForm($pairs));
+        $post['m']['headline........']['key'] = '1';
+
+        $mapping = self::editor($pairs)->fromPost($post, self::mapping())[0];
+
+        $this->assertSame([['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'Headline']]], $mapping->rows);
+        $this->assertSame(['headline........'], $mapping->keyFields);
+    }
+
+    /** @return array<string, array{string, bool, array<string, mixed>}> */
+    public static function noSuggestion(): array
+    {
+        return [
+            'the mapping has a row'            => [self::NO_PARAM_MAPPING, true, []],
+            'a dry run of other settings'      => ['', false, []],
+            'a refused post is shown as typed' => ['', true, ['m' => ['relation........' => ['kind' => 'text', 'text' => 'x']], 'store_mode' => 'insert']],
+        ];
+    }
+
+    /** @param array<string, mixed> $posted */
+    #[DataProvider('noSuggestion')]
+    public function test_formHtml_noSuggestion(string $mapping, bool $current, array $posted): void
+    {
+        $pairs = [['source' => ['Headline' => 'First'], 'result' => null, 'why' => '']];
+        self::definition(($mapping === '') ? ['mapping' => self::json([]), 'key_fields' => '[]'] : []);
+
+        $html = self::editor($pairs, $current)->formHtml(self::mapping(), Service::mappingHash(self::def()), 1, $posted);
+
+        $this->assertSame('none', self::selected($html, 'm[headline........][kind]'));
+        $this->assertStringNotContainsString('Filled in by the names', self::text($html));
+    }
+
+    /** a big slice lists only the fields asked for: the suggested ones are among them */
+    public function test_formHtml_emptyMapping_bigSlice_listsTheSuggestedFields(): void
+    {
+        self::bigSlice(200);
+        $pairs = [['source' => ['Text 150' => 'x', 'other' => 'y'], 'result' => null, 'why' => '']];
+
+        $html = self::emptyForm($pairs);
+
+        $this->assertSame(['text.........150'], self::rowsOf($html));
+        $this->assertSame('Text 150', self::valueOf($html, 'm[text.........150][col]'));
+    }
+
+    /** the name of a column comes from the file */
+    public function test_formHtml_emptyMapping_columnNameEscaped(): void
+    {
+        self::fields(['headline........' => '<b>"T"</b>']);
+        $pairs = [['source' => ['<b>"T"</b>' => 'x'], 'result' => null, 'why' => '']];
+
+        $html = self::emptyForm($pairs);
+
+        $this->assertStringContainsString('value="&lt;b&gt;&quot;T&quot;&lt;/b&gt;"', $html);
+        $this->assertStringNotContainsString('<b>"T"</b>', $html);
+    }
+
     /** the save is the button of the other forms, in a bar above and under the long form, with Cancel back
      *  to the tab; the buttons of the other forms are not marked as sent once - the mark would stay in this
      *  form and refuse its save */
