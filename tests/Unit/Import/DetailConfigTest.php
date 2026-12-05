@@ -327,7 +327,7 @@ final class DetailConfigTest extends TestCase
         $overview = self::overview($page, time());
         $this->assertStringContainsString('Not set up', $overview);
         $this->assertStringContainsString('The mapping is not complete yet', $overview);
-        $this->assertStringNotContainsString('The mapping has no key field', $overview, 'nothing fails yet');
+        $this->assertStringNotContainsString('could not be found again', $overview, 'nothing fails yet');
         $this->assertStringContainsString('The mapping does not say yet what the items are matched by', self::actions($page, time()));
         $refused = Service::start($def, 'run', [], 'manual', AuthGetUid());
         $this->assertSame(['invalid', 'DEFINITION'], [$refused->code, $refused->reason]);

@@ -235,7 +235,7 @@ final class Mapping
             'UNKNOWN_FIELD'          => $fields ? _m('The mapping fills a field the slice does not have: %1.', [implode(', ', $fields)]) : _m('The mapping fills a field the slice does not have.'),
             'PROTECTED_FIELD'        => _m('The mapping fills a field an import may not set.'),
             'DUPLICATE_TARGET'       => _m('Two rows of the mapping fill the same field.'),
-            'NO_KEY'                 => _m('The mapping has no key field, so an item cannot be found again.'),
+            'NO_KEY'                 => _m('The mapping does not say what the items are matched by, so an item already in the slice could not be found again. Tick "Match by" at one field at least, on the tab Mapping to fields.'),
             'KEY_NOT_TARGET'         => match (count($fields)) {
                 0       => _m('A key field is not filled by the mapping.'),
                 1       => _m('The mapping does not fill the key field %1.', $fields),
