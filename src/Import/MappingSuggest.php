@@ -13,12 +13,14 @@ namespace AA\Import;
 final class MappingSuggest
 {
     /** the letters before the dots of a field id => what a column of that content is usually called,
-     *  as norm() writes it */
+     *  as norm() writes it. Not the fields that decide whether an item shows - its bin, its language -
+     *  and no plain "date" for the day it is published: a column "Status" or "Datum" of a shop or a
+     *  calendar means something else, and would hide the items. Those are suggested by their id or name only. */
     private const WORDS = [
         'headline'     => ['title', 'titulek', 'nadpis', 'nazev', 'name', 'jmeno'],
         'abstract'     => ['summary', 'perex', 'anotace', 'popis', 'description', 'shrnuti', 'souhrn'],
         'full_text'    => ['text', 'body', 'content', 'obsah', 'clanek'],
-        'publish_date' => ['date', 'datum', 'published', 'pubdate', 'publikovano', 'zverejneno', 'datumzverejneni', 'datumpublikace'],
+        'publish_date' => ['published', 'pubdate', 'publikovano', 'zverejneno', 'datumzverejneni', 'datumpublikace'],
         'expiry_date'  => ['expiry', 'expires', 'expiration', 'expirace', 'platido', 'datumexpirace'],
         'category'     => ['categories', 'kategorie', 'rubrika', 'tag', 'tags', 'stitek', 'stitky'],
         'keywords'     => ['keyword', 'klicovaslova'],
@@ -35,8 +37,6 @@ final class MappingSuggest
         'city'         => ['mesto', 'obec'],
         'address'      => ['adresa'],
         'organization' => ['organisation', 'organizace', 'firma', 'company'],
-        'lang_code'    => ['lang', 'language', 'jazyk'],
-        'status_code'  => ['status', 'stav'],
         'edit_note'    => ['note', 'poznamka'],
         'subtitle'     => ['podtitul', 'podnadpis'],
         'year'         => ['rok'],
@@ -50,19 +50,27 @@ final class MappingSuggest
         'ù' => 'u', 'û' => 'u', 'ý' => 'y', 'ÿ' => 'y', 'ž' => 'z', 'ź' => 'z', 'ż' => 'z',
     ];
 
+    /** a date written so that it reads one way only: 2026-12-01, with a time, with a zone (RFC 3339), or 1.12.2026 with a
+     *  time - not 1/12/2026, which PHP reads as the 12th of January */
+    private const DATE = '/^(\d{4}-\d{2}-\d{2}([ T]\d{1,2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?|\d{1,2}\.\d{1,2}\.\d{4}( \d{1,2}:\d{2}(:\d{2})?)?)\z/';
+
+    /** seconds since 1970 of a day between 2001 and 2286 - not a year, nor a date written 20261201 */
+    private const TIMESTAMP = '/^\d{9,10}\z/';
+
     /**
      * @param array<string, array{name: string, date: bool}> $fields field id => the name the slice gives it and
      *        whether it holds a date (a timestamp), in the order of the slice
-     * @param array<string, list<string>> $columns column of the source => its values in the sample of the dry run
+     * @param array<array-key, list<string>> $columns column of the source => its values in the sample of the dry run
      * @param list<string> $kinds the kinds of rows the form offers (MappingEditor::KINDS)
      * @return array<string, array{kind: string, col: string, expr: string}> field id => the inputs of its row;
      *         a field with no column named as it is left out, and each column fills one field only
      */
     public static function rows(array $fields, array $columns, array $kinds): array
     {
+        // a list, not a map: PHP makes the key "2024" of a column so named an integer
         $free = [];
-        foreach (array_keys($columns) as $column) {
-            $free[(string) $column] = self::norm((string) $column);
+        foreach ($columns as $column => $values) {
+            $free[] = ['name' => (string) $column, 'norm' => self::norm((string) $column), 'values' => $values];
         }
         // the surest match first, over all fields: a column called as a later field must not go to an earlier one by a weaker rule
         $rules = [
@@ -71,54 +79,47 @@ final class MappingSuggest
             static fn(string $id, array $f, string $col, string $norm): bool => ($norm !== '') && ($norm === self::norm(self::idWords($id))),
             static fn(string $id, array $f, string $col, string $norm): bool => in_array($norm, self::WORDS[self::base($id)] ?? [], true),
         ];
-        $taken = [];
+        $rows = [];
         foreach ($rules as $rule) {
             foreach ($fields as $id => $field) {
                 $id = (string) $id;
-                if (isset($taken[$id])) {
+                if (isset($rows[$id])) {
                     continue;
                 }
-                foreach ($free as $column => $norm) {
-                    if ($rule($id, $field, $column, $norm)) {
-                        $taken[$id] = $column;
-                        unset($free[$column]);
+                foreach ($free as $i => $column) {
+                    if (!$rule($id, $field, $column['name'], $column['norm'])) {
+                        continue;
+                    }
+                    $row = $field['date'] ? self::dateRow($column['name'], $column['values']) : ['kind' => 'column', 'col' => $column['name'], 'expr' => ''];
+                    // a column that gives the field no row stays free for another field
+                    if (($row !== null) && in_array($row['kind'], $kinds, true)) {
+                        $rows[$id] = $row;
+                        unset($free[$i]);
                         break;
                     }
                 }
             }
         }
-        $rows = [];
-        foreach (array_keys($fields) as $id) {
-            $id = (string) $id;
-            if (!isset($taken[$id])) {
-                continue;
-            }
-            $row = $fields[$id]['date'] ? self::dateRow($taken[$id], $columns[$taken[$id]]) : ['kind' => 'column', 'col' => $taken[$id], 'expr' => ''];
-            if (($row !== null) && in_array($row['kind'], $kinds, true)) {
-                $rows[$id] = $row;
-            }
-        }
-        return $rows;
+        // in the order of the slice
+        return array_intersect_key(array_replace(array_fill_keys(array_map('strval', array_keys($fields)), null), $rows), $rows);
     }
 
     /**
-     * A date field stores a timestamp: a column of numbers is copied, one of dates PHP reads goes
-     * through {timestamp:...}; anything else - or no value to tell by - is not suggested, as a copied
-     * text would store a date of 1970.
+     * A date field stores a timestamp: a column of timestamps is copied, one of dates that read one way
+     * only goes through {timestamp:...}; anything else - or no value to tell by - is not suggested, as a
+     * copied text would store a date of 1970.
      * @param list<string> $values
      * @return ?array{kind: string, col: string, expr: string}
      */
     private static function dateRow(string $column, array $values): ?array
     {
         $values = array_values(array_filter(array_map(trim(...), $values), static fn(string $v): bool => $v !== ''));
-        if (!$values) {
-            return null;
-        }
-        if (!array_filter($values, static fn(string $v): bool => !ctype_digit($v))) {
+        $all    = static fn(string $pattern): bool => ($values !== []) && !array_filter($values, static fn(string $v): bool => preg_match($pattern, $v) !== 1);
+        if ($all(self::TIMESTAMP)) {
             return ['kind' => 'column', 'col' => $column, 'expr' => ''];
         }
         $index = MappingEditor::indexOf($column);
-        if (($index === null) || array_filter($values, static fn(string $v): bool => ctype_digit($v) || (strtotime($v) === false))) {
+        if (($index === null) || !$all(self::DATE) || array_filter($values, static fn(string $v): bool => strtotime($v) === false)) {
             return null;
         }
         return ['kind' => 'expr', 'col' => '', 'expr' => '{timestamp:' . $index . '}'];
@@ -136,9 +137,9 @@ final class MappingSuggest
         return str_replace('.', '', $id);
     }
 
-    /** lower case, no accents, letters and digits only: "Datum zveřejnění" => "datumzverejneni" */
+    /** lower case, no accents, letters and digits of any script only: "Datum zveřejnění" => "datumzverejneni" */
     private static function norm(string $name): string
     {
-        return (string) preg_replace('/[^a-z0-9]+/', '', strtr(mb_strtolower($name, 'UTF-8'), self::ACCENTS));
+        return (string) preg_replace('/[^\p{L}\p{N}]+/u', '', strtr(mb_strtolower($name, 'UTF-8'), self::ACCENTS));
     }
 }

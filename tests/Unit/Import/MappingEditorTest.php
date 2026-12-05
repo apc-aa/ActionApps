@@ -546,6 +546,27 @@ final class MappingEditorTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('~class="aa-import-unsaved" hidden~', $html, 'what the form shows is not what is saved');
         $this->assertMatchesRegularExpression('~<tbody>.*data-aa-field="headline\.{8}".*</tbody></table></div><details id="aa-import-unfilled"~s', $html, 'among the fields the import fills');
         $this->assertSame('[]', json_encode(self::mapping()->rows), 'nothing is saved by showing the form');
+        $this->assertStringContainsString('The import fills 0 of the ', self::text($html), 'suggested rows fill nothing yet');
+    }
+
+    /** an empty mapping the user saved is a choice: saving an option later must not write guessed rows with it */
+    public function test_formHtml_emptyMappingSavedByHand_noSuggestion(): void
+    {
+        self::definition(['mapping' => self::json([]), 'key_fields' => '[]', 'mapping_edited' => '1']);
+
+        $html = self::editor([['source' => ['Headline' => 'First'], 'result' => null, 'why' => '']])->formHtml(self::mapping(), Service::mappingHash(self::def()), 1, []);
+
+        $this->assertSame('none', self::selected($html, 'm[headline........][kind]'));
+        $this->assertStringNotContainsString('Filled in by the names', self::text($html));
+    }
+
+    /** a column the sample cut off is known by its name: a field called so gets it, a date field does not - no value to tell by */
+    public function test_formHtml_emptyMapping_columnPastTheSample(): void
+    {
+        $html = self::emptyForm([['source' => ['code' => 'A-1'], 'names' => ['Headline', 'publish_date....', 2024], 'result' => null, 'why' => 'NO_KEY']]);
+
+        $this->assertSame('Headline', self::valueOf($html, 'm[headline........][col]'));
+        $this->assertStringContainsString('Filled in by the names of the columns of the source: 1.', self::text($html));
     }
 
     /** a post of the form as it came saves the suggested rows - with the key the user ticked */

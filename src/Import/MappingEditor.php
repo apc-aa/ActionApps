@@ -456,7 +456,8 @@ final class MappingEditor
         $heads = '<thead><tr><th scope="col">' . implode('</th><th scope="col">', [_m('Field of the slice'), _m('Filled with'), _m('Value'), _m('Match by'), _m('Result for the sample item')]) . '</th></tr></thead>';
         $intro  = $this->isBig()
             ? _m('Listed are the fields of the slice the import fills; the others it leaves as they are.')
-            : _m('The import fills %1 of the %2 fields of the slice; the others it leaves as they are.', [count($rows) - $empty, count($rows)]);
+            // suggested rows fill nothing until they are saved
+            : _m('The import fills %1 of the %2 fields of the slice; the others it leaves as they are.', [($suggest === []) ? count($rows) - $empty : 0, count($rows)]);
         $busy   = $off['why'] ?? '';
         // a run that goes on leaves Save on: the page does not follow its end here, and a refused save keeps the form
         $goesOn = ($busy !== '') && ($off['goesOn'] ?? false);
@@ -506,19 +507,21 @@ final class MappingEditor
 
     /**
      * The rows an empty mapping is offered to start with: the columns of the current dry run by the
-     * fields named as they are (MappingSuggest). None once the mapping has a row, nor from a dry run
-     * of other settings - its columns may be gone.
+     * fields named as they are (MappingSuggest). None once the mapping has a row or was saved by hand,
+     * nor from a dry run of other settings - its columns may be gone.
      * @return array<string, array<string, string>> field id => the inputs of its row, as a post has them
      */
     private function suggested(Mapping $mapping): array
     {
-        if (($mapping->rows !== []) || ($this->pairs === []) || !$this->pairsCurrent) {
+        // an empty mapping saved by hand is the user's choice, not a start
+        if (($mapping->rows !== []) || $this->def->isMappingEdited() || ($this->pairs === []) || !$this->pairsCurrent) {
             return [];
         }
-        $columns = [];
+        // also the columns past the sample's limit: known by name, without values
+        $columns = array_fill_keys(array_keys($this->sourceNames()), []);
         foreach ($this->pairs as $pair) {
             foreach ($pair['source'] as $name => $value) {
-                $columns[(string) $name][] = (string) $value;
+                $columns[$name][] = (string) $value;
             }
         }
         $fields = [];

@@ -87,8 +87,13 @@ final class MappingSuggestTest extends TestCase
     {
         return [
             'timestamps are copied'            => [['1764547200', ''], self::column('datum')],
-            'dates go through {timestamp}'     => [['2026-12-01', '2026-12-02 10:30:00'], ['kind' => 'expr', 'col' => '', 'expr' => '{timestamp:{index:datum}}']],
+            'dates go through {timestamp}'     => [['2026-12-01', '2026-12-02 10:30:00', '2026-12-02T10:30:00+01:00', '1.12.2026', '1.12.2026 8:05'], ['kind' => 'expr', 'col' => '', 'expr' => '{timestamp:{index:datum}}']],
             'a date PHP does not read: none'   => [['1. prosince 2026'], null],
+            'a date that reads two ways: none' => [['1/12/2026'], null],
+            'a word PHP takes for a date: none' => [['now'], null],
+            'a date of digits is no timestamp' => [['20261201'], null],
+            'a year is no timestamp'           => [['2026'], null],
+            'milliseconds are no timestamp'    => [['1764547200000'], null],
             'numbers and dates mixed: none'    => [['1764547200', '2026-12-01'], null],
             'no value to tell by: none'        => [['', ' '], null],
         ];
@@ -99,7 +104,9 @@ final class MappingSuggestTest extends TestCase
     #[DataProvider('dateColumns')]
     public function test_rows_dateField_byTheValuesOfTheColumn(array $values, ?array $row): void
     {
-        self::assertSame(($row === null) ? [] : ['publish_date....' => $row], self::rows(['datum' => $values]));
+        $fields = ['publish_date....' => ['name' => 'Datum', 'date' => true]];
+
+        self::assertSame(($row === null) ? [] : ['publish_date....' => $row], MappingSuggest::rows($fields, ['datum' => $values], self::KINDS));
     }
 
     /** a column an expression cannot name gets no expression */
@@ -110,10 +117,48 @@ final class MappingSuggestTest extends TestCase
         self::assertSame([], MappingSuggest::rows($fields, ['Date {x}' => ['2026-12-01']], self::KINDS));
     }
 
+    /** a column of a shop or a calendar called "Status" or "Datum" must not decide the bin or the day an item shows */
+    public function test_rows_fieldsThatDecideWhetherAnItemShows_onlyByIdOrName(): void
+    {
+        $fields = [
+            'status_code.....' => ['name' => 'Status', 'date' => false],
+            'publish_date....' => ['name' => 'Publish date', 'date' => true],
+            'lang_code.......' => ['name' => 'Language code', 'date' => false],
+        ];
+
+        self::assertSame([], MappingSuggest::rows($fields, ['stav' => ['skladem'], 'Datum' => ['2026-12-24'], 'lang' => ['cz'], 'date' => ['2026-12-24']], self::KINDS));
+        self::assertSame(['status_code.....', 'publish_date....'], array_keys(MappingSuggest::rows($fields, ['publish_date....' => ['1764547200'], 'Status' => ['1']], self::KINDS)), 'named as the field: the user meant it');
+    }
+
+    /** PHP makes the key of a column called "2024" an integer */
+    public function test_rows_columnNamedByANumber(): void
+    {
+        $fields = ['year............' => ['name' => '2024', 'date' => false], 'publish_date....' => ['name' => '0', 'date' => true]];
+
+        self::assertSame(['year............' => self::column('2024')], MappingSuggest::rows($fields, [0 => ['x'], 2024 => ['12']], self::KINDS));
+    }
+
+    /** names in another script are compared by their letters, not by the digits left of them */
+    public function test_rows_nonLatinNames(): void
+    {
+        $fields = ['text...........1' => ['name' => 'Цена 1', 'date' => false]];
+
+        self::assertSame([], MappingSuggest::rows($fields, ['Дата 1' => ['x']], self::KINDS));
+        self::assertSame(['text...........1' => self::column('ЦЕНА 1')], MappingSuggest::rows($fields, ['ЦЕНА 1' => ['x']], self::KINDS));
+    }
+
+    /** a column that gives a date field no row stays free for a field it fits */
+    public function test_rows_columnUnfitForADate_goesToAnotherField(): void
+    {
+        $fields = ['publish_date....' => ['name' => 'Datum', 'date' => true], 'text...........1' => ['name' => 'datum', 'date' => false]];
+
+        self::assertSame(['text...........1' => self::column('Datum')], MappingSuggest::rows($fields, ['Datum' => ['1. prosince 2026']], self::KINDS));
+    }
+
     /** only the kinds the form offers */
     public function test_rows_kindNotOffered_leftOut(): void
     {
-        self::assertSame(['headline........' => self::column('nazev')], self::rows(['nazev' => ['A'], 'datum' => ['2026-12-01']], ['column', 'text']));
+        self::assertSame(['headline........' => self::column('nazev')], self::rows(['nazev' => ['A'], 'Publish date' => ['2026-12-01']], ['column', 'text']));
         self::assertSame([], self::rows(['nazev' => ['A']], ['text']));
     }
 }
