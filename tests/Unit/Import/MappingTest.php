@@ -383,6 +383,8 @@ namespace Tests\Unit\Import {
             yield 'setflag'     => ['setflag', ['new_flag' => 'h']];
             yield 'replace'     => ['replace', ['searchpattern' => 'a', 'replacestring' => 'b']];
             yield 'copyfield'   => ['copyfield', ['field2copy' => 'headline........']];
+            yield 'copyfield, more values as HTML'   => ['copyfield', ['field2copy' => 'headline........', 'delimiter' => ',', 'new_flag' => 'h']];
+            yield 'exactvalues, more values as HTML' => ['exactvalues', ['new_content' => 'x,y', 'delimiter' => ',', 'new_flag' => 'h']];
         }
 
         /** @param array<string, string> $p */
@@ -392,7 +394,10 @@ namespace Tests\Unit\Import {
             $mapping = new Mapping([['to' => 'relation........', 't' => $t, 'p' => $p]], ['relation........']);
 
             self::assertSame([], $mapping->problems(self::SLICE));
-            self::assertStringEndsWith('_' . $t, strtolower($mapping->forJob([], self::SLICE)['relation........']::class));
+            $built = $mapping->forJob([], self::SLICE)['relation........'];
+            self::assertStringEndsWith('_' . $t, strtolower($built::class));
+            // the optional parameters reach the transformation
+            self::assertSame($p['delimiter'] ?? '', $built->delimiter ?? '');
         }
 
         /** @return iterable<string, array{string}> */

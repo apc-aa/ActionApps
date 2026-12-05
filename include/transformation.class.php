@@ -131,6 +131,31 @@ abstract class AA_Transformation implements NamedInterface
 
     }
 
+    /** A value as the optional parameters "delimiter" and "new_flag" of a transformation ask for it:
+     *  each of its values cut by the delimiter into more (trimmed, empty ones dropped - as ParseMulti
+     *  does), the flag set to HTML ('h') or plain text ('t'). Without them the value as it is.
+     */
+    protected static function splitAndFlag(AA_Value $value, string $delimiter, string $new_flag): AA_Value
+    {
+        if (($delimiter === '') && !in_array($new_flag, ['h', 't'], true)) {
+            return $value;
+        }
+        $values = $value->getValues();
+        if ($delimiter !== '') {
+            $parts = [];
+            foreach ($values as $one) {
+                array_push($parts, ...array_filter(array_map('trim', explode($delimiter, (string) $one)), 'strlen'));
+            }
+            $values = $parts;
+        }
+        $flag = match ($new_flag) {
+            'h'     => $value->getFlag() | FLAG_HTML,
+            't'     => $value->getFlag() & ~FLAG_HTML,
+            default => $value->getFlag(),
+        };
+        return new AA_Value($values, $flag);
+    }
+
     /**
      * @param $input_prefix
      * @param $params
@@ -221,6 +246,10 @@ class AA_Transformation_Value extends AA_Transformation
 class AA_Transformation_Exactvalues extends AA_Transformation
 {
     public $new_content;
+    /** optional: cuts the text into more values, sets the flag (splitAndFlag()); the default serves an
+     *  object a queued task stored before they existed */
+    public string $delimiter = '';
+    public string $new_flag  = '';
 
     /** AA_Transformation_Exactvalues function
      * @param $param
@@ -228,6 +257,8 @@ class AA_Transformation_Exactvalues extends AA_Transformation
     public function __construct($param)
     {
         $this->new_content = $param['new_content'];
+        $this->delimiter   = (string) ($param['delimiter'] ?? '');
+        $this->new_flag    = (string) ($param['new_flag'] ?? '');
     }
 
     /** name function
@@ -256,7 +287,7 @@ class AA_Transformation_Exactvalues extends AA_Transformation
         $item = GetItemFromContent($itemcontent);
         $text = $this->getParam('new_content');
         $flag = $item->getFlag($field_id);
-        return new AA_Value($text, $flag);
+        return self::splitAndFlag(new AA_Value($text, $flag), $this->delimiter, $this->new_flag);
     }
 
     /** htmlSetting function
@@ -919,6 +950,9 @@ class AA_Transformation_Regexpreplace extends AA_Transformation
 class AA_Transformation_CopyField extends AA_Transformation
 {
     public $field2copy;
+    /** optional: cuts each copied value into more values, sets the flag (splitAndFlag()) */
+    public string $delimiter = '';
+    public string $new_flag  = '';
 
     /** AA_Transformation_CopyField function
      * @param $param
@@ -926,6 +960,8 @@ class AA_Transformation_CopyField extends AA_Transformation
     public function __construct($param)
     {
         $this->field2copy = $param['field2copy'];
+        $this->delimiter  = (string) ($param['delimiter'] ?? '');
+        $this->new_flag   = (string) ($param['new_flag'] ?? '');
     }
 
     /** name function
@@ -957,7 +993,7 @@ class AA_Transformation_CopyField extends AA_Transformation
             return null;
         }
         // get content from $field2copy field of current item
-        return $itemcontent->getAaValue($this->field2copy);
+        return self::splitAndFlag($itemcontent->getAaValue($this->field2copy), $this->delimiter, $this->new_flag);
     }
 
     /** htmlSetting function

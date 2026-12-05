@@ -219,6 +219,8 @@
 .aa-import-in { display: block; margin: 0 0 0.3em; }
 .aa-import-in[hidden] { display: none; }
 .aa-import-in > span { display: block; font-size: var(--sz-s); color: var(--import-muted); }
+.aa-import-opt { display: inline-block; margin-right: 1.2em; }
+.aa-import-opt > span { display: inline; }
 .aa-import-mapval textarea, .aa-import-mapform .aa-import-more textarea { box-sizing: border-box; width: 100%; max-width: 40em; margin-inline: 0; }
 .aa-import-mapres { overflow-wrap: anywhere; }
 .aa-import-kept { margin: 0 0 0.3em; }

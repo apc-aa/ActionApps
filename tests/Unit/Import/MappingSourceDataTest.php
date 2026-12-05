@@ -28,6 +28,7 @@ namespace Tests\Unit\Import {
     use AA\Import\ParamsGrabber;
     use AA_Content;
     use AA_Transformation_CopyField;
+    use AA_Transformation_Exactvalues;
     use AA_Transformation_ParseMulti;
     use AA_Transformation_Value;
     use AA_Value;
@@ -188,6 +189,42 @@ namespace Tests\Unit\Import {
             self::assertInstanceOf(AA_Value::class, $result);
             self::assertSame(['<b>{date:Y}</b>', 'druhá'], $result->getValues());
             self::assertSame(FLAG_HTML, $result->getFlag());
+        }
+
+        public function test_exactvalues_givesTheTextAsItIs(): void
+        {
+            $fixed = new AA_Transformation_Exactvalues(['new_content' => 'a, {date:Y}']);
+
+            $result = $fixed->transform(self::TARGET, self::sourceItem([]));
+
+            self::assertInstanceOf(AA_Value::class, $result);
+            self::assertSame(['a, {date:Y}'], $result->getValues());
+            self::assertSame(0, $result->getFlag());
+        }
+
+        /** a column or a fixed text of more values: cut by the delimiter, never expanded; HTML by the flag */
+        public function test_copyfieldAndExactvalues_delimiterAndFlag(): void
+        {
+            $item = self::sourceItem(['Štítky' => new AA_Value('a, {date:Y},, c ')]);
+
+            $copy = (new AA_Transformation_CopyField(['field2copy' => 'Štítky', 'delimiter' => ',']))->transform(self::TARGET, $item);
+            self::assertInstanceOf(AA_Value::class, $copy);
+            self::assertSame(['a', '{date:Y}', 'c'], array_values($copy->getValues()));
+            self::assertSame(0, $copy->getFlag());
+
+            $html = (new AA_Transformation_CopyField(['field2copy' => 'Štítky', 'new_flag' => 'h']))->transform(self::TARGET, $item);
+            self::assertInstanceOf(AA_Value::class, $html);
+            self::assertSame(['a, {date:Y},, c '], $html->getValues(), 'not cut without a delimiter');
+            self::assertSame(FLAG_HTML, $html->getFlag());
+
+            $fixed = (new AA_Transformation_Exactvalues(['new_content' => 'x|<b>y</b>', 'delimiter' => '|', 'new_flag' => 'h']))->transform(self::TARGET, $item);
+            self::assertInstanceOf(AA_Value::class, $fixed);
+            self::assertSame(['x', '<b>y</b>'], array_values($fixed->getValues()));
+            self::assertSame(FLAG_HTML, $fixed->getFlag());
+
+            $missing = (new AA_Transformation_CopyField(['field2copy' => 'Nikde', 'delimiter' => ',']))->transform(self::TARGET, $item);
+            self::assertInstanceOf(AA_Value::class, $missing);
+            self::assertTrue($missing->isEmpty());
         }
 
         // the mapping editor inserts a column name with a colon this way

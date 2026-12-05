@@ -25,7 +25,7 @@ use AA\IO\SourceRefused;
 final class MappingEditor
 {
     /** what a row can be filled from, as the form posts it */
-    public const KINDS = ['column', 'text', 'expr', 'multi'];
+    public const KINDS = ['column', 'text', 'expr'];
 
     /** a slice with more fields offered gets rows only for the mapped ones, else the post would
      *  overflow max_input_vars */
@@ -43,8 +43,14 @@ final class MappingEditor
         'column' => ['copyfield', ['col' => 'field2copy']],
         'text'   => ['exactvalues', ['text' => 'new_content']],
         'expr'   => ['value', ['flag' => 'new_flag', 'expr' => 'new_content']],
-        'multi'  => ['parsemulti', ['flag' => 'new_flag', 'expr' => 'source', 'delim' => 'delimiter']],
     ];
+
+    /** an expression cut into more values is stored by a transformation of its own */
+    private const SPLIT_EXPR = ['parsemulti', ['flag' => 'new_flag', 'expr' => 'source', 'delim' => 'delimiter']];
+
+    /** What a column or a fixed text takes besides: the delimiter of more values and the HTML flag. Stored
+     *  only when filled in, so a plain row is stored as it always was. */
+    private const OPTIONAL = ['delim' => 'delimiter', 'flag' => 'new_flag'];
 
     /** the inputs of one row */
     private const INPUTS = ['kind', 'col', 'text', 'expr', 'flag', 'delim', 'key'];
@@ -149,7 +155,7 @@ final class MappingEditor
      * @return array{0: Mapping, 1: ?int}
      * @throws SourceRefused TRUNCATED without the end mark; DEFINITION for anything the form does not
      *                       offer, a stored row of a field missing from the post, or keep without a stored
-     *                       row; NO_COLUMN or NO_DELIMITER for a row left without them; TOO_LONG for rows
+     *                       row; NO_COLUMN for a column row that names none; TOO_LONG for rows
      *                       the definition could not read back; NOT_UTF8 or NOT_BMP (checkTexts()) with the
      *                       input as the message
      */
@@ -269,16 +275,18 @@ final class MappingEditor
         if (!in_array($flag, ['t', 'h'], true)) {
             throw self::bad('a flag the form does not offer');
         }
-        [$t, $params] = self::ROWS[$kind];
+        // any kind may give more values (a delimiter is filled in) and HTML
+        $delim = $in['delim'] ?? '';
+        [$t, $params] = (($kind === 'expr') && ($delim !== '')) ? self::SPLIT_EXPR : self::ROWS[$kind];
         $p = [];
         foreach ($params as $input => $param) {
             $p[$param] = ($input === 'flag') ? $flag : ($in[$input] ?? '');
         }
+        if ($kind !== 'expr') {
+            $p += array_filter(['delimiter' => $delim, 'new_flag' => ($flag === 'h') ? 'h' : ''], static fn(string $value): bool => $value !== '');
+        }
         if (($kind === 'column') && (trim($p['field2copy']) === '')) {
             throw new SourceRefused('NO_COLUMN', 'Mapping form: a column row names no column');
-        }
-        if (($kind === 'multi') && ($p['delimiter'] === '')) {
-            throw new SourceRefused('NO_DELIMITER', 'Mapping form: a row of more values has no delimiter');
         }
         // the form shows a stored "u" as text: unchanged, it stays as stored
         $same = $p;
@@ -395,27 +403,51 @@ final class MappingEditor
      */
     private function kindOf(array $row): ?string
     {
-        foreach (self::ROWS as $kind => [$t, $params]) {
-            if ($row['t'] !== $t) {
-                continue;
+        $kind = self::storedKind($row['t']);
+        if ($kind === null) {
+            return null;
+        }
+        $p        = $row['p'];
+        $inputs   = self::inputsOf($kind, $row['t']);
+        $optional = ($kind === 'expr') ? [] : self::OPTIONAL;
+        // every parameter the transformation needs, and beside them only those the form can show
+        $ok = !array_diff(array_diff($inputs, $optional), array_keys($p)) && !array_diff(array_keys($p), $inputs);
+        $oneLine = static fn(string $name): bool => !isset($p[$name]) || (strpbrk($p[$name], "\r\n") === false);
+        // a text area gives back \r\n for any line break, and drops a lone \r
+        $noCr = static fn(string $name): bool => !isset($p[$name]) || !str_contains($p[$name], "\r");
+        $ok = $ok
+            && (!isset($p['new_flag']) || in_array($p['new_flag'], ($kind === 'expr') ? ['t', 'h', 'u'] : ['h'], true))
+            && $oneLine('field2copy') && $oneLine('delimiter') && $noCr('new_content') && $noCr('source')
+            // the form stores a delimiter only when one is filled in
+            && (($p['delimiter'] ?? 'x') !== '')
+            // a column row must name a column - this one could only be kept
+            && (($kind !== 'column') || (trim($p['field2copy']) !== ''));
+        return ($ok && in_array($kind, $this->kinds, true)) ? $kind : null;
+    }
+
+    /** the kind of row a transformation is stored by; null = none the form edits */
+    private static function storedKind(string $t): ?string
+    {
+        if ($t === self::SPLIT_EXPR[0]) {
+            return 'expr';
+        }
+        foreach (self::ROWS as $kind => [$own]) {
+            if ($t === $own) {
+                return $kind;
             }
-            $p = $row['p'];
-            $names = array_keys($p);
-            sort($names);
-            $expected = array_values($params);
-            sort($expected);
-            $oneLine = static fn(string $name): bool => !isset($p[$name]) || (strpbrk($p[$name], "\r\n") === false);
-            // a text area gives back \r\n for any line break, and drops a lone \r
-            $noCr = static fn(string $name): bool => !isset($p[$name]) || !str_contains($p[$name], "\r");
-            $ok = ($names === $expected)
-                && (!isset($p['new_flag']) || in_array($p['new_flag'], ['t', 'h', 'u'], true))
-                && $oneLine('field2copy') && $oneLine('delimiter') && $noCr('new_content') && $noCr('source')
-                && (($kind !== 'multi') || ($p['delimiter'] !== ''))
-                // a column row must name a column - this one could only be kept
-                && (($kind !== 'column') || (trim($p['field2copy']) !== ''));
-            return ($ok && in_array($kind, $this->kinds, true)) ? $kind : null;
         }
         return null;
+    }
+
+    /** the inputs of a row of $kind stored by transformation $t, and the parameter each one fills
+     *  @return array<string, string> */
+    private static function inputsOf(string $kind, string $t): array
+    {
+        return match (true) {
+            $t === self::SPLIT_EXPR[0] => self::SPLIT_EXPR[1],
+            $kind === 'expr'           => self::ROWS[$kind][1],
+            default                    => self::ROWS[$kind][1] + self::OPTIONAL,
+        };
     }
 
     // ------------------------------------------------------------ the form
@@ -586,12 +618,12 @@ final class MappingEditor
         $keep  = ($stored !== null) && ($kind === null);
         $p     = (($stored !== null) && !$keep) ? $stored['p'] : [];
         $v     = ['kind' => ($stored === null) ? self::NONE : ($kind ?? self::KEEP), 'col' => '', 'text' => '', 'expr' => '', 'delim' => '', 'flag' => 't'];
-        foreach (($kind === null) ? [] : self::ROWS[$kind][1] as $input => $param) {
-            $v[$input] = $p[$param];
+        foreach (($kind === null) ? [] : self::inputsOf($kind, $stored['t']) as $input => $param) {
+            $v[$input] = $p[$param] ?? $v[$input];
         }
         // a stored "u" takes the flag of a source field the item does not have: plain text
         $v['flag'] = ($v['flag'] === 'h') ? 'h' : 't';
-        $kinds = [self::NONE => _m('do not import'), 'column' => _m('column of the source'), 'text' => _m('fixed text'), 'expr' => _m('expression'), 'multi' => _m('expression, more values')];
+        $kinds = [self::NONE => _m('do not import'), 'column' => _m('column of the source'), 'text' => _m('fixed text'), 'expr' => _m('expression')];
         $kinds = array_intersect_key($kinds, array_flip([self::NONE, ...$this->kinds]));
         if ($keep) {
             $kinds[self::KEEP] = _m('keep as it is');
@@ -605,6 +637,7 @@ final class MappingEditor
             foreach ($v as $input => $value) {
                 $v[$input] = is_string($in[$input] ?? null) ? $in[$input] : (($input === 'kind') ? self::NONE : '');
             }
+            $v['flag'] = ($v['flag'] === 'h') ? 'h' : 't';
             $isKey = ($in['key'] ?? null) === '1';
         } else {
             $gaveWay = $in !== null;
@@ -615,9 +648,12 @@ final class MappingEditor
         $value  = ($keep ? '<p class="aa-import-kept">' . self::rowText($stored) . '</p>' : '')
             . $label(_m('Column'), 'column', $this->columnControl($n . '[col]', $v['col']) . $this->columnWarning($v['kind'], $v['col']))
             . $label(_m('Text'), 'text', self::textarea($n . '[text]', $v['text'], ''))
-            . $label(_m('Expression'), 'expr multi', self::textarea($n . '[expr]', $v['expr'], 'aa-import-expr'))
-            . $label(_m('Split by'), 'multi', '<input type="text" name="' . safe($n . '[delim]') . '" value="' . safe($v['delim']) . '" size="4">')
-            . $label(_m('Store as'), 'expr multi', self::select($n . '[flag]', ['t' => _m('text'), 'h' => _m('HTML')], $v['flag'], ''))
+            . $label(_m('Expression'), 'expr', self::textarea($n . '[expr]', $v['expr'], 'aa-import-expr'))
+            // every kind may give more values and HTML: one short line under the value
+            . '<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr"><span>' . _m('Split by') . '</span> <input' . htmlattr(['type' => 'text', 'name' => $n . '[delim]', 'value' => $v['delim'], 'size' => '3', 'title' => _m('For a field of more values: what separates them, such as a comma. Empty = one value.')]) . '></label>'
+            // not ticked sends nothing: a column then keeps what the source says of its value, the rest is plain text
+            . '<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr"' . htmlattr(['title' => _m('Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML.')]) . '>'
+            . '<input type="checkbox" name="' . safe($n . '[flag]') . '" value="h"' . (($v['flag'] === 'h') ? ' checked' : '') . '> <span>' . _m('HTML') . '</span></label>'
             . ($differs ? self::savedHtml((($stored === null) ? _m('do not import') : self::rowText($stored))
                 . (($isKey !== $savedKey) ? ' · ' . ($savedKey ? _m('the key') : _m('not the key')) : '')
                 . ($gaveWay ? ' ' . _m('What you sent for this row does not fit the saved row, so the form shows the saved one.') : '')) : '');
@@ -663,7 +699,7 @@ final class MappingEditor
     private static function usedInputs(array $v): array
     {
         $used = ['kind' => $v['kind']];
-        foreach (self::ROWS[$v['kind']][1] ?? [] as $input => $param) {
+        foreach (isset(self::ROWS[$v['kind']]) ? [...array_keys(self::ROWS[$v['kind']][1]), ...array_keys(self::OPTIONAL)] : [] as $input) {
             $used[$input] = self::lines($v[$input]);
         }
         return $used;

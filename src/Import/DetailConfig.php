@@ -113,7 +113,6 @@ final class DetailConfig
             ($code === 'MAPPING') && ($detail === 'KEY_BINS')       => _m('Where the key looks is not a choice of the form.'),
             $code === 'NO_COLUMN'                                   => _m('A row takes its value from a column of the source, but names no column.'),
             $code === 'TOO_LONG'                                    => _m('The mapping is too long to be stored. Shorten its longest texts or expressions.'),
-            $code === 'NO_DELIMITER'                                => _m('A row with more values does not say what splits them.'),
             $code === 'NOT_UTF8'                                    => _m('%1 is not valid UTF-8 text, so nothing was saved. Type it again.', [self::inputText($message)]),
             $code === 'NOT_BMP'                                     => _m('%1 holds a character the database may not store, such as an emoji, so nothing was saved. Remove it.', [self::inputText($message)]),
             default                                                 => Definition::refusal($code, $detail, $message),

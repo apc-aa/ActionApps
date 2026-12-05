@@ -21,7 +21,7 @@ final class MappingSuggestTest extends TestCase
         'text...........1' => ['name' => 'Cena s DPH', 'date' => false],
     ];
 
-    private const KINDS = ['column', 'text', 'expr', 'multi'];
+    private const KINDS = ['column', 'text', 'expr'];
 
     private static function column(string $name): array
     {

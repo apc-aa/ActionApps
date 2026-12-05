@@ -102,13 +102,65 @@ final class MappingEditorTest extends TestCase
         $this->assertContains(['to' => 'text...........1', 't' => 'value', 'p' => ['new_flag' => 'h', 'new_content' => '<p>{index:Popis}</p>']], self::read($post)->rows);
     }
 
-    public function test_fromPost_multi_isParsemultiWithItsDelimiter(): void
+    /** an expression with a delimiter gives more values: stored by the transformation that cuts it */
+    public function test_fromPost_expressionWithADelimiter_isParsemulti(): void
     {
-        $post = self::changed(['text...........2' => ['kind' => 'multi', 'expr' => '{index:Štítky}', 'delim' => ', ', 'flag' => 't']]);
+        $post = self::changed(['text...........2' => ['kind' => 'expr', 'expr' => '{index:Štítky}', 'delim' => ', ', 'flag' => 't']]);
 
         $this->assertContains(['to' => 'text...........2', 't' => 'parsemulti', 'p' => ['new_flag' => 't', 'source' => '{index:Štítky}', 'delimiter' => ', ']], self::read($post)->rows, 'the delimiter is not trimmed');
-        $this->assertSame(['NO_DELIMITER', ''], self::refusal(self::changed(['text...........2' => ['kind' => 'multi', 'expr' => 'x', 'delim' => '']])));
+        $this->assertSame(['DEFINITION', ''], self::refusal(self::changed(['text...........2' => ['kind' => 'multi', 'expr' => 'x', 'delim' => ',']])), 'the kind of older forms is gone');
         $this->assertSame(['NO_COLUMN', ''], self::refusal(self::changed(['text...........2' => ['kind' => 'column', 'col' => ' ']])));
+    }
+
+    /** more values and HTML are not of expressions only: a column and a fixed text take a delimiter and
+     *  the HTML flag too - stored only when asked for, so a plain row is stored as it always was */
+    public function test_fromPost_columnAndText_takeADelimiterAndHtml(): void
+    {
+        $rows = self::read(self::changed([
+            'text...........1' => ['kind' => 'column', 'col' => 'Štítky', 'delim' => ';', 'flag' => 'h'],
+            'text...........2' => ['kind' => 'text', 'text' => 'a|b', 'delim' => '|', 'flag' => 't'],
+            // a box not ticked sends nothing
+            'headline........' => ['kind' => 'column', 'col' => 'Název', 'delim' => ''],
+        ]))->rows;
+
+        $this->assertContains(['to' => 'text...........1', 't' => 'copyfield', 'p' => ['field2copy' => 'Štítky', 'delimiter' => ';', 'new_flag' => 'h']], $rows);
+        $this->assertContains(['to' => 'text...........2', 't' => 'exactvalues', 'p' => ['new_content' => 'a|b', 'delimiter' => '|']], $rows);
+        $this->assertContains(['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'Název']], $rows, 'a plain row has no parameter more');
+    }
+
+    /** the stored rows show in the form with their delimiter and flag, and come back as stored */
+    public function test_formHtml_delimiterAndHtmlOfAnyKind_areShownAndKept(): void
+    {
+        self::definition(['mapping' => self::json([
+            ['to' => 'text...........1', 't' => 'copyfield', 'p' => ['field2copy' => 'Štítky', 'delimiter' => ';', 'new_flag' => 'h']],
+            ['to' => 'text...........2', 't' => 'parsemulti', 'p' => ['new_flag' => 't', 'source' => '{index:a}', 'delimiter' => ',']],
+            ['to' => 'headline........', 't' => 'exactvalues', 'p' => ['new_content' => 'a|b', 'delimiter' => '|']],
+            self::KEY_ROW,
+        ])]);
+        $html = self::form();
+
+        $this->assertSame(['column', 'Štítky', ';'], array_map(static fn(string $i): string => self::valueOf($html, "m[text...........1][$i]"), ['kind', 'col', 'delim']));
+        $this->assertSame(['expr', '{index:a}', ','], array_map(static fn(string $i): string => self::valueOf($html, "m[text...........2][$i]"), ['kind', 'expr', 'delim']));
+        $this->assertSame(['text', 'a|b', '|'], array_map(static fn(string $i): string => self::valueOf($html, "m[headline........][$i]"), ['kind', 'text', 'delim']));
+        // HTML is a box to tick, of every kind
+        $this->assertMatchesRegularExpression('~<input type="checkbox" name="m\[text\.{11}1\]\[flag\]" value="h" checked>~', $html);
+        $this->assertMatchesRegularExpression('~<input type="checkbox" name="m\[text\.{11}2\]\[flag\]" value="h">~', $html);
+        $this->assertMatchesRegularExpression('~<input type="checkbox" name="m\[headline\.{8}\]\[flag\]" value="h">~', $html);
+        $this->assertStringNotContainsString('keep as it is', $html);
+        $this->assertSame(self::mapping()->toJson(), self::read(self::browserPost($html))->toJson(), 'posted back unchanged, it is the stored mapping');
+        $this->assertSame(2, preg_match_all('~<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr"[^>]*>(<span>Split by</span> <input type="text" name="m\[headline\.{8}\]\[delim\]"|<input type="checkbox" name="m\[headline\.{8}\]\[flag\]")~', $html));
+    }
+
+    /** a row with a parameter the form would not write - an empty delimiter, a flag "as the source" on a
+     *  column - is kept as it is, not rewritten by a look at the form */
+    public function test_formHtml_oddOptionalParameter_isKept(): void
+    {
+        self::definition(['mapping' => self::json([['to' => 'text...........1', 't' => 'copyfield', 'p' => ['field2copy' => 'a', 'delimiter' => '']], ['to' => 'text...........2', 't' => 'copyfield', 'p' => ['field2copy' => 'a', 'new_flag' => 'u']], self::KEY_ROW])]);
+        $html = self::form();
+
+        $this->assertSame('keep', self::valueOf($html, 'm[text...........1][kind]'));
+        $this->assertSame('keep', self::valueOf($html, 'm[text...........2][kind]'));
+        $this->assertSame(self::mapping()->toJson(), self::read(self::browserPost($html))->toJson());
     }
 
     public function test_fromPost_none_dropsTheRow(): void
@@ -330,7 +382,7 @@ final class MappingEditorTest extends TestCase
     {
         self::definition(['mapping' => self::json([['to' => 'text...........1', 't' => 'value', 'p' => ['new_flag' => 'u', 'new_content' => '{index:x}']], self::KEY_ROW]), 'validate' => '[]']);
         $html = self::form();
-        $this->assertSame('t', self::selected($html, 'm[text...........1][flag]'));
+        $this->assertMatchesRegularExpression('~<input type="checkbox" name="m\[text\.{11}1\]\[flag\]" value="h">~', $html, 'HTML is not ticked');
 
         $this->assertSame(['new_flag' => 'u', 'new_content' => '{index:x}'], self::read(self::browserPost($html))->rows[0]['p']);
         $this->assertStringContainsString('nothing changed', self::act(self::browserPost($html)));
@@ -987,7 +1039,7 @@ final class MappingEditorTest extends TestCase
             return $values;
         };
 
-        $this->assertSame(['none', 'column', 'text', 'expr', 'multi'], $options(self::form()));
+        $this->assertSame(['none', 'column', 'text', 'expr'], $options(self::form()));
         $this->assertSame(['none', 'column', 'text'], $options(self::editor(kinds: ['text', 'column'])->formHtml(self::mapping(), 'h', 1)));
     }
 
