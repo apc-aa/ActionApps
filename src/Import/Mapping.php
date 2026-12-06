@@ -254,6 +254,9 @@ final class Mapping
         };
     }
 
+    /** the problems() of the key: they stop only a run that stores items (runProblems()) */
+    public const KEY_PROBLEMS = ['NO_KEY', 'KEY_EMPTY'];
+
     /** problems() that stop a run. One that stores nothing (Run::stores(): a dry run, a check of the
      *  source) needs no key: it reads the columns of the source before the mapping is written. Nor is a
      *  key that comes out empty in its way: the check reads no mapping, the dry run says it at every item.
@@ -261,7 +264,7 @@ final class Mapping
     public function runProblems(string $sliceId, bool $stores): array
     {
         $problems = $this->problems($sliceId);
-        return $stores ? $problems : array_values(array_diff($problems, ['NO_KEY', 'KEY_EMPTY']));
+        return $stores ? $problems : array_values(array_diff($problems, self::KEY_PROBLEMS));
     }
 
     /** A row that gives an empty value whatever the source holds: an empty fixed text - or one of

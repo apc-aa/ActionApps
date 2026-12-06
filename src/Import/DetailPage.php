@@ -1321,7 +1321,11 @@ final class DetailPage
             . self::button(_m('Check source'), $why, ['name' => 'action', 'value' => 'check', 'class' => 'aa-import-quiet aa-once'])
             . ' <span class="aa-import-lastly">' . $this->lastCheckHtml($runs, $now) . '</span>' . self::whyHtml($why) . '</form>';
         $current = Service::settingsHash($this->def);
-        foreach ($runs as $run) {
+        // the newest check is kept past the runs the page lists (Service::start())
+        $overId  = Run::newestIds($this->id())[4];
+        $listed  = array_map(static fn(Run $run): string => (string) $run->getId(), $runs);
+        $kept    = (($overId === null) || in_array($overId, $listed, true)) ? null : Run::get($overId);
+        foreach (($kept === null) ? $runs : [...$runs, $kept] as $run) {
             if (($run->mode() !== 'check') || (self::checkOutcome($run) === null) || !hash_equals($current, Service::settingsHash($run))) {
                 continue;
             }
@@ -1382,7 +1386,7 @@ final class DetailPage
         }
         $fields  = $this->def->mapping()->problemFields($this->slice());
         $items   = array_map(static fn(string $code): string => '<li>' . safe(Mapping::problemText($code, $fields[$code] ?? [])) . ' <code>' . safe($code) . '</code></li>', $problems);
-        return '<div class="aa-err">' . _m('The mapping does not fit the slice; no run starts until it is fixed:') . '<ul>' . implode('', $items) . '</ul></div>';
+        return '<div class="aa-err">' . _m('The mapping does not fit the slice; no import starts until it is fixed:') . '<ul>' . implode('', $items) . '</ul></div>';
     }
 
     // ------------------------------------------------------------ action parts
@@ -1396,17 +1400,19 @@ final class DetailPage
         $busy     = $this->runInTheWay($now);
         $problems = $this->problems();
         $noKey    = Mapping::onlyKeyMissing($problems);
-        $why      = match (true) {
-            $busy !== ''                 => $busy,
-            !$this->hasSource()          => self::reasonText('NO_SOURCE'),
-            $this->notSetUp()            => $this->lacks() ? _m('The source is not set up yet.') : RunView::refusedText($this->refusal),
-            ($problems !== []) && !$noKey => self::reasonText('DEFINITION'),
-            default                      => '',
+        $why      = fn(bool $unfit): string => match (true) {
+            $busy !== ''        => $busy,
+            !$this->hasSource() => self::reasonText('NO_SOURCE'),
+            $this->notSetUp()   => $this->lacks() ? _m('The source is not set up yet.') : RunView::refusedText($this->refusal),
+            $unfit              => self::reasonText('DEFINITION'),
+            default             => '',
         };
-        $key = $onMapping
+        $stores = $why(($problems !== []) && !$noKey);
+        $key    = $onMapping
             ? _m('The mapping has no key yet - tick "Key" at one field at least and save.')
             : _m('The mapping has no key yet - tick "Key" at one field at least, on the tab Mapping to fields.');
-        return [(($why === '') && $noKey) ? $key : $why, $why];
+        // a mapping that cannot be read (null) stops every run; a problem of the key only one that stores
+        return [(($stores === '') && $noKey) ? $key : $stores, $why(($problems === null) || (array_diff($problems, Mapping::KEY_PROBLEMS) !== []))];
     }
 
     /** why a run is in the way of a start by hand ($start) or a reset of the mapping; '' = none */

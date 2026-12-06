@@ -652,8 +652,9 @@ final class MappingEditor
             // every kind may give more values and HTML: one short line under the value
             . '<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr"><span>' . _m('Split by') . '</span> <input' . htmlattr(['type' => 'text', 'name' => $n . '[delim]', 'value' => $v['delim'], 'size' => '3', 'title' => _m('For a field of more values: what separates them, such as a comma. Empty = one value.')]) . '></label>'
             // not ticked sends nothing: a column then keeps what the source says of its value, the rest is plain text
-            . '<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr"' . htmlattr(['title' => _m('Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML.')]) . '>'
-            . '<input type="checkbox" name="' . safe($n . '[flag]') . '" value="h"' . (($v['flag'] === 'h') ? ' checked' : '') . '> <span>' . _m('HTML') . '</span></label>'
+            . '<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr">'
+            . '<input type="checkbox" name="' . safe($n . '[flag]') . '" value="h"' . (($v['flag'] === 'h') ? ' checked' : '')
+            . htmlattr(['aria-label' => _m('HTML: %1', [$name]), 'title' => _m('Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML.')]) . '> <span>' . _m('HTML') . '</span></label>'
             . ($differs ? self::savedHtml((($stored === null) ? _m('do not import') : self::rowText($stored))
                 . (($isKey !== $savedKey) ? ' · ' . ($savedKey ? _m('the key') : _m('not the key')) : '')
                 . ($gaveWay ? ' ' . _m('What you sent for this row does not fit the saved row, so the form shows the saved one.') : '')) : '');

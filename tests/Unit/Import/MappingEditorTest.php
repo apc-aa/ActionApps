@@ -143,9 +143,9 @@ final class MappingEditorTest extends TestCase
         $this->assertSame(['expr', '{index:a}', ','], array_map(static fn(string $i): string => self::valueOf($html, "m[text...........2][$i]"), ['kind', 'expr', 'delim']));
         $this->assertSame(['text', 'a|b', '|'], array_map(static fn(string $i): string => self::valueOf($html, "m[headline........][$i]"), ['kind', 'text', 'delim']));
         // HTML is a box to tick, of every kind
-        $this->assertMatchesRegularExpression('~<input type="checkbox" name="m\[text\.{11}1\]\[flag\]" value="h" checked>~', $html);
-        $this->assertMatchesRegularExpression('~<input type="checkbox" name="m\[text\.{11}2\]\[flag\]" value="h">~', $html);
-        $this->assertMatchesRegularExpression('~<input type="checkbox" name="m\[headline\.{8}\]\[flag\]" value="h">~', $html);
+        $this->assertMatchesRegularExpression('~<input type="checkbox" name="m\[text\.{11}1\]\[flag\]" value="h" checked aria-label="HTML: [^"]+" title="Tick to store~', $html);
+        $this->assertMatchesRegularExpression('~<input type="checkbox" name="m\[text\.{11}2\]\[flag\]" value="h" aria-label~', $html);
+        $this->assertMatchesRegularExpression('~<input type="checkbox" name="m\[headline\.{8}\]\[flag\]" value="h" aria-label~', $html);
         $this->assertStringNotContainsString('keep as it is', $html);
         $this->assertSame(self::mapping()->toJson(), self::read(self::browserPost($html))->toJson(), 'posted back unchanged, it is the stored mapping');
         $this->assertSame(2, preg_match_all('~<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr"[^>]*>(<span>Split by</span> <input type="text" name="m\[headline\.{8}\]\[delim\]"|<input type="checkbox" name="m\[headline\.{8}\]\[flag\]")~', $html));
@@ -382,7 +382,7 @@ final class MappingEditorTest extends TestCase
     {
         self::definition(['mapping' => self::json([['to' => 'text...........1', 't' => 'value', 'p' => ['new_flag' => 'u', 'new_content' => '{index:x}']], self::KEY_ROW]), 'validate' => '[]']);
         $html = self::form();
-        $this->assertMatchesRegularExpression('~<input type="checkbox" name="m\[text\.{11}1\]\[flag\]" value="h">~', $html, 'HTML is not ticked');
+        $this->assertMatchesRegularExpression('~<input type="checkbox" name="m\[text\.{11}1\]\[flag\]" value="h" aria-label~', $html, 'HTML is not ticked');
 
         $this->assertSame(['new_flag' => 'u', 'new_content' => '{index:x}'], self::read(self::browserPost($html))->rows[0]['p']);
         $this->assertStringContainsString('nothing changed', self::act(self::browserPost($html)));

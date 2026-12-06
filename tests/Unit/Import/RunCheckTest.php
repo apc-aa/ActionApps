@@ -216,7 +216,23 @@ final class RunCheckTest extends TestCase
         self::assertSame([], TestRun::$savers, 'no Saver of the mapping');
         self::assertSame([null, $run->getId()], array_slice(TestRun::newestIds(self::DEF), 3), 'not a check that passed, but the newest one that is over');
 
-        // ended, it leaves the pages of the slice alone: a check stored nothing
+        // continued after the file was fixed, it shows the rows of the file as it is now - not both readings
+        $source->check = new CheckResult(true, '', '');
+        $source->jobs['s1'][0]['items'] = [['key' => 'new-1', 'val' => 'v']];
+        DB_AA::transaction(static fn() => TestRun::lockForUpdate($run->getId())?->resume(AuthGetUid()));
+        self::runAll($run->getId());
+        self::assertSame(['done', ''], self::errorOf($run->getId()));
+        self::assertSame(['new-1'], array_map(static fn(array $pair): string => $pair['source']['key'], TestRun::get($run->getId())?->pairs() ?? []));
+    }
+
+    /** a failed check the page ends leaves the pages of the slice alone: a check stored nothing */
+    public function test_check_failedAndEnded_invalidatesNoPage(): void
+    {
+        $source        = self::source(streams: 1, jobs: 1, items: 2, source: new CheckedSource());
+        $source->check = new CheckResult(false, 'COLUMNS', 'Columns missing in the first row: Name');
+        $run           = self::startRun($source, ['mode' => 'check']);
+        self::runAll($run->getId());
+
         $uid = AuthGetUid();
         DB_AA::transaction(static fn() => TestRun::lockForUpdate($run->getId())?->end($uid, 'CHECK_FAILED'));
         self::runOne();

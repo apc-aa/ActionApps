@@ -642,7 +642,8 @@ class Run extends BatchRun
             $write[]       = 'samples';
         }
         if ($extra['pairs'] ?? []) {
-            $this->pairs = self::addUpTo((string) $this->pairs, $extra['pairs'], self::SAMPLES_KEPT);
+            // the rows a check shows are of one reading of the source: a check continued reads them anew
+            $this->pairs = self::addUpTo($this->sourceOnly() ? '[]' : (string) $this->pairs, $extra['pairs'], self::SAMPLES_KEPT);
             $write[]     = 'pairs';
         }
         if ($extra['collisions'] ?? []) {
@@ -991,8 +992,12 @@ class Run extends BatchRun
         try {
             if (($pos['checked'] === 0) && !$this->checkSource($source, $ctx, $pos, $first)) {
                 // the source answered, it only lacks columns the mapping names: its rows show which it has
-                if (!$baseline && ($pos['ccode'] === 'COLUMNS') && ($source instanceof ColumnsCheckable)) {
-                    $this->sampleRows($source, $ctx, $budget);
+                if (!$baseline && ($pos['ccode'] === 'COLUMNS') && ($source instanceof ColumnsCheckable) && ($budget->secondsLeft() >= $source->minJobSeconds())) {
+                    try {
+                        $this->sampleRows($source, $ctx, $budget);
+                    } catch (SourceRefused|SourceUnavailable|TransportException) {
+                        // the rows are an extra here: the check said what is wrong, that stays its result
+                    }
                 }
                 return $this->result($pos, false, $keys);
             }

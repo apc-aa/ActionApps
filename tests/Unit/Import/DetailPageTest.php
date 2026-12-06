@@ -1758,6 +1758,19 @@ final class DetailPageTest extends TestCase
         $this->assertMatchesRegularExpression('~<details id="aa-import-more".*value="changed"~s', $html);
     }
 
+    /** a key that comes out empty stops the runs that store items - not a check of the source, which reads
+     *  no mapping, nor a dry run, which says it at every item */
+    public function test_emptyKey_stopsOnlyRunsThatStore(): void
+    {
+        self::definition(['source' => 'core:csvurl', 'settings' => '{"url":"https://example.org/a.csv"}', 'mapping' => '{"rows":[{"to":"headline........","t":"exactvalues","p":{"new_content":""}}]}', 'key_fields' => '["headline........"]']);
+        $page    = self::page();
+        $buttons = self::buttons($page->startHtml(time()));
+
+        $this->assertSame([false, false, true], [$buttons['check']['disabled'], $buttons['dry']['disabled'], $buttons['run']['disabled']]);
+        $this->assertFalse(self::buttons($page->checkHtml(time()))['check']['disabled']);
+        $this->assertStringContainsString('no import starts until it is fixed', $page->pageHtml(time(), []));
+    }
+
     /** a source of one stream keeps the run of the first items only: its form sends the limit and no stream */
     public function test_oneStreamSource_runsTheFirstItems(): void
     {
