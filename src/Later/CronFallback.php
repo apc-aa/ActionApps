@@ -96,6 +96,30 @@ class CronFallback
         self::fireAsyncRunner();
     }
 
+    /** Asks for a queue run now, not at the next round - for a task someone started by hand and
+     *  waits for (minutes, where only page visits run the queue). It only opens the gate and fires
+     *  the runner: the run stays single-flight and closes the gate again as it starts. Does nothing
+     *  where the fallback is switched off - there OS cron runs the queue.
+     * @param int $queued_at when the task was queued (time()): it is due a second later
+     *                       (Toexecute::execute()), and a runner that comes before finds nothing to do
+     */
+    public static function fireNow(int $queued_at): void
+    {
+        if (self::isDisabled() || (PHP_SAPI === 'cli')) {
+            return;
+        }
+        // the margin covers the clocks of two web nodes a little apart
+        $due = min($queued_at, time()) + 1.1;
+        if (microtime(true) < $due) {
+            @time_sleep_until($due);
+        }
+        $now = time();
+        @touch(self::lockFile(), $now - 2 * self::interval());
+        // the page after this request must not fire a second runner
+        @touch(self::shotFile(), $now);
+        self::fireAsyncRunner();
+    }
+
     /** May a request fire the runner, given the mtime of the last shot?
      *  Fails open: a missing/unreadable stamp or one more than an interval in the
      *  future (a manual touch) fires, so the stamp can delay the fallback by one

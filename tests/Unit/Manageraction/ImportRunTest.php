@@ -89,6 +89,7 @@ final class ImportRunTest extends TestCase
         $this->assertSame(['Import_' . self::DEF], array_column(self::queue(), 'selector'));
         $this->assertStringContainsString('queued', $msg);
         $this->assertStringContainsString('1', $msg);
+        $this->assertFalse(\AA\Import\Service::hurryQueue(), 'the action asked the queue to run now itself');
     }
 
     public function test_importRun_busyAndRefusedCounted(): void

@@ -899,6 +899,47 @@ final class ServiceTest extends TestCase
 
     // ------------------------------------------------------------ resume(), end()
 
+    /** whoever started a dry run or an import by hand waits for the queue; a check is stepped by its page, a plan waits for nobody */
+    public function test_hurryQueue_onlyAfterARunSomeoneWaitsFor(): void
+    {
+        Service::hurryQueue();   // nothing left of another test
+        $def = self::definition();
+        self::storedPerms(['uid-9' => [self::SLICE => PS_FEEDING]]);
+
+        $this->assertFalse(Service::hurryQueue(), 'nothing started');
+
+        $check = Service::start($def, 'check', [], 'manual', AuthGetUid());
+        $this->assertSame('queued', $check->code);
+        $this->assertFalse(Service::hurryQueue(), 'a check takes its steps in the page');
+        Service::end($check->runId, AuthGetUid());
+
+        $plan = Service::start($def, 'run', [], 'plan:' . self::TASK, 'uid-9');
+        $this->assertSame('queued', $plan->code);
+        $this->assertFalse(Service::hurryQueue(), 'a planned start');
+
+        $busy = Service::start($def, 'run', [], 'manual', AuthGetUid());
+        $this->assertSame('busy', $busy->code);
+        $this->assertFalse(Service::hurryQueue(), 'nothing queued');
+        Service::end($plan->runId, AuthGetUid());
+
+        $this->assertSame('queued', Service::start($def, 'run', ['dry' => true], 'manual', AuthGetUid())->code);
+        $this->assertTrue(Service::hurryQueue(), 'a dry run started by hand');
+        $this->assertFalse(Service::hurryQueue(), 'asked once');
+    }
+
+    public function test_hurryQueue_afterContinue(): void
+    {
+        Service::hurryQueue();
+        $id = Service::start(self::definition(), 'run', [], 'plan:' . self::TASK, AuthGetUid())->runId;
+        self::storedSet($id, 'state', 'error');
+        self::storedSet($id, 'error_code', 'TRANSPORT');
+        TableDb::$tables['toexecute'] = [];
+
+        $this->assertSame('queued', Service::resume($id, AuthGetUid())->code);
+
+        $this->assertTrue(Service::hurryQueue());
+    }
+
     public function test_resume_andEnd_checkMayControl(): void
     {
         $def = self::definition();

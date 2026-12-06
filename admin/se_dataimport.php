@@ -32,6 +32,7 @@ use AA\Import\Definition;
 use AA\Import\DetailLive;
 use AA\Import\DetailPage;
 use AA\Import\Run;
+use AA\Import\Service;
 
 // The script of the page asks every 5 s while a run goes on, maybe all night (AA\Import\DetailLive):
 // JSON or the live sections, never the login form. It stores nothing - neither the session nor a
@@ -73,6 +74,8 @@ if ($outcome !== null) {
     $after = $page->afterPost($outcome);
     // a check of the source is answered at once: its step runs here, the page after the redirect shows the result
     $page->stepStarted();
+    // a dry run or an import waits for the queue: it is asked to run now
+    Service::hurryQueue();
     go_url($after, '', false, 303);
 }
 

@@ -86,6 +86,7 @@ class Import_Run extends AbstractManageraction
                 default  => $refused[] = ($r->reason !== '') ? $r->reason : strtoupper($r->code),
             };
         }
+        Service::hurryQueue();
         $msg = [];
         if ($queued) {
             $msg[] = _m('Imports queued to run: %1. The import detail shows their progress.', [$queued]);

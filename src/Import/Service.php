@@ -12,6 +12,7 @@ use AA\Later\BatchBudget;
 use AA\Later\BatchBudgetSpent;
 use AA\Later\BatchFailed;
 use AA\Later\BatchRun;
+use AA\Later\CronFallback;
 use AA\Util\LogOnce;
 use AA_Log;
 use AA_Slice;
@@ -43,6 +44,9 @@ final class Service
     /** what adopt() may spend on the network - it runs in the request of the page */
     private const ADOPT_SECONDS = 20;
 
+    /** when (time()) this request last queued a run that someone waits for - see hurryQueue() */
+    private static ?int $waits = null;
+
     /**
      * Queues a run of the definition $d of the slice $d belongs to, with the definition as stored now.
      * Each start checks that $user runs the imports of the slice - for a planned one the user who
@@ -67,7 +71,26 @@ final class Service
         if (($trigger !== 'manual') && ($r->code === 'invalid') && ($r->reason !== 'SOURCE')) {
             LogOnce::daily(Definition::ERROR_EVENT, 'Import_' . $d->getId(), '#' . $d->getId() . ' ' . $r->reason);
         }
+        // a check takes its steps in the page that asked for it (DetailPage::stepStarted()), not in the queue
+        if (($trigger === 'manual') && ($r->code === 'queued') && ($mode !== 'check')) {
+            self::$waits = time();
+        }
         return $r;
+    }
+
+    /** Whoever started or continued a run by hand waits for it: the queue is asked to run now, not
+     *  at its next round. Call it when the request has started all it starts (once after a bulk
+     *  action); inside a transaction it waits for the commit - a runner that came before would find nothing.
+     *  @return bool whether a run of this request waits for the queue */
+    public static function hurryQueue(): bool
+    {
+        $waits       = self::$waits;
+        self::$waits = null;
+        if ($waits === null) {
+            return false;
+        }
+        DB_AA::afterCommit(static fn() => CronFallback::fireNow($waits), 'import_hurry');
+        return true;
     }
 
     /**
@@ -261,6 +284,15 @@ final class Service
      *  A run the user may not control is unknown, as one that is not there. The caller checks the run
      *  belongs to a definition of its page's slice. */
     public static function resume(string $runId, string $user): StartResult
+    {
+        $r = self::resumeOrRefuse($runId, $user);
+        if ($r->code === 'queued') {
+            self::$waits = time();
+        }
+        return $r;
+    }
+
+    private static function resumeOrRefuse(string $runId, string $user): StartResult
     {
         return DB_AA::transaction(static function () use ($runId, $user): StartResult {
             $run = Run::lockForUpdate($runId);
