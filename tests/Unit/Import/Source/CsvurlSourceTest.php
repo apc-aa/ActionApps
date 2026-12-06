@@ -10,6 +10,7 @@ use AA\Import\Registry;
 use AA\Import\Source\CsvurlSource;
 use AA\Import\Stream;
 use AA\IO\Grabber\CSV;
+use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
 use AA\IO\SourceUnavailable;
 use AA\Later\BatchBudget;
@@ -214,6 +215,44 @@ final class CsvurlSourceTest extends TestCase
     {
         self::assertSame('COLUMNS', self::source()->check($this->context([new MockResponse('')]))->code);
         self::assertSame('COLUMNS', self::source()->checkColumns($this->context([new MockResponse('')]), self::COPIED)->code);
+    }
+
+    /** a mistyped address many servers answer 200 with a page of the site - it would pass as a file of one column */
+    #[DataProvider('webPages')]
+    public function test_check_webPageInPlaceOfTheFile_isRefused(string $body): void
+    {
+        try {
+            self::source()->check($this->context([new MockResponse($body)]));
+            self::fail('SourceRefused expected');
+        } catch (SourceRefused $e) {
+            self::assertSame(['SOURCE', SourceFailure::WEB_PAGE], [$e->reason, $e->detail]);
+        }
+    }
+
+    public static function webPages(): array
+    {
+        return [
+            'doctype'           => ["<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Not found</title>"],
+            'lower case'        => ["<!doctype html><html>"],
+            'html only'         => ["<html>\n<body>Moved</body></html>"],
+            'BOM and a newline' => ["\xEF\xBB\xBF\n  <html lang=\"cs\"><head>"],
+        ];
+    }
+
+    public function test_job_webPageInPlaceOfTheFile_isRefused(): void
+    {
+        $source = self::source();
+        $jobs   = [...$source->jobs(self::stream($source), $this->context([new MockResponse("<!DOCTYPE html>\n<html>")]), null)];
+
+        self::assertRefused(static fn() => $jobs[0]->grabber->prepare(), 'SOURCE');
+    }
+
+    /** only what a browser would take for a page: a column may be named like a tag */
+    public function test_check_columnNamedLikeATag_isAFile(): void
+    {
+        self::assertTrue(self::source()->check($this->context([new MockResponse("<b>Name</b>,Code\nPraha,CZ010\n")]))->ok);
+        self::assertTrue(self::source()->check($this->context([new MockResponse("html,Code\nPraha,CZ010\n")]))->ok);
+        self::assertTrue(self::source()->check($this->context([new MockResponse("<htmlish>,Code\nPraha,CZ010\n")]))->ok);
     }
 
     public function test_check_httpErrorsByTheCommonRule(): void

@@ -9,6 +9,8 @@
 
 namespace AA\IO\Grabber;
 
+use AA\IO\SourceFailure;
+use AA\IO\SourceRefused;
 use AA_Content;
 use AA_Property;
 use AA_Value;
@@ -163,10 +165,15 @@ class CSV extends AbstractGrabber
         return $this->nextRow($this->open()) ?: [];
     }
 
-    /** @return resource the data as a stream */
+    /** @return resource the data as a stream
+     *  @throws SourceRefused a web page in place of the file */
     private function open()
     {
         $data = implode('', $this->getSources());
+        // a mistyped address is often answered 200 with a page of the site; it would read as a file of one column
+        if (preg_match('/^(?:\xEF\xBB\xBF)?\s*<(?:!DOCTYPE\s+html|html[\s>])/i', $data) === 1) {
+            throw new SourceRefused('SOURCE', 'A web page came in place of the CSV file', SourceFailure::WEB_PAGE);
+        }
         // Excel's "CSV UTF-8" starts with a BOM; it would stick to the first column name
         if (str_starts_with($data, "\xEF\xBB\xBF")) {
             $data = substr($data, 3);

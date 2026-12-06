@@ -121,6 +121,7 @@ final class RunView
             SourceFailure::TOO_LARGE    => _m('The answer of the source is too large.'),
             SourceFailure::REDIRECTS    => _m('The source redirected too many times.'),
             SourceFailure::NO_ITEMS     => _m('It is XML, but has none of the records the import reads.'),
+            SourceFailure::WEB_PAGE     => _m('It is a web page, not a CSV file.'),
             default                     => '',
         };
     }

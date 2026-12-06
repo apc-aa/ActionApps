@@ -68,6 +68,21 @@ final class CsvurlSourceRunTest extends TestCase
         self::assertSame([], TestRun::storedValues('headline........'));
     }
 
+    /** a web page in place of the file stops an import at its check and a dry run at its first job - neither reads it as rows */
+    public function test_run_webPageInPlaceOfTheFile_stops(): void
+    {
+        foreach ([false, true] as $dry) {
+            $run = self::startCsv("<!DOCTYPE html>\n<html><body>Not found</body></html>\n", 'run', $dry);
+
+            self::runAll($run->getId());
+
+            self::assertSame(['error', 'SOURCE'], self::errorOf($run->getId()), $dry ? 'dry run' : 'import');
+            self::assertSame('web_page', self::stored((string) $run->getId())['error_detail'] ?? '');
+            self::assertSame([], TestRun::get((string) $run->getId())?->pairs() ?? []);
+            self::assertSame([], TestRun::storedValues('headline........'));
+        }
+    }
+
     /** a dry run needs no key: it reads the columns of the source for a mapping that is not written yet */
     public function test_dryRun_mappingNotWrittenYet_readsTheColumns(): void
     {
