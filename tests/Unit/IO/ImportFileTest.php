@@ -121,6 +121,35 @@ final class ImportFileTest extends TestCase
         self::assertSame([$this->dir . '/' . self::NAME], glob($this->dir . '/*'));
     }
 
+    public function test_storeText_storesUnderAGeneratedName(): void
+    {
+        $GLOBALS['mgettext_lang'] ??= 'en-utf8';   // Files names the file in the charset of the language
+
+        $name = ImportFile::storeText("x;y\n3;4\n", $this->dir, 8);
+
+        self::assertNotNull($name);
+        self::assertNotNull(ImportFile::path($this->dir, $name));
+        self::assertSame("x;y\n3;4\n", ImportFile::read($this->dir, $name));
+    }
+
+    public function test_storeText_tooLong_isNull(): void
+    {
+        $GLOBALS['mgettext_lang'] ??= 'en-utf8';
+
+        self::assertNull(ImportFile::storeText("x;y\n3;4\n", $this->dir, 7));
+        self::assertNull(ImportFile::storeText('x', '', 7), 'no upload directory');
+        self::assertSame([$this->dir . '/' . self::NAME], glob($this->dir . '/*'));
+    }
+
+    public function test_storeText_empty_isNull(): void
+    {
+        $GLOBALS['mgettext_lang'] ??= 'en-utf8';
+
+        self::assertNull(ImportFile::storeText('', $this->dir, 100));
+        self::assertNull(ImportFile::storeText(" \r\n", $this->dir, 100), 'only white space');
+        self::assertSame([$this->dir . '/' . self::NAME], glob($this->dir . '/*'));
+    }
+
     public function test_read_refusesANameThatIsNotGenerated(): void
     {
         self::assertSame("a;b\n1;2\n", ImportFile::read($this->dir, self::NAME));

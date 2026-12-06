@@ -72,6 +72,24 @@ final class ImportFile
         return (self::path($dir, $name) !== null) ? $name : null;
     }
 
+    /**
+     * Stores pasted text in $dir under newName(), as store() an uploaded file.
+     * @return ?string the generated name; null for text of white space only or longer than $maxBytes, or when it cannot be stored
+     */
+    public static function storeText(string $text, string $dir, int $maxBytes): ?string
+    {
+        if ((trim($text) === '') || (strlen($text) > $maxBytes) || ($dir === '')) {
+            return null;
+        }
+        $name = self::newName();
+        if (Files::createFileFromString($text, $dir, $name) === false) {
+            // a write that failed half way leaves the file
+            self::delete($dir, $name);
+            return null;
+        }
+        return (self::path($dir, $name) !== null) ? $name : null;
+    }
+
     /** the content of the import file $name in $dir; null when there is no such file or it cannot be read */
     public static function read(string $dir, string $name): ?string
     {

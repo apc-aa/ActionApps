@@ -148,8 +148,12 @@ final class UploadPage
             return ['gone', ''];
         }
         $file = $files['file'] ?? null;
+        $text = $post['text'] ?? '';
+        if (!is_string($text)) {
+            return ['refused', 'UPLOAD'];
+        }
         try {
-            $r = Service::startUpload($def, is_array($file) ? $file : [], $this->uid);
+            $r = Service::startUpload($def, is_array($file) ? $file : [], $this->uid, $text);
         } catch (Throwable $e) {
             Definition::logError((string) $def->getId(), $e);
             return ['failed', ''];
@@ -265,7 +269,7 @@ final class UploadPage
 
     /** the form that uploads a file into import $def: the token of the slice, the import, $picker -
      *  the choice among the imports, where there is one - the file input limited to what the source
-     *  reads, and the button */
+     *  reads, the text area for its pasted content, and the button */
     private static function uploadFormHtml(Definition $def, string $picker = ''): string
     {
         $slice = strtolower((string) $def->getOwnerId());
@@ -283,7 +287,10 @@ final class UploadPage
             . $picker
             // the id is unique on a page: a page shows one upload form
             . '<label class="aa-import-label" for="aa-import-file">' . _m('File') . '</label>'
-            . '<div><input' . htmlattr(['type' => 'file', 'id' => 'aa-import-file', 'name' => 'file', 'required' => 'required'] + (($accept === '') ? [] : ['accept' => $accept])) . '></div>'
+            // not required: either the file or the text, the server tells which came
+            . '<div><input' . htmlattr(['type' => 'file', 'id' => 'aa-import-file', 'name' => 'file'] + (($accept === '') ? [] : ['accept' => $accept])) . '></div>'
+            . '<label class="aa-import-label" for="aa-import-text">' . _m('or paste the content of the file') . '</label>'
+            . '<div><textarea' . htmlattr(['id' => 'aa-import-text', 'name' => 'text', 'rows' => '6', 'cols' => '60', 'spellcheck' => 'false']) . '></textarea></div>'
             . '<div class="aa-import-go">' . DetailPage::button(_m('Import the file'), '', ['class' => 'aa-once btn-primary']) . '</div>'
             . '</form>';
     }

@@ -102,11 +102,12 @@ final class Service
      * Queues a run of the file $file uploaded into the definition $d of the slice $d belongs to - for
      * whoever may upload into the slice (Definition::mayUpload()), even with the definition switched
      * off. The file is stored under a generated name the run carries; a refused start deletes it.
+     * Instead of the file the user may paste its content as $text - one of the two, never both.
      * A run in error or hanging is ended and replaced, as by a planned start. Refusals are not
      * logged - the page shows them.
-     * @param array<mixed> $file an entry of $_FILES
+     * @param array<mixed> $file an entry of $_FILES; [] or one without a file chosen = none
      */
-    public static function startUpload(Definition $d, array $file, string $user): StartResult
+    public static function startUpload(Definition $d, array $file, string $user, string $text = ''): StartResult
     {
         $id    = (string) $d->getId();
         $slice = strtolower((string) $d->getOwnerId());
@@ -130,7 +131,12 @@ final class Service
             // what runs in error or deleted imports left, a week old
             Files::deleteTmpFiles(ImportFile::PREFIX, AA_Slice::getModule($slice));
         }
-        $name = ImportFile::store($file, $dir, $maxBytes);
+        $hasFile = ($file !== []) && (($file['error'] ?? null) !== UPLOAD_ERR_NO_FILE);
+        $hasText = (trim($text) !== '');
+        if ($hasFile === $hasText) {
+            return new StartResult('invalid', reason: 'UPLOAD');
+        }
+        $name = $hasFile ? ImportFile::store($file, $dir, $maxBytes) : ImportFile::storeText($text, $dir, $maxBytes);
         return ($name === null) ? new StartResult('invalid', reason: 'UPLOAD') : self::startStored($d, $name, $user);
     }
 

@@ -254,6 +254,7 @@
 .aa-import-upload input[type="file"]::before { content: none; }
 .aa-import-upload input[type="file"]::file-selector-button { margin-right: 0.8em; padding: 5px 12px; border: 1px solid rgb(26 4 4 / 30%); background: var(--clr-body); color: var(--clr-text-accent); font: inherit; cursor: pointer; }
 .aa-import-upload input[type="file"]::file-selector-button:hover { background: var(--clr-basic); color: var(--clr-dark); }
+.aa-import-upload textarea { box-sizing: border-box; width: 100%; margin: 0; font-family: monospace; }
 .aa-import-result .aa-import-health { margin-top: 0; }
 .aa-import-result .aa-import-counts dd { font-weight: 400; }
 .aa-import-next { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 1em 0 0; }

@@ -1028,7 +1028,7 @@ final class DetailPage
             'NO_VERSIONS'    => _m('The import source cannot tell whether its data changed, so there is no state of it to record.'),
             'NEEDS_FILE'     => _m('This import reads an uploaded file, so it starts only when a file is uploaded.'),
             'NOT_UPLOADABLE' => _m('This import does not read an uploaded file.'),
-            'UPLOAD'         => _m('The file did not arrive whole, is empty or is too large.'),
+            'UPLOAD'         => _m('The file or the pasted text did not arrive whole, is empty or is too large. Send one of the two, not both.'),
             'NO_UPLOAD'      => _m('The uploaded file of the run is missing.'),
             'FILE'           => _m('The uploaded file is not in the format this import reads.'),
             default          => _m('The import source refused: %1', [$code]),

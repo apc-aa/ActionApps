@@ -612,6 +612,49 @@ final class ServiceTest extends TestCase
         $this->assertSame([], self::runIds());
     }
 
+    /** pasted text is the other form of the file: stored the same way, the run reads it */
+    public function test_startUpload_text_runsLikeAFile(): void
+    {
+        $def = self::uploadDefinition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $GLOBALS['mgettext_lang'] = 'en-utf8';   // Files names the file in the charset of the language
+
+        $r = Service::startUpload($def, self::file(['error' => UPLOAD_ERR_NO_FILE, 'size' => 0, 'tmp_name' => '']), AuthGetUid(), "a;b\n1;2");
+
+        $this->assertSame('queued', $r->code);
+        $run = self::stored($r->runId);
+        $this->assertSame([Run::UPLOAD, 'running'], [$run['trigger'], $run['state']]);
+        $this->assertSame([ImportFile::dirOf(self::SLICE) . '/' . $run['upload']], self::storedFiles());
+        $this->assertSame("a;b\n1;2", ImportFile::read(ImportFile::dirOf(self::SLICE), $run['upload']));
+
+        $this->assertSame(['invalid', 'UPLOAD'], self::codeOf(Service::startUpload($def, [], AuthGetUid(), str_repeat('x', \FileSource::$maxBytes + 1))), 'the cap of the file');
+        $this->assertCount(1, self::storedFiles());
+    }
+
+    /** one or the other - the page does not guess which the user meant */
+    public function test_startUpload_fileAndText_isRefused(): void
+    {
+        $def = self::uploadDefinition();
+        $GLOBALS['mgettext_lang'] = 'en-utf8';
+
+        $this->assertSame(['invalid', 'UPLOAD'], self::codeOf(Service::startUpload($def, self::file(), AuthGetUid(), 'a;b')));
+        $this->assertSame(['invalid', 'UPLOAD'], self::codeOf(Service::startUpload($def, self::file(['error' => UPLOAD_ERR_INI_SIZE, 'size' => 0]), AuthGetUid(), 'a;b')), 'a file too large for PHP is still a file');
+        $this->assertSame([], self::runIds());
+        $this->assertSame([], self::storedFiles());
+    }
+
+    public function test_startUpload_neither_isRefused(): void
+    {
+        $def = self::uploadDefinition();
+        $GLOBALS['mgettext_lang'] = 'en-utf8';
+
+        foreach (['nothing' => [[], ''], 'no file chosen' => [self::file(['error' => UPLOAD_ERR_NO_FILE, 'size' => 0, 'tmp_name' => '']), ''], 'white space' => [[], " \n"]] as $case => [$file, $text]) {
+            $this->assertSame(['invalid', 'UPLOAD'], self::codeOf(Service::startUpload($def, $file, AuthGetUid(), $text)), $case);
+        }
+        $this->assertSame([], self::runIds());
+        $this->assertSame([], self::storedFiles());
+    }
+
     /** the file is stored before the start decides; a refusal, or a start that throws, takes it away */
     public function test_startUpload_refusal_deletesTheStoredFile(): void
     {

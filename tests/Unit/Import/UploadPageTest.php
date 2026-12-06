@@ -170,6 +170,20 @@ final class UploadPageTest extends TestCase
         $this->assertStringNotContainsString('Fed by a file<', $html);
     }
 
+    /** the content can be pasted instead of a file; the server decides which of the two came */
+    public function test_formHtml_offersTheTextarea(): void
+    {
+        self::definition();
+
+        $html = self::page()->formHtml();
+
+        $this->assertMatchesRegularExpression('~<textarea[^>]*name="text"~', $html);
+        $this->assertMatchesRegularExpression('~<label[^>]*for="aa-import-text"~', $html);
+        $this->assertMatchesRegularExpression('~<input[^>]*type="file"~', $html);
+        $this->assertDoesNotMatchRegularExpression('~<input[^>]*type="file"[^>]*required~', $html, 'the file is no longer the only way');
+        $this->assertMatchesRegularExpression('~<textarea[^>]*name="text"~', UploadPage::formOf(self::definition(), AuthGetUid()), 'in the detail of the import too');
+    }
+
     public function test_formHtml_escapesTheImporterName(): void
     {
         self::definition([], self::DEF, self::SLICE, self::FILE, '<b>ČTK</b> {user:password}');
@@ -263,9 +277,43 @@ final class UploadPageTest extends TestCase
         $url = $page->afterPost($outcome);
         $this->assertStringContainsString('se_dataimports.php', $url);
         $this->assertStringContainsString('imp=' . self::DEF, $url);
-        $this->assertStringContainsString('The file did not arrive whole, is empty or is too large.', $page->outcomeOnceHtml());
+        $this->assertStringContainsString('The file or the pasted text did not arrive whole, is empty or is too large.', $page->outcomeOnceHtml());
         $this->assertSame('', $page->outcomeOnceHtml(), 'once');
         $this->assertSame([], self::runIds());
+    }
+
+    /** pasted text is sent like a file: only with the token of the slice */
+    public function test_handle_textPost_needsTheToken(): void
+    {
+        self::definition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $GLOBALS['mgettext_lang'] ??= 'en-utf8';   // Files names the file in the charset of the language
+        $noFile = ['file' => self::file(['error' => UPLOAD_ERR_NO_FILE, 'size' => 0, 'tmp_name' => ''])];
+        $page   = self::page();
+
+        $this->assertSame(['expired', ''], $page->handle(['action' => 'upload', 'imp' => self::DEF, 'token' => 'x', 'text' => 'a;b'], $noFile, self::POST));
+        $this->assertSame([], self::runIds());
+
+        $outcome = $page->handle(self::post() + ['text' => 'a;b'], $noFile, self::POST);
+
+        $this->assertSame('queued', $outcome[0]);
+        $this->assertSame([$outcome[1]], self::runIds());
+        $this->assertSame(['refused', 'UPLOAD'], $page->handle(self::post() + ['text' => ['a;b']], [], self::POST), 'not a text');
+    }
+
+    /** a body over post_max_size arrives as an empty POST - too large, not an expired form */
+    public function test_handle_textOverPostMaxSize_saysTooBig(): void
+    {
+        self::definition();
+        $page = self::page();
+
+        $outcome = $page->handle([], [], self::POST + ['CONTENT_LENGTH' => '90000000']);
+
+        $this->assertSame(['refused', 'UPLOAD'], $outcome);
+        $shown = self::shown($page, $outcome);
+        $this->assertStringContainsString('The file or the pasted text', $shown);
+        $this->assertStringContainsString('too large', $shown);
+        $this->assertStringNotContainsString('expired', $shown);
     }
 
     /** only a file PHP received in the request is taken */
