@@ -131,10 +131,10 @@ class CronFallback
     }
 
     /** Takes the stamp of fireNow(): when its task was queued; null when nobody asked - or when the
-     *  stamp cannot be removed, as it would open the gate to every request from then on. */
-    private static function takeAsked(): ?int
+     *  stamp cannot be removed, as it would open the gate to every request from then on.
+     *  @param string $file the stamp; a parameter for the tests only */
+    public static function takeAsked(string $file): ?int
     {
-        $file = self::nowFile();
         clearstatcache(true, $file);
         $queued_at = @filemtime($file);
         return (($queued_at !== false) && @unlink($file)) ? $queued_at : null;
@@ -202,7 +202,7 @@ class CronFallback
         try {
             // Anti-DoS: the gate is re-checked under runQueue()'s lock - covers concurrent callers in the open window.
             Toexecute::runQueue(null, static function () use ($lock_file): bool {
-                $asked = self::takeAsked();
+                $asked = self::takeAsked(self::nowFile());
                 if ($asked !== null) {
                     $due = self::dueAt($asked, time());
                     if (microtime(true) < $due) {

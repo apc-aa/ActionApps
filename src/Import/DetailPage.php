@@ -1753,11 +1753,14 @@ final class DetailPage
     private static function nextStep(string $code, string $detail = '', bool $over = false): string
     {
         if (($code === 'SOURCE') && ($detail !== '')) {
-            // the address is wrong, moved or gone (a page instead of the data, too); other answers (too large, 1xx) have no advice of their own.
-            // Not "then Continue": the save of a new address ends the run
-            return ((preg_match('/^(?:http:[34][0-9]{2}|xml_[0-9]+(?::[0-9]+)?)$/D', $detail) === 1) || in_array($detail, [TransportException::ADDRESS, SourceFailure::REDIRECTS, SourceFailure::WEB_PAGE], true))
+            // the address is wrong, moved or gone (a page instead of the data, too); other answers (too large, 1xx) have no advice of their own
+            if ((preg_match('/^(?:http:[34][0-9]{2}|xml_[0-9]+(?::[0-9]+)?)$/D', $detail) !== 1) && !in_array($detail, [TransportException::ADDRESS, SourceFailure::REDIRECTS, SourceFailure::WEB_PAGE], true)) {
+                return '';
+            }
+            // a run that stands refuses a new start, and the save of another address ends it
+            return $over
                 ? _m('Check the address of the source in its settings, then start again.')
-                : '';
+                : _m('Check the address of the source in its settings. If it is right, Continue the run later; if not, correct it - the save ends this run - and start again.');
         }
         if ($over) {
             $ended = match ($code) {

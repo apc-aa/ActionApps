@@ -39,6 +39,39 @@ final class CronFallbackTest extends TestCase
         $this->assertEqualsWithDelta(1001.1, CronFallback::dueAt(5000, 1000), 0.001, 'a stamp of a clock ahead does not hold the runner');
     }
 
+    /** the stamp of fireNow() opens the gate once: taken, it is gone */
+    public function test_takeAsked_takesTheStampOnce(): void
+    {
+        $file = sys_get_temp_dir() . '/aa-cron-fallback-test-' . bin2hex(random_bytes(6));
+        $this->assertNull(CronFallback::takeAsked($file), 'nobody asked');
+
+        touch($file, 1000);
+        $this->assertSame(1000, CronFallback::takeAsked($file));
+        $this->assertFileDoesNotExist($file);
+        $this->assertNull(CronFallback::takeAsked($file), 'once');
+    }
+
+    /** a stamp nobody can remove must not open the gate to every request */
+    public function test_takeAsked_stampThatCannotBeRemoved_isIgnored(): void
+    {
+        if (function_exists('posix_geteuid') && (posix_geteuid() === 0)) {
+            $this->markTestSkipped('root removes a file from a read-only directory');
+        }
+        $dir  = sys_get_temp_dir() . '/aa-cron-fallback-test-' . bin2hex(random_bytes(6));
+        $file = $dir . '/stamp';
+        mkdir($dir);
+        touch($file, 1000);
+        chmod($dir, 0o555);
+        try {
+            $this->assertNull(@CronFallback::takeAsked($file));
+            $this->assertFileExists($file);
+        } finally {
+            chmod($dir, 0o755);
+            unlink($file);
+            rmdir($dir);
+        }
+    }
+
     #[DataProvider('shotStamps')]
     public function test_isShotDue_never_blocks_for_good(int|false $stamp, bool $due): void
     {

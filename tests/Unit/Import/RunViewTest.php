@@ -68,6 +68,11 @@ final class RunViewTest extends TestCase
         self::assertSame('', RunView::detailText('xml_1234567890'), 'outside the stored set: says nothing');
         self::assertSame('The source did not answer with the data. It is not valid XML: the first error is on line 1.', DetailPage::failureText('SOURCE', 'xml_1'));
         self::assertSame('The source did not answer with the data. It is a web page, not a data file.', DetailPage::failureText('SOURCE', 'web_page'));
+        // a run that stands refuses a new start: its advice keeps Continue; an ended one has none to press
+        $error = ['code' => 'SOURCE', 'where' => '', 'detail' => 'web_page'];
+        self::assertStringContainsString('If it is right, Continue the run later', DetailPage::runErrorHtml($error));
+        self::assertStringContainsString('in its settings, then start again.', DetailPage::runErrorHtml($error, false, true, '', true));
+        self::assertStringNotContainsString('Continue', DetailPage::runErrorHtml($error, false, true, '', true));
         self::assertSame('The uploaded file is not in the format this import reads. It is not valid XML: the first error is on line 3, column 15.', DetailPage::failureText('FILE', 'xml_3:15'));
     }
 
