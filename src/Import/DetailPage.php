@@ -274,6 +274,10 @@ final class DetailPage
             // a check that failed stored nothing to go on with: it is over and said so, not a run in the
             // way of the next save or start until someone ends it
             Service::endFailedCheck($this->started, $this->uid);
+            if ($wait === null) {
+                // answered here: nothing of it is left to the queue
+                Service::waitsNoMore();
+            }
         } catch (Throwable $e) {
             // the run is queued - the queue goes on with it
             Definition::logError($this->id(), $e);
@@ -763,8 +767,7 @@ final class DetailPage
             // what to do about the run that stands is said with it, above; a run long closed has nothing to do
             $failure = ($isOpen && ($run->state() === Run::ERROR))
                 ? self::runErrorHtml($p['error'] ?? null, false, false, _m('The run is stopped; decide about it above, in "The stopped run".'))
-                // an ended run has nothing to continue: what to do about its error would send to a button that is not there
-                : self::runErrorHtml($p['error'] ?? null, ($p['role'] ?? '') === 'active', $run->state() !== Run::ENDED);
+                : self::runErrorHtml($p['error'] ?? null, ($p['role'] ?? '') === 'active', true, '', $run->state() === Run::ENDED);
             $more    = $failure . self::itemErrorsHtml($errors, (string) $run->getId(), false, $this->hasManyStreams()) . self::emptyKeysHtml($run->emptyKeys(), (string) $run->getId(), $this->hasManyStreams()) . self::filterKeptNoneHtml((int) ($p['warnings'][Run::FILTER_KEPT_NONE] ?? 0)) . self::sourceCycleHtml((int) ($p['warnings'][Run::SOURCE_CYCLE] ?? 0)) . self::remarksHtml($run->remarks(), $p['warnings'][Run::REMARK] ?? [], (string) $run->getId()) . (($samples || ($run->isDry() && ($run->state() === Run::DONE))) ? self::samplesHtml($samples, (string) $run->getId()) : '');
             if ($more !== '') {
                 $html .= '<tr class="aa-import-run-more"' . ($isOpen ? ' data-open' : '') . '><td colspan="' . count($names) . '">' . $more . '</td></tr>';
@@ -1334,7 +1337,7 @@ final class DetailPage
             // when it read them (the source answered, only the columns of the mapping are not there)
             $pairs = $run->pairs();
             if (self::checkOutcome($run) === false) {
-                $html .= self::runErrorHtml($this->progressOf($run)['error'] ?? null, false, $run->state() !== Run::ENDED);
+                $html .= self::runErrorHtml($this->progressOf($run)['error'] ?? null, false, true, '', $run->state() === Run::ENDED);
             }
             if ($pairs) {
                 $html .= '<p>' . safe(self::rowsText($run)) . ' ' . _m('Its columns and first rows:') . '</p>' . self::sampleRowsHtml($pairs)
@@ -1724,8 +1727,9 @@ final class DetailPage
      *  for the log. A run that still tries again shows why its last try failed, with nothing to do yet.
      *  @param ?array{code: string, where: string, detail?: string} $error
      *  @param bool $todo with what to do - not for whoever has none of the actions it names
-     *  @param string $advice what to do, in place of the advice for the error; plain text */
-    public static function runErrorHtml(?array $error, bool $retrying = false, bool $todo = true, string $advice = ''): string
+     *  @param string $advice what to do, in place of the advice for the error; plain text
+     *  @param bool $over the run is ended: the advice names none of its buttons (Continue, End) */
+    public static function runErrorHtml(?array $error, bool $retrying = false, bool $todo = true, string $advice = '', bool $over = false): string
     {
         if ($error === null) {
             return '';
@@ -1735,7 +1739,7 @@ final class DetailPage
         $todo    = match (true) {
             $advice !== ''       => $advice,
             $retrying || !$todo  => '',
-            default              => self::nextStep($error['code'], $detail),
+            default              => self::nextStep($error['code'], $detail, $over),
         };
         return '<div class="aa-import-fail"><p>' . RunView::markHtml('error') . ' <strong>' . ($retrying ? _m('Last try failed:') : _m('Error:')) . '</strong> ' . safe($message)
             . (($error['where'] === '') ? '' : ' <span class="aa-import-where">' . _m('At: %1', ['<code>' . safe($error['where']) . '</code>']) . '</span>')
@@ -1744,14 +1748,28 @@ final class DetailPage
             . '</div>';
     }
 
-    /** the next step for an error code the source or the run throws; '' when none is known */
-    private static function nextStep(string $code, string $detail = ''): string
+    /** the next step for an error code the source or the run throws; '' when none is known
+     *  @param bool $over the run is ended - nothing of it to continue or to end */
+    private static function nextStep(string $code, string $detail = '', bool $over = false): string
     {
         if (($code === 'SOURCE') && ($detail !== '')) {
-            // the address is wrong, moved or gone (a page instead of the data, too); other answers (too large, 1xx) have no advice of their own
+            // the address is wrong, moved or gone (a page instead of the data, too); other answers (too large, 1xx) have no advice of their own.
+            // Not "then Continue": the save of a new address ends the run
             return ((preg_match('/^(?:http:[34][0-9]{2}|xml_[0-9]+(?::[0-9]+)?)$/D', $detail) === 1) || in_array($detail, [TransportException::ADDRESS, SourceFailure::REDIRECTS, SourceFailure::WEB_PAGE], true))
-                ? _m('Check the address of the source in its settings, then Continue or End the run.')
+                ? _m('Check the address of the source in its settings, then start again.')
                 : '';
+        }
+        if ($over) {
+            $ended = match ($code) {
+                'COLUMNS'   => _m('If the file was wrong, fix it. If the columns are named wrongly here, correct them in Mapping.'),
+                'TRANSPORT' => _m('The source could not be reached. Check its address in the settings; if it is right, try again later.'),
+                'SOURCE'    => _m('Look the failure up in the log of import failures.'),
+                Run::COMMIT => '',
+                default     => null,
+            };
+            if ($ended !== null) {
+                return $ended;
+            }
         }
         return match ($code) {
             'COLUMNS'       => _m('If the file was wrong, fix it and Continue. If the columns are named wrongly here, End the run, correct them in Mapping, and run the import again.'),

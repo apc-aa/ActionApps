@@ -1375,6 +1375,7 @@ final class DetailPageTest extends TestCase
         $shown = self::page()->outcomeOnceHtml();
         $this->assertStringContainsString('The source was checked: it works.', $shown);
         $this->assertStringNotContainsString('queued', $shown);
+        $this->assertFalse(Service::hurryQueue(), 'answered in the page - nothing waits for the queue');
         $this->assertSame('', self::page()->outcomeOnceHtml(), 'once');
     }
 
@@ -1443,9 +1444,11 @@ final class DetailPageTest extends TestCase
         $check = $fresh->checkHtml(time());
         $this->assertStringContainsString('aa-import-fail', $check);
         $this->assertStringContainsString('Failed', $check);
-        // the check is over: no advice that sends to its Continue
-        $this->assertStringNotContainsString('aa-import-todo', $check);
-        $this->assertStringNotContainsString('aa-import-todo', $fresh->pageHtml(time(), []));
+        // the check is over: the advice stays, without a Continue it does not have
+        $this->assertStringContainsString('Check the address of the source in its settings, then start again.', self::text($check));
+        $this->assertStringNotContainsString('Continue', self::text($check));
+        $this->assertStringNotContainsString('Continue', self::text($fresh->runsHtml(time())));
+        $this->assertFalse(Service::hurryQueue(), 'answered in the page - nothing waits for the queue');
         $this->assertFalse(self::buttons($check)['check']['disabled']);
         $this->assertStringNotContainsString('data-aa-confirm="Save', $fresh->pageHtml(time(), ['tab' => 'source']), 'no run is open for the save to end');
     }

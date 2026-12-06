@@ -37,6 +37,8 @@ namespace AA\Later;
  * fallback automatically.
  * The shot stamp (SHOT_FILENAME) only throttles how often requests fire the
  * runner; it never gates the run itself, so it needs no cleanup.
+ * The stamp of fireNow() (NOW_FILENAME) opens the gate once, out of turn; the
+ * run it asked for removes it.
  *
  * @package AA\Later
  */
@@ -45,6 +47,9 @@ class CronFallback
     private const DEFAULT_INTERVAL = 120;
     private const LOCK_FILENAME    = 'cron-fallback.lock';
     private const SHOT_FILENAME    = 'cron-fallback.shot';
+    private const NOW_FILENAME     = 'cron-fallback.now';
+    /** a task is due a second after it was queued (Toexecute::execute()); the rest covers the clocks of two web nodes a little apart */
+    private const DUE_AFTER        = 1.1;
     private const CONNECT_TIMEOUT  = 0.3;
 
     public static function lockFile(): string
@@ -55,6 +60,11 @@ class CronFallback
     private static function shotFile(): string
     {
         return constant('IMG_UPLOAD_PATH') . self::SHOT_FILENAME;
+    }
+
+    private static function nowFile(): string
+    {
+        return constant('IMG_UPLOAD_PATH') . self::NOW_FILENAME;
     }
 
     public static function isDisabled(): bool
@@ -97,27 +107,37 @@ class CronFallback
     }
 
     /** Asks for a queue run now, not at the next round - for a task someone started by hand and
-     *  waits for (minutes, where only page visits run the queue). It only opens the gate and fires
-     *  the runner: the run stays single-flight and closes the gate again as it starts. Does nothing
-     *  where the fallback is switched off - there OS cron runs the queue.
-     * @param int $queued_at when the task was queued (time()): it is due a second later
-     *                       (Toexecute::execute()), and a runner that comes before finds nothing to do
+     *  waits for (minutes, where only page visits run the queue). It leaves a stamp and fires the
+     *  runner; the stamp opens the runner's gate once (runDeferred()), so the run stays single-flight
+     *  and a request to the runner alone still opens nothing. Does nothing where the fallback is
+     *  switched off - there OS cron runs the queue.
+     * @param int $queued_at when the task was queued (time()) - the runner waits till it is due
      */
     public static function fireNow(int $queued_at): void
     {
         if (self::isDisabled() || (PHP_SAPI === 'cli')) {
             return;
         }
-        // the margin covers the clocks of two web nodes a little apart
-        $due = min($queued_at, time()) + 1.1;
-        if (microtime(true) < $due) {
-            @time_sleep_until($due);
+        if (@touch(self::nowFile(), $queued_at)) {
+            self::fireAsyncRunner();
         }
-        $now = time();
-        @touch(self::lockFile(), $now - 2 * self::interval());
-        // the page after this request must not fire a second runner
-        @touch(self::shotFile(), $now);
-        self::fireAsyncRunner();
+    }
+
+    /** When the run fireNow() asked for may start: once its task is due - a runner that came before
+     *  would find nothing to do. Never later than DUE_AFTER from $now, whatever clock stamped it. */
+    public static function dueAt(int $queued_at, int $now): float
+    {
+        return min($queued_at, $now) + self::DUE_AFTER;
+    }
+
+    /** Takes the stamp of fireNow(): when its task was queued; null when nobody asked - or when the
+     *  stamp cannot be removed, as it would open the gate to every request from then on. */
+    private static function takeAsked(): ?int
+    {
+        $file = self::nowFile();
+        clearstatcache(true, $file);
+        $queued_at = @filemtime($file);
+        return (($queued_at !== false) && @unlink($file)) ? $queued_at : null;
     }
 
     /** May a request fire the runner, given the mtime of the last shot?
@@ -182,6 +202,14 @@ class CronFallback
         try {
             // Anti-DoS: the gate is re-checked under runQueue()'s lock - covers concurrent callers in the open window.
             Toexecute::runQueue(null, static function () use ($lock_file): bool {
+                $asked = self::takeAsked();
+                if ($asked !== null) {
+                    $due = self::dueAt($asked, time());
+                    if (microtime(true) < $due) {
+                        @time_sleep_until($due);
+                    }
+                    return true;
+                }
                 clearstatcache(true, $lock_file);
                 return (time() - (int) filemtime($lock_file)) >= self::interval();
             });

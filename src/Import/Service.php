@@ -71,11 +71,16 @@ final class Service
         if (($trigger !== 'manual') && ($r->code === 'invalid') && ($r->reason !== 'SOURCE')) {
             LogOnce::daily(Definition::ERROR_EVENT, 'Import_' . $d->getId(), '#' . $d->getId() . ' ' . $r->reason);
         }
-        // a check takes its steps in the page that asked for it (DetailPage::stepStarted()), not in the queue
-        if (($trigger === 'manual') && ($r->code === 'queued') && ($mode !== 'check')) {
+        if (($trigger === 'manual') && ($r->code === 'queued')) {
             self::$waits = time();
         }
         return $r;
+    }
+
+    /** the run this request started is over already - its page took its steps itself (a check of the source) */
+    public static function waitsNoMore(): void
+    {
+        self::$waits = null;
     }
 
     /** Whoever started or continued a run by hand waits for it: the queue is asked to run now, not

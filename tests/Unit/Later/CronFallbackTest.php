@@ -31,6 +31,14 @@ final class CronFallbackTest extends TestCase
         ];
     }
 
+    /** the runner waits till the task it was fired for is due, and never long */
+    public function test_dueAt_aSecondAfterTheTaskWasQueued(): void
+    {
+        $this->assertEqualsWithDelta(1001.1, CronFallback::dueAt(1000, 1000), 0.001, 'queued this second');
+        $this->assertEqualsWithDelta(991.1, CronFallback::dueAt(990, 1000), 0.001, 'queued long ago: due already');
+        $this->assertEqualsWithDelta(1001.1, CronFallback::dueAt(5000, 1000), 0.001, 'a stamp of a clock ahead does not hold the runner');
+    }
+
     #[DataProvider('shotStamps')]
     public function test_isShotDue_never_blocks_for_good(int|false $stamp, bool $due): void
     {

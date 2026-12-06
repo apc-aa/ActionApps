@@ -154,7 +154,12 @@ final class CsvurlSource extends AbstractSource implements ColumnsCheckable, Map
     {
         $answer  = $ctx->http()->request('GET', $this->url());
         $failure = SourceFailure::forStatus($answer->status, 'HTTP ' . $answer->status . ' from the CSV file');
-        return is_null($failure) ? $answer->body : throw $failure;
+        if (!is_null($failure)) {
+            throw $failure;
+        }
+        // also for probe(): the hash of a page must not become the version of the file
+        CSV::refuseWebPage($answer->body);
+        return $answer->body;
     }
 
     private function url(): string

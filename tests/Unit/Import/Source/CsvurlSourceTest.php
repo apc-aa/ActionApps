@@ -236,6 +236,9 @@ final class CsvurlSourceTest extends TestCase
             'lower case'        => ["<!doctype html><html>"],
             'html only'         => ["<html>\n<body>Moved</body></html>"],
             'BOM and a newline' => ["\xEF\xBB\xBF\n  <html lang=\"cs\"><head>"],
+            'XHTML'             => ["<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\">"],
+            'after comments'    => ["<!-- cached -->\n<!-- 12:00 -->\n<!DOCTYPE html>"],
+            'head only'         => ["<head>\n<title>404</title>"],
         ];
     }
 
@@ -247,12 +250,21 @@ final class CsvurlSourceTest extends TestCase
         self::assertRefused(static fn() => $jobs[0]->grabber->prepare(), 'SOURCE');
     }
 
+    /** the hash of a page must not become the version a later run finds unchanged */
+    public function test_probe_webPageInPlaceOfTheFile_isRefused(): void
+    {
+        $source = self::source();
+
+        self::assertRefused(fn() => $source->probe(self::stream($source), $this->context([new MockResponse("<!DOCTYPE html>\n<html>")]), null), 'SOURCE');
+    }
+
     /** only what a browser would take for a page: a column may be named like a tag */
     public function test_check_columnNamedLikeATag_isAFile(): void
     {
         self::assertTrue(self::source()->check($this->context([new MockResponse("<b>Name</b>,Code\nPraha,CZ010\n")]))->ok);
         self::assertTrue(self::source()->check($this->context([new MockResponse("html,Code\nPraha,CZ010\n")]))->ok);
         self::assertTrue(self::source()->check($this->context([new MockResponse("<htmlish>,Code\nPraha,CZ010\n")]))->ok);
+        self::assertTrue(self::source()->check($this->context([new MockResponse("<!-- export -->,Code\nPraha,CZ010\n")]))->ok);
     }
 
     public function test_check_httpErrorsByTheCommonRule(): void

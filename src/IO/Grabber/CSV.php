@@ -165,15 +165,22 @@ class CSV extends AbstractGrabber
         return $this->nextRow($this->open()) ?: [];
     }
 
+    /** A mistyped address is often answered 200 with a page of the site; it would read as a file of
+     *  one column. Told by how a page starts - maybe after an XML prolog or comments.
+     *  @throws SourceRefused */
+    public static function refuseWebPage(string $data): void
+    {
+        if (preg_match('/^(?:\xEF\xBB\xBF)?\s*(?:<\?xml[^>]*\?>\s*)?(?:<!--.*?-->\s*)*<(?:!DOCTYPE\s+html|html|head|body)[\s>]/is', substr($data, 0, 4096)) === 1) {
+            throw new SourceRefused('SOURCE', 'A web page came in place of the data file', SourceFailure::WEB_PAGE);
+        }
+    }
+
     /** @return resource the data as a stream
      *  @throws SourceRefused a web page in place of the file */
     private function open()
     {
         $data = implode('', $this->getSources());
-        // a mistyped address is often answered 200 with a page of the site; it would read as a file of one column
-        if (preg_match('/^(?:\xEF\xBB\xBF)?\s*<(?:!DOCTYPE\s+html|html[\s>])/i', $data) === 1) {
-            throw new SourceRefused('SOURCE', 'A web page came in place of the CSV file', SourceFailure::WEB_PAGE);
-        }
+        self::refuseWebPage($data);
         // Excel's "CSV UTF-8" starts with a BOM; it would stick to the first column name
         if (str_starts_with($data, "\xEF\xBB\xBF")) {
             $data = substr($data, 3);

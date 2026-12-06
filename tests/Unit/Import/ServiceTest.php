@@ -899,7 +899,7 @@ final class ServiceTest extends TestCase
 
     // ------------------------------------------------------------ resume(), end()
 
-    /** whoever started a dry run or an import by hand waits for the queue; a check is stepped by its page, a plan waits for nobody */
+    /** whoever started a run by hand waits for the queue - unless the page answered it itself; a plan waits for nobody */
     public function test_hurryQueue_onlyAfterARunSomeoneWaitsFor(): void
     {
         Service::hurryQueue();   // nothing left of another test
@@ -910,8 +910,13 @@ final class ServiceTest extends TestCase
 
         $check = Service::start($def, 'check', [], 'manual', AuthGetUid());
         $this->assertSame('queued', $check->code);
-        $this->assertFalse(Service::hurryQueue(), 'a check takes its steps in the page');
+        Service::waitsNoMore();
+        $this->assertFalse(Service::hurryQueue(), 'a check its page took the steps of');
         Service::end($check->runId, AuthGetUid());
+
+        $long = Service::start($def, 'check', [], 'manual', AuthGetUid());
+        $this->assertTrue(Service::hurryQueue(), 'a check the page left to the queue');
+        Service::end($long->runId, AuthGetUid());
 
         $plan = Service::start($def, 'run', [], 'plan:' . self::TASK, 'uid-9');
         $this->assertSame('queued', $plan->code);
