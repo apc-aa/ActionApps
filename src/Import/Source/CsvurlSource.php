@@ -37,12 +37,6 @@ final class CsvurlSource extends AbstractSource implements ColumnsCheckable, Map
      */
     private const URL = '~^https?://[^\/?#@\s]+([\/?#]\S*)?(?![\s\S])~';
 
-    /**
-     * \t as the grabber takes a tab, or one printable ASCII character - but the quote that encloses the
-     * values and the backslash that escapes in them. A space alone is a blank setting: the comma.
-     */
-    private const DELIMITER = '/^(\\\\t|[!#-\[\]-~])(?![\s\S])/';
-
     private function __construct(private readonly string $url, private readonly string $delimiter) {}
 
     public static function name(): string
@@ -59,22 +53,8 @@ final class CsvurlSource extends AbstractSource implements ColumnsCheckable, Map
     {
         return [
             'url'        => new AA_Property('url', _m('URL of the file'), 'string', false, true, ['regexp', ['pattern' => self::URL]], true, _m('http or https only, on a public address, without a user name and password'), '', 'https://example.org/data.csv'),
-            'delimiter'  => self::delimiterProperty(),
+            'delimiter'  => CsvSettings::delimiter(),
         ];
-    }
-
-    /**
-     * The delimiters of the CSV grabber are presets of a text field, so another character can be typed
-     * - one byte, fgetcsv() takes no other, and not the quote that encloses the values. A blank one is
-     * shown as the comma it is read as.
-     */
-    private static function delimiterProperty(): AA_Property
-    {
-        $presets  = array_diff_key((array) CSV::getClassProperties()['delimiter']->getConstants(), ['' => true]);
-        $property = new AA_Property('delimiter', _m('Delimiter of fields'), 'string', false, true, ['enum', $presets], false, _m('One character; write \t for a tab. The list offers the usual ones.'));
-        // after the presets: as an enum they would refuse a typed character
-        $property->setValidator(['regexp', ['pattern' => self::DELIMITER, 'maxlength' => 2]]);
-        return $property->setDefault(',');
     }
 
     /** Validated here again - stored settings reach a run without the form. A required setting left
