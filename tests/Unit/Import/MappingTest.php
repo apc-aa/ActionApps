@@ -353,7 +353,14 @@ namespace Tests\Unit\Import {
             self::assertSame(['KEY_EMPTY'], $mapping->problems(self::SLICE));
             self::assertSame(['KEY_EMPTY' => ['headline........']], $mapping->problemFields(self::SLICE));
             self::assertStringContainsString('(headline........), so the key of every item would be empty', Mapping::problemsText(Mapping::joinProblems($mapping->problems(self::SLICE), $mapping->problemFields(self::SLICE))));
-            self::assertSame(['KEY_EMPTY'], $mapping->runProblems(self::SLICE, false), 'a dry run would show nothing either');
+            self::assertSame([], $mapping->runProblems(self::SLICE, false), 'not in the way of a check of the source or a dry run - it says so at every item');
+            self::assertSame(['KEY_EMPTY'], $mapping->runProblems(self::SLICE, true));
+            // nothing but its delimiter, an empty expression, an empty expression of more values
+            foreach ([['exactvalues', ['new_content' => ' ,, ', 'delimiter' => ',']], ['value', ['new_flag' => 't', 'new_content' => ' ']], ['parsemulti', ['new_flag' => 't', 'source' => '', 'delimiter' => ',']]] as [$t, $p]) {
+                $empty = new Mapping([self::row('relation........'), ['to' => 'headline........', 't' => $t, 'p' => $p]], ['relation........', 'headline........']);
+                self::assertSame(['KEY_EMPTY'], $empty->problems(self::SLICE), $t);
+            }
+            self::assertSame([], (new Mapping([self::row('relation........'), ['to' => 'headline........', 't' => 'exactvalues', 'p' => ['new_content' => 'a,b', 'delimiter' => ',']]], ['relation........', 'headline........']))->problems(self::SLICE));
 
             self::assertSame([], (new Mapping([self::row('relation........'), $text('headline........', '')], ['relation........']))->problems(self::SLICE), 'an empty text outside the key is a value');
             self::assertSame([], (new Mapping([self::row('relation........'), $text('headline........', 'x')], ['relation........', 'headline........']))->problems(self::SLICE));

@@ -161,7 +161,7 @@ final class Mapping
         $unknown  = [];
         $empty    = [];
         foreach ($this->rows as $row) {
-            if (in_array($row['to'], $this->keyFields, true) && (strtolower($row['t']) === 'exactvalues') && (trim($row['p']['new_content'] ?? '') === '')) {
+            if (in_array($row['to'], $this->keyFields, true) && self::alwaysEmpty($row)) {
                 $problems[] = 'KEY_EMPTY';
                 $empty[]    = $row['to'];
             }
@@ -248,19 +248,34 @@ final class Mapping
                 default => _m('The mapping does not fill the key fields %1.', [implode(', ', $fields)]),
             },
             'KEY_EMPTY'              => $fields
-                ? _m('A field of the key is filled by an empty fixed text (%1), so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source.', [implode(', ', $fields)])
-                : _m('A field of the key is filled by an empty fixed text, so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source.'),
+                ? _m('A field of the key is filled by an empty text or expression (%1), so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source.', [implode(', ', $fields)])
+                : _m('A field of the key is filled by an empty text or expression, so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source.'),
             default                  => _m('The mapping has a problem.'),
         };
     }
 
     /** problems() that stop a run. One that stores nothing (Run::stores(): a dry run, a check of the
-     *  source) needs no key: it reads the columns of the source before the mapping is written.
+     *  source) needs no key: it reads the columns of the source before the mapping is written. Nor is a
+     *  key that comes out empty in its way: the check reads no mapping, the dry run says it at every item.
      *  @return list<string> */
     public function runProblems(string $sliceId, bool $stores): array
     {
         $problems = $this->problems($sliceId);
-        return $stores ? $problems : array_values(array_diff($problems, ['NO_KEY']));
+        return $stores ? $problems : array_values(array_diff($problems, ['NO_KEY', 'KEY_EMPTY']));
+    }
+
+    /** A row that gives an empty value whatever the source holds: an empty fixed text - or one of
+     *  nothing but its delimiter - or an empty expression. The same trim as the Saver's test of a key.
+     *  @param array{to:string, t:string, p:array<string, string>} $row */
+    private static function alwaysEmpty(array $row): bool
+    {
+        $p = $row['p'];
+        return match (strtolower($row['t'])) {
+            'exactvalues' => trim(str_replace((string) ($p['delimiter'] ?? ''), '', (string) ($p['new_content'] ?? ''))) === '',
+            'value'       => trim((string) ($p['new_content'] ?? '')) === '',
+            'parsemulti'  => trim((string) ($p['source'] ?? '')) === '',
+            default       => false,
+        };
     }
 
     /** the mapping only lacks its key - of a new import, it is not written yet

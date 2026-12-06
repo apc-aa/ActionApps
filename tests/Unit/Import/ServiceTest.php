@@ -853,6 +853,34 @@ final class ServiceTest extends TestCase
         $this->assertSame([$olderDry, $endedDry, $dryCheck, $checks[0], $checks[1]], array_values(array_diff($runs, self::runIds())));
     }
 
+    /** the rows of the newest check are what the source tab shows and the mapping is written from -
+     *  of the one that passed, and of the newest one that is over */
+    public function test_cleanup_keepsTheNewestChecks(): void
+    {
+        $def  = self::definition();
+        $runs = [];
+        $make = static function (array $props) use (&$runs): string {
+            $id = self::importRun();
+            foreach ($props + ['state' => 'done', 'finished' => (string) (1000 + count($runs))] as $property => $value) {
+                self::storedSet($id, $property, $value);
+            }
+            return $runs[] = $id;
+        };
+        $olderCheck = $make(['mode' => 'check']);
+        $check      = $make(['mode' => 'check']);
+        $failed     = $make(['mode' => 'check', 'state' => 'ended']);
+        $imports    = [];
+        for ($n = 1; $n <= 22; $n++) {
+            $imports[] = $make([]);
+        }
+        TableDb::$tables['toexecute'] = [];
+
+        $r = Service::start($def, 'run', [], 'manual', AuthGetUid());
+
+        $this->assertSame('queued', $r->code);
+        $this->assertSame([$olderCheck, $imports[0], $imports[1]], array_values(array_diff($runs, self::runIds())));
+    }
+
     /** a dry run reads 500 source items unless told; a real one all of them */
     public function test_start_dryRunDefaultLimit500(): void
     {

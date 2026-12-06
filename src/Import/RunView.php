@@ -64,6 +64,8 @@ final class RunView
                     'SETTINGS_CHANGED' => _m('then ended - the settings changed'),
                     'SCHEDULED_START'  => _m('then ended - a planned run started'),
                     'UPLOAD_START'     => _m('then ended - a new file was uploaded'),
+                    // a failed check the page ended itself: nobody ended it by hand
+                    'CHECK_FAILED'     => '',
                     default            => _m('then ended by hand'),
                 })
                 : $say('ended', match ($note) {

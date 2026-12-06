@@ -212,10 +212,21 @@ class Run extends BatchRun
 
     /** The user who uploaded the file waits on the page for the result; so does the one who asked for a
      *  check of the source - it evaluates no expression of the mapping, so whose rights the step runs in
-     *  changes nothing. A dry run and an import stay with the queue: their expressions get its rights only. */
+     *  changes nothing. Only a check that fits a request: of one stream and no catalog - one that probes
+     *  stream by stream or pages a catalog takes whole steps of the queue. A dry run and an import stay
+     *  with the queue: their expressions get its rights only. */
     protected function stepsFromPage(): bool
     {
-        return $this->isUpload() || ($this->mode() === 'check');
+        if ($this->isUpload() || ($this->mode() !== 'check')) {
+            return $this->isUpload();
+        }
+        try {
+            $source = $this->source();
+            return !($source instanceof Cataloged) && (count(self::streamsOf($source)) < 2);
+        } catch (\Throwable) {
+            // a source that cannot be made fails in its first step: said at once
+            return true;
+        }
     }
 
     /** a deleted slice deletes its definitions, not their runs - those would go on writing into it */
@@ -327,20 +338,23 @@ class Run extends BatchRun
     }
 
     /** The ids of the newest run of definition $id, of its newest import, of its newest dry run that
-     *  is done and of its newest check that is done, from one read of its runs; null = none.
-     *  @return array{0: ?string, 1: ?string, 2: ?string, 3: ?string} */
+     *  is done, of its newest check that is done and of its newest check that is over, passed or not
+     *  (one that failed on the columns of the mapping still read the rows), from one read of its runs;
+     *  null = none.
+     *  @return array{0: ?string, 1: ?string, 2: ?string, 3: ?string, 4: ?string} */
     public static function newestIds(string $id): array
     {
         return self::newestAmong(self::recordsOfSubject($id, ['mode', 'dry', 'state']));
     }
 
     /** @param array<array<string, string>> $records of the runs, newest first
-     *  @return array{0: ?string, 1: ?string, 2: ?string, 3: ?string} */
+     *  @return array{0: ?string, 1: ?string, 2: ?string, 3: ?string, 4: ?string} */
     private static function newestAmong(array $records): array
     {
         $import  = null;
         $dry     = null;
         $check   = null;
+        $over    = null;
         foreach ($records as $runId => $record) {
             $mode   = $record['mode'] ?? '';
             $isDry  = ($record['dry'] ?? '') === '1';
@@ -348,11 +362,12 @@ class Run extends BatchRun
             $import ??= self::stores($mode, $isDry) ? (string) $runId : null;
             $dry    ??= ($isDry && $done && !in_array($mode, self::SOURCE_ONLY_MODES, true)) ? (string) $runId : null;
             $check  ??= ($done && ($mode === 'check')) ? (string) $runId : null;
+            $over   ??= (($mode === 'check') && in_array($record['state'] ?? '', [self::DONE, self::ERROR, self::ENDED], true)) ? (string) $runId : null;
             if (($import !== null) && ($dry !== null) && ($check !== null)) {
                 break;
             }
         }
-        return [($records === []) ? null : (string) array_key_first($records), $import, $dry, $check];
+        return [($records === []) ? null : (string) array_key_first($records), $import, $dry, $check, $over];
     }
 
     /** a check or a baseline: nothing goes into the slice */
@@ -975,6 +990,10 @@ class Run extends BatchRun
         $baseline = ($this->mode() === 'baseline');
         try {
             if (($pos['checked'] === 0) && !$this->checkSource($source, $ctx, $pos, $first)) {
+                // the source answered, it only lacks columns the mapping names: its rows show which it has
+                if (!$baseline && ($pos['ccode'] === 'COLUMNS') && ($source instanceof ColumnsCheckable)) {
+                    $this->sampleRows($source, $ctx, $budget);
+                }
                 return $this->result($pos, false, $keys);
             }
             $streams = ($source instanceof Probeable) ? self::streamsOf($source) : [];
@@ -1036,9 +1055,10 @@ class Run extends BatchRun
             $pos['cdetail'] = $e->detail;
             return $this->result($pos, false, $keys);
         } catch (SourceUnavailable|TransportException $e) {
-            // a check asked for by hand says how the source is now: no answer is its result, not a step to
-            // try again while the one who asked waits - unless the step itself ran out of time
-            if (($this->mode() !== 'check') || ((string) $this->getProperty('trigger') !== 'manual') || ($budget->secondsLeft() < 1)) {
+            // a check asked for by hand and answered on the page says how the source is now: no answer is
+            // its result, not a step to try again while the one who asked waits - unless the step itself
+            // ran out of time. A long check the queue works on is retried as any step.
+            if (($this->mode() !== 'check') || !$this->stepsFromPage() || ((string) $this->getProperty('trigger') !== 'manual') || ($budget->secondsLeft() < 1)) {
                 throw $e;
             }
             $pos['ccode']   = ($e instanceof SourceUnavailable) ? $e->reason : 'TRANSPORT';
@@ -1634,11 +1654,11 @@ class Run extends BatchRun
         return ($limit > 0) ? max(1, $limit - $this->readSoFar()) : 0;
     }
 
-    /** a dry run stored nothing @param list<string> $slices */
+    /** a dry run stored nothing, neither did a check or a baseline @param list<string> $slices */
     private function invalidatePages(array $slices): void
     {
         $slices = array_values(array_unique(array_filter($slices, is_long_id(...))));
-        if (!$this->isDry() && $slices) {
+        if (!$this->isDry() && !$this->sourceOnly() && $slices) {
             AA::Pagecache()->invalidateFor($slices);
         }
     }

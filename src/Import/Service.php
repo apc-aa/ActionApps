@@ -166,10 +166,10 @@ final class Service
             return new StartResult('invalid', reason: $e->reason);
         }
         // it refuses to run inside a transaction; the newest import stays, so the page still tells when
-        // the data last changed after many checks, and so does the newest dry run, whose items the
-        // mapping shows - runs of a frequent plan would push both out
-        [, $import, $dry] = Run::newestIds($id);
-        $kept = array_values(array_filter([$import, $dry], is_string(...)));
+        // the data last changed after many checks, and so do the newest dry run and the newest checks,
+        // whose rows the mapping and the source tab show - runs of a frequent plan would push them out
+        [, $import, $dry, $check, $over] = Run::newestIds($id);
+        $kept = array_values(array_unique(array_filter([$import, $dry, $check, $over], is_string(...))));
         Run::cleanup($id, self::KEEP_RUNS, $kept);
 
         return DB_AA::transaction(static function () use ($id, $slice, $mode, $options, $trigger, $manual, $fromFile, $user, $upload): StartResult {
@@ -309,6 +309,19 @@ final class Service
                 throw new BatchFailed('UNKNOWN');
             }
             $run->end($user);
+        });
+    }
+
+    /** A check the page answered itself failed: it is over and said so, there is nothing to go on with -
+     *  ended with the note CHECK_FAILED. Only while it still stands in error: a Continue pressed
+     *  meanwhile keeps its run. */
+    public static function endFailedCheck(string $runId, string $user): void
+    {
+        DB_AA::transaction(static function () use ($runId, $user): void {
+            $run = Run::lockForUpdate($runId);
+            if (($run !== null) && ($run->mode() === 'check') && ($run->state() === Run::ERROR) && $run->mayControl($user)) {
+                $run->end($user, 'CHECK_FAILED');
+            }
         });
     }
 

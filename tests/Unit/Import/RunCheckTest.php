@@ -189,15 +189,39 @@ final class RunCheckTest extends TestCase
     public function test_check_sourceOfColumns_failedCheck_noRows(): void
     {
         $source        = self::source(streams: 1, jobs: 1, items: 2, source: new CheckedSource());
-        $source->check = new CheckResult(false, 'COLUMNS', 'no first row');
+        $source->check = new CheckResult(false, 'AUTH', 'refused');
+        $run           = self::startRun($source, ['mode' => 'check']);
+
+        self::runAll($run->getId());
+
+        self::assertSame(['error', 'AUTH'], self::errorOf($run->getId()));
+        self::assertSame([], TestRun::get($run->getId())?->pairs());
+        self::assertSame([], $source->jobCalls);
+        self::assertNull(TestRun::newestCheckId(self::DEF), 'only a check that passed');
+    }
+
+    /** the source answers, it only lacks columns the mapping names - a new file with other columns:
+     *  the check fails, and still shows the rows, so the mapping can be written to the columns it has */
+    public function test_check_sourceOfColumns_columnsMissing_showsTheRowsItHas(): void
+    {
+        $source        = self::source(streams: 1, jobs: 1, items: 2, source: new CheckedSource());
+        $source->check = new CheckResult(false, 'COLUMNS', 'Columns missing in the first row: Name');
         $run           = self::startRun($source, ['mode' => 'check']);
 
         self::runAll($run->getId());
 
         self::assertSame(['error', 'COLUMNS'], self::errorOf($run->getId()));
-        self::assertSame([], TestRun::get($run->getId())?->pairs());
-        self::assertSame([], $source->jobCalls);
-        self::assertNull(TestRun::newestCheckId(self::DEF), 'only a check that passed');
+        self::assertSame('k-s1:a-1', TestRun::get($run->getId())?->pairs()[0]['source']['key'] ?? null);
+        self::assertSame(2, TestRun::get($run->getId())?->counts()['read']);
+        self::assertSame([], TestRun::$savers, 'no Saver of the mapping');
+        self::assertSame([null, $run->getId()], array_slice(TestRun::newestIds(self::DEF), 3), 'not a check that passed, but the newest one that is over');
+
+        // ended, it leaves the pages of the slice alone: a check stored nothing
+        $uid = AuthGetUid();
+        DB_AA::transaction(static fn() => TestRun::lockForUpdate($run->getId())?->end($uid, 'CHECK_FAILED'));
+        self::runOne();
+        self::assertSame('ended', TestRun::get($run->getId())?->state());
+        self::assertSame([], self::$invalidated);
     }
 
     /** the one who asked for a check waits on the page: its step runs in the request; an import and a
@@ -221,6 +245,12 @@ final class RunCheckTest extends TestCase
             TableDb::$tables['toexecute'] = [];
         }
         self::assertSame([], $source->checkCalls);
+
+        // a check that pages a catalog takes whole steps: the queue's, a request would not hold it
+        $catalog = self::cataloged(streams: 1);
+        $long    = self::startRun($catalog, ['mode' => 'check']);
+        self::assertNotNull(TestRun::pageLook([$long->getId()], AuthGetUid()));
+        self::assertSame([], $catalog->calls);
     }
 
     public function test_check_writesNothingToSlice(): void
@@ -482,14 +512,30 @@ final class RunCheckTest extends TestCase
      *  step tried again while they wait */
     public function test_check_byHand_sourceDown_failsAtOnce(): void
     {
-        $source                  = self::cataloged(streams: 1);
-        $source->failProbe['s1'] = new SourceUnavailable('TRANSPORT', 'No answer');
-        $run                     = self::startRun($source, ['mode' => 'check']);
+        $source        = self::source(streams: 1, jobs: 1, items: 2, source: new CheckedSource());
+        $source->check = new SourceUnavailable('TRANSPORT', 'No answer');
+        $run           = self::startRun($source, ['mode' => 'check']);
 
         self::runAll($run->getId());
 
         self::assertSame(['error', 'TRANSPORT'], self::errorOf($run->getId()));
-        self::assertSame(['check', 'probe:s1'], $source->calls, 'asked once');
+        self::assertCount(1, $source->checkCalls, 'asked once');
+    }
+
+    /** a long check - one that pages a catalog - is the queue's work, nobody waits on a page for it: a
+     *  step that got no answer is tried again, also when the check was asked for by hand */
+    public function test_check_byHand_ofACatalog_isTriedAgain(): void
+    {
+        $source                  = self::cataloged(streams: 1);
+        $source->failProbe['s1'] = new SourceUnavailable('TRANSPORT', 'No answer');
+        $run                     = self::startRun($source, ['mode' => 'check']);
+
+        self::runOne();
+        self::assertSame('running', TestRun::get($run->getId())?->state());
+        unset($source->failProbe['s1']);
+        self::runAll($run->getId());
+
+        self::assertSame(['done', ''], self::errorOf($run->getId()));
     }
 
     /** a planned check tries again, and what it got through counts as progress */

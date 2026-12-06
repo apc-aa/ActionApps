@@ -756,20 +756,37 @@ final class DetailConfig
      *  @return array{0: list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}>, 1: bool, 2: bool} */
     private function newestPairs(string $hash): array
     {
-        [, , $dryId, $checkId] = Run::newestIds($this->id());
+        [, , $dryId, $checkId, $overId] = Run::newestIds($this->id());
         // the columns of another source would be offered as this one's
         $ofSource = fn(?string $runId): ?Run => (($run = ($runId === null) ? null : Run::get($runId)) && (($run->snapshot()['source'] ?? '') === $this->def->sourceType())) ? $run : null;
         // the run keeps a copy of the mapping and the settings it ran with
-        $current  = fn(Run $run): bool => hash_equals(Service::settingsHash($this->def), Service::settingsHash($run));
-        $dry      = $ofSource($dryId);
-        if (($dry !== null) && $current($dry) && $dry->pairs()) {
+        $usable   = fn(?Run $run): ?Run => (($run !== null) && hash_equals(Service::settingsHash($this->def), Service::settingsHash($run)) && $run->pairs()) ? $run : null;
+        $old      = $ofSource($dryId);
+        $dry      = $usable($old);
+        // a check that failed only on the columns the mapping names read the rows too
+        $check    = $usable($ofSource($overId)) ?? $usable($ofSource($checkId));
+        // the file may have got other columns since the dry run: then the newer check tells the truth
+        $newer    = ($check !== null) && ($dry !== null) && ((int) $check->getProperty('started') > (int) $dry->getProperty('started'))
+            && (self::columnsOf($check->pairs()) !== self::columnsOf($dry->pairs()));
+        if (($dry !== null) && !$newer) {
             return [$dry->pairs(), hash_equals($hash, Service::mappingHash($dry)), true];
         }
-        $check = $ofSource($checkId);
-        if (($check !== null) && $current($check) && $check->pairs()) {
+        if ($check !== null) {
             return [$check->pairs(), true, true];
         }
-        return ($dry === null) ? [[], false, true] : [$dry->pairs(), false, false];
+        return ($old === null) ? [[], false, true] : [$old->pairs(), false, false];
+    }
+
+    /** @param list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> $pairs
+     *  @return list<string> the columns the rows have, sorted */
+    private static function columnsOf(array $pairs): array
+    {
+        $names = [];
+        foreach ($pairs as $pair) {
+            $names += array_fill_keys(array_map('strval', $pair['names'] ?? array_keys($pair['source'])), true);
+        }
+        ksort($names, SORT_STRING);
+        return array_map('strval', array_keys($names));
     }
 
     /** the bins of an AA_BIN_* mask by name; null = as the source says */

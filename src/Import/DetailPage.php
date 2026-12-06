@@ -273,9 +273,7 @@ final class DetailPage
             } while (($wait === 0) && (microtime(true) < $until));
             // a check that failed stored nothing to go on with: it is over and said so, not a run in the
             // way of the next save or start until someone ends it
-            if (Run::get($this->started)?->state() === Run::ERROR) {
-                Service::end($this->started, $this->uid);
-            }
+            Service::endFailedCheck($this->started, $this->uid);
         } catch (Throwable $e) {
             // the run is queued - the queue goes on with it
             Definition::logError($this->id(), $e);
@@ -373,7 +371,13 @@ final class DetailPage
         if (($def === null) || !Definition::sourceIs($def->sourceType(), ColumnsCheckable::class) || Definition::sourceUploadable($def->sourceType())) {
             return;
         }
-        $r = Service::start($def, 'check', [], 'manual', $this->uid);
+        try {
+            $r = Service::start($def, 'check', [], 'manual', $this->uid);
+        } catch (Throwable $e) {
+            // the settings are saved: the page says so, the check can be asked for by its button
+            Definition::logError($this->id(), $e);
+            return;
+        }
         if ($r->code === 'queued') {
             $this->started = $r->runId;
             $this->anchor  = '#aa-import-check';
@@ -407,8 +411,14 @@ final class DetailPage
         }
         if (self::checkOutcome($run) === false) {
             $error = $this->progressOf($run)['error'] ?? [];
-            return MsgErr(_m('The source was checked: it does not work.') . ' ' . safe(self::failureText((string) ($error['code'] ?? ''), (string) ($error['detail'] ?? '')))
-                . DetailConfig::settingsPointer((string) ($error['code'] ?? ''), true, '', self::urlOf($this->def, ['tab' => 'source'])));
+            $code  = (string) ($error['code'] ?? '');
+            // the source answered: what is wrong are the columns the mapping takes
+            $lead  = (($code === 'COLUMNS') && $run->pairs()) ? _m('The source was checked: it answers, but without columns the mapping takes.') : _m('The source was checked: it does not work.');
+            return MsgErr($lead . ' ' . safe(self::failureText($code, (string) ($error['detail'] ?? '')))
+                . DetailConfig::settingsPointer($code, true, '', self::urlOf($this->def, ['tab' => 'source'])));
+        }
+        if ($run->state() === Run::ENDED) {
+            return MsgErr(_m('The check of the source was ended before it found out. Check the source again.'));
         }
         return MsgOk(_m('The check of the source goes on in the background - it takes more steps. Its result shows on this page once it is done.'));
     }
@@ -616,19 +626,19 @@ final class DetailPage
         $runs    = $this->runs();
         $last    = static fn(\Closure $is): ?Run => array_values(array_filter($runs, $is))[0] ?? null;
         $all     = count($runs) < self::RUNS_SHOWN;
-        $changed = self::button(_m('Run changed only'), $why, ['name' => 'action', 'value' => 'changed', 'class' => 'aa-import-quiet']);
+        $changed = self::button(_m('Run changed only'), $why, ['name' => 'action', 'value' => 'changed', 'class' => 'aa-import-quiet aa-once']);
         $html    = ($why === '') ? '' : '<p class="aa-import-why aa-import-whybox">' . safe($why) . '</p>';
         $html   .= '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-start">' . $this->hidden('');
         // in the order a new import is set up: the source, a try, the import
         $html   .= '<table class="aa-import-acts"><tbody>'
             . self::actHtml(self::button(_m('Check source'), $whyNoStore, ['name' => 'action', 'value' => 'check', 'class' => 'aa-import-quiet aa-once']), _m('Asks the source whether it works. Stores nothing.'), $this->lastCheckHtml($runs, $now))
             . self::actHtml(
-                self::button(_m('Dry run'), $whyNoStore, ['name' => 'action', 'value' => 'dry', 'class' => 'aa-import-quiet']),
+                self::button(_m('Dry run'), $whyNoStore, ['name' => 'action', 'value' => 'dry', 'class' => 'aa-import-quiet aa-once']),
                 _m('Reads up to 500 items and shows what it would store. Stores nothing.'),
                 $this->lastlyHtml($last(static fn(Run $r): bool => $r->isDry()), $now, $all),
             )
             . self::actHtml(
-                self::button(_m('Run'), $why, ['name' => 'action', 'value' => 'run', 'class' => 'aa-button-run aa-import-primary']),
+                self::button(_m('Run'), $why, ['name' => 'action', 'value' => 'run', 'class' => 'aa-button-run aa-import-primary aa-once']),
                 _m('Reads the source now and stores its items as the mapping says.'),
                 $this->lastlyHtml($last(static fn(Run $r): bool => $r->storesItems() && ($r->mode() === 'run')), $now, $all),
             )
@@ -692,8 +702,8 @@ final class DetailPage
         return '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-rare">' . $this->hidden('stream')
             . '<label>' . _m('At most (items)') . ' <input' . htmlattr(['type' => 'number', 'name' => 'limit', 'min' => '1', 'required' => 'required']) . '></label> '
             // first: Enter in the number field sends the form with it, and a dry run stores nothing
-            . self::button(_m('Dry run of the first items'), $whyDry, ['name' => 'dry', 'value' => '1', 'class' => 'aa-import-quiet'])
-            . ' ' . self::button(_m('Run the first items'), $why, ['name' => 'dry', 'value' => '0', 'class' => 'aa-import-quiet'])
+            . self::button(_m('Dry run of the first items'), $whyDry, ['name' => 'dry', 'value' => '1', 'class' => 'aa-import-quiet aa-once'])
+            . ' ' . self::button(_m('Run the first items'), $why, ['name' => 'dry', 'value' => '0', 'class' => 'aa-import-quiet aa-once'])
             . '<p><small>' . _m('Takes only the first items of the source - to try the import on a few.') . '</small></p>'
             . '</form>';
     }
@@ -1315,8 +1325,9 @@ final class DetailPage
             if (($run->mode() !== 'check') || (self::checkOutcome($run) === null) || !hash_equals($current, Service::settingsHash($run))) {
                 continue;
             }
-            // the newest check of these settings: one that failed shows no rows of an older one
-            $pairs = ($run->state() === Run::DONE) ? $run->pairs() : [];
+            // the newest check of these settings: one that failed shows no rows of an older one - its own
+            // when it read them (the source answered, only the columns of the mapping are not there)
+            $pairs = $run->pairs();
             if (self::checkOutcome($run) === false) {
                 $html .= self::runErrorHtml($this->progressOf($run)['error'] ?? null);
             }
@@ -1435,8 +1446,8 @@ final class DetailPage
             . '<label>' . _m('One stream') . ' <select name="stream_key"' . ($labels ? '' : ' disabled') . '>' . $options . '</select></label> '
             . '<label>' . _m('At most (items)') . ' <input' . htmlattr(['type' => 'number', 'name' => 'limit', 'min' => '1', 'disabled' => $labels ? '' : 'disabled']) . '></label> '
             // first: Enter in the number field sends the form with it, and a dry run stores nothing
-            . self::button(_m('Dry run of the stream'), $off($whyDry), ['name' => 'dry', 'value' => '1', 'class' => 'aa-import-quiet'])
-            . ' ' . self::button(_m('Run the stream'), $off($why), ['name' => 'dry', 'value' => '0', 'class' => 'aa-import-quiet'])
+            . self::button(_m('Dry run of the stream'), $off($whyDry), ['name' => 'dry', 'value' => '1', 'class' => 'aa-import-quiet aa-once'])
+            . ' ' . self::button(_m('Run the stream'), $off($why), ['name' => 'dry', 'value' => '0', 'class' => 'aa-import-quiet aa-once'])
             // a run in the way is said above the form already
             . ((($why === '') && ($none !== '')) ? '<p class="aa-import-why">' . safe($none) . '</p>' : '')
             . '</form>';
@@ -1450,7 +1461,7 @@ final class DetailPage
         $refused = ($why === '') ? ($this->def->manageRefusal($this->uid) ?? ($this->sourceProbes() ? null : 'NO_VERSIONS')) : null;
         $off     = ($refused === null) ? $why : self::reasonText($refused);
         return '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions aa-import-rare" data-aa-confirm="' . safe(_m('Record the state the source has now, as if it were imported? What does not change afterwards will not be imported.')) . '">' . $this->hidden('baseline')
-            . self::button(_m('Record the current state of the source'), $off, ['class' => 'aa-import-quiet'])
+            . self::button(_m('Record the current state of the source'), $off, ['class' => 'aa-import-quiet aa-once'])
             . (($refused === null) ? '' : self::whyHtml($off))
             . '<p><small>' . _m('Saves the state the source has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice.') . '</small></p>'
             . '</form>';

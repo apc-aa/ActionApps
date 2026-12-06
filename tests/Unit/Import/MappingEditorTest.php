@@ -962,6 +962,26 @@ final class MappingEditorTest extends TestCase
         $this->assertStringNotContainsString('fromcheck', $html);
     }
 
+    /** the file may get other columns after the dry run: a newer check that read other columns tells
+     *  what the source has now - also one that failed, on the columns the mapping names */
+    public function test_formHtml_newerCheckWithOtherColumns_goesBeforeTheDryRun(): void
+    {
+        $dry   = self::dryRun([['source' => ['fromdry' => 'v'], 'result' => [], 'why' => '']]);
+        $check = self::dryRun([['source' => ['fromdry' => 'v'], 'result' => null, 'why' => Run::SOURCE_ONLY]]);
+        self::storedSet($dry, 'started', '1000');
+        foreach (['mode' => 'check', 'dry' => '', 'started' => '2000'] as $property => $value) {
+            self::storedSet($check, $property, $value);
+        }
+        $this->assertStringNotContainsString('Sample row of the last check of the source', self::text(self::pageHtml()), 'the same columns: the dry run, which shows the result too');
+
+        self::storedSet($check, 'pairs', json_encode([['source' => ['renamed' => 'v'], 'result' => null, 'why' => Run::SOURCE_ONLY]], JSON_THROW_ON_ERROR));
+        self::storedSet($check, 'state', Run::ENDED);
+        self::storedSet($check, 'error_code', 'COLUMNS');
+        $html = self::pageHtml();
+        $this->assertStringContainsString('{index:renamed}', $html);
+        $this->assertStringNotContainsString('fromdry', $html);
+    }
+
     public function test_formHtml_columnWithABrace_hasNoInsertButton(): void
     {
         $pairs = [['source' => ['a{b' => '1', 'c}' => '2', 'Datum: od' => '3', 'Kč (s DPH)' => '4', 'x##Sx1' => '5', 'y~@|_z' => '6'], 'result' => [], 'why' => '']];

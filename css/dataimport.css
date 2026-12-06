@@ -193,9 +193,8 @@
 .aa-import-cols thead th { border-top: 0; font-weight: 600; }
 .aa-import-cols td:nth-child(2) { max-width: 34em; }
 /* rows a check read */
-.aa-import-scroll { overflow-x: auto; }
 .aa-import-samplerows th[scope="row"] { font-weight: 600; white-space: nowrap; }
-.aa-import-samplerows td { max-width: 24em; }
+.aa-import-samplerows td:nth-child(n) { max-width: 24em; }
 .aa-import-nowhere { color: var(--import-muted); }
 .aa-import-cols button.aa-import-col { padding: 0.1em 0.4em; border: 1px solid var(--clr-border); background: var(--clr-basic-light); color: #2f3d99; font: inherit; cursor: pointer; }
 .aa-import-cols button.aa-import-col:hover { background: var(--clr-basic); }

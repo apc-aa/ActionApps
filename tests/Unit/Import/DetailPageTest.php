@@ -1360,6 +1360,7 @@ final class DetailPageTest extends TestCase
      *  it, and the page after the redirect says how it went */
     public function test_post_check_isAnsweredAtOnce(): void
     {
+        \ServiceSource::$streamKeys = ['s1'];
         self::definition();
         $page = self::page();
 
@@ -1405,6 +1406,12 @@ final class DetailPageTest extends TestCase
 
         $this->assertStringContainsString('The source was checked: it does not work.', $shown);
         $this->assertStringContainsString(DetailPage::failureText('TRANSPORT', ''), self::text($shown));
+
+        // ended before it found out - by new settings saved in another tab: not "goes on in the background"
+        self::storedSet($runId, 'state', Run::ENDED);
+        self::storedSet($runId, 'error_code', '');
+        $page->afterPost(['checked', $runId]);
+        $this->assertStringContainsString('was ended before it found out', self::page()->outcomeOnceHtml());
     }
 
     /** A check that failed stored nothing to go on with: the page that ran it ends it, so the next save
@@ -1426,6 +1433,7 @@ final class DetailPageTest extends TestCase
         $this->assertStringEndsWith('tab=source#aa-import-check', $url);
         $this->assertSame(Run::ENDED, Run::get($runId)?->state());
         $this->assertSame([], Run::unfinished(self::DEF));
+        $this->assertSame('', \AA\Import\RunView::outcome(Run::get($runId) ?? throw new \LogicException(), time())['then'], 'nobody ended it by hand');
         $shown = self::page()->outcomeOnceHtml();
         $this->assertStringContainsString('The source was checked: it does not work.', $shown);
         $this->assertStringNotContainsString('tok3n6262', $shown);
@@ -1479,11 +1487,19 @@ final class DetailPageTest extends TestCase
         self::storedSet($run, 'pairs', json_encode([['source' => ['Name' => 'A'], 'result' => null, 'why' => Run::SOURCE_ONLY]], JSON_THROW_ON_ERROR));
         $this->assertStringContainsString('Its columns and first rows', self::page()->checkHtml(time()));
 
+        // a check that failed on the columns of the mapping read the rows: its error and what the source has
         self::storedSet($run, 'state', Run::ERROR);
+        self::storedSet($run, 'error_code', 'COLUMNS');
+        $columns = self::page()->checkHtml(time());
+        $this->assertStringContainsString('Its columns and first rows', $columns);
+        $this->assertStringContainsString('aa-import-fail', $columns);
+
         self::storedSet($run, 'error_code', 'TRANSPORT');
+        self::storedSet($run, 'pairs', '[]');
         $failed = self::page()->checkHtml(time());
         $this->assertStringNotContainsString('Its columns and first rows', $failed);
         $this->assertStringContainsString('aa-import-fail', $failed);
+        self::storedSet($run, 'pairs', json_encode([['source' => ['Name' => 'A'], 'result' => null, 'why' => Run::SOURCE_ONLY]], JSON_THROW_ON_ERROR));
 
         self::storedSet($run, 'state', Run::DONE);
         self::storedSet(self::DEF, 'settings', '{"region":"other"}');
