@@ -1443,6 +1443,9 @@ final class DetailPageTest extends TestCase
         $check = $fresh->checkHtml(time());
         $this->assertStringContainsString('aa-import-fail', $check);
         $this->assertStringContainsString('Failed', $check);
+        // the check is over: no advice that sends to its Continue
+        $this->assertStringNotContainsString('aa-import-todo', $check);
+        $this->assertStringNotContainsString('aa-import-todo', $fresh->pageHtml(time(), []));
         $this->assertFalse(self::buttons($check)['check']['disabled']);
         $this->assertStringNotContainsString('data-aa-confirm="Save', $fresh->pageHtml(time(), ['tab' => 'source']), 'no run is open for the save to end');
     }

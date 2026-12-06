@@ -763,7 +763,8 @@ final class DetailPage
             // what to do about the run that stands is said with it, above; a run long closed has nothing to do
             $failure = ($isOpen && ($run->state() === Run::ERROR))
                 ? self::runErrorHtml($p['error'] ?? null, false, false, _m('The run is stopped; decide about it above, in "The stopped run".'))
-                : self::runErrorHtml($p['error'] ?? null, ($p['role'] ?? '') === 'active');
+                // an ended run has nothing to continue: what to do about its error would send to a button that is not there
+                : self::runErrorHtml($p['error'] ?? null, ($p['role'] ?? '') === 'active', $run->state() !== Run::ENDED);
             $more    = $failure . self::itemErrorsHtml($errors, (string) $run->getId(), false, $this->hasManyStreams()) . self::emptyKeysHtml($run->emptyKeys(), (string) $run->getId(), $this->hasManyStreams()) . self::filterKeptNoneHtml((int) ($p['warnings'][Run::FILTER_KEPT_NONE] ?? 0)) . self::sourceCycleHtml((int) ($p['warnings'][Run::SOURCE_CYCLE] ?? 0)) . self::remarksHtml($run->remarks(), $p['warnings'][Run::REMARK] ?? [], (string) $run->getId()) . (($samples || ($run->isDry() && ($run->state() === Run::DONE))) ? self::samplesHtml($samples, (string) $run->getId()) : '');
             if ($more !== '') {
                 $html .= '<tr class="aa-import-run-more"' . ($isOpen ? ' data-open' : '') . '><td colspan="' . count($names) . '">' . $more . '</td></tr>';
@@ -1333,7 +1334,7 @@ final class DetailPage
             // when it read them (the source answered, only the columns of the mapping are not there)
             $pairs = $run->pairs();
             if (self::checkOutcome($run) === false) {
-                $html .= self::runErrorHtml($this->progressOf($run)['error'] ?? null);
+                $html .= self::runErrorHtml($this->progressOf($run)['error'] ?? null, false, $run->state() !== Run::ENDED);
             }
             if ($pairs) {
                 $html .= '<p>' . safe(self::rowsText($run)) . ' ' . _m('Its columns and first rows:') . '</p>' . self::sampleRowsHtml($pairs)
