@@ -19,7 +19,6 @@ use AA\IO\Grabber\CSV;
 use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
 use AA_Property;
-use AA_Validate;
 
 /**
  * A CSV file at a public http(s) address, its first row naming the columns. Which column fills which
@@ -61,20 +60,7 @@ final class CsvurlSource extends AbstractSource implements ColumnsCheckable, Map
      *  blank refuses them too: the page then shows a new import as not set up. */
     public static function fromSettings(array $settings): static
     {
-        foreach (self::getClassProperties() as $name => $property) {
-            $value     = $settings[$name] ?? '';
-            $validator = $property->getValidator();
-            // a validator that fails without a word must not pass on the one before
-            AA_Validate::lastErr(0, '');
-            if ($validator->varempty($value)) {
-                if ($property->isRequired() && ($property->getDefault() === null)) {
-                    throw new SourceRefused('SETTINGS', "The setting $name is missing");
-                }
-            } elseif (!$validator->validate($value)) {
-                $why = AA_Validate::lastErrMsg();
-                throw new SourceRefused('SETTINGS', "The setting $name is not valid" . (($why === '') ? '' : ": $why"));
-            }
-        }
+        CsvSettings::validate(self::getClassProperties(), $settings);
         // the grabber reads '' as a comma and \t as a tab
         return new self($settings['url'] ?? '', $settings['delimiter'] ?? '');
     }

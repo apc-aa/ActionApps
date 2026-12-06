@@ -845,7 +845,7 @@ final class DetailConfigTest extends TestCase
         $this->assertMatchesRegularExpression('~<input type="button" name="cancel"[^>]* data-url="[^"]*tab=source"~', $html);
     }
 
-    public function test_settings_noOtherSourceToPick(): void
+    public function test_settings_noCustomSources_theCoreOnesToPick(): void
     {
         $root = sys_get_temp_dir() . '/aa-detailconfig-' . getmypid();
         @mkdir("$root/empty", 0o700, true);
@@ -860,8 +860,10 @@ final class DetailConfigTest extends TestCase
         }
 
         $this->assertStringContainsString('Kind of sourceCSV file at a URL', self::text($html), 'the source is a fact of the import');
-        $this->assertStringNotContainsString('Change the kind of source', $html);
-        $this->assertStringNotContainsString('method="get"', $html);
+        // two core sources are open to everyone, so whoever may manage the import always has another one to pick
+        $this->assertStringContainsString('Change the kind of source', $html);
+        $this->assertStringContainsString('<option value="core:csvfile">CSV file</option>', $html);
+        $this->assertStringNotContainsString('core:ctk', $html, 'a restricted source is not offered');
     }
 
     /** a source with nothing to set: a note, not a form whose button would save nothing */
@@ -900,7 +902,7 @@ final class DetailConfigTest extends TestCase
         foreach ($get->getElementsByTagName('option') as $option) {
             $options[$option->getAttribute('value')] = $option->hasAttribute('selected');
         }
-        $this->assertSame(['core:csvurl' => false, self::SOURCE => false], $options);
+        $this->assertSame(['core:csvfile' => false, 'core:csvurl' => false, self::SOURCE => false], $options);
         $this->assertStringContainsString('not available', $html, 'the settings of the missing current source');
         $this->assertStringNotContainsString('name="stored"', $html, 'no settings form for it');
     }
