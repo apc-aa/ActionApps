@@ -64,6 +64,12 @@ class Run extends BatchRun
     /** items a dry run shows */
     private const SAMPLES_KEPT = 5;
 
+    /** rows a check of a source of columns shows */
+    public const CHECK_ROWS = 3;
+
+    /** why a pair of a check has no result: no mapping was asked (see pairs()) */
+    public const SOURCE_ONLY = 'SOURCE_ONLY';
+
     /** jobs whose key collisions the run lists; the rest it only counts */
     private const COLLISIONS_KEPT = 20;
 
@@ -121,6 +127,8 @@ class Run extends BatchRun
     protected $errors = '';
     /** JSON list of the first items a dry run would store, for its report */
     protected $samples = '';
+    /** JSON list of what the first items of a dry run came from and what the mapping made of them (Saver::pairs()) */
+    protected $pairs = '';
     /** JSON {ok, code, msg} of the run's check(), for the report of a check or a baseline */
     protected $check = '';
     /** JSON list of the runs a planned start ended to make way for this one, for the report */
@@ -152,6 +160,8 @@ class Run extends BatchRun
     private array $streamRecords = [];
     /** @var list<array<string, list<string>>> what the dry run of the step would store */
     private array $stepSamples = [];
+    /** @var list<array{source: array<string, string>, names: list<string>, result: ?array<string, list<string>>, why: string}> Saver::pairs() of the step */
+    private array $stepPairs = [];
     /** @var list<array{stream: string, job: string, count: int}> the key collisions of the step */
     private array $stepCollisions = [];
     /** @var array{count: int, samples: list<array{stream: string, job: string, values: array<string, string>}>} */
@@ -170,7 +180,7 @@ class Run extends BatchRun
     public static function getClassProperties(): array
     {
         $props = parent::getClassProperties();
-        foreach (['mode', 'dry', 'limit', 'snapshot', 'stream_keys', 'streams_chosen', 'trigger', 'upload', 'errors', 'samples', 'check', 'collisions', 'replaced', 'empty_keys', 'remarks', 'work_ms'] as $id) {
+        foreach (['mode', 'dry', 'limit', 'snapshot', 'stream_keys', 'streams_chosen', 'trigger', 'upload', 'errors', 'samples', 'pairs', 'check', 'collisions', 'replaced', 'empty_keys', 'remarks', 'work_ms'] as $id) {
             $props[$id] = new AA_Property($id, $id, 'text', false, true, 'text');
         }
         return $props;
@@ -200,10 +210,23 @@ class Run extends BatchRun
         return (string) $this->trigger === self::UPLOAD;
     }
 
-    /** the user who uploaded the file waits on the page for the result */
+    /** The user who uploaded the file waits on the page for the result; so does the one who asked for a
+     *  check of the source - it evaluates no expression of the mapping, so whose rights the step runs in
+     *  changes nothing. Only a check that fits a request: of one stream and no catalog - one that probes
+     *  stream by stream or pages a catalog takes whole steps of the queue. A dry run and an import stay
+     *  with the queue: their expressions get its rights only. */
     protected function stepsFromPage(): bool
     {
-        return $this->isUpload();
+        if ($this->isUpload() || ($this->mode() !== 'check')) {
+            return $this->isUpload();
+        }
+        try {
+            $source = $this->source();
+            return !($source instanceof Cataloged) && (count(self::streamsOf($source)) < 2);
+        } catch (\Throwable) {
+            // a source that cannot be made fails in its first step: said at once
+            return true;
+        }
     }
 
     /** a deleted slice deletes its definitions, not their runs - those would go on writing into it */
@@ -249,7 +272,8 @@ class Run extends BatchRun
         return self::stores($this->mode(), $this->isDry());
     }
 
-    private static function stores(string $mode, bool $dry): bool
+    /** whether a run of mode $mode stores items: not a dry one, nor one that only asks the source */
+    public static function stores(string $mode, bool $dry): bool
     {
         return !$dry && !in_array($mode, self::SOURCE_ONLY_MODES, true);
     }
@@ -260,31 +284,90 @@ class Run extends BatchRun
      *  @return array{0: ?self, 1: ?self} */
     public static function newestOf(string $id): array
     {
-        [$newest, $import] = self::newestIds($id);
+        return array_slice(self::overviewOf($id), 0, 2);
+    }
+
+    /** newestOf() of definition $id and how many runs of which kind it has, from one read of their records
+     *  @return array{0: ?self, 1: ?self, 2: array{all: int, imports: int, dry: int, checks: int}} */
+    public static function overviewOf(string $id): array
+    {
+        $records = self::recordsOfSubject($id, ['mode', 'dry', 'state']);
+        [$newest, $import] = self::newestAmong($records);
         $run = ($newest === null) ? null : self::get($newest);
         return [$run, match ($import) {
             null    => null,
             $newest => $run,
             default => self::get($import),
-        }];
+        }, self::kindsAmong($records)];
     }
 
-    /** the id of the newest import of definition $id - as newestOf(), without reading the run */
-    public static function newestImportId(string $id): ?string
+    /** how many runs there are and what they were
+     *  @param array<array<string, string>> $records of the runs
+     *  @return array{all: int, imports: int, dry: int, checks: int} */
+    private static function kindsAmong(array $records): array
     {
-        return self::newestIds($id)[1];
-    }
-
-    /** @return array{0: ?string, 1: ?string} the ids of the newest run and the newest import */
-    private static function newestIds(string $id): array
-    {
-        $records = self::recordsOfSubject($id, ['mode', 'dry']);
-        foreach ($records as $runId => $record) {
-            if (self::stores($record['mode'] ?? '', ($record['dry'] ?? '') === '1')) {
-                return [(string) array_key_first($records), (string) $runId];
+        $kinds = ['all' => 0, 'imports' => 0, 'dry' => 0, 'checks' => 0];
+        foreach ($records as $record) {
+            $mode = $record['mode'] ?? '';
+            $dry  = ($record['dry'] ?? '') === '1';
+            $kinds['all']++;
+            // a baseline is neither: it only records the state of the source
+            $kind = match (true) {
+                self::stores($mode, $dry) => 'imports',
+                $mode === 'check'         => 'checks',
+                $dry && ($mode !== 'baseline') => 'dry',
+                default                   => null,
+            };
+            if ($kind !== null) {
+                $kinds[$kind]++;
             }
         }
-        return [($records === []) ? null : (string) array_key_first($records), null];
+        return $kinds;
+    }
+
+    /** the id of the newest dry run of definition $id that is done - the one the mapping shows its pairs of */
+    public static function newestDryRunId(string $id): ?string
+    {
+        return self::newestIds($id)[2];
+    }
+
+    /** the id of the newest check of definition $id that is done - the one that shows what the source gives */
+    public static function newestCheckId(string $id): ?string
+    {
+        return self::newestIds($id)[3];
+    }
+
+    /** The ids of the newest run of definition $id, of its newest import, of its newest dry run that
+     *  is done, of its newest check that is done and of its newest check that is over, passed or not
+     *  (one that failed on the columns of the mapping still read the rows), from one read of its runs;
+     *  null = none.
+     *  @return array{0: ?string, 1: ?string, 2: ?string, 3: ?string, 4: ?string} */
+    public static function newestIds(string $id): array
+    {
+        return self::newestAmong(self::recordsOfSubject($id, ['mode', 'dry', 'state']));
+    }
+
+    /** @param array<array<string, string>> $records of the runs, newest first
+     *  @return array{0: ?string, 1: ?string, 2: ?string, 3: ?string, 4: ?string} */
+    private static function newestAmong(array $records): array
+    {
+        $import  = null;
+        $dry     = null;
+        $check   = null;
+        $over    = null;
+        foreach ($records as $runId => $record) {
+            $mode   = $record['mode'] ?? '';
+            $isDry  = ($record['dry'] ?? '') === '1';
+            $done   = (($record['state'] ?? '') === self::DONE);
+            $import ??= self::stores($mode, $isDry) ? (string) $runId : null;
+            $dry    ??= ($isDry && $done && !in_array($mode, self::SOURCE_ONLY_MODES, true)) ? (string) $runId : null;
+            $check  ??= ($done && ($mode === 'check')) ? (string) $runId : null;
+            $over   ??= (($mode === 'check') && in_array($record['state'] ?? '', [self::DONE, self::ERROR, self::ENDED], true)) ? (string) $runId : null;
+            if (($import !== null) && ($dry !== null) && ($check !== null)) {
+                break;
+            }
+        }
+        return [($records === []) ? null : (string) array_key_first($records), $import, $dry, $check, $over];
     }
 
     /** a check or a baseline: nothing goes into the slice */
@@ -337,14 +420,50 @@ class Run extends BatchRun
         $samples = [];
         foreach (self::listOf((string) $this->samples) as $item) {
             if (is_array($item)) {
-                $fields = [];
-                foreach ($item as $field => $values) {
-                    $fields[(string) $field] = array_values(array_map(self::text(...), is_array($values) ? $values : [$values]));
-                }
-                $samples[] = $fields;
+                $samples[] = self::sampleOf($item);
             }
         }
         return $samples;
+    }
+
+    /** @return array<string, list<string>> a stored sample: field id => values */
+    private static function sampleOf(array $item): array
+    {
+        $fields = [];
+        foreach ($item as $field => $values) {
+            $fields[(string) $field] = array_values(array_map(self::text(...), is_array($values) ? $values : [$values]));
+        }
+        return $fields;
+    }
+
+    /** What the first items of a dry run came from (source field => first value) and what the mapping
+     *  made of them (null = nothing), and why ('' = it would be stored, else Saver::pairs()'s code);
+     *  names = all source field names, absent in a run of a version that did not keep them.
+     *  Data of the source - escape it, never expand it.
+     *  @return list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> */
+    public function pairs(): array
+    {
+        $pairs = [];
+        foreach (self::listOf((string) $this->pairs) as $pair) {
+            if (!is_array($pair)) {
+                continue;
+            }
+            $source = [];
+            // a source of column names 0, 1, … comes back as a JSON list
+            foreach (is_array($pair['source'] ?? null) ? $pair['source'] : [] as $name => $value) {
+                $source[(string) $name] = self::text($value);
+            }
+            $read = [
+                'source' => $source,
+                'result' => is_array($pair['result'] ?? null) ? self::sampleOf($pair['result']) : null,
+                'why'    => self::text($pair['why'] ?? ''),
+            ];
+            if (is_array($pair['names'] ?? null)) {
+                $read['names'] = array_values(array_map(self::text(...), array_filter($pair['names'], static fn($name): bool => is_scalar($name))));
+            }
+            $pairs[] = $read;
+        }
+        return $pairs;
     }
 
     /** Items skipped as their key came out empty, and the source values of the first ones. Data of
@@ -410,7 +529,13 @@ class Run extends BatchRun
     /** the Saver of one job; the run sets the import mode, the job parameters and the validation */
     protected function saver(AbstractGrabber $g, array $transformations, Mapping $mapping): Saver
     {
-        return new Saver($g, $transformations, $this->targetSlice(), $mapping->storeMode, $mapping->idMode());
+        return new Saver($g, $transformations, $this->targetSlice(), $mapping->storeMode, $this->idMode($mapping));
+    }
+
+    /** how the Saver finds the item: by the key fields; only a dry run comes here without them (mapping()) */
+    protected function idMode(Mapping $mapping): string
+    {
+        return ($this->isDry() && ($mapping->keyFields === [])) ? Saver::ID_NONE : $mapping->idMode();
     }
 
     /** the way out of the step, with its keys and its budget */
@@ -459,6 +584,7 @@ class Run extends BatchRun
         $this->touched        = [];
         $this->streamRecords  = [];
         $this->stepSamples    = [];
+        $this->stepPairs      = [];
         $this->stepCollisions = [];
         $this->stepEmptyKeys  = ['count' => 0, 'samples' => []];
         $this->checkResult    = null;
@@ -514,6 +640,11 @@ class Run extends BatchRun
         if ($extra['samples'] ?? []) {
             $this->samples = self::addUpTo((string) $this->samples, $extra['samples'], self::SAMPLES_KEPT);
             $write[]       = 'samples';
+        }
+        if ($extra['pairs'] ?? []) {
+            // the rows a check shows are of one reading of the source: a check continued reads them anew
+            $this->pairs = self::addUpTo($this->sourceOnly() ? '[]' : (string) $this->pairs, $extra['pairs'], self::SAMPLES_KEPT);
+            $write[]     = 'pairs';
         }
         if ($extra['collisions'] ?? []) {
             $this->collisions = self::addCollisions((string) $this->collisions, $extra['collisions']);
@@ -634,7 +765,7 @@ class Run extends BatchRun
             $deadline = min(static::microNow() + self::DECIDE_SECONDS, (float) $this->lease - 30);
             $budget   = new BatchBudget($deadline, 0, 0, static::microNow(...));
             $ctx      = $this->context($source, $budget);
-            $check    = $source->check($ctx);
+            $check    = $this->checkOf($source, $ctx);
             if (!$check->ok) {
                 // its code tells the cause (an expired token: AUTH), the last try only how it failed
                 throw new BatchFailed($check->code, 'check', $check->detail);
@@ -798,7 +929,7 @@ class Run extends BatchRun
             };
             return $this->stopped($pos, $from, $keys, $retry, ($retry === '') ? '' : SourceFailure::detailOf($e));
         } catch (TransactionFailed $e) {
-            // the database refused a commit, not the source: the job goes again from the cursor (what
+            // the database refused a commit or rolled the block back, not the source: the job goes again from the cursor (what
             // it stored before is stored once more) and three refusals in a row end the run
             AA_Log::write(Toexecute::FAILED_EVENT, $this->selector(), Toexecute::failureParams($this->getId(), $e));
             return $this->stopped($pos, $from, $keys, self::COMMIT, where: RunCursor::where($keys[$pos['i']] ?? '', $pos['job'], $ctx));
@@ -860,6 +991,14 @@ class Run extends BatchRun
         $baseline = ($this->mode() === 'baseline');
         try {
             if (($pos['checked'] === 0) && !$this->checkSource($source, $ctx, $pos, $first)) {
+                // the source answered, it only lacks columns the mapping names: its rows show which it has
+                if (!$baseline && ($pos['ccode'] === 'COLUMNS') && ($source instanceof ColumnsCheckable) && ($budget->secondsLeft() >= $source->minJobSeconds())) {
+                    try {
+                        $this->sampleRows($source, $ctx, $budget);
+                    } catch (SourceRefused|SourceUnavailable|TransportException) {
+                        // the rows are an extra here: the check said what is wrong, that stays its result
+                    }
+                }
                 return $this->result($pos, false, $keys);
             }
             $streams = ($source instanceof Probeable) ? self::streamsOf($source) : [];
@@ -910,12 +1049,57 @@ class Run extends BatchRun
                 $this->catalog->addPage(self::redactedPage($ctx, $page), static::now());
                 $pos = RunCursor::pageRead($pos, $page->next);
             }
+            if (!$baseline && ($source instanceof ColumnsCheckable)) {
+                if (!$first && ($budget->secondsLeft() < $source->minJobSeconds())) {
+                    return $this->stopped($pos, $from, $keys, '');
+                }
+                $this->sampleRows($source, $ctx, $budget);
+            }
         } catch (SourceRefused $e) {
             $pos['ccode']   = $e->reason;
             $pos['cdetail'] = $e->detail;
             return $this->result($pos, false, $keys);
+        } catch (SourceUnavailable|TransportException $e) {
+            // a check asked for by hand and answered on the page says how the source is now: no answer is
+            // its result, not a step to try again while the one who asked waits - unless the step itself
+            // ran out of time. A long check the queue works on is retried as any step.
+            if (($this->mode() !== 'check') || !$this->stepsFromPage() || ((string) $this->getProperty('trigger') !== 'manual') || ($budget->secondsLeft() < 1)) {
+                throw $e;
+            }
+            $pos['ccode']   = ($e instanceof SourceUnavailable) ? $e->reason : 'TRANSPORT';
+            $pos['cdetail'] = SourceFailure::detailOf($e);
+            return $this->result($pos, false, $keys);
         }
         return $this->result($pos, true, $keys);
+    }
+
+    /**
+     * What a check shows of a source of columns: the first rows of its first job and how many rows it
+     * has, up to the limit of a dry run. Read as a dry run reads them - masked and cut by the Saver -
+     * but with no mapping, filter or validation: nothing of the definition is evaluated, nothing stored.
+     */
+    private function sampleRows(SourceInterface $source, Context $ctx, BatchBudget $budget): void
+    {
+        foreach (self::streamsOf($source) as $stream) {
+            foreach ($source->jobs($stream, $ctx, null) as $job) {
+                $inner = $job->grabber;
+                // as runJob(): only what goes through the guard of Context::http() and waits for nothing
+                if (!$inner->fetchesViaLoadData() || $inner->isDirectfill() || (($inner->loadFrequency() ?? 0.0) > 0)) {
+                    return;
+                }
+                $params  = $job->params($stream);
+                $grabber = new ParamsGrabber($inner, $params, budget: $budget);
+                $grabber->setHttp($ctx->http());
+                $saver = (new Saver($grabber, [], $this->targetSlice(), 'insert', Saver::ID_NONE))->setImportMode()->setContext($params)->setRedact($ctx->redact(...));
+                $saver->run(false, $budget, Service::DRY_LIMIT);
+                // counted only when the count says something: the whole source, or the limit - not where the time of the step cut it
+                $this->tally['read'] += ($saver->reachedEnd() || ($grabber->offset() >= Service::DRY_LIMIT)) ? $grabber->offset() : 0;
+                foreach ($saver->pairs(self::CHECK_ROWS) as $pair) {
+                    $this->stepPairs[] = ['result' => null, 'why' => self::SOURCE_ONLY] + $pair;
+                }
+                return;
+            }
+        }
     }
 
     /**
@@ -951,7 +1135,7 @@ class Run extends BatchRun
         if ($source instanceof Checkable) {
             $first = false;
             try {
-                $check = $source->check($ctx);
+                $check = $this->checkOf($source, $ctx);
             } catch (SourceRefused $e) {
                 $check = new CheckResult(false, $e->reason, '', $e->detail);
             }
@@ -1188,7 +1372,7 @@ class Run extends BatchRun
         $grabber = new ParamsGrabber($inner, $params, $pos['offset'], $pos['fp'], $stream->versionField, $pos['restarts'] < 1, $mapping->filter, $budget);
         $t13s    = $mapping->forJob($params, $this->targetSlice());
         $grabber->setHttp($ctx->http());
-        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($source->keyBins())->setContext($params)->setRedact($ctx->redact(...));
+        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($this->keyBins($source))->setContext($params)->setRedact($ctx->redact(...));
         foreach ($mapping->validate as $expression) {
             $saver->addValidate($expression);
         }
@@ -1263,6 +1447,7 @@ class Run extends BatchRun
         }
         if ($this->isDry()) {
             $this->stepSamples = array_slice(array_merge($this->stepSamples, $saver->samples()), 0, self::SAMPLES_KEPT);
+            $this->stepPairs   = array_slice(array_merge($this->stepPairs, $saver->pairs()), 0, self::SAMPLES_KEPT);
         }
         $pos['restarts'] += $grabber->restarted() ? 1 : 0;
         // a job read again from its first item counts its keys anew
@@ -1278,6 +1463,21 @@ class Run extends BatchRun
         $pos['fp']        = $grabber->fingerprint();
     }
 
+    /** The check of the source; one that looks at columns is told those the mapping of the snapshot
+     *  copies - none of a mapping that cannot be read: the run then stops on it, not on the check. */
+    private function checkOf(Checkable $source, Context $ctx): CheckResult
+    {
+        if (!($source instanceof ColumnsCheckable)) {
+            return $source->check($ctx);
+        }
+        try {
+            $columns = Definition::mappingOf($this->snapshot())->copiedColumns();
+        } catch (SourceRefused) {
+            $columns = [];
+        }
+        return $source->checkColumns($ctx, $columns);
+    }
+
     /** the mapping of the snapshot, refused as a whole when it does not fit the slice - not item by item */
     private function mapping(): Mapping
     {
@@ -1286,11 +1486,22 @@ class Run extends BatchRun
         } catch (SourceRefused) {
             throw new BatchFailed('DEFINITION', 'mapping');
         }
-        $problems = $mapping->problems($this->targetSlice());
+        $problems = $mapping->runProblems($this->targetSlice(), $this->storesItems());
         if ($problems) {
             throw new BatchFailed('DEFINITION', implode(' ', $problems));
         }
         return $mapping;
+    }
+
+    /** the key bins of the snapshot, else the source's; stored ones that are no mask end the run as a fault
+     *  of the definition, not of the source */
+    private function keyBins(SourceInterface $source): int
+    {
+        try {
+            return Definition::keyBinsOf($this->snapshot()) ?? $source->keyBins();
+        } catch (SourceRefused) {
+            throw new BatchFailed('DEFINITION', 'key bins');
+        }
     }
 
     /**
@@ -1401,7 +1612,7 @@ class Run extends BatchRun
             count($keys),
             $retry,
             [
-                'errors' => $this->itemErrors, 'streams' => $this->streamRecords, 'samples' => $this->stepSamples, 'check' => $this->checkResult, 'catalog' => $this->catalog,
+                'errors' => $this->itemErrors, 'streams' => $this->streamRecords, 'samples' => $this->stepSamples, 'pairs' => $this->stepPairs, 'check' => $this->checkResult, 'catalog' => $this->catalog,
                 'collisions' => $this->stepCollisions, 'empty_keys' => $this->stepEmptyKeys, 'remarks' => $remarks,
                 // the step ends on a fresh instance of the run, which never saw work() begin
                 'work_ms' => (int) round(max(0.0, static::microNow() - ($this->workFrom ?? static::microNow())) * 1000),
@@ -1448,11 +1659,11 @@ class Run extends BatchRun
         return ($limit > 0) ? max(1, $limit - $this->readSoFar()) : 0;
     }
 
-    /** a dry run stored nothing @param list<string> $slices */
+    /** a dry run stored nothing, neither did a check or a baseline @param list<string> $slices */
     private function invalidatePages(array $slices): void
     {
         $slices = array_values(array_unique(array_filter($slices, is_long_id(...))));
-        if (!$this->isDry() && $slices) {
+        if (!$this->isDry() && !$this->sourceOnly() && $slices) {
             AA::Pagecache()->invalidateFor($slices);
         }
     }

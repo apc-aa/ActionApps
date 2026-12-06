@@ -64,6 +64,8 @@ final class RunView
                     'SETTINGS_CHANGED' => _m('then ended - the settings changed'),
                     'SCHEDULED_START'  => _m('then ended - a planned run started'),
                     'UPLOAD_START'     => _m('then ended - a new file was uploaded'),
+                    // a failed check the page ended itself: nobody ended it by hand
+                    'CHECK_FAILED'     => '',
                     default            => _m('then ended by hand'),
                 })
                 : $say('ended', match ($note) {
@@ -119,6 +121,7 @@ final class RunView
             SourceFailure::TOO_LARGE    => _m('The answer of the source is too large.'),
             SourceFailure::REDIRECTS    => _m('The source redirected too many times.'),
             SourceFailure::NO_ITEMS     => _m('It is XML, but has none of the records the import reads.'),
+            SourceFailure::WEB_PAGE     => _m('It is a web page, not a data file.'),
             default                     => '',
         };
     }
@@ -153,15 +156,18 @@ final class RunView
      * Is the import in order? One verdict for the list and the detail: its kind (ok, warn, bad, run,
      * idle - for CSS and the sign), a word and the reason in a sentence. A run in the way or a source
      * that cannot run weighs more than the last import. An import that never ran and lacks settings is
-     * new, not failing: its mapping may come from them. Whether a planned task starts it is another
-     * fact (byHandHtml()). $mappingOk is true where the caller cannot afford to check it.
+     * new, not failing: its mapping may come from them. Nor is one whose mapping only lacks its key
+     * before the first import ($unwritten): it is still being written - a dry run that goes on or
+     * stopped meanwhile is said first. Whether a planned task starts it is another fact, said where
+     * the import starts. $mappingOk is true where the caller cannot afford to check it.
      * @param ?list<string> $lacks Definition::setUpLacks() of the stored settings; null = the source takes them
      * @param ?Run $newest the newest run - the open one, if any, as only one is ever open
      * @param ?Run $import the newest import (Run::storesItems())
      * @param string $refusal the source's words setUpLacks() gives with no setting lacking
+     * @param bool $unwritten the mapping only lacks its key (Mapping::onlyKeyMissing())
      * @return array{kind: string, word: string, reason: string}
      */
-    public static function health(bool $hasSource, ?array $lacks, bool $mappingOk, ?Run $newest, ?Run $import, int $now, string $refusal = ''): array
+    public static function health(bool $hasSource, ?array $lacks, bool $mappingOk, ?Run $newest, ?Run $import, int $now, string $refusal = '', bool $unwritten = false): array
     {
         $say = static fn(string $kind, string $word, string $reason): array => ['kind' => $kind, 'word' => $word, 'reason' => $reason];
         if (!$hasSource) {
@@ -170,7 +176,8 @@ final class RunView
         if (self::notSetUp($lacks, $newest)) {
             return $say('idle', _m('Not set up'), $lacks ? _m('Fill in these settings of the source: %1.', [implode(', ', $lacks)]) : self::refusedText($refusal));
         }
-        if (!$mappingOk) {
+        $unwritten = $unwritten && ($import === null);
+        if (!$mappingOk && !$unwritten) {
             return $say('bad', _m('Failing'), _m('The mapping does not fit the slice, so no run can start until it is fixed.'));
         }
         if ($newest?->state() === Run::ERROR) {
@@ -183,9 +190,12 @@ final class RunView
                 default                  => $say('run', _m('Running'), _m('A run is in progress: %1.', [self::outcome($newest, $now)['word']])),
             };
         }
+        if ($unwritten) {
+            return $say('idle', _m('Not set up'), _m('The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and which of them are the key.'));
+        }
         $errors = $import?->counts()['errors'] ?? 0;
         return match (true) {
-            $newest === null                => $say('idle', _m('Never ran'), _m('No run yet. Run starts the first import.')),
+            $newest === null                => $say('idle', _m('Never ran'), _m('No run yet.')),
             $import === null                => $say('idle', _m('No import yet'), _m('Only source checks or dry runs so far - nothing was imported.')),
             $import->state() === Run::ENDED => $say('warn', _m('Needs attention'), (self::outcome($import, $now)['kind'] === 'error')
                 ? _m('The last import stopped by an error and was then ended, so the data may be incomplete.')
@@ -243,26 +253,57 @@ final class RunView
         return $run->isDry() ? _m('%1 (nothing stored)', [$text]) : $text;
     }
 
+    /** the counts of a run in words, those that are not zero: "3 read, 1 new, 2 skipped"; plain text */
+    public static function countsText(Run $run): string
+    {
+        $nothing = self::nothingReadText($run);
+        if ($nothing !== '') {
+            return $nothing;
+        }
+        $counts = $run->counts();
+        $errors = (int) $counts['errors'];
+        $parts  = array_filter([
+            _m('%1 read', [(int) $counts['read']]),
+            // not "%1 new": State Check starts a sentence with that text, a list needs it in another form
+            ($counts['new'] > 0) ? _m('%1 added', [(int) $counts['new']]) : '',
+            ($counts['updated'] > 0) ? _m('%1 updated', [(int) $counts['updated']]) : '',
+            ($counts['same'] > 0) ? _m('%1 unchanged', [(int) $counts['same']]) : '',
+            ($counts['skipped'] > 0) ? _m('%1 skipped', [(int) $counts['skipped']]) : '',
+            ($counts['filtered'] > 0) ? _m('%1 filtered out', [(int) $counts['filtered']]) : '',
+            match (true) {
+                $errors === 1 => _m('1 item error'),
+                $errors > 1   => _m('%1 item errors', [$errors]),
+                default       => '',
+            },
+        ]);
+        return implode(', ', $parts);
+    }
+
     /** @param array{streams: int, unversioned: int} $counts */
     private static function baselineText(array $counts): string
     {
-        $text = ($counts['streams'] === 1) ? _m('Recorded the state of 1 stream - nothing imported') : _m('Recorded the state of %1 streams - nothing imported', [$counts['streams']]);
+        if ($counts['streams'] === 1) {
+            return _m('Recorded the state of the source - nothing imported') . (($counts['unversioned'] > 0) ? '. ' . _m('The source gave no version') : '');
+        }
+        $text = _m('Recorded the state of %1 streams - nothing imported', [$counts['streams']]);
         return ($counts['unversioned'] > 0) ? $text . '. ' . _m('%1 without a version', [$counts['unversioned']]) : $text;
     }
 
-    /** how $run ran - its mode, dry, a limit of its own, its trigger - in words, plain text */
-    public static function howItRan(Run $run): string
+    /** how $run ran - its mode, dry, a limit of its own, its trigger - in words, plain text
+     *  @param bool $kind with the kind of run (a check, a dry run, recording); false where it is named beside */
+    public static function howItRan(Run $run, bool $kind = true): string
     {
         $trigger = (string) $run->getProperty('trigger');
         $limit   = $run->limit();
         $about   = [
-            match ($run->mode()) {
-                'changed'  => _m('changed only'),
-                'check'    => _m('check'),
-                'baseline' => _m('recording the state of the source'),
-                default    => '',
+            match (true) {
+                $run->mode() === 'changed' => _m('changed only'),
+                !$kind                     => '',
+                $run->mode() === 'check'   => _m('check'),
+                $run->mode() === 'baseline' => _m('recording the state of the source'),
+                default                    => '',
             },
-            $run->isDry() ? _m('dry run') : '',
+            ($kind && $run->isDry()) ? _m('dry run') : '',
             // a run cut short must not look like a full one; the usual cap of a dry run goes unsaid
             (($limit > 0) && !($run->isDry() && ($limit === Service::DRY_LIMIT))) ? _m('first %1 items', [$limit]) : '',
             match (true) {
@@ -276,20 +317,40 @@ final class RunView
         return implode(', ', array_filter($about));
     }
 
-    /** the verdict of health() for a row of the list, beside it whether only a start by hand runs it,
-     *  under it why
+    /** the verdict of health() for a row of the list, under it why
      *  @param array{kind: string, word: string, reason: string} $verdict */
-    public static function statusHtml(array $verdict, bool $enabled): string
+    public static function statusHtml(array $verdict): string
     {
-        return self::chipHtml($verdict['kind'], $verdict['word']) . self::byHandHtml($enabled)
+        return self::chipHtml($verdict['kind'], $verdict['word'])
             . '<small class="aa-import-sub">' . safe($verdict['reason']) . '</small>';
     }
 
-    /** The one wording of an import no planned task starts, beside its verdict; '' for an enabled
-     *  one, whose next start the schedule shows. Not a verdict: such an import may be in order. */
-    public static function byHandHtml(bool $enabled): string
+    /** how many runs an import has, and what they were: "5 runs: 3 imports, 2 dry runs"; '' for none
+     *  @param array{all: int, imports: int, dry: int, checks: int} $kinds of Run::overviewOf() */
+    public static function runKindsHtml(array $kinds): string
     {
-        return $enabled ? '' : ' <span class="aa-import-byhand">' . safe(_m('Runs only by hand.')) . '</span>';
+        if ($kinds['all'] === 0) {
+            return '';
+        }
+        $parts = array_filter([
+            match ($kinds['imports']) {
+                0       => '',
+                1       => _m('1 import'),
+                default => _m('%1 imports', [$kinds['imports']]),
+            },
+            match ($kinds['dry']) {
+                0       => '',
+                1       => _m('1 dry run'),
+                default => _m('%1 dry runs', [$kinds['dry']]),
+            },
+            match ($kinds['checks']) {
+                0       => '',
+                1       => _m('1 check'),
+                default => _m('%1 checks', [$kinds['checks']]),
+            },
+        ]);
+        $all = ($kinds['all'] === 1) ? _m('1 run') : _m('%1 runs', [$kinds['all']]);
+        return '<strong>' . safe($all) . '</strong>' . ($parts ? ': ' . safe(implode(', ', $parts)) : '') . '<br>';
     }
 
     /** The newest run for a row of the list: when, how, what it did; when it stored nothing, also
@@ -305,7 +366,7 @@ final class RunView
         $how     = self::howItRan($run);
         $errors  = $run->counts()['errors'];
         $sub     = static fn(string $text, string $class = ''): string => '<small class="aa-import-sub' . $class . '">' . safe($text) . '</small>';
-        return ($started ? date('Y-m-d H:i', $started) : '--')
+        return _m('the last one') . ' <span class="aa-import-nobr">' . ($started ? date('Y-m-d H:i', $started) : '--') . '</span>'
             . (($age === '') ? '' : ' ' . $sub($age))
             . (($how === '') ? '' : $sub($how))
             . $sub(self::resultText($run, $now))

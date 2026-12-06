@@ -52,7 +52,8 @@ use Mobile_Detect;
  *      str2find text NOT NULL,    (string used to find record on manual invalidate cache record - could be keystring)
  *      content mediumtext,        (cached information)
  *      stored bigint,             (timestamp of information storing)
- *      flag int,                  (FLAG_VARY = the row holds the names of what a render read, see storeVaried())
+ *      flag int,                  (FLAG_VARY = the row holds the names of what a render read, see storeVaried();
+ *                                  FLAG_INVALIDATED = no page: the time a tag was last invalidated, without tags)
  *     PRIMARY KEY (id), KEY (stored)
  *   );
  */
@@ -74,6 +75,39 @@ class PageCache
 
     /** pagecache.flag: the row holds the names of what a varied page read, not content */
     private const FLAG_VARY = 1;
+
+    /** pagecache.flag: the row is the mark of a tag's last invalidation, not a page - the content is
+     *  its time by the database server's clock (DB_NOW). It has no tags of its own and goes with the
+     *  purge like a page. An older AA on the same database takes it for a page without tags
+     *  (FixPagecache deletes it). */
+    public const FLAG_INVALIDATED = 2;
+
+    /** log.type, once a day (LogOnce), State Check shows it: selector 'mark' - the mark of an invalidation
+     *  could not be written; 'passes' - an invalidation gave up looking for pages stored during its delete */
+    public const MARK_FAILED_EVENT = 'PCACHE_ERR';
+
+    /** SQL: the database server's clock in seconds with fractions. Marks are written and read by it
+     *  alone, so the clocks of the web servers need not agree - a web server only measures how long its
+     *  own render has run. UNIX_TIMESTAMP(NOW(6)) would be wrong in the repeated hour of a time change. */
+    public const DB_NOW = 'UNIX_TIMESTAMP() + MICROSECOND(NOW(6)) / 1000000';
+
+    /** Seconds an invalidation relies on a mark: a delete that ends within them needs no second look */
+    private const MARK_TRUSTED = 0.2;
+
+    /** Seconds a mark refuses the pages of renders begun after it: as long as an invalidation relies on
+     *  it, and a little for the request's clock (the web server's, see invalidatedSince()). */
+    public const MARK_MARGIN = self::MARK_TRUSTED + 0.05;
+
+    /** Seconds within which this object writes the mark of a tag once: an import storing hundreds of
+     *  items a second would write the same row again and again. Half of MARK_TRUSTED, so a mark it
+     *  reuses still leaves the delete the other half. */
+    private const MARK_STEP = self::MARK_TRUSTED / 2;
+
+    /** invalidateTags(): how many times it deletes the pages stored while it was deleting */
+    private const MAX_PASSES = 3;
+
+    /** @var array<string, float> tag => clock() before this object marked its invalidation */
+    private array $marked = [];
 
     /** $vary_reads names other than a cookie's; cookie() refuses names starting with NUL */
     private const ALL_COOKIES = "\0all";
@@ -261,6 +295,12 @@ class PageCache
         }
         if (isset($GLOBALS['slice_pwd'])) {
             $ks['slice_pwd'] = $GLOBALS['slice_pwd'];
+        }
+        // what a logged-in user is shown must not reach anybody else; "nobody" is a visitor as any other.
+        // No AuthGetUid() = include/locsess.php not loaded, so no login
+        $uid = function_exists('AuthGetUid') ? \AuthGetUid() : '';
+        if (($uid !== '') && ($uid !== 'nobody')) {
+            $ks['uid'] = $uid;
         }
 
         if ($with_cookies) {
@@ -605,8 +645,12 @@ class PageCache
 
     private function rowById($keyid): ?array
     {
+        if (DB_AA::inTransaction()) {
+            return null;   // its invalidations wait for the commit - the row may be made of what the transaction changed
+        }
         $arr = DB_AA::select1('', 'SELECT `stored`, `content`, `flag` FROM `pagecache`', [['id', $keyid]]);
-        return ($arr && (time() - $this->cacheTime) < $arr['stored']) ? $arr : null;
+        // a mark is no content - cached.php reads by an id from the request
+        return ($arr && ((time() - $this->cacheTime) < $arr['stored']) && ((int) $arr['flag'] !== self::FLAG_INVALIDATED)) ? $arr : null;
     }
 
     /** set function
@@ -630,7 +674,10 @@ class PageCache
 
         AA::$debug & 2 && AA::$dbg->log("Pagecache->store(key):$key", 'Pagecache str2find:' . implode(',', $str2find->getStrings()), 'Pagecache content (length):' . strlen($content), 'Pagecache cache_nostore:' . $this->cache_nostore);
 
-        if ($this->mayStore((bool) $force)) {
+        // asked before the write too: most invalidations are there by now, and a page known to be old
+        // would replace a fresh one and be served until it is taken back
+        $tags = $str2find->getStrings();
+        if ($this->mayStore((bool) $force) && !$this->invalidatedSince($tags)) {
             AA::$debug & 2 && AA::$dbg->log("Pagecache->store(): - storing");
             $row = ['id' => $key, 'content' => $content, 'stored' => time(), 'flag' => $flag];
 
@@ -649,6 +696,15 @@ class PageCache
                 $str2find->store($key);                         // DELETE + INSERT into pagecache_str2find
                 AA::Metabase()->doReplace('pagecache', $row);  // REPLACE INTO pagecache
             });
+
+            // A tag invalidated since the render began: the content may be made of the old data. Looked
+            // up after the commit again - invalidateFor() marks the tag before it selects the pages, so
+            // it either found this one or its mark is visible here.
+            if ($this->invalidatedSince($tags)) {
+                AA::$debug & 2 && AA::$dbg->log("Pagecache->store(): - invalidated meanwhile, removed");
+                $this->invalidateById($key);
+                return false;
+            }
 
             // it is not necessary to check, if the  AA\Later\PagecachePurge is planed
             // store. We check it only once for 1000 (PAGECACHEPURGE_PROBABILITY)
@@ -706,22 +762,25 @@ class PageCache
     }
 
 
-    /** invalidateById function
-     *  Remove specified ids from cache
-     * @param $keys
+    /** Removes the pages with the given keys and their tags.
+     *  Tags go first: a page stored between the two DELETEs is then removed by the second one and
+     *  at most its tags are left (store() of the key or invalidateOlder() sweeps them); a page
+     *  left without tags would outlive every invalidation until CACHE_TTL - accepted only when both
+     *  pages DELETEs fail or the request dies between the statements.
+     *  Cvarset for 'nohalt': a failed invalidation must not stop the item save.
+     * @param string|string[] $keys
      */
     public function invalidateById($keys): void
     {
-        // we will delete it in chunks in order we do not get max_packet_size error from MySQL
-        $chunks = array_chunk((array) $keys, 10000);
-        foreach ($chunks as $chunk) {
+        // chunks keep the statement under max_allowed_packet
+        foreach (array_chunk((array) $keys, 10000) as $chunk) {
             $keystring = implode("','", $chunk);
             if ($keystring !== '') {
                 $varset = new Cvarset();
-                if ($varset->doDeleteWhere('pagecache', "id IN ('$keystring')", 'nohalt')) {
-                    // delete keys only in case the pagecache deletion was successful
-                    $varset->doDeleteWhere('pagecache_str2find', " pagecache_id IN ('$keystring')", 'nohalt');
-                }
+                $varset->doDeleteWhere('pagecache_str2find', "pagecache_id IN ('$keystring')", 'nohalt');
+                // the tags are gone, so a page left now would be untagged - one more try (lock wait timeout)
+                $varset->doDeleteWhere('pagecache', "id IN ('$keystring')", 'nohalt')
+                    || $varset->doDeleteWhere('pagecache', "id IN ('$keystring')", 'nohalt');
             }
         }
     }
@@ -733,7 +792,8 @@ class PageCache
      */
     public static function invalidateOlder($time): string
     {
-        $highest_old_pid = DB_AA::select1('id', 'SELECT `id` FROM `pagecache`', [['`stored`', $time, '<']], ['`stored`-']);
+        // a page: an invalidation mark has no tags, and with it as the newest old row no old tag would go
+        $highest_old_pid = DB_AA::select1('id', 'SELECT `id` FROM `pagecache`', [['`stored`', $time, '<'], self::notAMark()], ['`stored`-']);
         if (!$highest_old_pid) {
             return "time<$time, nothing older";
         }
@@ -745,42 +805,136 @@ class PageCache
         return "time<$time, id<=$highest_old_id";
     }
 
-    /** invalidateFor function
-     *  Remove cached information for all rows that have the $cond in str2find
+    /** Removes the cached pages tagged with $strings (a module id: every page it took part in).
+     *  Inside DB_AA::transaction() it waits for the commit: until then nobody else sees the change, so a
+     *  page rendered meanwhile would be stored from the old data after the invalidation; and a DELETE
+     *  failing here (deadlock) would roll the caller's transaction back unnoticed.
      * @param string | array $strings
      * @param string         $type
      * @param int|null       $stored_before  only entries with pagecache.stored < $stored_before
      *                       (AA\Later\PagecacheDateSweep: pages rendered after an item's publish/expiry
      *                       moment are already correct and must survive)
-     * @return int number of cache entries selected for deletion
+     * @return int number of cache entries deleted; 0 when it waits for the commit
      */
     public function invalidateFor($strings, $type = 'M', ?int $stored_before = null): int
     {
-        // We do not want to report errors here. Sometimes this SQL leads to:
-        //   "MySQL Error: 1213 (Deadlock found when trying to get lock; Try
-        //    restarting transaction)" error.
-        // It is a not-so-big problem if we do not invalidate cache - much less than
-        // halting the operation.
-
-        $str2find = new CacheStr2find($strings, $type);
-
-        if ($stored_before === null) {
-            $keys = DB_AA::select('pagecache_id', "SELECT pagecache_id FROM pagecache_str2find", [['str2find',$str2find->getStrings()]]);
-        } else {
-            // never touches `content`: s via the str2find(20) prefix index, p via PRIMARY (only the inline `stored`)
-            $keys = DB_AA::select('pagecache_id', 'SELECT s.pagecache_id FROM pagecache_str2find s JOIN pagecache p ON p.id = s.pagecache_id', [['s.str2find', $str2find->getStrings()], ['p.stored', $stored_before, '<']]);
+        $tags = (new CacheStr2find($strings, $type))->getStrings();
+        if (!DB_AA::inTransaction()) {
+            return $this->invalidateTags($tags, $stored_before);
         }
-        $keys = array_unique($keys);
+        foreach ($tags as $tag) {
+            // one per tag and bound, however many items of a slice the transaction stores
+            DB_AA::afterCommit(fn() => $this->invalidateTags([$tag], $stored_before), "pagecache:$tag:$stored_before");
+        }
+        return 0;
+    }
 
-        // invalidateById() is quite slow - mainly if we have to delete more rows,
-        // I do not know how to make it quicker. I tried to refine the SQL
-        // command, but following SQL does not help either:
-        //
-        //   DELETE pagecache, pagecache_str2find FROM pagecache, pagecache_str2find
-        //    WHERE pagecache.id = pagecache_str2find.pagecache_id AND pagecache_str2find.str2find = '".quote($cond)."'";
+    /** @param string[] $tags CacheStr2find::getStrings() */
+    private function invalidateTags(array $tags, ?int $stored_before): int
+    {
+        if (!$tags) {
+            return 0;
+        }
+        if ($stored_before !== null) {
+            // never touches `content`: s via the str2find(20) prefix index, p via PRIMARY (only the inline `stored`).
+            // No mark: the caller leaves the renders in flight time to store before it asks.
+            $keys = array_unique(DB_AA::select('pagecache_id', 'SELECT s.pagecache_id FROM pagecache_str2find s JOIN pagecache p ON p.id = s.pagecache_id', [['s.str2find', $tags], ['p.stored', $stored_before, '<']]));
+            $this->invalidateById($keys);
+            return count($keys);
+        }
 
-        $this->invalidateById($keys);
-        return count($keys);
+        $deleted = [];
+        for ($pass = 1; $pass <= self::MAX_PASSES; $pass++) {
+            // first - a render that read the old data and stores its page after the SELECT below finds the mark
+            $marked = $this->markInvalidated($tags);
+            $keys   = array_unique(DB_AA::select('pagecache_id', "SELECT pagecache_id FROM pagecache_str2find", [['str2find', $tags]]));
+
+            // A DELETE below may fail (1213 deadlock) and is not reported: a page left in the cache is a
+            // smaller problem than a halted save. It is slow when it deletes many rows.
+            $this->invalidateById($keys);
+            $deleted += array_flip($keys);
+
+            // A render that began while the delete ran may have read a part not deleted yet, and the
+            // mark refuses its page only for a moment (MARK_MARGIN) - after a longer delete mark and look again.
+            if (!$keys || (($this->clock() - $marked) <= self::MARK_TRUSTED)) {
+                return count($deleted);
+            }
+        }
+        // pages are stored faster than they are deleted - one made of an old part may have stayed
+        LogOnce::daily(self::MARK_FAILED_EVENT, 'passes', implode(' ', $tags));
+        return count($deleted);
+    }
+
+    /** Writes the time of the invalidation of each tag - what store() compares with the start of its render.
+     *  'nohalt': a failed mark must not stop the item save.
+     * @return float clock() of the oldest mark this object wrote for the tags (now, where it wrote none) */
+    private function markInvalidated(array $tags): float
+    {
+        $began = $this->clock();
+        foreach ($tags as $tag) {
+            if (($began - ($this->marked[$tag] ?? -INF)) < self::MARK_STEP) {
+                continue;
+            }
+            // One statement, so the time is the database's own at the write and a mark never goes back:
+            // a process that waited for a lock must not put its older time over a newer mark.
+            // Metabase cannot write ON DUPLICATE KEY UPDATE; the values are a hash and a number.
+            $stored = time();
+            $sql    = "INSERT INTO `pagecache` (`id`, `content`, `stored`, `flag`) VALUES ('" . self::markId($tag) . "', " . self::DB_NOW . ", $stored, " . self::FLAG_INVALIDATED . ')'
+                . ' ON DUPLICATE KEY UPDATE `content` = GREATEST(' . self::DB_NOW . ", CAST(`content` AS DECIMAL(20,6))), `stored` = $stored";
+            // one more try, as invalidateById(): the purge of old rows locks the same index
+            for ($written = false, $try = 0; !$written && ($try < 2); $try++) {
+                $written = DB_AA::sql($sql, null, 'nohalt') !== false;
+            }
+            if ($written) {
+                $this->marked[$tag] = $began;
+            } else {
+                LogOnce::daily(self::MARK_FAILED_EVENT, 'mark', $tag);
+            }
+        }
+        return min(array_map(fn($tag) => $this->marked[$tag] ?? $began, $tags));
+    }
+
+    /** seconds of a clock that never goes back - for the time between two moments of this process */
+    protected function clock(): float
+    {
+        return hrtime(true) / 1e9;
+    }
+
+    /** Whether one of the tags was invalidated after this request began (MARK_MARGIN earlier counts too).
+     *  The request's start stands for the start of the render, also for a part of it: values read earlier
+     *  in the request stay in its memory. A long process (cron) so refuses more than it has to; less only
+     *  when it runs longer than the cache time, after which the purge takes the mark. */
+    private function invalidatedSince(array $tags): bool
+    {
+        if (!$tags) {
+            return false;
+        }
+        // the database tells the age of the newest mark, so two durations are compared, not two clocks
+        $age = DB_AA::select1('age', 'SELECT ' . self::DB_NOW . ' - MAX(CAST(`content` AS DECIMAL(20,6))) AS age FROM `pagecache`', [['id', array_map(self::markId(...), $tags)]]);
+        // The age of the render is by this web server's clock, read after the database's: a slow answer
+        // only makes the render look longer. A small step of that clock during the render fits in MARK_MARGIN.
+        $began = (float) ($_SERVER['REQUEST_TIME_FLOAT'] ?? 0);
+        return self::refusedByMark(is_numeric($age) ? (float) $age : null, microtime(true) - $began);
+    }
+
+    /** @param ?float $mark_age   seconds since the newest invalidation of the page's tags, null = never
+     *  @param float  $render_age seconds since the render began */
+    public static function refusedByMark(?float $mark_age, float $render_age): bool
+    {
+        return ($mark_age !== null) && ($mark_age <= max(0.0, $render_age) + self::MARK_MARGIN);
+    }
+
+    /** row id of the invalidation mark of $tag */
+    public static function markId(string $tag): string
+    {
+        return get_hash('invalidated', $tag);
+    }
+
+    /** DB_AA::makeWhere() condition: the pagecache row is no invalidation mark. A page of an older AA
+     *  on the same database has no flag at all. */
+    private static function notAMark(): array
+    {
+        return [null, [[['flag', '', 'ISNULL']], [['flag', self::FLAG_INVALIDATED, '<>']]], 'OR'];
     }
 
     /** invalidate function
@@ -796,10 +950,12 @@ class PageCache
      *  debug in the key, so it is never stored. The level the request was granted counts, not
      *  AA::$debug: {debug:N} left in a template must not stop the caching of a site.
      *  cache_nostore is set e.g. by {user:xxxx}; $force stores even with ENABLE_PAGE_CACHE off.
+     *  Never inside a transaction: the content may come from rows nobody else sees yet, and store()
+     *  would look for a later invalidation in the transaction's view of the database.
      */
     public function mayStore(bool $force = false): bool
     {
-        return !DebugAccess::granted() && ($force || (ENABLE_PAGE_CACHE && !$this->cache_nostore));
+        return !DB_AA::inTransaction() && !DebugAccess::granted() && ($force || (ENABLE_PAGE_CACHE && !$this->cache_nostore));
     }
 
     /** the page is not stored in the cache */

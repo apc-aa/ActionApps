@@ -1497,6 +1497,7 @@ class ItemContent extends AA_Content
         $itemContent = new ItemContent();
         $itemContent->setByItemID($id, true);     // ignore reading password
 
+        $historylog = $slice->getProperty('historylog');
         try {
             // look for computed fields and update it (based on the stored item)
             if (!$silent && $itemContent->updateComputedFields($fields, $mode)) {
@@ -1504,9 +1505,13 @@ class ItemContent extends AA_Content
                 $itemContent->setByItemID($id, true);
                 // ignore reading password
             }
+            // ignore last_edit change (there was quite a lot of such changes, where the only change was in this field (in import....))
+            if ($mode !== 'insert' && $historylog !== '0' && count($diff = $itemContent->diff($oldItemContent, ['last_edit.......']))) {
+                ChangesMonitor::singleton()->addHistory($diff);
+            }
         } finally {
-            // after the computed fields - a page rendered while they were computed would keep their old values;
-            // the stored item is invalidated even when a computed expression throws
+            // after the computed fields and the history ({changed:}) - a page rendered before they were
+            // written would keep the old values; the stored item is invalidated even when one of them throws
             if ($invalidatecache) {
                 AA::Pagecache()->invalidateFor($slice_id);
             }
@@ -1531,11 +1536,6 @@ class ItemContent extends AA_Content
             FeedItem($itemContent);
         }
 
-        $historylog = $slice->getProperty('historylog');
-        // ignore last_edit change (there was quite a lot of such changes, where the only change was in this field (in import....))
-        if ($mode !== 'insert' && $historylog !== '0' && count($diff = $itemContent->diff($oldItemContent, ['last_edit.......']))) {
-            ChangesMonitor::singleton()->addHistory($diff);
-        }
         // slice setting historylog applied to history as well as to log for item new/update
         if ($historylog !== '0') {
             AA_Log::write(($mode === 'insert') ? 'ITEM_NEW' : 'ITEM_UPD', AA_Log::context($id), new AA_Logentry_Iu($function_params));

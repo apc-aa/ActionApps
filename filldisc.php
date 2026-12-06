@@ -249,11 +249,11 @@ if ($_REQUEST['send_reactions'] && AA_Validate::doValidate($d_e_mail, 'email')) 
     AddNotification('ITEM_NEW_COMMENT', 'Item', $d_item_id, 'email', $d_e_mail);
 }
 
-// invalidate cache
-$slice_id = unpack_id(DB_AA::select1('slice_id', 'SELECT slice_id FROM item', [['id', $d_item_id, 'l']]));
-AA::Pagecache()->invalidateFor($slice_id);  // invalidate old cached values
-
 updateDiscussionCount($d_item_id);        // update a count of the comments belong to the item
+
+// after the last write: a page rendered in between would be cached with the old count
+$slice_id = unpack_id(DB_AA::select1('slice_id', 'SELECT slice_id FROM item', [['id', $d_item_id, 'l']]));
+AA::Pagecache()->invalidateFor($slice_id);
 
 // special discussion setting
 if ($_REQUEST['all_ids']) {

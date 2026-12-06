@@ -30,6 +30,17 @@ class DB_PDO
     protected $Row;
 
     protected $Halt_On_Error = 'yes'; // "yes" (halt with message), "no" (ignore errors quietly), "report" (ignore error, but spit a warning)
+
+    /** MariaDB/MySQL errors after which the server has rolled back the whole transaction, not the statement:
+     *  1213 deadlock, 1020 "Record has changed since last read" (innodb_snapshot_isolation, the default
+     *  of newer MariaDB). A lock wait timeout (1205) takes back only its statement, unless
+     *  innodb_rollback_on_timeout is on. */
+    private const LOSES_TRANSACTION = [1213, 1020];
+
+    /** a transaction begun on this handle is not finished yet */
+    private bool $in_transaction = false;
+    /** ... and the server has rolled it back: a statement sent now would be stored alone */
+    private bool $transaction_lost = false;
     protected $Errno  = 0;
     protected $Error  = "";
     protected $ErrCode = 0;
@@ -110,7 +121,8 @@ class DB_PDO
         if (!$this->connect()) {
             return false;
         }
-        return $this->dbh->beginTransaction();
+        $this->transaction_lost = false;
+        return $this->in_transaction = $this->dbh->beginTransaction();
     }
 
     public function prepare($query = ""): false|PDOStatement
@@ -122,14 +134,50 @@ class DB_PDO
         return $this->sth;
     }
 
+    /** @throws TransactionFailed when the server rolled the transaction back meanwhile - nothing is stored */
     public function commit(): bool
     {
+        $lost                   = $this->transaction_lost;
+        $this->in_transaction   = false;
+        $this->transaction_lost = false;
+        if ($lost) {
+            throw self::transactionLost();
+        }
         return $this->dbh->commit();
     }
 
     public function rollback(): bool
     {
+        $this->in_transaction   = false;
+        $this->transaction_lost = false;
         return $this->dbh->rollback();
+    }
+
+    /** With halting off a failed statement returns false and its caller goes on. After a deadlock inside
+     *  a transaction there is nothing to go on with: what the block wrote is gone and what it writes next
+     *  would be stored alone.
+     * @throws TransactionFailed */
+    private function failIfErrorLosesTransaction(?int $errno = null): void
+    {
+        if ($this->in_transaction && in_array((int) ($errno ?? $this->Errno), self::LOSES_TRANSACTION, true)) {
+            $this->transaction_lost = true;
+            throw self::transactionLost();
+        }
+    }
+
+    /** A block that caught the exception and went on gets it again - until the rollback.
+     * @throws TransactionFailed */
+    public function failIfTransactionLost(): void
+    {
+        if ($this->transaction_lost) {
+            throw self::transactionLost();
+        }
+    }
+
+    /** the message names no statement - one may carry a password */
+    private static function transactionLost(): TransactionFailed
+    {
+        return new TransactionFailed('The database rolled the transaction back (deadlock or a row changed meanwhile), the block was not stored');
     }
 
     public function execute(array $param = []): bool
@@ -306,7 +354,12 @@ class DB_PDO
     public function query($Query_String): bool
     {
         AA::$debug & 16 && AA::$dbg->tracestart('Query', $Query_String);
-        $ret = $this->query_internal($Query_String);
+        try {
+            $ret = $this->query_internal($Query_String);
+        } catch (TransactionFailed $e) {
+            AA::$debug & 16 && AA::$dbg->traceend('Query', 'transaction lost');
+            throw $e;
+        }
         AA::$debug & 16 && AA::$dbg->traceend('Query', (stripos($Query_String, "SELECT") === 0) ? $this->num_rows() : $this->affected_rows());
         return $ret;
     }
@@ -318,9 +371,11 @@ class DB_PDO
         if (!$this->connect()) {
             return 'no connection to the database';
         }
+        $this->failIfTransactionLost();
         try {
             $this->sth = $this->dbh->query($sql, PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
+            $this->failIfErrorLosesTransaction((int) ($e->errorInfo[1] ?? 0));
             return $e->getMessage();
         }
         $this->Row = 0;
@@ -354,11 +409,13 @@ class DB_PDO
             echo "Still Connected, ";
             printf("Debug: query = %s<br>\n", $Query_String);
         }
+        $this->failIfTransactionLost();
 
         try {
             $this->sth = $this->dbh->query($Query_String, PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
             $this->halt("SQL Query Failed: $Query_String " . $e->getMessage());
+            $this->failIfErrorLosesTransaction(isset($e->errorInfo[1]) ? (int) $e->errorInfo[1] : null);
             return false;
         }
         #if ($this->sth->rowCount()) {
@@ -368,6 +425,7 @@ class DB_PDO
         // $this->getErrorInfo();  // commented out - rewritten in halt() - HM - 2026-09-01
         if (!$this->sth) {
             $this->halt("SQL Query Failed: " . $Query_String);
+            $this->failIfErrorLosesTransaction();
             return false;
         }
 
@@ -905,8 +963,10 @@ class DB_PDO
     {
         $store = $this->Halt_On_Error;
         $this->set_halt($mode);
-        $ret = $this->query($Query_String);
-        $this->set_halt($store);
-        return $ret;
+        try {
+            return $this->query($Query_String);
+        } finally {
+            $this->set_halt($store);   // also when the statement throws - the handle goes back to the pool
+        }
     }
 }

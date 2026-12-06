@@ -12,6 +12,7 @@ use AA\Later\BatchBudget;
 use AA\Later\BatchBudgetSpent;
 use AA\Later\BatchFailed;
 use AA\Later\BatchRun;
+use AA\Later\CronFallback;
 use AA\Util\LogOnce;
 use AA_Log;
 use AA_Slice;
@@ -43,6 +44,9 @@ final class Service
     /** what adopt() may spend on the network - it runs in the request of the page */
     private const ADOPT_SECONDS = 20;
 
+    /** when (time()) this request last queued a run that someone waits for - see hurryQueue() */
+    private static ?int $waits = null;
+
     /**
      * Queues a run of the definition $d of the slice $d belongs to, with the definition as stored now.
      * Each start checks that $user runs the imports of the slice - for a planned one the user who
@@ -67,7 +71,31 @@ final class Service
         if (($trigger !== 'manual') && ($r->code === 'invalid') && ($r->reason !== 'SOURCE')) {
             LogOnce::daily(Definition::ERROR_EVENT, 'Import_' . $d->getId(), '#' . $d->getId() . ' ' . $r->reason);
         }
+        if (($trigger === 'manual') && ($r->code === 'queued')) {
+            self::$waits = time();
+        }
         return $r;
+    }
+
+    /** the run this request started is over already - its page took its steps itself (a check of the source) */
+    public static function waitsNoMore(): void
+    {
+        self::$waits = null;
+    }
+
+    /** Whoever started or continued a run by hand waits for it: the queue is asked to run now, not
+     *  at its next round. Only for a run the queue steps - one of an uploaded file is not hurried to it. Call it when the request has started all it starts (once after a bulk
+     *  action); inside a transaction it waits for the commit - a runner that came before would find nothing.
+     *  @return bool whether a run of this request waits for the queue */
+    public static function hurryQueue(): bool
+    {
+        $waits       = self::$waits;
+        self::$waits = null;
+        if ($waits === null) {
+            return false;
+        }
+        DB_AA::afterCommit(static fn() => CronFallback::fireNow($waits), 'import_hurry');
+        return true;
     }
 
     /**
@@ -166,9 +194,11 @@ final class Service
             return new StartResult('invalid', reason: $e->reason);
         }
         // it refuses to run inside a transaction; the newest import stays, so the page still tells when
-        // the data last changed after many checks
-        $import = Run::newestImportId($id);
-        Run::cleanup($id, self::KEEP_RUNS, ($import === null) ? [] : [$import]);
+        // the data last changed after many checks, and so do the newest dry run and the newest checks,
+        // whose rows the mapping and the source tab show - runs of a frequent plan would push them out
+        [, $import, $dry, $check, $over] = Run::newestIds($id);
+        $kept = array_values(array_unique(array_filter([$import, $dry, $check, $over], is_string(...))));
+        Run::cleanup($id, self::KEEP_RUNS, $kept);
 
         return DB_AA::transaction(static function () use ($id, $slice, $mode, $options, $trigger, $manual, $fromFile, $user, $upload): StartResult {
             $def = Definition::fresh($id, true);
@@ -195,7 +225,9 @@ final class Service
             $snapshot = $def->snapshot();
             try {
                 $settings = Definition::settingsOf($snapshot);
-                $problems = Definition::mappingOf($snapshot)->problems($slice);
+                $problems = Definition::mappingOf($snapshot)->runProblems($slice, Run::stores($mode, $options['dry']));
+                // a mask the run could not read would fail it at its first step
+                Definition::keyBinsOf($snapshot);
                 $json     = json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
             } catch (SourceRefused|JsonException) {
                 return new StartResult('invalid', reason: 'DEFINITION');
@@ -258,6 +290,16 @@ final class Service
      *  belongs to a definition of its page's slice. */
     public static function resume(string $runId, string $user): StartResult
     {
+        $r = self::resumeOrRefuse($runId, $user);
+        // not a run of an uploaded file: its steps belong to the page of whoever uploaded it, in his rights
+        if (($r->code === 'queued') && !(Run::get($runId)?->isUpload() ?? true)) {
+            self::$waits = time();
+        }
+        return $r;
+    }
+
+    private static function resumeOrRefuse(string $runId, string $user): StartResult
+    {
         return DB_AA::transaction(static function () use ($runId, $user): StartResult {
             $run = Run::lockForUpdate($runId);
             if (($run === null) || !$run->mayControl($user)) {
@@ -308,13 +350,29 @@ final class Service
         });
     }
 
+    /** A check the page answered itself failed: it is over and said so, there is nothing to go on with -
+     *  ended with the note CHECK_FAILED. Only while it still stands in error: a Continue pressed
+     *  meanwhile keeps its run. */
+    public static function endFailedCheck(string $runId, string $user): void
+    {
+        DB_AA::transaction(static function () use ($runId, $user): void {
+            $run = Run::lockForUpdate($runId);
+            if (($run !== null) && ($run->mode() === 'check') && ($run->state() === Run::ERROR) && $run->mayControl($user)) {
+                $run->end($user, 'CHECK_FAILED');
+            }
+        });
+    }
+
     /**
      * A new source or new settings: the unfinished run ends (SETTINGS_CHANGED), the stream state and
      * the catalog go, the definition takes them with the source's default mapping for them - its
      * expressions may hold a setting - all in one transaction under the lock of the definition, so
      * stream versions of the old settings never decide what the new ones import. Unchanged ones
-     * change nothing (SAME), and the run goes on. Every change rebuilds the mapping from
-     * defaultMapping() - a mapping edited by hand would be replaced.
+     * change nothing (SAME), and the run goes on. A mapping edited by hand (changeMapping()) stays
+     * when the source stays and it still fits the slice - CHANGED with the detail MAPPING_KEPT; it is
+     * refused (MAPPING) when it no longer fits. Any other change takes defaultMapping() again. The
+     * mapping of a source that gives none (MappingByHand) stays as it is, complete or not - CHANGED
+     * with the detail MAPPING_BY_HAND; coming from another source it starts empty (MAPPING_EMPTIED).
      * @param array<mixed> $settings setting => text, only those the source declares
      * @param ?string $expected settingsHash() of the definition the form was made from; another one = STALE
      * @throws BatchFailed FORBIDDEN when an open run cannot be ended by this user
@@ -332,10 +390,9 @@ final class Service
             return $refused;
         }
         $bad      = '';
-        $why      = '';
-        $settings = self::checkSettings($id, $source, $settings, $user, $bad, $why);
+        $settings = self::checkSettings($id, $source, $settings, $user, $bad);
         if (is_string($settings)) {
-            return new ChangeResult($settings, $bad, $why);
+            return new ChangeResult($settings, $bad);
         }
         try {
             $new = Registry::create($source, $settings);
@@ -357,9 +414,22 @@ final class Service
             if (($def->sourceType() === $source) && self::sameSettings($def, $settings)) {
                 return new ChangeResult('SAME');
             }
-            $refused = self::takeDefaultMapping($def, $new, $slice);
+            $byHand  = ($new instanceof MappingByHand);
+            $kept    = ($def->sourceType() === $source) && ($byHand || $def->isMappingEdited());
+            // what happens to the mapping, and the detail of the change that says so
+            [$refused, $detail] = match (true) {
+                // set on the page, and a run checks it at its start
+                $kept && $byHand => [null, 'MAPPING_BY_HAND'],
+                $kept            => [self::editedMappingRefusal($def, $slice), 'MAPPING_KEPT'],
+                // the empty mapping of a source that gives none
+                $byHand          => [self::takeDefaultMapping($def, $new, $slice), 'MAPPING_EMPTIED'],
+                default          => [self::takeDefaultMapping($def, $new, $slice), ''],
+            };
             if ($refused !== null) {
                 return $refused;
+            }
+            if (!$kept) {
+                $def->setProperty('mapping_edited', '');
             }
             foreach (Run::unfinished($id) as $open) {
                 try {
@@ -374,9 +444,65 @@ final class Service
             StreamState::deleteFor($id);
             Catalog::deleteFor($id);
             $def->setProperty('source', $source)->setProperty('settings', $json);
-            $def->update([...Definition::MAPPING_PROPS, 'source', 'settings']);
+            $def->update([...Definition::MAPPING_PROPS, 'mapping_edited', 'source', 'settings']);
+            return new ChangeResult('CHANGED', $detail);
+        });
+    }
+
+    /**
+     * The name of the import and whether planned tasks may start it - what else a stored import has
+     * besides its source and mapping. No run is touched: a run carries the id, and a start by hand
+     * needs no "enabled". The same values change nothing (SAME); a name the slice cannot take is NAME
+     * with why in the message - asked only of a new name, so an import whose stored name is no longer
+     * allowed can still be switched off.
+     * @param ?string $name null = as stored: the switch of the planned starts sends no name
+     * @param ?bool $enabled null = as stored: the form of the name has no switch
+     * @param ?string $expected basicsHash() of the definition the form was made from; another one = STALE
+     */
+    public static function changeBasics(Definition $d, ?string $name, ?bool $enabled, string $user, ?string $expected = null): ChangeResult
+    {
+        $id    = (string) $d->getId();
+        $slice = strtolower((string) $d->getOwnerId());
+        // one answer, so the page learns nothing of other slices' imports
+        if (!self::isOf(Definition::fresh($id), $slice)) {
+            return new ChangeResult('FORBIDDEN');
+        }
+        $refused = self::manageRefusal($d, $user);
+        if ($refused !== null) {
+            return $refused;
+        }
+        $name = ($name === null) ? null : trim($name);
+
+        return DB_AA::transaction(static function () use ($id, $slice, $name, $enabled, $expected): ChangeResult {
+            $def = Definition::fresh($id, true);
+            if (!self::isOf($def, $slice)) {
+                return new ChangeResult('NOT_OF_SLICE');
+            }
+            // a page left open must not undo what another user saved meanwhile
+            if (($expected !== null) && !hash_equals(self::basicsHash($def), $expected)) {
+                return new ChangeResult('STALE');
+            }
+            $enabled ??= $def->isEnabled();
+            $name    ??= (string) $def->getName();
+            $renamed   = (string) $def->getName() !== $name;
+            if (!$renamed && ($def->isEnabled() === $enabled)) {
+                return new ChangeResult('SAME');
+            }
+            $why = $renamed ? Definition::nameRefusal($slice, $id, $name) : null;
+            if ($why !== null) {
+                return new ChangeResult('NAME', '', $why);
+            }
+            $def->setName($name)->setProperty('enabled', $enabled ? '1' : '');
+            $def->update(['aa_name', 'enabled']);
             return new ChangeResult('CHANGED');
         });
+    }
+
+    /** the name, "Enabled" and the source of a definition as stored: what the form of the name and the
+     *  switch of the planned starts carry to tell the definition they were made from */
+    public static function basicsHash(Definition $def): string
+    {
+        return hash('sha256', $def->getName() . "\0" . ($def->isEnabled() ? '1' : '') . "\0" . $def->sourceType());
     }
 
     /** The source and settings of a definition as stored, or of the copy a run works with: what a
@@ -388,6 +514,17 @@ final class Service
         return hash('sha256', ($snapshot['source'] ?? '') . "\0" . ($snapshot['settings'] ?? ''));
     }
 
+    /** The mapping of a definition as stored, or of the copy a run works with: what the mapping form
+     *  carries to tell the definition it was made from. A property a run's older copy lacks reads as
+     *  '' - else the same mapping would look like another one. */
+    public static function mappingHash(Definition|Run $of): string
+    {
+        $snapshot = $of->snapshot();
+        $values   = array_map(static fn(string $p): string => $snapshot[$p] ?? '', Definition::MAPPING_PROPS);
+        // the expressions are free text - no separator could tell where one ends
+        return hash('sha256', json_encode($values, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE));
+    }
+
     /** Definition::manageRefusal() as a result */
     private static function manageRefusal(Definition $d, string $user, ?string $source = null): ?ChangeResult
     {
@@ -397,10 +534,14 @@ final class Service
 
     /**
      * "Reset mapping": the mapping, key, store mode, validation, expression after a stream and filter the
-     * source gives for the stored settings - which the user must be allowed to set. A new mapping drops
-     * the stream state in the same transaction: its versions were read with the old one, and a changed
-     * run would skip those streams for good. So it waits for a run in the way of a start by hand
-     * (BUSY), which would record them again; the catalog stays. The same mapping changes nothing (SAME).
+     * source gives for the stored settings - which the user must be allowed to set - with the key looking
+     * where the source says. A new mapping drops the stream state in the same transaction: its versions
+     * were read with the old one, and a changed run would skip those streams for good. So it waits for a
+     * run in the way of a start by hand (BUSY), which would record them again; the catalog stays. The same
+     * mapping changes nothing (SAME), unless it was edited by hand: then the reset drops only the mark, so
+     * new settings change it again (CHANGED with the detail MARK_ONLY) - the stream state stays true.
+     * A source that gives no mapping (MappingByHand) has nothing to reset it from: BY_HAND - unless the
+     * stored mapping cannot be read, which the reset then replaces by the empty one.
      */
     public static function resetMapping(Definition $d, string $user): ChangeResult
     {
@@ -414,6 +555,11 @@ final class Service
             $def = Definition::fresh($id, true);
             if (!self::isOf($def, $slice)) {
                 return new ChangeResult('NOT_OF_SLICE');
+            }
+            // a mapping set on the page is not replaced by the empty one of its source - unless it
+            // cannot be read, when that is the one way to set it again
+            if (Definition::sourceMappingByHand($def->sourceType()) && self::mappingReadable($def)) {
+                return new ChangeResult('BY_HAND');
             }
             $bad = '';
             try {
@@ -430,22 +576,89 @@ final class Service
                 return self::settingsRefused($id, $def->sourceType(), $e, 'NO_MAPPING');
             }
             $stored  = self::mappingProps($def);
+            $edited  = $def->isMappingEdited();
             $refused = self::takeDefaultMapping($def, $source, $slice);
             if ($refused !== null) {
                 return $refused;
             }
+            $same = (self::mappingProps($def) === $stored);
+            if ($same && !$edited) {
+                return new ChangeResult('SAME');
+            }
+            if ($same) {
+                // the mark is not in a run's copy: no run is in the way
+                $def->setProperty('mapping_edited', '');
+                $def->update(['mapping_edited']);
+                return new ChangeResult('CHANGED', 'MARK_ONLY');
+            }
+            return self::storeMapping($def, $id, '');
+        });
+    }
+
+    /**
+     * "Save mapping": $m becomes the mapping of the definition, marked as edited by hand, so new
+     * settings of the same source no longer replace it (changeSettings()). As resetMapping(): for
+     * whoever may manage the definition; the stream state goes in the same transaction, a run in the
+     * way refuses it (BUSY) and an open run keeps working with its own copy. No code of the source runs.
+     * @param ?int $keyBins AA_BIN_* mask the key looks in, stored with the mapping; null = as the source says
+     * @param ?string $expected mappingHash() of the definition the form was made from; another one = STALE
+     * @return ChangeResult CHANGED, SAME (the stored mapping already), STALE, MAPPING (with the problems
+     *                      of $m), BUSY, or a refusal of manageRefusal() / NOT_OF_SLICE
+     */
+    public static function changeMapping(Definition $d, Mapping $m, ?int $keyBins, string $user, ?string $expected = null): ChangeResult
+    {
+        $id    = (string) $d->getId();
+        $slice = strtolower((string) $d->getOwnerId());
+        $refused = self::manageRefusal($d, $user);
+        if ($refused !== null) {
+            return $refused;
+        }
+        if (($keyBins !== null) && !Definition::isKeyBinsMask($keyBins)) {
+            return new ChangeResult('MAPPING', Mapping::joinProblems(['KEY_BINS']));
+        }
+        return DB_AA::transaction(static function () use ($id, $slice, $m, $keyBins, $user, $expected): ChangeResult {
+            $def = Definition::fresh($id, true);
+            if (!self::isOf($def, $slice)) {
+                return new ChangeResult('NOT_OF_SLICE');
+            }
+            // the source may have changed meanwhile to one only a superadmin manages
+            $refused = self::manageRefusal($def, $user);
+            if ($refused !== null) {
+                return $refused;
+            }
+            if (($expected !== null) && !hash_equals(self::mappingHash($def), $expected)) {
+                return new ChangeResult('STALE');
+            }
+            $misfit = self::misfit($m, $slice);
+            if ($misfit !== null) {
+                return $misfit;
+            }
+            $stored = self::mappingProps($def);
+            $def->applyMapping($m);
+            $def->setProperty('key_bins', ($keyBins === null) ? '' : (string) $keyBins);
+            // saving the form unchanged must not take the mapping from the source's hands
             if (self::mappingProps($def) === $stored) {
                 return new ChangeResult('SAME');
             }
-            $toEnd = [];
-            $busy  = self::busy($id, 'manual', $toEnd);
-            if ($busy !== null) {
-                return new ChangeResult('BUSY', $busy->reason);
-            }
-            StreamState::deleteFor($id);
-            $def->update(Definition::MAPPING_PROPS);
-            return new ChangeResult('CHANGED');
+            return self::storeMapping($def, $id, '1');
         });
+    }
+
+    /**
+     * Stores the mapping set into $def, marked as edited by hand ('1') or not (''), and drops the
+     * stream state it was read with - unless a run is in the way (BUSY).
+     */
+    private static function storeMapping(Definition $def, string $id, string $edited): ChangeResult
+    {
+        $toEnd = [];
+        $busy  = self::busy($id, 'manual', $toEnd);
+        if ($busy !== null) {
+            return new ChangeResult('BUSY', $busy->reason);
+        }
+        StreamState::deleteFor($id);
+        $def->setProperty('mapping_edited', $edited);
+        $def->update([...Definition::MAPPING_PROPS, 'mapping_edited']);
+        return new ChangeResult('CHANGED');
     }
 
     /**
@@ -589,13 +802,45 @@ final class Service
         return (($rows['aa_type'] ?? '') === \AA_Plannedtask::class) && (strtolower((string) ($rows['aa_owner'] ?? '')) === $slice);
     }
 
-    /** @return array<string, string> what applyMapping() sets, as stored */
+    /** @return array<string, string> the properties of Definition::MAPPING_PROPS, as stored */
     private static function mappingProps(Definition $def): array
     {
         return array_intersect_key($def->snapshot(), array_flip(Definition::MAPPING_PROPS));
     }
 
+    /** Why the mapping edited by hand that $def keeps does not fit the slice (any more); null = it fits */
+    private static function editedMappingRefusal(Definition $def, string $slice): ?ChangeResult
+    {
+        try {
+            $mapping = $def->mapping();
+        } catch (SourceRefused) {
+            // only a reset from the source repairs it
+            return new ChangeResult('DEFINITION');
+        }
+        return self::misfit($mapping, $slice);
+    }
+
+    /** MAPPING with the problems of $mapping in slice $slice, or null when it fits */
+    private static function misfit(Mapping $mapping, string $slice): ?ChangeResult
+    {
+        $problems = $mapping->problems($slice);
+        return $problems ? new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->problemFields($slice))) : null;
+    }
+
+    /** whether the stored mapping and the bins of its key can be read */
+    private static function mappingReadable(Definition $def): bool
+    {
+        try {
+            $def->mapping();
+            $def->keyBins();
+            return true;
+        } catch (SourceRefused) {
+            return false;
+        }
+    }
+
     /** The source's default mapping into $def, unless it does not fit the slice - it would only refuse every start.
+     *  The empty one of a source that gives none (MappingByHand) is taken as it is: the page completes it.
      *  @return ?ChangeResult why not */
     private static function takeDefaultMapping(Definition $def, SourceInterface $source, string $slice): ?ChangeResult
     {
@@ -605,11 +850,13 @@ final class Service
             self::sourceFailure((string) $def->getId(), $e);
             return new ChangeResult('NO_MAPPING');
         }
-        $problems = $mapping->problems($slice);
-        if ($problems) {
-            return new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->unknownFields($slice)));
+        $misfit = ($source instanceof MappingByHand) ? null : self::misfit($mapping, $slice);
+        if ($misfit !== null) {
+            return $misfit;
         }
         $def->applyMapping($mapping);
+        // the source's mapping looks for the key where the source says
+        $def->setProperty('key_bins', '');
         return null;
     }
 
@@ -620,11 +867,10 @@ final class Service
      * has, and the stored settings must not change only by the empty ones.
      * @param array<mixed> $settings
      * @param string $bad set to the label of the setting refused with SETTINGS or SLICE
-     * @param string $why set to what its validator said of a refused setting, as it said it; '' = nothing
      * @return array<string, string>|string the settings to store, or why not: NO_SOURCE, SETTINGS, SLICE,
      *                                      SOURCE (the source's code failed)
      */
-    private static function checkSettings(string $id, string $source, array $settings, string $user, string &$bad = '', string &$why = ''): array|string
+    private static function checkSettings(string $id, string $source, array $settings, string $user, string &$bad = ''): array|string
     {
         $class = Registry::sources()[$source] ?? null;
         if ($class === null) {
@@ -649,8 +895,6 @@ final class Service
             // a validator that fails without a word must not pass on the one before
             \AA_Validate::lastErr(0, '');
             if (!$validator->validate($value)) {
-                // such a validator names the line at fault in words of the page
-                $why = ($validator instanceof EditedAsText) ? \AA_Validate::lastErrMsg() : '';
                 return 'SETTINGS';
             }
             // int, bool and date validators hand back an int
@@ -759,12 +1003,6 @@ final class Service
             $property = $declared[$name] ?? null;
             if (($property instanceof \AA_Property) ? self::isUnset($property, $value) : (trim($value) === '')) {
                 unset($stored[$name]);
-                continue;
-            }
-            // an older version stored it as typed; checkSettings() turned the new one into the stored form
-            $validator = ($property instanceof \AA_Property) ? $property->getValidator() : null;
-            if (($validator instanceof EditedAsText) && $validator->validate($value)) {
-                $stored[$name] = (string) $value;
             }
         }
         $stored   = self::withoutDefaults($stored, $declared);

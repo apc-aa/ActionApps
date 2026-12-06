@@ -1298,7 +1298,7 @@ class   AA_Stringexpand_Livesearch extends AA_Stringexpand_Nevercache {
                   <input type=search class=itemsearch name=itemsearch oninput=\"AA__liveSearch('$id', '$view_param', '$def')\" placeholder=\"$placeholder\"><i class=aa-utiltag></i>
                 </form>
               </header>
-              <section class=itemgroup onkeydown=AA__Keynavigate>";
+              <section class=itemgroup onkeydown=\"AA__Keynavigate(event)\">";
         $ret .= ($default === '-') ? '' : AA::Un("{view.php?vid=". str_replace('AA_LS_QUERY', $def, $view_param). "}");
         $ret .= "      </section>
             </article>";
@@ -2620,8 +2620,9 @@ class AA_Stringexpand_Xmlfield extends AA_Stringexpand_Nevercache {
     }
 }
 
-/** Escapes the HTML special chars (>,<,&,...) and also prevents to double_encode
- *  already encoded entities (like &amp;quote;) - as opposite to {htmlspecialchars}
+/** Escapes the HTML special chars (>,<,&,...).
+ *  An entity already in the text is escaped again (&quot; -> &amp;quot;): onclick="f({safe:{jsonstring:...}})"
+ *  relies on it. For a text which may be escaped already (an alias in <title> or content="") use {safetext}.
  */
 class AA_Stringexpand_Safe extends AA_Stringexpand_Nevercache {
     // Never cached (extends AA_Stringexpand_Nevercache)
@@ -2633,6 +2634,24 @@ class AA_Stringexpand_Safe extends AA_Stringexpand_Nevercache {
     function expand($text=''): string
     {
         return safe($text);
+    }
+}
+
+/** Text of a value for <title>, content="..." or alt="...": no tags, escaped exactly once.
+ *  The same result for an alias which returns escaped text, for a raw value and for an HTML field:
+ *    <meta name="description" content="{safetext:{_#ABSTRACT}}">
+ *  The text stays in the charset of the page; a character which that charset lacks stays an entity (&#9786;).
+ *  Not for JS or JSON in an attribute - there the entities must stay: {safe:{jsonstring:...}}
+ */
+class AA_Stringexpand_Safetext extends AA_Stringexpand_Nevercache {
+    /** expand function
+     * @param $text string - text or HTML, escaped or not
+     * @return string
+     */
+    function expand($text=''): string
+    {
+        // the charset the page is sent in - the same one as its Content-Type header names
+        return Txt::htmlToSafeText((string)$text, (string)(AA::$encoding ?: Langs::getCharset()));
     }
 }
 
@@ -3411,7 +3430,7 @@ class AA_Stringexpand_Item extends AA_Stringexpand {
     function additionalCacheParam(array $params= []): string
     {
         // if we use {var} in the code, we can't cache the result based on the parameters only
-        return str_contains($params[1], '{var:') ? mt_rand() : '';
+        return str_contains((string) ($params[1] ?? ''), '{var:') ? mt_rand() : '';
     }
 
     /** expand function
@@ -3934,10 +3953,10 @@ class AA_Stringexpand_Oids extends AA_Stringexpand
 
 /**
  * Display formatted output using fields/aliases of object (like datovka or others in stored in object_* table)
- *   {oitem:<ids>:<aa_expression>[:<delimiter>]}
+ *   {oitem:<type>:<ids>:<aa_expression>[:<delimiter>]}
  *
  * Main usage is to display some field or alias of given object:
- *   {oitem:{oids:datovka}:_#STATE___ {stateTxt}:<br>}
+ *   {oitem:datovka:{oids:datovka}:_#STATE___ {stateTxt}:<br>}
  *
  * possible aliases / fields for datovka object:
  *     - _#AA_NAME_ - {aa_name}
@@ -3972,7 +3991,8 @@ class AA_Stringexpand_Oitem extends AA_Stringexpand {
     function additionalCacheParam(array $params= []): string
     {
         // if we use {var} in the code, we can't cache the result based on the parameters only
-        return str_contains($params[1], '{var:') ? mt_rand() : '';
+        // (the format is the third parameter here: type, ids, format)
+        return str_contains((string) ($params[2] ?? ''), '{var:') ? mt_rand() : '';
     }
 
     /**
@@ -9549,6 +9569,15 @@ class AA_Stringexpand_Filelink extends AA_Stringexpand {
  */
 class AA_Stringexpand_Alerts  extends AA_Stringexpand_Nevercache {
 
+    /** Whether the request asks {alerts} to act (confirm an e-mail, unsubscribe). A page whose cache key
+     *  does not hold these parameters (view.php) must then skip the cache: a stored page would be served
+     *  without the action, and the answer would be stored as the page of everyone.
+     *  @param array $get $_GET
+     */
+    public static function actsOn(array $get): bool {
+        return (($get['aw'] ?? '') !== '') || (($get['au'] ?? '') !== '');
+    }
+
     /** expand function
      * @param $module_id - alerts module id
      * @return string
@@ -9563,11 +9592,15 @@ class AA_Stringexpand_Alerts  extends AA_Stringexpand_Nevercache {
             return '';
         }
         $reader_slice_id = $collectionprop['slice_id'];
-        if ($_GET["aw"] && confirm_email($reader_slice_id, $_GET["aw"])) {
-            return '<div class="aa-ok">'._m('E-mail confirmed.').'</div>';
-            // @todo get messages from alerts module
+        if (($_GET['aw'] ?? '') !== '') {
+            // as unsubscribe_request(): the answer is the page of this reader only
+            AA::Pagecache()->switchCacheNostore();
+            if (confirm_email($reader_slice_id, $_GET['aw'])) {
+                return '<div class="aa-ok">'._m('E-mail confirmed.').'</div>';
+                // @todo get messages from alerts module
+            }
         }
-        if ($_GET['au'] ?? '') {
+        if (($_GET['au'] ?? '') !== '') {   // as actsOn() - view.php skips its cache by it
             $unsubscribed = unsubscribe_request($reader_slice_id, $_GET['au'], $_GET['c'] ?? '', $_GET[ALERTS_ONE_CLICK_PARAM] ?? '', $_SERVER, $_POST);
             if ($unsubscribed === null) {
                 return unsubscribe_ask();

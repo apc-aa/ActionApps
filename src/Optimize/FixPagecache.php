@@ -2,6 +2,7 @@
 
 namespace AA\Optimize;
 
+use AA\Cache\PageCache;
 use AA\IO\DB\DB_AA;
 use AA\Util\Txt;
 
@@ -50,6 +51,9 @@ class FixPagecache extends AbstractOptimizeById
         // 2. pagecache records without pagecache_str2find
         $pagecaches = DB_AA::select(['id' => []], "SELECT pagecache.* FROM pagecache LEFT JOIN pagecache_str2find ON pagecache.id = pagecache_str2find.pagecache_id", [['pagecache_str2find.id', '', 'ISNULL']]);
         foreach ($pagecaches as $id => $row) {
+            if ((int) $row['flag'] === PageCache::FLAG_INVALIDATED) {
+                continue;   // the mark of an invalidation never has tags
+            }
             if (isset($row['content'])) {
                 $row['content'] = Txt::substr($row['content'], 0, 200) . '...';
             }
@@ -79,12 +83,18 @@ class FixPagecache extends AbstractOptimizeById
         $p_rows = 0;
         if ($s_ids) {
             $s_rows = DB_AA::delete("pagecache_str2find", [['id', $s_ids, 'i']]);
-            $this->message(_m('%1 inconsistent rows in pagecache_str2find removed', [$del_rows]));
+            $this->message(($s_rows === false) ? self::notRemoved('pagecache_str2find') : _m('%1 inconsistent rows in pagecache_str2find removed', [$s_rows]));
         }
         if ($p_ids) {
             $p_rows = DB_AA::delete("pagecache", [['id', $p_ids, 's']]);
-            $this->message(_m('%1 inconsistent rows in pagecache removed', [$del_rows]));
+            $this->message(($p_rows === false) ? self::notRemoved('pagecache') : _m('%1 inconsistent rows in pagecache removed', [$p_rows]));
         }
-        return "del $s_rows + $p_rows";
+        // a refused DELETE is a failed repair - an empty count would read as "nothing to remove"
+        return (($s_rows === false) || ($p_rows === false)) ? false : "del $s_rows + $p_rows";
+    }
+
+    private static function notRemoved(string $table): string
+    {
+        return _m('The inconsistent rows in %1 were not removed - the database refused the DELETE', [$table]);
     }
 }

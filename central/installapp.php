@@ -148,7 +148,7 @@ if ($transfer && !IsSuperadmin()) {
           : AA_Adminpageutil::MsgPageMenu(StateUrl(self_base()) . "installapp.php", _m('Only a superadmin may transfer apps with their items.'), 'admin');
 }
 // the run of another AA keeps a token of that AA's superadmin - for an install too
-if ((($action === 'connect') || (($run_of !== null) && ($run_of->source() !== InstallRun::LOCAL))) && !IsSuperadmin()) {
+if ((($action === 'connect') || (($run_of !== null) && InstallRun::needsSuperadmin($run_of->source()))) && !IsSuperadmin()) {
     AA_Adminpageutil::MsgPageMenu(StateUrl(self_base()) . "installapp.php", _m('Only a superadmin may install apps from another AA.'), 'admin');
 }
 
@@ -421,14 +421,15 @@ function installapp_form(int $aa, string $uid): void
         }
         echo '</ul></div>';
     }
-    if ($aa) {
+    if ($aa && IsSuperadmin()) {   // the Central list is a superadmin's
         installapp_login_form($aa);
         return;
     }
     installapp_source_form();
     echo '<form method="post" action="' . safe(installapp_url()) . '">' . FormToken::field(INSTALLAPP_TOKEN) . '<input type="hidden" name="action" value="preview">';
     FrmTabCaption(_m('What to install from this AA'));
-    installapp_module_rows(AA_Module::getModules('W', true), AA_Module::getModules('S', true) + AA_Module::getModules('Alerts', true));
+    // what the export gives the user (AppExport): the modules (s)he administers - a superadmin all
+    installapp_module_rows(AA_Module::getUserModules('W', PS_EDIT), AA_Module::getUserModules('S', PS_EDIT) + AA_Module::getUserModules('Alerts', PS_EDIT));
     installapp_mode_rows();
     FrmTabEnd();
     echo '<p><button class="btn-l" type="submit">' . _m('Preview') . '</button></p></form>';

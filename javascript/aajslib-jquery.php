@@ -41,11 +41,3 @@ header('Cache-Control: max-age=' . $allowcache_expire);
 header('Content-Type: application/javascript');
 
 readfile(__DIR__. '/aajslib-jquery.min.js');
-?>
-
-// for backward compatibility - so you can use AA_Config.loader
-// you should use AA_GetConf('path'),... however
-var AA_Config = {
-  get AA_INSTAL_PATH() {return AA_GetConf('path');},
-  get loader()         {return AA_GetConf('loader');}
-}

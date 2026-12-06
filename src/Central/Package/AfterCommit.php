@@ -10,8 +10,8 @@ use AA\Central\Package\Model\Package;
  *  caches, so none may run inside the transaction. Each method throws when it did not do its job. */
 interface AfterCommit
 {
-    /** the ACL object of a new module (as AA::$perm->addPermObject()) and, unless $user is a superadmin, the
-     *  ADMINISTRATOR role of $user on it */
+    /** the rights of a new module, as AA makes them for any module created (AA_Perm::addCreatedModule()):
+     *  its ACL object and, unless $user is a superadmin, the ADMINISTRATOR role of $user on it */
     public function permissions(string $module, string $user): void;
 
     /** the constants changed - new constant groups (ConstantsChanged()) */

@@ -50,11 +50,11 @@ final class Definition extends AA_Object implements InternalExpandInterface
     /** the AA log type of a baseline started - who recorded versions no run imported */
     public const BASELINE_EVENT = 'IMPORT_BL';
 
-    /** what applyMapping() sets */
-    public const MAPPING_PROPS = ['mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter'];
+    /** what applyMapping() sets, and where the key looks - saved, reset and compared as one */
+    public const MAPPING_PROPS = ['mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins'];
 
     /** what a run works with - the same for its whole life, whatever is changed in the meantime */
-    private const SNAPSHOT = ['source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter'];
+    private const SNAPSHOT = ['source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins'];
 
     /** type of the source: core:<name> | custom:<name> */
     protected $source = '';
@@ -75,9 +75,16 @@ final class Definition extends AA_Object implements InternalExpandInterface
     protected $filter = '';
     /** '1' = a planned task starts it; by hand it runs always */
     protected $enabled = '';
+    /** '1' = the mapping was saved by hand, so new settings of the same source keep it; '' = the source's */
+    protected $mapping_edited = '';
+    /** AA_BIN_* mask as text: the bins the key looks for a stored item in; '' = as the source says */
+    protected $key_bins = '';
 
     /** set by factoryFromForm() when the source gave no default mapping */
     private bool $noDefaultMapping = false;
+
+    /** lastAdded() */
+    private static ?string $added = null;
 
     public static function getClassProperties(): array
     {
@@ -92,6 +99,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'after_stream' => new AA_Property('after_stream', _m('After a stream'), 'text', false, true, 'text'),
             'filter'       => new AA_Property('filter', _m('Filter'), 'text', false, true, 'text'),
             'enabled'      => new AA_Property('enabled', _m('Enabled'), 'string', false, true, 'text'),
+            'mapping_edited' => new AA_Property('mapping_edited', _m('Mapping edited'), 'string', false, true, 'text'),
+            'key_bins'     => new AA_Property('key_bins', _m('Key looks in'), 'string', false, true, 'text'),
         ];
     }
 
@@ -101,18 +110,12 @@ final class Definition extends AA_Object implements InternalExpandInterface
         return new Import_Delete('DeleteObject');
     }
 
-    /** The rest is edited in the import detail, which knows the source. The source of a stored
-     *  definition is offered alone: changing it ends the run and drops the state, which the detail
-     *  says before it does it. The Manager opens the form only for a definition of its slice. */
+    /** The form that adds an import. The rest - and all of a stored import - is edited in the import
+     *  detail, which knows the source. */
     public static function addFormrows(AA_Form $form): void
     {
         self::getPropertyObject('aa_name')?->addPropertyFormrows($form);
         $properties = self::getClassProperties();
-        $stored     = self::fresh((string) $form->object_id);
-        if ($stored !== null) {
-            $source = $stored->sourceType();
-            $properties['source'] = new AA_Property('source', _m('Source'), 'string', false, true, ['enum', [$source => self::sourceName($source)]], true, _m('The source is changed in the import detail.'));
-        }
         $properties['source']->addPropertyFormrows($form);
         $properties['enabled']->addPropertyFormrows($form, new ChbWidget());
     }
@@ -124,6 +127,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
         $actions ??= new Manageractions();
         $actions->addAction(new Import_Run(Import_Run::ID));
         $managed    = parent::getManagerConf($actions, $switches);
+        // a stored import is renamed and switched in its detail (Service::changeBasics()): the form here only adds one
+        $managed->setAction('edit', false);
         $settings   = $managed->getSettings();
         $properties = self::getClassProperties();
         $settings['searchbar']['fields'] = Searchfields::factoryFromProperties(['aa_name' => self::getPropertyObject('aa_name'), 'source' => $properties['source'], 'enabled' => $properties['enabled']]);
@@ -133,7 +138,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
 
     protected static function getManagerTopHtml($fields): string
     {
-        $heads = ['', _m('Import'), _m('Status'), _m('Last run'), _m('Next plan'), _m('Action')];
+        $heads = ['', _m('Import'), _m('Where the data come from'), _m('Status'), _m('Runs'), _m('Starts'), _m('Action')];
         return '
           <table class="aa-import-list">
           <thead>
@@ -145,45 +150,76 @@ final class Definition extends AA_Object implements InternalExpandInterface
             ';
     }
 
-    /** The name leads and links to the detail. Edit and Detail are links that only read; Run and
-     *  Delete are buttons that POST. The slice tells the imports apart on the overview of all slices;
-     *  each cell carries its label for the stacked layout of a narrow screen. */
+    /** The name leads and links to the detail, where the import is also renamed and switched on or
+     *  off - the form here only adds one. Detail is a link that only reads; Run and
+     *  Delete are buttons that POST. An import fed by a file gets the link to its upload form in place
+     *  of Run, which would only be refused (the condition of the Run button, Import_Run). The slice
+     *  tells the imports apart on the overview of all slices; each cell carries its label for the
+     *  stacked layout of a narrow screen. */
     protected static function getManagerRowHtml($fields, $aliases, $buttons): string
     {
         $url     = get_admin_url('se_dataimport.php', ['change_id=_#AA_OWNER', 'id=_#AA_ID___']);
         $name    = a_href($url, '_#AA_NAME_', ['class' => 'aa-import-name']);
         $detail  = a_href($url, _m('Detail'), ['class' => 'aa-button-show']);
-        $actions = [$buttons['Edit'] ?? '', $detail, $buttons[Import_Run::ID] ?? '', $buttons['DeleteObject'] ?? ''];
         $cell    = static fn(string $info): string => '{internal:' . self::class . ':' . $info . '}';
+        $actions = [$buttons[Import_Run::ID] ?? '', $cell('upload'), $detail, $buttons['DeleteObject'] ?? ''];
         $label   = static fn(string $text): string => ' data-label="' . safe($text) . '"';
         return '
             <tr>
               <td class="aa-import-sel"><input name="chb[x_#AA_ID___]" value="" type="checkbox"></td>
-              <td class="aa-import-lead"' . $label(_m('Import')) . '>' . $name . '<small class="aa-import-sub">' . $cell('source') . ' · <span title="_#AA_OWNER">_#AA_OW_NM</span></small></td>
+              <td class="aa-import-lead"' . $label(_m('Import')) . '>' . $name . '<small class="aa-import-sub">' . _m('into the slice %1', ['<span title="_#AA_OWNER">_#AA_OW_NM</span>']) . '</small></td>
+              <td' . $label(_m('Where the data come from')) . '>' . $cell('from') . '</td>
               <td' . $label(_m('Status')) . '>' . $cell('status') . '</td>
-              <td' . $label(_m('Last run')) . '>' . $cell('lastrun') . '</td>
-              <td' . $label(_m('Next plan')) . '>' . $cell('nextplan') . '</td>
+              <td' . $label(_m('Runs')) . '>' . $cell('runs') . $cell('lastrun') . '</td>
+              <td' . $label(_m('Starts')) . '>' . $cell('nextplan') . '</td>
               <td class="aa-import-act"' . $label(_m('Action')) . '>' . implode(' ', array_filter($actions)) . '</td>
             </tr>
             ';
     }
 
-    /** The cells of the imports Manager: source, status, lastrun, nextplan - HTML, every value escaped.
-     *  {internal} works in any template, so it gives only what the list shows. */
+    /** The cells of the imports Manager: source, where the data come from (from), status, how many runs
+     *  (runs), lastrun, nextplan, how it starts (start: run or upload) and the link to the upload form
+     *  of an import fed by a file (upload) - HTML, every value escaped. {internal} works in any
+     *  template, so it gives only what the list shows. */
     public static function internal_expand(?AA_Content $content, ...$params): string
     {
         $id = (string) $content?->getId();
         if (($content === null) || (preg_match('/^[0-9a-f]{32}\z/', $id) !== 1)) {
             return '';
         }
-        $now = Run::clock();
+        $now    = Run::clock();
+        $upload = self::sourceUploadable((string) $content->getValue('source'));
         return match ((string) ($params[0] ?? '')) {
             'source'   => safe(self::sourceName((string) $content->getValue('source'))),
-            'status'   => RunView::statusHtml(self::rowHealth($content, $now), (string) $content->getValue('enabled') === '1'),
+            'from'     => self::fromHtml($content, $upload),
+            'status'   => self::statusCellHtml($content, $now),
+            'runs'     => RunView::runKindsHtml(AA::Contentcache()->get_result([self::class, 'latestRunsFromDb'], [$id])[2]),
             'lastrun'  => RunView::lastRunHtml($now, ...self::latestRuns($id)),
-            'nextplan' => self::nextPlanHtml($content, $now),
+            'nextplan' => $upload ? safe(_m('When a file is uploaded')) : self::nextPlanHtml($content, $now),
+            'start'    => $upload ? 'upload' : 'run',
+            'upload'   => ($upload && self::mayUpload(AuthGetUid(), strtolower((string) $content->getOwnerId()))) ? a_href(get_admin_url('se_dataimports.php', ['change_id' => strtolower((string) $content->getOwnerId()), 'imp' => $id]) . '#aa-import-upload', _m('Upload a file'), ['class' => 'aa-button-run']) : '',
             default    => '',
         };
+    }
+
+    /** where the data of the import of a row come from: the source and how it gets them */
+    private static function fromHtml(AA_Content $content, bool $upload): string
+    {
+        $type = (string) $content->getValue('source');
+        $html = '<strong>' . safe(self::sourceName($type)) . '</strong>';
+        if (!isset(Registry::sources()[$type])) {
+            return $html . '<small class="aa-import-sub">' . safe(_m('This source is not available.')) . '</small>';
+        }
+        // no setting of the source here: {internal} works in any template
+        return $html . '<small class="aa-import-sub">' . safe($upload ? _m('you upload the file; each upload is imported') : _m('read again at every run')) . '</small>';
+    }
+
+    /** the verdict on the import of a row; one that needs a hand links to where it is given */
+    private static function statusCellHtml(AA_Content $content, int $now): string
+    {
+        $health = self::rowHealth($content, $now);
+        $url    = DetailPage::urlFor(strtolower((string) $content->getOwnerId()), (string) $content->getId());
+        return RunView::statusHtml($health) . (($health['kind'] === 'bad') ? '<small class="aa-import-sub">' . a_href($url, _m('Resolve it in the detail')) . '</small>' : '');
     }
 
     /** Whether a planned task of $slice calls import $id named $name - as plannedTasks() lists them,
@@ -256,6 +292,13 @@ final class Definition extends AA_Object implements InternalExpandInterface
         $tasks = AA::Contentcache()->get_result([self::class, 'plannedTasksFromDb']);
         // the id goes into the link to the task
         return array_values(array_filter($tasks, static fn(array $t): bool => ($t['slice'] === strtolower($slice)) && is_long_id($t['id'])));
+    }
+
+    /** whether a planned task of the slice calls the import by its name: a call that giving the import another name breaks */
+    public function calledByName(): bool
+    {
+        $name = self::nameKey((string) $this->aa_name);
+        return (bool) array_filter(self::plannedTasksOf((string) $this->getOwnerId()), static fn(array $task): bool => in_array($name, array_column($task['calls'], 0), true));
     }
 
     /** the modes planned task $task calls import $id named $name with; [] = it does not call it
@@ -344,12 +387,18 @@ final class Definition extends AA_Object implements InternalExpandInterface
      *  @return array{0: ?Run, 1: ?Run} */
     private static function latestRuns(string $id): array
     {
-        $rows = AA::Contentcache()->get_result([self::class, 'latestRunsFromDb'], [$id]);
-        return array_map(static fn(array $props): ?Run => $props ? new Run($props) : null, $rows);
+        [$newest, $import] = AA::Contentcache()->get_result([self::class, 'latestRunsFromDb'], [$id]);
+        $run = $newest ? new Run($newest) : null;
+        // one object when the newest run is the import: a copy gets an id of its own and would read as another run
+        return [$run, match (true) {
+            !$import            => null,
+            $import === $newest => $run,
+            default             => new Run($import),
+        }];
     }
 
-    /** For the cache of latestRuns(): the properties of each of Run::newestOf(); [] = none.
-     *  @return array{0: array<string, string>, 1: array<string, string>} */
+    /** For the cache of latestRuns(): the properties of each run of Run::overviewOf(), [] = none, and its kinds.
+     *  @return array{0: array<string, string>, 1: array<string, string>, 2: array{all: int, imports: int, dry: int, checks: int}} */
     public static function latestRunsFromDb(string $id): array
     {
         $props = static function (?Run $run): array {
@@ -361,18 +410,29 @@ final class Definition extends AA_Object implements InternalExpandInterface
             }
             return $props;
         };
-        [$newest, $import] = Run::newestOf($id);
-        return [$props($newest), $props($import)];
+        [$newest, $import, $kinds] = Run::overviewOf($id);
+        return [$props($newest), $props($import), $kinds];
     }
 
     private static function nextPlanHtml(AA_Content $content, int $now): string
     {
-        // a planned start of a disabled import does nothing; the status says it runs only by hand
+        // a planned start of a disabled import does nothing
         if ((string) $content->getValue('enabled') !== '1') {
-            return '<span class="aa-import-none">' . safe(_m('Not planned')) . '</span>';
+            return '<span class="aa-import-none">' . safe(_m('Runs only by hand.')) . '</span>';
         }
         $next = self::nextPlannedOf((string) $content->getOwnerId(), (string) $content->getId(), (string) $content->getName(), $now);
         return ($next === null) ? '<span class="aa-import-none">' . safe(_m('Not planned - no task starts it')) . '</span>' : date('Y-m-d H:i', $next);
+    }
+
+    /** what source $type is, in a sentence; '' when the source is not available or its code fails */
+    public static function sourceDescription(string $type): string
+    {
+        $class = Registry::sources()[$type] ?? null;
+        try {
+            return ($class === null) ? '' : $class::description();
+        } catch (\Throwable) {
+            return '';
+        }
     }
 
     /** the name of source $type, or the type when the source is not available */
@@ -423,16 +483,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
         if ($refused !== null) {
             return self::refusal($refused);
         }
-        $name = (string) $this->aa_name;
-        if ($name === '') {
-            return _m('The import needs a name.');
-        }
-        // {import:<name>:<mode>} - and a name like an id would hide the definition of that id
-        if (str_contains($name, ':') || (preg_match('/^[0-9a-f]{32}\z/i', $name) === 1)) {
-            return _m('The name of an import may not contain a colon (:) or look like an id.');
-        }
-        if (array_diff(self::named((string) $this->getOwnerId(), $name), [$this->getId()])) {
-            return _m('Another import of the slice has this name.');
+        $refused = self::nameRefusal((string) $this->getOwnerId(), (string) $this->getId(), (string) $this->aa_name);
+        if ($refused !== null) {
+            return $refused;
         }
         $stored = self::textRows((string) $this->getId(), false, ['aa_type', 'aa_owner', 'source']);
         if ($stored) {
@@ -455,16 +508,37 @@ final class Definition extends AA_Object implements InternalExpandInterface
         }
         try {
             $problems = $this->mapping()->problems((string) $this->getOwnerId());
-            $unknown  = in_array('UNKNOWN_FIELD', $problems, true) ? $this->mapping()->unknownFields((string) $this->getOwnerId()) : [];
+            $fields   = $problems ? $this->mapping()->problemFields((string) $this->getOwnerId()) : [];
         } catch (SourceRefused) {
             return _m('The mapping of the import is not valid.');
         }
-        // the key may come with the settings, which only a stored definition can have; no run starts without it
-        if (self::hasSettings((string) $this->source)) {
+        // the key comes later - with the settings or on the page of the import -, which only a stored
+        // definition can have; no run starts without it
+        if (self::hasSettings((string) $this->source) || self::sourceMappingByHand((string) $this->source)) {
             $problems = array_diff($problems, ['NO_KEY']);
         }
         if ($problems) {
-            return self::refusal('MAPPING', Mapping::joinProblems(array_values($problems), $unknown));
+            return self::refusal('MAPPING', Mapping::joinProblems(array_values($problems), $fields));
+        }
+        return null;
+    }
+
+    /** Why import $id of slice $slice cannot be called $name, plain text; null = it can */
+    public static function nameRefusal(string $slice, string $id, string $name): ?string
+    {
+        if ($name === '') {
+            return _m('The import needs a name.');
+        }
+        // object_text is cp1250 or utf8mb3 on many installs: a character past U+FFFF would cut the name or fail the write
+        if (!mb_check_encoding($name, 'UTF-8') || (preg_match('/[\x{10000}-\x{10FFFF}]/u', $name) === 1)) {
+            return _m('The name of an import may not contain an emoji or another character outside the basic set.');
+        }
+        // {import:<name>:<mode>} - and a name like an id would hide the definition of that id
+        if (str_contains($name, ':') || (preg_match('/^[0-9a-f]{32}\z/i', $name) === 1)) {
+            return _m('The name of an import may not contain a colon (:) or look like an id.');
+        }
+        if (array_diff(self::named($slice, $name), [$id])) {
+            return _m('Another import of the slice has this name.');
         }
         return null;
     }
@@ -473,7 +547,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
      * Why a definition or a change of it is refused, for the user - plain text.
      * @param string $code FORBIDDEN, KEYS, RESTRICTED, NOT_OF_SLICE, NO_SOURCE, NO_MAPPING, MAPPING (with the problem
      *                     codes in $detail), SETTINGS and SLICE (with the label of the setting in $detail,
-     *                     if known), STALE; any other = the source refused the settings
+     *                     if known), STALE, NAME (with why in $message); any other = the source refused the settings
      * @param string $message the source's own words on refused SETTINGS (ChangeResult::$message)
      */
     public static function refusal(string $code, string $detail = '', string $message = ''): string
@@ -488,10 +562,13 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'NOT_OF_SLICE' => _m('The import was not saved - it is not an import of this slice.'),
             'NO_SOURCE'    => _m('The import source is not available.'),
             'NO_MAPPING'   => _m('The import source did not give its mapping.'),
+            'BY_HAND'      => _m('The mapping of this import is set on this tab; its source gives none to reset it from.'),
             'MAPPING'      => ($detail === '') ? _m('The mapping of the import does not fit the slice.') : Mapping::problemsText($detail),
             'SETTINGS'     => ($detail === '') ? _m('A setting of the import source is not valid.') : _m('The setting "%1" of the import source is not valid.', [$detail]),
             'SLICE'        => ($detail === '') ? _m('The settings name a slice whose feeding you do not manage.') : _m('The setting "%1" names a slice whose feeding you do not manage.', [$detail]),
             'STALE'        => _m('The settings of the import changed meanwhile. Reload the page and set them again.'),
+            'DEFINITION'   => _m('The stored mapping of the import cannot be read. Reset it on the tab Mapping to fields.'),
+            'NAME'         => $message,
             default        => _m('The import source refused these settings.'),
         };
     }
@@ -553,11 +630,32 @@ final class Definition extends AA_Object implements InternalExpandInterface
         }
     }
 
-    /** whether the source of type $type takes an uploaded file - by its class, so no code of the source runs */
-    public static function sourceUploadable(string $type): bool
+    /** whether the source of type $type declares $interface (Uploadable, OneStream, Probeable…) - by
+     *  its class, so no code of the source runs; a source that is gone declares nothing
+     *  @param class-string $interface */
+    public static function sourceIs(string $type, string $interface): bool
     {
         $class = Registry::sources()[$type] ?? null;
-        return ($class !== null) && is_subclass_of($class, Uploadable::class);
+        return ($class !== null) && is_subclass_of($class, $interface);
+    }
+
+    /** whether the source of type $type takes an uploaded file */
+    public static function sourceUploadable(string $type): bool
+    {
+        return self::sourceIs($type, Uploadable::class);
+    }
+
+    /** whether the mapping of the source of type $type is set on the page of the import - the source gives none */
+    public static function sourceMappingByHand(string $type): bool
+    {
+        return self::sourceIs($type, MappingByHand::class);
+    }
+
+    /** whether the source of type $type says its data are one stream - its pages then do not speak
+     *  of streams. A source that is gone says nothing, so its pages stay as they were. */
+    public static function sourceOneStream(string $type): bool
+    {
+        return self::sourceIs($type, OneStream::class);
     }
 
     /** whether $uid is a superadmin - IsSuperadmin() knows the logged-in user only, so any other is not */
@@ -644,6 +742,12 @@ final class Definition extends AA_Object implements InternalExpandInterface
         return ($fresh || ($uid !== AuthGetUid())) ? AA::$perm->hasSlicePerm($uid, $slice, $perm) : CheckPerms($uid, 'slice', $slice, $perm);
     }
 
+    /** the definition this request stored as a new one - the page that added it goes on to its detail; null = none */
+    public static function lastAdded(): ?string
+    {
+        return self::$added;
+    }
+
     /**
      * A new definition is stored whole. An existing one of this slice changes only its name and
      * "enabled" - the rest changes through update() in the import detail; false when the id holds an
@@ -657,7 +761,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
             $stored = self::textRows((string) $this->getId(), DB_AA::inTransaction());
             if (!$stored) {
                 if (!self::ownsRecords((string) $this->getId())) {
-                    return parent::save();
+                    $new = parent::save();
+                    self::$added = is_string($new) ? $new : self::$added;
+                    return $new;
                 }
                 // what a deleted definition left at the id would become this one's - a stale form or a forged id
                 AA_Log::write(self::ERROR_EVENT, 'Import_' . $this->getId(), '#' . $this->getId() . ' LEFTOVERS');
@@ -844,7 +950,42 @@ final class Definition extends AA_Object implements InternalExpandInterface
     }
 
     /**
-     * The settings of a snapshot() as the source gets them: text values only.
+     * The bins the key looks in, as stored; null = as the source says.
+     * @throws SourceRefused DEFINITION when they are not a mask of AA_BIN_* bins
+     */
+    public function keyBins(): ?int
+    {
+        return self::keyBinsOf($this->snapshot());
+    }
+
+    /**
+     * The key bins of a snapshot(), so a run reads them the same way as the definition. A run started
+     * before a definition could say them lacks them - it keeps the source's.
+     * @param array<string, string> $snapshot
+     * @throws SourceRefused DEFINITION when they are not a mask of AA_BIN_* bins
+     */
+    public static function keyBinsOf(array $snapshot): ?int
+    {
+        $bins = $snapshot['key_bins'] ?? '';
+        if ($bins === '') {
+            return null;
+        }
+        // only the text the definition stores: '7abc' or '07' is no mask it wrote
+        if (!ctype_digit($bins) || ((string) (int) $bins !== $bins) || !self::isKeyBinsMask((int) $bins)) {
+            throw new SourceRefused('DEFINITION', 'Definition: key bins are not a mask of bins');
+        }
+        return (int) $bins;
+    }
+
+    /** whether $bins is a mask of AA_BIN_* bins the key can look in */
+    public static function isKeyBinsMask(int $bins): bool
+    {
+        return ($bins >= 1) && ($bins <= \AA_BIN_ALL);
+    }
+
+    /**
+     * The settings of a snapshot() as the source gets them: text values only, and of a snapshot that
+     * names its source only those the source declares.
      * @param array<string, string> $snapshot
      * @return array<string, string>
      * @throws SourceRefused DEFINITION when they are not a JSON object
@@ -864,7 +1005,10 @@ final class Definition extends AA_Object implements InternalExpandInterface
         if (!is_array($settings) || array_filter(array_keys($settings), 'is_int')) {
             throw new SourceRefused('DEFINITION', 'Definition: settings are not a JSON object');
         }
-        return array_map('strval', array_filter($settings, 'is_scalar'));
+        $settings = array_map('strval', array_filter($settings, 'is_scalar'));
+        // a setting only an older version of the source declared is not read: it must not refuse the stored ones
+        $declared = Registry::declaredSettings($snapshot['source'] ?? '');
+        return ($declared === null) ? $settings : array_intersect_key($settings, $declared);
     }
 
     public function applyMapping(Mapping $m): void
@@ -887,6 +1031,12 @@ final class Definition extends AA_Object implements InternalExpandInterface
         return (string) $this->enabled === '1';
     }
 
+    /** whether the mapping was saved by hand (Service::changeMapping()) rather than taken from the source */
+    public function isMappingEdited(): bool
+    {
+        return (string) $this->mapping_edited === '1';
+    }
+
     /** @param array<string, string> $rows of textRows() */
     private function isOwn(array $rows): bool
     {
@@ -905,7 +1055,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
     {
         $refusal = '';
         try {
-            $settings = self::settingsOf(['settings' => $json]);
+            $settings = self::settingsOf(['source' => $type, 'settings' => $json]);
         } catch (SourceRefused) {
             // the settings section says the stored settings cannot be read
             return null;

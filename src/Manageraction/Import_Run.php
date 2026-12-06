@@ -29,6 +29,8 @@ class Import_Run extends AbstractManageraction
             'label'   => _m('Run'),
             'attr'    => ['class' => 'aa-button-run'],
             'confirm' => _m('Run the import now? It stores the items of the source into the slice. The run goes on in the background; the import detail shows its progress.'),
+            // not for an import fed by a file: only an upload starts it, Run would be refused
+            'cond'    => '{ifeq:{internal:' . Definition::class . ':start}:run:1:0}',
         ];
     }
 
@@ -84,6 +86,7 @@ class Import_Run extends AbstractManageraction
                 default  => $refused[] = ($r->reason !== '') ? $r->reason : strtoupper($r->code),
             };
         }
+        Service::hurryQueue();
         $msg = [];
         if ($queued) {
             $msg[] = _m('Imports queued to run: %1. The import detail shows their progress.', [$queued]);

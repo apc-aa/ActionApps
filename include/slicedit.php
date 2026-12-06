@@ -141,7 +141,11 @@ function add_user_and_welcome($welcome_id, $user_login, $slice_id, $role): strin
 function SliceEditProcess($slice_id, $user_firstname, $user_surname, $err, $add_submit, $user_login, $user_password1, $user_password2, $user_mail1, $user_mail2, $user_mail3, $user_super, $um_uedit_no_go_url, $selected_user, ?string $posted_groups, $sel_groups, $perm_mod, $new_module, $new_module_role, $add, $update, $owner, $new_owner, $new_owner_email, $name, $slice_url, $slice_type, $upload_url, $priority, $permit_anonymous_post, $permit_anonymous_edit, $permit_offline_fill, $lang_file, $d_listlen, $mlxctrl, $fileman_access, $fileman_dir, $template, $deleted, $flag_allow_expired, $auth_field_group, $mailman_field_lists, $reading_password, $flag_allow_pending, $set_template_id, $wiz, $user_role): array
 {
     if ($slice_id) {
-        // edit slice
+        // edit slice - a module of another type has its own page with its own checks (a site: its address)
+        if (!AA_Slice::getOwnModule($slice_id)) {
+            MsgPage(_m("Module not found."));
+            exit;
+        }
         if (!IfSlPerm(PS_EDIT)) {
             MsgPage(_m("You do not have permissions to edit this slice"));
             exit;
@@ -150,7 +154,15 @@ function SliceEditProcess($slice_id, $user_firstname, $user_surname, $err, $add_
         // add slice
         MsgPage(_m("You do not have permissions to add slice"));
         exit;
+    } elseif (!AA_Slice::mayCopyFrom((string) $set_template_id)) {
+        // the form shows the settings of the source and the insert copies its fields
+        MsgPage(_m("You may copy only a slice marked as a template or one you administer."));
+        exit;
     }
+    // adding or editing is decided once, by the module of the request the checks above went by: "add"
+    // sent with a module would pass the edit check and then insert a copy of any slice
+    $add    = $add && !$slice_id;
+    $update = $update && $slice_id;
 
     // additional settings
     if ($settings_error = AA_Slice::processModuleObject($slice_id)) {
@@ -268,7 +280,7 @@ function SliceEditProcess($slice_id, $user_firstname, $user_surname, $err, $add_
                     'owner'      => $owner,
                     'slice_url'  => $slice_url,
                     'priority'   => $priority,
-                    'deleted'    => $deleted,
+                    'deleted'    => $superadmin ? $deleted : 0,
                     'lang_file'  => $lang_file,
                     'type'       => 'S',
                 ];
@@ -304,7 +316,7 @@ function SliceEditProcess($slice_id, $user_firstname, $user_surname, $err, $add_
                     'deleted'               => $deleted,
                     'lang_file'             => $lang_file,
                     'd_listlen'             => $d_listlen,
-                    'template'              => $template,
+                    'template'              => $superadmin ? $template : 0,   // a template is offered to everybody
                     'permit_anonymous_post' => $permit_anonymous_post,
                     'permit_anonymous_edit' => $permit_anonymous_edit,
                     'permit_offline_fill'   => $permit_offline_fill,
@@ -338,7 +350,9 @@ function SliceEditProcess($slice_id, $user_firstname, $user_surname, $err, $add_
                     $err["DB"] .= MsgErr("Can't copy fields");
                 }
 
-                AA::$perm->addPermObject($slice_id, "slice");    // no special permission added - only superuser can access
+                if (!AA::$perm->addCreatedModule($slice_id, (string) AuthGetUid())) {
+                    $err["DB"] .= MsgErr(_m("The module was created, but your role in it was not stored."));
+                }
 
                 /* Added by Jakub on June 2002 to support Add slice Wizard */
                 // Copy constants
@@ -359,8 +373,9 @@ function SliceEditProcess($slice_id, $user_firstname, $user_surname, $err, $add_
                     }
                 }
 
-                // Add new editor / administrator privileges from Wizard page
-                if ($user_login) {
+                // Add new editor / administrator privileges from Wizard page - a superadmin's: it gives
+                // a role to any login and mails any mail template
+                if ($user_login && $superadmin) {
                     $myerr = add_user_and_welcome($wiz["welcome"], $user_login, $slice_id, $user_role);
                     if ($myerr != "") {
                         $err[] = _m("Internal error when changing user role.") . " ($myerr)";
@@ -373,12 +388,17 @@ function SliceEditProcess($slice_id, $user_firstname, $user_surname, $err, $add_
             }
             //        $slice->setSliceField('_upload_url.....', $upload_url);
 
-            AA::Pagecache()->invalidateFor($slice_id);  // invalidate old cached values for this slice
         } while (false);
+    }
 
-        if (!count($err)) {
-            go_return_or_url(StateUrl(self_base() . "slicedit.php"), 0, 0);
-        }
+    // also after a refused form: the settings are stored before the other fields are checked (and
+    // without add/update too), and a break keeps what was written before it
+    if ($slice_id && ($add || $update || !empty($_POST['aa']))) {   // no id when a new slice was refused
+        AA::Pagecache()->invalidateFor($slice_id);
+    }
+
+    if (($add || $update) && !count($err)) {
+        go_return_or_url(StateUrl(self_base() . "slicedit.php"), 0, 0);
     }
     return $err;
 }

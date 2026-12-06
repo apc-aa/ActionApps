@@ -17,6 +17,8 @@
 
 namespace AA\Api;
 
+use AA\Util\FatalLogger;
+
 class Router
 {
     /** @var array<string,callable> "METHOD /path" => handler */
@@ -91,15 +93,9 @@ class Router
             }
         } catch (\Throwable $e) {
             // the API is public - paths and SQL from the message go to the server log only
-            self::logError('AA API ' . $path, $e);
+            FatalLogger::caught('AA API ' . $path, $e);
             JsonResponse::error(500, 'Internal error')->emit();
         }
-    }
-
-    /** Logs an exception the client is not told about, as one line - the message may hold newlines */
-    public static function logError(string $context, \Throwable $e): void
-    {
-        error_log((string) preg_replace('/[\x00-\x1F\x7F]+/', ' ', $context . ': ' . get_class($e) . ': ' . $e->getMessage() . ' at ' . $e->getFile() . ':' . $e->getLine()));
     }
 
     /**

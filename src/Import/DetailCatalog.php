@@ -52,7 +52,7 @@ final class DetailCatalog
         $pages  = DetailPage::pagesOf($count);
         $shown  = DetailPage::pageOf($page, $pages);
         $html  .= $this->listingHtml($catalog->entriesAt(($shown - 1) * DetailPage::PAGE_SIZE, DetailPage::PAGE_SIZE), $streams, $adopts, $why, $shown);
-        $html  .= DetailPage::pagerHtml($this->def, 'catalog_page', self::ANCHOR, _m('Pages of the catalog'), $shown, $pages);
+        $html  .= DetailPage::pagerHtml($this->def, 'catalog_page', self::ANCHOR, _m('Pages of the catalog'), $shown, $pages, ['tab' => 'source']);
         $counts = [$adopts ? _m('%1 entries, %2 can be added', [$count, ($why === '') ? $catalog->addable($diff['new']) : 0]) : _m('%1 entries', [$count])];
         // what changed at the source is worth seeing without opening the section
         if ($diff['missing']) {
@@ -185,7 +185,7 @@ final class DetailCatalog
         if (!$adopts) {
             return $html . $table;
         }
-        return $html . '<form method="post" action="' . safe(DetailPage::urlOf($this->def)) . '" class="aa-import-adopt">'
+        return $html . '<form method="post" action="' . safe(DetailPage::urlOf($this->def, ['tab' => 'source'])) . '" class="aa-import-adopt">'
             . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'adopt')
             . (($page > 1) ? DetailPage::hiddenInput('catalog_page', (string) $page) : '')
             . $table . '</form>';

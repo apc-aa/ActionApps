@@ -219,7 +219,8 @@ class itemview
         // instances and across recursion), but stays private to this function.
         static $str2find_passon;
 
-        if (!$GLOBALS['nocache'] && ($res = AA::Pagecache()->get($key))) {
+        // {alerts} acts on URL parameters the key leaves out - the cached listing would skip the action
+        if (!$GLOBALS['nocache'] && !AA_Stringexpand_Alerts::actsOn($_GET) && ($res = AA::Pagecache()->get($key))) {
             $this->_was_cached = true;
             return $res;
         }

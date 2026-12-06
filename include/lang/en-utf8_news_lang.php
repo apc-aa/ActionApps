@@ -20,7 +20,7 @@ return [
 
 // admin/aa_cron.php, row 47
 // src/AA_Plannedtask.php, row 82, 182
-// src/Import/Definition.php, row 136, 164
+// src/Import/Definition.php, row 142, 170
 // src/Optimize/CheckCron.php, row 69
 "Last run" => "",
 
@@ -126,7 +126,7 @@ return [
 // central/installapp.php, row 139, 140
 // central/optimize.php, row 76
 // modules/jump/modedit.php, row 91
-// src/Import/DetailPage.php, row 548
+// src/Import/DetailPage.php, row 614
 // src/Isds/Registry/Page.php, row 323
 "The form has expired; reload the page and try again." => "",
 
@@ -923,7 +923,7 @@ return [
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
 // include/stringexpand.php, row 99
-// src/Import/DetailPage.php, row 1101, 1167
+// src/Import/DetailPage.php, row 1169, 1235
 // src/Optimize/CheckImports.php, row 249, 251
 "Code" => "",
 
@@ -1001,7 +1001,7 @@ return [
 // admin/discedit.php, row 170
 // admin/related_sel.php, row 170
 // admin/se_views.php, row 161
-// src/Import/DetailPage.php, row 337
+// src/Import/DetailPage.php, row 403
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
 "Actions" => "",
@@ -1122,6 +1122,7 @@ return [
 // include/menu.php, row 192
 // include/menu_util.php, row 122
 // src/Central/FindingText.php, row 416
+// src/Import/DetailConfig.php, row 560
 // src/Module/Poll/Menu.php, row 61
 "Active" => "",
 
@@ -1501,6 +1502,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
+// src/Import/MappingEditor.php, row 448
 // src/Search/ConditionsInput.php, row 36, 64
 "Value" => "",
 
@@ -1665,6 +1667,7 @@ return [
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
 // include/searchlib.php, row 136
+// src/Import/MappingEditor.php, row 532
 // src/Util/Note.php, row 63
 "Text" => "",
 
@@ -1679,7 +1682,7 @@ return [
 
 // admin/se_csv_import.php, row 278
 // include/scroller.php, row 86
-// src/Import/DetailPage.php, row 453
+// src/Import/DetailPage.php, row 519
 "Next" => "",
 
 // admin/se_csv_import2.php, row 205
@@ -1737,7 +1740,7 @@ return [
 // include/metabase.class.php, row 1643
 // include/statestore.php, row 1146, 1483
 // src/AA_Plannedtask.php, row 182
-// src/Import/Definition.php, row 136, 166
+// src/Import/Definition.php, row 142, 172
 // src/Import/DetailCatalog.php, row 170
 // src/Optimize/CheckIsdsAccounts.php, row 203
 "Action" => "",
@@ -1825,7 +1828,7 @@ return [
 "An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "",
 
 // admin/se_dataimports.php, row 76
-// src/Import/DetailPage.php, row 556
+// src/Import/DetailPage.php, row 622
 "No such run of this import." => "",
 
 // admin/se_dataimports.php, row 84
@@ -1861,11 +1864,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
+// src/Import/DetailConfig.php, row 560
 "Pending" => "",
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
+// src/Import/DetailConfig.php, row 560
 "Expired" => "",
 
 // admin/se_export.php, row 134
@@ -1874,11 +1879,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
+// src/Import/DetailConfig.php, row 560
 "Holding" => "",
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
+// src/Import/DetailConfig.php, row 560
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "",
 
@@ -2261,7 +2268,7 @@ return [
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
 // include/logs.php, row 641
-// src/Import/DetailConfig.php, row 361
+// src/Import/DetailConfig.php, row 571
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "",
 
@@ -2393,8 +2400,8 @@ return [
 // admin/se_inter_import.php, row 103
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 283
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailConfig.php, row 400
+// src/Import/DetailPage.php, row 467
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Util/Note.php, row 64
@@ -2786,6 +2793,7 @@ return [
 // include/formutil.php, row 1274
 // include/transformation.class.php, row 193, 382, 455, 549, 739
 // include/widget.class.php, row 664
+// src/Import/MappingEditor.php, row 535
 "HTML" => "",
 
 // admin/se_profile.php, row 231
@@ -2958,6 +2966,7 @@ return [
 "AA expression (optional)" => "",
 
 // admin/se_showif.php, row 171
+// src/Import/MappingEditor.php, row 533
 // src/Optimize/ImgMeasuring.php, row 54
 "Expression" => "",
 
@@ -3184,7 +3193,7 @@ return [
 
 // admin/se_view.php, row 583
 // include/menu_util.php, row 632
-// src/Import/Definition.php, row 87
+// src/Import/Definition.php, row 91
 "Settings" => "",
 
 // admin/se_view.php, row 594
@@ -3245,7 +3254,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1825, 1832
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "",
@@ -3735,7 +3744,8 @@ return [
 "Import into this slice - whatever file says" => "",
 
 // admin/sliceimp.php, row 478
-// src/Import/DetailPage.php, row 327
+// src/Import/DetailPage.php, row 393
+// src/Import/MappingEditor.php, row 458
 "Dry run" => "",
 
 // admin/sliceimp.php, row 480
@@ -4123,8 +4133,8 @@ return [
 
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
-// src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 386
+// src/Import/Definition.php, row 97
+// src/Import/DetailConfig.php, row 598
 "Filter" => "",
 
 // admin/write_mail.php, row 203
@@ -4392,8 +4402,8 @@ return [
 // central/installapp.php, row 451
 // include/feeding.php, row 452, 488
 // include/logs.php, row 1218
-// src/Import/Definition.php, row 86, 114
-// src/Import/DetailConfig.php, row 172, 186
+// src/Import/Definition.php, row 90, 120
+// src/Import/DetailConfig.php, row 285, 299
 // src/Optimize/CheckImports.php, row 186, 188
 // src/Widget/RichtextMarkup.php, row 84
 "Source" => "",
@@ -4903,13 +4913,13 @@ return [
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 312
-// src/Import/DetailPage.php, row 1013, 1022
+// src/Import/DetailPage.php, row 1081, 1090
 // src/Mailbulk/Gate.php, row 468
 "Continue" => "",
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 313
-// src/Import/DetailPage.php, row 1033
+// src/Import/DetailPage.php, row 1101
 "End" => "",
 
 // central/installapp.php, row 1437, 1472
@@ -4998,7 +5008,7 @@ return [
 
 // central/optimize.php, row 276
 // include/logs.php, row 802
-// src/Import/DetailPage.php, row 353
+// src/Import/DetailPage.php, row 419
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
 // src/Optimize/CheckInstallRuns.php, row 54
@@ -5030,7 +5040,7 @@ return [
 
 // central/optimize.php, row 319
 // include/logs.php, row 1100
-// src/Import/DetailPage.php, row 1101
+// src/Import/DetailPage.php, row 1169
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "",
 
@@ -5615,7 +5625,7 @@ return [
 "Level count" => "",
 
 // include/constedit_util.php, row 137, 140
-// src/Import/Definition.php, row 141
+// src/Import/Definition.php, row 147
 "Select" => "",
 
 // include/constedit_util.php, row 599
@@ -6698,7 +6708,7 @@ return [
 "Checks" => "",
 
 // include/logs.php, row 800, 831
-// src/Import/DetailPage.php, row 324, 391, 864
+// src/Import/DetailPage.php, row 390, 457, 930
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 // src/Optimize/CheckMailbulkRuns.php, row 90
@@ -6794,13 +6804,13 @@ return [
 "Collection" => "",
 
 // include/logs.php, row 1128, 1179, 1191, 1326
-// src/Import/Definition.php, row 155
+// src/Import/Definition.php, row 161
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "",
 
 // include/logs.php, row 1178
-// src/Import/Definition.php, row 136, 163
+// src/Import/Definition.php, row 142, 169
 // src/Isds/Registry/Page.php, row 514
 "Status" => "",
 
@@ -6814,7 +6824,7 @@ return [
 "Errors" => "",
 
 // include/logs.php, row 1245
-// src/Import/DetailPage.php, row 353
+// src/Import/DetailPage.php, row 419
 "Outcome" => "",
 
 // include/logs.php, row 1261
@@ -6928,8 +6938,8 @@ return [
 "Filters" => "",
 
 // include/menu.php, row 159
-// src/Import/Definition.php, row 88
-// src/Import/DetailConfig.php, row 351
+// src/Import/Definition.php, row 92
+// src/Import/DetailConfig.php, row 485, 494
 "Mapping" => "",
 
 // include/menu.php, row 160
@@ -6985,7 +6995,7 @@ return [
 
 // include/menu.php, row 224
 // include/menu_util.php, row 96
-// src/Import/Definition.php, row 136, 162
+// src/Import/Definition.php, row 142, 168
 // src/Import/UploadPage.php, row 297
 // src/Optimize/CheckImportStores.php, row 53
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
@@ -7147,6 +7157,7 @@ return [
 "Collapse / expand menu" => "",
 
 // include/metabase.class.php, row 1638
+// src/Import/MappingEditor.php, row 648
 "More" => "",
 
 // include/mlx.php, row 385
@@ -7196,7 +7207,7 @@ return [
 "Array returned" => "",
 
 // include/scroller.php, row 87
-// src/Import/DetailPage.php, row 451
+// src/Import/DetailPage.php, row 517
 "Previous" => "",
 
 // include/scroller.php, row 306
@@ -7837,7 +7848,7 @@ return [
 "No translations specified." => "",
 
 // include/transformation.class.php, row 741
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 "Unchanged" => "",
 
 // include/transformation.class.php, row 758
@@ -9511,8 +9522,32 @@ return [
 // src/IO/Grabber/CSV.php, row 96
 "Delimiter of fields" => "",
 
+// src/IO/Grabber/CSV.php, row 99
+"comma" => "",
+
+// src/IO/Grabber/CSV.php, row 100
+"semicolon" => "",
+
+// src/IO/Grabber/CSV.php, row 101
+"tab character" => "",
+
+// src/IO/Grabber/CSV.php, row 102
+"vertical bar" => "",
+
+// src/IO/Grabber/CSV.php, row 103
+"tilde" => "",
+
+// src/IO/Grabber/CSV.php, row 104
+"another character" => "",
+
 // src/IO/Grabber/CSV.php, row 107
 "Enclosure" => "",
+
+// src/IO/Grabber/CSV.php, row 109
+"double quote" => "",
+
+// src/IO/Grabber/CSV.php, row 109
+"single quote" => "",
 
 // src/IO/Grabber/CSV.php, row 111
 "Use first row as field names" => "",
@@ -9681,107 +9716,117 @@ return [
 // src/IO/OnPageChanger.php, row 55
 "No permission - no user is authenticated. Try to relogin, please." => "",
 
-// src/Import/Definition.php, row 89
-// src/Import/DetailConfig.php, row 382
+// src/Import/Definition.php, row 93
+// src/Import/DetailConfig.php, row 593
 "Key fields" => "",
 
-// src/Import/Definition.php, row 90
-// src/Import/DetailConfig.php, row 383
+// src/Import/Definition.php, row 94
+// src/Import/DetailConfig.php, row 595
 "Store mode" => "",
 
-// src/Import/Definition.php, row 91
-// src/Import/DetailConfig.php, row 384
+// src/Import/Definition.php, row 95
+// src/Import/DetailConfig.php, row 596
 "Validation" => "",
 
-// src/Import/Definition.php, row 92
-// src/Import/DetailConfig.php, row 385
+// src/Import/Definition.php, row 96
+// src/Import/DetailConfig.php, row 597
 "After a stream" => "",
 
-// src/Import/Definition.php, row 94
+// src/Import/Definition.php, row 98
 // src/Optimize/CheckImports.php, row 225
 "Enabled" => "",
 
-// src/Import/Definition.php, row 114
+// src/Import/Definition.php, row 99
+"Mapping edited" => "",
+
+// src/Import/Definition.php, row 100
+// src/Import/DetailConfig.php, row 594
+"Key looks in" => "",
+
+// src/Import/Definition.php, row 120
 "The source is changed in the import detail." => "",
 
-// src/Import/Definition.php, row 130
+// src/Import/Definition.php, row 136
 "The slice has no import yet." => "",
 
-// src/Import/Definition.php, row 136, 165
+// src/Import/Definition.php, row 142, 171
 "Next plan" => "",
 
-// src/Import/Definition.php, row 372
-// src/Import/DetailPage.php, row 790, 796
+// src/Import/Definition.php, row 378
+// src/Import/DetailPage.php, row 856, 862
 "Not planned" => "",
 
-// src/Import/Definition.php, row 375
+// src/Import/Definition.php, row 381
 "Not planned - no task starts it" => "",
 
-// src/Import/Definition.php, row 428
+// src/Import/Definition.php, row 434
 "The import needs a name." => "",
 
-// src/Import/Definition.php, row 432
+// src/Import/Definition.php, row 438
 "The name of an import may not contain a colon (:) or look like an id." => "",
 
-// src/Import/Definition.php, row 435
+// src/Import/Definition.php, row 441
 "Another import of the slice has this name." => "",
 
-// src/Import/Definition.php, row 443
+// src/Import/Definition.php, row 449
 "Change the source in the import detail." => "",
 
-// src/Import/Definition.php, row 451
-// src/Import/DetailPage.php, row 593
+// src/Import/Definition.php, row 457
+// src/Import/DetailPage.php, row 659
 "Imports cannot run here: their database tables (object_text, toexecute) do not support transactions (InnoDB)." => "",
 
-// src/Import/Definition.php, row 460
+// src/Import/Definition.php, row 466
 "The mapping of the import is not valid." => "",
 
-// src/Import/Definition.php, row 482
+// src/Import/Definition.php, row 488
 "The import source refused these settings: %1" => "",
 
-// src/Import/Definition.php, row 482
+// src/Import/Definition.php, row 488
 "The setting \"%1\" of the import source is not valid: %2" => "",
 
-// src/Import/Definition.php, row 485
+// src/Import/Definition.php, row 491
 "Only a user who manages the feeding of the slice may change its imports." => "",
 
-// src/Import/Definition.php, row 486
+// src/Import/Definition.php, row 492
 "This import uses API keys, so only a superadmin may change or delete it." => "",
 
-// src/Import/Definition.php, row 487
+// src/Import/Definition.php, row 493
 "Only a superadmin may add or change an import from this source." => "",
 
-// src/Import/Definition.php, row 488
+// src/Import/Definition.php, row 494
 "The import was not saved - it is not an import of this slice." => "",
 
-// src/Import/Definition.php, row 489
-// src/Import/DetailPage.php, row 594
+// src/Import/Definition.php, row 495
+// src/Import/DetailPage.php, row 660
 "The import source is not available." => "",
 
-// src/Import/Definition.php, row 490
+// src/Import/Definition.php, row 496
 "The import source did not give its mapping." => "",
 
-// src/Import/Definition.php, row 491
+// src/Import/Definition.php, row 497
 "The mapping of the import does not fit the slice." => "",
 
-// src/Import/Definition.php, row 492
-// src/Import/DetailPage.php, row 596
+// src/Import/Definition.php, row 498
+// src/Import/DetailPage.php, row 662
 "A setting of the import source is not valid." => "",
 
-// src/Import/Definition.php, row 492
+// src/Import/Definition.php, row 498
 "The setting \"%1\" of the import source is not valid." => "",
 
-// src/Import/Definition.php, row 493
-// src/Import/DetailPage.php, row 597
+// src/Import/Definition.php, row 499
+// src/Import/DetailPage.php, row 663
 "The settings name a slice whose feeding you do not manage." => "",
 
-// src/Import/Definition.php, row 493
+// src/Import/Definition.php, row 499
 "The setting \"%1\" names a slice whose feeding you do not manage." => "",
 
-// src/Import/Definition.php, row 494
+// src/Import/Definition.php, row 500
 "The settings of the import changed meanwhile. Reload the page and set them again." => "",
 
-// src/Import/Definition.php, row 495
+// src/Import/Definition.php, row 501
+"The stored mapping of the import cannot be read. Reset it from the source." => "",
+
+// src/Import/Definition.php, row 502
 "The import source refused these settings." => "",
 
 // src/Import/DetailCatalog.php, row 33
@@ -9845,7 +9890,7 @@ return [
 "Renamed at the source" => "",
 
 // src/Import/DetailCatalog.php, row 141, 170
-// src/Import/DetailPage.php, row 401, 1101, 1122
+// src/Import/DetailPage.php, row 467, 1169, 1190
 "Stream" => "",
 
 // src/Import/DetailCatalog.php, row 141
@@ -9861,11 +9906,12 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "",
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 283
+// src/Import/DetailConfig.php, row 400
+// src/Import/MappingEditor.php, row 448
 "Key" => "",
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 "Updated" => "",
 
 // src/Import/DetailCatalog.php, row 199
@@ -9880,746 +9926,1021 @@ return [
 // src/Import/DetailCatalog.php, row 208
 "Catalog of the source" => "",
 
-// src/Import/DetailConfig.php, row 119
-"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "",
+// src/Import/DetailConfig.php, row 102
+"The form did not arrive whole, so nothing was saved. The server takes at most %1 inputs of a form (max_input_vars of PHP), and a mapping of many rows has more - then the administrator of the server has to raise the limit. Otherwise reload the page and try again." => "",
+
+// src/Import/DetailConfig.php, row 103
+"The stored mapping cannot be read. Reset it from the source." => "",
+
+// src/Import/DetailConfig.php, row 104
+"The form sent something it does not offer, so nothing was saved. Reload the page and try again." => "",
+
+// src/Import/DetailConfig.php, row 106
+"Where the key looks is not a choice of the form." => "",
+
+// src/Import/DetailConfig.php, row 107
+"A row takes its value from a column of the source, but names no column." => "",
+
+// src/Import/DetailConfig.php, row 108
+"The mapping is too long to be stored. Shorten its longest texts or expressions." => "",
+
+// src/Import/DetailConfig.php, row 109
+"A row with more values does not say what splits them." => "",
+
+// src/Import/DetailConfig.php, row 110
+"%1 is not valid UTF-8 text, so nothing was saved. Type it again." => "",
+
+// src/Import/DetailConfig.php, row 111
+"%1 holds a character the database may not store, such as an emoji, so nothing was saved. Remove it." => "",
 
 // src/Import/DetailConfig.php, row 120
-"The mapping is the same as the source gives - nothing changed." => "",
+"The filter" => "",
 
-// src/Import/DetailConfig.php, row 121, 122
-"The mapping was not reset:" => "",
+// src/Import/DetailConfig.php, row 121
+"The expression after a stream" => "",
+
+// src/Import/DetailConfig.php, row 122
+"A check before storing" => "",
 
 // src/Import/DetailConfig.php, row 123
+"A value of field %1" => "",
+
+// src/Import/DetailConfig.php, row 207
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again. What the import knew of the streams stays." => "",
+
+// src/Import/DetailConfig.php, row 208
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped. What the import knew of the streams stays." => "",
+
+// src/Import/DetailConfig.php, row 209
+"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "",
+
+// src/Import/DetailConfig.php, row 211
+"The mapping is the same as the source gives - nothing changed." => "",
+
+// src/Import/DetailConfig.php, row 212, 213
+"The mapping was not reset:" => "",
+
+// src/Import/DetailConfig.php, row 215
+"The mapping is saved. What the import knew of the streams is dropped, so the next run reads them all again." => "",
+
+// src/Import/DetailConfig.php, row 216
+"The mapping is saved. New settings of the source no longer change it. What the import knew of the streams is dropped, so the next run reads them all again." => "",
+
+// src/Import/DetailConfig.php, row 217
+"The mapping is the same as stored - nothing changed." => "",
+
+// src/Import/DetailConfig.php, row 221
+"The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended, and what the import knew of the streams is dropped." => "",
+
+// src/Import/DetailConfig.php, row 222
 "The settings are saved and the mapping is set again from the source. If a run was open, it is ended, and what the import knew of the streams is dropped." => "",
 
-// src/Import/DetailConfig.php, row 124
+// src/Import/DetailConfig.php, row 223
 "The settings are the same as stored - nothing changed." => "",
 
-// src/Import/DetailConfig.php, row 125
+// src/Import/DetailConfig.php, row 224
 // src/Isds/Registry/Page.php, row 326
 "The settings were not saved:" => "",
 
-// src/Import/DetailConfig.php, row 127
+// src/Import/DetailConfig.php, row 226
 "Choose a source." => "",
 
-// src/Import/DetailConfig.php, row 138, 162
+// src/Import/DetailConfig.php, row 237
+"The form did not say which mapping it was made from, so nothing was saved. Check it and save again." => "",
+
+// src/Import/DetailConfig.php, row 238
+"The mapping was changed meanwhile, so it was not saved. The form shows what you sent; where it differs from what is saved now, the saved value is shown under it. Check them and save again." => "",
+
+// src/Import/DetailConfig.php, row 239, 240
+"The mapping was not saved:" => "",
+
+// src/Import/DetailConfig.php, row 239
+"The form keeps what you sent." => "",
+
+// src/Import/DetailConfig.php, row 251, 275
 "Settings of the source" => "",
 
-// src/Import/DetailConfig.php, row 142
+// src/Import/DetailConfig.php, row 255
 "Planned starts still run with the stored settings; to run the import by hand, change them in %1 below." => "",
 
-// src/Import/DetailConfig.php, row 144
+// src/Import/DetailConfig.php, row 257
 "Change the settings or the source in %1 below." => "",
 
-// src/Import/DetailConfig.php, row 172
+// src/Import/DetailConfig.php, row 285
 "No other source is available." => "",
 
-// src/Import/DetailConfig.php, row 176
+// src/Import/DetailConfig.php, row 289
 "(current)" => "",
 
-// src/Import/DetailConfig.php, row 187
+// src/Import/DetailConfig.php, row 300
 "Show its settings" => "",
 
-// src/Import/DetailConfig.php, row 188
+// src/Import/DetailConfig.php, row 301
 "Keep the current source" => "",
 
-// src/Import/DetailConfig.php, row 197
+// src/Import/DetailConfig.php, row 310
 "This source is not available, so its settings cannot be shown. Choose another source above." => "",
 
-// src/Import/DetailConfig.php, row 205
+// src/Import/DetailConfig.php, row 318
 "The stored settings cannot be read; saving the form stores them again." => "",
 
-// src/Import/DetailConfig.php, row 210
+// src/Import/DetailConfig.php, row 323
 "The source did not describe its settings, so they cannot be changed now." => "",
 
-// src/Import/DetailConfig.php, row 215
+// src/Import/DetailConfig.php, row 328
 "You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source." => "",
 
-// src/Import/DetailConfig.php, row 216
+// src/Import/DetailConfig.php, row 329
 "Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source." => "",
 
-// src/Import/DetailConfig.php, row 217
+// src/Import/DetailConfig.php, row 330
 "Change the source and save" => "",
 
-// src/Import/DetailConfig.php, row 219
-"Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "",
+// src/Import/DetailConfig.php, row 332
+"The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\". Saving changed settings ends the open run and drops what the import knows of the streams and the catalog. Unchanged settings change nothing." => "",
 
-// src/Import/DetailConfig.php, row 220
-"Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "",
+// src/Import/DetailConfig.php, row 333
+"Save the settings? If they changed, the open run ends and what the import knows of the streams is dropped; the mapping edited by hand stays." => "",
 
-// src/Import/DetailConfig.php, row 221
+// src/Import/DetailConfig.php, row 334, 338
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "",
 
-// src/Import/DetailConfig.php, row 264
+// src/Import/DetailConfig.php, row 336
+"Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "",
+
+// src/Import/DetailConfig.php, row 337
+"Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "",
+
+// src/Import/DetailConfig.php, row 381
 "The source has no settings." => "",
 
-// src/Import/DetailConfig.php, row 275
+// src/Import/DetailConfig.php, row 392
 "Keys" => "",
 
-// src/Import/DetailConfig.php, row 277
+// src/Import/DetailConfig.php, row 394
 "The source did not say which keys it needs." => "",
 
-// src/Import/DetailConfig.php, row 280
+// src/Import/DetailConfig.php, row 397
 "The source needs no key." => "",
 
-// src/Import/DetailConfig.php, row 283
+// src/Import/DetailConfig.php, row 400
 // src/Widget/Widget.php, row 871
 "Hint" => "",
 
-// src/Import/DetailConfig.php, row 289
+// src/Import/DetailConfig.php, row 406
 "Key is set" => "",
 
-// src/Import/DetailConfig.php, row 290
+// src/Import/DetailConfig.php, row 407
 "Key is damaged" => "",
 
-// src/Import/DetailConfig.php, row 291
+// src/Import/DetailConfig.php, row 408
 "Key is missing" => "",
 
-// src/Import/DetailConfig.php, row 297
+// src/Import/DetailConfig.php, row 414
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "",
 
-// src/Import/DetailConfig.php, row 319
+// src/Import/DetailConfig.php, row 436
 "define one of %1 in config.php" => "",
 
-// src/Import/DetailConfig.php, row 342
+// src/Import/DetailConfig.php, row 471
+"The mapping was edited by hand." => "",
+
+// src/Import/DetailConfig.php, row 471
+"The mapping is as the source gives it." => "",
+
+// src/Import/DetailConfig.php, row 472
+"The mapping was edited by hand, so new settings of the source no longer change it." => "",
+
+// src/Import/DetailConfig.php, row 473
+"The mapping is as the source gives it for the stored settings." => "",
+
+// src/Import/DetailConfig.php, row 489
 "The mapping of the import cannot be read. Reset it from the source." => "",
 
-// src/Import/DetailConfig.php, row 348
-"Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "",
-
-// src/Import/DetailConfig.php, row 349
+// src/Import/DetailConfig.php, row 492
+// src/Import/MappingEditor.php, row 460
 "Reset mapping from the source" => "",
 
-// src/Import/DetailConfig.php, row 350
-"Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "",
+// src/Import/DetailConfig.php, row 500
+"Reset the mapping from the source? The mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "",
 
-// src/Import/DetailConfig.php, row 358
+// src/Import/DetailConfig.php, row 506
+"Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "",
+
+// src/Import/DetailConfig.php, row 507
+"Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "",
+
+// src/Import/DetailConfig.php, row 558
+"as the source says" => "",
+
+// src/Import/DetailConfig.php, row 568
 "The mapping has no rows." => "",
 
-// src/Import/DetailConfig.php, row 361
+// src/Import/DetailConfig.php, row 571
 "Target" => "",
 
-// src/Import/DetailConfig.php, row 361
+// src/Import/DetailConfig.php, row 571
 "Transformation" => "",
 
-// src/Import/DetailConfig.php, row 371
+// src/Import/DetailConfig.php, row 581
+// src/Import/MappingEditor.php, row 585
 "the field the job parameter names" => "",
 
-// src/Import/DetailPage.php, row 293
+// src/Import/DetailPage.php, row 289
+"The action failed. The log of import failures has its cause." => "",
+
+// src/Import/DetailPage.php, row 359
 "This page is out of date – reload it." => "",
 
-// src/Import/DetailPage.php, row 306
+// src/Import/DetailPage.php, row 372
 "Last import" => "",
 
-// src/Import/DetailPage.php, row 307
+// src/Import/DetailPage.php, row 373
 "Next start" => "",
 
-// src/Import/DetailPage.php, row 308
+// src/Import/DetailPage.php, row 374
 "Last check of the source" => "",
 
-// src/Import/DetailPage.php, row 314
+// src/Import/DetailPage.php, row 380
 "Overview" => "",
 
-// src/Import/DetailPage.php, row 324
+// src/Import/DetailPage.php, row 390
 "Imports every stream." => "",
 
-// src/Import/DetailPage.php, row 325, 865
+// src/Import/DetailPage.php, row 391, 931
 "Run changed only" => "",
 
-// src/Import/DetailPage.php, row 325
+// src/Import/DetailPage.php, row 391
 "Skips the streams the source says did not change." => "",
 
-// src/Import/DetailPage.php, row 326, 391, 866
+// src/Import/DetailPage.php, row 392, 457, 932
 "Check source" => "",
 
-// src/Import/DetailPage.php, row 326
+// src/Import/DetailPage.php, row 392
 "Asks the source whether it works. Stores nothing." => "",
 
-// src/Import/DetailPage.php, row 327
+// src/Import/DetailPage.php, row 393
 "Reads up to 500 items and shows what it would store. Stores nothing." => "",
 
-// src/Import/DetailPage.php, row 333
+// src/Import/DetailPage.php, row 399
 "More actions" => "",
 
-// src/Import/DetailPage.php, row 351, 376
+// src/Import/DetailPage.php, row 417, 442
 "Runs" => "",
 
-// src/Import/DetailPage.php, row 351
+// src/Import/DetailPage.php, row 417
 "No run yet." => "",
 
-// src/Import/DetailPage.php, row 353, 730
+// src/Import/DetailPage.php, row 419, 796
 "Took" => "",
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 "Read" => "",
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "",
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 "Filtered out" => "",
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 "Item errors" => "",
 
-// src/Import/DetailPage.php, row 366
+// src/Import/DetailPage.php, row 432
 "working %1" => "",
 
-// src/Import/DetailPage.php, row 390
+// src/Import/DetailPage.php, row 456
 "The stored state of the streams cannot be read." => "",
 
-// src/Import/DetailPage.php, row 391
+// src/Import/DetailPage.php, row 457
 "No stream has been imported or checked yet. %1 or %2 (Actions, above) fills this list." => "",
 
-// src/Import/DetailPage.php, row 392, 421
+// src/Import/DetailPage.php, row 458, 487
 "Streams" => "",
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 467
 "Records" => "",
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 467
 "Last recorded" => "",
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 467
 "Source checked" => "",
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 467
 "Data version" => "",
 
-// src/Import/DetailPage.php, row 415
+// src/Import/DetailPage.php, row 481
 "by the run started %1" => "",
 
-// src/Import/DetailPage.php, row 420
+// src/Import/DetailPage.php, row 486
 "Pages of the streams" => "",
 
-// src/Import/DetailPage.php, row 452
+// src/Import/DetailPage.php, row 518
 "Page %1 of %2" => "",
 
-// src/Import/DetailPage.php, row 545
+// src/Import/DetailPage.php, row 611
 "The run is queued. It goes on in the background; reload the page to see how far it got." => "",
 
-// src/Import/DetailPage.php, row 546
+// src/Import/DetailPage.php, row 612
 "The run goes on - its next step is queued." => "",
 
-// src/Import/DetailPage.php, row 547
+// src/Import/DetailPage.php, row 613
 "The run is ended. What it imported stays." => "",
 
-// src/Import/DetailPage.php, row 549
+// src/Import/DetailPage.php, row 615
 "No such action." => "",
 
-// src/Import/DetailPage.php, row 550
+// src/Import/DetailPage.php, row 616
 "Choose a stream of the source." => "",
 
-// src/Import/DetailPage.php, row 551
+// src/Import/DetailPage.php, row 617
 "At most (items) takes a whole number greater than 0, or nothing for all items (500 in a dry run)." => "",
 
-// src/Import/DetailPage.php, row 552
+// src/Import/DetailPage.php, row 618
 // src/Import/UploadPage.php, row 204
 "Not started." => "",
 
-// src/Import/DetailPage.php, row 554
+// src/Import/DetailPage.php, row 620
 "Its last step may still be working. Try again in a few minutes." => "",
 
-// src/Import/DetailPage.php, row 555
+// src/Import/DetailPage.php, row 621
 "This import no longer exists in this slice." => "",
 
-// src/Import/DetailPage.php, row 557
+// src/Import/DetailPage.php, row 623
 "The run is finished already." => "",
 
-// src/Import/DetailPage.php, row 559
-"The action failed. The log of import failures has its cause." => "",
-
-// src/Import/DetailPage.php, row 572
+// src/Import/DetailPage.php, row 638
 "The last run stopped by an error. Continue it or End it first." => "",
 
-// src/Import/DetailPage.php, row 573
+// src/Import/DetailPage.php, row 639
 "The last run stopped by an error. The next upload replaces it once its last step has finished." => "",
 
-// src/Import/DetailPage.php, row 574
+// src/Import/DetailPage.php, row 640
 "The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "",
 
-// src/Import/DetailPage.php, row 577
+// src/Import/DetailPage.php, row 643
 "No step has worked on the last run for a long time. Continue it or End it first." => "",
 
-// src/Import/DetailPage.php, row 578
+// src/Import/DetailPage.php, row 644
 "No step has worked on the last run for a long time. The next upload replaces it once its last step has finished." => "",
 
-// src/Import/DetailPage.php, row 579
+// src/Import/DetailPage.php, row 645
 "No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "",
 
-// src/Import/DetailPage.php, row 581
+// src/Import/DetailPage.php, row 647
 "The last step of the previous run is still finishing. Try again in a few minutes." => "",
 
-// src/Import/DetailPage.php, row 582
+// src/Import/DetailPage.php, row 648
 "Its next step is already on its way." => "",
 
-// src/Import/DetailPage.php, row 583
+// src/Import/DetailPage.php, row 649
 "The last run is still running." => "",
 
-// src/Import/DetailPage.php, row 592
+// src/Import/DetailPage.php, row 658
 "Only a user who manages the feeding of the slice may run its imports." => "",
 
-// src/Import/DetailPage.php, row 595
+// src/Import/DetailPage.php, row 661
 "The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "",
 
-// src/Import/DetailPage.php, row 598
+// src/Import/DetailPage.php, row 664
 "The source has no such stream now." => "",
 
-// src/Import/DetailPage.php, row 599
+// src/Import/DetailPage.php, row 665
 "The code of the import source failed (SOURCE). The log of import failures has its class and line." => "",
 
-// src/Import/DetailPage.php, row 600
+// src/Import/DetailPage.php, row 666
 "The first row of the file lacks columns the mapping needs." => "",
 
-// src/Import/DetailPage.php, row 601
+// src/Import/DetailPage.php, row 667
 "The source did not accept the key." => "",
 
-// src/Import/DetailPage.php, row 602
+// src/Import/DetailPage.php, row 668
 "The key of the source is damaged in the configuration." => "",
 
-// src/Import/DetailPage.php, row 603
+// src/Import/DetailPage.php, row 669
 "The source could not be reached." => "",
 
-// src/Import/DetailPage.php, row 604
+// src/Import/DetailPage.php, row 670
 "The database did not store the imported items; the source is not at fault." => "",
 
-// src/Import/DetailPage.php, row 605
+// src/Import/DetailPage.php, row 671
 "The run is finished; it cannot go on." => "",
 
-// src/Import/DetailPage.php, row 606
+// src/Import/DetailPage.php, row 672
 "The import runs only by hand, so a planned task does not start it." => "",
 
-// src/Import/DetailPage.php, row 607
+// src/Import/DetailPage.php, row 673
 "This import uses API keys, so only a superadmin may do this." => "",
 
-// src/Import/DetailPage.php, row 609
+// src/Import/DetailPage.php, row 675
 "The import source cannot tell the versions of its streams, so there is no state of it to record." => "",
 
-// src/Import/DetailPage.php, row 610
+// src/Import/DetailPage.php, row 676
 "This import reads an uploaded file, so it starts only when a file is uploaded." => "",
 
-// src/Import/DetailPage.php, row 611
+// src/Import/DetailPage.php, row 677
 "This import does not read an uploaded file." => "",
 
-// src/Import/DetailPage.php, row 612
+// src/Import/DetailPage.php, row 678
 "The file did not arrive whole, is empty or is too large." => "",
 
-// src/Import/DetailPage.php, row 613
+// src/Import/DetailPage.php, row 679
 "The uploaded file of the run is missing." => "",
 
-// src/Import/DetailPage.php, row 614
+// src/Import/DetailPage.php, row 680
 "The uploaded file is not in the format this import reads." => "",
 
-// src/Import/DetailPage.php, row 615
+// src/Import/DetailPage.php, row 681
 "The import source refused: %1" => "",
 
-// src/Import/DetailPage.php, row 626
+// src/Import/DetailPage.php, row 692
 "The source did not answer with the data." => "",
 
-// src/Import/DetailPage.php, row 627
+// src/Import/DetailPage.php, row 693
 "The request to the source failed." => "",
 
-// src/Import/DetailPage.php, row 628
+// src/Import/DetailPage.php, row 694
 "The source is not available now." => "",
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 710
 // src/Import/RunView.php, row 189
 "No import yet" => "",
 
-// src/Import/DetailPage.php, row 645
+// src/Import/DetailPage.php, row 711
 "Latest run: %1" => "",
 
-// src/Import/DetailPage.php, row 651
+// src/Import/DetailPage.php, row 717
 "Since then: %1" => "",
 
-// src/Import/DetailPage.php, row 660
+// src/Import/DetailPage.php, row 726
 "Source: %1" => "",
 
-// src/Import/DetailPage.php, row 660
+// src/Import/DetailPage.php, row 726
 "this source is not available" => "",
 
-// src/Import/DetailPage.php, row 682
+// src/Import/DetailPage.php, row 748
 "First item error:" => "",
 
-// src/Import/DetailPage.php, row 709
+// src/Import/DetailPage.php, row 775
 "Latest runs" => "",
 
-// src/Import/DetailPage.php, row 709
+// src/Import/DetailPage.php, row 775
 "Outcomes of the latest runs, newest first" => "",
 
-// src/Import/DetailPage.php, row 710
+// src/Import/DetailPage.php, row 776
 "Newest first. A dashed circle is a run that stored nothing: a check, a dry run or a baseline. A filled square %1 is a run ended before it finished." => "",
 
-// src/Import/DetailPage.php, row 741
+// src/Import/DetailPage.php, row 807
 "The open run" => "",
 
-// src/Import/DetailPage.php, row 743
+// src/Import/DetailPage.php, row 809
 "Streams done: %1 of %2." => "",
 
-// src/Import/DetailPage.php, row 746
+// src/Import/DetailPage.php, row 812
 "Now at: %1." => "",
 
-// src/Import/DetailPage.php, row 748
+// src/Import/DetailPage.php, row 814
 "Last progress: %1." => "",
 
-// src/Import/DetailPage.php, row 751
+// src/Import/DetailPage.php, row 817
 "Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "",
 
-// src/Import/DetailPage.php, row 751
+// src/Import/DetailPage.php, row 817
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "",
 
-// src/Import/DetailPage.php, row 752
+// src/Import/DetailPage.php, row 818
 "Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported." => "",
 
-// src/Import/DetailPage.php, row 754
+// src/Import/DetailPage.php, row 820
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run." => "",
 
-// src/Import/DetailPage.php, row 755
+// src/Import/DetailPage.php, row 821
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run." => "",
 
-// src/Import/DetailPage.php, row 756
+// src/Import/DetailPage.php, row 822
 "A step is working now." => "",
 
-// src/Import/DetailPage.php, row 758
+// src/Import/DetailPage.php, row 824
 "Waiting to try again at %1 after 1 failed try." => "",
 
-// src/Import/DetailPage.php, row 759
+// src/Import/DetailPage.php, row 825
 "Waiting to try again at %1 after %2 failed tries." => "",
 
-// src/Import/DetailPage.php, row 760
+// src/Import/DetailPage.php, row 826
 "Waiting to try again at %1." => "",
 
-// src/Import/DetailPage.php, row 762, 1019
+// src/Import/DetailPage.php, row 828, 1087
 "Its last step may still be working." => "",
 
-// src/Import/DetailPage.php, row 763
+// src/Import/DetailPage.php, row 829
 "Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once." => "",
 
-// src/Import/DetailPage.php, row 772
+// src/Import/DetailPage.php, row 838
 "Its next step waits in the task queue until %1." => "",
 
-// src/Import/DetailPage.php, row 772
+// src/Import/DetailPage.php, row 838
 "Its next step waits in the task queue." => "",
 
-// src/Import/DetailPage.php, row 790
+// src/Import/DetailPage.php, row 856
 "Planned tasks start it only once Enabled is ticked (Edit in the list of imports)." => "",
 
-// src/Import/DetailPage.php, row 797
+// src/Import/DetailPage.php, row 863
 "A planned task calls it, but none has a time to start it." => "",
 
-// src/Import/DetailPage.php, row 798
+// src/Import/DetailPage.php, row 864
 "It runs only when you start it. To run it on a schedule, add a planned task." => "",
 
-// src/Import/DetailPage.php, row 809
+// src/Import/DetailPage.php, row 875
 "Written by hand, a planned task starts it with %1." => "",
 
-// src/Import/DetailPage.php, row 820
+// src/Import/DetailPage.php, row 886
 "Planned tasks need the Forms permission" => "",
 
-// src/Import/DetailPage.php, row 824
+// src/Import/DetailPage.php, row 890
 "Planned tasks: %1" => "",
 
-// src/Import/DetailPage.php, row 825
+// src/Import/DetailPage.php, row 891
 "Planned tasks: %1, next %2" => "",
 
-// src/Import/DetailPage.php, row 827, 842
+// src/Import/DetailPage.php, row 893, 908
 "Schedule" => "",
 
-// src/Import/DetailPage.php, row 830
+// src/Import/DetailPage.php, row 896
 "(does not start it now)" => "",
 
-// src/Import/DetailPage.php, row 837
+// src/Import/DetailPage.php, row 903
 "next %1" => "",
 
-// src/Import/DetailPage.php, row 837
+// src/Import/DetailPage.php, row 903
 "no time set" => "",
 
-// src/Import/DetailPage.php, row 838
+// src/Import/DetailPage.php, row 904
 "save the task again to let it start the import" => "",
 
-// src/Import/DetailPage.php, row 839
+// src/Import/DetailPage.php, row 905
 "queued" => "",
 
-// src/Import/DetailPage.php, row 839
+// src/Import/DetailPage.php, row 905
 "not queued" => "",
 
-// src/Import/DetailPage.php, row 857
+// src/Import/DetailPage.php, row 923
 "Import %1" => "",
 
-// src/Import/DetailPage.php, row 867
+// src/Import/DetailPage.php, row 933
 "mode set by an expression" => "",
 
-// src/Import/DetailPage.php, row 867
+// src/Import/DetailPage.php, row 933
 "unknown mode %1" => "",
 
-// src/Import/DetailPage.php, row 890, 897
+// src/Import/DetailPage.php, row 956, 963
 "Passed" => "",
 
-// src/Import/DetailPage.php, row 890, 897
+// src/Import/DetailPage.php, row 956, 963
 // src/Mailbulk/StatsView.php, row 120
 "Failed" => "",
 
-// src/Import/DetailPage.php, row 892
+// src/Import/DetailPage.php, row 958
 "Taken from the run list: the stream state holds no newer check result." => "",
 
-// src/Import/DetailPage.php, row 895
+// src/Import/DetailPage.php, row 961
 "The stored result cannot be read." => "",
 
-// src/Import/DetailPage.php, row 895
+// src/Import/DetailPage.php, row 961
 "Never checked" => "",
 
-// src/Import/DetailPage.php, row 917
+// src/Import/DetailPage.php, row 983
 "The mapping of the import cannot be read; no run starts until it is set again." => "",
 
-// src/Import/DetailPage.php, row 924
+// src/Import/DetailPage.php, row 990
 "The mapping does not fit the slice; no run starts until it is fixed:" => "",
 
-// src/Import/DetailPage.php, row 936
+// src/Import/DetailPage.php, row 1002
 "The source is not set up yet." => "",
 
-// src/Import/DetailPage.php, row 972
+// src/Import/DetailPage.php, row 1040
 "No stream is known yet - run the import or check the source first." => "",
 
-// src/Import/DetailPage.php, row 976
+// src/Import/DetailPage.php, row 1044
 "One stream" => "",
 
-// src/Import/DetailPage.php, row 977
+// src/Import/DetailPage.php, row 1045
 "At most (items)" => "",
 
-// src/Import/DetailPage.php, row 979
+// src/Import/DetailPage.php, row 1047
 "Dry run of the stream" => "",
 
-// src/Import/DetailPage.php, row 980
+// src/Import/DetailPage.php, row 1048
 "Run the stream" => "",
 
-// src/Import/DetailPage.php, row 993
+// src/Import/DetailPage.php, row 1061
 "Record the versions the source has now, as if they were imported? Streams that do not change afterwards will not be imported." => "",
 
-// src/Import/DetailPage.php, row 994
+// src/Import/DetailPage.php, row 1062
 "Record the current state of the source" => "",
 
-// src/Import/DetailPage.php, row 996
+// src/Import/DetailPage.php, row 1064
 "Saves the version each stream has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "",
 
-// src/Import/DetailPage.php, row 1012
+// src/Import/DetailPage.php, row 1080
 "No run is open." => "",
 
-// src/Import/DetailPage.php, row 1018
+// src/Import/DetailPage.php, row 1086
 "Its step is working now." => "",
 
-// src/Import/DetailPage.php, row 1022
+// src/Import/DetailPage.php, row 1090
 "Try now" => "",
 
-// src/Import/DetailPage.php, row 1032
+// src/Import/DetailPage.php, row 1100
 "End the run for good? What it imported stays; the next run starts from the beginning." => "",
 
-// src/Import/DetailPage.php, row 1100
+// src/Import/DetailPage.php, row 1168
 "The first item errors (%1)" => "",
 
-// src/Import/DetailPage.php, row 1101, 1122
+// src/Import/DetailPage.php, row 1169, 1190
 "Job" => "",
 
-// src/Import/DetailPage.php, row 1112
+// src/Import/DetailPage.php, row 1180
 "Skipped - the key came out empty (%1)" => "",
 
-// src/Import/DetailPage.php, row 1122
+// src/Import/DetailPage.php, row 1190
 "Source value" => "",
 
-// src/Import/DetailPage.php, row 1132
+// src/Import/DetailPage.php, row 1200
 "The filter kept no item of 1 job." => "",
 
-// src/Import/DetailPage.php, row 1132
+// src/Import/DetailPage.php, row 1200
 "The filter kept no item of %1 jobs." => "",
 
-// src/Import/DetailPage.php, row 1133
+// src/Import/DetailPage.php, row 1201
 "If those items should be imported, check the filter in Mapping." => "",
 
-// src/Import/DetailPage.php, row 1142
+// src/Import/DetailPage.php, row 1210
 "The source went round in 1 stream; the rest of it was skipped." => "",
 
-// src/Import/DetailPage.php, row 1142
+// src/Import/DetailPage.php, row 1210
 "The source went round in %1 streams; the rest of each was skipped." => "",
 
-// src/Import/DetailPage.php, row 1143
+// src/Import/DetailPage.php, row 1211
 "The source pages wrongly or changed its paging; check the source, then run the import again." => "",
 
-// src/Import/DetailPage.php, row 1158
+// src/Import/DetailPage.php, row 1226
 "Remarks of the source (%1)" => "",
 
-// src/Import/DetailPage.php, row 1167
+// src/Import/DetailPage.php, row 1235
 "Remark" => "",
 
-// src/Import/DetailPage.php, row 1175
+// src/Import/DetailPage.php, row 1243
 "The dry run found no item to store." => "",
 
-// src/Import/DetailPage.php, row 1177
+// src/Import/DetailPage.php, row 1245
 "What the dry run would store - the first %1 items" => "",
 
-// src/Import/DetailPage.php, row 1200
+// src/Import/DetailPage.php, row 1268
 "Last try failed:" => "",
 
-// src/Import/DetailPage.php, row 1200
+// src/Import/DetailPage.php, row 1268
 "Error:" => "",
 
-// src/Import/DetailPage.php, row 1201
+// src/Import/DetailPage.php, row 1269
 "At: %1" => "",
 
-// src/Import/DetailPage.php, row 1203
+// src/Import/DetailPage.php, row 1271
 "What to do:" => "",
 
-// src/Import/DetailPage.php, row 1213
+// src/Import/DetailPage.php, row 1281
 "Check the address of the source in its settings, then Continue or End the run." => "",
 
-// src/Import/DetailPage.php, row 1217
+// src/Import/DetailPage.php, row 1285
 "Fix the column mapping or the file so that the missing columns exist, then run Check source again." => "",
 
-// src/Import/DetailPage.php, row 1218
+// src/Import/DetailPage.php, row 1286
 "Check the key of the source in its settings, then run Check source." => "",
 
-// src/Import/DetailPage.php, row 1219
+// src/Import/DetailPage.php, row 1287
 "Enter the key of the source again in its settings, then run Check source." => "",
 
-// src/Import/DetailPage.php, row 1220
+// src/Import/DetailPage.php, row 1288
 "The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "",
 
-// src/Import/DetailPage.php, row 1221
+// src/Import/DetailPage.php, row 1289
 "Correct the settings of the source, then run Check source." => "",
 
-// src/Import/DetailPage.php, row 1222
+// src/Import/DetailPage.php, row 1290
 "Choose a stream the source still has, then start the import again." => "",
 
-// src/Import/DetailPage.php, row 1223
+// src/Import/DetailPage.php, row 1291
 "Check that every mapped field exists in the slice, then start the import again." => "",
 
-// src/Import/DetailPage.php, row 1224
+// src/Import/DetailPage.php, row 1292
 "Look the failure up in the log of import failures, then Continue or End the run." => "",
 
-// src/Import/DetailPage.php, row 1225
+// src/Import/DetailPage.php, row 1293
 "Upload the file again in the right format; the next upload replaces this run." => "",
 
-// src/Import/DetailPage.php, row 1226
+// src/Import/DetailPage.php, row 1294
 "Continue the run later; if the database keeps refusing, tell its administrator." => "",
 
-// src/Import/DetailPage.php, row 1240
+// src/Import/DetailPage.php, row 1308
 "full run" => "",
 
-// src/Import/DetailPage.php, row 1241
+// src/Import/DetailPage.php, row 1309
 "one stream: %1" => "",
 
-// src/Import/DetailPage.php, row 1242
+// src/Import/DetailPage.php, row 1310
 "%1 streams" => "",
 
-// src/Import/DetailPage.php, row 1278
+// src/Import/DetailPage.php, row 1346
 "Baseline only" => "",
 
-// src/Import/DetailPage.php, row 1278
+// src/Import/DetailPage.php, row 1346
 "Nothing imported yet. Run changed only takes what changes after this." => "",
 
-// src/Import/DetailPage.php, row 1286, 1287
+// src/Import/DetailPage.php, row 1354, 1355
 "Imported with item errors" => "",
 
-// src/Import/DetailPage.php, row 1286
+// src/Import/DetailPage.php, row 1354
 "1 item error in the run that imported it - see Runs." => "",
 
-// src/Import/DetailPage.php, row 1287
+// src/Import/DetailPage.php, row 1355
 "%1 item errors in the run that imported it - see Runs." => "",
 
-// src/Import/DetailPage.php, row 1289
+// src/Import/DetailPage.php, row 1357
 "Imported" => "",
 
-// src/Import/DetailPage.php, row 1289
+// src/Import/DetailPage.php, row 1357
 "The source was asked again after the import." => "",
 
-// src/Import/DetailPage.php, row 1289
+// src/Import/DetailPage.php, row 1357
 "The source has not been asked since." => "",
 
-// src/Import/DetailPage.php, row 1293
+// src/Import/DetailPage.php, row 1361
 "Checked, not imported yet" => "",
 
-// src/Import/DetailPage.php, row 1293
+// src/Import/DetailPage.php, row 1361
 "Run imports it; Run changed only too, as it has no version to compare." => "",
 
-// src/Import/DetailPage.php, row 1294
+// src/Import/DetailPage.php, row 1362
 "Not seen yet" => "",
 
-// src/Import/DetailPage.php, row 1294
+// src/Import/DetailPage.php, row 1362
 "No run has imported or checked it." => "",
 
-// src/Import/DetailPage.php, row 1307
+// src/Import/DetailPage.php, row 1375
 "%1 read" => "",
 
-// src/Import/DetailPage.php, row 1308
+// src/Import/DetailPage.php, row 1376
 "%1 new, %2 updated, %3 skipped" => "",
 
-// src/Import/DetailPage.php, row 1309
+// src/Import/DetailPage.php, row 1377
 "%1 unchanged" => "",
 
-// src/Import/DetailPage.php, row 1310
+// src/Import/DetailPage.php, row 1378
 "%1 filtered out" => "",
 
-// src/Import/DetailPage.php, row 1311
+// src/Import/DetailPage.php, row 1379
 "dry run - nothing stored" => "",
 
-// src/Import/DetailPage.php, row 1311
+// src/Import/DetailPage.php, row 1379
 "all streams of the run together" => "",
 
-// src/Import/DetailPage.php, row 1330
+// src/Import/DetailPage.php, row 1398
 "None yet - an import records it" => "",
 
-// src/Import/DetailPage.php, row 1331
+// src/Import/DetailPage.php, row 1399
 "None - the source gives no version" => "",
 
-// src/Import/DetailPage.php, row 1384
+// src/Import/DetailPage.php, row 1452
 "took %1" => "",
 
-// src/Import/DetailPage.php, row 1384
+// src/Import/DetailPage.php, row 1452
 "took %1, working %2" => "",
 
-// src/Import/DetailPage.php, row 1390
+// src/Import/DetailPage.php, row 1458
 "%1 s" => "",
 
-// src/Import/DetailPage.php, row 1393
+// src/Import/DetailPage.php, row 1461
 "%1 min %2 s" => "",
 
-// src/Import/DetailPage.php, row 1393, 1395
+// src/Import/DetailPage.php, row 1461, 1463
 // src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "",
 
-// src/Import/DetailPage.php, row 1395
+// src/Import/DetailPage.php, row 1463
 // src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "",
 
-// src/Import/Mapping.php, row 219
+// src/Import/Mapping.php, row 232
 "The slice of the import is not available." => "",
 
-// src/Import/Mapping.php, row 220
+// src/Import/Mapping.php, row 233
 "A row of the mapping uses a transformation that does not exist." => "",
 
-// src/Import/Mapping.php, row 221
+// src/Import/Mapping.php, row 234
 "A row of the mapping has parameters its transformation does not take." => "",
 
-// src/Import/Mapping.php, row 222
+// src/Import/Mapping.php, row 235
 "The mapping fills a field the slice does not have: %1." => "",
 
-// src/Import/Mapping.php, row 222
+// src/Import/Mapping.php, row 235
 "The mapping fills a field the slice does not have." => "",
 
-// src/Import/Mapping.php, row 223
+// src/Import/Mapping.php, row 236
 "The mapping fills a field an import may not set." => "",
 
-// src/Import/Mapping.php, row 224
+// src/Import/Mapping.php, row 237
 "Two rows of the mapping fill the same field." => "",
 
-// src/Import/Mapping.php, row 225
+// src/Import/Mapping.php, row 238
 "The mapping has no key field, so an item cannot be found again." => "",
 
-// src/Import/Mapping.php, row 226
+// src/Import/Mapping.php, row 240
 "A key field is not filled by the mapping." => "",
 
-// src/Import/Mapping.php, row 227
+// src/Import/Mapping.php, row 241
+"The mapping does not fill the key field %1." => "",
+
+// src/Import/Mapping.php, row 242
+"The mapping does not fill the key fields %1." => "",
+
+// src/Import/Mapping.php, row 244
 "The mapping has a problem." => "",
+
+// src/Import/MappingEditor.php, row 448
+"Field of the slice" => "",
+
+// src/Import/MappingEditor.php, row 448
+"Taken from" => "",
+
+// src/Import/MappingEditor.php, row 448
+"Result for the sample" => "",
+
+// src/Import/MappingEditor.php, row 450
+"The mapping fills no field of the slice yet. Add one below." => "",
+
+// src/Import/MappingEditor.php, row 457
+"Save mapping" => "",
+
+// src/Import/MappingEditor.php, row 459
+"A dry run and the items of the sample show the saved mapping - save the changes first." => "",
+
+// src/Import/MappingEditor.php, row 509, 536
+"do not import" => "",
+
+// src/Import/MappingEditor.php, row 509
+"column of the source" => "",
+
+// src/Import/MappingEditor.php, row 509
+"fixed text" => "",
+
+// src/Import/MappingEditor.php, row 509
+"expression" => "",
+
+// src/Import/MappingEditor.php, row 509
+"expression, more values" => "",
+
+// src/Import/MappingEditor.php, row 512
+"keep as it is" => "",
+
+// src/Import/MappingEditor.php, row 531
+// src/Optimize/CentralTokenColumn.php, row 67
+// src/Optimize/ViewListingColumns.php, row 81
+"Column" => "",
+
+// src/Import/MappingEditor.php, row 534
+"Split by" => "",
+
+// src/Import/MappingEditor.php, row 535
+"Store as" => "",
+
+// src/Import/MappingEditor.php, row 535
+"text" => "",
+
+// src/Import/MappingEditor.php, row 537
+"the key" => "",
+
+// src/Import/MappingEditor.php, row 537
+"not the key" => "",
+
+// src/Import/MappingEditor.php, row 538
+"What you sent for this row does not fit the saved row, so the form shows the saved one." => "",
+
+// src/Import/MappingEditor.php, row 540
+"From: %1" => "",
+
+// src/Import/MappingEditor.php, row 542
+"Key: %1" => "",
+
+// src/Import/MappingEditor.php, row 559
+"Saved now:" => "",
+
+// src/Import/MappingEditor.php, row 568
+"Not among the columns the dry run showed. If the source has no such column, the field is emptied." => "",
+
+// src/Import/MappingEditor.php, row 588
+"Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them." => "",
+
+// src/Import/MappingEditor.php, row 607
+"Only insert new items; skip the existing ones" => "",
+
+// src/Import/MappingEditor.php, row 607
+"Update existing items and insert new ones" => "",
+
+// src/Import/MappingEditor.php, row 607
+"Only update existing items" => "",
+
+// src/Import/MappingEditor.php, row 612
+"As the source says" => "",
+
+// src/Import/MappingEditor.php, row 612
+"As the source says (%1)" => "",
+
+// src/Import/MappingEditor.php, row 613
+"Only among active items" => "",
+
+// src/Import/MappingEditor.php, row 614
+"Everywhere but the trash" => "",
+
+// src/Import/MappingEditor.php, row 615
+"As stored: %1" => "",
+
+// src/Import/MappingEditor.php, row 630
+"Check before storing" => "",
+
+// src/Import/MappingEditor.php, row 645
+"What the import does with the items by the key" => "",
+
+// src/Import/MappingEditor.php, row 646
+"Where the key looks" => "",
+
+// src/Import/MappingEditor.php, row 649
+"Leave out the items of the source for which this expression gives nothing or 0" => "",
+
+// src/Import/MappingEditor.php, row 650
+"Checks before storing (an expression each; an empty one is dropped)" => "",
+
+// src/Import/MappingEditor.php, row 651
+"Expression after a stream is imported" => "",
+
+// src/Import/MappingEditor.php, row 685
+// src/Isds/Registry/Page.php, row 626
+"Choose a field" => "",
+
+// src/Import/MappingEditor.php, row 689, 690
+"Add field" => "",
+
+// src/Import/MappingEditor.php, row 691
+"The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet." => "",
+
+// src/Import/MappingEditor.php, row 744
+"Source columns" => "",
+
+// src/Import/MappingEditor.php, row 748
+"This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "",
+
+// src/Import/MappingEditor.php, row 749
+"The columns of the source are not known yet. A dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "",
+
+// src/Import/MappingEditor.php, row 760
+"Item of the newest dry run" => "",
+
+// src/Import/MappingEditor.php, row 762
+"The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now." => "",
+
+// src/Import/MappingEditor.php, row 779
+"(a brace in the name: it cannot be written in an expression)" => "",
+
+// src/Import/MappingEditor.php, row 780
+"(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)" => "",
+
+// src/Import/MappingEditor.php, row 808
+"A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}." => "",
+
+// src/Import/MappingEditor.php, row 815
+"It would be stored." => "",
+
+// src/Import/MappingEditor.php, row 816
+"It would stay unchanged: the stored item holds the same." => "",
+
+// src/Import/MappingEditor.php, row 817
+"It would be skipped by the store mode." => "",
+
+// src/Import/MappingEditor.php, row 818
+"It would be skipped: its key came out empty." => "",
+
+// src/Import/MappingEditor.php, row 819
+"It would not be stored: it failed a check before storing." => "",
+
+// src/Import/MappingEditor.php, row 820
+"It would not be stored: it could not be completed for storing." => "",
+
+// src/Import/MappingEditor.php, row 821
+"It would not be stored: storing failed, or it is a duplicate that is skipped." => "",
+
+// src/Import/MappingEditor.php, row 822
+"It would not be stored: %1" => "",
 
 // src/Import/RunView.php, row 60
 "Finished with item errors" => "",
@@ -11476,9 +11797,6 @@ return [
 
 // src/Isds/Registry/Page.php, row 616
 "Saving changes only these settings, never the items." => "",
-
-// src/Isds/Registry/Page.php, row 626
-"Choose a field" => "",
 
 // src/Isds/Registry/Page.php, row 626
 "None" => "",
@@ -12436,10 +12754,6 @@ return [
 
 // src/Optimize/CentralTokenColumn.php, row 66
 "Central cannot keep the login tokens" => "",
-
-// src/Optimize/CentralTokenColumn.php, row 67
-// src/Optimize/ViewListingColumns.php, row 81
-"Column" => "",
 
 // src/Optimize/CentralTokenColumn.php, row 67
 "Bytes" => "",

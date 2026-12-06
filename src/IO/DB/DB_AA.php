@@ -3,6 +3,7 @@
 namespace AA\IO\DB;
 
 use AA;
+use AA\Util\FatalLogger;
 
 /** proxy class for other db engines */
 final class DB_AA
@@ -12,6 +13,9 @@ final class DB_AA
 
     /** is the transaction's handle currently checked out by getDB()? */
     private static bool $tx_db_out = false;
+
+    /** @var array<array-key, callable> work waiting for the commit of the open transaction - @see afterCommit() */
+    private static array $after_commit = [];
 
     /** connection holding the named locks of this request - @see lock() */
     private static ?DB_PDO $lock_db = null;
@@ -55,7 +59,6 @@ final class DB_AA
                 // The writes are gone, so the caller must not be told the block succeeded.
                 throw new TransactionFailed('DB_AA::transaction(): commit failed, the block was not stored');
             }
-            return $ret;
         } catch (\Throwable $e) {
             try {
                 $db->rollback();
@@ -64,11 +67,37 @@ final class DB_AA
             }
             throw $e;
         } finally {
-            self::$tx_db     = null;   // unpin first - only then freeDB() returns the handle to the pool
-            self::$tx_db_out = false;
+            $after              = self::$after_commit;   // run below - not reached after a rollback, which so drops it
+            self::$after_commit = [];
+            self::$tx_db        = null;   // unpin first - only then freeDB() returns the handle to the pool
+            self::$tx_db_out    = false;
             if ($own) {
                 freeDB($db);
             }
+        }
+        foreach ($after as $job) {
+            try {
+                $job();
+            } catch (\Throwable $e) {
+                // the block is stored - its caller must not be told it failed (and store it again)
+                FatalLogger::caught('DB_AA::afterCommit()', $e);
+            }
+        }
+        return $ret;
+    }
+
+    /** Runs $work once the open transaction has committed - at once when there is none; a rollback
+     *  drops it. For what others must not see before the change (clearing a cache) or what may fail
+     *  without failing the block. It runs on handles of its own; what it throws goes to the PHP error log.
+     *
+     * @param string $key work of one key runs once - a later call replaces the earlier one
+     */
+    public static function afterCommit(callable $work, string $key): void
+    {
+        if (self::$tx_db) {
+            self::$after_commit[$key] = $work;
+        } else {
+            $work();
         }
     }
 
@@ -87,6 +116,7 @@ final class DB_AA
         if (!self::$tx_db) {
             return null;
         }
+        self::$tx_db->failIfTransactionLost();   // its last statement threw and so never gave the handle back
         if (self::$tx_db_out) {
             throw new \RuntimeException('DB_AA::transaction(): a second database handle was requested inside a transaction - its statements would fall outside it. Rework the block so it uses one handle at a time.');
         }
@@ -324,13 +354,15 @@ final class DB_AA
 
     /** static
      *  used as: DB_AA::sql("INSERT SELECT id FROM `change` WHERE ...");
+     * @param ?string $nohalt 'nohalt': an SQL error returns false and does not end the request (as in Metabase)
      * @return false|int - number of affected rows (useful for INSERT/UPDATE/DELETE) or false on problem
     */
-    public static function sql($query, $where = null): false|int
+    public static function sql($query, $where = null, ?string $nohalt = null): false|int
     {
         $db = getDB();
         $query .= is_array($where) ? ' ' . self::makeWhere($where) : '';
-        $ret = $db->query($query) ? $db->affected_rows() : false;
+        $done = ($nohalt === 'nohalt') ? $db->query_halt($query, 'no') : $db->query($query);
+        $ret  = $done ? $db->affected_rows() : false;
         freeDB($db);
         return $ret;
     }

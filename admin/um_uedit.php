@@ -85,6 +85,7 @@ try {
     $user_password2 = InputVars::stringPOST('user_password2');
     // array ( 'on' => 2, )
     $user_super = InputVars::boolPOST('user_super');
+    $user_may_add = InputVars::boolPOST('user_may_add');
     $um_uedit_no_go_url = InputVars::boolPOST('user_super');
     // array ( 'Hejný' => 2, )
     $user_surname = InputVars::stringPOST('user_surname');
@@ -189,7 +190,13 @@ $varset      = new Cvarset();
 
 if ($may_write && ($add_submit || $submit_action === "update_submit")) {
 
-    $err = ProcessUser($submit_action, $selected_user, $err, $add_submit, $user_login, $user_surname, $user_firstname, $user_password1, $user_password2, $user_mail1, $user_mail2, $user_mail3, $user_super, $um_uedit_no_go_url, $posted_groups, $sel_groups, $perm_mod, $new_module, $new_module_role);
+    // the right to the whole AA is stored only when the form changed it: the user's own row replaces what
+    // a group gives (getJoinedPerms()), and it may hold a right this form does not show
+    $aa_rights = AA_Perm::aaRights($user_super, $user_may_add);
+    if (!$add_submit && ($aa_rights === AA::$perm->aaRightsOf((string) $selected_user))) {
+        $aa_rights = 'AA_NO_CHANGE';
+    }
+    $err = ProcessUser($submit_action, $selected_user, $err, $add_submit, $user_login, $user_surname, $user_firstname, $user_password1, $user_password2, $user_mail1, $user_mail2, $user_mail3, $aa_rights, $um_uedit_no_go_url, $posted_groups, $sel_groups, $perm_mod, $new_module, $new_module_role);
 
     if (!count($err) ) {
         $done = $add_submit ? _m("User successfully added to permission system") : _m("User data modified");
@@ -305,10 +312,9 @@ do {
                 $user_mail2 = $user_data['mails'][1];
                 $user_mail3 = $user_data['mails'][2];
             }
-            $aa_users = AA::$perm->getObjectsPerms(AA_ID, "aa");
-            if (IsPerm($aa_users[$selected_user], AA_Perm::ROLES["SUPER"]['id'])) {
-                $user_super = true;
-            }
+            $aa_rights    = AA::$perm->aaRightsOf((string) $selected_user);
+            $user_super   = IsPerm($aa_rights, AA_Perm::ROLES["SUPER"]['id']);
+            $user_may_add = IsPerm($aa_rights, PS_ADD);
         }
     }
 } while (false);
@@ -351,6 +357,8 @@ if ( !($usr_edit || ($submit_action === "update_submit")) || AA::$perm->isUserEd
 //  FrmInputEmail("user_mail2",_m("E-mail")." 2",    $user_mail2, 50, 50, false);  // removed for compatibility with perm_sql.php
 //  FrmInputEmail("user_mail3",_m("E-mail")." 3",    $user_mail3, 50, 50, false);
 FrmInputChBox("user_super",   _m("Superadmin account"), $user_super);
+// rights to the whole AA below the superadmin - who has the box above ticked has them anyway
+FrmInputChBox("user_may_add", _m("May add slices and modules"), $user_may_add, false, '', 1, false, _m("New ones are copied from a slice marked as a template or from a module the user administers, or installed as an app - from such modules or from the app store. The user becomes the administrator of the new modules."));
 
 if ( !$add_submit && !$usr_new) {
 

@@ -94,6 +94,9 @@ if ($disc_url) {
 $cache_key = get_hash($view_param, PageCache::globalKeyArray());
 
 $nocache = (int) ($nocache ?? 0);   // a non-numeric string or an array from the request makes `&` throw a TypeError
+if (AA_Stringexpand_Alerts::actsOn($_GET)) {
+    $nocache |= 1;   // the key leaves these parameters out - the cached output would skip the action
+}
 if ($cacheentry = AA::Pagecache()->getPage($cache_key, $nocache & 1)) {   // nocache=1 or nocache=3, ... - first bit set
     $cacheentry->processPage(true, ...$_hits);
 } else {

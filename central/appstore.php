@@ -59,9 +59,10 @@ try {
 }
 $uid = (string) AuthGetUid();
 
-// the run keeps a token of another AA, and an app is code that runs with all rights here
-if (!IsSuperadmin() || !Importer::hasInstallPermission($uid)) {
-    AA_Adminpageutil::MsgPageMenu(StateUrl(self_base()) . "index.php", _m('Only a superadmin may install apps from the app store.'), 'admin');
+// an app is code that runs with all rights here - who may install apps gets those of the store this AA
+// is set to (AppStore::url()); the stores of the Central list are a superadmin's choice
+if (!Importer::hasInstallPermission($uid)) {
+    AA_Adminpageutil::MsgPageMenu(StateUrl(self_base()) . "index.php", _m('You may not install apps (PS_INSTALL_APP).'), 'admin');
 }
 if (($_SERVER['REQUEST_METHOD'] === 'POST') && !FormToken::check(APPSTORE_TOKEN, $token)) {
     AA_Adminpageutil::MsgPageMenu(appstore_url(), _m('The form has expired; reload the page and try again.'), 'admin');
@@ -98,7 +99,7 @@ function appstore_url(array $params = []): string
 function appstore_form(): void
 {
     $options = [InstallRun::STORE => _m('The app store') . ' - ' . AppStore::url()];
-    foreach (Actionapps::getArray() as $id => $aa) {
+    foreach (IsSuperadmin() ? Actionapps::getArray() : [] as $id => $aa) {
         $options[$id] = $aa->getName();
     }
     echo '<form method="post" action="' . safe(appstore_url()) . '">' . FormToken::field(APPSTORE_TOKEN) . '<input type="hidden" name="action" value="connect">';
@@ -111,7 +112,7 @@ function appstore_form(): void
 /** Logs in to the store by the public account and opens an install run with its token. */
 function appstore_connect(string $source, string $uid): void
 {
-    if (($source !== InstallRun::STORE) && !(ctype_digit($source) && Actionapps::listed((int) $source))) {
+    if (($source !== InstallRun::STORE) && !(IsSuperadmin() && ctype_digit($source) && Actionapps::listed((int) $source))) {
         echo '<div class="aa-err">' . _m('No such AA in the Central list.') . '</div>';
         appstore_form();
         return;
@@ -138,7 +139,7 @@ function appstore_list(string $run_id, string $uid): void
 {
     $run = InstallRun::get($run_id);
     // the store installs only; a transfer run belongs to the progress page of installapp.php
-    if (($run === null) || ($run->user() !== $uid) || ($run->state() !== InstallRun::PREVIEW) || ($run->mode() !== InstallRun::INSTALL) || ($run->source() === InstallRun::LOCAL)) {
+    if (($run === null) || ($run->user() !== $uid) || ($run->state() !== InstallRun::PREVIEW) || ($run->mode() !== InstallRun::INSTALL) || ($run->source() === InstallRun::LOCAL) || (InstallRun::needsSuperadmin($run->source()) && !IsSuperadmin())) {
         echo '<div class="aa-err">' . _m('This preview is no longer open - it was written already or forgotten.') . '</div>';
         appstore_form();
         return;

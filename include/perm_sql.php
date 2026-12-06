@@ -576,14 +576,14 @@ class AA_Permsystem_Sql extends AA_Permsystem {
         $by_id      = [];
         $user_perms = [];
         foreach ($db_perms as $perm) {
-            if ( $user_perms[$perm['objectid']] ) {    // perms for user defined - stronger
+            if ( $user_perms[$perm['objectid']] ?? false ) {    // perms for user defined - stronger
                 continue;
             }
             if ( $perm['userid'] == $uid ) {      // user specific permissions defined
                 $by_id[$perm['objectid']]      = $perm['perm'];
                 $user_perms[$perm['objectid']] = true; // match the object id (to ignore
             } else {                             // group permissions
-                $by_id[$perm['objectid']] .= $perm['perm']; // JOIN group permissions !!!
+                $by_id[$perm['objectid']] = ($by_id[$perm['objectid']] ?? '') . $perm['perm']; // JOIN group permissions !!!
             }
         }
         return $by_id;

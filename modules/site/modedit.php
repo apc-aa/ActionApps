@@ -98,7 +98,8 @@ try {
     $Msg = InputVars::messageGETPOST();
 } catch (Exception $e) { AA_Adminpageutil::pageParameterError($e); }
 
-$template_id = $template['W'] ? substr($template['W'],1) : unpack_id(AA_Module_Site::TEMPLATE_ID);
+$template['W'] = AA_Module_Site::templateParam((string) ($template['W'] ?? ''), $no_slice_id);
+$template_id   = substr($template['W'], 1);
 
 if ($cancel) {
     go_url( StateUrl(self_base() . "index.php"));
@@ -114,6 +115,10 @@ $is_add      = (bool) $template['W'];
 if ($is_add) {        // add module
     if (!CheckPerms( AuthGetUid(), "aa", AA_ID, PS_ADD)) {
         MsgPage(_m("You do not have permissions to add slice"));
+        exit;
+    }
+    if (!AA_Module_Site::mayCopyFrom($template_id)) {
+        MsgPage(_m("You may copy only a module you administer."));
         exit;
     }
 } elseif ($module_id && !AA_Module_Site::getOwnModule($module_id)) {   // an id of another module type
@@ -133,6 +138,7 @@ if (!$is_add && ($settings_error = AA_Module_Site::processModuleObject($module_i
 }
 
 if ($is_add ? $add : $update) {
+    $saved_id = $is_add ? '' : (string) $module_id;   // the site this form writes; a new one has its id after the insert
     do {
         if (!$owner ) {  // insert new owner
             if (!($owner = CreateNewOwner($new_owner, $new_owner_email, $err))) {
@@ -141,6 +147,9 @@ if ($is_add ? $add : $update) {
         }
         // validate all fields needed for module table (name, slice_url, lang_file, owner)
         ValidateModuleFields( $name, $slice_url, $priority, $lang_file, $owner, $err );
+        if (($taken_url = AA_Module_Site::takenUrl([$slice_url], $is_add ? '' : (string) $module_id)) !== null) {
+            $err['slice_url'] = MsgErr(AA_Module_Site::takenUrlMessage($taken_url));
+        }
         $deleted          = ( $deleted  ? 1 : 0 );
 
         // now validate all module specific fields
@@ -170,6 +179,7 @@ if ($is_add ? $add : $update) {
         if (!$module_id) {   // error?
             break;
         }
+        $saved_id      = (string) $module_id;
         AA::$module_id = $module_id;
         $slice_id      = $module_id;
 
@@ -236,9 +246,15 @@ if ($is_add ? $add : $update) {
             $app_used   = (new AppStore(new DbSource()))->modulesOf($module_id);
             AA_Module_Site::saveAppSettings($module_id, $app_publish, $app_description, $app_version, AppStore::approvedModules($app_stored['publish'] ? $app_stored['modules'] : null, $app_used, $app_approve));
         }
-        AA::Pagecache()->invalidateFor($module_id);  // invalidate old cached values for this slice
-        ViewDirect::siteSaved($module_id, (array) $uses_modules);
     } while(false);
+
+    // also after a refused form: the settings are stored before the other fields are checked, and a
+    // break keeps what was written before it
+    if ($saved_id !== '') {
+        AA::Pagecache()->invalidateFor($saved_id);
+        // the modules as stored - the posted list may be refused or not saved
+        ViewDirect::siteSaved($saved_id, AA_Module_Site::getRelatedModules([$saved_id], false, true));
+    }
 
     if ( !count($err) ) {
         go_return_or_url(self_base() . "modedit.php", 0, 0);

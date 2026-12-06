@@ -73,8 +73,8 @@ try {
     $Msg = InputVars::messageGETPOST();
 } catch (Exception $e) { AA_Adminpageutil::pageParameterError($e); }
 
-// Make sure you have permissions to do this
-if (!CheckPerms( AuthGetUid(), "aa", AA_ID, PS_ADD) ) {
+// every slice of the AA is offered, with its items - not for the right to add modules alone
+if (!IsSuperadmin()) {
     MsgPage(_m("You are not allowed to export / import slices"));
     exit;
 }

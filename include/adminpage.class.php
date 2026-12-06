@@ -306,7 +306,8 @@ class AA_Adminpageutil {
                     const form      = e.target;
                     const elsewhere = (newWindowBtn !== null) && (newWindowBtn === e.submitter);
                     newWindowBtn = null;
-                    if (form.querySelector('.aa-once.aa-updating')) {
+                    // a button may stand outside the form it sends (form="...")
+                    if (form.querySelector('.aa-once.aa-updating') || e.submitter?.matches('.aa-once.aa-updating')) {
                         e.preventDefault();
                         return;
                     }

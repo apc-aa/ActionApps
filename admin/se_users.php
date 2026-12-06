@@ -178,7 +178,7 @@ if ($continue) {
     FrmTabCaption(_m("Change current permissions"));
 
     $slice_users   = AA::$perm->getObjectsPerms(AA::$module_id, "slice");
-    $aa_users      = AA::$perm->getObjectsPerms(AA_ID, "aa");   // higher than slice
+    $aa_users      = AA::$perm->superadmins();   // higher than slice
     $profile_users = AA_Profile::getUsersForModule(AA::$module_id);  // sometimes could be set profile to group, which have no rights right now, but profile is set (and is counted for the user)
 
     // if conflicts slice perms and aa perms - solve it

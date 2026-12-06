@@ -104,11 +104,16 @@ $module_id   = AA::$module_id;
 // Adding or editing is decided ONCE - for the permission check, for the processing gate and for the
 // write target. They used to be derived separately: "template" + "update" passed the "add" check and
 // then overwrote an existing module, and a bare "insert" created a module with edit rights only.
-$is_add = !empty($template['Links']);
+$template['Links'] = AA_Module_Links::templateParam((string) ($template['Links'] ?? ''), $no_slice_id);
+$is_add            = ($template['Links'] !== '');
 
 if ($is_add) {
-    if (!CheckPerms(AuthGetUid(), "aa", AA_ID, PS_ADD)) {
+    if (!$superadmin) {   // the insert below is a superadmin's
         MsgPage(_m('No permission to add module'));
+        exit;
+    }
+    if (!AA_Module_Links::mayCopyFrom(substr($template['Links'], 1))) {
+        MsgPage(_m("You may copy only a module you administer."));
         exit;
     }
 } elseif ($module_id && !AA_Module_Links::getOwnModule($module_id)) {   // an id of another module type
@@ -171,8 +176,7 @@ if ($write && $may_write) {
                 break;
             }
         } elseif ($is_add && $superadmin) { // insert (add)
-            $p_template_id = ($template['Links']
-            ? pack_id(substr($template['Links'], 1)) : 'LinksTemplate...');
+            $p_template_id = pack_id(substr($template['Links'], 1));
 
             $row = DB_AA::select1([], 'SELECT * FROM links', [['id', $p_template_id, 'b']]);
             if (!$row) {

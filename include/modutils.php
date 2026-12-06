@@ -239,7 +239,7 @@ function WriteModuleFields(?string $module_id, $superadmin, $type, $name, $slice
             'owner'      => $owner,
             'slice_url'  => $slice_url,
             'priority'   => $priority,
-            'deleted'    => $deleted,
+            'deleted'    => $superadmin ? $deleted : 0,
             'lang_file'  => $lang_file,
             'type'       => $type,
         ];
@@ -250,7 +250,9 @@ function WriteModuleFields(?string $module_id, $superadmin, $type, $name, $slice
         }
 
         $GLOBALS['r_lang_file'] = stripslashes($lang_file);
-        AA::$perm->addPermObject($module_id, "slice");    // no special permission added - only superuser can access
+        if (!AA::$perm->addCreatedModule($module_id, (string) AuthGetUid())) {
+            $err["DB"] = MsgErr(_m("The module was created, but your role in it was not stored."));
+        }
     }
     return $module_id;
 }

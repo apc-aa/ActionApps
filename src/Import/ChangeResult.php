@@ -9,13 +9,15 @@ namespace AA\Import;
  * SAME (nothing to change, the open run goes on), STALE (the stored settings are no longer those the
  * form was made from), or the code of a refusal with its detail. The detail is the label of the
  * setting at fault (SETTINGS, SLICE), the problems of a mapping (MAPPING), the state in the way
- * (BUSY), or - for a failure of the source - its AA\IO\SourceFailure::$detail.
+ * (BUSY), or - for a failure of the source - its AA\IO\SourceFailure::$detail. New settings that
+ * kept a mapping edited by hand are CHANGED with the detail MAPPING_KEPT, those of a source that gives
+ * no mapping with MAPPING_BY_HAND, a change to such a source with MAPPING_EMPTIED, so the page can say so; a
+ * reset that only dropped the mark of a mapping edited by hand is CHANGED with the detail MARK_ONLY.
  */
 final class ChangeResult
 {
     /** @param string $message the source's own words on settings it refused (SETTINGS), as Context::remarkText()
-     *                         keeps them, or what the validator of the setting in $detail said; plain text,
-     *                         escaped on output */
+     *                         keeps them; plain text, escaped on output */
     public function __construct(public readonly string $code, public readonly string $detail = '', public readonly string $message = '') {}
 
     public function done(): bool

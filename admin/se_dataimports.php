@@ -26,6 +26,7 @@
 */
 
 use AA\Import\Definition;
+use AA\Import\DetailPage;
 use AA\Import\Run;
 use AA\Import\UploadPage;
 use AA\Manager;
@@ -51,16 +52,28 @@ if ($outcome !== null) {
 
 // an editor of the items gets the upload only - never the list of the imports or its actions
 $manages = $page->manages();
+// a stored import is renamed in its detail: an old link to its form here leads there
+$stored = ($manages && (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') && is_string($_GET['id'] ?? null)) ? Definition::fresh(strtolower($_GET['id'])) : null;
+if (($stored !== null) && (strtolower((string) $stored->getOwnerId()) === strtolower($slice))) {
+    go_url(DetailPage::urlOf($stored, ['tab' => DetailPage::TABS[0]]));
+}
 $listing = '';
 if ($manages) {
     $manager = new Manager('dataimport' . AA::$module_id, Definition::getManagerConf());
     $manager->performActions();
-    $listing = $manager->getDisplayPage();
+    // a new import is set up in its detail, its source first
+    $added = Definition::lastAdded();
+    if ($added !== null) {
+        go_url(DetailPage::urlFor($slice, $added), '', false, 303);
+    }
+    // the heading says what the rows are: saved imports to use again, not a record of what ran;
+    // the form of one import (Edit, Add) is no list
+    $listing = $manager->showsForm() ? $manager->getDisplayPage() : DetailPage::section('list', _m('Saved imports'), $manager->getDisplayPage(), false);
 }
 
 $apage = $manages ? new AA_Adminpageutil('sliceadmin', 'dataimports') : new AA_Adminpageutil('itemmanager', 'CSVimport');
 if ($manages) {
-    $apage->setSubtitle(_m("An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes."));
+    $apage->setSubtitle(_m("An import brings items from another source into this slice. A saved import remembers where the data come from and which fields they fill, so you start it again without setting it up. Each start is one run; the detail of an import shows all its runs and how they went."));
 }
 $apage->addRequire(get_aa_url('css/dataimport.css', ['v' => AA_JS_VERSION], false));
 

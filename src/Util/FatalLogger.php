@@ -86,6 +86,13 @@ final class FatalLogger
         ];
     }
 
+    /** A caught exception the request goes on after and nobody is told about, as one line of the PHP
+     *  error log - the message may hold newlines. */
+    public static function caught(string $context, \Throwable $e): void
+    {
+        error_log((string) preg_replace('/[\x00-\x1F\x7F]+/', ' ', $context . ': ' . get_class($e) . ': ' . $e->getMessage() . ' at ' . $e->getFile() . ':' . $e->getLine()));
+    }
+
     /** the entry may go to the `log` table: AA is booted far enough and no transaction is open */
     public static function toDb(): bool
     {

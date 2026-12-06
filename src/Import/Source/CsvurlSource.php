@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace AA\Import\Source;
 
 use AA\Import\AbstractSource;
-use AA\Import\Checkable;
 use AA\Import\CheckResult;
+use AA\Import\ColumnsCheckable;
 use AA\Import\Context;
 use AA\Import\Job;
 use AA\Import\Mapping;
+use AA\Import\MappingByHand;
+use AA\Import\OneStream;
 use AA\Import\Probe;
 use AA\Import\Probeable;
 use AA\Import\Stream;
@@ -20,10 +22,10 @@ use AA_Property;
 use AA_Validate;
 
 /**
- * A CSV file at a public http(s) address, its first row naming the columns. It has no mapping editor
- * behind it, so the settings carry the mapping: which column fills which field, and which one is the key.
+ * A CSV file at a public http(s) address, its first row naming the columns. Which column fills which
+ * field is set on the page (MappingByHand): a dry run reads the columns, the mapping copies them.
  */
-final class CsvurlSource extends AbstractSource implements Checkable, Probeable
+final class CsvurlSource extends AbstractSource implements ColumnsCheckable, MappingByHand, OneStream, Probeable
 {
     /** the grabber parses the whole file into memory, several times its size */
     public const MAX_BYTES = 5 * 1024 * 1024;
@@ -35,8 +37,13 @@ final class CsvurlSource extends AbstractSource implements Checkable, Probeable
      */
     private const URL = '~^https?://[^\/?#@\s]+([\/?#]\S*)?(?![\s\S])~';
 
-    /** @param array<string, string> $columns column => field id */
-    private function __construct(private readonly string $url, private readonly string $delimiter, private readonly array $columns, private readonly string $keyColumn) {}
+    /**
+     * \t as the grabber takes a tab, or one printable ASCII character - but the quote that encloses the
+     * values and the backslash that escapes in them. A space alone is a blank setting: the comma.
+     */
+    private const DELIMITER = '/^(\\\\t|[!#-\[\]-~])(?![\s\S])/';
+
+    private function __construct(private readonly string $url, private readonly string $delimiter) {}
 
     public static function name(): string
     {
@@ -45,7 +52,7 @@ final class CsvurlSource extends AbstractSource implements Checkable, Probeable
 
     public static function description(): string
     {
-        return _m('Imports the rows of a CSV file at a public http(s) address; the settings say which column fills which field.');
+        return _m('Imports the rows of a CSV file at a public http(s) address; its first row names the columns.');
     }
 
     public static function getClassProperties(): array
@@ -53,17 +60,20 @@ final class CsvurlSource extends AbstractSource implements Checkable, Probeable
         return [
             'url'        => new AA_Property('url', _m('URL of the file'), 'string', false, true, ['regexp', ['pattern' => self::URL]], true, _m('http or https only, on a public address, without a user name and password'), '', 'https://example.org/data.csv'),
             'delimiter'  => self::delimiterProperty(),
-            'columns'    => new AA_Property('columns', _m('Columns'), 'text', false, true, new CsvColumnsSetting(), true, _m('One line per column: its name in the first row = the id of the field it fills'), '', "Name = headline........\nCode = text...........1"),
-            'key_column' => new AA_Property('key_column', _m('Key column'), 'string', false, true, 'text', true, _m('The column that identifies the item; it must be one of the columns'), '', 'Code'),
         ];
     }
 
-    /** The delimiters of the CSV grabber, the comma shown for a blank one - as it is read - and without
-     *  "other": the form has no field to type another delimiter into. */
+    /**
+     * The delimiters of the CSV grabber are presets of a text field, so another character can be typed
+     * - one byte, fgetcsv() takes no other, and not the quote that encloses the values. A blank one is
+     * shown as the comma it is read as.
+     */
     private static function delimiterProperty(): AA_Property
     {
-        $property = CSV::getClassProperties()['delimiter'];
-        $property->setConstants(array_diff_key((array) $property->getConstants(), ['' => true]));
+        $presets  = array_diff_key((array) CSV::getClassProperties()['delimiter']->getConstants(), ['' => true]);
+        $property = new AA_Property('delimiter', _m('Delimiter of fields'), 'string', false, true, ['enum', $presets], false, _m('One character; write \t for a tab. The list offers the usual ones.'));
+        // after the presets: as an enum they would refuse a typed character
+        $property->setValidator(['regexp', ['pattern' => self::DELIMITER, 'maxlength' => 2]]);
         return $property->setDefault(',');
     }
 
@@ -85,14 +95,8 @@ final class CsvurlSource extends AbstractSource implements Checkable, Probeable
                 throw new SourceRefused('SETTINGS', "The setting $name is not valid" . (($why === '') ? '' : ": $why"));
             }
         }
-        // valid by the loop above
-        $columns = CsvColumnsSetting::parse($settings['columns'] ?? '') ?? [];
-        $key     = $settings['key_column'] ?? '';
-        if (($key !== '') && !isset($columns[$key])) {
-            throw new SourceRefused('SETTINGS', 'The key column must be one of the columns');
-        }
         // the grabber reads '' as a comma and \t as a tab
-        return new self($settings['url'] ?? '', $settings['delimiter'] ?? '', $columns, $key);
+        return new self($settings['url'] ?? '', $settings['delimiter'] ?? '');
     }
 
     public function streams(): iterable
@@ -110,25 +114,30 @@ final class CsvurlSource extends AbstractSource implements Checkable, Probeable
         return self::MAX_BYTES;
     }
 
-    /** copyfield expands nothing, and the value keeps the plain-text flag the grabber gives it */
     public function defaultMapping(): Mapping
     {
-        $rows = [];
-        foreach ($this->columns as $column => $field_id) {
-            $rows[] = ['to' => $field_id, 't' => 'copyfield', 'p' => ['field2copy' => (string) $column]];
-        }
-        return new Mapping($rows, ($this->keyColumn === '') ? [] : [$this->columns[$this->keyColumn]]);
+        return new Mapping([]);
+    }
+
+    /** reachable, and it has a first row */
+    public function check(Context $ctx): CheckResult
+    {
+        return $this->checkColumns($ctx, []);
     }
 
     /**
-     * Reachable, and its first row names every mapped column: a missing one would store '' into its
-     * field in every item, and a missing key column would make all rows one item.
+     * The first row names every column the mapping copies: a missing one would store '' into its field
+     * in every item, and a missing key column would skip every row. A column named only inside an
+     * expression is not looked for.
      */
-    public function check(Context $ctx): CheckResult
+    public function checkColumns(Context $ctx, array $columns): CheckResult
     {
-        $body    = $this->download($ctx);
-        $header  = ($body === '') ? [] : (new CSV('', $body, $this->delimiter))->firstRow();
-        $missing = array_diff(array_keys($this->columns), $header);
+        $body   = $this->download($ctx);
+        $header = ($body === '') ? [] : (new CSV('', $body, $this->delimiter))->firstRow();
+        if (!$header) {
+            return new CheckResult(false, 'COLUMNS', 'The file has no first row with the names of the columns');
+        }
+        $missing = array_diff($columns, $header);
 
         return $missing ? new CheckResult(false, 'COLUMNS', 'Columns missing in the first row: ' . implode(', ', $missing)) : new CheckResult(true, '', '');
     }
@@ -145,7 +154,12 @@ final class CsvurlSource extends AbstractSource implements Checkable, Probeable
     {
         $answer  = $ctx->http()->request('GET', $this->url());
         $failure = SourceFailure::forStatus($answer->status, 'HTTP ' . $answer->status . ' from the CSV file');
-        return is_null($failure) ? $answer->body : throw $failure;
+        if (!is_null($failure)) {
+            throw $failure;
+        }
+        // also for probe(): the hash of a page must not become the version of the file
+        CSV::refuseWebPage($answer->body);
+        return $answer->body;
     }
 
     private function url(): string

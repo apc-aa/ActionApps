@@ -31,18 +31,19 @@
 // optionally $Msg to show under <h1>Headline</h1>
 // (typically: Category update successful)
 
-/** CanChangeRole function
- *  decides whether current user can change role
- *  of specified user. Only allowed when $editor_perm (current user) is greater
- *  than $perm (user's role) and $perm_role (new user's role)
+/** May the current user (rights $editor_perm) give the role $role_perm to a user who now holds $user_perm?
+ *  Only to a user with less than the own rights, and no more than the own role: an administrator appoints
+ *  another administrator, but does not change or revoke the role of one.
  * @param $user_perm
  * @param $editor_perm
  * @param $role_perm
- * @return bool
  */
 function CanChangeRole($user_perm, $editor_perm, $role_perm): bool
 {
-    return (AA_Perm::compare($editor_perm, $user_perm) === "G" && AA_Perm::compare($editor_perm, $role_perm) === "G");
+    // the role must lie within the own rights - AA_Perm::compare() calls "greater" also rights that only
+    // differ, which is right for the user (rights to the whole AA are no role here), not for what is given
+    $role = AA_Perm::resolveRoles((string) $role_perm);
+    return (AA_Perm::compare($editor_perm, $user_perm) === "G") && (strspn($role, AA_Perm::resolveRoles((string) $editor_perm)) === strlen($role));
 }
 
 /** ChangeRole function
@@ -95,10 +96,10 @@ function UserTypeLabel(array|false $usrinfo, string $usr_id): string
 /** PrintAddableUser function
  * @param $usr
  * @param $usr_id
- * @param $editor_role
+ * @param $editor_perms
  * @param $new_usr=true
  */
-function PrintAddableUser($usr, $usr_id, $editor_role, $new_usr = true): void
+function PrintAddableUser($usr, $usr_id, $editor_perms, $new_usr = true): void
 {
     // $usr_id is DN in LDAP
     $username = perm_username($usr_id);
@@ -109,9 +110,10 @@ function PrintAddableUser($usr, $usr_id, $editor_role, $new_usr = true): void
     echo "<td>" . (safe($usr['mail'] ?? '') ?: "&nbsp;") . "</td>\n";
     echo "<td>" . UserTypeLabel($usrinfo, $usr_id) . "</td>\n";
 
-    echo IfRoleButton(($editor_role > AA_Perm::ROLES["AUTHOR"]['id']) && $new_usr, get_url('', ['UsrAdd' => $usr_id, 'role' => 'AUTHOR'], true), _m("Author"));
-    echo IfRoleButton(($editor_role > AA_Perm::ROLES["EDITOR"]['id']) && $new_usr, get_url('', ['UsrAdd' => $usr_id, 'role' => 'EDITOR'], true), _m("Editor"));
-    echo IfRoleButton(($editor_role > AA_Perm::ROLES["ADMINISTRATOR"]['id']) && $new_usr, get_url('', ['UsrAdd' => $usr_id, 'role' => 'ADMINISTRATOR'], true), _m("Administrator"));
+    // the rule ChangeRole() goes by - a user new to the module holds nothing
+    echo IfRoleButton($new_usr && CanChangeRole('', $editor_perms, AA_Perm::ROLES["AUTHOR"]['perm']), get_url('', ['UsrAdd' => $usr_id, 'role' => 'AUTHOR'], true), _m("Author"));
+    echo IfRoleButton($new_usr && CanChangeRole('', $editor_perms, AA_Perm::ROLES["EDITOR"]['perm']), get_url('', ['UsrAdd' => $usr_id, 'role' => 'EDITOR'], true), _m("Editor"));
+    echo IfRoleButton($new_usr && CanChangeRole('', $editor_perms, AA_Perm::ROLES["ADMINISTRATOR"]['perm']), get_url('', ['UsrAdd' => $usr_id, 'role' => 'ADMINISTRATOR'], true), _m("Administrator"));
     echo "</tr>\n";
 }
 
@@ -150,21 +152,8 @@ function AddUserForm(string $usr, string $grp, bool $GrpSrch, bool $UsrSrch, $ed
         $addable = $GrpSrch ? AA::$perm->findGroups($grp) : AA::$perm->findUsernames($usr);
 
         FrmTabSeparator(_m("Assign new permissions"));
-        // determine role of this user
-        if (AA_Perm::compare($editor_perms, AA_Perm::ROLES["SUPER"]['perm']) !== "L") {
-            $curr_role = AA_Perm::ROLES["SUPER"]['id'];
-        } elseif (AA_Perm::compare($editor_perms, AA_Perm::ROLES["ADMINISTRATOR"]['perm']) !== "L") {
-            $curr_role = AA_Perm::ROLES["ADMINISTRATOR"]['id'];
-        } elseif (AA_Perm::compare($editor_perms, AA_Perm::ROLES["EDITOR"]['perm']) !== "L") {
-            $curr_role = AA_Perm::ROLES["EDITOR"]['id'];
-        } elseif (AA_Perm::compare($editor_perms, AA_Perm::ROLES["AUTHOR"]['perm']) !== "L") {
-            $curr_role = AA_Perm::ROLES["AUTHOR"]['id'];
-        } else {
-            $curr_role = 0;
-        }
-
         $slice_users = AA::$perm->getObjectsPerms(AA::$module_id, "slice");
-        $aa_users    = AA::$perm->getObjectsPerms(AA_ID, "aa");   // higher than slice
+        $aa_users    = AA::$perm->superadmins();   // higher than slice
 
         // add aa users too
         foreach (array_keys($aa_users) as $usr_id) {
@@ -183,11 +172,7 @@ function AddUserForm(string $usr, string $grp, bool $GrpSrch, bool $UsrSrch, $ed
         } else {
             echo "<tr><th>" . _m("Name") . "</th><th>" . _m("Username") . "</th><th>" . _m("Email") . "</th><th>" . _m("Type") . "</th><th>" . _m("Author") . "</th><th>" . _m("Editor") . "</th><th>" . _m("Administrator") . "</th></tr>\n";
             foreach ($addable as $usr_id => $user) {
-                if (!$slice_users[$usr_id]) {                         // show only new users
-                    PrintAddableUser($user, $usr_id, $curr_role, true);
-                } else {
-                    PrintAddableUser($user, $usr_id, $curr_role, false);
-                }
+                PrintAddableUser($user, $usr_id, $editor_perms, !($slice_users[$usr_id] ?? false));   // role buttons only for new users
                 if ($l_counter++ >= MAX_ENTRIES_SHOWN - 1) {
                     break;
                 }

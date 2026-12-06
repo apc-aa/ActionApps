@@ -221,8 +221,8 @@ class CheckImports extends AbstractOptimize
             }
             // a planned start of an import fed by a file is refused anyway
             if ((($r['enabled'] ?? '') === '1') && !isset($planned[$id]) && !Definition::sourceUploadable((string) ($r['source'] ?? ''))) {
-                // the switch is in the edit form of the Imports list, not in the detail the finding links to
-                $findings[] = new Finding(Finding::INFO, _m('An enabled import has no planned task'), evidence: [$about()], advice: _m('No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch the import off: in "%1" of the slice click "%2" at the import and untick "%3".', [_m('Imports'), _m('Edit'), _m('Enabled')]), links: $links + self::detail($r, $id, 'se_dataimports.php', _m('Edit')), key: "plan:$id");
+                // the switch is on the first tab of the detail the finding links to, in the section When it runs
+                $findings[] = new Finding(Finding::INFO, _m('An enabled import has no planned task'), evidence: [$about()], advice: _m('No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch its planned starts off: in the import detail, part "%1", press "%2".', [_m('When it runs'), _m('Switch planned starts off')]), links: $links, key: "plan:$id");
             }
         }
         foreach ($named as $key => $ids) {
@@ -400,11 +400,10 @@ class CheckImports extends AbstractOptimize
         return [_m('Import') => safe(($r['aa_name'] ?? '') ?: $id), _m('Slice') => safe($name($slice) ?: $slice)];
     }
 
-    /** @return array<string, string> a page of the import named $label: the import detail, or with se_dataimports.php
-     *  the edit form in the Imports list (name, source, Enabled) - the page decides who may open it */
-    private static function detail(array $r, string $id, string $page = 'se_dataimport.php', ?string $label = null): array
+    /** @return array<string, string> the link to the import detail - the page decides who may open it */
+    private static function detail(array $r, string $id): array
     {
-        return [($label ?? _m('Import detail')) => AA_INSTAL_PATH . "admin/$page?change_id=" . rawurlencode($r['aa_owner'] ?? '') . '&id=' . $id];
+        return [_m('Import detail') => AA_INSTAL_PATH . 'admin/se_dataimport.php?change_id=' . rawurlencode($r['aa_owner'] ?? '') . '&id=' . $id];
     }
 
     private static function date(int $time): string

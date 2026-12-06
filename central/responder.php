@@ -481,6 +481,10 @@ class AA_Responder_Optimize4id extends AA_Responder
         $ret = 'no repair4ids';
         if ($optimizer?->hasAction('repair4ids')) {
             $ret = $optimizer->repair4ids([$this->id]);
+            if ($ret === false) {
+                // the answer replaces the Fix button - an empty one would read as repaired
+                $ret = $optimizer->report() ?: _m('Not repaired');
+            }
         }
         return new AA_Response($ret);
     }

@@ -45,7 +45,7 @@ final class Mapping
     private const TRANSFORMATION = '/^[A-Za-z][A-Za-z0-9]{0,63}\z/';
     private const MAX_JSON       = 65536;
     private const MAX_ROWS       = 200;
-    /** unknown fields a message names, each cut to FIELD_CHARS */
+    /** fields a message names per problem, each cut to FIELD_CHARS */
     private const FIELDS_NAMED = 5;
     private const FIELD_CHARS  = 64;
     /** between the codes and the fields of joinProblems(); no code holds it */
@@ -127,35 +127,44 @@ final class Mapping
      * What is wrong whatever the job: a transformation imports may not use or one missing a
      * parameter, a fixed target that is not a field of the slice, is protected or is filled twice,
      * no key, a key field no fixed row fills (a field reached only through a parameter cannot be the
-     * key - it changes from job to job).
+     * key - it changes from job to job), a key field filled by an empty fixed text (the Saver skips an
+     * item with an empty part of its key: no item would ever be stored).
      * @return list<string> codes, each once: NO_SLICE, UNKNOWN_TRANSFORMATION, BAD_PARAMS,
-     *                      UNKNOWN_FIELD, PROTECTED_FIELD, DUPLICATE_TARGET, NO_KEY, KEY_NOT_TARGET
+     *                      UNKNOWN_FIELD, PROTECTED_FIELD, DUPLICATE_TARGET, NO_KEY, KEY_NOT_TARGET, KEY_EMPTY
      */
     public function problems(string $sliceId): array
     {
         return $this->examine($sliceId)[0];
     }
 
-    /** The fixed targets of the mapping the slice has no field of - what UNKNOWN_FIELD of problems() is
-     *  about: the first FIELDS_NAMED, each cut to FIELD_CHARS, for a message; the mapping shows the rest.
-     *  @return list<string> */
-    public function unknownFields(string $sliceId): array
+    /** The fields problems() are about, for a message: UNKNOWN_FIELD the fixed targets the slice has no
+     *  field of, KEY_NOT_TARGET the key fields no fixed row fills, KEY_EMPTY those filled by an empty
+     *  fixed text - the first FIELDS_NAMED of each, cut to FIELD_CHARS; the mapping shows the rest.
+     *  @return array<string, list<string>> code => fields, only codes with some */
+    public function problemFields(string $sliceId): array
     {
-        $unknown = array_slice($this->examine($sliceId)[1], 0, self::FIELDS_NAMED);
-        return array_map(static fn(string $f): string => mb_substr($f, 0, self::FIELD_CHARS), $unknown);
+        [, $unknown, $keys, $empty] = $this->examine($sliceId);
+        $named = static fn(array $fields): array => array_map(static fn(string $f): string => mb_substr($f, 0, self::FIELD_CHARS), array_slice($fields, 0, self::FIELDS_NAMED));
+        return array_filter(['UNKNOWN_FIELD' => $named($unknown), 'KEY_NOT_TARGET' => $named($keys), 'KEY_EMPTY' => $named($empty)]);
     }
 
-    /** @return array{list<string>, list<string>} problems(), and the targets the slice has no field of */
+    /** @return array{list<string>, list<string>, list<string>, list<string>} problems(), the targets the
+     *          slice has no field of, the key fields no fixed row fills and those filled by an empty fixed text */
     private function examine(string $sliceId): array
     {
         $slice = self::slice($sliceId);
         if ($slice === null) {
-            return [['NO_SLICE'], []];
+            return [['NO_SLICE'], [], [], []];
         }
         $problems = [];
         $targets  = [];
         $unknown  = [];
+        $empty    = [];
         foreach ($this->rows as $row) {
+            if (in_array($row['to'], $this->keyFields, true) && self::alwaysEmpty($row)) {
+                $problems[] = 'KEY_EMPTY';
+                $empty[]    = $row['to'];
+            }
             $problem = self::transformationProblem($row);
             if ($problem !== null) {
                 $problems[] = $problem;
@@ -178,14 +187,15 @@ final class Mapping
         if ($this->keyFields === []) {
             $problems[] = 'NO_KEY';
         }
-        if (array_diff($this->keyFields, array_keys($targets))) {
+        $keys = array_values(array_diff($this->keyFields, array_keys($targets)));
+        if ($keys) {
             $problems[] = 'KEY_NOT_TARGET';
         }
-        return [array_values(array_unique($problems)), array_values(array_unique($unknown))];
+        return [array_values(array_unique($problems)), array_values(array_unique($unknown)), $keys, array_values(array_unique($empty))];
     }
 
     /** @param list<string> $codes of problems(), as one text a refusal carries - splitProblems() reads it
-     *  @param list<string> $fields unknownFields(), for the text of UNKNOWN_FIELD */
+     *  @param array<string, list<string>> $fields problemFields(), for the texts of the codes */
     public static function joinProblems(array $codes, array $fields = []): string
     {
         return implode(', ', $codes) . ($fields ? self::FIELDS_APART . json_encode($fields, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) : '');
@@ -197,22 +207,31 @@ final class Mapping
         return array_values(array_filter(explode(', ', explode(self::FIELDS_APART, $joined, 2)[0])));
     }
 
-    /** @return list<string> the fields joinProblems() names */
+    /** @return array<string, list<string>> code => the fields joinProblems() names */
     private static function fieldsOf(string $joined): array
     {
         $fields = json_decode(explode(self::FIELDS_APART, $joined, 2)[1] ?? '[]', true);
-        return is_array($fields) ? array_values(array_filter($fields, 'is_string')) : [];
+        if (!is_array($fields)) {
+            return [];
+        }
+        $named = [];
+        foreach ($fields as $code => $list) {
+            if (is_array($list)) {
+                $named[(string) $code] = array_values(array_filter($list, 'is_string'));
+            }
+        }
+        return $named;
     }
 
     /** the codes of joinProblems() in words, each with its code, plain text */
     public static function problemsText(string $joined): string
     {
         $fields = self::fieldsOf($joined);
-        return implode(' ', array_map(static fn(string $code): string => self::problemText($code, $fields) . " ($code)", self::splitProblems($joined)));
+        return implode(' ', array_map(static fn(string $code): string => self::problemText($code, $fields[$code] ?? []) . " ($code)", self::splitProblems($joined)));
     }
 
     /** a code of problems() in words, plain text
-     *  @param list<string> $fields unknownFields(), named by UNKNOWN_FIELD */
+     *  @param list<string> $fields the fields it is about, by problemFields() */
     public static function problemText(string $code, array $fields = []): string
     {
         return match ($code) {
@@ -222,10 +241,64 @@ final class Mapping
             'UNKNOWN_FIELD'          => $fields ? _m('The mapping fills a field the slice does not have: %1.', [implode(', ', $fields)]) : _m('The mapping fills a field the slice does not have.'),
             'PROTECTED_FIELD'        => _m('The mapping fills a field an import may not set.'),
             'DUPLICATE_TARGET'       => _m('Two rows of the mapping fill the same field.'),
-            'NO_KEY'                 => _m('The mapping has no key field, so an item cannot be found again.'),
-            'KEY_NOT_TARGET'         => _m('A key field is not filled by the mapping.'),
+            'NO_KEY'                 => _m('The mapping has no key, so an item already in the slice could not be found again. Tick "Key" at one field at least, on the tab Mapping to fields.'),
+            'KEY_NOT_TARGET'         => match (count($fields)) {
+                0       => _m('A key field is not filled by the mapping.'),
+                1       => _m('The mapping does not fill the key field %1.', $fields),
+                default => _m('The mapping does not fill the key fields %1.', [implode(', ', $fields)]),
+            },
+            'KEY_EMPTY'              => $fields
+                ? _m('A field of the key is filled by an empty text or expression (%1), so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source.', [implode(', ', $fields)])
+                : _m('A field of the key is filled by an empty text or expression, so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source.'),
             default                  => _m('The mapping has a problem.'),
         };
+    }
+
+    /** the problems() of the key: they stop only a run that stores items (runProblems()) */
+    public const KEY_PROBLEMS = ['NO_KEY', 'KEY_EMPTY'];
+
+    /** problems() that stop a run. One that stores nothing (Run::stores(): a dry run, a check of the
+     *  source) needs no key: it reads the columns of the source before the mapping is written. Nor is a
+     *  key that comes out empty in its way: the check reads no mapping, the dry run says it at every item.
+     *  @return list<string> */
+    public function runProblems(string $sliceId, bool $stores): array
+    {
+        $problems = $this->problems($sliceId);
+        return $stores ? $problems : array_values(array_diff($problems, self::KEY_PROBLEMS));
+    }
+
+    /** A row that gives an empty value whatever the source holds: an empty fixed text - or one of
+     *  nothing but its delimiter - or an empty expression. The same trim as the Saver's test of a key.
+     *  @param array{to:string, t:string, p:array<string, string>} $row */
+    private static function alwaysEmpty(array $row): bool
+    {
+        $p = $row['p'];
+        return match (strtolower($row['t'])) {
+            'exactvalues' => trim(str_replace((string) ($p['delimiter'] ?? ''), '', (string) ($p['new_content'] ?? ''))) === '',
+            'value'       => trim((string) ($p['new_content'] ?? '')) === '',
+            'parsemulti'  => trim((string) ($p['source'] ?? '')) === '',
+            default       => false,
+        };
+    }
+
+    /** the mapping only lacks its key - of a new import, it is not written yet
+     *  @param ?list<string> $problems problems() */
+    public static function onlyKeyMissing(?array $problems): bool
+    {
+        return $problems === ['NO_KEY'];
+    }
+
+    /** @return list<string> the columns of the source the rows copy as they are */
+    public function copiedColumns(): array
+    {
+        $columns = [];
+        foreach ($this->rows as $row) {
+            // the name of a transformation is stored in any case, as checkRows() takes it
+            if ((strtolower($row['t']) === 'copyfield') && isset($row['p']['field2copy'])) {
+                $columns[(string) $row['p']['field2copy']] = true;
+            }
+        }
+        return array_map('strval', array_keys($columns));
     }
 
     /** The id mode of the Saver: the item is found by the key fields (Saver reads them as a JSON list). */

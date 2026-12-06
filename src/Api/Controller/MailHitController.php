@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace AA\Api\Controller;
 
-use AA\Api\Router;
 use AA\Mailbulk\Tracker;
 use AA\Mailbulk\TrackToken;
+use AA\Util\FatalLogger;
 
 /**
  * The tracked address of a mail: the image of an open, the redirect of a click. Public and without
@@ -34,7 +34,7 @@ class MailHitController
                     $this->tracker->record($hit);
                 } catch (\Throwable $e) {
                     // the reader must get to the link whatever the statistics do
-                    Router::logError('AA mail hit', $e);
+                    FatalLogger::caught('AA mail hit', $e);
                 }
             }
             $answer = ($hit->kind === TrackToken::CLICK)

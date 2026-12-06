@@ -18,6 +18,9 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "The mapping was changed meanwhile, so it was not saved. The form shows what you sent: check it against the change and save again." => "Зіставлення тим часом змінилося, тому його не збережено. Форма показує те, що Ви надіслали: порівняйте це зі зміною та збережіть знову.", // ai 2026-12
+// "Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Скинути зіставлення з джерела? Зіставлення, ключові поля, режим збереження, перевірку, вираз після потоку та фільтр буде замінено тим, що дає джерело.", // ai 2026-10
+// "Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "Знову налаштовує зіставлення, ключові поля, режим збереження, перевірку, вираз після потоку та фільтр так, як їх дає джерело для збережених налаштувань. Нове зіставлення відкидає те, що імпорт знав про потоки, тож наступний запуск прочитає їх усі знову. Це неможливо, поки запуск відкритий, зупинений помилкою або ще завершується.", // ai 2026-10
 // "The views of this slice now work only inside pages." => "Вигляди цієї рубрики тепер працюють лише всередині сторінок.", // ai 2026-11
 // "The views of this slice are shown by their own addresses again." => "Вигляди цієї рубрики знову показуються за власними адресами.", // ai 2026-11
 // "only inside pages" => "лише всередині сторінок", // ai 2026-11
@@ -242,7 +245,7 @@ return [
 
 // admin/aa_cron.php, row 47
 // src/AA_Plannedtask.php, row 82, 182
-// src/Import/Definition.php, row 136, 164
+// src/Import/Definition.php, row 142, 170
 // src/Optimize/CheckCron.php, row 69
 "Last run" => "Останній запуск", // ai 2026-06
 
@@ -348,7 +351,7 @@ return [
 // central/installapp.php, row 139, 140
 // central/optimize.php, row 76
 // modules/jump/modedit.php, row 91
-// src/Import/DetailPage.php, row 548
+// src/Import/DetailPage.php, row 614
 // src/Isds/Registry/Page.php, row 323
 "The form has expired; reload the page and try again." => "Термін дії форми минув; оновіть сторінку й спробуйте ще раз.", // ai 2026-10
 
@@ -1146,7 +1149,7 @@ return [
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
 // include/stringexpand.php, row 99
-// src/Import/DetailPage.php, row 1101, 1167
+// src/Import/DetailPage.php, row 1169, 1235
 // src/Optimize/CheckImports.php, row 249, 251
 "Code" => "Код", // ai 2026-06
 
@@ -1224,7 +1227,7 @@ return [
 // admin/discedit.php, row 170
 // admin/related_sel.php, row 170
 // admin/se_views.php, row 161
-// src/Import/DetailPage.php, row 337
+// src/Import/DetailPage.php, row 403
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
 "Actions" => "Дії", // ai 2026-06
@@ -1345,6 +1348,7 @@ return [
 // include/menu.php, row 192
 // include/menu_util.php, row 122
 // src/Central/FindingText.php, row 416
+// src/Import/DetailConfig.php, row 560
 // src/Module/Poll/Menu.php, row 61
 "Active" => "Активні", // ai 2026-06
 
@@ -1727,6 +1731,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
+// src/Import/MappingEditor.php, row 448
 // src/Search/ConditionsInput.php, row 36, 64
 "Value" => "Значення", // ai 2026-06
 
@@ -1891,6 +1896,7 @@ return [
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
 // include/searchlib.php, row 136
+// src/Import/MappingEditor.php, row 532
 // src/Util/Note.php, row 63
 "Text" => "Текст", // ai 2026-06
 
@@ -1905,7 +1911,7 @@ return [
 
 // admin/se_csv_import.php, row 278
 // include/scroller.php, row 86
-// src/Import/DetailPage.php, row 453
+// src/Import/DetailPage.php, row 519
 "Next" => "Далі", // ai 2026-06
 
 // admin/se_csv_import2.php, row 205
@@ -1963,7 +1969,7 @@ return [
 // include/metabase.class.php, row 1643
 // include/statestore.php, row 1146, 1483
 // src/AA_Plannedtask.php, row 182
-// src/Import/Definition.php, row 136, 166
+// src/Import/Definition.php, row 142, 172
 // src/Import/DetailCatalog.php, row 170
 // src/Optimize/CheckIsdsAccounts.php, row 203
 "Action" => "Дія", // ai 2026-06
@@ -2051,7 +2057,7 @@ return [
 "An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "Імпорт наповнює рубрику даними з іншого джерела — одразу або запланованим завданням. Кнопка «Запустити» його починає; далі імпорт працює у фоні, а його перебіг видно в деталях імпорту.", // ai 2026-10
 
 // admin/se_dataimports.php, row 76
-// src/Import/DetailPage.php, row 556
+// src/Import/DetailPage.php, row 622
 "No such run of this import." => "Такого запуску цього імпорту не існує.", // ai 2026-10
 
 // admin/se_dataimports.php, row 84
@@ -2087,11 +2093,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
+// src/Import/DetailConfig.php, row 560
 "Pending" => "Підготовлені", // ai 2026-06
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
+// src/Import/DetailConfig.php, row 560
 "Expired" => "Прострочені", // ai 2026-06
 
 // admin/se_export.php, row 134
@@ -2100,11 +2108,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
+// src/Import/DetailConfig.php, row 560
 "Holding" => "Резерв", // ai 2026-06
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
+// src/Import/DetailConfig.php, row 560
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Кошик", // ai 2026-06
 
@@ -2490,7 +2500,7 @@ return [
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
 // include/logs.php, row 641
-// src/Import/DetailConfig.php, row 361
+// src/Import/DetailConfig.php, row 571
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Параметри", // ai 2026-06
 
@@ -2622,8 +2632,8 @@ return [
 // admin/se_inter_import.php, row 103
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 283
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailConfig.php, row 400
+// src/Import/DetailPage.php, row 467
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Util/Note.php, row 64
@@ -3015,6 +3025,7 @@ return [
 // include/formutil.php, row 1274
 // include/transformation.class.php, row 193, 382, 455, 549, 739
 // include/widget.class.php, row 664
+// src/Import/MappingEditor.php, row 535
 "HTML" => "",
 
 // admin/se_profile.php, row 231
@@ -3187,6 +3198,7 @@ return [
 "AA expression (optional)" => "Вираз AA (необов’язково)", // ai 2026-11
 
 // admin/se_showif.php, row 171
+// src/Import/MappingEditor.php, row 533
 // src/Optimize/ImgMeasuring.php, row 54
 "Expression" => "Вираз", // ai 2026-10
 
@@ -3413,7 +3425,7 @@ return [
 
 // admin/se_view.php, row 583
 // include/menu_util.php, row 632
-// src/Import/Definition.php, row 87
+// src/Import/Definition.php, row 91
 "Settings" => "Налаштування", // ai 2026-06
 
 // admin/se_view.php, row 594
@@ -3474,7 +3486,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1825, 1832
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Новий", // ai 2026-06
@@ -3967,7 +3979,8 @@ return [
 "Import into this slice - whatever file says" => "Імпортувати в цю рубрику — незалежно від того, що каже файл", // ai 2026-06
 
 // admin/sliceimp.php, row 478
-// src/Import/DetailPage.php, row 327
+// src/Import/DetailPage.php, row 393
+// src/Import/MappingEditor.php, row 458
 "Dry run" => "Пробний запуск", // ai 2026-06
 
 // admin/sliceimp.php, row 480
@@ -4356,8 +4369,8 @@ return [
 
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
-// src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 386
+// src/Import/Definition.php, row 97
+// src/Import/DetailConfig.php, row 598
 "Filter" => "Фільтр", // ai 2026-06
 
 // admin/write_mail.php, row 203
@@ -4625,8 +4638,8 @@ return [
 // central/installapp.php, row 451
 // include/feeding.php, row 452, 488
 // include/logs.php, row 1218
-// src/Import/Definition.php, row 86, 114
-// src/Import/DetailConfig.php, row 172, 186
+// src/Import/Definition.php, row 90, 120
+// src/Import/DetailConfig.php, row 285, 299
 // src/Optimize/CheckImports.php, row 186, 188
 // src/Widget/RichtextMarkup.php, row 84
 "Source" => "Джерело", // ai 2026-06
@@ -5136,13 +5149,13 @@ return [
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 312
-// src/Import/DetailPage.php, row 1013, 1022
+// src/Import/DetailPage.php, row 1081, 1090
 // src/Mailbulk/Gate.php, row 468
 "Continue" => "Продовжити", // ai 2026-06
 
 // central/installapp.php, row 1436
 // central/optimize.php, row 313
-// src/Import/DetailPage.php, row 1033
+// src/Import/DetailPage.php, row 1101
 "End" => "Завершити", // ai 2026-10
 
 // central/installapp.php, row 1437, 1472
@@ -5231,7 +5244,7 @@ return [
 
 // central/optimize.php, row 276
 // include/logs.php, row 802
-// src/Import/DetailPage.php, row 353
+// src/Import/DetailPage.php, row 419
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
 // src/Optimize/CheckInstallRuns.php, row 54
@@ -5263,7 +5276,7 @@ return [
 
 // central/optimize.php, row 319
 // include/logs.php, row 1100
-// src/Import/DetailPage.php, row 1101
+// src/Import/DetailPage.php, row 1169
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Повідомлення", // ai 2026-06
 
@@ -5849,7 +5862,7 @@ return [
 "Level count" => "Кількість рівнів", // ai 2026-06
 
 // include/constedit_util.php, row 137, 140
-// src/Import/Definition.php, row 141
+// src/Import/Definition.php, row 147
 "Select" => "Вибрати", // ai 2026-06
 
 // include/constedit_util.php, row 599
@@ -6945,7 +6958,7 @@ return [
 "Checks" => "Перевірки", // ai 2026-10
 
 // include/logs.php, row 800, 831
-// src/Import/DetailPage.php, row 324, 391, 864
+// src/Import/DetailPage.php, row 390, 457, 930
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 // src/Optimize/CheckMailbulkRuns.php, row 90
@@ -7041,13 +7054,13 @@ return [
 "Collection" => "Колекція", // ai 2026-06
 
 // include/logs.php, row 1128, 1179, 1191, 1326
-// src/Import/Definition.php, row 155
+// src/Import/Definition.php, row 161
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Деталі", // ai 2026-06
 
 // include/logs.php, row 1178
-// src/Import/Definition.php, row 136, 163
+// src/Import/Definition.php, row 142, 169
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Стан", // ai 2026-06
 
@@ -7061,7 +7074,7 @@ return [
 "Errors" => "Помилки", // ai 2026-06
 
 // include/logs.php, row 1245
-// src/Import/DetailPage.php, row 353
+// src/Import/DetailPage.php, row 419
 "Outcome" => "Результат", // ai 2026-06
 
 // include/logs.php, row 1261
@@ -7175,8 +7188,8 @@ return [
 "Filters" => "Фільтри", // ai 2026-06
 
 // include/menu.php, row 159
-// src/Import/Definition.php, row 88
-// src/Import/DetailConfig.php, row 351
+// src/Import/Definition.php, row 92
+// src/Import/DetailConfig.php, row 485, 494
 "Mapping" => "Зіставлення", // ai 2026-06
 
 // include/menu.php, row 160
@@ -7232,7 +7245,7 @@ return [
 
 // include/menu.php, row 224
 // include/menu_util.php, row 96
-// src/Import/Definition.php, row 136, 162
+// src/Import/Definition.php, row 142, 168
 // src/Import/UploadPage.php, row 297
 // src/Optimize/CheckImportStores.php, row 53
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
@@ -7394,6 +7407,7 @@ return [
 "Collapse / expand menu" => "Згорнути / розгорнути меню", // ai 2026-06
 
 // include/metabase.class.php, row 1638
+// src/Import/MappingEditor.php, row 648
 "More" => "Більше", // ai 2026-06
 
 // include/mlx.php, row 385
@@ -7443,7 +7457,7 @@ return [
 "Array returned" => "Повернено масив", // ai 2026-06
 
 // include/scroller.php, row 87
-// src/Import/DetailPage.php, row 451
+// src/Import/DetailPage.php, row 517
 "Previous" => "Попередні", // ai 2026-06
 
 // include/scroller.php, row 306
@@ -8087,7 +8101,7 @@ return [
 "No translations specified." => "Не задано жодних перекладів.", // ai 2026-06
 
 // include/transformation.class.php, row 741
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 "Unchanged" => "Без змін", // ai 2026-06
 
 // include/transformation.class.php, row 758
@@ -9761,8 +9775,32 @@ return [
 // src/IO/Grabber/CSV.php, row 96
 "Delimiter of fields" => "Роздільник полів", // ai 2026-06
 
+// src/IO/Grabber/CSV.php, row 99
+"comma" => "кома", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 100
+"semicolon" => "крапка з комою", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 101
+"tab character" => "символ табуляції", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 102
+"vertical bar" => "вертикальна риска", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 103
+"tilde" => "тильда", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 104
+"another character" => "інший символ", // ai 2026-12
+
 // src/IO/Grabber/CSV.php, row 107
 "Enclosure" => "Обрамлення (enclosure)", // ai 2026-06
+
+// src/IO/Grabber/CSV.php, row 109
+"double quote" => "подвійна лапка", // ai 2026-12
+
+// src/IO/Grabber/CSV.php, row 109
+"single quote" => "одинарна лапка", // ai 2026-12
 
 // src/IO/Grabber/CSV.php, row 111
 "Use first row as field names" => "Використати перший рядок як назви полів", // ai 2026-06
@@ -9931,107 +9969,117 @@ return [
 // src/IO/OnPageChanger.php, row 55
 "No permission - no user is authenticated. Try to relogin, please." => "Немає прав - жоден користувач не автентифікований. Спробуйте, будь ласка, увійти знову.", // ai 2026-06
 
-// src/Import/Definition.php, row 89
-// src/Import/DetailConfig.php, row 382
+// src/Import/Definition.php, row 93
+// src/Import/DetailConfig.php, row 593
 "Key fields" => "Ключові поля", // ai 2026-10
 
-// src/Import/Definition.php, row 90
-// src/Import/DetailConfig.php, row 383
+// src/Import/Definition.php, row 94
+// src/Import/DetailConfig.php, row 595
 "Store mode" => "Режим збереження", // ai 2026-10
 
-// src/Import/Definition.php, row 91
-// src/Import/DetailConfig.php, row 384
+// src/Import/Definition.php, row 95
+// src/Import/DetailConfig.php, row 596
 "Validation" => "Валідація", // ai 2026-10
 
-// src/Import/Definition.php, row 92
-// src/Import/DetailConfig.php, row 385
+// src/Import/Definition.php, row 96
+// src/Import/DetailConfig.php, row 597
 "After a stream" => "Після потоку", // ai 2026-10
 
-// src/Import/Definition.php, row 94
+// src/Import/Definition.php, row 98
 // src/Optimize/CheckImports.php, row 225
 "Enabled" => "Увімкнено", // ai 2026-10
 
-// src/Import/Definition.php, row 114
+// src/Import/Definition.php, row 99
+"Mapping edited" => "Зіставлення змінено вручну", // ai 2026-12
+
+// src/Import/Definition.php, row 100
+// src/Import/DetailConfig.php, row 594
+"Key looks in" => "Ключ шукає в", // ai 2026-12
+
+// src/Import/Definition.php, row 120
 "The source is changed in the import detail." => "Джерело змінюється в деталях імпорту.", // ai 2026-10
 
-// src/Import/Definition.php, row 130
+// src/Import/Definition.php, row 136
 "The slice has no import yet." => "Рубрика ще не має жодного імпорту.", // ai 2026-10
 
-// src/Import/Definition.php, row 136, 165
+// src/Import/Definition.php, row 142, 171
 "Next plan" => "Наступний запуск", // ai 2026-10
 
-// src/Import/Definition.php, row 372
-// src/Import/DetailPage.php, row 790, 796
+// src/Import/Definition.php, row 378
+// src/Import/DetailPage.php, row 856, 862
 "Not planned" => "Не заплановано", // ai 2026-10
 
-// src/Import/Definition.php, row 375
+// src/Import/Definition.php, row 381
 "Not planned - no task starts it" => "Не заплановано — жодне завдання його не запускає", // ai 2026-10
 
-// src/Import/Definition.php, row 428
+// src/Import/Definition.php, row 434
 "The import needs a name." => "Імпорт потребує назви.", // ai 2026-10
 
-// src/Import/Definition.php, row 432
+// src/Import/Definition.php, row 438
 "The name of an import may not contain a colon (:) or look like an id." => "Назва імпорту не може містити двокрапку (:) або мати вигляд id.", // ai 2026-10
 
-// src/Import/Definition.php, row 435
+// src/Import/Definition.php, row 441
 "Another import of the slice has this name." => "Інший імпорт рубрики має таку назву.", // ai 2026-10
 
-// src/Import/Definition.php, row 443
+// src/Import/Definition.php, row 449
 "Change the source in the import detail." => "Змініть джерело в деталях імпорту.", // ai 2026-10
 
-// src/Import/Definition.php, row 451
-// src/Import/DetailPage.php, row 593
+// src/Import/Definition.php, row 457
+// src/Import/DetailPage.php, row 659
 "Imports cannot run here: their database tables (object_text, toexecute) do not support transactions (InnoDB)." => "Імпорти тут не можуть виконуватися: їхні таблиці бази даних (object_text, toexecute) не підтримують транзакції (InnoDB).", // ai 2026-10
 
-// src/Import/Definition.php, row 460
+// src/Import/Definition.php, row 466
 "The mapping of the import is not valid." => "Зіставлення імпорту недійсне.", // ai 2026-10
 
-// src/Import/Definition.php, row 482
+// src/Import/Definition.php, row 488
 "The import source refused these settings: %1" => "Джерело імпорту відхилило ці налаштування: %1", // ai 2026-10
 
-// src/Import/Definition.php, row 482
+// src/Import/Definition.php, row 488
 "The setting \"%1\" of the import source is not valid: %2" => "Налаштування «%1» джерела імпорту недійсне: %2", // ai 2026-11
 
-// src/Import/Definition.php, row 485
+// src/Import/Definition.php, row 491
 "Only a user who manages the feeding of the slice may change its imports." => "Змінювати імпорти рубрики може лише користувач, який керує передаванням цієї рубрики.", // ai 2026-10
 
-// src/Import/Definition.php, row 486
+// src/Import/Definition.php, row 492
 "This import uses API keys, so only a superadmin may change or delete it." => "Цей імпорт використовує API-ключі, тому змінювати або видаляти його може лише суперадміністратор.", // ai 2026-10
 
-// src/Import/Definition.php, row 487
+// src/Import/Definition.php, row 493
 "Only a superadmin may add or change an import from this source." => "Додавати або змінювати імпорт із цього джерела може лише суперадміністратор.", // ai 2026-12
 
-// src/Import/Definition.php, row 488
+// src/Import/Definition.php, row 494
 "The import was not saved - it is not an import of this slice." => "Імпорт не збережено — це не імпорт цієї рубрики.", // ai 2026-10
 
-// src/Import/Definition.php, row 489
-// src/Import/DetailPage.php, row 594
+// src/Import/Definition.php, row 495
+// src/Import/DetailPage.php, row 660
 "The import source is not available." => "Джерело імпорту недоступне.", // ai 2026-10
 
-// src/Import/Definition.php, row 490
+// src/Import/Definition.php, row 496
 "The import source did not give its mapping." => "Джерело імпорту не надало свого зіставлення.", // ai 2026-10
 
-// src/Import/Definition.php, row 491
+// src/Import/Definition.php, row 497
 "The mapping of the import does not fit the slice." => "Зіставлення імпорту не відповідає рубриці.", // ai 2026-10
 
-// src/Import/Definition.php, row 492
-// src/Import/DetailPage.php, row 596
+// src/Import/Definition.php, row 498
+// src/Import/DetailPage.php, row 662
 "A setting of the import source is not valid." => "Налаштування джерела імпорту недійсне.", // ai 2026-10
 
-// src/Import/Definition.php, row 492
+// src/Import/Definition.php, row 498
 "The setting \"%1\" of the import source is not valid." => "Налаштування «%1» джерела імпорту недійсне.", // ai 2026-10
 
-// src/Import/Definition.php, row 493
-// src/Import/DetailPage.php, row 597
+// src/Import/Definition.php, row 499
+// src/Import/DetailPage.php, row 663
 "The settings name a slice whose feeding you do not manage." => "Налаштування вказують рубрику, передаванням якої Ви не керуєте.", // ai 2026-10
 
-// src/Import/Definition.php, row 493
+// src/Import/Definition.php, row 499
 "The setting \"%1\" names a slice whose feeding you do not manage." => "Налаштування «%1» вказує рубрику, передаванням якої Ви не керуєте.", // ai 2026-10
 
-// src/Import/Definition.php, row 494
+// src/Import/Definition.php, row 500
 "The settings of the import changed meanwhile. Reload the page and set them again." => "Налаштування імпорту тим часом змінилися. Перезавантажте сторінку і задайте їх знову.", // ai 2026-10
 
-// src/Import/Definition.php, row 495
+// src/Import/Definition.php, row 501
+"The stored mapping of the import cannot be read. Reset it from the source." => "Збережене зіставлення імпорту неможливо прочитати. Скиньте його з джерела.", // ai 2026-12
+
+// src/Import/Definition.php, row 502
 "The import source refused these settings." => "Джерело імпорту відхилило ці налаштування.", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 33
@@ -10095,7 +10143,7 @@ return [
 "Renamed at the source" => "Перейменовані в джерелі", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141, 170
-// src/Import/DetailPage.php, row 401, 1101, 1122
+// src/Import/DetailPage.php, row 467, 1169, 1190
 "Stream" => "Потік", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141
@@ -10111,11 +10159,12 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Записи на цій сторінці (%1) не можна додати чи оновити: %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 283
+// src/Import/DetailConfig.php, row 400
+// src/Import/MappingEditor.php, row 448
 "Key" => "Ключ", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 "Updated" => "Оновлено", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -10130,746 +10179,1021 @@ return [
 // src/Import/DetailCatalog.php, row 208
 "Catalog of the source" => "Каталог джерела", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 119
-"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "Зіставлення було знову налаштовано з джерела. Те, що імпорт знав про потоки (версії, час імпорту та остання перевірка джерела), відкинуто, тож наступний запуск прочитає їх усі знову.", // ai 2026-10
+// src/Import/DetailConfig.php, row 102
+"The form did not arrive whole, so nothing was saved. The server takes at most %1 inputs of a form (max_input_vars of PHP), and a mapping of many rows has more - then the administrator of the server has to raise the limit. Otherwise reload the page and try again." => "Форма надійшла не повністю, тому нічого не збережено. Сервер приймає щонайбільше %1 полів форми (max_input_vars у PHP), а зіставлення з багатьма рядками має їх більше - тоді адміністратор сервера мусить підвищити ліміт. Інакше перезавантажте сторінку та спробуйте знову.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 103
+"The stored mapping cannot be read. Reset it from the source." => "Збережене зіставлення неможливо прочитати. Скиньте його з джерела.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 104
+"The form sent something it does not offer, so nothing was saved. Reload the page and try again." => "Форма надіслала те, чого не пропонує, тому нічого не збережено. Перезавантажте сторінку та спробуйте знову.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 106
+"Where the key looks is not a choice of the form." => "Значення «Де шукає ключ» не є жодним із варіантів форми.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 107
+"A row takes its value from a column of the source, but names no column." => "Рядок бере значення зі стовпця джерела, але не вказує жодного стовпця.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 108
+"The mapping is too long to be stored. Shorten its longest texts or expressions." => "Зіставлення задовге для збереження. Скоротіть його найдовші тексти чи вирази.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 109
+"A row with more values does not say what splits them." => "Рядок із кількома значеннями не вказує, чим їх розділяти.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 110
+"%1 is not valid UTF-8 text, so nothing was saved. Type it again." => "%1 не є коректним текстом UTF-8, тому нічого не збережено. Введіть текст знову.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 111
+"%1 holds a character the database may not store, such as an emoji, so nothing was saved. Remove it." => "%1 містить символ, який база даних може не зберегти (наприклад емодзі), тому нічого не збережено. Видаліть його.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 120
-"The mapping is the same as the source gives - nothing changed." => "Зіставлення таке саме, як дає джерело – нічого не змінилося.", // ai 2026-10
+"The filter" => "Фільтр", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 121, 122
-"The mapping was not reset:" => "Зіставлення не було скинуто:", // ai 2026-10
+// src/Import/DetailConfig.php, row 121
+"The expression after a stream" => "Вираз після потоку", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 122
+"A check before storing" => "Перевірка перед збереженням", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 123
+"A value of field %1" => "Значення поля %1", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 207
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again. What the import knew of the streams stays." => "Зіставлення вже таке, яке дає джерело, тому знято лише позначку про ручне редагування: нові налаштування джерела його знову змінюватимуть. Те, що імпорт знав про потоки, залишається.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 208
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped. What the import knew of the streams stays." => "Зіставлення вже таке, яке дає джерело, тому знято лише позначку ручного редагування. Те, що імпорт знав про потоки, залишається.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 209
+"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "Зіставлення було знову налаштовано з джерела. Те, що імпорт знав про потоки (версії, час імпорту та остання перевірка джерела), відкинуто, тож наступний запуск прочитає їх усі знову.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 211
+"The mapping is the same as the source gives - nothing changed." => "Зіставлення таке саме, як дає джерело – нічого не змінилося.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 212, 213
+"The mapping was not reset:" => "Зіставлення не було скинуто:", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 215
+"The mapping is saved. What the import knew of the streams is dropped, so the next run reads them all again." => "Зіставлення збережено. Те, що імпорт знав про потоки, скинуто, тому наступне виконання прочитає їх усі знову.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 216
+"The mapping is saved. New settings of the source no longer change it. What the import knew of the streams is dropped, so the next run reads them all again." => "Зіставлення збережено. Нові налаштування джерела його вже не змінюють. Те, що імпорт знав про потоки, відкинуто, тож наступне виконання прочитає їх усі знову.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 217
+"The mapping is the same as stored - nothing changed." => "Зіставлення таке саме, як збережене, - нічого не змінилося.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 221
+"The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended, and what the import knew of the streams is dropped." => "Налаштування збережено; вручну відредаговане зіставлення залишається як є. Якщо було відкрите виконання, його завершено, а те, що імпорт знав про потоки, відкинуто.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 222
 "The settings are saved and the mapping is set again from the source. If a run was open, it is ended, and what the import knew of the streams is dropped." => "Налаштування збережено, а зіставлення знову налаштовано з джерела. Якщо запуск був відкритий, його завершено, а те, що імпорт знав про потоки, відкинуто.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 124
+// src/Import/DetailConfig.php, row 223
 "The settings are the same as stored - nothing changed." => "Налаштування такі самі, як збережені – нічого не змінилося.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 125
+// src/Import/DetailConfig.php, row 224
 // src/Isds/Registry/Page.php, row 326
 "The settings were not saved:" => "Налаштування не було збережено:", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 127
+// src/Import/DetailConfig.php, row 226
 "Choose a source." => "Виберіть джерело.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 138, 162
+// src/Import/DetailConfig.php, row 237
+"The form did not say which mapping it was made from, so nothing was saved. Check it and save again." => "Форма не вказала, з якого зіставлення її створено, тому нічого не збережено. Перевірте її та збережіть знову.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 238
+"The mapping was changed meanwhile, so it was not saved. The form shows what you sent; where it differs from what is saved now, the saved value is shown under it. Check them and save again." => "Зіставлення тим часом змінилося, тому його не збережено. Форма показує те, що Ви надіслали; де це відрізняється від збереженого зараз, під ним показано збережене значення. Перевірте їх і збережіть знову.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 239, 240
+"The mapping was not saved:" => "Зіставлення не збережено:", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 239
+"The form keeps what you sent." => "Форма містить те, що Ви надіслали.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 251, 275
 "Settings of the source" => "Налаштування джерела", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 142
+// src/Import/DetailConfig.php, row 255
 "Planned starts still run with the stored settings; to run the import by hand, change them in %1 below." => "Заплановані запуски й далі виконуються зі збереженими налаштуваннями; щоб запустити імпорт вручну, змініть їх у розділі %1 нижче.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 144
+// src/Import/DetailConfig.php, row 257
 "Change the settings or the source in %1 below." => "Змініть налаштування або джерело в розділі %1 нижче.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 172
+// src/Import/DetailConfig.php, row 285
 "No other source is available." => "Інше джерело недоступне.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 176
+// src/Import/DetailConfig.php, row 289
 "(current)" => "(поточне)", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 187
+// src/Import/DetailConfig.php, row 300
 "Show its settings" => "Показати його налаштування", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 188
+// src/Import/DetailConfig.php, row 301
 "Keep the current source" => "Залишити поточне джерело", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 197
+// src/Import/DetailConfig.php, row 310
 "This source is not available, so its settings cannot be shown. Choose another source above." => "Це джерело недоступне, тому його налаштування не можна показати. Виберіть інше джерело вище.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 205
+// src/Import/DetailConfig.php, row 318
 "The stored settings cannot be read; saving the form stores them again." => "Збережені налаштування не вдається прочитати; збереження форми запише їх знову.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 210
+// src/Import/DetailConfig.php, row 323
 "The source did not describe its settings, so they cannot be changed now." => "Джерело не описало своїх налаштувань, тому зараз їх не можна змінити.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 215
+// src/Import/DetailConfig.php, row 328
 "You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source." => "Ви змінюєте джерело з %1 на %2. Збереження завершить відкритий запуск, відкине те, що імпорт знає про потоки й каталог, і візьме зіставлення з нового джерела.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 216
+// src/Import/DetailConfig.php, row 329
 "Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source." => "Змінити джерело? Відкритий запуск завершиться, те, що імпорт знає про потоки, буде відкинуто, а зіставлення буде взято з нового джерела.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 217
+// src/Import/DetailConfig.php, row 330
 "Change the source and save" => "Змінити джерело й зберегти", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 219
-"Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "Збереження змінених налаштувань завершить відкритий запуск, відкине те, що імпорт знає про потоки й каталог, і знову налаштує зіставлення з джерела. Незмінені налаштування нічого не змінюють.", // ai 2026-10
+// src/Import/DetailConfig.php, row 332
+"The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\". Saving changed settings ends the open run and drops what the import knows of the streams and the catalog. Unchanged settings change nothing." => "Зіставлення відредаговано вручну, тому налаштування його вже не змінюють - для зіставлення їх використовує лише «Скинути зіставлення з джерела». Збереження змінених налаштувань завершує відкрите виконання та відкидає те, що імпорт знає про потоки й каталог. Незмінені налаштування нічого не змінюють.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 220
-"Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "Зберегти налаштування? Якщо вони змінилися, відкритий запуск завершиться, те, що імпорт знає про потоки, буде відкинуто, а зіставлення буде знову налаштовано з джерела.", // ai 2026-10
+// src/Import/DetailConfig.php, row 333
+"Save the settings? If they changed, the open run ends and what the import knows of the streams is dropped; the mapping edited by hand stays." => "Зберегти налаштування? Якщо вони змінилися, відкрите виконання завершиться, а те, що імпорт знає про потоки, буде відкинуто; вручну відредаговане зіставлення залишиться.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 221
+// src/Import/DetailConfig.php, row 334, 338
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Зберегти налаштування", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 264
+// src/Import/DetailConfig.php, row 336
+"Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "Збереження змінених налаштувань завершить відкритий запуск, відкине те, що імпорт знає про потоки й каталог, і знову налаштує зіставлення з джерела. Незмінені налаштування нічого не змінюють.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 337
+"Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "Зберегти налаштування? Якщо вони змінилися, відкритий запуск завершиться, те, що імпорт знає про потоки, буде відкинуто, а зіставлення буде знову налаштовано з джерела.", // ai 2026-10
+
+// src/Import/DetailConfig.php, row 381
 "The source has no settings." => "Джерело не має налаштувань.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 275
+// src/Import/DetailConfig.php, row 392
 "Keys" => "Ключі", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 277
+// src/Import/DetailConfig.php, row 394
 "The source did not say which keys it needs." => "Джерело не вказало, які ключі йому потрібні.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 280
+// src/Import/DetailConfig.php, row 397
 "The source needs no key." => "Джерелу не потрібен ключ.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 283
+// src/Import/DetailConfig.php, row 400
 // src/Widget/Widget.php, row 871
 "Hint" => "Підказка", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 289
+// src/Import/DetailConfig.php, row 406
 "Key is set" => "Ключ задано", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 290
+// src/Import/DetailConfig.php, row 407
 "Key is damaged" => "Ключ пошкоджено", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 291
+// src/Import/DetailConfig.php, row 408
 "Key is missing" => "Ключ відсутній", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 297
+// src/Import/DetailConfig.php, row 414
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "Ключі задає адміністратор сервера в config.php, ніколи не тут. Без свого ключа джерело зазнає збою, коли ключ йому знадобиться; пошкоджений ключ містить розрив рядка і ніколи не надсилається.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 319
+// src/Import/DetailConfig.php, row 436
 "define one of %1 in config.php" => "визначте одну з %1 у config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 342
+// src/Import/DetailConfig.php, row 471
+"The mapping was edited by hand." => "Зіставлення відредаговано вручну.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 471
+"The mapping is as the source gives it." => "Зіставлення таке, яке дає джерело.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 472
+"The mapping was edited by hand, so new settings of the source no longer change it." => "Зіставлення відредаговано вручну, тому нові налаштування джерела його вже не змінюють.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 473
+"The mapping is as the source gives it for the stored settings." => "Зіставлення таке, яке дає джерело для збережених налаштувань.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 489
 "The mapping of the import cannot be read. Reset it from the source." => "Зіставлення імпорту не вдається прочитати. Скиньте його з джерела.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 348
-"Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Скинути зіставлення з джерела? Зіставлення, ключові поля, режим збереження, перевірку, вираз після потоку та фільтр буде замінено тим, що дає джерело.", // ai 2026-10
-
-// src/Import/DetailConfig.php, row 349
+// src/Import/DetailConfig.php, row 492
+// src/Import/MappingEditor.php, row 460
 "Reset mapping from the source" => "Скинути зіставлення з джерела", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 350
-"Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "Знову налаштовує зіставлення, ключові поля, режим збереження, перевірку, вираз після потоку та фільтр так, як їх дає джерело для збережених налаштувань. Нове зіставлення відкидає те, що імпорт знав про потоки, тож наступний запуск прочитає їх усі знову. Це неможливо, поки запуск відкритий, зупинений помилкою або ще завершується.", // ai 2026-10
+// src/Import/DetailConfig.php, row 500
+"Reset the mapping from the source? The mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Скинути зіставлення з джерела? Зіставлення, ключові поля, місце пошуку ключа, режим збереження, валідацію, вираз після потоку та фільтр буде замінено тим, що дає джерело.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 358
+// src/Import/DetailConfig.php, row 506
+"Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "«Скинути зіставлення з джерела» знову налаштовує зіставлення, ключові поля, місце пошуку ключа, режим збереження, валідацію, вираз після потоку та фільтр так, як їх дає джерело для збережених налаштувань. Нове зіставлення відкидає те, що імпорт знав про потоки, тож наступне виконання прочитає їх усі знову. Зберегти чи скинути не можна, поки виконання відкрите, зупинене помилкою або ще завершується.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 507
+"Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "«Скинути зіставлення з джерела» знову налаштовує зіставлення, ключові поля, місце пошуку ключа, режим збереження, валідацію, вираз після потоку та фільтр так, як їх дає джерело. Нове зіставлення відкидає те, що імпорт знав про потоки, тож наступне виконання прочитає їх усі знову. Зберегти чи скинути не можна, поки виконання відкрите, зупинене помилкою або ще завершується.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 558
+"as the source says" => "як вказує джерело", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 568
 "The mapping has no rows." => "Зіставлення не має рядків.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 361
+// src/Import/DetailConfig.php, row 571
 "Target" => "Ціль", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 361
+// src/Import/DetailConfig.php, row 571
 "Transformation" => "Перетворення", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 371
+// src/Import/DetailConfig.php, row 581
+// src/Import/MappingEditor.php, row 585
 "the field the job parameter names" => "поле, яке називає параметр завдання", // ai 2026-10
 
-// src/Import/DetailPage.php, row 293
+// src/Import/DetailPage.php, row 289
+"The action failed. The log of import failures has its cause." => "Дія не вдалася. Причину наведено в журналі збоїв імпорту.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 359
 "This page is out of date – reload it." => "Ця сторінка застаріла – перезавантажте її.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 306
+// src/Import/DetailPage.php, row 372
 "Last import" => "Останній імпорт", // ai 2026-10
 
-// src/Import/DetailPage.php, row 307
+// src/Import/DetailPage.php, row 373
 "Next start" => "Наступний запуск", // ai 2026-10
 
-// src/Import/DetailPage.php, row 308
+// src/Import/DetailPage.php, row 374
 "Last check of the source" => "Остання перевірка джерела", // ai 2026-10
 
-// src/Import/DetailPage.php, row 314
+// src/Import/DetailPage.php, row 380
 "Overview" => "Огляд", // ai 2026-10
 
-// src/Import/DetailPage.php, row 324
+// src/Import/DetailPage.php, row 390
 "Imports every stream." => "Імпортує всі потоки.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 325, 865
+// src/Import/DetailPage.php, row 391, 931
 "Run changed only" => "Запустити змінені", // ai 2026-10
 
-// src/Import/DetailPage.php, row 325
+// src/Import/DetailPage.php, row 391
 "Skips the streams the source says did not change." => "Пропускає потоки, які, за даними джерела, не змінилися.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 326, 391, 866
+// src/Import/DetailPage.php, row 392, 457, 932
 "Check source" => "Перевірити джерело", // ai 2026-10
 
-// src/Import/DetailPage.php, row 326
+// src/Import/DetailPage.php, row 392
 "Asks the source whether it works. Stores nothing." => "Запитує джерело, чи воно працює. Нічого не зберігає.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 327
+// src/Import/DetailPage.php, row 393
 "Reads up to 500 items and shows what it would store. Stores nothing." => "Читає до 500 статей і показує, що було б збережено. Нічого не зберігає.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 333
+// src/Import/DetailPage.php, row 399
 "More actions" => "Інші дії", // ai 2026-10
 
-// src/Import/DetailPage.php, row 351, 376
+// src/Import/DetailPage.php, row 417, 442
 "Runs" => "Виконання", // ai 2026-10
 
-// src/Import/DetailPage.php, row 351
+// src/Import/DetailPage.php, row 417
 "No run yet." => "Ще жодного виконання.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 730
+// src/Import/DetailPage.php, row 419, 796
 "Took" => "Тривалість", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 "Read" => "Прочитано", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Пропущено", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 "Filtered out" => "Відфільтровано", // ai 2026-10
 
-// src/Import/DetailPage.php, row 353, 724
+// src/Import/DetailPage.php, row 419, 790
 "Item errors" => "Помилки статей", // ai 2026-10
 
-// src/Import/DetailPage.php, row 366
+// src/Import/DetailPage.php, row 432
 "working %1" => "з них робочий час %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 390
+// src/Import/DetailPage.php, row 456
 "The stored state of the streams cannot be read." => "Збережений стан потоків не вдається прочитати.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 391
+// src/Import/DetailPage.php, row 457
 "No stream has been imported or checked yet. %1 or %2 (Actions, above) fills this list." => "Ще жоден потік не імпортовано й не перевірено. Список заповнить кнопка %1 або %2 (розділ «Дії» вище).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 392, 421
+// src/Import/DetailPage.php, row 458, 487
 "Streams" => "Потоки", // ai 2026-10
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 467
 "Records" => "Записи", // ai 2026-10
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 467
 "Last recorded" => "Останній запис", // ai 2026-10
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 467
 "Source checked" => "Перевірка джерела", // ai 2026-10
 
-// src/Import/DetailPage.php, row 401
+// src/Import/DetailPage.php, row 467
 "Data version" => "Версія даних", // ai 2026-10
 
-// src/Import/DetailPage.php, row 415
+// src/Import/DetailPage.php, row 481
 "by the run started %1" => "запуском, розпочатим %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 420
+// src/Import/DetailPage.php, row 486
 "Pages of the streams" => "Сторінки потоків", // ai 2026-10
 
-// src/Import/DetailPage.php, row 452
+// src/Import/DetailPage.php, row 518
 "Page %1 of %2" => "Сторінка %1 з %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 545
+// src/Import/DetailPage.php, row 611
 "The run is queued. It goes on in the background; reload the page to see how far it got." => "Запуск поставлено в чергу. Він триває у фоні; перезавантажте сторінку, щоб побачити, наскільки він просунувся.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 546
+// src/Import/DetailPage.php, row 612
 "The run goes on - its next step is queued." => "Запуск триває – його наступний крок у черзі.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 547
+// src/Import/DetailPage.php, row 613
 "The run is ended. What it imported stays." => "Запуск завершено. Те, що він імпортував, залишається.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 549
+// src/Import/DetailPage.php, row 615
 "No such action." => "Такої дії не існує.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 550
+// src/Import/DetailPage.php, row 616
 "Choose a stream of the source." => "Виберіть потік джерела.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 551
+// src/Import/DetailPage.php, row 617
 "At most (items) takes a whole number greater than 0, or nothing for all items (500 in a dry run)." => "«Не більше (статей)» приймає ціле число, більше за 0, або нічого для всіх статей (у пробному запуску 500).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 552
+// src/Import/DetailPage.php, row 618
 // src/Import/UploadPage.php, row 204
 "Not started." => "Не запущено.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 554
+// src/Import/DetailPage.php, row 620
 "Its last step may still be working. Try again in a few minutes." => "Його останній крок, можливо, ще виконується. Спробуйте знову за кілька хвилин.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 555
+// src/Import/DetailPage.php, row 621
 "This import no longer exists in this slice." => "Цього імпорту в цій рубриці вже не існує.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 557
+// src/Import/DetailPage.php, row 623
 "The run is finished already." => "Запуск уже завершено.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 559
-"The action failed. The log of import failures has its cause." => "Дія не вдалася. Причину наведено в журналі збоїв імпорту.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 572
+// src/Import/DetailPage.php, row 638
 "The last run stopped by an error. Continue it or End it first." => "Останній запуск зупинився через помилку. Спершу виберіть для нього «Продовжити» або «Завершити».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 573
+// src/Import/DetailPage.php, row 639
 "The last run stopped by an error. The next upload replaces it once its last step has finished." => "Останнє виконання зупинилося через помилку. Наступне завантаження файлу замінить його, щойно завершиться його останній крок.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 574
+// src/Import/DetailPage.php, row 640
 "The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Останній запуск зупинився через помилку. Спершу виберіть для нього «Продовжити» або «Завершити». Запланований запуск завершить його сам, ручний – ні.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 577
+// src/Import/DetailPage.php, row 643
 "No step has worked on the last run for a long time. Continue it or End it first." => "Над останнім запуском уже давно не працював жоден крок. Спершу виберіть для нього «Продовжити» або «Завершити».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 578
+// src/Import/DetailPage.php, row 644
 "No step has worked on the last run for a long time. The next upload replaces it once its last step has finished." => "Над останнім виконанням давно не працював жоден крок. Наступне завантаження файлу замінить його, щойно завершиться його останній крок.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 579
+// src/Import/DetailPage.php, row 645
 "No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Над останнім запуском уже давно не працював жоден крок. Спершу виберіть для нього «Продовжити» або «Завершити». Запланований запуск завершить його сам, ручний – ні.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 581
+// src/Import/DetailPage.php, row 647
 "The last step of the previous run is still finishing. Try again in a few minutes." => "Останній крок попереднього запуску ще завершується. Спробуйте знову за кілька хвилин.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 582
+// src/Import/DetailPage.php, row 648
 "Its next step is already on its way." => "Його наступний крок уже в дорозі.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 583
+// src/Import/DetailPage.php, row 649
 "The last run is still running." => "Останній запуск ще виконується.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 592
+// src/Import/DetailPage.php, row 658
 "Only a user who manages the feeding of the slice may run its imports." => "Запускати імпорти рубрики може лише користувач, який керує її передаванням.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 595
+// src/Import/DetailPage.php, row 661
 "The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "Визначення імпорту не можна використати – його зіставлення не відповідає рубриці або його не вдається прочитати (DEFINITION).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 598
+// src/Import/DetailPage.php, row 664
 "The source has no such stream now." => "Джерело зараз не має такого потоку.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 599
+// src/Import/DetailPage.php, row 665
 "The code of the import source failed (SOURCE). The log of import failures has its class and line." => "Код джерела імпорту дав збій (SOURCE). Клас і рядок наведено в журналі збоїв імпорту.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 600
+// src/Import/DetailPage.php, row 666
 "The first row of the file lacks columns the mapping needs." => "У першому рядку файлу бракує стовпців, потрібних для зіставлення.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 601
+// src/Import/DetailPage.php, row 667
 "The source did not accept the key." => "Джерело не прийняло ключ.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 602
+// src/Import/DetailPage.php, row 668
 "The key of the source is damaged in the configuration." => "Ключ джерела в конфігурації пошкоджено.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 603
+// src/Import/DetailPage.php, row 669
 "The source could not be reached." => "Не вдалося з'єднатися з джерелом.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 604
+// src/Import/DetailPage.php, row 670
 "The database did not store the imported items; the source is not at fault." => "База даних не зберегла імпортовані статті; джерело в цьому не винне.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 605
+// src/Import/DetailPage.php, row 671
 "The run is finished; it cannot go on." => "Запуск завершено; продовжити його не можна.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 606
+// src/Import/DetailPage.php, row 672
 "The import runs only by hand, so a planned task does not start it." => "Імпорт запускається лише вручну, тож заплановане завдання його не запускає.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 607
+// src/Import/DetailPage.php, row 673
 "This import uses API keys, so only a superadmin may do this." => "Цей імпорт використовує API-ключі, тому це може зробити лише суперадміністратор.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 609
+// src/Import/DetailPage.php, row 675
 "The import source cannot tell the versions of its streams, so there is no state of it to record." => "Джерело імпорту не вміє визначати версії своїх потоків, тож немає стану, який можна записати.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 610
+// src/Import/DetailPage.php, row 676
 "This import reads an uploaded file, so it starts only when a file is uploaded." => "Цей імпорт читає завантажений файл, тому запускається лише після завантаження файлу.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 611
+// src/Import/DetailPage.php, row 677
 "This import does not read an uploaded file." => "Цей імпорт не читає завантажений файл.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 612
+// src/Import/DetailPage.php, row 678
 "The file did not arrive whole, is empty or is too large." => "Файл надійшов не повністю, порожній або завеликий.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 613
+// src/Import/DetailPage.php, row 679
 "The uploaded file of the run is missing." => "Завантажений файл цього виконання відсутній.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 614
+// src/Import/DetailPage.php, row 680
 "The uploaded file is not in the format this import reads." => "Завантажений файл не у форматі, який читає цей імпорт.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 615
+// src/Import/DetailPage.php, row 681
 "The import source refused: %1" => "Джерело імпорту відмовило: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 626
+// src/Import/DetailPage.php, row 692
 "The source did not answer with the data." => "Джерело не повернуло очікуваних даних.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 627
+// src/Import/DetailPage.php, row 693
 "The request to the source failed." => "Запит до джерела не вдався.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 628
+// src/Import/DetailPage.php, row 694
 "The source is not available now." => "Джерело зараз недоступне.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 710
 // src/Import/RunView.php, row 189
 "No import yet" => "Ще жодного імпорту", // ai 2026-10
 
-// src/Import/DetailPage.php, row 645
+// src/Import/DetailPage.php, row 711
 "Latest run: %1" => "Останнє виконання: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 651
+// src/Import/DetailPage.php, row 717
 "Since then: %1" => "Відтоді: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 660
+// src/Import/DetailPage.php, row 726
 "Source: %1" => "Джерело: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 660
+// src/Import/DetailPage.php, row 726
 "this source is not available" => "це джерело недоступне", // ai 2026-10
 
-// src/Import/DetailPage.php, row 682
+// src/Import/DetailPage.php, row 748
 "First item error:" => "Перша помилка статті:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 709
+// src/Import/DetailPage.php, row 775
 "Latest runs" => "Останні виконання", // ai 2026-10
 
-// src/Import/DetailPage.php, row 709
+// src/Import/DetailPage.php, row 775
 "Outcomes of the latest runs, newest first" => "Результати останніх запусків, найновіші першими", // ai 2026-10
 
-// src/Import/DetailPage.php, row 710
+// src/Import/DetailPage.php, row 776
 "Newest first. A dashed circle is a run that stored nothing: a check, a dry run or a baseline. A filled square %1 is a run ended before it finished." => "Найновіші першими. Пунктирне коло – запуск, який нічого не зберіг: перевірка джерела, пробний запуск або запис стану. Заповнений квадрат %1 – запуск, завершений до закінчення.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 741
+// src/Import/DetailPage.php, row 807
 "The open run" => "Поточне виконання", // ai 2026-10
 
-// src/Import/DetailPage.php, row 743
+// src/Import/DetailPage.php, row 809
 "Streams done: %1 of %2." => "Готові потоки: %1 з %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 746
+// src/Import/DetailPage.php, row 812
 "Now at: %1." => "Зараз обробляє: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 748
+// src/Import/DetailPage.php, row 814
 "Last progress: %1." => "Останній поступ: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 751
+// src/Import/DetailPage.php, row 817
 "Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "Доки Ви не втрутитеся, із завантаженого файлу більше нічого не імпортується; наступне завантаження файлу замінить це виконання.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 751
+// src/Import/DetailPage.php, row 817
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Більше нічого не імпортується, доки Ви не втрутитеся або доки заплановане завдання знову не запустить імпорт (це завершить цей запуск).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 752
+// src/Import/DetailPage.php, row 818
 "Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported." => "«Продовжити» відновить запуск із місця зупинки, щойно причину буде усунено; «Завершити» зупинить його остаточно й залишить те, що було імпортовано.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 754
+// src/Import/DetailPage.php, row 820
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run." => "Над ним давно не працював жоден крок — перевірте, що cron запускає чергу завдань і що її цикли достатньо довгі для одного кроку (TOEXECUTE_ALLOWED_TIME у config.php). «Продовжити» спробує його знову зараз; «Завершити» остаточно його зупинить і збереже вже імпортоване. Наступне завантаження файлу замінить це виконання.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 755
+// src/Import/DetailPage.php, row 821
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run." => "Над ним уже давно не працював жоден крок – перевірте, що cron запускає чергу завдань і що її цикли достатньо довгі для кроку (TOEXECUTE_ALLOWED_TIME у config.php). «Продовжити» спробує знову зараз; «Завершити» зупинить його остаточно й залишить те, що було імпортовано. Запланований запуск імпорту завершить його й почне новий запуск.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 756
+// src/Import/DetailPage.php, row 822
 "A step is working now." => "Зараз виконується крок.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 758
+// src/Import/DetailPage.php, row 824
 "Waiting to try again at %1 after 1 failed try." => "Очікує нової спроби о %1 після 1 невдалої спроби.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 759
+// src/Import/DetailPage.php, row 825
 "Waiting to try again at %1 after %2 failed tries." => "Очікує нової спроби о %1; невдалих спроб: %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 760
+// src/Import/DetailPage.php, row 826
 "Waiting to try again at %1." => "Очікує нової спроби о %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 762, 1019
+// src/Import/DetailPage.php, row 828, 1087
 "Its last step may still be working." => "Його останній крок, можливо, ще виконується.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 763
+// src/Import/DetailPage.php, row 829
 "Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once." => "Його останній крок зупинився, не завершившись. Черга завдань спробує його знову протягом %1 хв; «Спробувати зараз» зробить це негайно.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 772
+// src/Import/DetailPage.php, row 838
 "Its next step waits in the task queue until %1." => "Його наступний крок чекає в черзі завдань до %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 772
+// src/Import/DetailPage.php, row 838
 "Its next step waits in the task queue." => "Його наступний крок чекає в черзі завдань.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 790
+// src/Import/DetailPage.php, row 856
 "Planned tasks start it only once Enabled is ticked (Edit in the list of imports)." => "«Заплановані завдання» запускають його, лише коли позначено «Увімкнено» («Редагувати» у списку імпортів).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 797
+// src/Import/DetailPage.php, row 863
 "A planned task calls it, but none has a time to start it." => "Його викликає заплановане завдання, але жодне не має часу запуску.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 798
+// src/Import/DetailPage.php, row 864
 "It runs only when you start it. To run it on a schedule, add a planned task." => "Він виконується лише тоді, коли Ви його запустите. Щоб запускати його за розкладом, додайте заплановане завдання.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 809
+// src/Import/DetailPage.php, row 875
 "Written by hand, a planned task starts it with %1." => "Записане вручну заплановане завдання запускає його так: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 820
+// src/Import/DetailPage.php, row 886
 "Planned tasks need the Forms permission" => "Заплановані завдання потребують дозволу «Форми»", // ai 2026-10
 
-// src/Import/DetailPage.php, row 824
+// src/Import/DetailPage.php, row 890
 "Planned tasks: %1" => "Заплановані завдання: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 825
+// src/Import/DetailPage.php, row 891
 "Planned tasks: %1, next %2" => "Заплановані завдання: %1, наступне %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 827, 842
+// src/Import/DetailPage.php, row 893, 908
 "Schedule" => "Запланувати", // ai 2026-10
 
-// src/Import/DetailPage.php, row 830
+// src/Import/DetailPage.php, row 896
 "(does not start it now)" => "(зараз його не запускає)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 837
+// src/Import/DetailPage.php, row 903
 "next %1" => "наступне %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 837
+// src/Import/DetailPage.php, row 903
 "no time set" => "час не задано", // ai 2026-10
 
-// src/Import/DetailPage.php, row 838
+// src/Import/DetailPage.php, row 904
 "save the task again to let it start the import" => "збережіть завдання ще раз, щоб воно могло запустити імпорт", // ai 2026-10
 
-// src/Import/DetailPage.php, row 839
+// src/Import/DetailPage.php, row 905
 "queued" => "у черзі", // ai 2026-10
 
-// src/Import/DetailPage.php, row 839
+// src/Import/DetailPage.php, row 905
 "not queued" => "не в черзі", // ai 2026-10
 
-// src/Import/DetailPage.php, row 857
+// src/Import/DetailPage.php, row 923
 "Import %1" => "Імпорт %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 867
+// src/Import/DetailPage.php, row 933
 "mode set by an expression" => "режим, заданий виразом", // ai 2026-10
 
-// src/Import/DetailPage.php, row 867
+// src/Import/DetailPage.php, row 933
 "unknown mode %1" => "невідомий режим %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 890, 897
+// src/Import/DetailPage.php, row 956, 963
 "Passed" => "Успішно", // ai 2026-10
 
-// src/Import/DetailPage.php, row 890, 897
+// src/Import/DetailPage.php, row 956, 963
 // src/Mailbulk/StatsView.php, row 120
 "Failed" => "Не вдалося", // ai 2026-10
 
-// src/Import/DetailPage.php, row 892
+// src/Import/DetailPage.php, row 958
 "Taken from the run list: the stream state holds no newer check result." => "Взято зі списку запусків: стан потоків не містить новішого результату перевірки.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 895
+// src/Import/DetailPage.php, row 961
 "The stored result cannot be read." => "Збережений результат не вдається прочитати.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 895
+// src/Import/DetailPage.php, row 961
 "Never checked" => "Ще не перевірялося", // ai 2026-10
 
-// src/Import/DetailPage.php, row 917
+// src/Import/DetailPage.php, row 983
 "The mapping of the import cannot be read; no run starts until it is set again." => "Зіставлення імпорту не вдається прочитати; жоден запуск не почнеться, доки його не буде налаштовано знову.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 924
+// src/Import/DetailPage.php, row 990
 "The mapping does not fit the slice; no run starts until it is fixed:" => "Зіставлення не відповідає рубриці; жоден запуск не почнеться, доки його не виправлено:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 936
+// src/Import/DetailPage.php, row 1002
 "The source is not set up yet." => "Джерело ще не налаштовано.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 972
+// src/Import/DetailPage.php, row 1040
 "No stream is known yet - run the import or check the source first." => "Ще не відомо жодного потоку – спершу запустіть імпорт або перевірте джерело.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 976
+// src/Import/DetailPage.php, row 1044
 "One stream" => "Один потік", // ai 2026-10
 
-// src/Import/DetailPage.php, row 977
+// src/Import/DetailPage.php, row 1045
 "At most (items)" => "Не більше (статей)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 979
+// src/Import/DetailPage.php, row 1047
 "Dry run of the stream" => "Пробний запуск потоку", // ai 2026-10
 
-// src/Import/DetailPage.php, row 980
+// src/Import/DetailPage.php, row 1048
 "Run the stream" => "Запустити потік", // ai 2026-10
 
-// src/Import/DetailPage.php, row 993
+// src/Import/DetailPage.php, row 1061
 "Record the versions the source has now, as if they were imported? Streams that do not change afterwards will not be imported." => "Записати версії, які джерело має зараз, так, ніби їх імпортовано? Потоки, які після цього не зміняться, не імпортуватимуться.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 994
+// src/Import/DetailPage.php, row 1062
 "Record the current state of the source" => "Записати поточний стан джерела", // ai 2026-10
 
-// src/Import/DetailPage.php, row 996
+// src/Import/DetailPage.php, row 1064
 "Saves the version each stream has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Зберігає версію, яку кожен потік має зараз, без імпорту, тож «Запустити змінені» потім візьме лише те, що зміниться пізніше. Використовуйте це, лише коли дані джерела вже є в рубриці.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1012
+// src/Import/DetailPage.php, row 1080
 "No run is open." => "Жоден запуск не відкритий.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1018
+// src/Import/DetailPage.php, row 1086
 "Its step is working now." => "Його крок зараз виконується.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1022
+// src/Import/DetailPage.php, row 1090
 "Try now" => "Спробувати зараз", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1032
+// src/Import/DetailPage.php, row 1100
 "End the run for good? What it imported stays; the next run starts from the beginning." => "Остаточно завершити запуск? Те, що він імпортував, залишиться; наступний запуск почнеться з початку.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1100
+// src/Import/DetailPage.php, row 1168
 "The first item errors (%1)" => "Перші помилки статей (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1101, 1122
+// src/Import/DetailPage.php, row 1169, 1190
 "Job" => "Задача", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1112
+// src/Import/DetailPage.php, row 1180
 "Skipped - the key came out empty (%1)" => "Пропущено – ключ вийшов порожнім (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1122
+// src/Import/DetailPage.php, row 1190
 "Source value" => "Значення з джерела", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1132
+// src/Import/DetailPage.php, row 1200
 "The filter kept no item of 1 job." => "Фільтр не залишив жодної статті з 1 задачі.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1132
+// src/Import/DetailPage.php, row 1200
 "The filter kept no item of %1 jobs." => "Фільтр не залишив жодної статті з %1 задач.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1133
+// src/Import/DetailPage.php, row 1201
 "If those items should be imported, check the filter in Mapping." => "Якщо ці статті мають імпортуватися, перевірте фільтр у розділі «Зіставлення».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1142
+// src/Import/DetailPage.php, row 1210
 "The source went round in 1 stream; the rest of it was skipped." => "Джерело зациклилося в 1 потоці; його решту пропущено.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1142
+// src/Import/DetailPage.php, row 1210
 "The source went round in %1 streams; the rest of each was skipped." => "Джерело зациклилося в %1 потоках; решту кожного з них пропущено.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1143
+// src/Import/DetailPage.php, row 1211
 "The source pages wrongly or changed its paging; check the source, then run the import again." => "Джерело неправильно розбиває на сторінки або змінило розбиття; перевірте джерело, а потім знову запустіть імпорт.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1158
+// src/Import/DetailPage.php, row 1226
 "Remarks of the source (%1)" => "Зауваження джерела (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1167
+// src/Import/DetailPage.php, row 1235
 "Remark" => "Зауваження", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1175
+// src/Import/DetailPage.php, row 1243
 "The dry run found no item to store." => "Пробний запуск не знайшов жодної статті для збереження.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1177
+// src/Import/DetailPage.php, row 1245
 "What the dry run would store - the first %1 items" => "Що зберіг би пробний запуск – перші статті (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1200
+// src/Import/DetailPage.php, row 1268
 "Last try failed:" => "Остання спроба не вдалася:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1200
+// src/Import/DetailPage.php, row 1268
 "Error:" => "Помилка:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1201
+// src/Import/DetailPage.php, row 1269
 "At: %1" => "Де: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1203
+// src/Import/DetailPage.php, row 1271
 "What to do:" => "Що робити:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1213
+// src/Import/DetailPage.php, row 1281
 "Check the address of the source in its settings, then Continue or End the run." => "Перевірте адресу джерела в його налаштуваннях, а потім виберіть для запуску «Продовжити» або «Завершити».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1217
+// src/Import/DetailPage.php, row 1285
 "Fix the column mapping or the file so that the missing columns exist, then run Check source again." => "Виправте зіставлення стовпців або файл так, щоб відсутні стовпці існували, а потім знову натисніть «Перевірити джерело».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1218
+// src/Import/DetailPage.php, row 1286
 "Check the key of the source in its settings, then run Check source." => "Перевірте ключ джерела в його налаштуваннях, а потім натисніть «Перевірити джерело».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1219
+// src/Import/DetailPage.php, row 1287
 "Enter the key of the source again in its settings, then run Check source." => "Знову введіть ключ джерела в його налаштуваннях, а потім натисніть «Перевірити джерело».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1220
+// src/Import/DetailPage.php, row 1288
 "The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "Не вдалося з'єднатися з джерелом. Перевірте його адресу в налаштуваннях; якщо вона правильна, пізніше виберіть для запуску «Продовжити».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1221
+// src/Import/DetailPage.php, row 1289
 "Correct the settings of the source, then run Check source." => "Виправте налаштування джерела, а потім натисніть «Перевірити джерело».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1222
+// src/Import/DetailPage.php, row 1290
 "Choose a stream the source still has, then start the import again." => "Виберіть потік, який джерело ще має, а потім знову запустіть імпорт.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1223
+// src/Import/DetailPage.php, row 1291
 "Check that every mapped field exists in the slice, then start the import again." => "Перевірте, що кожне зіставлене поле існує в рубриці, а потім знову запустіть імпорт.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1224
+// src/Import/DetailPage.php, row 1292
 "Look the failure up in the log of import failures, then Continue or End the run." => "Знайдіть збій у журналі збоїв імпорту, а потім виберіть для запуску «Продовжити» або «Завершити».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1225
+// src/Import/DetailPage.php, row 1293
 "Upload the file again in the right format; the next upload replaces this run." => "Завантажте файл знову у правильному форматі; наступне завантаження файлу замінить це виконання.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1226
+// src/Import/DetailPage.php, row 1294
 "Continue the run later; if the database keeps refusing, tell its administrator." => "Продовжте виконання пізніше; якщо база даних і далі відмовлятиме, повідомте її адміністратора.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1240
+// src/Import/DetailPage.php, row 1308
 "full run" => "повне виконання", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1241
+// src/Import/DetailPage.php, row 1309
 "one stream: %1" => "один потік: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1242
+// src/Import/DetailPage.php, row 1310
 "%1 streams" => "потоків: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1278
+// src/Import/DetailPage.php, row 1346
 "Baseline only" => "Лише записаний стан", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1278
+// src/Import/DetailPage.php, row 1346
 "Nothing imported yet. Run changed only takes what changes after this." => "Ще нічого не імпортовано. «Запустити змінені» візьме те, що зміниться після цього.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1286, 1287
+// src/Import/DetailPage.php, row 1354, 1355
 "Imported with item errors" => "Імпортовано з помилками статей", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1286
+// src/Import/DetailPage.php, row 1354
 "1 item error in the run that imported it - see Runs." => "1 помилка статті в запуску, який його імпортував – див. «Виконання».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1287
+// src/Import/DetailPage.php, row 1355
 "%1 item errors in the run that imported it - see Runs." => "Помилок статей у запуску, який його імпортував: %1 – див. «Виконання».", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1289
+// src/Import/DetailPage.php, row 1357
 "Imported" => "Імпортовано", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1289
+// src/Import/DetailPage.php, row 1357
 "The source was asked again after the import." => "Після імпорту джерело запитано знову.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1289
+// src/Import/DetailPage.php, row 1357
 "The source has not been asked since." => "Відтоді джерело не запитувалося.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1293
+// src/Import/DetailPage.php, row 1361
 "Checked, not imported yet" => "Перевірено, ще не імпортовано", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1293
+// src/Import/DetailPage.php, row 1361
 "Run imports it; Run changed only too, as it has no version to compare." => "«Запустити» імпортує його; «Запустити змінені» теж, бо він не має версії для порівняння.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1294
+// src/Import/DetailPage.php, row 1362
 "Not seen yet" => "Ще не виявлено", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1294
+// src/Import/DetailPage.php, row 1362
 "No run has imported or checked it." => "Жоден запуск його не імпортував і не перевірив.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1307
+// src/Import/DetailPage.php, row 1375
 "%1 read" => "прочитано: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1308
+// src/Import/DetailPage.php, row 1376
 "%1 new, %2 updated, %3 skipped" => "нових: %1, оновлених: %2, пропущених: %3", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1309
+// src/Import/DetailPage.php, row 1377
 "%1 unchanged" => "без змін: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1310
+// src/Import/DetailPage.php, row 1378
 "%1 filtered out" => "відфільтровано: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1311
+// src/Import/DetailPage.php, row 1379
 "dry run - nothing stored" => "пробний запуск – нічого не збережено", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1311
+// src/Import/DetailPage.php, row 1379
 "all streams of the run together" => "усі потоки виконання разом", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1330
+// src/Import/DetailPage.php, row 1398
 "None yet - an import records it" => "Ще немає – її запише імпорт", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1331
+// src/Import/DetailPage.php, row 1399
 "None - the source gives no version" => "Немає – джерело не надає версії", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1384
+// src/Import/DetailPage.php, row 1452
 "took %1" => "тривало %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1384
+// src/Import/DetailPage.php, row 1452
 "took %1, working %2" => "тривало %1, з них робочий час %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1390
+// src/Import/DetailPage.php, row 1458
 "%1 s" => "%1 с", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1393
+// src/Import/DetailPage.php, row 1461
 "%1 min %2 s" => "%1 хв %2 с", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1393, 1395
+// src/Import/DetailPage.php, row 1461, 1463
 // src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "%1 хв", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1395
+// src/Import/DetailPage.php, row 1463
 // src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "%1 год", // ai 2026-10
 
-// src/Import/Mapping.php, row 219
+// src/Import/Mapping.php, row 232
 "The slice of the import is not available." => "Рубрика імпорту недоступна.", // ai 2026-10
 
-// src/Import/Mapping.php, row 220
+// src/Import/Mapping.php, row 233
 "A row of the mapping uses a transformation that does not exist." => "Рядок зіставлення використовує перетворення, якого не існує.", // ai 2026-10
 
-// src/Import/Mapping.php, row 221
+// src/Import/Mapping.php, row 234
 "A row of the mapping has parameters its transformation does not take." => "Рядок зіставлення має параметри, яких його перетворення не приймає.", // ai 2026-10
 
-// src/Import/Mapping.php, row 222
+// src/Import/Mapping.php, row 235
 "The mapping fills a field the slice does not have: %1." => "Зіставлення заповнює поле, якого рубрика не має: %1.", // ai 2026-10
 
-// src/Import/Mapping.php, row 222
+// src/Import/Mapping.php, row 235
 "The mapping fills a field the slice does not have." => "Зіставлення заповнює поле, якого рубрика не має.", // ai 2026-10
 
-// src/Import/Mapping.php, row 223
+// src/Import/Mapping.php, row 236
 "The mapping fills a field an import may not set." => "Зіставлення заповнює поле, яке імпорт не може задавати.", // ai 2026-10
 
-// src/Import/Mapping.php, row 224
+// src/Import/Mapping.php, row 237
 "Two rows of the mapping fill the same field." => "Два рядки зіставлення заповнюють одне й те саме поле.", // ai 2026-10
 
-// src/Import/Mapping.php, row 225
+// src/Import/Mapping.php, row 238
 "The mapping has no key field, so an item cannot be found again." => "Зіставлення не має ключового поля, тому статтю не вдасться знайти знову.", // ai 2026-10
 
-// src/Import/Mapping.php, row 226
+// src/Import/Mapping.php, row 240
 "A key field is not filled by the mapping." => "Ключове поле не заповнюється зіставленням.", // ai 2026-10
 
-// src/Import/Mapping.php, row 227
+// src/Import/Mapping.php, row 241
+"The mapping does not fill the key field %1." => "Зіставлення не заповнює ключове поле %1.", // ai 2026-12
+
+// src/Import/Mapping.php, row 242
+"The mapping does not fill the key fields %1." => "Зіставлення не заповнює ключові поля %1.", // ai 2026-12
+
+// src/Import/Mapping.php, row 244
 "The mapping has a problem." => "Зіставлення має проблему.", // ai 2026-10
+
+// src/Import/MappingEditor.php, row 448
+"Field of the slice" => "Поле рубрики", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 448
+"Taken from" => "Звідки", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 448
+"Result for the sample" => "Результат для зразка", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 450
+"The mapping fills no field of the slice yet. Add one below." => "Зіставлення ще не заповнює жодного поля рубрики. Додайте поле нижче.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 457
+"Save mapping" => "Зберегти зіставлення", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 459
+"A dry run and the items of the sample show the saved mapping - save the changes first." => "Пробний запуск і статті зразка показують збережене зіставлення - спершу збережіть зміни.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 509, 536
+"do not import" => "не імпортувати", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 509
+"column of the source" => "стовпець джерела", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 509
+"fixed text" => "фіксований текст", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 509
+"expression" => "вираз", // ai 2026-06
+
+// src/Import/MappingEditor.php, row 509
+"expression, more values" => "вираз, кілька значень", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 512
+"keep as it is" => "залишити як є", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 531
+// src/Optimize/CentralTokenColumn.php, row 67
+// src/Optimize/ViewListingColumns.php, row 81
+"Column" => "Стовпець", // ai 2026-11
+
+// src/Import/MappingEditor.php, row 534
+"Split by" => "Роздільник", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 535
+"Store as" => "Зберігати як", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 535
+"text" => "текст", // ai 2026-06
+
+// src/Import/MappingEditor.php, row 537
+"the key" => "ключ", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 537
+"not the key" => "не ключ", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 538
+"What you sent for this row does not fit the saved row, so the form shows the saved one." => "Те, що Ви надіслали для цього рядка, не відповідає збереженому рядку, тому форма показує збережений.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 540
+"From: %1" => "Звідки береться значення поля %1", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 542
+"Key: %1" => "Ключ: %1", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 559
+"Saved now:" => "Зараз збережено:", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 568
+"Not among the columns the dry run showed. If the source has no such column, the field is emptied." => "Немає серед стовпців, які показав пробний запуск. Якщо джерело такого стовпця не має, поле буде очищено.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 588
+"Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them." => "Рядки, які ця форма не редагує. Вони зберігаються без змін; «Скинути зіставлення з джерела» їх замінить.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 607
+"Only insert new items; skip the existing ones" => "Лише додавати нові статті; наявні пропускати", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 607
+"Update existing items and insert new ones" => "Оновлювати наявні статті та додавати нові", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 607
+"Only update existing items" => "Лише оновлювати наявні статті", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 612
+"As the source says" => "Як вказує джерело", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 612
+"As the source says (%1)" => "Як вказує джерело (%1)", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 613
+"Only among active items" => "Лише серед активних статей", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 614
+"Everywhere but the trash" => "Скрізь, крім Кошика", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 615
+"As stored: %1" => "Як збережено: %1", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 630
+"Check before storing" => "Перевірка перед збереженням", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 645
+"What the import does with the items by the key" => "Що імпорт робить зі статтями за ключем", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 646
+"Where the key looks" => "Де шукає ключ", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 649
+"Leave out the items of the source for which this expression gives nothing or 0" => "Пропустити статті джерела, для яких цей вираз не дає нічого або 0", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 650
+"Checks before storing (an expression each; an empty one is dropped)" => "Перевірки перед збереженням (кожна - один вираз; порожня відкидається)", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 651
+"Expression after a stream is imported" => "Вираз після імпорту потоку", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 685
+// src/Isds/Registry/Page.php, row 626
+"Choose a field" => "Виберіть поле", // ai 2026-11
+
+// src/Import/MappingEditor.php, row 689, 690
+"Add field" => "Додати поле", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 691
+"The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet." => "Рубрика має багато полів, тому показано лише зіставлені. Додавання поля ще нічого не зберігає.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 744
+"Source columns" => "Стовпці джерела", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 748
+"This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Цей імпорт читає завантажений файл, тому зразка джерела тут ще немає. Нижче наведено стовпці, які копіює зіставлення.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 749
+"The columns of the source are not known yet. A dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "Стовпці джерела ще невідомі. Пробний запуск прочитає їх разом зі зразковими значеннями. Зіставлення можна написати й без нього, лише без запропонованих стовпців і результату для зразка.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 760
+"Item of the newest dry run" => "Стаття останнього пробного запуску", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 762
+"The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now." => "Зіставлення або налаштування джерела змінилися після цього пробного запуску, тому показано тодішній результат. Запустіть його знову, щоб побачити поточний результат.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 779
+"(a brace in the name: it cannot be written in an expression)" => "(у назві є фігурна дужка: її не можна записати у виразі)", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 780
+"(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)" => "(назва містить %1, що AA використовує всередині виразів: її не можна записати у виразі)", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 808
+"A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}." => "Клацання на стовпець вставляє його у вираз, у якому востаннє був курсор. Значення стовпця - це текст: не передавайте його командам, які знову читають текст як шаблон (як-от {expand:...}), ані параметрам {view...}.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 815
+"It would be stored." => "Статтю буде збережено.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 816
+"It would stay unchanged: the stored item holds the same." => "Стаття залишиться без змін: збережена стаття містить те саме.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 817
+"It would be skipped by the store mode." => "Статтю буде пропущено через режим збереження.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 818
+"It would be skipped: its key came out empty." => "Статтю буде пропущено: її ключ вийшов порожнім.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 819
+"It would not be stored: it failed a check before storing." => "Статтю не буде збережено: вона не пройшла перевірку перед збереженням.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 820
+"It would not be stored: it could not be completed for storing." => "Статтю не буде збережено: її не вдалося доповнити для збереження.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 821
+"It would not be stored: storing failed, or it is a duplicate that is skipped." => "Статтю не буде збережено: збереження не вдалося, або це дублікат, який пропускається.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 822
+"It would not be stored: %1" => "Статтю не буде збережено: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 60
 "Finished with item errors" => "Завершено з помилками статей", // ai 2026-10
@@ -11726,9 +12050,6 @@ return [
 
 // src/Isds/Registry/Page.php, row 616
 "Saving changes only these settings, never the items." => "Збереження змінює лише ці налаштування, ніколи не статті.", // ai 2026-11
-
-// src/Isds/Registry/Page.php, row 626
-"Choose a field" => "Виберіть поле", // ai 2026-11
 
 // src/Isds/Registry/Page.php, row 626
 "None" => "Немає", // ai 2026-11
@@ -12686,10 +13007,6 @@ return [
 
 // src/Optimize/CentralTokenColumn.php, row 66
 "Central cannot keep the login tokens" => "Central не може зберігати токени входу", // ai 2026-11
-
-// src/Optimize/CentralTokenColumn.php, row 67
-// src/Optimize/ViewListingColumns.php, row 81
-"Column" => "Стовпець", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 67
 "Bytes" => "Байти", // ai 2026-11

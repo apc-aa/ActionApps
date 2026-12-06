@@ -7,6 +7,7 @@ namespace AA\Central\Package;
 use AA;
 use AA\Central\Package\Model\RawBytes;
 use AA\IO\DB\DB_AA;
+use AA_Module_Site;
 use RuntimeException;
 
 /** ImportTarget over this AA's database: parameterised DB_AA reads (as DbSource), no writes.
@@ -89,7 +90,7 @@ final class DbImportTarget implements ImportTarget
 
     public function domainTaken(string $host): bool
     {
-        $urls = self::urls($host);
+        $urls = AA_Module_Site::hostUrls($host);
         return DB_AA::test('module', [['slice_url', $urls]]) || DB_AA::test('object_text', [['property', 'alternate_url'], ['value', $urls]]);
     }
 
@@ -97,15 +98,6 @@ final class DbImportTarget implements ImportTarget
     {
         $hosts = [(string) parse_url((string) constant('AA_INSTAL_URL'), PHP_URL_HOST), (string) ($_SERVER['HTTP_HOST'] ?? '')];
         return array_values(array_unique(array_filter(array_map(static fn(string $h): string => strtolower((string) preg_replace('/:\d+\z/', '', $h)), $hosts))));
-    }
-
-    /** the URLs AA_Module_Site::getIdFromUrl() looks a host up by (include/slice.class.php) - keep in step
-     *  @return list<string> */
-    public static function urls(string $host): array
-    {
-        $host  = strtolower($host);
-        $other = str_starts_with($host, 'www.') ? substr($host, 4) : "www.$host";
-        return ["http://$host/", "https://$host/", "http://$host", "https://$host", "http://$other/", "https://$other/", "http://$other", "https://$other"];
     }
 
     public function newId(): string

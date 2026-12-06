@@ -1,8 +1,8 @@
 <?php
 
 /**
- * The detail of one import of the slice: overview, actions, runs, streams, catalog, settings of
- * the source and mapping (AA\Import\DetailPage).
+ * The detail of one import of the slice in three tabs: how it runs and ran, its source, its mapping
+ * (AA\Import\DetailPage).
  *
  * PHP version 8.2+
  *
@@ -32,6 +32,7 @@ use AA\Import\Definition;
 use AA\Import\DetailLive;
 use AA\Import\DetailPage;
 use AA\Import\Run;
+use AA\Import\Service;
 
 // The script of the page asks every 5 s while a run goes on, maybe all night (AA\Import\DetailLive):
 // JSON or the live sections, never the login form. It stores nothing - neither the session nor a
@@ -68,9 +69,14 @@ if ($page === null) {
 }
 
 // an action is answered by a redirect to this page, so a reload never repeats it
-$outcome = $page->handle($_POST, $_SERVER);
+$outcome = $page->handle($_POST, $_SERVER, $_GET);
 if ($outcome !== null) {
-    go_url($page->afterPost($outcome), '', false, 303);
+    $after = $page->afterPost($outcome);
+    // a check of the source is answered at once: its step runs here, the page after the redirect shows the result
+    $page->stepStarted();
+    // a dry run or an import waits for the queue: it is asked to run now
+    Service::hurryQueue();
+    go_url($after, '', false, 303);
 }
 
 $apage = new AA_Adminpageutil('sliceadmin', 'dataimports');
@@ -80,6 +86,8 @@ $apage->setForm();
 $apage->addRequire(get_aa_url('css/dataimport.css', ['v' => AA_JS_VERSION], false));
 // asks before End and before a change of the settings, follows a running run
 $apage->addRequire(get_aa_url('javascript/dataimport.min.js', ['v' => AA_JS_VERSION], false));
+// the mapping form: inputs of the chosen kind, a column put into an expression
+$apage->addRequire(get_aa_url('javascript/dataimport-mapping.js', ['v' => AA_JS_VERSION], false) . ' module');
 // before the head: the widgets of the settings form add the scripts they need
 $body = $page->pageHtml(Run::clock(), $_GET);
 $apage->printHead();

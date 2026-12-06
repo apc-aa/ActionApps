@@ -21,9 +21,11 @@ abstract class SourceFailure extends RuntimeException
     public const REDIRECTS = 'redirects';
     /** the data are XML, yet hold none of the records the reader takes */
     public const NO_ITEMS = 'no_items';
+    /** a web page came where a data file was asked for - a wrong address many servers answer with 200 */
+    public const WEB_PAGE = 'web_page';
 
     /** the details besides http:<status> */
-    public const DETAILS = [TransportException::DNS, TransportException::TIMEOUT, TransportException::TLS, TransportException::REFUSED, TransportException::ADDRESS, self::TOO_LARGE, self::REDIRECTS, self::NO_ITEMS];
+    public const DETAILS = [TransportException::DNS, TransportException::TIMEOUT, TransportException::TLS, TransportException::REFUSED, TransportException::ADDRESS, self::TOO_LARGE, self::REDIRECTS, self::NO_ITEMS, self::WEB_PAGE];
 
     /**
      * @param string $reason error code the run stores, as BatchFailed::CODE

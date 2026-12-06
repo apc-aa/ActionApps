@@ -165,7 +165,7 @@ if ($write && $may_write) {
             break;
         }
 
-        // module table (also runs AA::$perm->addPermObject() on insert)
+        // module table (also runs AA::$perm->addCreatedModule() on insert)
         $module_id = WriteModuleFields($is_add ? null : ($module_id ?: null), $superadmin, 'Alerts', $name, $slice_url, $priority, $lang_file, $owner, $deleted);
         if (!$module_id) {
             break;
@@ -245,7 +245,7 @@ FrmInputSelect("emailid_alert", _m("alert email"), $alert_opts, $emailid_alert, 
 
 if ($has_stat) {
     $stat_hlp = [_m('The slice where the opens and clicks of the mailings are counted; empty = nothing is measured. Each list needs its own slice.')];
-    if ($superadmin && Importer::hasInstallPermission((string) AuthGetUid())) {
+    if (Importer::hasInstallPermission((string) AuthGetUid())) {
         $stat_hlp[] = '<a href="' . safe(AA_INSTAL_PATH . 'central/appstore.php') . '">' . _m('Install from the App store') . '</a>';
     }
     if (($stat_slice_id !== '') && (($warning = AA_Collection::statSliceWarning($stat_slice_id)) !== '')) {

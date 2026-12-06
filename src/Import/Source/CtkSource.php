@@ -8,6 +8,7 @@ use AA\Import\AbstractSource;
 use AA\Import\Context;
 use AA\Import\Job;
 use AA\Import\Mapping;
+use AA\Import\OneStream;
 use AA\Import\Stream;
 use AA\Import\Uploadable;
 use AA\IO\Grabber\CtkNewsML;
@@ -16,7 +17,7 @@ use AA\IO\Grabber\CtkNewsML;
  * News of the ČTK agency from the NewsML file an editor uploads, into the holding bin of the slice.
  * The mapping is fixed: the slice of the news is set up for it, and nothing in it is an expression.
  */
-final class CtkSource extends AbstractSource implements Uploadable
+final class CtkSource extends AbstractSource implements OneStream, Uploadable
 {
     /** the file is parsed whole in memory, several times its size */
     public const MAX_BYTES = 5 * 1024 * 1024;
