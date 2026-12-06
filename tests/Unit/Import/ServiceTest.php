@@ -702,8 +702,10 @@ final class ServiceTest extends TestCase
         self::perms(PS_EDIT_ALL_ITEMS, '');
         $run = self::upload($def)->runId;
         self::storedSet($run, 'state', Run::ERROR);
+        Service::hurryQueue();
 
         $this->assertSame('queued', Service::resume($run, AuthGetUid())->code);
+        $this->assertFalse(Service::hurryQueue(), 'its steps are the page\'s, in the rights of whoever uploaded - the queue is not hurried to them');
     }
 
     /** the source changed between the first look and the locked one */

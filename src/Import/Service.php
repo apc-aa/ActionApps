@@ -84,7 +84,7 @@ final class Service
     }
 
     /** Whoever started or continued a run by hand waits for it: the queue is asked to run now, not
-     *  at its next round. Call it when the request has started all it starts (once after a bulk
+     *  at its next round. Only for a run the queue steps - one of an uploaded file is not hurried to it. Call it when the request has started all it starts (once after a bulk
      *  action); inside a transaction it waits for the commit - a runner that came before would find nothing.
      *  @return bool whether a run of this request waits for the queue */
     public static function hurryQueue(): bool
@@ -291,7 +291,8 @@ final class Service
     public static function resume(string $runId, string $user): StartResult
     {
         $r = self::resumeOrRefuse($runId, $user);
-        if ($r->code === 'queued') {
+        // not a run of an uploaded file: its steps belong to the page of whoever uploaded it, in his rights
+        if (($r->code === 'queued') && !(Run::get($runId)?->isUpload() ?? true)) {
             self::$waits = time();
         }
         return $r;
