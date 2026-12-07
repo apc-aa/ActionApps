@@ -245,3 +245,7 @@ inputs and can be deleted on a server (see INSTALL); the built files stay in
 /src/Import/Source/**CsvColumnsSetting.php**, /src/Import/**EditedAsText.php** - the setting "Columns" of the import source "CSV file at a URL" (lines `column = field id`, stored as JSON) and the interface of a setting shown in the form in another shape than stored
   The CSV source no longer takes its mapping from settings: its settings are the address and the delimiter, which column fills which field is set on the tab "Mapping to fields" of the import (the columns are read by a dry run). Stored `columns` and `key_column` of older imports are ignored, their mapping stays.
   _No longer maintained. Removed 2026-12-04 - honzam_
+
+/javascript/**aajslib-legacy.js**, /dev/aajslib/**merge_common_js.sh** - the readable build of aa-jslib@1 (the AA functions and Prototype in one file, 292 kB) and the script that put it together
+  Nothing loaded the readable file - pages get aajslib-legacy.min.js (also through aajslib.php and aajslib.php3); it was only the input of the minifier. dev/aajslib/build.sh (the renamed script) now makes the loaded files in one step: the AA functions are minified the same way for all versions and aa-jslib@1 gets Prototype added as the ready dev/aajslib/prototype-bundle.min.js. The copy of Prototype, Prototip and Control.Tabs in dev/aajslib/aajslib-legacy-src.js went too - the bundle is made from javascript/prototype/*.js and dev/aajslib/prototype-ext.js.
+  _No longer maintained. Removed 2026-12-07 - honzam_

@@ -8,12 +8,12 @@ does not need any of them.
 
 | Directory | Rebuilds | How |
 |---|---|---|
-| `aajslib/` | `javascript/aajslib-{jquery,legacy}.js` | `dev/aajslib/merge_common_js.sh <name>-src.js`, then `uglifyjs` |
+| `aajslib/` | `javascript/aajslib-jquery.js`, `aajslib-jquery.min.js`, `aajslib-legacy.min.js` | `dev/aajslib/build.sh` (needs `uglifyjs`) |
 | `codemirror6/` | `javascript/codemirror6.min.js` | `dev/codemirror6/build.sh` |
 | `central/` | `src/Central/Package/aa-app-1.xsd` (schema of the app package) | `php dev/central/aa-app-xsd.php` - after a change of `include/metabase_schema.php` or `AA\Central\Package\Schema`; `SchemaTest` fails until it is rerun. A new column in `module`, `slice`, `site` or `alerts_collection` (installation state) makes it throw until you classify it in `Schema::CARRIED` or the left-out list in `Schema::ROWS` - never carry paths, passwords, permissions or ids of the source AA |
 
 `aajslib/` also holds `aajslib-common.js`, the shared vanilla source every variant
-includes. After editing it, rebuild **and** re-minify - the `.min.js` is what loads - then
+includes. After editing it, rebuild - the `.min.js` is what loads - then
 bump `AA_JS_VERSION` in `include/constants.php`.
 
 Build steps need `node`/`npm` and write their output into the tree; run them

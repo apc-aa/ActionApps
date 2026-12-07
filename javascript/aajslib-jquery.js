@@ -38,7 +38,7 @@ https://www.apc.org/
  *  @copyright Ecn Studio, Honza Malik, 2023-07-12
  */
 
-// AA__LEGACY is not a variable: merge_common_js.sh writes true (aa-jslib@1, the build with
+// AA__LEGACY is not a variable: build.sh writes true (aa-jslib@1, the build with
 // Prototype) or false in its place. In aa-jslib@1 a few functions behave as they always did
 // in that version - its pages count on it. The minifier of aa-jslib@2/@3 drops the branches of aa-jslib@1.
 
