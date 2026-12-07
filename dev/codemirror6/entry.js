@@ -19,6 +19,10 @@ import { javascript } from '@codemirror/lang-javascript';
 import { css } from '@codemirror/lang-css';
 import { aaSyntax } from './aa-lang.js';
 
+// the conditions editor reads templates with the same lexer and shares the one catalog download
+export { scan } from './aa-syntax.js';
+export { loadCommands } from './aa-lang.js';
+
 const LANGUAGES = { html, javascript, css };
 
 /** a disabled textarea is not submitted - its editor must not take typing either */

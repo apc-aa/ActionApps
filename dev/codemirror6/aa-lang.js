@@ -70,7 +70,7 @@ const RETRY_MS = 60000;
 
 /** Once per page, when an editor first gets the focus: most editors are never written in.
  *  @return {Promise<?Map>} null when the catalog cannot be had now (not logged in) */
-function loadCommands() {
+export function loadCommands() {
     loading ??= fetch(CATALOG_URL, { headers: { Accept: 'application/json' } })
         .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
         .then(json => (commands = new Map(Object.entries(json.commands ?? {}))))
