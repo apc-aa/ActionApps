@@ -4838,7 +4838,7 @@ class AA_Stringexpand_Ifeq extends AA_Stringexpand_Nevercachenotrim {
     }
 }
 
-/** Numeric comparison with the operator specified by parameter You can as
+/** Numeric comparison with the operator specified by parameter. You can as
  *  in {ifeq} use multiple conditions - the first matching is returned, then
  *  Example: {if:{_#IMGCOUNT}:>:10:big:6:medium:small}
  *  Comparison is always numeric (also for security reasons)

@@ -2,7 +2,7 @@
     "about": "A slice of AA\\Stringexpand\\Catalog::commands() (what GET api/v1/expressions serves) for the branching editor tests; CatalogTest checks that it equals the catalog.",
     "commands": {
         "and": {"params": [], "repeat": ["condition"], "desc": "Prints 1 when every condition is 1, otherwise nothing."},
-        "if": {"params": ["value", "operator"], "repeat": ["compare", "text"], "tail": ["else_text"], "desc": "Numeric comparison with the operator specified by parameter You can as in {ifeq} use multiple conditions - the first matching is returned, then"},
+        "if": {"params": ["value", "operator"], "repeat": ["compare", "text"], "tail": ["else_text"], "desc": "Numeric comparison with the operator specified by parameter."},
         "if1": {"params": ["condition", "text", "else_text"], "desc": "Boolean comparison to exact value: 1"},
         "ifbit": {"params": ["bitset"], "repeat": ["bit", "text"], "tail": ["else_text"], "desc": "Flag / Bitset / Binary comparison checks, if bit is set"},
         "ifeq": {"params": ["etalon"], "repeat": ["option", "text"], "tail": ["else_text"], "desc": "If $etalon is equal to $option1, then print $text1, else print $else_text."},
