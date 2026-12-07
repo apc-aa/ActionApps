@@ -91,8 +91,19 @@ final class ImportFile
      */
     public static function copy(string $dir, string $name): ?string
     {
-        $content = self::read($dir, $name);
-        return ($content === null) ? null : self::write($content, $dir);
+        // realpath() trusts its cache for a while: a link put there since would pass path()
+        clearstatcache(true);
+        $path = self::path($dir, $name);
+        if ($path === null) {
+            return null;
+        }
+        $copy = self::newName();
+        // not through the memory of PHP: the file may have megabytes
+        if (!@copy($path, Files::makeFile($dir, $copy))) {
+            self::delete($dir, $copy);
+            return null;
+        }
+        return (self::path($dir, $copy) !== null) ? $copy : null;
     }
 
     /** $content stored in $dir under newName(); null when it cannot be stored */
