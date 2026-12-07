@@ -32,6 +32,7 @@ use AA\Util\Langs;
 use AA\Util\ChangesMonitor;
 use AA\Util\SingletonTrait;
 use AA\Util\UserAliasFunction;
+use AA\View\ListCount;
 
 require_once __DIR__ . "/stringexpand.php";
 // what the installation's alias functions file defines - with the files it includes, from anywhere - f_u may
@@ -1503,7 +1504,7 @@ class AA_Item
                 // These next two return values from globals that would actually be better coming froom the item or itemview,
                 // otherwise won't work if there are nested views.
             case "itemcount":
-                return (string) ($GLOBALS['QueryIDsCount'] ?? '');
+                return $this->itemCount($p[1] ?? '');
             case "itemindex":       // stacks of the listings in progress (itemview), the innermost last;
             case "pageindex":       // outside a listing - an item expanded by the slice export - there is none
             case "groupindex":
@@ -1658,6 +1659,21 @@ class AA_Item
             UserAliasFunction::log(['level' => UserAliasFunction::REJECTED, 'function' => null, 'reason' => UserAliasFunction::CALL_FAILED, 'file' => UserAliasFunction::callFailure($e)], $name, (string) $col, $this->sliceIdForLog());
             return '';
         }
+    }
+
+    /** f_e:itemcount - the count of the last query of ids in the request (after a nested view its count);
+     *  f_e:itemcount:listing - the count of the listing the item is shown in, not counted when the listing was
+     *  made (itemview::__construct()). A ListCount is counted here; the global stays as it is, since a later
+     *  query may have replaced it already.
+     */
+    private function itemCount(string $of): string
+    {
+        $count = ($of === 'listing') ? ($this->parameters['id_count'] ?? null) : null;
+        if ($count instanceof ListCount) {
+            return (string) ($count->get() ?: ' 0');   // a zero as itemview prints a known one
+        }
+        $count = $GLOBALS['QueryIDsCount'] ?? '';
+        return (string) (($count instanceof ListCount) ? $count->get() : $count);
     }
 
     /** as getSliceID(), but an item built without its slice (no unpack_id(null) deprecation) gives '' */

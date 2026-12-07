@@ -6,6 +6,7 @@ namespace Tests\Unit\Legacy;
 
 use AA;
 use AA\Security\ViewSlices;
+use AA\View\ListCount;
 use AA_Alias;
 use AA_Aliases;
 use AA_View;
@@ -266,19 +267,23 @@ final class ItemviewTopTest extends TestCase
         self::assertSame("top $printed [<$printed>|<$printed>] $printed bottom", self::render($listing));
     }
 
-    /** {scroller} pages by idcount() - the ids the listing got, not the count found */
+    /** {scroller} pages by idcount() - the ids the listing got, not the count found, unless the listing was told
+     *  its ids are only the first rows of the whole count (countLater()) */
     public function test_scroller_readsIdcount(): void
     {
         $format = ['compact_bottom' => ']{scroller}'];
 
-        $whole = self::listing(self::ids(5), 0, 2, 5, $format);
-        $cut   = self::listing(self::ids(2), 0, 2, 5, $format);
+        $whole   = self::listing(self::ids(5), 0, 2, 5, $format);
+        $cut     = self::listing(self::ids(2), 0, 2, 5, $format);
+        $counted = self::listing(self::ids(2), 0, 2, 5, $format)->countLater(ListCount::known(5));
 
         self::assertSame(5, $whole->idcount());
         self::assertSame(2, $cut->idcount());
+        self::assertSame(5, $counted->idcount());
         $pages = self::render($whole);
         self::assertStringContainsString('>3</a>', $pages, 'pages 1 to 3 of 5 items');
         self::assertStringNotContainsString('>4</a>', $pages);
         self::assertStringEndsWith(']', self::render($cut), 'one page - no scroller');
+        self::assertSame($pages, self::render($counted));
     }
 }
