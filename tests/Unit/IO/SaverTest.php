@@ -1599,6 +1599,49 @@ namespace Tests\Unit\IO {
             $this->assertSame(['update/insert'], array_column($none->stored, 'mode'), 'none is "update"');
         }
 
+        // ------------------------------------------------------------ silent
+
+        /** a silent import feeds nothing on, fires no events and keeps the date of the last edit - a new item and a found one */
+        public function test_silent_storesWithoutFeedAndEvents(): void
+        {
+            $saver          = $this->importSaver([['known', '9.5'], ['unknown', '1']])->setSilent();
+            $saver->current = self::storedItem3(['9.4']);
+
+            $this->assertSame([2, 0], $saver->run());
+
+            $this->assertSame([[false, false, false, false, true], [false, false, false, false, true]], array_column($saver->stored, 'flags'));
+            $this->assertSame(['update/insert', 'update/insert'], array_column($saver->stored, 'mode'));
+        }
+
+        /** storeItem() without events keeps the soft cache: the next row would read what was there before the store */
+        public function test_silent_clearsTheSoftCacheAfterEachStore(): void
+        {
+            $saver = $this->importSaver([['unknown', '1']])->setSilent();
+            \AA::Contentcache()->set('silent-test', 'before');
+
+            $saver->run();
+
+            $this->assertFalse(\AA::Contentcache()->get('silent-test'));
+        }
+
+        /** without the switch an import stores as ever - storeItem() does the events, the feeding and the cache */
+        public function test_silent_off_storesAsEver(): void
+        {
+            foreach ([false, null] as $silent) {
+                $saver = $this->importSaver([['unknown', '1']]);
+                if ($silent === false) {
+                    $saver->setSilent(false);
+                }
+                \AA::Contentcache()->set('silent-test', 'before');
+
+                $saver->run();
+
+                $this->assertSame([[false]], array_column($saver->stored, 'flags'));
+                $this->assertSame('before', \AA::Contentcache()->get('silent-test'), 'storeItem() clears it itself');
+                \AA::Contentcache()->clear_soft();
+            }
+        }
+
         public function test_setUpdateMode_unknown_refused(): void
         {
             $this->expectException(\InvalidArgumentException::class);

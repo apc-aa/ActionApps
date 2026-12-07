@@ -58,7 +58,7 @@ final class MappingEditor
     /** what the form posts besides the rows - the only keys a refused post is kept with; with the
      *  hash of the mapping it was made from, so the form shown again cannot undo a change saved meanwhile,
      *  and STALE once a save was refused so - the form keeps showing what is saved until it saves */
-    private const POSTED = ['m', 'stored', 'keyless', 'id_column', 'store_mode', 'update_mode', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add', self::STALE];
+    private const POSTED = ['m', 'stored', 'keyless', 'id_column', 'store_mode', 'update_mode', 'silent', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add', self::STALE];
 
     /** the input a form shown after a stale save carries */
     public const STALE = 'stale';
@@ -209,7 +209,7 @@ final class MappingEditor
         $mode     = ($key === self::KEYLESS) ? 'insert' : $mode;
         // only new items are stored: none is updated
         $update   = ($mode === 'insert') ? '' : self::updateModeOf($post);
-        $mapping  = new Mapping($rows, $keys, $mode, self::validateOf($post), self::textOf($post, 'after_stream'), self::textOf($post, 'filter'), $idColumn, $update);
+        $mapping  = new Mapping($rows, $keys, $mode, self::validateOf($post), self::textOf($post, 'after_stream'), self::textOf($post, 'filter'), $idColumn, $update, self::silentOf($post));
         try {
             // the definition reads its rows back only up to a size - one it cannot read stops the import
             Mapping::fromJson($mapping->toJson());
@@ -382,6 +382,16 @@ final class MappingEditor
     {
         $mode = $post['update_mode'] ?? 'update';
         return (is_string($mode) && in_array($mode, Mapping::UPDATE_MODES, true)) ? $mode : throw self::bad('an update mode the form does not offer');
+    }
+
+    /** an unticked checkbox posts nothing - nor does a form of before the switch */
+    private static function silentOf(array $post): bool
+    {
+        return match ($post['silent'] ?? null) {
+            null    => false,
+            '1'     => true,
+            default => throw self::bad('a silent switch the form does not offer'),
+        };
     }
 
     private static function storeModeOf(array $post): string
@@ -831,6 +841,7 @@ final class MappingEditor
             'add'           => _m('Add the values to those the item has'),
             'overwrite'     => _m('Overwrite the whole item'),
         ];
+        $silent  = ($posted === []) ? $mapping->silent : (($posted['silent'] ?? null) === '1');
         $choices = $this->binsChoices();
         $bins    = $text('key_bins', (string) array_search($this->storedBins(), $choices, true));
         $source  = $this->sourceBins();
@@ -871,6 +882,7 @@ final class MappingEditor
             'keyless'  => $saved(($key !== $storedKey) || (($key === self::KEY_ITEM_ID) && ($idColumn !== $mapping->idColumn)), safe($keyed[$storedKey]) . (($storedKey === self::KEY_ITEM_ID) ? ' ' . $code($mapping->idColumn) : '')),
             'mode'     => $saved($mode !== $mapping->storeMode, safe($modes[$mapping->storeMode] ?? $mapping->storeMode)),
             'update'   => $saved($update !== (($mapping->updateMode === '') ? 'update' : $mapping->updateMode), safe($updates[$mapping->updateMode ?: 'update'])),
+            'silent'   => $saved($silent !== $mapping->silent, safe($mapping->silent ? _m('Silently') : _m('Not silently'))),
             'bins'     => $saved($bins !== $storedBins, safe($labels[$storedBins] ?? '')),
             'filter'   => $saved(self::lines($filter) !== self::lines($mapping->filter), $code($mapping->filter)),
             'validate' => $saved(self::checks($validate) !== self::checks($mapping->validate), implode(' ', array_map($code, $mapping->validate)) ?: '—'),
@@ -887,6 +899,9 @@ final class MappingEditor
             . '<fieldset><legend>' . _m('How an item that is already in the slice is updated') . '</legend>' . $radios('update_mode', $updates, $update)
                 . '<small>' . _m('Overwriting the whole item also clears the fields the import does not fill - not the passwords, and not the bin, dates, counts and author of the item unless the import fills them.') . '</small>' . $notes['update'] . '</fieldset>'
             . '<fieldset><legend>' . _m('Where the import looks for it') . '</legend>' . $radios('key_bins', array_intersect_key($labels, $choices), $bins) . $notes['bins'] . '</fieldset>'
+            . '<fieldset><legend>' . _m('Silently') . '</legend><label><input type="checkbox" name="silent" value="1"' . ($silent ? ' checked' : '') . '> '
+                . _m('Do not feed the items to other slices, send no notifications and run no actions on saving them; the date of the last edit stays') . '</label>'
+                . '<small>' . _m('The computed fields are computed and the pages of the site are renewed all the same.') . '</small>' . $notes['silent'] . '</fieldset>'
             . '</div>'
             . '<details class="aa-import-more"' . ($open ? ' open' : '') . '><summary>' . _m('Filter, checks and the expression after the import') . '</summary>'
             . '<label class="aa-import-in"><span>' . _m('Leave out the items of the source for which this expression gives nothing or 0') . '</span> ' . self::textarea('filter', $filter, 'aa-import-expr') . '</label>' . $notes['filter']

@@ -553,6 +553,13 @@ namespace Tests\Unit\Import {
             self::assertSame(['update', 'update_filled', 'add', 'overwrite'], Mapping::UPDATE_MODES);
         }
 
+        /** silent is off unless asked for - as every mapping before the switch */
+        public function test_constructor_silent_offByDefault(): void
+        {
+            self::assertFalse((new Mapping([self::row('relation........')], ['relation........']))->silent);
+            self::assertTrue((new Mapping([self::row('relation........')], ['relation........'], silent: true))->silent);
+        }
+
         /** "[]" would let the Saver match any item of the slice */
         public function test_idMode_withoutKeyRefused(): void
         {

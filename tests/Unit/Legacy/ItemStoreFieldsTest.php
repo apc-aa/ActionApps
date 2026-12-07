@@ -758,7 +758,7 @@ namespace Tests\Unit\Legacy {
         // ------------------------------------------------------------ the whole storeItem()
 
         /** Runs the real storeItem() - no cache invalidation, feeding or events (the flags). */
-        private function storeItem(string $mode, array $fields, array $content, string $item_id = self::ITEM): string|false
+        private function storeItem(string $mode, array $fields, array $content, string $item_id = self::ITEM, array $flags = [false, false, false]): string|false
         {
             self::$slice->setFields(new FakeFields(self::SLICE, $fields));
             $ic = new ItemContent();
@@ -767,7 +767,7 @@ namespace Tests\Unit\Legacy {
             foreach ($content as $fid => $value) {
                 $ic->setAaValue($fid, $value instanceof AA_Value ? $value : new AA_Value($value, 0));
             }
-            return $ic->storeItem($mode, [false, false, false]);
+            return $ic->storeItem($mode, $flags);
         }
 
         /** Every statement between BEGIN and COMMIT, in order - the transaction's body. */
@@ -849,6 +849,39 @@ namespace Tests\Unit\Legacy {
             $this->assertSame(self::ITEM, $ret);
             $this->assertContentTable([$this->row(self::ITEM, 'headline........', 0, 'new title', 64)]);
             $this->assertSame(0, RecordingDb::count('ROLLBACK'));
+        }
+
+        /** an update dates and signs the item: the time and the login of the edit */
+        #[\PHPUnit\Framework\Attributes\WithoutErrorHandler]   // the full legacy storeItem() trips notices on unset keys
+        public function test_update_writesTheDateAndAuthorOfTheEdit(): void
+        {
+            foreach (['update', 'add'] as $mode) {
+                RecordingDb::$log = [];
+                $this->storeItem($mode, [$this->field('headline........')], ['headline........' => 'new title']);
+
+                $item = array_values(array_filter($this->transactionBody(), static fn(string $s): bool => str_starts_with($s, 'UPDATE `item`')));
+                $this->assertCount(1, $item, $mode);
+                $this->assertStringContainsString('last_edit', $item[0], $mode);
+                $this->assertStringContainsString('edited_by', $item[0], $mode);
+            }
+        }
+
+        /** the fifth flag keeps the date and the author of the last edit - a silent import corrects without
+         *  moving the items up in the lists ordered by the last edit */
+        #[\PHPUnit\Framework\Attributes\WithoutErrorHandler]   // the full legacy storeItem() trips notices on unset keys
+        public function test_update_keepLastEdit_writesNeitherDateNorAuthor(): void
+        {
+            foreach (['update', 'add'] as $mode) {
+                RecordingDb::$log     = [];
+                RecordingDb::$content = [$this->row(self::ITEM, 'headline........', 0, 'old title', 64)];
+                $ret = $this->storeItem($mode, [$this->field('headline........')], ['headline........' => 'new title'], self::ITEM, [false, false, false, false, true]);
+
+                $this->assertSame(self::ITEM, $ret, $mode);
+                $item = array_values(array_filter($this->transactionBody(), static fn(string $s): bool => str_starts_with($s, 'UPDATE `item`')));
+                $this->assertCount(1, $item, $mode);
+                $this->assertStringNotContainsString('last_edit', $item[0], $mode);
+                $this->assertStringNotContainsString('edited_by', $item[0], $mode);
+            }
         }
 
         /** What comes after the commit reads the item back and must not open a second transaction. */

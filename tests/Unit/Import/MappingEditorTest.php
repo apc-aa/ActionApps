@@ -269,6 +269,33 @@ final class MappingEditorTest extends TestCase
         $this->assertSame(['', true], [self::read($keyless)->updateMode, self::read($keyless)->keyless()]);
     }
 
+    /** the silent switch is a checkbox saved with the mapping; a form without it - or unticked - is not silent */
+    public function test_fromPost_silent_isStored(): void
+    {
+        self::definition();
+
+        $this->assertFalse(self::read(self::changed([]))->silent, 'the form of a mapping without it, posted back');
+        $this->assertTrue(self::read(['silent' => '1'] + self::changed([]))->silent);
+        $this->assertSame(['DEFINITION', ''], self::refusal(['silent' => 'yes'] + self::changed([])));
+        $this->assertSame(['DEFINITION', ''], self::refusal(['silent' => ['1']] + self::changed([])));
+    }
+
+    /** the form shows the switch as saved and posts it back unchanged, ticked or not */
+    public function test_formHtml_silent_shownAsSaved(): void
+    {
+        self::definition(['silent' => '1']);
+        $html = self::form();
+
+        $this->assertSame('1', self::checkedValue($html, 'silent'));
+        $this->assertStringContainsString('the date of the last edit stays', self::text($html));
+        $this->assertEquals(self::mapping(), self::read(self::browserPost($html)), 'posted back unchanged');
+
+        self::definition();
+        $html = self::form();
+        $this->assertNull(self::checkedValue($html, 'silent'));
+        $this->assertEquals(self::mapping(), self::read(self::browserPost($html)), 'posted back unchanged');
+    }
+
     /** overwriting the whole item drops what the import does not fill - the form says so beside the choice */
     public function test_formHtml_overwrite_warnsItDropsUnmappedFields(): void
     {

@@ -23,6 +23,7 @@ use AA\Later\BatchStepResult;
 use AA\Later\Toexecute;
 use AA_Item;
 use AA_Log;
+use AA_Mysqlauth_Maintain;
 use AA_Property;
 use AA_Value;
 use JsonException;
@@ -156,6 +157,8 @@ class Run extends BatchRun
     private array $itemErrors = [];
     /** @var array<string, true> slices the step stored items into */
     private array $touched = [];
+    /** the step stored an item silently - no event kept the readers' logins */
+    private bool $silentStored = false;
     /** @var array<string, array<string, string|int>> stream key => what StreamState records of it */
     private array $streamRecords = [];
     /** @var list<array<string, list<string>>> what the dry run of the step would store */
@@ -583,6 +586,7 @@ class Run extends BatchRun
         $this->notes          = [];
         $this->itemErrors     = [];
         $this->touched        = [];
+        $this->silentStored   = false;
         $this->streamRecords  = [];
         $this->stepSamples    = [];
         $this->stepPairs      = [];
@@ -599,7 +603,17 @@ class Run extends BatchRun
         } finally {
             // the Saver of an import leaves the page cache alone; also items stored before a failure count
             $this->invalidatePages(array_keys($this->touched));
+            if ($this->silentStored) {
+                $this->keepReaders();
+            }
         }
+    }
+
+    /** Readers stored silently get their login only by the upkeep, which the events of an item would plan
+     *  - planned once for the step, as after a bulk change of items without events */
+    protected function keepReaders(): void
+    {
+        (new AA_Mysqlauth_Maintain())->schedule();
     }
 
     /** the dead step may have stored items and never got to invalidate their pages */
@@ -1373,7 +1387,7 @@ class Run extends BatchRun
         $grabber = new ParamsGrabber($inner, $params, $pos['offset'], $pos['fp'], $stream->versionField, $pos['restarts'] < 1, $mapping->filter, $budget);
         $t13s    = $mapping->forJob($params, $this->targetSlice());
         $grabber->setHttp($ctx->http());
-        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($this->keyBins($source))->setIdColumn($mapping->idColumn)->setUpdateMode($mapping->updateMode)->setContext($params)->setRedact($ctx->redact(...));
+        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($this->keyBins($source))->setIdColumn($mapping->idColumn)->setUpdateMode($mapping->updateMode)->setSilent($mapping->silent)->setContext($params)->setRedact($ctx->redact(...));
         // Without a key the id of a row is given by its place: a step run again from the same cursor (it
         // died, the cursor is saved at its end) finds the rows it stored. A restart starts over under new ids.
         $saver->setRowSeed(json_encode([(string) $this->getId(), $stream->key, $job->key, $pos['restarts']], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE), $pos['offset']);
@@ -1392,6 +1406,7 @@ class Run extends BatchRun
         } finally {
             if (!$this->isDry()) {
                 $this->touched += array_fill_keys($saver->changedModules(), true);
+                $this->silentStored = $this->silentStored || ($mapping->silent && ($saver->changedModules() !== []));
             }
         }
         if ($grabber->fingerprint() === '') {

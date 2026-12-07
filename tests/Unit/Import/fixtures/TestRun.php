@@ -63,6 +63,8 @@ final class TestRun extends Run
     public static ?\Closure $http = null;
     /** @var list<string> "METHOD url" of the requests answered by $http */
     public static array $requests = [];
+    /** how many times a step planned the upkeep of the readers' logins */
+    public static int $readersUpkeep = 0;
 
     public static function reset(): void
     {
@@ -83,6 +85,7 @@ final class TestRun extends Run
         self::$evaluated = [];
         self::$http      = null;
         self::$requests  = [];
+        self::$readersUpkeep = 0;
         ScriptedSource::$credentials = [];
     }
 
@@ -105,6 +108,11 @@ final class TestRun extends Run
     public static function storedValues(string $field): array
     {
         return array_map(static fn(array $item): string => $item[$field][0] ?? '', self::stored());
+    }
+
+    protected function keepReaders(): void
+    {
+        self::$readersUpkeep++;
     }
 
     protected function source(): SourceInterface

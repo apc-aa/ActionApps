@@ -2082,6 +2082,40 @@ final class ServiceTest extends TestCase
         $this->assertSame('', Definition::mappingOf($snapshot)->updateMode);
     }
 
+    /** a run started before the silent switch existed holds none - its mapping is the same one, storing as before */
+    public function test_mappingHash_snapshotWithoutSilent_readsOff(): void
+    {
+        $def      = self::definition();
+        $run      = self::importRun();
+        $snapshot = json_decode(self::stored($run)['snapshot'], true);
+        $this->assertSame('', $snapshot['silent']);
+        unset($snapshot['silent']);
+        self::storedSet($run, 'snapshot', json_encode($snapshot, JSON_THROW_ON_ERROR));
+
+        $this->assertSame(Service::mappingHash($def), Service::mappingHash(Run::get($run) ?? throw new \LogicException('No run')));
+        $this->assertFalse(Definition::mappingOf($snapshot)->silent);
+    }
+
+    public function test_mappingHash_changesWithSilent(): void
+    {
+        $this->assertContains('silent', Definition::MAPPING_PROPS, 'saved, reset and compared with the mapping');
+        $this->assertNotSame(Service::mappingHash(self::unsaved([])), Service::mappingHash(self::unsaved(['silent' => '1'])));
+    }
+
+    /** the silent switch is saved with the mapping and goes with it: the source's mapping has none */
+    public function test_changeMapping_silent_storedAndResetClearsIt(): void
+    {
+        $def    = self::definition();
+        $silent = new Mapping(self::editedMapping()->rows, ['relation........'], 'update/insert', silent: true);
+
+        $this->assertSame('CHANGED', Service::changeMapping($def, $silent, null, AuthGetUid(), Service::mappingHash($def))->code);
+        $this->assertSame('1', self::stored(self::DEF)['silent']);
+        $this->assertEquals($silent, Definition::fresh(self::DEF)?->mapping());
+
+        $this->assertSame('CHANGED', Service::resetMapping($def, AuthGetUid())->code);
+        $this->assertSame('', self::stored(self::DEF)['silent'] ?? '');
+    }
+
     public function test_mappingHash_changesWithUpdateMode(): void
     {
         $this->assertContains('update_mode', Definition::MAPPING_PROPS, 'saved, reset and compared with the mapping');

@@ -1234,7 +1234,7 @@ class ItemContent extends AA_Content
     /** What storeItem() does besides writing the item, from its mode and flags (see there).
      *  silent - mode update_silent: no computed fields, last_edit and edited_by kept, and the other
      *  switches off unless the flags say otherwise.
-     *  @return array{silent: bool, invalidatecache: mixed, feed: mixed, throw_events: mixed, allow_last_edit: bool}
+     *  @return array{silent: bool, invalidatecache: mixed, feed: mixed, throw_events: mixed, allow_last_edit: bool, keep_last_edit: bool}
      */
     public static function storeSwitches(string $mode, array $flags): array
     {
@@ -1245,6 +1245,7 @@ class ItemContent extends AA_Content
             'feed'            => $flags[1] ?? !$silent,
             'throw_events'    => $flags[2] ?? !$silent,
             'allow_last_edit' => (($flags[3] ?? false) && $silent),
+            'keep_last_edit'  => (bool) ($flags[4] ?? false),
         ];
     }
 
@@ -1296,6 +1297,7 @@ class ItemContent extends AA_Content
      *                  $flags[1] - feed            - process feeding (as in the slice setting)?       - default true (if not mode=update_silent)
      *                  $flags[2] - throw_events    - issue update/insert event?                       - default true (if not mode=update_silent)
      *                  $flags[3] - allow_last_edit - allow rewrite last_edit field from $this content - default false (works for true in mode=update_silent)
+     *                  $flags[4] - keep_last_edit  - do not change last_edit and edited_by in modes update and add; the computed fields are computed - default false
      * @param string $context special parameter used for thumbnails - ''|feed
      * @return string|false - item id or false on error
      */
@@ -1314,7 +1316,7 @@ class ItemContent extends AA_Content
 
         AA::$debug & 32 && AA::$dbg->tracestart('storeItem', "$mode - S:$slice_id");
 
-        ['silent' => $silent, 'invalidatecache' => $invalidatecache, 'feed' => $feed, 'throw_events' => $throw_events, 'allow_last_edit' => $allow_last_edit] = self::storeSwitches((string) $mode, is_array($flags) ? $flags : []);   // a caller elsewhere may pass no array, as storeItem() is untyped
+        ['silent' => $silent, 'invalidatecache' => $invalidatecache, 'feed' => $feed, 'throw_events' => $throw_events, 'allow_last_edit' => $allow_last_edit, 'keep_last_edit' => $keep_last_edit] = self::storeSwitches((string) $mode, is_array($flags) ? $flags : []);   // a caller elsewhere may pass no array, as storeItem() is untyped
 
         $function_params = ['mode' => $mode, 'flags' => implode('-', (array) $flags), 'context' => $context];  // just for AA_Log
 
@@ -1416,7 +1418,7 @@ class ItemContent extends AA_Content
 
         // one transaction for the whole write - the old rows, the new rows and the item
         // row land together (3-5 commits become one; every commit is two fsyncs here)
-        DB_AA::transaction(function () use ($mode, $id, $slice_id, $fields, $context, $oldItemContent, $silent, $allow_edit, $seq_number, $outer_tx) {
+        DB_AA::transaction(function () use ($mode, $id, $slice_id, $fields, $context, $oldItemContent, $silent, $allow_edit, $keep_last_edit, $seq_number, $outer_tx) {
             if ($seq_number) {
                 // first - the slice lock must precede every read and the item row
                 AA_Inserter_Seq::assignNumbers($this, $seq_number, $slice_id, $outer_tx);
@@ -1473,7 +1475,7 @@ class ItemContent extends AA_Content
                         if ($allow_edit['last_edit'] && $this->getValue('last_edit')) {
                             $item_varset->add("last_edit", "date", (int) $this->getValue('last_edit'));
                         }
-                    } else {
+                    } elseif (!$keep_last_edit) {
                         $item_varset->add("last_edit", "quoted", AA_Generator::factoryByString('now')->generate()->getValue());
                         $item_varset->add("edited_by", "quoted", AA_Generator::factoryByString('uid')->generate()->getValue());
                     }

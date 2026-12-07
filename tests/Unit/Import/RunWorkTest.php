@@ -417,6 +417,39 @@ final class RunWorkTest extends TestCase
         self::assertSame([$mode], array_column(array_merge(...array_map(static fn($s): array => $s->stored, TestRun::$savers)), 'mode'));
     }
 
+    /** @return array<string, array{array<string, string>, list<mixed>, int}> properties of the definition, the flags of the store, the readers' upkeep planned */
+    public static function silentSwitch(): array
+    {
+        return [
+            'none: as ever' => [[], [false], 0],
+            'off'           => [['silent' => ''], [false], 0],
+            'silent'        => [['silent' => '1'], [false, false, false, false, true], 1],
+        ];
+    }
+
+    /** the silent switch goes from the definition to the Saver; a definition without it stores as ever. A silent
+     *  step keeps the readers' logins itself, once, as the events of the items would
+     *  @param array<string, string> $definition  @param list<mixed> $flags */
+    #[DataProvider('silentSwitch')]
+    public function test_run_silent_reachesTheSaver(array $definition, array $flags, int $upkeep): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 2), [], $definition);
+        self::runAll($run->getId());
+
+        self::assertSame(2, TestRun::get($run->getId())?->counts()['new']);
+        self::assertSame([$flags, $flags], array_column(array_merge(...array_map(static fn($s): array => $s->stored, TestRun::$savers)), 'flags'));
+        self::assertSame($upkeep, TestRun::$readersUpkeep);
+    }
+
+    /** a silent dry run stores nothing - nothing to keep */
+    public function test_run_silentDryRun_plansNoUpkeep(): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 2), ['dry' => '1'], ['silent' => '1']);
+        self::runAll($run->getId());
+
+        self::assertSame(0, TestRun::$readersUpkeep);
+    }
+
     public function test_run_keylessDryRun_pairsEveryRow(): void
     {
         $run = self::startRun(self::source(streams: 1, jobs: 1, items: 3), ['dry' => '1'], self::KEYLESS);

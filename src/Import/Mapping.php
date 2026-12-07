@@ -90,6 +90,8 @@ final class Mapping
         /** the column of the source holding the id of the item - the key in place of key fields; '' = none */
         public readonly string $idColumn = '',
         string $updateMode = '',
+        /** store without feeding and events, the date of the last edit kept (Saver::setSilent()) */
+        public readonly bool $silent = false,
     ) {
         self::checkRows($rows);
         self::checkLists($keyFields, $validate);

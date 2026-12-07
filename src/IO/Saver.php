@@ -162,6 +162,9 @@ class Saver implements AA\Later\LaterInterface
     /** how an item the key finds is stored: see setUpdateMode() */
     private string $update_mode = 'update';
 
+    /** stores without feeding and events: see setSilent() */
+    private bool $silent = false;
+
     /** id mode of a dry run of an import whose mapping has no key yet: every item is skipped */
     public const ID_NONE = 'none';
 
@@ -174,6 +177,9 @@ class Saver implements AA\Later\LaterInterface
     /** how an item the key finds is stored (setUpdateMode()): as the store mode says, without the empty
      *  values, with the values added beside the stored ones, or the whole item anew */
     public const UPDATE_MODES = ['update', 'update_filled', 'add', 'overwrite'];
+
+    /** storeItem() flags of setSilent(): no cache invalidation, feeding or events; the date of the last edit kept */
+    private const SILENT_FLAGS = [false, false, false, false, true];
 
     private const NO_COUNTS = ['new' => 0, 'updated' => 0, 'same' => 0, 'skipped' => 0, 'errors' => 0];
 
@@ -290,6 +296,15 @@ class Saver implements AA\Later\LaterInterface
             throw new \InvalidArgumentException("Unknown update mode: $mode");
         }
         $this->update_mode = ($mode === '') ? 'update' : $mode;
+        return $this;
+    }
+
+    /** Stores without feeding the items on and without the events of a stored item (mails to the editors and
+     *  readers, planned tasks, Mailman); the date and the author of the last edit stay. The computed fields
+     *  are computed. For an import: it invalidates the page cache and keeps the readers' logins itself. */
+    public function setSilent(bool $on = true): static
+    {
+        $this->silent = $on;
         return $this;
     }
 
@@ -685,11 +700,17 @@ class Saver implements AA\Later\LaterInterface
                 $again = ($id_mode === self::ID_ROW) && $this->isStored($new_item_id);
                 // id_mode - overwrite or insert_if_new
                 // (the $new_item_id should not be changed by storeItem)
-                if (!$again && !($new_item_id = $this->store($content4id, $store_mode, $this->import_mode ? [false] : []))) {     // invalidatecache, feed
+                $flags = $this->silent ? self::SILENT_FLAGS : ($this->import_mode ? [false] : []);     // invalidatecache, feed
+                if (!$again && !($new_item_id = $this->store($content4id, $store_mode, $flags))) {
                     // AA\IO\Saver->run(): storeItem failed or skiped duplicate:
                     $err_count++;
                     $this->itemError('STORE', $taken, $key_desc, 'AA\IO\Saver->run(): storeItem failed or skipped duplicate: ' . ItemContent::lastErrMsg());
                 } else {
+                    if ($this->silent && !$again) {
+                        // storeItem() without events keeps what the request cached: the next item would read the
+                        // state before this one - in its validation, its mapping and its computed fields
+                        AA::Contentcache()->clear_soft();
+                    }
                     // @todo better check of new ids
                     if ($is_new) {
                         $this->_new_ids[] = $new_item_id;

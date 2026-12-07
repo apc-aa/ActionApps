@@ -51,10 +51,10 @@ final class Definition extends AA_Object implements InternalExpandInterface
     public const BASELINE_EVENT = 'IMPORT_BL';
 
     /** what applyMapping() sets, and where the key looks - saved, reset and compared as one */
-    public const MAPPING_PROPS = ['mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins', 'id_column', 'update_mode'];
+    public const MAPPING_PROPS = ['mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins', 'id_column', 'update_mode', 'silent'];
 
     /** what a run works with - the same for its whole life, whatever is changed in the meantime */
-    private const SNAPSHOT = ['source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins', 'id_column', 'update_mode'];
+    private const SNAPSHOT = ['source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins', 'id_column', 'update_mode', 'silent'];
 
     /** type of the source: core:<name> | custom:<name> */
     protected $source = '';
@@ -83,6 +83,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
     protected $id_column = '';
     /** how an item the key finds is updated (Mapping::UPDATE_MODES); '' = update, as every import before it */
     protected $update_mode = '';
+    /** '1' = the import stores without feeding and events, the date of the last edit kept; '' = as every import before it */
+    protected $silent = '';
 
     /** set by factoryFromForm() when the source gave no default mapping */
     private bool $noDefaultMapping = false;
@@ -107,6 +109,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'key_bins'     => new AA_Property('key_bins', _m('Key looks in'), 'string', false, true, 'text'),
             'id_column'    => new AA_Property('id_column', _m('Item id column'), 'text', false, true, 'text'),
             'update_mode'  => new AA_Property('update_mode', _m('Update mode'), 'string', false, true, 'text'),
+            'silent'       => new AA_Property('silent', _m('Silently'), 'string', false, true, 'text'),
         ];
     }
 
@@ -954,6 +957,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             $snapshot['filter'] ?? '',
             $snapshot['id_column'] ?? '',
             $snapshot['update_mode'] ?? '',
+            ($snapshot['silent'] ?? '') === '1',
         );
     }
 
@@ -1029,6 +1033,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
         $this->filter       = $m->filter;
         $this->id_column    = $m->idColumn;
         $this->update_mode  = $m->updateMode;
+        $this->silent       = $m->silent ? '1' : '';
     }
 
     public function sourceType(): string
