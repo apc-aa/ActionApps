@@ -829,7 +829,11 @@ final class DetailConfig
     {
         $codes = static fn(array $list, string $glue): string => $list ? implode($glue, array_map(static fn(string $x): string => '<code>' . safe($x) . '</code>', $list)) : '--';
         return DetailPage::factsHtml([
-            _m('Key fields')     => $mapping->keyless() ? _m('None - every row is added as a new item') : $codes($mapping->keyFields, ', '),
+            _m('Key fields')     => match (true) {
+                $mapping->idColumn !== '' => _m('None - the item id in the column %1', ['<code>' . safe($mapping->idColumn) . '</code>']),
+                $mapping->keyless()       => _m('None - every row is added as a new item'),
+                default                   => $codes($mapping->keyFields, ', '),
+            },
             _m('Key looks in')   => self::binsText($keyBins),
             _m('Store mode')     => '<code>' . safe($mapping->storeMode) . '</code>',
             _m('Validation')     => $codes($mapping->validate, '<br>'),

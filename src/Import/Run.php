@@ -532,11 +532,11 @@ class Run extends BatchRun
         return new Saver($g, $transformations, $this->targetSlice(), $mapping->storeMode, $this->idMode($mapping));
     }
 
-    /** how the Saver finds the item: by the key fields, or each is new (Mapping::keyless()); only a dry run
-     *  comes here with a mapping whose key is not written yet (mapping()) */
+    /** how the Saver finds the item: by the key fields, by its id from a column, or each is new
+     *  (Mapping::keyless()); only a dry run comes here with a mapping whose key is not written yet (mapping()) */
     protected function idMode(Mapping $mapping): string
     {
-        return ($this->isDry() && ($mapping->keyFields === []) && !$mapping->keyless()) ? Saver::ID_NONE : $mapping->idMode();
+        return ($this->isDry() && ($mapping->keyFields === []) && ($mapping->idColumn === '') && !$mapping->keyless()) ? Saver::ID_NONE : $mapping->idMode();
     }
 
     /** the way out of the step, with its keys and its budget */
@@ -1373,7 +1373,7 @@ class Run extends BatchRun
         $grabber = new ParamsGrabber($inner, $params, $pos['offset'], $pos['fp'], $stream->versionField, $pos['restarts'] < 1, $mapping->filter, $budget);
         $t13s    = $mapping->forJob($params, $this->targetSlice());
         $grabber->setHttp($ctx->http());
-        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($this->keyBins($source))->setContext($params)->setRedact($ctx->redact(...));
+        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($this->keyBins($source))->setIdColumn($mapping->idColumn)->setContext($params)->setRedact($ctx->redact(...));
         // Without a key the id of a row is given by its place: a step run again from the same cursor (it
         // died, the cursor is saved at its end) finds the rows it stored. A restart starts over under new ids.
         $saver->setRowSeed(json_encode([(string) $this->getId(), $stream->key, $job->key, $pos['restarts']], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE), $pos['offset']);

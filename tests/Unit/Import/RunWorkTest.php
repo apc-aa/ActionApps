@@ -353,6 +353,46 @@ final class RunWorkTest extends TestCase
         self::assertSame(Saver::ID_NONE, $idMode->invoke($run, new Mapping($row, [], 'update/insert')), 'a mapping not written yet');
     }
 
+    /** the item id from a column needs no key fields: a dry run looks items up by it */
+    public function test_runIdMode_idColumnDryRun_isItem(): void
+    {
+        $run    = TestRun::get(self::startRun(self::source(streams: 1, jobs: 1, items: 1), ['dry' => '1'], ['key_fields' => '[]', 'id_column' => 'Item ID'])->getId());
+        $idMode = new \ReflectionMethod(Run::class, 'idMode');
+        $row    = [['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']]];
+
+        foreach (Mapping::STORE_MODES as $mode) {
+            self::assertSame(Saver::ID_ITEM, $idMode->invoke($run, new Mapping($row, [], $mode, idColumn: 'Item ID')), $mode);
+        }
+    }
+
+    /** A file exported from the slice, edited and imported again: each row updates the item of its id, a
+     *  row of an item of another slice is an error of its own, and no key fields are looked up. */
+    public function test_run_excelRoundTrip_updatesByItemId(): void
+    {
+        $column = 'Item ID (unpacked_id.....)';
+        $a      = '1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a';
+        $b      = '2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b';
+        $other  = '3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c';
+        $source = self::source(streams: 1, jobs: 1, items: 0);
+        $source->jobs['s1'][0]['items'] = [
+            [$column => $a, 'key' => 'edited A', 'val' => 'x'],
+            [$column => ' ' . strtoupper($b), 'key' => 'edited B', 'val' => 'y'],
+            [$column => $other, 'key' => 'not ours', 'val' => 'z'],
+        ];
+        TestRun::$itemSlices = [$a => self::SLICE, $b => self::SLICE, $other => self::OTHER];
+
+        $run = self::startRun($source, [], ['key_fields' => '[]', 'store_mode' => 'update', 'id_column' => $column]);
+        self::runAll($run->getId());
+
+        $after = TestRun::get($run->getId());
+        self::assertSame('done', $after?->state());
+        self::assertSame([$a, $b], self::storedIds());
+        self::assertSame(['edited A', 'edited B'], TestRun::storedValues('relation........'));
+        self::assertSame([3, 0, 2, 1], [$after->counts()['read'], $after->counts()['new'], $after->counts()['updated'], $after->counts()['errors']]);
+        self::assertSame(['FOREIGN'], array_column($after->errors(), 'code'));
+        self::assertSame([], TestRun::$keyBins, 'nothing looked up by key fields');
+    }
+
     public function test_run_keylessDryRun_pairsEveryRow(): void
     {
         $run = self::startRun(self::source(streams: 1, jobs: 1, items: 3), ['dry' => '1'], self::KEYLESS);

@@ -514,6 +514,28 @@ namespace Tests\Unit\Import {
             self::assertSame(Saver::ID_ROW, (new Mapping([self::row('relation........')], [], 'insert'))->idMode());
         }
 
+        /** the item id from a column replaces the key fields - both would be two keys that may disagree */
+        public function test_problems_idColumnAndKeyFields_isRefused(): void
+        {
+            $this->assertRefused('DEFINITION', static fn() => new Mapping([self::row('relation........')], ['relation........'], 'update/insert', idColumn: 'Item ID'));
+            $this->assertRefused('DEFINITION', static fn() => new Mapping([self::row('relation........')], [], 'update/insert', idColumn: "Item\xFF"));
+        }
+
+        /** the item id from a column is the key: no key fields, any store mode - "insert" too, which
+         *  without it would add every row */
+        public function test_idMode_idColumn_isItem(): void
+        {
+            foreach (Mapping::STORE_MODES as $mode) {
+                $mapping = new Mapping([self::row('relation........')], [], $mode, idColumn: 'Item ID (unpacked_id.....)');
+
+                self::assertSame(Saver::ID_ITEM, $mapping->idMode(), $mode);
+                self::assertSame([], $mapping->problems(self::SLICE), $mode);
+                self::assertFalse($mapping->keyless(), $mode);
+                self::assertSame(['Item ID (unpacked_id.....)'], $mapping->copiedColumns(), 'the check of the source looks for the column');
+            }
+            self::assertSame('', (new Mapping([self::row('relation........')], ['relation........']))->idColumn);
+        }
+
         /** "[]" would let the Saver match any item of the slice */
         public function test_idMode_withoutKeyRefused(): void
         {

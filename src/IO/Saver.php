@@ -31,6 +31,7 @@ namespace AA\IO;
 use AA;
 use AA\IO\Grabber\AbstractGrabber;
 use AA\Later\BatchBudget;
+use AA\Security\ViewSlices;
 use AA\Util\ReportTrait;
 use AA_Condition;
 use AA_Content;
@@ -73,7 +74,7 @@ class Saver implements AA\Later\LaterInterface
     /** store-policy - how to store - by_grabber | update | update_silent | update/insert | add | overwrite | insert_as_new | insert_new | insert | insert_if_new */
     protected string $store_mode;
 
-    /** id-policy    - how to construct id - old | new | combined | none | row | ["<field_id.......1>",...] */
+    /** id-policy    - how to construct id - old | new | combined | none | row | item | ["<field_id.......1>",...] */
     protected string $id_mode;
 
     /** how to deal with errors LOG | STRICT */
@@ -154,11 +155,17 @@ class Saver implements AA\Later\LaterInterface
     private ?string $row_seed = null;
     private int $row_base = 0;
 
+    /** the source field the id mode ID_ITEM reads the id of the item from: see setIdColumn() */
+    private string $id_column = '';
+
     /** id mode of a dry run of an import whose mapping has no key yet: every item is skipped */
     public const ID_NONE = 'none';
 
     /** id mode of an import without a key: every item is a new one, its id given by its place (setRowSeed()) */
     public const ID_ROW = 'row';
+
+    /** id mode of an import keyed by the id of the item, in a column of the source (setIdColumn()) */
+    public const ID_ITEM = 'item';
 
     private const NO_COUNTS = ['new' => 0, 'updated' => 0, 'same' => 0, 'skipped' => 0, 'errors' => 0];
 
@@ -191,6 +198,8 @@ class Saver implements AA\Later\LaterInterface
         'VALIDATE'  => 'the item failed the validation',
         'COMPLETE'  => 'the item could not be completed for insert',
         'STORE'     => 'the item was not stored (failed, or a skipped duplicate)',
+        'BAD_ID'    => 'the item id "%s" is not an id an item may have',
+        'FOREIGN'   => 'the item %s belongs to another slice',
     ];
 
     // protected $_messages = [];
@@ -251,6 +260,14 @@ class Saver implements AA\Later\LaterInterface
     {
         $this->row_seed = $seed;
         $this->row_base = $base;
+        return $this;
+    }
+
+    /** The source field (a column of a file) the id mode ID_ITEM reads the id of the item from - not a field
+     *  of the slice, so the mapping does not carry it. */
+    public function setIdColumn(string $column): static
+    {
+        $this->id_column = $column;
         return $this;
     }
 
@@ -489,6 +506,34 @@ class Saver implements AA\Later\LaterInterface
 
                 case self::ID_ROW:
                     $new_item_id = $this->rowId($taken);
+                    break;
+
+                    // the id is exact: the item is found in any bin, the bins of the key do not apply - one in
+                    // the Trash is updated and stays there (it could not be inserted again under its id anyway)
+                case self::ID_ITEM:
+                    $new_item_id = $this->itemIdOf($source_content4id);
+                    if (preg_match('/^[0-9a-f]{32}\z/', $new_item_id) !== 1) {
+                        $err_count++;
+                        $this->itemError('BAD_ID', $taken, '', 'AA\IO\Saver->run(): not an item id', $new_item_id);
+                        continue 2;
+                    }
+                    $slice = $this->itemSlice($new_item_id);
+                    if (($slice !== null) && strcasecmp($slice, (string) $this->slice_id)) {
+                        // storing would move the item of another slice here
+                        $err_count++;
+                        $this->itemError('FOREIGN', $taken, '', 'AA\IO\Saver->run(): an item of another slice', $new_item_id);
+                        continue 2;
+                    }
+                    $key_found = ($slice !== null);
+                    if (!str_contains($store_mode, $key_found ? 'update' : 'insert')) {
+                        $this->tally('skipped', 'SKIPPED');
+                        continue 2;
+                    }
+                    if (!$key_found && !self::newIdShape($new_item_id)) {
+                        $err_count++;
+                        $this->itemError('BAD_ID', $taken, '', 'AA\IO\Saver->run(): an item id new_id() never gives', $new_item_id);
+                        continue 2;
+                    }
                     break;
 
                     // ["relation.......1","year............"]
@@ -931,6 +976,29 @@ class Saver implements AA\Later\LaterInterface
             throw new \LogicException('Saver: the id mode row needs setRowSeed()');
         }
         return string2id($this->row_seed . ':' . ($this->row_base + $taken - 1));
+    }
+
+    /** the id of the item in the id column of a source item - Excel or a hand may change its case or pad it */
+    private function itemIdOf(AA_Content $source): string
+    {
+        if ($this->id_column === '') {
+            throw new \LogicException('Saver: the id mode item needs setIdColumn()');
+        }
+        return strtolower(trim((string) $source->getValue($this->id_column)));
+    }
+
+    /** the slice of the stored item $id, in any bin; null = there is no such item */
+    protected function itemSlice(string $id): ?string
+    {
+        $slices = ViewSlices::itemSlicesFromDb('l', [$id]);
+        return $slices ? (string) reset($slices) : null;
+    }
+
+    /** An id new_id() could give: packed, '00' would end the string, '27' be a quote and a trailing '20'
+     *  a space MySQL drops. A stored item may have another (a marked id) - only no new item gets one. */
+    private static function newIdShape(string $id): bool
+    {
+        return !str_contains($id, '00') && !str_contains($id, '27') && (substr($id, 30, 2) !== '20');
     }
 
     /** whether an item of id $id is stored - in any slice: an id of ID_ROW belongs to its run alone */

@@ -1842,6 +1842,20 @@ final class ServiceTest extends TestCase
         $this->assertFalse(Definition::fresh(self::SIBLING)?->isMappingEdited());
     }
 
+    /** the id column is saved with the mapping and goes with it: the source's mapping has none */
+    public function test_changeMapping_idColumn_storedAndResetClearsIt(): void
+    {
+        $def   = self::definition();
+        $byId  = new Mapping(self::editedMapping()->rows, [], 'update/insert', idColumn: 'Item ID (unpacked_id.....)');
+
+        $this->assertSame('CHANGED', Service::changeMapping($def, $byId, null, AuthGetUid(), Service::mappingHash($def))->code);
+        $this->assertSame('Item ID (unpacked_id.....)', self::stored(self::DEF)['id_column']);
+        $this->assertEquals($byId, Definition::fresh(self::DEF)?->mapping());
+
+        $this->assertSame('CHANGED', Service::resetMapping($def, AuthGetUid())->code);
+        $this->assertSame('', self::stored(self::DEF)['id_column'] ?? '');
+    }
+
     public function test_changeMapping_staleHash_isStale(): void
     {
         $def  = self::definition();
@@ -2016,6 +2030,28 @@ final class ServiceTest extends TestCase
         self::storedSet($run, 'snapshot', json_encode($snapshot, JSON_THROW_ON_ERROR));
 
         $this->assertSame(Service::mappingHash($def), Service::mappingHash(Run::get($run) ?? throw new \LogicException('No run')));
+    }
+
+    /** a run started before the item id could be the key holds no id column - its mapping is the same one */
+    public function test_mappingHash_snapshotWithoutIdColumn_readsEmpty(): void
+    {
+        $def      = self::definition();
+        $run      = self::importRun();
+        $snapshot = json_decode(self::stored($run)['snapshot'], true);
+        $this->assertSame('', $snapshot['id_column']);
+        unset($snapshot['id_column']);
+        self::storedSet($run, 'snapshot', json_encode($snapshot, JSON_THROW_ON_ERROR));
+
+        $this->assertSame(Service::mappingHash($def), Service::mappingHash(Run::get($run) ?? throw new \LogicException('No run')));
+        $this->assertSame('', Definition::mappingOf($snapshot)->idColumn);
+    }
+
+    public function test_mappingHash_changesWithIdColumn(): void
+    {
+        $this->assertContains('id_column', Definition::MAPPING_PROPS, 'saved, reset and compared with the mapping');
+        $keyless = ['key_fields' => '[]', 'store_mode' => 'update/insert'];
+        $this->assertNotSame(Service::mappingHash(self::unsaved($keyless)), Service::mappingHash(self::unsaved($keyless + ['id_column' => 'Item ID'])));
+        $this->assertNotSame(Service::mappingHash(self::unsaved(['id_column' => 'Item ID'])), Service::mappingHash(self::unsaved(['id_column' => 'Item id'])));
     }
 
     public function test_mappingHash_changesWithAnyMappingProperty(): void

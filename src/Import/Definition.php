@@ -51,10 +51,10 @@ final class Definition extends AA_Object implements InternalExpandInterface
     public const BASELINE_EVENT = 'IMPORT_BL';
 
     /** what applyMapping() sets, and where the key looks - saved, reset and compared as one */
-    public const MAPPING_PROPS = ['mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins'];
+    public const MAPPING_PROPS = ['mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins', 'id_column'];
 
     /** what a run works with - the same for its whole life, whatever is changed in the meantime */
-    private const SNAPSHOT = ['source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins'];
+    private const SNAPSHOT = ['source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins', 'id_column'];
 
     /** type of the source: core:<name> | custom:<name> */
     protected $source = '';
@@ -79,6 +79,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
     protected $mapping_edited = '';
     /** AA_BIN_* mask as text: the bins the key looks for a stored item in; '' = as the source says */
     protected $key_bins = '';
+    /** the column of the source holding the id of the item, the key in place of key_fields; '' = none */
+    protected $id_column = '';
 
     /** set by factoryFromForm() when the source gave no default mapping */
     private bool $noDefaultMapping = false;
@@ -101,6 +103,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'enabled'      => new AA_Property('enabled', _m('Enabled'), 'string', false, true, 'text'),
             'mapping_edited' => new AA_Property('mapping_edited', _m('Mapping edited'), 'string', false, true, 'text'),
             'key_bins'     => new AA_Property('key_bins', _m('Key looks in'), 'string', false, true, 'text'),
+            'id_column'    => new AA_Property('id_column', _m('Item id column'), 'text', false, true, 'text'),
         ];
     }
 
@@ -946,6 +949,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             self::listOf($snapshot['validate'] ?? '', 'validation'),
             $snapshot['after_stream'] ?? '',
             $snapshot['filter'] ?? '',
+            $snapshot['id_column'] ?? '',
         );
     }
 
@@ -1019,6 +1023,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
         $this->validate     = json_encode($m->validate, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
         $this->after_stream = $m->afterStream;
         $this->filter       = $m->filter;
+        $this->id_column    = $m->idColumn;
     }
 
     public function sourceType(): string

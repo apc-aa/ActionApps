@@ -43,7 +43,7 @@ final class DefinitionTest extends TestCase
     private const PLAIN  = 'custom:definitionplain';
     private const BROKEN = 'custom:definitionbroken';
     private const FIELDS = ['headline........', 'relation........', 'text...........1'];
-    private const HIDDEN = ['settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins'];
+    private const HIDDEN = ['settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins', 'id_column'];
 
     protected function setUp(): void
     {
@@ -250,7 +250,7 @@ final class DefinitionTest extends TestCase
         $before = self::stored($id);
 
         // the form sends three properties - and forged ones, which are ignored
-        $error = self::post($id, 'new prices', self::MAPPED, self::SLICE, ['enabled' => ['0'], 'mapping' => ['{"rows":[]}'], 'store_mode' => ['overwrite'], 'settings' => ['{}'], 'key_bins' => ['31']]);
+        $error = self::post($id, 'new prices', self::MAPPED, self::SLICE, ['enabled' => ['0'], 'mapping' => ['{"rows":[]}'], 'store_mode' => ['overwrite'], 'settings' => ['{}'], 'key_bins' => ['31'], 'id_column' => ['Item ID']]);
 
         self::assertNull($error);
         $after = self::stored($id);
@@ -511,7 +511,7 @@ final class DefinitionTest extends TestCase
 
         $snapshot = Definition::fresh($id)?->snapshot();
 
-        self::assertSame(['slice', 'source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins'], array_keys((array) $snapshot));
+        self::assertSame(['slice', 'source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins', 'id_column'], array_keys((array) $snapshot));
         self::assertSame(self::SLICE, $snapshot['slice'] ?? null);
         foreach (array_slice(array_keys((array) $snapshot), 1) as $property) {
             self::assertSame($stored[$property], $snapshot[$property] ?? null, $property);
@@ -529,6 +529,19 @@ final class DefinitionTest extends TestCase
         self::assertSame('{index:id}', Definition::mappingOf($snapshot)->filter);
         unset($snapshot['filter']);
         self::assertSame('', Definition::mappingOf($snapshot)->filter, 'a run started before the filter existed filters nothing');
+    }
+
+    /** a run of an import keyed by its fields - NSZM, a feed - reads its snapshot as it always did */
+    public function test_mappingOf_runSnapshotOfAKeyedImport_isKeyedAsBefore(): void
+    {
+        $snapshot = (array) Definition::fresh(self::create('prices'))?->snapshot();
+        unset($snapshot['id_column']);
+
+        $mapping = Definition::mappingOf($snapshot);
+
+        self::assertEquals((new \DefinitionMappedSource())->defaultMapping(), $mapping);
+        self::assertSame(json_encode($mapping->keyFields), $mapping->idMode());
+        self::assertFalse($mapping->keyless());
     }
 
     public function test_storeMode_overwriteRefused(): void

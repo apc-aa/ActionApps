@@ -195,6 +195,57 @@ final class MappingEditorTest extends TestCase
         $this->assertStringContainsString('The mapping has no key', DetailConfig::mappingRefusalText('NO_KEY:'));
     }
 
+    /** the form of a mapping keyed by its fields, posted back, keeps the key and finds items by it */
+    public function test_fromPost_keyedPost_isKeyedAsBefore(): void
+    {
+        self::csv();
+
+        $mapping = self::read(self::changed([]));
+
+        $this->assertSame([['relation........'], 'update/insert', '["relation........"]'], [$mapping->keyFields, $mapping->storeMode, $mapping->idMode()]);
+        $this->assertFalse($mapping->keyless());
+    }
+
+    /** the item id from a column is the key: no key field beside it, any store mode */
+    public function test_fromPost_idColumn_isStoredWithoutKeyFields(): void
+    {
+        self::csv();
+        $post = self::changed(['relation........' => ['kind' => 'column', 'col' => 'key']]);
+        $post['keyless']    = 'item';
+        $post['id_column']  = 'Item ID (unpacked_id.....)';
+        $post['store_mode'] = 'update';
+
+        $mapping = self::read($post);
+
+        $this->assertSame([[], 'update', 'Item ID (unpacked_id.....)'], [$mapping->keyFields, $mapping->storeMode, $mapping->idColumn]);
+        $post['store_mode'] = 'insert';
+        $this->assertSame('Item ID (unpacked_id.....)', self::read($post)->idColumn, 'only new items, by their id');
+        $this->assertSame('', self::read(['id_column' => 'Item ID'] + self::changed([]))->idColumn, 'the column counts only with its choice');
+        $this->assertSame(['DEFINITION', ''], self::refusal(['keyless' => 'item', 'id_column' => 'Item ID'] + self::changed([])), 'a key field is still ticked');
+        $this->assertSame(['DEFINITION', ''], self::refusal(['id_column' => ' '] + $post), 'the choice names no column');
+        $this->assertSame(['DEFINITION', ''], self::refusal(['id_column' => "Item\nID"] + $post));
+    }
+
+    /** a source that gives its mapping gives its key too */
+    public function test_fromPost_idColumnOfASourceWithItsMapping_isRefused(): void
+    {
+        $post = ['keyless' => 'item', 'id_column' => 'Item ID'] + self::changed(['relation........' => ['kind' => 'column', 'col' => 'key']]);
+
+        $this->assertSame(['DEFINITION', ''], self::refusal($post));
+        $this->assertStringNotContainsString('name="id_column"', self::form());
+    }
+
+    /** the stored choice shows checked with its column, and the form posted back keeps it */
+    public function test_formHtml_idColumn_isShownAndKept(): void
+    {
+        self::csv('core:csvfile', ['key_fields' => '[]', 'id_column' => 'Item ID (unpacked_id.....)']);
+        $html = self::form();
+
+        $this->assertSame('item', self::checkedValue($html, 'keyless'));
+        $this->assertSame('Item ID (unpacked_id.....)', self::valueOf($html, 'id_column'));
+        $this->assertEquals(self::mapping(), self::read(self::browserPost($html)), 'posted back unchanged');
+    }
+
     /** a source that gives its mapping (feeds, NSZM) is not offered the choice */
     public function test_fromPost_keylessOfASourceWithItsMapping_isRefused(): void
     {

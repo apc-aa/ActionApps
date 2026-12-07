@@ -80,11 +80,20 @@ final class Mapping
         public readonly string $afterStream = '',
         /** expression over a source item; '' or 0 leaves the item out (ParamsGrabber). A template - never built from settings or data */
         public readonly string $filter = '',
+        /** the column of the source holding the id of the item - the key in place of key fields; '' = none */
+        public readonly string $idColumn = '',
     ) {
         self::checkRows($rows);
         self::checkLists($keyFields, $validate);
         if (!in_array($storeMode, self::STORE_MODES, true)) {
             throw self::refused('unknown store mode');
+        }
+        if (!mb_check_encoding($idColumn, 'UTF-8')) {
+            throw self::refused('the id column is not UTF-8 text');
+        }
+        if (($idColumn !== '') && ($keyFields !== [])) {
+            // two keys could point to two items
+            throw self::refused('the item id from a column and key fields');
         }
     }
 
@@ -185,7 +194,7 @@ final class Mapping
             }
             $targets[$row['to']] = true;
         }
-        if (($this->keyFields === []) && !$this->keyless()) {
+        if (($this->keyFields === []) && ($this->idColumn === '') && !$this->keyless()) {
             $problems[] = 'NO_KEY';
         }
         $keys = array_values(array_diff($this->keyFields, array_keys($targets)));
@@ -289,10 +298,10 @@ final class Mapping
         return $problems === ['NO_KEY'];
     }
 
-    /** @return list<string> the columns of the source the rows copy as they are */
+    /** @return list<string> the columns of the source the rows copy as they are, and that of the item id */
     public function copiedColumns(): array
     {
-        $columns = [];
+        $columns = ($this->idColumn === '') ? [] : [$this->idColumn => true];
         foreach ($this->rows as $row) {
             // the name of a transformation is stored in any case, as checkRows() takes it
             if ((strtolower($row['t']) === 'copyfield') && isset($row['p']['field2copy'])) {
@@ -302,17 +311,21 @@ final class Mapping
         return array_map('strval', array_keys($columns));
     }
 
-    /** No key fields and "insert": every item of the source becomes a new item, at every run - a choice
-     *  of its own on the mapping form. Any other store mode without a key is a mapping not written yet. */
+    /** No key - neither key fields nor the item id from a column - and "insert": every item of the source
+     *  becomes a new item, at every run - a choice of its own on the mapping form. Any other store mode
+     *  without a key is a mapping not written yet. */
     public function keyless(): bool
     {
-        return ($this->keyFields === []) && ($this->storeMode === 'insert');
+        return ($this->keyFields === []) && ($this->idColumn === '') && ($this->storeMode === 'insert');
     }
 
-    /** The id mode of the Saver: the item is found by the key fields (Saver reads them as a JSON list);
-     *  without a key (keyless()) each item is new, under the id of its row. */
+    /** The id mode of the Saver: the item is found by the key fields (Saver reads them as a JSON list) or
+     *  by its id in the column idColumn; without a key (keyless()) each item is new, under the id of its row. */
     public function idMode(): string
     {
+        if ($this->idColumn !== '') {
+            return Saver::ID_ITEM;
+        }
         if ($this->keyless()) {
             return Saver::ID_ROW;
         }

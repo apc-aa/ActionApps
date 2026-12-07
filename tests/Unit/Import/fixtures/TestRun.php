@@ -40,6 +40,8 @@ final class TestRun extends Run
     public static array $existing = [];
     /** @var array<string, array<string, list<string>>> item id => field => values the savers read as stored */
     public static array $current = [];
+    /** @var array<string, string> item id => slice the savers' lookup by item id finds it in */
+    public static array $itemSlices = [];
     /** @var list<RecordingSaver> the savers of the jobs, in order */
     public static array $savers = [];
     /** @var list<int> the bins of each key lookup of the savers, in order */
@@ -70,6 +72,7 @@ final class TestRun extends Run
         self::$source    = null;
         self::$existing  = [];
         self::$current   = [];
+        self::$itemSlices = [];
         self::$savers    = [];
         self::$keyBins   = [];
         self::$budgets   = [];
@@ -128,6 +131,7 @@ final class TestRun extends Run
         };
         $saver->existing     = self::$existing;
         $saver->current      = self::$current;
+        $saver->itemSlices   = self::$itemSlices + array_fill_keys(array_merge([], ...array_map(static fn(RecordingSaver $s): array => $s->storedIds(), self::$savers)), $this->targetSlice());
         $saver->storedBefore = array_merge([], ...array_map(static fn(RecordingSaver $s): array => $s->storedIds(), self::$savers));
         self::$savers[]  = $saver;
         return $saver;

@@ -26,6 +26,7 @@ namespace {
 namespace Tests\Unit\IO {
 
     use AA;
+    use AA\Import\Mapping;
     use AA\IO\Saver;
     use AA\IO\SourceRefused;
     use AA\IO\SourceUnavailable;
@@ -523,6 +524,22 @@ namespace Tests\Unit\IO {
             $this->assertNotSame(self::ITEM3, $saver->newIds()[0]);
         }
 
+        /** an import with key fields finds the item by them alone - a column of the source holding an item id
+         *  is only data, whatever item it names */
+        public function test_keyFields_aColumnWithAnItemId_isNotTheKey(): void
+        {
+            $rows  = [$this->item('', ['relation........' => 'known', 'Item ID (unpacked_id.....)' => self::ITEM1]), $this->item('', ['relation........' => 'unknown', 'Item ID (unpacked_id.....)' => self::ITEM2])];
+            $saver = (new RecordingSaver(new ArrayGrabber($rows), null, self::SLICE, 'update/insert', '["relation........"]'))->setImportMode();
+            $saver->existing = ['known' => self::ITEM3];
+
+            $this->assertSame([2, 0], $saver->run());
+
+            $ids = $saver->storedIds();
+            $this->assertSame(self::ITEM3, $ids[0]);
+            $this->assertNotContains($ids[1], [self::ITEM1, self::ITEM2, self::ITEM3]);
+            $this->assertSame(['new' => 1, 'updated' => 1, 'same' => 0, 'skipped' => 0, 'errors' => 0], $saver->counts());
+        }
+
         // ------------------------------------------------------------ an import without a key
 
         /** @return list<ItemContent> $count items as a CSV file gives them: no id, nothing to find them by */
@@ -584,6 +601,177 @@ namespace Tests\Unit\IO {
         public function test_rowIds_withoutSeed_refused(): void
         {
             $saver = (new RecordingSaver(new ArrayGrabber($this->rows(1)), null, self::SLICE, 'insert', Saver::ID_ROW))->setImportMode();
+
+            $this->expectException(\LogicException::class);
+            $saver->run();
+        }
+
+        // ------------------------------------------------------------ the item id from a column is the key
+
+        private const ID_COLUMN = 'Item ID (unpacked_id.....)';
+        private const OTHER     = '6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c';
+
+        /** a row of an exported file: the id of its item in a column, beside the fields */
+        private function idRow(string $id, string $headline = 'Edited'): ItemContent
+        {
+            return $this->item('', [self::ID_COLUMN => $id, 'headline........' => $headline]);
+        }
+
+        /** @param list<ItemContent> $rows */
+        private function byItemId(array $rows, string $mode = 'update/insert'): RecordingSaver
+        {
+            return (new RecordingSaver(new ArrayGrabber($rows), null, self::SLICE, $mode, Saver::ID_ITEM))->setImportMode()->setIdColumn(self::ID_COLUMN);
+        }
+
+        public function test_itemId_found_isUpdated(): void
+        {
+            $saver = $this->byItemId([$this->idRow(self::ITEM1)]);
+            $saver->itemSlices = [self::ITEM1 => self::SLICE];
+
+            $this->assertSame([1, 0], $saver->run());
+
+            $this->assertSame([[self::ITEM1, 'update/insert']], array_map(static fn(array $s): array => [$s['id'], $s['mode']], $saver->stored));
+            $this->assertSame(['new' => 0, 'updated' => 1, 'same' => 0, 'skipped' => 0, 'errors' => 0], $saver->counts());
+            $this->assertSame([self::ITEM1], $saver->updatedIds());
+            $this->assertSame([self::ITEM1], $saver->idLookups);
+            $this->assertSame([], $saver->lookups, 'no key fields to look by');
+
+            $insertOnly = $this->byItemId([$this->idRow(self::ITEM1)], 'insert');
+            $insertOnly->itemSlices = [self::ITEM1 => self::SLICE];
+            $this->assertSame([0, 0], $insertOnly->run());
+            $this->assertSame([[], 1], [$insertOnly->stored, $insertOnly->counts()['skipped']], 'only new items are inserted');
+        }
+
+        /** the id is exact: the bins the key looks in do not hide an item waiting in holding */
+        public function test_itemId_foundInHoldingBin_isUpdated(): void
+        {
+            $saver = $this->byItemId([$this->idRow(self::ITEM1)])->setKeyBins(AA_BIN_ACTIVE);
+            $saver->itemSlices = [self::ITEM1 => self::SLICE];
+
+            $this->assertSame([1, 0], $saver->run());
+
+            $this->assertSame([self::ITEM1], $saver->storedIds());
+            $this->assertSame(1, $saver->counts()['updated']);
+        }
+
+        /** a row whose item was moved to the Trash meanwhile updates it - the row does not say where it
+         *  belongs, so it stays in the Trash; it cannot be inserted again under its id anyway */
+        public function test_itemId_foundInTrash_isUpdatedAndStaysInTrash(): void
+        {
+            $saver = $this->byItemId([$this->idRow(self::ITEM1)])->setKeyBins(AA_BIN_ALL & ~AA_BIN_TRASH);
+            $saver->itemSlices = [self::ITEM1 => self::SLICE];
+
+            $this->assertSame([1, 0], $saver->run());
+
+            $this->assertSame([[self::ITEM1, 'update/insert']], array_map(static fn(array $s): array => [$s['id'], $s['mode']], $saver->stored));
+            $this->assertArrayNotHasKey('status_code.....', $saver->stored[0]['content']->getContent(), 'the bin is not set');
+            $this->assertSame(['new' => 0, 'updated' => 1, 'same' => 0, 'skipped' => 0, 'errors' => 0], $saver->counts());
+        }
+
+        public function test_itemId_notFound_isInsertedWithIt(): void
+        {
+            $saver = $this->byItemId([$this->idRow(self::ITEM1)]);
+
+            $this->assertSame([1, 0], $saver->run());
+
+            $this->assertSame([self::ITEM1], $saver->storedIds());
+            $this->assertSame([self::ITEM1], $saver->newIds());
+            $this->assertSame(['new' => 1, 'updated' => 0, 'same' => 0, 'skipped' => 0, 'errors' => 0], $saver->counts());
+        }
+
+        public function test_itemId_notFound_updateOnly_isSkipped(): void
+        {
+            $saver = $this->byItemId([$this->idRow(self::ITEM1)], 'update');
+
+            $this->assertSame([0, 0], $saver->run());
+
+            $this->assertSame([], $saver->stored);
+            $this->assertSame(['new' => 0, 'updated' => 0, 'same' => 0, 'skipped' => 1, 'errors' => 0], $saver->counts());
+        }
+
+        /** @return iterable<string, array{string}> ids new_id() never gives: packed, they would end the
+         *          string, be a quote or a space MySQL trims */
+        public static function idsBreakingTheIdRule(): iterable
+        {
+            yield '00' => ['1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a00'];
+            yield '27' => ['1a1a1a1a1a1a1a1a1a1a1a1a1a1a271a'];
+            yield '20 at the end' => ['1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a20'];
+        }
+
+        /** such an id is not inserted - but an item stored under it (a marked id) is updated */
+        #[DataProvider('idsBreakingTheIdRule')]
+        public function test_itemId_notFoundBreakingTheIdRule_isBadId(string $id): void
+        {
+            $saver = $this->byItemId([$this->idRow($id)]);
+
+            $this->assertSame([0, 1], $saver->run());
+
+            $this->assertSame([], $saver->stored);
+            $this->assertSame('BAD_ID', $saver->errors()[0]['code'] ?? null);
+            $this->assertSame(1, $saver->counts()['errors']);
+
+            $found = $this->byItemId([$this->idRow($id)]);
+            $found->itemSlices = [$id => self::SLICE];
+            $this->assertSame([1, 0], $found->run());
+            $this->assertSame([$id], $found->storedIds());
+        }
+
+        /** an item of another slice is never moved here, whatever the store mode */
+        public function test_itemId_ofAnotherSlice_isForeignError(): void
+        {
+            foreach (Mapping::STORE_MODES as $mode) {
+                $saver = $this->byItemId([$this->idRow(self::ITEM1)], $mode);
+                $saver->itemSlices = [self::ITEM1 => self::OTHER];
+
+                $this->assertSame([0, 1], $saver->run(), $mode);
+
+                $this->assertSame([], $saver->stored, $mode);
+                $this->assertSame(['new' => 0, 'updated' => 0, 'same' => 0, 'skipped' => 0, 'errors' => 1], $saver->counts(), $mode);
+                $this->assertSame('FOREIGN', $saver->errors()[0]['code']);
+                $this->assertStringContainsString(self::ITEM1, $saver->errors()[0]['msg']);
+                $this->assertStringNotContainsString(self::OTHER, $saver->errors()[0]['msg'], 'the other slice is not named');
+            }
+        }
+
+        /** @return iterable<string, array{string}> */
+        public static function notIds(): iterable
+        {
+            yield 'empty'       => [''];
+            yield 'text'        => ['abc'];
+            yield 'short id'    => ['123'];
+            yield 'too long'    => [self::ITEM1 . 'a'];
+            yield 'not hex'     => [str_repeat('g', 32)];
+            yield 'inner space' => ['1a1a1a1a1a1a1a1a 1a1a1a1a1a1a1a1'];
+        }
+
+        #[DataProvider('notIds')]
+        public function test_itemId_notAnId_isBadIdError(string $value): void
+        {
+            $saver = $this->byItemId([$this->idRow($value)]);
+
+            $this->assertSame([0, 1], $saver->run());
+
+            $this->assertSame([], $saver->stored);
+            $this->assertSame([], $saver->idLookups, 'nothing to look up');
+            $this->assertSame('BAD_ID', $saver->errors()[0]['code'] ?? null);
+        }
+
+        /** Excel or a hand may change the case of an id or pad it */
+        public function test_itemId_upperCaseAndSpaces_areNormalized(): void
+        {
+            $saver = $this->byItemId([$this->idRow(' ' . strtoupper(self::ITEM1) . "\t")]);
+            $saver->itemSlices = [self::ITEM1 => self::SLICE];
+
+            $this->assertSame([1, 0], $saver->run());
+
+            $this->assertSame([self::ITEM1], $saver->idLookups);
+            $this->assertSame([self::ITEM1], $saver->storedIds());
+        }
+
+        /** without the column every row would be an error of its item */
+        public function test_itemId_withoutIdColumn_refused(): void
+        {
+            $saver = (new RecordingSaver(new ArrayGrabber([$this->idRow(self::ITEM1)]), null, self::SLICE, 'update/insert', Saver::ID_ITEM))->setImportMode();
 
             $this->expectException(\LogicException::class);
             $saver->run();

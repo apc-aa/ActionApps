@@ -41,6 +41,18 @@ class RecordingSaver extends Saver
     /** @var list<string> ids of items in the database before the run - stored by an earlier saver */
     public array $storedBefore = [];
 
+    /** @var array<string, string> long id => the slice of the stored item - in whatever bin; an id not listed is no item */
+    public array $itemSlices = [];
+
+    /** @var list<string> the ids looked up by itemSlice(), in order */
+    public array $idLookups = [];
+
+    protected function itemSlice(string $id): ?string
+    {
+        $this->idLookups[] = $id;
+        return $this->itemSlices[$id] ?? null;
+    }
+
     protected function findByKey(AA_Set $set): zids
     {
         $key             = array_map(static fn(array $cond): string => (string) $cond['value'], $set->getConds());
