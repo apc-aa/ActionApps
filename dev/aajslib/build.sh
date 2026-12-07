@@ -44,8 +44,9 @@ trap 'rm -rf "$tmp"' EXIT
 
 if [ "${1:-}" = prototype ]; then
     # no -c -m: Prototype finds $super by the name of the argument
+    # --comments: the licences ask for their notice (the head of each library) to stay in copies
     "${uglify[@]}" "$js/prototype/prototype.js" "$js/prototype/prototip.js" "$js/prototype/control.tabs.js" \
-        "$here/prototype-ext.js" -o "$tmp/bundle.min.js"
+        "$here/prototype-ext.js" --comments '/copyright|licen[cs]e/i' -o "$tmp/bundle.min.js"
 else
     cp "$bundle" "$tmp/bundle.min.js"
 fi

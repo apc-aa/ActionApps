@@ -12,7 +12,7 @@ Contains:
 
 /* Form.Element.setValue("fieldname/id","valueToSet") */
 Form.Element.setValue = function(element,newValue) {
-    element_id = element;
+    var element_id = element;
     element = $(element);
     if (!element){element = document.getElementsByName(element_id)[0];}
     if (!element){return false;}
@@ -36,7 +36,7 @@ Form.Element.SetSerializers = {
   },
 
   inputSelector: function(element,newValue) {
-    fields = document.getElementsByName(element.name);
+    var fields = document.getElementsByName(element.name);
     for (var i=0;i<fields.length;i++){
       if (fields[i].value == newValue){
         fields[i].checked = true;
@@ -88,7 +88,8 @@ Form.Element.SetSerializers = {
   }
 
   Event.simulate = function(element, eventName) {
-    var options = Object.extend(defaultOptions, arguments[2] || { });
+    // a copy: the options of one call must not stay for the next ones
+    var options = Object.extend(Object.clone(defaultOptions), arguments[2] || { });
     var oEvent, eventType = null;
 
     element = $(element);
