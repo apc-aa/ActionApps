@@ -73,7 +73,7 @@ class Saver implements AA\Later\LaterInterface
     /** store-policy - how to store - by_grabber | update | update_silent | update/insert | add | overwrite | insert_as_new | insert_new | insert | insert_if_new */
     protected string $store_mode;
 
-    /** id-policy    - how to construct id - old | new | combined | ["<field_id.......1>",...] */
+    /** id-policy    - how to construct id - old | new | combined | none | row | ["<field_id.......1>",...] */
     protected string $id_mode;
 
     /** how to deal with errors LOG | STRICT */
@@ -150,8 +150,15 @@ class Saver implements AA\Later\LaterInterface
     /** @var array<string, list<string>> key field => the source fields its transformation reads */
     private array $key_reads = [];
 
+    /** what the ids of the id mode ID_ROW come from: see setRowSeed() */
+    private ?string $row_seed = null;
+    private int $row_base = 0;
+
     /** id mode of a dry run of an import whose mapping has no key yet: every item is skipped */
     public const ID_NONE = 'none';
+
+    /** id mode of an import without a key: every item is a new one, its id given by its place (setRowSeed()) */
+    public const ID_ROW = 'row';
 
     private const NO_COUNTS = ['new' => 0, 'updated' => 0, 'same' => 0, 'skipped' => 0, 'errors' => 0];
 
@@ -233,6 +240,17 @@ class Saver implements AA\Later\LaterInterface
     public function setImportMode(bool $on = true): static
     {
         $this->import_mode = $on;
+        return $this;
+    }
+
+    /** The id of the n-th item (from 0) run() takes in the id mode ID_ROW is string2id("$seed:" . ($base + n)).
+     *  The same seed and base give the same ids, so a step run again - over a source that has not changed -
+     *  finds the items it stored before and does not store them twice; $base is the place of the first item
+     *  in the source, so the next step goes on with ids of its own. */
+    public function setRowSeed(string $seed, int $base): static
+    {
+        $this->row_seed = $seed;
+        $this->row_base = $base;
         return $this;
     }
 
@@ -469,6 +487,10 @@ class Saver implements AA\Later\LaterInterface
                     $this->tally('skipped', 'NO_KEY');
                     continue 2;
 
+                case self::ID_ROW:
+                    $new_item_id = $this->rowId($taken);
+                    break;
+
                     // ["relation.......1","year............"]
                 default:
                     // should be allowed just to slice admins (for security reasons)
@@ -578,9 +600,11 @@ class Saver implements AA\Later\LaterInterface
             $this->_updated_slices[$content4id->getOwnerId()] = true;
 
             if ($fire) {
+                // stored by a step that died before it could count it: counted now, not stored twice
+                $again = ($id_mode === self::ID_ROW) && $this->isStored($new_item_id);
                 // id_mode - overwrite or insert_if_new
                 // (the $new_item_id should not be changed by storeItem)
-                if (!($new_item_id = $this->store($content4id, $store_mode, $this->import_mode ? [false] : []))) {     // invalidatecache, feed
+                if (!$again && !($new_item_id = $this->store($content4id, $store_mode, $this->import_mode ? [false] : []))) {     // invalidatecache, feed
                     // AA\IO\Saver->run(): storeItem failed or skiped duplicate:
                     $err_count++;
                     $this->itemError('STORE', $taken, $key_desc, 'AA\IO\Saver->run(): storeItem failed or skipped duplicate: ' . ItemContent::lastErrMsg());
@@ -595,7 +619,7 @@ class Saver implements AA\Later\LaterInterface
                     $ok_count++;
 
                     // Update relation table to show where came from
-                    if ($old_item_id && $new_item_id != $old_item_id) {
+                    if (!$again && $old_item_id && $new_item_id != $old_item_id) {
                         AddRelationFeed($new_item_id, $old_item_id, REL_FLAG_SOURCE);
                     }
                 }
@@ -897,6 +921,22 @@ class Saver implements AA\Later\LaterInterface
     protected function findByKey(AA_Set $set): zids
     {
         return $set->query(null, 1);
+    }
+
+    /** the id of the $taken-th item of run() (from 1) in the id mode ID_ROW */
+    private function rowId(int $taken): string
+    {
+        if ($this->row_seed === null) {
+            // a random id would store the items of a step run again twice
+            throw new \LogicException('Saver: the id mode row needs setRowSeed()');
+        }
+        return string2id($this->row_seed . ':' . ($this->row_base + $taken - 1));
+    }
+
+    /** whether an item of id $id is stored - in any slice: an id of ID_ROW belongs to its run alone */
+    protected function isStored(string $id): bool
+    {
+        return itemIsDuplicate($id);
     }
 
     /** Stores the item

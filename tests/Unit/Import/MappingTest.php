@@ -29,6 +29,7 @@ namespace {
 namespace Tests\Unit\Import {
 
     use AA\Import\Mapping;
+    use AA\IO\Saver;
     use AA\IO\SourceRefused;
     use AA_Field;
     use AA_Transformation_Exactvalues;
@@ -473,12 +474,11 @@ namespace Tests\Unit\Import {
             $this->assertRefused('DEFINITION', static fn() => $mapping->forJob([], self::SLICE));
         }
 
-        /** @return iterable<string, array{string, list<string>}> */
+        /** @return iterable<string, array{string, list<string>}> "insert" without a key is keyless() */
         public static function storeModesWithoutKey(): iterable
         {
             yield 'update/insert' => ['update/insert', ['NO_KEY']];
             yield 'update'        => ['update', ['NO_KEY']];
-            yield 'insert'        => ['insert', ['NO_KEY']];
         }
 
         /** @param list<string> $expected */
@@ -495,6 +495,23 @@ namespace Tests\Unit\Import {
             $mapping = new Mapping([self::row('relation........')], ['relation........', 'publish_date....'], 'update');
 
             self::assertSame('["relation........","publish_date...."]', $mapping->idMode());
+        }
+
+        /** no key and "insert" is a choice of its own: every item of the source a new item */
+        public function test_problems_keylessInsert_isFine(): void
+        {
+            $keyless = new Mapping([self::row('relation........')], [], 'insert');
+
+            self::assertSame([], $keyless->problems(self::SLICE));
+            self::assertSame([], $keyless->runProblems(self::SLICE, true));
+            self::assertTrue($keyless->keyless());
+            self::assertFalse((new Mapping([self::row('relation........')], [], 'update/insert'))->keyless(), 'a mapping not written yet');
+            self::assertFalse((new Mapping([self::row('relation........')], ['relation........'], 'insert'))->keyless());
+        }
+
+        public function test_idMode_keyless_isRow(): void
+        {
+            self::assertSame(Saver::ID_ROW, (new Mapping([self::row('relation........')], [], 'insert'))->idMode());
         }
 
         /** "[]" would let the Saver match any item of the slice */

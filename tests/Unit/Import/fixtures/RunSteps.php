@@ -68,6 +68,12 @@ trait RunSteps
                 'content_edit'      => 0,
                 'html_default'      => 0,
                 'multiple'          => 0,
+                // read when an item is completed for insert
+                'required'          => 0,
+                'input_help'        => '',
+                'input_morehlp'     => '',
+                'html_show'         => 0,
+                'input_default'     => '',
             ]), self::FIELDS);
             $slice->setFields(new FakeFields($slice_id, $fields));
         }

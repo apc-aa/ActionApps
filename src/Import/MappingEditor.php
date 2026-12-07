@@ -58,7 +58,7 @@ final class MappingEditor
     /** what the form posts besides the rows - the only keys a refused post is kept with; with the
      *  hash of the mapping it was made from, so the form shown again cannot undo a change saved meanwhile,
      *  and STALE once a save was refused so - the form keeps showing what is saved until it saves */
-    private const POSTED = ['m', 'stored', 'store_mode', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add', self::STALE];
+    private const POSTED = ['m', 'stored', 'keyless', 'store_mode', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add', self::STALE];
 
     /** the input a form shown after a stale save carries */
     public const STALE = 'stale';
@@ -157,7 +157,8 @@ final class MappingEditor
      *                       offer, a stored row of a field missing from the post, or keep without a stored
      *                       row; NO_COLUMN for a column row that names none; TOO_LONG for rows
      *                       the definition could not read back; NOT_UTF8 or NOT_BMP (checkTexts()) with the
-     *                       input as the message
+     *                       input as the message; NO_KEY for "insert" with no key ticked and rows without
+     *                       a key not chosen - only that choice makes an import add every row
      */
     public function fromPost(array $post, Mapping $stored): array
     {
@@ -188,7 +189,17 @@ final class MappingEditor
                 }
             }
         }
-        $mapping = new Mapping($rows, $this->keysOf($posted, $stored->keyFields), self::storeModeOf($post), self::validateOf($post), self::textOf($post, 'after_stream'), self::textOf($post, 'filter'));
+        $keys    = $this->keysOf($posted, $stored->keyFields);
+        $mode    = self::storeModeOf($post);
+        $keyless = $this->keylessOf($post, $stored);
+        if ($keyless && ($keys !== [])) {
+            throw self::bad('rows without a key, yet a key field');
+        }
+        if (!$keyless && ($keys === []) && ($mode === 'insert')) {
+            // the Mapping takes this shape for rows without a key
+            throw new SourceRefused('NO_KEY', 'Mapping form: no key');
+        }
+        $mapping = new Mapping($rows, $keys, $keyless ? 'insert' : $mode, self::validateOf($post), self::textOf($post, 'after_stream'), self::textOf($post, 'filter'));
         try {
             // the definition reads its rows back only up to a size - one it cannot read stops the import
             Mapping::fromJson($mapping->toJson());
@@ -316,6 +327,23 @@ final class MappingEditor
             }
         }
         return $keys;
+    }
+
+    /** the post chose rows without a key - every row a new item (Mapping::keyless()) */
+    private function keylessOf(array $post, Mapping $stored): bool
+    {
+        $choice = $post['keyless'] ?? '';
+        if (!in_array($choice, ['', '1'], true) || (($choice === '1') && !$this->offersKeyless($stored))) {
+            throw self::bad('a choice of the key the form does not offer');
+        }
+        return $choice === '1';
+    }
+
+    /** Rows without a key are a choice for a source whose mapping is made on this page - a CSV file - and
+     *  for a mapping that has it already; the source of another one gives the key itself. */
+    private function offersKeyless(Mapping $mapping): bool
+    {
+        return Definition::sourceMappingByHand($this->def->sourceType()) || $mapping->keyless();
     }
 
     private static function storeModeOf(array $post): string
@@ -786,7 +814,11 @@ final class MappingEditor
         $code  = static fn(string $text): string => ($text === '') ? '—' : '<code>' . safe($text) . '</code>';
         $saved = static fn(bool $differs, string $html): string => ($stale && $differs) ? self::savedHtml($html) : '';
         $storedBins = (string) array_search($this->storedBins(), $choices, true);
+        $keyed   = ['' => _m('The fields ticked in "Key" tell an item that is already in the slice'), '1' => _m('The rows have no key - every row is added as a new item')];
+        $keyless = $text('keyless', $mapping->keyless() ? '1' : '');
+        $storedKeyless = $mapping->keyless() ? '1' : '';
         $notes = [
+            'keyless'  => $saved($keyless !== $storedKeyless, safe($keyed[$storedKeyless])),
             'mode'     => $saved($mode !== $mapping->storeMode, safe($modes[$mapping->storeMode] ?? $mapping->storeMode)),
             'bins'     => $saved($bins !== $storedBins, safe($labels[$storedBins] ?? '')),
             'filter'   => $saved(self::lines($filter) !== self::lines($mapping->filter), $code($mapping->filter)),
@@ -794,7 +826,11 @@ final class MappingEditor
             'after'    => $saved(self::lines($after) !== self::lines($mapping->afterStream), $code($mapping->afterStream)),
         ];
         $open = ($filter !== '') || ($after !== '') || ($validate !== []) || ($notes['filter'] . $notes['validate'] . $notes['after'] !== '');
+        // a file at an address is read again by each step: it may change while the import runs
+        $changes = Definition::sourceUploadable($this->def->sourceType()) ? '' : ' ' . _m('If the file changes while the import runs, some rows may be added twice or left out.');
         return '<div class="aa-import-mapopts">'
+            . ($this->offersKeyless($mapping) ? '<fieldset><legend>' . _m('Key') . '</legend>' . $radios('keyless', $keyed, $keyless)
+                . '<small>' . _m('Without a key, every run, a planned one too, adds all the rows again.') . $changes . '</small>' . $notes['keyless'] . '</fieldset>' : '')
             . '<fieldset><legend>' . _m('An item that is already in the slice') . '</legend>' . $radios('store_mode', $modes, $mode) . $notes['mode'] . '</fieldset>'
             . '<fieldset><legend>' . _m('Where the import looks for it') . '</legend>' . $radios('key_bins', array_intersect_key($labels, $choices), $bins) . $notes['bins'] . '</fieldset>'
             . '</div>'

@@ -1678,6 +1678,25 @@ final class ServiceTest extends TestCase
         $this->assertSame($before, TableDb::$tables);
     }
 
+    /** The default of a source that gives no mapping has no key either: a reset does not store it, and an
+     *  import holding it (a source of a mapping by hand) does not start - neither becomes an import that
+     *  adds every item of the source at each run. */
+    public function test_resetMapping_defaultWithoutKey_staysRefusedForARun(): void
+    {
+        $def    = self::definition();
+        $before = TableDb::$tables;
+        \ServiceSource::$mapping = new Mapping([]);
+
+        $r = Service::resetMapping($def, AuthGetUid());
+
+        $this->assertSame(['MAPPING', ['NO_KEY']], [$r->code, Mapping::splitProblems($r->detail)]);
+        $this->assertSame($before, TableDb::$tables);
+        $bare = self::definition(['mapping' => (new Mapping([]))->toJson(), 'key_fields' => '[]'], self::SIBLING);
+        $this->assertSame(['NO_KEY'], Definition::mappingOf($bare->snapshot())->runProblems(self::SLICE, true), 'refused for its key alone');
+        $s = Service::start($bare, 'run', [], 'manual', AuthGetUid());
+        $this->assertSame(['invalid', 'DEFINITION'], [$s->code, $s->reason]);
+    }
+
     public function test_resetMapping_definitionOfAnotherSliceRefused(): void
     {
         self::definition();

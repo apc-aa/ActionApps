@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AA\Import;
 
 use AA;
+use AA\IO\Saver;
 use AA\IO\SourceRefused;
 use AA_Field;
 use AA_Slice;
@@ -36,7 +37,7 @@ final class Mapping
     /**
      * Without "overwrite" - it drops the fields the import does not fill - and "insert_if_new": it has
      * no key, so a repeated run counts every stored item as an error and a source without item ids
-     * stores only its first item ("insert" with key fields stores only what is new).
+     * stores only its first item ("insert" with key fields stores only what is new; without them, see keyless()).
      */
     public const STORE_MODES = ['update/insert', 'update', 'insert'];
 
@@ -184,7 +185,7 @@ final class Mapping
             }
             $targets[$row['to']] = true;
         }
-        if ($this->keyFields === []) {
+        if (($this->keyFields === []) && !$this->keyless()) {
             $problems[] = 'NO_KEY';
         }
         $keys = array_values(array_diff($this->keyFields, array_keys($targets)));
@@ -301,9 +302,20 @@ final class Mapping
         return array_map('strval', array_keys($columns));
     }
 
-    /** The id mode of the Saver: the item is found by the key fields (Saver reads them as a JSON list). */
+    /** No key fields and "insert": every item of the source becomes a new item, at every run - a choice
+     *  of its own on the mapping form. Any other store mode without a key is a mapping not written yet. */
+    public function keyless(): bool
+    {
+        return ($this->keyFields === []) && ($this->storeMode === 'insert');
+    }
+
+    /** The id mode of the Saver: the item is found by the key fields (Saver reads them as a JSON list);
+     *  without a key (keyless()) each item is new, under the id of its row. */
     public function idMode(): string
     {
+        if ($this->keyless()) {
+            return Saver::ID_ROW;
+        }
         if ($this->keyFields === []) {
             // "[]" would match every item of the slice
             throw self::refused('the store mode needs key fields');

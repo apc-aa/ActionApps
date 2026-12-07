@@ -523,6 +523,72 @@ namespace Tests\Unit\IO {
             $this->assertNotSame(self::ITEM3, $saver->newIds()[0]);
         }
 
+        // ------------------------------------------------------------ an import without a key
+
+        /** @return list<ItemContent> $count items as a CSV file gives them: no id, nothing to find them by */
+        private function rows(int $count): array
+        {
+            return array_map(fn(int $n): ItemContent => $this->item('', ['relation........' => "row $n"]), ($count > 0) ? range(1, $count) : []);
+        }
+
+        private function keyless(int $count, string $seed, int $base): RecordingSaver
+        {
+            return (new RecordingSaver(new ArrayGrabber($this->rows($count)), null, self::SLICE, 'insert', Saver::ID_ROW))->setImportMode()->setRowSeed($seed, $base);
+        }
+
+        /** @return list<string> the ids a keyless import of $count rows from row $base stores them under */
+        private function rowIds(int $count, string $seed, int $base = 0): array
+        {
+            $saver = $this->keyless($count, $seed, $base);
+            $saver->run();
+            return $saver->storedIds();
+        }
+
+        /** the id of a row comes from the seed and its place: a step run again stores the rows under the same ids */
+        public function test_rowIds_sameSeedAndRow_sameId(): void
+        {
+            $ids = $this->rowIds(3, 'run-1');
+
+            $this->assertSame($ids, $this->rowIds(3, 'run-1'));
+            $this->assertCount(3, array_unique($ids));
+            $this->assertSame([true, true, true], array_map('is_long_id', $ids));
+            $this->assertSame([], array_intersect($ids, $this->rowIds(3, 'run-2')), 'another run adds its own items');
+        }
+
+        /** the next step starts at its offset: its rows get the ids they would get in one long step */
+        public function test_rowIds_nextStepContinuesWithoutClash(): void
+        {
+            $whole = $this->rowIds(5, 'run-1');
+
+            $this->assertSame($whole, [...$this->rowIds(3, 'run-1'), ...$this->rowIds(2, 'run-1', 3)]);
+        }
+
+        /** a row whose id is in the database already was stored by a step that died before it was counted:
+         *  counted as new, not stored again */
+        public function test_rowIds_storedAlready_countedNewNotStoredAgain(): void
+        {
+            $ids   = $this->rowIds(3, 'run-1');
+            $saver = $this->keyless(3, 'run-1', 0);
+            $saver->storedBefore = array_slice($ids, 0, 2);
+
+            $this->assertSame([3, 0], $saver->run());
+
+            $this->assertSame([$ids[2]], $saver->storedIds());
+            $this->assertSame(['new' => 3, 'updated' => 0, 'same' => 0, 'skipped' => 0, 'errors' => 0], $saver->counts());
+            $this->assertSame($ids, $saver->newIds());
+            $this->assertSame([self::SLICE], $saver->changedModules());
+            $this->assertSame([], $saver->lookups, 'no key to look by');
+        }
+
+        /** without a seed a row would get a random id - a step run again would store it twice */
+        public function test_rowIds_withoutSeed_refused(): void
+        {
+            $saver = (new RecordingSaver(new ArrayGrabber($this->rows(1)), null, self::SLICE, 'insert', Saver::ID_ROW))->setImportMode();
+
+            $this->expectException(\LogicException::class);
+            $saver->run();
+        }
+
         public function test_importMode_dryRunCountsToo(): void
         {
             $saver = (new RecordingSaver(new ArrayGrabber($this->keyed(['known', 'unknown'])), null, self::SLICE, 'update/insert', '["relation........"]'))->setImportMode();

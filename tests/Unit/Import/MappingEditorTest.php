@@ -151,6 +151,95 @@ final class MappingEditorTest extends TestCase
         $this->assertSame(2, preg_match_all('~<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr"[^>]*>(<span>Split by</span> <input type="text" name="m\[headline\.{8}\]\[delim\]"|<input type="checkbox" name="m\[headline\.{8}\]\[flag\]")~', $html));
     }
 
+    // ------------------------------------------------------------ rows without a key
+
+    /** a definition of the CSV source $source - its mapping is made on this page - with its stored mapping */
+    private static function csv(string $source = 'core:csvfile', array $props = []): void
+    {
+        self::definition($props + ['source' => $source]);
+    }
+
+    public function test_fromPost_keyless_isInsertWithoutKeys(): void
+    {
+        self::csv();
+        $post = self::changed(['relation........' => ['kind' => 'column', 'col' => 'key']]);
+        $post['keyless']    = '1';
+        $post['store_mode'] = 'update/insert';
+
+        $mapping = self::read($post);
+
+        $this->assertSame([[], 'insert'], [$mapping->keyFields, $mapping->storeMode], 'the choice stores "insert" whatever mode is ticked');
+        $this->assertTrue($mapping->keyless());
+    }
+
+    public function test_fromPost_keylessWithAKeyTicked_isRefused(): void
+    {
+        self::csv();
+        $post = self::changed([]);
+        $post['keyless'] = '1';
+
+        $this->assertSame(['DEFINITION', ''], self::refusal($post), 'the key of the stored mapping is still ticked');
+        $this->assertSame(['DEFINITION', ''], self::refusal(['keyless' => 'yes'] + self::changed(['relation........' => ['kind' => 'column', 'col' => 'key']])));
+    }
+
+    /** no key ticked and the choice not made: the form never makes an import that adds every row - also
+     *  when "Only insert new items" is ticked */
+    public function test_fromPost_noKeyWithoutTheChoice_isNoKey(): void
+    {
+        self::csv();
+        $post = self::changed(['relation........' => ['kind' => 'column', 'col' => 'key']]);
+
+        $this->assertSame(['NO_KEY'], self::read($post)->problems(self::SLICE), 'as before');
+        $post['store_mode'] = 'insert';
+        $this->assertSame(['NO_KEY', ''], self::refusal($post));
+        $this->assertStringContainsString('The mapping has no key', DetailConfig::mappingRefusalText('NO_KEY:'));
+    }
+
+    /** a source that gives its mapping (feeds, NSZM) is not offered the choice */
+    public function test_fromPost_keylessOfASourceWithItsMapping_isRefused(): void
+    {
+        $post = self::changed(['relation........' => ['kind' => 'column', 'col' => 'key']]);
+        $post['keyless'] = '1';
+
+        $this->assertSame(['DEFINITION', ''], self::refusal($post));
+        $this->assertStringNotContainsString('name="keyless"', self::form());
+    }
+
+    public function test_formHtml_keyless_saysEveryRunAddsAllRows(): void
+    {
+        self::csv();
+        $html = self::form();
+        $this->assertSame('', self::checkedValue($html, 'keyless'), 'a mapping with a key');
+
+        self::csv('core:csvfile', ['key_fields' => '[]', 'store_mode' => 'insert']);
+        $html = self::form();
+
+        $this->assertSame('1', self::checkedValue($html, 'keyless'), 'the stored choice');
+        $this->assertStringContainsString('Without a key, every run, a planned one too, adds all the rows again.', self::text($html));
+        $this->assertStringNotContainsString('may be added twice', self::text($html), 'an uploaded file does not change during a run');
+        $this->assertTrue(self::read(self::browserPost($html))->keyless(), 'posted back unchanged');
+        $this->assertSame('', self::checkedValue(self::editor()->formHtml(self::mapping(), 'h', 1, ['keyless' => '', 'store_mode' => 'insert', 'm' => []]), 'keyless'), 'a post shown again keeps what was chosen');
+    }
+
+    /** a file at an address may change while the run goes on - the rows read before and after the change may differ */
+    public function test_formHtml_keylessOfANetworkSource_warnsOfChanges(): void
+    {
+        self::csv('core:csvurl');
+
+        $this->assertStringContainsString('If the file changes while the import runs, some rows may be added twice or left out.', self::text(self::form()));
+    }
+
+    /** @return ?string the value of the checked radio $name, null = none is checked */
+    private static function checkedValue(string $html, string $name): ?string
+    {
+        foreach (self::controls($html) as $el) {
+            if (($el->getAttribute('name') === $name) && $el->hasAttribute('checked')) {
+                return $el->getAttribute('value');
+            }
+        }
+        return null;
+    }
+
     /** a row with a parameter the form would not write - an empty delimiter, a flag "as the source" on a
      *  column - is kept as it is, not rewritten by a look at the form */
     public function test_formHtml_oddOptionalParameter_isKept(): void

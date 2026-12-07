@@ -112,6 +112,7 @@ final class DetailConfig
             $code === 'NO_SLICE'                                    => Mapping::problemText('NO_SLICE'),
             ($code === 'MAPPING') && ($detail === 'KEY_BINS')       => _m('Where the key looks is not a choice of the form.'),
             $code === 'NO_COLUMN'                                   => _m('A row takes its value from a column of the source, but names no column.'),
+            $code === 'NO_KEY'                                      => Mapping::problemsText('NO_KEY'),
             $code === 'TOO_LONG'                                    => _m('The mapping is too long to be stored. Shorten its longest texts or expressions.'),
             $code === 'NOT_UTF8'                                    => _m('%1 is not valid UTF-8 text, so nothing was saved. Type it again.', [self::inputText($message)]),
             $code === 'NOT_BMP'                                     => _m('%1 holds a character the database may not store, such as an emoji, so nothing was saved. Remove it.', [self::inputText($message)]),
@@ -828,7 +829,7 @@ final class DetailConfig
     {
         $codes = static fn(array $list, string $glue): string => $list ? implode($glue, array_map(static fn(string $x): string => '<code>' . safe($x) . '</code>', $list)) : '--';
         return DetailPage::factsHtml([
-            _m('Key fields')     => $codes($mapping->keyFields, ', '),
+            _m('Key fields')     => $mapping->keyless() ? _m('None - every row is added as a new item') : $codes($mapping->keyFields, ', '),
             _m('Key looks in')   => self::binsText($keyBins),
             _m('Store mode')     => '<code>' . safe($mapping->storeMode) . '</code>',
             _m('Validation')     => $codes($mapping->validate, '<br>'),

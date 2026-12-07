@@ -6,6 +6,7 @@ namespace Tests\Unit\Import;
 
 use AA\Import\Context;
 use AA\Import\Definition;
+use AA\Import\Mapping;
 use AA\Import\ParamsGrabber;
 use AA\Import\Run;
 use AA\Import\Probe;
@@ -13,6 +14,7 @@ use AA\Import\RunCursor;
 use AA\Import\Stream;
 use AA\Import\StreamState;
 use AA\IO\Grabber\CSV;
+use AA\IO\Saver;
 use AA\IO\SourceRefused;
 use AA\IO\SourceUnavailable;
 use AA\IO\DB\DB_AA;
@@ -304,6 +306,28 @@ final class RunWorkTest extends TestCase
         self::assertSame(['', '', '', '', ''], array_column($pairs, 'why'));
     }
 
+    /** @return iterable<string, array{string}> */
+    public static function storeModesThatNeedAKey(): iterable
+    {
+        yield 'update/insert' => ['update/insert'];
+        yield 'update'        => ['update'];
+    }
+
+    /** a dry run of a mapping not written yet reads the source, but no item has a key to be stored by */
+    #[DataProvider('storeModesThatNeedAKey')]
+    public function test_run_dryRunWithoutKey_skipsEveryItem(string $mode): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 3), ['dry' => '1'], ['key_fields' => '[]', 'store_mode' => $mode]);
+
+        self::runAll($run->getId());
+
+        $after = TestRun::get($run->getId());
+        self::assertSame('done', $after?->state());
+        self::assertSame(['NO_KEY', 'NO_KEY', 'NO_KEY'], array_column($after->pairs(), 'why'));
+        self::assertSame([3, 0, 3], [$after->counts()['read'], $after->counts()['new'], $after->counts()['skipped']]);
+        self::assertSame([], $after->errors(), 'no error of the job: a dry run needs no key');
+    }
+
     public function test_run_pairs_importKeepsNone(): void
     {
         $run = self::startRun(self::source(streams: 1, jobs: 1, items: 2));
@@ -312,6 +336,144 @@ final class RunWorkTest extends TestCase
 
         self::assertSame([], TestRun::get($run->getId())?->pairs());
         self::assertSame('', self::stored($run->getId())['pairs'] ?? '');
+    }
+
+    // ------------------------------------------------------------ an import without a key
+
+    /** a mapping without a key whose every item is a new one */
+    private const KEYLESS = ['key_fields' => '[]', 'store_mode' => 'insert'];
+
+    public function test_runIdMode_keylessDryRun_isRow(): void
+    {
+        $run    = TestRun::get(self::startRun(self::source(streams: 1, jobs: 1, items: 1), ['dry' => '1'], self::KEYLESS)->getId());
+        $idMode = new \ReflectionMethod(Run::class, 'idMode');
+        $row    = [['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']]];
+
+        self::assertSame(Saver::ID_ROW, $idMode->invoke($run, new Mapping($row, [], 'insert')));
+        self::assertSame(Saver::ID_NONE, $idMode->invoke($run, new Mapping($row, [], 'update/insert')), 'a mapping not written yet');
+    }
+
+    public function test_run_keylessDryRun_pairsEveryRow(): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 3), ['dry' => '1'], self::KEYLESS);
+
+        self::runAll($run->getId());
+
+        $after = TestRun::get($run->getId());
+        self::assertSame('done', $after?->state());
+        self::assertSame(['', '', ''], array_column($after->pairs(), 'why'), 'each would be stored');
+        self::assertSame(['k-s1:a-1', 'k-s1:a-2', 'k-s1:a-3'], array_map(static fn(array $p): string => $p['result']['relation........'][0] ?? '', $after->pairs()));
+        self::assertSame([3, 3, 0], [$after->counts()['read'], $after->counts()['new'], $after->counts()['skipped']]);
+        self::assertSame([], TestRun::stored());
+    }
+
+    public function test_run_keyless_storesEveryRowAsNew(): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 2, items: 2), [], self::KEYLESS);
+
+        self::runAll($run->getId());
+
+        $after = TestRun::get($run->getId());
+        self::assertSame('done', $after?->state());
+        self::assertSame(self::keys(1, 2, 2), TestRun::storedValues('relation........'));
+        self::assertCount(4, array_unique(self::storedIds()));
+        self::assertSame([4, 4, 0, 0], [$after->counts()['read'], $after->counts()['new'], $after->counts()['updated'], $after->counts()['skipped']]);
+        self::assertSame(['insert'], array_values(array_unique(array_column(array_merge(...array_map(static fn($s): array => $s->stored, TestRun::$savers)), 'mode'))));
+        self::assertSame([], TestRun::$keyBins, 'nothing looked up by a key');
+    }
+
+    /** no item has a key - by choice, not because the key of the mapping is broken */
+    public function test_run_keyless_noKeylessJobError(): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 2), [], self::KEYLESS);
+
+        self::runAll($run->getId());
+
+        self::assertSame(['done', ''], self::errorOf($run->getId()));
+        self::assertSame([], TestRun::get($run->getId())?->errors());
+        self::assertSame(0, TestRun::get($run->getId())?->counts()['errors']);
+        self::assertSame(0, TestRun::get($run->getId())?->emptyKeys()['count']);
+    }
+
+    /** each run adds all the rows again - what the form says at the choice */
+    public function test_run_keylessTwice_storesTwice(): void
+    {
+        $source = self::source(streams: 1, jobs: 1, items: 2);
+        self::runAll(self::startRun($source, [], self::KEYLESS)->getId());
+        $first = self::storedIds();
+
+        self::runAll(self::startRun($source, [], self::KEYLESS)->getId());
+
+        self::assertSame(['k-s1:a-1', 'k-s1:a-2', 'k-s1:a-1', 'k-s1:a-2'], TestRun::storedValues('relation........'));
+        self::assertCount(4, array_unique(self::storedIds()));
+        self::assertSame($first, array_slice(self::storedIds(), 0, 2));
+    }
+
+    /** A step that died after storing some rows - each store is committed alone, the cursor at the end of
+     *  the step - is run again from the old cursor: over a file that does not change, its rows get the
+     *  same ids, so none is stored twice and the run counts each once. */
+    public function test_rowIds_retriedStep_countsStoredRowsAsNewWithoutStoringAgain(): void
+    {
+        $run = TestRun::get(self::startRun(self::source(streams: 1, jobs: 1, items: 3), [], self::KEYLESS)->getId());
+
+        $run?->workOnce(self::pastCheck());
+        $again = $run?->workOnce(self::pastCheck());
+
+        $stored = TestRun::$savers[0]->storedIds();
+        self::assertCount(3, $stored);
+        self::assertSame([], TestRun::$savers[1]->storedIds(), 'nothing stored twice');
+        self::assertSame($stored, TestRun::$savers[1]->newIds());
+        self::assertSame(3, TestRun::$savers[1]->counts()['new'], 'counted again: the counts of the dead step were lost with it');
+        self::assertTrue($again?->finished);
+    }
+
+    /** a stream started over (its job is gone) reads its rows again from the first one - a source that
+     *  changes under the run: without a key they are stored again, under ids of their own */
+    public function test_rowIds_afterARestart_areNew(): void
+    {
+        $source         = self::source(streams: 1, jobs: 1, items: 2);
+        $source->minJob = 1;
+        $run            = TestRun::get(self::startRun($source, [], self::KEYLESS)->getId());
+        $run?->workOnce(self::pastCheck());
+
+        $run?->workOnce(['offset' => 2, 'fp' => 'old'] + self::onJob('s1:x'));
+
+        self::assertSame(['k-s1:a-1', 'k-s1:a-2', 'k-s1:a-1', 'k-s1:a-2'], TestRun::storedValues('relation........'));
+        self::assertCount(4, array_unique(self::storedIds()));
+    }
+
+    /** The first row changed between two steps: the job starts over inside the step, its rows numbered on
+     *  from the cursor - stored again, under ids no earlier row has. A retry of that step gives the same
+     *  ids, and the steps after it go on without a clash. */
+    public function test_rowIds_restartInsideAStep_storesTheRowsAgainUnderNewIds(): void
+    {
+        $source = self::source(streams: 1, jobs: 1, items: 5, seconds: 10.0);
+        $run    = self::startRun($source, [], self::KEYLESS);
+        self::runOne();
+        $first  = TestRun::$savers[0]->storedIds();
+        $source->jobs['s1'][0]['items'][0] = ['key' => 'k-new', 'val' => 'v-new'];
+        $from   = TestRun::get($run->getId())?->position();
+
+        TestRun::get($run->getId())?->workOnce($from);
+        TestRun::get($run->getId())?->workOnce($from);
+
+        $restarted = TestRun::$savers[1]->storedIds();
+        self::assertSame(['k-s1:a-1', 'k-s1:a-2', 'k-s1:a-3', 'k-new', 'k-s1:a-2', 'k-s1:a-3'], TestRun::storedValues('relation........'));
+        self::assertSame([], array_intersect($first, $restarted));
+        self::assertSame([], TestRun::$savers[2]->storedIds(), 'the retry stored nothing again');
+        self::assertSame($restarted, TestRun::$savers[2]->newIds());
+
+        self::runAll($run->getId());
+
+        self::assertSame('done', TestRun::get($run->getId())?->state());
+        self::assertSame(['k-s1:a-1', 'k-s1:a-2', 'k-s1:a-3', 'k-new', 'k-s1:a-2', 'k-s1:a-3', 'k-s1:a-4', 'k-s1:a-5'], TestRun::storedValues('relation........'));
+        self::assertCount(8, array_unique(self::storedIds()));
+    }
+
+    /** @return list<string> the ids of the items the savers stored, in order */
+    private static function storedIds(): array
+    {
+        return array_merge([], ...array_map(static fn($s): array => $s->storedIds(), TestRun::$savers));
     }
 
     // ------------------------------------------------------------ what a step refuses

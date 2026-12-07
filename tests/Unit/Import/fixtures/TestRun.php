@@ -25,8 +25,9 @@ require_once __DIR__ . '/ScriptedSource.php';
 
 /**
  * A Run over the test's source, with savers that record instead of storing, an HTTP connection
- * that never leaves the process and the test's clock. Each item a saver looks up by its key costs
- * $itemSeconds of that clock, so a test decides how much of a job fits in a step.
+ * that never leaves the process and the test's clock. Each item a saver looks up by its key (or,
+ * without a key, by the id of its row) costs $itemSeconds of that clock, so a test decides how much
+ * of a job fits in a step. What earlier savers stored, a saver finds in the database.
  */
 final class TestRun extends Run
 {
@@ -117,9 +118,17 @@ final class TestRun extends Run
                 TestRun::$keyBins[] = $set->getBins();
                 return parent::findByKey($set);
             }
+
+            /** an import without a key looks up the id of each row instead */
+            protected function isStored(string $id): bool
+            {
+                TestRun::$microNow = (TestRun::$microNow ?? 0.0) + TestRun::$itemSeconds;
+                return parent::isStored($id);
+            }
         };
-        $saver->existing = self::$existing;
-        $saver->current  = self::$current;
+        $saver->existing     = self::$existing;
+        $saver->current      = self::$current;
+        $saver->storedBefore = array_merge([], ...array_map(static fn(RecordingSaver $s): array => $s->storedIds(), self::$savers));
         self::$savers[]  = $saver;
         return $saver;
     }

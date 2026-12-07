@@ -38,6 +38,9 @@ class RecordingSaver extends Saver
     /** @var list<string> item ids store() refuses, as a failing storeItem() does */
     public array $refuse = [];
 
+    /** @var list<string> ids of items in the database before the run - stored by an earlier saver */
+    public array $storedBefore = [];
+
     protected function findByKey(AA_Set $set): zids
     {
         $key             = array_map(static fn(array $cond): string => (string) $cond['value'], $set->getConds());
@@ -66,6 +69,11 @@ class RecordingSaver extends Saver
         }
         $this->stored[] = ['id' => $id, 'mode' => $mode, 'flags' => $flags, 'content' => $content];
         return $id;
+    }
+
+    protected function isStored(string $id): bool
+    {
+        return in_array($id, [...$this->storedBefore, ...$this->storedIds()], true);
     }
 
     /** @return list<string> ids of the stored items, in order */
