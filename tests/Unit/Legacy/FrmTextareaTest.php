@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Legacy;
 
+use AA\Widget\BranchingMarkup;
 use PHPUnit\Framework\TestCase;
 
 /**
  * FrmTextarea() (include/formutil.php) - the admin's template fields ask for the code editor with
- * code: true; every other caller keeps the bare textarea it always had.
+ * code: true, which also offers the conditions view; every other caller keeps the bare textarea it always had.
  */
 final class FrmTextareaTest extends TestCase
 {
@@ -41,7 +42,7 @@ final class FrmTextareaTest extends TestCase
     public function test_frmTextarea_code_wrapsTheSameTextareaInTheCodeEditor(): void
     {
         $html = self::render(static fn() => FrmTextarea('odd_row_format', 'Odd Rows', '<b>{# x}</b>', 6, 50, code: true));
-        self::assertMatchesRegularExpression('~<aa-code syntax="html"><textarea id="odd_row_format" name="odd_row_format"[^>]*>&lt;b&gt;\{# x\}&lt;/b&gt;</textarea>\s*</aa-code>~', $html);
+        self::assertMatchesRegularExpression('~<aa-code syntax="html" branching l10n="[^"]*"><textarea id="odd_row_format" name="odd_row_format"[^>]*>&lt;b&gt;\{# x\}&lt;/b&gt;</textarea>\s*</aa-code>~', $html);
         self::assertStringNotContainsString('type="radio"', $html, 'no HTML / plain text switch - a template is HTML');
     }
 
@@ -62,6 +63,28 @@ final class FrmTextareaTest extends TestCase
     public function test_frmTextarea_lead_isTheCellsStartBeforeTheField(): void
     {
         $html = self::render(static fn() => FrmTextarea('even', 'Even Rows', 'x', 4, 50, code: true, lead: '<label><input type="checkbox" name="differ"> Differ</label>'));
-        self::assertMatchesRegularExpression('~<td><label><input type="checkbox" name="differ"> Differ</label><aa-code syntax="html"><textarea id="even"~', $html);
+        self::assertMatchesRegularExpression('~<td><label><input type="checkbox" name="differ"> Differ</label><aa-code syntax="html" branching l10n="[^"]*"><textarea id="even"~', $html);
+    }
+
+    public function test_frmTextarea_template_offersTheConditionsView(): void
+    {
+        $html = self::render(static fn() => FrmTextarea('odd_row_format', 'Odd Rows', 'x', 6, 50, code: true));
+        self::assertStringContainsString('<aa-code syntax="html"' . BranchingMarkup::attrs() . '><textarea id="odd_row_format"', $html);
+    }
+
+    public function test_frmTextarea_htmlJavascriptAndCss_doNot(): void
+    {
+        foreach (['html', 'javascript', 'css'] as $syntax) {
+            $html = self::render(static fn() => FrmTextarea('code', 'Code', 'x', 4, 60, code: $syntax));
+            self::assertStringContainsString('<aa-code syntax="' . $syntax . '"><textarea id="code"', $html, $syntax);
+        }
+    }
+
+    public function test_inputfield_htmlFieldOfAnItem_doesNot(): void
+    {
+        $input = new \AA_Inputfield('<b>x</b>', true, 'normal', 'v66756c6c5f746578742e2e2e2e2e2e2e', 'Text');
+        $input->textarea(4);
+        $html = $input->get_result();
+        self::assertStringContainsString('<aa-code syntax="html"><textarea id="v66756c6c5f746578742e2e2e2e2e2e2e"', $html);
     }
 }
