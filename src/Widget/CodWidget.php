@@ -45,6 +45,12 @@ class CodWidget extends TxtWidget
         return $this->editor;
     }
 
+    /** AA expands the field as a template, so its editor offers the conditions view */
+    protected function codeAttrs(): string
+    {
+        return BranchingMarkup::attrs();
+    }
+
     /** @return AA_Value for the data send by the widget
      */
     public static function getWidgetValue(array $data4field, ?AA_Value $default): AA_Value

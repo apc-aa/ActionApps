@@ -78,6 +78,17 @@ final class TxtWidgetViewTest extends TestCase
         $this->assertSame(TxtWidget::class, (new ReflectionMethod(EdtWidget::class, 'requireRun'))->getDeclaringClass()->getName());
     }
 
+    /** HTML content of an item: AA does not expand it, so its code view offers no conditions */
+    public function test_txt_codeView_hasNoBranchingAttribute(): void
+    {
+        require_once __DIR__ . '/../fixtures/util_shims.php';   // safe(), htmlattr(), _m()
+        $widget = new TxtWidget();
+        $html   = (new ReflectionMethod($widget, 'getOneInput'))->invoke($widget, 'aa[x]', 0, '<p>a</p>', [], '', false, [], 'code', []);
+
+        $this->assertStringContainsString('<aa-code syntax="html"><textarea id="aa-x"', $html);
+        $this->assertStringNotContainsString('branching', $html);
+    }
+
     /** @return string[] */
     private function libs(TxtWidget $widget, int $switches, int $default, ?array $winfo = null): array
     {

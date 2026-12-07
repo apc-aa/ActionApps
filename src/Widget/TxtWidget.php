@@ -235,7 +235,7 @@ class TxtWidget extends Widget
         $attr_string = htmlattr($attrs);
         $ret = "<textarea id=\"$input_id\" name=\"$input_name\" $attr_string $required>$input_value</textarea>";
         $ret = match ($view) {
-            'code'                        => '<aa-code syntax="html">' . $ret . '</aa-code>',
+            'code'                        => '<aa-code syntax="html"' . $this->codeAttrs() . '>' . $ret . '</aa-code>',
             'rich'                        => RichtextMarkup::wrap($ret, 'rich', $rich_attrs),
             'switch-code', 'switch-plain' => RichtextMarkup::wrap($ret, substr($view, 7), $rich_attrs),
             default                       => $ret,
@@ -255,6 +255,12 @@ class TxtWidget extends Widget
             $ret = "<div class=\"aa-langtrans aa-lang-$lang\"><strong class=\"aa-langtrans-label\">$lang</strong>$ret$translate</div>";
         }
         return "<div class='aa-one-val'>$htmlareaedit$ret</div>";
+    }
+
+    /** further attributes of <aa-code> - none here: AA does not expand HTML content of an item */
+    protected function codeAttrs(): string
+    {
+        return '';
     }
 
     /**

@@ -49,6 +49,31 @@ final class CodWidgetTest extends TestCase
         );
     }
 
+    public function test_cod_printsTheBranchingAttribute(): void
+    {
+        $html = $this->oneInput(new CodWidget(), false);
+
+        self::assertStringContainsString('<aa-code syntax="html" branching l10n="', $html);
+        self::assertStringContainsString('<textarea id="aa-x" name="aa[x]"', $html);
+    }
+
+    /** the HTML editor goes through <aa-richtext>, whose source view offers no conditions */
+    public function test_cod_withEditor_hasNoBranchingAttribute(): void
+    {
+        $html = $this->oneInput((new CodWidget())->withEditor(), true);
+
+        self::assertStringContainsString('<aa-richtext mode="code"', $html);
+        self::assertStringNotContainsString('branching', $html);
+    }
+
+    private function oneInput(CodWidget $widget, bool $editor): string
+    {
+        require_once __DIR__ . '/../fixtures/util_shims.php';   // safe(), htmlattr(), _m()
+        $view = TxtWidget::view(false, true, 0, false, $editor);
+
+        return (new ReflectionMethod($widget, 'getOneInput'))->invoke($widget, 'aa[x]', 0, '{if1:a:b}', [], '', false, [], $view, []);
+    }
+
     /** @return string[] */
     private function callRequireLibs(): array
     {
