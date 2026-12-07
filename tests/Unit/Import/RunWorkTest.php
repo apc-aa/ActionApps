@@ -421,9 +421,10 @@ final class RunWorkTest extends TestCase
     public static function silentSwitch(): array
     {
         return [
-            'none: as ever' => [[], [false, null, null, null, null, true], 0],
-            'off'           => [['silent' => ''], [false, null, null, null, null, true], 0],
-            'silent'        => [['silent' => '1'], [false, false, false, false, true, true], 1],
+            // the starter manages no feeding in the perm storage here: the date of posting is not his to give
+            'none: as ever' => [[], [false, null, null, null, null, false], 0],
+            'off'           => [['silent' => ''], [false, null, null, null, null, false], 0],
+            'silent'        => [['silent' => '1'], [false, false, false, false, true, false], 1],
         ];
     }
 

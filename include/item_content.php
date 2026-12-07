@@ -1234,7 +1234,7 @@ class ItemContent extends AA_Content
     /** What storeItem() does besides writing the item, from its mode and flags (see there).
      *  silent - mode update_silent: no computed fields, last_edit and edited_by kept, and the other
      *  switches off unless the flags say otherwise.
-     *  @return array{silent: bool, invalidatecache: mixed, feed: mixed, throw_events: mixed, allow_last_edit: bool, keep_last_edit: bool, given_times: bool}
+     *  @return array{silent: bool, invalidatecache: mixed, feed: mixed, throw_events: mixed, allow_last_edit: bool, keep_last_edit: bool, given_post_date: bool}
      */
     public static function storeSwitches(string $mode, array $flags): array
     {
@@ -1246,7 +1246,7 @@ class ItemContent extends AA_Content
             'throw_events'    => $flags[2] ?? !$silent,
             'allow_last_edit' => (($flags[3] ?? false) && $silent),
             'keep_last_edit'  => (bool) ($flags[4] ?? false),
-            'given_times'     => (bool) ($flags[5] ?? false),
+            'given_post_date' => (bool) ($flags[5] ?? false),
         ];
     }
 
@@ -1299,7 +1299,7 @@ class ItemContent extends AA_Content
      *                  $flags[2] - throw_events    - issue update/insert event?                       - default true (if not mode=update_silent)
      *                  $flags[3] - allow_last_edit - allow rewrite last_edit field from $this content - default false (works for true in mode=update_silent)
      *                  $flags[4] - keep_last_edit  - do not change last_edit and edited_by in modes update and add; the computed fields are computed - default false
-     *                  $flags[5] - given_times     - a field of the insert function "now" stores the value it is given, the time only when it has none - default false
+     *                  $flags[5] - given_post_date - post_date of the insert function "now" stores the time it is given, the time of the store only without one - default false
      * @param string $context special parameter used for thumbnails - ''|feed
      * @return string|false - item id or false on error
      */
@@ -1318,7 +1318,7 @@ class ItemContent extends AA_Content
 
         AA::$debug & 32 && AA::$dbg->tracestart('storeItem', "$mode - S:$slice_id");
 
-        ['silent' => $silent, 'invalidatecache' => $invalidatecache, 'feed' => $feed, 'throw_events' => $throw_events, 'allow_last_edit' => $allow_last_edit, 'keep_last_edit' => $keep_last_edit, 'given_times' => $given_times] = self::storeSwitches((string) $mode, is_array($flags) ? $flags : []);   // a caller elsewhere may pass no array, as storeItem() is untyped
+        ['silent' => $silent, 'invalidatecache' => $invalidatecache, 'feed' => $feed, 'throw_events' => $throw_events, 'allow_last_edit' => $allow_last_edit, 'keep_last_edit' => $keep_last_edit, 'given_post_date' => $given_post_date] = self::storeSwitches((string) $mode, is_array($flags) ? $flags : []);   // a caller elsewhere may pass no array, as storeItem() is untyped
 
         $function_params = ['mode' => $mode, 'flags' => implode('-', (array) $flags), 'context' => $context];  // just for AA_Log
 
@@ -1420,7 +1420,7 @@ class ItemContent extends AA_Content
 
         // one transaction for the whole write - the old rows, the new rows and the item
         // row land together (3-5 commits become one; every commit is two fsyncs here)
-        DB_AA::transaction(function () use ($mode, $id, $slice_id, $fields, $context, $oldItemContent, $silent, $allow_edit, $keep_last_edit, $given_times, $seq_number, $outer_tx) {
+        DB_AA::transaction(function () use ($mode, $id, $slice_id, $fields, $context, $oldItemContent, $silent, $allow_edit, $keep_last_edit, $given_post_date, $seq_number, $outer_tx) {
             if ($seq_number) {
                 // first - the slice lock must precede every read and the item row
                 AA_Inserter_Seq::assignNumbers($this, $seq_number, $slice_id, $outer_tx);
@@ -1457,7 +1457,7 @@ class ItemContent extends AA_Content
             // stored in content table)
 
             // and NOW - store the fields and prepare item_varset
-            $item_varset = $this->_store_fields($id, $fields, $context, $given_times);
+            $item_varset = $this->_store_fields($id, $fields, $context, $given_post_date);
 
             // Alerts module uses moved2active as the time when an item was moved to the active bin
             if ($mode === 'insert' || ($item_varset->get('status_code') != $oldItemContent->getStatusCode() && $item_varset->get('status_code') >= 1)) {
@@ -1505,7 +1505,7 @@ class ItemContent extends AA_Content
                         $item_varset->set('expiry_date', AA_Generator::factoryByString('never')->generate()->getValue());
                     }
                     $item_varset->set('display_count', (int) $this->getValue('display_count...'));
-                    if (!$given_times || ((int) ($item_varset->getArray()['post_date'] ?? 0) < 1)) {
+                    if (!$given_post_date || ((int) ($item_varset->getArray()['post_date'] ?? 0) < 1)) {
                         $item_varset->add('post_date', "quoted", AA_Generator::factoryByString('now')->generate()->getValue());
                     }
                     $item_varset->add('posted_by', "quoted", AA_Generator::factoryByString('uid')->generate()->getValue());
@@ -1739,12 +1739,12 @@ class ItemContent extends AA_Content
      * @param string    $id       - item id
      * @param AA_Fields $aa_fields
      * @param string    $context  - special parameter used for thumbnails - ''|feed
-     * @param bool      $given_times - see storeItem() $flags[5]
+     * @param bool      $given_post_date - see storeItem() $flags[5]
      * @return Cvarset
      */
-    public function _store_fields($id, $aa_fields, string $context = '', bool $given_times = false): Cvarset
+    public function _store_fields($id, $aa_fields, string $context = '', bool $given_post_date = false): Cvarset
     {
-        $field_writer = new AA_Field_Writer($this->getSliceID(), $context, $given_times);
+        $field_writer = new AA_Field_Writer($this->getSliceID(), $context, $given_post_date);
 
         foreach ($this as $fid => $cont) {                         // $cont is AA_Value or null if empty
             if (!$cont || !($fld = $aa_fields->getField($fid))) {

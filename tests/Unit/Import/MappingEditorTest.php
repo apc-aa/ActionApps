@@ -716,6 +716,15 @@ final class MappingEditorTest extends TestCase
         $this->assertArrayNotHasKey('password.......1', MappingEditor::offered(self::slice()));
     }
 
+    /** a field the store stamps with its time - the date of the last edit - is not offered: an import cannot fill
+     *  it; the date of posting is, whoever manages the feeding stores it */
+    public function test_offered_fieldOfNowOtherThanPostDate_isNot(): void
+    {
+        self::fields(['relation........' => 'Relation', 'post_date.......' => 'Post Date', 'last_edit.......' => 'Last Edit', 'date...........1' => 'Changed'], ['post_date.......', 'last_edit.......', 'date...........1'], ['post_date.......', 'last_edit.......', 'date...........1']);
+
+        $this->assertSame(['relation........', 'post_date.......'], array_keys(MappingEditor::offered(self::slice())));
+    }
+
     /** whoever manages the feeding of the slice maps a reader's password - from a column only, never the key */
     public function test_password_allowedUser_offeredAndNotHidden(): void
     {
@@ -1572,8 +1581,9 @@ final class MappingEditorTest extends TestCase
         Registry::sources();
     }
 
-    /** @param array<string, string> $fields id => name: the fields of SLICE  @param list<string> $dates those that hold a date */
-    private static function fields(array $fields, array $dates = []): void
+    /** @param array<string, string> $fields id => name: the fields of SLICE  @param list<string> $dates those that hold a date
+     *  @param list<string> $now those of the insert function "now" */
+    private static function fields(array $fields, array $dates = [], array $now = []): void
     {
         $list = [];
         foreach ($fields as $id => $name) {
@@ -1584,7 +1594,7 @@ final class MappingEditorTest extends TestCase
                 'text_stored'       => 1,
                 'in_item_tbl'       => '',
                 'input_show_func'   => 'fld',
-                'input_insert_func' => str_starts_with($id, 'password') ? 'pwd' : 'qte',
+                'input_insert_func' => str_starts_with($id, 'password') ? 'pwd' : (in_array($id, $now, true) ? 'now' : 'qte'),
                 'input_validate'    => in_array($id, $dates, true) ? 'date' : '',
                 'content_edit'      => 0,
                 'html_default'      => 0,

@@ -91,6 +91,22 @@ final class RunUploadTest extends TestCase
         self::assertSame([], TestRun::stored());
     }
 
+    /** the date of posting a file gives is stored only in the run of whoever manages the feeding - read from the
+     *  perm storage at every step: an editor's file backdates no item */
+    public function test_postDate_onlyInTheRunOfTheFeedingAdmin(): void
+    {
+        foreach ([PS_FEEDING . PS_EDIT_ALL_ITEMS => true, PS_EDIT_ALL_ITEMS => false] as $perms => $given) {
+            self::starterPerms((string) $perms);
+            TestRun::$savers = [];
+            $run = self::startRun(self::source(streams: 1, jobs: 1, items: 1), ['trigger' => Run::UPLOAD, 'upload' => $this->name]);
+            self::perms(PS_FEEDING . PS_EDIT_ALL_ITEMS, '');
+
+            self::runAll($run->getId());
+
+            self::assertSame([$given], array_map(static fn(array $s): bool => $s['flags'][5] ?? false, array_merge(...array_map(static fn($s): array => $s->stored, TestRun::$savers))), (string) $perms);
+        }
+    }
+
     /** the run of an admin's file with the mapping of passwords, its file uploaded */
     private function passwordRun(): TestRun
     {

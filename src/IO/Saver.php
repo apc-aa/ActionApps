@@ -36,8 +36,6 @@ use AA\Util\ReportTrait;
 use AA_Condition;
 use AA_Content;
 use AA_Field;
-use AA_Inserter;
-use AA_Inserter_Now;
 use AA_Item;
 use AA_Module;
 use AA_Perm;
@@ -183,8 +181,8 @@ class Saver implements AA\Later\LaterInterface
     /** @var array<string, list<string>> slice id => its fields kept in the item table: see keepUnfilled() */
     private array $item_table_ids = [];
 
-    /** @var array<string, list<string>> slice id => its fields of the insert function "now": see dropEmptyTimes() */
-    private array $now_ids = [];
+    /** the user of an import may set the date of posting: see setGivenPostDate() */
+    private bool $given_post_date = false;
 
     /** @var array<string, true> source fields a preview masks: see setPasswordColumns() */
     private array $password_columns = [];
@@ -211,6 +209,8 @@ class Saver implements AA\Later\LaterInterface
      *  the key; the name alone is no secret, and the pattern also catches session_date - but not the words that
      *  only begin like one: Author (of an AA export), authority, authentic(ity), credit, secretary */
     private const SECRET_NAME = '/pass|pwd|heslo|token|secret(?!ar)|auth(?!or(?!i[sz]))(?!entic(?!at))|cred(?!it)|cookie|session|jwt|bearer|(api|private|access).?key/i';
+
+    private const POST_DATE = 'post_date.......';
 
     /** the author of an item as the item editor fills it - kept by an overwrite, as the posted_by of the item table */
     private const AUTHOR_FIELDS = ['created_by......', 'e_posted_by.....'];
@@ -292,11 +292,20 @@ class Saver implements AA\Later\LaterInterface
      *  transport failure from the rest; a dry run prints no report, item errors go to errors() only
      *  and samples() keeps examples; new and updated are told apart by the key lookup; an item the
      *  key finds whose mapped fields hold the values stored is not stored again (same); a store
-     *  does not invalidate the page cache of the slice - the import does it once for its step; a date of the insert
-     *  function "now" (the date of posting) is stored as the data give it, an empty one leaves the found item's. */
+     *  does not invalidate the page cache of the slice - the import does it once for its step; the date of posting
+     *  the data give is stored only as setGivenPostDate() says. */
     public function setImportMode(bool $on = true): static
     {
         $this->import_mode = $on;
+        return $this;
+    }
+
+    /** An import stores the date of posting its data give (storeItem() $flags[5]) - it backdates items, so only for
+     *  whoever manages the feeding of the slice. Without it, or for a value that is no time, the field is left out:
+     *  an item found keeps its date, a new one gets the time of the store - in a dry run as in the run. */
+    public function setGivenPostDate(bool $on = true): static
+    {
+        $this->given_post_date = $on;
         return $this;
     }
 
@@ -563,6 +572,10 @@ class Saver implements AA\Later\LaterInterface
                 $mapped[] = (string) $field_id;
             }
 
+            if ($this->import_mode) {
+                $this->dropUngivenPostDate($content4id, $mapped);
+            }
+
             if ($pair_source !== null) {
                 // the slice is set to the item only below; without it a protected field would show
                 $this->pairs[] = ['source' => $pair_source, 'names' => $pair_names, 'result' => $this->sample($content4id, is_string($this->slice_id) ? $this->slice_id : null), 'why' => ''];
@@ -707,10 +720,6 @@ class Saver implements AA\Later\LaterInterface
                     $new_item_id = new_id();
             }
 
-            if ($this->import_mode && ($key_found === true)) {
-                $this->dropEmptyTimes($content4id, $mapped);
-            }
-
             // an item found is stored as the update mode says; a new one as ever
             $updating = ($key_found === true) && ($this->update_mode !== 'update');
             if ($updating) {
@@ -789,8 +798,8 @@ class Saver implements AA\Later\LaterInterface
                 // (the $new_item_id should not be changed by storeItem)
                 $flags = $this->silent ? self::SILENT_FLAGS : ($this->import_mode ? [false] : []);     // invalidatecache, feed
                 if ($this->import_mode) {
-                    // a date of "now" the data give is stored, not the time of the import (dropEmptyTimes())
-                    $flags = array_replace(array_pad($flags, 5, null), [5 => true]);
+                    // the date of posting the data give is stored, not the time of the import (dropUngivenPostDate())
+                    $flags = array_replace(array_pad($flags, 5, null), [5 => $this->given_post_date]);
                 }
                 if (!$again && !($new_item_id = $this->store($content4id, $store_mode, $flags, $this->store_mark))) {
                     // AA\IO\Saver->run(): storeItem failed or skiped duplicate:
@@ -1227,24 +1236,20 @@ class Saver implements AA\Later\LaterInterface
         }
     }
 
-    /** Leaves out of $content and $mapped each field of the insert function "now" (the date of posting) without a
-     *  value: the item found keeps its date. One with a value is stored as it is (storeItem() $flags[5]).
+    /** Leaves the date of posting out of $content and $mapped unless the user may set it and it is a time - a
+     *  positive number, as the field stores it: the item found keeps its date, a new one gets that of the store.
      *  @param list<string> $mapped the fields the transformations set */
-    private function dropEmptyTimes(ItemContent $content, array &$mapped): void
+    private function dropUngivenPostDate(ItemContent $content, array &$mapped): void
     {
-        $slice = AA_Slice::getModule($content->getSliceID() ?: (string) $this->slice_id);
-        if (!($slice instanceof AA_Slice)) {
+        if (!in_array(self::POST_DATE, $mapped, true)) {
             return;
         }
-        $now   = $this->now_ids[(string) $slice->getId()] ??= array_values(array_map(
-            static fn(AA_Field $f): string => (string) $f->getId(),
-            array_filter(iterator_to_array($slice->getFields()), static fn(AA_Field $f): bool => AA_Inserter::factoryByField($f) instanceof AA_Inserter_Now),
-        ));
-        $empty = array_diff(array_intersect($mapped, $now), $this->filledFields($content, $mapped));
-        foreach ($empty as $field_id) {
-            unset($content[$field_id]);
+        $value = trim((string) $content->getValue(self::POST_DATE));
+        if ($this->given_post_date && is_numeric($value) && ((int) $value > 0)) {
+            return;
         }
-        $mapped = array_values(array_diff($mapped, $empty));
+        unset($content[self::POST_DATE]);
+        $mapped = array_values(array_diff($mapped, [self::POST_DATE]));
     }
 
     /** @param list<string> $fields  @return list<string> those of $fields $content has a value in - as removeEmptyFields() tells it */

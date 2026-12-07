@@ -900,30 +900,28 @@ namespace Tests\Unit\Legacy {
             $this->assertGreaterThanOrEqual($before, (int) RecordingDb::$content[0]['number']);
         }
 
-        /** the sixth flag stores the value the item brings to a field of "now" - an import that maps the date
-         *  stores it; one without a value gets the time, as ever */
+        /** the sixth flag stores the date of posting the item brings - an import that maps it stores it; another
+         *  field of "now" (the date of the last edit) gets the time all the same, as does a value that is no time */
         #[\PHPUnit\Framework\Attributes\WithoutErrorHandler]   // the full legacy storeItem() trips notices on unset keys
-        public function test_update_givenTimesFlag_storesTheGivenValue(): void
+        public function test_update_givenPostDateFlag_storesTheGivenPostDateOnly(): void
         {
             RecordingDb::$content = [$this->row(self::ITEM, 'date...........1', 5, null, 0)];
+            $before = time();
             $this->storeItem('update', $this->nowFields(), ['post_date.......' => '1000', 'date...........1' => '2000'], self::ITEM, [false, false, false, null, null, true]);
 
             $this->assertMatchesRegularExpression('~`post_date`\s*=\s*\'?1000\b~', $this->itemUpdate());
-            $this->assertSame(2000, RecordingDb::$content[0]['number']);
+            $this->assertGreaterThanOrEqual($before, (int) RecordingDb::$content[0]['number'], 'another field of "now" is stamped');
 
-            $before = time();
-            $this->storeItem('update', $this->nowFields(), ['date...........1' => ''], self::ITEM, [false, false, false, null, null, true]);
-            $this->assertGreaterThanOrEqual($before, (int) RecordingDb::$content[0]['number'], 'an empty value');
-
-            RecordingDb::$log = [];
-            $this->storeItem('update', $this->nowFields(), ['post_date.......' => '1. 1. 2024', 'date...........1' => 'soon'], self::ITEM, [false, false, false, null, null, true]);
-            $this->assertMatchesRegularExpression('~`post_date`\s*=\s*\'?(?!0\b)\d{9,}~', $this->itemUpdate(), 'no timestamp: the time, not 0');
-            $this->assertGreaterThanOrEqual($before, (int) RecordingDb::$content[0]['number'], 'no timestamp');
+            foreach (['1. 1. 2024', '0', '-5'] as $value) {
+                RecordingDb::$log = [];
+                $this->storeItem('update', $this->nowFields(), ['post_date.......' => $value], self::ITEM, [false, false, false, null, null, true]);
+                $this->assertMatchesRegularExpression('~`post_date`\s*=\s*\'?\d{9,}~', $this->itemUpdate(), "'$value' is no time: the time of the store");
+            }
         }
 
         /** a new item gets the date of posting of the store - with the sixth flag the one it brings, when it brings one */
         #[\PHPUnit\Framework\Attributes\WithoutErrorHandler]   // the full legacy storeItem() trips notices on unset keys
-        public function test_insert_givenTimesFlag_keepsTheGivenPostDate(): void
+        public function test_insert_givenPostDateFlag_keepsTheGivenPostDate(): void
         {
             RecordingDb::$answer = static fn(string $sql) => str_starts_with($sql, 'SELECT short_id') ? [['short_id' => '4711']] : [];
             $before = time();

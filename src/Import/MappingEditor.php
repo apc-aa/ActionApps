@@ -116,7 +116,8 @@ final class MappingEditor
 
     /**
      * The fields a row of the form may fill: not a protected one (password, secret) - but the password
-     * of a reader with $passwords (Mapping::problems()) -, nor one the Saver sets itself, nor one the system counts.
+     * of a reader with $passwords (Mapping::problems()) -, nor one the Saver sets itself, nor one the system counts,
+     * nor one the store stamps with its time (the date of the last edit) - the date of posting only is kept as given.
      * @return array<string, \AA_Field> field id => field, in the order of the slice
      */
     public static function offered(\AA_Slice $slice, bool $passwords = false): array
@@ -130,7 +131,8 @@ final class MappingEditor
         $offered   = [];
         foreach ($fields as $field) {
             $id = (string) $field->getId();
-            if (!isset($protected[$id]) && !isset($skip[$id])) {
+            $stamped = ($id !== 'post_date.......') && (\AA_Inserter::factoryByField($field) instanceof \AA_Inserter_Now);
+            if (!isset($protected[$id]) && !isset($skip[$id]) && !$stamped) {
                 $offered[$id] = $field;
             }
         }

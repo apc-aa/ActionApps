@@ -59,8 +59,8 @@ namespace Tests\Unit\IO {
         private const ITEM1 = '1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a';
         private const ITEM2 = '2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a';
         private const ITEM3 = '3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a';
-        /** the storeItem() flags of an import: no cache invalidation, the dates of "now" as given */
-        private const IMPORT_FLAGS = [false, null, null, null, null, true];
+        /** the storeItem() flags of an import: no cache invalidation, the date of posting not given (setGivenPostDate()) */
+        private const IMPORT_FLAGS = [false, null, null, null, null, false];
 
         private ?string $slice_id_before = null;
 
@@ -1531,31 +1531,70 @@ namespace Tests\Unit\IO {
             $this->assertSame(['2'], $saver->stored[0]['content']->getValuesArray('text...........1'));
         }
 
-        /** a date of "now" the import maps is stored as the data give it - storeItem() is told so by its sixth flag -,
-         *  an empty one on an update keeps the stored date: the dry run shows what the run stores */
-        public function test_importMode_nowField_givenDateStored_emptyOneKept(): void
+        /** the date of posting the import maps is stored as the data give it - storeItem() is told so by its sixth
+         *  flag - when the user of the run may set it (setGivenPostDate()); a cell that is no time keeps the stored
+         *  date of an item found, a new item gets the time of the run. The dry run shows what the run stores */
+        public function test_importMode_postDate_givenStoredByWhoMaySetIt(): void
         {
             $this->overwriteSlice();
             $more = ['post_date.......' => new \AA_Transformation_CopyField(['field2copy' => 'posted'])];
             foreach (['update', 'update_filled', 'overwrite'] as $mode) {
-                $saver          = $this->importSaver([['known', '9.5', '1796643211'], ['unknown', '1', '1796643211']], $more)->setUpdateMode($mode);
+                $saver          = $this->importSaver([['known', '9.5', '1796643211'], ['unknown', '1', '1796643211']], $more)->setUpdateMode($mode)->setGivenPostDate();
                 $saver->current = self::storedTrashedItem3();
 
                 $this->assertSame([2, 0], $saver->run(), $mode);
                 $this->assertSame([true, true], array_map(static fn(array $s): bool => $s['flags'][5] ?? false, $saver->stored), "$mode: the given date is stored");
-                $this->assertSame(['1796643211'], $saver->stored[0]['content']->getValuesArray('post_date.......'), $mode);
+                $this->assertSame([['1796643211'], ['1796643211']], array_map(static fn(array $s): array => $s['content']->getValuesArray('post_date.......'), $saver->stored), $mode);
 
-                $saver          = $this->importSaver([['known', '9.5', '']], $more)->setUpdateMode($mode);
-                $saver->current = self::storedTrashedItem3();
+                foreach (['', '7. 12. 2026', '0', '-5'] as $cell) {
+                    $saver          = $this->importSaver([['known', '9.5', $cell], ['unknown', '1', $cell]], $more)->setUpdateMode($mode)->setGivenPostDate();
+                    $saver->current = self::storedTrashedItem3();
 
-                $saver->run();
-                $this->assertArrayNotHasKey('post_date.......', $saver->stored[0]['content']->getContent(), "$mode: an empty cell keeps the stored date");
+                    $saver->run();
+                    foreach ($saver->stored as $n => $stored) {
+                        $this->assertArrayNotHasKey('post_date.......', $stored['content']->getContent(), "$mode, '$cell', item $n: no time - the stored date or that of the run");
+                    }
+                }
             }
 
-            $dry = $this->importSaver([['known', '9.5', '']], $more);
-            $dry->current = self::storedTrashedItem3();
-            $dry->run(false);
-            $this->assertArrayNotHasKey('post_date.......', $dry->samples()[0], 'the dry run shows no date to store');
+            foreach ([true, false] as $may) {
+                $dry = $this->importSaver([['known', '9.5', '7. 12. 2026'], ['unknown', '1', '1796643211']], $more)->setGivenPostDate($may);
+                $dry->current = self::storedTrashedItem3();
+                $dry->run(false);
+                $this->assertArrayNotHasKey('post_date.......', $dry->samples()[0], 'the dry run shows no date to store');
+                $this->assertArrayNotHasKey('post_date.......', $dry->pairs()[0]['result'], 'nor its result of the row');
+                $this->assertSame($may ? ['1796643211'] : null, $dry->samples()[1]['post_date.......'] ?? null, 'a time, when the user may set it');
+            }
+        }
+
+        /** whoever may not set the date of posting (an editor uploading a file) imports none: an item found keeps
+         *  its date, a new one gets the time of the run - storeItem() is not told to keep a given one */
+        public function test_importMode_postDate_ofWhoMayNotSetIt_isLeftOut(): void
+        {
+            $this->overwriteSlice();
+            $more = ['post_date.......' => new \AA_Transformation_CopyField(['field2copy' => 'posted'])];
+            foreach (['update', 'overwrite'] as $mode) {
+                $saver          = $this->importSaver([['known', '9.5', '1000'], ['unknown', '1', '1000']], $more)->setUpdateMode($mode);
+                $saver->current = self::storedTrashedItem3();
+
+                $this->assertSame([2, 0], $saver->run(), $mode);
+                $this->assertSame([false, false], array_map(static fn(array $s): bool => $s['flags'][5] ?? false, $saver->stored), $mode);
+                foreach ($saver->stored as $stored) {
+                    $this->assertArrayNotHasKey('post_date.......', $stored['content']->getContent(), $mode);
+                }
+            }
+        }
+
+        /** a field of "now" other than the date of posting - the date of the last edit - is stamped by the store
+         *  as ever: the import leaves it to storeItem(), whatever the data give */
+        public function test_importMode_otherNowField_leftToTheStore(): void
+        {
+            $this->overwriteSlice();
+            $saver          = $this->importSaver([['known', '9.5', '1000']], ['date...........1' => new \AA_Transformation_CopyField(['field2copy' => 'posted'])])->setGivenPostDate();
+            $saver->current = self::storedTrashedItem3();
+            $saver->run();
+
+            $this->assertSame(['1000'], $saver->stored[0]['content']->getValuesArray('date...........1'), 'storeItem() stamps it - only the date of posting is kept');
         }
 
         /** the slice of the overwrite tests: the mapped fields, one the mapping does not set, a password, a secret and fields of the item table */
@@ -1579,6 +1618,7 @@ namespace Tests\Unit\IO {
                 $item('display_count...', 'display_count'),
                 $item('posted_by.......', 'posted_by', 'uid'),
                 $item('post_date.......', 'post_date', 'now'),
+                $this->field('date...........1', ['name' => 'Changed', 'text_stored' => 0, 'input_insert_func' => 'now'] + $full),
             ]));
         }
 
@@ -1745,7 +1785,7 @@ namespace Tests\Unit\IO {
 
             $this->assertSame([2, 0], $saver->run());
 
-            $this->assertSame([[false, false, false, false, true, true], [false, false, false, false, true, true]], array_column($saver->stored, 'flags'));
+            $this->assertSame([[false, false, false, false, true, false], [false, false, false, false, true, false]], array_column($saver->stored, 'flags'));
             $this->assertSame(['update/insert', 'update/insert'], array_column($saver->stored, 'mode'));
         }
 

@@ -52,7 +52,7 @@ namespace Tests\Unit\Legacy {
         public function test_storeSwitches_noFlags_allOn(string $mode): void
         {
             self::assertSame(
-                ['silent' => false, 'invalidatecache' => true, 'feed' => true, 'throw_events' => true, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_times' => false],
+                ['silent' => false, 'invalidatecache' => true, 'feed' => true, 'throw_events' => true, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_post_date' => false],
                 ItemContent::storeSwitches($mode, []),
             );
         }
@@ -60,7 +60,7 @@ namespace Tests\Unit\Legacy {
         public function test_storeSwitches_updateSilentNoFlags_allOff(): void
         {
             self::assertSame(
-                ['silent' => true, 'invalidatecache' => false, 'feed' => false, 'throw_events' => false, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_times' => false],
+                ['silent' => true, 'invalidatecache' => false, 'feed' => false, 'throw_events' => false, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_post_date' => false],
                 ItemContent::storeSwitches('update_silent', []),
             );
         }
@@ -70,11 +70,11 @@ namespace Tests\Unit\Legacy {
         public function test_storeSwitches_givenFlags_win(string $mode): void
         {
             self::assertSame(
-                ['silent' => false, 'invalidatecache' => false, 'feed' => true, 'throw_events' => false, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_times' => false],
+                ['silent' => false, 'invalidatecache' => false, 'feed' => true, 'throw_events' => false, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_post_date' => false],
                 ItemContent::storeSwitches($mode, [false, true, false, true]),
             );
             self::assertSame(
-                ['silent' => true, 'invalidatecache' => true, 'feed' => false, 'throw_events' => true, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_times' => false],
+                ['silent' => true, 'invalidatecache' => true, 'feed' => false, 'throw_events' => true, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_post_date' => false],
                 ItemContent::storeSwitches('update_silent', [true, false, true, false]),
             );
         }
@@ -83,7 +83,7 @@ namespace Tests\Unit\Legacy {
         public function test_storeSwitches_nullFlag_isTheDefault(): void
         {
             self::assertSame(
-                ['silent' => false, 'invalidatecache' => true, 'feed' => false, 'throw_events' => true, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_times' => false],
+                ['silent' => false, 'invalidatecache' => true, 'feed' => false, 'throw_events' => true, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_post_date' => false],
                 ItemContent::storeSwitches('update', [null, false, null, false]),
             );
         }
@@ -107,12 +107,12 @@ namespace Tests\Unit\Legacy {
             self::assertFalse(ItemContent::storeSwitches('update', [])['keep_last_edit']);
         }
 
-        /** the sixth flag stores the given values of the fields of "now", in any mode */
-        public function test_storeSwitches_givenTimes_bySixthFlag(): void
+        /** the sixth flag stores the given date of posting, in any mode */
+        public function test_storeSwitches_givenPostDate_bySixthFlag(): void
         {
-            self::assertTrue(ItemContent::storeSwitches('update', [false, null, null, null, null, true])['given_times']);
-            self::assertTrue(ItemContent::storeSwitches('update_silent', [false, false, false, false, true, true])['given_times']);
-            self::assertFalse(ItemContent::storeSwitches('update', [false, false, false, false, true])['given_times']);
+            self::assertTrue(ItemContent::storeSwitches('update', [false, null, null, null, null, true])['given_post_date']);
+            self::assertTrue(ItemContent::storeSwitches('update_silent', [false, false, false, false, true, true])['given_post_date']);
+            self::assertFalse(ItemContent::storeSwitches('update', [false, false, false, false, true])['given_post_date']);
         }
 
         /** the fourth flag stays what it was - allow_last_edit, in update_silent only - whatever the fifth */
@@ -129,11 +129,11 @@ namespace Tests\Unit\Legacy {
         public function test_storeSwitches_shortFlags_restAreDefaults(string $mode): void
         {
             self::assertSame(
-                ['silent' => false, 'invalidatecache' => false, 'feed' => true, 'throw_events' => true, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_times' => false],
+                ['silent' => false, 'invalidatecache' => false, 'feed' => true, 'throw_events' => true, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_post_date' => false],
                 ItemContent::storeSwitches($mode, [false]),
             );
             self::assertSame(
-                ['silent' => true, 'invalidatecache' => true, 'feed' => false, 'throw_events' => false, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_times' => false],
+                ['silent' => true, 'invalidatecache' => true, 'feed' => false, 'throw_events' => false, 'allow_last_edit' => false, 'keep_last_edit' => false, 'given_post_date' => false],
                 ItemContent::storeSwitches('update_silent', [true]),
             );
         }
