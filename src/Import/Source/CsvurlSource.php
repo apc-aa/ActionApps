@@ -91,21 +91,12 @@ final class CsvurlSource extends AbstractSource implements ColumnsCheckable, Map
         return $this->checkColumns($ctx, []);
     }
 
-    /**
-     * The first row names every column the mapping copies: a missing one would store '' into its field
-     * in every item, and a missing key column would skip every row. A column named only inside an
-     * expression is not looked for.
-     */
+    /** The first row names every column the mapping copies (CsvSettings::columnsResult()). A column named
+     *  only inside an expression is not looked for. */
     public function checkColumns(Context $ctx, array $columns): CheckResult
     {
-        $body   = $this->download($ctx);
-        $header = ($body === '') ? [] : (new CSV('', $body, $this->delimiter))->firstRow();
-        if (!$header) {
-            return new CheckResult(false, 'COLUMNS', 'The file has no first row with the names of the columns');
-        }
-        $missing = array_diff($columns, $header);
-
-        return $missing ? new CheckResult(false, 'COLUMNS', 'Columns missing in the first row: ' . implode(', ', $missing)) : new CheckResult(true, '', '');
+        $body = $this->download($ctx);
+        return CsvSettings::columnsResult(($body === '') ? [] : (new CSV('', $body, $this->delimiter))->columnNames(), $columns);
     }
 
     /** The version is a hash of the file: exact whatever the server says of it (ETag, Last-Modified), and the size is capped */

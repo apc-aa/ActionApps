@@ -109,22 +109,12 @@ final class CsvfileSource extends AbstractSource implements Uploadable, ColumnsC
         return $this->checkColumns($ctx, []);
     }
 
-    /**
-     * The first row names every column the mapping copies: a missing one would store '' into its field
-     * in every item, and a missing key column would skip every row. A column named only inside an
-     * expression is not looked for. Without a caption the columns are field1, field2, ... of the first row.
-     */
+    /** The first row names every column the mapping copies (CsvSettings::columnsResult()); without a caption
+     *  the columns are field1, field2, ... A column named only inside an expression is not looked for. */
     public function checkColumns(Context $ctx, array $columns): CheckResult
     {
         [$text] = CsvSettings::toUtf8($ctx->upload(), $this->encoding);
-        $row    = ($text === '') ? [] : $this->grabber($text)->firstRow();
-        if (!$row) {
-            return new CheckResult(false, 'COLUMNS', 'The file has no first row with the names of the columns');
-        }
-        $header  = $this->caption ? $row : array_map(static fn(int $i): string => 'field' . ($i + 1), array_keys($row));
-        $missing = array_diff($columns, $header);
-
-        return $missing ? new CheckResult(false, 'COLUMNS', 'Columns missing in the first row: ' . implode(', ', $missing)) : new CheckResult(true, '', '');
+        return CsvSettings::columnsResult(($text === '') ? [] : $this->grabber($text)->columnNames(), $columns);
     }
 
     private function grabber(string $text): CSV

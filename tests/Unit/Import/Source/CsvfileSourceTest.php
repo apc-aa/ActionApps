@@ -236,6 +236,17 @@ final class CsvfileSourceTest extends TestCase
         self::assertSame('COLUMNS', $source->checkColumns(self::context("Praha,CZ010\n"), ['field3'])->code);
     }
 
+    /** what the check of the columns says: the missing ones, or that there is no first row */
+    public function test_checkColumns_messages(): void
+    {
+        $source = self::source([]);
+
+        $missing = $source->checkColumns(self::context("a,b\n1,2\n"), ['a', 'c', 'd']);
+        self::assertSame([false, 'COLUMNS', 'Columns missing in the first row: c, d'], [$missing->ok, $missing->code, $missing->message]);
+        $none = self::source(['caption' => '0'])->checkColumns(self::context(''), ['field1']);
+        self::assertSame([false, 'COLUMNS', 'The file has no first row with the names of the columns'], [$none->ok, $none->code, $none->message]);
+    }
+
     /** blank settings read as their defaults: the comma, the double quote, a caption, windows-1250 */
     public function test_fromSettings_blank_isTheDefault(): void
     {

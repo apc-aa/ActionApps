@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AA\Import\Source;
 
+use AA\Import\CheckResult;
 use AA\IO\Grabber\CSV;
 use AA\IO\SourceRefused;
 use AA_Property;
@@ -78,6 +79,22 @@ final class CsvSettings
                 throw new SourceRefused('SETTINGS', "The setting $name is not valid" . (($why === '') ? '' : ": $why"));
             }
         }
+    }
+
+    /**
+     * A check of the columns of the first row $header (CSV::columnNames()): it names every column the mapping
+     * copies - a missing one would store '' into its field in every item, and a missing key column would skip
+     * every row.
+     * @param array<mixed> $header [] = the file has no first row
+     * @param list<string> $columns
+     */
+    public static function columnsResult(array $header, array $columns): CheckResult
+    {
+        if (!$header) {
+            return new CheckResult(false, 'COLUMNS', 'The file has no first row with the names of the columns');
+        }
+        $missing = array_diff($columns, $header);
+        return $missing ? new CheckResult(false, 'COLUMNS', 'Columns missing in the first row: ' . implode(', ', $missing)) : new CheckResult(true, '', '');
     }
 
     /**
