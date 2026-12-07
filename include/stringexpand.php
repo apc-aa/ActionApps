@@ -7205,6 +7205,10 @@ class AA_Stringexpander implements LaterInterface {
     /** what {and}, {or} print once no further parameter can change it */
     private const DECIDED = ['and' => '', 'or' => '1'];
 
+    /** the commands whose output stays unquoted, so its colons split the parameters around - the branching editor
+     *  (javascript/widgets/aa-branching-core.js) uses the same pattern, CatalogTest keeps them equal */
+    private const UNQUOTED = '/^\{(?:_:|dequote:|mlx_view)/';
+
     /** with the number of the parameter it stands for a branch when the condition is asked which branch it chooses -
      *  no quoting changes it */
     private const BRANCH = "\x1E|~@?";
@@ -7312,7 +7316,7 @@ class AA_Stringexpander implements LaterInterface {
                 }
                 $bracket  = true;
                 $later    = $later || $params;
-                $unquoted = $unquoted || preg_match('/^\{(?:_:|dequote:|mlx_view)/', $match[1]);
+                $unquoted = $unquoted || preg_match(self::UNQUOTED, $match[1]);
                 $i       += strlen($match[1]);
                 continue;
             }

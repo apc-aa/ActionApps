@@ -81,33 +81,27 @@ function bodyAt(seq, path) {
 const seqAt = (seq, path) => (path.length ? bodyAt(seq, path).seq : seq);
 const branchingAt = (seq, path) => seqAt(seq, path.slice(0, -1))[path.at(-1)];
 
-// removed: what removeAt() gave, for a later restore step
+// the steps of a write case, by the key that names the step; removed: what removeAt() gave, for a later restore
+const steps = {
+    param: (seq, path, step) => setParam(bodyAt(seq, path.slice(0, -1)), path.at(-1), step.value),
+    code: (seq, path, step) => setCode(seqAt(seq, path.slice(0, -1))[path.at(-1)], step.text),
+    name: (seq, path, step) => setName(bodyAt(seq, path), step.value),
+    option: (seq, path) => addOption(branchingAt(seq, path.slice(0, -1)), path.at(-1)),
+    variant: (seq, path, step) => addVariant(branchingAt(seq, path), step.cmd, catalog),
+    else: (seq, path) => addElse(branchingAt(seq, path)),
+    remove: (seq, path, step, removed) => removed.push(removeAt(branchingAt(seq, path.slice(0, -1)), path.at(-1))),
+    restore: (seq, path, step, removed) => restore(branchingAt(seq, path), removed.pop()),
+    command: (seq, path, step) => setCommand(bodyAt(seq, path), step.cmd, catalog),
+    insert: (seq, path, step) => insertBranching(seqAt(seq, path.slice(0, -1)), path.at(-1), step.cmd, catalog),
+    reread: (seq, path) => rereadCode(seqAt(seq, path.slice(0, -1)), path.at(-1), scan, catalog),
+};
+
 function edit(seq, step, removed) {
-    if (step.param) {
-        setParam(bodyAt(seq, step.param.slice(0, -1)), step.param.at(-1), step.value);
-    } else if (step.code) {
-        setCode(seqAt(seq, step.code.slice(0, -1))[step.code.at(-1)], step.text);
-    } else if (step.name) {
-        setName(bodyAt(seq, step.name), step.value);
-    } else if (step.option) {
-        addOption(branchingAt(seq, step.option.slice(0, -1)), step.option.at(-1));
-    } else if (step.variant) {
-        addVariant(branchingAt(seq, step.variant), step.cmd, catalog);
-    } else if (step.else) {
-        addElse(branchingAt(seq, step.else));
-    } else if (step.remove) {
-        removed.push(removeAt(branchingAt(seq, step.remove.slice(0, -1)), step.remove.at(-1)));
-    } else if (step.restore) {
-        restore(branchingAt(seq, step.restore), removed.pop());
-    } else if (step.command) {
-        setCommand(bodyAt(seq, step.command), step.cmd, catalog);
-    } else if (step.insert) {
-        insertBranching(seqAt(seq, step.insert.slice(0, -1)), step.insert.at(-1), step.cmd, catalog);
-    } else if (step.reread) {
-        rereadCode(seqAt(seq, step.reread.slice(0, -1)), step.reread.at(-1), scan, catalog);
-    } else {
+    const key = Object.keys(steps).find((k) => step[k]);
+    if (!key) {
         throw new Error(`unknown step ${JSON.stringify(step)}`);
     }
+    steps[key](seq, step[key], step, removed);
 }
 
 for (const { name, text, edits, after, tree, problems: expected = [] } of cases.write) {

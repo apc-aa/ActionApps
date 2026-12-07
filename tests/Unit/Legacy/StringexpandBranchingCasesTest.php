@@ -36,14 +36,12 @@ final class StringexpandBranchingCasesTest extends TestCase
     {
         $cases = self::load();
         $ret   = [];
-        foreach ($cases['read'] as $case) {
-            if (isset($case['output'])) {
-                $ret['read: ' . $case['name']] = [$case['text'], $case['output']];
-            }
-        }
-        foreach ($cases['write'] as $case) {
-            if (isset($case['output'])) {
-                $ret['write: ' . $case['name']] = [$case['after'], $case['output']];
+        // the text of a read case, the text written by a write case
+        foreach (['read' => 'text', 'write' => 'after'] as $section => $key) {
+            foreach ($cases[$section] as $case) {
+                if (isset($case['output'])) {
+                    $ret[$section . ': ' . $case['name']] = [$case[$key], $case['output']];
+                }
             }
         }
         return $ret;

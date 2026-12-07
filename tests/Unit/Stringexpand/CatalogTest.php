@@ -57,6 +57,15 @@ final class CatalogTest extends TestCase
         self::assertSame($expected, $lazy);
     }
 
+    /** the branching editor wraps a branch whose output the engine leaves unquoted - by the engine's own pattern */
+    public function test_unquotedOutputOfTheEditor_isTheOneOfTheEngine(): void
+    {
+        $engine = (new ReflectionClassConstant('AA_Stringexpander', 'UNQUOTED'))->getValue();
+        $core   = (string) file_get_contents(AA_BASE_PATH . 'javascript/widgets/aa-branching-core.js');
+        self::assertSame(1, preg_match('~^const UNQUOTED = (/.*/);$~m', $core, $m), 'const UNQUOTED in aa-branching-core.js');
+        self::assertSame($engine, $m[1]);
+    }
+
     /** the JS tests read a copy of the catalog - it must say what the catalog says */
     public function test_fixtureOfTheEditorTests_equalsTheCatalog(): void
     {

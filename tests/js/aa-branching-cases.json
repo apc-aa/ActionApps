@@ -194,6 +194,12 @@
             "text": "{ifset:x:{-{dequote:{-a:b}}}:B}",
             "tree": ["", {"if": [{"ifset": ["x"], "seq": ["{dequote:{-a:b}}"]}, {"else": ["B"]}]}, ""],
             "output": "a:b"
+        },
+        {
+            "name": "an else with other white space than spaces and tabs on the line of the command is code",
+            "text": "{ifset:a:A: {ifset:b:B}}",
+            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["A"]}, {"else": [" {ifset:b:B}"]}]}, ""],
+            "output": "A"
         }
     ],
     "write": [
