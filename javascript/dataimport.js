@@ -241,21 +241,22 @@
         schedule();
     };
 
-    /** a field of the page the user changed and did not send */
-    const edited = () => [...document.querySelectorAll('input, textarea, select')].some((el) => {
+    /** a field the user changed and did not send */
+    const changed = (el) => {
         if (el instanceof HTMLSelectElement) {
-            if (el.multiple) {
-                return [...el.options].some((o) => o.selected !== o.defaultSelected);
-            }
-            // without an option marked selected the browser shows the first one
-            const chosen = [...el.options].findIndex((o) => o.defaultSelected);
-            return el.selectedIndex !== Math.max(chosen, 0);
+            // without an option marked selected the browser shows one of its own - no change
+            const options = [...el.options];
+            return options.some((o) => o.defaultSelected) && options.some((o) => o.selected !== o.defaultSelected);
         }
         if ((el.type === 'checkbox') || (el.type === 'radio')) {
             return el.checked !== el.defaultChecked;
         }
-        return !['hidden', 'search', 'button', 'submit', 'reset'].includes(el.type) && (el.value !== el.defaultValue);
-    });
+        return !['hidden', 'button', 'submit', 'reset'].includes(el.type) && (el.value !== el.defaultValue);
+    };
+
+    /** a form of the page being filled in; the live parts keep their fields themselves (keepState()), a filter is no data */
+    const edited = () => [...document.querySelectorAll('.aa-page-section :is(input, textarea, select)')]
+        .some((el) => !el.closest('[data-aa-live], [data-aa-filter]') && changed(el));
 
     /** the page reloads itself while a run goes on from it - later, while a reload would lose what is being filled in */
     const reloadLater = () => {
