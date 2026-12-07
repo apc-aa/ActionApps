@@ -15,7 +15,7 @@ use RuntimeException;
  *  literal: "hex literal too big") and addslashes() escapes (\' is no SQLite escape). So this parses the
  *  statement shapes Cvarset and DB_AA::makeWhere() produce - INSERT (one row or doInsertMulti()'s several), UPDATE ... WHERE, DELETE ... WHERE
  *  with conditions joined by AND (`col = literal`, `col IN (...)`, `col > literal`, `col < literal`) - and
- *  SELECT ... WHERE the same way (or from $answer); `SELECT count(*) as x` (DB_AA::count()) counts the
+ *  SELECT ... WHERE the same way, also `col LIKE` and LIMIT (or from $answer); `SELECT count(*) as x` (DB_AA::count()) counts the
  *  matching rows, `SELECT MIN(col) AS x` takes their least value. A count over
  *  INNER / LEFT JOINs (join()) takes ON `a`.`c` = `b`.`d` [AND ...], UNHEX(`b`.`d`) too, and WHERE
  *  conditions of qualified columns: = 0x.., IN (0x..), LIKE '..', > '', IS NULL.
@@ -152,6 +152,10 @@ final class TableDb extends DB_PDO
             $where = str_ends_with($m[0], 'WHERE ') ? (new SqlScanner($sql, strlen($m[0])))->conditions() : [];
             $rows  = ($table === 'information_schema') ? self::informationSchema() : (self::$tables[$table] ?? []);
             $rows  = array_values(array_filter($rows, static fn(array $row): bool => self::matches($table, $row, $where)));
+            // no ORDER BY: the rows come in the order they were inserted
+            if (preg_match('/ LIMIT (\d+),\s*(\d+)\s*$/i', $sql, $limit)) {
+                $rows = array_slice($rows, (int) $limit[1], (int) $limit[2]);
+            }
             $this->rows = match (true) {
                 (bool) preg_match('/^count\(\*\) as (\w+)$/i', $m[1], $agg) => [[$agg[1] => count($rows)]],
                 (bool) preg_match('/^min\(`?(\w+)`?\) as (\w+)$/i', $m[1], $agg) => [[$agg[2] => $rows ? min(array_column($rows, $agg[1])) : null]],
@@ -296,6 +300,7 @@ final class TableDb extends DB_PDO
                 '>=' => ($row[$name] ?? 0) >= $value,
                 '<=' => ($row[$name] ?? 0) <= $value,
                 '<>' => !$equal($name, $value),
+                'like' => (bool) preg_match('/^' . str_replace(['%', '_'], ['.*', '.'], preg_quote((string) $value, '/')) . '$/is', (string) ($row[$name] ?? '')),
             };
             if (!$ok) {
                 return false;
@@ -377,14 +382,18 @@ final class SqlScanner
     }
 
     /** conditions joined by AND, up to anything else (LIMIT, FOR UPDATE, the end): `col = literal`,
-     *  `col IN (literals)`, `col > literal`, `col < literal`, `col >= literal`, `col <= literal`, `col <> literal`
-     *  @return list<array{string, string, mixed}> [operator (= in > < >= <= <>), column, value] */
+     *  `col IN (literals)`, `col > literal`, `col < literal`, `col >= literal`, `col <= literal`, `col <> literal`,
+     *  `col LIKE 'pattern'` (the escapes of % and _ lost: the pattern of a literal value must have none)
+     *  @return list<array{string, string, mixed}> [operator (= in > < >= <= <> like), column, value] */
     public function conditions(): array
     {
         $conditions = [];
         do {
             $this->space();
-            if (preg_match('/\G`?([\w.]+)`? (<>|[<>]=?) /', $this->sql, $m, 0, $this->pos)) {
+            if (preg_match('/\G`?([\w.]+)`? LIKE /', $this->sql, $m, 0, $this->pos)) {
+                $this->pos   += strlen($m[0]);
+                $conditions[] = ['like', preg_replace('/^\w+\./', '', $m[1]), $this->literal()];
+            } elseif (preg_match('/\G`?([\w.]+)`? (<>|[<>]=?) /', $this->sql, $m, 0, $this->pos)) {
                 $this->pos   += strlen($m[0]);
                 $conditions[] = [$m[2], preg_replace('/^\w+\./', '', $m[1]), $this->literal()];
             } elseif (preg_match('/\G`?([\w.]+)`? IN \(/', $this->sql, $m, 0, $this->pos)) {

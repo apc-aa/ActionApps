@@ -21,6 +21,7 @@ use AA\Later\BatchPosition;
 use AA\Later\BatchRun;
 use AA\Later\BatchStates;
 use AA\Later\BatchStepResult;
+use AA\Later\LogCleanup;
 use AA\Later\Toexecute;
 use AA_Item;
 use AA_Log;
@@ -105,6 +106,9 @@ class Run extends BatchRun
 
     /** the triggers whose runs leave a log row: the import's own runs are traced by their schedule */
     private const LOGGED_TRIGGERS = ['manual', self::UPLOAD];
+
+    /** the kind of the mark an import run gives its stores (Saver::setStoreMark()) */
+    private const STORE_MARK = 'import';
 
     /** the run's error code when the database refused to commit what a job stored - not the source's fault */
     public const COMMIT = 'COMMIT';
@@ -537,6 +541,49 @@ class Run extends BatchRun
     private static function text(mixed $value): string
     {
         return is_scalar($value) ? (string) $value : '';
+    }
+
+    /**
+     * The items the run stored, from the ITEM_NEW / ITEM_UPD log rows its stores marked - each once, in the
+     * order stored, an item new in the run not also as updated; at most $limit of each kind, more = there
+     * are others. Only what the log keeps: none in a slice without the history of items (historylog 0),
+     * none past LogCleanup::KEEP_DAYS. Ids only - whether the user may see an item is the caller's to ask.
+     * @return array{new: list<string>, updated: list<string>, more: bool}
+     */
+    public function storedItems(int $limit): array
+    {
+        $found  = ['new' => [], 'updated' => [], 'more' => false];
+        $window = $this->storeWindow();
+        if (!$this->storesItems() || ($window === null)) {
+            return $found;
+        }
+        // the log row keeps the context as ParamImplode() wrote it: its colon escaped
+        $mark = ':' . self::STORE_MARK . '#:' . $this->getId();
+        foreach (['ITEM_NEW' => 'new', 'ITEM_UPD' => 'updated'] as $type => $kind) {
+            $selectors = DB_AA::select('selector', 'SELECT selector FROM `log`', [['type', $type], ['time', $window[0], '>='], ['time', $window[1], '<='], ['params', $mark, 'CONTAIN']], ['time', 'id'], null, $limit + 1);
+            $found['more'] = $found['more'] || (count($selectors) > $limit);
+            $ids = [];
+            foreach ($selectors as $selector) {
+                // the selector of the row begins with the id of the item (AA_Log::context())
+                if (preg_match('/^([0-9a-f]{32}):/', (string) $selector, $m) === 1) {
+                    $ids[$m[1]] = true;
+                }
+            }
+            $found[$kind] = array_slice(array_keys(array_diff_key($ids, array_flip($found['new']))), 0, $limit);
+        }
+        return $found;
+    }
+
+    /** @return ?array{int, int} the times the log rows of its stores can bear; null = the log keeps none of them */
+    private function storeWindow(): ?array
+    {
+        $from = (int) $this->started;
+        if ($from <= 0) {
+            return null;
+        }
+        // a step working when the run ended may store on till its lease is over
+        $to = max((int) $this->finished, (int) $this->moved, $from) + self::DEAD_GRACE;
+        return ($to < static::now() - (LogCleanup::KEEP_DAYS * 86400)) ? null : [$from, $to];
     }
 
     /** the source of the snapshot */
@@ -1450,6 +1497,10 @@ class Run extends BatchRun
         // Without a key the id of a row is given by its place: a step run again from the same cursor (it
         // died, the cursor is saved at its end) finds the rows it stored. A restart starts over under new ids.
         $saver->setRowSeed(json_encode([(string) $this->getId(), $stream->key, $job->key, $pos['restarts']], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE), $pos['offset']);
+        if ($this->storesItems()) {
+            // the log rows of its items name the run: storedItems()
+            $saver->setStoreMark(self::STORE_MARK . ':' . $this->getId());
+        }
         foreach ($mapping->validate as $expression) {
             $saver->addValidate($expression);
         }

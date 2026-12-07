@@ -73,13 +73,13 @@ class RecordingSaver extends Saver
         return $content;
     }
 
-    protected function store(ItemContent $content, string $mode, array $flags = []): string|false
+    protected function store(ItemContent $content, string $mode, array $flags = [], string $context = ''): string|false
     {
         $id = $content->getItemID();
         if (in_array($id, $this->refuse, true)) {
             return false;
         }
-        $this->stored[] = ['id' => $id, 'mode' => $mode, 'flags' => $flags, 'content' => $content];
+        $this->stored[] = ['id' => $id, 'mode' => $mode, 'flags' => $flags, 'content' => $content] + (($context === '') ? [] : ['context' => $context]);
         return $id;
     }
 

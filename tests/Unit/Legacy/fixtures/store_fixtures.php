@@ -357,6 +357,8 @@ final class FakeSlice extends AA_Slice
     public ?string $type = null;
     /** the reading password as AA_Slice keeps it - hashed (AA_Credentials::encrypt()) */
     public ?string $reading_password = null;
+    /** the setting "Store item history for N days" - '0' keeps none, nor the ITEM_NEW / ITEM_UPD log rows */
+    public string $historylog = '0';
 
     public function __construct(string $slice_id)
     {
@@ -413,11 +415,11 @@ final class FakeSlice extends AA_Slice
         return ['path' => sys_get_temp_dir() . '/aa-upload-' . $this->module_id, 'url' => 'https://example.org/upload/' . $this->module_id, 'perms' => 0o775];
     }
 
-    /** slice settings storeItem() and the reading check read - history logging off, the type, the reading password, nothing else set */
+    /** slice settings storeItem() and the reading check read - history logging (off unless set), the type, the reading password, nothing else set */
     public function getProperty($prop)
     {
         return match ($prop) {
-            'historylog'       => '0',
+            'historylog'       => $this->historylog,
             'type'             => $this->type,
             'reading_password' => $this->reading_password,
             default            => null,

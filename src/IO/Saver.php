@@ -165,6 +165,9 @@ class Saver implements AA\Later\LaterInterface
     /** stores without feeding and events: see setSilent() */
     private bool $silent = false;
 
+    /** the context of ItemContent::storeItem() the log rows of the stores carry: see setStoreMark() */
+    private string $store_mark = '';
+
     /** id mode of a dry run of an import whose mapping has no key yet: every item is skipped */
     public const ID_NONE = 'none';
 
@@ -305,6 +308,18 @@ class Saver implements AA\Later\LaterInterface
     public function setSilent(bool $on = true): static
     {
         $this->silent = $on;
+        return $this;
+    }
+
+    /** Marks each store with $mark - "kind:<32 hex id>", e.g. the import run - passed to storeItem() as its
+     *  context, which ends in the ITEM_NEW / ITEM_UPD log row of the item; the store itself is the same.
+     *  @throws \InvalidArgumentException another shape - the contexts storeItem() acts on ('feed') have none */
+    public function setStoreMark(string $mark): static
+    {
+        if (preg_match('/^[a-z]+:[0-9a-f]{32}\z/', $mark) !== 1) {
+            throw new \InvalidArgumentException('A store mark is kind:<32 hex id>');
+        }
+        $this->store_mark = $mark;
         return $this;
     }
 
@@ -701,7 +716,7 @@ class Saver implements AA\Later\LaterInterface
                 // id_mode - overwrite or insert_if_new
                 // (the $new_item_id should not be changed by storeItem)
                 $flags = $this->silent ? self::SILENT_FLAGS : ($this->import_mode ? [false] : []);     // invalidatecache, feed
-                if (!$again && !($new_item_id = $this->store($content4id, $store_mode, $flags))) {
+                if (!$again && !($new_item_id = $this->store($content4id, $store_mode, $flags, $this->store_mark))) {
                     // AA\IO\Saver->run(): storeItem failed or skiped duplicate:
                     $err_count++;
                     $this->itemError('STORE', $taken, $key_desc, 'AA\IO\Saver->run(): storeItem failed or skipped duplicate: ' . ItemContent::lastErrMsg());
@@ -1134,11 +1149,12 @@ class Saver implements AA\Later\LaterInterface
 
     /** Stores the item
      *  @param array $flags passed to ItemContent::storeItem()
+     *  @param string $context passed to ItemContent::storeItem() - setStoreMark()
      *  @return string|false the id of the stored item, false when nothing was stored
      */
-    protected function store(ItemContent $content, string $mode, array $flags = []): string|false
+    protected function store(ItemContent $content, string $mode, array $flags = [], string $context = ''): string|false
     {
-        return $content->storeItem($mode, $flags);
+        return $content->storeItem($mode, $flags, $context);
     }
 
     /** Checks if the item is valid based on custom validate string

@@ -10,10 +10,15 @@ use AA\IO\ImportFile;
 use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
 use AA\Later\BatchFailed;
+use AA\Later\LogCleanup;
 use AA\Later\Toexecute;
+use AA\Util\Adminlink;
 use AA\Util\FormToken;
 use AA\Util\Langs;
+use AA_Items;
 use AA_Plannedtask;
+use AA_Slice;
+use zids;
 use Throwable;
 
 /**
@@ -864,7 +869,8 @@ final class DetailPage
     }
 
     /** @param list<Run> $runs
-     *  @param bool $heads with the visible heads of the columns - the table of the older runs continues the first one */
+     *  @param bool $heads with the visible heads of the columns - the table of the older runs continues the first one;
+     *                   only the newest runs list their items, each list costs reading the log and the items */
     private function runsTableHtml(array $runs, int $now, bool $heads): string
     {
         $names = [_m('Started'), _m('What ran'), _m('Outcome'), _m('Took'), _m('Read'), _m('New items'), _m('Updated'), _m('Unchanged'), _m('Skipped'), _m('Filtered out'), _m('Item errors')];
@@ -891,7 +897,7 @@ final class DetailPage
             $failure = ($isOpen && ($run->state() === Run::ERROR))
                 ? self::runErrorHtml($p['error'] ?? null, false, false, _m('The run is stopped; decide about it above, in "The stopped run".'))
                 : self::runErrorHtml($p['error'] ?? null, ($p['role'] ?? '') === 'active', true, '', $run->state() === Run::ENDED);
-            $more    = $failure . self::itemErrorsHtml($errors, (string) $run->getId(), false, $this->hasManyStreams()) . self::emptyKeysHtml($run->emptyKeys(), (string) $run->getId(), $this->hasManyStreams()) . self::filterKeptNoneHtml((int) ($p['warnings'][Run::FILTER_KEPT_NONE] ?? 0)) . self::sourceCycleHtml((int) ($p['warnings'][Run::SOURCE_CYCLE] ?? 0)) . self::remarksHtml($run->remarks(), $p['warnings'][Run::REMARK] ?? [], (string) $run->getId()) . (($samples || ($run->isDry() && ($run->state() === Run::DONE))) ? self::samplesHtml($samples, (string) $run->getId()) : '');
+            $more    = $failure . self::itemErrorsHtml($errors, (string) $run->getId(), false, $this->hasManyStreams()) . ($heads ? self::runItemsHtml($run, $this->slice(), $now) : '') . self::emptyKeysHtml($run->emptyKeys(), (string) $run->getId(), $this->hasManyStreams()) . self::filterKeptNoneHtml((int) ($p['warnings'][Run::FILTER_KEPT_NONE] ?? 0)) . self::sourceCycleHtml((int) ($p['warnings'][Run::SOURCE_CYCLE] ?? 0)) . self::remarksHtml($run->remarks(), $p['warnings'][Run::REMARK] ?? [], (string) $run->getId()) . (($samples || ($run->isDry() && ($run->state() === Run::DONE))) ? self::samplesHtml($samples, (string) $run->getId()) : '');
             if ($more !== '') {
                 $html .= '<tr class="aa-import-run-more"' . ($isOpen ? ' data-open' : '') . '><td colspan="' . count($names) . '">' . $more . '</td></tr>';
             }
@@ -1816,6 +1822,57 @@ final class DetailPage
         return '<details id="aa-import-errors-' . safe($runId) . '"' . ($open ? ' open' : '') . '><summary>' . _m('The first item errors (%1)', [count($errors)]) . '</summary>'
             . '<table><thead><tr>' . ($streams ? '<th scope="col">' . _m('Stream') . '</th>' : '') . '<th scope="col">' . _m('Job') . '</th><th scope="col">' . _m('Code') . '</th><th scope="col">' . _m('Message') . '</th></tr></thead>'
             . '<tbody>' . $rows . '</tbody></table></details>';
+    }
+
+    /** how many items of a run the list shows at most, of the new and of the updated each */
+    private const RUN_ITEMS_SHOWN = 100;
+
+    /** The items a finished import run stored, from the log (Run::storedItems()), each a link to the item
+     *  editor - only the items of $slice the user may read now; '' for a run that stored none. Where the log
+     *  has no rows of them it says why: the counts are all there is then. */
+    public static function runItemsHtml(Run $run, string $slice, int $now): string
+    {
+        $counts = $run->counts();
+        $stored = $counts['new'] + $counts['updated'];
+        if (!$run->storesItems() || ($run->state() === Run::RUNNING) || ($stored === 0)) {
+            return '';
+        }
+        $kept   = _m('The list is taken from the log of item changes, which keeps them %1 days, and only for a slice that keeps the history of its items.', [LogCleanup::KEEP_DAYS]);
+        $html   = '<p class="aa-import-sub">' . $kept . '</p>';
+        if ((string) AA_Slice::getModule($slice)?->getProperty('historylog') === '0') {
+            $html = '<p>' . _m('The slice keeps no history of its items, so the items of a run cannot be listed - only counted.') . '</p>';
+        } elseif (max((int) $run->getProperty('started'), (int) $run->getProperty('finished')) < $now - (LogCleanup::KEEP_DAYS * 86400)) {
+            $html = '<p>' . _m('The log keeps the items of a run %1 days; this run is older.', [LogCleanup::KEEP_DAYS]) . '</p>';
+        } else {
+            $found = $run->storedItems(self::RUN_ITEMS_SHOWN);
+            $ids   = [...$found['new'], ...$found['updated']];
+            if ($ids) {
+                AA_Items::preload(new zids($ids, 'l'));
+            }
+            $listed = 0;
+            foreach (['new' => _m('New items'), 'updated' => _m('Updated')] as $kind => $label) {
+                $links = [];
+                foreach ($found[$kind] as $id) {
+                    // what preload() did not find is not asked for again, one by one
+                    $item = AA_Items::singleton()->_getFromCache(new zids($id, 'l'));
+                    // deleted, moved to another slice or hidden by the reading password since
+                    if (($item === null) || ($item->getSliceID() !== $slice)) {
+                        continue;
+                    }
+                    $title   = trim((string) $item->getval('headline........'));
+                    $links[] = '<li><a href="' . safe(Adminlink::itemUrl($id, $slice)) . '">' . safe(($title === '') ? $id : $title) . '</a></li>';
+                }
+                $listed += count($links);
+                $html   .= $links ? '<h4>' . $label . ' (' . count($links) . ')</h4><ul>' . implode('', $links) . '</ul>' : '';
+            }
+            if ($found['more']) {
+                $html .= '<p>' . _m('There are more; the list shows the first %1 of each.', [self::RUN_ITEMS_SHOWN]) . '</p>';
+            }
+            if ($listed === 0) {
+                $html .= '<p>' . _m('None of them can be listed now: deleted, moved to another slice, or not to be read.') . '</p>';
+            }
+        }
+        return '<details id="aa-import-items-' . safe((string) $run->getId()) . '"><summary>' . _m('Items of the run (%1)', [$stored]) . '</summary>' . $html . '</details>';
     }
 
     /** items skipped as their key came out empty: the source values the key was computed from

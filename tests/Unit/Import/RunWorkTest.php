@@ -1576,6 +1576,95 @@ final class RunWorkTest extends TestCase
         self::assertSame([[[self::SLICE], 'M']], self::$invalidated);
     }
 
+    // ------------------------------------------------------------ the items of a run
+
+    /** the log rows of its stores name the run: the page lists its items from them */
+    public function test_run_storingRun_marksItsItems(): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 2, items: 2));
+
+        self::runAll($run->getId());
+
+        $marks = array_merge([], ...array_map(static fn($saver): array => array_column($saver->stored, 'context'), TestRun::$savers));
+        self::assertSame(array_fill(0, 4, 'import:' . $run->getId()), $marks);
+    }
+
+    public function test_run_dryRun_marksNothing(): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 2), ['dry' => '1']);
+
+        self::runAll($run->getId());
+
+        foreach (TestRun::$savers as $saver) {
+            self::assertSame([], array_column($saver->stored, 'context'));
+        }
+    }
+
+    public function test_storedItems_readsOnlyItsRun(): void
+    {
+        $run   = self::finishedRun(self::NOW - 100, self::NOW);
+        $other = 'fe' . substr($run->getId(), 2);
+        self::logStore('ITEM_NEW', self::NOW - 90, 'aa000000000000000000000000000001', 'import:' . $run->getId());
+        self::logStore('ITEM_UPD', self::NOW - 80, 'aa000000000000000000000000000002', 'import:' . $run->getId());
+        self::logStore('ITEM_UPD', self::NOW - 70, 'aa000000000000000000000000000002', 'import:' . $run->getId());
+        self::logStore('ITEM_UPD', self::NOW - 60, 'aa000000000000000000000000000003', 'import:' . $other);
+        self::logStore('ITEM_UPD', self::NOW - 50, 'aa000000000000000000000000000004', '');
+        self::logStore('ITEM_UPD', self::NOW - 40, 'aa000000000000000000000000000001', 'import:' . $run->getId());
+        self::logStore('ITEM_NEW', self::NOW - 200, 'aa000000000000000000000000000005', 'import:' . $run->getId());
+
+        self::assertSame(
+            ['new' => ['aa000000000000000000000000000001'], 'updated' => ['aa000000000000000000000000000002'], 'more' => false],
+            $run->storedItems(10),
+            'each item once, a new one not also as updated; the rows of other runs and stores and before the run not',
+        );
+    }
+
+    public function test_storedItems_overTheLimit_saysMore(): void
+    {
+        $run = self::finishedRun(self::NOW - 100, self::NOW);
+        foreach (range(1, 4) as $n) {
+            self::logStore('ITEM_NEW', self::NOW - 90 + $n, sprintf('aa%030d', $n), 'import:' . $run->getId());
+        }
+
+        self::assertSame(['new' => [sprintf('aa%030d', 1), sprintf('aa%030d', 2), sprintf('aa%030d', 3)], 'updated' => [], 'more' => true], $run->storedItems(3));
+        self::assertFalse($run->storedItems(4)['more']);
+    }
+
+    /** a run whose stores the log no longer keeps is not looked for */
+    public function test_storedItems_olderThanTheLog_none(): void
+    {
+        $old = self::NOW - (41 * 86400);
+        $run = self::finishedRun($old - 100, $old);
+        self::logStore('ITEM_NEW', $old - 50, 'aa000000000000000000000000000001', 'import:' . $run->getId());
+        $before = count(TableDb::$log);
+
+        self::assertSame(['new' => [], 'updated' => [], 'more' => false], $run->storedItems(10));
+        self::assertSame([], array_filter(array_slice(TableDb::$log, $before), static fn(string $sql): bool => str_contains($sql, '`log`')));
+    }
+
+    /** a manual run of SLICE that started at $started and finished at $finished */
+    private static function finishedRun(int $started, int $finished): TestRun
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 1));
+        foreach (['state' => Run::DONE, 'started' => (string) $started, 'finished' => (string) $finished, 'moved' => (string) $finished] as $property => $value) {
+            self::storedSet($run->getId(), $property, $value);
+        }
+        return TestRun::get($run->getId()) ?? throw new \LogicException('No run');
+    }
+
+    /** the log row ItemContent::storeItem() writes for a store with the context $context */
+    private static function logStore(string $type, int $time, string $item, string $context): void
+    {
+        TableDb::$tables['log'][] = [
+            'id'       => count(TableDb::$tables['log'] ?? []) + 1,
+            'time'     => $time,
+            'user'     => self::USER,
+            'type'     => $type,
+            'selector' => (new \AA_Logentry_Qa(['ident' => $item, 'module' => self::SLICE, 'ip' => '127.0.0.1', 'uri' => 'http/example.org/aa/cron.php']))->serializeToString(true),
+            'params'   => (new \AA_Logentry_Iu(['mode' => 'update/insert', 'flags' => '', 'context' => $context]))->serializeToString(),
+        ];
+    }
+
     public function test_mayImportInto_onlyALongId(): void
     {
         $uid = (string) $GLOBALS['permission_uid'];

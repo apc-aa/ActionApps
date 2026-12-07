@@ -286,6 +286,41 @@ namespace Tests\Unit\IO {
             $this->assertSame([], $saver->newIds());
         }
 
+        /** the mark of the stores (an import run) reaches storeItem() as its context - the log row of the item carries it */
+        public function test_store_passesTheContextToStoreItem(): void
+        {
+            $saver = (new RecordingSaver(new ArrayGrabber([$this->item(self::ITEM1)]), null, self::SLICE))->setStoreMark('import:' . self::ITEM1);
+
+            $this->assertSame([1, 0], $saver->run());
+            $this->assertSame('import:' . self::ITEM1, $saver->stored[0]['context'] ?? null);
+
+            $content = new class extends ItemContent {
+                public array $calls = [];
+
+                public function storeItem($mode, $flags = [], string $context = ''): string|false
+                {
+                    $this->calls[] = [$mode, $flags, $context];
+                    return '1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a';
+                }
+            };
+            (new \ReflectionMethod(Saver::class, 'store'))->invoke($saver, $content, 'update', [false], 'import:' . self::ITEM1);
+            (new \ReflectionMethod(Saver::class, 'store'))->invoke($saver, $content, 'insert');
+            $this->assertSame([['update', [false], 'import:' . self::ITEM1], ['insert', [], '']], $content->calls);
+        }
+
+        /** storeItem() acts on contexts of its own ('feed'): a mark is "kind:<32 hex id>" only */
+        public function test_setStoreMark_otherShape_isRefused(): void
+        {
+            foreach (['feed', '', 'import:', 'import:' . strtoupper(self::ITEM1), 'Import:' . self::ITEM1, 'import:' . self::ITEM1 . "\n", 'import:' . self::ITEM1 . 'aa'] as $mark) {
+                try {
+                    (new RecordingSaver(new ArrayGrabber([]), null, self::SLICE))->setStoreMark($mark);
+                    $this->fail("accepted: $mark");
+                } catch (\InvalidArgumentException) {
+                }
+            }
+            $this->addToAssertionCount(1);
+        }
+
         public function test_findByKey_foundItemUpdatedOtherInsertedWithNewId(): void
         {
             $grabber = new ArrayGrabber([

@@ -975,6 +975,68 @@ final class DetailPageTest extends TestCase
         $this->assertStringContainsString('(7)', $html, 'all of them counted, not only the samples');
     }
 
+    /** without the history of items the log has no rows of its stores: the page says why there is no list */
+    public function test_runItems_sliceWithoutHistory_saysWhyTheListIsEmpty(): void
+    {
+        self::definition();
+        $id = self::importRun();
+        self::storedSet($id, 'counts', '{"read":3,"new":2,"updated":1}');
+        $before = count(TableDb::$log);
+
+        $html = self::page()->runsHtml(time());
+
+        $this->assertStringContainsString('id="aa-import-items-' . $id . '"><summary>Items of the run (3)</summary>', $html);
+        $this->assertStringContainsString('The slice keeps no history of its items', $html);
+        $this->assertSame([], array_filter(array_slice(TableDb::$log, $before), static fn(string $sql): bool => str_contains($sql, '`log`')), 'the log is not asked');
+    }
+
+    /** an item the log names is listed only when the user may read it in the slice of the import now:
+     *  its headline is data - escaped, never expanded */
+    public function test_runItems_itemTheUserMayNotRead_isNotListed(): void
+    {
+        self::definition();
+        $id = self::importRun();
+        self::storedSet($id, 'counts', '{"read":3,"new":2,"updated":1}');
+        \AA_Slice::getModule(self::SLICE)->historylog = '';
+        [$mine, $hidden, $moved] = ['ab000000000000000000000000000001', 'ab000000000000000000000000000002', 'ab000000000000000000000000000003'];
+        foreach ([[$mine, 'ITEM_NEW'], [$hidden, 'ITEM_NEW'], [$moved, 'ITEM_UPD']] as $n => [$item, $type]) {
+            TableDb::$tables['log'][] = [
+                'id' => $n + 1, 'time' => (int) $this->runStarted($id) + 1, 'user' => self::USER, 'type' => $type,
+                'selector' => (new \AA_Logentry_Qa(['ident' => $item, 'module' => self::SLICE, 'ip' => '127.0.0.1', 'uri' => 'http/x']))->serializeToString(true),
+                'params' => (new \AA_Logentry_Iu(['mode' => 'update/insert', 'flags' => '', 'context' => 'import:' . $id]))->serializeToString(),
+            ];
+        }
+        \AA_Items::singleton()->_store(self::item($mine, self::SLICE, '<b>Mine</b> {user:password}'));
+        \AA_Items::singleton()->_store(self::item($moved, self::OTHER, 'Moved away'));
+        // the reading password of the slice hides it: GetItemContent() gives nothing
+        TableDb::$answer = static fn(string $sql): ?array => str_contains($sql, '`item`') ? [] : null;
+
+        $html = self::page()->runsHtml(time());
+
+        $this->assertStringContainsString('&lt;b&gt;Mine&lt;/b&gt; {user:password}', $html);
+        $this->assertStringContainsString(safe(\AA\Util\Adminlink::itemUrl($mine, self::SLICE)), $html);
+        $this->assertStringNotContainsString('<b>Mine', $html);
+        $this->assertStringNotContainsString($hidden, $html);
+        $this->assertStringNotContainsString('Moved away', $html);
+        $this->assertStringNotContainsString($moved, $html);
+    }
+
+    private function runStarted(string $id): string
+    {
+        return (string) (self::stored($id)['started'] ?? '');
+    }
+
+    /** an item of $slice with $headline, as AA_Items caches it */
+    private static function item(string $id, string $slice, string $headline): \AA_Item
+    {
+        return new \AA_Item([
+            'short_id........' => [['value' => hexdec(substr($id, -4))]],
+            'unpacked_id.....' => [['value' => $id]],
+            'u_slice_id......' => [['value' => $slice]],
+            'headline........' => [['value' => $headline]],
+        ], []);
+    }
+
     public function test_runs_emptyKeysWithoutSamples_onlyTheCount(): void
     {
         self::definition();
