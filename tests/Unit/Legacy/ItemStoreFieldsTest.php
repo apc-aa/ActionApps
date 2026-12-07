@@ -884,6 +884,55 @@ namespace Tests\Unit\Legacy {
             }
         }
 
+        /** the insert function "now" stores the time of the store, whatever the item brings - the item editor
+         *  keeps the date of posting only as its form does not send the field */
+        #[\PHPUnit\Framework\Attributes\WithoutErrorHandler]   // the full legacy storeItem() trips notices on unset keys
+        public function test_update_nowField_storesTheTimeNotTheGivenValue(): void
+        {
+            RecordingDb::$content = [$this->row(self::ITEM, 'date...........1', 1000, null, 0)];
+            $before = time();
+            $this->storeItem('update', $this->nowFields(), ['post_date.......' => '1000', 'date...........1' => '1000']);
+
+            $item = $this->itemUpdate();
+            $this->assertMatchesRegularExpression('~`post_date`\s*=\s*\'?(\d+)~', $item);
+            preg_match('~`post_date`\s*=\s*\'?(\d+)~', $item, $m);
+            $this->assertGreaterThanOrEqual($before, (int) $m[1]);
+            $this->assertGreaterThanOrEqual($before, (int) RecordingDb::$content[0]['number']);
+        }
+
+        /** the sixth flag stores the value the item brings to a field of "now" - an import that maps the date
+         *  stores it; one without a value gets the time, as ever */
+        #[\PHPUnit\Framework\Attributes\WithoutErrorHandler]   // the full legacy storeItem() trips notices on unset keys
+        public function test_update_givenTimesFlag_storesTheGivenValue(): void
+        {
+            RecordingDb::$content = [$this->row(self::ITEM, 'date...........1', 5, null, 0)];
+            $this->storeItem('update', $this->nowFields(), ['post_date.......' => '1000', 'date...........1' => '2000'], self::ITEM, [false, false, false, null, null, true]);
+
+            $this->assertMatchesRegularExpression('~`post_date`\s*=\s*\'?1000\b~', $this->itemUpdate());
+            $this->assertSame(2000, RecordingDb::$content[0]['number']);
+
+            $before = time();
+            $this->storeItem('update', $this->nowFields(), ['date...........1' => ''], self::ITEM, [false, false, false, null, null, true]);
+            $this->assertGreaterThanOrEqual($before, (int) RecordingDb::$content[0]['number'], 'an empty value');
+        }
+
+        /** a date of posting in the item table and a date in the content table, both of the insert function "now" */
+        private function nowFields(): array
+        {
+            return [
+                $this->field('post_date.......', ['in_item_tbl' => 'post_date', 'text_stored' => 0, 'input_insert_func' => 'now']),
+                $this->field('date...........1', ['text_stored' => 0, 'input_insert_func' => 'now']),
+            ];
+        }
+
+        /** the UPDATE of the item table in the last store */
+        private function itemUpdate(): string
+        {
+            $item = array_values(array_filter($this->transactionBody(), static fn(string $s): bool => str_starts_with($s, 'UPDATE `item`')));
+            $this->assertCount(1, $item);
+            return $item[0];
+        }
+
         /** What comes after the commit reads the item back and must not open a second transaction. */
         #[\PHPUnit\Framework\Attributes\WithoutErrorHandler]   // the full legacy storeItem() trips notices on unset keys
         public function test_nothing_after_the_commit_writes_content(): void

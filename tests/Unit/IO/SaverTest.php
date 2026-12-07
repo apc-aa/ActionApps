@@ -59,6 +59,8 @@ namespace Tests\Unit\IO {
         private const ITEM1 = '1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a';
         private const ITEM2 = '2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a';
         private const ITEM3 = '3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a';
+        /** the storeItem() flags of an import: no cache invalidation, the dates of "now" as given */
+        private const IMPORT_FLAGS = [false, null, null, null, null, true];
 
         private ?string $slice_id_before = null;
 
@@ -1313,7 +1315,7 @@ namespace Tests\Unit\IO {
             $saver = (new RecordingSaver(new ArrayGrabber($this->items(2)), null, self::SLICE))->setImportMode();
 
             $this->assertSame([2, 0], $saver->run());
-            $this->assertSame([[false], [false]], array_column($saver->stored, 'flags'));
+            $this->assertSame([self::IMPORT_FLAGS, self::IMPORT_FLAGS], array_column($saver->stored, 'flags'));
         }
 
         // ------------------------------------------------------------ items the import finds unchanged
@@ -1329,8 +1331,10 @@ namespace Tests\Unit\IO {
         private function importSaver(array $rows, array $more = [], array $extra = [], int $flag = 0, string $mode = 'update/insert'): RecordingSaver
         {
             $items = [];
-            foreach ($rows as $i => [$key, $value]) {
-                $item = $this->sourceItem(sprintf('%032x', $i + 1), ['key' => $key, 'val' => $value] + $extra);
+            foreach ($rows as $i => $row) {
+                [$key, $value] = $row;
+                // a third value of the row is its column "posted"
+                $item = $this->sourceItem(sprintf('%032x', $i + 1), ['key' => $key, 'val' => $value] + (isset($row[2]) ? ['posted' => $row[2]] : []) + $extra);
                 $item->setAaValue('val', new AA_Value($value, $flag));
                 $items[] = $item;
             }
@@ -1409,7 +1413,7 @@ namespace Tests\Unit\IO {
 
             $this->assertSame([1, 0], $saver->run());
 
-            $this->assertSame([[self::ITEM3, $mode, [false]]], array_map(static fn(array $s): array => [$s['id'], $s['mode'], $s['flags']], $saver->stored));
+            $this->assertSame([[self::ITEM3, $mode, self::IMPORT_FLAGS]], array_map(static fn(array $s): array => [$s['id'], $s['mode'], $s['flags']], $saver->stored));
             $content = $saver->stored[0]['content'];
             $this->assertSame(['9.5'], $content->getValuesArray('text...........1'));
             $this->assertSame(['known'], $content->getValuesArray('relation........'));
@@ -1525,6 +1529,33 @@ namespace Tests\Unit\IO {
             $saver->run();
 
             $this->assertSame(['2'], $saver->stored[0]['content']->getValuesArray('text...........1'));
+        }
+
+        /** a date of "now" the import maps is stored as the data give it - storeItem() is told so by its sixth flag -,
+         *  an empty one on an update keeps the stored date: the dry run shows what the run stores */
+        public function test_importMode_nowField_givenDateStored_emptyOneKept(): void
+        {
+            $this->overwriteSlice();
+            $more = ['post_date.......' => new \AA_Transformation_CopyField(['field2copy' => 'posted'])];
+            foreach (['update', 'update_filled', 'overwrite'] as $mode) {
+                $saver          = $this->importSaver([['known', '9.5', '1796643211'], ['unknown', '1', '1796643211']], $more)->setUpdateMode($mode);
+                $saver->current = self::storedTrashedItem3();
+
+                $this->assertSame([2, 0], $saver->run(), $mode);
+                $this->assertSame([true, true], array_map(static fn(array $s): bool => $s['flags'][5] ?? false, $saver->stored), "$mode: the given date is stored");
+                $this->assertSame(['1796643211'], $saver->stored[0]['content']->getValuesArray('post_date.......'), $mode);
+
+                $saver          = $this->importSaver([['known', '9.5', '']], $more)->setUpdateMode($mode);
+                $saver->current = self::storedTrashedItem3();
+
+                $saver->run();
+                $this->assertArrayNotHasKey('post_date.......', $saver->stored[0]['content']->getContent(), "$mode: an empty cell keeps the stored date");
+            }
+
+            $dry = $this->importSaver([['known', '9.5', '']], $more);
+            $dry->current = self::storedTrashedItem3();
+            $dry->run(false);
+            $this->assertArrayNotHasKey('post_date.......', $dry->samples()[0], 'the dry run shows no date to store');
         }
 
         /** the slice of the overwrite tests: the mapped fields, one the mapping does not set, a password, a secret and fields of the item table */
@@ -1687,7 +1718,7 @@ namespace Tests\Unit\IO {
 
             $this->assertSame([2, 0], $saver->run());
 
-            $this->assertSame([[false, false, false, false, true], [false, false, false, false, true]], array_column($saver->stored, 'flags'));
+            $this->assertSame([[false, false, false, false, true, true], [false, false, false, false, true, true]], array_column($saver->stored, 'flags'));
             $this->assertSame(['update/insert', 'update/insert'], array_column($saver->stored, 'mode'));
         }
 
@@ -1714,7 +1745,7 @@ namespace Tests\Unit\IO {
 
                 $saver->run();
 
-                $this->assertSame([[false]], array_column($saver->stored, 'flags'));
+                $this->assertSame([self::IMPORT_FLAGS], array_column($saver->stored, 'flags'));
                 $this->assertSame('before', \AA::Contentcache()->get('silent-test'), 'storeItem() clears it itself');
                 \AA::Contentcache()->clear_soft();
             }

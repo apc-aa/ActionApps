@@ -36,6 +36,8 @@ use AA\Util\ReportTrait;
 use AA_Condition;
 use AA_Content;
 use AA_Field;
+use AA_Inserter;
+use AA_Inserter_Now;
 use AA_Item;
 use AA_Module;
 use AA_Perm;
@@ -181,6 +183,9 @@ class Saver implements AA\Later\LaterInterface
     /** @var array<string, list<string>> slice id => its fields kept in the item table: see keepUnfilled() */
     private array $item_table_ids = [];
 
+    /** @var array<string, list<string>> slice id => its fields of the insert function "now": see dropEmptyTimes() */
+    private array $now_ids = [];
+
     /** @var array<string, true> source fields a preview masks: see setPasswordColumns() */
     private array $password_columns = [];
 
@@ -284,7 +289,8 @@ class Saver implements AA\Later\LaterInterface
      *  transport failure from the rest; a dry run prints no report, item errors go to errors() only
      *  and samples() keeps examples; new and updated are told apart by the key lookup; an item the
      *  key finds whose mapped fields hold the values stored is not stored again (same); a store
-     *  does not invalidate the page cache of the slice - the import does it once for its step. */
+     *  does not invalidate the page cache of the slice - the import does it once for its step; a date of the insert
+     *  function "now" (the date of posting) is stored as the data give it, an empty one leaves the found item's. */
     public function setImportMode(bool $on = true): static
     {
         $this->import_mode = $on;
@@ -698,6 +704,10 @@ class Saver implements AA\Later\LaterInterface
                     $new_item_id = new_id();
             }
 
+            if ($this->import_mode && ($key_found === true)) {
+                $this->dropEmptyTimes($content4id, $mapped);
+            }
+
             // an item found is stored as the update mode says; a new one as ever
             $updating = ($key_found === true) && ($this->update_mode !== 'update');
             if ($updating) {
@@ -775,6 +785,10 @@ class Saver implements AA\Later\LaterInterface
                 // id_mode - overwrite or insert_if_new
                 // (the $new_item_id should not be changed by storeItem)
                 $flags = $this->silent ? self::SILENT_FLAGS : ($this->import_mode ? [false] : []);     // invalidatecache, feed
+                if ($this->import_mode) {
+                    // a date of "now" the data give is stored, not the time of the import (dropEmptyTimes())
+                    $flags = array_replace(array_pad($flags, 5, null), [5 => true]);
+                }
                 if (!$again && !($new_item_id = $this->store($content4id, $store_mode, $flags, $this->store_mark))) {
                     // AA\IO\Saver->run(): storeItem failed or skiped duplicate:
                     $err_count++;
@@ -1207,6 +1221,26 @@ class Saver implements AA\Later\LaterInterface
         foreach (array_diff($keep, self::ID_FIELDS) as $field_id) {
             unset($content[$field_id]);
         }
+    }
+
+    /** Leaves out of $content and $mapped each field of the insert function "now" (the date of posting) without a
+     *  value: the item found keeps its date. One with a value is stored as it is (storeItem() $flags[5]).
+     *  @param list<string> $mapped the fields the transformations set */
+    private function dropEmptyTimes(ItemContent $content, array &$mapped): void
+    {
+        $slice = AA_Slice::getModule($content->getSliceID() ?: (string) $this->slice_id);
+        if (!($slice instanceof AA_Slice)) {
+            return;
+        }
+        $now   = $this->now_ids[(string) $slice->getId()] ??= array_values(array_map(
+            static fn(AA_Field $f): string => (string) $f->getId(),
+            array_filter(iterator_to_array($slice->getFields()), static fn(AA_Field $f): bool => AA_Inserter::factoryByField($f) instanceof AA_Inserter_Now),
+        ));
+        $empty = array_diff(array_intersect($mapped, $now), $this->filledFields($content, $mapped));
+        foreach ($empty as $field_id) {
+            unset($content[$field_id]);
+        }
+        $mapped = array_values(array_diff($mapped, $empty));
     }
 
     /** @param list<string> $fields  @return list<string> those of $fields $content has a value in - as removeEmptyFields() tells it */

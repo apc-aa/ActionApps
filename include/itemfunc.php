@@ -1223,7 +1223,9 @@ class AA_Inserter_Now extends AA_Inserter
 
     public function execute(AA_Field_Writer $fieldwriter, $item_id, $value, int $order = 0, int $flag = 0): void
     {
-        parent::execute($fieldwriter, $item_id, time(), $order, $flag);
+        // an import stores the date its data give - the time is for a store that brings none
+        $given = $fieldwriter->keepsGivenTimes() && (trim((string) $value) !== '');
+        parent::execute($fieldwriter, $item_id, $given ? $value : time(), $order, $flag);
     }
 
     /** Returns true, if the content of this field is always generated (so it is OK to have this field unfilled)
@@ -1885,7 +1887,7 @@ class AA_Field_Writer
      * @param string $slice_id - long slice id - it is optional for backward compatibility, but should be provided
      *                           in order file-upload and uniques works...
      */
-    public function __construct(string $slice_id, string $context = '')
+    public function __construct(string $slice_id, string $context = '', private readonly bool $given_times = false)
     {
         $this->slice_id    = $slice_id;
         $this->context     = $context;
@@ -2116,6 +2118,12 @@ class AA_Field_Writer
     public function getContext(): string
     {
         return $this->context;
+    }
+
+    /** a field of the insert function "now" stores the value it is given - see storeItem() $flags[5] */
+    public function keepsGivenTimes(): bool
+    {
+        return $this->given_times;
     }
 }
 
