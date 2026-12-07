@@ -107,21 +107,6 @@ final class ImportFile
         return (self::path($dir, $name) !== null) ? $name : null;
     }
 
-    /**
-     * Whether the file $name of an upload directory is an import file Files::deleteTmpFiles() deletes:
-     * dated in its name before midnight a week before $now. Decided as that function decides it, so
-     * what is found old is what it deletes.
-     */
-    public static function isWeekOld(string $name, int $now): bool
-    {
-        $date = substr($name, -8);
-        if (!str_starts_with($name, self::PREFIX) || (strlen($name) !== strlen(self::PREFIX) + 42) || !ctype_digit($date)) {
-            return false;
-        }
-        $limit = mktime(0, 0, 0, (int) date('m', $now), (int) date('d', $now) - 7, (int) date('Y', $now));
-        return mktime(0, 0, 0, (int) substr($date, 0, 2), (int) substr($date, 2, 2), (int) substr($date, 4, 4)) < $limit;
-    }
-
     /** the content of the import file $name in $dir; null when there is no such file or it cannot be read */
     public static function read(string $dir, string $name): ?string
     {

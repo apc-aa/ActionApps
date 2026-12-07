@@ -8,6 +8,7 @@ use AA\IO\ImportFile;
 use AA\Optimize\AbstractOptimize;
 use AA\Optimize\CheckImportFiles;
 use AA\Optimize\Finding;
+use AA_Slice;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
 use Tests\Unit\Central\Package\Fixtures\TableDb;
@@ -39,14 +40,18 @@ final class CheckImportFilesTest extends TestCase
         new FakeSlice(self::SLICE);
         new FakeSlice(self::OTHER);
         TableDb::$answer = static fn(string $sql): ?array => str_contains($sql, 'FROM `module`')
-            ? [['unpackid' => self::SLICE, 'name' => 'News <b>'], ['unpackid' => self::OTHER, 'name' => 'Events']]
+            ? [['unpackid' => self::SLICE, 'name' => 'News <b>', 'fileman_dir' => ''], ['unpackid' => self::OTHER, 'name' => 'Events', 'fileman_dir' => '']]
             : null;
     }
 
     protected function tearDown(): void
     {
         foreach ([self::SLICE, self::OTHER] as $slice) {
-            array_map('unlink', glob(ImportFile::dirOf($slice) . '/*') ?: []);
+            $dir = AA_Slice::uploadPathOf($slice, '');
+            array_map('unlink', glob("$dir/*") ?: []);
+            if (is_dir($dir)) {
+                rmdir($dir);
+            }
         }
         $this->tablesTearDown();
     }
@@ -90,9 +95,8 @@ final class CheckImportFilesTest extends TestCase
     /** a slice whose upload directory was never made is no finding, and the check does not make it */
     public function test_findings_noUploadDirectory_isNothing(): void
     {
-        $dir = ImportFile::dirOf(self::OTHER);
-        array_map('unlink', glob("$dir/*") ?: []);
-        rmdir($dir);
+        $dir = AA_Slice::uploadPathOf(self::OTHER, '');
+        self::assertDirectoryDoesNotExist($dir);
 
         $this->assertSame(Finding::OK, (new CheckImportFiles())->findings()[0]->severity);
         $this->assertDirectoryDoesNotExist($dir);
@@ -103,7 +107,7 @@ final class CheckImportFilesTest extends TestCase
         $old   = self::file(self::SLICE, 8);
         $fresh = self::file(self::SLICE, 2);
         $other = self::file(self::OTHER, 9);
-        $photo = ImportFile::dirOf(self::SLICE) . '/photo_' . str_repeat('ab', 16) . '_' . date('mdY', time() - 30 * 86400);
+        $photo = AA_Slice::uploadPathOf(self::SLICE, '') . '/photo_' . str_repeat('ab', 16) . '_' . date('mdY', time() - 30 * 86400);
         file_put_contents($photo, 'x');
 
         $this->assertTrue((new CheckImportFiles())->repair());
@@ -118,7 +122,11 @@ final class CheckImportFilesTest extends TestCase
     /** @return string the path of an import file of $slice dated $days ago */
     private static function file(string $slice, int $days): string
     {
-        $path = ImportFile::dirOf($slice) . '/' . ImportFile::PREFIX . '_' . bin2hex(random_bytes(16)) . '_' . date('mdY', time() - $days * 86400);
+        $dir = AA_Slice::uploadPathOf($slice, '');
+        if (!is_dir($dir)) {
+            mkdir($dir);
+        }
+        $path = $dir . '/' . ImportFile::PREFIX . '_' . bin2hex(random_bytes(16)) . '_' . date('mdY', time() - $days * 86400);
         file_put_contents($path, 'a;b');
         return $path;
     }
