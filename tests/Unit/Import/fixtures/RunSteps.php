@@ -56,26 +56,7 @@ trait RunSteps
         TestRun::$microNow = (float) self::NOW;
         foreach ([self::SLICE, self::OTHER] as $slice_id) {
             $slice  = new FakeSlice($slice_id);
-            $fields = array_map(static fn(string $id): AA_Field => new AA_Field([
-                'id'                => $id,
-                'name'              => ucfirst((string) strtok($id, '.')),
-                'slice_id'          => $slice_id,
-                'text_stored'       => 1,
-                'in_item_tbl'       => '',
-                'input_show_func'   => 'fld',
-                'input_insert_func' => 'qte',
-                'input_validate'    => '',
-                'content_edit'      => 0,
-                'html_default'      => 0,
-                'multiple'          => 0,
-                // read when an item is completed for insert
-                'required'          => 0,
-                'input_help'        => '',
-                'input_morehlp'     => '',
-                'html_show'         => 0,
-                'input_default'     => '',
-            ]), self::FIELDS);
-            $slice->setFields(new FakeFields($slice_id, $fields));
+            $slice->setFields(new FakeFields($slice_id, array_map(static fn(string $id): AA_Field => self::sliceField($slice_id, $id), self::FIELDS)));
         }
         self::perms(PS_FEEDING . PS_EDIT_ALL_ITEMS, PS_EDIT_ALL_ITEMS);
         self::$invalidated = [];
@@ -92,6 +73,39 @@ trait RunSteps
             self::$invalidated[] = [$strings, $type];
         };
         (new \ReflectionProperty(AA::class, 'pagecache'))->setValue(null, $cache);
+    }
+
+    private static function sliceField(string $slice_id, string $id, string $insert = 'qte'): AA_Field
+    {
+        return new AA_Field([
+            'id'                => $id,
+            'name'              => ucfirst((string) strtok($id, '.')),
+            'slice_id'          => $slice_id,
+            'text_stored'       => 1,
+            'in_item_tbl'       => '',
+            'input_show_func'   => 'fld',
+            'input_insert_func' => $insert,
+            'input_validate'    => '',
+            'content_edit'      => 0,
+            'html_default'      => 0,
+            'multiple'          => 0,
+            // read when an item is completed for insert
+            'required'          => 0,
+            'input_help'        => '',
+            'input_morehlp'     => '',
+            'html_show'         => 0,
+            'input_default'     => '',
+        ]);
+    }
+
+    /** SLICE gets the password of a reader besides FIELDS, hashed by its insert function */
+    private static function withPassword(): void
+    {
+        $slice = \AA_Slice::getModule(self::SLICE);
+        self::assertInstanceOf(FakeSlice::class, $slice);
+        $fields   = array_map(static fn(string $id): AA_Field => self::sliceField(self::SLICE, $id), self::FIELDS);
+        $fields[] = self::sliceField(self::SLICE, 'password........', 'pwd');
+        $slice->setFields(new FakeFields(self::SLICE, $fields));
     }
 
     protected function tearDown(): void

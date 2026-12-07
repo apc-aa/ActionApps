@@ -82,6 +82,9 @@ final class MappingEditor
     /** @var list<string> */
     private readonly array $kinds;
 
+    /** @var array<string, true> the passwords among the offered fields: a row of a column, never the key */
+    private readonly array $passwordIds;
+
     /** @var ?array<string, true> sourceNames(), once known */
     private ?array $names = null;
 
@@ -95,6 +98,7 @@ final class MappingEditor
      * @param bool $pairsCurrent the run ran with the mapping and the settings the definition has now (a check: the settings)
      * @param list<string> $kinds the part of KINDS the form offers and accepts
      * @param bool $columnsCurrent the run read the source with the settings the definition has now: its columns are those of the source
+     * @param bool $passwords the user maps the passwords of readers (Mapping::problems())
      */
     public function __construct(
         private readonly Definition $def,
@@ -103,20 +107,25 @@ final class MappingEditor
         private readonly bool $pairsCurrent,
         array $kinds = self::KINDS,
         private readonly bool $columnsCurrent = true,
+        bool $passwords = false,
     ) {
-        $this->offered = self::offered($slice);
-        $this->kinds   = array_values(array_intersect(self::KINDS, $kinds));
+        $this->offered     = self::offered($slice, $passwords);
+        $this->kinds       = array_values(array_intersect(self::KINDS, $kinds));
+        $this->passwordIds = $passwords ? array_intersect_key(Saver::passwordFields($slice->getFields()), $this->offered) : [];
     }
 
     /**
-     * The fields a row of the form may fill: not a protected one (password, secret), nor one the
-     * Saver sets itself, nor one the system counts.
+     * The fields a row of the form may fill: not a protected one (password, secret) - but the password
+     * of a reader with $passwords (Mapping::problems()) -, nor one the Saver sets itself, nor one the system counts.
      * @return array<string, \AA_Field> field id => field, in the order of the slice
      */
-    public static function offered(\AA_Slice $slice): array
+    public static function offered(\AA_Slice $slice, bool $passwords = false): array
     {
         $fields    = $slice->getFields();
         $protected = \AA_Field::protectedIds($fields);
+        if ($passwords) {
+            $protected = array_diff_key($protected, Saver::passwordFields($fields));
+        }
         $skip      = array_fill_keys([...Saver::ID_FIELDS, ...self::SYSTEM_FIELDS], true);
         $offered   = [];
         foreach ($fields as $field) {
@@ -299,6 +308,9 @@ final class MappingEditor
         }
         // any kind may give more values (a delimiter is filled in) and HTML
         $delim = $in['delim'] ?? '';
+        if (isset($this->passwordIds[$id]) && (($kind !== 'column') || ($delim !== ''))) {
+            throw self::bad('a password not from a column as it is');
+        }
         [$t, $params] = (($kind === 'expr') && ($delim !== '')) ? self::SPLIT_EXPR : self::ROWS[$kind];
         $p = [];
         foreach ($params as $input => $param) {
@@ -654,7 +666,8 @@ final class MappingEditor
             }
         }
         $fields = [];
-        foreach ($this->offered as $id => $field) {
+        // a password is mapped by a choice, never by the name of a column
+        foreach (array_diff_key($this->offered, $this->passwordIds) as $id => $field) {
             $fields[$id] = ['name' => (string) $field->getName(), 'date' => $field->getType() === 'date'];
         }
         return array_map(static fn(array $row): array => $row + ['text' => '', 'delim' => '', 'flag' => 't'], MappingSuggest::rows($fields, $columns, $this->kinds));
@@ -701,7 +714,9 @@ final class MappingEditor
         // a stored "u" takes the flag of a source field the item does not have: plain text
         $v['flag'] = ($v['flag'] === 'h') ? 'h' : 't';
         $kinds = [self::NONE => _m('do not import'), 'column' => _m('column of the source'), 'text' => _m('fixed text'), 'expr' => _m('expression')];
-        $kinds = array_intersect_key($kinds, array_flip([self::NONE, ...$this->kinds]));
+        // a password only from a column as it is - no text, expression, split or key
+        $password = isset($this->passwordIds[$id]);
+        $kinds    = array_intersect_key($kinds, array_flip([self::NONE, ...($password ? ['column'] : $this->kinds)]));
         if ($keep) {
             $kinds[self::KEEP] = _m('keep as it is');
         }
@@ -724,21 +739,21 @@ final class MappingEditor
         $label  = static fn(string $text, string $kinds, string $control): string => '<label class="aa-import-in" data-aa-kind="' . $kinds . '"><span>' . $text . '</span> ' . $control . '</label>';
         $value  = ($keep ? '<p class="aa-import-kept">' . self::rowText($stored) . '</p>' : '')
             . $label(_m('Column'), 'column', $this->columnControl($n . '[col]', $v['col']) . $this->columnWarning($v['kind'], $v['col']))
-            . $label(_m('Text'), 'text', self::textarea($n . '[text]', $v['text'], ''))
+            . ($password ? '' : $label(_m('Text'), 'text', self::textarea($n . '[text]', $v['text'], ''))
             . ($this->offersExpressions() ? $label(_m('Expression'), 'expr', self::textarea($n . '[expr]', $v['expr'], 'aa-import-expr')) : '')
             // every kind may give more values and HTML: one short line under the value
             . '<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr"><span>' . _m('Split by') . '</span> <input' . htmlattr(['type' => 'text', 'name' => $n . '[delim]', 'value' => $v['delim'], 'size' => '3', 'title' => _m('For a field of more values: what separates them, such as a comma. Empty = one value.')]) . '></label>'
             // not ticked sends nothing: a column then keeps what the source says of its value, the rest is plain text
             . '<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr">'
             . '<input type="checkbox" name="' . safe($n . '[flag]') . '" value="h"' . (($v['flag'] === 'h') ? ' checked' : '')
-            . htmlattr(['aria-label' => _m('HTML: %1', [$name]), 'title' => _m('Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML.')]) . '> <span>' . _m('HTML') . '</span></label>'
+            . htmlattr(['aria-label' => _m('HTML: %1', [$name]), 'title' => _m('Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML.')]) . '> <span>' . _m('HTML') . '</span></label>')
             . ($differs ? self::savedHtml((($stored === null) ? _m('do not import') : self::rowText($stored))
                 . (($isKey !== $savedKey) ? ' · ' . ($savedKey ? _m('the key') : _m('not the key')) : '')
                 . ($gaveWay ? ' ' . _m('What you sent for this row does not fit the saved row, so the form shows the saved one.') : '')) : '');
         return '<tr data-aa-field="' . safe($id) . '"' . ($differs ? ' class="aa-import-differs"' : '') . '><th scope="row">' . safe($name) . '<span class="aa-import-fid">' . safe($id) . '</span></th>'
             . '<td>' . self::select($n . '[kind]', $kinds, $v['kind'], _m('From: %1', [$name])) . '</td>'
             . '<td class="aa-import-mapval">' . $value . '</td>'
-            . '<td><input type="checkbox" name="' . safe($n . '[key]') . '" value="1"' . ($isKey ? ' checked' : '') . ' aria-label="' . safe(_m('Key: %1', [$name])) . '"></td>'
+            . '<td>' . ($password ? '' : '<input type="checkbox" name="' . safe($n . '[key]') . '" value="1"' . ($isKey ? ' checked' : '') . ' aria-label="' . safe(_m('Key: %1', [$name])) . '">') . '</td>'
             . '<td class="aa-import-mapres">' . self::resultHtml($pair, $id) . '</td></tr>';
     }
 
@@ -1101,6 +1116,7 @@ final class MappingEditor
             'STORE'     => _m('It would not be stored: storing failed, or it is a duplicate that is skipped.'),
             'BAD_ID'    => _m('It would not be stored: its item id is not an id an item may have.'),
             'FOREIGN'   => _m('It would not be stored: its item id is of an item of another slice.'),
+            'PASSWORD'  => _m('It would not be stored: its password is not the password itself but the form AA passes one in inside (AA_PASSWD:...).'),
             default     => _m('It would not be stored: %1', [$why]),
         };
     }

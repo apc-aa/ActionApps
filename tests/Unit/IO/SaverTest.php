@@ -1839,7 +1839,8 @@ namespace Tests\Unit\IO {
             $this->assertCount(2, $saver->pairs(2));
             $this->assertSame([
                 // the id the test gives each item is a field of the source too
-                'source' => ['unpacked_id.....' => sprintf('%032x', 1), 'key' => 'k1', 'val' => 'v1', 'relation........' => ''],
+                // the column copied into the password is shown masked
+                'source' => ['unpacked_id.....' => sprintf('%032x', 1), 'key' => 'k1', 'val' => '***', 'relation........' => ''],
                 'names'  => ['id..............', 'unpacked_id.....', 'key', 'val', 'relation........'],
                 'result' => ['relation........' => ['k1'], 'text...........1' => ['v1']],
                 'why'    => '',
@@ -2019,6 +2020,170 @@ namespace Tests\Unit\IO {
 
             $this->assertSame('as read', $saver->pairs()[0]['source']['headline........']);
             $this->assertSame(['mapped'], $saver->pairs()[0]['result']['headline........']);
+        }
+
+        // ------------------------------------------------------------ passwords of readers
+
+        /**
+         * An import of the column "Kennwort" - a name no pattern takes for a secret's - into the password of a
+         * reader, hashed by its insert function; the first item is the reader ITEM3 the key finds.
+         * @param list<string> $passwords one item each
+         */
+        private function passwordSaver(array $passwords, string $mode = 'update/insert', ?\AA_Transformation $key = null): RecordingSaver
+        {
+            $this->slice->setFields(new FakeFields(self::SLICE, [
+                $this->field('relation........'),
+                $this->field('password........', ['input_insert_func' => 'pwd:']),
+            ]));
+            $items = [];
+            foreach ($passwords as $i => $password) {
+                $items[] = $this->sourceItem(sprintf('%032x', $i + 1), ['key' => ($i === 0) ? 'known' : "k$i", 'Kennwort' => $password]);
+            }
+            $grabber = new class ($items) extends ArrayGrabber {
+                public function isDirectfill(): bool
+                {
+                    return false;
+                }
+            };
+            $t13s  = [
+                'relation........' => $key ?? new \AA_Transformation_CopyField(['field2copy' => 'key']),
+                'password........' => new \AA_Transformation_CopyField(['field2copy' => 'Kennwort']),
+            ];
+            $saver = (new RecordingSaver($grabber, $t13s, self::SLICE, $mode, '["relation........"]'))->setImportMode()->setPasswords();
+            $saver->existing = ['known' => self::ITEM3];
+            return $saver;
+        }
+
+        /** @return iterable<string, array{string}> */
+        public static function passwords(): iterable
+        {
+            yield 'plain'             => ['heslo'];
+            yield 'with a colon'      => ['tajne:heslo'];
+            yield 'like a URL'        => ['https://heslo'];
+        }
+
+        /** the insert function of the field hashes the password whole, without a warning */
+        #[DataProvider('passwords')]
+        public function test_password_column_isHashedOnStore(string $password): void
+        {
+            $saver = $this->passwordSaver([$password]);
+
+            $this->assertSame([1, 0], $saver->run());
+
+            $stored = $saver->stored[0]['content'];
+            $this->assertSame([\ParamImplode(['AA_PASSWD', $password])], $stored->getValuesArray('password........'), 'as a form passes a new password');
+            $writer = new class (self::SLICE) extends \AA_Field_Writer {
+                /** @var list<string> */
+                public array $values = [];
+
+                public function addContentRow(string $item_id, string $field_id, bool $text_stored, $value, int $order, int $flag): void
+                {
+                    $this->values[] = (string) $value;
+                }
+            };
+            set_error_handler(static function (int $no, string $msg): bool {
+                throw new \ErrorException($msg, 0, $no);
+            }, E_WARNING | E_NOTICE);
+            try {
+                \AA_Inserter::factoryByField($this->slice->getField('password........'))->executeMulti($writer, self::ITEM3, $stored->getAaValue('password........'));
+            } finally {
+                restore_error_handler();
+            }
+            $this->assertCount(1, $writer->values);
+            $this->assertTrue(password_verify($password, $writer->values[0]), 'the hash of the password itself');
+        }
+
+        public function test_password_neverInPairsSamplesOrErrors(): void
+        {
+            $saver = $this->passwordSaver(['sekret-heslo-1', 'AA_PASSWD:sekret-heslo-2', 'sekret-heslo-3']);
+            $saver->existing = [];
+
+            $saver->run(false);
+
+            $this->assertSame('***', $saver->pairs()[0]['source']['Kennwort'], 'the column the password is copied from');
+            $this->assertSame(['***'], $saver->pairs()[0]['result']['password........']);
+            $this->assertSame(['***'], $saver->samples()[0]['password........']);
+            $this->assertSame(['PASSWORD'], array_column($saver->errors(), 'code'));
+            $shown = json_encode([$saver->pairs(), $saver->samples(), $saver->errors(), $saver->emptyKeySamples()], JSON_THROW_ON_ERROR) . $saver->report(2, 'plain');
+            $this->assertStringNotContainsString('sekret', $shown);
+
+            // a key that came out empty shows what it read - not the password
+            $empty = $this->passwordSaver(['sekret-heslo-4'], key: new \AA_Transformation_Value(['new_flag' => 'u', 'new_content' => '{ifset:{index:nic}:{index:Kennwort}}']));
+            $empty->run();
+            $this->assertSame(1, $empty->emptyKeys());
+            $this->assertSame('***', $empty->emptyKeySamples()[0]['Kennwort'] ?? null);
+        }
+
+        /** @return iterable<string, array{string}> */
+        public static function internalPasswordForms(): iterable
+        {
+            yield 'to be hashed, the copy filled' => ['AA_PASSWD:heslo'];
+            yield 'a hash stored as it is'        => ['AA_PASSWD_CRYPTED:$2y$10$abcdefghijklmnopqrstuv'];
+            yield 'the bare constant'             => ['AA_PASSWD_CRYPTED'];
+        }
+
+        /** the data would set any hash, or a copy of the password - an error of the item, nothing stored */
+        #[DataProvider('internalPasswordForms')]
+        public function test_password_cryptedPrefixInData_isAnItemError(string $value): void
+        {
+            $saver = $this->passwordSaver([$value, 'heslo']);
+
+            $this->assertSame([1, 1], $saver->run());
+
+            $this->assertCount(1, $saver->stored);
+            $this->assertSame('k1', $saver->stored[0]['content']->getValue('relation........'));
+            $this->assertSame(['AA_PASSWD:heslo'], $saver->stored[0]['content']->getValuesArray('password........'));
+            $this->assertSame(['new' => 1, 'errors' => 1], array_intersect_key($saver->counts(), ['new' => 0, 'errors' => 0]));
+            $this->assertSame('PASSWORD', $saver->errors()[0]['code']);
+            $this->assertStringContainsString('password........', $saver->errors()[0]['msg']);
+
+            $dry = $this->passwordSaver([$value]);
+            $dry->run(false);
+            $this->assertSame(['PASSWORD'], self::whys($dry));
+        }
+
+        /** an empty cell would store the hash of an empty password - the reader keeps his */
+        public function test_password_emptyCell_keepsTheStoredPassword(): void
+        {
+            $saver = $this->passwordSaver(['', ' ']);
+
+            $this->assertSame([2, 0], $saver->run());
+
+            foreach ($saver->stored as $stored) {
+                $this->assertArrayNotHasKey('password........', $stored['content']->getContent());
+            }
+        }
+
+        /** "add" adds what an item lacks: a reader with a password keeps it, one without gets one */
+        public function test_password_addMode_keepsAStoredPassword(): void
+        {
+            $saver = $this->passwordSaver(['heslo'])->setUpdateMode('add');
+            $saver->current = [self::ITEM3 => ['relation........' => ['known'], 'password........' => ['$2y$10$abcdefghijklmnopqrstuv']]];
+
+            $saver->run();
+
+            $this->assertSame(1, $saver->counts()['same']);
+            $this->assertSame([], $saver->stored);
+
+            $saver = $this->passwordSaver(['heslo'])->setUpdateMode('add');
+            $saver->current = [self::ITEM3 => ['relation........' => ['known']]];
+            $saver->run();
+            $this->assertSame(['AA_PASSWD:heslo'], $saver->stored[0]['content']->getValuesArray('password........'));
+        }
+
+        /** a column called as the password field (an export of the slice) is offered by its name, its value never shown */
+        public function test_password_allowedUser_offeredAndNotHidden(): void
+        {
+            $this->slice->setFields(new FakeFields(self::SLICE, [$this->field('password........', ['input_insert_func' => 'pwd:'])]));
+            $saver = $this->importSaver([['a', '1']], extra: ['password........' => 'sekret']);
+
+            $saver->run(false);
+            $this->assertArrayNotHasKey('password........', $saver->pairs()[0]['source'], 'to whoever may not import passwords');
+
+            $saver = $this->importSaver([['a', '1']], extra: ['password........' => 'sekret']);
+            $saver->setPasswords()->run(false);
+            $this->assertSame('***', $saver->pairs()[0]['source']['password........']);
+            $this->assertStringNotContainsString('sekret', json_encode($saver->pairs(), JSON_THROW_ON_ERROR) . json_encode($saver->samples(), JSON_THROW_ON_ERROR));
         }
     }
 }

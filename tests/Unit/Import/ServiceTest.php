@@ -2561,6 +2561,33 @@ final class ServiceTest extends TestCase
         $this->assertSame('EXPRESSION', Service::changeMapping($def, new Mapping([], [], 'insert'), null, AuthGetUid())->code, 'nor drop the expressions');
     }
 
+    /** only whoever manages the feeding of the slice maps the passwords of readers - an editor neither adds nor keeps one */
+    public function test_changeMapping_password_onlyTheFeedingAdmin(): void
+    {
+        self::withPassword();
+        $def      = self::csvDefinition();
+        $password = new Mapping([['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']], ['to' => 'password........', 't' => 'copyfield', 'p' => ['field2copy' => 'Heslo']]], ['relation........']);
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $before = TableDb::$tables;
+
+        $r = Service::changeMapping($def, $password, null, AuthGetUid());
+
+        $this->assertSame('MAPPING', $r->code);
+        $this->assertSame(['PROTECTED_FIELD'], Mapping::splitProblems($r->detail));
+        $this->assertSame($before, TableDb::$tables, 'nothing stored');
+
+        self::perms(PS_FEEDING, '');
+        $this->assertSame('CHANGED', Service::changeMapping($def, $password, null, AuthGetUid())->code);
+        $this->assertSame($password->toJson(), self::stored(self::DEF)['mapping']);
+        $fixed = new Mapping([['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']], ['to' => 'password........', 't' => 'exactvalues', 'p' => ['new_content' => 'heslo']]], ['relation........']);
+        $this->assertSame(['PASSWORD_ROW'], Mapping::splitProblems(Service::changeMapping($def, $fixed, null, AuthGetUid())->detail), 'a column only');
+
+        // the editor still uploads into it, but does not save the admin's password row as his own
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $this->assertSame('MAPPING', Service::changeMapping($def, $password, null, AuthGetUid())->code);
+        $this->assertSame('CHANGED', Service::changeBasics($def, 'renamed', null, AuthGetUid())->code);
+    }
+
     public function test_addCsvImport_editor_createsOne(): void
     {
         self::perms(PS_EDIT_ALL_ITEMS, '');

@@ -36,6 +36,8 @@ use AA\Util\ReportTrait;
 use AA_Condition;
 use AA_Content;
 use AA_Field;
+use AA_Fields;
+use AA_Inserter;
 use AA_Item;
 use AA_Module;
 use AA_Set;
@@ -168,6 +170,18 @@ class Saver implements AA\Later\LaterInterface
     /** the context of ItemContent::storeItem() the log rows of the stores carry: see setStoreMark() */
     private string $store_mark = '';
 
+    /** a preview shows the password fields: see setPasswords() */
+    private bool $passwords = false;
+
+    /** @var array<string, array<string, true>> slice id => passwordFields() of it */
+    private array $password_ids = [];
+
+    /** @var ?array<string, true> the source fields copied into a password field of the target slice */
+    private ?array $password_columns = null;
+
+    /** @var array<string, true> source fields a preview masks besides: see setPasswordColumns() */
+    private array $masked_columns = [];
+
     /** id mode of a dry run of an import whose mapping has no key yet: every item is skipped */
     public const ID_NONE = 'none';
 
@@ -217,7 +231,11 @@ class Saver implements AA\Later\LaterInterface
         'STORE'     => 'the item was not stored (failed, or a skipped duplicate)',
         'BAD_ID'    => 'the item id "%s" is not an id an item may have',
         'FOREIGN'   => 'the item %s belongs to another slice',
+        'PASSWORD'  => 'the value of the password %s is not a password but the form AA passes one in inside (AA_PASSWD:...)',
     ];
+
+    /** what AA_Inserter_Pwd takes as a password typed in a form or as its hash, not as the password itself */
+    private const PASSWORD_FORMS = ['AA_PASSWD', 'AA_PASSWD_CRYPTED'];
 
     // protected $_messages = [];
 
@@ -309,6 +327,51 @@ class Saver implements AA\Later\LaterInterface
     {
         $this->silent = $on;
         return $this;
+    }
+
+    /** The user may map the passwords of readers (Mapping::forJob()): a preview shows the password fields of the
+     *  slice and a source field named as one - their values masked, as the values of every source field copied
+     *  into a password always are. Without it they are left out. */
+    public function setPasswords(bool $on = true): static
+    {
+        $this->passwords = $on;
+        return $this;
+    }
+
+    /** Source fields a preview shows masked besides those the transformations copy into a password: the columns
+     *  of passwords in the mapping, for a check of the source that reads it without the mapping.
+     *  @param list<string> $names */
+    public function setPasswordColumns(array $names): static
+    {
+        $this->masked_columns = array_fill_keys($names, true);
+        return $this;
+    }
+
+    /**
+     * Fields an import may fill with the password of a reader: the pwd insert function hashes what it gets.
+     * Not the copy of a password (its bck_field), nor a secret.
+     * @param iterable<AA_Field> $fields of one slice
+     * @return array<string, true> field id => true
+     */
+    public static function passwordFields(iterable $fields): array
+    {
+        $ids    = [];
+        $copies = [];
+        foreach ($fields as $field) {
+            $insert = (string) $field->getProperty('input_insert_func');
+            if (strtolower(explode(':', $insert, 2)[0]) !== 'pwd') {
+                continue;
+            }
+            $id = (string) $field->getId();
+            if (AA_Fields::getFieldType($id) !== 'secret') {
+                $ids[$id] = true;
+            }
+            $copy = str_contains($insert, ':') ? (string) (AA_Inserter::parseClassProperties($insert)['bck_field'] ?? '') : '';
+            if ($copy !== '') {
+                $copies[$copy] = true;
+            }
+        }
+        return array_diff_key($ids, $copies);
     }
 
     /** Marks each store with $mark - "kind:<32 hex id>", e.g. the import run - passed to storeItem() as its
@@ -518,6 +581,13 @@ class Saver implements AA\Later\LaterInterface
                 // the slice is set to the item only below; without it a protected field would show
                 $this->pairs[] = ['source' => $pair_source, 'names' => $pair_names, 'result' => $this->sample($content4id, is_string($this->slice_id) ? $this->slice_id : null), 'why' => ''];
                 $this->paired  = true;
+            }
+
+            $refused = $this->import_mode ? $this->checkPasswords($content4id, $mapped) : '';
+            if ($refused !== '') {
+                $err_count++;
+                $this->itemError('PASSWORD', $taken, '', 'AA\IO\Saver->run(): a password in the form AA passes it in inside', $refused);
+                continue;
             }
 
             // now the $content4id should be filled in both cases - directfill and indirect
@@ -850,14 +920,67 @@ class Saver implements AA\Later\LaterInterface
     }
 
     /** the first value of source field $name for a preview: masked and cut, *** for a name like a secret's
-     *  (an empty one stays empty - it may be the cause of an empty key) */
+     *  and for a password (an empty one stays empty - it may be the cause of an empty key) */
     private function shownValue(string $name, AA_Content $source, int $chars): string
     {
         $value = (string) $source->getValue($name);
-        if (preg_match(self::SECRET_NAME, $name) && (trim($value) !== '')) {
+        if ((preg_match(self::SECRET_NAME, $name) || $this->isPasswordSource($name)) && (trim($value) !== '')) {
             return '***';
         }
         return $this->clip($value, $chars);
+    }
+
+    /** a source field copied into a password field of the target slice, or named as one */
+    private function isPasswordSource(string $name): bool
+    {
+        $ids = $this->passwordIdsOf(is_string($this->slice_id) ? AA_Slice::getModule($this->slice_id) : null);
+        if ($this->password_columns === null) {
+            $this->password_columns = [];
+            foreach ($this->transformations as $field_id => $t13n) {
+                if (isset($ids[(string) $field_id]) && ($t13n instanceof AA_Transformation_CopyField)) {
+                    $this->password_columns[(string) $t13n->field2copy] = true;
+                }
+            }
+        }
+        return isset($this->password_columns[$name]) || isset($this->masked_columns[$name]) || isset($ids[$name]);
+    }
+
+    /** @return array<string, true> passwordFields() of $slice */
+    private function passwordIdsOf(?AA_Module $slice): array
+    {
+        if (!($slice instanceof AA_Slice)) {
+            return [];
+        }
+        return $this->password_ids[(string) $slice->getId()] ??= self::passwordFields($slice->getFields());
+    }
+
+    /**
+     * The password fields $mapped fills, as AA_Inserter_Pwd::execute() reads them. A value in the form a form
+     * or a login passes a password in inside is the field returned: "AA_PASSWD_CRYPTED:x" would store x as the
+     * hash - the data must give the password itself. That is passed on as the form passes a new one, so the
+     * inserter hashes it whole - a colon in it too - and fills the copy of the password. One without a value
+     * is left out: an empty value would be hashed as the password, the stored one stays.
+     * @param list<string> $mapped the fields the transformations set; a password left out is left out here too
+     * @return string the field refused, '' = none
+     */
+    private function checkPasswords(ItemContent $content, array &$mapped): string
+    {
+        $ids = $this->passwordIdsOf(is_string($this->slice_id) ? AA_Slice::getModule($this->slice_id) : null);
+        foreach (array_intersect($mapped, array_keys($ids)) as $field_id) {
+            $values = array_map('strval', $content->getValuesArray($field_id));
+            foreach ($values as $value) {
+                if (in_array(ParamExplode($value)[0], self::PASSWORD_FORMS, true)) {
+                    return $field_id;
+                }
+            }
+            if (trim(implode('', $values)) === '') {
+                unset($content[$field_id]);
+                $mapped = array_values(array_diff($mapped, [$field_id]));
+                continue;
+            }
+            $content->setAaValue($field_id, new AA_Value(array_map(static fn(string $v): string => ParamImplode(['AA_PASSWD', $v]), $values), $content->getAaValue($field_id)->getFlag()));
+        }
+        return '';
     }
 
     /**
@@ -973,8 +1096,12 @@ class Saver implements AA\Later\LaterInterface
             if (!is_array($values) || $this->hidden($field_id, $slice)) {
                 continue;
             }
+            $password = isset($this->passwordIdsOf($slice)[$field_id]);
             $sample[self::shorten($field_id, 32)] = array_map(
-                fn($v): string => $this->clip((string) (is_array($v) ? ($v['value'] ?? '') : $v), self::SAMPLE_CHARS),
+                function ($v) use ($password): string {
+                    $text = (string) (is_array($v) ? ($v['value'] ?? '') : $v);
+                    return $password ? ((trim($text) === '') ? '' : '***') : $this->clip($text, self::SAMPLE_CHARS);
+                },
                 array_slice(array_values($values), 0, self::SAMPLE_VALUES),
             );
             if (count($sample) >= self::SAMPLE_FIELDS) {
@@ -985,9 +1112,13 @@ class Saver implements AA\Later\LaterInterface
     }
 
     /** Packed ids are binary (their unpacked twins are there); protected fields are no preview - the
-     *  list covers a password the slice has no field for. */
+     *  list covers a password the slice has no field for -, but a password field to the user who may map
+     *  one (setPasswords()): shown masked. */
     private function hidden(string $field_id, ?AA_Module $slice): bool
     {
+        if ($this->passwords && isset($this->passwordIdsOf($slice)[$field_id])) {
+            return false;
+        }
         return in_array($field_id, ['id..............', 'slice_id........', 'password........'], true)
             || (($slice instanceof AA_Slice) && ($slice->getField($field_id)?->isProtected() ?? false));
     }
@@ -1018,11 +1149,17 @@ class Saver implements AA\Later\LaterInterface
      *  @param list<string> $fields  @return bool a value is left */
     private function onlyNewValues(ItemContent $content, array $fields): bool
     {
-        $fields = array_values(array_diff($fields, self::ID_FIELDS));
-        $stored = $fields ? $this->storedContent($content->getItemID(), $fields) : null;
-        $left   = false;
+        $fields    = array_values(array_diff($fields, self::ID_FIELDS));
+        $stored    = $fields ? $this->storedContent($content->getItemID(), $fields) : null;
+        $passwords = $this->passwordIdsOf(AA_Slice::getModule($content->getSliceID()));
+        $left      = false;
         foreach ($fields as $field_id) {
             $had   = array_map('strval', $stored?->getValuesArray($field_id) ?? []);
+            if (isset($passwords[$field_id]) && ($had !== [])) {
+                // a reader has one password: the stored hash never equals the password, it would be added beside it
+                unset($content[$field_id]);
+                continue;
+            }
             $value = $content->getAaValue($field_id);
             $new   = array_values(array_filter($value->getValues(), static fn($v): bool => !in_array((string) $v, $had, true)));
             if ($new === []) {

@@ -522,8 +522,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
             return self::refusal('NO_MAPPING');
         }
         try {
-            $problems = $this->mapping()->problems((string) $this->getOwnerId());
-            $fields   = $problems ? $this->mapping()->problemFields((string) $this->getOwnerId()) : [];
+            // the source's mapping, of a user who imports into the slice (above)
+            $problems = $this->mapping()->problems((string) $this->getOwnerId(), true);
+            $fields   = $problems ? $this->mapping()->problemFields((string) $this->getOwnerId(), true) : [];
         } catch (SourceRefused) {
             return _m('The mapping of the import is not valid.');
         }

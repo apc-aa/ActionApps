@@ -1201,6 +1201,12 @@ class Run extends BatchRun
      */
     private function sampleRows(SourceInterface $source, Context $ctx, BatchBudget $budget): void
     {
+        // the values of the columns the mapping hashes as passwords are masked all the same
+        try {
+            $passwords = Definition::mappingOf($this->snapshot())->passwordColumns($this->targetSlice());
+        } catch (SourceRefused) {
+            $passwords = [];
+        }
         foreach (self::streamsOf($source) as $stream) {
             foreach ($source->jobs($stream, $ctx, null) as $job) {
                 $inner = $job->grabber;
@@ -1211,7 +1217,7 @@ class Run extends BatchRun
                 $params  = $job->params($stream);
                 $grabber = new ParamsGrabber($inner, $params, budget: $budget);
                 $grabber->setHttp($ctx->http());
-                $saver = (new Saver($grabber, [], $this->targetSlice(), 'insert', Saver::ID_NONE))->setImportMode()->setContext($params)->setRedact($ctx->redact(...));
+                $saver = (new Saver($grabber, [], $this->targetSlice(), 'insert', Saver::ID_NONE))->setImportMode()->setPasswordColumns($passwords)->setContext($params)->setRedact($ctx->redact(...));
                 $saver->run(false, $budget, Service::DRY_LIMIT);
                 // counted only when the count says something: the whole source, or the limit - not where the time of the step cut it
                 $this->tally['read'] += ($saver->reachedEnd() || ($grabber->offset() >= Service::DRY_LIMIT)) ? $grabber->offset() : 0;
@@ -1491,9 +1497,10 @@ class Run extends BatchRun
         $params  = $job->params($stream);
         // a stream that started over once already cannot be followed: refused before anything is stored
         $grabber = new ParamsGrabber($inner, $params, $pos['offset'], $pos['fp'], $stream->versionField, $pos['restarts'] < 1, $mapping->filter, $budget);
-        $t13s    = $mapping->forJob($params, $this->targetSlice());
+        // the mapping of the snapshot was saved by whoever might map the passwords: so it runs for anyone
+        $t13s    = $mapping->forJob($params, $this->targetSlice(), true);
         $grabber->setHttp($ctx->http());
-        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($this->keyBins($source))->setIdColumn($mapping->idColumn)->setUpdateMode($mapping->updateMode)->setSilent($mapping->silent)->setContext($params)->setRedact($ctx->redact(...));
+        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($this->keyBins($source))->setIdColumn($mapping->idColumn)->setUpdateMode($mapping->updateMode)->setSilent($mapping->silent)->setPasswords($this->isDry() && Definition::mayImportInto((string) $this->user, $this->targetSlice()))->setContext($params)->setRedact($ctx->redact(...));
         // Without a key the id of a row is given by its place: a step run again from the same cursor (it
         // died, the cursor is saved at its end) finds the rows it stored. A restart starts over under new ids.
         $saver->setRowSeed(json_encode([(string) $this->getId(), $stream->key, $job->key, $pos['restarts']], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE), $pos['offset']);
@@ -1615,7 +1622,7 @@ class Run extends BatchRun
         } catch (SourceRefused) {
             throw new BatchFailed('DEFINITION', 'mapping');
         }
-        $problems = $mapping->runProblems($this->targetSlice(), $this->storesItems());
+        $problems = $mapping->runProblems($this->targetSlice(), $this->storesItems(), true);
         if ($problems) {
             throw new BatchFailed('DEFINITION', implode(' ', $problems));
         }

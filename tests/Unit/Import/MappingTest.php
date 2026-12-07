@@ -64,6 +64,9 @@ namespace Tests\Unit\Import {
         /** protected by its insert function, not by its name */
         private const TWO_FA = 'text...........3';
 
+        /** the password of a reader: its insert function hashes what it gets */
+        private const PASSWORD = 'password........';
+
         private FakeSlice $slice;
 
         protected function setUp(): void
@@ -93,6 +96,7 @@ namespace Tests\Unit\Import {
             ]);
             $fields   = array_map($field, self::FIELDS);
             $fields[] = $field(self::TWO_FA, '2fa');
+            $fields[] = $field(self::PASSWORD, 'pwd');
             $slice->setFields(new FakeFields(self::SLICE, $fields));
         }
 
@@ -480,6 +484,68 @@ namespace Tests\Unit\Import {
             $this->assertRefused('DEFINITION', static fn() => $mapping->forJob([], self::SLICE));
         }
 
+        // ------------------------------------------------------------ passwords of readers
+
+        /** @param array<string, string> $p  @return array{to:string, t:string, p:array<string, string>} the column "pw" into the password */
+        private static function password(array $p = []): array
+        {
+            return ['to' => self::PASSWORD, 't' => 'copyfield', 'p' => ['field2copy' => 'pw'] + $p];
+        }
+
+        public function test_password_userWithoutTheRight_isProtectedField(): void
+        {
+            $mapping = new Mapping([self::column('relation........'), self::password()], ['relation........']);
+
+            self::assertSame(['PROTECTED_FIELD'], $mapping->problems(self::SLICE));
+            self::assertSame(['PROTECTED_FIELD'], $mapping->runProblems(self::SLICE, true));
+            $this->assertRefused('DEFINITION', static fn() => $mapping->forJob([], self::SLICE));
+        }
+
+        public function test_password_allowedUser_offeredAndNotHidden(): void
+        {
+            $mapping = new Mapping([self::column('relation........'), self::password(['new_flag' => 'h'])], ['relation........']);
+
+            self::assertSame([], $mapping->problems(self::SLICE, true));
+            self::assertSame([], $mapping->runProblems(self::SLICE, true, true));
+            self::assertSame([], $mapping->problemFields(self::SLICE, true));
+            $t13s = $mapping->forJob([], self::SLICE, true);
+            self::assertInstanceOf(\AA_Transformation_CopyField::class, $t13s[self::PASSWORD]);
+            self::assertSame('pw', $t13s[self::PASSWORD]->field2copy);
+        }
+
+        /** @return iterable<string, array{array{to:string, t:string, p:array<string, string>}, list<string>}> a row and the key besides relation */
+        public static function passwordRowsRefused(): iterable
+        {
+            yield 'fixed text'    => [['to' => self::PASSWORD, 't' => 'exactvalues', 'p' => ['new_content' => 'heslo']], []];
+            yield 'expression'    => [self::row(self::PASSWORD, '{index:pw}'), []];
+            yield 'split column'  => [self::password(['delimiter' => ',']), []];
+            yield 'the key'       => [self::password(), [self::PASSWORD]];
+        }
+
+        /** only a column, as it is: a fixed text would give every reader one password, a split value more hashes, a key never matches a hash
+         *  @param array{to:string, t:string, p:array<string, string>} $row  @param list<string> $keys */
+        #[DataProvider('passwordRowsRefused')]
+        public function test_password_fixedText_isRefused(array $row, array $keys): void
+        {
+            $mapping = new Mapping([self::column('relation........'), $row], ['relation........', ...$keys]);
+
+            self::assertSame(['PASSWORD_ROW'], $mapping->problems(self::SLICE, true));
+            $this->assertRefused('DEFINITION', static fn() => $mapping->forJob([], self::SLICE, true));
+            self::assertSame(['PROTECTED_FIELD'], $mapping->problems(self::SLICE), 'without the right the field is not to be filled at all');
+        }
+
+        /** the right is to fill a hashed password from a column - nothing else protected, and no field named by the data */
+        #[DataProvider('protectedFields')]
+        public function test_password_allowedUser_otherProtectedFieldsStayRefused(string $field_id): void
+        {
+            $fixed = new Mapping([self::column('relation........'), self::column($field_id)], ['relation........']);
+            $param = new Mapping([self::column('relation........'), self::column('param:fld')], ['relation........']);
+
+            self::assertSame(['PROTECTED_FIELD'], $fixed->problems(self::SLICE, true));
+            $this->assertRefused('DEFINITION', static fn() => $fixed->forJob([], self::SLICE, true));
+            $this->assertRefused('DEFINITION', static fn() => $param->forJob(['fld' => self::PASSWORD], self::SLICE, true));
+        }
+
         /** @return iterable<string, array{string, list<string>}> "insert" without a key is keyless() */
         public static function storeModesWithoutKey(): iterable
         {
@@ -651,7 +717,7 @@ namespace Tests\Unit\Import {
 
         public function test_problemText_ownWordsForEachCode(): void
         {
-            $codes = ['NO_SLICE', 'UNKNOWN_TRANSFORMATION', 'BAD_PARAMS', 'UNKNOWN_FIELD', 'PROTECTED_FIELD', 'DUPLICATE_TARGET', 'NO_KEY', 'KEY_NOT_TARGET', 'KEY_EMPTY'];
+            $codes = ['NO_SLICE', 'UNKNOWN_TRANSFORMATION', 'BAD_PARAMS', 'UNKNOWN_FIELD', 'PROTECTED_FIELD', 'PASSWORD_ROW', 'DUPLICATE_TARGET', 'NO_KEY', 'KEY_NOT_TARGET', 'KEY_EMPTY'];
 
             $texts = array_map(Mapping::problemText(...), $codes);
 

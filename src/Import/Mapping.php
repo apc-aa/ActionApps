@@ -27,7 +27,8 @@ use JsonException;
  * A row's target is a field of the slice, or "param:<name>": the field is then the value of that
  * job parameter (one row serves every indicator of NSZM). That value comes from the data of the
  * source, so it may only name an ordinary field - never one the engine keeps in the item table.
- * No target may be a password, secret or unreadable field.
+ * No target may be a password, secret or unreadable field - but the hashed password of a reader, set up by
+ * whoever manages the feeding of the slice (the $passwords of problems() and forJob()), from a column as it is.
  *
  * Built from stored JSON and from code alike, so the constructor checks the shape; an invalid
  * mapping is SourceRefused('DEFINITION') - the run stops instead of failing on every item.
@@ -154,32 +155,36 @@ final class Mapping
      * key - it changes from job to job), a key field filled by an empty fixed text (the Saver skips an
      * item with an empty part of its key: no item would ever be stored).
      * @return list<string> codes, each once: NO_SLICE, UNKNOWN_TRANSFORMATION, BAD_PARAMS,
-     *                      UNKNOWN_FIELD, PROTECTED_FIELD, DUPLICATE_TARGET, NO_KEY, KEY_NOT_TARGET, KEY_EMPTY
+     *                      UNKNOWN_FIELD, PROTECTED_FIELD, PASSWORD_ROW, DUPLICATE_TARGET, NO_KEY, KEY_NOT_TARGET, KEY_EMPTY
+     * @param bool $passwords the mapping may fill the passwords of readers (Saver::passwordFields()): it is set
+     *                        up by whoever manages the feeding of the slice. A stored mapping is - Service checks
+     *                        who saves one -, so a run of it, by anyone, passes true.
      */
-    public function problems(string $sliceId): array
+    public function problems(string $sliceId, bool $passwords = false): array
     {
-        return $this->examine($sliceId)[0];
+        return $this->examine($sliceId, $passwords)[0];
     }
 
     /** The fields problems() are about, for a message: UNKNOWN_FIELD the fixed targets the slice has no
      *  field of, KEY_NOT_TARGET the key fields no fixed row fills, KEY_EMPTY those filled by an empty
      *  fixed text - the first FIELDS_NAMED of each, cut to FIELD_CHARS; the mapping shows the rest.
      *  @return array<string, list<string>> code => fields, only codes with some */
-    public function problemFields(string $sliceId): array
+    public function problemFields(string $sliceId, bool $passwords = false): array
     {
-        [, $unknown, $keys, $empty] = $this->examine($sliceId);
+        [, $unknown, $keys, $empty] = $this->examine($sliceId, $passwords);
         $named = static fn(array $fields): array => array_map(static fn(string $f): string => mb_substr($f, 0, self::FIELD_CHARS), array_slice($fields, 0, self::FIELDS_NAMED));
         return array_filter(['UNKNOWN_FIELD' => $named($unknown), 'KEY_NOT_TARGET' => $named($keys), 'KEY_EMPTY' => $named($empty)]);
     }
 
     /** @return array{list<string>, list<string>, list<string>, list<string>} problems(), the targets the
      *          slice has no field of, the key fields no fixed row fills and those filled by an empty fixed text */
-    private function examine(string $sliceId): array
+    private function examine(string $sliceId, bool $passwords): array
     {
         $slice = self::slice($sliceId);
         if ($slice === null) {
             return [['NO_SLICE'], [], [], []];
         }
+        $allowed  = $passwords ? Saver::passwordFields($slice->getFields()) : [];
         $problems = [];
         $targets  = [];
         $unknown  = [];
@@ -200,8 +205,10 @@ final class Mapping
             if ($field === null) {
                 $problems[] = 'UNKNOWN_FIELD';
                 $unknown[]  = $row['to'];
-            } elseif ($field->isProtected()) {
+            } elseif ($field->isProtected() && !isset($allowed[$row['to']])) {
                 $problems[] = 'PROTECTED_FIELD';
+            } elseif ($field->isProtected() && !$this->passwordRow($row)) {
+                $problems[] = 'PASSWORD_ROW';
             }
             if (isset($targets[$row['to']])) {
                 $problems[] = 'DUPLICATE_TARGET';
@@ -264,6 +271,7 @@ final class Mapping
             'BAD_PARAMS'             => _m('A row of the mapping has parameters its transformation does not take.'),
             'UNKNOWN_FIELD'          => $fields ? _m('The mapping fills a field the slice does not have: %1.', [implode(', ', $fields)]) : _m('The mapping fills a field the slice does not have.'),
             'PROTECTED_FIELD'        => _m('The mapping fills a field an import may not set.'),
+            'PASSWORD_ROW'           => _m('A password is imported only from a column of the source, as it is: not from a fixed text or an expression, not split into more values, and not as the key.'),
             'DUPLICATE_TARGET'       => _m('Two rows of the mapping fill the same field.'),
             'NO_KEY'                 => _m('The mapping has no key, so an item already in the slice could not be found again. Tick "Key" at one field at least, on the tab Mapping to fields.'),
             'KEY_NOT_TARGET'         => match (count($fields)) {
@@ -285,9 +293,9 @@ final class Mapping
      *  source) needs no key: it reads the columns of the source before the mapping is written. Nor is a
      *  key that comes out empty in its way: the check reads no mapping, the dry run says it at every item.
      *  @return list<string> */
-    public function runProblems(string $sliceId, bool $stores): array
+    public function runProblems(string $sliceId, bool $stores, bool $passwords = false): array
     {
-        $problems = $this->problems($sliceId);
+        $problems = $this->problems($sliceId, $passwords);
         return $stores ? $problems : array_values(array_diff($problems, self::KEY_PROBLEMS));
     }
 
@@ -323,6 +331,20 @@ final class Mapping
             }
         }
         return array_map('strval', array_keys($columns));
+    }
+
+    /** @return list<string> the columns the rows copy into the password of a reader (Saver::passwordFields()) */
+    public function passwordColumns(string $sliceId): array
+    {
+        $slice = self::slice($sliceId);
+        $ids   = ($slice === null) ? [] : Saver::passwordFields($slice->getFields());
+        $columns = [];
+        foreach ($this->rows as $row) {
+            if (isset($ids[$row['to']]) && (strtolower($row['t']) === 'copyfield') && isset($row['p']['field2copy'])) {
+                $columns[] = (string) $row['p']['field2copy'];
+            }
+        }
+        return array_values(array_unique($columns));
     }
 
     /** No key - neither key fields nor the item id from a column - and "insert": every item of the source
@@ -367,12 +389,14 @@ final class Mapping
      * The transformations of one job for the Saver, "param:<name>" replaced by the parameter.
      * Checked again here, as a field may have left the slice since the definition was saved.
      * @param array<string, string> $params parameters of the job
+     * @param bool $passwords as in problems(); a field the data name (param:) is never a password
      * @return array<string, AA_Transformation> field id => transformation, in the order of the rows
      */
-    public function forJob(array $params, string $sliceId): array
+    public function forJob(array $params, string $sliceId, bool $passwords = false): array
     {
         $slice = self::slice($sliceId) ?? throw self::refused('the target slice does not exist');
         $system = self::systemFields();
+        $allowed = $passwords ? Saver::passwordFields($slice->getFields()) : [];
         $t13s = [];
         foreach ($this->rows as $i => $row) {
             $at   = 'row ' . ($i + 1);
@@ -382,8 +406,11 @@ final class Mapping
                 throw self::refused("$at: parameter $name names a system field");
             }
             $field = $slice->getField($field_id) ?? throw self::refused("$at: the target is not a field of the slice");
-            if ($field->isProtected()) {
+            if ($field->isProtected() && (($name !== null) || !isset($allowed[$field_id]))) {
                 throw self::refused("$at: the target is a protected field");
+            }
+            if ($field->isProtected() && !$this->passwordRow($row)) {
+                throw self::refused("$at: a password only from a column as it is, not the key");
             }
             if (isset($t13s[$field_id])) {
                 // the Saver keys transformations by field - the second would silently replace the first
@@ -396,6 +423,14 @@ final class Mapping
             $t13s[$field_id] = new $class($row['p']);
         }
         return $t13s;
+    }
+
+    /** A row a password may be filled by: a column as it is - a fixed text would give every reader one
+     *  password, a split value more hashes -, and not the key: the stored hash never equals the password.
+     *  @param array{to:string, t:string, p:array<string, string>} $row */
+    private function passwordRow(array $row): bool
+    {
+        return (strtolower($row['t']) === 'copyfield') && (($row['p']['delimiter'] ?? '') === '') && !in_array($row['to'], $this->keyFields, true);
     }
 
     /** @param array<mixed> $rows */

@@ -754,12 +754,13 @@ final class DetailConfig
     private function editor(array $pairs = [], bool $current = false, bool $columns = true): ?MappingEditor
     {
         $slice = \AA_Slice::getModule(strtolower((string) $this->def->getOwnerId()));
-        $kinds = $this->writesExpressions() ? MappingEditor::KINDS : array_values(array_diff(MappingEditor::KINDS, ['expr']));
-        return ($slice instanceof \AA_Slice) ? new MappingEditor($this->def, $slice, $pairs, $current, $kinds, $columns) : null;
+        $admin = $this->writesExpressions();
+        $kinds = $admin ? MappingEditor::KINDS : array_values(array_diff(MappingEditor::KINDS, ['expr']));
+        return ($slice instanceof \AA_Slice) ? new MappingEditor($this->def, $slice, $pairs, $current, $kinds, $columns, $admin) : null;
     }
 
-    /** Whether the user writes expressions into the mapping: whoever imports into the slice. An editor of
-     *  its items gets a form of columns and fixed texts - the run of a file goes in his rights. */
+    /** Whether the user writes expressions and the passwords of readers into the mapping: whoever imports into
+     *  the slice. An editor of its items gets a form of columns and fixed texts - the run of a file goes in his rights. */
     private function writesExpressions(): bool
     {
         return Definition::mayImportInto($this->uid, strtolower((string) $this->def->getOwnerId()));

@@ -331,7 +331,7 @@ final class Service
             $snapshot = $def->snapshot();
             try {
                 $settings = Definition::settingsOf($snapshot);
-                $problems = Definition::mappingOf($snapshot)->runProblems($slice, Run::stores($mode, $options['dry']));
+                $problems = Definition::mappingOf($snapshot)->runProblems($slice, Run::stores($mode, $options['dry']), true);
                 // a mask the run could not read would fail it at its first step
                 Definition::keyBinsOf($snapshot);
                 $json     = json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
@@ -796,7 +796,8 @@ final class Service
             if (($expected !== null) && !hash_equals(self::mappingHash($def), $expected)) {
                 return new ChangeResult('STALE');
             }
-            $misfit = self::misfit($m, $slice);
+            // the user's own rows: a password only of whoever manages the feeding
+            $misfit = self::misfit($m, $slice, Definition::mayImportInto($user, $slice));
             if ($misfit !== null) {
                 return $misfit;
             }
@@ -993,14 +994,15 @@ final class Service
             // only a reset from the source repairs it
             return new ChangeResult('DEFINITION');
         }
-        return self::misfit($mapping, $slice);
+        return self::misfit($mapping, $slice, true);
     }
 
-    /** MAPPING with the problems of $mapping in slice $slice, or null when it fits */
-    private static function misfit(Mapping $mapping, string $slice): ?ChangeResult
+    /** MAPPING with the problems of $mapping in slice $slice, or null when it fits
+     *  @param bool $passwords see Mapping::problems() */
+    private static function misfit(Mapping $mapping, string $slice, bool $passwords): ?ChangeResult
     {
-        $problems = $mapping->problems($slice);
-        return $problems ? new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->problemFields($slice))) : null;
+        $problems = $mapping->problems($slice, $passwords);
+        return $problems ? new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->problemFields($slice, $passwords))) : null;
     }
 
     /** whether the stored mapping and the bins of its key can be read */
@@ -1026,7 +1028,8 @@ final class Service
             self::sourceFailure((string) $def->getId(), $e);
             return new ChangeResult('NO_MAPPING');
         }
-        $misfit = ($source instanceof MappingByHand) ? null : self::misfit($mapping, $slice);
+        // the code of the source, not a user, wrote it
+        $misfit = ($source instanceof MappingByHand) ? null : self::misfit($mapping, $slice, true);
         if ($misfit !== null) {
             return $misfit;
         }

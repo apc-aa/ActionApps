@@ -61,6 +61,22 @@ final class RunUploadTest extends TestCase
         self::assertTrue($run->mayControl(AuthGetUid()), 'who manages the imports, as for any run');
     }
 
+    /** the admin mapped the passwords; the run of an editor's file follows that mapping */
+    public function test_password_editorRunsTheMappingOfTheAdmin(): void
+    {
+        self::withPassword();
+        $source = self::source(streams: 1, jobs: 1, items: 1);
+        $run    = self::startRun($source, ['trigger' => Run::UPLOAD, 'upload' => $this->name], [
+            'mapping' => '{"rows":[{"to":"relation........","t":"copyfield","p":{"field2copy":"key"}},{"to":"password........","t":"copyfield","p":{"field2copy":"val"}}]}',
+        ]);
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        self::runAll($run->getId());
+
+        self::assertSame(Run::DONE, self::stored($run->getId())['state']);
+        self::assertSame(['AA_PASSWD:v-s1#:a-1'], TestRun::storedValues('password........'), 'the password for the insert function to hash');
+    }
+
     public function test_mayControl_manualRun_editorMayNot(): void
     {
         $run = self::startRun(self::source(streams: 1, jobs: 1, items: 1));

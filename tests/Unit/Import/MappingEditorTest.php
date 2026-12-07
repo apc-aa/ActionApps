@@ -716,6 +716,50 @@ final class MappingEditorTest extends TestCase
         $this->assertArrayNotHasKey('password.......1', MappingEditor::offered(self::slice()));
     }
 
+    /** whoever manages the feeding of the slice maps a reader's password - from a column only, never the key */
+    public function test_password_allowedUser_offeredAndNotHidden(): void
+    {
+        $this->assertArrayHasKey('password.......1', MappingEditor::offered(self::slice(), true));
+        $editor = new MappingEditor(self::def(), self::slice(), [['source' => ['Heslo' => '***'], 'result' => null, 'why' => '']], true, MappingEditor::KINDS, passwords: true);
+
+        $html = $editor->formHtml(self::mapping(), Service::mappingHash(self::def()), 1);
+
+        $this->assertContains('password.......1', self::rowsOf($html));
+        $kinds = [];
+        foreach (self::controls($html) as $el) {
+            if ($el->getAttribute('name') === 'm[password.......1][kind]') {
+                foreach ($el->getElementsByTagName('option') as $option) {
+                    $kinds[] = $option->getAttribute('value');
+                }
+            }
+        }
+        $this->assertSame(['none', 'column'], $kinds);
+        foreach (['text', 'expr', 'delim', 'key'] as $input) {
+            $this->assertStringNotContainsString('name="m[password.......1][' . $input . ']"', $html, $input);
+        }
+        $this->assertSame('none', self::selected($html, 'm[password.......1][kind]'), 'not filled in by the name of a column');
+
+        $post = self::browserPost($html);
+        $post['m']['password.......1'] = ['kind' => 'column', 'col' => 'Heslo'];
+        $this->assertContains(['to' => 'password.......1', 't' => 'copyfield', 'p' => ['field2copy' => 'Heslo']], $editor->fromPost($post, self::mapping())[0]->rows);
+        $post['m']['password.......1'] = ['kind' => 'text', 'text' => 'heslo'];
+        $this->assertSame('DEFINITION', self::refusal($post, $editor)[0], 'one password for every reader');
+        $post['m']['password.......1'] = ['kind' => 'column', 'col' => 'Heslo', 'delim' => ','];
+        $this->assertSame('DEFINITION', self::refusal($post, $editor)[0], 'more hashes of one cell');
+    }
+
+    /** an empty mapping is not filled in with a password by the name of a column */
+    public function test_password_allowedUser_notSuggested(): void
+    {
+        self::definition(['mapping' => self::json([]), 'key_fields' => '[]']);
+        $editor = new MappingEditor(self::def(), self::slice(), [['source' => ['Password' => '***', 'Headline' => 'First'], 'result' => null, 'why' => 'NO_KEY']], true, MappingEditor::KINDS, passwords: true);
+
+        $html = $editor->formHtml(self::mapping(), Service::mappingHash(self::def()), 1);
+
+        $this->assertSame('column', self::selected($html, 'm[headline........][kind]'));
+        $this->assertSame('none', self::selected($html, 'm[password.......1][kind]'));
+    }
+
     /** the fields the import fills lead; the others wait in the same form, one click away */
     public function test_formHtml_unfilledFields_areFolded(): void
     {

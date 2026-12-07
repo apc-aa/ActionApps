@@ -185,6 +185,21 @@ final class RunCheckTest extends TestCase
         self::assertNull(TestRun::newestDryRunId(self::DEF), 'a check is no dry run');
     }
 
+    /** a check reads no mapping, yet the column the mapping hashes as passwords shows no value */
+    public function test_check_passwordColumnOfTheMapping_isMasked(): void
+    {
+        self::withPassword();
+        $source = self::source(streams: 1, jobs: 1, items: 2, source: new CheckedSource());
+        $run    = self::startRun($source, ['mode' => 'check'], [
+            'mapping' => '{"rows":[{"to":"relation........","t":"copyfield","p":{"field2copy":"key"}},{"to":"password........","t":"copyfield","p":{"field2copy":"val"}}]}',
+        ]);
+
+        self::runAll($run->getId());
+
+        $pairs = (TestRun::get($run->getId()) ?? throw new \LogicException('No run'))->pairs();
+        self::assertSame(['k-s1:a-1', '***'], [$pairs[0]['source']['key'], $pairs[0]['source']['val']]);
+    }
+
     /** a failed check shows no rows: the source did not pass */
     public function test_check_sourceOfColumns_failedCheck_noRows(): void
     {

@@ -1618,7 +1618,7 @@ final class DetailPage
         if (!$problems || (Mapping::onlyKeyMissing($problems) && ($this->lastImport() === null))) {
             return '';
         }
-        $fields  = $this->def->mapping()->problemFields($this->slice());
+        $fields  = $this->def->mapping()->problemFields($this->slice(), true);
         $items   = array_map(static fn(string $code): string => '<li>' . safe(Mapping::problemText($code, $fields[$code] ?? [])) . ' <code>' . safe($code) . '</code></li>', $problems);
         return '<div class="aa-err">' . _m('The mapping does not fit the slice; no import starts until it is fixed:') . '<ul>' . implode('', $items) . '</ul></div>';
     }
@@ -2323,7 +2323,8 @@ final class DetailPage
     {
         if ($this->problems === false) {
             try {
-                $this->problems = $this->def->mapping()->problems($this->slice());
+                // stored: whoever saved it might map the passwords
+                $this->problems = $this->def->mapping()->problems($this->slice(), true);
             } catch (SourceRefused) {
                 $this->problems = null;
             }
