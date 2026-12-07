@@ -1570,6 +1570,8 @@ namespace Tests\Unit\IO {
                 $field('text...........1', 'Price'),
                 $field('headline........', 'Headline'),
                 $field('secret.........1', 'Secret'),
+                $field('created_by......', 'Author'),
+                $field('e_posted_by.....', 'Author`s e-mail'),
                 $this->field('password........', ['name' => 'Password', 'input_insert_func' => 'pwd:'] + $full),
                 $item('status_code.....', 'status_code'),
                 $item('publish_date....', 'publish_date'),
@@ -1585,6 +1587,8 @@ namespace Tests\Unit\IO {
         {
             return [self::ITEM3 => self::storedItem3(['9.4'])[self::ITEM3] + [
                 'secret.........1' => ['s3cr3t'],
+                'created_by......' => ['Jiří Řezníček'],
+                'e_posted_by.....' => ['jiri@example.org'],
                 'password........' => ['$2y$10$hash'],
                 'status_code.....' => ['3'],
                 'publish_date....' => ['1700000000'],
@@ -1660,6 +1664,29 @@ namespace Tests\Unit\IO {
             $content = $saver->stored[0]['content'];
             $this->assertArrayNotHasKey('status_code.....', $content->getContent(), 'left as stored');
             $this->assertSame(['1764547200'], $content->getValuesArray('publish_date....'));
+        }
+
+        /** the author of the item - the name and the e-mail the editor typed - stays unless the import gives one:
+         *  not mapped, or mapped with an empty cell, it is left as stored */
+        public function test_updateMode_overwrite_keepsTheAuthorUnlessFilled(): void
+        {
+            $this->overwriteSlice();
+            $more = ['created_by......' => new \AA_Transformation_CopyField(['field2copy' => 'author'])];
+            foreach (['not mapped' => [[], []], 'empty cell' => [$more, ['author' => ' ']]] as $case => [$t13s, $extra]) {
+                $saver          = $this->importSaver([['known', '9.5']], $t13s, $extra)->setUpdateMode('overwrite');
+                $saver->current = self::storedTrashedItem3();
+
+                $saver->run();
+
+                $content = $saver->stored[0]['content'];
+                $this->assertArrayNotHasKey('created_by......', $content->getContent(), $case);
+                $this->assertArrayNotHasKey('e_posted_by.....', $content->getContent(), $case);
+            }
+
+            $saver          = $this->importSaver([['known', '9.5']], $more, ['author' => 'Zdeněk Ňuňka'])->setUpdateMode('overwrite');
+            $saver->current = self::storedTrashedItem3();
+            $saver->run();
+            $this->assertSame(['Zdeněk Ňuňka'], $saver->stored[0]['content']->getValuesArray('created_by......'), 'a value given wins');
         }
 
         /** the fields the import does not fill are cleared - the item is not the same even when the mapped ones are */

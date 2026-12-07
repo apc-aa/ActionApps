@@ -212,6 +212,9 @@ class Saver implements AA\Later\LaterInterface
      *  only begin like one: Author (of an AA export), authority, authentic, credit, secretary */
     private const SECRET_NAME = '/pass|pwd|heslo|token|secret(?!ar)|auth(?!or(?!i[sz]))(?!ent)|cred(?!it)|cookie|session|jwt|bearer|(api|private|access).?key/i';
 
+    /** the author of an item as the item editor fills it - kept by an overwrite, as the posted_by of the item table */
+    private const AUTHOR_FIELDS = ['created_by......', 'e_posted_by.....'];
+
     /** set by setItemID() and setSliceID(), never by the mapping */
     public const ID_FIELDS = ['id..............', 'unpacked_id.....', 'short_id........', 'slice_id........', 'u_slice_id......'];
 
@@ -1202,9 +1205,10 @@ class Saver implements AA\Later\LaterInterface
     }
 
     /** An item overwritten keeps what the import does not fill and the user would not mean to clear: the
-     *  fields of the item table (bin, dates, counts, author) and the passwords and secrets, as stored - they
-     *  are left out of $content, which storeItem('update') then writes. A field of the item table gets
-     *  only a value the import has: an empty cell would publish an item from Holding.
+     *  fields of the item table (bin, dates, counts, author), the author's name and e-mail (AUTHOR_FIELDS) and
+     *  the passwords and secrets, as stored - they are left out of $content, which storeItem('update') then
+     *  writes. A field of the item table or of the author gets only a value the import has: an empty cell
+     *  would publish an item from Holding.
      *  @param list<string> $mapped the fields the transformations set
      *  @param list<string> $filled those of them with a value (filledFields()) */
     private function keepUnfilled(ItemContent $content, array $mapped, array $filled): void
@@ -1217,7 +1221,7 @@ class Saver implements AA\Later\LaterInterface
             static fn(AA_Field $f): string => (string) $f->getId(),
             array_filter(iterator_to_array($slice->getFields()), static fn(AA_Field $f): bool => $f->storageTable() === 'item'),
         ));
-        $keep = [...array_diff(array_keys($slice->protectedFieldIds()), $mapped), ...array_diff($item_table, $filled)];
+        $keep = [...array_diff(array_keys($slice->protectedFieldIds()), $mapped), ...array_diff([...$item_table, ...self::AUTHOR_FIELDS], $filled)];
         foreach (array_diff($keep, self::ID_FIELDS) as $field_id) {
             unset($content[$field_id]);
         }
