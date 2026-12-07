@@ -64,7 +64,7 @@ function around(text) {
 function focusCode(target, parked) {
     if ((target.localName !== 'aa-code') || target.hasAttribute('ready')) {
         target.focus();
-        return;
+        return false;
     }
     const watch = new MutationObserver(() => {
         watch.disconnect();
@@ -74,6 +74,7 @@ function focusCode(target, parked) {
         }
     });
     watch.observe(target, { attributes: true, attributeFilter: ['ready'] });
+    return true;
 }
 
 /**
@@ -92,14 +93,17 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
         labels = JSON.parse(host.getAttribute('l10n')) ?? {};
     } catch {}
     const sw = host.querySelector(':scope > .aa-code-switch');
-    if (!commands) {
+    const unavailable = () => {
         sw.title = labels.unavailable ?? 'The conditions editor is not available';
         return null;
+    };
+    if (!commands) {
+        return unavailable();
     }
     sw.title = 'Ctrl+Enter';
     const label = (key, english) => labels[key] ?? english;
 
-    let seq = readSeq(text, scan, commands);
+    let seq = null;
     let original = text;    // what "show the original" shows: the text the tree was read from
     let written = text;     // the last text handed to write()
     let removed = null;     // {branching, record, what} - the last deletion, until another change
@@ -152,15 +156,24 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
         }
     };
 
-    /** after every change of the tree: the text goes to the field, the result and the report follow */
+    // the result and the report read the whole text: once the typing pauses
+    let following = 0;
+    const follow = () => {
+        clearTimeout(following);
+        following = 0;
+        showResult();
+        report();
+    };
+
+    /** after every change of the tree: the text goes to the field at once (a form may go by submit()) */
     const update = () => {
         const value = writeSeq(seq, scan);
         if (value !== written) {
             written = value;
             write(value);
         }
-        showResult(value);
-        report();
+        clearTimeout(following);
+        following = setTimeout(follow, 150);
     };
 
     const root = el('div', 'aa-branching');
@@ -168,6 +181,11 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
     // the editors in the tree announce their edits on leaving, as any textarea; the field announces its own
     // change through the host - theirs must not reach the form, its live save or its guard
     root.addEventListener('change', (e) => e.stopPropagation());
+    root.addEventListener('focusout', (e) => {
+        if (following && !root.contains(e.relatedTarget)) {
+            follow();
+        }
+    });
     // the fields of the tree stand inside the form of the page; Enter there is no submit
     root.addEventListener('keydown', (e) => {
         if ((e.key === 'Enter') && !e.ctrlKey && !e.metaKey && (e.target.localName === 'input')) {
@@ -192,6 +210,13 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
         return null;
     };
     const boxes = new WeakMap();    // seq or branching -> its element
+    // the part whose editor gets the focus once it is ready; a redraw meanwhile hands it on to the new editor
+    let awaited = null;
+    root.addEventListener('focusin', (e) => {
+        if (e.target !== toCodeButton) {
+            awaited = null;
+        }
+    });
 
     /**
      * Draws a part of the tree again. A focused element taken out of the page is a blur of the host, i.e. a change
@@ -200,17 +225,17 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
      * @param {?Array} to [part, role] to focus afterwards; null - where the focus was
      */
     const redraw = (part, to = null) => {
+        closeMenu(false);
         const old = boxes.get(part);
         const inside = !!old?.contains(document.activeElement);
-        const back = to ?? (inside ? marked(document.activeElement) : null);
+        const parked = (document.activeElement === toCodeButton) ? awaited : null;
+        const back = to ?? (inside ? marked(document.activeElement) : parked);
         if (inside || (to && root.contains(document.activeElement))) {
             toCodeButton.focus();
         }
         old?.replaceWith(Array.isArray(part) ? seqBox(part, part === seq) : branching(part));
         const target = back && marks.get(back[0])?.[back[1]];
-        if (target?.isConnected) {
-            focusCode(target, toCodeButton);
-        }
+        awaited = (target?.isConnected && focusCode(target, toCodeButton)) ? back : null;
         update();
     };
 
@@ -234,6 +259,7 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
             opener.focus();
         }
         list.remove();
+        runPending();
     };
     document.addEventListener('pointerdown', (e) => {
         if (menu && !menu.list.contains(e.target) && !menu.opener.contains(e.target)) {
@@ -323,21 +349,33 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
     // --- code blocks
 
     // A typed branching is read when the block is left, not while typing - after the focus settles, and after the
-    // click that moved it: drawn again under the pointer, the clicked button would get no click.
+    // click that moved it: drawn again under the pointer, the clicked button would get no click. An open menu
+    // would be drawn away too: the reading waits until it closes.
     let pressing = false;
     let pending = [];
-    const later = (fn) => (pressing ? pending.push(fn) : setTimeout(fn));
+    const runPending = () => setTimeout(() => {
+        if (!pressing && !menu) {
+            const run = pending;
+            pending = [];
+            run.forEach((fn) => fn());
+        }
+    });
+    const later = (fn) => {
+        pending.push(fn);
+        runPending();
+    };
     root.addEventListener('pointerdown', () => {
         pressing = true;
     });
-    document.addEventListener('pointerup', () => {
-        if (pressing) {
-            pressing = false;
-            const run = pending;
-            pending = [];
-            setTimeout(() => run.forEach((fn) => fn()));
-        }
-    }, { capture: true, signal: off.signal });
+    // pointercancel: a touch that became a scroll
+    for (const type of ['pointerup', 'pointercancel']) {
+        document.addEventListener(type, () => {
+            if (pressing) {
+                pressing = false;
+                runPending();
+            }
+        }, { capture: true, signal: off.signal });
+    }
 
     const codeBlock = (node, list) => {
         const initial = node.text;
@@ -379,8 +417,10 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
                 return;
             }
             later(() => {
+                // a menu action may have drawn the block anew meanwhile
+                const now = marks.get(node)?.code;
                 const at = list.indexOf(node);
-                if (!destroyed && editor.isConnected && (at >= 0) && !editor.contains(document.activeElement)
+                if (!destroyed && now?.isConnected && (at >= 0) && !now.contains(document.activeElement)
                     && rereadCode(list, at, scan, commands)) {
                     redraw(list);
                 }
@@ -479,6 +519,14 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
         fit();
         field.setAttribute('aria-label', label('name', 'name'));
         field.addEventListener('input', () => {
+            // what setName() drops goes from the field too; the spaces stay while typing
+            const drop = /[{}\n]/g;
+            const kept = field.value.replace(drop, '');
+            if (kept !== field.value) {
+                const caret = field.value.slice(0, field.selectionStart).replace(drop, '').length;
+                field.value = kept;
+                field.setSelectionRange(caret, caret);
+            }
             setName(body, field.value);
             fit();
             update();
@@ -666,12 +714,19 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
             head.nextSibling.remove();
         }
         tree.append(seqBox(seq, true));
-        showResult();
-        report();
+        follow();
     };
 
     tree.append(head);
-    draw();
+    try {
+        seq = readSeq(text, scan, commands);
+        draw();
+    } catch (e) {
+        // the field stays in code
+        console.error(e);
+        off.abort();
+        return unavailable();
+    }
     host.append(root);
     if (focus) {
         toCodeButton.focus();
@@ -687,6 +742,7 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
         focus:   () => toCodeButton.focus(),
         destroy: () => {
             destroyed = true;
+            clearTimeout(following);
             off.abort();
             root.remove();
         },

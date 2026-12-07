@@ -572,7 +572,9 @@ aa-code[branching] { position: relative; }
 .aa-code-switch:focus-visible { border-color: var(--clr-border-hover, #a59850); box-shadow: 0 0 0 3px rgba(184, 162, 70, .2); }
 aa-code:is(:hover, :focus-within) > .aa-code-switch { opacity: 1; }
 @media (hover: none) { .aa-code-switch { opacity: 1; } }
-/* !important: CodeMirror's own display is */
+/* the switch stands over the end of the first line */
+aa-code[branching] > .cm-editor .cm-line:first-child { padding-right: 7.5em; }
+/* CodeMirror sets display on .cm-editor itself */
 aa-code[view=branching] > .cm-editor { display: none !important; }
 aa-code:is([view=branching], [disabled]) > .aa-code-switch { display: none; }
 .aa-invalid-msg { color: #c00; margin: .25em 0; }
