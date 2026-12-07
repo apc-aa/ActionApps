@@ -803,6 +803,247 @@ final class ServiceTest extends TestCase
         $this->assertCount(1, self::storedFiles());
     }
 
+    // ------------------------------------------------------------ stageUpload(), startStaged()
+
+    /** the file waits in the definition; the check reads a copy, so its end leaves the file waiting */
+    public function test_stageUpload_storesTheFileAndChecksACopy(): void
+    {
+        $def = self::uploadDefinition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        Service::hurryQueue();
+
+        $r = self::stage($def, "a;b\n1;2");
+
+        $this->assertSame(['CHANGED', ''], [$r->code, $r->detail]);
+        $staged = self::stored(self::DEF)['upload'] ?? '';
+        $this->assertSame("a;b\n1;2", ImportFile::read(ImportFile::dirOf(self::SLICE), $staged));
+        $run = self::stored($r->runId);
+        $this->assertSame([Run::UPLOAD, 'check', 'running'], [$run['trigger'], $run['mode'], $run['state']]);
+        $this->assertNotSame($staged, $run['upload'], 'the check reads a copy');
+        $this->assertSame("a;b\n1;2", ImportFile::read(ImportFile::dirOf(self::SLICE), $run['upload']));
+        $this->assertCount(2, self::storedFiles());
+        $this->assertFalse(Service::hurryQueue(), 'its steps are the page\'s, in the rights of whoever uploaded');
+        $this->assertArrayNotHasKey('upload', $def->snapshot(), 'no run works with the waiting file');
+        $this->assertNotContains('upload', Definition::MAPPING_PROPS);
+    }
+
+    /** a new file replaces the waiting one, which goes; the check of the old one is still in the way of a new check */
+    public function test_stageUpload_replacesAndDeletesTheOld(): void
+    {
+        $def   = self::uploadDefinition();
+        $first = self::stage($def, "a;b\n1;2");
+        $old   = self::stored(self::DEF)['upload'];
+
+        $r = self::stage($def, "c;d\n3;4");
+
+        $this->assertSame(['CHANGED', 'NO_CHECK', ''], [$r->code, $r->detail, $r->runId]);
+        $new = self::stored(self::DEF)['upload'];
+        $this->assertNotSame($old, $new);
+        $this->assertNull(ImportFile::path(ImportFile::dirOf(self::SLICE), $old));
+        $this->assertSame("c;d\n3;4", ImportFile::read(ImportFile::dirOf(self::SLICE), $new));
+        $this->assertCount(2, self::storedFiles(), 'the new file and the copy the first check reads');
+        $this->assertSame(Run::RUNNING, self::stored($first->runId)['state']);
+    }
+
+    public function test_stageUpload_whoMayNotUpload_isForbidden(): void
+    {
+        $def = self::uploadDefinition();
+        self::perms(PS_EDIT_SELF_ITEMS, PS_EDIT_ALL_ITEMS . PS_FEEDING);
+
+        $this->assertSame('FORBIDDEN', self::stage($def, "a;b\n1;2")->code);
+        $this->assertSame('', self::stored(self::DEF)['upload'] ?? '');
+        $this->assertSame([], self::storedFiles());
+        $this->assertSame([], self::runIds());
+    }
+
+    /** the same rules as for a run of an uploaded file: one of a file and text, a source that takes a file */
+    public function test_stageUpload_badInput_isRefused(): void
+    {
+        $def = self::uploadDefinition();
+        $GLOBALS['mgettext_lang'] = 'en-utf8';
+
+        $this->assertSame('UPLOAD', Service::stageUpload($def, self::file(), AuthGetUid(), 'a;b')->code, 'both');
+        $this->assertSame('UPLOAD', Service::stageUpload($def, [], AuthGetUid(), ' ')->code, 'neither');
+        $this->assertSame('UPLOAD', Service::stageUpload($def, [], AuthGetUid(), str_repeat('x', \FileSource::$maxBytes + 1))->code, 'too large');
+        $this->assertSame('NOT_UPLOADABLE', self::stage(self::definition(id: self::SIBLING), 'a;b')->code);
+        $this->assertSame([], self::storedFiles());
+        $this->assertSame([], self::runIds());
+    }
+
+    /** what runs in error or deleted imports left a week ago goes, as with every upload */
+    public function test_stageUpload_deletesWeekOldFiles(): void
+    {
+        $def   = self::uploadDefinition();
+        $dir   = ImportFile::dirOf(self::SLICE);
+        $old   = ImportFile::PREFIX . '_' . str_repeat('ab', 16) . '_' . date('mdY', time() - 8 * 86400);
+        $fresh = ImportFile::PREFIX . '_' . str_repeat('cd', 16) . '_' . date('mdY', time() - 6 * 86400);
+        file_put_contents("$dir/$old", 'x');
+        file_put_contents("$dir/$fresh", 'x');
+
+        self::stage($def, 'a;b');
+
+        $this->assertFileDoesNotExist("$dir/$old");
+        $this->assertFileExists("$dir/$fresh");
+    }
+
+    public function test_startOrRefuse_uploadCheck_isAccepted(): void
+    {
+        $def = self::uploadDefinition();
+
+        $r = self::upload($def, 'check');
+
+        $this->assertSame('queued', $r->code);
+        $this->assertSame([Run::UPLOAD, 'check', ''], [self::stored($r->runId)['trigger'], self::stored($r->runId)['mode'], self::stored($r->runId)['dry'] ?? '']);
+    }
+
+    public function test_startOrRefuse_uploadDry_isAccepted(): void
+    {
+        $def = self::uploadDefinition();
+
+        $r = self::upload($def, 'run', ['dry' => true]);
+
+        $this->assertSame('queued', $r->code);
+        $run = self::stored($r->runId);
+        $this->assertSame([Run::UPLOAD, 'run', '1', (string) Service::DRY_LIMIT], [$run['trigger'], $run['mode'], $run['dry'], $run['limit']]);
+    }
+
+    public function test_startOrRefuse_uploadOtherOptions_areRefused(): void
+    {
+        $def = self::uploadDefinition();
+
+        foreach ([['run', ['limit' => 5]], ['run', ['dry' => false]], ['run', ['streams' => ['file']]], ['run', ['dry' => true, 'limit' => 5]], ['check', ['dry' => true]]] as [$mode, $opt]) {
+            $this->assertSame(['invalid', 'OPTIONS'], self::codeOf(self::upload($def, $mode, $opt)), json_encode([$mode, $opt], JSON_THROW_ON_ERROR));
+        }
+        foreach (['changed', 'baseline'] as $mode) {
+            $this->assertSame(['invalid', 'MODE'], self::codeOf(self::upload($def, $mode)), $mode);
+        }
+        $this->assertSame([], self::runIds());
+        $this->assertSame([], self::storedFiles());
+    }
+
+    public function test_startStaged_dry_takesACopyAndKeepsTheFile(): void
+    {
+        $def    = self::uploadDefinition();
+        $staged = self::staged($def);
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        $r = Service::startStaged($def, true, AuthGetUid());
+
+        $this->assertSame('queued', $r->code);
+        $run = self::stored($r->runId);
+        $this->assertSame([Run::UPLOAD, 'run', '1'], [$run['trigger'], $run['mode'], $run['dry']]);
+        $this->assertNotSame($staged, $run['upload']);
+        $this->assertSame('a;b', ImportFile::read(ImportFile::dirOf(self::SLICE), $run['upload']));
+        $this->assertSame($staged, self::stored(self::DEF)['upload']);
+        $this->assertFalse(Service::hurryQueue(), 'the page steps it');
+    }
+
+    /** a check or a dry run deletes its copy when it ends, as any run its file */
+    public function test_check_closed_deletesTheCopyNotTheStagedFile(): void
+    {
+        $def    = self::uploadDefinition();
+        $r      = self::stage($def, 'a;b');
+        $copy   = self::stored($r->runId)['upload'];
+        $staged = self::stored(self::DEF)['upload'];
+
+        self::finish($r->runId);
+
+        $this->assertSame(Run::DONE, self::stored($r->runId)['state']);
+        $this->assertNull(ImportFile::path(ImportFile::dirOf(self::SLICE), $copy));
+        $this->assertSame('a;b', ImportFile::read(ImportFile::dirOf(self::SLICE), $staged));
+    }
+
+    /** the run carries the waiting file and deletes it at its end; the definition has none waiting then */
+    public function test_startStaged_run_takesTheFileOver(): void
+    {
+        $def    = self::uploadDefinition();
+        $staged = self::staged($def);
+
+        $r = Service::startStaged($def, false, AuthGetUid());
+
+        $this->assertSame('queued', $r->code);
+        $this->assertSame([Run::UPLOAD, 'run', '', $staged], [self::stored($r->runId)['trigger'], self::stored($r->runId)['mode'], self::stored($r->runId)['dry'] ?? '', self::stored($r->runId)['upload']]);
+        $this->assertSame('', self::stored(self::DEF)['upload'] ?? '');
+        $this->assertTrue(self::lockedBeforeRun(self::DEF), 'taken over under the lock of the definition');
+        $this->assertFalse(Service::hurryQueue());
+        self::finish($r->runId);
+        $this->assertSame([], self::storedFiles());
+        $this->assertSame(['invalid', 'NEEDS_FILE'], self::codeOf(Service::startStaged($def, false, AuthGetUid())), 'taken once');
+    }
+
+    public function test_startStaged_busy_keepsTheFile(): void
+    {
+        $def    = self::uploadDefinition();
+        $check  = self::stage($def, 'a;b')->runId;
+        $staged = self::stored(self::DEF)['upload'];
+
+        foreach ([false, true] as $dry) {
+            $r = Service::startStaged($def, $dry, AuthGetUid());
+            $this->assertSame(['busy', $check], [$r->code, $r->runId]);
+        }
+        $this->assertSame($staged, self::stored(self::DEF)['upload']);
+        $this->assertCount(2, self::storedFiles(), 'the waiting file and the copy of the check - no copy of a refused dry run');
+    }
+
+    public function test_startStaged_refusedDefinition_keepsTheFile(): void
+    {
+        $def    = self::uploadDefinition();
+        $staged = self::staged($def);
+        self::storedSet(self::DEF, 'mapping', '{"rows":[{"to":"text...........9","t":"copyfield","p":{"field2copy":"key"}}]}');
+        self::storedSet(self::DEF, 'key_fields', '["text...........9"]');
+
+        foreach ([false, true] as $dry) {
+            $this->assertSame(['invalid', 'DEFINITION'], self::codeOf(Service::startStaged($def, $dry, AuthGetUid())));
+        }
+        $this->assertSame($staged, self::stored(self::DEF)['upload']);
+        $this->assertSame([ImportFile::dirOf(self::SLICE) . '/' . $staged], self::storedFiles());
+    }
+
+    /** a commit that fails leaves the file waiting */
+    public function test_startStaged_commitFails_keepsTheFile(): void
+    {
+        $def    = self::uploadDefinition();
+        $staged = self::staged($def);
+        TableDb::$commitFails = true;
+        try {
+            Service::startStaged($def, false, AuthGetUid());
+            $this->fail('the commit fails');
+        } catch (\RuntimeException) {
+        } finally {
+            TableDb::$commitFails = false;
+        }
+
+        $this->assertSame($staged, self::stored(self::DEF)['upload']);
+        $this->assertSame([ImportFile::dirOf(self::SLICE) . '/' . $staged], self::storedFiles());
+    }
+
+    public function test_startStaged_noFile_isNeedsFile(): void
+    {
+        $def = self::uploadDefinition();
+        foreach ([false, true] as $dry) {
+            $this->assertSame(['invalid', 'NEEDS_FILE'], self::codeOf(Service::startStaged($def, $dry, AuthGetUid())));
+        }
+        // the week-old sweep deleted the file, the name stayed
+        self::storedSet(self::DEF, 'upload', ImportFile::newName());
+        foreach ([false, true] as $dry) {
+            $this->assertSame(['invalid', 'NEEDS_FILE'], self::codeOf(Service::startStaged($def, $dry, AuthGetUid())));
+        }
+        $this->assertSame([], self::runIds());
+        $this->assertSame([], self::storedFiles());
+    }
+
+    public function test_startStaged_whoMayNotUpload_isForbidden(): void
+    {
+        $def    = self::uploadDefinition();
+        $staged = self::staged($def);
+        self::perms(PS_EDIT_SELF_ITEMS, PS_EDIT_ALL_ITEMS . PS_FEEDING);
+
+        foreach ([false, true] as $dry) {
+            $this->assertSame(['invalid', 'FORBIDDEN'], self::codeOf(Service::startStaged($def, $dry, AuthGetUid())));
+        }
+        $this->assertSame([ImportFile::dirOf(self::SLICE) . '/' . $staged], self::storedFiles());
+    }
+
     public function test_start_disabledManualStarts(): void
     {
         $def = self::definition(['enabled' => '']);
@@ -2320,12 +2561,38 @@ final class ServiceTest extends TestCase
         };
     }
 
-    /** a start of $def as startUpload() makes it once the file is stored - PHP moves no file a test hands it */
-    private static function upload(Definition $def): StartResult
+    /** a start of $def as startUpload() makes it once the file is stored - PHP moves no file a test hands it
+     *  @param array<string, mixed> $opt */
+    private static function upload(Definition $def, string $mode = 'run', array $opt = []): StartResult
     {
         $name = ImportFile::newName();
         file_put_contents(ImportFile::dirOf(self::SLICE) . '/' . $name, 'a;b');
-        return Service::startStored($def, $name, AuthGetUid());
+        return Service::startStored($def, $name, AuthGetUid(), $mode, $opt);
+    }
+
+    /** $text staged in $def as pasted text - PHP moves no file a test hands it */
+    private static function stage(Definition $def, string $text): ChangeResult
+    {
+        $GLOBALS['mgettext_lang'] = 'en-utf8';   // Files names the file in the charset of the language
+        return Service::stageUpload($def, [], AuthGetUid(), $text);
+    }
+
+    /** @return string the name of the file staged in $def, its check finished - out of the way */
+    private static function staged(Definition $def): string
+    {
+        $r = self::stage($def, 'a;b');
+        self::assertSame('CHANGED', $r->code);
+        self::finish($r->runId);
+        return self::stored(self::DEF)['upload'];
+    }
+
+    /** the steps of run $runId, as the queue takes them, till it is no longer running */
+    private static function finish(string $runId): void
+    {
+        for ($steps = 0; (self::stored($runId)['state'] === Run::RUNNING) && self::queue() && ($steps < 10); $steps++) {
+            self::runQueued();
+        }
+        self::assertNotSame(Run::RUNNING, self::stored($runId)['state']);
     }
 
     /** @param array<string, mixed> $set  @return array<string, mixed> an entry of $_FILES */

@@ -81,13 +81,45 @@ final class ImportFile
         if ((trim($text) === '') || (strlen($text) > $maxBytes) || ($dir === '')) {
             return null;
         }
+        return self::write($text, $dir);
+    }
+
+    /**
+     * A copy of the import file $name in $dir under newName() - for a run that must not take the file
+     * itself, as its end deletes its file.
+     * @return ?string the name of the copy; null when there is no such file, or it cannot be copied
+     */
+    public static function copy(string $dir, string $name): ?string
+    {
+        $content = self::read($dir, $name);
+        return ($content === null) ? null : self::write($content, $dir);
+    }
+
+    /** $content stored in $dir under newName(); null when it cannot be stored */
+    private static function write(string $content, string $dir): ?string
+    {
         $name = self::newName();
-        if (Files::createFileFromString($text, $dir, $name) === false) {
+        if (Files::createFileFromString($content, $dir, $name) === false) {
             // a write that failed half way leaves the file
             self::delete($dir, $name);
             return null;
         }
         return (self::path($dir, $name) !== null) ? $name : null;
+    }
+
+    /**
+     * Whether the file $name of an upload directory is an import file Files::deleteTmpFiles() deletes:
+     * dated in its name before midnight a week before $now. Decided as that function decides it, so
+     * what is found old is what it deletes.
+     */
+    public static function isWeekOld(string $name, int $now): bool
+    {
+        $date = substr($name, -8);
+        if (!str_starts_with($name, self::PREFIX) || (strlen($name) !== strlen(self::PREFIX) + 42) || !ctype_digit($date)) {
+            return false;
+        }
+        $limit = mktime(0, 0, 0, (int) date('m', $now), (int) date('d', $now) - 7, (int) date('Y', $now));
+        return mktime(0, 0, 0, (int) substr($date, 0, 2), (int) substr($date, 2, 2), (int) substr($date, 4, 4)) < $limit;
     }
 
     /** the content of the import file $name in $dir; null when there is no such file or it cannot be read */

@@ -150,6 +150,51 @@ final class ImportFileTest extends TestCase
         self::assertSame([$this->dir . '/' . self::NAME], glob($this->dir . '/*'));
     }
 
+    public function test_copy_storesTheContentUnderANewName(): void
+    {
+        $GLOBALS['mgettext_lang'] ??= 'en-utf8';
+
+        $copy = ImportFile::copy($this->dir, self::NAME);
+
+        self::assertNotNull($copy);
+        self::assertNotSame(self::NAME, $copy);
+        self::assertNotNull(ImportFile::path($this->dir, $copy));
+        self::assertSame("a;b\n1;2\n", ImportFile::read($this->dir, $copy));
+        self::assertSame("a;b\n1;2\n", ImportFile::read($this->dir, self::NAME), 'the original stays');
+    }
+
+    public function test_copy_noSuchFile_isNull(): void
+    {
+        self::assertNull(ImportFile::copy($this->dir, 'importdata_ffffffffffffffffffffffffffffffff_10042026'), 'not there');
+        self::assertNull(ImportFile::copy($this->dir, '../' . basename($this->dir) . '/' . self::NAME), 'not a generated name');
+        self::assertNull(ImportFile::copy('', self::NAME), 'no upload directory');
+        self::assertSame([$this->dir . '/' . self::NAME], glob($this->dir . '/*'));
+    }
+
+    /** the files Files::deleteTmpFiles() deletes: older than midnight a week ago, by the date in the name */
+    #[DataProvider('ages')]
+    public function test_isWeekOld_byTheDateInTheName(string $name, bool $old): void
+    {
+        $now = mktime(12, 0, 0, 4, 20, 2026);
+
+        self::assertSame($old, ImportFile::isWeekOld($name, $now));
+    }
+
+    public static function ages(): array
+    {
+        $hex = '0123456789abcdef0123456789abcdef';
+        return [
+            '8 days'         => ["importdata_{$hex}_04122026", true],
+            '7 days'         => ["importdata_{$hex}_04132026", false],
+            'today'          => ["importdata_{$hex}_04202026", false],
+            'last year'      => ["importdata_{$hex}_12312025", true],
+            'other prefix'   => ["csvdata__{$hex}_04122026", false],
+            'other length'   => ["importdata_{$hex}0_04122026", false],
+            'no date'        => ["importdata_{$hex}_0412abcd", false],
+            'md5 of old CSV' => ['importdata_d41d8cd98f00b204e9800998ecf8427e_01012020', true],
+        ];
+    }
+
     public function test_read_refusesANameThatIsNotGenerated(): void
     {
         self::assertSame("a;b\n1;2\n", ImportFile::read($this->dir, self::NAME));

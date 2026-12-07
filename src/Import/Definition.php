@@ -8,6 +8,7 @@ use AA;
 use AA\Expand\InternalExpandInterface;
 use AA\IO\DB\DB_AA;
 use AA\IO\Grabber\ObjectForm;
+use AA\IO\ImportFile;
 use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
 use AA\Later\BatchBudget;
@@ -85,6 +86,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
     protected $update_mode = '';
     /** '1' = the import stores without feeding and events, the date of the last edit kept; '' = as every import before it */
     protected $silent = '';
+    /** the file uploaded for a source fed by one, waiting for its run (ImportFile::newName()); '' = none.
+     *  No run's snapshot: a check or dry run reads a copy, the import takes it over (Service::startStaged()) */
+    protected $upload = '';
 
     /** set by factoryFromForm() when the source gave no default mapping */
     private bool $noDefaultMapping = false;
@@ -110,6 +114,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'id_column'    => new AA_Property('id_column', _m('Item id column'), 'text', false, true, 'text'),
             'update_mode'  => new AA_Property('update_mode', _m('Update mode'), 'string', false, true, 'text'),
             'silent'       => new AA_Property('silent', _m('Silently'), 'string', false, true, 'text'),
+            'upload'       => new AA_Property('upload', _m('Waiting file'), 'string', false, true, 'text'),
         ];
     }
 
@@ -792,14 +797,14 @@ final class Definition extends AA_Object implements InternalExpandInterface
      * steps - left behind, they would lie orphaned with nothing to show or delete them. One transaction
      * under the lock of the definition, which a starting run takes too, so no run starts meanwhile.
      * A step working during the delete may still store items until its lease ends (the step's budget,
-     * a minute at most, plus 60 s); its run is gone, so it writes nothing back. Nothing happens when the definition is
-     * no longer stored.
+     * a minute at most, plus 60 s); its run is gone, so it writes nothing back. The waiting file and the files
+     * of the runs go after the commit. Nothing happens when the definition is no longer stored.
      * @throws BatchFailed FORBIDDEN, KEYS or RESTRICTED (manageRefusal()) when $uid may not delete it
      */
     public function deleteWithRuns(string $uid): void
     {
-        $id    = (string) $this->getId();
-        $slice = DB_AA::transaction(static function () use ($id, $uid): ?string {
+        $id   = (string) $this->getId();
+        $done = DB_AA::transaction(static function () use ($id, $uid): ?array {
             $def = self::fresh($id, true);
             if ($def === null) {
                 return null;
@@ -809,19 +814,32 @@ final class Definition extends AA_Object implements InternalExpandInterface
             if ($refused !== null) {
                 throw new BatchFailed($refused);
             }
-            $runs = self::deleteRecordsOf($id)['runs'];
+            // a run in error keeps its file to go on with - no afterClose() of a deleted run deletes it
+            $files = array_filter([$def->stagedFile(), ...Run::uploadsOf($id)]);
+            $runs  = self::deleteRecordsOf($id)['runs'];
             self::deleteObjects([$id]);
+            return ['slice' => (string) $def->getOwnerId(), 'runs' => $runs, 'files' => $files];
+        });
+        if ($done === null) {
+            return;
+        }
+        // the delete has committed - stale pages or files left are no reason to report it failed
+        try {
             // a run's afterClose() no longer comes - a step that died, or the one working meanwhile, stored items;
             // a definition never run stored nothing
-            return ($runs > 0) ? (string) $def->getOwnerId() : null;
-        });
-        if (is_string($slice)) {
-            // the delete has committed - stale pages are no reason to report it failed
-            try {
-                AA::Pagecache()->invalidateFor([$slice]);
-            } catch (\Throwable $e) {
-                self::logError($id, $e);
+            if ($done['runs'] > 0) {
+                AA::Pagecache()->invalidateFor([$done['slice']]);
             }
+        } catch (\Throwable $e) {
+            self::logError($id, $e);
+        }
+        try {
+            $dir = $done['files'] ? ImportFile::dirOf($done['slice']) : '';
+            foreach ($done['files'] as $name) {
+                ImportFile::delete($dir, $name);
+            }
+        } catch (\Throwable $e) {
+            self::logError($id, $e);
         }
     }
 
@@ -1039,6 +1057,12 @@ final class Definition extends AA_Object implements InternalExpandInterface
     public function sourceType(): string
     {
         return (string) $this->source;
+    }
+
+    /** the name of the file waiting for a run (ImportFile); '' = none */
+    public function stagedFile(): string
+    {
+        return (string) $this->upload;
     }
 
     public function isEnabled(): bool

@@ -14,6 +14,7 @@ use AA\Import\Run;
 use AA\Import\RunCursor;
 use AA\Import\StreamState;
 use AA\IO\DB\DB_AA;
+use AA\IO\ImportFile;
 use AA\Later\BatchFailed;
 use AA\Later\Toexecute;
 use AA\Managed_Object;
@@ -63,6 +64,7 @@ final class DefinitionDeleteTest extends TestCase
 
     protected function tearDown(): void
     {
+        array_map('unlink', glob(ImportFile::dirOf(self::SLICE) . '/' . ImportFile::PREFIX . '_*') ?: []);
         session_id('');
         RecordingDb::reset();
         [$_GET, $_POST, $_REQUEST] = [[], [], []];
@@ -117,6 +119,49 @@ final class DefinitionDeleteTest extends TestCase
         $this->assertSame($before['object_text'], TableDb::$tables['object_text']);
         $this->assertSame($before['toexecute'], TableDb::$tables['toexecute']);
         $this->assertSame([], self::$invalidated);
+    }
+
+    /** nobody would use the waiting file of a deleted import any more */
+    public function test_deleteWithRuns_deletesTheStagedFile(): void
+    {
+        $def  = self::definition(self::DEF, self::SLICE);
+        $name = self::importFile();
+        self::storedSet(self::DEF, 'upload', $name);
+        $kept = self::importFile();
+
+        $def->deleteWithRuns(AuthGetUid());
+
+        $this->assertFileDoesNotExist(ImportFile::dirOf(self::SLICE) . '/' . $name);
+        $this->assertFileExists(ImportFile::dirOf(self::SLICE) . '/' . $kept, 'only the files of the import');
+    }
+
+    /** a run in error keeps its file to go on with; deleted with it, no end of the run comes to delete the file */
+    public function test_deleteWithRuns_runInError_deletesItsFile(): void
+    {
+        $def  = self::definition(self::DEF, self::SLICE);
+        $name = self::importFile();
+        $run  = self::importRun(self::DEF, ['trigger' => Run::UPLOAD, 'upload' => $name]);
+        self::storedSet($run, 'state', Run::ERROR);
+
+        $def->deleteWithRuns(AuthGetUid());
+
+        $this->assertFileDoesNotExist(ImportFile::dirOf(self::SLICE) . '/' . $name);
+    }
+
+    /** refused: the files stay with the import */
+    public function test_deleteWithRuns_refused_keepsTheFiles(): void
+    {
+        $def  = self::definition(self::DEF, self::SLICE);
+        $name = self::importFile();
+        self::storedSet(self::DEF, 'upload', $name);
+        self::perms(PS_EDIT_ALL_ITEMS, PS_FEEDING);
+
+        try {
+            $def->deleteWithRuns(AuthGetUid());
+            $this->fail('deleted without the right to manage the imports of the slice');
+        } catch (BatchFailed) {
+        }
+        $this->assertFileExists(ImportFile::dirOf(self::SLICE) . '/' . $name);
     }
 
     public function test_deleteWithRuns_neverRun_noInvalidation(): void
@@ -379,11 +424,11 @@ final class DefinitionDeleteTest extends TestCase
         return $def;
     }
 
-    /** @return string the id of a run of $defId as Service starts it, its first step queued */
-    private static function importRun(string $defId): string
+    /** @param array<string, string> $props  @return string the id of a run of $defId as Service starts it, its first step queued */
+    private static function importRun(string $defId, array $props = []): string
     {
         $def = Definition::fresh($defId) ?? throw new \LogicException("No definition $defId");
-        return (string) DB_AA::transaction(static fn() => Run::start([
+        return (string) DB_AA::transaction(static fn() => Run::start($props + [
             'subject'     => $defId,
             'user'        => self::USER,
             'position'    => RunCursor::START,
@@ -392,6 +437,14 @@ final class DefinitionDeleteTest extends TestCase
             'stream_keys' => '["s1"]',
             'trigger'     => 'manual',
         ]))->getId();
+    }
+
+    /** @return string the name of a new import file in the upload directory of SLICE */
+    private static function importFile(): string
+    {
+        $name = ImportFile::newName();
+        file_put_contents(ImportFile::dirOf(self::SLICE) . '/' . $name, 'a;b');
+        return $name;
     }
 
     /** the stream state and catalog of $defId */

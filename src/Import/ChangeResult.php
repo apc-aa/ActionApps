@@ -13,12 +13,15 @@ namespace AA\Import;
  * kept a mapping edited by hand are CHANGED with the detail MAPPING_KEPT, those of a source that gives
  * no mapping with MAPPING_BY_HAND, a change to such a source with MAPPING_EMPTIED, so the page can say so; a
  * reset that only dropped the mark of a mapping edited by hand is CHANGED with the detail MARK_ONLY.
+ * A file staged for an import (Service::stageUpload()) is CHANGED with the check of it as $runId, or
+ * with the detail NO_CHECK when a run in the way kept the check from starting.
  */
 final class ChangeResult
 {
     /** @param string $message the source's own words on settings it refused (SETTINGS), as Context::remarkText()
-     *                         keeps them; plain text, escaped on output */
-    public function __construct(public readonly string $code, public readonly string $detail = '', public readonly string $message = '') {}
+     *                         keeps them; plain text, escaped on output
+     *  @param string $runId   the run the change started, which the page steps */
+    public function __construct(public readonly string $code, public readonly string $detail = '', public readonly string $message = '', public readonly string $runId = '') {}
 
     public function done(): bool
     {

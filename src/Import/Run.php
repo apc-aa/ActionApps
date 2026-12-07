@@ -334,6 +334,12 @@ class Run extends BatchRun
         return self::newestIds($id)[2];
     }
 
+    /** @return list<string> the names of the files the runs of definition $id carry (ImportFile) */
+    public static function uploadsOf(string $id): array
+    {
+        return array_values(array_filter(array_map(static fn(array $r): string => (string) ($r['upload'] ?? ''), self::recordsOfSubject($id, ['upload']))));
+    }
+
     /** the id of the newest check of definition $id that is done - the one that shows what the source gives */
     public static function newestCheckId(string $id): ?string
     {

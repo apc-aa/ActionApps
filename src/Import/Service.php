@@ -109,6 +109,88 @@ final class Service
      */
     public static function startUpload(Definition $d, array $file, string $user, string $text = ''): StartResult
     {
+        $name = self::storeUpload($d, $file, $user, $text);
+        return is_string($name) ? self::startStored($d, $name, $user) : $name;
+    }
+
+    /**
+     * Stores the file $file uploaded into the definition $d - or the pasted $text, as startUpload()
+     * takes them - as the file of $d waiting for its mapping (Definition::stagedFile()); the one that
+     * waited before goes. Then the source is checked on a copy, which the page steps (Run::pageLook()),
+     * so the columns and the first rows are there to map: CHANGED with the check as its run, or with
+     * the detail NO_CHECK when a run in the way kept the check from starting - the file waits all the same.
+     * Refused as startUpload() refuses: FORBIDDEN (also an import of another slice), NOT_UPLOADABLE,
+     * UPLOAD or the code of a failure of the source.
+     * @param array<mixed> $file an entry of $_FILES; [] or one without a file chosen = none
+     */
+    public static function stageUpload(Definition $d, array $file, string $user, string $text = ''): ChangeResult
+    {
+        $name = self::storeUpload($d, $file, $user, $text);
+        if (!is_string($name)) {
+            return new ChangeResult(($name->code === 'unknown') ? 'FORBIDDEN' : $name->reason, $name->detail);
+        }
+        $id     = (string) $d->getId();
+        $slice  = strtolower((string) $d->getOwnerId());
+        $dir    = ImportFile::dirOf($slice);
+        $staged = null;
+        try {
+            $staged = DB_AA::transaction(static function () use ($id, $slice, $name): string|ChangeResult {
+                $def = Definition::fresh($id, true);
+                if (!self::isOf($def, $slice)) {
+                    return new ChangeResult('FORBIDDEN');
+                }
+                // the source may have changed since the first look
+                if (!Definition::sourceUploadable($def->sourceType())) {
+                    return new ChangeResult('NOT_UPLOADABLE');
+                }
+                $old = $def->stagedFile();
+                $def->setProperty('upload', $name);
+                $def->update(['upload']);
+                return $old;
+            });
+        } finally {
+            // also when the commit failed - no definition names the file
+            if (!is_string($staged)) {
+                ImportFile::delete($dir, $name);
+            }
+        }
+        if ($staged instanceof ChangeResult) {
+            return $staged;
+        }
+        // only once nothing names it any more; '' deletes nothing
+        ImportFile::delete($dir, (string) $staged);
+        $copy  = ImportFile::copy($dir, $name);
+        $check = ($copy === null) ? null : self::startStored($d, $copy, $user, 'check');
+        return ($check?->code === 'queued') ? new ChangeResult('CHANGED', runId: $check->runId) : new ChangeResult('CHANGED', 'NO_CHECK');
+    }
+
+    /**
+     * Starts a run of the file waiting in the definition $d (stageUpload()): a dry run reads a copy
+     * and the file goes on waiting; an import takes the file over - it waits no more once the run is
+     * queued, and a refused start (busy, DEFINITION, ...) leaves it waiting. NEEDS_FILE when no file
+     * waits. Both are stepped by the page of whoever started them, so the queue is not hurried to them.
+     */
+    public static function startStaged(Definition $d, bool $dry, string $user): StartResult
+    {
+        $slice = strtolower((string) $d->getOwnerId());
+        $def   = Definition::fresh((string) $d->getId());
+        if (!self::isOf($def, $slice)) {
+            return new StartResult('unknown');
+        }
+        if (!$dry) {
+            return self::startOrRefuse($d, 'run', [], Run::UPLOAD, $user, takeOver: true);
+        }
+        $copy = ($def->stagedFile() === '') ? null : ImportFile::copy(ImportFile::dirOf($slice), $def->stagedFile());
+        return ($copy === null) ? new StartResult('invalid', reason: 'NEEDS_FILE') : self::startStored($d, $copy, $user, 'run', ['dry' => true]);
+    }
+
+    /**
+     * The checks of startUpload() and stageUpload() before the file is stored, and the storing.
+     * @param array<mixed> $file an entry of $_FILES; [] or one without a file chosen = none
+     * @return string|StartResult the name of the stored file, or why not
+     */
+    private static function storeUpload(Definition $d, array $file, string $user, string $text): string|StartResult
+    {
         $id    = (string) $d->getId();
         $slice = strtolower((string) $d->getOwnerId());
         $def   = Definition::fresh($id);
@@ -137,20 +219,23 @@ final class Service
             return new StartResult('invalid', reason: 'UPLOAD');
         }
         $name = $hasFile ? ImportFile::store($file, $dir, $maxBytes) : ImportFile::storeText($text, $dir, $maxBytes);
-        return ($name === null) ? new StartResult('invalid', reason: 'UPLOAD') : self::startStored($d, $name, $user);
+        return $name ?? new StartResult('invalid', reason: 'UPLOAD');
     }
 
     /**
-     * startUpload() once the file lies in the upload directory of the slice as $name
-     * (ImportFile::store()): the run carries the name; a refusal, or a start that throws, deletes
-     * the file. Public for tests only - PHP moves no file a test hands it as uploaded.
+     * A run of the file stored in the upload directory of the slice as $name (ImportFile): of an
+     * uploaded file (startUpload()), or of a copy of the waiting one - its check or dry run. The run
+     * carries the name; a refusal, or a start that throws, deletes the file. Public for tests - PHP
+     * moves no file a test hands it as uploaded.
      * @internal
+     * @param string $mode run | check
+     * @param array{dry?: bool} $opt [] or a dry run
      */
-    public static function startStored(Definition $d, string $name, string $user): StartResult
+    public static function startStored(Definition $d, string $name, string $user, string $mode = 'run', array $opt = []): StartResult
     {
         $r = null;
         try {
-            $r = self::startOrRefuse($d, 'run', [], Run::UPLOAD, $user, $name);
+            $r = self::startOrRefuse($d, $mode, $opt, Run::UPLOAD, $user, $name);
             return $r;
         } finally {
             // also when the start threw - no run carries the name
@@ -162,15 +247,17 @@ final class Service
 
     /**
      * @param array{dry?: bool, streams?: list<string>, limit?: int} $opt
-     * @param string $upload the name of the stored file of a run with the trigger upload
+     * @param string $upload   the name of the stored file of a run with the trigger upload
+     * @param bool   $takeOver the run takes over the file waiting in the definition (startStaged()) in place of $upload
      */
-    private static function startOrRefuse(Definition $d, string $mode, array $opt, string $trigger, string $user, string $upload = ''): StartResult
+    private static function startOrRefuse(Definition $d, string $mode, array $opt, string $trigger, string $user, string $upload = '', bool $takeOver = false): StartResult
     {
         $fromFile = ($trigger === Run::UPLOAD);
-        if (!in_array($mode, self::MODES, true) || (($mode === 'baseline') && ($trigger !== 'manual')) || ($fromFile && ($mode !== 'run'))) {
+        if (!in_array($mode, self::MODES, true) || (($mode === 'baseline') && ($trigger !== 'manual')) || ($fromFile && !in_array($mode, ['run', 'check'], true))) {
             return new StartResult('invalid', reason: 'MODE');
         }
-        $options = ($fromFile && ($opt !== [])) ? null : self::options($mode, $opt);
+        // a file is imported, checked or tried out - nothing else a page could ask for
+        $options = ($fromFile && !in_array($opt, [[], ['dry' => true]], true)) ? null : self::options($mode, $opt);
         if ($options === null) {
             return new StartResult('invalid', reason: 'OPTIONS');
         }
@@ -206,7 +293,7 @@ final class Service
         $kept = array_values(array_unique(array_filter([$import, $dry, $check, $over], is_string(...))));
         Run::cleanup($id, self::KEEP_RUNS, $kept);
 
-        return DB_AA::transaction(static function () use ($id, $slice, $mode, $options, $trigger, $manual, $fromFile, $user, $upload): StartResult {
+        return DB_AA::transaction(static function () use ($id, $slice, $mode, $options, $trigger, $manual, $fromFile, $user, $upload, $takeOver): StartResult {
             $def = Definition::fresh($id, true);
             if (!self::isOf($def, $slice)) {
                 return new StartResult('unknown');
@@ -214,6 +301,13 @@ final class Service
             // the source may have changed since the check above
             if (Definition::sourceUploadable($def->sourceType()) !== $fromFile) {
                 return new StartResult('invalid', reason: $fromFile ? 'NOT_UPLOADABLE' : 'NEEDS_FILE');
+            }
+            // read under the lock: a file uploaded meanwhile replaces the waiting one and deletes it
+            if ($takeOver) {
+                $upload = $def->stagedFile();
+                if (($upload === '') || (ImportFile::path(ImportFile::dirOf($slice), $upload) === null)) {
+                    return new StartResult('invalid', reason: 'NEEDS_FILE');
+                }
             }
             // the switch is for the plan; who uploads a file starts it by hand
             if (!$manual && !$fromFile && !$def->isEnabled()) {
@@ -282,6 +376,11 @@ final class Service
                 'upload'         => $upload,
                 'replaced'       => $toEnd ? json_encode($toEnd, JSON_THROW_ON_ERROR) : '',
             ]);
+            if ($takeOver) {
+                // the run deletes the file at its end - it must not be taken twice
+                $def->setProperty('upload', '');
+                $def->update(['upload']);
+            }
             if ($mode === 'baseline') {
                 // the run is cleaned away with the older ones; the log keeps who recorded versions nobody imported
                 AA_Log::write(Definition::BASELINE_EVENT, 'Import_' . $id, "#$id " . $run->getId() . " $user");
