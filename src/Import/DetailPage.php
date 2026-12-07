@@ -114,7 +114,7 @@ final class DetailPage
     /** @var ?list<string> masked(), once known */
     private ?array $masked = null;
 
-    /** @var ?array{0: mixed, 1: mixed} the outcome and the post of the mapping form the session held for this page, taken out
+    /** @var ?array<string, mixed> the outcome (FLASH) and the post of the mapping form (POSTED) the session held for this page, taken out
      *  before a step closes the session (takeSession()); null = still in the session */
     private ?array $fromSession = null;
 
@@ -385,17 +385,16 @@ final class DetailPage
     /** what the session holds for this page, taken out of it - the session no longer stores once a step closes it */
     private function takeSession(): void
     {
-        $this->fromSession = [$_SESSION[self::FLASH][$this->id()] ?? null, $_SESSION[self::POSTED][$this->id()] ?? null];
+        $this->fromSession = [self::FLASH => $_SESSION[self::FLASH][$this->id()] ?? null, self::POSTED => $_SESSION[self::POSTED][$this->id()] ?? null];
         unset($_SESSION[self::FLASH][$this->id()], $_SESSION[self::POSTED][$this->id()]);
     }
 
-    /** what the session held for this page under $key - taken before or now - once
-     *  @param 0|1 $part the place of $key in takeSession() */
-    private function sessionOnce(int $part, string $key): mixed
+    /** what the session held for this page under $key (FLASH, POSTED) - taken before or now - once */
+    private function sessionOnce(string $key): mixed
     {
-        $value = $this->fromSession[$part] ?? $_SESSION[$key][$this->id()] ?? null;
+        $value = $this->fromSession[$key] ?? $_SESSION[$key][$this->id()] ?? null;
         if ($this->fromSession !== null) {
-            $this->fromSession[$part] = null;
+            $this->fromSession[$key] = null;
         }
         unset($_SESSION[$key][$this->id()]);
         return $value;
@@ -528,7 +527,7 @@ final class DetailPage
     /** the outcome of the last action on this import, once; '' = none */
     public function outcomeOnceHtml(): string
     {
-        $outcome = $this->sessionOnce(0, self::FLASH);
+        $outcome = $this->sessionOnce(self::FLASH);
         if (!is_array($outcome)) {
             return '';
         }
@@ -666,7 +665,7 @@ final class DetailPage
      *  @param array<mixed> $get */
     private function mappingTabHtml(array $get): string
     {
-        $posted = $this->sessionOnce(1, self::POSTED);
+        $posted = $this->sessionOnce(self::POSTED);
         $post   = is_array($posted['post'] ?? null) ? $posted['post'] : [];
         // a form shown after a stale save keeps showing what is saved until it saves; a post without the hash is no change of anyone
         $stale  = ((($posted['outcome'][0] ?? null) === 'mapping_stale') && (($posted['outcome'][1] ?? null) !== 'NO_HASH'))
@@ -798,7 +797,7 @@ final class DetailPage
     {
         if (Definition::sourceUploadable($this->def->sourceType())) {
             $form = UploadPage::formOf($this->def, $this->uid);
-            return self::section('actions', _m('Upload a file'), (($form === '') ? self::whyHtml(_m('Uploading a file needs the permission to edit all items of the slice.')) : $form)
+            return self::section('actions', _m('Upload a file'), (($form === '') ? self::whyHtml(self::fileRefusalText('FORBIDDEN')) : $form)
                 . '<p class="aa-import-sub">' . _m('The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too.') . '</p>');
         }
         [$why, $whyNoStore] = $this->startBlocked($now);
@@ -1568,7 +1567,7 @@ final class DetailPage
     {
         $title = _m('The file to import');
         if (!Definition::mayUpload($this->uid, $this->slice())) {
-            return self::section('check', $title, '<p>' . _m('Uploading a file needs the permission to edit all items of the slice.') . '</p>', false);
+            return self::section('check', $title, '<p>' . self::fileRefusalText('FORBIDDEN') . '</p>', false);
         }
         $form   = UploadPage::fileFormHtml($this->def, self::urlOf($this->def, ['tab' => 'source']), $this->hidden('stage'), _m('Upload and check'));
         $staged = $this->def->stagedFile();
