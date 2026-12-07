@@ -8,7 +8,7 @@
 .aa-branching :is(button, input, textarea, summary):focus-visible { outline: none; border-color: var(--clr-border-hover, #a59850); box-shadow: 0 0 0 3px rgba(184, 162, 70, .2); }
 
 /* a hairline between stacked blocks */
-:is(.aa-branching-tree, .aa-branching-if, .aa-branching-run, .aa-branching-option, .aa-branching-body) > * + * { border-top: 1px solid var(--clr-border, #dcd5c2); }
+:is(.aa-branching-tree, .aa-branching-seq, .aa-branching-if, .aa-branching-run, .aa-branching-option, .aa-branching-body) > * + * { border-top: 1px solid var(--clr-border, #dcd5c2); }
 .aa-branching-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 3px 6px; background: var(--clr-basic-light, #eeebe3); }
 .aa-branching-option { margin-left: 14px; border-left: 2px solid var(--clr-basic-dark, #d5c2a4); }
 .aa-branching-body { margin-left: 12px; border-left: 2px solid var(--clr-basic-dark, #d5c2a4); }
@@ -16,13 +16,38 @@
 .aa-branching-cmd { padding: 1px 6px; border: 1px solid var(--clr-border, #dcd5c2); background: var(--clr-surface-popup, #fbfaf9); font-weight: 600; }
 .aa-branching-param { margin: 0; padding: 1px 5px; border: 1px solid var(--clr-border, #dcd5c2); border-radius: 0; background: #fff; max-width: 100%; box-sizing: border-box; }
 textarea.aa-branching-param { flex: 1 1 24em; resize: vertical; }
-.aa-branching-name { font-weight: 600; overflow-wrap: anywhere; }
+.aa-branching-name { max-width: 100%; box-sizing: border-box; padding: 1px 4px; border: 1px solid transparent; border-radius: 0; background: transparent; font: inherit; font-weight: 600; }
+.aa-branching-name:is(:hover, :focus) { border-color: var(--clr-border, #dcd5c2); background: #fff; }
+.aa-branching-name::placeholder, .aa-branching-param::placeholder { color: #5f5f5f; font-weight: 400; }
+.aa-branching-row > .aa-branching-menuhost:last-child { margin-left: auto; }
+.aa-branching button.aa-branching-more { padding: 0 8px; border-color: transparent; background: transparent; font-size: 14px; line-height: 1.3; }
+.aa-branching-caret { margin-left: 4px; font-weight: 400; }
+
+/* + if, + option, + else; Undo */
+.aa-branching-actions, .aa-branching-undo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; padding: 0 6px; font-size: 12px; }
+.aa-branching button.aa-branching-link { padding: 1px 2px; border: 0; background: none; color: #2f3d99; font-size: 12px; }
+.aa-branching button.aa-branching-link:hover { background: none; color: #007ed7; text-decoration: underline; }
+.aa-branching-undo { padding: 2px 6px; background: #fff9ba; }
+
+/* menus */
+.aa-branching-menuhost { position: relative; display: inline-flex; max-width: 100%; }
+.aa-branching-menu { position: absolute; top: 100%; left: 0; z-index: 20; display: flex; flex-direction: column; min-width: 12em; max-width: calc(100vw - 16px); padding: 2px 0; border: 1px solid var(--clr-border-hover, #a59850); background: var(--clr-surface-popup, #fbfaf9); box-shadow: 0 4px 12px rgba(0, 0, 0, .18); }
+.aa-branching-cmds { width: 30em; }
+.aa-branching .aa-branching-menu > button { display: block; width: 100%; padding: 4px 10px; border: 0; background: none; color: var(--clr-dark, #1f1f1f); text-align: left; white-space: normal; }
+.aa-branching .aa-branching-menu > button:is(:hover, :focus) { background: #f3e6c3; color: var(--clr-dark, #1f1f1f); box-shadow: none; }
+.aa-branching .aa-branching-menu > button:focus-visible { outline: 2px solid var(--clr-border-hover, #a59850); outline-offset: -2px; }
+.aa-branching-menu > [aria-checked=true] { font-weight: 600; }
+.aa-branching-menu code { font-weight: 600; }
+.aa-branching-menu small { display: block; color: #4a4a4a; font-size: 12px; }
 
 /* editors in the tree: as tall as their code, framed by the tree */
 .aa-branching aa-code.aa-branching-code .cm-editor { margin: 0; min-height: 0; border: 0; border-radius: 0; }
 .aa-branching-code > textarea { display: block; width: 100%; box-sizing: border-box; border: 0; resize: none; font: 12px/1.4 monospace; }
 
 .aa-branching-problems:empty { display: none; }
+.aa-branching-problems { margin-top: 4px; padding: 4px 8px; border: 1px solid #c88; background: #ffe0db; }
+.aa-branching-problems > p { margin: 2px 0; }
+.aa-branching-result > .aa-branching-link { margin: 4px 0 0; }
 .aa-branching-result { margin-top: 4px; }
 .aa-branching-result > summary { width: fit-content; cursor: pointer; }
 .aa-branching-result pre { margin: 4px 0 0; padding: 6px 8px; max-height: 40em; overflow: auto; border: 1px solid var(--clr-border, #dcd5c2); background: var(--clr-basic-light, #eeebe3); white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.4 monospace; }
