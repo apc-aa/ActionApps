@@ -829,7 +829,8 @@ final class ServiceTest extends TestCase
         $this->assertNotContains('upload', Definition::MAPPING_PROPS);
     }
 
-    /** a new file replaces the waiting one, which goes; the check of the old one is still in the way of a new check */
+    /** a new file replaces the waiting one, which goes; the check of the old one reads what is gone - it
+     *  ends, and the new file is checked, so the mapping gets its columns */
     public function test_stageUpload_replacesAndDeletesTheOld(): void
     {
         $def   = self::uploadDefinition();
@@ -838,12 +839,47 @@ final class ServiceTest extends TestCase
 
         $r = self::stage($def, "c;d\n3;4");
 
-        $this->assertSame(['CHANGED', 'NO_CHECK', ''], [$r->code, $r->detail, $r->runId]);
+        $this->assertSame(['CHANGED', ''], [$r->code, $r->detail]);
         $new = self::stored(self::DEF)['upload'];
         $this->assertNotSame($old, $new);
         $this->assertNull(ImportFile::path(ImportFile::dirOf(self::SLICE), $old));
         $this->assertSame("c;d\n3;4", ImportFile::read(ImportFile::dirOf(self::SLICE), $new));
-        $this->assertCount(2, self::storedFiles(), 'the new file and the copy the first check reads');
+        $this->assertSame([Run::ENDED, 'UPLOAD_START'], [self::stored($first->runId)['state'], json_decode(self::stored($first->runId)['progress'], true)['note'] ?? '']);
+        $check = self::stored($r->runId);
+        $this->assertSame(['check', Run::RUNNING], [$check['mode'], $check['state']]);
+        $this->assertSame("c;d\n3;4", ImportFile::read(ImportFile::dirOf(self::SLICE), $check['upload']));
+    }
+
+    /** a dry run of the waiting file goes the same way; an import of it does not - it took the file over */
+    public function test_stageUpload_endsTheDryRunOfTheOldButNoImport(): void
+    {
+        $def = self::uploadDefinition();
+        self::staged($def);
+        $dry = Service::startStaged($def, true, AuthGetUid());
+        $this->assertSame('queued', $dry->code);
+
+        $check = self::stage($def, "c;d\n3;4");
+        $this->assertSame('', $check->detail);
+        $this->assertSame(Run::ENDED, self::stored($dry->runId)['state']);
+        self::finish($check->runId);
+
+        $import = Service::startStaged($def, false, AuthGetUid());
+        $this->assertSame('queued', $import->code);
+        $r = self::stage($def, "e;f\n5;6");
+        $this->assertSame(['CHANGED', 'NO_CHECK'], [$r->code, $r->detail]);
+        $this->assertSame(Run::RUNNING, self::stored($import->runId)['state']);
+    }
+
+    /** a step of the old check working right now is not cut off: the new file waits unchecked */
+    public function test_stageUpload_oldCheckWorking_newOneNotChecked(): void
+    {
+        $def   = self::uploadDefinition();
+        $first = self::stage($def, "a;b\n1;2");
+        self::leased($first->runId);
+
+        $r = self::stage($def, "c;d\n3;4");
+
+        $this->assertSame(['CHANGED', 'NO_CHECK'], [$r->code, $r->detail]);
         $this->assertSame(Run::RUNNING, self::stored($first->runId)['state']);
     }
 
@@ -2624,6 +2660,18 @@ final class ServiceTest extends TestCase
         }
         $this->assertSame($staged, self::stored(self::DEF)['upload']);
         $this->assertCount(1, self::runIds(), 'only the check of the admin');
+    }
+
+    /** a check reads the source only - a mapping that does not fit the slice yet is no reason to refuse it */
+    public function test_start_check_mappingProblems_doNotRefuse(): void
+    {
+        $def = self::definition(['mapping' => '{"rows":[{"to":"text...........9","t":"copyfield","p":{"field2copy":"key"}}]}', 'key_fields' => '["text...........9"]']);
+
+        $this->assertSame(['invalid', 'DEFINITION'], self::codeOf(Service::start($def, 'run', [], 'manual', AuthGetUid())), 'a run is');
+        $check = Service::start($def, 'check', [], 'manual', AuthGetUid());
+        $this->assertSame('queued', $check->code);
+        self::finish($check->runId);
+        $this->assertSame([Run::DONE, ''], [self::stored($check->runId)['state'], self::stored($check->runId)['error_code'] ?? ''], 'nor its steps');
     }
 
     public function test_addCsvImport_editor_createsOne(): void

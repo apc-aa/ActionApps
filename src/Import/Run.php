@@ -223,6 +223,12 @@ class Run extends BatchRun
         return ($this->isUpload() && Definition::mayUpload($uid, $this->targetSlice())) || Definition::mayImportInto($uid, $this->targetSlice());
     }
 
+    /** the user who started the run */
+    public function user(): string
+    {
+        return (string) $this->user;
+    }
+
     /** started by an uploaded file (Service::startUpload()) */
     public function isUpload(): bool
     {

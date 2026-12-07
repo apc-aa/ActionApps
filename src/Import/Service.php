@@ -122,9 +122,10 @@ final class Service
     /**
      * Stores the file $file uploaded into the definition $d - or the pasted $text, as startUpload()
      * takes them - as the file of $d waiting for its mapping (Definition::stagedFile()); the one that
-     * waited before goes. Then the source is checked on a copy, which the page steps (Run::pageLook()),
-     * so the columns and the first rows are there to map: CHANGED with the check as its run, or with
-     * the detail NO_CHECK when a run in the way kept the check from starting - the file waits all the same.
+     * waited before goes, and so do a check and a dry run of it no step works on. Then the source is
+     * checked on a copy, which the page steps (Run::pageLook()), so the columns and the first rows are
+     * there to map: CHANGED with the check as its run, or with the detail NO_CHECK when a run in the way
+     * kept the check from starting - the file waits all the same.
      * Refused as startUpload() refuses: FORBIDDEN (also an import of another slice), NOT_UPLOADABLE,
      * UPLOAD or the code of a failure of the source.
      * @param array<mixed> $file an entry of $_FILES; [] or one without a file chosen = none
@@ -327,8 +328,10 @@ final class Service
             if ($refused !== null) {
                 return new StartResult('invalid', reason: $refused);
             }
-            $toEnd = [];
-            $busy  = self::busy($id, $trigger, $toEnd);
+            // only stageUpload() checks a file
+            $newFile = $fromFile && ($mode === 'check');
+            $toEnd   = [];
+            $busy    = self::busy($id, $trigger, $toEnd, $newFile);
             if ($busy !== null) {
                 return $busy;
             }
@@ -339,7 +342,8 @@ final class Service
             try {
                 $settings = Definition::settingsOf($snapshot);
                 $mapping  = Definition::mappingOf($snapshot);
-                $problems = $mapping->runProblems($slice, Run::stores($mode, $options['dry']), Definition::runsPasswords($mapping, $user, $slice));
+                // a check reads the source only: what the mapping lacks does not stop it
+                $problems = in_array($mode, Run::SOURCE_ONLY_MODES, true) ? [] : $mapping->runProblems($slice, Run::stores($mode, $options['dry']), Definition::runsPasswords($mapping, $user, $slice));
                 // a mask the run could not read would fail it at its first step
                 Definition::keyBinsOf($snapshot);
                 $json     = json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
@@ -372,7 +376,7 @@ final class Service
                 $keys = array_values(array_intersect($keys, $options['streams']));
             }
             // the last moment: a start refused above must leave the old run as it was
-            $busy = self::endInTheWay($toEnd, $trigger, $user);
+            $busy = self::endInTheWay($toEnd, $trigger, $user, $newFile);
             if ($busy !== null) {
                 return $busy;
             }
@@ -470,13 +474,14 @@ final class Service
     }
 
     /** A check the page answered itself failed: it is over and said so, there is nothing to go on with -
-     *  ended with the note CHECK_FAILED. Only while it still stands in error: a Continue pressed
-     *  meanwhile keeps its run. */
+     *  ended with the note CHECK_FAILED, and its copy of the file goes. So is a dry run of an uploaded
+     *  file, never an import of it: that may go on. Only while it still stands in error: a Continue
+     *  pressed meanwhile keeps its run. */
     public static function endFailedCheck(string $runId, string $user): void
     {
         DB_AA::transaction(static function () use ($runId, $user): void {
             $run = Run::lockForUpdate($runId);
-            if (($run !== null) && ($run->mode() === 'check') && ($run->state() === Run::ERROR) && $run->mayControl($user)) {
+            if (($run !== null) && (($run->mode() === 'check') || ($run->isUpload() && !$run->storesItems())) && ($run->state() === Run::ERROR) && $run->mayControl($user)) {
                 $run->end($user, 'CHECK_FAILED');
             }
         });
@@ -913,11 +918,18 @@ final class Service
      * start each one does - the user ends it or lets it go on. A planned start, and a new uploaded
      * file, end a run in error or hanging instead, else one outage of the source would stop the
      * planned imports for good - but never one whose step may still be working: both would store
-     * the same items.
+     * the same items. The check of a new file ($newFile) ends a check or a dry run of the file it replaced.
      */
-    private static function blocking(Run $r, string $trigger, int $now): bool
+    private static function blocking(Run $r, string $trigger, int $now, bool $newFile = false): bool
     {
-        if ((!str_starts_with($trigger, 'plan:') && ($trigger !== Run::UPLOAD)) || $r->stepMayStillWork($now)) {
+        if ($r->stepMayStillWork($now)) {
+            return true;
+        }
+        // it reads the file a new one replaced
+        if ($newFile && $r->isUpload() && !$r->storesItems()) {
+            return false;
+        }
+        if (!str_starts_with($trigger, 'plan:') && ($trigger !== Run::UPLOAD)) {
             return true;
         }
         return ($r->state() !== Run::ERROR) && !$r->isStuck($now);
@@ -926,12 +938,13 @@ final class Service
     /**
      * busy when a run is in the way: unfinished, or ended while a step may still store items with its snapshot
      * @param list<string> $toEnd the runs a planned start ends
+     * @param bool $newFile see blocking()
      */
-    private static function busy(string $id, string $trigger, array &$toEnd): ?StartResult
+    private static function busy(string $id, string $trigger, array &$toEnd, bool $newFile = false): ?StartResult
     {
         $now = Run::clock();
         foreach (Run::unfinished($id) as $run) {
-            if (self::blocking($run, $trigger, $now)) {
+            if (self::blocking($run, $trigger, $now, $newFile)) {
                 return new StartResult('busy', (string) $run->getId(), $run->state());
             }
             $toEnd[] = (string) $run->getId();
@@ -943,8 +956,8 @@ final class Service
     /** Ends the runs busy() let a planned start end. Each is decided again under its lock - a step
      *  or a Continue may have taken it since - and all of them before the first is ended: a refusal
      *  ends none. The answer when one is in the way now, else null.
-     *  @param list<string> $toEnd left with the runs it ended */
-    private static function endInTheWay(array &$toEnd, string $trigger, string $user): ?StartResult
+     *  @param list<string> $toEnd left with the runs it ended  @param bool $newFile see blocking() */
+    private static function endInTheWay(array &$toEnd, string $trigger, string $user, bool $newFile = false): ?StartResult
     {
         $now  = Run::clock();
         $runs = [];
@@ -959,7 +972,7 @@ final class Service
                 }
                 continue;
             }
-            if (self::blocking($run, $trigger, $now)) {
+            if (self::blocking($run, $trigger, $now, $newFile)) {
                 return new StartResult('busy', $runId, $run->state());
             }
             // whoever set the plan has lost the right to the imports of the slice

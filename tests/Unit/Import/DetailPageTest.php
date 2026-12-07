@@ -2173,6 +2173,67 @@ final class DetailPageTest extends TestCase
         $this->assertNull(self::page()->lookOpen(), 'nothing left to step');
     }
 
+    /** Continue of a stopped import of the file leads to its result page, which steps it */
+    public function test_resume_importOfTheFile_goesToItsResultPage(): void
+    {
+        self::csvFile(['key_fields' => '[]', 'store_mode' => 'insert']);
+        self::stage();
+        $runId = self::runStaged();
+        $this->assertSame(Run::ERROR, Run::get($runId)?->state());
+
+        $page = self::page();
+        $url  = $page->afterPost((array) $page->handle(['action' => 'resume', 'run' => $runId, 'token' => self::token()], [], self::POST));
+
+        $this->assertSame(Run::RUNNING, Run::get($runId)?->state());
+        $this->assertStringContainsString('admin/se_dataimports.php?', $url);
+        $this->assertStringContainsString('run=' . $runId, $url);
+    }
+
+    /** a dry run of the waiting file is stepped by the page of whoever started it - in his rights, not
+     *  in those of another one who looks */
+    public function test_view_stagedDryRunOfAnother_isNotStepped(): void
+    {
+        self::csvFile(['key_fields' => '[]', 'store_mode' => 'insert']);
+        self::stage();
+        $post = self::page();
+        $post->afterPost((array) $post->handle(['action' => 'dry', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']));
+        $runId = (string) Run::newestIds(self::DEF)[0];
+        self::storedSet($runId, 'user', 'uid-other');
+
+        $this->assertNull(self::page()->lookOpen());
+        $this->assertSame(Run::RUNNING, Run::get($runId)?->state());
+
+        self::storedSet($runId, 'user', AuthGetUid());
+        for ($views = 0; (self::page()->lookOpen() !== null) && ($views < 10); $views++) {
+        }
+        $this->assertSame(Run::DONE, Run::get($runId)?->state(), 'his own is stepped');
+    }
+
+    /** a dry run of the waiting file that failed has nothing to go on with: the page ends it, and its copy
+     *  of the file goes - an import is not ended so, it may go on */
+    public function test_stagedDryRun_failed_isEndedAndItsCopyGoes(): void
+    {
+        self::csvFile(['key_fields' => '[]', 'store_mode' => 'insert']);
+        self::stage();
+        $page = self::page();
+        $page->afterPost((array) $page->handle(['action' => 'dry', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']));
+        $runId = (string) Run::newestIds(self::DEF)[0];
+        $copy  = (string) self::stored($runId)['upload'];
+        // the field the mapping fills is gone from the slice since
+        $snapshot = json_decode(self::stored($runId)['snapshot'], true);
+        self::storedSet($runId, 'snapshot', (string) json_encode(['mapping' => '{"rows":[{"to":"text...........9","t":"copyfield","p":{"field2copy":"key"}}]}'] + $snapshot));
+
+        $page->stepStarted();
+
+        $this->assertSame([Run::ENDED, 'CHECK_FAILED'], [self::stored($runId)['state'], json_decode(self::stored($runId)['progress'], true)['note'] ?? '']);
+        // the queue closes the ended run
+        for ($steps = 0; self::queue() && ($steps < 5); $steps++) {
+            self::runQueued();
+        }
+        $this->assertNull(ImportFile::path(ImportFile::dirOf(self::SLICE), $copy));
+        $this->assertNotSame('', (Definition::fresh(self::DEF) ?? throw new \LogicException())->stagedFile(), 'the file waits');
+    }
+
     /** the page after a dry run of the waiting file says how it went - not that it is queued */
     public function test_outcome_stagedDryRun_finished_isNotQueued(): void
     {

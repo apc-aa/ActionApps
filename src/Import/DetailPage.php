@@ -338,8 +338,9 @@ final class DetailPage
 
     /**
      * The due step of a dry run or a check of the file waiting for the import: started on this page,
-     * it is stepped by each view of the page until it ends, in the rights of whoever looks - the queue
-     * would take it in its own rights (Run::stepsFromPage()). Call it before the page reads anything:
+     * it is stepped by each view of its starter's page until it ends, in his rights - the queue would
+     * take it in its own rights (Run::stepsFromPage()); another viewer's rights may differ, so he only
+     * watches. Call it before the page reads anything:
      * the session closes first, so what the page shows once is taken out of it before.
      * @return ?int seconds till the page looks again; null = no such run goes on
      */
@@ -347,7 +348,7 @@ final class DetailPage
     {
         $open = null;
         foreach (Run::unfinished($this->id()) as $run) {
-            if (($run->state() === Run::RUNNING) && $run->isUpload() && (($run->mode() === 'check') || $run->isDry()) && $run->mayControl($this->uid)) {
+            if (($run->state() === Run::RUNNING) && $run->isUpload() && (($run->mode() === 'check') || $run->isDry()) && ($run->user() === $this->uid) && $run->mayControl($this->uid)) {
                 $open = $run;
                 break;
             }
@@ -1078,6 +1079,10 @@ final class DetailPage
             return ['no_run', ''];
         }
         $r = Service::resume((string) $run->getId(), $this->uid);
+        if (($r->code === 'queued') && $run->isUpload() && $run->storesItems()) {
+            // the queue does not step an import of a file: its result page does
+            $this->result = (string) $run->getId();
+        }
         return match ($r->code) {
             'queued'  => ['resumed', ''],
             'busy'    => ($r->reason === 'LEASE') ? ['still_working', ''] : ['busy_resume', $r->reason],
