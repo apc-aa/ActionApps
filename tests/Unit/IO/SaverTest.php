@@ -1537,6 +1537,22 @@ namespace Tests\Unit\IO {
             $this->assertArrayNotHasKey('expiry_date.....', $content->getContent(), 'not filled: left as stored');
         }
 
+        /** an empty cell of a mapped item table field is no value: the found item keeps its bin and dates - an
+         *  overwrite never publishes an item from Holding by accident; a value given still wins */
+        public function test_updateMode_overwrite_emptyMappedBinCell_keepsTheFoundBin(): void
+        {
+            $this->overwriteSlice();
+            $more           = ['status_code.....' => new \AA_Transformation_CopyField(['field2copy' => 'bin']), 'publish_date....' => new \AA_Transformation_CopyField(['field2copy' => 'pub'])];
+            $saver          = $this->importSaver([['known', '9.5']], $more, ['bin' => ' ', 'pub' => '1764547200'])->setUpdateMode('overwrite');
+            $saver->current = self::storedTrashedItem3();
+
+            $this->assertSame([1, 0], $saver->run());
+
+            $content = $saver->stored[0]['content'];
+            $this->assertArrayNotHasKey('status_code.....', $content->getContent(), 'left as stored');
+            $this->assertSame(['1764547200'], $content->getValuesArray('publish_date....'));
+        }
+
         /** the fields the import does not fill are cleared - the item is not the same even when the mapped ones are */
         public function test_updateMode_overwrite_neverSame(): void
         {

@@ -641,13 +641,15 @@ class Saver implements AA\Later\LaterInterface
             }
 
             if ($store_mode === 'overwrite' || str_starts_with($store_mode, 'insert')) {
+                // before complete4Insert() puts the defaults of an insert into the empty ones
+                $filled = $updating ? $this->filledFields($content4id, $mapped) : [];
                 if (!$content4id->complete4Insert($this->error_mode)) {
                     $err_count++;
                     $this->itemError('COMPLETE', $taken, $key_desc, "AA\IO\Saver->run(): complete4Insert failed: " . ItemContent::lastErrMsg());
                     continue;
                 }
                 if ($updating) {
-                    $this->keepUnfilled($content4id, $mapped);
+                    $this->keepUnfilled($content4id, $mapped, $filled);
                     // storeItem('overwrite') would delete the passwords and rewrite the bin and counts: the
                     // completed fields are updated, the others stay as stored
                     $store_mode = 'update';
@@ -969,7 +971,7 @@ class Saver implements AA\Later\LaterInterface
             return !$this->onlyNewValues($content, $fields);
         }
         if ($mode === 'update_filled') {
-            $filled = array_values(array_filter($fields, static fn(string $f): bool => implode('', array_map(trim(...), array_map('strval', $content->getValuesArray($f)))) !== ''));
+            $filled = $this->filledFields($content, $fields);
             // nothing to write: storeItem() would only change the date of the edit
             return ($filled === []) ? ($fields !== []) : $this->sameAsStored($content, $filled);
         }
@@ -999,24 +1001,32 @@ class Saver implements AA\Later\LaterInterface
 
     /** An item overwritten keeps what the import does not fill and the user would not mean to clear: the
      *  fields of the item table (bin, dates, counts, author) and the passwords and secrets, as stored - they
-     *  are left out of $content, which storeItem('update') then writes.
-     *  @param list<string> $mapped the fields the transformations set */
-    private function keepUnfilled(ItemContent $content, array $mapped): void
+     *  are left out of $content, which storeItem('update') then writes. A field of the item table gets
+     *  only a value the import has: an empty cell would publish an item from Holding.
+     *  @param list<string> $mapped the fields the transformations set
+     *  @param list<string> $filled those of them with a value (filledFields()) */
+    private function keepUnfilled(ItemContent $content, array $mapped, array $filled): void
     {
         $fields = AA_Slice::getModule($content->getSliceID())?->getFields();
         if ($fields === null) {
             return;
         }
         $all  = array_filter(array_map($fields->getField(...), $fields->getPriorityArray()));
-        $keep = array_keys(AA_Field::protectedIds($all));
+        $keep = array_diff(array_keys(AA_Field::protectedIds($all)), $mapped);
         foreach ($all as $field) {
-            if ($field->storageTable() === 'item') {
+            if (($field->storageTable() === 'item') && !in_array($field->getId(), $filled, true)) {
                 $keep[] = $field->getId();
             }
         }
-        foreach (array_diff($keep, self::ID_FIELDS, $mapped) as $field_id) {
+        foreach (array_diff($keep, self::ID_FIELDS) as $field_id) {
             unset($content[$field_id]);
         }
+    }
+
+    /** @param list<string> $fields  @return list<string> those of $fields $content has a value in - as removeEmptyFields() tells it */
+    private function filledFields(ItemContent $content, array $fields): array
+    {
+        return array_values(array_filter($fields, static fn(string $f): bool => implode('', array_map(trim(...), array_map('strval', $content->getValuesArray($f)))) !== ''));
     }
 
     /** The mapped fields of $content hold, value by value as text, what its stored item holds, and the
