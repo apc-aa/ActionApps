@@ -2656,6 +2656,40 @@ class AA_Stringexpand_Safetext extends AA_Stringexpand_Nevercache {
     }
 }
 
+/** Text of an alias of the current page item for <title> or content="...", or the default text:
+ *    <meta name="keywords" content="{xtext:_#HEAD_KEY:Horses, riding school}">
+ *  Like {safetext:{ifset:{xid:_#HEAD_KEY}:_#1:Horses, riding school}}, but an empty HTML field (<p>&nbsp;</p>)
+ *  gives the default too. The default is used on a page without an item (and outside a site), when the value
+ *  is empty and when the expression is just an alias the slice of the page item lacks.
+ *  Both texts come out as {safetext} gives them: no tags, escaped exactly once.
+ */
+class AA_Stringexpand_Xtext extends AA_Stringexpand_Nevercache {
+    /** expand function
+     * @param string $expression alias (or text with aliases) read from the current page item
+     * @param string $default    text used when the page gives none
+     */
+    function expand($expression = '', $default = ''): string
+    {
+        $text = StrExp('safetext', [$this->pageValue((string)$expression)]);
+        // an editor leaves <p></p> in an empty HTML field; the alias the slice lacks comes back as its name
+        if (($text === '') || IsAlias($text)) {
+            $text = StrExp('safetext', [(string)$default]);
+        }
+        return $text;
+    }
+
+    /** the expression expanded for the item of the current page; '' when there is none (also outside a site) */
+    protected function pageValue(string $expression): string
+    {
+        $router_class = $GLOBALS['apc_state']['router'] ?? '';
+        if (!$router_class || ($expression === '') || !($id = AA_Router::singleton($router_class)->xid())) {
+            return '';
+        }
+        // the colon came in written as #: - keep it text, not a parameter separator of {item}
+        return AA::Un('{item:' . $id . ':' . str_replace(':', '#:', $expression) . '}');
+    }
+}
+
 /** AA counterpart of PHP htmlspecialchars()
  * @deprecated - use {safe:...} instead
  */
