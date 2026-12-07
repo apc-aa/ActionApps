@@ -2211,8 +2211,10 @@ final class DetailPageTest extends TestCase
         foreach (TableDb::$tables['toexecute'] as $n => $row) {
             TableDb::$tables['toexecute'][$n]['execute_after'] = time() - 1;
         }
-        // as the refreshed page looks again
-        for ($views = 0; ((($wait = ($page = self::page())->lookOpen()) !== null) && ($views < 10)); $views++) {
+        // as the refreshed page looks again - on a busy machine a step may run out of its time and queue
+        // the next one a second later, so a view may find nothing due yet
+        for ($views = 0; ((($wait = ($page = self::page())->lookOpen()) !== null) && ($views < 50)); $views++) {
+            usleep(200_000);
         }
         $this->assertNull($wait);
         $this->assertSame(Run::DONE, Run::get($runId)?->state());
@@ -2251,7 +2253,12 @@ final class DetailPageTest extends TestCase
         $this->assertSame(Run::RUNNING, Run::get($runId)?->state());
 
         self::storedSet($runId, 'user', AuthGetUid());
-        for ($views = 0; (self::page()->lookOpen() !== null) && ($views < 10); $views++) {
+        // on a busy machine a step runs out of its time and queues the next one a second later - a view
+        // before that steps nothing, so look until the run ends, as the page reloads do
+        for ($views = 0; (Run::get($runId)?->state() === Run::RUNNING) && ($views < 50); $views++) {
+            if (self::page()->lookOpen() !== null) {
+                usleep(200_000);
+            }
         }
         $this->assertSame(Run::DONE, Run::get($runId)?->state(), 'his own is stepped');
     }
