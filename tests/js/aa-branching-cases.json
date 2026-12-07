@@ -1,35 +1,41 @@
 {
-    "about": "Cases of the branching editor core (javascript/widgets/aa-branching-core.js). read: what readSeq() makes of a text. In a tree a string is a block of code, {\"if\": [...]} a branching; a variant is {\"<command>\": [parameters], \"seq\": [...]} (\"+<command>\" = another option of the command before it), the else branch {\"else\": [...]}; both may have \"name\". write: what writeSeq() makes of a text after edits; a path goes down the tree as [seq index, variant index or \"else\", seq index, ...]: {\"param\": [...variant path, parameter index], \"value\"}, {\"code\": [...path of a code block], \"text\"}, {\"name\": [...path of a branch], \"value\"}; {\"option\": [...branching path, variant index]}, {\"variant\": [...branching path], \"cmd\"}, {\"else\": [...branching path]}, {\"remove\": [...branching path, variant index or \"else\"]}, {\"restore\": [...branching path]} undoes the last remove, {\"command\": [...variant path], \"cmd\"}, {\"insert\": [...path of a branch, index of the block it follows], \"cmd\"}, {\"reread\": [...path of a code block]}; tree (optional) is the tree after the edits; problems (default none) is what problems() then reports.",
+    "about": "Cases of the branching editor core (javascript/widgets/aa-branching-core.js). read: what readSeq() makes of a text. In a tree a string is a block of code, {\"if\": [...]} a branching; a variant is {\"<command>\": [parameters], \"seq\": [...]} (\"+<command>\" = another option of the command before it), the else branch {\"else\": [...]}; both may have \"name\". write: what writeSeq() makes of a text after edits; a path goes down the tree as [seq index, variant index or \"else\", seq index, ...]: {\"param\": [...variant path, parameter index], \"value\"}, {\"code\": [...path of a code block], \"text\"}, {\"name\": [...path of a branch], \"value\"}; {\"option\": [...branching path, variant index]}, {\"variant\": [...branching path], \"cmd\"}, {\"else\": [...branching path]}, {\"remove\": [...branching path, variant index or \"else\"]}, {\"restore\": [...branching path]} undoes the last remove, {\"command\": [...variant path], \"cmd\"}, {\"insert\": [...path of a branch, index of the block it follows], \"cmd\"}, {\"reread\": [...path of a code block]}; tree (optional) is the tree after the edits; problems (default none) is what problems() then reports. output (optional) is what the engine (AA::Un()) makes of the text of a read case, of after of a write case; bare (optional) is after as it would be written without the wrap or the #: the editor adds, with the output of the engine for it - another one, which is why the editor adds them.",
     "read": [
         {
             "name": "one level: the else branch is one more branching",
             "text": "{if1:2:ddd:{ifset:f:dddd:ee}}",
-            "tree": ["", {"if": [{"if1": ["2"], "seq": ["ddd"]}, {"ifset": ["f"], "seq": ["dddd"]}, {"else": ["ee"]}]}, ""]
+            "tree": ["", {"if": [{"if1": ["2"], "seq": ["ddd"]}, {"ifset": ["f"], "seq": ["dddd"]}, {"else": ["ee"]}]}, ""],
+            "output": "dddd"
         },
         {
             "name": "two levels: a branching alone on its lines in a branch",
             "text": "{if1:2:\n{ifset:f:dddd:ee}\n:x}",
-            "tree": ["", {"if": [{"if1": ["2"], "seq": ["\n", {"if": [{"ifset": ["f"], "seq": ["dddd"]}, {"else": ["ee"]}]}, "\n"]}, {"else": ["x"]}]}, ""]
+            "tree": ["", {"if": [{"if1": ["2"], "seq": ["\n", {"if": [{"ifset": ["f"], "seq": ["dddd"]}, {"else": ["ee"]}]}, "\n"]}, {"else": ["x"]}]}, ""],
+            "output": "x"
         },
         {
             "name": "two levels: code and a branching in the else branch",
             "text": "{if1:2:ddd:\na\n{ifset:f:dddd:ee}\n}",
-            "tree": ["", {"if": [{"if1": ["2"], "seq": ["ddd"]}, {"else": ["\na\n", {"if": [{"ifset": ["f"], "seq": ["dddd"]}, {"else": ["ee"]}]}, "\n"]}]}, ""]
+            "tree": ["", {"if": [{"if1": ["2"], "seq": ["ddd"]}, {"else": ["\na\n", {"if": [{"ifset": ["f"], "seq": ["dddd"]}, {"else": ["ee"]}]}, "\n"]}]}, ""],
+            "output": "\na\ndddd\n"
         },
         {
             "name": "one level: text before the inner command makes the else branch code",
             "text": "{if1:2:ddd:x{ifset:f:dddd:ee}}",
-            "tree": ["", {"if": [{"if1": ["2"], "seq": ["ddd"]}, {"else": ["x{ifset:f:dddd:ee}"]}]}, ""]
+            "tree": ["", {"if": [{"if1": ["2"], "seq": ["ddd"]}, {"else": ["x{ifset:f:dddd:ee}"]}]}, ""],
+            "output": "xdddd"
         },
         {
             "name": "one command with two options and else",
             "text": "{ifeq:{_#TYP}:a:A:b:B:C}",
-            "tree": ["", {"if": [{"ifeq": ["{_#TYP}", "a"], "seq": ["A"]}, {"+ifeq": ["{_#TYP}", "b"], "seq": ["B"]}, {"else": ["C"]}]}, ""]
+            "tree": ["", {"if": [{"ifeq": ["{_#TYP}", "a"], "seq": ["A"]}, {"+ifeq": ["{_#TYP}", "b"], "seq": ["B"]}, {"else": ["C"]}]}, ""],
+            "output": "C"
         },
         {
             "name": "else if around line ends stays one level",
             "text": "{if1:2:ddd:\n{ifset:f:dddd:ee}\n}",
-            "tree": ["", {"if": [{"if1": ["2"], "seq": ["ddd"]}, {"ifset": ["f"], "seq": ["dddd"]}, {"else": ["ee"]}]}, ""]
+            "tree": ["", {"if": [{"if1": ["2"], "seq": ["ddd"]}, {"ifset": ["f"], "seq": ["dddd"]}, {"else": ["ee"]}]}, ""],
+            "output": "\ndddd\n"
         },
         {
             "name": "else if of another command with options",
@@ -99,7 +105,8 @@
         {
             "name": "a branch in {-...} shows what is inside",
             "text": "{ifset:a:{-x:y}: {-u:v} }",
-            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["x:y"]}, {"else": ["u:v"]}]}, ""]
+            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["x:y"]}, {"else": ["u:v"]}]}, ""],
+            "output": "x:y"
         },
         {
             "name": "#: outside braces shows as a colon",
@@ -109,7 +116,8 @@
         {
             "name": "a one line comment at the start of a branch is its name",
             "text": "{ifset:a:{# first}\nA:  {-{# other} x:y}}",
-            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["\nA"], "name": "first"}, {"else": [" x:y"], "name": "other"}]}, ""]
+            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["\nA"], "name": "first"}, {"else": [" x:y"], "name": "other"}]}, ""],
+            "output": "\nA"
         },
         {
             "name": "a comment with more lines or braces is no name",
@@ -124,7 +132,8 @@
         {
             "name": "the colon of http:// does not split",
             "text": "{ifset:{_#A}:http://x.cz:b}",
-            "tree": ["", {"if": [{"ifset": ["{_#A}"], "seq": ["http://x.cz"]}, {"else": ["b"]}]}, ""]
+            "tree": ["", {"if": [{"ifset": ["{_#A}"], "seq": ["http://x.cz"]}, {"else": ["b"]}]}, ""],
+            "output": "http://x.cz"
         },
         {
             "name": "an option with an empty value and an empty branch",
@@ -159,12 +168,14 @@
         {
             "name": "a branching alone on its lines in a CSS block",
             "text": ".a {\n{ifset:1:color#: red;}\n}",
-            "tree": [".a {\n", {"if": [{"ifset": ["1"], "seq": ["color: red;"]}]}, "\n}"]
+            "tree": [".a {\n", {"if": [{"ifset": ["1"], "seq": ["color: red;"]}]}, "\n}"],
+            "output": ".a {\ncolor: red;\n}"
         },
         {
             "name": "the engine takes command names in any case",
             "text": "{IFSET:a:b:{IfEq:c:d:e}}",
-            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["b"]}, {"ifeq": ["c", "d"], "seq": ["e"]}]}, ""]
+            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["b"]}, {"ifeq": ["c", "d"], "seq": ["e"]}]}, ""],
+            "output": "b"
         }
     ],
     "write": [
@@ -178,13 +189,16 @@
             "name": "a new colon in a branch wraps it",
             "text": "{ifset:a:b}",
             "edits": [{"code": [1, 0, 0], "text": "b:c"}],
-            "after": "{ifset:a:{-b:c}}"
+            "after": "{ifset:a:{-b:c}}",
+            "output": "b:c",
+            "bare": {"text": "{ifset:a:b:c}", "output": "b"}
         },
         {
             "name": "a branch ending with # is wrapped",
             "text": "{ifset:a:b}",
             "edits": [{"code": [1, 0, 0], "text": "b#"}],
-            "after": "{ifset:a:{-b#}}"
+            "after": "{ifset:a:{-b#}}",
+            "output": "b#"
         },
         {
             "name": "a branch starting with {_:x} is wrapped",
@@ -193,22 +207,64 @@
             "after": "{ifset:a:{-{_:x} y}}"
         },
         {
+            "name": "a branch with {_:x} after text is wrapped",
+            "text": "{ifset:a:b}",
+            "edits": [{"code": [1, 0, 0], "text": "a{_:x}"}],
+            "after": "{ifset:a:{-a{_:x}}}"
+        },
+        {
             "name": "a branch with #: outside braces is wrapped, so that it reads back the same",
             "text": "{ifset:a:b}",
             "edits": [{"code": [1, 0, 0], "text": "a#:b"}],
-            "after": "{ifset:a:{-a#:b}}"
+            "after": "{ifset:a:{-a#:b}}",
+            "output": "a#:b",
+            "bare": {"text": "{ifset:a:a#:b}", "output": "a:b"}
+        },
+        {
+            "name": "a branch ending with # before the else is wrapped",
+            "text": "{ifset:a:b:C}",
+            "edits": [{"code": [1, 0, 0], "text": "b#"}],
+            "after": "{ifset:a:{-b#}:C}",
+            "output": "b#",
+            "bare": {"text": "{ifset:a:b#:C}", "output": "b:C"}
+        },
+        {
+            "name": "a branch with {dequote:...} after text is wrapped",
+            "text": "{ifset:a:b}",
+            "edits": [{"code": [1, 0, 0], "text": "a{dequote:{-b:c}}"}],
+            "after": "{ifset:a:{-a{dequote:{-b:c}}}}",
+            "output": "ab:c",
+            "bare": {"text": "{ifset:a:a{dequote:{-b:c}}}", "output": "ab"}
+        },
+        {
+            "name": "a branch with {mlx_view...} after text is wrapped",
+            "text": "{ifset:a:b}",
+            "edits": [{"code": [1, 0, 0], "text": "a{mlx_view:b:c}"}],
+            "after": "{ifset:a:{-a{mlx_view:b:c}}}",
+            "output": "amlx_view:b:c",
+            "bare": {"text": "{ifset:a:a{mlx_view:b:c}}", "output": "amlx_view"}
         },
         {
             "name": "the colon of http:// does not wrap",
             "text": "{ifset:a:b}",
             "edits": [{"code": [1, 0, 0], "text": "see http://x.cz"}],
-            "after": "{ifset:a:see http://x.cz}"
+            "after": "{ifset:a:see http://x.cz}",
+            "output": "see http://x.cz"
         },
         {
             "name": "a changed parameter with a colon gets #:",
             "text": "{ifset:a:b}",
             "edits": [{"param": [1, 0, 0], "value": "x:y"}],
-            "after": "{ifset:x#:y:b}"
+            "after": "{ifset:x#:y:b}",
+            "output": "b"
+        },
+        {
+            "name": "parameters with a colon are compared whole",
+            "text": "{ifeq:a:b:A:B}",
+            "edits": [{"param": [1, 0, 0], "value": "x:y"}, {"param": [1, 0, 1], "value": "x:y"}],
+            "after": "{ifeq:x#:y:x#:y:A:B}",
+            "output": "A",
+            "bare": {"text": "{ifeq:x:y:x:y:A:B}", "output": "B"}
         },
         {
             "name": "a colon in braces of a parameter stays",
@@ -226,43 +282,50 @@
             "name": "a name goes to the start of the branch, inside the wrap of a wrapped one",
             "text": "{ifset:a:A:{-x:y}}",
             "edits": [{"name": [1, 0], "value": "first"}, {"name": [1, "else"], "value": "second"}],
-            "after": "{ifset:a:{# first}A:{-{# second}x:y}}"
+            "after": "{ifset:a:{# first}A:{-{# second}x:y}}",
+            "output": "A"
         },
         {
             "name": "a changed name stays where the old one was",
             "text": "{ifset:a:  {# first}\nA}",
             "edits": [{"name": [1, 0], "value": "second"}],
-            "after": "{ifset:a:  {# second}\nA}"
+            "after": "{ifset:a:  {# second}\nA}",
+            "output": "  \nA"
         },
         {
             "name": "a removed name removes the comment",
             "text": "{ifset:a:{# first}\nA}",
             "edits": [{"name": [1, 0], "value": ""}],
-            "after": "{ifset:a:\nA}"
+            "after": "{ifset:a:\nA}",
+            "output": "\nA"
         },
         {
             "name": "a branch set back to its text keeps its notation",
             "text": "{ifset:a:x#:y}",
             "edits": [{"code": [1, 0, 0], "text": "z"}, {"code": [1, 0, 0], "text": "x:y"}],
-            "after": "{ifset:a:x#:y}"
+            "after": "{ifset:a:x#:y}",
+            "output": "x:y"
         },
         {
             "name": "a change in an else if chain keeps the line ends around the inner command",
             "text": "{if1:2:ddd:\n{ifset:f:A:B}\n}",
             "edits": [{"code": [1, 1, 0], "text": "X"}],
-            "after": "{if1:2:ddd:\n{ifset:f:X:B}\n}"
+            "after": "{if1:2:ddd:\n{ifset:f:X:B}\n}",
+            "output": "\nX\n"
         },
         {
             "name": "a changed wrapped branch keeps the spaces around the wrap",
             "text": "{ifset:a:{-x:y}: {-u:v} }",
             "edits": [{"code": [1, "else", 0], "text": "u:w"}],
-            "after": "{ifset:a:{-x:y}: {-u:w} }"
+            "after": "{ifset:a:{-x:y}: {-u:w} }",
+            "output": "x:y"
         },
         {
             "name": "an option with an empty value stays",
             "text": "{ifeq:{_#A}:::C}",
             "edits": [{"code": [1, "else", 0], "text": "D"}],
-            "after": "{ifeq:{_#A}:::D}"
+            "after": "{ifeq:{_#A}:::D}",
+            "output": "D"
         },
         {
             "name": "a change in a nested branching",
@@ -310,6 +373,13 @@
             "after": "{ifeq:{_#A}:a:A:b:B:c:C}"
         },
         {
+            "name": "the engine chooses among the options added by + option",
+            "text": "{ifeq:b:a:A}",
+            "edits": [{"option": [1, 0]}, {"param": [1, 1, 1], "value": "b"}, {"code": [1, 1, 0], "text": "B"}],
+            "after": "{ifeq:b:a:A:b:B}",
+            "output": "B"
+        },
+        {
             "name": "an option added under the first one goes between",
             "text": "{ifeq:{_#A}:a:A:b:B}",
             "edits": [{"option": [1, 0]}, {"param": [1, 1, 1], "value": "c"}],
@@ -337,7 +407,8 @@
             "name": "a new variant goes into the else of the one before",
             "text": "{ifset:a:A:C}",
             "edits": [{"variant": [1], "cmd": "ifeq"}, {"param": [1, 1, 0], "value": "b"}, {"param": [1, 1, 1], "value": "1"}, {"code": [1, 1, 0], "text": "B"}],
-            "after": "{ifset:a:A:{ifeq:b:1:B:C}}"
+            "after": "{ifset:a:A:{ifeq:b:1:B:C}}",
+            "output": "A"
         },
         {
             "name": "a new variant without parameter and code is not written",
@@ -367,31 +438,36 @@
             "name": "deleting the last variant leaves the text of the else without the wrap",
             "text": "x\n{ifset:a:A: {-x:y} }\nz",
             "edits": [{"remove": [1, 0]}],
-            "after": "x\nx:y\nz"
+            "after": "x\nx:y\nz",
+            "output": "x\nx:y\nz"
         },
         {
             "name": "deleting the only variant without else leaves nothing",
             "text": "x\n{ifset:a:A}\nz",
             "edits": [{"remove": [1, 0]}],
-            "after": "x\n\nz"
+            "after": "x\n\nz",
+            "output": "x\n\nz"
         },
         {
             "name": "deleting the first variant",
             "text": "{ifset:a:A:{ifeq:b:1:B:C}}",
             "edits": [{"remove": [1, 0]}],
-            "after": "{ifeq:b:1:B:C}"
+            "after": "{ifeq:b:1:B:C}",
+            "output": "C"
         },
         {
             "name": "deleting a variant in the middle",
             "text": "{ifset:a:A:{ifeq:b:1:B:C}}",
             "edits": [{"remove": [1, 1]}],
-            "after": "{ifset:a:A:C}"
+            "after": "{ifset:a:A:C}",
+            "output": "A"
         },
         {
             "name": "deleting the else",
             "text": "{ifset:a:A:{ifeq:b:1:B:C}}",
             "edits": [{"remove": [1, "else"]}],
-            "after": "{ifset:a:A:{ifeq:b:1:B}}"
+            "after": "{ifset:a:A:{ifeq:b:1:B}}",
+            "output": "A"
         },
         {
             "name": "deleting the first option, the next one starts the command",
@@ -415,7 +491,8 @@
             "name": "undo of a deleted else gives back the text",
             "text": "{ifset:a:A: {-x:y} }",
             "edits": [{"remove": [1, "else"]}, {"restore": [1]}],
-            "after": "{ifset:a:A: {-x:y} }"
+            "after": "{ifset:a:A: {-x:y} }",
+            "output": "A"
         },
         {
             "name": "undo of the deleted only variant gives back the text",
@@ -451,7 +528,8 @@
             "name": "a new branching between two lines stands on its own lines",
             "text": "a\n{ifset:x:X}\nb",
             "edits": [{"insert": [0], "cmd": "ifset"}, {"param": [1, 0, 0], "value": "y"}, {"code": [1, 0, 0], "text": "Y"}, {"insert": [3], "cmd": "ifset"}, {"param": [5, 0, 0], "value": "z"}, {"code": [5, 0, 0], "text": "Z"}],
-            "after": "a\n{ifset:y:Y}\n{ifset:x:X}\n{ifset:z:Z}\nb"
+            "after": "a\n{ifset:y:Y}\n{ifset:x:X}\n{ifset:z:Z}\nb",
+            "output": "a\nY\nX\nZ\nb"
         },
         {
             "name": "a new branching after code without a line end",
@@ -469,7 +547,8 @@
             "name": "a new branching at the end of a branch",
             "text": "{ifset:a:A}",
             "edits": [{"insert": [1, 0, 0], "cmd": "ifset"}, {"param": [1, 0, 1, 0, 0], "value": "y"}, {"code": [1, 0, 1, 0, 0], "text": "Y"}],
-            "after": "{ifset:a:A\n{ifset:y:Y}}"
+            "after": "{ifset:a:A\n{ifset:y:Y}}",
+            "output": "A\nY"
         },
         {
             "name": "a new branching with an else only writes its text",
@@ -488,7 +567,8 @@
             "text": "a\nb",
             "edits": [{"code": [0], "text": "a\n{ifset:x:X}\nb"}, {"reread": [0]}, {"code": [1, 0, 0], "text": "Z"}],
             "after": "a\n{ifset:x:Z}\nb",
-            "tree": ["a\n", {"if": [{"ifset": ["x"], "seq": ["Z"]}]}, "\nb"]
+            "tree": ["a\n", {"if": [{"ifset": ["x"], "seq": ["Z"]}]}, "\nb"],
+            "output": "a\nZ\nb"
         },
         {
             "name": "a changed parameter with an unpaired brace is reported",

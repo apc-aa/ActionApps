@@ -234,13 +234,14 @@ function quote(text, scan) {
     return out;
 }
 
-// The engine leaves the output of these unquoted, so colons in it would split a bare branch.
-const UNQUOTED = /^\{(?:_|dequote):/;
+// The engine leaves the output of these unquoted, so colons in it would split a bare branch (the same test as
+// expandCondition() in include/stringexpand.php).
+const UNQUOTED = /^\{(?:_:|dequote:|mlx_view)/;
 
 /**
  * Whether a branch must be written as {-...}: bare, the engine would split it or run it otherwise. That is when it
- * has a separator outside braces, a {_:...} or {dequote:...} outside braces, ends with "#" (it would quote the
- * separator after it), or has "#:" outside braces (read back, a bare branch shows it as ":").
+ * has a separator outside braces, a {_:...}, {dequote:...} or {mlx_view...} outside braces, ends with "#" (it would
+ * quote the separator after it), or has "#:" outside braces (read back, a bare branch shows it as ":").
  * @param {string} text the branch as the editor shows it
  * @param {function} scan the lexer
  * @returns {boolean} false for unpaired braces too - nothing helps those, they are written as they are
