@@ -11,12 +11,15 @@ declare(strict_types=1);
 
 namespace AA\Widget;
 
+use AA\Api\LoggedInGate;
 use AA\FormArray;
 use AA_Value;
 
 /** Code editor */
 class CodWidget extends TxtWidget
 {
+    use LoggedInGate;
+
     /** set by the code which builds the form - no field setting */
     private bool $editor = false;
 
@@ -45,10 +48,12 @@ class CodWidget extends TxtWidget
         return $this->editor;
     }
 
-    /** AA expands the field as a template, so its editor offers the conditions view */
+    /** AA expands the field as a template, so its editor offers the conditions view - only to a logged-in
+     *  user (also a reader), the one the command catalog it needs answers; an anonymous visitor gets plain code.
+     *  form.php opens no session, so its AJAX forms offer it to nobody. */
     protected function codeAttrs(): string
     {
-        return BranchingMarkup::attrs();
+        return $this->isLoggedIn() ? BranchingMarkup::attrs() : '';
     }
 
     /** @return AA_Value for the data send by the widget

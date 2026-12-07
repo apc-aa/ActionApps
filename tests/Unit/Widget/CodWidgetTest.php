@@ -51,19 +51,74 @@ final class CodWidgetTest extends TestCase
 
     public function test_cod_printsTheBranchingAttribute(): void
     {
-        $html = $this->oneInput(new CodWidget(), false);
+        $html = $this->oneInput($this->widget(true), false);
 
         self::assertStringContainsString('<aa-code syntax="html" branching l10n="', $html);
         self::assertStringContainsString('<textarea id="aa-x" name="aa[x]"', $html);
     }
 
+    /** the catalog the conditions view needs answers only a logged-in user, so a public form gets no switch */
+    public function test_cod_notLoggedIn_hasNoBranchingAttribute(): void
+    {
+        $html = $this->oneInput($this->widget(false), false);
+
+        self::assertStringContainsString('<aa-code syntax="html"><textarea', $html);
+        self::assertStringNotContainsString('branching', $html);
+    }
+
+    /** the real check reads the session's $auth, as the catalog API does */
+    #[\PHPUnit\Framework\Attributes\DataProvider('authProvider')]
+    public function test_cod_followsTheSessionAuth(?bool $is_user, bool $branching): void
+    {
+        $saved = $GLOBALS['auth'] ?? null;
+        $GLOBALS['auth'] = ($is_user === null) ? null : new class ($is_user) {
+            public function __construct(private bool $is_user) {}
+
+            public function is_user(): bool
+            {
+                return $this->is_user;
+            }
+        };
+        try {
+            $html = $this->oneInput(new CodWidget(), false);
+        } finally {
+            $GLOBALS['auth'] = $saved;
+        }
+
+        self::assertSame($branching, str_contains($html, ' branching '));
+    }
+
+    public static function authProvider(): array
+    {
+        return [
+            'logged in'  => [true, true],
+            'anonymous'  => [false, false],
+            'no session' => [null, false],
+        ];
+    }
+
     /** the HTML editor goes through <aa-richtext>, whose source view offers no conditions */
     public function test_cod_withEditor_hasNoBranchingAttribute(): void
     {
-        $html = $this->oneInput((new CodWidget())->withEditor(), true);
+        $html = $this->oneInput($this->widget(true)->withEditor(), true);
 
         self::assertStringContainsString('<aa-richtext mode="code"', $html);
         self::assertStringNotContainsString('branching', $html);
+    }
+
+    private function widget(bool $logged_in): CodWidget
+    {
+        return new class ($logged_in) extends CodWidget {
+            public function __construct(private bool $logged_in)
+            {
+                parent::__construct();
+            }
+
+            protected function isLoggedIn(): bool
+            {
+                return $this->logged_in;
+            }
+        };
     }
 
     private function oneInput(CodWidget $widget, bool $editor): string
