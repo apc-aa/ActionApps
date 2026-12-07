@@ -509,6 +509,26 @@ final class UploadPageTest extends TestCase
         }
     }
 
+    /** the items whose bins choose the link are read at once, not one by one - also the ones deleted since */
+    public function test_resultHtml_binOfTheItems_readInOneQuery(): void
+    {
+        self::definition();
+        $runId = self::upload();
+        self::storedSet($runId, 'state', Run::DONE);
+        self::storedSet($runId, 'counts', '{"read":3,"new":3}');
+        \AA_Slice::getModule(self::SLICE)->historylog = '';
+        foreach (['ab000000000000000000000000000001', 'ab000000000000000000000000000002', 'ab000000000000000000000000000003'] as $id) {
+            self::logStored($runId, $id, 'ITEM_NEW');
+        }
+        $before = count(TableDb::$log);
+
+        self::page()->resultHtml($runId, time());
+
+        $reads = array_filter(array_slice(TableDb::$log, $before), static fn(string $sql): bool => (bool) preg_match('~FROM\s+`?item`?\b~i', $sql));
+        $this->assertSame([], array_values(array_filter($reads, static fn(string $sql): bool => str_contains($sql, 'item.id ='))), 'none one by one');
+        $this->assertLessThanOrEqual(2, count($reads), 'the list of the items and the link: ' . implode("\n", $reads));
+    }
+
     /** the chip holds the outcome word only; what came after stands beside it, where it may wrap */
     public function test_resultHtml_failedThenReplaced_saysSoBesideTheChip(): void
     {

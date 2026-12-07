@@ -362,9 +362,12 @@ final class UploadPage
     private function binLinkHtml(Run $run): string
     {
         $found = $run->storedItems(self::BIN_ITEMS);
+        $ids   = [...$found['new'], ...$found['updated']];
         $bins  = [];
-        foreach ([...$found['new'], ...$found['updated']] as $id) {
-            $item = AA_Items::getItem(new zids($id, 'l'));
+        // at once; an item since deleted is not cached, and getItem() would ask for it again
+        AA_Items::preload(new zids($ids, 'l'));
+        foreach ($ids as $id) {
+            $item = AA_Items::singleton()->_getFromCache(new zids($id, 'l'));
             if ($item?->getSliceID() === $this->slice) {
                 $bins[$item->getBin()] = true;
             }
