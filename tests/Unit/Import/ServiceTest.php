@@ -2704,6 +2704,22 @@ final class ServiceTest extends TestCase
         $this->assertCount(3, array_unique([$first->detail, $second->detail, $third->detail]));
     }
 
+    /** the names taken are read once: only the name picked is asked for */
+    public function test_addCsvImport_manyTaken_asksOnlyThePickedName(): void
+    {
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        for ($i = 0; $i < 4; $i++) {
+            Service::addCsvImport(self::SLICE, AuthGetUid());
+        }
+        TableDb::$log = [];
+
+        $fifth = Service::addCsvImport(self::SLICE, AuthGetUid());
+
+        $this->assertSame('Import CSV 5', (string) Definition::fresh($fifth->detail)?->getName());
+        $asked = array_filter(TableDb::$log, static fn(string $sql): bool => str_starts_with($sql, 'SELECT') && str_contains($sql, "'aa_name'") && !str_contains($sql, 'object_id IN'));
+        $this->assertCount(1, $asked, 'nameRefusal() of "Import CSV 5" alone');
+    }
+
     /** two users adding one at once would both find the same name free: the name is chosen and stored
      *  while the row of the slice is locked */
     public function test_addCsvImport_choosesTheNameUnderTheLockOfTheSlice(): void

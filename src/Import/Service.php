@@ -531,12 +531,19 @@ final class Service
      *          but $id has, and why none is free */
     private static function freeCsvName(string $slice, string $id): array
     {
-        $base = _m('Import CSV');
-        $name = $base;
-        $why  = Definition::nameRefusal($slice, $id, $name);
-        for ($i = 2; ($why !== null) && ($i <= self::CSV_NAMES); $i++) {
-            $name = "$base $i";
-            $why  = Definition::nameRefusal($slice, $id, $name);
+        $base  = _m('Import CSV');
+        $names = [$base, ...array_map(static fn(int $i): string => "$base $i", range(2, self::CSV_NAMES))];
+        $taken = Definition::namesOf($slice);
+        [$name, $why] = [$base, null];
+        foreach ($names as $i => $name) {
+            // a name stored as it is is taken; the one picked is asked as any name is - the collation may still find it taken
+            if (isset($taken[$name]) && ($i < count($names) - 1)) {
+                continue;
+            }
+            $why = Definition::nameRefusal($slice, $id, $name);
+            if ($why === null) {
+                break;
+            }
         }
         return [$name, $why];
     }

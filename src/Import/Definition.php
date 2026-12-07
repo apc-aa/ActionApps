@@ -1241,6 +1241,21 @@ final class Definition extends AA_Object implements InternalExpandInterface
         }
     }
 
+    /** @return array<string, true> the names of the definitions of slice $sliceId, as stored - named() compares by the collation */
+    public static function namesOf(string $sliceId): array
+    {
+        $ids = array_values(array_unique(array_map('strval', DB_AA::select('object_id', 'SELECT object_id FROM `object_text`', [['property', 'aa_owner'], ['value', strtolower($sliceId)]]))));
+        if (!$ids) {
+            return [];
+        }
+        $records = [];
+        foreach (DB_AA::select([], 'SELECT object_id, property, value FROM `object_text`', [['object_id', $ids], ['property', ['aa_type', 'aa_name']]]) as $row) {
+            $records[(string) $row['object_id']][(string) $row['property']] = (string) $row['value'];
+        }
+        $names = array_column(array_filter($records, static fn(array $r): bool => (($r['aa_type'] ?? '') === self::class) && (($r['aa_name'] ?? '') !== '')), 'aa_name');
+        return array_fill_keys(array_map('strval', $names), true);
+    }
+
     /** @return list<string> ids of the definitions of slice $sliceId called $name */
     public static function named(string $sliceId, string $name): array
     {
