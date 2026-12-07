@@ -664,6 +664,24 @@ final class ServiceTest extends TestCase
         $this->assertSame([], self::storedFiles());
     }
 
+    /** PHP's limit of an uploaded file binds a file only; pasted text is bound by that of the form body */
+    public function test_startUpload_limitOfPhp_fileOrText(): void
+    {
+        $def = self::uploadDefinition();
+        $GLOBALS['mgettext_lang'] = 'en-utf8';
+        \FileSource::$maxBytes = PHP_INT_MAX;
+        [$file, $body] = [ini_parse_quantity((string) ini_get('upload_max_filesize')), ini_parse_quantity((string) ini_get('post_max_size'))];
+        if (($file <= 0) || ($body <= 0) || ($file >= $body)) {
+            $this->markTestSkipped('needs upload_max_filesize below post_max_size');
+        }
+
+        $this->assertSame("max:$file", Service::startUpload($def, self::file(['error' => UPLOAD_ERR_INI_SIZE, 'size' => 0]), AuthGetUid())->detail);
+        $this->assertSame($body, Service::uploadLimit($def), 'a body PHP dropped');
+
+        \FileSource::$maxBytes = $file + 10;
+        $this->assertSame('max:' . ($file + 10), Service::startUpload($def, [], AuthGetUid(), str_repeat('x', $file + 11))->detail, 'text over the limit of a file is no file');
+    }
+
     public function test_startUpload_neither_isRefused(): void
     {
         $def = self::uploadDefinition();

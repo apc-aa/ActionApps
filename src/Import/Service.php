@@ -233,15 +233,15 @@ final class Service
             ? (in_array($file['error'] ?? null, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || ((int) ($file['size'] ?? 0) > $maxBytes))
             : (strlen($text) > $maxBytes);
         if ($tooLarge) {
-            return new StartResult('invalid', reason: 'UPLOAD', detail: 'max:' . self::limitOf($maxBytes));
+            return new StartResult('invalid', reason: 'UPLOAD', detail: 'max:' . self::limitOf($maxBytes, $hasFile));
         }
         $name = $hasFile ? ImportFile::store($file, $dir, $maxBytes) : ImportFile::storeText($text, $dir, $maxBytes);
         return $name ?? new StartResult('invalid', reason: 'UPLOAD');
     }
 
-    /** The most a file or pasted text uploaded into $d may have, in bytes: the limit of its source and those of
-     *  PHP for one form - a body over them arrives as nothing, so the page names this one. Without $d (or with a
-     *  source that cannot be created) only PHP's. */
+    /** The most a form uploading into $d may bring, in bytes: the limit of its source and PHP's limit of a form
+     *  body - a body over it arrives as nothing, so the page names this one. Without $d (or with a source that
+     *  cannot be created) only PHP's. */
     public static function uploadLimit(?Definition $d): int
     {
         $maxBytes = PHP_INT_MAX;
@@ -252,14 +252,14 @@ final class Service
                 // the start says why the source fails; the limit stays that of PHP
             }
         }
-        return self::limitOf($maxBytes);
+        return self::limitOf($maxBytes, false);
     }
 
-    /** $maxBytes, or a smaller limit of PHP on an upload or a form (0 = none) */
-    private static function limitOf(int $maxBytes): int
+    /** $maxBytes, or a smaller limit of PHP on a form body or, for a $file, on an uploaded file (0 = none) */
+    private static function limitOf(int $maxBytes, bool $file): int
     {
         $limits = [$maxBytes];
-        foreach (['upload_max_filesize', 'post_max_size'] as $ini) {
+        foreach ($file ? ['upload_max_filesize', 'post_max_size'] : ['post_max_size'] as $ini) {
             $bytes = ini_parse_quantity((string) ini_get($ini));
             if ($bytes > 0) {
                 $limits[] = $bytes;
