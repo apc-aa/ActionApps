@@ -86,7 +86,8 @@ $apage = new AA_Adminpageutil(...$page->frame());
 // a dry run or a check of the uploaded file goes on from this page, in the rights of who looks
 $page->lookOpen();
 if (($refresh = $page->refreshOn($page->tabOf($_GET['tab'] ?? null))) !== null) {
-    $apage->addRequire('<meta http-equiv="refresh" content="' . (int) $refresh . '">', 'AA_Req_Headcode');
+    // the script reloads it, but not over a field being filled in
+    $apage->addRequire('<meta name="aa-import-reload" content="' . (int) $refresh . '"><noscript><meta http-equiv="refresh" content="' . (int) $refresh . '"></noscript>', 'AA_Req_Headcode');
 }
 $apage->setTitle(_m('Import: %1', [safe((string) $page->definition()->getName())]));
 // each action has its own form

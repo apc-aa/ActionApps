@@ -3,7 +3,8 @@
  * opens the closed section the address points at, filters the rows of a table by a box marked
  * data-aa-filter, and follows a running run - while the page is visible it asks for the run's progress every 5 s and,
  * when it differs from what the page shows, replaces the parts marked data-aa-live it has - each tab of
- * the page shows only some - by freshly rendered ones. Nothing of the progress JSON goes into the page:
+ * the page shows only some - by freshly rendered ones; the tab of the runs reloads itself while a run goes on
+ * from the page, but not over a field being filled in. Nothing of the progress JSON goes into the page:
  * the server renders and escapes it.
  *
  * Copyright (C) 2026 Association for Progressive Communications, https://www.apc.org/
@@ -240,6 +241,32 @@
         schedule();
     };
 
+    /** a field of the page the user changed and did not send */
+    const edited = () => [...document.querySelectorAll('input, textarea, select')].some((el) => {
+        if (el instanceof HTMLSelectElement) {
+            if (el.multiple) {
+                return [...el.options].some((o) => o.selected !== o.defaultSelected);
+            }
+            // without an option marked selected the browser shows the first one
+            const chosen = [...el.options].findIndex((o) => o.defaultSelected);
+            return el.selectedIndex !== Math.max(chosen, 0);
+        }
+        if ((el.type === 'checkbox') || (el.type === 'radio')) {
+            return el.checked !== el.defaultChecked;
+        }
+        return !['hidden', 'search', 'button', 'submit', 'reset'].includes(el.type) && (el.value !== el.defaultValue);
+    });
+
+    /** the page reloads itself while a run goes on from it - later, while a reload would lose what is being filled in */
+    const reloadLater = () => {
+        const seconds = Number(document.querySelector('meta[name="aa-import-reload"]')?.content);
+        if (!(seconds > 0)) {
+            return;
+        }
+        const tick = () => (edited() ? setTimeout(tick, seconds * 1000) : location.reload());
+        setTimeout(tick, seconds * 1000);
+    };
+
     const start = () => {
         openHash(location.hash);
         // without the script the filter would do nothing, so it shows only with it
@@ -248,6 +275,7 @@
             applyFilter(box);
         });
         follow();
+        reloadLater();
     };
 
     if (document.readyState === 'loading') {
