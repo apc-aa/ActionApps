@@ -35,6 +35,7 @@ final class BranchingMarkup
             'deleted'      => _m('%1 deleted.'),
             'undo'         => _m('Undo'),
             'name'         => _m('name'),
+            'actions'      => _m('Actions'),
             'result'       => _m('Resulting code'),
             'showOriginal' => _m('show the original'),
             'showNew'      => _m('show the new'),
