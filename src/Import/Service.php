@@ -239,9 +239,9 @@ final class Service
         return $name ?? new StartResult('invalid', reason: 'UPLOAD');
     }
 
-    /** The most a form uploading into $d may bring, in bytes: the limit of its source and PHP's limit of a form
-     *  body - a body over it arrives as nothing, so the page names this one. Without $d (or with a source that
-     *  cannot be created) only PHP's. */
+    /** The most an upload into $d may bring, in bytes, named when PHP dropped a body over its limit: what came is
+     *  gone, so the limit of a file, the lower - and that of the source. Without $d (or with a source that cannot
+     *  be created) only PHP's. */
     public static function uploadLimit(?Definition $d): int
     {
         $maxBytes = PHP_INT_MAX;
@@ -252,7 +252,7 @@ final class Service
                 // the start says why the source fails; the limit stays that of PHP
             }
         }
-        return self::limitOf($maxBytes, false);
+        return self::limitOf($maxBytes, true);
     }
 
     /** $maxBytes, or a smaller limit of PHP on a form body or, for a $file, on an uploaded file (0 = none) */

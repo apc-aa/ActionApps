@@ -676,7 +676,7 @@ final class ServiceTest extends TestCase
         }
 
         $this->assertSame("max:$file", Service::startUpload($def, self::file(['error' => UPLOAD_ERR_INI_SIZE, 'size' => 0]), AuthGetUid())->detail);
-        $this->assertSame($body, Service::uploadLimit($def), 'a body PHP dropped');
+        $this->assertSame($file, Service::uploadLimit($def), 'a body PHP dropped: the page cannot tell a file from text, so the lower');
 
         \FileSource::$maxBytes = $file + 10;
         $this->assertSame('max:' . ($file + 10), Service::startUpload($def, [], AuthGetUid(), str_repeat('x', $file + 11))->detail, 'text over the limit of a file is no file');
