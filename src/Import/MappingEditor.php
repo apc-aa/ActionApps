@@ -58,7 +58,7 @@ final class MappingEditor
     /** what the form posts besides the rows - the only keys a refused post is kept with; with the
      *  hash of the mapping it was made from, so the form shown again cannot undo a change saved meanwhile,
      *  and STALE once a save was refused so - the form keeps showing what is saved until it saves */
-    private const POSTED = ['m', 'stored', 'keyless', 'id_column', 'store_mode', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add', self::STALE];
+    private const POSTED = ['m', 'stored', 'keyless', 'id_column', 'store_mode', 'update_mode', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add', self::STALE];
 
     /** the input a form shown after a stale save carries */
     public const STALE = 'stale';
@@ -206,7 +206,10 @@ final class MappingEditor
             throw new SourceRefused('NO_KEY', 'Mapping form: no key');
         }
         $idColumn = ($key === self::KEY_ITEM_ID) ? self::idColumnOf($post) : '';
-        $mapping  = new Mapping($rows, $keys, ($key === self::KEYLESS) ? 'insert' : $mode, self::validateOf($post), self::textOf($post, 'after_stream'), self::textOf($post, 'filter'), $idColumn);
+        $mode     = ($key === self::KEYLESS) ? 'insert' : $mode;
+        // only new items are stored: none is updated
+        $update   = ($mode === 'insert') ? '' : self::updateModeOf($post);
+        $mapping  = new Mapping($rows, $keys, $mode, self::validateOf($post), self::textOf($post, 'after_stream'), self::textOf($post, 'filter'), $idColumn, $update);
         try {
             // the definition reads its rows back only up to a size - one it cannot read stops the import
             Mapping::fromJson($mapping->toJson());
@@ -372,6 +375,13 @@ final class MappingEditor
             $mapping->keyless()       => self::KEYLESS,
             default                   => self::KEY_FIELDS,
         };
+    }
+
+    /** how a found item is updated; none posted - a form of before the choice - is "update" */
+    private static function updateModeOf(array $post): string
+    {
+        $mode = $post['update_mode'] ?? 'update';
+        return (is_string($mode) && in_array($mode, Mapping::UPDATE_MODES, true)) ? $mode : throw self::bad('an update mode the form does not offer');
     }
 
     private static function storeModeOf(array $post): string
@@ -814,6 +824,13 @@ final class MappingEditor
         $text = static fn(string $name, string $stored): string => is_string($posted[$name] ?? null) ? $posted[$name] : (($posted === []) ? $stored : '');
         $mode = $text('store_mode', $mapping->storeMode);
         $modes = ['insert' => _m('Only insert new items; skip the existing ones'), 'update/insert' => _m('Update existing items and insert new ones'), 'update' => _m('Only update existing items')];
+        $update  = $text('update_mode', ($mapping->updateMode === '') ? 'update' : $mapping->updateMode);
+        $updates = [
+            'update'        => _m('Set the fields the import fills'),
+            'update_filled' => _m('Set the fields the import fills, but keep a stored value where the import has none'),
+            'add'           => _m('Add the values to those the item has'),
+            'overwrite'     => _m('Overwrite the whole item'),
+        ];
         $choices = $this->binsChoices();
         $bins    = $text('key_bins', (string) array_search($this->storedBins(), $choices, true));
         $source  = $this->sourceBins();
@@ -853,6 +870,7 @@ final class MappingEditor
         $notes = [
             'keyless'  => $saved(($key !== $storedKey) || (($key === self::KEY_ITEM_ID) && ($idColumn !== $mapping->idColumn)), safe($keyed[$storedKey]) . (($storedKey === self::KEY_ITEM_ID) ? ' ' . $code($mapping->idColumn) : '')),
             'mode'     => $saved($mode !== $mapping->storeMode, safe($modes[$mapping->storeMode] ?? $mapping->storeMode)),
+            'update'   => $saved($update !== (($mapping->updateMode === '') ? 'update' : $mapping->updateMode), safe($updates[$mapping->updateMode ?: 'update'])),
             'bins'     => $saved($bins !== $storedBins, safe($labels[$storedBins] ?? '')),
             'filter'   => $saved(self::lines($filter) !== self::lines($mapping->filter), $code($mapping->filter)),
             'validate' => $saved(self::checks($validate) !== self::checks($mapping->validate), implode(' ', array_map($code, $mapping->validate)) ?: '—'),
@@ -866,6 +884,8 @@ final class MappingEditor
                 . '<label class="aa-import-in"><span>' . _m('The column of the item id') . '</span> ' . $this->columnControl('id_column', $idColumn) . '</label>'
                 . '<small>' . _m('Without a key, every run, a planned one too, adds all the rows again.') . $changes . '</small>' . $notes['keyless'] . '</fieldset>' : '')
             . '<fieldset><legend>' . _m('An item that is already in the slice') . '</legend>' . $radios('store_mode', $modes, $mode) . $notes['mode'] . '</fieldset>'
+            . '<fieldset><legend>' . _m('How an item that is already in the slice is updated') . '</legend>' . $radios('update_mode', $updates, $update)
+                . '<small>' . _m('Overwriting the whole item also clears the fields the import does not fill - not the passwords, and not the bin, dates, counts and author of the item unless the import fills them.') . '</small>' . $notes['update'] . '</fieldset>'
             . '<fieldset><legend>' . _m('Where the import looks for it') . '</legend>' . $radios('key_bins', array_intersect_key($labels, $choices), $bins) . $notes['bins'] . '</fieldset>'
             . '</div>'
             . '<details class="aa-import-more"' . ($open ? ' open' : '') . '><summary>' . _m('Filter, checks and the expression after the import') . '</summary>'

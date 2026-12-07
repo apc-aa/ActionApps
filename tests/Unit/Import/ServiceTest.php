@@ -1856,6 +1856,20 @@ final class ServiceTest extends TestCase
         $this->assertSame('', self::stored(self::DEF)['id_column'] ?? '');
     }
 
+    /** how a found item is updated is saved with the mapping and goes with it: the source's mapping has none */
+    public function test_changeMapping_updateMode_storedAndResetClearsIt(): void
+    {
+        $def       = self::definition();
+        $overwrite = new Mapping(self::editedMapping()->rows, ['relation........'], 'update/insert', updateMode: 'overwrite');
+
+        $this->assertSame('CHANGED', Service::changeMapping($def, $overwrite, null, AuthGetUid(), Service::mappingHash($def))->code);
+        $this->assertSame('overwrite', self::stored(self::DEF)['update_mode']);
+        $this->assertEquals($overwrite, Definition::fresh(self::DEF)?->mapping());
+
+        $this->assertSame('CHANGED', Service::resetMapping($def, AuthGetUid())->code);
+        $this->assertSame('', self::stored(self::DEF)['update_mode'] ?? '');
+    }
+
     public function test_changeMapping_staleHash_isStale(): void
     {
         $def  = self::definition();
@@ -2052,6 +2066,27 @@ final class ServiceTest extends TestCase
         $keyless = ['key_fields' => '[]', 'store_mode' => 'update/insert'];
         $this->assertNotSame(Service::mappingHash(self::unsaved($keyless)), Service::mappingHash(self::unsaved($keyless + ['id_column' => 'Item ID'])));
         $this->assertNotSame(Service::mappingHash(self::unsaved(['id_column' => 'Item ID'])), Service::mappingHash(self::unsaved(['id_column' => 'Item id'])));
+    }
+
+    /** a run started before the update mode existed holds none - its mapping is the same one, updating as before */
+    public function test_mappingHash_snapshotWithoutUpdateMode_readsEmpty(): void
+    {
+        $def      = self::definition();
+        $run      = self::importRun();
+        $snapshot = json_decode(self::stored($run)['snapshot'], true);
+        $this->assertSame('', $snapshot['update_mode']);
+        unset($snapshot['update_mode']);
+        self::storedSet($run, 'snapshot', json_encode($snapshot, JSON_THROW_ON_ERROR));
+
+        $this->assertSame(Service::mappingHash($def), Service::mappingHash(Run::get($run) ?? throw new \LogicException('No run')));
+        $this->assertSame('', Definition::mappingOf($snapshot)->updateMode);
+    }
+
+    public function test_mappingHash_changesWithUpdateMode(): void
+    {
+        $this->assertContains('update_mode', Definition::MAPPING_PROPS, 'saved, reset and compared with the mapping');
+        $this->assertNotSame(Service::mappingHash(self::unsaved([])), Service::mappingHash(self::unsaved(['update_mode' => 'add'])));
+        $this->assertNotSame(Service::mappingHash(self::unsaved(['update_mode' => 'add'])), Service::mappingHash(self::unsaved(['update_mode' => 'overwrite'])));
     }
 
     public function test_mappingHash_changesWithAnyMappingProperty(): void

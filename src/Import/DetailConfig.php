@@ -836,6 +836,7 @@ final class DetailConfig
             },
             _m('Key looks in')   => self::binsText($keyBins),
             _m('Store mode')     => '<code>' . safe($mapping->storeMode) . '</code>',
+            _m('Update mode')    => '<code>' . safe(($mapping->updateMode === '') ? 'update' : $mapping->updateMode) . '</code>',
             _m('Validation')     => $codes($mapping->validate, '<br>'),
             _m('After a stream') => $codes(($mapping->afterStream === '') ? [] : [$mapping->afterStream], ''),
             _m('Filter')         => $codes(($mapping->filter === '') ? [] : [$mapping->filter], ''),

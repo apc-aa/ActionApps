@@ -1265,7 +1265,7 @@ namespace Tests\Unit\IO {
          * @param array<string, string>                    $extra further source fields of each row
          * @param int                                      $flag  of the val values
          */
-        private function importSaver(array $rows, array $more = [], array $extra = [], int $flag = 0): RecordingSaver
+        private function importSaver(array $rows, array $more = [], array $extra = [], int $flag = 0, string $mode = 'update/insert'): RecordingSaver
         {
             $items = [];
             foreach ($rows as $i => [$key, $value]) {
@@ -1283,7 +1283,7 @@ namespace Tests\Unit\IO {
                 'relation........' => new \AA_Transformation_CopyField(['field2copy' => 'key']),
                 'text...........1' => new \AA_Transformation_CopyField(['field2copy' => 'val']),
             ] + $more;
-            $saver = (new RecordingSaver($grabber, $t13s, self::SLICE, 'update/insert', '["relation........"]'))->setImportMode();
+            $saver = (new RecordingSaver($grabber, $t13s, self::SLICE, $mode, '["relation........"]'))->setImportMode();
             $saver->existing = ['known' => self::ITEM3];
             return $saver;
         }
@@ -1337,6 +1337,256 @@ namespace Tests\Unit\IO {
             $this->assertSame([1, 0], $saver->run());
             $this->assertSame([self::ITEM3], $saver->storedIds());
             $this->assertSame(['new' => 0, 'updated' => 1, 'same' => 0, 'skipped' => 0, 'errors' => 0], $saver->counts());
+        }
+
+        /** an item the key finds is stored in the store mode with the mapped fields only - the others stay as stored */
+        #[DataProvider('updatingStoreModes')]
+        public function test_importMode_foundItem_storedInTheStoreModeWithTheMappedFieldsOnly(string $mode): void
+        {
+            $saver          = $this->importSaver([['known', '9.5']], mode: $mode);
+            $saver->current = self::storedItem3(['9.4']);
+
+            $this->assertSame([1, 0], $saver->run());
+
+            $this->assertSame([[self::ITEM3, $mode, [false]]], array_map(static fn(array $s): array => [$s['id'], $s['mode'], $s['flags']], $saver->stored));
+            $content = $saver->stored[0]['content'];
+            $this->assertSame(['9.5'], $content->getValuesArray('text...........1'));
+            $this->assertSame(['known'], $content->getValuesArray('relation........'));
+            $this->assertSame([], array_intersect(['headline........', 'status_code.....', 'publish_date....', 'display_count...'], array_keys($content->getContent())), 'not completed for an insert');
+        }
+
+        /** @return array<string, array{string}> */
+        public static function updatingStoreModes(): array
+        {
+            return ['update/insert' => ['update/insert'], 'update' => ['update']];
+        }
+
+        /** an empty value of a mapped field replaces the stored one */
+        public function test_importMode_foundItem_emptyValueReplacesTheStoredOne(): void
+        {
+            $saver          = $this->importSaver([['known', '']]);
+            $saver->current = self::storedItem3(['9.4']);
+
+            $saver->run();
+
+            $this->assertSame([self::ITEM3], $saver->storedIds());
+            $this->assertSame([''], $saver->stored[0]['content']->getValuesArray('text...........1'));
+        }
+
+        /** an item the key does not find is stored in the store mode, not completed for an insert - storeItem() inserts it */
+        public function test_importMode_newItem_storedInTheStoreMode(): void
+        {
+            $saver = $this->importSaver([['unknown', '1']]);
+
+            $saver->run();
+
+            $this->assertSame(['update/insert'], array_column($saver->stored, 'mode'));
+            $this->assertArrayNotHasKey('status_code.....', $saver->stored[0]['content']->getContent());
+        }
+
+        /** a feed stores the item the key finds in the store mode, with the flags of storeItem() */
+        public function test_nonImport_foundItem_storedInTheStoreMode(): void
+        {
+            $saver = new RecordingSaver(new ArrayGrabber($this->keyed(['known'])), null, self::SLICE, 'update/insert', '["relation........"]');
+            $saver->existing = ['known' => self::ITEM3];
+
+            $saver->run();
+
+            $this->assertSame([[self::ITEM3, 'update/insert', []]], array_map(static fn(array $s): array => [$s['id'], $s['mode'], $s['flags']], $saver->stored));
+        }
+
+        // ------------------------------------------------------------ how an item the key finds is updated
+
+        /** an empty value does not overwrite: only the filled ones are compared and stored */
+        public function test_updateMode_filled_emptyValueKeepsTheStoredOne(): void
+        {
+            $saver          = $this->importSaver([['known', '']])->setUpdateMode('update_filled');
+            $saver->current = self::storedItem3(['9.4']);
+
+            $this->assertSame([0, 0], $saver->run());
+            $this->assertSame([[], 1], [$saver->stored, $saver->counts()['same']], 'the key holds what is stored, the rest is empty');
+
+            $more           = ['headline........' => new \AA_Transformation_CopyField(['field2copy' => 'title'])];
+            $saver          = $this->importSaver([['known', '']], $more, ['title' => 'New'])->setUpdateMode('update_filled');
+            $saver->current = self::storedItem3(['9.4']);
+
+            $this->assertSame([1, 0], $saver->run());
+            $this->assertSame([[self::ITEM3, 'update_filled']], array_map(static fn(array $s): array => [$s['id'], $s['mode']], $saver->stored), 'storeItem() drops the empty value');
+            $this->assertSame(1, $saver->counts()['updated']);
+        }
+
+        public function test_updateMode_add_addsBesideTheStored(): void
+        {
+            $saver          = $this->importSaver([['known', '2']])->setUpdateMode('add');
+            $saver->current = self::storedItem3(['9.4']);
+
+            $this->assertSame([1, 0], $saver->run());
+
+            $this->assertSame([[self::ITEM3, 'add']], array_map(static fn(array $s): array => [$s['id'], $s['mode']], $saver->stored));
+            $content = $saver->stored[0]['content'];
+            $this->assertSame(['2'], $content->getValuesArray('text...........1'));
+            $this->assertArrayNotHasKey('relation........', $content->getContent(), 'the key is there already - added, it would be there twice');
+            $this->assertSame(1, $saver->counts()['updated']);
+        }
+
+        public function test_updateMode_add_allAlreadyThere_isSame(): void
+        {
+            $saver          = $this->importSaver([['known', ['1', '9.4']]])->setUpdateMode('add');
+            $saver->current = self::storedItem3(['9.4', '1']);
+
+            $this->assertSame([0, 0], $saver->run());
+            $this->assertSame([[], 1], [$saver->stored, $saver->counts()['same']]);
+        }
+
+        /** storeItem() adds every value it gets: those the item has already are left out */
+        public function test_updateMode_add_partlyChangedRow_storesOnlyTheNewValues(): void
+        {
+            $saver          = $this->importSaver([['known', ['9.4', '2', '3']]])->setUpdateMode('add');
+            $saver->current = self::storedItem3(['9.4']);
+
+            $saver->run();
+
+            $this->assertSame(['2', '3'], $saver->stored[0]['content']->getValuesArray('text...........1'));
+        }
+
+        /** the slice of the overwrite tests: the mapped fields, one the mapping does not set, a password, a secret and fields of the item table */
+        private function overwriteSlice(): void
+        {
+            // what complete4Insert() reads of a field
+            $full  = ['required' => 0, 'input_help' => '', 'input_morehlp' => '', 'html_show' => 0, 'html_default' => 0, 'input_default' => 'txt:'];
+            $field = fn(string $id, string $name): AA_Field => $this->field($id, ['name' => $name] + $full);
+            $item  = fn(string $id, string $column, string $insert = 'qte'): AA_Field => $this->field($id, ['name' => $id, 'in_item_tbl' => $column, 'text_stored' => 0, 'input_insert_func' => $insert] + $full);
+            $this->slice->setFields(new FakeFields(self::SLICE, [
+                $field('relation........', 'Relation'),
+                $field('text...........1', 'Price'),
+                $field('headline........', 'Headline'),
+                $field('secret.........1', 'Secret'),
+                $this->field('password........', ['name' => 'Password', 'input_insert_func' => 'pwd:'] + $full),
+                $item('status_code.....', 'status_code'),
+                $item('publish_date....', 'publish_date'),
+                $item('expiry_date.....', 'expiry_date'),
+                $item('display_count...', 'display_count'),
+                $item('posted_by.......', 'posted_by', 'uid'),
+                $item('post_date.......', 'post_date', 'now'),
+            ]));
+        }
+
+        /** ITEM3 in the Trash, published and seen long ago, with a secret */
+        private static function storedTrashedItem3(): array
+        {
+            return [self::ITEM3 => self::storedItem3(['9.4'])[self::ITEM3] + [
+                'secret.........1' => ['s3cr3t'],
+                'password........' => ['$2y$10$hash'],
+                'status_code.....' => ['3'],
+                'publish_date....' => ['1700000000'],
+                'expiry_date.....' => ['1900000000'],
+                'display_count...' => ['42'],
+                'posted_by.......' => ['author'],
+                'post_date.......' => ['1600000000'],
+            ]];
+        }
+
+        /** the item is completed as for an insert - a field the import does not fill is cleared - and stored by
+         *  storeItem('update'): its "overwrite" would delete the password and rewrite the bin and the counts */
+        public function test_updateMode_overwrite_completesForInsertAndStores(): void
+        {
+            $this->overwriteSlice();
+            $saver          = $this->importSaver([['known', '9.5']])->setUpdateMode('overwrite');
+            $saver->current = self::storedTrashedItem3();
+
+            $this->assertSame([1, 0], $saver->run());
+
+            $this->assertSame([[self::ITEM3, 'update']], array_map(static fn(array $s): array => [$s['id'], $s['mode']], $saver->stored));
+            $content = $saver->stored[0]['content'];
+            $this->assertSame(['9.5'], $content->getValuesArray('text...........1'));
+            $this->assertArrayHasKey('headline........', $content->getContent(), 'completed');
+            $this->assertSame('', trim(implode('', $content->getValuesArray('headline........'))), 'not "not mapped" any more');
+            $this->assertSame(['new' => 0, 'updated' => 1, 'same' => 0, 'skipped' => 0, 'errors' => 0], $saver->counts());
+        }
+
+        /** the bin, the dates, the counts and the author are no fields the user filled: the found item keeps them,
+         *  and a password or a secret is not touched - left out, storeItem('update') leaves them as stored */
+        public function test_updateMode_overwrite_keepsTheBinDatesAndCountsOfTheFoundItem(): void
+        {
+            $this->overwriteSlice();
+            $saver          = $this->importSaver([['known', '9.5']])->setUpdateMode('overwrite');
+            $saver->current = self::storedTrashedItem3();
+
+            $saver->run();
+
+            $content = $saver->stored[0]['content'];
+            // a copied value would not do: the inserters of the author and the date of posting write the user and now
+            $kept = ['status_code.....', 'publish_date....', 'expiry_date.....', 'display_count...', 'posted_by.......', 'post_date.......', 'secret.........1', 'password........'];
+            $this->assertSame([], array_intersect($kept, array_keys($content->getContent())), 'left as stored');
+            $this->assertSame('update', $saver->stored[0]['mode']);
+        }
+
+        /** a field of the item table the import fills is changed */
+        public function test_updateMode_overwrite_mappedItemTableField_isChanged(): void
+        {
+            $this->overwriteSlice();
+            $more           = ['status_code.....' => new \AA_Transformation_CopyField(['field2copy' => 'bin']), 'publish_date....' => new \AA_Transformation_CopyField(['field2copy' => 'pub'])];
+            $saver          = $this->importSaver([['known', '9.5']], $more, ['bin' => '1', 'pub' => '1764547200'])->setUpdateMode('overwrite');
+            $saver->current = self::storedTrashedItem3();
+
+            $saver->run();
+
+            $content = $saver->stored[0]['content'];
+            $this->assertSame(['1'], array_map('strval', $content->getValuesArray('status_code.....')));
+            $this->assertSame(['1764547200'], $content->getValuesArray('publish_date....'));
+            $this->assertArrayNotHasKey('expiry_date.....', $content->getContent(), 'not filled: left as stored');
+        }
+
+        /** the fields the import does not fill are cleared - the item is not the same even when the mapped ones are */
+        public function test_updateMode_overwrite_neverSame(): void
+        {
+            $this->overwriteSlice();
+            $saver          = $this->importSaver([['known', '9.4']])->setUpdateMode('overwrite');
+            $saver->current = self::storedTrashedItem3();
+
+            $this->assertSame([1, 0], $saver->run());
+            $this->assertSame([[self::ITEM3], 0], [$saver->storedIds(), $saver->counts()['same']]);
+        }
+
+        /** the update mode is for an item found: a new one is stored as ever */
+        #[DataProvider('updateModes')]
+        public function test_updateMode_notFoundItem_isInsertedAsEver(string $mode): void
+        {
+            $saver = $this->importSaver([['unknown', '1']])->setUpdateMode($mode);
+
+            $this->assertSame([1, 0], $saver->run());
+
+            $this->assertSame(['update/insert'], array_column($saver->stored, 'mode'));
+            $this->assertArrayNotHasKey('status_code.....', $saver->stored[0]['content']->getContent());
+            $this->assertSame(1, $saver->counts()['new']);
+        }
+
+        /** @return array<string, array{string}> */
+        public static function updateModes(): array
+        {
+            return ['update' => ['update'], 'update_filled' => ['update_filled'], 'add' => ['add'], 'overwrite' => ['overwrite']];
+        }
+
+        /** "update" and none are the same: the store mode decides as ever */
+        public function test_updateMode_update_isTheStoreMode(): void
+        {
+            $saver          = $this->importSaver([['known', '9.5']])->setUpdateMode('update');
+            $saver->current = self::storedItem3(['9.4']);
+
+            $saver->run();
+
+            $this->assertSame(['update/insert'], array_column($saver->stored, 'mode'));
+
+            $none          = $this->importSaver([['known', '9.5']])->setUpdateMode('');
+            $none->current = self::storedItem3(['9.4']);
+            $none->run();
+            $this->assertSame(['update/insert'], array_column($none->stored, 'mode'), 'none is "update"');
+        }
+
+        public function test_setUpdateMode_unknown_refused(): void
+        {
+            $this->expectException(\InvalidArgumentException::class);
+            (new RecordingSaver(new ArrayGrabber([]), null, self::SLICE))->setUpdateMode('insert');
         }
 
         public function test_importMode_dryRunCountsUnchanged(): void

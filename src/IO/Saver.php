@@ -35,6 +35,7 @@ use AA\Security\ViewSlices;
 use AA\Util\ReportTrait;
 use AA_Condition;
 use AA_Content;
+use AA_Field;
 use AA_Item;
 use AA_Module;
 use AA_Set;
@@ -158,6 +159,9 @@ class Saver implements AA\Later\LaterInterface
     /** the source field the id mode ID_ITEM reads the id of the item from: see setIdColumn() */
     private string $id_column = '';
 
+    /** how an item the key finds is stored: see setUpdateMode() */
+    private string $update_mode = 'update';
+
     /** id mode of a dry run of an import whose mapping has no key yet: every item is skipped */
     public const ID_NONE = 'none';
 
@@ -166,6 +170,10 @@ class Saver implements AA\Later\LaterInterface
 
     /** id mode of an import keyed by the id of the item, in a column of the source (setIdColumn()) */
     public const ID_ITEM = 'item';
+
+    /** how an item the key finds is stored (setUpdateMode()): as the store mode says, without the empty
+     *  values, with the values added beside the stored ones, or the whole item anew */
+    public const UPDATE_MODES = ['update', 'update_filled', 'add', 'overwrite'];
 
     private const NO_COUNTS = ['new' => 0, 'updated' => 0, 'same' => 0, 'skipped' => 0, 'errors' => 0];
 
@@ -268,6 +276,20 @@ class Saver implements AA\Later\LaterInterface
     public function setIdColumn(string $column): static
     {
         $this->id_column = $column;
+        return $this;
+    }
+
+    /** How an item the key finds is stored - one of UPDATE_MODES; '' = "update": in the store mode, as ever.
+     *  "update_filled" leaves out the empty values, "add" adds the values the item does not have yet,
+     *  "overwrite" clears the fields the item does not get - except the passwords and secrets, and the fields
+     *  of the item table (its bin, dates, counts, author), which stay as they are unless the item gets them.
+     *  The date and the author of the last edit change, as with any store. */
+    public function setUpdateMode(string $mode): static
+    {
+        if (($mode !== '') && !in_array($mode, self::UPDATE_MODES, true)) {
+            throw new \InvalidArgumentException("Unknown update mode: $mode");
+        }
+        $this->update_mode = ($mode === '') ? 'update' : $mode;
         return $this;
     }
 
@@ -591,6 +613,12 @@ class Saver implements AA\Later\LaterInterface
                     $new_item_id = new_id();
             }
 
+            // an item found is stored as the update mode says; a new one as ever
+            $updating = ($key_found === true) && ($this->update_mode !== 'update');
+            if ($updating) {
+                $store_mode = $this->update_mode;
+            }
+
             $old_item_id = $content4id->getItemID();
 
             // set the item to be received from remote node
@@ -618,6 +646,12 @@ class Saver implements AA\Later\LaterInterface
                     $this->itemError('COMPLETE', $taken, $key_desc, "AA\IO\Saver->run(): complete4Insert failed: " . ItemContent::lastErrMsg());
                     continue;
                 }
+                if ($updating) {
+                    $this->keepUnfilled($content4id, $mapped);
+                    // storeItem('overwrite') would delete the passwords and rewrite the bin and counts: the
+                    // completed fields are updated, the others stay as stored
+                    $store_mode = 'update';
+                }
             } elseif (!$content4id->validate4Update()) {
                 // @todo do validation for updates
                 $err_count++;
@@ -628,7 +662,7 @@ class Saver implements AA\Later\LaterInterface
             // a repeated import reads mostly what is stored; storeItem() would rewrite it all the same.
             // A direct-fill item or one changed in place has no known set of fields - it is stored. An
             // import has neither today (Run refuses direct fill, Mapping offers no recompute): a safeguard.
-            if ($this->import_mode && $key_found && !$directfill && !$in_place && $this->sameAsStored($content4id, $mapped)) {
+            if ($this->import_mode && $key_found && !$directfill && !$in_place && !($updating && ($this->update_mode === 'overwrite')) && $this->unchanged($content4id, $mapped, $store_mode)) {
                 $this->tally('same', 'SAME');
                 continue;
             }
@@ -923,6 +957,66 @@ class Saver implements AA\Later\LaterInterface
     private function outOfBudget(?BatchBudget $budget, int $limit, int $taken): bool
     {
         return (($limit > 0) && ($taken >= $limit)) || ($budget?->spent() ?? false);
+    }
+
+    /** Whether storing $content in $mode would leave its stored item as it is. "update_filled" compares only
+     *  the fields with a value; "add" leaves out of $content the values the item has already - storeItem()
+     *  would store them twice - and is unchanged when none is left.
+     *  @param list<string> $fields the fields the transformations set */
+    private function unchanged(ItemContent $content, array $fields, string $mode): bool
+    {
+        if ($mode === 'add') {
+            return !$this->onlyNewValues($content, $fields);
+        }
+        if ($mode === 'update_filled') {
+            $filled = array_values(array_filter($fields, static fn(string $f): bool => implode('', array_map(trim(...), array_map('strval', $content->getValuesArray($f)))) !== ''));
+            // nothing to write: storeItem() would only change the date of the edit
+            return ($filled === []) ? ($fields !== []) : $this->sameAsStored($content, $filled);
+        }
+        return $this->sameAsStored($content, $fields);
+    }
+
+    /** Leaves in $content only the values of $fields its stored item does not have; a field left with none is removed.
+     *  @param list<string> $fields  @return bool a value is left */
+    private function onlyNewValues(ItemContent $content, array $fields): bool
+    {
+        $fields = array_values(array_diff($fields, self::ID_FIELDS));
+        $stored = $fields ? $this->storedContent($content->getItemID(), $fields) : null;
+        $left   = false;
+        foreach ($fields as $field_id) {
+            $had   = array_map('strval', $stored?->getValuesArray($field_id) ?? []);
+            $value = $content->getAaValue($field_id);
+            $new   = array_values(array_filter($value->getValues(), static fn($v): bool => !in_array((string) $v, $had, true)));
+            if ($new === []) {
+                unset($content[$field_id]);
+                continue;
+            }
+            $content->setAaValue($field_id, new AA_Value($new, $value->getFlag()));
+            $left = true;
+        }
+        return $left;
+    }
+
+    /** An item overwritten keeps what the import does not fill and the user would not mean to clear: the
+     *  fields of the item table (bin, dates, counts, author) and the passwords and secrets, as stored - they
+     *  are left out of $content, which storeItem('update') then writes.
+     *  @param list<string> $mapped the fields the transformations set */
+    private function keepUnfilled(ItemContent $content, array $mapped): void
+    {
+        $fields = AA_Slice::getModule($content->getSliceID())?->getFields();
+        if ($fields === null) {
+            return;
+        }
+        $all  = array_filter(array_map($fields->getField(...), $fields->getPriorityArray()));
+        $keep = array_keys(AA_Field::protectedIds($all));
+        foreach ($all as $field) {
+            if ($field->storageTable() === 'item') {
+                $keep[] = $field->getId();
+            }
+        }
+        foreach (array_diff($keep, self::ID_FIELDS, $mapped) as $field_id) {
+            unset($content[$field_id]);
+        }
     }
 
     /** The mapped fields of $content hold, value by value as text, what its stored item holds, and the

@@ -246,6 +246,43 @@ final class MappingEditorTest extends TestCase
         $this->assertEquals(self::mapping(), self::read(self::browserPost($html)), 'posted back unchanged');
     }
 
+    /** how a found item is updated is saved with the mapping; "update" is stored as none, as every mapping before it */
+    public function test_fromPost_updateMode_isStored(): void
+    {
+        self::definition();
+
+        $this->assertSame('', self::read(self::changed([]))->updateMode, 'the form of a mapping without it, posted back');
+        $this->assertSame('add', self::read(['update_mode' => 'add'] + self::changed([]))->updateMode);
+        $this->assertSame('', self::read(['update_mode' => 'update'] + self::changed([]))->updateMode);
+        $this->assertSame(['DEFINITION', ''], self::refusal(['update_mode' => 'insert'] + self::changed([])));
+        $this->assertSame(['DEFINITION', ''], self::refusal(['update_mode' => ['add']] + self::changed([])));
+    }
+
+    /** no item is updated when only new ones are inserted - nor without a key: the mode is not kept */
+    public function test_fromPost_updateModeOnInsertOnly_isIgnored(): void
+    {
+        self::csv();
+
+        $this->assertSame('', self::read(['update_mode' => 'overwrite', 'store_mode' => 'insert'] + self::changed([]))->updateMode);
+        $keyless = ['update_mode' => 'overwrite', 'keyless' => '1', 'store_mode' => 'update/insert'] + self::changed([]);
+        unset($keyless['m']['relation........']['key']);
+        $this->assertSame(['', true], [self::read($keyless)->updateMode, self::read($keyless)->keyless()]);
+    }
+
+    /** overwriting the whole item drops what the import does not fill - the form says so beside the choice */
+    public function test_formHtml_overwrite_warnsItDropsUnmappedFields(): void
+    {
+        self::definition(['update_mode' => 'overwrite']);
+        $html = self::form();
+
+        $this->assertSame('overwrite', self::checkedValue($html, 'update_mode'));
+        $this->assertStringContainsString('also clears the fields the import does not fill', self::text($html));
+        $this->assertEquals(self::mapping(), self::read(self::browserPost($html)), 'posted back unchanged');
+
+        self::definition();
+        $this->assertSame('update', self::checkedValue(self::form(), 'update_mode'), 'none is "update"');
+    }
+
     /** a source that gives its mapping (feeds, NSZM) is not offered the choice */
     public function test_fromPost_keylessOfASourceWithItsMapping_isRefused(): void
     {

@@ -536,6 +536,23 @@ namespace Tests\Unit\Import {
             self::assertSame('', (new Mapping([self::row('relation........')], ['relation........']))->idColumn);
         }
 
+        public function test_constructor_unknownUpdateMode_isRefused(): void
+        {
+            $this->assertRefused('DEFINITION', static fn() => new Mapping([self::row('relation........')], ['relation........'], updateMode: 'insert'));
+            $this->assertRefused('DEFINITION', static fn() => new Mapping([self::row('relation........')], ['relation........'], updateMode: 'Overwrite'));
+        }
+
+        /** "update" is what a mapping without the mode does - stored as none, so a form saved unchanged keeps its mapping */
+        public function test_constructor_updateMode_updateIsNone(): void
+        {
+            self::assertSame('', (new Mapping([self::row('relation........')], ['relation........']))->updateMode);
+            self::assertSame('', (new Mapping([self::row('relation........')], ['relation........'], updateMode: 'update'))->updateMode);
+            foreach (['update_filled', 'add', 'overwrite'] as $mode) {
+                self::assertSame($mode, (new Mapping([self::row('relation........')], ['relation........'], updateMode: $mode))->updateMode);
+            }
+            self::assertSame(['update', 'update_filled', 'add', 'overwrite'], Mapping::UPDATE_MODES);
+        }
+
         /** "[]" would let the Saver match any item of the slice */
         public function test_idMode_withoutKeyRefused(): void
         {

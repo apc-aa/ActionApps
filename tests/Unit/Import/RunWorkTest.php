@@ -393,6 +393,30 @@ final class RunWorkTest extends TestCase
         self::assertSame([], TestRun::$keyBins, 'nothing looked up by key fields');
     }
 
+    /** @return array<string, array{array<string, string>, string}> properties of the definition, the mode the found item is stored in */
+    public static function updateModes(): array
+    {
+        return ['none: as ever' => [[], 'update'], 'only filled values' => [['update_mode' => 'update_filled'], 'update_filled']];
+    }
+
+    /** how an item found is updated goes from the definition to the Saver; a definition without it updates as ever
+     *  @param array<string, string> $definition */
+    #[DataProvider('updateModes')]
+    public function test_run_updateMode_reachesTheSaver(array $definition, string $mode): void
+    {
+        $column = 'Item ID (unpacked_id.....)';
+        $a      = '1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a';
+        $source = self::source(streams: 1, jobs: 1, items: 0);
+        $source->jobs['s1'][0]['items'] = [[$column => $a, 'key' => 'edited A', 'val' => 'x']];
+        TestRun::$itemSlices = [$a => self::SLICE];
+
+        $run = self::startRun($source, [], ['key_fields' => '[]', 'store_mode' => 'update', 'id_column' => $column] + $definition);
+        self::runAll($run->getId());
+
+        self::assertSame(1, TestRun::get($run->getId())?->counts()['updated']);
+        self::assertSame([$mode], array_column(array_merge(...array_map(static fn($s): array => $s->stored, TestRun::$savers)), 'mode'));
+    }
+
     public function test_run_keylessDryRun_pairsEveryRow(): void
     {
         $run = self::startRun(self::source(streams: 1, jobs: 1, items: 3), ['dry' => '1'], self::KEYLESS);

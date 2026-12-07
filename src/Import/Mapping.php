@@ -41,6 +41,13 @@ final class Mapping
      */
     public const STORE_MODES = ['update/insert', 'update', 'insert'];
 
+    /** how an item the key finds is updated (Saver::setUpdateMode()); "update" is kept as '' - as a mapping
+     *  made before the choice, so a form saved unchanged keeps its mapping and a run its snapshot */
+    public const UPDATE_MODES = Saver::UPDATE_MODES;
+
+    /** how an item the key finds is updated: '' (= "update") or another of UPDATE_MODES */
+    public readonly string $updateMode;
+
     private const PARAM          = 'param:';
     private const PARAM_NAME     = '/^[a-z][a-z0-9_]{0,31}\z/';
     private const TRANSFORMATION = '/^[A-Za-z][A-Za-z0-9]{0,63}\z/';
@@ -82,6 +89,7 @@ final class Mapping
         public readonly string $filter = '',
         /** the column of the source holding the id of the item - the key in place of key fields; '' = none */
         public readonly string $idColumn = '',
+        string $updateMode = '',
     ) {
         self::checkRows($rows);
         self::checkLists($keyFields, $validate);
@@ -95,6 +103,10 @@ final class Mapping
             // two keys could point to two items
             throw self::refused('the item id from a column and key fields');
         }
+        if (($updateMode !== '') && !in_array($updateMode, self::UPDATE_MODES, true)) {
+            throw self::refused('unknown update mode');
+        }
+        $this->updateMode = ($updateMode === 'update') ? '' : $updateMode;
     }
 
     /** only the rows, as the definition stores them in its property "mapping" */
