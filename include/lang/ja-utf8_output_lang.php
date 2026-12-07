@@ -212,16 +212,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "全ての分類", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "エラー: 読み取りパスワードがありません", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "アプリケーションのお知らせ", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "戻る", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "再ログイン", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110

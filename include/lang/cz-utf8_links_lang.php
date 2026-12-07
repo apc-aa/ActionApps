@@ -165,17 +165,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Správa filtrů",
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Chyba: chybí heslo pro čtení",
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Vzkaz z Toolkitu",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 // modules/links/check_url.php, row 52
 "Back" => "Zpět",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Znovu přihlásit",
 
 // modules/links/actions.php, row 48, 90, 114

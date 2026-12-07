@@ -251,16 +251,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Všechny kategorie",
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Chyba: chybí heslo pro čtení",
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Zpráva s novinkami Toolkitu",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "Zpět",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Znovu přihlásit",
 
 // misc/proposefieldchange.php, row 110

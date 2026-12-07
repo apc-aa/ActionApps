@@ -212,16 +212,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Alle Kategorien", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Fehler: Lesepasswort fehlt", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Meldung der Anwendung", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "Zurück",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Erneut anmelden", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110

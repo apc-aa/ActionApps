@@ -136,17 +136,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Upravljanje filtrima", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Greška: nedostaje lozinka za čitanje",
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Alata za nove poruke",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 // modules/links/check_url.php, row 52
 "Back" => "Povratak",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Ponovna prijava", // ai 2026-06
 
 // modules/links/actions.php, row 48, 90, 114

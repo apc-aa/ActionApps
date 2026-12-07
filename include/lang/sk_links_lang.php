@@ -104,17 +104,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Spr\xE1va filtrov", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Chyba: ch\xFDba heslo na \xE8\xEDtanie", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Nastavenia",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 // modules/links/check_url.php, row 52
 "Back" => "Sp\xE4t",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Znovu sa prihl\xE1si\x9D", // ai 2026-06
 
 // modules/links/actions.php, row 48, 90, 114

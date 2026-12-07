@@ -218,16 +218,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Sve kategorije",
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "GRE\x8AKA: Nema lozinke za \xE8itanje",
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Alat za nove poruke",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "Ntrag",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Ponovna prijava", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110

@@ -212,16 +212,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Minden kategória", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Hiba: hiányzik az olvasási jelszó", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Toolkit hírüzenet", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "Vissza", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Újra bejelentkezés", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110

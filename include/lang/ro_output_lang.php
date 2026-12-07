@@ -231,16 +231,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Toate categoriile",
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Eroare: Lipseste parola de citire", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Mesaj stiri toolkit",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "\xCEnapoi",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Reautentificare", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110

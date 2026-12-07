@@ -232,16 +232,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Všetky kategórie", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Chyba: chýba heslo pre čítanie", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Nastavenia",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "Spät",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Znovu prihlásiť", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110

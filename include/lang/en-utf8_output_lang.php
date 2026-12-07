@@ -198,16 +198,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "",
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "",
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "",
 
 // misc/proposefieldchange.php, row 110
