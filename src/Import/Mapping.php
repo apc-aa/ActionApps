@@ -156,7 +156,7 @@ final class Mapping
      * item with an empty part of its key: no item would ever be stored).
      * @return list<string> codes, each once: NO_SLICE, UNKNOWN_TRANSFORMATION, BAD_PARAMS,
      *                      UNKNOWN_FIELD, PROTECTED_FIELD, PASSWORD_ROW, DUPLICATE_TARGET, NO_KEY, KEY_NOT_TARGET, KEY_EMPTY
-     * @param bool $passwords the mapping may fill the passwords of readers (Saver::passwordFields()): it is set
+     * @param bool $passwords the mapping may fill the passwords of readers (AA_Field::passwordIds()): it is set
      *                        up by whoever manages the feeding of the slice. A stored mapping is - Service checks
      *                        who saves one -, so a run of it, by anyone, passes true.
      */
@@ -184,7 +184,7 @@ final class Mapping
         if ($slice === null) {
             return [['NO_SLICE'], [], [], []];
         }
-        $allowed  = $passwords ? Saver::passwordFields($slice->getFields()) : [];
+        $allowed  = $passwords ? AA_Field::passwordIds($slice->getFields()) : [];
         $problems = [];
         $targets  = [];
         $unknown  = [];
@@ -333,11 +333,11 @@ final class Mapping
         return array_map('strval', array_keys($columns));
     }
 
-    /** @return list<string> the columns the rows copy into the password of a reader (Saver::passwordFields()) */
+    /** @return list<string> the columns the rows copy into the password of a reader (AA_Field::passwordIds()) */
     public function passwordColumns(string $sliceId): array
     {
         $slice = self::slice($sliceId);
-        $ids   = ($slice === null) ? [] : Saver::passwordFields($slice->getFields());
+        $ids   = ($slice === null) ? [] : AA_Field::passwordIds($slice->getFields());
         $columns = [];
         foreach ($this->rows as $row) {
             if (isset($ids[$row['to']]) && (strtolower($row['t']) === 'copyfield') && isset($row['p']['field2copy'])) {
@@ -347,12 +347,12 @@ final class Mapping
         return array_values(array_unique($columns));
     }
 
-    /** Whether a row fills the password of a reader (Saver::passwordFields()) - of any kind, also one the
+    /** Whether a row fills the password of a reader (AA_Field::passwordIds()) - of any kind, also one the
      *  form would refuse: such a mapping is the feeding right's, to save and to run */
     public function fillsPassword(string $sliceId): bool
     {
         $slice = self::slice($sliceId);
-        $ids   = ($slice === null) ? [] : Saver::passwordFields($slice->getFields());
+        $ids   = ($slice === null) ? [] : AA_Field::passwordIds($slice->getFields());
         foreach ($this->rows as $row) {
             if (isset($ids[$row['to']])) {
                 return true;
@@ -417,7 +417,7 @@ final class Mapping
     {
         $slice = self::slice($sliceId) ?? throw self::refused('the target slice does not exist');
         $system = self::systemFields();
-        $allowed = $passwords ? Saver::passwordFields($slice->getFields()) : [];
+        $allowed = $passwords ? AA_Field::passwordIds($slice->getFields()) : [];
         $t13s = [];
         foreach ($this->rows as $i => $row) {
             $at   = 'row ' . ($i + 1);

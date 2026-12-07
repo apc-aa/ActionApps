@@ -111,7 +111,7 @@ final class MappingEditor
     ) {
         $this->offered     = self::offered($slice, $passwords);
         $this->kinds       = array_values(array_intersect(self::KINDS, $kinds));
-        $this->passwordIds = $passwords ? array_intersect_key(Saver::passwordFields($slice->getFields()), $this->offered) : [];
+        $this->passwordIds = $passwords ? array_intersect_key(\AA_Field::passwordIds($slice->getFields()), $this->offered) : [];
     }
 
     /**
@@ -124,7 +124,7 @@ final class MappingEditor
         $fields    = $slice->getFields();
         $protected = \AA_Field::protectedIds($fields);
         if ($passwords) {
-            $protected = array_diff_key($protected, Saver::passwordFields($fields));
+            $protected = array_diff_key($protected, \AA_Field::passwordIds($fields));
         }
         $skip      = array_fill_keys([...Saver::ID_FIELDS, ...self::SYSTEM_FIELDS], true);
         $offered   = [];

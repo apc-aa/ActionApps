@@ -175,6 +175,31 @@ class AA_Field implements ArrayAccess, Countable, IteratorAggregate
         return $ids;
     }
 
+    /**
+     * Ids of the fields an import may fill with the password of a reader, as keys: the pwd insert function
+     * hashes what it gets. Not the copy of a password (its bck_field), nor a secret.
+     * @param iterable<AA_Field> $fields of one slice
+     * @return array<string, true>
+     */
+    public static function passwordIds(iterable $fields): array
+    {
+        $ids    = [];
+        $copies = [];
+        foreach ($fields as $field) {
+            if (strtolower(explode(':', (string) $field->getProperty('input_insert_func'), 2)[0]) !== 'pwd') {
+                continue;
+            }
+            $id = (string) $field->getId();
+            if (AA_Fields::getFieldType($id) !== 'secret') {
+                $ids[$id] = true;
+            }
+            if (($copy = $field->passwordCopyField()) !== '') {
+                $copies[$copy] = true;
+            }
+        }
+        return array_diff_key($ids, $copies);
+    }
+
     /** the type (AA_Fields::getFieldType()) is one of PROTECTED_TYPES */
     public static function isProtectedType(string $type): bool
     {
