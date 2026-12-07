@@ -10,11 +10,12 @@
         {"input": "{#a}}", "spans": [["comment", 0, 4]], "output": "}"},
         {"input": "{{#a}", "spans": [["comment", 1, 5]], "output": "{"},
         {"input": "a{#b", "spans": [], "output": "a{#b"},
-        {"input": "{}", "spans": [], "output": "{}"},
-        {"input": "x{a{}b}y", "spans": [], "output": "x{a{}b}y"},
-        {"input": "{ifset:1:{}:no}", "spans": [], "output": "{ifset:1:{}:no}"},
-        {"input": "a{# a {} b}c", "spans": [], "output": "a{# a {} b}c"},
-        {"input": "{ifset:1:{}:{# x}}", "spans": [["comment", 12, 17]], "output": "{ifset:1:{}:}"},
+        {"input": "{}", "spans": [["literal", 0, 2]], "output": "{}"},
+        {"input": "x{a{}b}y", "spans": [["expr", 1, 7, null, []], ["literal", 3, 5]], "output": "x{a{}b}y"},
+        {"input": "{ifset:1:{}:no}", "spans": [["expr", 0, 15, "ifset", [6, 8, 11]], ["literal", 9, 11]], "output": "{}"},
+        {"input": "a{# a {} b}c", "spans": [["comment", 1, 11], ["literal", 6, 8]], "output": "ac"},
+        {"input": "{ifset:1:{}:{# x}}", "spans": [["expr", 0, 18, "ifset", [6, 8, 11]], ["literal", 9, 11], ["comment", 12, 17]], "output": "{}"},
+        {"input": "{ifset:1:<script>var o = {};</script>}", "spans": [["expr", 0, 38, "ifset", [6, 8]], ["literal", 25, 27]], "output": "<script>var o = {};</script>"},
         {"input": "a{ color: red }b", "spans": [["literal", 1, 15]], "output": "a{ color: red }b"},
         {"input": "{\n  margin: 0\n}", "spans": [["literal", 0, 15]], "output": "{\n  margin: 0\n}"},
         {"input": "{IFSET:1:yes}", "spans": [["expr", 0, 13, "IFSET", [6, 8]]], "output": "yes"},
@@ -49,7 +50,7 @@
         {"input": "{ifset:{(a:b|", "name": null},
         {"input": "{view.php?vid=1&x=|", "name": null},
         {"input": "{_#HEADLINE|", "name": null},
-        {"input": "{ifset:1:{}:|", "name": null},
+        {"input": "{ifset:1:{}:|", "name": "ifset", "param": 2, "start": 12},
         {"input": "plain text|", "name": null}
     ]
 }

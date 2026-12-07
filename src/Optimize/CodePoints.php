@@ -267,9 +267,7 @@ final class CodePoints
                 $open[] = $i;
             } elseif ($open) {
                 $start = array_pop($open);
-                if ($i === $start + 1) {
-                    $open = [];   // AA never expands an empty {}, so no brace around it closes
-                } elseif ($code[$start + 1] === '#') {
+                if ($code[$start + 1] === '#') {
                     $cut[$start] = $i;
                 }
             }

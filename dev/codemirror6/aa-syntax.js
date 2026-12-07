@@ -2,7 +2,7 @@
  * AA template syntax - the {...} expressions - read the way include/stringexpand.php reads it.
  * No editor code here, so node --test checks it (tests/js/aa-syntax.test.mjs).
  *
- * The expander replaces the leftmost innermost {[^{}]+} again and again, so on balanced text a
+ * The expander replaces the leftmost innermost {[^{}]*} again and again, so on balanced text a
  * brace stack pairs the same braces. Parameters split on ":" as ParamExplode() splits them: not
  * "#:", not the ":" of "http://" (https, ftp), and not inside a nested {...}, which is expanded
  * first and comes back with its colons quoted.
@@ -14,13 +14,13 @@ const COLON = 58;   // :
 
 const NAME = /^[A-Za-z_]\w*$/;
 
-/** "{#" is a comment; "{" before a space, newline or tab is text - CSS and JavaScript blocks */
+/** "{#" is a comment; "{" before a space, newline or tab is text - CSS and JavaScript blocks - and so is "{}" */
 function kindOf(text, from) {
     const next = text[from + 1];
     if (next === '#') {
         return 'comment';
     }
-    return (next === ' ' || next === '\n' || next === '\t') ? 'literal' : 'expr';
+    return (next === ' ' || next === '\n' || next === '\t' || next === '}') ? 'literal' : 'expr';
 }
 
 function quotedColon(text, i) {
@@ -35,23 +35,17 @@ function nameOf(text, open, end) {
 
 /**
  * Pairs the braces of text[0, end). onClose(open, to) gets each pair the expander would expand.
- * @return {{from: number, seps: number[], poisoned: boolean}[]} the braces still open at `end`
+ * @return {{from: number, seps: number[]}[]} the braces still open at `end`
  */
 function walk(text, end, onClose = null) {
     const stack = [];
     for (let i = 0; i < end; i++) {
         const c = text.charCodeAt(i);
         if (c === OPEN) {
-            stack.push({ from: i, seps: [], poisoned: false });
+            stack.push({ from: i, seps: [] });
         } else if (c === CLOSE) {
             const open = stack.pop();
-            if (!open) {
-                continue;
-            }
-            if (i === open.from + 1) {
-                // {} never matches {[^{}]+}, and nothing around it can match any more
-                stack.forEach((e) => { e.poisoned = true; });
-            } else if (!open.poisoned) {
+            if (open) {
                 onClose?.(open, i + 1);
             }
         } else if ((c === COLON) && stack.length && !quotedColon(text, i)) {
@@ -92,7 +86,7 @@ export function scan(text) {
  */
 export function contextAt(text, pos) {
     const open = walk(text, pos).at(-1);
-    if (!open || open.poisoned || (kindOf(text, open.from) !== 'expr')) {
+    if (!open || (kindOf(text, open.from) !== 'expr')) {
         return null;
     }
     const name = nameOf(text, open, pos);
@@ -103,8 +97,7 @@ export function contextAt(text, pos) {
 }
 
 /**
- * The brace paired with the one at `pos`, by the brace stack the expander pairs with - an empty {}
- * pairs too, though the expressions around it then stay unexpanded (see walk()).
+ * The brace paired with the one at `pos`, by the brace stack the expander pairs with.
  * @param {string} text
  * @param {number} pos
  * @return {number} -1 when it has no pair or `pos` is no brace

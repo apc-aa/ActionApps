@@ -5,8 +5,8 @@ declare(strict_types=1);
 /**
  * {#comments} are cut out before the expansion, so nothing inside them runs - a commented-out view,
  * rss or include costs nothing. The text around them comes out the same as when the expander removed
- * them innermost-first: the braces pair the same way, a comment with an empty {} inside or without
- * its closing brace stays text, as before.
+ * them innermost-first: the braces pair the same way, a comment without its closing brace stays text.
+ * Empty braces {} are text (the object literal of JavaScript), so a comment with them inside is cut out too.
  */
 
 namespace Tests\Unit\Legacy;
@@ -85,10 +85,13 @@ final class StringexpandCommentTest extends TestCase
             'not closed'                     => ['a{#b', 'a{#b'],
             'not closed, expressions inside' => ['a{# {strlen:abc} b', 'a{# 3 b'],
             'not closed, comment inside'     => ['a{# b {#c} d', 'a{# b  d'],
-            'empty braces inside'            => ['a{# a {} b}c', 'a{# a {} b}c'],
-            'empty braces deep inside'       => ['a{# {x{}y} }c', 'a{# {x{}y} }c'],
-            'comment by empty braces'        => ['a{# x {#y} {} }c', 'a{# x  {} }c'],
-            'empty braces after'             => ['{ifset:1:{}:{# x}}', '{ifset:1:{}:}'],
+            'empty braces inside'            => ['a{# a {} b}c', 'ac'],
+            'empty braces deep inside'       => ['a{# {x{}y} }c', 'ac'],
+            'comment by empty braces'        => ['a{# x {#y} {} }c', 'ac'],
+            'empty braces after'             => ['{ifset:1:{}:{# x}}', '{}'],
+            'javascript with empty braces'   => ['a{# <script>var o = {}; function f() {}</script> }b', 'ab'],
+            'braces emptied by a condition'  => ['a{# {{ifeq:x:y:z}} }b', 'ab'],
+            'braces emptied by a comment'    => ['a{# {{#c}} }b', 'ab'],
             'inline alias inside'            => ['a{# {( {strlen:abc} )} }b', 'ab'],
             'inside inline alias - raw text' => ['{strlen:{(ab{# c}d)}}', '8'],
             'inline alias expanded'          => ['{expand:{(a{# {strlen:x}}b)}}', 'ab'],
@@ -148,43 +151,18 @@ final class StringexpandCommentTest extends TestCase
         self::assertSame('1', AA::Un('{define:outside:1}{# {define:outside:2}}{var:outside}'));
     }
 
-    /** The one difference: braces inside a comment whose content expands to nothing became {}, which the expander
-     *  never expands, so the comment stayed on the page as text. Now it is cut out like any other. */
-    #[DataProvider('emptiedBraces')]
-    public function test_unalias_commentWithEmptiedBraces_isCutOut(string $input, string $before): void
-    {
-        self::assertSame('ab', AA::Un($input));
-        self::assertSame($before, self::eager($input));
-    }
-
-    public static function emptiedBraces(): array
-    {
-        return [
-            'empty expression' => ['a{# {{ifeq:x:y:z}} }b', 'a{# {} }b'],
-            'comment inside'   => ['a{# {{#c}} }b', 'a{# {} }b'],
-        ];
-    }
-
-    /** random brace soup: cutting comments out first gives the same text as the expander alone - but for the case above */
+    /** random brace soup: cutting comments out first gives the same text as the expander alone */
     public function test_unalias_randomText_sameAsBefore(): void
     {
-        // the expressions never expand to nothing, so only a comment can empty the braces around it
         $parts = ['{#', '{#', '{', '{', '}', '}', '}', '{}', ':', '#', '#:', 'a', ' ', "\n", '{strlen:', '{ifeq:a:a:x', '{ifset:1:y', '{-x', 'tp://', 'ht'];
         mt_srand(20261020);
-        $emptied = 0;
         for ($i = 0; $i < 5000; ++$i) {
             $text = '';
             for ($n = mt_rand(1, 20); $n > 0; --$n) {
                 $text .= $parts[mt_rand(0, count($parts) - 1)];
             }
-            $before = self::eager($text);
-            if (($before !== AA::Un($text)) && preg_match('/\{#[^{}]*(?:\{[^{}]*)*\{\}/', $before)) {
-                ++$emptied;
-                continue;
-            }
-            self::assertSame($before, AA::Un($text), json_encode($text));
+            self::assertSame(self::eager($text), AA::Un($text), json_encode($text));
         }
-        self::assertLessThan(100, $emptied, 'the case above is rare - many more mean a different difference');
     }
 
     /** one pass over the braces - a text full of unclosed comments does not take quadratic time */
@@ -201,7 +179,7 @@ final class StringexpandCommentTest extends TestCase
         $text     = \AA_Stringexpander::ApplyInlineAlias($text);
         $count    = 0;
         do {
-            $text   = preg_replace_callback('/[{]([^{}]+)[}]/s', $callback, $text, 1, $n);
+            $text   = preg_replace_callback('/[{]([^{}]*)[}]/s', $callback, $text, 1, $n);
             $count += $n;
         } while ($n);
         return $count ? DeQuoteColons($text) : $text;

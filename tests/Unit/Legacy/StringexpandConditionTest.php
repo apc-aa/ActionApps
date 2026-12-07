@@ -106,7 +106,11 @@ final class StringexpandConditionTest extends TestCase
             'tp: before a bracket'         => ['{ifeq:a:a:http:{ifeq:1:1://x}:no}', 'http://x'],
             'a bracket before ://'         => ['{ifeq:a:a:{ifeq:1:1:http}://x:no}', 'http://x'],
             'tp at a separator'            => ['{ifin:http:http:{strlen:x}}', '1'],
-            'empty braces'                 => ['{ifeq:a:a:{strlen:x}{}:no}', '{ifeq:a:a:1{}:no}'],
+            'empty braces'                 => ['{ifeq:a:a:{strlen:x}{}:no}', '1{}'],
+            'empty braces not chosen'      => ['{ifeq:a:b:{strlen:x}{}:no}', 'no'],
+            'javascript with empty braces' => ['{ifset:1:<script>var o = {}; f(function () {});</script>:no}', '<script>var o = {}; f(function () {});</script>'],
+            'braces emptied in a branch'   => ['{ifeq:a:b:{{ifeq:1:2:x}}:no}', 'no'],
+            'braces emptied in the chosen' => ['{ifeq:a:a:{{ifeq:1:2:x}}:no}', '{}'],
             'not closed'                   => ['{ifeq:a:a:{strlen:x}', '{ifeq:a:a:1'],
             'comment in a branch'          => ['{ifeq:a:b:{# {strlen:x}}y:z}', 'z'],
             'inline alias in a branch'     => ['{ifeq:a:b:{strlen:{(abc)}}:{strlen:{(de)}}}', '2'],
@@ -188,15 +192,6 @@ final class StringexpandConditionTest extends TestCase
         self::assertSame('[ran]', AA::Un('{ifeq:a:b:{_:Colon}:{define:sp1:ran}}[{var:sp1}]'));
     }
 
-    /** The one difference in the text: a bracket in the branch not chosen which expanded to nothing became {}, which
-     *  the expander never expands, so the whole condition stayed on the page as text. Now the branch is left out. */
-    public function test_unalias_emptiedBracketsInBranchNotChosen_areLeftOut(): void
-    {
-        $input = '{ifeq:a:b:{{ifeq:1:2:x}}:no}';
-        self::assertSame('no', AA::Un($input));
-        self::assertSame('{ifeq:a:b:{}:no}', self::eager($input));
-    }
-
     /** a condition not closed shows on the page as before - the conditions in it do not take quadratic time */
     public function test_unalias_manyConditionsNotClosed_asBefore(): void
     {
@@ -236,7 +231,7 @@ final class StringexpandConditionTest extends TestCase
         $count    = 0;
         $text     = \AA_Stringexpander::removeComments(\AA_Stringexpander::ApplyInlineAlias($text), $count);
         do {
-            $text   = preg_replace_callback('/[{]([^{}]+)[}]/s', $callback, $text, 1, $n);
+            $text   = preg_replace_callback('/[{]([^{}]*)[}]/s', $callback, $text, 1, $n);
             $count += $n;
         } while ($n);
         return $count ? DeQuoteColons($text) : $text;

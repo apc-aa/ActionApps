@@ -6671,6 +6671,7 @@ class AA_Unalias_Callback {
         //   - or in $GLOBALS[apc_state][xxxx]
         //   - als[xxxx]
         //   - aliases[xxxx]
+        // {}                                               - return "{}"
         // {_#ABCDEFGH}
         // {const_<what>:<field_id>} - returns <what> column from constants for the value from <field_id>
         // {any text}                                       - return "any text"
@@ -6678,6 +6679,10 @@ class AA_Unalias_Callback {
         // all parameters could contain aliases (like "{any _#HEADLINE text}"),
         // which are processed after expanding the function
 
+        if ($out === '') {
+            // {} is text - the empty object of JavaScript. Left in place it would stop every bracket around it.
+            return QuoteColons('{}');
+        }
         $outlen     = strlen($out);
 
         switch ($out[0]) {
@@ -7089,8 +7094,8 @@ class AA_Stringexpander implements LaterInterface {
     }
 
     /** cuts {#comments} out before the expansion, so nothing inside them runs (a commented-out view costs nothing).
-     *  The braces pair as in the expansion loop, which removes a comment once it is innermost: a comment with {} inside
-     *  (the loop never expands {}) or without its closing brace stays as it is.
+     *  The braces pair as in the expansion loop, which removes a comment once it is innermost: a comment without
+     *  its closing brace stays as it is.
      * @param int $removed  increased by the number of comments cut out
      */
     static function removeComments(string $text, int &$removed = 0): string
@@ -7101,17 +7106,11 @@ class AA_Stringexpander implements LaterInterface {
         }
         $open = [];   // offsets of the braces not closed yet
         $cuts = [];   // [start, end] of the outermost comments
-        $wall = -1;   // offset of the last {} - no bracket around it is ever removed
         $len  = strlen($text);
         for (; $i < $len; $i += 1 + strcspn($text, '{}', $i + 1)) {
             if ($text[$i] === '{') {
-                if (($text[$i + 1] ?? '') === '}') {
-                    $wall = $i;
-                    ++$i;     // its } closes nothing
-                } else {
-                    $open[] = $i;
-                }
-            } elseif ($open && (($start = array_pop($open)) > $wall) && ($text[$start + 1] === '#')) {
+                $open[] = $i;
+            } elseif ($open && ($text[($start = array_pop($open)) + 1] === '#')) {
                 while ($cuts && (end($cuts)[0] > $start)) {
                     array_pop($cuts);
                 }
@@ -7145,7 +7144,8 @@ class AA_Stringexpander implements LaterInterface {
      *  repeats the parameters left of the branch */
     private const ASKS = 32;
 
-    /** expands the brackets - the innermost first, the leftmost first. A condition the loop reaches goes
+    /** expands the brackets - the innermost first, the leftmost first; empty braces {} too (they become text),
+     *  so the brackets around them are reached. A condition the loop reaches goes
      *  to expandCondition(), so the branches it does not choose are never expanded.
      * @param int $count    increased by the number of brackets expanded
      * @param int $nesting  how many conditions the text is in
@@ -7154,7 +7154,7 @@ class AA_Stringexpander implements LaterInterface {
     {
         $condition = self::nextCondition($text, 0);
         $lazy      = true;
-        while ($found = preg_match('/[{]([^{}]+)[}]/s', $text, $match, PREG_OFFSET_CAPTURE)) {
+        while ($found = preg_match('/[{]([^{}]*)[}]/s', $text, $match, PREG_OFFSET_CAPTURE)) {
             [$bracket, $start] = $match[0];
             while (($condition >= 0) && ($condition < $start)) {
                 // the bracket is inside the condition
@@ -7223,8 +7223,8 @@ class AA_Stringexpander implements LaterInterface {
                 if (!preg_match('/\G(\{(?:[^{}]++|(?1))*+\})/', $text, $match, 0, $i)) {
                     return false;
                 }
-                if (($text[$i - 1] === '#') || str_contains($match[1], '{}')) {
-                    // an empty output would make '#:' of the separator, and the loop never expands {}
+                if ($text[$i - 1] === '#') {
+                    // an empty output would make '#:' of the separator
                     return null;
                 }
                 $bracket  = true;

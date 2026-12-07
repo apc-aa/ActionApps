@@ -41,7 +41,7 @@ final class CheckUniversalAnalyticsTest extends TestCase
             'AA comment with braces'     => ["{#<script>function gtag(){dataLayer.push(arguments);} gtag('config', 'UA-26764597-1');</script>}", []],
             'unclosed AA comment counts' => ["{#<script>gtag('config', 'UA-26764597-1');</script>", ['UA-26764597-1']],
             'after a comment'            => ["{# old }gtag('config', 'UA-26764597-1');", ['UA-26764597-1']],
-            'comment with an empty {}'   => ["{#<script>var o = {}; ga('create', 'UA-1234567-1');</script>}", ['UA-1234567-1']],
+            'comment with an empty {}'   => ["{#<script>var o = {}; ga('create', 'UA-1234567-1');</script>}", []],
             'comment after an empty {}'  => ["var o = {}; {# UA-1234567-1 }", []],
         ];
     }
