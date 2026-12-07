@@ -1630,6 +1630,51 @@ final class RunWorkTest extends TestCase
         self::assertFalse($run->storedItems(4)['more']);
     }
 
+    /** the limit counts items, not log rows: an item stored again takes no place of another */
+    public function test_storedItems_itemStoredAgain_countsOnce(): void
+    {
+        $run = self::finishedRun(self::NOW - 100, self::NOW);
+        foreach ([2, 2, 2, 3] as $n => $item) {
+            self::logStore('ITEM_UPD', self::NOW - 90 + $n, sprintf('aa%030d', $item), 'import:' . $run->getId());
+        }
+
+        self::assertSame(['new' => [], 'updated' => [sprintf('aa%030d', 2), sprintf('aa%030d', 3)], 'more' => false], $run->storedItems(2));
+    }
+
+    /** an item new in the run is not listed as updated, also one past the new ones listed */
+    public function test_storedItems_newItemPastTheLimitStoredAgain_isNotUpdated(): void
+    {
+        $run = self::finishedRun(self::NOW - 100, self::NOW);
+        foreach ([['ITEM_NEW', 1], ['ITEM_NEW', 2], ['ITEM_UPD', 2], ['ITEM_UPD', 3]] as $n => [$type, $item]) {
+            self::logStore($type, self::NOW - 90 + $n, sprintf('aa%030d', $item), 'import:' . $run->getId());
+        }
+
+        self::assertSame(['new' => [sprintf('aa%030d', 1)], 'updated' => [sprintf('aa%030d', 3)], 'more' => true], $run->storedItems(1));
+    }
+
+    /** a second of more rows than the log is read by at once is read whole, and the reading goes on past it */
+    public function test_storedItems_manyRowsInOneSecond_allRead(): void
+    {
+        $run = self::finishedRun(self::NOW - 100, self::NOW);
+        foreach (range(0, 599) as $n) {
+            self::logStore('ITEM_UPD', self::NOW - 90, sprintf('aa%030d', $n % 3), 'import:' . $run->getId());
+        }
+        self::logStore('ITEM_UPD', self::NOW - 80, sprintf('aa%030d', 7), 'import:' . $run->getId());
+
+        self::assertSame([sprintf('aa%030d', 0), sprintf('aa%030d', 1), sprintf('aa%030d', 2), sprintf('aa%030d', 7)], $run->storedItems(10)['updated']);
+    }
+
+    /** why the log cannot list the items of a run: it did not start, or the log no longer keeps its time */
+    public function test_storeWindow_saysWhyTheLogKeepsNone(): void
+    {
+        $run = self::finishedRun(self::NOW - 100, self::NOW);
+        self::assertSame([self::NOW - 100, self::NOW + Run::DEAD_GRACE], $run->storeWindow(), 'a step may store on till its lease is over');
+
+        $old = self::NOW - (41 * 86400);
+        self::assertSame(Run::LOG_TOO_OLD, self::finishedRun($old - 100, $old)->storeWindow());
+        self::assertSame(Run::LOG_NO_START, self::finishedRun(0, 0)->storeWindow());
+    }
+
     /** a run whose stores the log no longer keeps is not looked for */
     public function test_storedItems_olderThanTheLog_none(): void
     {

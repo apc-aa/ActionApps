@@ -110,6 +110,13 @@ class Run extends BatchRun
     /** the kind of the mark an import run gives its stores (Saver::setStoreMark()) */
     private const STORE_MARK = 'import';
 
+    /** why the log names no item of a run (storeWindow()): the run did not start; the log no longer keeps its time */
+    public const LOG_NO_START = 'NO_START';
+    public const LOG_TOO_OLD  = 'TOO_OLD';
+
+    /** log rows read at once when the items of a run are looked for */
+    private const LOG_CHUNK = 500;
+
     /** the run's error code when the database refused to commit what a job stored - not the source's fault */
     public const COMMIT = 'COMMIT';
 
@@ -572,38 +579,70 @@ class Run extends BatchRun
      */
     public function storedItems(int $limit): array
     {
-        $found  = ['new' => [], 'updated' => [], 'more' => false];
         $window = $this->storeWindow();
-        if (!$this->storesItems() || ($window === null)) {
-            return $found;
+        if (!$this->storesItems() || !is_array($window)) {
+            return ['new' => [], 'updated' => [], 'more' => false];
         }
-        // the log row keeps the context as ParamImplode() wrote it: its colon escaped
-        $mark = ':' . self::STORE_MARK . '#:' . $this->getId();
-        foreach (['ITEM_NEW' => 'new', 'ITEM_UPD' => 'updated'] as $type => $kind) {
-            $selectors = DB_AA::select('selector', 'SELECT selector FROM `log`', [['type', $type], ['time', $window[0], '>='], ['time', $window[1], '<='], ['params', $mark, 'CONTAIN']], ['time', 'id'], null, $limit + 1);
-            $found['more'] = $found['more'] || (count($selectors) > $limit);
-            $ids = [];
-            foreach ($selectors as $selector) {
-                // the selector of the row begins with the id of the item (AA_Log::context())
-                if (preg_match('/^([0-9a-f]{32}):/', (string) $selector, $m) === 1) {
-                    $ids[$m[1]] = true;
-                }
-            }
-            $found[$kind] = array_slice(array_keys(array_diff_key($ids, array_flip($found['new']))), 0, $limit);
+        $new     = $this->markedItems('ITEM_NEW', $window, $limit + 1);
+        $updated = $this->markedItems('ITEM_UPD', $window, $limit + 1, $new);
+        if ($updated && (count($new) > $limit)) {
+            // an item new in the run past the new ones read may be among them
+            $updated = $this->markedItems('ITEM_UPD', $window, $limit + 1, $this->markedItems('ITEM_NEW', $window));
         }
-        return $found;
+        return ['new' => array_slice($new, 0, $limit), 'updated' => array_slice($updated, 0, $limit), 'more' => (count($new) > $limit) || (count($updated) > $limit)];
     }
 
-    /** @return ?array{int, int} the times the log rows of its stores can bear; null = the log keeps none of them */
-    private function storeWindow(): ?array
+    /**
+     * The items of the log rows of $type the stores of the run marked, each once, in the order stored: the
+     * first $count of them (null = all), none of $skip. The rows are read a chunk at a time along the index
+     * type_time - a run may have stored thousands of items, and an item more than once.
+     * @param array{int, int} $window @param list<string> $skip @return list<string>
+     */
+    private function markedItems(string $type, array $window, ?int $count = null, array $skip = []): array
+    {
+        // the log row keeps the context as ParamImplode() wrote it: its colon escaped
+        $mark  = ['params', ':' . self::STORE_MARK . '#:' . $this->getId(), 'CONTAIN'];
+        $skip  = array_flip($skip);
+        $found = [];
+        for ($from = $window[0]; ($from <= $window[1]) && (($count === null) || (count($found) < $count)); $from = $next) {
+            $rows = DB_AA::select([], 'SELECT time, selector FROM `log`', [['type', $type], ['time', $from, '>='], ['time', $window[1], '<='], $mark], ['time', 'id'], null, self::LOG_CHUNK);
+            $next = $window[1] + 1;
+            if (count($rows) === self::LOG_CHUNK) {
+                $next = (int) end($rows)['time'];
+                if ((int) $rows[0]['time'] === $next) {
+                    // one second holds more rows than a chunk: all of them at once
+                    $rows = DB_AA::select([], 'SELECT time, selector FROM `log`', [['type', $type], ['time', $next, 'i'], $mark], ['id']);
+                    ++$next;
+                } else {
+                    // the rows of the last second come whole with the next chunk
+                    $rows = array_filter($rows, static fn(array $row): bool => (int) $row['time'] < $next);
+                }
+            }
+            foreach ($rows as $row) {
+                // the selector of the row begins with the id of the item (AA_Log::context())
+                if ((preg_match('/^([0-9a-f]{32}):/', (string) $row['selector'], $m) === 1) && !isset($skip[$m[1]])) {
+                    $found[$m[1]] = true;
+                }
+            }
+        }
+        $ids = array_map('strval', array_keys($found));
+        return ($count === null) ? $ids : array_slice($ids, 0, $count);
+    }
+
+    /**
+     * The times the log rows of the run's stores can bear - or why the log keeps none of them: LOG_NO_START,
+     * LOG_TOO_OLD. The one place that decides whether the items of a run can be looked for.
+     * @return array{int, int}|string
+     */
+    public function storeWindow(): array|string
     {
         $from = (int) $this->started;
         if ($from <= 0) {
-            return null;
+            return self::LOG_NO_START;
         }
         // a step working when the run ended may store on till its lease is over
         $to = max((int) $this->finished, (int) $this->moved, $from) + self::DEAD_GRACE;
-        return ($to < static::now() - (LogCleanup::KEEP_DAYS * 86400)) ? null : [$from, $to];
+        return ($to < static::now() - (LogCleanup::KEEP_DAYS * 86400)) ? self::LOG_TOO_OLD : [$from, $to];
     }
 
     /** the source of the snapshot */
