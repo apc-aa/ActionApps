@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace AA\Import;
 
+use AA\IO\Saver;
+
 /**
  * What an empty mapping could start with: for each field of the slice the column of the source that
  * is named as the field - by its id, by the name the slice gives it, or by a usual word for what the
- * field holds. A guess for the form to show, never saved by itself; the key is left to the user - a
- * wrong one would overwrite items.
+ * field holds. A guess for the form to show, never saved by itself; the key - nor the item id - is
+ * left to the user: a wrong one would overwrite items.
  */
 final class MappingSuggest
 {
@@ -62,11 +64,11 @@ final class MappingSuggest
         // a list, not a map: PHP makes the key "2024" of a column so named an integer
         $free = [];
         foreach ($columns as $column => $values) {
-            $free[] = ['name' => (string) $column, 'norm' => self::norm((string) $column), 'values' => $values];
+            $free[] = ['name' => (string) $column, 'ids' => self::ids((string) $column), 'norm' => self::norm((string) $column), 'values' => $values];
         }
         // what a column may be called to fill the field, the surest first: its id, its name, its id without the dots, a usual word
         $names = [];
-        foreach ($fields as $id => $field) {
+        foreach (array_diff_key($fields, array_flip(Saver::ID_FIELDS)) as $id => $field) {
             $id         = (string) $id;
             $names[$id] = [[$id], [self::norm($field['name'])], [self::norm(self::idWords($id))], self::WORDS[self::base($id)] ?? []];
         }
@@ -78,8 +80,8 @@ final class MappingSuggest
                     continue;
                 }
                 foreach ($free as $i => $column) {
-                    $called = ($tier === 0) ? $column['name'] : $column['norm'];
-                    if (($called === '') || !in_array($called, $tiers[$tier], true)) {
+                    $called = ($tier === 0) ? $column['ids'] : [$column['norm']];
+                    if (!array_intersect(array_diff($called, ['']), $tiers[$tier])) {
                         continue;
                     }
                     $row = $fields[$id]['date'] ? self::dateRow($column['name'], $column['values']) : ['kind' => 'column', 'col' => $column['name'], 'expr' => ''];
@@ -115,6 +117,13 @@ final class MappingSuggest
             return null;
         }
         return ['kind' => 'expr', 'col' => '', 'expr' => '{timestamp:' . $index . '}'];
+    }
+
+    /** what names the column by a field id: its name, and the id an AA export writes after the name, "Headline (headline........)"
+     *  @return list<string> */
+    private static function ids(string $column): array
+    {
+        return (preg_match('/ \(([a-z0-9_.]{16})\)\z/', $column, $m) === 1) ? [$column, $m[1]] : [$column];
     }
 
     /** the letters of a field id before its dots: "full_text" of "full_text.......1" */

@@ -57,6 +57,30 @@ final class MappingSuggestTest extends TestCase
         self::assertSame(self::column('text...........1'), $rows['text...........1']);
     }
 
+    /** an AA export names a column "Name (field id)": the id in the brackets is as sure as a column named by it */
+    public function test_rows_aaExportHeader_matchesTheFieldId(): void
+    {
+        $rows = self::rows(['Titulek (headline........)' => ['A'], 'Cena (text...........1)' => ['12'], 'Datum zveřejnění (publish_date....)' => ['1764547200']]);
+
+        self::assertSame(['headline........', 'publish_date....', 'text...........1'], array_keys($rows));
+        self::assertSame(self::column('Titulek (headline........)'), $rows['headline........']);
+        self::assertSame(self::column('Datum zveřejnění (publish_date....)'), $rows['publish_date....'], 'timestamps of the export are copied');
+    }
+
+    /** an exported alias holds what the template printed, not what the field stores */
+    public function test_rows_aaExportHeaderOfAnAlias_matchesNothing(): void
+    {
+        self::assertSame([], self::rows(['Publish date ({date:j.n.Y:publish_date....})' => ['1.12.2026'], 'Headline (_#HEADLINE)' => ['A']]));
+    }
+
+    /** the item id is the key - the user picks it, a guess could overwrite items */
+    public function test_rows_itemIdColumn_isNotSuggested(): void
+    {
+        $fields = ['unpacked_id.....' => ['name' => 'Item ID', 'date' => false], 'id..............' => ['name' => 'Id', 'date' => false]] + self::FIELDS;
+
+        self::assertSame([], MappingSuggest::rows($fields, ['Item ID (unpacked_id.....)' => ['0123456789abcdef0123456789abcdef'], 'id..............' => ['x'], 'Item ID' => ['y']], self::KINDS));
+    }
+
     /** the name the slice gives the field beats a usual word; accents, case and punctuation do not matter */
     public function test_rows_nameOfTheFieldFirst_accentsAndCaseIgnored(): void
     {
