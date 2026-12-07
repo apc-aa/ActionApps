@@ -57,6 +57,17 @@ final class MappingSuggestTest extends TestCase
         self::assertSame(self::column('text...........1'), $rows['text...........1']);
     }
 
+    /** the column of the item id of an AA export - named by its field id and holding ids - is the key it offers */
+    public function test_idColumn_aaExportItemId(): void
+    {
+        $id = 'e078a8e4e3dc7451cbca560148de11a9';
+        self::assertSame('Item ID (unpacked_id.....)', MappingSuggest::idColumn(['Headline (headline........)' => ['A'], 'Item ID (unpacked_id.....)' => [$id, strtoupper($id)]]));
+        self::assertSame('Id (id..............)', MappingSuggest::idColumn(['Id (id..............)' => [$id]]));
+        self::assertNull(MappingSuggest::idColumn(['Item ID (unpacked_id.....)' => [$id, '48745']]), 'not ids');
+        self::assertNull(MappingSuggest::idColumn(['Item ID (unpacked_id.....)' => []]), 'no value to tell by');
+        self::assertNull(MappingSuggest::idColumn(['Item ID' => [$id], 'Short ID (short_id........)' => ['48745']]), 'not named by the id field');
+    }
+
     /** an AA export names a column "Name (field id)": the id in the brackets is as sure as a column named by it */
     public function test_rows_aaExportHeader_matchesTheFieldId(): void
     {

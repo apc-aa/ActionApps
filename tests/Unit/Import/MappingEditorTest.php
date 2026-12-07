@@ -851,6 +851,27 @@ final class MappingEditorTest extends TestCase
         $this->assertStringContainsString('The import fills 0 of the ', self::text($html), 'suggested rows fill nothing yet');
     }
 
+    /** a file exported from the slice carries the id of the item: the key starts as that column - still to be saved */
+    public function test_formHtml_emptyMapping_aaExport_startsWithTheItemIdKey(): void
+    {
+        $pairs = [['source' => ['Headline (headline........)' => 'First', 'Item ID (unpacked_id.....)' => 'e078a8e4e3dc7451cbca560148de11a9'], 'result' => null, 'why' => 'NO_KEY']];
+
+        $form  = static function (array $pairs): string {
+            self::csv('core:csvfile', ['mapping' => self::json([]), 'key_fields' => '[]']);
+            return self::editor($pairs)->formHtml(self::mapping(), Service::mappingHash(self::def()), 1);
+        };
+
+        $html = $form($pairs);
+
+        $this->assertMatchesRegularExpression('~name="keyless" value="item" checked~', $html);
+        $this->assertSame('Item ID (unpacked_id.....)', self::valueOf($html, 'id_column'));
+        $this->assertSame('', self::mapping()->idColumn, 'nothing is saved by showing the form');
+        $this->assertSame(['item', 'Item ID (unpacked_id.....)'], [self::browserPost($html)['keyless'] ?? null, self::browserPost($html)['id_column'] ?? null], 'a save takes it');
+
+        $html = $form([['source' => ['Headline' => 'First', 'id' => 'x'], 'result' => null, 'why' => 'NO_KEY']]);
+        $this->assertDoesNotMatchRegularExpression('~name="keyless" value="item" checked~', $html, 'no column of an AA export');
+    }
+
     /** an empty mapping the user saved is a choice: saving an option later must not write guessed rows with it */
     public function test_formHtml_emptyMappingSavedByHand_noSuggestion(): void
     {

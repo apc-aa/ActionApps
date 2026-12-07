@@ -9,8 +9,9 @@ use AA\IO\Saver;
 /**
  * What an empty mapping could start with: for each field of the slice the column of the source that
  * is named as the field - by its id, by the name the slice gives it, or by a usual word for what the
- * field holds. A guess for the form to show, never saved by itself; the key - nor the item id - is
- * left to the user: a wrong one would overwrite items.
+ * field holds. A guess for the form to show, never saved by itself; the key fields are left to the user:
+ * a wrong one would overwrite items. Only the column of the item id of an AA export is offered as the key
+ * (idColumn()) - it names each item exactly, and an item of another slice is refused, not overwritten.
  */
 final class MappingSuggest
 {
@@ -96,6 +97,22 @@ final class MappingSuggest
         }
         // in the order of the slice
         return array_replace(array_intersect_key($names, $rows), $rows);
+    }
+
+    /**
+     * The column of the item id of a file exported from AA - "Item ID (unpacked_id.....)" - whose values in the
+     * sample are all item ids; null when there is none.
+     * @param array<array-key, list<string>> $columns column of the source => its values in the sample of the dry run
+     */
+    public static function idColumn(array $columns): ?string
+    {
+        foreach ($columns as $column => $values) {
+            $values = array_values(array_filter(array_map(trim(...), $values), static fn(string $v): bool => $v !== ''));
+            if (in_array(self::ids((string) $column)[1] ?? '', ['unpacked_id.....', 'id..............'], true) && ($values !== []) && !array_filter($values, static fn(string $v): bool => preg_match('/^[0-9a-f]{32}\z/i', $v) !== 1)) {
+                return (string) $column;
+            }
+        }
+        return null;
     }
 
     /**

@@ -620,7 +620,8 @@ final class MappingEditor
             . (($rest === '') ? '' : '<details id="aa-import-unfilled" class="aa-import-more"' . (($body === '') ? ' open' : '') . '><summary>' . _m('Fields the import does not fill (%1)', [$empty]) . '</summary>'
                 . '<div class="aa-import-scroll"><table class="aa-import-mapedit">' . $heads . '<tbody>' . $rest . '</tbody></table></div></details>')
             . $this->keptRowsHtml($mapping)
-            . $this->optionsHtml($mapping, $posted, $stale)
+            // a file exported from the slice starts keyed by the item id it carries, as the rows by the column names
+            . $this->optionsHtml($mapping, $posted, $stale, (($suggest !== []) && $this->offersKeyChoice($mapping)) ? (MappingSuggest::idColumn($this->sampleColumns()) ?? '') : '')
             . $this->addFieldHtml($rows)
             . ($this->columnsTyped() ? $this->columnListHtml() : '')
             // the last value of the form: a post cut by max_input_vars lacks it and is refused
@@ -658,19 +659,26 @@ final class MappingEditor
         if (($mapping->rows !== []) || $this->def->isMappingEdited() || ($this->pairs === []) || !$this->pairsCurrent) {
             return [];
         }
-        // also the columns past the sample's limit: known by name, without values
-        $columns = array_fill_keys(array_keys($this->sourceNames()), []);
-        foreach ($this->pairs as $pair) {
-            foreach ($pair['source'] as $name => $value) {
-                $columns[$name][] = (string) $value;
-            }
-        }
+        $columns = $this->sampleColumns();
         $fields = [];
         // a password is mapped by a choice, never by the name of a column
         foreach (array_diff_key($this->offered, $this->passwordIds) as $id => $field) {
             $fields[$id] = ['name' => (string) $field->getName(), 'date' => $field->getType() === 'date'];
         }
         return array_map(static fn(array $row): array => $row + ['text' => '', 'delim' => '', 'flag' => 't'], MappingSuggest::rows($fields, $columns, $this->kinds));
+    }
+
+    /** @return array<array-key, list<string>> the columns of the current dry run => their values in its sample; also
+     *          the columns past the sample's limit, known by name, without values */
+    private function sampleColumns(): array
+    {
+        $columns = array_fill_keys(array_keys($this->sourceNames()), []);
+        foreach ($this->pairs as $pair) {
+            foreach ($pair['source'] as $name => $value) {
+                $columns[$name][] = (string) $value;
+            }
+        }
+        return $columns;
     }
 
     /** @return list<string> the fields that get a row: every offered one of a small slice; of a big one
@@ -844,8 +852,9 @@ final class MappingEditor
         return '<code>' . safe($row['t']) . '</code> ' . implode(', ', $params);
     }
 
-    /** store mode, where the key looks, and one click away the filter, validation and the expression after a stream */
-    private function optionsHtml(Mapping $mapping, array $posted, bool $stale = false): string
+    /** store mode, where the key looks, and one click away the filter, validation and the expression after a stream
+     *  @param string $idColumn the column of the item id the form starts with (MappingSuggest::idColumn()); '' = the stored key */
+    private function optionsHtml(Mapping $mapping, array $posted, bool $stale = false, string $idColumn = ''): string
     {
         $text = static fn(string $name, string $stored): string => is_string($posted[$name] ?? null) ? $posted[$name] : (($posted === []) ? $stored : '');
         $mode = $text('store_mode', $mapping->storeMode);
@@ -892,8 +901,8 @@ final class MappingEditor
             self::KEYLESS     => _m('The rows have no key - every row is added as a new item'),
         ];
         $storedKey = self::keyChoice($mapping);
-        $key       = $text('keyless', $storedKey);
-        $idColumn  = $text('id_column', $mapping->idColumn);
+        $key       = ($idColumn !== '') ? self::KEY_ITEM_ID : $text('keyless', $storedKey);
+        $idColumn  = ($idColumn !== '') ? $idColumn : $text('id_column', $mapping->idColumn);
         $notes = [
             'keyless'  => $saved(($key !== $storedKey) || (($key === self::KEY_ITEM_ID) && ($idColumn !== $mapping->idColumn)), safe($keyed[$storedKey]) . (($storedKey === self::KEY_ITEM_ID) ? ' ' . $code($mapping->idColumn) : '')),
             'mode'     => $saved($mode !== $mapping->storeMode, safe($modes[$mapping->storeMode] ?? $mapping->storeMode)),
