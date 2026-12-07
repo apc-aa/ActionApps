@@ -1939,10 +1939,13 @@ function QueryZidsTop(array $slices, $conds, $sort, $type, int $n, string &$why 
     }
     // the same helper - the same bins condition, so both SQLs select the same items
     $whole_sql = $query_helper->constructSQL(null, $type, 0, $slices, $slice);
-    $count = ListCount::later(static function () use ($whole_sql): int {
-        AA::$debug & 2 && AA::$dbg->log("QueryZidsTop: count SQL", $whole_sql);
+    // the rows of the whole SQL counted by the database: no ids sent over, and the ORDER BY of a derived table
+    // without LIMIT is skipped; the SQL ends with a -- comment, so it stands on its own line
+    $count_sql = "SELECT COUNT(*) AS cnt FROM (\n$whole_sql\n) AS listing";
+    $count     = ListCount::later(static function () use ($count_sql): int {
+        AA::$debug & 2 && AA::$dbg->log("QueryZidsTop: count SQL", $count_sql);
         // not GetZidsFromSQL() - it would set $QueryIDsCount, which may hold the count of a later listing by now
-        return count(DB_AA::select('', $whole_sql));
+        return (int) DB_AA::select1('cnt', $count_sql);
     });
     $GLOBALS['QueryIDsCount'] = $count;
     return new ListTop($zids->slice(0, $n), $count);

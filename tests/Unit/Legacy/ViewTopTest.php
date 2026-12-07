@@ -362,7 +362,7 @@ namespace Tests\Unit\Legacy {
             $this->items(7);
             RecordingDb::$answer = function (string $sql) use ($top): array {
                 $rows = $this->db->answerWithContent($sql);
-                return (str_contains($sql, ' as itemid') && str_contains($sql, ' LIMIT ')) ? $top($rows) : $rows;
+                return (str_contains($sql, ' as itemid') && str_contains($sql, ' LIMIT ') && !str_starts_with($sql, 'SELECT COUNT(*)')) ? $top($rows) : $rows;
             };
             $debug = self::recordDebug(64);
             self::show([]);
@@ -407,7 +407,7 @@ namespace Tests\Unit\Legacy {
 
             self::assertSame('<ul>' . $row(1) . $row(2) . $row(3) . '</ul>', self::show([]));
             self::assertTrue(self::readTop());
-            $counted = array_filter(ListingSql::idSelects(), static fn(string $sql): bool => str_contains($sql, '0x' . self::SLICE) && !str_contains($sql, ' LIMIT '));
+            $counted = array_filter(ListingSql::idSelects(), static fn(string $sql): bool => str_contains($sql, '0x' . self::SLICE) && str_starts_with($sql, 'SELECT COUNT(*)'));
             self::assertCount(1, $counted, 'the outer listing counted once');
         }
 

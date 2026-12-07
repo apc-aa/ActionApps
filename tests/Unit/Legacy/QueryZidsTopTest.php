@@ -112,7 +112,7 @@ namespace Tests\Unit\Legacy {
             ];
         }
 
-        /** QueryZids() without LIMIT sends the SQL it sent before; the top path defers exactly that SQL for the count
+        /** QueryZids() without LIMIT sends the SQL it sent before; the top path counts the rows of exactly that SQL
          *  (a relation condition keeps its join - no top path there) */
         #[DataProvider('listings')]
         public function test_fullSql_isUnchanged(array $slices, array $conds, array $sort, string $expected): void
@@ -126,7 +126,9 @@ namespace Tests\Unit\Legacy {
             self::assertSame(10, $top->count->get());
             $joined = isset($conds[0]) && $conds[0] === self::RELATED;   // no top - the whole list at once
             self::assertCount($joined ? 1 : 2, ListingSql::idSelects());
-            self::assertSame(ListingSql::timeless($whole), ListingSql::timeless(ListingSql::idSelects()[$joined ? 0 : 1]));
+            $deferred = $joined ? ListingSql::timeless($whole) : "SELECT COUNT(*) AS cnt FROM (\n" . ListingSql::timeless($whole) . "\n) AS listing";
+            // select1() adds its LIMIT 1
+            self::assertSame($deferred, preg_replace('/\s+LIMIT\s+1$/', '', ListingSql::timeless(ListingSql::idSelects()[$joined ? 0 : 1])));
         }
 
         public static function topListings(): array
@@ -422,9 +424,11 @@ namespace Tests\Unit\Legacy {
         /** every id SELECT finds $count items */
         private static function answerRows(int $count): void
         {
-            RecordingDb::$answer = static fn(string $sql): array => str_contains($sql, ' as itemid')
-                ? array_map(static fn(int $i): array => ['itemid' => pack_id(sprintf('%032x', 0x1000 + $i))], range(1, $count))
-                : [];
+            RecordingDb::$answer = static fn(string $sql): array => match (true) {
+                str_starts_with($sql, 'SELECT COUNT(*)') => [['cnt' => $count]],
+                str_contains($sql, ' as itemid')         => array_map(static fn(int $i): array => ['itemid' => pack_id(sprintf('%032x', 0x1000 + $i))], range(1, $count)),
+                default                                  => [],
+            };
         }
 
         /**
