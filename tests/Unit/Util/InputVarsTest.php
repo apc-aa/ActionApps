@@ -303,6 +303,15 @@ final class InputVarsTest extends TestCase
         $this->assertSame(['xpage' => '2', 'state' => 'x'], InputVars::requestGlobal('apc_state', $state));
     }
 
+    /** templates print the listing's count and index stacks - a URL must not set them */
+    public function test_isProtectedGlobal_listingState_isProtected(): void
+    {
+        foreach (['QueryIDsCount', 'QueryIDsIndex', 'QueryIDsPageIndex', 'QueryIDsGroupIndex', 'QueryIDsItemGroupIndex'] as $name) {
+            $this->assertTrue(InputVars::isProtectedGlobal($name), $name);
+        }
+        $this->assertFalse(InputVars::isProtectedGlobal('QueryIDs'));
+    }
+
     public function test_requestGlobal_otherValues_passUnchanged(): void
     {
         $this->assertSame(['xuid' => 'u1'], InputVars::requestGlobal('other', ['xuid' => 'u1']));

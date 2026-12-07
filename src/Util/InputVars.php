@@ -226,10 +226,14 @@ class InputVars
      *  backtraces (huhe(), huhl()), so the request must not switch them on either */
     private const DEBUG_GLOBALS = ['debug', 'errcheck', 'mlxdbg'];
 
-    /** a request variable must never become this global - superglobals, the session-backed ones and debug */
+    /** the count and the index stacks of the listing in progress - templates print them (_#ID_COUNT, _#ITEMINDX),
+     *  so only the listing may set them */
+    private const LISTING_GLOBALS = ['QueryIDsCount', 'QueryIDsIndex', 'QueryIDsPageIndex', 'QueryIDsGroupIndex', 'QueryIDsItemGroupIndex'];
+
+    /** a request variable must never become this global - superglobals, the session-backed ones, debug and the listing state */
     public static function isProtectedGlobal(string $name): bool
     {
-        return str_starts_with($name, '_') || ($name === 'GLOBALS') || in_array($name, self::SESSION_GLOBALS, true) || in_array($name, self::DEBUG_GLOBALS, true);
+        return str_starts_with($name, '_') || ($name === 'GLOBALS') || in_array($name, self::SESSION_GLOBALS, true) || in_array($name, self::DEBUG_GLOBALS, true) || in_array($name, self::LISTING_GLOBALS, true);
     }
 
     /** $value of the request variable $name as it may become a global. apc_state loses the keys only the
