@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AA\Import;
 
 use AA\Api\JsonResponse;
+use AA\Import\Source\CsvSettings;
 use AA\Http\TransportException;
 use AA\IO\ImportFile;
 use AA\IO\SourceFailure;
@@ -2018,11 +2019,18 @@ final class DetailPage
         }
         $rows = '';
         foreach ($remarks as $r) {
-            $rows .= '<tr><td><code>' . safe($r['code']) . '</code></td><td>' . safe($r['text']) . '</td></tr>';
+            $rows .= '<tr><td><code>' . safe($r['code']) . '</code></td><td>' . safe(self::remarkText($r['code'], $r['text'])) . '</td></tr>';
         }
         return '<details id="aa-import-remarks-' . safe($runId) . '"><summary>' . $summary . '</summary>'
             . '<table><thead><tr><th scope="col">' . _m('Code') . '</th><th scope="col">' . _m('Remark') . '</th></tr></thead>'
             . '<tbody>' . $rows . '</tbody></table></details>';
+    }
+
+    /** A remark of a source as the page shows it: the core CSV source keeps only the encoding it read a file in
+     *  (ENCODING), the page words it in the language of the user; any other text is the source's own. Plain text. */
+    private static function remarkText(string $code, string $text): string
+    {
+        return (($code === 'ENCODING') && in_array($text, CsvSettings::ENCODINGS, true)) ? _m('The file is not in UTF-8; it was read as %1.', [$text]) : $text;
     }
 
     /** What a dry run would store: its first items side by side, a row per field any of them fills -

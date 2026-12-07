@@ -147,7 +147,7 @@ final class CsvfileSourceTest extends TestCase
 
         self::assertSame([['Název' => 'Plzeň', 'Kód' => 'CZ032']], self::rows(self::source(), $upload, $ctx));
         self::assertSame(['ENCODING'], array_column($ctx->remarks(), 'code'));
-        self::assertStringContainsString('windows-1250', $ctx->remarks()[0]['text']);
+        self::assertSame('windows-1250', $ctx->remarks()[0]['text'], 'the encoding only - the page says the rest in the language of the user');
     }
 
     public function test_jobs_utf8File_noRemark(): void

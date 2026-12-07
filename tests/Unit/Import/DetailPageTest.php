@@ -1212,6 +1212,26 @@ final class DetailPageTest extends TestCase
         $this->assertStringNotContainsString('aa-import-some', $html, 'no item error');
     }
 
+    /** the note of the CSV source on the encoding is its code and the encoding: the page words it - for the
+     *  language of the user; another text under the code (an older run, a source of an install) is shown as it is */
+    public function test_runs_encodingRemark_wordedByThePage(): void
+    {
+        self::definition();
+        $id = self::start()->runId;
+        self::storedSet($id, 'state', Run::DONE);
+        self::storedSet($id, 'remarks', json_encode(['list' => [
+            ['code' => 'ENCODING', 'text' => 'windows-1250'],
+            ['code' => 'ENCODING', 'text' => 'The file is not in UTF-8; it was read as iso-8859-2'],
+            ['code' => 'ENCODING', 'text' => 'koi8-r'],
+        ]], JSON_THROW_ON_ERROR));
+
+        $html = self::page()->runsHtml(time());
+
+        $this->assertStringContainsString('<td>The file is not in UTF-8; it was read as windows-1250.</td>', $html);
+        $this->assertStringContainsString('<td>The file is not in UTF-8; it was read as iso-8859-2</td>', $html);
+        $this->assertStringContainsString('<td>koi8-r</td>', $html);
+    }
+
     /** a stream skipped as the source went round: said on its own, the stream named in the remarks, escaped */
     public function test_runs_sourceCycle_saidWithTheStreamNamed(): void
     {

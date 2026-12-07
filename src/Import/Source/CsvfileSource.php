@@ -93,7 +93,8 @@ final class CsvfileSource extends AbstractSource implements Uploadable, ColumnsC
             throw new SourceRefused('SOURCE', 'The uploaded file is empty');
         }
         if ($converted) {
-            $ctx->remark('ENCODING', "The file is not in UTF-8; it was read as {$this->encoding}");
+            // the page words it in the language of the user (DetailPage::remarkText())
+            $ctx->remark('ENCODING', $this->encoding);
         }
         yield new Job('csv', $this->grabber($text), []);
     }
