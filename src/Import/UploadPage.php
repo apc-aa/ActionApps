@@ -6,7 +6,9 @@ namespace AA\Import;
 
 use AA\IO\DB\DB_AA;
 use AA\Util\FormToken;
+use AA_Items;
 use Session;
+use zids;
 use Throwable;
 
 /**
@@ -23,6 +25,9 @@ final class UploadPage
 
     /** RunView::outcome() kinds as the kinds of RunView::chipHtml() */
     private const CHIPS = ['ok' => 'ok', 'warn' => 'warn', 'error' => 'bad', 'running' => 'run', 'ended' => 'idle'];
+
+    /** the items of a run whose bins choose the link to the item manager - as many as the page lists */
+    private const BIN_ITEMS = 100;
 
     /** @var ?list<Definition> read once per page */
     private ?array $importers = null;
@@ -315,7 +320,7 @@ final class UploadPage
     }
 
     /**
-     * The result of run $runId: how it went, its counts, the first item errors, the holding bin and
+     * The result of run $runId: how it went, its counts, the first item errors, the bin of its items and
      * the form again. null for anything but an upload run of an import of this slice the user may
      * control - the same for a run that does not exist. While it goes on its due step runs here,
      * with the session closed, and refreshAfter() says when to look again.
@@ -345,11 +350,35 @@ final class UploadPage
         $html .= DetailPage::countsHtml($run, ['read', 'new', 'updated', 'same', 'skipped', 'errors'], ((int) $run->getProperty('started') > 0) ? DetailPage::took($run, $now) : '') . DetailPage::itemErrorsHtml($run->errors(), $runId, true, !Definition::sourceOneStream($def->sourceType()))
             . DetailPage::runItemsHtml($run, $this->slice);
         $more  = [
-            '<a class="btn" href="' . safe(get_admin_url('index.php', ['change_id' => $this->slice, 'Tab2' => '1'])) . '">' . _m('Open the holding bin') . '</a>',
+            $this->binLinkHtml($run),
             '<a class="btn btn-secondary" href="' . safe($this->url(['imp' => $run->definitionId(), 'upload' => '1'])) . '">' . _m('Import another file') . '</a>',
         ];
         // one block: the section paints each of its children as a card of its own
         return DetailPage::section('upload', _m('Import from a file'), '<div class="aa-import-result">' . $html . '<p class="aa-import-next">' . implode(' ', $more) . '</p></div>', false);
+    }
+
+    /** The item manager on the bin the items of $run are in - as the log of item changes names them; the manager
+     *  as it is when they are in more bins, or the log cannot tell (no history, more items than read) */
+    private function binLinkHtml(Run $run): string
+    {
+        $found = $run->storedItems(self::BIN_ITEMS);
+        $bins  = [];
+        foreach ([...$found['new'], ...$found['updated']] as $id) {
+            $item = AA_Items::getItem(new zids($id, 'l'));
+            if ($item?->getSliceID() === $this->slice) {
+                $bins[$item->getBin()] = true;
+            }
+        }
+        $bin = ((count($bins) === 1) && !$found['more']) ? (int) array_key_first($bins) : 0;
+        [$tab, $label] = match ($bin) {
+            \AA_BIN_ACTIVE  => ['Tab1a', _m('Open the active items')],
+            \AA_BIN_PENDING => ['Tab1b', _m('Open the pending items')],
+            \AA_BIN_EXPIRED => ['Tab1c', _m('Open the expired items')],
+            \AA_BIN_HOLDING => ['Tab2', _m('Open the holding bin')],
+            \AA_BIN_TRASH   => ['Tab3', _m('Open the trash')],
+            default         => ['', _m('Open the item manager')],
+        };
+        return '<a class="btn" href="' . safe(get_admin_url('index.php', ['change_id' => $this->slice] + (($tab === '') ? [] : [$tab => '1']))) . '">' . $label . '</a>';
     }
 
     /** the title of the page: the name of the import whose run is shown, else plain Import. HTML */

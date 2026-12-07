@@ -461,7 +461,8 @@ final class UploadPageTest extends TestCase
         foreach (['Read' => 17, 'New items' => 9, 'Updated' => 2, 'Unchanged' => 1, 'Skipped' => 5, 'Item errors' => 0] as $label => $count) {
             $this->assertMatchesRegularExpression('~<dt>' . $label . '</dt><dd>' . $count . '</dd>~', $html, $label);
         }
-        $this->assertStringContainsString('Tab2=1', $html, 'the holding bin');
+        $this->assertStringContainsString('Open the item manager', $html, 'no list of its items tells their bin');
+        $this->assertStringNotContainsString('Tab', $html);
         $this->assertMatchesRegularExpression('~href="[^"]*se_dataimports\.php[^"]*imp=' . self::DEF . '~', $html, 'another file');
         $this->assertNull($page->refreshAfter(), 'nothing goes on');
         $this->assertStringContainsString('aa-import-chip" data-kind="ok"', $html, 'the outcome as a chip');
@@ -481,6 +482,31 @@ final class UploadPageTest extends TestCase
 
         $this->assertStringContainsString('id="aa-import-items-' . $runId . '"><summary>Items of the run (3)</summary>', $html);
         $this->assertStringContainsString('The slice keeps no history of its items', $html);
+    }
+
+    /** the link leads to the bin the items of the run are in; to the manager as it is when they are in more */
+    public function test_resultHtml_linksTheBinOfTheItems(): void
+    {
+        self::definition();
+        $runId = self::upload();
+        self::storedSet($runId, 'state', Run::DONE);
+        self::storedSet($runId, 'counts', '{"read":2,"new":1,"updated":1}');
+        \AA_Slice::getModule(self::SLICE)->historylog = '';
+        [$a, $b] = ['ab000000000000000000000000000001', 'ab000000000000000000000000000002'];
+        self::logStored($runId, $a, 'ITEM_NEW');
+        self::logStored($runId, $b, 'ITEM_UPD');
+
+        foreach (['active' => [1, 1, 'Tab1a=1', 'Open the active items'], 'holding' => [2, 2, 'Tab2=1', 'Open the holding bin'], 'trash' => [3, 3, 'Tab3=1', 'Open the trash'], 'mixed' => [1, 2, '', 'Open the item manager']] as $case => [$binA, $binB, $tab, $label]) {
+            \AA_Items::singleton()->_store(self::item($a, $binA));
+            \AA_Items::singleton()->_store(self::item($b, $binB));
+
+            $html = self::page()->resultHtml($runId, time()) ?? '';
+
+            $this->assertMatchesRegularExpression('~<a class="btn" href="[^"]*index\.php\?[^"]*' . preg_quote($tab, '~') . '[^"]*">' . $label . '</a>~', $html, $case);
+            if ($tab === '') {
+                $this->assertStringNotContainsString('Tab', $html, $case);
+            }
+        }
     }
 
     /** the chip holds the outcome word only; what came after stands beside it, where it may wrap */
@@ -615,6 +641,31 @@ final class UploadPageTest extends TestCase
     {
         $page->afterPost($outcome);
         return $page->outcomeOnceHtml();
+    }
+
+    /** the log row ItemContent::storeItem() writes for an item run $id stored */
+    private static function logStored(string $id, string $item, string $type): void
+    {
+        TableDb::$tables['log'][] = [
+            'id' => count(TableDb::$tables['log'] ?? []) + 1, 'time' => (int) (self::stored($id)['started'] ?? time()) + 1, 'user' => self::USER, 'type' => $type,
+            'selector' => (new \AA_Logentry_Qa(['ident' => $item, 'module' => self::SLICE, 'ip' => '127.0.0.1', 'uri' => 'http/x']))->serializeToString(true),
+            'params' => (new \AA_Logentry_Iu(['mode' => 'update/insert', 'flags' => '', 'context' => 'import:' . $id]))->serializeToString(),
+        ];
+    }
+
+    /** an item of SLICE in bin $status (1 = active: published, not expired) */
+    private static function item(string $id, int $status): \AA_Item
+    {
+        $values = [
+            'short_id........' => hexdec(substr($id, -4)),
+            'unpacked_id.....' => $id,
+            'u_slice_id......' => self::SLICE,
+            'headline........' => 'Item ' . $id,
+            'status_code.....' => $status,
+            'publish_date....' => time() - 3600,
+            'expiry_date.....' => time() + 3600,
+        ];
+        return new \AA_Item(array_map(static fn($v): array => [['value' => $v, 'flag' => 0]], $values), ['_#HEADLINE' => ['fce' => 'f_h', 'param' => 'headline........', 'hlp' => '']]);
     }
 
     /** @return list<string> the ids of the stored runs */
