@@ -1244,7 +1244,7 @@ class ItemContent extends AA_Content
             'invalidatecache' => $flags[0] ?? !$silent,
             'feed'            => $flags[1] ?? !$silent,
             'throw_events'    => $flags[2] ?? !$silent,
-            'allow_last_edit' => ($flags[3] && $silent),
+            'allow_last_edit' => (($flags[3] ?? false) && $silent),
         ];
     }
 

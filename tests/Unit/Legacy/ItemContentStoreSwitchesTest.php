@@ -53,7 +53,7 @@ namespace Tests\Unit\Legacy {
         {
             self::assertSame(
                 ['silent' => false, 'invalidatecache' => true, 'feed' => true, 'throw_events' => true, 'allow_last_edit' => false],
-                self::switches($mode, []),
+                ItemContent::storeSwitches($mode, []),
             );
         }
 
@@ -61,7 +61,7 @@ namespace Tests\Unit\Legacy {
         {
             self::assertSame(
                 ['silent' => true, 'invalidatecache' => false, 'feed' => false, 'throw_events' => false, 'allow_last_edit' => false],
-                self::switches('update_silent', []),
+                ItemContent::storeSwitches('update_silent', []),
             );
         }
 
@@ -102,24 +102,29 @@ namespace Tests\Unit\Legacy {
         {
             self::assertSame(
                 ['silent' => false, 'invalidatecache' => false, 'feed' => true, 'throw_events' => true, 'allow_last_edit' => false],
-                self::switches($mode, [false]),
+                ItemContent::storeSwitches($mode, [false]),
             );
             self::assertSame(
                 ['silent' => true, 'invalidatecache' => true, 'feed' => false, 'throw_events' => false, 'allow_last_edit' => false],
-                self::switches('update_silent', [true]),
+                ItemContent::storeSwitches('update_silent', [true]),
             );
         }
 
-        /** the switches of a call that may warn about a missing flag
-         *  @param array<int, mixed> $flags  @return array<string, mixed> */
-        private static function switches(string $mode, array $flags): array
+        /** the old CSV import passes three flags - no warning about the fourth */
+        public function test_storeSwitches_threeFlags_noWarning(): void
         {
-            set_error_handler(static fn(): bool => true, E_WARNING);
+            $warnings = [];
+            set_error_handler(static function (int $no, string $msg) use (&$warnings): bool {
+                $warnings[] = $msg;
+                return true;
+            });
             try {
-                return ItemContent::storeSwitches($mode, $flags);
+                $switches = ItemContent::storeSwitches('update_silent', [false, false, false]);
             } finally {
                 restore_error_handler();
             }
+            self::assertSame([], $warnings);
+            self::assertFalse($switches['allow_last_edit']);
         }
     }
 }
