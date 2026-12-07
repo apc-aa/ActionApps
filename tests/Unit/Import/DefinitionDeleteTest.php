@@ -148,6 +148,27 @@ final class DefinitionDeleteTest extends TestCase
         $this->assertFileDoesNotExist(ImportFile::dirOf(self::SLICE) . '/' . $name);
     }
 
+    /** no end of a deleted run comes: a run by hand or by an upload that stored items leaves its log row here,
+     *  a finished one or one that stored nothing none */
+    public function test_deleteWithRuns_uploadRunInError_writesItsRow(): void
+    {
+        $def    = self::definition(self::DEF, self::SLICE);
+        $error  = self::importRun(self::DEF, ['trigger' => Run::UPLOAD, 'upload' => self::importFile()]);
+        self::storedSet($error, 'state', Run::ERROR);
+        self::storedSet($error, 'counts', '{"new":2,"updated":1}');
+        $planned = self::importRun(self::DEF, ['trigger' => 'plan:' . str_repeat('7d', 16)]);
+        self::storedSet($planned, 'counts', '{"new":5}');
+        self::importRun(self::DEF);   // stored nothing yet
+        $done = self::importRun(self::DEF);
+        self::storedSet($done, 'state', Run::DONE);
+        self::storedSet($done, 'counts', '{"new":4}');
+
+        $def->deleteWithRuns(AuthGetUid());
+
+        $rows = array_values(array_filter(TableDb::rows('log'), static fn(array $r): bool => $r['type'] === Run::LOG_EVENT));
+        $this->assertSame([['Import_' . self::DEF, 'Importrun:' . self::SLICE . ':custom#:scripted:upload:' . self::USER . ':2:1:0:0:0']], array_map(static fn(array $r): array => [(string) $r['selector'], (string) $r['params']], $rows));
+    }
+
     /** refused: the files stay with the import */
     public function test_deleteWithRuns_refused_keepsTheFiles(): void
     {

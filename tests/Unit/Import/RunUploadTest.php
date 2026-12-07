@@ -10,8 +10,10 @@ use AA\Import\Stream;
 use AA\IO\DB\DB_AA;
 use AA\IO\ImportFile;
 use AA\IO\SourceRefused;
+use AA\Later\ScheduleAaTasks;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
+use Tests\Unit\Central\Package\Fixtures\TableDb;
 use Tests\Unit\Import\Fixtures\RunSteps;
 use Tests\Unit\Import\Fixtures\TestRun;
 
@@ -138,6 +140,102 @@ final class RunUploadTest extends TestCase
 
         $stored = self::stored($run->getId());
         self::assertSame([Run::RUNNING, '1', 'NO_UPLOAD'], [$stored['state'], $stored['failures'], $stored['retry_code'] ?? '']);
+    }
+
+    public function test_close_manualRun_writesOneLogRow(): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 2));
+
+        self::runAll($run->getId());
+
+        self::assertSame(Run::DONE, self::stored($run->getId())['state']);
+        self::assertSame([['Import_' . self::DEF, 'Importrun:' . self::SLICE . ':custom#:scripted:manual:' . self::USER . ':2:0:0:0:0']], self::runRows());
+    }
+
+    public function test_close_uploadRun_writesOneLogRow(): void
+    {
+        $run = $this->uploadRun(self::source(streams: 1, jobs: 1, items: 1));
+
+        self::runAll($run->getId());
+
+        self::assertSame([['Import_' . self::DEF, 'Importrun:' . self::SLICE . ':custom#:scripted:upload:' . self::USER . ':1:0:0:0:0']], self::runRows());
+    }
+
+    /** the queue repeats the close of a run whose process died */
+    public function test_close_twice_writesOneLogRow(): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 1));
+        self::runAll($run->getId());
+
+        (new \ReflectionMethod(Run::class, 'afterClose'))->invoke(TestRun::get($run->getId()), Run::DONE);
+
+        self::assertCount(1, self::runRows());
+    }
+
+    public function test_close_plannedRun_writesNone(): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 1), ['trigger' => 'plan:' . str_repeat('7d', 16)]);
+
+        self::runAll($run->getId());
+
+        self::assertSame(Run::DONE, self::stored($run->getId())['state']);
+        self::assertSame([], self::runRows());
+    }
+
+    public function test_close_dryRun_writesNone(): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 1), ['dry' => '1']);
+
+        self::runAll($run->getId());
+
+        self::assertSame(Run::DONE, self::stored($run->getId())['state']);
+        self::assertSame([], self::runRows());
+    }
+
+    /** the log keeps most rows 40 days; the row of a run by hand is the lasting trace of it */
+    public function test_logCleanup_keepsImportRun(): void
+    {
+        self::assertContains(Run::LOG_EVENT, ScheduleAaTasks::LOG_KEPT);
+    }
+
+    /** a run in error waits to go on; the next upload ends it, and its end writes the row */
+    public function test_close_runInErrorEndedByTheNextUpload_writesItsRow(): void
+    {
+        $source         = self::source(streams: 1, jobs: 1, items: 1);
+        $source->onJobs = static fn(Stream $stream, Context $ctx) => throw new SourceRefused('SOURCE', 'Not a file of the agency');
+        $run            = $this->uploadRun($source);
+        self::runAll($run->getId());
+        self::assertSame([Run::ERROR, 'SOURCE'], self::errorOf($run->getId()));
+        self::storedSet($run->getId(), 'counts', '{"new":3,"errors":1}');
+        self::assertSame([], self::runRows(), 'not while it may go on');
+
+        DB_AA::transaction(static fn() => TestRun::lockForUpdate($run->getId())?->end(AuthGetUid(), 'UPLOAD_START'));
+        while (self::queue()) {
+            self::runOne();
+        }
+
+        self::assertSame([['Import_' . self::DEF, 'Importrun:' . self::SLICE . ':custom#:scripted:upload:' . self::USER . ':3:0:0:0:1']], self::runRows());
+    }
+
+    /** log.params has 128 bytes: a long user name gives up its tail, the counts stay */
+    public function test_close_longUser_rowFitsTheColumn(): void
+    {
+        $run = self::startRun(self::source(streams: 1, jobs: 1, items: 1), ['user' => 'uid=' . str_repeat('x', 150) . ',ou=People']);
+
+        self::runAll($run->getId());
+
+        $params = self::runRows()[0][1] ?? '';
+        self::assertLessThanOrEqual(128, strlen($params));
+        self::assertStringEndsWith(':1:0:0:0:0', $params);
+    }
+
+    /** @return list<array{string, string}> selector and params of the log rows of runs that ended */
+    private static function runRows(): array
+    {
+        return array_values(array_map(
+            static fn(array $r): array => [(string) $r['selector'], (string) $r['params']],
+            array_filter(TableDb::rows('log'), static fn(array $r): bool => $r['type'] === Run::LOG_EVENT),
+        ));
     }
 
     private function uploadRun(\Tests\Unit\Import\Fixtures\ScriptedSource $source): TestRun

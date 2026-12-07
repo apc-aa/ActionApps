@@ -851,6 +851,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
      */
     public static function deleteRecordsOf(string $id): array
     {
+        Run::logDeleted($id);
         $runs    = Run::deleteOfSubject($id);
         $records = (int) StreamState::deleteFor($id) + (int) Catalog::deleteFor($id);
         // the safety row of a finished run's final phase - the core cancels only the steps of unfinished runs

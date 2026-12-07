@@ -89,6 +89,7 @@ SECURITY        protection                      on|off                         /
 EXPR_SIGN       refused|allowed:parameter:page                                 // a form sent an unsigned AA expression in ret_code/ok_url, once a day (AA\Security\SignedExpression, LogOnce)
 IMPORT_ERR      Import_{definition_id}          #id Class file:line            // an import failure outside a queue step; never the message - it may carry a secret (AA\Import\Definition::logError())
 IMPORT_BL       Import_{definition_id}          #id run_id user                // a baseline of an import started: versions recorded without importing (AA\Import\Service::start())
+IMPORT_RUN      Import_{definition_id}          Importrun:slice:source:trigger:user:new:updated:same:skipped:errors  // an import run started by hand or by an upload finished or ended, or was deleted in error having stored items; kept past the log cleanup (AA\Import\Run::afterClose())
 ISDS_REG        download                        AA_ID                          // an attempt to download the register of data boxes - the next one waits 10 minutes (AA\Isds\Registry\Sync::download())
 ISDS_REG        look|read|download|write: message  slice_id                    // the register of data boxes could not be looked at, read or downloaded, or writing its boxes stopped; the page tells the editor only that, the message may name a server path - once a day (AA\Isds\Registry\Page, Sync::fixBox(), LogOnce)
 ISDS_REG        fixbox:item_id                  uid:old box:new box            // the data box of a recipient taken from the register by the user on the page of a mass sending - only one the register offers for sure; the old box as the item had it, without control characters, at most 32 bytes as logged; none when the item had the box already (AA\Isds\Actions, Registry\Sync::fixBox())
@@ -1232,6 +1233,49 @@ class AA_Logentry_Csv extends AA_Logentry
             'processed' => new AA_Property('processed', _m('Processed'), 'int'),
             'stored'    => new AA_Property('stored', _m('Stored'), 'int'),
             'error'     => new AA_Property('error', _m('Errors'), 'int'),
+        ];
+    }
+}
+
+/** IMPORT_RUN params - the counts of an import run started by hand or by an upload (AA\Import\Run). The
+ *  user and the source type give up their tail to fit PARAMS_MAX; the counts never do. */
+class AA_Logentry_Importrun extends AA_Logentry
+{
+    public string $slice   = '';
+    public string $source  = '';
+    public string $trigger = '';
+    public string $user    = '';
+    // text, as the log page reads them back from the row
+    public string $new     = '0';
+    public string $updated = '0';
+    public string $same    = '0';
+    public string $skipped = '0';
+    public string $errors  = '0';
+
+    /** @param array{new: int, updated: int, same: int, skipped: int, errors: int} $counts */
+    public static function make(string $slice, string $source, string $trigger, string $user, array $counts): self
+    {
+        $values = ['slice' => $slice, 'source' => $source, 'trigger' => $trigger, 'user' => $user];
+        foreach (['new', 'updated', 'same', 'skipped', 'errors'] as $count) {
+            $values[$count] = (string) (int) ($counts[$count] ?? 0);
+        }
+        $entry = new self($values);
+        $entry->trimToFit(['user', 'source'], self::PARAMS_MAX);
+        return $entry;
+    }
+
+    public static function getClassProperties(): array
+    {
+        return [
+            'slice'   => new AA_Property('slice', _m('Slice'), 'string'),
+            'source'  => new AA_Property('source', _m('Source'), 'string'),
+            'trigger' => new AA_Property('trigger', _m('Started by'), 'string'),
+            'user'    => new AA_Property('user', _m('User'), 'string'),
+            'new'     => new AA_Property('new', _m('New'), 'int'),
+            'updated' => new AA_Property('updated', _m('Updated'), 'int'),
+            'same'    => new AA_Property('same', _m('Unchanged'), 'int'),
+            'skipped' => new AA_Property('skipped', _m('Skipped'), 'int'),
+            'errors'  => new AA_Property('errors', _m('Errors'), 'int'),
         ];
     }
 }

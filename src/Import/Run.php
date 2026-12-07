@@ -6,6 +6,7 @@ namespace AA\Import;
 
 use AA;
 use AA\Http\TransportException;
+use AA\IO\DB\DB_AA;
 use AA\IO\DB\TransactionFailed;
 use AA\IO\Grabber\AbstractGrabber;
 use AA\IO\ImportFile;
@@ -23,6 +24,7 @@ use AA\Later\BatchStepResult;
 use AA\Later\Toexecute;
 use AA_Item;
 use AA_Log;
+use AA_Logentry_Importrun;
 use AA_Mysqlauth_Maintain;
 use AA_Property;
 use AA_Value;
@@ -98,6 +100,12 @@ class Run extends BatchRun
     /** the trigger of a run fed by an uploaded file (Service::startUpload()) */
     public const UPLOAD = 'upload';
 
+    /** the AA log type of the end of an import started by hand or by an upload - kept past the log cleanup */
+    public const LOG_EVENT = 'IMPORT_RUN';
+
+    /** the triggers whose runs leave a log row: the import's own runs are traced by their schedule */
+    private const LOGGED_TRIGGERS = ['manual', self::UPLOAD];
+
     /** the run's error code when the database refused to commit what a job stored - not the source's fault */
     public const COMMIT = 'COMMIT';
 
@@ -148,6 +156,8 @@ class Run extends BatchRun
      *  the queue; '' for a run from before it was counted. A lower bound: a step that died, rolled back
      *  or threw adds nothing, nor do onRetriesExhausted() and the final phase. */
     protected $work_ms = '';
+    /** '1' = its row is in the log (LOG_EVENT): the end of a run may come more than once */
+    protected $logged = '';
 
     /** @var array<string, int> what the step counted so far */
     private array $tally = self::COUNTS;
@@ -183,7 +193,7 @@ class Run extends BatchRun
     public static function getClassProperties(): array
     {
         $props = parent::getClassProperties();
-        foreach (['mode', 'dry', 'limit', 'snapshot', 'stream_keys', 'streams_chosen', 'trigger', 'upload', 'errors', 'samples', 'pairs', 'check', 'collisions', 'replaced', 'empty_keys', 'remarks', 'work_ms'] as $id) {
+        foreach (['mode', 'dry', 'limit', 'snapshot', 'stream_keys', 'streams_chosen', 'trigger', 'upload', 'errors', 'samples', 'pairs', 'check', 'collisions', 'replaced', 'empty_keys', 'remarks', 'work_ms', 'logged'] as $id) {
             $props[$id] = new AA_Property($id, $id, 'text', false, true, 'text');
         }
         return $props;
@@ -637,6 +647,49 @@ class Run extends BatchRun
         }
         if ((string) $this->upload !== '') {
             ImportFile::delete(ImportFile::dirOf($this->targetSlice()), (string) $this->upload);
+        }
+        if ($this->logsItsEnd()) {
+            $id = (string) $this->getId();
+            DB_AA::transaction(static fn() => static::lockForUpdate($id)?->writeLogRow());
+        }
+    }
+
+    /** an import started by hand or by an upload - what it did is kept in the log */
+    private function logsItsEnd(): bool
+    {
+        return $this->storesItems() && in_array((string) $this->trigger, self::LOGGED_TRIGGERS, true);
+    }
+
+    /** The log row of the run, once: marked under the run's lock in the transaction that writes the row.
+     *  Only on an instance of lockForUpdate(). */
+    private function writeLogRow(): void
+    {
+        if ((string) $this->logged === '1') {
+            return;
+        }
+        $this->logged = '1';
+        $this->update(['logged']);
+        $source = (string) ($this->snapshot()['source'] ?? '');
+        AA_Log::write(self::LOG_EVENT, 'Import_' . $this->definitionId(), AA_Logentry_Importrun::make($this->targetSlice(), $source, (string) $this->trigger, (string) $this->user, $this->counts()));
+    }
+
+    /** The log rows no end will write: runs of definition $id that are being deleted, started by hand or
+     *  by an upload, that stored items - unfinished, or ended with their close still waiting. In the
+     *  caller's transaction, before the runs go. */
+    public static function logDeleted(string $id): void
+    {
+        foreach (self::recordsOfSubject($id, ['trigger', 'mode', 'dry', 'state', 'logged', 'counts']) as $runId => $r) {
+            $counts = self::countsOf($r['counts'] ?? '');
+            if (
+                (($r['logged'] ?? '') === '1') || !in_array($r['trigger'] ?? '', self::LOGGED_TRIGGERS, true)
+                || !self::stores($r['mode'] ?? '', ($r['dry'] ?? '') === '1') || (($counts['new'] + $counts['updated']) === 0)
+            ) {
+                continue;
+            }
+            $run = self::lockForUpdate((string) $runId);
+            if (($run !== null) && (in_array($run->state(), [self::RUNNING, self::ERROR], true) || (($run->state() === self::ENDED) && $run->closeWaits()))) {
+                $run->writeLogRow();
+            }
         }
     }
 
