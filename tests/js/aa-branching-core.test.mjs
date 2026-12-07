@@ -164,6 +164,21 @@ test('rereadCode: a branching on the line of the one before stays code', () => {
     assert.equal(seq.length, 3);
 });
 
+test('rereadCode: a branching typed inside an expression opened in another block stays code', () => {
+    const seq = readSeq('a\n{ifset:y:Y}\nb', scan, catalog);
+    setCode(seq[0], 'a{item:1:\n');
+    setCode(seq[2], '\n{ifset:x:X}\n}b');
+    assert.equal(rereadCode(seq, 2, scan, catalog), false);
+    assert.equal(seq.length, 3);
+});
+
+test('rereadCode: a branching typed inside text braces opened in another block becomes a node', () => {
+    const seq = readSeq('.a {\n{ifset:y:Y}\n}', scan, catalog);
+    setCode(seq[2], '\n{ifset:x:X}\n}');
+    assert.equal(rereadCode(seq, 2, scan, catalog), true);
+    assert.deepEqual(short(seq), ['.a {\n', { if: [{ ifset: ['y'], seq: ['Y'] }] }, '\n', { if: [{ ifset: ['x'], seq: ['X'] }] }, '\n}']);
+});
+
 const braces = [
     ['a clean text', 'abc\n{ifset:a:{b}}\n', []],
     ['an extra }', 'a}b', [{ where: 'code', path: [0], line: 1, kind: 'extra', count: 1 }]],

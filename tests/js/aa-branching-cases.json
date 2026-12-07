@@ -176,6 +176,24 @@
             "text": "{IFSET:a:b:{IfEq:c:d:e}}",
             "tree": ["", {"if": [{"ifset": ["a"], "seq": ["b"]}, {"ifeq": ["c", "d"], "seq": ["e"]}]}, ""],
             "output": "b"
+        },
+        {
+            "name": "a condition with the unquoted output of {dequote} is code: its colons split the command",
+            "text": "{ifset:{dequote:{-a:b}}:A:B}",
+            "tree": ["{ifset:{dequote:{-a:b}}:A:B}"],
+            "output": "b"
+        },
+        {
+            "name": "a branch with {dequote} outside braces is code",
+            "text": "{ifset:x:{dequote:{-a:b}}:B}",
+            "tree": ["{ifset:x:{dequote:{-a:b}}:B}"],
+            "output": "a"
+        },
+        {
+            "name": "{dequote} in a wrapped branch is a branching",
+            "text": "{ifset:x:{-{dequote:{-a:b}}}:B}",
+            "tree": ["", {"if": [{"ifset": ["x"], "seq": ["{dequote:{-a:b}}"]}, {"else": ["B"]}]}, ""],
+            "output": "a:b"
         }
     ],
     "write": [
@@ -364,7 +382,7 @@
             "text": "{ifset:a:A:B}",
             "edits": [{"code": [1, 0, 0], "text": "x}y"}],
             "after": "{ifset:a:x}y:B}",
-            "problems": [{"where": "body", "path": [1, 0], "line": 1, "kind": "extra", "count": 1}, {"where": "body", "path": [1, 0], "line": 1, "kind": "resplit", "count": 1}]
+            "problems": [{"where": "body", "path": [1, 0], "line": 1, "kind": "extra", "count": 1}]
         },
         {
             "name": "options added by + option are one command",
@@ -575,14 +593,114 @@
             "text": "{ifset:a:b}",
             "edits": [{"param": [1, 0, 0], "value": "{x"}],
             "after": "{ifset:{x:b}",
-            "problems": [{"where": "param", "path": [1, 0, 0], "line": 1, "kind": "missing", "count": 1}, {"where": "param", "path": [1, 0, 0], "line": 1, "kind": "resplit", "count": 1}]
+            "problems": [{"where": "param", "path": [1, 0, 0], "line": 1, "kind": "missing", "count": 1}]
         },
         {
             "name": "a changed branch with an unpaired brace is reported on its line",
             "text": "{ifset:a:A:B}",
             "edits": [{"code": [1, 0, 0], "text": "x\n{y"}],
             "after": "{ifset:a:x\n{y:B}",
-            "problems": [{"where": "body", "path": [1, 0], "line": 2, "kind": "missing", "count": 1}, {"where": "body", "path": [1, 0], "line": 1, "kind": "resplit", "count": 1}]
+            "problems": [{"where": "body", "path": [1, 0], "line": 2, "kind": "missing", "count": 1}]
+        },
+        {
+            "name": "deleting the first option of a command in an else, the next one keeps its white space and spelling",
+            "text": "{ifset::A:\n{IfEq:x:1:B:x:C}\n}",
+            "edits": [{"remove": [1, 1]}],
+            "after": "{ifset::A:\n{IfEq:x:x:C}\n}",
+            "output": "\nC\n"
+        },
+        {
+            "name": "undo of a deleted first option, then another head of the next option",
+            "text": "{ifset::A:\n{IfEq:x:1:B:x:C}\n}",
+            "edits": [{"remove": [1, 1]}, {"restore": [1]}, {"param": [1, 2, 0], "value": "y"}],
+            "after": "{ifset::A:\n{IfEq:x:1:B:{ifeq:y:x:C}}\n}"
+        },
+        {
+            "name": "deleting the first option, the next one of another command keeps the white space, not the name",
+            "text": "{ifset::A:\n{IfEq:x:1:B:x:C}\n}",
+            "edits": [{"command": [1, 2], "cmd": "ifin"}, {"remove": [1, 1]}],
+            "after": "{ifset::A:\n{ifin:::C}\n}"
+        },
+        {
+            "name": "a branching read from the text, code glued to it is reported",
+            "text": "a\n{ifset:x:X}\nb",
+            "edits": [{"code": [0], "text": "a"}],
+            "after": "a{ifset:x:X}\nb",
+            "problems": [{"where": "code", "path": [0], "line": 1, "kind": "resplit", "count": 1}]
+        },
+        {
+            "name": "a branching in a branch, code glued to it is reported",
+            "text": "{ifset:a:\n{ifset:x:X}\n:B}",
+            "edits": [{"code": [1, 0, 2], "text": "y"}],
+            "after": "{ifset:a:\n{ifset:x:X}y:B}",
+            "problems": [{"where": "body", "path": [1, 0], "line": 2, "kind": "resplit", "count": 1}]
+        },
+        {
+            "name": "code that encloses a branching in an expression is reported",
+            "text": "a\n{ifset:x:X}\nb",
+            "edits": [{"code": [0], "text": "a{item:1:\n"}, {"code": [2], "text": "\n}b"}],
+            "after": "a{item:1:\n{ifset:x:X}\n}b",
+            "problems": [{"where": "code", "path": [0], "line": 2, "kind": "resplit", "count": 1}]
+        },
+        {
+            "name": "a condition changed to unquoted output is reported",
+            "text": "{ifset:a:A:B}",
+            "edits": [{"param": [1, 0, 0], "value": "{dequote:{-a:b}}"}],
+            "after": "{ifset:{dequote:{-a:b}}:A:B}",
+            "output": "b",
+            "problems": [{"where": "param", "path": [1, 0, 0], "line": 1, "kind": "resplit", "count": 1}]
+        },
+        {
+            "name": "an untouched branch ending with # is wrapped once a separator follows it",
+            "text": "{ifset:a:b#}",
+            "edits": [{"else": [1]}, {"code": [1, "else", 0], "text": "C"}],
+            "after": "{ifset:a:{-b#}:C}",
+            "output": "b#",
+            "bare": {"text": "{ifset:a:b#:C}", "output": "b:C"}
+        },
+        {
+            "name": "a branch ending with tp before a branch starting with // is reported: no wrap keeps that separator",
+            "text": "{ifset:a:http}",
+            "edits": [{"else": [1]}, {"code": [1, "else", 0], "text": "//x"}],
+            "after": "{ifset:a:http://x}",
+            "output": "http://x",
+            "problems": [{"where": "body", "path": [1, 0], "line": 1, "kind": "resplit", "count": 1}]
+        },
+        {
+            "name": "a branch starting with // after a parameter ending with tp is reported",
+            "text": "{ifeq:http:http:A}",
+            "edits": [{"code": [1, 0, 0], "text": "//y"}],
+            "after": "{ifeq:http:http://y}",
+            "output": "http://y",
+            "problems": [{"where": "body", "path": [1, 0], "line": 1, "kind": "resplit", "count": 1}]
+        },
+        {
+            "name": "a name keeps no braces and no line ends",
+            "text": "{ifset:a:A}",
+            "edits": [{"name": [1, 0], "value": "a}b{\nc"}],
+            "after": "{ifset:a:{# abc}A}",
+            "output": "A"
+        },
+        {
+            "name": "a removed name before another comment changes no branch",
+            "text": "{ifset:a:{# first}{# other}\nA:B}",
+            "edits": [{"name": [1, 0], "value": ""}],
+            "after": "{ifset:a:{# other}\nA:B}",
+            "output": "\nA"
+        },
+        {
+            "name": "an else typed as one branching is the next variant, reported as nothing",
+            "text": "{ifset:a:A:B}",
+            "edits": [{"code": [1, "else", 0], "text": "{ifset:b:C}"}],
+            "after": "{ifset:a:A:{ifset:b:C}}",
+            "output": "A"
+        },
+        {
+            "name": "a wrapped else with one branching stays an else",
+            "text": "{ifset:a:A:{-{ifset:b:B}}}",
+            "edits": [{"code": [1, 0, 0], "text": "X"}],
+            "after": "{ifset:a:X:{-{ifset:b:B}}}",
+            "output": "X"
         }
     ]
 }

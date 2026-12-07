@@ -95,8 +95,29 @@ function aloneOnLines(text, span) {
         && LINE_SPACE.test(text.slice(span.to, (end < 0) ? text.length : end));
 }
 
-/** the branching command of the span with its parameters, null when it is none or its count does not fit */
-function commandOf(text, span, commands) {
+// The engine leaves the output of these unquoted, so colons in it would split the parameters (the same test as
+// expandCondition() in include/stringexpand.php).
+const UNQUOTED = /^\{(?:_:|dequote:|mlx_view)/;
+
+/** a {_:...}, {dequote:...} or {mlx_view...} outside braces of the text, as bare() read it */
+function unquotedIn(read, text) {
+    let end = 0;
+    for (const span of read?.spans ?? []) {
+        if (span.from >= end) {   // outside braces
+            end = span.to;
+            if (UNQUOTED.test(text.slice(span.from, span.to))) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+/**
+ * The branching command of the span with its parameters, null when it is none, its count does not fit or a parameter
+ * prints unquoted output - the engine would split it by the colons of that output.
+ */
+function commandOf(text, span, scan, commands) {
     if ((span?.kind !== 'expr') || !span.name) {
         return null;
     }
@@ -114,11 +135,14 @@ function commandOf(text, span, commands) {
         : ((params.length === head + 1) || (params.length === head + 2));
     // a command without a group has a single option: its text, then the else
     const options = shape.option ? Math.floor((params.length - head) / group) : 1;
-    return fits ? { cmd: written.toLowerCase(), written, head, group, options, params } : null;
+    if (!fits || params.some((par) => par.includes('{') && unquotedIn(bare(par, scan), par))) {
+        return null;
+    }
+    return { cmd: written.toLowerCase(), written, head, group, options, params };
 }
 
 function branchingOf(text, span, byFrom, scan, commands) {
-    let command = commandOf(text, span, commands);
+    let command = commandOf(text, span, scan, commands);
     if (!command) {
         return null;
     }
@@ -151,7 +175,7 @@ function branchingOf(text, span, byFrom, scan, commands) {
         const inner = els.trim();
         const from = span.to - 1 - els.length + lead;
         const next = byFrom.get(from);
-        command = (next?.to === from + inner.length) ? commandOf(text, next, commands) : null;
+        command = (next?.to === from + inner.length) ? commandOf(text, next, scan, commands) : null;
         if (!command) {
             branching.els = bodyOf(els, scan, commands);
             break;
@@ -234,10 +258,6 @@ function quote(text, scan) {
     return out;
 }
 
-// The engine leaves the output of these unquoted, so colons in it would split a bare branch (the same test as
-// expandCondition() in include/stringexpand.php).
-const UNQUOTED = /^\{(?:_:|dequote:|mlx_view)/;
-
 /**
  * Whether a branch must be written as {-...}: bare, the engine would split it or run it otherwise. That is when it
  * has a separator outside braces, a {_:...}, {dequote:...} or {mlx_view...} outside braces, ends with "#" (it would
@@ -251,19 +271,7 @@ export function needsWrap(text, scan) {
     if (!read) {
         return false;
     }
-    if (read.seps.length || (unquote(text, scan) !== text)) {
-        return true;
-    }
-    let end = 0;
-    for (const span of read.spans) {
-        if (span.from >= end) {   // outside braces
-            end = span.to;
-            if (UNQUOTED.test(text.slice(span.from, span.to))) {
-                return true;
-            }
-        }
-    }
-    return text.endsWith('#');
+    return !!read.seps.length || (unquote(text, scan) !== text) || unquotedIn(read, text) || text.endsWith('#');
 }
 
 /** @param {Variant} variant @param {number} index of pars @param {string} value as the editor shows it */
@@ -278,7 +286,8 @@ export function setCode(code, text) {
 
 /** @param {Body} body @param {string} name '' for none */
 export function setName(body, name) {
-    body.name = String(name).trim();
+    // the reader takes no braces or line ends in a name
+    body.name = String(name).replace(/[{}\n]/g, '').trim();
 }
 
 /** the parameter names of a branching command, head first; group - it has options */
@@ -335,7 +344,7 @@ export function addElse(branching) {
 }
 
 /**
- * @typedef {{index: (number|'else'), body: Body, promoted: ?Variant}} Removed what restore() puts back
+ * @typedef {{index: (number|'else'), body: Body, promoted: ?Variant, was: ?object}} Removed what restore() puts back
  * @param {Branching} branching
  * @param {number|'else'} index of the variant
  * @returns {Removed}
@@ -351,10 +360,15 @@ export function removeAt(branching, index) {
     // the options of a deleted command stay a command of their own: joined to a command before with the same head,
     // they would print the same, but the text would change more than the user did
     const promoted = (body.own && next && !next.own) ? next : null;
+    let was = null;
     if (promoted) {
+        // it starts the command where the deleted one stood: with its white space, and its spelling when the same
         promoted.own = true;
+        was = { cmd: promoted.src.cmd, around: promoted.src.around };
+        promoted.src.around = body.src.around;
+        promoted.src.cmd = (body.cmd === promoted.cmd) ? body.src.cmd : undefined;
     }
-    return { index, body, promoted };
+    return { index, body, promoted, was };
 }
 
 /** @param {Branching} branching @param {Removed} removed undoes removeAt() */
@@ -365,6 +379,7 @@ export function restore(branching, removed) {
     }
     if (removed.promoted) {
         removed.promoted.own = false;
+        Object.assign(removed.promoted.src, removed.was);
     }
     branching.variants.splice(Math.min(removed.index, branching.variants.length), 0, removed.body);
 }
@@ -412,17 +427,40 @@ export function insertBranching(seq, at, cmd, commands) {
  * @returns {boolean} some branching was found
  */
 export function rereadCode(seq, index, scan, commands) {
-    // a branching next to the block ends or starts the line of its edge - the stand-in keeps that line not empty
-    const before = (index > 0) ? '.' : '';
-    const after = (index < seq.length - 1) ? '.' : '';
-    const read = readSeq(before + seq[index].text + after, scan, commands);
-    if (read.length === 1) {
+    // read with the whole level: a branching next to the block may share a line with it, an expression opened in
+    // another block may enclose it
+    const marks = [];
+    const text = writeIn(seq, { scan, marks }, []);
+    const from = marks.find((mark) => (mark.kind === 'code') && !mark.path.length && (mark.index === index)).at;
+    const block = seq[index].text;
+    const found = placed(readSeq(text, scan, commands))
+        .filter((b) => (b.from >= from) && (b.to <= from + block.length));
+    if (!found.length) {
         return false;
     }
-    read[0].text = read[0].text.slice(before.length);
-    read.at(-1).text = read.at(-1).text.slice(0, read.at(-1).text.length - after.length);
+    const read = [];
+    let at = 0;
+    for (const b of found) {
+        read.push(code(block.slice(at, b.from - from)), b.node);
+        at = b.to - from;
+    }
+    read.push(code(block.slice(at)));
     seq.splice(index, 1, ...read);
     return true;
+}
+
+/** the branchings of a seq as read, with where they stand in its text */
+function placed(seq) {
+    const out = [];
+    let at = 0;
+    for (const node of seq) {
+        const length = (node.k === 'code') ? node.text.length : node.src.length;
+        if (node.k === 'if') {
+            out.push({ node, from: at, to: at + length });
+        }
+        at += length;
+    }
+    return out;
 }
 
 /**
@@ -440,7 +478,9 @@ export function writeSeq(seq, scan = null) {
  * What the user should fix; the text is written all the same, nothing is repaired or dropped.
  * extra / missing - braces that do not pair: in a parameter, in a branch or in the code between branchings; count of
  * them, line of the first one. resplit - a changed branching reads back otherwise (a parameter ending with "#" joins
- * the next one...); line of the branching.
+ * the next one...), or a branching is no longer one where it stands (code on its line, an expression around it -
+ * reported as the code or the branch it stands in); line of the branching. A branching broken by braces is reported
+ * by the braces only.
  * @param {Seq} seq
  * @param {function} scan the lexer
  * @param {Map<string, object>} commands the catalog
@@ -451,7 +491,9 @@ export function writeSeq(seq, scan = null) {
  */
 export function problems(seq, scan, commands) {
     const marks = [];
-    const text = writeIn(seq, { scan, marks }, []);
+    const bodies = new Map();   // branch -> the text it was written as
+    const text = writeIn(seq, { scan, marks, bodies }, []);
+    const raw = (body) => bodies.get(body) ?? writeBody(body, { scan, marks: null }, []);
     const lineAt = (at) => text.slice(0, at).split('\n').length;
     const found = [];
     const braces = (pieces, where, path) => {
@@ -480,14 +522,38 @@ export function problems(seq, scan, commands) {
         const path = pieces[0].path;
         braces(pieces, path.length ? 'body' : 'code', path.length ? path : null);
     }
+    const reported = (path) => found.some((f) => path.every((step, k) => f.path[k] === step));
     for (const { kind, branching, path, at, written } of marks) {
-        if ((kind !== 'if') || (written === branching.src)) {
+        if ((kind !== 'if') || (written === branching.src) || reported(path)) {
             continue;
         }
         const back = readSeq(written, scan, commands);
-        const part = differs(branching, ((back.length === 3) && (back[1].k === 'if')) ? back[1] : null, scan);
+        const read = ((back.length === 3) && (back[1].k === 'if')) ? back[1] : null;
+        const part = differs(branching, read, scan, commands, raw);
         if (part) {
             found.push({ where: part.where, path: [...path, ...part.path], line: lineAt(at), kind: 'resplit', count: 1 });
+        }
+    }
+    // each branching must still read as one where it stands in its level
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const bracesAt = (path) => found.some((f) => (f.kind !== 'resplit')
+        && (path.length ? ((f.where === 'body') && same(f.path, path)) : (f.where === 'code')));
+    for (const { kind, path, at, text: level, nodes } of marks) {
+        if ((kind !== 'level') || bracesAt(path)) {
+            continue;
+        }
+        const read = new Set(placed(readSeq(level, scan, commands)).map((b) => `${b.from}:${b.to}`));
+        for (const { i, from, to } of nodes) {
+            if (read.has(`${from}:${to}`) || reported([...path, i])) {
+                continue;
+            }
+            // the code block that shares its line, else the one before - the expression around it opens there
+            const start = level.lastIndexOf('\n', from - 1) + 1;
+            const end = level.indexOf('\n', to);
+            const after = LINE_SPACE.test(level.slice(start, from))
+                && !LINE_SPACE.test(level.slice(to, (end < 0) ? level.length : end));
+            const where = path.length ? { where: 'body', path } : { where: 'code', path: [after ? i + 1 : i - 1] };
+            found.push({ ...where, line: lineAt(at + from), kind: 'resplit', count: 1 });
         }
     }
     return found;
@@ -505,41 +571,62 @@ function unpaired(text, scan) {
     return out;
 }
 
-/** the first part of the branching that the text read back has otherwise */
-function differs(branching, back, scan) {
-    const { variants: mine, els, elsPath } = chain(branching, scan, []);
-    const variants = back?.variants ?? [];
-    const sameBody = (a, b) => (a.name === b.name) && (writeSeq(a.seq, scan) === writeSeq(b.seq));
-    for (const [n, { v, path }] of mine.entries()) {
-        const w = variants[n];
+/**
+ * The first part of the branching that the text read back has otherwise. Branches are compared as written: one that
+ * reads back with another name or another {-...} prints the same.
+ */
+function differs(branching, back, scan, commands, raw) {
+    const { variants: mine, els, elsPath } = chain(branching, scan, commands, raw, []);
+    const theirs = back ? chain(back, scan, commands, raw, []) : { variants: [], els: null };
+    const sameBody = (a, b) => raw(a) === b.src.text;
+    for (const [n, { v, path, loose }] of mine.entries()) {
+        const w = theirs.variants[n]?.v;
         if (!w) {
             return firstChanged(mine.slice(n), elsPath, scan);   // it read back as code or with fewer variants
         }
         const k = v.pars.findIndex((par, j) => par !== w.pars[j]);
         if ((w.cmd !== v.cmd) || (k >= 0) || (w.pars.length !== v.pars.length)) {
-            return { where: 'param', path: [...path, Math.max(k, 0)] };
+            return loose ? { where: 'body', path } : { where: 'param', path: [...path, Math.max(k, 0)] };
         }
         if (!sameBody(v, w)) {
             return { where: 'body', path };
         }
     }
-    const same = (variants.length === mine.length) && (!back?.els === !els) && (!els || sameBody(els, back.els));
+    const same = (theirs.variants.length === mine.length) && (!theirs.els === !els)
+        && (!els || sameBody(els, theirs.els));
     return same ? null : { where: 'body', path: elsPath };
 }
 
 /**
- * The variants written, each with its path from the branching, and the else. An else that is just one more branching
- * reads back as further variants of this one - the engine prints the same - so its variants continue the list.
+ * The variants written, each with its path from the branching, and the else; raw - the text a branch was written as.
+ * An else written as just one more branching reads back as further variants of this one - the engine prints the
+ * same - so its variants continue the list. An else typed as code is read for that (loose: its variants have the
+ * path of the else).
  */
-function chain(branching, scan, at) {
-    const variants = written(branching, scan).map((i) => ({ v: branching.variants[i], path: [...at, i] }));
-    const els = writesBody(branching.els, scan) ? branching.els : null;
-    const [before, inner, after] = els?.seq ?? [];
-    if (els && !els.name && (els.seq.length === 3) && !before.text.trim() && !after.text.trim() && written(inner, scan).length) {
-        const rest = chain(inner, scan, [...at, 'else', 1]);
+function chain(branching, scan, commands, raw, at, loose = null) {
+    const variants = written(branching, scan)
+        .map((i) => ({ v: branching.variants[i], path: loose ?? [...at, i], loose }));
+    const els = writtenElse(branching, scan);
+    const inner = els && soleBranching(els, raw(els), scan, commands);
+    if (inner) {
+        const tree = (inner === els.seq[1]);
+        const rest = chain(inner, scan, commands, raw, [...at, 'else', 1], tree ? loose : (loose ?? [...at, 'else']));
         return { ...rest, variants: [...variants, ...rest.variants] };
     }
-    return { variants, els, elsPath: [...at, 'else'] };
+    return { variants, els, elsPath: loose ?? [...at, 'else'] };
+}
+
+const writtenElse = (branching, scan) => (writesBody(branching.els, scan) ? branching.els : null);
+
+/** the branching an else is when it is written as one command alone - the reader takes that for the next variant */
+function soleBranching(els, text, scan, commands) {
+    const read = readSeq(text, scan, commands);
+    if ((read.length !== 3) || read[0].text.trim() || read[2].text.trim()) {
+        return null;
+    }
+    const [before, inner, after] = els.seq;
+    const tree = (els.seq.length === 3) && (inner.k === 'if') && !before.text.trim() && !after.text.trim();
+    return tree ? inner : read[1];
 }
 
 /** the first piece written anew among the variants */
@@ -588,6 +675,7 @@ function lexer(ctx) {
 function writeIn(seq, ctx, path) {
     let out = '';
     let alone = false;   // a new branching was written: it must end its line, it would be read back as code otherwise
+    const nodes = [];    // the branchings written, where they stand in the text of this level
     seq.forEach((node, i) => {
         if (node.k === 'code') {
             if (alone && /^[ \t]*[^ \t\n]/.test(node.text)) {
@@ -607,10 +695,14 @@ function writeIn(seq, ctx, path) {
         alone = fresh || (plain && alone && /^[ \t]*$/.test(text));
         if (!plain) {
             ctx.marks?.push({ kind: 'if', branching: node, path: [...path, i], at: out.length, written: text });
+            nodes.push({ i, from: out.length, to: out.length + text.length });
         }
         adopt(ctx, inner, out.length);
         out += text;
     });
+    if (nodes.length) {
+        ctx.marks?.push({ kind: 'level', path, at: 0, text: out, nodes });
+    }
     return out;
 }
 
@@ -639,21 +731,21 @@ function writeBranching(branching, ctx, path) {
             groups.push([i]);
         }
     });
-    let out = '';
-    let sep = '';
-    const put = (v, i, k) => {
-        const text = writeParam(v, k, ctx);
-        out += sep;
-        ctx.marks?.push({ kind: 'param', path: [...path, i, k], at: out.length, text });
-        out += text;
-        sep = ':';
+    // the text in order: the strings of the commands and the pieces - parameters and branches - with ":" between
+    const items = [];
+    const piece = (item) => {
+        if (typeof items.at(-1) === 'object') {
+            items.push(':');
+        }
+        items.push(item);
     };
+    const put = (v, i, k) => piece({ text: writeParam(v, k, ctx), path: [...path, i, k] });
     const putBody = (body, key) => {
-        out += sep;
-        const inner = nested(ctx);
-        const text = writeBody(body, inner, [...path, key]);
-        adopt(ctx, inner, out.length);
-        out += text;
+        const write = (wrap) => {
+            const inner = nested(ctx);
+            return { text: writeBody(body, inner, [...path, key], wrap), inner };
+        };
+        piece({ ...write(false), write, body });
     };
     // each next command stands in the else branch of the one before, with the white space it had around there
     const after = [];
@@ -661,22 +753,51 @@ function writeBranching(branching, ctx, path) {
         const first = branching.variants[group[0]];
         const around = (n && first.own && first.src.around) || ['', ''];
         const spelled = first.own ? first.src.cmd : null;
-        out += (n ? ':' + around[0] : '') + '{' + ((spelled?.toLowerCase() === first.cmd) ? spelled : first.cmd) + ':';
+        const name = (spelled?.toLowerCase() === first.cmd) ? spelled : first.cmd;
+        items.push((n ? ':' + around[0] : '') + '{' + name + ':');
         after.push(around[1]);
-        sep = '';
         const head = first.src.head;
         first.pars.slice(0, head).forEach((_, k) => put(first, group[0], k));
         for (const i of group) {
             const v = branching.variants[i];
             v.pars.slice(head).forEach((_, k) => put(v, i, head + k));
             putBody(v, i);
-            sep = ':';
         }
     });
     if (els) {
         putBody(els, 'else');
     }
-    return { text: out + after.toReversed().map((space) => '}' + space).join(''), plain: false };
+    const close = after.toReversed().map((space) => '}' + space).join('');
+    if (ctx.scan && ((items.map((item) => item.text ?? item).join('') + close) !== branching.src)) {
+        keepSeparators(items, ctx.scan);
+    }
+    let out = '';
+    for (const item of items) {
+        if (item.path) {
+            ctx.marks?.push({ kind: 'param', path: item.path, at: out.length, text: item.text });
+        } else if (item.inner) {
+            adopt(ctx, item.inner, out.length);
+            ctx.bodies?.set(item.body, item.text);
+        }
+        out += item.text ?? item;
+    }
+    return { text: out + close, plain: false };
+}
+
+/**
+ * A branch whose end would join the separator after it (it ends with "#") is written as {-...} - one that stood last
+ * before, or was changed. A separator lost to both pieces together (the "tp" + "//" of http://) is not helped by
+ * {-...}: the engine then expands the braces before it splits. That, and a parameter, the text keeps as it is and
+ * problems() reports.
+ */
+function keepSeparators(items, scan) {
+    items.forEach((item, n) => {
+        const next = items[n + 1];
+        if (item.write && (typeof next === 'string') && next.startsWith(':')
+            && (bare(item.text + ':', scan)?.seps.includes(item.text.length) === false)) {
+            Object.assign(item, item.write(true));
+        }
+    });
 }
 
 function writeParam(v, k, ctx) {
@@ -691,18 +812,19 @@ function writeParam(v, k, ctx) {
     return lead + quote(v.pars[k], lexer(ctx)) + trail;
 }
 
-function writeBody(body, ctx, path) {
+/** wrap - write it as {-...} even when it could stand bare */
+function writeBody(body, ctx, path, wrap = false) {
     const inner = nested(ctx);
     const code = writeIn(body.seq, inner, path);
     const src = body.src ?? {};
-    if ((src.text !== undefined) && (body.name === src.name) && (code === src.code)) {
+    if (!wrap && (src.text !== undefined) && (body.name === src.name) && (code === src.code)) {
         return src.text;
     }
     // no line end after the name: a comment prints nothing, a line end would be printed
     const at = Math.min(src.nameAt ?? 0, code.length - code.trimStart().length);
     const name = body.name ? `{# ${body.name}}` : '';
     const text = code.slice(0, at) + name + code.slice(at);
-    const wrap = needsWrap(text, lexer(ctx));
+    wrap ||= needsWrap(text, lexer(ctx));
     const [lead, trail] = src.wrap ?? ['', ''];
     const before = lead + (wrap ? WRAP : '');
     adopt(ctx, inner, before.length + name.length);

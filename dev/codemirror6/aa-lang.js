@@ -68,7 +68,8 @@ let warned   = false;
 /** an expired session or a lost connection may come back - but not a request on every key */
 const RETRY_MS = 60000;
 
-/** Once per page, when an editor first gets the focus: most editors are never written in.
+/** Once per page, when first needed - an editor gets the focus, or another module of the page (the bundle exports
+ *  this) asks for the commands: most editors are never written in.
  *  @return {Promise<?Map>} null when the catalog cannot be had now (not logged in) */
 export function loadCommands() {
     loading ??= fetch(CATALOG_URL, { headers: { Accept: 'application/json' } })
