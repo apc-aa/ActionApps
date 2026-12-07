@@ -209,8 +209,8 @@ class Saver implements AA\Later\LaterInterface
 
     /** a preview shows a source field of such a name, not its value - a mapping may read a token to build
      *  the key; the name alone is no secret, and the pattern also catches session_date - but not the words that
-     *  only begin like one: Author (of an AA export), authority, authentic, credit, secretary */
-    private const SECRET_NAME = '/pass|pwd|heslo|token|secret(?!ar)|auth(?!or(?!i[sz]))(?!ent)|cred(?!it)|cookie|session|jwt|bearer|(api|private|access).?key/i';
+     *  only begin like one: Author (of an AA export), authority, authentic(ity), credit, secretary */
+    private const SECRET_NAME = '/pass|pwd|heslo|token|secret(?!ar)|auth(?!or(?!i[sz]))(?!entic(?!at))|cred(?!it)|cookie|session|jwt|bearer|(api|private|access).?key/i';
 
     /** the author of an item as the item editor fills it - kept by an overwrite, as the posted_by of the item table */
     private const AUTHOR_FIELDS = ['created_by......', 'e_posted_by.....'];
