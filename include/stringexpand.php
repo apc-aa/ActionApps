@@ -7408,7 +7408,8 @@ class AA_Stringexpander implements LaterInterface {
         }
 
         if (is_object($item)) {
-            $text = $item->substitute_alias_and_remove($text, (string)$remove!=='' ? explode('##',$remove) : []);
+            // the expansion made every {} quoted text, so a remove string with {} has to look for the quoted one
+            $text = $item->substitute_alias_and_remove($text, (string)$remove!=='' ? str_replace('{}', QuoteColons('{}'), explode('##',$remove)) : []);
         }
 
         // if ( !$dequote ) { }

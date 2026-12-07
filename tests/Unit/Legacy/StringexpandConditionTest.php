@@ -111,6 +111,9 @@ final class StringexpandConditionTest extends TestCase
             'javascript with empty braces' => ['{ifset:1:<script>var o = {}; f(function () {});</script>:no}', '<script>var o = {}; f(function () {});</script>'],
             'braces emptied in a branch'   => ['{ifeq:a:b:{{ifeq:1:2:x}}:no}', 'no'],
             'braces emptied in the chosen' => ['{ifeq:a:a:{{ifeq:1:2:x}}:no}', '{}'],
+            'emptied braces are a value'   => ['{ifset:{{ifeq:1:2:z}}:yes:no}', 'yes'],
+            // {} inside no longer keeps a block that reads as a command (as in a dense script) from running
+            'command around empty braces'  => ['var o={strlen:{},a:1}', 'var o=4'],
             'not closed'                   => ['{ifeq:a:a:{strlen:x}', '{ifeq:a:a:1'],
             'comment in a branch'          => ['{ifeq:a:b:{# {strlen:x}}y:z}', 'z'],
             'inline alias in a branch'     => ['{ifeq:a:b:{strlen:{(abc)}}:{strlen:{(de)}}}', '2'],
@@ -144,6 +147,16 @@ final class StringexpandConditionTest extends TestCase
         self::assertSame('a:b', AA::Un('{ifeq:a:a:{MYALS}:no}'));
         self::assertSame('1', AA::Un('{ifeq:{MYALS}:a#:b:{strlen:x}:no}'));
         unset($GLOBALS['als']);
+    }
+
+    /** views drop a bracket that came out empty by {{...}} and the remove string {} */
+    public function test_unalias_removeStringOfEmptyBraces_removesThem(): void
+    {
+        $item = new \AA_Item(['full_text......2' => [['value' => '', 'flag' => 0]]], new \AA_Aliases());
+        self::assertSame('ab', AA::Un('a{{ifset:{full_text......2}:_#1}}b', '{}', $item));
+        self::assertSame('a-b', AA::Un('a({{ifeq:1:2:x}})-b', '[]##({})', $item));
+        self::assertSame('var o = ;', AA::Un('var o = {};', '{}', $item));
+        self::assertSame('a{}b', AA::Un('a{{ifeq:1:2:x}}b', '', $item));
     }
 
     public function test_unalias_dequoteFalse_keepsTheQuotes(): void
