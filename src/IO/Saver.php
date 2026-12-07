@@ -203,8 +203,9 @@ class Saver implements AA\Later\LaterInterface
     private const NO_COUNTS = ['new' => 0, 'updated' => 0, 'same' => 0, 'skipped' => 0, 'errors' => 0];
 
     /** a preview shows a source field of such a name, not its value - a mapping may read a token to build
-     *  the key; the name alone is no secret, and the pattern also catches author or session_date */
-    private const SECRET_NAME = '/pass|pwd|heslo|token|secret|auth|cred|cookie|session|jwt|bearer|(api|private|access).?key/i';
+     *  the key; the name alone is no secret, and the pattern also catches session_date - but not the words that
+     *  only begin like one: Author (of an AA export), authority, authentic, credit, secretary */
+    private const SECRET_NAME = '/pass|pwd|heslo|token|secret(?!ar)|auth(?!or(?!i[sz]))(?!ent)|cred(?!it)|cookie|session|jwt|bearer|(api|private|access).?key/i';
 
     /** set by setItemID() and setSliceID(), never by the mapping */
     public const ID_FIELDS = ['id..............', 'unpacked_id.....', 'short_id........', 'slice_id........', 'u_slice_id......'];

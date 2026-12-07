@@ -1205,6 +1205,17 @@ namespace Tests\Unit\IO {
             $this->assertSame(['token' => '', 'geo' => 'x'], $this->sampleOf('{ifeq:{index:token}{index:geo}:ok:}', ['token' => '', 'geo' => 'x']), 'an empty one may be the cause');
         }
 
+        /** a word that only begins as a secret's name is no secret: the author of an AA export, a credit, a secretary */
+        public function test_emptyKey_authorOrAuthTokenByTheWord(): void
+        {
+            foreach (['auth', 'Authorization', 'oauth_token', 'X-Auth-Token', 'AuthToken', 'passwd'] as $name) {
+                $this->assertSame([$name => '***', 'geo' => 'x'], $this->sampleOf("{ifeq:{index:$name}{index:geo}:ok:}", [$name => 'x', 'geo' => 'x']), $name);
+            }
+            foreach (['Author (created_by......)', 'Authority', 'Authentic', 'Credit', 'Secretary'] as $name) {
+                $this->assertSame([$name => 'x', 'geo' => 'x'], $this->sampleOf('{ifeq:{index:' . str_replace(':', '#:', $name) . "}{index:geo}:ok:}", [$name => 'x', 'geo' => 'x']), $name);
+            }
+        }
+
         public function test_emptyKey_replaceAndSetflagReadTheKeyFieldItself(): void
         {
             foreach ([
