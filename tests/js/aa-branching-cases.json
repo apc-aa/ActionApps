@@ -1,5 +1,5 @@
 {
-    "about": "Cases of the branching editor core (javascript/widgets/aa-branching-core.js). read: what readSeq() makes of a text. In a tree a string is a block of code, {\"if\": [...]} a branching; a variant is {\"<command>\": [parameters], \"seq\": [...]} (\"+<command>\" = another option of the command before it), the else branch {\"else\": [...]}; both may have \"name\".",
+    "about": "Cases of the branching editor core (javascript/widgets/aa-branching-core.js). read: what readSeq() makes of a text. In a tree a string is a block of code, {\"if\": [...]} a branching; a variant is {\"<command>\": [parameters], \"seq\": [...]} (\"+<command>\" = another option of the command before it), the else branch {\"else\": [...]}; both may have \"name\". write: what writeSeq() makes of a text after edits; a path goes down the tree as [seq index, variant index or \"else\", seq index, ...]: {\"param\": [...variant path, parameter index], \"value\"}, {\"code\": [...path of a code block], \"text\"}, {\"name\": [...path of a branch], \"value\"}; problems (default none) is what problems() then reports.",
     "read": [
         {
             "name": "one level: the else branch is one more branching",
@@ -165,6 +165,143 @@
             "name": "the engine takes command names in any case",
             "text": "{IFSET:a:b:{IfEq:c:d:e}}",
             "tree": ["", {"if": [{"ifset": ["a"], "seq": ["b"]}, {"ifeq": ["c", "d"], "seq": ["e"]}]}, ""]
+        }
+    ],
+    "write": [
+        {
+            "name": "a changed branch, its neighbours stay as written",
+            "text": "{ifeq: {_#A} :\n a\t: A :b:B: C }",
+            "edits": [{"code": [1, 1, 0], "text": "X"}],
+            "after": "{ifeq: {_#A} :\n a\t: A :b:X: C }"
+        },
+        {
+            "name": "a new colon in a branch wraps it",
+            "text": "{ifset:a:b}",
+            "edits": [{"code": [1, 0, 0], "text": "b:c"}],
+            "after": "{ifset:a:{-b:c}}"
+        },
+        {
+            "name": "a branch ending with # is wrapped",
+            "text": "{ifset:a:b}",
+            "edits": [{"code": [1, 0, 0], "text": "b#"}],
+            "after": "{ifset:a:{-b#}}"
+        },
+        {
+            "name": "a branch starting with {_:x} is wrapped",
+            "text": "{ifset:a:b}",
+            "edits": [{"code": [1, 0, 0], "text": "{_:x} y"}],
+            "after": "{ifset:a:{-{_:x} y}}"
+        },
+        {
+            "name": "a branch with #: outside braces is wrapped, so that it reads back the same",
+            "text": "{ifset:a:b}",
+            "edits": [{"code": [1, 0, 0], "text": "a#:b"}],
+            "after": "{ifset:a:{-a#:b}}"
+        },
+        {
+            "name": "the colon of http:// does not wrap",
+            "text": "{ifset:a:b}",
+            "edits": [{"code": [1, 0, 0], "text": "see http://x.cz"}],
+            "after": "{ifset:a:see http://x.cz}"
+        },
+        {
+            "name": "a changed parameter with a colon gets #:",
+            "text": "{ifset:a:b}",
+            "edits": [{"param": [1, 0, 0], "value": "x:y"}],
+            "after": "{ifset:x#:y:b}"
+        },
+        {
+            "name": "a colon in braces of a parameter stays",
+            "text": "{ifset:a:b}",
+            "edits": [{"param": [1, 0, 0], "value": "{view.php?vid=1:x}"}],
+            "after": "{ifset:{view.php?vid=1:x}:b}"
+        },
+        {
+            "name": "a changed parameter keeps the white space around it",
+            "text": "{ifeq: {_#A} :\n a\t:A}",
+            "edits": [{"param": [1, 0, 1], "value": "b"}],
+            "after": "{ifeq: {_#A} :\n b\t:A}"
+        },
+        {
+            "name": "a name goes to the start of the branch, inside the wrap of a wrapped one",
+            "text": "{ifset:a:A:{-x:y}}",
+            "edits": [{"name": [1, 0], "value": "first"}, {"name": [1, "else"], "value": "second"}],
+            "after": "{ifset:a:{# first}A:{-{# second}x:y}}"
+        },
+        {
+            "name": "a changed name stays where the old one was",
+            "text": "{ifset:a:  {# first}\nA}",
+            "edits": [{"name": [1, 0], "value": "second"}],
+            "after": "{ifset:a:  {# second}\nA}"
+        },
+        {
+            "name": "a removed name removes the comment",
+            "text": "{ifset:a:{# first}\nA}",
+            "edits": [{"name": [1, 0], "value": ""}],
+            "after": "{ifset:a:\nA}"
+        },
+        {
+            "name": "a branch set back to its text keeps its notation",
+            "text": "{ifset:a:x#:y}",
+            "edits": [{"code": [1, 0, 0], "text": "z"}, {"code": [1, 0, 0], "text": "x:y"}],
+            "after": "{ifset:a:x#:y}"
+        },
+        {
+            "name": "a change in an else if chain keeps the line ends around the inner command",
+            "text": "{if1:2:ddd:\n{ifset:f:A:B}\n}",
+            "edits": [{"code": [1, 1, 0], "text": "X"}],
+            "after": "{if1:2:ddd:\n{ifset:f:X:B}\n}"
+        },
+        {
+            "name": "a changed wrapped branch keeps the spaces around the wrap",
+            "text": "{ifset:a:{-x:y}: {-u:v} }",
+            "edits": [{"code": [1, "else", 0], "text": "u:w"}],
+            "after": "{ifset:a:{-x:y}: {-u:w} }"
+        },
+        {
+            "name": "an option with an empty value stays",
+            "text": "{ifeq:{_#A}:::C}",
+            "edits": [{"code": [1, "else", 0], "text": "D"}],
+            "after": "{ifeq:{_#A}:::D}"
+        },
+        {
+            "name": "a change in a nested branching",
+            "text": "{if1:2:\n{ifset:f:dddd:ee}\n:x}",
+            "edits": [{"code": [1, 0, 1, 0, 0], "text": "Z"}],
+            "after": "{if1:2:\n{ifset:f:Z:ee}\n:x}"
+        },
+        {
+            "name": "command names keep their case",
+            "text": "{IFSET:a:b:{IfEq:c:d:e}}",
+            "edits": [{"code": [1, 1, 0], "text": "E"}],
+            "after": "{IFSET:a:b:{IfEq:c:d:E}}"
+        },
+        {
+            "name": "an option with another head becomes a command in the else",
+            "text": "{ifeq:{_#T}:a:A:b:B}",
+            "edits": [{"param": [1, 1, 0], "value": "{_#U}"}],
+            "after": "{ifeq:{_#T}:a:A:{ifeq:{_#U}:b:B}}"
+        },
+        {
+            "name": "a parameter ending with # is written, and reported as read back otherwise",
+            "text": "x\ny\n{ifset:a:b}",
+            "edits": [{"param": [1, 0, 0], "value": "a#"}],
+            "after": "x\ny\n{ifset:a#:b}",
+            "problems": [{"where": "param", "path": [1, 0, 0], "line": 3, "kind": "resplit", "count": 1}]
+        },
+        {
+            "name": "the parameter that broke the command is reported, not the first one",
+            "text": "{ifeq:{_#A}:a:A}",
+            "edits": [{"param": [1, 0, 1], "value": "b#"}],
+            "after": "{ifeq:{_#A}:b#:A}",
+            "problems": [{"where": "param", "path": [1, 0, 1], "line": 1, "kind": "resplit", "count": 1}]
+        },
+        {
+            "name": "a branch that broke the command is reported as the branch",
+            "text": "{ifset:a:A:B}",
+            "edits": [{"code": [1, 0, 0], "text": "x}y"}],
+            "after": "{ifset:a:x}y:B}",
+            "problems": [{"where": "body", "path": [1, 0], "line": 1, "kind": "resplit", "count": 1}]
         }
     ]
 }
