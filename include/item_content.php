@@ -1231,6 +1231,23 @@ class ItemContent extends AA_Content
     }
 
 
+    /** What storeItem() does besides writing the item, from its mode and flags (see there).
+     *  silent - mode update_silent: no computed fields, last_edit and edited_by kept, and the other
+     *  switches off unless the flags say otherwise.
+     *  @return array{silent: bool, invalidatecache: mixed, feed: mixed, throw_events: mixed, allow_last_edit: bool}
+     */
+    public static function storeSwitches(string $mode, array $flags): array
+    {
+        $silent = ($mode === 'update_silent');
+        return [
+            'silent'          => $silent,
+            'invalidatecache' => $flags[0] ?? !$silent,
+            'feed'            => $flags[1] ?? !$silent,
+            'throw_events'    => $flags[2] ?? !$silent,
+            'allow_last_edit' => ($flags[3] && $silent),
+        ];
+    }
+
     /** storeItem function
      *  Basic function for changing contents of items.
      *   Use always this function, not direct SQL queries.
@@ -1297,7 +1314,7 @@ class ItemContent extends AA_Content
 
         AA::$debug & 32 && AA::$dbg->tracestart('storeItem', "$mode - S:$slice_id");
 
-        $silent       = false;           // do not perform any additional operation (feed, invalidate, compute_fields, ... if not specified by flags)
+        ['silent' => $silent, 'invalidatecache' => $invalidatecache, 'feed' => $feed, 'throw_events' => $throw_events, 'allow_last_edit' => $allow_last_edit] = self::storeSwitches($mode, $flags);
 
         $function_params = ['mode' => $mode, 'flags' => implode('-', (array) $flags), 'context' => $context];  // just for AA_Log
 
@@ -1311,7 +1328,7 @@ class ItemContent extends AA_Content
         }
 
         switch ($mode) {
-            case 'update_silent': $silent = true;
+            case 'update_silent':
                 $mode   = 'update';
                 $id     = $this->getItemID();
                 break;
@@ -1359,11 +1376,8 @@ class ItemContent extends AA_Content
                 break;
         }
 
-        $invalidatecache         = $flags[0] ?? !$silent;
-        $feed                    = $flags[1] ?? !$silent;
-        $throw_events            = $flags[2] ?? !$silent;
         $allow_edit              = [];
-        $allow_edit['last_edit'] = ($flags[3] && $silent);
+        $allow_edit['last_edit'] = $allow_last_edit;
 
         if (!$id) {
             self::lastErr(ITEMCONTENT_ERROR_BAD_PARAM, _m("StoreItem for slice %1 - failed parameter check for id = '%2'", [$slice->getName(), $id]));  // set error code
