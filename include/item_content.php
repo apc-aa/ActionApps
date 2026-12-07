@@ -1314,7 +1314,7 @@ class ItemContent extends AA_Content
 
         AA::$debug & 32 && AA::$dbg->tracestart('storeItem', "$mode - S:$slice_id");
 
-        ['silent' => $silent, 'invalidatecache' => $invalidatecache, 'feed' => $feed, 'throw_events' => $throw_events, 'allow_last_edit' => $allow_last_edit] = self::storeSwitches($mode, $flags);
+        ['silent' => $silent, 'invalidatecache' => $invalidatecache, 'feed' => $feed, 'throw_events' => $throw_events, 'allow_last_edit' => $allow_last_edit] = self::storeSwitches((string) $mode, is_array($flags) ? $flags : []);   // a caller elsewhere may pass no array, as storeItem() is untyped
 
         $function_params = ['mode' => $mode, 'flags' => implode('-', (array) $flags), 'context' => $context];  // just for AA_Log
 
