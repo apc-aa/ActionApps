@@ -6,7 +6,7 @@ namespace AA\View;
 
 use zids;
 
-/** The first ids of a listing and the count of the whole listing (QueryZidsTop()). */
+/** The ids of a listing - only the first of them while the count is not known - and the count of the whole listing (QueryZidsTop()). */
 final class ListTop
 {
     public function __construct(

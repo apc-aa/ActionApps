@@ -323,6 +323,15 @@ namespace Tests\Unit\Legacy {
             self::assertFalse(self::readTop());
         }
 
+        /** from + listlen + the one row more would not be an int - the whole list, as before */
+        public function test_hugeListlen_listsTheWholeList(): void
+        {
+            $this->items(4);
+
+            self::assertSame('<ul><li>h2</li><li>h3</li><li>h4</li></ul>', self::show(['listlen' => (string) PHP_INT_MAX, 'from' => '2']));
+            self::assertFalse(self::readTop());
+        }
+
         /** a debug log written to the test */
         private static function recordDebug(int $bits): object
         {
@@ -358,8 +367,9 @@ namespace Tests\Unit\Legacy {
                 'from and to'  => [[], ['from' => '2', 'to' => '4'], 'view ' . self::LIST . ': the listing reads its first 4 items'],
                 'groups'       => [['group_by1' => 'posted_by.......'], [], 'view ' . self::LIST . ': the listing reads the whole list - groups'],
                 'the count'    => [['after' => '_#ID_COUNT'], [], 'view ' . self::LIST . ': the listing reads the whole list - the count in the texts of the view'],
-                'a join'       => [['order1' => 'headline........'], [], 'view ' . self::LIST . ': the listing reads the whole list - a join or a group limit in the query'],
+                'a join'       => [['order1' => 'headline........'], [], 'view ' . self::LIST . ': the listing reads the whole list - a join in the query'],
                 'n-th group'   => [[], ['listlen' => '-2'], 'view ' . self::LIST . ': the listing reads the whole list - listlen -2'],
+                'no int'       => [[], ['listlen' => (string) PHP_INT_MAX, 'from' => '2'], 'view ' . self::LIST . ': the listing reads the whole list - listlen too long'],
             ];
         }
 

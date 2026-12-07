@@ -138,7 +138,7 @@ class itemview
             $this->parameters['id_count'] = $count;
             $idcount_alias = 'f_e:itemcount:listing';
         } else {
-            $idcount_alias = 'f__:' . (string) ((($count instanceof ListCount) ? $count->get() : $count) ?: ' 0');
+            $idcount_alias = 'f__:' . ListCount::aliasText($count);
         }
         $this->aa_aliases->addAlias(new AA_Alias('_#ID_COUNT', $idcount_alias, 'id..............', _m('number of found items')));
 

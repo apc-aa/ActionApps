@@ -377,6 +377,11 @@ class AA_Showview
             $why = "listlen $listlen";
             return 0;
         }
+        // the query asks for one row more - a bigger number would not be an int
+        if ((int) $listlen >= PHP_INT_MAX - (int) $list_from) {
+            $why = 'listlen too long';
+            return 0;
+        }
         return (int) $list_from + (int) $listlen;
     }
 
@@ -752,21 +757,18 @@ class AA_Showview
 
                 $bin   = ($zids && $slice->isExpiredContentAllowed()) ? (AA_BIN_ACTIVE | AA_BIN_EXPIRED) : AA_BIN_ACTIVE;
 
+                $listed_slices = is_array($slices) ? $slices : [$slice_id];
                 $top = null;
                 $why = '';
                 if ($top_length = $this->topLength($view, $zids, $sort, (bool) $mlxslice, $why)) {
-                    $top_start = microtime(true);
-                    $top       = QueryZidsTop(is_array($slices) ? $slices : [$slice_id], $conds, $sort, $bin, $top_length);
-                    $why       = 'a join or a group limit in the query';   // when it gives no top
-                }
-                AA::$debug & 2 && AA::$dbg->log("view $vid: " . ($top ? "the listing reads its first $top_length items" : "the listing reads the whole list - $why"));
-
-                if ($top) {
-                    AA::$debug & 64 && $this->checkTop($top, $top_length, microtime(true) - $top_start, is_array($slices) ? $slices : [$slice_id], $conds, $sort, $bin);
-                    $zids2 = $top->zids;
+                    $top_start = (AA::$debug & 64) ? microtime(true) : 0.0;
+                    $top       = QueryZidsTop($listed_slices, $conds, $sort, $bin, $top_length, $why);
+                    $zids2     = $top->zids;
+                    AA::$debug & 64 && ($why === '') && $this->checkTop($top, $top_length, microtime(true) - $top_start, $listed_slices, $conds, $sort, $bin);
                 } else {
-                    $zids2 = QueryZids($zids ? false : (is_array($slices) ? $slices : [$slice_id]), $conds, $sort, $bin, 0, ($zids instanceof zids) ? $zids : null);
+                    $zids2 = QueryZids($zids ? false : $listed_slices, $conds, $sort, $bin, 0, ($zids instanceof zids) ? $zids : null);
                 }
+                AA::$debug & 2 && AA::$dbg->log("view $vid: " . (($why === '') ? "the listing reads its first $top_length items" : "the listing reads the whole list - $why"));
 
                 if ($mlxslice) {
                     $GLOBALS['mlxView']->postQueryZIDs($zids2, $mlxslice, $slice_id);
@@ -786,7 +788,7 @@ class AA_Showview
                 if (isset($this->_view_param['group_by'])) {
                     // items listed by their ids may come from any slice (set[]=sort- can drop the sort that binds them to one)
                     $format['group_by'] = $this->from_request
-                        ? ViewSlices::requestGroupBy("set[$vid]=group_by-", (string) $this->_view_param['group_by'], $zids ? $zids2 : (is_array($slices) ? $slices : [$slice_id]))
+                        ? ViewSlices::requestGroupBy("set[$vid]=group_by-", (string) $this->_view_param['group_by'], $zids ? $zids2 : $listed_slices)
                         : $this->_view_param['group_by'];
                     $format['group_desc'] = false;   // the direction set in the view belongs to its own "Group by"
                 }

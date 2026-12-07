@@ -1903,42 +1903,46 @@ function QueryZidsPrepare(array $slices, $conds, $sort, ?zids $restrict_zids, $d
     return [new QueryZidsHelper($fields, $conds, $sort, $restrict_zids, $slices), $slices, $slice];
 }
 
-/** The first $n ids of the listing QueryZids($slices, $conds, $sort, $type) gives, and its count - the database
- *  reads only the first rows (ms instead of tenths of a second for a big slice). Items equal in the order may
- *  come in another order, as SQL leaves it undefined.
+/** The ids of the listing QueryZids($slices, $conds, $sort, $type) gives, reading only its first $n rows when the
+ *  rest is not needed - ms instead of tenths of a second for a big slice. Items equal in the order may come in
+ *  another order, as SQL leaves it undefined.
  *
- *  Null, with no query run, when reading the top does not pay or the call needs no query - the caller asks
- *  QueryZids(): a join left in the query (a condition through a relation, an order by a field of `content`) keeps
- *  DISTINCT, so the database reads and sorts all the items before the LIMIT anyway; a group limit is counted
- *  over the whole result.
+ *  The whole list, as QueryZids() reads it, when the top does not pay ($why says why, '' = the top was read): a
+ *  join left in the query (a condition through a relation, an order by a field of `content`) keeps DISTINCT, so
+ *  the database reads and sorts all the items before the LIMIT anyway; a group limit is counted over the whole
+ *  result.
  *
  *  With at most $n rows the list is whole and its count known ($QueryIDsCount as QueryZids() sets it). Otherwise
  *  the count is the rows of the whole query, run when first asked; till then $QueryIDsCount holds that ListCount.
+ *  So the count comes from a later moment of the request - an item stored meanwhile may be counted in.
  */
-function QueryZidsTop(array $slices, $conds, $sort, $type, int $n): ?ListTop
+function QueryZidsTop(array $slices, $conds, $sort, $type, int $n, string &$why = ''): ListTop
 {
-    // without ids to choose from, no slice means no query
-    if ($n < 1 || !$slices || !($prepared = QueryZidsPrepare($slices, $conds, $sort, null, 'LIKE'))) {
-        return null;
+    if (!($prepared = QueryZidsPrepare($slices, $conds, $sort, null, 'LIKE'))) {
+        $why = 'no slice';
+        return new ListTop(new zids(), ListCount::known(0));   // no query, $QueryIDsCount untouched as in QueryZids()
     }
     [$query_helper, $slices, $slice] = $prepared;
-    if (!($sqls = $query_helper->constructTopSQL($type, $n + 1, $slices, $slice))) {
-        return null;
+
+    $why     = ($n < 1) ? "$n rows" : $query_helper->topRefused();
+    $top_sql = ($why === '') ? $query_helper->constructSQL(null, $type, $n + 1, $slices, $slice) : '';
+    if ($top_sql === '') {
+        $why  = $why ?: 'no slice';
+        $SQL  = $query_helper->constructSQL(null, $type, 0, $slices, $slice);
+        $zids = ($SQL !== '') ? $query_helper->getZids($SQL, false) : new zids();
+        return new ListTop($zids, ListCount::known($zids->count()));
     }
-    [$top_sql, $whole_sql] = $sqls;
 
     $zids = GetZidsFromSQL($top_sql, 'p');
     if ($zids->count() <= $n) {
         return new ListTop($zids, ListCount::known($zids->count()));
     }
+    // the same helper - the same bins condition, so both SQLs select the same items
+    $whole_sql = $query_helper->constructSQL(null, $type, 0, $slices, $slice);
     $count = ListCount::later(static function () use ($whole_sql): int {
-        // GetZidsFromSQL() would set $QueryIDsCount - meanwhile it may hold the count of a later listing
-        $db = getDB();
-        $db->query($whole_sql);
         AA::$debug & 2 && AA::$dbg->log("QueryZidsTop: count SQL", $whole_sql);
-        $rows = count($db->fetch_first_column());
-        freeDB($db);
-        return $rows;
+        // not GetZidsFromSQL() - it would set $QueryIDsCount, which may hold the count of a later listing by now
+        return count(DB_AA::select('', $whole_sql));
     });
     $GLOBALS['QueryIDsCount'] = $count;
     return new ListTop($zids->slice(0, $n), $count);
@@ -2548,15 +2552,15 @@ class QueryZidsHelper
         return $SQL;
     }
 
-    /** The SQL of the first $rows rows and the SQL of the whole list, or null when the first rows cost as much as
-     *  the whole: a join left beside the subqueries keeps DISTINCT, and a group limit needs all the rows. */
-    public function constructTopSQL($type, int $rows, array $slices, ?AA_Slice $slice): ?array
+    /** Why the first rows would cost as much as the whole list, '' when they do not: a join left beside the
+     *  subqueries (semijoined()) keeps DISTINCT, and a group limit needs all the rows. */
+    public function topRefused(): string
     {
-        if ($this->select_limit_field || $this->semijoined($rows)[0]) {
-            return null;
-        }
-        $top = $this->constructSQL(null, $type, $rows, $slices, $slice);
-        return ($top === '') ? null : [$top, $this->constructSQL(null, $type, 0, $slices, $slice)];
+        return match (true) {
+            (bool) $this->select_limit_field                           => 'a group limit in the query',
+            (bool) array_diff_key($this->select_tabs, $this->semijoins) => 'a join in the query',
+            default                                                    => '',
+        };
     }
 
     /** The bins part of WHERE, built once for all the SQLs of the helper: it holds the time rounded up to a step,

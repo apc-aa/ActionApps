@@ -1670,10 +1670,9 @@ class AA_Item
     {
         $count = ($of === 'listing') ? ($this->parameters['id_count'] ?? null) : null;
         if ($count instanceof ListCount) {
-            return (string) ($count->get() ?: ' 0');   // a zero as itemview prints a known one
+            return ListCount::aliasText($count);   // as itemview prints a known one
         }
-        $count = $GLOBALS['QueryIDsCount'] ?? '';
-        return (string) (($count instanceof ListCount) ? $count->get() : $count);
+        return (string) ($GLOBALS['QueryIDsCount'] ?? '');   // a ListCount counts itself
     }
 
     /** as getSliceID(), but an item built without its slice (no unpack_id(null) deprecation) gives '' */

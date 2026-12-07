@@ -40,6 +40,12 @@ final class ListCount implements Stringable
         return is_int($this->count);
     }
 
+    /** the count as the _#ID_COUNT alias of a listing prints it - zero, or no count at all, as " 0" */
+    public static function aliasText(self|int|string|null $count): string
+    {
+        return ((string) $count) ?: ' 0';
+    }
+
     /** code that reads the count as a number from $GLOBALS['QueryIDsCount'] gets it so */
     public function __toString(): string
     {

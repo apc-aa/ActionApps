@@ -141,14 +141,10 @@ namespace Tests\Unit\Legacy {
             self::answerRows(10);
             RecordingDb::$log = [];
             $top = QueryZidsTop($slices, $conds, $sort, 'ACTIVE', 3);
-            if (isset($conds[0]) && $conds[0] === self::RELATED) {
-                self::assertNull($top);
-                return;
-            }
-            self::assertNotNull($top);
             self::assertSame(10, $top->count->get());
-            self::assertCount(2, self::selects());
-            self::assertSame(self::timeless($whole), self::timeless(self::selects()[1]));
+            $joined = isset($conds[0]) && $conds[0] === self::RELATED;   // no top - the whole list at once
+            self::assertCount($joined ? 1 : 2, self::selects());
+            self::assertSame(self::timeless($whole), self::timeless(self::selects()[$joined ? 0 : 1]));
         }
 
         public static function topListings(): array
@@ -178,25 +174,55 @@ namespace Tests\Unit\Legacy {
         public static function topDoesNotPay(): array
         {
             return [
-                'condition through a relation' => [[self::SLICE], [self::RELATED], self::NEWEST, 3],
-                'order by a content field'     => [[self::SLICE], [self::FILLED], [['headline........' => 'a', 'limit' => 0]], 3],
-                'order by priority'            => [[self::SLICE], [], [['category........' => '9', 'limit' => 0]], 3],
-                'group limit'                  => [[self::SLICE], [], [['publish_date....' => 'd', 'limit' => 2]], 3],
-                'no rows asked'                => [[self::SLICE], [self::FILLED], self::NEWEST, 0],
-                'no slice for the fields'      => [[], [self::FILLED], self::NEWEST, 3],
-                'no slice'                     => [[], [], [], 3],
+                'condition through a relation' => [[self::SLICE], [self::RELATED], self::NEWEST, 3, 'a join in the query'],
+                'order by a content field'     => [[self::SLICE], [self::FILLED], [['headline........' => 'a', 'limit' => 0]], 3, 'a join in the query'],
+                'order by priority'            => [[self::SLICE], [], [['category........' => '9', 'limit' => 0]], 3, 'a join in the query'],
+                'group limit'                  => [[self::SLICE], [], [['publish_date....' => 'd', 'limit' => 2]], 3, 'a group limit in the query'],
+                'no rows asked'                => [[self::SLICE], [self::FILLED], self::NEWEST, 0, '0 rows'],
+                'no slice for the fields'      => [[], [self::FILLED], self::NEWEST, 3, 'no slice'],
+                'no slice'                     => [[], [], [], 3, 'no slice'],
             ];
         }
 
+        /** the whole list as QueryZids() reads it - the same statements, ids and count; the conditions resolved once */
         #[DataProvider('topDoesNotPay')]
-        public function test_null_whenTopDoesNotPay(array $slices, array $conds, array $sort, int $n): void
+        public function test_wholeList_whenTopDoesNotPay(array $slices, array $conds, array $sort, int $n, string $why): void
+        {
+            $db = self::sqlite(10);
+            // the priority order joins `constant`, which SQLite has not - no item then
+            RecordingDb::$answer = static fn(string $sql): array => str_contains($sql, 'constant') ? [] : $db->answer($sql);
+            $GLOBALS['QueryIDsCount'] = 42;
+            // the group limit counts the items of a group in an array it never fills first
+            set_error_handler(static fn(int $no): bool => $no === E_WARNING);
+            try {
+                $whole   = QueryZids($slices, $conds, $sort, 'ACTIVE');
+                $asked   = array_map(self::timeless(...), self::selects());
+                $counted = $GLOBALS['QueryIDsCount'];
+                RecordingDb::$log = [];
+                $GLOBALS['QueryIDsCount'] = 42;
+
+                $said = 'before';
+                $top  = QueryZidsTop($slices, $conds, $sort, 'ACTIVE', $n, $said);
+            } finally {
+                restore_error_handler();
+            }
+
+            self::assertSame($why, $said);
+            self::assertSame($asked, array_map(self::timeless(...), self::selects()));
+            self::assertSame($whole->longids(), $top->zids->longids());
+            self::assertTrue($top->count->isKnown());
+            self::assertSame($whole->count(), $top->count->get());
+            self::assertSame($counted, $GLOBALS['QueryIDsCount'], 'set as QueryZids() sets it, or left');
+        }
+
+        public function test_why_emptyWhenTheTopIsRead(): void
         {
             self::answerRows(10);
-            $GLOBALS['QueryIDsCount'] = 42;
+            $said = 'before';
 
-            self::assertNull(QueryZidsTop($slices, $conds, $sort, 'ACTIVE', $n));
-            self::assertSame([], self::selects());
-            self::assertSame(42, $GLOBALS['QueryIDsCount']);
+            QueryZidsTop([self::SLICE], [self::EMPTY], self::NEWEST, 'ACTIVE', 3, $said);
+
+            self::assertSame('', $said);
         }
 
         /** no bound on the length: even a top longer than the list is read by the top path */
@@ -422,7 +448,7 @@ namespace Tests\Unit\Legacy {
         private static function answerRows(int $count): void
         {
             RecordingDb::$answer = static fn(string $sql): array => str_contains($sql, ' as itemid')
-                ? array_map(static fn(int $i): array => ['itemid' => pack_id(sprintf('%032x', $i))], range(1, $count))
+                ? array_map(static fn(int $i): array => ['itemid' => pack_id(sprintf('%032x', 0x1000 + $i))], range(1, $count))
                 : [];
         }
 
