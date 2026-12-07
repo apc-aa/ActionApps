@@ -9,13 +9,14 @@
  * AJAX-rendered forms need no init hook.
  */
 
-// Carry our own ?v= over, so one AA_JS_VERSION bump busts both.
-const BUNDLE_URL = (() => {
+// Carry our own ?v= over, so one AA_JS_VERSION bump busts all.
+const sibling = (path) => {
     const self = new URL(import.meta.url);
-    const url  = new URL('../codemirror6.min.js', self);
+    const url  = new URL(path, self);
     url.search = self.search;
     return url;
-})();
+};
+const BUNDLE_URL = sibling('../codemirror6.min.js');
 
 /** the value last announced by a change event, per textarea - <aa-richtext> puts the
  *  same textarea into an <aa-code> for its source view, and one edit must announce once */
@@ -262,6 +263,8 @@ class AaCodeElement extends HTMLElement {
     #textarea = null;
     #sync = null;
     #showing = false;                       // a script's value going into the editor, not typing
+    #switch = null;
+    #tree = null;
 
     async connectedCallback() {
         if (this.#editor || this.#textarea) {
@@ -290,7 +293,9 @@ class AaCodeElement extends HTMLElement {
             focus:      () => this.focus(),
             // the bundle mirrors its own edits into the textarea too - those match already
             onExternal: (value) => {
-                if (!this.#editor) {
+                // the hidden editor is stale while the tree is open
+                if (!this.#editor || this.#tree) {
+                    this.#tree?.reread(value);
                     return true;
                 }
                 if (this.#editor.getValue() === value) {
@@ -299,15 +304,13 @@ class AaCodeElement extends HTMLElement {
                     }
                     return false;
                 }
-                this.#showing = true;
-                try {
-                    this.#editor.setValue(value);
-                } finally {
-                    this.#showing = false;
-                }
+                this.#show(value);
                 return true;
             },
             onDisabled: (disabled) => {
+                if (disabled) {
+                    this.showCode();
+                }
                 this.#editor?.setDisabled(disabled);
                 this.toggleAttribute('disabled', disabled);
             },
@@ -323,12 +326,89 @@ class AaCodeElement extends HTMLElement {
         // Bare attribute: a custom element owns its own attribute set. Becomes
         // states.add('ready') once :state() is Baseline Widely Available.
         this.setAttribute('ready', '');
+        if (this.hasAttribute('branching')) {
+            this.#addSwitch();
+        }
+    }
+
+    #addSwitch() {
+        let label;
+        try {
+            label = JSON.parse(this.getAttribute('l10n')).toggle;
+        } catch {}
+        const sw = this.#switch = Object.assign(document.createElement('button'), {
+            type: 'button', className: 'aa-code-switch', textContent: label ?? 'Conditions', title: 'Ctrl+Enter',
+        });
+        sw.setAttribute('aria-keyshortcuts', 'Control+Enter');
+        sw.onclick = () => this.showBranching(true);    // Safari does not focus a clicked button
+        this.append(sw);
+        // capture: CodeMirror would take Ctrl+Enter; one function is added once
+        this.addEventListener('keydown', this.#keydown, true);
+    }
+
+    #keydown = (e) => {
+        if (this.#switch && (e.key === 'Enter') && (e.ctrlKey || e.metaKey) && !e.defaultPrevented) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.#tree ? this.showCode(true) : this.showBranching(true);
+        }
+    };
+
+    /** its mirror into the textarea is no typing */
+    #show(value) {
+        if (this.#editor.getValue() === value) {
+            return;
+        }
+        this.#showing = true;
+        try {
+            this.#editor.setValue(value);
+        } finally {
+            this.#showing = false;
+        }
+    }
+
+    /** Opens the conditions view (aa-branching.js). */
+    async showBranching(focus = this.contains(document.activeElement)) {
+        const sw = this.#switch;
+        if (!sw || this.#tree) {
+            return;
+        }
+        const { scan, loadCommands } = await import(BUNDLE_URL);
+        const [mod, commands] = await Promise.all([import(sibling('./aa-branching.js')).catch(console.error), loadCommands()]);
+        // a second click finds the tree open
+        if (mod && (sw === this.#switch) && !this.#tree && !this.hasAttribute('disabled')) {
+            this.#tree = mod.mount(this, {
+                scan, commands, focus, text: this.#textarea.value,
+                write:  value => this.#sync?.write(value),
+                toCode: () => this.showCode(true),
+            });
+            if (this.#tree) {
+                this.setAttribute('view', 'branching');
+            }
+        }
+    }
+
+    /** Back to the code editor, announcing nothing. */
+    showCode(focus = this.contains(document.activeElement)) {
+        const tree = this.#tree;
+        if (tree) {
+            this.#tree = null;
+            this.#show(this.#textarea.value);
+            this.removeAttribute('view');
+            if (focus) {
+                this.#editor.focus();
+            }
+            tree.destroy();
+        }
     }
 
     disconnectedCallback() {
         // matters when <aa-richtext> takes the textarea out first; a removed textarea announces nothing
         this.#sync?.commit();
         this.#sync?.destroy();
+        this.showCode();
+        this.#switch?.remove();
+        this.#switch = null;
         this.#editor?.destroy();
         if (this.#textarea) {
             this.#textarea.hidden = false;  // <aa-richtext> takes the textarea out again
@@ -342,12 +422,12 @@ class AaCodeElement extends HTMLElement {
 
     /** Current content. Falls back to the textarea while the bundle is loading. */
     get value() {
-        return this.#editor ? this.#editor.getValue() : (this.#textarea?.value ?? this.querySelector('textarea')?.value ?? '');
+        return (this.#editor && !this.#tree) ? this.#editor.getValue() : (this.#textarea?.value ?? this.querySelector('textarea')?.value ?? '');
     }
 
     /** A finished edit (the translate button) - announced at once, live mode saves it. */
     set value(value) {
-        if (this.#editor) {
+        if (this.#editor && !this.#tree) {
             this.#editor.setValue(value);   // the bundle mirrors it into the textarea
             this.#sync.commit();
             return;
@@ -366,7 +446,9 @@ class AaCodeElement extends HTMLElement {
     }
 
     focus() {
-        if (this.#editor) {
+        if (this.#tree) {
+            this.#tree.focus();
+        } else if (this.#editor) {
             this.#editor.focus();
         } else {
             this.#textarea?.focus();
