@@ -61,20 +61,42 @@ final class RunUploadTest extends TestCase
         self::assertTrue($run->mayControl(AuthGetUid()), 'who manages the imports, as for any run');
     }
 
-    /** the admin mapped the passwords; the run of an editor's file follows that mapping */
-    public function test_password_editorRunsTheMappingOfTheAdmin(): void
+    /** whoever manages the feeding runs the mapping of passwords he set up - the right of who started
+     *  the run, read at every step from the perm storage, not the session of the page that steps it */
+    public function test_password_runOfTheFeedingAdmin_storesThePassword(): void
     {
         self::withPassword();
-        $source = self::source(streams: 1, jobs: 1, items: 1);
-        $run    = self::startRun($source, ['trigger' => Run::UPLOAD, 'upload' => $this->name], [
-            'mapping' => '{"rows":[{"to":"relation........","t":"copyfield","p":{"field2copy":"key"}},{"to":"password........","t":"copyfield","p":{"field2copy":"val"}}]}',
-        ]);
+        self::starterPerms(PS_FEEDING . PS_EDIT_ALL_ITEMS);
+        $run = $this->passwordRun();
         self::perms(PS_EDIT_ALL_ITEMS, '');
 
         self::runAll($run->getId());
 
         self::assertSame(Run::DONE, self::stored($run->getId())['state']);
         self::assertSame(['AA_PASSWD:v-s1#:a-1'], TestRun::storedValues('password........'), 'the password for the insert function to hash');
+    }
+
+    /** an editor's file never sets the passwords of readers, even through the mapping of the admin - the
+     *  same holds for a starter who lost the right since */
+    public function test_password_runOfAnEditor_refusedBeforeAnyStore(): void
+    {
+        self::withPassword();
+        self::starterPerms(PS_EDIT_ALL_ITEMS);
+        $run = $this->passwordRun();
+        self::perms(PS_FEEDING . PS_EDIT_ALL_ITEMS, '');
+
+        self::runAll($run->getId());
+
+        self::assertSame([Run::ERROR, 'DEFINITION'], self::errorOf($run->getId()));
+        self::assertSame([], TestRun::stored());
+    }
+
+    /** the run of an admin's file with the mapping of passwords, its file uploaded */
+    private function passwordRun(): TestRun
+    {
+        return self::startRun(self::source(streams: 1, jobs: 1, items: 1), ['trigger' => Run::UPLOAD, 'upload' => $this->name], [
+            'mapping' => '{"rows":[{"to":"relation........","t":"copyfield","p":{"field2copy":"key"}},{"to":"password........","t":"copyfield","p":{"field2copy":"val"}}]}',
+        ]);
     }
 
     public function test_mayControl_manualRun_editorMayNot(): void

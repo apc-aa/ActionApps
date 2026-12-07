@@ -2215,6 +2215,36 @@ final class DetailPageTest extends TestCase
         $this->assertCount(1, self::runIds(), 'only the check');
     }
 
+    /** rows a check read before a column was mapped into a password: its values are not shown any more */
+    public function test_sourceTab_columnMappedToAPasswordSince_showsNoValue(): void
+    {
+        self::csvFile();
+        self::stage();
+        self::withPassword();
+        self::storedSet(self::DEF, 'mapping', '{"rows":[{"to":"relation........","t":"copyfield","p":{"field2copy":"key"}},{"to":"password........","t":"copyfield","p":{"field2copy":"name"}}]}');
+
+        foreach (['source', 'mapping'] as $tab) {
+            $html = self::page()->pageHtml(time(), ['tab' => $tab]);
+            $this->assertStringNotContainsString('&lt;b&gt;x', $html, $tab);
+            $this->assertStringContainsString('***', $html, $tab);
+            $this->assertStringContainsString('k1', $html, $tab);
+        }
+    }
+
+    /** an import of the passwords of readers is the admin's: an editor sees why, uploads no file into it */
+    public function test_passwordMapping_editor_toldWhyAndUploadRefused(): void
+    {
+        self::withPassword();
+        self::csvFile(['mapping' => '{"rows":[{"to":"relation........","t":"copyfield","p":{"field2copy":"key"}},{"to":"password........","t":"copyfield","p":{"field2copy":"name"}}]}']);
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $why = Definition::refusal('READER_PASSWORD');
+
+        $this->assertStringContainsString(safe($why), self::page()->pageHtml(time(), ['tab' => 'mapping']));
+        $this->assertStringContainsString($why, self::text(self::act(['action' => 'stage', 'text' => self::CSV])));
+        $this->assertSame([], self::runIds());
+        $this->assertSame('', (Definition::fresh(self::DEF) ?? throw new \LogicException())->stagedFile());
+    }
+
     /** an error stops the clock at the last progress, not at now */
     public function test_took_stopsWithTheRun(): void
     {

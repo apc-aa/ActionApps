@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Import;
 
 use AA\Import\Definition;
+use AA\Import\Mapping;
 use AA\Import\Registry;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
@@ -31,6 +32,7 @@ final class DefinitionUploadTest extends TestCase
     private const OTHER  = '6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c';
     private const SITE   = '7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d';
     private const UPLOAD = 'custom:upload';
+    private const FILE   = 'custom:file';
 
     protected function setUp(): void
     {
@@ -96,6 +98,32 @@ final class DefinitionUploadTest extends TestCase
 
         self::assertSame(['Agentura', 'zprávy'], array_map(static fn(Definition $d): string => (string) $d->getName(), $listed));
         self::assertSame([], Definition::uploadablesOf('8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e'));
+    }
+
+    /** the default mapping of a new import is taken only for whoever may manage the import with it - an
+     *  editor's form never stores the expressions (or passwords) of a source */
+    public function test_factoryFromForm_editor_defaultHeMayNotManage_notTaken(): void
+    {
+        \FileSource::$mapping = new Mapping([['to' => 'relation........', 't' => 'value', 'p' => ['new_content' => '{index:id}', 'new_flag' => 't']]], ['relation........']);
+        try {
+            self::assertSame('', self::posted(self::FILE)->snapshot()['mapping']);
+
+            self::perms(PS_EDIT_ALL_ITEMS . PS_FEEDING);
+            self::assertSame(\FileSource::$mapping->toJson(), self::posted(self::FILE)->snapshot()['mapping'], 'whoever manages the feeding takes it');
+        } finally {
+            \FileSource::$mapping = null;
+        }
+    }
+
+    /** the Manager form of a new definition of SLICE over $source, read as the form reads it */
+    private static function posted(string $source): Definition
+    {
+        $_POST['aa'] = ['n1_' . self::SLICE => ['aa_name' => ['prices'], 'source' => [$source], 'enabled' => ['']]];
+        try {
+            return Definition::factoryFromForm(self::SLICE, Definition::class);
+        } finally {
+            unset($_POST['aa']);
+        }
     }
 
     /** AA_Object::getNameArray() over TableDb, which takes no such join: id => name of the definitions of the slice the SQL names

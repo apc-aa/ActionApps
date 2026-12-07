@@ -775,6 +775,7 @@ final class DetailConfig
     private function newestPairs(string $hash): array
     {
         [, , $dryId, $checkId, $overId] = Run::newestIds($this->id());
+        $masked   = $this->def->passwordColumns();
         // the columns of another source would be offered as this one's
         $ofSource = fn(?string $runId): ?Run => (($run = ($runId === null) ? null : Run::get($runId)) && (($run->snapshot()['source'] ?? '') === $this->def->sourceType())) ? $run : null;
         // the run keeps a copy of the mapping and the settings it ran with
@@ -787,12 +788,12 @@ final class DetailConfig
         $newer    = ($check !== null) && ($dry !== null) && ((int) $check->getProperty('started') > (int) $dry->getProperty('started'))
             && (self::columnsOf($check->pairs()) !== self::columnsOf($dry->pairs()));
         if (($dry !== null) && !$newer) {
-            return [$dry->pairs(), hash_equals($hash, Service::mappingHash($dry)), true];
+            return [$dry->pairs($masked), hash_equals($hash, Service::mappingHash($dry)), true];
         }
         if ($check !== null) {
-            return [$check->pairs(), true, true];
+            return [$check->pairs($masked), true, true];
         }
-        return ($old === null) ? [[], false, true] : [$old->pairs(), false, false];
+        return ($old === null) ? [[], false, true] : [$old->pairs($masked), false, false];
     }
 
     /** @param list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> $pairs

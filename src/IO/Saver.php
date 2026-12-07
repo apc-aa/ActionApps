@@ -40,6 +40,7 @@ use AA_Fields;
 use AA_Inserter;
 use AA_Item;
 use AA_Module;
+use AA_Perm;
 use AA_Set;
 use AA_Slice;
 use AA_Transformation;
@@ -761,10 +762,14 @@ class Saver implements AA\Later\LaterInterface
                 continue;
             }
 
+            // the password a reader has already is no change - storing it would only hash it anew (overwrite
+            // stores the row as it is)
+            $kept = $this->import_mode && $key_found && ($this->update_mode !== 'overwrite') && $this->dropSamePasswords($content4id, $mapped);
+
             // a repeated import reads mostly what is stored; storeItem() would rewrite it all the same.
             // A direct-fill item or one changed in place has no known set of fields - it is stored. An
             // import has neither today (Run refuses direct fill, Mapping offers no recompute): a safeguard.
-            if ($this->import_mode && $key_found && !$directfill && !$in_place && !($updating && ($this->update_mode === 'overwrite')) && $this->unchanged($content4id, $mapped, $store_mode)) {
+            if ($this->import_mode && $key_found && !$directfill && !$in_place && !($updating && ($this->update_mode === 'overwrite')) && (($kept && ($mapped === [])) || $this->unchanged($content4id, $mapped, $store_mode))) {
                 $this->tally('same', 'SAME');
                 continue;
             }
@@ -1143,6 +1148,34 @@ class Saver implements AA\Later\LaterInterface
             return ($filled === []) ? ($fields !== []) : $this->sameAsStored($content, $filled);
         }
         return $this->sameAsStored($content, $fields);
+    }
+
+    /**
+     * Leaves out of $content and $mapped each password of a reader (passwordFields()) the stored item holds
+     * the hash of - the same password, as a login verifies it. The hash never equals the password itself.
+     * @param list<string> $mapped the fields the transformations set
+     * @return bool one was left out
+     */
+    private function dropSamePasswords(ItemContent $content, array &$mapped): bool
+    {
+        $ids = array_values(array_intersect($mapped, array_keys($this->passwordIdsOf(AA_Slice::getModule($content->getSliceID())))));
+        if ($ids === []) {
+            return false;
+        }
+        $stored  = $this->storedContent($content->getItemID(), $ids);
+        $dropped = false;
+        foreach ($ids as $field_id) {
+            $hash   = (string) ($stored->getValuesArray($field_id)[0] ?? '');
+            $values = $content->getValuesArray($field_id);
+            // checkPasswords() passed it on as a form passes a new password
+            $parts  = (count($values) === 1) ? ParamExplode((string) $values[0]) : [];
+            if (($hash !== '') && (($parts[0] ?? '') === 'AA_PASSWD') && AA_Perm::comparePwds((string) ($parts[1] ?? ''), $hash)) {
+                unset($content[$field_id]);
+                $mapped  = array_values(array_diff($mapped, [$field_id]));
+                $dropped = true;
+            }
+        }
+        return $dropped;
     }
 
     /** Leaves in $content only the values of $fields its stored item does not have; a field left with none is removed.

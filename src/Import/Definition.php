@@ -459,7 +459,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
     /**
      * Only the posted name, source and "enabled" - not through parent::factoryFromForm(), which takes
      * every property from the request. The mapping is the source's default, which only a new
-     * definition stores (save()); the source's code runs only for a user who may manage imports.
+     * definition stores (save()). The source's code runs only for a user who may manage the import
+     * (manageRefusal()), and its default is taken only when he may manage the import with it - an editor
+     * of the items never with an expression or a password.
      */
     public static function factoryFromForm($oowner, $otype = null): self
     {
@@ -474,6 +476,11 @@ final class Definition extends AA_Object implements InternalExpandInterface
         $def->enabled = (($content->getAaValue('enabled')->getValues()[0] ?? '') === '1') ? '1' : '';
         if ($def->mayManage(AuthGetUid())) {
             $def->takeDefaultMapping();
+            if (!$def->mayManage(AuthGetUid())) {
+                // what the source wrote would be stored as the editor's own
+                $def->applyMapping(new Mapping([]));
+                $def->noDefaultMapping = true;
+            }
         }
         return $def;
     }
@@ -561,7 +568,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
 
     /**
      * Why a definition or a change of it is refused, for the user - plain text.
-     * @param string $code FORBIDDEN, KEYS, RESTRICTED, EXPRESSION, NOT_OF_SLICE, NO_SOURCE, NO_MAPPING, MAPPING (with the problem
+     * @param string $code FORBIDDEN, KEYS, RESTRICTED, EXPRESSION, READER_PASSWORD, NOT_OF_SLICE, NO_SOURCE, NO_MAPPING, MAPPING (with the problem
      *                     codes in $detail), SETTINGS and SLICE (with the label of the setting in $detail,
      *                     if known), STALE, NAME (with why in $message); any other = the source refused the settings
      * @param string $message the source's own words on refused SETTINGS (ChangeResult::$message)
@@ -576,6 +583,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'KEYS'         => _m('This import uses API keys, so only a superadmin may change or delete it.'),
             'RESTRICTED'   => _m('Only a superadmin may add or change an import from this source.'),
             'EXPRESSION'   => _m('The mapping has an expression (a validation and a filter are expressions too). Only a user who manages the feeding of the slice may write expressions or change an import whose mapping has them.'),
+            'READER_PASSWORD' => _m('The mapping imports the passwords of readers. Only a user who manages the feeding of the slice may change or run such an import.'),
             'NOT_OF_SLICE' => _m('The import was not saved - it is not an import of this slice.'),
             'NO_SOURCE'    => _m('The import source is not available.'),
             'NO_MAPPING'   => _m('The import source did not give its mapping.'),
@@ -604,7 +612,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
      * import of an uploaded file without expressions too (editorRefusal()) - but neither "enabled",
      * nor its deletion: the callers ask mayImportInto() for those.
      * @param ?string $source the source the definition is to have; null = its own
-     * @return ?string null = he may; FORBIDDEN, EXPRESSION (an editor, its mapping has one), or KEYS /
+     * @return ?string null = he may; FORBIDDEN, EXPRESSION / READER_PASSWORD (an editor, its mapping has one), or KEYS /
      *                 RESTRICTED when only the source stops him
      */
     public function manageRefusal(string $uid, ?string $source = null): ?string
@@ -627,8 +635,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
      * manageRefusal() of whoever does not import into the slice: one who edits all its items could
      * write them by hand, so he manages an import that reads an uploaded file - before and after a
      * change of its source - from a source neither restricted nor with keys. Its mapping must hold no
-     * expression: a run of a file goes in the rights of whoever uploaded it, and expressions are the
-     * feeding right's. A mapping that cannot be read may hold anything.
+     * expression and fill no password of a reader: a run of a file goes in the rights of whoever uploaded
+     * it, and both are the feeding right's. A mapping that cannot be read may hold anything.
      */
     private function editorRefusal(string $uid, ?string $source): ?string
     {
@@ -641,10 +649,15 @@ final class Definition extends AA_Object implements InternalExpandInterface
             }
         }
         try {
-            return $this->mapping()->hasExpression() ? 'EXPRESSION' : null;
+            $mapping = $this->mapping();
         } catch (SourceRefused) {
             return 'FORBIDDEN';
         }
+        return match (true) {
+            $mapping->hasExpression()                                       => 'EXPRESSION',
+            $mapping->fillsPassword(strtolower((string) $this->getOwnerId())) => 'READER_PASSWORD',
+            default                                                         => null,
+        };
     }
 
     /** Whether only a superadmin may add an import from source $type - SourceInterface::restricted().
@@ -769,6 +782,14 @@ final class Definition extends AA_Object implements InternalExpandInterface
     public static function mayImportInto(string $uid, string $slice, bool $fresh = false): bool
     {
         return self::hasSliceRight($uid, $slice, PS_FEEDING, $fresh);
+    }
+
+    /** The $passwords of Mapping::problems() for a run of $uid: the mapping fills the password of a reader
+     *  and $uid manages the feeding of the slice - read fresh, as the right may have gone since the mapping
+     *  was saved. A mapping without a password asks for no right. */
+    public static function runsPasswords(Mapping $mapping, string $uid, string $slice): bool
+    {
+        return $mapping->fillsPassword($slice) && self::mayImportInto($uid, $slice, true);
     }
 
     /** Whoever edits all items of a slice may upload a file into its imports and see that run -
@@ -990,6 +1011,18 @@ final class Definition extends AA_Object implements InternalExpandInterface
     public function mapping(): Mapping
     {
         return self::mappingOf($this->snapshot());
+    }
+
+    /** The columns the mapping copies into the password of a reader now: a run made before kept their
+     *  values as it read them, and they are shown masked. None of a mapping that cannot be read.
+     *  @return list<string> */
+    public function passwordColumns(): array
+    {
+        try {
+            return $this->mapping()->passwordColumns(strtolower((string) $this->getOwnerId()));
+        } catch (SourceRefused) {
+            return [];
+        }
     }
 
     /**

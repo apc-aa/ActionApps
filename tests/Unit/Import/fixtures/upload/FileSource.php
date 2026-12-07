@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use AA\Import\AbstractSource;
 use AA\Import\Context;
+use AA\Import\Mapping;
 use AA\Import\Stream;
 use AA\Import\Uploadable;
 
@@ -12,6 +13,9 @@ final class FileSource extends AbstractSource implements Uploadable
 {
     /** the largest file it takes */
     public static int $maxBytes = 100;
+
+    /** its default mapping; null = none */
+    public static ?Mapping $mapping = null;
 
     public static function name(): string
     {
@@ -51,5 +55,10 @@ final class FileSource extends AbstractSource implements Uploadable
     public function maxBytes(): int
     {
         return self::$maxBytes;
+    }
+
+    public function defaultMapping(): Mapping
+    {
+        return self::$mapping ?? parent::defaultMapping();
     }
 }

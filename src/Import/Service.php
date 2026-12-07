@@ -209,6 +209,10 @@ final class Service
         if (!Definition::sourceUploadable($def->sourceType())) {
             return new StartResult('invalid', reason: 'NOT_UPLOADABLE');
         }
+        // the run of the file would refuse it - said before the file is stored
+        if (self::passwordsRefused($def->snapshot(), $slice, $user)) {
+            return new StartResult('invalid', reason: 'READER_PASSWORD');
+        }
         try {
             $maxBytes = Registry::create($def->sourceType(), Definition::settingsOf($def->snapshot()))->maxBytes();
         } catch (Throwable $e) {
@@ -329,9 +333,13 @@ final class Service
                 return $busy;
             }
             $snapshot = $def->snapshot();
+            if (self::passwordsRefused($snapshot, $slice, $user)) {
+                return new StartResult('invalid', reason: 'READER_PASSWORD');
+            }
             try {
                 $settings = Definition::settingsOf($snapshot);
-                $problems = Definition::mappingOf($snapshot)->runProblems($slice, Run::stores($mode, $options['dry']), true);
+                $mapping  = Definition::mappingOf($snapshot);
+                $problems = $mapping->runProblems($slice, Run::stores($mode, $options['dry']), Definition::runsPasswords($mapping, $user, $slice));
                 // a mask the run could not read would fail it at its first step
                 Definition::keyBinsOf($snapshot);
                 $json     = json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
@@ -995,6 +1003,19 @@ final class Service
             return new ChangeResult('DEFINITION');
         }
         return self::misfit($mapping, $slice, true);
+    }
+
+    /** Whether the mapping of $snapshot fills the password of a reader and $user may not run it
+     *  (Definition::runsPasswords()); one that cannot be read the start refuses anyway
+     *  @param array<string, string> $snapshot */
+    private static function passwordsRefused(array $snapshot, string $slice, string $user): bool
+    {
+        try {
+            $mapping = Definition::mappingOf($snapshot);
+        } catch (SourceRefused) {
+            return false;
+        }
+        return $mapping->fillsPassword($slice) && !Definition::runsPasswords($mapping, $user, $slice);
     }
 
     /** MAPPING with the problems of $mapping in slice $slice, or null when it fits

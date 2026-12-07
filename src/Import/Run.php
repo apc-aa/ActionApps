@@ -193,6 +193,8 @@ class Run extends BatchRun
     private array $runRemarks = [];
     /** when work() of the step began */
     private ?float $workFrom = null;
+    /** the mapping of the step fills the passwords of readers, and whoever started the run may (mapping()) */
+    private bool $passwords = false;
 
     public static function getClassProperties(): array
     {
@@ -463,9 +465,12 @@ class Run extends BatchRun
      *  made of them (null = nothing), and why ('' = it would be stored, else Saver::pairs()'s code);
      *  names = all source field names, absent in a run of a version that did not keep them.
      *  Data of the source - escape it, never expand it.
+     *  @param list<string> $masked source fields shown as *** - the mapping hashes them as passwords now
+     *         (Definition::passwordColumns()), a run made before kept them as they were read
      *  @return list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> */
-    public function pairs(): array
+    public function pairs(array $masked = []): array
     {
+        $masked = array_fill_keys($masked, true);
         $pairs = [];
         foreach (self::listOf((string) $this->pairs) as $pair) {
             if (!is_array($pair)) {
@@ -474,7 +479,7 @@ class Run extends BatchRun
             $source = [];
             // a source of column names 0, 1, … comes back as a JSON list
             foreach (is_array($pair['source'] ?? null) ? $pair['source'] : [] as $name => $value) {
-                $source[(string) $name] = self::text($value);
+                $source[(string) $name] = self::shown($value, isset($masked[(string) $name]));
             }
             $read = [
                 'source' => $source,
@@ -491,21 +496,30 @@ class Run extends BatchRun
 
     /** Items skipped as their key came out empty, and the source values of the first ones. Data of
      *  the source - escape it, never expand it.
+     *  @param list<string> $masked as in pairs()
      *  @return array{count: int, samples: list<array{stream: string, job: string, values: array<string, string>}>} */
-    public function emptyKeys(): array
+    public function emptyKeys(array $masked = []): array
     {
+        $masked  = array_fill_keys($masked, true);
         $stored  = json_decode((string) $this->empty_keys, true);
         $samples = [];
         foreach (is_array($stored['samples'] ?? null) ? $stored['samples'] : [] as $s) {
             if (is_array($s)) {
                 $values = [];
                 foreach (is_array($s['values'] ?? null) ? $s['values'] : [] as $field => $value) {
-                    $values[(string) $field] = self::text($value);
+                    $values[(string) $field] = self::shown($value, isset($masked[(string) $field]));
                 }
                 $samples[] = ['stream' => self::text($s['stream'] ?? ''), 'job' => self::text($s['job'] ?? ''), 'values' => $values];
             }
         }
         return ['count' => (int) (is_array($stored) ? ($stored['count'] ?? 0) : 0), 'samples' => $samples];
+    }
+
+    /** a stored value of the source as text, *** when $masked (an empty one stays empty, as the Saver shows it) */
+    private static function shown(mixed $value, bool $masked): string
+    {
+        $text = self::text($value);
+        return ($masked && (trim($text) !== '')) ? '***' : $text;
     }
 
     /** The remarks of the source (Context::remark()), each code and text once. Text of the source -
@@ -1497,8 +1511,7 @@ class Run extends BatchRun
         $params  = $job->params($stream);
         // a stream that started over once already cannot be followed: refused before anything is stored
         $grabber = new ParamsGrabber($inner, $params, $pos['offset'], $pos['fp'], $stream->versionField, $pos['restarts'] < 1, $mapping->filter, $budget);
-        // the mapping of the snapshot was saved by whoever might map the passwords: so it runs for anyone
-        $t13s    = $mapping->forJob($params, $this->targetSlice(), true);
+        $t13s    = $mapping->forJob($params, $this->targetSlice(), $this->passwords);
         $grabber->setHttp($ctx->http());
         $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($this->keyBins($source))->setIdColumn($mapping->idColumn)->setUpdateMode($mapping->updateMode)->setSilent($mapping->silent)->setPasswords($this->isDry() && Definition::mayImportInto((string) $this->user, $this->targetSlice()))->setContext($params)->setRedact($ctx->redact(...));
         // Without a key the id of a row is given by its place: a step run again from the same cursor (it
@@ -1614,7 +1627,9 @@ class Run extends BatchRun
         return $source->checkColumns($ctx, $columns);
     }
 
-    /** the mapping of the snapshot, refused as a whole when it does not fit the slice - not item by item */
+    /** The mapping of the snapshot, refused as a whole when it does not fit the slice - not item by item.
+     *  The passwords of readers only in a run of whoever manages the feeding of the slice, asked at
+     *  every step: the run of an editor's file, or a right lost since, stops before a password is stored. */
     private function mapping(): Mapping
     {
         try {
@@ -1622,7 +1637,8 @@ class Run extends BatchRun
         } catch (SourceRefused) {
             throw new BatchFailed('DEFINITION', 'mapping');
         }
-        $problems = $mapping->runProblems($this->targetSlice(), $this->storesItems(), true);
+        $this->passwords = Definition::runsPasswords($mapping, (string) $this->user, $this->targetSlice());
+        $problems = $mapping->runProblems($this->targetSlice(), $this->storesItems(), $this->passwords);
         if ($problems) {
             throw new BatchFailed('DEFINITION', implode(' ', $problems));
         }

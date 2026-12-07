@@ -2028,12 +2028,14 @@ namespace Tests\Unit\IO {
          * An import of the column "Kennwort" - a name no pattern takes for a secret's - into the password of a
          * reader, hashed by its insert function; the first item is the reader ITEM3 the key finds.
          * @param list<string> $passwords one item each
+         * @param array<string, \AA_Transformation> $more transformations of other fields
          */
-        private function passwordSaver(array $passwords, string $mode = 'update/insert', ?\AA_Transformation $key = null): RecordingSaver
+        private function passwordSaver(array $passwords, string $mode = 'update/insert', ?\AA_Transformation $key = null, array $more = []): RecordingSaver
         {
             $this->slice->setFields(new FakeFields(self::SLICE, [
                 $this->field('relation........'),
                 $this->field('password........', ['input_insert_func' => 'pwd:']),
+                $this->field('headline........'),
             ]));
             $items = [];
             foreach ($passwords as $i => $password) {
@@ -2048,7 +2050,7 @@ namespace Tests\Unit\IO {
             $t13s  = [
                 'relation........' => $key ?? new \AA_Transformation_CopyField(['field2copy' => 'key']),
                 'password........' => new \AA_Transformation_CopyField(['field2copy' => 'Kennwort']),
-            ];
+            ] + $more;
             $saver = (new RecordingSaver($grabber, $t13s, self::SLICE, $mode, '["relation........"]'))->setImportMode()->setPasswords();
             $saver->existing = ['known' => self::ITEM3];
             return $saver;
@@ -2169,6 +2171,34 @@ namespace Tests\Unit\IO {
             $saver->current = [self::ITEM3 => ['relation........' => ['known']]];
             $saver->run();
             $this->assertSame(['AA_PASSWD:heslo'], $saver->stored[0]['content']->getValuesArray('password........'));
+        }
+
+        /** the stored hash is of the very password: no change, and the password is not hashed anew - an
+         *  import run again finds its readers as they are */
+        public function test_password_sameAsStored_isNoChange(): void
+        {
+            $hash = password_hash('tajne:heslo', PASSWORD_BCRYPT, ['cost' => 4]);
+            foreach (['update', 'update_filled'] as $mode) {
+                $saver = $this->passwordSaver(['tajne:heslo'])->setUpdateMode($mode);
+                $saver->current = [self::ITEM3 => ['relation........' => ['known'], 'password........' => [$hash]]];
+
+                $saver->run();
+
+                $this->assertSame(['updated' => 0, 'same' => 1], array_intersect_key($saver->counts(), ['updated' => 0, 'same' => 0]), $mode);
+                $this->assertSame([], $saver->stored, $mode);
+            }
+
+            // another password is a change; the same one beside another change is not stored again
+            $saver = $this->passwordSaver(['jine']);
+            $saver->current = [self::ITEM3 => ['relation........' => ['known'], 'password........' => [$hash]]];
+            $saver->run();
+            $this->assertSame(['AA_PASSWD:jine'], $saver->stored[0]['content']->getValuesArray('password........'));
+
+            $saver = $this->passwordSaver(['tajne:heslo'], more: ['headline........' => new \AA_Transformation_CopyField(['field2copy' => 'key'])]);
+            $saver->current = [self::ITEM3 => ['relation........' => ['known'], 'password........' => [$hash], 'headline........' => ['old title']]];
+            $saver->run();
+            $this->assertSame(1, $saver->counts()['updated']);
+            $this->assertArrayNotHasKey('password........', $saver->stored[0]['content']->getContent());
         }
 
         /** a column called as the password field (an export of the slice) is offered by its name, its value never shown */

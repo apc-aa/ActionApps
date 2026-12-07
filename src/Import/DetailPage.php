@@ -111,6 +111,9 @@ final class DetailPage
     /** an import of the file waiting for the import: the page after the action is its result page, which takes its steps */
     private ?string $result = null;
 
+    /** @var ?list<string> masked(), once known */
+    private ?array $masked = null;
+
     /** @var ?array{0: mixed, 1: mixed} the outcome and the post of the mapping form the session held for this page, taken out
      *  before a step closes the session (takeSession()); null = still in the session */
     private ?array $fromSession = null;
@@ -363,6 +366,12 @@ final class DetailPage
             return null;
         }
         return $this->refresh = (($wait === null) || (Run::get($runId)?->state() !== Run::RUNNING)) ? null : max(1, $wait);
+    }
+
+    /** @return list<string> the columns whose values the page never shows: the mapping hashes them as passwords */
+    private function masked(): array
+    {
+        return $this->masked ??= $this->def->passwordColumns();
     }
 
     /** what the session holds for this page, taken out of it - the session no longer stores once a step closes it */
@@ -917,7 +926,7 @@ final class DetailPage
             $failure = ($isOpen && ($run->state() === Run::ERROR))
                 ? self::runErrorHtml($p['error'] ?? null, false, false, _m('The run is stopped; decide about it above, in "The stopped run".'))
                 : self::runErrorHtml($p['error'] ?? null, ($p['role'] ?? '') === 'active', true, '', $run->state() === Run::ENDED);
-            $more    = $failure . self::itemErrorsHtml($errors, (string) $run->getId(), false, $this->hasManyStreams()) . ($heads ? self::runItemsHtml($run, $this->slice(), $now) : '') . self::emptyKeysHtml($run->emptyKeys(), (string) $run->getId(), $this->hasManyStreams()) . self::filterKeptNoneHtml((int) ($p['warnings'][Run::FILTER_KEPT_NONE] ?? 0)) . self::sourceCycleHtml((int) ($p['warnings'][Run::SOURCE_CYCLE] ?? 0)) . self::remarksHtml($run->remarks(), $p['warnings'][Run::REMARK] ?? [], (string) $run->getId()) . (($samples || ($run->isDry() && ($run->state() === Run::DONE))) ? self::samplesHtml($samples, (string) $run->getId()) : '');
+            $more    = $failure . self::itemErrorsHtml($errors, (string) $run->getId(), false, $this->hasManyStreams()) . ($heads ? self::runItemsHtml($run, $this->slice(), $now) : '') . self::emptyKeysHtml($run->emptyKeys($this->masked()), (string) $run->getId(), $this->hasManyStreams()) . self::filterKeptNoneHtml((int) ($p['warnings'][Run::FILTER_KEPT_NONE] ?? 0)) . self::sourceCycleHtml((int) ($p['warnings'][Run::SOURCE_CYCLE] ?? 0)) . self::remarksHtml($run->remarks(), $p['warnings'][Run::REMARK] ?? [], (string) $run->getId()) . (($samples || ($run->isDry() && ($run->state() === Run::DONE))) ? self::samplesHtml($samples, (string) $run->getId()) : '');
             if ($more !== '') {
                 $html .= '<tr class="aa-import-run-more"' . ($isOpen ? ' data-open' : '') . '><td colspan="' . count($names) . '">' . $more . '</td></tr>';
             }
@@ -1188,6 +1197,7 @@ final class DetailPage
             'KEYS'           => _m('This import uses API keys, so only a superadmin may do this.'),
             'RESTRICTED'     => Definition::refusal('RESTRICTED'),
             'EXPRESSION'     => Definition::refusal('EXPRESSION'),
+            'READER_PASSWORD' => Definition::refusal('READER_PASSWORD'),
             'NO_VERSIONS'    => _m('The import source cannot tell whether its data changed, so there is no state of it to record.'),
             'NEEDS_FILE'     => _m('This import reads an uploaded file, so it starts only when a file is uploaded.'),
             'NOT_UPLOADABLE' => _m('This import does not read an uploaded file.'),
@@ -1513,7 +1523,7 @@ final class DetailPage
             }
             // the newest check of these settings: one that failed shows no rows of an older one - its own
             // when it read them (the source answered, only the columns of the mapping are not there)
-            $pairs = $run->pairs();
+            $pairs = $run->pairs($this->masked());
             if (self::checkOutcome($run) === false) {
                 $html .= self::runErrorHtml($this->progressOf($run)['error'] ?? null, false, true, '', $run->state() === Run::ENDED);
             }
@@ -1553,8 +1563,9 @@ final class DetailPage
         if (($check !== null) && (self::checkOutcome($check) === false)) {
             $html .= self::runErrorHtml($this->progressOf($check)['error'] ?? null, false, true, '', $check->state() === Run::ENDED);
         }
-        if ($check?->pairs()) {
-            $html .= '<p>' . safe(self::rowsText($check)) . ' ' . _m('Its columns and first rows:') . '</p>' . self::sampleRowsHtml($check->pairs())
+        $pairs = $check?->pairs($this->masked()) ?? [];
+        if ($pairs) {
+            $html .= '<p>' . safe(self::rowsText($check)) . ' ' . _m('Its columns and first rows:') . '</p>' . self::sampleRowsHtml($pairs)
                 . '<p>' . a_href(self::urlOf($this->def, ['tab' => 'mapping']), _m('Go on to the mapping to fields')) . '</p>';
         }
         return self::section('check', $title, $html . '<details id="aa-import-another" class="aa-import-more"><summary>' . _m('Upload another file') . '</summary>' . $form . '</details>', false);

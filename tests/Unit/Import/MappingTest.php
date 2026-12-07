@@ -534,6 +534,15 @@ namespace Tests\Unit\Import {
             self::assertSame(['PROTECTED_FIELD'], $mapping->problems(self::SLICE), 'without the right the field is not to be filled at all');
         }
 
+        /** any row into the password makes the mapping the feeding right's - also one the form refuses */
+        public function test_fillsPassword_anyRowIntoThePassword(): void
+        {
+            self::assertFalse((new Mapping([self::column('relation........')], ['relation........']))->fillsPassword(self::SLICE));
+            self::assertTrue((new Mapping([self::column('relation........'), self::password()], ['relation........']))->fillsPassword(self::SLICE));
+            self::assertTrue((new Mapping([self::column('relation........'), self::row(self::PASSWORD, '{index:pw}')], ['relation........']))->fillsPassword(self::SLICE));
+            self::assertFalse((new Mapping([self::column('relation........'), self::column('param:fld')], ['relation........']))->fillsPassword(self::SLICE), 'a field the data name is never a password');
+        }
+
         /** the right is to fill a hashed password from a column - nothing else protected, and no field named by the data */
         #[DataProvider('protectedFields')]
         public function test_password_allowedUser_otherProtectedFieldsStayRefused(string $field_id): void

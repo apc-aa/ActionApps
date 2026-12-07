@@ -347,6 +347,20 @@ final class Mapping
         return array_values(array_unique($columns));
     }
 
+    /** Whether a row fills the password of a reader (Saver::passwordFields()) - of any kind, also one the
+     *  form would refuse: such a mapping is the feeding right's, to save and to run */
+    public function fillsPassword(string $sliceId): bool
+    {
+        $slice = self::slice($sliceId);
+        $ids   = ($slice === null) ? [] : Saver::passwordFields($slice->getFields());
+        foreach ($this->rows as $row) {
+            if (isset($ids[$row['to']])) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** No key - neither key fields nor the item id from a column - and "insert": every item of the source
      *  becomes a new item, at every run - a choice of its own on the mapping form. Any other store mode
      *  without a key is a mapping not written yet. */

@@ -58,6 +58,8 @@ final class ServiceTest extends TestCase
     private const UPLOAD_SOURCE = 'custom:file';
     /** the same, whose code must not run */
     private const THROWING_UPLOAD = 'custom:upload';
+    /** a mapping of the key and the password of a reader from the column "Heslo" */
+    private const PASSWORD_MAPPING = '{"rows":[{"to":"relation........","t":"copyfield","p":{"field2copy":"key"}},{"to":"password........","t":"copyfield","p":{"field2copy":"Heslo"}}]}';
 
     protected function setUp(): void
     {
@@ -2582,10 +2584,46 @@ final class ServiceTest extends TestCase
         $fixed = new Mapping([['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']], ['to' => 'password........', 't' => 'exactvalues', 'p' => ['new_content' => 'heslo']]], ['relation........']);
         $this->assertSame(['PASSWORD_ROW'], Mapping::splitProblems(Service::changeMapping($def, $fixed, null, AuthGetUid())->detail), 'a column only');
 
-        // the editor still uploads into it, but does not save the admin's password row as his own
+        // the import of passwords is the admin's: an editor neither changes it nor runs it
         self::perms(PS_EDIT_ALL_ITEMS, '');
-        $this->assertSame('MAPPING', Service::changeMapping($def, $password, null, AuthGetUid())->code);
-        $this->assertSame('CHANGED', Service::changeBasics($def, 'renamed', null, AuthGetUid())->code);
+        $this->assertSame('READER_PASSWORD', Service::changeMapping($def, $password, null, AuthGetUid())->code);
+        $this->assertSame('READER_PASSWORD', Service::changeBasics($def, 'renamed', null, AuthGetUid())->code);
+        $this->assertSame('READER_PASSWORD', Definition::fresh(self::DEF)?->manageRefusal(AuthGetUid()));
+        $this->assertStringContainsString('passwords of readers', Definition::refusal('READER_PASSWORD'));
+    }
+
+    /** a file for the import of passwords, from an editor, is refused before it is stored - in words that
+     *  say why, not as a broken definition; whoever manages the feeding uploads it */
+    public function test_upload_passwordMapping_editorRefusedBeforeTheFileIsStored(): void
+    {
+        self::withPassword();
+        $def = self::uploadDefinition(['mapping' => self::PASSWORD_MAPPING]);
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        $this->assertSame(['invalid', 'READER_PASSWORD'], self::codeOf(Service::startUpload($def, [], AuthGetUid(), 'a;b')));
+        $this->assertSame('READER_PASSWORD', self::stage($def, 'a;b')->code);
+        $this->assertSame([], self::storedFiles());
+        $this->assertSame([], self::runIds());
+        $this->assertSame('', self::stored(self::DEF)['upload'] ?? '');
+
+        self::perms(PS_EDIT_ALL_ITEMS . PS_FEEDING, '');
+        $this->assertSame('CHANGED', self::stage($def, 'a;b')->code);
+    }
+
+    /** a file the admin staged is not run by an editor: refused, the file goes on waiting */
+    public function test_startStaged_passwordMapping_editorRefused(): void
+    {
+        self::withPassword();
+        $def = self::uploadDefinition(['mapping' => self::PASSWORD_MAPPING]);
+        self::perms(PS_EDIT_ALL_ITEMS . PS_FEEDING, '');
+        $staged = self::staged($def);
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        foreach ([true, false] as $dry) {
+            $this->assertSame(['invalid', 'READER_PASSWORD'], self::codeOf(Service::startStaged($def, $dry, AuthGetUid())));
+        }
+        $this->assertSame($staged, self::stored(self::DEF)['upload']);
+        $this->assertCount(1, self::runIds(), 'only the check of the admin');
     }
 
     public function test_addCsvImport_editor_createsOne(): void

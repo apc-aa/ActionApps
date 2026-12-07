@@ -122,6 +122,21 @@ trait RunSteps
         $GLOBALS['permission_to']  = ['aa' => [AA_ID => ''], 'slice' => [self::SLICE => $own, self::OTHER => $other]];
     }
 
+    /** the rights of the user who started the run (USER) on SLICE, as the perm storage holds them now -
+     *  a run reads them there, not in the session of whoever steps it */
+    private static function starterPerms(string $perms): void
+    {
+        \AA::$perm = new class ([]) extends \AA_Perm {
+            public static string $perms = '';
+
+            public function getUserPerms($uid, $objectType, $flags = 0): array
+            {
+                return (($uid === 'uid-1') && ($objectType === 'slice')) ? ['5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b' => self::$perms] : [];
+            }
+        };
+        \AA::$perm::$perms = $perms;
+    }
+
     private static function sorted(?array $position): array
     {
         $position = (array) $position;
