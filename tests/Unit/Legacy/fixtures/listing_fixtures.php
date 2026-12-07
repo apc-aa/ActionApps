@@ -3,7 +3,8 @@
 /**
  * Stand-ins for the tests of listing queries (QueryZids(), QueryZidsTop()) that run the SQL for real.
  *
- *  - SqliteListing  `item` and `content` in SQLite in memory; answers the id SELECTs RecordingDb receives
+ *  - SqliteListing  `item` and `content` in SQLite in memory; answers the id SELECTs RecordingDb receives (and
+ *                   the item rows and content of a rendered listing)
  *  - ListingSlice   a slice in AA_Module's module cache whose settings may change between reads and which
  *                   counts how often its protected fields are asked
  *
@@ -70,6 +71,17 @@ final class SqliteListing
         if (!str_contains($sql, ' as itemid')) {
             return [];
         }
+        return $this->run($sql);
+    }
+
+    /** RecordingDb::$answer for a listing that shows its items - also the rows GetItemContent() reads */
+    public function answerWithContent(string $sql): array
+    {
+        return preg_match('/^SELECT [\w,*]+ FROM (item|content) WHERE /', $sql) ? $this->run($sql) : $this->answer($sql);
+    }
+
+    private function run(string $sql): array
+    {
         // MySQL syntax SQLite does not know
         $sql = preg_replace(['/\b0x([0-9a-f]{32})\b/i', '/\bRAND\(\)/'], ["X'\$1'", 'RANDOM()'], $sql);
         return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
@@ -144,6 +156,11 @@ final class ListingSlice extends AA_Slice
     public function getFields($dynamic_fields = false): AA_Fields
     {
         return $this->fake_fields;
+    }
+
+    public function aliases($additional_aliases = null, $type = ''): ?array
+    {
+        return $this->fake_fields->getAliases($additional_aliases, $type);
     }
 
     public function getProperty($prop)

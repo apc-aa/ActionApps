@@ -141,14 +141,16 @@ final class StringexpandViewTest extends TestCase
         $inOrder  = 'item.id IN (0xb0000000000000000000000000000002,0xa0000000000000000000000000000001)';
         $byIds    = 'ORDER BY  field(item.id,0xb0000000000000000000000000000002,0xa0000000000000000000000000000001)';
         $both     = '<li>' . self::B . '</li><li>' . self::A . '</li>';
+        // the listing shows 10 items - it reads one row more to know whether there are more
+        $top      = 'SELECT item.id as itemid  FROM item  WHERE item.slice_id = 0xcafe0000000000000000000000000001 AND   ' . $bins . '   LIMIT 11 -- AA slice: ' . self::SLICE;
         $content2 = ["SELECT * FROM item WHERE  $inOrder ", 'SELECT * FROM content WHERE item_id IN (0xa0000000000000000000000000000001,0xb0000000000000000000000000000002)  ORDER BY item_id, number'];
 
         return [
             'static'                       => [(string) self::PAGE, '', null, '<p>a page</p>', []],
             'static, ids and settings'     => [(string) self::PAGE, self::A, 'listlen-1', '<p>a page</p>', []],
-            'listing by its conditions'    => [(string) self::LIST, '', null, $both, ['SELECT DISTINCT item.id as itemid  FROM item  WHERE item.slice_id = 0xcafe0000000000000000000000000001 AND   ' . $bins . '   -- AA slice: ' . self::SLICE, ...$content2]],
+            'listing by its conditions'    => [(string) self::LIST, '', null, $both, [$top, ...$content2]],
             // {view:N:} - no ids is the whole slice
-            'listing, ids empty'           => [(string) self::LIST, '', '', $both, ['SELECT DISTINCT item.id as itemid  FROM item  WHERE item.slice_id = 0xcafe0000000000000000000000000001 AND   ' . $bins . '   -- AA slice: ' . self::SLICE, ...$content2]],
+            'listing, ids empty'           => [(string) self::LIST, '', '', $both, [$top, ...$content2]],
             'listing of ids'               => [(string) self::LIST, self::B . '-' . self::A, null, $both, [
                 'SELECT slice_id FROM item WHERE item.id = 0xb0000000000000000000000000000002 LIMIT  1',
                 "SELECT DISTINCT item.id as itemid  FROM item  WHERE item.slice_id = 0xcafe0000000000000000000000000001 AND   $inOrder  AND   $bins   $byIds -- AA slice: " . self::SLICE,
