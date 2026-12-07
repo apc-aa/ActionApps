@@ -1510,6 +1510,23 @@ namespace Tests\Unit\IO {
             $this->assertSame(['2', '3'], $saver->stored[0]['content']->getValuesArray('text...........1'));
         }
 
+        /** an empty cell adds nothing: no empty value beside the stored ones, no update */
+        public function test_updateMode_add_emptyValue_addsNothing(): void
+        {
+            $saver          = $this->importSaver([['known', '']])->setUpdateMode('add');
+            $saver->current = self::storedItem3(['9.4']);
+
+            $this->assertSame([0, 0], $saver->run());
+            $this->assertSame([[], 1], [$saver->stored, $saver->counts()['same']]);
+
+            $saver          = $this->importSaver([['known', ['', '2', ' ']]])->setUpdateMode('add');
+            $saver->current = self::storedItem3(['9.4']);
+
+            $saver->run();
+
+            $this->assertSame(['2'], $saver->stored[0]['content']->getValuesArray('text...........1'));
+        }
+
         /** the slice of the overwrite tests: the mapped fields, one the mapping does not set, a password, a secret and fields of the item table */
         private function overwriteSlice(): void
         {

@@ -1159,7 +1159,8 @@ class Saver implements AA\Later\LaterInterface
         return $dropped;
     }
 
-    /** Leaves in $content only the values of $fields its stored item does not have; a field left with none is removed.
+    /** Leaves in $content only the values of $fields its stored item does not have - an empty one adds nothing; a
+     *  field left with none is removed.
      *  @param list<string> $fields  @return bool a value is left */
     private function onlyNewValues(ItemContent $content, array $fields): bool
     {
@@ -1175,7 +1176,7 @@ class Saver implements AA\Later\LaterInterface
                 continue;
             }
             $value = $content->getAaValue($field_id);
-            $new   = array_values(array_filter($value->getValues(), static fn($v): bool => !in_array((string) $v, $had, true)));
+            $new   = array_values(array_filter($value->getValues(), static fn($v): bool => (trim((string) $v) !== '') && !in_array((string) $v, $had, true)));
             if ($new === []) {
                 unset($content[$field_id]);
                 continue;
