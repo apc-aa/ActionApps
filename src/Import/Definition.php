@@ -55,7 +55,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
     public const MAPPING_PROPS = ['mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins', 'id_column', 'update_mode', 'silent'];
 
     /** what a run works with - the same for its whole life, whatever is changed in the meantime */
-    private const SNAPSHOT = ['source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins', 'id_column', 'update_mode', 'silent'];
+    private const SNAPSHOT = ['source', 'settings', ...self::MAPPING_PROPS];
 
     /** type of the source: core:<name> | custom:<name> */
     protected $source = '';
@@ -501,7 +501,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
     private function formRefusalText(): ?string
     {
         // the form switches "enabled" - the planned tasks' switch, never an editor's
-        $refused = self::mayImportInto(AuthGetUid(), (string) $this->getOwnerId()) ? $this->manageRefusal(AuthGetUid()) : 'FORBIDDEN';
+        $refused = $this->adminRefusal(AuthGetUid());
         if ($refused !== null) {
             return self::refusal($refused);
         }
@@ -629,6 +629,13 @@ final class Definition extends AA_Object implements InternalExpandInterface
         }
         $restricted = self::sourceRestricted($this->sourceType()) || (($source !== null) && self::sourceRestricted($source));
         return $restricted ? 'RESTRICTED' : null;
+    }
+
+    /** manageRefusal() for what only whoever imports into the slice does - "enabled", the delete: an editor
+     *  of its items is refused (FORBIDDEN) even where he may change the import */
+    private function adminRefusal(string $uid): ?string
+    {
+        return self::mayImportInto($uid, (string) $this->getOwnerId()) ? $this->manageRefusal($uid) : 'FORBIDDEN';
     }
 
     /**
@@ -863,7 +870,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             }
             // decided by the stored slice and source under the lock, not by the page that asks;
             // an editor who may change the import may not delete it
-            $refused = self::mayImportInto($uid, (string) $def->getOwnerId()) ? $def->manageRefusal($uid) : 'FORBIDDEN';
+            $refused = $def->adminRefusal($uid);
             if ($refused !== null) {
                 throw new BatchFailed($refused);
             }

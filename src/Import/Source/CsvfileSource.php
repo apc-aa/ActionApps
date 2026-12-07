@@ -65,12 +65,12 @@ final class CsvfileSource extends AbstractSource implements Uploadable, ColumnsC
     {
         CsvSettings::validate(self::getClassProperties(), $settings);
         $delimiter = $settings['delimiter'] ?? '';
-        $enclosure = (($settings['enclosure'] ?? '') === '') ? '"' : $settings['enclosure'];
+        $enclosure = (($settings['enclosure'] ?? '') === '') ? (string) CsvSettings::enclosure()->getDefault()?->getValue() : $settings['enclosure'];
         // fgetcsv() would read every delimiter as the start of an enclosed value
         if ($delimiter === $enclosure) {
             throw new SourceRefused('SETTINGS', 'The delimiter of fields cannot be the enclosure');
         }
-        $encoding = (($settings['encoding'] ?? '') === '') ? 'windows-1250' : $settings['encoding'];
+        $encoding = (($settings['encoding'] ?? '') === '') ? (string) CsvSettings::encoding()->getDefault()?->getValue() : $settings['encoding'];
         // the grabber reads '' as a comma and \t as a tab
         return new self($delimiter, $enclosure, ($settings['caption'] ?? '') !== '0', $encoding);
     }

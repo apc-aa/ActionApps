@@ -215,7 +215,7 @@ final class Mapping
             }
             $targets[$row['to']] = true;
         }
-        if (($this->keyFields === []) && ($this->idColumn === '') && !$this->keyless()) {
+        if (!$this->hasKey()) {
             $problems[] = 'NO_KEY';
         }
         $keys = array_values(array_diff($this->keyFields, array_keys($targets)));
@@ -367,6 +367,13 @@ final class Mapping
     public function keyless(): bool
     {
         return ($this->keyFields === []) && ($this->idColumn === '') && ($this->storeMode === 'insert');
+    }
+
+    /** Whether the mapping says how an item of the source is found: by key fields, by its id from a
+     *  column, or as a new one each time (keyless()) - without it the mapping is not written yet */
+    public function hasKey(): bool
+    {
+        return ($this->keyFields !== []) || ($this->idColumn !== '') || $this->keyless();
     }
 
     /** Whether the mapping holds an AA expression: a row other than a copied column or a fixed text - both

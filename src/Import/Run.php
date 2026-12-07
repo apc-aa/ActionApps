@@ -661,7 +661,7 @@ class Run extends BatchRun
      *  (Mapping::keyless()); only a dry run comes here with a mapping whose key is not written yet (mapping()) */
     protected function idMode(Mapping $mapping): string
     {
-        return ($this->isDry() && ($mapping->keyFields === []) && ($mapping->idColumn === '') && !$mapping->keyless()) ? Saver::ID_NONE : $mapping->idMode();
+        return ($this->isDry() && !$mapping->hasKey()) ? Saver::ID_NONE : $mapping->idMode();
     }
 
     /** the way out of the step, with its keys and its budget */

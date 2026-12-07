@@ -180,6 +180,9 @@ class Saver implements AA\Later\LaterInterface
     /** @var array<string, array<string, true>> slice id => passwordFields() of it */
     private array $password_ids = [];
 
+    /** @var array<string, list<string>> slice id => its fields kept in the item table: see keepUnfilled() */
+    private array $item_table_ids = [];
+
     /** @var ?array<string, true> the source fields copied into a password field of the target slice */
     private ?array $password_columns = null;
 
@@ -639,7 +642,8 @@ class Saver implements AA\Later\LaterInterface
                     // the Trash is updated and stays there (it could not be inserted again under its id anyway)
                 case self::ID_ITEM:
                     $new_item_id = $this->itemIdOf($source_content4id);
-                    if (preg_match('/^[0-9a-f]{32}\z/', $new_item_id) !== 1) {
+                    // lower-cased by itemIdOf(), as AA stores ids
+                    if (!is_long_id($new_item_id)) {
                         $err_count++;
                         $this->itemError('BAD_ID', $taken, '', 'AA\IO\Saver->run(): not an item id', $new_item_id);
                         continue 2;
@@ -949,7 +953,7 @@ class Saver implements AA\Later\LaterInterface
     /** a source field copied into a password field of the target slice, or named as one */
     private function isPasswordSource(string $name): bool
     {
-        $ids = $this->passwordIdsOf(is_string($this->slice_id) ? AA_Slice::getModule($this->slice_id) : null);
+        $ids = $this->targetPasswordIds();
         if ($this->password_columns === null) {
             $this->password_columns = [];
             foreach ($this->transformations as $field_id => $t13n) {
@@ -959,6 +963,12 @@ class Saver implements AA\Later\LaterInterface
             }
         }
         return isset($this->password_columns[$name]) || isset($this->masked_columns[$name]) || isset($ids[$name]);
+    }
+
+    /** @return array<string, true> passwordFields() of the slice the items go to */
+    private function targetPasswordIds(): array
+    {
+        return $this->passwordIdsOf(is_string($this->slice_id) ? AA_Slice::getModule($this->slice_id) : null);
     }
 
     /** @return array<string, true> passwordFields() of $slice */
@@ -981,7 +991,7 @@ class Saver implements AA\Later\LaterInterface
      */
     private function checkPasswords(ItemContent $content, array &$mapped): string
     {
-        $ids = $this->passwordIdsOf(is_string($this->slice_id) ? AA_Slice::getModule($this->slice_id) : null);
+        $ids = $this->targetPasswordIds();
         foreach (array_intersect($mapped, array_keys($ids)) as $field_id) {
             $values = array_map('strval', $content->getValuesArray($field_id));
             foreach ($values as $value) {
@@ -1224,17 +1234,15 @@ class Saver implements AA\Later\LaterInterface
      *  @param list<string> $filled those of them with a value (filledFields()) */
     private function keepUnfilled(ItemContent $content, array $mapped, array $filled): void
     {
-        $fields = AA_Slice::getModule($content->getSliceID())?->getFields();
-        if ($fields === null) {
+        $slice = AA_Slice::getModule($content->getSliceID());
+        if (!($slice instanceof AA_Slice)) {
             return;
         }
-        $all  = array_filter(array_map($fields->getField(...), $fields->getPriorityArray()));
-        $keep = array_diff(array_keys(AA_Field::protectedIds($all)), $mapped);
-        foreach ($all as $field) {
-            if (($field->storageTable() === 'item') && !in_array($field->getId(), $filled, true)) {
-                $keep[] = $field->getId();
-            }
-        }
+        $item_table = $this->item_table_ids[(string) $slice->getId()] ??= array_values(array_map(
+            static fn(AA_Field $f): string => (string) $f->getId(),
+            array_filter(iterator_to_array($slice->getFields()), static fn(AA_Field $f): bool => $f->storageTable() === 'item'),
+        ));
+        $keep = [...array_diff(array_keys($slice->protectedFieldIds()), $mapped), ...array_diff($item_table, $filled)];
         foreach (array_diff($keep, self::ID_FIELDS) as $field_id) {
             unset($content[$field_id]);
         }
