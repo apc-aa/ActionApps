@@ -635,7 +635,7 @@ class Saver implements AA\Later\LaterInterface
                         $this->tally('skipped', 'SKIPPED');
                         continue 2;
                     }
-                    if (!$key_found && !self::newIdShape($new_item_id)) {
+                    if (!$key_found && !is_packable_id($new_item_id)) {
                         $err_count++;
                         $this->itemError('BAD_ID', $taken, '', 'AA\IO\Saver->run(): an item id new_id() never gives', $new_item_id);
                         continue 2;
@@ -1280,13 +1280,6 @@ class Saver implements AA\Later\LaterInterface
     {
         $slices = ViewSlices::itemSlicesFromDb('l', [$id]);
         return $slices ? (string) reset($slices) : null;
-    }
-
-    /** An id new_id() could give: packed, '00' would end the string, '27' be a quote and a trailing '20'
-     *  a space MySQL drops. A stored item may have another (a marked id) - only no new item gets one. */
-    private static function newIdShape(string $id): bool
-    {
-        return !str_contains($id, '00') && !str_contains($id, '27') && (substr($id, 30, 2) !== '20');
     }
 
     /** whether an item of id $id is stored - in any slice: an id of ID_ROW belongs to its run alone */
