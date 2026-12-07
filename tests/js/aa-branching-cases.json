@@ -1,0 +1,170 @@
+{
+    "about": "Cases of the branching editor core (javascript/widgets/aa-branching-core.js). read: what readSeq() makes of a text. In a tree a string is a block of code, {\"if\": [...]} a branching; a variant is {\"<command>\": [parameters], \"seq\": [...]} (\"+<command>\" = another option of the command before it), the else branch {\"else\": [...]}; both may have \"name\".",
+    "read": [
+        {
+            "name": "one level: the else branch is one more branching",
+            "text": "{if1:2:ddd:{ifset:f:dddd:ee}}",
+            "tree": ["", {"if": [{"if1": ["2"], "seq": ["ddd"]}, {"ifset": ["f"], "seq": ["dddd"]}, {"else": ["ee"]}]}, ""]
+        },
+        {
+            "name": "two levels: a branching alone on its lines in a branch",
+            "text": "{if1:2:\n{ifset:f:dddd:ee}\n:x}",
+            "tree": ["", {"if": [{"if1": ["2"], "seq": ["\n", {"if": [{"ifset": ["f"], "seq": ["dddd"]}, {"else": ["ee"]}]}, "\n"]}, {"else": ["x"]}]}, ""]
+        },
+        {
+            "name": "two levels: code and a branching in the else branch",
+            "text": "{if1:2:ddd:\na\n{ifset:f:dddd:ee}\n}",
+            "tree": ["", {"if": [{"if1": ["2"], "seq": ["ddd"]}, {"else": ["\na\n", {"if": [{"ifset": ["f"], "seq": ["dddd"]}, {"else": ["ee"]}]}, "\n"]}]}, ""]
+        },
+        {
+            "name": "one level: text before the inner command makes the else branch code",
+            "text": "{if1:2:ddd:x{ifset:f:dddd:ee}}",
+            "tree": ["", {"if": [{"if1": ["2"], "seq": ["ddd"]}, {"else": ["x{ifset:f:dddd:ee}"]}]}, ""]
+        },
+        {
+            "name": "one command with two options and else",
+            "text": "{ifeq:{_#TYP}:a:A:b:B:C}",
+            "tree": ["", {"if": [{"ifeq": ["{_#TYP}", "a"], "seq": ["A"]}, {"+ifeq": ["{_#TYP}", "b"], "seq": ["B"]}, {"else": ["C"]}]}, ""]
+        },
+        {
+            "name": "else if around line ends stays one level",
+            "text": "{if1:2:ddd:\n{ifset:f:dddd:ee}\n}",
+            "tree": ["", {"if": [{"if1": ["2"], "seq": ["ddd"]}, {"ifset": ["f"], "seq": ["dddd"]}, {"else": ["ee"]}]}, ""]
+        },
+        {
+            "name": "else if of another command with options",
+            "text": "{ifset:a:A:{ifeq:b:1:B:C}}",
+            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["A"]}, {"ifeq": ["b", "1"], "seq": ["B"]}, {"else": ["C"]}]}, ""]
+        },
+        {
+            "name": "a branching that is the whole text branch is a nested level",
+            "text": "{if1:2:{ifset:f:a:b}:x}",
+            "tree": ["", {"if": [{"if1": ["2"], "seq": ["", {"if": [{"ifset": ["f"], "seq": ["a"]}, {"else": ["b"]}]}, ""]}, {"else": ["x"]}]}, ""]
+        },
+        {
+            "name": "an else branch with a command of a wrong count is code",
+            "text": "{if1:2:d:{ifset:f}}",
+            "tree": ["", {"if": [{"if1": ["2"], "seq": ["d"]}, {"else": ["{ifset:f}"]}]}, ""]
+        },
+        {
+            "name": "a branching in a line with other text is code",
+            "text": "<p>\n<b>{ifset:a:b}</b>\n{ifset:a:b} x\n</p>",
+            "tree": ["<p>\n<b>{ifset:a:b}</b>\n{ifset:a:b} x\n</p>"]
+        },
+        {
+            "name": "a branching in a comment is code",
+            "text": "{# {ifset:a:b}}\n{#\n{ifset:a:b}\n}",
+            "tree": ["{# {ifset:a:b}}\n{#\n{ifset:a:b}\n}"]
+        },
+        {
+            "name": "a branching inside another expression is code",
+            "text": "{item:1:{ifset:a:b}}\n{item:1:\n{ifset:a:b}\n}",
+            "tree": ["{item:1:{ifset:a:b}}\n{item:1:\n{ifset:a:b}\n}"]
+        },
+        {
+            "name": "a command with a count of parameters that does not fit is code",
+            "text": "{if1:a}\n{ifset:a}\n{ifeqfield:a:b:c}\n{if1:a:b:c:d}\n{ifset}",
+            "tree": ["{if1:a}\n{ifset:a}\n{ifeqfield:a:b:c}\n{if1:a:b:c:d}\n{ifset}"]
+        },
+        {
+            "name": "switch is code",
+            "text": "{switch:{_#A}:a:A:B}",
+            "tree": ["{switch:{_#A}:a:A:B}"]
+        },
+        {
+            "name": "an indented branching",
+            "text": "<div>\n \t{ifset:a:b} \t\n</div>",
+            "tree": ["<div>\n \t", {"if": [{"ifset": ["a"], "seq": ["b"]}]}, " \t\n</div>"]
+        },
+        {
+            "name": "two branchings one below the other",
+            "text": "{ifset:a:A}\n{ifset:b:B}",
+            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["A"]}]}, "\n", {"if": [{"ifset": ["b"], "seq": ["B"]}]}, ""]
+        },
+        {
+            "name": "ifeq with three options and no else",
+            "text": "{ifeq:{_#A}:1:one:2:two:3:three}",
+            "tree": ["", {"if": [{"ifeq": ["{_#A}", "1"], "seq": ["one"]}, {"+ifeq": ["{_#A}", "2"], "seq": ["two"]}, {"+ifeq": ["{_#A}", "3"], "seq": ["three"]}]}, ""]
+        },
+        {
+            "name": "parameters without the white space around",
+            "text": "{ifeq: {_#A} :\n a\t:A}",
+            "tree": ["", {"if": [{"ifeq": ["{_#A}", "a"], "seq": ["A"]}]}, ""]
+        },
+        {
+            "name": "if, if with a group and ifeqfield",
+            "text": "{if:{_#N}:>:5:big:small}\n{ifeqfield:_#ID:f:v:T:E}",
+            "tree": ["", {"if": [{"if": ["{_#N}", ">", "5"], "seq": ["big"]}, {"else": ["small"]}]}, "\n", {"if": [{"ifeqfield": ["_#ID", "f", "v"], "seq": ["T"]}, {"else": ["E"]}]}, ""]
+        },
+        {
+            "name": "a branch in {-...} shows what is inside",
+            "text": "{ifset:a:{-x:y}: {-u:v} }",
+            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["x:y"]}, {"else": ["u:v"]}]}, ""]
+        },
+        {
+            "name": "#: outside braces shows as a colon",
+            "text": "{ifeq:{_#A}:a#:b:x#:y {item:1:p#:q}}",
+            "tree": ["", {"if": [{"ifeq": ["{_#A}", "a:b"], "seq": ["x:y {item:1:p#:q}"]}]}, ""]
+        },
+        {
+            "name": "a one line comment at the start of a branch is its name",
+            "text": "{ifset:a:{# first}\nA:  {-{# other} x:y}}",
+            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["\nA"], "name": "first"}, {"else": [" x:y"], "name": "other"}]}, ""]
+        },
+        {
+            "name": "a comment with more lines or braces is no name",
+            "text": "{ifset:a:{# line1\nline2}\nA:{# {_#X}}B}",
+            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["{# line1\nline2}\nA"]}, {"else": ["{# {_#X}}B"]}]}, ""]
+        },
+        {
+            "name": "an empty comment is no name",
+            "text": "{ifset:a:{# }A}",
+            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["{# }A"]}]}, ""]
+        },
+        {
+            "name": "the colon of http:// does not split",
+            "text": "{ifset:{_#A}:http://x.cz:b}",
+            "tree": ["", {"if": [{"ifset": ["{_#A}"], "seq": ["http://x.cz"]}, {"else": ["b"]}]}, ""]
+        },
+        {
+            "name": "an option with an empty value and an empty branch",
+            "text": "{ifeq:{_#A}:::C}",
+            "tree": ["", {"if": [{"ifeq": ["{_#A}", ""], "seq": [""]}, {"else": ["C"]}]}, ""]
+        },
+        {
+            "name": "empty text",
+            "text": "",
+            "tree": [""]
+        },
+        {
+            "name": "text without an expression",
+            "text": "abc\n  def: g\n",
+            "tree": ["abc\n  def: g\n"]
+        },
+        {
+            "name": "an unpaired { before a branching",
+            "text": "a{b\n{ifset:a:b}\n",
+            "tree": ["a{b\n", {"if": [{"ifset": ["a"], "seq": ["b"]}]}, "\n"]
+        },
+        {
+            "name": "an unpaired } after a branching",
+            "text": "{ifset:a:b}\n}",
+            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["b"]}]}, "\n}"]
+        },
+        {
+            "name": "an unclosed branching is code",
+            "text": "{ifset:a:b\nc",
+            "tree": ["{ifset:a:b\nc"]
+        },
+        {
+            "name": "a branching alone on its lines in a CSS block",
+            "text": ".a {\n{ifset:1:color#: red;}\n}",
+            "tree": [".a {\n", {"if": [{"ifset": ["1"], "seq": ["color: red;"]}]}, "\n}"]
+        },
+        {
+            "name": "the engine takes command names in any case",
+            "text": "{IFSET:a:b:{IfEq:c:d:e}}",
+            "tree": ["", {"if": [{"ifset": ["a"], "seq": ["b"]}, {"ifeq": ["c", "d"], "seq": ["e"]}]}, ""]
+        }
+    ]
+}

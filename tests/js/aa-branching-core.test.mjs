@@ -3,9 +3,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { isBranching, shapeOf } from '../../javascript/widgets/aa-branching-core.js';
+import { isBranching, shapeOf, readSeq } from '../../javascript/widgets/aa-branching-core.js';
+import { scan } from '../../dev/codemirror6/aa-syntax.js';
 
 const { commands } = JSON.parse(readFileSync(new URL('./aa-branching-catalog.json', import.meta.url), 'utf8'));
+const cases = JSON.parse(readFileSync(new URL('./aa-branching-cases.json', import.meta.url), 'utf8'));
+const catalog = new Map(Object.entries(commands));
 
 test('isBranching: the ten if commands and nothing else of the fixture', () => {
     const branching = Object.keys(commands).filter((name) => isBranching(commands[name]));
@@ -39,3 +42,18 @@ test('shapeOf leaves the catalog entry as it was', () => {
     shapeOf(entry).option.push('x');
     assert.deepEqual(entry, commands.ifeq);
 });
+
+// the tree in the short form of aa-branching-cases.json - only what the editor shows
+const named = (body, node) => (body.name ? { ...node, name: body.name } : node);
+const short = (seq) => seq.map((node) => ((node.k === 'code') ? node.text : {
+    if: [
+        ...node.variants.map((v) => named(v, { [v.own ? v.cmd : '+' + v.cmd]: v.pars, seq: short(v.seq) })),
+        ...(node.els ? [named(node.els, { else: short(node.els.seq) })] : []),
+    ],
+}));
+
+for (const { name, text, tree } of cases.read) {
+    test(`readSeq: ${name}`, () => {
+        assert.deepEqual(short(readSeq(text, scan, catalog)), tree);
+    });
+}
