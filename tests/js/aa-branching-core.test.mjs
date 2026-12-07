@@ -3,7 +3,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { isBranching, shapeOf, readSeq, writeSeq, setParam, setCode, setName, needsWrap, problems } from '../../javascript/widgets/aa-branching-core.js';
+import {
+    isBranching, shapeOf, readSeq, writeSeq, setParam, setCode, setName, needsWrap, problems,
+    addOption, addVariant, addElse, removeAt, restore, setCommand, insertBranching, rereadCode,
+} from '../../javascript/widgets/aa-branching-core.js';
 import { scan } from '../../dev/codemirror6/aa-syntax.js';
 
 const { commands } = JSON.parse(readFileSync(new URL('./aa-branching-catalog.json', import.meta.url), 'utf8'));
@@ -75,23 +78,102 @@ function bodyAt(seq, path) {
     return body;
 }
 
-function edit(seq, step) {
+const seqAt = (seq, path) => (path.length ? bodyAt(seq, path).seq : seq);
+const branchingAt = (seq, path) => seqAt(seq, path.slice(0, -1))[path.at(-1)];
+
+// removed: what removeAt() gave, for a later restore step
+function edit(seq, step, removed) {
     if (step.param) {
         setParam(bodyAt(seq, step.param.slice(0, -1)), step.param.at(-1), step.value);
     } else if (step.code) {
-        const body = bodyAt(seq, step.code.slice(0, -1));
-        setCode((body ? body.seq : seq)[step.code.at(-1)], step.text);
-    } else {
+        setCode(seqAt(seq, step.code.slice(0, -1))[step.code.at(-1)], step.text);
+    } else if (step.name) {
         setName(bodyAt(seq, step.name), step.value);
+    } else if (step.option) {
+        addOption(branchingAt(seq, step.option.slice(0, -1)), step.option.at(-1));
+    } else if (step.variant) {
+        addVariant(branchingAt(seq, step.variant), step.cmd, catalog);
+    } else if (step.else) {
+        addElse(branchingAt(seq, step.else));
+    } else if (step.remove) {
+        removed.push(removeAt(branchingAt(seq, step.remove.slice(0, -1)), step.remove.at(-1)));
+    } else if (step.restore) {
+        restore(branchingAt(seq, step.restore), removed.pop());
+    } else if (step.command) {
+        setCommand(bodyAt(seq, step.command), step.cmd, catalog);
+    } else if (step.insert) {
+        insertBranching(seqAt(seq, step.insert.slice(0, -1)), step.insert.at(-1), step.cmd, catalog);
+    } else if (step.reread) {
+        rereadCode(seqAt(seq, step.reread.slice(0, -1)), step.reread.at(-1), scan, catalog);
+    } else {
+        throw new Error(`unknown step ${JSON.stringify(step)}`);
     }
 }
 
-for (const { name, text, edits, after, problems: expected = [] } of cases.write) {
+for (const { name, text, edits, after, tree, problems: expected = [] } of cases.write) {
     test(`writeSeq: ${name}`, () => {
         const seq = readSeq(text, scan, catalog);
-        edits.forEach((step) => edit(seq, step));
+        const removed = [];
+        edits.forEach((step) => edit(seq, step, removed));
         assert.equal(writeSeq(seq, scan), after);
         assert.deepEqual(problems(seq, scan, catalog), expected);
+        if (tree) {
+            assert.deepEqual(short(seq), tree);
+        }
+    });
+}
+
+test('addOption: only a command with a group has options', () => {
+    const seq = readSeq('{if1:a:A}', scan, catalog);
+    assert.throws(() => addOption(seq[1], 0), /option/);
+});
+
+test('removeAt and restore give back the same objects', () => {
+    const seq = readSeq('{ifeq:{_#A}:a:A:b:B:C}', scan, catalog);
+    const [first, second] = seq[1].variants;
+    const els = seq[1].els;
+    const gone = removeAt(seq[1], 0);
+    const noElse = removeAt(seq[1], 'else');
+    assert.deepEqual(seq[1].variants, [second]);
+    assert.equal(seq[1].els, null);
+    restore(seq[1], noElse);
+    restore(seq[1], gone);
+    assert.deepEqual(seq[1].variants, [first, second]);
+    assert.equal(seq[1].els, els);
+});
+
+test('setCommand: parameters of the same name stay, the others are dropped', () => {
+    const seq = readSeq('{ifset:a:A}\n{ifeq:{_#A}:a:A}', scan, catalog);
+    setCommand(seq[1].variants[0], 'iftext', catalog);
+    setCommand(seq[3].variants[0], 'ifin', catalog);
+    assert.deepEqual(seq[1].variants[0].pars, ['a']);
+    assert.deepEqual(seq[3].variants[0].pars, ['', '']);
+});
+
+test('rereadCode: a branching typed into a code block becomes a node of the tree', () => {
+    const seq = readSeq('a\nb', scan, catalog);
+    setCode(seq[0], 'a\n{ifset:x:X}\nb');
+    assert.equal(rereadCode(seq, 0, scan, catalog), true);
+    assert.deepEqual(short(seq), ['a\n', { if: [{ ifset: ['x'], seq: ['X'] }] }, '\nb']);
+});
+
+test('rereadCode: a branching on the line of the one before stays code', () => {
+    const seq = readSeq('{ifset:a:A}\nb', scan, catalog);
+    setCode(seq[2], '{ifset:x:X}\nb');
+    assert.equal(rereadCode(seq, 2, scan, catalog), false);
+    assert.equal(seq.length, 3);
+});
+
+const braces = [
+    ['a clean text', 'abc\n{ifset:a:{b}}\n', []],
+    ['an extra }', 'a}b', [{ where: 'code', path: [0], line: 1, kind: 'extra', count: 1 }]],
+    ['an unclosed command', 'x\n{ifset:a', [{ where: 'code', path: [0], line: 2, kind: 'missing', count: 1 }]],
+    ['two extra } after a branching', 'x\n{ifset:a:b}\n}}', [{ where: 'code', path: [2], line: 3, kind: 'extra', count: 2 }]],
+    ['braces of the code around a branching pair', '.a {\n{ifset:1:x}\n}', []],
+];
+for (const [name, text, expected] of braces) {
+    test(`problems: ${name}`, () => {
+        assert.deepEqual(problems(readSeq(text, scan, catalog), scan, catalog), expected);
     });
 }
 

@@ -1,5 +1,5 @@
 {
-    "about": "Cases of the branching editor core (javascript/widgets/aa-branching-core.js). read: what readSeq() makes of a text. In a tree a string is a block of code, {\"if\": [...]} a branching; a variant is {\"<command>\": [parameters], \"seq\": [...]} (\"+<command>\" = another option of the command before it), the else branch {\"else\": [...]}; both may have \"name\". write: what writeSeq() makes of a text after edits; a path goes down the tree as [seq index, variant index or \"else\", seq index, ...]: {\"param\": [...variant path, parameter index], \"value\"}, {\"code\": [...path of a code block], \"text\"}, {\"name\": [...path of a branch], \"value\"}; problems (default none) is what problems() then reports.",
+    "about": "Cases of the branching editor core (javascript/widgets/aa-branching-core.js). read: what readSeq() makes of a text. In a tree a string is a block of code, {\"if\": [...]} a branching; a variant is {\"<command>\": [parameters], \"seq\": [...]} (\"+<command>\" = another option of the command before it), the else branch {\"else\": [...]}; both may have \"name\". write: what writeSeq() makes of a text after edits; a path goes down the tree as [seq index, variant index or \"else\", seq index, ...]: {\"param\": [...variant path, parameter index], \"value\"}, {\"code\": [...path of a code block], \"text\"}, {\"name\": [...path of a branch], \"value\"}; {\"option\": [...branching path, variant index]}, {\"variant\": [...branching path], \"cmd\"}, {\"else\": [...branching path]}, {\"remove\": [...branching path, variant index or \"else\"]}, {\"restore\": [...branching path]} undoes the last remove, {\"command\": [...variant path], \"cmd\"}, {\"insert\": [...path of a branch, index of the block it follows], \"cmd\"}, {\"reread\": [...path of a code block]}; tree (optional) is the tree after the edits; problems (default none) is what problems() then reports.",
     "read": [
         {
             "name": "one level: the else branch is one more branching",
@@ -301,7 +301,208 @@
             "text": "{ifset:a:A:B}",
             "edits": [{"code": [1, 0, 0], "text": "x}y"}],
             "after": "{ifset:a:x}y:B}",
-            "problems": [{"where": "body", "path": [1, 0], "line": 1, "kind": "resplit", "count": 1}]
+            "problems": [{"where": "body", "path": [1, 0], "line": 1, "kind": "extra", "count": 1}, {"where": "body", "path": [1, 0], "line": 1, "kind": "resplit", "count": 1}]
+        },
+        {
+            "name": "options added by + option are one command",
+            "text": "{ifeq:{_#A}:a:A}",
+            "edits": [{"option": [1, 0]}, {"param": [1, 1, 1], "value": "b"}, {"code": [1, 1, 0], "text": "B"}, {"option": [1, 1]}, {"param": [1, 2, 1], "value": "c"}, {"code": [1, 2, 0], "text": "C"}],
+            "after": "{ifeq:{_#A}:a:A:b:B:c:C}"
+        },
+        {
+            "name": "an option added under the first one goes between",
+            "text": "{ifeq:{_#A}:a:A:b:B}",
+            "edits": [{"option": [1, 0]}, {"param": [1, 1, 1], "value": "c"}],
+            "after": "{ifeq:{_#A}:a:A:c::b:B}"
+        },
+        {
+            "name": "two commands with the same head read from the text stay two",
+            "text": "{ifeq:a:1:A:{ifeq:a:2:B}}",
+            "edits": [{"code": [1, 1, 0], "text": "X"}],
+            "after": "{ifeq:a:1:A:{ifeq:a:2:X}}"
+        },
+        {
+            "name": "an added option without its own parameter and code is not written",
+            "text": "{ifeq:{_#A}:a:A}",
+            "edits": [{"option": [1, 0]}, {"name": [1, 1], "value": "later"}],
+            "after": "{ifeq:{_#A}:a:A}"
+        },
+        {
+            "name": "an added option with code only is written",
+            "text": "{ifeq:{_#A}:a:A}",
+            "edits": [{"option": [1, 0]}, {"code": [1, 1, 0], "text": "B"}],
+            "after": "{ifeq:{_#A}:a:A::B}"
+        },
+        {
+            "name": "a new variant goes into the else of the one before",
+            "text": "{ifset:a:A:C}",
+            "edits": [{"variant": [1], "cmd": "ifeq"}, {"param": [1, 1, 0], "value": "b"}, {"param": [1, 1, 1], "value": "1"}, {"code": [1, 1, 0], "text": "B"}],
+            "after": "{ifset:a:A:{ifeq:b:1:B:C}}"
+        },
+        {
+            "name": "a new variant without parameter and code is not written",
+            "text": "{ifset:a:A}",
+            "edits": [{"variant": [1], "cmd": "ifeq"}],
+            "after": "{ifset:a:A}"
+        },
+        {
+            "name": "a new variant with a parameter only is written",
+            "text": "{ifset:a:A}",
+            "edits": [{"variant": [1], "cmd": "ifset"}, {"param": [1, 1, 0], "value": "b"}],
+            "after": "{ifset:a:A:{ifset:b:}}"
+        },
+        {
+            "name": "a new else",
+            "text": "{ifset:a:A}",
+            "edits": [{"else": [1]}, {"code": [1, "else", 0], "text": "C"}],
+            "after": "{ifset:a:A:C}"
+        },
+        {
+            "name": "a new empty else is not written",
+            "text": "{ifset:a:A}",
+            "edits": [{"else": [1]}],
+            "after": "{ifset:a:A}"
+        },
+        {
+            "name": "deleting the last variant leaves the text of the else without the wrap",
+            "text": "x\n{ifset:a:A: {-x:y} }\nz",
+            "edits": [{"remove": [1, 0]}],
+            "after": "x\nx:y\nz"
+        },
+        {
+            "name": "deleting the only variant without else leaves nothing",
+            "text": "x\n{ifset:a:A}\nz",
+            "edits": [{"remove": [1, 0]}],
+            "after": "x\n\nz"
+        },
+        {
+            "name": "deleting the first variant",
+            "text": "{ifset:a:A:{ifeq:b:1:B:C}}",
+            "edits": [{"remove": [1, 0]}],
+            "after": "{ifeq:b:1:B:C}"
+        },
+        {
+            "name": "deleting a variant in the middle",
+            "text": "{ifset:a:A:{ifeq:b:1:B:C}}",
+            "edits": [{"remove": [1, 1]}],
+            "after": "{ifset:a:A:C}"
+        },
+        {
+            "name": "deleting the else",
+            "text": "{ifset:a:A:{ifeq:b:1:B:C}}",
+            "edits": [{"remove": [1, "else"]}],
+            "after": "{ifset:a:A:{ifeq:b:1:B}}"
+        },
+        {
+            "name": "deleting the first option, the next one starts the command",
+            "text": "{ifeq:{_#A}:a:A:b:B:C}",
+            "edits": [{"remove": [1, 0]}],
+            "after": "{ifeq:{_#A}:b:B:C}"
+        },
+        {
+            "name": "deleting a command keeps its options a command of their own",
+            "text": "{ifeq:a:0:Z:{ifeq:a:1:A:2:B}}",
+            "edits": [{"remove": [1, 1]}],
+            "after": "{ifeq:a:0:Z:{ifeq:a:2:B}}"
+        },
+        {
+            "name": "undo of a deleted variant gives back the text",
+            "text": "{ifeq:a:0:Z:{ifeq:a:1:A:2:B}}",
+            "edits": [{"remove": [1, 1]}, {"restore": [1]}],
+            "after": "{ifeq:a:0:Z:{ifeq:a:1:A:2:B}}"
+        },
+        {
+            "name": "undo of a deleted else gives back the text",
+            "text": "{ifset:a:A: {-x:y} }",
+            "edits": [{"remove": [1, "else"]}, {"restore": [1]}],
+            "after": "{ifset:a:A: {-x:y} }"
+        },
+        {
+            "name": "undo of the deleted only variant gives back the text",
+            "text": "x\n{ifset:a:A:B}\nz",
+            "edits": [{"remove": [1, 0]}, {"restore": [1]}],
+            "after": "x\n{ifset:a:A:B}\nz"
+        },
+        {
+            "name": "ifeq to ifin keeps no parameter",
+            "text": "{ifeq:{_#A}:a:A}",
+            "edits": [{"command": [1, 0], "cmd": "ifin"}],
+            "after": "{ifin:::A}"
+        },
+        {
+            "name": "ifset to iftext keeps the condition",
+            "text": "{IFSET: a :A}",
+            "edits": [{"command": [1, 0], "cmd": "iftext"}],
+            "after": "{iftext:a:A}"
+        },
+        {
+            "name": "another command of an option makes it a command in the else",
+            "text": "{ifeq:{_#A}:a:A:b:B}",
+            "edits": [{"command": [1, 1], "cmd": "if1"}, {"param": [1, 1, 0], "value": "c"}],
+            "after": "{ifeq:{_#A}:a:A:{if1:c:B}}"
+        },
+        {
+            "name": "another command of the command and its options keeps them one command",
+            "text": "{ifeq:{_#A}:a:A:b:B}",
+            "edits": [{"command": [1, 0], "cmd": "ifin"}, {"command": [1, 1], "cmd": "ifin"}, {"param": [1, 0, 0], "value": "h"}, {"param": [1, 1, 0], "value": "h"}],
+            "after": "{ifin:h::A::B}"
+        },
+        {
+            "name": "a new branching between two lines stands on its own lines",
+            "text": "a\n{ifset:x:X}\nb",
+            "edits": [{"insert": [0], "cmd": "ifset"}, {"param": [1, 0, 0], "value": "y"}, {"code": [1, 0, 0], "text": "Y"}, {"insert": [3], "cmd": "ifset"}, {"param": [5, 0, 0], "value": "z"}, {"code": [5, 0, 0], "text": "Z"}],
+            "after": "a\n{ifset:y:Y}\n{ifset:x:X}\n{ifset:z:Z}\nb"
+        },
+        {
+            "name": "a new branching after code without a line end",
+            "text": "abc",
+            "edits": [{"insert": [0], "cmd": "ifset"}, {"param": [1, 0, 0], "value": "y"}, {"code": [1, 0, 0], "text": "Y"}],
+            "after": "abc\n{ifset:y:Y}"
+        },
+        {
+            "name": "a new branching is written once it has content",
+            "text": "abc",
+            "edits": [{"insert": [0], "cmd": "ifeq"}, {"name": [1, 0], "value": "none yet"}],
+            "after": "abc"
+        },
+        {
+            "name": "a new branching at the end of a branch",
+            "text": "{ifset:a:A}",
+            "edits": [{"insert": [1, 0, 0], "cmd": "ifset"}, {"param": [1, 0, 1, 0, 0], "value": "y"}, {"code": [1, 0, 1, 0, 0], "text": "Y"}],
+            "after": "{ifset:a:A\n{ifset:y:Y}}"
+        },
+        {
+            "name": "a new branching with an else only writes its text",
+            "text": "a",
+            "edits": [{"insert": [0], "cmd": "ifset"}, {"else": [1]}, {"code": [1, "else", 0], "text": "E"}],
+            "after": "aE"
+        },
+        {
+            "name": "a new branching alone in an else is the next variant, reported as nothing",
+            "text": "{ifset:a:A}",
+            "edits": [{"else": [1]}, {"insert": [1, "else", 0], "cmd": "ifset"}, {"param": [1, "else", 1, 0, 0], "value": "b"}, {"code": [1, "else", 1, 0, 0], "text": "B"}],
+            "after": "{ifset:a:A:{ifset:b:B}}"
+        },
+        {
+            "name": "a branching typed into a code block is read when the block is left",
+            "text": "a\nb",
+            "edits": [{"code": [0], "text": "a\n{ifset:x:X}\nb"}, {"reread": [0]}, {"code": [1, 0, 0], "text": "Z"}],
+            "after": "a\n{ifset:x:Z}\nb",
+            "tree": ["a\n", {"if": [{"ifset": ["x"], "seq": ["Z"]}]}, "\nb"]
+        },
+        {
+            "name": "a changed parameter with an unpaired brace is reported",
+            "text": "{ifset:a:b}",
+            "edits": [{"param": [1, 0, 0], "value": "{x"}],
+            "after": "{ifset:{x:b}",
+            "problems": [{"where": "param", "path": [1, 0, 0], "line": 1, "kind": "missing", "count": 1}, {"where": "param", "path": [1, 0, 0], "line": 1, "kind": "resplit", "count": 1}]
+        },
+        {
+            "name": "a changed branch with an unpaired brace is reported on its line",
+            "text": "{ifset:a:A:B}",
+            "edits": [{"code": [1, 0, 0], "text": "x\n{y"}],
+            "after": "{ifset:a:x\n{y:B}",
+            "problems": [{"where": "body", "path": [1, 0], "line": 2, "kind": "missing", "count": 1}, {"where": "body", "path": [1, 0], "line": 1, "kind": "resplit", "count": 1}]
         }
     ]
 }

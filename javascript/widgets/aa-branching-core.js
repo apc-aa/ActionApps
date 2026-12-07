@@ -37,8 +37,9 @@ export function shapeOf(cmd) {
  * The tree of a template. Code and branchings take turns: a Seq starts and ends with Code, which may be empty, so
  * there is always a block to type into before, between and after the branchings.
  * A branching, a variant and a body also carry `src` - the texts they were read from and the values as read, so that
- * what nobody changed is written back as it was. It is internal to this module; change the tree by setParam(),
- * setCode() and setName().
+ * what nobody changed is written back as it was. It is internal to this module; change the tree only by the functions
+ * of this module (setParam(), addOption(), removeAt()...). A variant or an else added in the editor has no text it was
+ * read from; it is written once it has a parameter or code of its own.
  * @typedef {(Code|Branching)[]} Seq
  * @typedef {{k: 'code', text: string}} Code
  * @typedef {{k: 'if', variants: Variant[], els: ?Body}} Branching
@@ -279,6 +280,150 @@ export function setName(body, name) {
     body.name = String(name).trim();
 }
 
+/** the parameter names of a branching command, head first; group - it has options */
+function paramsOf(cmd, commands) {
+    const entry = commands.get(cmd);
+    if (!isBranching(entry)) {
+        throw new Error(`{${cmd}} is no branching command`);
+    }
+    const shape = shapeOf(entry);
+    return { names: [...shape.head, ...(shape.option ?? [])], head: shape.head.length, group: !!shape.option };
+}
+
+const newBody = () => ({ name: '', seq: [code('')], src: {} });
+const newVariant = (cmd, pars, head, own) => ({ ...newBody(), cmd, pars, own, src: { head } });
+
+// added in the editor: there is no text it was read from
+const added = (body) => body.src?.text === undefined;
+
+/**
+ * A new option of the command of the variant, right below it, with the same head.
+ * @param {Branching} branching
+ * @param {number} index of the variant
+ * @returns {Variant}
+ */
+export function addOption(branching, index) {
+    const v = branching.variants[index];
+    const head = v.src.head;
+    if (v.pars.length === head) {
+        throw new Error(`{${v.cmd}} has no options`);
+    }
+    const option = newVariant(v.cmd, v.pars.map((par, k) => ((k < head) ? par : '')), head, false);
+    branching.variants.splice(index + 1, 0, option);
+    return option;
+}
+
+/**
+ * A new variant at the end, before the else: written as a further command in the else of the one before.
+ * @param {Branching} branching
+ * @param {string} cmd the catalog name
+ * @param {Map<string, object>} commands the catalog
+ * @returns {Variant}
+ */
+export function addVariant(branching, cmd, commands) {
+    const { names, head } = paramsOf(cmd, commands);
+    const v = newVariant(cmd, names.map(() => ''), head, true);
+    branching.variants.push(v);
+    return v;
+}
+
+/** @param {Branching} branching @returns {Body} the else, a new one when it had none */
+export function addElse(branching) {
+    branching.els ??= newBody();
+    return branching.els;
+}
+
+/**
+ * @typedef {{index: (number|'else'), body: Body, promoted: ?Variant}} Removed what restore() puts back
+ * @param {Branching} branching
+ * @param {number|'else'} index of the variant
+ * @returns {Removed}
+ */
+export function removeAt(branching, index) {
+    if (index === 'else') {
+        const body = branching.els;
+        branching.els = null;
+        return { index, body, promoted: null };
+    }
+    const [body] = branching.variants.splice(index, 1);
+    const next = branching.variants[index];
+    // the options of a deleted command stay a command of their own: joined to a command before with the same head,
+    // they would print the same, but the text would change more than the user did
+    const promoted = (body.own && next && !next.own) ? next : null;
+    if (promoted) {
+        promoted.own = true;
+    }
+    return { index, body, promoted };
+}
+
+/** @param {Branching} branching @param {Removed} removed undoes removeAt() */
+export function restore(branching, removed) {
+    if (removed.index === 'else') {
+        branching.els = removed.body;
+        return;
+    }
+    if (removed.promoted) {
+        removed.promoted.own = false;
+    }
+    branching.variants.splice(Math.min(removed.index, branching.variants.length), 0, removed.body);
+}
+
+/**
+ * Another command of the variant: the parameters named the same in both stay, the others are dropped.
+ * @param {Variant} variant
+ * @param {string} cmd the catalog name
+ * @param {Map<string, object>} commands the catalog
+ */
+export function setCommand(variant, cmd, commands) {
+    const to = paramsOf(cmd, commands);
+    if (cmd === variant.cmd) {
+        return;
+    }
+    const from = paramsOf(variant.cmd, commands).names;
+    variant.pars = to.names.map((name) => variant.pars[from.indexOf(name)] ?? '');
+    variant.cmd = cmd;
+    variant.own ||= !to.group;   // a command without options is no option of the one before
+    variant.src = { ...variant.src, head: to.head, pars: undefined, shown: undefined };   // written anew
+}
+
+/**
+ * A new branching with one empty variant. It is written once it has something of its own, and then on its own lines,
+ * so that the text reads back as the same tree.
+ * @param {Seq} seq
+ * @param {number} at index of the block (code or branching) the new branching follows
+ * @param {string} cmd the catalog name
+ * @param {Map<string, object>} commands the catalog
+ * @returns {Branching}
+ */
+export function insertBranching(seq, at, cmd, commands) {
+    const branching = { k: 'if', variants: [], els: null };
+    addVariant(branching, cmd, commands);
+    seq.splice(at + 1, 0, ...((seq[at].k === 'code') ? [branching, code('')] : [code(''), branching]));
+    return branching;
+}
+
+/**
+ * A code block left by the user: a branching typed into it alone on its lines becomes a node of the tree.
+ * @param {Seq} seq
+ * @param {number} index of the code block
+ * @param {function} scan the lexer
+ * @param {Map<string, object>} commands the catalog
+ * @returns {boolean} some branching was found
+ */
+export function rereadCode(seq, index, scan, commands) {
+    // a branching next to the block ends or starts the line of its edge - the stand-in keeps that line not empty
+    const before = (index > 0) ? '.' : '';
+    const after = (index < seq.length - 1) ? '.' : '';
+    const read = readSeq(before + seq[index].text + after, scan, commands);
+    if (read.length === 1) {
+        return false;
+    }
+    read[0].text = read[0].text.slice(before.length);
+    read.at(-1).text = read.at(-1).text.slice(0, read.at(-1).text.length - after.length);
+    seq.splice(index, 1, ...read);
+    return true;
+}
+
 /**
  * The text of the tree. What nobody changed comes back character by character - the texts as read; only a changed
  * parameter or branch is written anew, and every command around it is put together from its pieces.
@@ -291,72 +436,141 @@ export function writeSeq(seq, scan = null) {
 }
 
 /**
- * What would read back otherwise once written (a parameter ending with "#" joins the next one...); the text is
- * written all the same.
+ * What the user should fix; the text is written all the same, nothing is repaired or dropped.
+ * extra / missing - braces that do not pair: in a parameter, in a branch or in the code between branchings; count of
+ * them, line of the first one. resplit - a changed branching reads back otherwise (a parameter ending with "#" joins
+ * the next one...); line of the branching.
  * @param {Seq} seq
  * @param {function} scan the lexer
  * @param {Map<string, object>} commands the catalog
- * @returns {{where: 'param'|'body', path: (number|'else')[], line: number, kind: 'resplit', count: number}[]}
+ * @returns {{where: 'code'|'param'|'body', path: (number|'else')[], line: number, kind: 'extra'|'missing'|'resplit', count: number}[]}
  *          path goes down the tree as seq index, variant index or 'else', seq index... and ends with the parameter
- *          index (param) or the variant index or 'else' (body); line of the branching in the written text, from 1
+ *          index (param), the variant index or 'else' (body) or the index of the code block (code, top level only);
+ *          line in the written text, from 1
  */
 export function problems(seq, scan, commands) {
     const marks = [];
     const text = writeIn(seq, { scan, marks }, []);
+    const lineAt = (at) => text.slice(0, at).split('\n').length;
     const found = [];
-    for (const { branching, path, at, written } of marks) {
-        if (written === branching.src) {
+    const braces = (pieces, where, path) => {
+        const all = pieces.map((piece) => piece.text).join('');
+        for (const [kind, at] of Object.entries(unpaired(all, scan))) {
+            if (!at.length) {
+                continue;
+            }
+            let start = 0;
+            const piece = pieces.find((p) => (at[0] < (start += p.text.length)));
+            const from = start - piece.text.length;
+            found.push({ where, path: path ?? [piece.index], line: lineAt(piece.at + at[0] - from), kind, count: at.length });
+        }
+    };
+    // code of one level as a whole: the code before a branching may open what the code after it closes (CSS)
+    const levels = new Map();
+    for (const mark of marks) {
+        if (mark.kind === 'param') {
+            braces([mark], 'param', mark.path);
+        } else if (mark.kind === 'code') {
+            const key = JSON.stringify(mark.path);
+            levels.set(key, [...(levels.get(key) ?? []), mark]);
+        }
+    }
+    for (const pieces of levels.values()) {
+        const path = pieces[0].path;
+        braces(pieces, path.length ? 'body' : 'code', path.length ? path : null);
+    }
+    for (const { kind, branching, path, at, written } of marks) {
+        if ((kind !== 'if') || (written === branching.src)) {
             continue;
         }
         const back = readSeq(written, scan, commands);
         const part = differs(branching, ((back.length === 3) && (back[1].k === 'if')) ? back[1] : null, scan);
         if (part) {
-            found.push({ where: part.where, path: [...path, ...part.path], line: text.slice(0, at).split('\n').length, kind: 'resplit', count: 1 });
+            found.push({ where: part.where, path: [...path, ...part.path], line: lineAt(at), kind: 'resplit', count: 1 });
         }
     }
     return found;
 }
 
+/** positions of the braces the lexer pairs with none */
+function unpaired(text, scan) {
+    const paired = new Set(scan(text).flatMap((span) => [span.from, span.to - 1]));
+    const out = { extra: [], missing: [] };
+    for (let i = 0; i < text.length; i++) {
+        if (!paired.has(i) && ((text[i] === '{') || (text[i] === '}'))) {
+            out[(text[i] === '{') ? 'missing' : 'extra'].push(i);
+        }
+    }
+    return out;
+}
+
 /** the first part of the branching that the text read back has otherwise */
 function differs(branching, back, scan) {
+    const { variants: mine, els, elsPath } = chain(branching, scan, []);
     const variants = back?.variants ?? [];
     const sameBody = (a, b) => (a.name === b.name) && (writeSeq(a.seq, scan) === writeSeq(b.seq));
-    for (const [i, v] of branching.variants.entries()) {
-        const w = variants[i];
+    for (const [n, { v, path }] of mine.entries()) {
+        const w = variants[n];
         if (!w) {
-            return firstChanged(branching, i, scan);   // it read back as code or with fewer variants
+            return firstChanged(mine.slice(n), elsPath, scan);   // it read back as code or with fewer variants
         }
         const k = v.pars.findIndex((par, j) => par !== w.pars[j]);
         if ((w.cmd !== v.cmd) || (k >= 0) || (w.pars.length !== v.pars.length)) {
-            return { where: 'param', path: [i, Math.max(k, 0)] };
+            return { where: 'param', path: [...path, Math.max(k, 0)] };
         }
         if (!sameBody(v, w)) {
-            return { where: 'body', path: [i] };
+            return { where: 'body', path };
         }
     }
-    const same = (variants.length === branching.variants.length) && (!back?.els === !branching.els)
-        && (!branching.els || sameBody(branching.els, back.els));
-    return same ? null : { where: 'body', path: ['else'] };
+    const same = (variants.length === mine.length) && (!back?.els === !els) && (!els || sameBody(els, back.els));
+    return same ? null : { where: 'body', path: elsPath };
 }
 
-/** the first piece written anew, from the variant `from` on */
-function firstChanged(branching, from, scan) {
-    for (const [i, v] of branching.variants.entries()) {
-        if (i < from) {
-            continue;
-        }
+/**
+ * The variants written, each with its path from the branching, and the else. An else that is just one more branching
+ * reads back as further variants of this one - the engine prints the same - so its variants continue the list.
+ */
+function chain(branching, scan, at) {
+    const variants = written(branching, scan).map((i) => ({ v: branching.variants[i], path: [...at, i] }));
+    const els = writesBody(branching.els, scan) ? branching.els : null;
+    const [before, inner, after] = els?.seq ?? [];
+    if (els && !els.name && (els.seq.length === 3) && !before.text.trim() && !after.text.trim() && written(inner, scan).length) {
+        const rest = chain(inner, scan, [...at, 'else', 1]);
+        return { ...rest, variants: [...variants, ...rest.variants] };
+    }
+    return { variants, els, elsPath: [...at, 'else'] };
+}
+
+/** the first piece written anew among the variants */
+function firstChanged(variants, elsPath, scan) {
+    for (const { v, path } of variants) {
         const k = v.pars.findIndex((par, j) => par !== v.src.shown?.[j]);
         if (k >= 0) {
-            return { where: 'param', path: [i, k] };
+            return { where: 'param', path: [...path, k] };
         }
         if ((v.name !== v.src.name) || (writeSeq(v.seq, scan) !== v.src.code)) {
-            return { where: 'body', path: [i] };
+            return { where: 'body', path };
         }
     }
-    return { where: 'body', path: ['else'] };
+    return { where: 'body', path: elsPath };
 }
 
-// ctx: {scan, marks} - marks, when collected, are the branchings written, each with its offset in the text
+/** the variant is written: read from the text always, added once it has a parameter or code of its own */
+function writes(v, scan) {
+    return !added(v) || v.pars.slice(v.own ? 0 : v.src.head).some((par) => par !== '') || writesBody(v, scan);
+}
+
+function writesBody(body, scan) {
+    return !!body && (!added(body) || !!writeSeq(body.seq, scan).trim());
+}
+
+/** indexes of the variants written */
+function written(branching, scan) {
+    return branching.variants.flatMap((v, i) => (writes(v, scan) ? [i] : []));
+}
+
+// ctx: {scan, marks} - marks, when collected, are the branchings, parameters and code blocks written, each with its
+// offset in the text
 const nested = (ctx) => ({ ...ctx, marks: ctx.marks && [] });
 
 function adopt(ctx, inner, by) {
@@ -372,16 +586,29 @@ function lexer(ctx) {
 
 function writeIn(seq, ctx, path) {
     let out = '';
+    let alone = false;   // a new branching was written: it must end its line, it would be read back as code otherwise
     seq.forEach((node, i) => {
         if (node.k === 'code') {
+            if (alone && /^[ \t]*[^ \t\n]/.test(node.text)) {
+                out += '\n';
+            }
+            alone &&= /^[ \t]*$/.test(node.text);
+            ctx.marks?.push({ kind: 'code', path, index: i, at: out.length, text: node.text });
             out += node.text;
             return;
         }
         const inner = nested(ctx);
-        const written = writeBranching(node, inner, [...path, i]);
-        ctx.marks?.push({ branching: node, path: [...path, i], at: out.length, written });
+        const { text, plain } = writeBranching(node, inner, [...path, i]);
+        const fresh = !plain && (node.src === undefined);
+        if (plain ? (alone && /^[ \t]*[^ \t\n]/.test(text)) : ((alone || fresh) && !/(^|\n)[ \t]*$/.test(out))) {
+            out += '\n';
+        }
+        alone = fresh || (plain && alone && /^[ \t]*$/.test(text));
+        if (!plain) {
+            ctx.marks?.push({ kind: 'if', branching: node, path: [...path, i], at: out.length, written: text });
+        }
         adopt(ctx, inner, out.length);
-        out += written;
+        out += text;
     });
     return out;
 }
@@ -392,11 +619,20 @@ function sameHead(prev, v) {
     return !v.own && (prev.cmd === v.cmd) && v.pars.slice(0, head).every((par, k) => par === prev.pars[k]);
 }
 
+/** plain - no variant is written, the text is only that of the else (or none) */
 function writeBranching(branching, ctx, path) {
+    const kept = written(branching, ctx.scan);
+    const els = writesBody(branching.els, ctx.scan) ? branching.els : null;
+    if (!kept.length) {
+        const inner = nested(ctx);
+        const text = els ? writeIn(els.seq, inner, [...path, 'else']) : '';
+        adopt(ctx, inner, 0);
+        return { text, plain: true };
+    }
     const groups = [];
-    branching.variants.forEach((v, i) => {
+    kept.forEach((i) => {
         const group = groups.at(-1);
-        if (group && sameHead(branching.variants[group.at(-1)], v)) {
+        if (group && sameHead(branching.variants[group.at(-1)], branching.variants[i])) {
             group.push(i);
         } else {
             groups.push([i]);
@@ -404,8 +640,11 @@ function writeBranching(branching, ctx, path) {
     });
     let out = '';
     let sep = '';
-    const put = (text) => {
-        out += sep + text;
+    const put = (v, i, k) => {
+        const text = writeParam(v, k, ctx);
+        out += sep;
+        ctx.marks?.push({ kind: 'param', path: [...path, i, k], at: out.length, text });
+        out += text;
         sep = ':';
     };
     const putBody = (body, key) => {
@@ -420,23 +659,23 @@ function writeBranching(branching, ctx, path) {
     groups.forEach((group, n) => {
         const first = branching.variants[group[0]];
         const around = (n && first.own && first.src.around) || ['', ''];
-        const written = first.own ? first.src.cmd : null;
-        out += (n ? ':' + around[0] : '') + '{' + ((written?.toLowerCase() === first.cmd) ? written : first.cmd) + ':';
+        const spelled = first.own ? first.src.cmd : null;
+        out += (n ? ':' + around[0] : '') + '{' + ((spelled?.toLowerCase() === first.cmd) ? spelled : first.cmd) + ':';
         after.push(around[1]);
         sep = '';
         const head = first.src.head;
-        first.pars.slice(0, head).forEach((_, k) => put(writeParam(first, k, ctx)));
+        first.pars.slice(0, head).forEach((_, k) => put(first, group[0], k));
         for (const i of group) {
             const v = branching.variants[i];
-            v.pars.slice(head).forEach((_, k) => put(writeParam(v, head + k, ctx)));
+            v.pars.slice(head).forEach((_, k) => put(v, i, head + k));
             putBody(v, i);
             sep = ':';
         }
     });
-    if (branching.els) {
-        putBody(branching.els, 'else');
+    if (els) {
+        putBody(els, 'else');
     }
-    return out + after.toReversed().map((space) => '}' + space).join('');
+    return { text: out + after.toReversed().map((space) => '}' + space).join(''), plain: false };
 }
 
 function writeParam(v, k, ctx) {
