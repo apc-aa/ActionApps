@@ -182,10 +182,10 @@ return [
 // include/itemview.php, row 132
 "number of found items" => "見付かった項目数", // ai 2026-06
 
-// include/itemview.php, row 380
+// include/itemview.php, row 381
 "No comment was selected" => "コメントが選択されていません", // ai 2026-06
 
-// include/itemview.php, row 727, 735
+// include/itemview.php, row 728, 736
 "exact group name" => "正確なグループ名", // ai 2026-06
 
 // include/scroller.php, row 86

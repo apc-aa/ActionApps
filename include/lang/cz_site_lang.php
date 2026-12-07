@@ -29,51 +29,51 @@ return [
 
 // modules/site/index.php, row 91
 // modules/site/moddelete.php, row 53
-// modules/site/modedit.php, row 220
+// modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "Platnost formul\xE1\xF8e vypr\x9Aela; obnovte str\xE1nku a zkuste to znovu.", // ai 2026-10
 
-// modules/site/index.php, row 163
+// modules/site/index.php, row 161
 "Editor window - site code manager" => "Edita\xE8n\xED okno - spr\xE1vce k\xF3du webu",
 
-// modules/site/index.php, row 175
+// modules/site/index.php, row 173
 "Add&nbsp;spot" => "P\xF8idat&nbsp;spot",
 
-// modules/site/index.php, row 176
+// modules/site/index.php, row 174
 "Add&nbsp;choice" => "P\xF8idat&nbsp;volbu",
 
-// modules/site/index.php, row 179
+// modules/site/index.php, row 177
 "Move&nbsp;up" => "Posunout&nbsp;nahoru",
 
-// modules/site/index.php, row 180
+// modules/site/index.php, row 178
 "Move&nbsp;down" => "Posunout&nbsp;dol\xF9",
 
-// modules/site/index.php, row 183
+// modules/site/index.php, row 181
 "Move&nbsp;left" => "Posunout&nbsp;doleva",
 
-// modules/site/index.php, row 184
+// modules/site/index.php, row 182
 "Move&nbsp;right" => "Posunout&nbsp;doprava",
 
-// modules/site/index.php, row 187
+// modules/site/index.php, row 185
 // modules/site/sitetree.php, row 1008, 1029
 "Delete" => "Smazat",
 
-// modules/site/index.php, row 187
+// modules/site/index.php, row 185
 "Are you sure you want to delete the spot?" => "Opravdu chcete tento spot smazat?",
 
-// modules/site/index.php, row 190
+// modules/site/index.php, row 188
 "Enable" => "Povolit",
 
-// modules/site/index.php, row 191
+// modules/site/index.php, row 189
 "Disable" => "Zak\xE1zat",
 
-// modules/site/index.php, row 212
+// modules/site/index.php, row 210
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "Mo\x9En\xE9 syst\xE9mov\xE9 require - &lcub;require:...&rcub; nebo &lcub;require:[\"...\",\"...\"]&rcub;",
 
 // modules/site/menu.php, row 47
 "View site" => "Zobrazit web",
 
 // modules/site/menu.php, row 55
-// modules/site/modedit.php, row 307
+// modules/site/modedit.php, row 323
 "Site" => "Web",
 
 // modules/site/menu.php, row 80
@@ -89,88 +89,91 @@ return [
 "You don't have permissions to delete a site." => "Nem\xE1te opr\xE1vn\xECn\xED smazat web.",
 
 // modules/site/moddelete.php, row 56
-// modules/site/modedit.php, row 120
+// modules/site/modedit.php, row 125
 "Module not found." => "Modul nebyl nalezen.",
 
 // modules/site/moddelete.php, row 76
 "Slice successfully deleted, tables are optimized" => "Web\xEDk byl \xFAsp\xEC\x9An\xEC smaz\xE1n, tabulky jsou optimalizov\xE1ny",
 
-// modules/site/modedit.php, row 116
+// modules/site/modedit.php, row 117
 "You do not have permissions to add slice" => "Nem\xE1te opr\xE1vn\xECn\xED p\xF8idat web\xEDk",
 
-// modules/site/modedit.php, row 124
+// modules/site/modedit.php, row 121
+"You may copy only a module you administer." => "Kop\xEDrovat m\xF9\x9Eete jen modul, kter\xFD spravujete.", // ai 2026-12
+
+// modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Nem\xE1te opr\xE1vn\xECn\xED upravovat tento web\xEDk",
 
-// modules/site/modedit.php, row 132
+// modules/site/modedit.php, row 137
 "The settings and the other fields of this page were not saved." => "Nastaven\xED ani ostatn\xED pol\xED\xE8ka t\xE9to str\xE1nky nebyla ulo\x9Eena.", // ai 2026-10
 
-// modules/site/modedit.php, row 147
+// modules/site/modedit.php, row 156
 "State file" => "Stavov\xFD soubor",
 
-// modules/site/modedit.php, row 148, 315
+// modules/site/modedit.php, row 157, 331
 "Router" => "Router",
 
-// modules/site/modedit.php, row 149, 336
+// modules/site/modedit.php, row 158, 352
 "Uses modules" => "Pou\x9E\xEDv\xE1 moduly",
 
-// modules/site/modedit.php, row 159
+// modules/site/modedit.php, row 168
 "You can not use these modules in the site - you have no permission to them: %1" => "Tyto moduly nem\xF9\x9Eete na webu pou\x9E\xEDt - nem\xE1te k nim opr\xE1vn\xECn\xED: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 231
+// modules/site/modedit.php, row 241
 "The app store settings were not saved - the store cannot give the site until these errors are fixed:" => "Nastaven\xED katalogu aplikac\xED nebylo ulo\x9Eeno - katalog web nenab\xEDdne, dokud nebudou opraveny tyto chyby:", // ai 2026-10
 
-// modules/site/modedit.php, row 294
+// modules/site/modedit.php, row 310
 "Add Site" => "P\xF8idat web",
 
-// modules/site/modedit.php, row 294
+// modules/site/modedit.php, row 310
 "Edit Site" => "Upravit web",
 
-// modules/site/modedit.php, row 314
+// modules/site/modedit.php, row 330
 "Used Language File" => "Pou\x9Eit\xFD jazykov\xFD soubor",
 
-// modules/site/modedit.php, row 315
+// modules/site/modedit.php, row 331
 "Use AA_Router_Seo. Otherwise you will use old sitemodule approach with 'control file', which we can't recommend." => "Pou\x9Eijte AA_Router_Seo. Jinak budete pou\x9E\xEDvat star\xFD p\xF8\xEDstup modulu site s '\xF8\xEDdic\xEDm souborem', co\x9E nedoporu\xE8ujeme.",
 
-// modules/site/modedit.php, row 316
+// modules/site/modedit.php, row 332
 "Home or State file" => "Domovsk\xE1 str\xE1nka nebo stavov\xFD soubor",
 
-// modules/site/modedit.php, row 316
+// modules/site/modedit.php, row 332
 "For AA_Router_Seo fill the <b>default url</b> (home) - like <em>/en/home</em> or leave it empty<br><br>For older sites without AA_Router_Seo fill in the name of <b>Site control file</b> - will be placed in /modules/site/sites/ directory. The name you specify will be prefixed by 'site_' prefix, so if you for example name the file as 'apc.php', the site control file will be /modules/site/sites/site_apc.php." => "Pro AA_Router_Seo vypl\xF2te <b>v\xFDchoz\xED url</b> (domovskou str\xE1nku) - nap\xF8. <em>/en/home</em>, nebo ponechte pr\xE1zdn\xE9<br><br>Pro star\x9A\xED weby bez AA_Router_Seo vypl\xF2te n\xE1zev <b>\xF8\xEDdic\xEDho souboru webu</b> - bude um\xEDst\xECn v adres\xE1\xF8i /modules/site/sites/. K zadan\xE9mu n\xE1zvu se p\xF8id\xE1 p\xF8edpona 'site_', tak\x9Ee pokud soubor pojmenujete nap\xF8. 'apc.php', \xF8\xEDdic\xED soubor webu bude /modules/site/sites/site_apc.php.",
 
-// modules/site/modedit.php, row 341
+// modules/site/modedit.php, row 357
 "Additional setting" => "Dal\x9A\xED nastaven\xED",
 
-// modules/site/modedit.php, row 346
+// modules/site/modedit.php, row 362
 "App store" => "Katalog aplikac\xED", // ai 2026-10
 
-// modules/site/modedit.php, row 348
+// modules/site/modedit.php, row 364
 "A published site can be installed by any AA from this one - with the slices and Alerts it uses: their templates, fields, views and constants, never the items. Only a superadmin sets this." => "Zve\xF8ejn\xECn\xFD web si z tohoto AA m\xF9\x9Ee nainstalovat kter\xE9koli AA - i s web\xEDky a moduly Zas\xEDl\xE1n\xED, kter\xE9 web pou\x9E\xEDv\xE1: jejich \x9Aablony, pol\xED\xE8ka, pohledy a hodnoty, nikdy v\x9Aak \xE8l\xE1nky. Nastavit to m\xF9\x9Ee jen superadmin.", // ai 2026-10
 
-// modules/site/modedit.php, row 352
+// modules/site/modedit.php, row 368
 "The site's modules changed since publishing: %1 - the app store does not give the site until a superadmin approves them." => "Moduly webu se od zve\xF8ejn\xECn\xED zm\xECnily: %1 - katalog aplikac\xED web nenab\xEDdne, dokud je neschv\xE1l\xED superadmin.", // ai 2026-10
 
-// modules/site/modedit.php, row 353
+// modules/site/modedit.php, row 369
 "Approve the changed modules: %1" => "Schv\xE1lit zm\xECn\xECn\xE9 moduly: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 353
+// modules/site/modedit.php, row 369
 "Their templates, fields, views and constants then go to the app store with the site." => "Jejich \x9Aablony, pol\xED\xE8ka, pohledy a hodnoty pak p\xF9jdou do katalogu aplikac\xED spolu s webem.", // ai 2026-10
 
-// modules/site/modedit.php, row 355
+// modules/site/modedit.php, row 371
 "Publish in the app store" => "Zve\xF8ejnit v katalogu aplikac\xED", // ai 2026-10
 
-// modules/site/modedit.php, row 355
+// modules/site/modedit.php, row 371
 "The published app has no warnings: every warning of its export is an error. A constant group owned by a slice outside every published site stops it too." => "Zve\xF8ejn\xECn\xE1 aplikace nem\xE1 varov\xE1n\xED: ka\x9Ed\xE9 varov\xE1n\xED jej\xEDho exportu je chybou. Zastav\xED ji i skupina hodnot, kterou vlastn\xED web\xEDk mimo v\x9Aechny zve\xF8ejn\xECn\xE9 weby.", // ai 2026-10
 
-// modules/site/modedit.php, row 356
+// modules/site/modedit.php, row 372
 "App description" => "Popis aplikace", // ai 2026-10
 
-// modules/site/modedit.php, row 356
+// modules/site/modedit.php, row 372
 "What the app does, for the list of the app store." => "Co aplikace d\xECl\xE1 - pro seznam v katalogu aplikac\xED.", // ai 2026-10
 
-// modules/site/modedit.php, row 357
+// modules/site/modedit.php, row 373
 "App version" => "Verze aplikace", // ai 2026-10
 
-// modules/site/modedit.php, row 357
+// modules/site/modedit.php, row 373
 "Like 1.2.0." => "Nap\xF8. 1.2.0.", // ai 2026-10
 
 // modules/site/sitetree.php, row 1005

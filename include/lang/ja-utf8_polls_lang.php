@@ -153,49 +153,52 @@ return [
 // modules/polls/menu.php, row 119
 "Designs" => "デザイン", // ai 2026-06
 
-// modules/polls/modedit.php, row 104
+// modules/polls/modedit.php, row 105
 "You do not have permissions to add polls" => "アンケートを追加する許可がありません", // ai 2026-06
 
-// modules/polls/modedit.php, row 108
+// modules/polls/modedit.php, row 109
+"You may copy only a module you administer." => "",
+
+// modules/polls/modedit.php, row 113
 "Module not found." => "モジュールが見つかりません。", // ai 2026-06
 
-// modules/polls/modedit.php, row 112
+// modules/polls/modedit.php, row 117
 "You do not have permissions to edit this poll" => "このアンケートを編集する許可がありません", // ai 2026-06
 
-// modules/polls/modedit.php, row 121
+// modules/polls/modedit.php, row 126
 "The form has expired; reload the page and try again." => "フォームの有効期限が切れました。ページを再読み込みして、もう一度お試しください。", // ai 2026-10
 
-// modules/polls/modedit.php, row 137, 259
+// modules/polls/modedit.php, row 142, 264
 // modules/polls/polledit.php, row 246
 "IP Locking timeout" => "IPロックのタイムアウト", // ai 2026-06
 
-// modules/polls/modedit.php, row 138, 261
+// modules/polls/modedit.php, row 143, 266
 "Cookies prefix" => "Cookieのプレフィックス", // ai 2026-06
 
-// modules/polls/modedit.php, row 244
+// modules/polls/modedit.php, row 249
 "Add Polls" => "アンケートの追加", // ai 2026-06
 
-// modules/polls/modedit.php, row 244
+// modules/polls/modedit.php, row 249
 "Edit Polls" => "アンケートの編集", // ai 2026-06
 
-// modules/polls/modedit.php, row 247
+// modules/polls/modedit.php, row 252
 "Polls Module general data" => "アンケートモジュールの基本設定", // ai 2026-06
 
-// modules/polls/modedit.php, row 252
+// modules/polls/modedit.php, row 257
 "Used Language File" => "使用する言語ファイル", // ai 2026-06
 
-// modules/polls/modedit.php, row 256
+// modules/polls/modedit.php, row 261
 "Defaults for polls in this module" => "このモジュールのアンケートの省略値", // ai 2026-06
 
-// modules/polls/modedit.php, row 257
+// modules/polls/modedit.php, row 262
 // modules/polls/polledit.php, row 244
 "Use logging" => "ログを記録", // ai 2026-06
 
-// modules/polls/modedit.php, row 258
+// modules/polls/modedit.php, row 263
 // modules/polls/polledit.php, row 245
 "Use IP locking" => "IPロックを使用", // ai 2026-06
 
-// modules/polls/modedit.php, row 260
+// modules/polls/modedit.php, row 265
 // modules/polls/polledit.php, row 247
 "Use cookies" => "Cookieを使用", // ai 2026-06
 

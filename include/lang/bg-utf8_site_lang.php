@@ -30,51 +30,51 @@ return [
 
 // modules/site/index.php, row 91
 // modules/site/moddelete.php, row 53
-// modules/site/modedit.php, row 220
+// modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "Формулярът е изтекъл; презаредете страницата и опитайте отново.", // ai 2026-10
 
-// modules/site/index.php, row 163
+// modules/site/index.php, row 161
 "Editor window - site code manager" => "Прозорец за редактиране - управление на кода на сайта", // ai 2026-06
 
-// modules/site/index.php, row 175
+// modules/site/index.php, row 173
 "Add&nbsp;spot" => "Добавяне&nbsp;спот", // ai 2026-06
 
-// modules/site/index.php, row 176
+// modules/site/index.php, row 174
 "Add&nbsp;choice" => "Добавяне&nbsp;избор", // ai 2026-06
 
-// modules/site/index.php, row 179
+// modules/site/index.php, row 177
 "Move&nbsp;up" => "Нагоре", // ai 2026-06
 
-// modules/site/index.php, row 180
+// modules/site/index.php, row 178
 "Move&nbsp;down" => "Надолу", // ai 2026-06
 
-// modules/site/index.php, row 183
+// modules/site/index.php, row 181
 "Move&nbsp;left" => "Наляво", // ai 2026-06
 
-// modules/site/index.php, row 184
+// modules/site/index.php, row 182
 "Move&nbsp;right" => "Надясно", // ai 2026-06
 
-// modules/site/index.php, row 187
+// modules/site/index.php, row 185
 // modules/site/sitetree.php, row 1008, 1029
 "Delete" => "Изтрий", // ai 2026-06
 
-// modules/site/index.php, row 187
+// modules/site/index.php, row 185
 "Are you sure you want to delete the spot?" => "Наистина ли искате да изтриете спота?", // ai 2026-06
 
-// modules/site/index.php, row 190
+// modules/site/index.php, row 188
 "Enable" => "Разреши", // ai 2026-06
 
-// modules/site/index.php, row 191
+// modules/site/index.php, row 189
 "Disable" => "Забрани", // ai 2026-06
 
-// modules/site/index.php, row 212
+// modules/site/index.php, row 210
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "Възможни системни require - &lcub;require:...&rcub; или &lcub;require:[\"...\",\"...\"]&rcub;", // ai 2026-06
 
 // modules/site/menu.php, row 47
 "View site" => "Преглед на сайта", // ai 2026-06
 
 // modules/site/menu.php, row 55
-// modules/site/modedit.php, row 307
+// modules/site/modedit.php, row 323
 "Site" => "Сайт", // ai 2026-06
 
 // modules/site/menu.php, row 80
@@ -90,88 +90,91 @@ return [
 "You don't have permissions to delete a site." => "Нямате права да изтриете сайт.", // ai 2026-06
 
 // modules/site/moddelete.php, row 56
-// modules/site/modedit.php, row 120
+// modules/site/modedit.php, row 125
 "Module not found." => "Модулът не е намерен.", // ai 2026-06
 
 // modules/site/moddelete.php, row 76
 "Slice successfully deleted, tables are optimized" => "Рубриката беше изтрита успешно, таблиците са оптимизирани", // ai 2026-06
 
-// modules/site/modedit.php, row 116
+// modules/site/modedit.php, row 117
 "You do not have permissions to add slice" => "Нямате право да добавяте рубрика", // ai 2026-06
 
-// modules/site/modedit.php, row 124
+// modules/site/modedit.php, row 121
+"You may copy only a module you administer." => "",
+
+// modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Нямате право да редактирате тази рубрика", // ai 2026-06
 
-// modules/site/modedit.php, row 132
+// modules/site/modedit.php, row 137
 "The settings and the other fields of this page were not saved." => "Настройките и останалите полета на тази страница не бяха запазени.", // ai 2026-10
 
-// modules/site/modedit.php, row 147
+// modules/site/modedit.php, row 156
 "State file" => "Файл за състоянието", // ai 2026-06
 
-// modules/site/modedit.php, row 148, 315
+// modules/site/modedit.php, row 157, 331
 "Router" => "Рутер", // ai 2026-06
 
-// modules/site/modedit.php, row 149, 336
+// modules/site/modedit.php, row 158, 352
 "Uses modules" => "Използва модули", // ai 2026-06
 
-// modules/site/modedit.php, row 159
+// modules/site/modedit.php, row 168
 "You can not use these modules in the site - you have no permission to them: %1" => "Не можете да използвате тези модули в сайта – нямате права за тях: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 231
+// modules/site/modedit.php, row 241
 "The app store settings were not saved - the store cannot give the site until these errors are fixed:" => "Настройките на каталога с приложения не бяха запазени – каталогът няма да предлага сайта, докато не бъдат поправени следните грешки:", // ai 2026-10
 
-// modules/site/modedit.php, row 294
+// modules/site/modedit.php, row 310
 "Add Site" => "Добавяне на сайт", // ai 2026-06
 
-// modules/site/modedit.php, row 294
+// modules/site/modedit.php, row 310
 "Edit Site" => "Редактиране на сайт", // ai 2026-06
 
-// modules/site/modedit.php, row 314
+// modules/site/modedit.php, row 330
 "Used Language File" => "Използван езиков файл", // ai 2026-06
 
-// modules/site/modedit.php, row 315
+// modules/site/modedit.php, row 331
 "Use AA_Router_Seo. Otherwise you will use old sitemodule approach with 'control file', which we can't recommend." => "Използвайте AA_Router_Seo. В противен случай ще използвате стария подход на модула site с „контролен файл\", което не препоръчваме.", // ai 2026-06
 
-// modules/site/modedit.php, row 316
+// modules/site/modedit.php, row 332
 "Home or State file" => "Начална страница или файл за състоянието", // ai 2026-06
 
-// modules/site/modedit.php, row 316
+// modules/site/modedit.php, row 332
 "For AA_Router_Seo fill the <b>default url</b> (home) - like <em>/en/home</em> or leave it empty<br><br>For older sites without AA_Router_Seo fill in the name of <b>Site control file</b> - will be placed in /modules/site/sites/ directory. The name you specify will be prefixed by 'site_' prefix, so if you for example name the file as 'apc.php', the site control file will be /modules/site/sites/site_apc.php." => "За AA_Router_Seo попълнете <b>url по подразбиране</b> (начална страница) - например <em>/en/home</em> или го оставете празно<br><br>За по-стари сайтове без AA_Router_Seo попълнете името на <b>контролния файл на сайта</b> - ще бъде поставен в директорията /modules/site/sites/. Към зададеното име ще се добави префикс „site_\", така че ако например наименувате файла „apc.php\", контролният файл на сайта ще бъде /modules/site/sites/site_apc.php.", // ai 2026-06
 
-// modules/site/modedit.php, row 341
+// modules/site/modedit.php, row 357
 "Additional setting" => "Допълнителни настройки", // ai 2026-06
 
-// modules/site/modedit.php, row 346
+// modules/site/modedit.php, row 362
 "App store" => "Каталог с приложения", // ai 2026-10
 
-// modules/site/modedit.php, row 348
+// modules/site/modedit.php, row 364
 "A published site can be installed by any AA from this one - with the slices and Alerts it uses: their templates, fields, views and constants, never the items. Only a superadmin sets this." => "Публикуван сайт може да бъде инсталиран от всяка AA от тази – заедно с рубриките и известията, които използва: техните шаблони, полета, изгледи и константи, но никога статиите. Само суперадминистратор може да зададе това.", // ai 2026-10
 
-// modules/site/modedit.php, row 352
+// modules/site/modedit.php, row 368
 "The site's modules changed since publishing: %1 - the app store does not give the site until a superadmin approves them." => "Модулите на сайта са променени след публикуването: %1 – каталогът с приложения няма да предлага сайта, докато суперадминистратор не ги одобри.", // ai 2026-10
 
-// modules/site/modedit.php, row 353
+// modules/site/modedit.php, row 369
 "Approve the changed modules: %1" => "Одобряване на променените модули: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 353
+// modules/site/modedit.php, row 369
 "Their templates, fields, views and constants then go to the app store with the site." => "Тогава техните шаблони, полета, изгледи и константи отиват в каталога с приложения заедно със сайта.", // ai 2026-10
 
-// modules/site/modedit.php, row 355
+// modules/site/modedit.php, row 371
 "Publish in the app store" => "Публикуване в каталога с приложения", // ai 2026-10
 
-// modules/site/modedit.php, row 355
+// modules/site/modedit.php, row 371
 "The published app has no warnings: every warning of its export is an error. A constant group owned by a slice outside every published site stops it too." => "Публикуваното приложение няма предупреждения: всяко предупреждение при експорта му е грешка. Спира го и група константи, притежавана от рубрика извън всички публикувани сайтове.", // ai 2026-10
 
-// modules/site/modedit.php, row 356
+// modules/site/modedit.php, row 372
 "App description" => "Описание на приложението", // ai 2026-10
 
-// modules/site/modedit.php, row 356
+// modules/site/modedit.php, row 372
 "What the app does, for the list of the app store." => "Какво прави приложението – за списъка в каталога с приложения.", // ai 2026-10
 
-// modules/site/modedit.php, row 357
+// modules/site/modedit.php, row 373
 "App version" => "Версия на приложението", // ai 2026-10
 
-// modules/site/modedit.php, row 357
+// modules/site/modedit.php, row 373
 "Like 1.2.0." => "Напр. 1.2.0.", // ai 2026-10
 
 // modules/site/sitetree.php, row 1005

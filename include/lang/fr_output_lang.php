@@ -182,10 +182,10 @@ return [
 // include/itemview.php, row 132
 "number of found items" => "Nombre d'items trouv\xE9s", // ai 2026-10
 
-// include/itemview.php, row 380
+// include/itemview.php, row 381
 "No comment was selected" => "Aucun commentaire s\xE9lectionn\xE9", // ai 2026-10
 
-// include/itemview.php, row 727, 735
+// include/itemview.php, row 728, 736
 "exact group name" => "nom exact du groupe", // ai 2026-06
 
 // include/scroller.php, row 86

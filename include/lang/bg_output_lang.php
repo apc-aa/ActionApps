@@ -179,10 +179,10 @@ return [
 // include/itemview.php, row 132
 "number of found items" => "\xE1\xF0\xEE\xE9 \xED\xE0\xEC\xE5\xF0\xE5\xED\xE8 \xF1\xF2\xE0\xF2\xE8\xE8", // ai 2026-06
 
-// include/itemview.php, row 380
+// include/itemview.php, row 381
 "No comment was selected" => "\xCD\xE5 \xE5 \xE8\xE7\xE1\xF0\xE0\xED \xEA\xEE\xEC\xE5\xED\xF2\xE0\xF0", // ai 2026-06
 
-// include/itemview.php, row 727, 735
+// include/itemview.php, row 728, 736
 "exact group name" => "\xF2\xEE\xF7\xED\xEE \xE8\xEC\xE5 \xED\xE0 \xE3\xF0\xF3\xEF\xE0", // ai 2026-06
 
 // include/scroller.php, row 86

@@ -201,10 +201,10 @@ return [
 // include/itemview.php, row 132
 "number of found items" => "num\xE3rul articolelor g\xE3site",
 
-// include/itemview.php, row 380
+// include/itemview.php, row 381
 "No comment was selected" => "Nu a fost selectat nici un comentariu",
 
-// include/itemview.php, row 727, 735
+// include/itemview.php, row 728, 736
 "exact group name" => "numele exact al grupului", // ai 2026-06
 
 // include/scroller.php, row 86

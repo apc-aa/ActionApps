@@ -547,7 +547,7 @@ return [
 "No permissions to edit links" => "\xCD\xFF\xEC\xE0\xF2\xE5 \xEF\xF0\xE0\xE2\xEE \xE4\xE0 \xF0\xE5\xE4\xE0\xEA\xF2\xE8\xF0\xE0\xF2\xE5 \xE2\xF0\xFA\xE7\xEA\xE8", // ai 2026-06
 
 // modules/links/index.php, row 178
-// modules/links/modedit.php, row 115
+// modules/links/modedit.php, row 120
 "Module not found." => "\xCC\xEE\xE4\xF3\xEB\xFA\xF2 \xED\xE5 \xE5 \xED\xE0\xEC\xE5\xF0\xE5\xED.", // ai 2026-06
 
 // modules/links/index.php, row 210
@@ -796,33 +796,36 @@ return [
 // modules/links/menu.php, row 178
 "New Link View" => "\xCD\xEE\xE2 \xEF\xF0\xE5\xE3\xEB\xE5\xE4 \xED\xE0 \xE2\xF0\xFA\xE7\xEA\xE8", // ai 2026-06
 
-// modules/links/modedit.php, row 111
+// modules/links/modedit.php, row 112
 "No permission to add module" => "\xCD\xFF\xEC\xE0\xF2\xE5 \xEF\xF0\xE0\xE2\xEE \xE4\xE0 \xE4\xEE\xE1\xE0\xE2\xFF\xF2\xE5 \xEC\xEE\xE4\xF3\xEB", // ai 2026-06
 
-// modules/links/modedit.php, row 119
+// modules/links/modedit.php, row 116
+"You may copy only a module you administer." => "",
+
+// modules/links/modedit.php, row 124
 "No permission to edit module" => "\xCD\xFF\xEC\xE0\xF2\xE5 \xEF\xF0\xE0\xE2\xEE \xE4\xE0 \xF0\xE5\xE4\xE0\xEA\xF2\xE8\xF0\xE0\xF2\xE5 \xEC\xEE\xE4\xF3\xEB", // ai 2026-06
 
-// modules/links/modedit.php, row 128
+// modules/links/modedit.php, row 133
 "The form has expired; reload the page and try again." => "\xD4\xEE\xF0\xEC\xF3\xEB\xFF\xF0\xFA\xF2 \xE5 \xE8\xE7\xF2\xE5\xEA\xFA\xEB; \xEF\xF0\xE5\xE7\xE0\xF0\xE5\xE4\xE5\xF2\xE5 \xF1\xF2\xF0\xE0\xED\xE8\xF6\xE0\xF2\xE0 \xE8 \xEE\xEF\xE8\xF2\xE0\xE9\xF2\xE5 \xEE\xF2\xED\xEE\xE2\xEE.", // ai 2026-10
 
-// modules/links/modedit.php, row 144, 229, 232
+// modules/links/modedit.php, row 149, 233, 236
 "Start category id" => "Id \xED\xE0 \xED\xE0\xF7\xE0\xEB\xED\xE0 \xEA\xE0\xF2\xE5\xE3\xEE\xF0\xE8\xFF", // ai 2026-06
 
-// modules/links/modedit.php, row 145, 235, 238
+// modules/links/modedit.php, row 150, 239, 242
 "Tree start id" => "Id \xED\xE0 \xED\xE0\xF7\xE0\xEB\xEE\xF2\xEE \xED\xE0 \xE4\xFA\xF0\xE2\xEE\xF2\xEE", // ai 2026-06
 
-// modules/links/modedit.php, row 146, 236, 239
+// modules/links/modedit.php, row 151, 240, 243
 "Select start id" => "\xC8\xE7\xE1\xE5\xF0\xE5\xF2\xE5 \xED\xE0\xF7\xE0\xEB\xE5\xED id", // ai 2026-06
 
-// modules/links/modedit.php, row 217
+// modules/links/modedit.php, row 221
 "Add Links module" => "\xC4\xEE\xE1\xE0\xE2\xE8 \xEC\xEE\xE4\xF3\xEB \xC2\xF0\xFA\xE7\xEA\xE8", // ai 2026-06
 
-// modules/links/modedit.php, row 217
+// modules/links/modedit.php, row 221
 "Edit Links module" => "\xD0\xE5\xE4\xE0\xEA\xF2\xE8\xF0\xE0\xE9 \xEC\xEE\xE4\xF3\xEB \xC2\xF0\xFA\xE7\xEA\xE8", // ai 2026-06
 
-// modules/links/modedit.php, row 220
+// modules/links/modedit.php, row 224
 "Module Links data" => "\xC4\xE0\xED\xED\xE8 \xED\xE0 \xEC\xEE\xE4\xF3\xEB \xC2\xF0\xFA\xE7\xEA\xE8", // ai 2026-06
 
-// modules/links/modedit.php, row 225
+// modules/links/modedit.php, row 229
 "Used Language File" => "\xC8\xE7\xEF\xEE\xEB\xE7\xE2\xE0\xED \xE5\xE7\xE8\xEA\xEE\xE2 \xF4\xE0\xE9\xEB", // ai 2026-06
 ];

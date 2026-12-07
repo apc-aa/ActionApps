@@ -607,7 +607,7 @@ return [
 "No permissions to edit links" => "Nem\xE1te pr\xE1vo editovat tento odkaz",
 
 // modules/links/index.php, row 178
-// modules/links/modedit.php, row 115
+// modules/links/modedit.php, row 120
 "Module not found." => "Modul nenalezen",
 
 // modules/links/index.php, row 210
@@ -863,33 +863,36 @@ return [
 // modules/links/menu.php, row 178
 "New Link View" => "Nov\xFD p\xF8ehled odkaz\xF9",
 
-// modules/links/modedit.php, row 111
+// modules/links/modedit.php, row 112
 "No permission to add module" => "Chyb\xED opr\xE1vn\xECn\xED p\xF8idat modul",
 
-// modules/links/modedit.php, row 119
+// modules/links/modedit.php, row 116
+"You may copy only a module you administer." => "Kop\xEDrovat m\xF9\x9Eete jen modul, kter\xFD spravujete.", // ai 2026-12
+
+// modules/links/modedit.php, row 124
 "No permission to edit module" => "Chyb\xED opr\xE1vn\xECn\xED upravit modul",
 
-// modules/links/modedit.php, row 128
+// modules/links/modedit.php, row 133
 "The form has expired; reload the page and try again." => "Platnost formul\xE1\xF8e vypr\x9Aela; obnovte str\xE1nku a zkuste to znovu.", // ai 2026-10
 
-// modules/links/modedit.php, row 144, 229, 232
+// modules/links/modedit.php, row 149, 233, 236
 "Start category id" => "Id v\xFDchoz\xED kategorie",
 
-// modules/links/modedit.php, row 145, 235, 238
+// modules/links/modedit.php, row 150, 239, 242
 "Tree start id" => "Id po\xE8\xE1tku stromu",
 
-// modules/links/modedit.php, row 146, 236, 239
+// modules/links/modedit.php, row 151, 240, 243
 "Select start id" => "Vyberte v\xFDchoz\xED id",
 
-// modules/links/modedit.php, row 217
+// modules/links/modedit.php, row 221
 "Add Links module" => "P\xF8idat modul odkaz\xF9",
 
-// modules/links/modedit.php, row 217
+// modules/links/modedit.php, row 221
 "Edit Links module" => "Editovat modul odkaz\xF9",
 
-// modules/links/modedit.php, row 220
+// modules/links/modedit.php, row 224
 "Module Links data" => "Data modulu odkaz\xF9",
 
-// modules/links/modedit.php, row 225
+// modules/links/modedit.php, row 229
 "Used Language File" => "Pou\x9Eit\xFD jazykov\xFD soubor",
 ];
