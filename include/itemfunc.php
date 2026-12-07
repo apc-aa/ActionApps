@@ -1223,8 +1223,8 @@ class AA_Inserter_Now extends AA_Inserter
 
     public function execute(AA_Field_Writer $fieldwriter, $item_id, $value, int $order = 0, int $flag = 0): void
     {
-        // an import stores the date its data give - the time is for a store that brings none
-        $given = $fieldwriter->keepsGivenTimes() && (trim((string) $value) !== '');
+        // an import stores the date its data give - the time is for a store that brings none, or no timestamp
+        $given = $fieldwriter->keepsGivenTimes() && is_numeric(trim((string) $value));
         parent::execute($fieldwriter, $item_id, $given ? $value : time(), $order, $flag);
     }
 

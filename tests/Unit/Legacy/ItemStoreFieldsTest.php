@@ -914,6 +914,31 @@ namespace Tests\Unit\Legacy {
             $before = time();
             $this->storeItem('update', $this->nowFields(), ['date...........1' => ''], self::ITEM, [false, false, false, null, null, true]);
             $this->assertGreaterThanOrEqual($before, (int) RecordingDb::$content[0]['number'], 'an empty value');
+
+            RecordingDb::$log = [];
+            $this->storeItem('update', $this->nowFields(), ['post_date.......' => '1. 1. 2024', 'date...........1' => 'soon'], self::ITEM, [false, false, false, null, null, true]);
+            $this->assertMatchesRegularExpression('~`post_date`\s*=\s*\'?(?!0\b)\d{9,}~', $this->itemUpdate(), 'no timestamp: the time, not 0');
+            $this->assertGreaterThanOrEqual($before, (int) RecordingDb::$content[0]['number'], 'no timestamp');
+        }
+
+        /** a new item gets the date of posting of the store - with the sixth flag the one it brings, when it brings one */
+        #[\PHPUnit\Framework\Attributes\WithoutErrorHandler]   // the full legacy storeItem() trips notices on unset keys
+        public function test_insert_givenTimesFlag_keepsTheGivenPostDate(): void
+        {
+            RecordingDb::$answer = static fn(string $sql) => str_starts_with($sql, 'SELECT short_id') ? [['short_id' => '4711']] : [];
+            $before = time();
+            $this->storeItem('insert', $this->nowFields(), ['post_date.......' => '1000']);
+            preg_match('~`post_date`\s*=\s*\'?(\d+)~', $this->itemUpdate(), $m);
+            $this->assertGreaterThanOrEqual($before, (int) ($m[1] ?? 0), 'without the flag: the time of the store');
+
+            RecordingDb::$log = [];
+            $this->storeItem('insert', $this->nowFields(), ['post_date.......' => '1000'], self::ITEM, [false, false, false, null, null, true]);
+            $this->assertMatchesRegularExpression('~`post_date`\s*=\s*\'?1000\b~', $this->itemUpdate());
+
+            RecordingDb::$log = [];
+            $this->storeItem('insert', $this->nowFields(), [], self::ITEM, [false, false, false, null, null, true]);
+            preg_match('~`post_date`\s*=\s*\'?(\d+)~', $this->itemUpdate(), $m);
+            $this->assertGreaterThanOrEqual($before, (int) ($m[1] ?? 0), 'none given: the time of the store');
         }
 
         /** a date of posting in the item table and a date in the content table, both of the insert function "now" */

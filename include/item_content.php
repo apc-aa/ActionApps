@@ -1505,7 +1505,9 @@ class ItemContent extends AA_Content
                         $item_varset->set('expiry_date', AA_Generator::factoryByString('never')->generate()->getValue());
                     }
                     $item_varset->set('display_count', (int) $this->getValue('display_count...'));
-                    $item_varset->add('post_date', "quoted", AA_Generator::factoryByString('now')->generate()->getValue());
+                    if (!$given_times || ((int) ($item_varset->getArray()['post_date'] ?? 0) < 1)) {
+                        $item_varset->add('post_date', "quoted", AA_Generator::factoryByString('now')->generate()->getValue());
+                    }
                     $item_varset->add('posted_by', "quoted", AA_Generator::factoryByString('uid')->generate()->getValue());
                     $item_varset->set('externally_fed', (int) $this->getValue('externally_fed..'));
                     $item_varset->doUpdate('item');  // already inserted above
