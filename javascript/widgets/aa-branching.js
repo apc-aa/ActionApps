@@ -33,6 +33,15 @@ const button = (className, text, onclick) => {
     return b;
 };
 
+/** an input as wide as its text, from min to max characters */
+const autosize = (field, min, max) => {
+    const fit = () => {
+        field.size = Math.max(min, Math.min(max, field.value.length + 1));
+    };
+    fit();
+    field.addEventListener('input', fit);
+};
+
 /** "%1" and "%2" of a label; a function as the replacement, so that "$&" in a template stays as it is */
 const fill = (label, ...values) => label.replace(/%([12])/g, (m, n) => String(values[n - 1] ?? m));
 
@@ -112,9 +121,9 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
     const off = new AbortController();
     let destroyed = false;
 
-    const toCodeButton = el('button', '', { type: 'button', textContent: label('code', 'Code'), title: 'Ctrl+Enter' });
+    const toCodeButton = button('', label('code', 'Code'), toCode);
+    toCodeButton.title = 'Ctrl+Enter';
     toCodeButton.setAttribute('aria-keyshortcuts', 'Control+Enter');
-    toCodeButton.addEventListener('click', toCode);
     const head = el('div', 'aa-branching-head');
     head.append(el('b', '', { textContent: label('toggle', 'Conditions') }), toCodeButton);
     const tree = el('div', 'aa-branching-tree');
@@ -132,10 +141,11 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
             return;
         }
         const changed = value !== original;
+        const showingOld = showOriginal && changed;
         which.hidden = !changed;
-        which.setAttribute('aria-pressed', String(showOriginal && changed));
-        which.textContent = (showOriginal && changed) ? label('showNew', 'show the new') : label('showOriginal', 'show the original');
-        resultText.textContent = (showOriginal && changed) ? original : value;
+        which.setAttribute('aria-pressed', String(showingOld));
+        which.textContent = showingOld ? label('showNew', 'show the new') : label('showOriginal', 'show the original');
+        resultText.textContent = showingOld ? original : value;
     };
     result.addEventListener('toggle', () => showResult());
 
@@ -346,6 +356,14 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
             checked: (current === null) ? undefined : (name === current),
         }));
 
+    /** the commands for a new branching or variant: make(cmd) adds it, part is drawn again with its first field focused */
+    const pickNew = (part, make) => pickCommand(null, (cmd) => {
+        forget();
+        redraw(part, firstField(make(cmd)));
+    });
+
+    const addIfButton = (text, part, make) => menuButton('aa-branching-link', [text], '', () => pickNew(part, make), 'aa-branching-cmds');
+
     // --- code blocks
 
     // A typed branching is read when the block is left, not while typing - after the focus settles, and after the
@@ -431,11 +449,8 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
         }
         // an empty block between two others is where a new branching goes
         const gap = el('div', 'aa-branching-gap');
-        const [addIf, opener] = menuButton('aa-branching-link', [label('addIf', '+ if')], '', () => pickCommand(null, (cmd) => {
-            forget();
-            const b = insertBranching(list, list.indexOf(node), cmd, commands);
-            redraw(list, firstField(b.variants[0]));
-        }), 'aa-branching-cmds');
+        const [addIf, opener] = addIfButton(label('addIf', '+ if'), list,
+            (cmd) => insertBranching(list, list.indexOf(node), cmd, commands).variants[0]);
         mark(node, 'addIf', opener);
         gap.append(editor, addIf);
         return gap;
@@ -457,11 +472,8 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
             return box;
         }
         const end = el('div', 'aa-branching-actions');
-        const [addIf, opener] = menuButton('aa-branching-link', [label('addIf', '+ if')], '', () => pickCommand(null, (cmd) => {
-            forget();
-            const b = insertBranching(list, list.length - 1, cmd, commands);
-            redraw(list, firstField(b.variants[0]));
-        }), 'aa-branching-cmds');
+        const [addIf, opener] = addIfButton(label('addIf', '+ if'), list,
+            (cmd) => insertBranching(list, list.length - 1, cmd, commands).variants[0]);
         mark(list, 'addIf', opener);
         end.append(addIf);
         const tail = list.at(-1);
@@ -486,14 +498,6 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
         const field = el((lines > 1) ? 'textarea' : 'input', 'aa-branching-param', {
             defaultValue: value, spellcheck: false, placeholder: name, title: name,
         });
-        const fit = () => {
-            field.size = Math.max(8, Math.min(64, field.value.length + 1));
-        };
-        if (lines > 1) {
-            field.rows = Math.min(lines, 8);
-        } else {
-            fit();
-        }
         field.setAttribute('aria-label', name);
         field.addEventListener('input', () => {
             // a head parameter belongs to every option of its command - a deleted one would come back with the old
@@ -501,11 +505,13 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
                 forget();
             }
             variants.forEach((v) => setParam(v, index, field.value));
-            if (lines === 1) {
-                fit();
-            }
             update();
         });
+        if (lines > 1) {
+            field.rows = Math.min(lines, 8);
+        } else {
+            autosize(field, 8, 64);
+        }
         return mark(variants[0], `p${index}`, field);
     };
 
@@ -513,10 +519,6 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
         const field = el('input', 'aa-branching-name', {
             defaultValue: body.name, spellcheck: false, placeholder: label('name', 'name'),
         });
-        const fit = () => {
-            field.size = Math.max(6, Math.min(48, field.value.length + 1));
-        };
-        fit();
         field.setAttribute('aria-label', label('name', 'name'));
         field.addEventListener('input', () => {
             // what setName() drops goes from the field too; the spaces stay while typing
@@ -528,9 +530,9 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
                 field.setSelectionRange(caret, caret);
             }
             setName(body, field.value);
-            fit();
             update();
         });
+        autosize(field, 6, 48);
         return mark(body, 'name', field);
     };
 
@@ -592,11 +594,8 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
             // a new branching goes after the code of the branch
             items.push({
                 content: [label('addIf', '+ if')],
-                act:     () => openMenu(opener, pickCommand(null, (cmd) => {
-                    forget();
-                    const added = insertBranching(body.seq, body.seq.length - 1, cmd, commands);
-                    redraw(b, firstField(added.variants[0]));
-                }), 'aa-branching-cmds'),
+                act:     () => openMenu(opener, pickNew(b,
+                    (cmd) => insertBranching(body.seq, body.seq.length - 1, cmd, commands).variants[0]), 'aa-branching-cmds'),
             });
             items.push({
                 content: [label('delete', 'Delete')],
@@ -624,15 +623,16 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
         }
         line.append(commandPicker(b, variants), ...params(b, variants, 0, first.head));
         const box = el('div', 'aa-branching-run');
+        const tail = (v) => [...params(b, [v], v.head, v.pars.length), nameField(v), actions(b, v)];
         if (variants.length === 1) {
-            line.append(...params(b, variants, first.head, first.pars.length), nameField(first), actions(b, first));
+            line.append(...tail(first));
             box.append(line, body(first));
             return box;
         }
         box.append(line, ...variants.map((v) => {
             const option = el('div', 'aa-branching-option');
             const optionLine = el('div', 'aa-branching-row');
-            optionLine.append(...params(b, [v], v.head, v.pars.length), nameField(v), actions(b, v));
+            optionLine.append(...tail(v));
             option.append(optionLine, body(v));
             return option;
         }));
@@ -677,11 +677,8 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
                 redraw(b, [option, `p${option.head}`]);
             })));
         }
-        const [addIf, opener] = menuButton('aa-branching-link',
-            [last ? label('addElseIf', '+ else if') : label('addIf', '+ if')], '', () => pickCommand(null, (cmd) => {
-                forget();
-                redraw(b, firstField(addVariant(b, cmd, commands)));
-            }), 'aa-branching-cmds');
+        const [addIf, opener] = addIfButton(last ? label('addElseIf', '+ else if') : label('addIf', '+ if'), b,
+            (cmd) => addVariant(b, cmd, commands));
         mark(b, 'addIf', opener);
         row.append(addIf);
         if (!b.els) {
@@ -710,6 +707,7 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
             toCodeButton.focus();
         }
         closeMenu(false);
+        // the head stays in the page: the focus parked on it would leave the host
         while (head.nextSibling) {
             head.nextSibling.remove();
         }
