@@ -13,6 +13,7 @@ use AA\Stringexpand\Catalog;
 use PHPUnit\Framework\Attributes\RunClassInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
+use ReflectionClassConstant;
 
 /** in its own process: the real stringexpand.php must not meet the stand-ins other tests declare */
 #[RunClassInSeparateProcess]
@@ -42,6 +43,28 @@ final class CatalogTest extends TestCase
         self::assertSame(['etalon'], $ifeq['params']);
         self::assertSame(['option', 'text'], $ifeq['repeat']);
         self::assertSame(['else_text'], $ifeq['tail']);
+    }
+
+    /** the branching editor tells a condition by else_text - the engine by its own pattern; they must not drift */
+    public function test_commands_withElseText_areTheConditionsTheEngineExpandsLazily(): void
+    {
+        $condition = (new ReflectionClassConstant('AA_Stringexpander', 'CONDITION'))->getValue();
+        $lazy      = array_values(array_filter(array_keys(self::$commands), static fn($name) => preg_match($condition, '{' . $name . ':') === 1));
+        $withElse  = array_keys(array_filter(self::$commands, static fn($command) => in_array('else_text', array_merge($command['params'], $command['tail'] ?? []), true)));
+        $expected  = array_merge($withElse, ['and', 'or']);
+        sort($lazy);
+        sort($expected);
+        self::assertSame($expected, $lazy);
+    }
+
+    /** the JS tests read a copy of the catalog - it must say what the catalog says */
+    public function test_fixtureOfTheEditorTests_equalsTheCatalog(): void
+    {
+        $fixture = json_decode((string) file_get_contents(__DIR__ . '/../../js/aa-branching-catalog.json'), true, flags: JSON_THROW_ON_ERROR);
+        self::assertNotEmpty($fixture['commands']);
+        foreach ($fixture['commands'] as $name => $command) {
+            self::assertSame(self::$commands[$name] ?? null, $command, "{{$name}}");
+        }
     }
 
     public function test_commands_withoutParams_takeTheNamesOfExpand(): void

@@ -1,0 +1,18 @@
+{
+    "about": "A slice of AA\\Stringexpand\\Catalog::commands() (what GET api/v1/expressions serves) for the branching editor tests; CatalogTest checks that it equals the catalog.",
+    "commands": {
+        "and": {"params": [], "repeat": ["condition"], "desc": "Prints 1 when every condition is 1, otherwise nothing."},
+        "if": {"params": ["value", "operator"], "repeat": ["compare", "text"], "tail": ["else_text"], "desc": "Numeric comparison with the operator specified by parameter You can as in {ifeq} use multiple conditions - the first matching is returned, then"},
+        "if1": {"params": ["condition", "text", "else_text"], "desc": "Boolean comparison to exact value: 1"},
+        "ifbit": {"params": ["bitset"], "repeat": ["bit", "text"], "tail": ["else_text"], "desc": "Flag / Bitset / Binary comparison checks, if bit is set"},
+        "ifeq": {"params": ["etalon"], "repeat": ["option", "text"], "tail": ["else_text"], "desc": "If $etalon is equal to $option1, then print $text1, else print $else_text."},
+        "ifeqfield": {"params": ["item_id", "field", "var", "text", "else_text"], "desc": "If any value of the (multivalue) $field is equal to $var, then print $text, else print $else_text."},
+        "ifin": {"params": ["haystack"], "repeat": ["needle", "text"], "tail": ["else_text"], "desc": "If $haystack contain $needle text, then print $text, else print $else_text."},
+        "ifintersect": {"params": ["set1"], "repeat": ["set2", "text"], "tail": ["else_text"], "desc": "Equivalent to {ifset:{intersect:SetMember1-SetMember2-SetMember3:SetMember2-SetMember4}:..}"},
+        "ifset": {"params": [], "repeat": ["condition", "text"], "tail": ["else_text"], "desc": "If $condition is filled by some text, then print $text."},
+        "iftext": {"params": [], "repeat": ["condition", "text"], "tail": ["else_text"], "desc": "The same as {ifset:..} but it ignores all the HTML comments in the condition"},
+        "iftype": {"params": ["haystack"], "repeat": ["test", "text"], "tail": ["else_text"], "desc": "Tests type of the string"},
+        "item": {"params": ["ids_string", "content", "delim", "top", "bottom", "bin"], "desc": "Display field/alias of given item(s)"},
+        "switch": {"params": ["condition"], "repeat": ["pattern", "text"], "tail": ["default"], "desc": "the text of the first pattern (a regular expression; an empty one matches always) the condition matches, else the default; _#1 in the text stands for the con…"}
+    }
+}
