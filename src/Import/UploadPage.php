@@ -129,7 +129,8 @@ final class UploadPage
         }
         // a body over post_max_size arrives as nothing at all
         if (($post === []) && ($files === []) && ((int) ($server['CONTENT_LENGTH'] ?? 0) > 0)) {
-            return ['refused', 'UPLOAD'];
+            // which of a file and text it held is gone with it - the limit is known
+            return ['refused', 'UPLOAD', 'max:' . Service::uploadLimit($this->picked())];
         }
         $action = $post['action'] ?? null;
         if (!in_array($action, ['upload', 'add_csv'], true)) {

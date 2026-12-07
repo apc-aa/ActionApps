@@ -645,6 +645,25 @@ final class ServiceTest extends TestCase
         $this->assertSame([], self::storedFiles());
     }
 
+    /** the refusal says which: both sent, or too large - with the most the import takes, PHP's limits counted */
+    public function test_startUpload_refusal_saysBothOrTheLimit(): void
+    {
+        $def = self::uploadDefinition();
+        $GLOBALS['mgettext_lang'] = 'en-utf8';
+        $max = (string) Service::uploadLimit($def);
+        $this->assertSame((string) \FileSource::$maxBytes, $max, 'the source takes less than PHP');
+
+        $detail = static fn(StartResult $r): array => [$r->reason, $r->detail];
+        $this->assertSame(['UPLOAD', 'both'], $detail(Service::startUpload($def, self::file(), AuthGetUid(), 'a;b')));
+        $this->assertSame(['UPLOAD', "max:$max"], $detail(Service::startUpload($def, self::file(['size' => \FileSource::$maxBytes + 1]), AuthGetUid())), 'a file');
+        $this->assertSame(['UPLOAD', "max:$max"], $detail(Service::startUpload($def, self::file(['error' => UPLOAD_ERR_INI_SIZE, 'size' => 0]), AuthGetUid())), 'a file PHP did not take');
+        $this->assertSame(['UPLOAD', "max:$max"], $detail(Service::startUpload($def, [], AuthGetUid(), str_repeat('x', \FileSource::$maxBytes + 1))), 'a text');
+        $this->assertSame(['UPLOAD', ''], $detail(Service::startUpload($def, self::file(['error' => UPLOAD_ERR_PARTIAL]), AuthGetUid())), 'broken on the way');
+        $this->assertSame(['UPLOAD', ''], $detail(Service::startUpload($def, [], AuthGetUid(), ' ')), 'nothing');
+        $this->assertSame(['UPLOAD', "max:$max"], [Service::stageUpload($def, [], AuthGetUid(), str_repeat('x', \FileSource::$maxBytes + 1))->code, Service::stageUpload($def, [], AuthGetUid(), str_repeat('x', \FileSource::$maxBytes + 1))->detail], 'staged');
+        $this->assertSame([], self::storedFiles());
+    }
+
     public function test_startUpload_neither_isRefused(): void
     {
         $def = self::uploadDefinition();

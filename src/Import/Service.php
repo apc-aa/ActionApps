@@ -227,10 +227,45 @@ final class Service
         $hasFile = ($file !== []) && (($file['error'] ?? null) !== UPLOAD_ERR_NO_FILE);
         $hasText = (trim($text) !== '');
         if ($hasFile === $hasText) {
-            return new StartResult('invalid', reason: 'UPLOAD');
+            return new StartResult('invalid', reason: 'UPLOAD', detail: $hasFile ? 'both' : '');
+        }
+        $tooLarge = $hasFile
+            ? (in_array($file['error'] ?? null, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || ((int) ($file['size'] ?? 0) > $maxBytes))
+            : (strlen($text) > $maxBytes);
+        if ($tooLarge) {
+            return new StartResult('invalid', reason: 'UPLOAD', detail: 'max:' . self::limitOf($maxBytes));
         }
         $name = $hasFile ? ImportFile::store($file, $dir, $maxBytes) : ImportFile::storeText($text, $dir, $maxBytes);
         return $name ?? new StartResult('invalid', reason: 'UPLOAD');
+    }
+
+    /** The most a file or pasted text uploaded into $d may have, in bytes: the limit of its source and those of
+     *  PHP for one form - a body over them arrives as nothing, so the page names this one. Without $d (or with a
+     *  source that cannot be created) only PHP's. */
+    public static function uploadLimit(?Definition $d): int
+    {
+        $maxBytes = PHP_INT_MAX;
+        if ($d !== null) {
+            try {
+                $maxBytes = Registry::create($d->sourceType(), Definition::settingsOf($d->snapshot()))->maxBytes();
+            } catch (Throwable) {
+                // the start says why the source fails; the limit stays that of PHP
+            }
+        }
+        return self::limitOf($maxBytes);
+    }
+
+    /** $maxBytes, or a smaller limit of PHP on an upload or a form (0 = none) */
+    private static function limitOf(int $maxBytes): int
+    {
+        $limits = [$maxBytes];
+        foreach (['upload_max_filesize', 'post_max_size'] as $ini) {
+            $bytes = ini_parse_quantity((string) ini_get($ini));
+            if ($bytes > 0) {
+                $limits[] = $bytes;
+            }
+        }
+        return min($limits);
     }
 
     /**

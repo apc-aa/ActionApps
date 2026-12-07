@@ -252,7 +252,7 @@ final class DetailPage
         $this->back = in_array($get['tab'] ?? null, self::TABS, true) ? ['tab' => $get['tab']] : [];
         // a body over post_max_size arrives as nothing at all - its token too
         if (($post === []) && ($files === []) && ((int) ($server['CONTENT_LENGTH'] ?? 0) > 0)) {
-            return ['upload_refused', 'UPLOAD'];
+            return ['upload_refused', 'UPLOAD', 'max:' . Service::uploadLimit($this->def)];
         }
         if (!isset($post['action'])) {
             return null;
@@ -1226,7 +1226,7 @@ final class DetailPage
             'NO_VERSIONS'    => _m('The import source cannot tell whether its data changed, so there is no state of it to record.'),
             'NEEDS_FILE'     => _m('This import reads an uploaded file, so it starts only when a file is uploaded.'),
             'NOT_UPLOADABLE' => _m('This import does not read an uploaded file.'),
-            'UPLOAD'         => _m('The file or the pasted text did not arrive whole, is empty or is too large. Send one of the two, not both.'),
+            'UPLOAD'         => _m('The file or the pasted text did not arrive whole or is empty.'),
             'NO_UPLOAD'      => _m('The uploaded file of the run is missing.'),
             'FILE'           => _m('The uploaded file is not in the format this import reads.'),
             default          => _m('The import source refused: %1', [$code]),
@@ -1249,6 +1249,14 @@ final class DetailPage
      *  reached, only it was down. Plain text. */
     public static function failureText(string $code, string $detail): string
     {
+        if ($code === 'UPLOAD') {
+            // the detail of Service::storeUpload(): both sent, or too large and the limit
+            return match (true) {
+                $detail === 'both' => _m('Send a file or the pasted text, not both.'),
+                preg_match('/^max:([0-9]{1,18})$/D', $detail, $m) === 1 => _m('The file or the pasted text is too large: the import takes at most %1.', [self::sizeText((int) $m[1])]),
+                default => self::reasonText($code),
+            };
+        }
         $reason = match (true) {
             $detail === ''                                                => self::reasonText($code),
             ($code === 'SOURCE') && (str_starts_with($detail, 'xml_') || ($detail === SourceFailure::WEB_PAGE)) => _m('The source did not answer with the data.'),
@@ -1611,7 +1619,11 @@ final class DetailPage
 
     private static function sizeText(int $bytes): string
     {
-        return ($bytes < 1024) ? _m('%1 bytes', [(string) $bytes]) : _m('%1 kB', [number_format($bytes / 1024, 1)]);
+        return match (true) {
+            $bytes < 1024        => _m('%1 bytes', [(string) $bytes]),
+            $bytes < 1024 * 1024 => _m('%1 kB', [number_format($bytes / 1024, 1)]),
+            default              => _m('%1 MB', [(string) round($bytes / (1024 * 1024), 1)]),
+        };
     }
 
     /** the rows of a check, a column of the source on each line - a source may have many columns and long values

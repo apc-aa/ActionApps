@@ -310,12 +310,12 @@ final class UploadPageTest extends TestCase
 
         $this->assertSame(['refused', 'UPLOAD'], $outcome);
         $this->assertSame(['refused', 'UPLOAD'], $page->handle(self::post(), [], self::POST), 'no file at all');
-        $this->assertSame(['refused', 'UPLOAD'], $page->handle([], [], self::POST + ['CONTENT_LENGTH' => '90000000']), 'larger than PHP takes');
+        $this->assertSame(['refused', 'UPLOAD', 'max:' . \FileSource::$maxBytes], $page->handle([], [], self::POST + ['CONTENT_LENGTH' => '90000000']), 'larger than PHP takes');
         $this->assertNull($page->handle([], [], self::POST), 'an empty POST');
         $url = $page->afterPost($outcome);
         $this->assertStringContainsString('se_dataimports.php', $url);
         $this->assertStringContainsString('imp=' . self::DEF, $url);
-        $this->assertStringContainsString('The file or the pasted text did not arrive whole, is empty or is too large.', $page->outcomeOnceHtml());
+        $this->assertStringContainsString('The file or the pasted text did not arrive whole or is empty.', $page->outcomeOnceHtml());
         $this->assertSame('', $page->outcomeOnceHtml(), 'once');
         $this->assertSame([], self::runIds());
     }
@@ -347,11 +347,13 @@ final class UploadPageTest extends TestCase
 
         $outcome = $page->handle([], [], self::POST + ['CONTENT_LENGTH' => '90000000']);
 
-        $this->assertSame(['refused', 'UPLOAD'], $outcome);
+        $this->assertSame(['refused', 'UPLOAD', 'max:100'], $outcome);
         $shown = self::shown($page, $outcome);
-        $this->assertStringContainsString('The file or the pasted text', $shown);
-        $this->assertStringContainsString('too large', $shown);
+        $this->assertStringContainsString('The file or the pasted text is too large: the import takes at most 100 bytes.', $shown);
+        $this->assertStringNotContainsString('not both', $shown, 'PHP dropped the body: nothing tells what came');
         $this->assertStringNotContainsString('expired', $shown);
+        $this->assertStringContainsString('not both', self::shown($page, ['refused', 'UPLOAD', 'both']));
+        $this->assertStringContainsString('at most 5 MB', self::shown($page, ['refused', 'UPLOAD', 'max:' . (5 * 1024 * 1024)]));
     }
 
     /** only a file PHP received in the request is taken */

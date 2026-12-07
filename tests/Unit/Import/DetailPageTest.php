@@ -2088,8 +2088,8 @@ final class DetailPageTest extends TestCase
         self::csvFile();
         $stage = static fn(array $post = ['text' => self::CSV]): string => self::shown(self::page(), self::page()->handle(['action' => 'stage', 'token' => self::token()] + $post, [], self::POST));
 
-        $this->assertStringContainsString('too large', $stage(['text' => '']), 'neither a file nor text');
-        $this->assertStringContainsString('too large', $stage(['text' => ['a']]), 'not a text');
+        $this->assertStringContainsString('did not arrive whole or is empty', $stage(['text' => '']), 'neither a file nor text');
+        $this->assertStringContainsString('did not arrive whole or is empty', $stage(['text' => ['a']]), 'not a text');
         $GLOBALS['permission_to']['slice'][self::SLICE] = PS_FEEDING;
         $forbidden = $stage();
         $this->assertStringContainsString('Uploading a file needs the permission to edit all items of the slice.', $forbidden);
@@ -2127,7 +2127,8 @@ final class DetailPageTest extends TestCase
         $this->assertNotNull($outcome);
         $this->assertStringContainsString('tab=source', $page->afterPost($outcome));
         $shown = $page->outcomeOnceHtml();
-        $this->assertStringContainsString('too large', $shown);
+        $this->assertMatchesRegularExpression('~too large: the import takes at most [0-9.]+ (bytes|kB|MB)\.~', $shown, 'the limit named');
+        $this->assertStringNotContainsString('not both', $shown);
         $this->assertStringNotContainsString('expired', $shown);
         $this->assertNull(self::page()->handle([], [], self::POST), 'an empty POST');
     }
