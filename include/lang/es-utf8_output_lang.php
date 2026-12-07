@@ -219,10 +219,10 @@ return [
 // include/itemview.php, row 132
 "number of found items" => "número de registros encontrados",
 
-// include/itemview.php, row 380
+// include/itemview.php, row 381
 "No comment was selected" => "No hay ningún comentario seleccionado",
 
-// include/itemview.php, row 727, 735
+// include/itemview.php, row 728, 736
 "exact group name" => "nombre exacto del grupo",
 
 // include/scroller.php, row 86

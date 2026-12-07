@@ -158,49 +158,52 @@ return [
 // modules/polls/menu.php, row 119
 "Designs" => "Vzhledy",
 
-// modules/polls/modedit.php, row 104
+// modules/polls/modedit.php, row 105
 "You do not have permissions to add polls" => "Nem\xE1te pr\xE1va vlo\x9Eit novou anketu",
 
-// modules/polls/modedit.php, row 108
+// modules/polls/modedit.php, row 109
+"You may copy only a module you administer." => "Kop\xEDrovat m\xF9\x9Eete jen modul, kter\xFD spravujete.", // ai 2026-12
+
+// modules/polls/modedit.php, row 113
 "Module not found." => "Modul nebyl nalezen.",
 
-// modules/polls/modedit.php, row 112
+// modules/polls/modedit.php, row 117
 "You do not have permissions to edit this poll" => "Nem\xE1te pr\xE1va upravovat tuto anketu",
 
-// modules/polls/modedit.php, row 121
+// modules/polls/modedit.php, row 126
 "The form has expired; reload the page and try again." => "Platnost formul\xE1\xF8e vypr\x9Aela; obnovte str\xE1nku a zkuste to znovu.", // ai 2026-10
 
-// modules/polls/modedit.php, row 137, 259
+// modules/polls/modedit.php, row 142, 264
 // modules/polls/polledit.php, row 246
 "IP Locking timeout" => ".. po dobu",
 
-// modules/polls/modedit.php, row 138, 261
+// modules/polls/modedit.php, row 143, 266
 "Cookies prefix" => "prefix pro cookies",
 
-// modules/polls/modedit.php, row 244
+// modules/polls/modedit.php, row 249
 "Add Polls" => "P\xF8idat anketu",
 
-// modules/polls/modedit.php, row 244
+// modules/polls/modedit.php, row 249
 "Edit Polls" => "Upravit anketu",
 
-// modules/polls/modedit.php, row 247
+// modules/polls/modedit.php, row 252
 "Polls Module general data" => "Modul anket - z\xE1kladn\xED nastaven\xED",
 
-// modules/polls/modedit.php, row 252
+// modules/polls/modedit.php, row 257
 "Used Language File" => "Jazyk",
 
-// modules/polls/modedit.php, row 256
+// modules/polls/modedit.php, row 261
 "Defaults for polls in this module" => "Dafaultn\xED hodnoty pro ankety v tomto modulu",
 
-// modules/polls/modedit.php, row 257
+// modules/polls/modedit.php, row 262
 // modules/polls/polledit.php, row 244
 "Use logging" => "Zaznamat ka\x9Ed\xFD hlas do logu",
 
-// modules/polls/modedit.php, row 258
+// modules/polls/modedit.php, row 263
 // modules/polls/polledit.php, row 245
 "Use IP locking" => "Neumo\x9Enit hlasovat dvakr\xE1t ze stejn\xE9 IP adresy",
 
-// modules/polls/modedit.php, row 260
+// modules/polls/modedit.php, row 265
 // modules/polls/polledit.php, row 247
 "Use cookies" => "Znemo\x9Enit dvoj\xED hlasov\xE1n\xED pomoc\xED cookies",
 

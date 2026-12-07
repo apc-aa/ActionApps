@@ -150,49 +150,52 @@ return [
 // modules/polls/menu.php, row 119
 "Designs" => "Megjelen\xE9sek", // ai 2026-06
 
-// modules/polls/modedit.php, row 104
+// modules/polls/modedit.php, row 105
 "You do not have permissions to add polls" => "Nincs jogosults\xE1ga szavaz\xE1sok hozz\xE1ad\xE1s\xE1hoz", // ai 2026-06
 
-// modules/polls/modedit.php, row 108
+// modules/polls/modedit.php, row 109
+"You may copy only a module you administer." => "",
+
+// modules/polls/modedit.php, row 113
 "Module not found." => "A modul nem tal\xE1lhat\xF3.", // ai 2026-06
 
-// modules/polls/modedit.php, row 112
+// modules/polls/modedit.php, row 117
 "You do not have permissions to edit this poll" => "Nincs jogosults\xE1ga a szavaz\xE1s szerkeszt\xE9s\xE9hez", // ai 2026-06
 
-// modules/polls/modedit.php, row 121
+// modules/polls/modedit.php, row 126
 "The form has expired; reload the page and try again." => "Az \xFBrlap lej\xE1rt; t\xF6ltse \xFAjra az oldalt, \xE9s pr\xF3b\xE1lja meg ism\xE9t.", // ai 2026-10
 
-// modules/polls/modedit.php, row 137, 259
+// modules/polls/modedit.php, row 142, 264
 // modules/polls/polledit.php, row 246
 "IP Locking timeout" => "IP-z\xE1rol\xE1s id\xF5korl\xE1tja", // ai 2026-06
 
-// modules/polls/modedit.php, row 138, 261
+// modules/polls/modedit.php, row 143, 266
 "Cookies prefix" => "Cookie-el\xF5tag", // ai 2026-06
 
-// modules/polls/modedit.php, row 244
+// modules/polls/modedit.php, row 249
 "Add Polls" => "Szavaz\xE1sok hozz\xE1ad\xE1sa", // ai 2026-06
 
-// modules/polls/modedit.php, row 244
+// modules/polls/modedit.php, row 249
 "Edit Polls" => "Szavaz\xE1sok szerkeszt\xE9se", // ai 2026-06
 
-// modules/polls/modedit.php, row 247
+// modules/polls/modedit.php, row 252
 "Polls Module general data" => "Szavaz\xE1sok modul - \xE1ltal\xE1nos adatok", // ai 2026-06
 
-// modules/polls/modedit.php, row 252
+// modules/polls/modedit.php, row 257
 "Used Language File" => "Haszn\xE1lt nyelvi f\xE1jl", // ai 2026-06
 
-// modules/polls/modedit.php, row 256
+// modules/polls/modedit.php, row 261
 "Defaults for polls in this module" => "Alap\xE9rtelmez\xE9sek a modul szavaz\xE1saihoz", // ai 2026-06
 
-// modules/polls/modedit.php, row 257
+// modules/polls/modedit.php, row 262
 // modules/polls/polledit.php, row 244
 "Use logging" => "Napl\xF3z\xE1s haszn\xE1lata", // ai 2026-06
 
-// modules/polls/modedit.php, row 258
+// modules/polls/modedit.php, row 263
 // modules/polls/polledit.php, row 245
 "Use IP locking" => "IP-z\xE1rol\xE1s haszn\xE1lata", // ai 2026-06
 
-// modules/polls/modedit.php, row 260
+// modules/polls/modedit.php, row 265
 // modules/polls/polledit.php, row 247
 "Use cookies" => "Cookie-k haszn\xE1lata", // ai 2026-06
 

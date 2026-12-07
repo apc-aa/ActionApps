@@ -150,49 +150,52 @@ return [
 // modules/polls/menu.php, row 119
 "Designs" => "\xC4\xE8\xE7\xE0\xE9\xED\xE8", // ai 2026-06
 
-// modules/polls/modedit.php, row 104
+// modules/polls/modedit.php, row 105
 "You do not have permissions to add polls" => "\xCD\xFF\xEC\xE0\xF2\xE5 \xEF\xF0\xE0\xE2\xEE \xE4\xE0 \xE4\xEE\xE1\xE0\xE2\xFF\xF2\xE5 \xE0\xED\xEA\xE5\xF2\xE8", // ai 2026-06
 
-// modules/polls/modedit.php, row 108
+// modules/polls/modedit.php, row 109
+"You may copy only a module you administer." => "",
+
+// modules/polls/modedit.php, row 113
 "Module not found." => "\xCC\xEE\xE4\xF3\xEB\xFA\xF2 \xED\xE5 \xE5 \xED\xE0\xEC\xE5\xF0\xE5\xED.", // ai 2026-06
 
-// modules/polls/modedit.php, row 112
+// modules/polls/modedit.php, row 117
 "You do not have permissions to edit this poll" => "\xCD\xFF\xEC\xE0\xF2\xE5 \xEF\xF0\xE0\xE2\xEE \xE4\xE0 \xF0\xE5\xE4\xE0\xEA\xF2\xE8\xF0\xE0\xF2\xE5 \xF2\xE0\xE7\xE8 \xE0\xED\xEA\xE5\xF2\xE0", // ai 2026-06
 
-// modules/polls/modedit.php, row 121
+// modules/polls/modedit.php, row 126
 "The form has expired; reload the page and try again." => "\xD4\xEE\xF0\xEC\xF3\xEB\xFF\xF0\xFA\xF2 \xE5 \xE8\xE7\xF2\xE5\xEA\xFA\xEB; \xEF\xF0\xE5\xE7\xE0\xF0\xE5\xE4\xE5\xF2\xE5 \xF1\xF2\xF0\xE0\xED\xE8\xF6\xE0\xF2\xE0 \xE8 \xEE\xEF\xE8\xF2\xE0\xE9\xF2\xE5 \xEE\xF2\xED\xEE\xE2\xEE.", // ai 2026-10
 
-// modules/polls/modedit.php, row 137, 259
+// modules/polls/modedit.php, row 142, 264
 // modules/polls/polledit.php, row 246
 "IP Locking timeout" => "\xC2\xF0\xE5\xEC\xE5 \xED\xE0 \xE1\xEB\xEE\xEA\xE8\xF0\xE0\xED\xE5 \xEF\xEE IP", // ai 2026-06
 
-// modules/polls/modedit.php, row 138, 261
+// modules/polls/modedit.php, row 143, 266
 "Cookies prefix" => "\xCF\xF0\xE5\xF4\xE8\xEA\xF1 \xE7\xE0 \xE1\xE8\xF1\xEA\xE2\xE8\xF2\xEA\xE8", // ai 2026-06
 
-// modules/polls/modedit.php, row 244
+// modules/polls/modedit.php, row 249
 "Add Polls" => "\xC4\xEE\xE1\xE0\xE2\xFF\xED\xE5 \xED\xE0 \xE0\xED\xEA\xE5\xF2\xE8", // ai 2026-06
 
-// modules/polls/modedit.php, row 244
+// modules/polls/modedit.php, row 249
 "Edit Polls" => "\xD0\xE5\xE4\xE0\xEA\xF2\xE8\xF0\xE0\xED\xE5 \xED\xE0 \xE0\xED\xEA\xE5\xF2\xE8", // ai 2026-06
 
-// modules/polls/modedit.php, row 247
+// modules/polls/modedit.php, row 252
 "Polls Module general data" => "\xCC\xEE\xE4\xF3\xEB \xE0\xED\xEA\xE5\xF2\xE8 - \xEE\xF1\xED\xEE\xE2\xED\xE8 \xED\xE0\xF1\xF2\xF0\xEE\xE9\xEA\xE8", // ai 2026-06
 
-// modules/polls/modedit.php, row 252
+// modules/polls/modedit.php, row 257
 "Used Language File" => "\xC8\xE7\xEF\xEE\xEB\xE7\xE2\xE0\xED \xE5\xE7\xE8\xEA\xEE\xE2 \xF4\xE0\xE9\xEB", // ai 2026-06
 
-// modules/polls/modedit.php, row 256
+// modules/polls/modedit.php, row 261
 "Defaults for polls in this module" => "\xCD\xE0\xF1\xF2\xF0\xEE\xE9\xEA\xE8 \xEF\xEE \xEF\xEE\xE4\xF0\xE0\xE7\xE1\xE8\xF0\xE0\xED\xE5 \xE7\xE0 \xE0\xED\xEA\xE5\xF2\xE8\xF2\xE5 \xE2 \xF2\xEE\xE7\xE8 \xEC\xEE\xE4\xF3\xEB", // ai 2026-06
 
-// modules/polls/modedit.php, row 257
+// modules/polls/modedit.php, row 262
 // modules/polls/polledit.php, row 244
 "Use logging" => "\xC8\xE7\xEF\xEE\xEB\xE7\xE2\xE0\xED\xE5 \xED\xE0 \xEB\xEE\xE3", // ai 2026-06
 
-// modules/polls/modedit.php, row 258
+// modules/polls/modedit.php, row 263
 // modules/polls/polledit.php, row 245
 "Use IP locking" => "\xC8\xE7\xEF\xEE\xEB\xE7\xE2\xE0\xED\xE5 \xED\xE0 \xE1\xEB\xEE\xEA\xE8\xF0\xE0\xED\xE5 \xEF\xEE IP", // ai 2026-06
 
-// modules/polls/modedit.php, row 260
+// modules/polls/modedit.php, row 265
 // modules/polls/polledit.php, row 247
 "Use cookies" => "\xC8\xE7\xEF\xEE\xEB\xE7\xE2\xE0\xED\xE5 \xED\xE0 \xE1\xE8\xF1\xEA\xE2\xE8\xF2\xEA\xE8", // ai 2026-06
 

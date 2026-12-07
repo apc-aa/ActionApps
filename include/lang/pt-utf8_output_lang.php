@@ -182,10 +182,10 @@ return [
 // include/itemview.php, row 132
 "number of found items" => "número de artigos encontrados", // ai 2026-06
 
-// include/itemview.php, row 380
+// include/itemview.php, row 381
 "No comment was selected" => "Não foi selecionado nenhum comentário", // ai 2026-06
 
-// include/itemview.php, row 727, 735
+// include/itemview.php, row 728, 736
 "exact group name" => "nome exato do grupo", // ai 2026-06
 
 // include/scroller.php, row 86

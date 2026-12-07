@@ -153,49 +153,52 @@ return [
 // modules/polls/menu.php, row 119
 "Designs" => "Wygląd", // ai 2026-10
 
-// modules/polls/modedit.php, row 104
+// modules/polls/modedit.php, row 105
 "You do not have permissions to add polls" => "Nie masz uprawnień do dodawania ankiet", // ai 2026-06
 
-// modules/polls/modedit.php, row 108
+// modules/polls/modedit.php, row 109
+"You may copy only a module you administer." => "",
+
+// modules/polls/modedit.php, row 113
 "Module not found." => "Nie znaleziono modułu.", // ai 2026-06
 
-// modules/polls/modedit.php, row 112
+// modules/polls/modedit.php, row 117
 "You do not have permissions to edit this poll" => "Nie masz uprawnień do edycji tej ankiety", // ai 2026-06
 
-// modules/polls/modedit.php, row 121
+// modules/polls/modedit.php, row 126
 "The form has expired; reload the page and try again." => "Formularz wygasł; odśwież stronę i spróbuj ponownie.", // ai 2026-10
 
-// modules/polls/modedit.php, row 137, 259
+// modules/polls/modedit.php, row 142, 264
 // modules/polls/polledit.php, row 246
 "IP Locking timeout" => "Czas blokowania IP", // ai 2026-06
 
-// modules/polls/modedit.php, row 138, 261
+// modules/polls/modedit.php, row 143, 266
 "Cookies prefix" => "Prefiks plików cookie", // ai 2026-06
 
-// modules/polls/modedit.php, row 244
+// modules/polls/modedit.php, row 249
 "Add Polls" => "Dodaj ankietę", // ai 2026-06
 
-// modules/polls/modedit.php, row 244
+// modules/polls/modedit.php, row 249
 "Edit Polls" => "Edytuj ankietę", // ai 2026-06
 
-// modules/polls/modedit.php, row 247
+// modules/polls/modedit.php, row 252
 "Polls Module general data" => "Moduł ankiet - dane ogólne", // ai 2026-06
 
-// modules/polls/modedit.php, row 252
+// modules/polls/modedit.php, row 257
 "Used Language File" => "Używany plik językowy", // ai 2026-06
 
-// modules/polls/modedit.php, row 256
+// modules/polls/modedit.php, row 261
 "Defaults for polls in this module" => "Wartości domyślne dla ankiet w tym module", // ai 2026-06
 
-// modules/polls/modedit.php, row 257
+// modules/polls/modedit.php, row 262
 // modules/polls/polledit.php, row 244
 "Use logging" => "Zapisuj do dziennika", // ai 2026-06
 
-// modules/polls/modedit.php, row 258
+// modules/polls/modedit.php, row 263
 // modules/polls/polledit.php, row 245
 "Use IP locking" => "Blokuj według IP", // ai 2026-06
 
-// modules/polls/modedit.php, row 260
+// modules/polls/modedit.php, row 265
 // modules/polls/polledit.php, row 247
 "Use cookies" => "Używaj plików cookie", // ai 2026-06
 

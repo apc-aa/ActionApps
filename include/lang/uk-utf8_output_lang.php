@@ -182,10 +182,10 @@ return [
 // include/itemview.php, row 132
 "number of found items" => "кількість знайдених статей", // ai 2026-06
 
-// include/itemview.php, row 380
+// include/itemview.php, row 381
 "No comment was selected" => "Не вибрано жодного коментаря", // ai 2026-06
 
-// include/itemview.php, row 727, 735
+// include/itemview.php, row 728, 736
 "exact group name" => "точна назва групи", // ai 2026-06
 
 // include/scroller.php, row 86

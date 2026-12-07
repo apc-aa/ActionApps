@@ -220,10 +220,10 @@ return [
 // include/itemview.php, row 132
 "number of found items" => "po\xE8et nalezen\xFDch \xE8l\xE1nk\xF9",
 
-// include/itemview.php, row 380
+// include/itemview.php, row 381
 "No comment was selected" => "Nebyl vybr\xE1n \x9E\xE1dn\xFD p\xF8\xEDsp\xECvek",
 
-// include/itemview.php, row 727, 735
+// include/itemview.php, row 728, 736
 "exact group name" => "p\xF8esn\xFD n\xE1zev skupiny",
 
 // include/scroller.php, row 86

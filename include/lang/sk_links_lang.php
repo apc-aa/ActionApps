@@ -547,7 +547,7 @@ return [
 "No permissions to edit links" => "Nem\xE1te pr\xE1vo upravova\x9D odkazy", // ai 2026-06
 
 // modules/links/index.php, row 178
-// modules/links/modedit.php, row 115
+// modules/links/modedit.php, row 120
 "Module not found." => "Modul nebol n\xE1jden\xFD.", // ai 2026-06
 
 // modules/links/index.php, row 210
@@ -803,33 +803,36 @@ return [
 // modules/links/menu.php, row 178
 "New Link View" => "Nov\xFD preh\xBEad odkazov", // ai 2026-06
 
-// modules/links/modedit.php, row 111
+// modules/links/modedit.php, row 112
 "No permission to add module" => "Nem\xE1te pr\xE1vo prida\x9D modul", // ai 2026-06
 
-// modules/links/modedit.php, row 119
+// modules/links/modedit.php, row 116
+"You may copy only a module you administer." => "",
+
+// modules/links/modedit.php, row 124
 "No permission to edit module" => "Nem\xE1te pr\xE1vo upravova\x9D modul", // ai 2026-06
 
-// modules/links/modedit.php, row 128
+// modules/links/modedit.php, row 133
 "The form has expired; reload the page and try again." => "Platnos\x9D formul\xE1ra vypr\x9Aala; obnovte str\xE1nku a sk\xFAste to znova.", // ai 2026-10
 
-// modules/links/modedit.php, row 144, 229, 232
+// modules/links/modedit.php, row 149, 233, 236
 "Start category id" => "Id v\xFDchodiskovej kateg\xF3rie", // ai 2026-06
 
-// modules/links/modedit.php, row 145, 235, 238
+// modules/links/modedit.php, row 150, 239, 242
 "Tree start id" => "Id za\xE8iatku stromu", // ai 2026-06
 
-// modules/links/modedit.php, row 146, 236, 239
+// modules/links/modedit.php, row 151, 240, 243
 "Select start id" => "Vyberte v\xFDchodiskov\xE9 id", // ai 2026-06
 
-// modules/links/modedit.php, row 217
+// modules/links/modedit.php, row 221
 "Add Links module" => "Prida\x9D modul Odkazy", // ai 2026-06
 
-// modules/links/modedit.php, row 217
+// modules/links/modedit.php, row 221
 "Edit Links module" => "Upravi\x9D modul Odkazy", // ai 2026-06
 
-// modules/links/modedit.php, row 220
+// modules/links/modedit.php, row 224
 "Module Links data" => "\xDAdaje modulu Odkazy", // ai 2026-06
 
-// modules/links/modedit.php, row 225
+// modules/links/modedit.php, row 229
 "Used Language File" => "Pou\x9Eit\xFD language s\xFAbor",
 ];

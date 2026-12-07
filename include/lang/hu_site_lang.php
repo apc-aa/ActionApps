@@ -27,51 +27,51 @@ return [
 
 // modules/site/index.php, row 91
 // modules/site/moddelete.php, row 53
-// modules/site/modedit.php, row 220
+// modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "Az \xFBrlap lej\xE1rt; t\xF6ltse \xFAjra az oldalt, \xE9s pr\xF3b\xE1lja \xFAjra.", // ai 2026-10
 
-// modules/site/index.php, row 163
+// modules/site/index.php, row 161
 "Editor window - site code manager" => "Szerkeszt\xF5ablak - webhelyk\xF3d-kezel\xF5", // ai 2026-06
 
-// modules/site/index.php, row 175
+// modules/site/index.php, row 173
 "Add&nbsp;spot" => "Spot&nbsp;hozz\xE1ad\xE1sa", // ai 2026-06
 
-// modules/site/index.php, row 176
+// modules/site/index.php, row 174
 "Add&nbsp;choice" => "V\xE1laszt\xE1s&nbsp;hozz\xE1ad\xE1sa", // ai 2026-06
 
-// modules/site/index.php, row 179
+// modules/site/index.php, row 177
 "Move&nbsp;up" => "Mozgat\xE1s&nbsp;fel", // ai 2026-06
 
-// modules/site/index.php, row 180
+// modules/site/index.php, row 178
 "Move&nbsp;down" => "Mozgat\xE1s&nbsp;le", // ai 2026-06
 
-// modules/site/index.php, row 183
+// modules/site/index.php, row 181
 "Move&nbsp;left" => "Mozgat\xE1s&nbsp;balra", // ai 2026-06
 
-// modules/site/index.php, row 184
+// modules/site/index.php, row 182
 "Move&nbsp;right" => "Mozgat\xE1s&nbsp;jobbra", // ai 2026-06
 
-// modules/site/index.php, row 187
+// modules/site/index.php, row 185
 // modules/site/sitetree.php, row 1008, 1029
 "Delete" => "T\xF6rl\xE9s", // ai 2026-06
 
-// modules/site/index.php, row 187
+// modules/site/index.php, row 185
 "Are you sure you want to delete the spot?" => "Biztosan t\xF6r\xF6lni szeretn\xE9 a spotot?", // ai 2026-06
 
-// modules/site/index.php, row 190
+// modules/site/index.php, row 188
 "Enable" => "Enged\xE9lyez\xE9s", // ai 2026-06
 
-// modules/site/index.php, row 191
+// modules/site/index.php, row 189
 "Disable" => "Letilt\xE1s", // ai 2026-06
 
-// modules/site/index.php, row 212
+// modules/site/index.php, row 210
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "Lehets\xE9ges rendszer require-ok - &lcub;require:...&rcub; vagy &lcub;require:[\"...\",\"...\"]&rcub;", // ai 2026-06
 
 // modules/site/menu.php, row 47
 "View site" => "Webhely megtekint\xE9se", // ai 2026-06
 
 // modules/site/menu.php, row 55
-// modules/site/modedit.php, row 307
+// modules/site/modedit.php, row 323
 "Site" => "Webhely", // ai 2026-06
 
 // modules/site/menu.php, row 80
@@ -87,88 +87,91 @@ return [
 "You don't have permissions to delete a site." => "Nincs jogosults\xE1ga webhely t\xF6rl\xE9s\xE9hez.", // ai 2026-06
 
 // modules/site/moddelete.php, row 56
-// modules/site/modedit.php, row 120
+// modules/site/modedit.php, row 125
 "Module not found." => "A modul nem tal\xE1lhat\xF3.", // ai 2026-06
 
 // modules/site/moddelete.php, row 76
 "Slice successfully deleted, tables are optimized" => "A rovat sikeresen t\xF6r\xF6lve, a t\xE1bl\xE1k optimaliz\xE1lva", // ai 2026-06
 
-// modules/site/modedit.php, row 116
+// modules/site/modedit.php, row 117
 "You do not have permissions to add slice" => "Nincs jogosults\xE1ga rovat hozz\xE1ad\xE1s\xE1hoz", // ai 2026-06
 
-// modules/site/modedit.php, row 124
+// modules/site/modedit.php, row 121
+"You may copy only a module you administer." => "",
+
+// modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Nincs jogosults\xE1ga szerkeszteni ezt a rovatot", // ai 2026-06
 
-// modules/site/modedit.php, row 132
+// modules/site/modedit.php, row 137
 "The settings and the other fields of this page were not saved." => "A be\xE1ll\xEDt\xE1sok \xE9s az oldal t\xF6bbi mez\xF5je nem lett mentve.", // ai 2026-10
 
-// modules/site/modedit.php, row 147
+// modules/site/modedit.php, row 156
 "State file" => "\xC1llapotf\xE1jl", // ai 2026-06
 
-// modules/site/modedit.php, row 148, 315
+// modules/site/modedit.php, row 157, 331
 "Router" => "Router", // ai 2026-10
 
-// modules/site/modedit.php, row 149, 336
+// modules/site/modedit.php, row 158, 352
 "Uses modules" => "Haszn\xE1lt modulok", // ai 2026-06
 
-// modules/site/modedit.php, row 159
+// modules/site/modedit.php, row 168
 "You can not use these modules in the site - you have no permission to them: %1" => "Ezeket a modulokat nem haszn\xE1lhatja a webhelyen, mert nincs hozz\xE1juk jogosults\xE1ga: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 231
+// modules/site/modedit.php, row 241
 "The app store settings were not saved - the store cannot give the site until these errors are fixed:" => "Az alkalmaz\xE1st\xE1r be\xE1ll\xEDt\xE1sai nem lettek mentve - a t\xE1r addig nem k\xEDn\xE1lja a webhelyet, am\xEDg ezeket a hib\xE1kat ki nem jav\xEDtj\xE1k:", // ai 2026-10
 
-// modules/site/modedit.php, row 294
+// modules/site/modedit.php, row 310
 "Add Site" => "Webhely hozz\xE1ad\xE1sa", // ai 2026-06
 
-// modules/site/modedit.php, row 294
+// modules/site/modedit.php, row 310
 "Edit Site" => "Webhely szerkeszt\xE9se", // ai 2026-06
 
-// modules/site/modedit.php, row 314
+// modules/site/modedit.php, row 330
 "Used Language File" => "Haszn\xE1lt nyelvi f\xE1jl", // ai 2026-06
 
-// modules/site/modedit.php, row 315
+// modules/site/modedit.php, row 331
 "Use AA_Router_Seo. Otherwise you will use old sitemodule approach with 'control file', which we can't recommend." => "Haszn\xE1lja az AA_Router_Seo-t. Ellenkez\xF5 esetben a site modul r\xE9gi, 'vez\xE9rl\xF5f\xE1jlos' megk\xF6zel\xEDt\xE9s\xE9t fogja haszn\xE1lni, amit nem aj\xE1nlunk.", // ai 2026-06
 
-// modules/site/modedit.php, row 316
+// modules/site/modedit.php, row 332
 "Home or State file" => "Kezd\xF5lap vagy \xE1llapotf\xE1jl", // ai 2026-06
 
-// modules/site/modedit.php, row 316
+// modules/site/modedit.php, row 332
 "For AA_Router_Seo fill the <b>default url</b> (home) - like <em>/en/home</em> or leave it empty<br><br>For older sites without AA_Router_Seo fill in the name of <b>Site control file</b> - will be placed in /modules/site/sites/ directory. The name you specify will be prefixed by 'site_' prefix, so if you for example name the file as 'apc.php', the site control file will be /modules/site/sites/site_apc.php." => "Az AA_Router_Seo haszn\xE1lat\xE1hoz adja meg az <b>alap\xE9rtelmezett url</b>-t (kezd\xF5lapot) - pl. <em>/en/home</em> -, vagy hagyja \xFCresen<br><br>Az AA_Router_Seo n\xE9lk\xFCli r\xE9gebbi webhelyekn\xE9l adja meg a <b>webhely vez\xE9rl\xF5f\xE1jlj\xE1nak</b> nev\xE9t - ez a /modules/site/sites/ k\xF6nyvt\xE1rba ker\xFCl. A megadott n\xE9v 'site_' el\xF5tagot kap, \xEDgy ha a f\xE1jlt p\xE9ld\xE1ul 'apc.php'-nak nevezi el, a webhely vez\xE9rl\xF5f\xE1jlja /modules/site/sites/site_apc.php lesz.", // ai 2026-06
 
-// modules/site/modedit.php, row 341
+// modules/site/modedit.php, row 357
 "Additional setting" => "Tov\xE1bbi be\xE1ll\xEDt\xE1sok", // ai 2026-06
 
-// modules/site/modedit.php, row 346
+// modules/site/modedit.php, row 362
 "App store" => "Alkalmaz\xE1st\xE1r", // ai 2026-10
 
-// modules/site/modedit.php, row 348
+// modules/site/modedit.php, row 364
 "A published site can be installed by any AA from this one - with the slices and Alerts it uses: their templates, fields, views and constants, never the items. Only a superadmin sets this." => "A k\xF6zz\xE9tett webhelyet b\xE1rmely AA telep\xEDtheti err\xF5l az AA-r\xF3l - az \xE1ltala haszn\xE1lt rovatokkal \xE9s \xC9rtes\xEDt\xE9sekkel egy\xFCtt: azok sablonjaival, mez\xF5ivel, n\xE9zeteivel \xE9s konstansaival, a cikkeket azonban soha. Ezt csak szuperadminisztr\xE1tor \xE1ll\xEDthatja be.", // ai 2026-10
 
-// modules/site/modedit.php, row 352
+// modules/site/modedit.php, row 368
 "The site's modules changed since publishing: %1 - the app store does not give the site until a superadmin approves them." => "A webhely moduljai a k\xF6zz\xE9t\xE9tel \xF3ta megv\xE1ltoztak: %1 - az alkalmaz\xE1st\xE1r addig nem k\xEDn\xE1lja a webhelyet, am\xEDg egy szuperadminisztr\xE1tor j\xF3v\xE1 nem hagyja \xF5ket.", // ai 2026-10
 
-// modules/site/modedit.php, row 353
+// modules/site/modedit.php, row 369
 "Approve the changed modules: %1" => "A megv\xE1ltozott modulok j\xF3v\xE1hagy\xE1sa: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 353
+// modules/site/modedit.php, row 369
 "Their templates, fields, views and constants then go to the app store with the site." => "Ezut\xE1n sablonjaik, mez\xF5ik, n\xE9zeteik \xE9s konstansaik a webhellyel egy\xFCtt beker\xFClnek az alkalmaz\xE1st\xE1rba.", // ai 2026-10
 
-// modules/site/modedit.php, row 355
+// modules/site/modedit.php, row 371
 "Publish in the app store" => "K\xF6zz\xE9t\xE9tel az alkalmaz\xE1st\xE1rban", // ai 2026-10
 
-// modules/site/modedit.php, row 355
+// modules/site/modedit.php, row 371
 "The published app has no warnings: every warning of its export is an error. A constant group owned by a slice outside every published site stops it too." => "A k\xF6zz\xE9tett alkalmaz\xE1snak nincsenek figyelmeztet\xE9sei: exportj\xE1nak minden figyelmeztet\xE9se hib\xE1nak sz\xE1m\xEDt. Akkor is le\xE1ll, ha egy konstanscsoport olyan rovathoz tartozik, amely egyik k\xF6zz\xE9tett webhelyen sincs.", // ai 2026-10
 
-// modules/site/modedit.php, row 356
+// modules/site/modedit.php, row 372
 "App description" => "Az alkalmaz\xE1s le\xEDr\xE1sa", // ai 2026-10
 
-// modules/site/modedit.php, row 356
+// modules/site/modedit.php, row 372
 "What the app does, for the list of the app store." => "Mit csin\xE1l az alkalmaz\xE1s - az alkalmaz\xE1st\xE1r list\xE1j\xE1hoz.", // ai 2026-10
 
-// modules/site/modedit.php, row 357
+// modules/site/modedit.php, row 373
 "App version" => "Az alkalmaz\xE1s verzi\xF3ja", // ai 2026-10
 
-// modules/site/modedit.php, row 357
+// modules/site/modedit.php, row 373
 "Like 1.2.0." => "P\xE9ld\xE1ul 1.2.0.", // ai 2026-10
 
 // modules/site/sitetree.php, row 1005

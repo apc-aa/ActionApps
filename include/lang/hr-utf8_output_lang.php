@@ -191,10 +191,10 @@ return [
 // include/itemview.php, row 132
 "number of found items" => "broj pronađenih stavki",
 
-// include/itemview.php, row 380
+// include/itemview.php, row 381
 "No comment was selected" => "Nije odabran nijedan komentar",
 
-// include/itemview.php, row 727, 735
+// include/itemview.php, row 728, 736
 "exact group name" => "točan naziv grupe", // ai 2026-06
 
 // include/scroller.php, row 86

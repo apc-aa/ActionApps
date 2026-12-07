@@ -547,7 +547,7 @@ return [
 "No permissions to edit links" => "Nu aveti dreptul s\xE3 editati leg\xE3turi", // ai 2026-06
 
 // modules/links/index.php, row 178
-// modules/links/modedit.php, row 115
+// modules/links/modedit.php, row 120
 "Module not found." => "Modulul nu a fost g\xE3sit.", // ai 2026-06
 
 // modules/links/index.php, row 210
@@ -803,33 +803,36 @@ return [
 // modules/links/menu.php, row 178
 "New Link View" => "Vedere nou\xE3 de leg\xE3turi", // ai 2026-06
 
-// modules/links/modedit.php, row 111
+// modules/links/modedit.php, row 112
 "No permission to add module" => "Nu aveti dreptul s\xE3 ad\xE3ugati modul", // ai 2026-06
 
-// modules/links/modedit.php, row 119
+// modules/links/modedit.php, row 116
+"You may copy only a module you administer." => "",
+
+// modules/links/modedit.php, row 124
 "No permission to edit module" => "Nu aveti dreptul s\xE3 editati modulul", // ai 2026-06
 
-// modules/links/modedit.php, row 128
+// modules/links/modedit.php, row 133
 "The form has expired; reload the page and try again." => "Formularul a expirat; re\xEEnc\xE3rcati pagina si \xEEncercati din nou.", // ai 2026-10
 
-// modules/links/modedit.php, row 144, 229, 232
+// modules/links/modedit.php, row 149, 233, 236
 "Start category id" => "Id categorie initial\xE3", // ai 2026-06
 
-// modules/links/modedit.php, row 145, 235, 238
+// modules/links/modedit.php, row 150, 239, 242
 "Tree start id" => "Id \xEEnceput arbore", // ai 2026-06
 
-// modules/links/modedit.php, row 146, 236, 239
+// modules/links/modedit.php, row 151, 240, 243
 "Select start id" => "Selectati id-ul initial", // ai 2026-06
 
-// modules/links/modedit.php, row 217
+// modules/links/modedit.php, row 221
 "Add Links module" => "Ad\xE3ugare modul Leg\xE3turi", // ai 2026-06
 
-// modules/links/modedit.php, row 217
+// modules/links/modedit.php, row 221
 "Edit Links module" => "Editare modul Leg\xE3turi", // ai 2026-06
 
-// modules/links/modedit.php, row 220
+// modules/links/modedit.php, row 224
 "Module Links data" => "Date modul Leg\xE3turi", // ai 2026-06
 
-// modules/links/modedit.php, row 225
+// modules/links/modedit.php, row 229
 "Used Language File" => "Fi\xBAier limb\xE3 utilizat\xE3",
 ];

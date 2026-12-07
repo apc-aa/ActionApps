@@ -153,49 +153,52 @@ return [
 // modules/polls/menu.php, row 119
 "Designs" => "Apparences", // ai 2026-06
 
-// modules/polls/modedit.php, row 104
+// modules/polls/modedit.php, row 105
 "You do not have permissions to add polls" => "Vous n'avez pas la permission d'ajouter des sondages", // ai 2026-06
 
-// modules/polls/modedit.php, row 108
+// modules/polls/modedit.php, row 109
+"You may copy only a module you administer." => "",
+
+// modules/polls/modedit.php, row 113
 "Module not found." => "Module introuvable.", // ai 2026-06
 
-// modules/polls/modedit.php, row 112
+// modules/polls/modedit.php, row 117
 "You do not have permissions to edit this poll" => "Vous n'avez pas la permission de modifier ce sondage", // ai 2026-06
 
-// modules/polls/modedit.php, row 121
+// modules/polls/modedit.php, row 126
 "The form has expired; reload the page and try again." => "Le formulaire a expiré ; rechargez la page et réessayez.", // ai 2026-10
 
-// modules/polls/modedit.php, row 137, 259
+// modules/polls/modedit.php, row 142, 264
 // modules/polls/polledit.php, row 246
 "IP Locking timeout" => "Délai de verrouillage IP", // ai 2026-06
 
-// modules/polls/modedit.php, row 138, 261
+// modules/polls/modedit.php, row 143, 266
 "Cookies prefix" => "Préfixe des cookies", // ai 2026-06
 
-// modules/polls/modedit.php, row 244
+// modules/polls/modedit.php, row 249
 "Add Polls" => "Ajouter des sondages", // ai 2026-06
 
-// modules/polls/modedit.php, row 244
+// modules/polls/modedit.php, row 249
 "Edit Polls" => "Modifier les sondages", // ai 2026-06
 
-// modules/polls/modedit.php, row 247
+// modules/polls/modedit.php, row 252
 "Polls Module general data" => "Données générales du module Sondages", // ai 2026-06
 
-// modules/polls/modedit.php, row 252
+// modules/polls/modedit.php, row 257
 "Used Language File" => "Fichier de langue utilisé", // ai 2026-10
 
-// modules/polls/modedit.php, row 256
+// modules/polls/modedit.php, row 261
 "Defaults for polls in this module" => "Valeurs par défaut des sondages de ce module", // ai 2026-06
 
-// modules/polls/modedit.php, row 257
+// modules/polls/modedit.php, row 262
 // modules/polls/polledit.php, row 244
 "Use logging" => "Utiliser la journalisation", // ai 2026-06
 
-// modules/polls/modedit.php, row 258
+// modules/polls/modedit.php, row 263
 // modules/polls/polledit.php, row 245
 "Use IP locking" => "Utiliser le verrouillage IP", // ai 2026-06
 
-// modules/polls/modedit.php, row 260
+// modules/polls/modedit.php, row 265
 // modules/polls/polledit.php, row 247
 "Use cookies" => "Utiliser les cookies", // ai 2026-06
 

@@ -12,9 +12,97 @@ return [
 // Runtime-translated messages - used via _mdelayed($variable), so they never appear
 // in _m('...') literals; their domains are listed in misc/mgettext/cli.php $RUNTIME_MESSAGES.
 "feed" => "einlesen", // ai 2026-06
+"text" => "Text", // ai 2026-06
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "Check the address of the source in its settings, then Continue or End the run." => "Pr\xFCfen Sie die Adresse der Quelle in ihren Einstellungen und w\xE4hlen Sie dann beim Lauf ,,Weiter\" oder ,,Beenden\".", // ai 2026-10
+// "A row with more values does not say what splits them." => "Eine Zeile mit mehreren Werten gibt nicht an, wodurch sie getrennt werden.", // ai 2026-12
+// "The mapping does not fit the slice; no run starts until it is fixed:" => "Die Zuordnung passt nicht zur Rubrik; kein Lauf startet, bis sie korrigiert ist:", // ai 2026-10
+// "A dry run and the items of the sample show the saved mapping - save the changes first." => "Ein Testlauf und die Artikel des Beispiels zeigen die gespeicherte Zuordnung - speichern Sie zuerst die \xC4nderungen.", // ai 2026-12
+// "expression, more values" => "Ausdruck, mehrere Werte", // ai 2026-12
+// "Store as" => "Speichern als", // ai 2026-12
+// "Not among the columns the dry run showed. If the source has no such column, the field is emptied." => "Nicht unter den Spalten, die der Testlauf gezeigt hat. Hat die Quelle keine solche Spalte, wird das Feld geleert.", // ai 2026-12
+// "The columns of the source are not known yet. A dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "Die Spalten der Quelle sind noch nicht bekannt. Ein Testlauf liest sie mit Beispielwerten ein. Die Zuordnung l\xE4sst sich auch ohne ihn schreiben, nur ohne die angebotenen Spalten und das Ergebnis f\xFCr das Beispiel.", // ai 2026-12
+// "The source is changed in the import detail." => "Die Quelle wird im Import-Detail ge\xE4ndert.", // ai 2026-10
+// "Planned tasks start it only once Enabled is ticked (Edit in the list of imports)." => ",,Geplante Aufgaben\" starten ihn erst, wenn ,,Aktiviert\" angekreuzt ist (,,Editieren\" in der Liste der Importe).", // ai 2026-11
+// "No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch the import off: in \"%1\" of the slice click \"%2\" at the import and untick \"%3\"." => "Keine geplante Aufgabe der Rubrik ruft {import} mit dem Namen oder der ID des Imports auf, daher l\xE4uft er nur manuell. Planen Sie eine Aufgabe oder schalten Sie den Import aus: Klicken Sie in ,,%1\" der Rubrik beim Import auf ,,%2\" und entfernen Sie das H\xE4kchen bei ,,%3\".", // ai 2026-11
+// "The mapping has no key field, so an item cannot be found again." => "Die Zuordnung hat kein Schl\xFCsselfeld, daher kann ein Artikel nicht wiedergefunden werden.", // ai 2026-10
+// "The stored mapping of the import cannot be read. Reset it from the source." => "Die gespeicherte Zuordnung des Imports kann nicht gelesen werden. Setzen Sie sie aus der Quelle zur\xFCck.", // ai 2026-12
+// "The stored mapping cannot be read. Reset it from the source." => "Die gespeicherte Zuordnung kann nicht gelesen werden. Setzen Sie sie aus der Quelle zur\xFCck.", // ai 2026-12
+// "no column" => "keine Spalte", // ai 2026-11
+// "more than %1 columns" => "mehr als %1 Spalten", // ai 2026-11
+// "not a field the import may fill" => "kein Feld, das der Import f\xFCllen darf", // ai 2026-11
+// "the column name is empty, too long or holds invisible characters" => "der Spaltenname ist leer, zu lang oder enth\xE4lt unsichtbare Zeichen", // ai 2026-11
+// "the column is named twice" => "die Spalte ist doppelt angegeben", // ai 2026-11
+// "Line %1: %2" => "Zeile %1: %2", // ai 2026-11
+// "expected \"column = field id\"" => "erwartet ,,Spalte = Feld-ID\"", // ai 2026-11
+// "Imports the rows of a CSV file at a public http(s) address; the settings say which column fills which field." => "Importiert die Zeilen einer CSV-Datei von einer \xF6ffentlichen http(s)-Adresse; die Einstellungen legen fest, welche Spalte welches Feld f\xFCllt.", // ai 2026-10
+// "One line per column: its name in the first row = the id of the field it fills" => "Eine Zeile pro Spalte: ihr Name in der Kopfzeile = die ID des Feldes, das sie f\xFCllt", // ai 2026-11
+// "Key column" => "Schl\xFCsselspalte", // ai 2026-10
+// "The column that identifies the item; it must be one of the columns" => "Die Spalte, die den Artikel identifiziert; sie muss eine der Spalten sein", // ai 2026-10
+// "CTK - xml import" => "CTK - XML-Import", // ai 2026-06
+// "Process import xml file exported from CTK" => "Verarbeitet die aus CTK exportierte XML-Importdatei", // ai 2026-06
+// "Settings of the source" => "Einstellungen der Quelle", // ai 2026-10
+// "Planned starts still run with the stored settings; to run the import by hand, change them in %1 below." => "Geplante Starts laufen weiterhin mit den gespeicherten Einstellungen; um den Import von Hand zu starten, \xE4ndern Sie sie unten in %1.", // ai 2026-10
+// "Change the settings or the source in %1 below." => "\xC4ndern Sie die Einstellungen oder die Quelle unten in %1.", // ai 2026-10
+// "Source: %1" => "Quelle: %1", // ai 2026-10
+// "This source is not available, so its settings cannot be shown. Choose another source above." => "Diese Quelle ist nicht verf\xFCgbar, daher k\xF6nnen ihre Einstellungen nicht angezeigt werden. W\xE4hlen Sie oben eine andere Quelle.", // ai 2026-10
+// "Last import" => "Letzter Import", // ai 2026-10
+// "Last check of the source" => "Letzte Pr\xFCfung der Quelle", // ai 2026-10
+// "Overview" => "\xDCbersicht", // ai 2026-10
+// "Latest run: %1" => "Letzter Lauf: %1", // ai 2026-10
+// "Since then: %1" => "Seitdem: %1", // ai 2026-10
+// "this source is not available" => "diese Quelle ist nicht verf\xFCgbar", // ai 2026-10
+// "Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported." => ",,Weiter\" setzt dort fort, wo der Lauf angehalten hat, sobald die Ursache behoben ist; ,,Beenden\" h\xE4lt ihn endg\xFCltig an und beh\xE4lt, was importiert wurde.", // ai 2026-10
+// "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run." => "Schon lange hat kein Schritt daran gearbeitet - pr\xFCfen Sie, ob Cron die Aufgabenwarteschlange ausf\xFChrt und ob ihre Runden f\xFCr einen Schritt lang genug sind (TOEXECUTE_ALLOWED_TIME in config.php). ,,Weiter\" versucht es jetzt erneut; ,,Beenden\" beendet ihn endg\xFCltig und beh\xE4lt, was importiert wurde. Der n\xE4chste Upload ersetzt diesen Lauf.", // ai 2026-12
+// "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run." => "Lange hat kein Schritt daran gearbeitet - pr\xFCfen Sie, dass Cron die Aufgabenwarteschlange ausf\xFChrt und ihre Runden f\xFCr einen Schritt lang genug sind (TOEXECUTE_ALLOWED_TIME in config.php). ,,Weiter\" versucht es jetzt erneut; ,,Beenden\" h\xE4lt ihn endg\xFCltig an und beh\xE4lt, was importiert wurde. Ein geplanter Start des Imports beendet ihn und startet einen neuen Lauf.", // ai 2026-10
+// "Taken from" => "Herkunft", // ai 2026-12
+// "Result for the sample" => "Ergebnis f\xFCr das Beispiel", // ai 2026-12
+// "What the import does with the items by the key" => "Was der Import anhand des Schl\xFCssels mit den Artikeln macht", // ai 2026-12
+// "Where the key looks" => "Wo der Schl\xFCssel sucht", // ai 2026-12
+// "Source columns" => "Spalten der Quelle", // ai 2026-12
+// "Item of the newest dry run" => "Artikel des neuesten Testlaufs", // ai 2026-12
+// "Importer" => "Import", // ai 2026-12
+// "Only a superadmin may install apps from the app store." => "Nur ein Superadmin darf Apps aus dem App Store installieren.", // ai 2026-10
+// "Taken from the run list: the stream state holds no newer check result." => "Aus der Liste der L\xE4ufe \xFCbernommen: Der Zustand der Streams enth\xE4lt kein neueres Pr\xFCfergebnis.", // ai 2026-10
+// "No run yet. Run starts the first import." => "Noch kein Lauf. ,,Starten\" beginnt den ersten Import.", // ai 2026-10
+// "Recorded the state of 1 stream - nothing imported" => "Stand von 1 Stream erfasst - nichts importiert", // ai 2026-10
+// "An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "Ein Import f\xFCllt die Rubrik mit Daten aus einer anderen Quelle, sofort oder per geplanter Aufgabe. ,,Ausf\xFChren\" startet ihn; der Import l\xE4uft dann im Hintergrund weiter und seine Detailseite zeigt den Fortschritt.", // ai 2026-10
+// "Next plan" => "N\xE4chster Lauf", // ai 2026-10
+// "The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again. What the import knew of the streams stays." => "Die Zuordnung entspricht bereits dem, was die Quelle liefert, daher wurde nur ihre Markierung als von Hand bearbeitete Zuordnung entfernt: Neue Einstellungen der Quelle \xE4ndern sie wieder. Was der Import \xFCber die Streams wusste, bleibt erhalten.", // ai 2026-12
+// "The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped. What the import knew of the streams stays." => "Die Zuordnung entspricht bereits der Quelle, daher wurde nur ihre Markierung ,,von Hand bearbeitet\" entfernt. Was der Import \xFCber die Streams wusste, bleibt erhalten.", // ai 2026-12
+// "The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "Die Zuordnung wurde erneut aus der Quelle gesetzt. Was der Import \xFCber die Streams wusste - Versionen, Importzeiten und die letzte Pr\xFCfung der Quelle - wurde verworfen, daher liest der n\xE4chste Lauf alle erneut.", // ai 2026-10
+// "The mapping is saved. What the import knew of the streams is dropped, so the next run reads them all again." => "Die Zuordnung wurde gespeichert. Was der Import \xFCber die Streams wusste, wurde verworfen, daher liest der n\xE4chste Lauf sie alle erneut.", // ai 2026-12
+// "The mapping is saved. New settings of the source no longer change it. What the import knew of the streams is dropped, so the next run reads them all again." => "Die Zuordnung wurde gespeichert. Neue Einstellungen der Quelle \xE4ndern sie nicht mehr. Was der Import \xFCber die Streams wusste, wurde verworfen, daher liest der n\xE4chste Lauf sie alle erneut.", // ai 2026-12
+// "The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended, and what the import knew of the streams is dropped." => "Die Einstellungen wurden gespeichert; die von Hand bearbeitete Zuordnung bleibt unver\xE4ndert. War ein Lauf offen, wurde er beendet, und was der Import \xFCber die Streams wusste, wurde verworfen.", // ai 2026-12
+// "The settings are saved and the mapping is set again from the source. If a run was open, it is ended, and what the import knew of the streams is dropped." => "Die Einstellungen wurden gespeichert und die Zuordnung erneut aus der Quelle gesetzt. Ein offener Lauf wurde beendet, und was der Import \xFCber die Streams wusste, wurde verworfen.", // ai 2026-10
+// "No other source is available." => "Keine andere Quelle verf\xFCgbar.", // ai 2026-10
+// "You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source." => "Sie \xE4ndern die Quelle von %1 auf %2. Das Speichern beendet den offenen Lauf, verwirft, was der Import \xFCber die Streams und den Katalog wei\xDF, und \xFCbernimmt die Zuordnung aus der neuen Quelle.", // ai 2026-10
+// "Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source." => "Quelle \xE4ndern? Der offene Lauf endet, was der Import \xFCber die Streams wei\xDF, wird verworfen, und die Zuordnung kommt aus der neuen Quelle.", // ai 2026-10
+// "The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\". Saving changed settings ends the open run and drops what the import knows of the streams and the catalog. Unchanged settings change nothing." => "Die Zuordnung wurde von Hand bearbeitet, daher \xE4ndern die Einstellungen sie nicht mehr - f\xFCr die Zuordnung verwendet sie nur ,,Zuordnung aus der Quelle zur\xFCcksetzen\". Das Speichern ge\xE4nderter Einstellungen beendet den offenen Lauf und verwirft, was der Import \xFCber die Streams und den Katalog wei\xDF. Unver\xE4nderte Einstellungen \xE4ndern nichts.", // ai 2026-12
+// "Save the settings? If they changed, the open run ends and what the import knows of the streams is dropped; the mapping edited by hand stays." => "Einstellungen speichern? Wenn sie sich ge\xE4ndert haben, endet der offene Lauf, und was der Import \xFCber die Streams wei\xDF, wird verworfen; die von Hand bearbeitete Zuordnung bleibt erhalten.", // ai 2026-12
+// "Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "Das Speichern ge\xE4nderter Einstellungen beendet den offenen Lauf, verwirft, was der Import \xFCber die Streams und den Katalog wei\xDF, und setzt die Zuordnung erneut aus der Quelle. Unver\xE4nderte Einstellungen \xE4ndern nichts.", // ai 2026-10
+// "Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "Einstellungen speichern? Falls sie ge\xE4ndert wurden, endet der offene Lauf, was der Import \xFCber die Streams wei\xDF, wird verworfen, und die Zuordnung wird erneut aus der Quelle gesetzt.", // ai 2026-10
+// "Keys" => "Schl\xFCssel", // ai 2026-10
+// "The source needs no key." => "Die Quelle braucht keinen Schl\xFCssel.", // ai 2026-10
+// "Reset the mapping from the source? The mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Zuordnung aus der Quelle zur\xFCcksetzen? Die Zuordnung, die Schl\xFCsselfelder, wo der Schl\xFCssel sucht, der Speichermodus, die Validierung, der Ausdruck nach einem Stream und der Filter werden durch das ersetzt, was die Quelle liefert.", // ai 2026-12
+// "Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => ",,Zuordnung aus der Quelle zur\xFCcksetzen\" setzt die Zuordnung, die Schl\xFCsselfelder, wo der Schl\xFCssel sucht, den Speichermodus, die Validierung, den Ausdruck nach einem Stream und den Filter erneut so, wie die Quelle sie f\xFCr die gespeicherten Einstellungen liefert. Eine neue Zuordnung verwirft, was der Import \xFCber die Streams wusste, daher liest der n\xE4chste Lauf sie alle erneut. Speichern oder Zur\xFCcksetzen wird abgelehnt, solange ein Lauf offen ist, durch einen Fehler angehalten wurde oder noch abgeschlossen wird.", // ai 2026-12
+// "Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => ",,Zuordnung aus der Quelle zur\xFCcksetzen\" setzt die Zuordnung, die Schl\xFCsselfelder, wo der Schl\xFCssel sucht, den Speichermodus, die Validierung, den Ausdruck nach einem Stream und den Filter erneut so, wie die Quelle sie liefert. Eine neue Zuordnung verwirft, was der Import \xFCber die Streams wusste, daher liest der n\xE4chste Lauf sie alle erneut. Speichern oder Zur\xFCcksetzen wird abgelehnt, solange ein Lauf offen ist, durch einen Fehler angehalten wurde oder noch abgeschlossen wird.", // ai 2026-12
+// "Next start" => "N\xE4chster Start", // ai 2026-10
+// "Imports every stream." => "Importiert alle Streams.", // ai 2026-10
+// "More actions" => "Weitere Aktionen", // ai 2026-10
+// "No stream has been imported or checked yet. %1 or %2 (Actions, above) fills this list." => "Noch kein Stream wurde importiert oder gepr\xFCft. Die Liste f\xFCllt %1 oder %2 (unter Aktionen oben).", // ai 2026-10
+// "The import source cannot tell the versions of its streams, so there is no state of it to record." => "Die Importquelle kann die Versionen ihrer Streams nicht angeben, daher gibt es keinen Stand, der erfasst werden k\xF6nnte.", // ai 2026-10
+// "Latest runs" => "Letzte L\xE4ufe", // ai 2026-10
+// "Outcomes of the latest runs, newest first" => "Ergebnisse der letzten L\xE4ufe, neueste zuerst", // ai 2026-10
+// "Newest first. A dashed circle is a run that stored nothing: a check, a dry run or a baseline. A filled square %1 is a run ended before it finished." => "Neueste zuerst. Ein gestrichelter Kreis ist ein Lauf, der nichts gespeichert hat: eine Pr\xFCfung, ein Testlauf oder eine Stand-Erfassung. Ein gef\xFClltes Quadrat %1 ist ein Lauf, der vor dem Abschluss beendet wurde.", // ai 2026-10
+// "The open run" => "Offener Lauf", // ai 2026-10
+// "Record the versions the source has now, as if they were imported? Streams that do not change afterwards will not be imported." => "Die Versionen, die die Quelle jetzt hat, so erfassen, als w\xE4ren sie importiert? Streams, die sich danach nicht \xE4ndern, werden nicht importiert.", // ai 2026-10
+// "Saves the version each stream has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Speichert die aktuelle Version jedes Streams, ohne zu importieren, sodass ,,Nur Ge\xE4nderte starten\" danach nur \xFCbernimmt, was sich sp\xE4ter \xE4ndert. Nur verwenden, wenn die Daten der Quelle bereits in der Rubrik sind.", // ai 2026-10
+// "No run is open." => "Kein Lauf ist offen.", // ai 2026-10
+// "Fix the column mapping or the file so that the missing columns exist, then run Check source again." => "Korrigieren Sie die Spaltenzuordnung oder die Datei, sodass die fehlenden Spalten vorhanden sind, und f\xFChren Sie dann erneut ,,Quelle pr\xFCfen\" aus.", // ai 2026-10
+// "full run" => "vollst\xE4ndiger Lauf", // ai 2026-10
 // "The mapping was changed meanwhile, so it was not saved. The form shows what you sent: check it against the change and save again." => "Die Zuordnung wurde inzwischen ge\xE4ndert, daher wurde sie nicht gespeichert. Das Formular zeigt, was Sie gesendet haben: Gleichen Sie es mit der \xC4nderung ab und speichern Sie erneut.", // ai 2026-12
 // "Reset the mapping from the source? The mapping, the key fields, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Zuordnung aus der Quelle zur\xFCcksetzen? Die Zuordnung, die Schl\xFCsselfelder, der Speichermodus, die Validierung, der Ausdruck nach einem Stream und der Filter werden durch das ersetzt, was die Quelle liefert.", // ai 2026-10
 // "Sets the mapping, the key fields, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. It is refused while a run is open, stopped by an error or still finishing." => "Setzt die Zuordnung, die Schl\xFCsselfelder, den Speichermodus, die Validierung, den Ausdruck nach einem Stream und den Filter erneut so, wie die Quelle sie f\xFCr die gespeicherten Einstellungen liefert. Eine neue Zuordnung verwirft, was der Import \xFCber die Streams wusste, daher liest der n\xE4chste Lauf alle erneut. Nicht m\xF6glich, solange ein Lauf offen ist, durch einen Fehler angehalten wurde oder noch abgeschlossen wird.", // ai 2026-10
@@ -320,7 +408,6 @@ return [
 
 // admin/aa_cron.php, row 47
 // src/AA_Plannedtask.php, row 82, 182
-// src/Import/Definition.php, row 142, 170
 // src/Optimize/CheckCron.php, row 69
 "Last run" => "Letzter Lauf", // ai 2026-06
 
@@ -343,7 +430,7 @@ return [
 
 // admin/aa_cron.php, row 104
 // include/menu.php, row 174
-// include/menu_util.php, row 75
+// include/menu_util.php, row 80
 "Planned Tasks" => "Geplante Aufgaben", // ai 2026-06
 
 // admin/aa_cron.php, row 105
@@ -359,7 +446,7 @@ return [
 "last run" => "letzter Lauf", // ai 2026-06
 
 // admin/aa_cron.php, row 111
-// include/menu_util.php, row 76
+// include/menu_util.php, row 81
 // src/Optimize/CheckCron.php, row 52
 // src/Optimize/CheckQueue.php, row 59
 "Cron" => "",
@@ -386,7 +473,7 @@ return [
 "You do not have permission to manage ActionApps logs" => "Sie haben keine Berechtigung, ActionApps-Logs zu verwalten", // ai 2026-06
 
 // admin/aa_log.php, row 56
-// include/menu_util.php, row 77
+// include/menu_util.php, row 82
 "View Log" => "Log anzeigen", // ai 2026-06
 
 // admin/aa_note.php, row 55
@@ -416,17 +503,17 @@ return [
 // admin/search_replace.php, row 122
 // admin/slicedel2.php, row 70
 // admin/slicedit.php, row 194
-// admin/sliceimp.php, row 285
+// admin/sliceimp.php, row 286
 // admin/um_gedit.php, row 107
 // admin/um_passkeys.php, row 73
 // admin/um_passwd.php, row 80
-// admin/um_uedit.php, row 123
+// admin/um_uedit.php, row 124
 // admin/write_mail.php, row 131
-// central/appstore.php, row 67
+// central/appstore.php, row 68
 // central/installapp.php, row 139, 140
 // central/optimize.php, row 76
 // modules/jump/modedit.php, row 91
-// src/Import/DetailPage.php, row 614
+// src/Import/DetailPage.php, row 967
 // src/Isds/Registry/Page.php, row 323
 "The form has expired; reload the page and try again." => "Das Formular ist abgelaufen; laden Sie die Seite neu und versuchen Sie es erneut.", // ai 2026-10
 
@@ -463,7 +550,7 @@ return [
 "Admin - Optimize a Repair ActionApps" => "Admin - Optimierung und Reparatur von ActionApps", // ai 2026-06
 
 // admin/aa_searchlog.php, row 69
-// include/menu_util.php, row 78
+// include/menu_util.php, row 83
 "View SearchLog" => "Suchlog anzeigen", // ai 2026-06
 
 // admin/aa_security.php, row 58
@@ -479,7 +566,7 @@ return [
 // admin/setup.php, row 102, 239
 // admin/slicewiz.php, row 84
 // admin/um_passwd.php, row 128
-// admin/um_uedit.php, row 326, 340
+// admin/um_uedit.php, row 332, 346
 // include/itemfunc.php, row 613, 1189
 // include/um_util.php, row 296
 "Login name" => "Benutzername",
@@ -583,7 +670,7 @@ return [
 "Off" => "Aus", // ai 2026-10
 
 // admin/aa_security.php, row 148
-// include/menu_util.php, row 82
+// include/menu_util.php, row 87
 // src/Optimize/CheckSecurityProtections.php, row 73
 "Security" => "Sicherheit", // ai 2026-10
 
@@ -606,6 +693,7 @@ return [
 // admin/se_csv_import2.php, row 428
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
+// src/Import/DetailConfig.php, row 522
 // src/Util/Notes.php, row 140
 // src/Widget/MflWidget.php, row 103
 // src/Widget/RioWidget.php, row 124
@@ -628,7 +716,7 @@ return [
 "Verify again" => "Erneut \xFCberpr\xFCfen", // ai 2026-10
 
 // admin/aa_statecheck.php, row 133
-// central/installapp.php, row 1343
+// central/installapp.php, row 1344
 // src/Optimize/CheckImgHostPrefix.php, row 89
 // src/Optimize/CheckIsdsAccounts.php, row 205
 // src/Optimize/CheckPerVisitorReads.php, row 72
@@ -665,7 +753,7 @@ return [
 "Checked again at %1: still there. %2" => "Um %1 erneut gepr\xFCft: besteht weiterhin. %2", // ai 2026-10
 
 // admin/aa_statecheck.php, row 266
-// include/menu_util.php, row 81
+// include/menu_util.php, row 86
 "State Check" => "Statuspr\xFCfung", // ai 2026-10
 
 // admin/aa_statecheck.php, row 384
@@ -808,7 +896,7 @@ return [
 // admin/aa_statistics.php, row 147
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
-// central/appstore.php, row 164
+// central/appstore.php, row 165
 // include/searchlib.php, row 1177
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "Rubriken", // ai 2026-06
@@ -936,12 +1024,12 @@ return [
 // admin/feed_to.php, row 65
 // admin/se_fields.php, row 123
 // admin/slicedit.php, row 263
-// central/installapp.php, row 1357, 1437, 1472
+// central/installapp.php, row 1358, 1438, 1473
 // include/itemfunc.php, row 197
-// include/logs.php, row 1229
+// include/logs.php, row 1231
 // include/menu.php, row 134
-// include/slice.class.php, row 647
-// include/sliceadd.php, row 54, 79
+// include/slice.class.php, row 713
+// include/sliceadd.php, row 56, 81
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
 // src/Optimize/CheckAlertitemRefusals.php, row 98
@@ -963,7 +1051,7 @@ return [
 "Slice" => "Rubrik",
 
 // admin/aafinder.php, row 140
-// central/installapp.php, row 1271
+// central/installapp.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckCkeditorUse.php, row 98
 // src/Optimize/CheckObjectFormRefusals.php, row 98
@@ -976,12 +1064,12 @@ return [
 
 // admin/aafinder.php, row 151
 // include/itemfunc.php, row 306
-// include/logs.php, row 366
+// include/logs.php, row 368
 // src/AA_Plannedtask.php, row 204
 "Log" => "Protokoll", // ai 2026-06
 
 // admin/aafinder.php, row 173
-// include/menu_util.php, row 79
+// include/menu_util.php, row 84
 "AA finder" => "AA-Suche", // ai 2026-06
 
 // admin/aafinder.php, row 246
@@ -991,7 +1079,7 @@ return [
 // admin/itemhistory.php, row 47
 // include/itemfunc.php, row 82, 83, 286, 408
 // include/menu.php, row 164
-// include/menu_util.php, row 84
+// include/menu_util.php, row 89
 "History" => "Verlauf", // ai 2026-06
 
 // admin/aafinder.php, row 465
@@ -1008,10 +1096,10 @@ return [
 
 // admin/aafinder.php, row 480, 510
 // admin/um_gedit.php, row 218, 342
-// admin/um_uedit.php, row 260
-// include/se_users.php, row 142, 147
+// admin/um_uedit.php, row 267
+// include/se_users.php, row 144, 149
 // include/searchbar.class.php, row 566, 567, 607
-// include/transformation.class.php, row 830, 911
+// include/transformation.class.php, row 861, 942
 // include/um_gsrch.php, row 47
 // src/Widget/GpsWidget.php, row 434
 // src/Widget/RichtextMarkup.php, row 85
@@ -1116,8 +1204,8 @@ return [
 
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
-// include/menu_util.php, row 630
-// include/stringexpand.php, row 10322, 10401
+// include/menu_util.php, row 635
+// include/stringexpand.php, row 10355, 10434
 "Send" => "Senden", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1177,6 +1265,7 @@ return [
 // include/field.class.php, row 1453, 1457
 // include/form.class.php, row 211
 // include/searchlib.php, row 503
+// src/Import/DetailPage.php, row 1723
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
@@ -1195,7 +1284,7 @@ return [
 // admin/se_fields.php, row 381
 // admin/se_history.php, row 140
 // admin/se_javascript.php, row 86
-// central/installapp.php, row 1271
+// central/installapp.php, row 1272
 // include/constants.php, row 458
 // include/modutils.php, row 146
 // src/Central/FindingText.php, row 186, 192
@@ -1218,13 +1307,13 @@ return [
 "ActionApps Console" => "ActionApps-Konsole", // ai 2026-06
 
 // admin/console.php, row 69
-// include/menu_util.php, row 86
+// include/menu_util.php, row 91
 "Console" => "Konsole", // ai 2026-06
 
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
 // include/stringexpand.php, row 99
-// src/Import/DetailPage.php, row 1169, 1235
+// src/Import/DetailPage.php, row 1614, 1681
 // src/Optimize/CheckImports.php, row 249, 251
 "Code" => "Code", // ai 2026-10
 
@@ -1279,18 +1368,18 @@ return [
 
 // admin/discedit.php, row 166
 // include/modutils.php, row 75, 191
-// include/slicedit.php, row 181
+// include/slicedit.php, row 193
 "Title" => "Titel",
 
 // admin/discedit.php, row 167
 // admin/discedit2.php, row 112, 167
 // admin/se_users.php, row 134, 205
-// include/se_users.php, row 112, 184
+// include/se_users.php, row 114, 173
 // src/Util/Note.php, row 61
 "Author" => "Autor", // ai 2026-06
 
 // admin/discedit.php, row 168
-// include/logs.php, row 909, 1325
+// include/logs.php, row 911, 1327
 "IP Address" => "IP-Adresse", // ai 2026-06
 
 // admin/discedit.php, row 169
@@ -1302,7 +1391,6 @@ return [
 // admin/discedit.php, row 170
 // admin/related_sel.php, row 170
 // admin/se_views.php, row 161
-// src/Import/DetailPage.php, row 403
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
 "Actions" => "Aktionen", // ai 2026-06
@@ -1314,7 +1402,7 @@ return [
 // admin/prev_navigation.php, row 47
 // admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
-// admin/um_uedit.php, row 277
+// admin/um_uedit.php, row 284
 // include/field.class.php, row 752
 // include/filedit.php, row 113
 // include/formutil.php, row 1828, 3440
@@ -1323,7 +1411,6 @@ return [
 // include/statestore.php, row 1208
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 155
-// src/Optimize/CheckImports.php, row 225
 // src/Util/Notes.php, row 136
 "Edit" => "Editieren",
 
@@ -1338,11 +1425,11 @@ return [
 // admin/slicedel.php, row 71
 // admin/um_gedit.php, row 237
 // admin/um_passkeys.php, row 158
-// admin/um_uedit.php, row 280
+// admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
 // include/field.class.php, row 756
 // include/formutil.php, row 1839, 1976
-// include/menu_util.php, row 61
+// include/menu_util.php, row 66
 // include/profile.php, row 70
 // include/searchbar.class.php, row 1126
 // include/um_gsrch.php, row 53
@@ -1353,8 +1440,8 @@ return [
 "Delete" => "L\xF6schen",
 
 // admin/discedit.php, row 207
-// include/adminpage.class.php, row 397
-// include/se_users.php, row 132
+// include/adminpage.class.php, row 398
+// include/se_users.php, row 134
 // include/util.php, row 1373
 "Back" => "Zur\xFCck",
 
@@ -1366,7 +1453,7 @@ return [
 
 // admin/discedit2.php, row 111, 166
 // admin/write_mail.php, row 137, 285
-// include/logs.php, row 1076
+// include/logs.php, row 1078
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "Betreff", // ai 2026-06
@@ -1375,7 +1462,7 @@ return [
 // admin/setup.php, row 107, 246
 // admin/slicewiz.php, row 89
 // admin/um_passwd.php, row 140
-// admin/um_uedit.php, row 348
+// admin/um_uedit.php, row 354
 // include/um_util.php, row 308, 309, 310
 // src/Central/FindingText.php, row 106
 // src/Mailbulk/RecipientReport.php, row 214
@@ -1421,9 +1508,9 @@ return [
 // admin/slicedit.php, row 146, 152
 // include/exporter.class.php, row 511
 // include/menu.php, row 192
-// include/menu_util.php, row 122
+// include/menu_util.php, row 127
 // src/Central/FindingText.php, row 416
-// src/Import/DetailConfig.php, row 560
+// src/Import/DetailConfig.php, row 798
 // src/Module/Poll/Menu.php, row 61
 "Active" => "Aktiv",
 
@@ -1436,7 +1523,7 @@ return [
 // admin/feed_to.php, row 88
 // admin/se_export.php, row 123
 // include/exporter.class.php, row 657
-// include/menu_util.php, row 95
+// include/menu_util.php, row 100
 "Export" => "Exportieren", // ai 2026-06
 
 // admin/fileman.php, row 85
@@ -1535,7 +1622,7 @@ return [
 // admin/itemstats.php, row 41
 // include/itemfunc.php, row 87, 492
 // include/menu.php, row 165
-// include/menu_util.php, row 83
+// include/menu_util.php, row 88
 // src/Mailbulk/Gate.php, row 494
 // src/Util/Adminlink.php, row 137
 "Statistics" => "Statistik", // ai 2026-06
@@ -1597,7 +1684,7 @@ return [
 "Editor window - item manager, related selection window" => "Bearbeiten Artikel Verwaltung, Fenster zur Auswahl verwandter Artikel", // ai 2026-06
 
 // admin/rsstest.php, row 36
-// include/init_page.php, row 160
+// include/init_page.php, row 168
 // modules/jump/modedit.php, row 68, 73
 "You do not have permissions to access this page" => "Sie haben keine Berechtigung, auf diese Seite zuzugreifen", // ai 2026-06
 
@@ -1780,16 +1867,17 @@ return [
 // admin/se_views.php, row 157
 // admin/um_gedit.php, row 316, 319
 // admin/um_passkeys.php, row 149, 153
-// central/installapp.php, row 831, 846
+// central/installapp.php, row 832, 847
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1216
-// include/se_users.php, row 184
+// include/logs.php, row 1218
+// include/se_users.php, row 173
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
 // src/AA_Plannedtask.php, row 182
 // src/Import/DetailCatalog.php, row 170
+// src/Import/DetailConfig.php, row 219, 518
 // src/Optimize/AbstractOptimize.php, row 176
 // src/Optimize/CheckRequiredSettings.php, row 69
 // src/Optimize/CheckServerRefusals.php, row 67
@@ -1804,7 +1892,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
-// src/Import/MappingEditor.php, row 448
+// src/Import/MappingEditor.php, row 501
 // src/Search/ConditionsInput.php, row 36, 64
 "Value" => "Wert",
 
@@ -1950,8 +2038,8 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1246
-// src/Import/UploadPage.php, row 252
+// include/logs.php, row 1248
+// src/Import/UploadPage.php, row 285
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
 // src/Optimize/CheckIsdsAccounts.php, row 262, 331
@@ -1969,7 +2057,7 @@ return [
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
 // include/searchlib.php, row 136
-// src/Import/MappingEditor.php, row 532
+// src/Import/MappingEditor.php, row 650
 // src/Util/Note.php, row 63
 "Text" => "Text", // ai 2026-10
 
@@ -1978,13 +2066,13 @@ return [
 
 // admin/se_csv_import.php, row 277
 // admin/se_csv_import2.php, row 418
-// central/installapp.php, row 434, 558, 1368
+// central/installapp.php, row 435, 559, 1369
 // src/Manageraction/Item_Preview.php, row 13
 "Preview" => "Vorschau",
 
 // admin/se_csv_import.php, row 278
 // include/scroller.php, row 86
-// src/Import/DetailPage.php, row 519
+// src/Import/DetailPage.php, row 858
 "Next" => "Weiter",
 
 // admin/se_csv_import2.php, row 205
@@ -2042,7 +2130,7 @@ return [
 // include/metabase.class.php, row 1643
 // include/statestore.php, row 1146, 1483
 // src/AA_Plannedtask.php, row 182
-// src/Import/Definition.php, row 142, 172
+// src/Import/Definition.php, row 141, 175
 // src/Import/DetailCatalog.php, row 170
 // src/Optimize/CheckIsdsAccounts.php, row 203
 "Action" => "Aktion", // ai 2026-06
@@ -2114,29 +2202,32 @@ return [
 // admin/se_csv_import2.php, row 582
 "Admin - Import CSV (2/2) - Mapping and Actions" => "Verwaltung - CSV-Import (2/2) - Zuordnung und Aktionen", // ai 2026-06
 
-// admin/se_dataimport.php, row 59
-// admin/se_dataimports.php, row 41
+// admin/se_dataimport.php, row 60
+// admin/se_dataimports.php, row 42
 "You do not have permissions to manage the imports of this slice" => "Sie haben keine Berechtigung, die Importe dieser Rubrik zu verwalten", // ai 2026-10
 
-// admin/se_dataimport.php, row 66
+// admin/se_dataimport.php, row 67
 // src/Import/UploadPage.php, row 203
 "There is no such import in this slice." => "In dieser Rubrik gibt es keinen solchen Import.", // ai 2026-10
 
-// admin/se_dataimport.php, row 77
-// src/Import/UploadPage.php, row 297
+// admin/se_dataimport.php, row 83
+// src/Import/UploadPage.php, row 331
 "Import: %1" => "Import: %1", // ai 2026-10
 
-// admin/se_dataimports.php, row 63
-"An import fills the slice with the data of another source, now or by a planned task. Run starts it; the import runs on in the background and its detail shows how it goes." => "Ein Import f\xFCllt die Rubrik mit Daten aus einer anderen Quelle, sofort oder per geplanter Aufgabe. ,,Ausf\xFChren\" startet ihn; der Import l\xE4uft dann im Hintergrund weiter und seine Detailseite zeigt den Fortschritt.", // ai 2026-10
+// admin/se_dataimports.php, row 71
+"Saved imports" => "",
 
 // admin/se_dataimports.php, row 76
-// src/Import/DetailPage.php, row 622
+"An import brings items from another source into this slice. A saved import remembers where the data come from and which fields they fill, so you start it again without setting it up. Each start is one run; the detail of an import shows all its runs and how they went." => "",
+
+// admin/se_dataimports.php, row 89
+// src/Import/DetailPage.php, row 975
 "No such run of this import." => "Kein solcher Lauf dieses Imports.", // ai 2026-10
 
-// admin/se_dataimports.php, row 84
+// admin/se_dataimports.php, row 97
 // include/menu.php, row 157
-// include/menu_util.php, row 92
-// src/Optimize/CheckImports.php, row 36, 225
+// include/menu_util.php, row 97
+// src/Optimize/CheckImports.php, row 36
 "Imports" => "Importe", // ai 2026-10
 
 // admin/se_export.php, row 79
@@ -2166,13 +2257,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
-// src/Import/DetailConfig.php, row 560
+// src/Import/DetailConfig.php, row 798
 "Pending" => "Wartend",
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
-// src/Import/DetailConfig.php, row 560
+// src/Import/DetailConfig.php, row 798
 "Expired" => "Abgelaufen",
 
 // admin/se_export.php, row 134
@@ -2181,13 +2272,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
-// src/Import/DetailConfig.php, row 560
+// src/Import/DetailConfig.php, row 798
 "Holding" => "Warteschlange", // ai 2026-06
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
-// src/Import/DetailConfig.php, row 560
+// src/Import/DetailConfig.php, row 798
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Papierkorb", // ai 2026-06
 
@@ -2211,11 +2302,11 @@ return [
 // admin/se_users.php, row 205
 // admin/se_views.php, row 158
 // admin/sliceexp_text.php, row 365
-// central/installapp.php, row 831, 1271
+// central/installapp.php, row 832, 1272
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 561
-// include/se_users.php, row 184
+// include/logs.php, row 563
+// include/se_users.php, row 173
 // src/Isds/Registry/Page.php, row 512
 // src/Optimize/ViewListingColumns.php, row 81
 // src/Widget/Widget.php, row 775
@@ -2363,7 +2454,7 @@ return [
 // admin/se_import.php, row 136
 // admin/se_mapping.php, row 158
 // admin/um_gedit.php, row 297
-// admin/um_uedit.php, row 411
+// admin/um_uedit.php, row 419
 // central/include/actionapps.class.php, row 279
 // include/formutil.php, row 206, 2998
 // modules/jump/modedit.php, row 193
@@ -2387,7 +2478,7 @@ return [
 
 // admin/se_filters.php, row 263
 // central/optimize.php, row 258
-// src/Manager.php, row 1411
+// src/Manager.php, row 1418
 "Select all" => "Alle ausw\xE4hlen",
 
 // admin/se_filters.php, row 325
@@ -2450,7 +2541,7 @@ return [
 "Resource ID" => "Ressourcen-ID", // ai 2026-06
 
 // admin/se_history.php, row 143, 165, 166
-// admin/um_uedit.php, row 274
+// admin/um_uedit.php, row 281
 // admin/usershow.php, row 89
 // include/perm_sql.php, row 385, 444, 486
 // src/Optimize/CheckAlertitemRefusals.php, row 99
@@ -2552,7 +2643,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 560
-// include/slice.class.php, row 1493
+// include/slice.class.php, row 1610
 "Show History" => "Verlauf anzeigen", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2572,8 +2663,8 @@ return [
 "Choose a Constant Group or a Slice." => "Vorgaben f\xFCr Auswahl-Kn\xF6pfe",
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
-// include/logs.php, row 641
-// src/Import/DetailConfig.php, row 571
+// include/logs.php, row 643
+// src/Import/DetailConfig.php, row 809
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Parameter",
 
@@ -2602,7 +2693,7 @@ return [
 "Number" => "Zahl",
 
 // admin/se_inputform.php, row 475
-// admin/sliceimp.php, row 436
+// admin/sliceimp.php, row 437
 // include/form.class.php, row 474, 476
 // include/formutil.php, row 225, 3008
 "Insert" => "Einf\xFCgen",
@@ -2705,8 +2796,8 @@ return [
 // admin/se_inter_import.php, row 103
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 400
-// src/Import/DetailPage.php, row 467
+// src/Import/DetailConfig.php, row 609
+// src/Import/DetailPage.php, row 805
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Util/Note.php, row 64
@@ -2848,7 +2939,7 @@ return [
 "Remote node administration" => "Server bearbeiten",
 
 // admin/se_notify.php, row 124
-// include/slicedit.php, row 146
+// include/slicedit.php, row 150
 "You do not have permissions to edit this slice" => "Sie haben keine Berechtigung zum Bearbeiten dieser Rubrik",
 
 // admin/se_notify.php, row 225, 236
@@ -3096,9 +3187,9 @@ return [
 
 // admin/se_profile.php, row 224
 // include/formutil.php, row 1274
-// include/transformation.class.php, row 193, 382, 455, 549, 739
+// include/transformation.class.php, row 218, 413, 486, 580, 770
 // include/widget.class.php, row 664
-// src/Import/MappingEditor.php, row 535
+// src/Import/MappingEditor.php, row 657
 "HTML" => "",
 
 // admin/se_profile.php, row 231
@@ -3271,7 +3362,7 @@ return [
 "AA expression (optional)" => "AA-Ausdruck (optional)", // ai 2026-11
 
 // admin/se_showif.php, row 171
-// src/Import/MappingEditor.php, row 533
+// src/Import/MappingEditor.php, row 651
 // src/Optimize/ImgMeasuring.php, row 54
 "Expression" => "Ausdruck", // ai 2026-10
 
@@ -3383,12 +3474,12 @@ return [
 
 // admin/se_users.php, row 135, 205
 // admin/slicewiz.php, row 81
-// include/se_users.php, row 113, 184
+// include/se_users.php, row 115, 173
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 88
 "Editor" => "Redakteur", // ai 2026-10
 
 // admin/se_users.php, row 136, 205
-// include/se_users.php, row 114, 184
+// include/se_users.php, row 116, 173
 "Administrator" => "Verwalter",
 
 // admin/se_users.php, row 137, 205
@@ -3406,14 +3497,14 @@ return [
 
 // admin/se_users.php, row 205
 // central/index.php, row 133
-// include/se_users.php, row 184
+// include/se_users.php, row 173
 // src/Manageraction/Central_GetToken.php, row 28
 // src/Widget/TfaWidget.php, row 73
 "Username" => "Benutzername", // ai 2026-06
 
 // admin/se_users.php, row 205
 // admin/usershow.php, row 89
-// include/se_users.php, row 184
+// include/se_users.php, row 173
 "Email" => "E-Mail", // ai 2026-06
 
 // admin/se_users.php, row 217
@@ -3497,8 +3588,9 @@ return [
 "Show only if" => "Nur anzeigen, wenn", // ai 2026-11
 
 // admin/se_view.php, row 583
-// include/menu_util.php, row 632
-// src/Import/Definition.php, row 91
+// include/menu_util.php, row 637
+// src/Import/Definition.php, row 94
+// src/Import/DetailConfig.php, row 405, 557
 "Settings" => "Einstellungen", // ai 2026-06
 
 // admin/se_view.php, row 594
@@ -3511,8 +3603,8 @@ return [
 "show this view" => "diese Ansicht anzeigen", // ai 2026-06
 
 // admin/se_view.php, row 674
-// central/installapp.php, row 1167
-// include/slice.class.php, row 1877, 1881, 1883
+// central/installapp.php, row 1168
+// include/slice.class.php, row 2018, 2022, 2024
 // include/stringexpand.php, row 1891
 "No" => "Nein", // ai 2026-06
 
@@ -3559,7 +3651,6 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1825, 1832
-// src/Import/DetailPage.php, row 419, 790
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Neu",
@@ -3568,7 +3659,7 @@ return [
 "Are you sure you want to delete selected view?" => "M\xF6chten Sie die ausgew\xE4hlte Ansicht wirklich l\xF6schen?", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 2022
 "Views only inside pages" => "Ansichten nur innerhalb von Seiten", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3599,8 +3690,8 @@ return [
 "Modify items" => "Artikel \xE4ndern", // ai 2026-06
 
 // admin/search_replace.php, row 189
-// central/installapp.php, row 832
-// include/slice.class.php, row 734
+// central/installapp.php, row 833
+// include/slice.class.php, row 800
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Artikel", // ai 2026-06
 
@@ -3612,7 +3703,7 @@ return [
 "View items" => "Artikel anzeigen", // ai 2026-06
 
 // admin/search_replace.php, row 192
-// src/Manager.php, row 1416
+// src/Manager.php, row 1423
 "Selected items" => "Ausgew\xE4hlte Artikel",
 
 // admin/search_replace.php, row 202
@@ -3643,15 +3734,15 @@ return [
 "This script can't be used on a configured system." => "Dieses Skript kann auf einem bereits konfigurierten System nicht verwendet werden.", // ai 2026-06
 
 // admin/setup.php, row 98
-// admin/um_uedit.php, row 353
+// admin/um_uedit.php, row 359
 "Superadmin account" => "Superadmin",
 
 // admin/setup.php, row 103, 240
 // admin/slicewiz.php, row 85
 // admin/um_passwd.php, row 136
-// admin/um_uedit.php, row 344
+// admin/um_uedit.php, row 350
 // central/index.php, row 134
-// central/installapp.php, row 566
+// central/installapp.php, row 567
 // include/um_util.php, row 301
 // src/Manageraction/Central_GetToken.php, row 29
 // src/Widget/PwdWidget.php, row 71
@@ -3665,7 +3756,7 @@ return [
 // admin/setup.php, row 105, 244
 // admin/slicewiz.php, row 87
 // admin/um_passwd.php, row 138
-// admin/um_uedit.php, row 346
+// admin/um_uedit.php, row 352
 // include/um_util.php, row 298
 "First name" => "Vorname",
 
@@ -3721,21 +3812,21 @@ return [
 // admin/setup.php, row 290
 "Can't assign super access permission." => "Super-Zugriffsberechtigung kann nicht zugewiesen werden.", // ai 2026-06
 
-// admin/sliceadd.php, row 75
+// admin/sliceadd.php, row 67
 "Create New Slice / Module" => "Neue Rubrik / neues Modul anlegen", // ai 2026-06
 
-// admin/sliceadd.php, row 81
+// admin/sliceadd.php, row 73
 "Modules" => "Module", // ai 2026-06
 
-// admin/sliceadd.php, row 95
+// admin/sliceadd.php, row 91
 // admin/um_gedit.php, row 290
-// admin/um_uedit.php, row 401
+// admin/um_uedit.php, row 409
 // include/formutil.php, row 1822
 // include/mlx.php, row 375
 // include/profile.php, row 171
-// include/sliceadd.php, row 71, 85
+// include/sliceadd.php, row 73, 87
 // src/Import/DetailCatalog.php, row 180
-// src/Manager.php, row 239, 1268
+// src/Manager.php, row 239, 1275
 "Add" => "Hinzuf\xFCgen",
 
 // admin/slicedel.php, row 51
@@ -3769,7 +3860,7 @@ return [
 "You don't have permissions to delete slice." => "Sie haben keine Berechtigung, Rubriken zu l\xF6schen.", // ai 2026-06
 
 // admin/slicedel2.php, row 77
-// include/modutils.php, row 283
+// include/modutils.php, row 285
 "No such module." => "Modul existiert nicht.", // ai 2026-06
 
 // admin/slicedel2.php, row 86
@@ -3785,7 +3876,7 @@ return [
 
 // admin/slicedit.php, row 147, 153
 // include/menu.php, row 195
-// include/menu_util.php, row 123
+// include/menu_util.php, row 128
 // src/Central/FindingText.php, row 416
 // src/Module/Poll/Menu.php, row 64
 "Hold bin" => "Wartebereich", // ai 2026-06
@@ -3819,15 +3910,15 @@ return [
 "Admin - Slice settings" => "Verwaltung - Rubrik-Einstellungen",
 
 // admin/slicedit.php, row 272
-// include/menu_util.php, row 636
+// include/menu_util.php, row 641
 "Language" => "Sprache", // ai 2026-06
 
 // admin/slicedit.php, row 274
-// include/slicedit.php, row 184
+// include/slicedit.php, row 196
 "Slice Type" => "Rubrik-Typ", // ai 2026-06
 
 // admin/slicedit.php, row 278
-// include/sliceadd.php, row 64
+// include/sliceadd.php, row 66
 // src/Central/Difference.php, row 106, 191
 // src/Optimize/CentralTokenColumn.php, row 67
 "Template" => "Vorlagen",
@@ -3839,19 +3930,19 @@ return [
 "Show content of pending items" => "Inhalt wartender Artikel anzeigen", // ai 2026-06
 
 // admin/slicedit.php, row 283
-// include/slicedit.php, row 187
+// include/slicedit.php, row 199
 // src/Central/FindingText.php, row 430
 // src/Isds/SliceRules.php, row 399
 "Allow anonymous posting of items" => "Anonyme Artikel erlauben",
 
 // admin/slicedit.php, row 284
-// include/slicedit.php, row 188
+// include/slicedit.php, row 200
 // src/Central/FindingText.php, row 431
 // src/Isds/SliceRules.php, row 400
 "Allow anonymous editing of items" => "Anonymes Bearbeiten von Artikeln erlauben", // ai 2026-06
 
 // admin/slicedit.php, row 285
-// include/slicedit.php, row 189
+// include/slicedit.php, row 201
 "Allow off-line item filling" => "Off-line Artikel erlauben",
 
 // admin/slicedit.php, row 291
@@ -3872,7 +3963,7 @@ return [
 
 // admin/slicedit.php, row 304
 // include/constants.php, row 727, 844, 871, 903, 937, 1002, 1037, 1072
-// include/slicedit.php, row 192
+// include/slicedit.php, row 204
 // src/Isds/SliceRules.php, row 398
 // src/Widget/Widget.php, row 832
 "Listing length" => "Listenl\xE4nge",
@@ -3887,16 +3978,16 @@ return [
 "MLX: Language Control Slice" => "MLX: Rubrik zur \xDCbersetzungsverwaltung", // ai 2026-06
 
 // admin/slicedit.php, row 315
-// include/slicedit.php, row 196
+// include/slicedit.php, row 208
 // src/Central/FindingText.php, row 432
 "File Manager Access" => "Dateimanager-Zugriff", // ai 2026-06
 
 // admin/slicedit.php, row 316
-// include/slicedit.php, row 197
+// include/slicedit.php, row 209
 "File Manager Directory" => "Dateimanager-Verzeichnis", // ai 2026-06
 
 // admin/sliceexp.php, row 78
-// admin/sliceimp.php, row 69
+// admin/sliceimp.php, row 70
 "You are not allowed to export / import slices" => "Sie haben keine Berechtigung, Rubriken zu exportieren/importieren", // ai 2026-06
 
 // admin/sliceexp.php, row 102, 107
@@ -3981,82 +4072,82 @@ return [
 // admin/slicefieldsedit.php, row 151
 "Slice Setting" => "Rubrik-Einstellungen", // ai 2026-06
 
-// admin/sliceimp.php, row 85
+// admin/sliceimp.php, row 86
 "Slice_ID (%1) has wrong length (%2, should be 32)" => "Slice_ID (%1) hat falsche L\xE4nge (%2, sollte 32 sein)", // ai 2026-06
 
-// admin/sliceimp.php, row 108, 149, 435
+// admin/sliceimp.php, row 109, 150, 436
 // admin/sliceimp_xml.php, row 247
 "Overwrite" => "\xDCberschreiben", // ai 2026-06
 
-// admin/sliceimp.php, row 180, 186, 245, 251, 437
+// admin/sliceimp.php, row 181, 187, 246, 252, 438
 "Insert with new ids" => "Mit neuen IDs einf\xFCgen", // ai 2026-06
 
-// admin/sliceimp.php, row 326
+// admin/sliceimp.php, row 327
 "Import exported data (slice structure and content)" => "Exportierte Daten importieren (Rubrik-Struktur und Inhalt)", // ai 2026-06
 
-// admin/sliceimp.php, row 330
+// admin/sliceimp.php, row 331
 "Import exported data" => "Exportierte Daten importieren", // ai 2026-06
 
-// admin/sliceimp.php, row 335
+// admin/sliceimp.php, row 336
 "Count of imported slices: %d." => "Anzahl importierter Rubriken: %d.", // ai 2026-06
 
-// admin/sliceimp.php, row 337, 352
+// admin/sliceimp.php, row 338, 353
 "Added were:" => "Hinzugef\xFCgt wurden:", // ai 2026-06
 
-// admin/sliceimp.php, row 343, 358
+// admin/sliceimp.php, row 344, 359
 "Overwritten were:" => "\xDCberschrieben wurden:", // ai 2026-06
 
-// admin/sliceimp.php, row 349
+// admin/sliceimp.php, row 350
 "Count of imported stories: %d." => "Anzahl importierter Artikel: %d.", // ai 2026-06
 
-// admin/sliceimp.php, row 364
+// admin/sliceimp.php, row 365
 "Failed were:" => "Fehlgeschlagen sind:", // ai 2026-06
 
-// admin/sliceimp.php, row 375
+// admin/sliceimp.php, row 376
 "Here you can import exported data to ActionApps. You can use two types of import:" => "Hier k\xF6nnen Sie exportierte Daten in ActionApps importieren. Sie k\xF6nnen zwei Arten des Imports verwenden:", // ai 2026-06
 
-// admin/sliceimp.php, row 381
+// admin/sliceimp.php, row 382
 "Slices with some of the IDs exist already. Change the IDs on the right side of the arrow.<br> Use only hexadecimal characters 0-9,a-f. If you do something wrong (wrong characters count, wrong characters, or if you change the ID on the arrow's left side), that ID will be considered unchanged.</p>" => "Rubriken mit einigen der IDs existieren bereits. \xC4ndern Sie die IDs rechts vom Pfeil.<br> Verwenden Sie nur Hexadezimalzeichen 0-9,a-f. Wenn Sie etwas falsch machen (falsche Zeichenanzahl, falsche Zeichen, oder wenn Sie die ID links vom Pfeil \xE4ndern), wird diese ID als unver\xE4ndert betrachtet.</p>", // ai 2026-06
 
-// admin/sliceimp.php, row 399
+// admin/sliceimp.php, row 400
 "<p>Views with some of the same IDs exist already. Please edit on the right-hand side of the arrow</p>" => "<p>Ansichten mit einigen der gleichen IDs existieren bereits. Bitte bearbeiten Sie die rechte Seite des Pfeils</p>", // ai 2026-06
 
-// admin/sliceimp.php, row 414
+// admin/sliceimp.php, row 415
 "<p>Slice content with some of the IDs exist already. Change the IDs on the right side of the arrow.<br> Use only hexadecimal characters 0-9,a-f. </p>" => "<p>Rubrik-Inhalte mit einigen der IDs existieren bereits. \xC4ndern Sie die IDs rechts vom Pfeil.<br> Verwenden Sie nur Hexadezimalzeichen 0-9,a-f. </p>", // ai 2026-06
 
-// admin/sliceimp.php, row 427
+// admin/sliceimp.php, row 428
 "<p>If you choose OVERWRITE, the slices and data with unchanged ID will be overwritten and the new ones added. <br>If you choose INSERT, the slices and data with ID conflict will be ignored and the new ones added.<br>And finally, if you choose \"Insert with new ids\", slice structures get new ids and their content too.</p>" => "<p>Wenn Sie \xDCBERSCHREIBEN w\xE4hlen, werden die Rubriken und Daten mit unver\xE4nderter ID \xFCberschrieben und die neuen hinzugef\xFCgt. <br>Wenn Sie EINF\xDCGEN w\xE4hlen, werden die Rubriken und Daten mit ID-Konflikt ignoriert und die neuen hinzugef\xFCgt.<br>Und wenn Sie schlie\xDFlich \"Mit neuen IDs einf\xFCgen\" w\xE4hlen, erhalten die Rubrik-Strukturen neue IDs und ebenso ihr Inhalt.</p>", // ai 2026-06
 
-// admin/sliceimp.php, row 438, 484
+// admin/sliceimp.php, row 439, 485
 "cancel" => "abbrechen", // ai 2026-06
 
-// admin/sliceimp.php, row 447
+// admin/sliceimp.php, row 448
 "1) If you have exported data in file, insert its name here (eg. D:\\data\\apc_aa_slice.aaxml):" => "1) Wenn Sie die exportierten Daten in einer Datei haben, geben Sie hier ihren Namen an (z.B. D:\\data\\apc_aa_slice.aaxml):", // ai 2026-06
 
-// admin/sliceimp.php, row 450
+// admin/sliceimp.php, row 451
 "Send file with slice structure and data" => "Datei mit Rubrik-Struktur und Daten senden", // ai 2026-06
 
-// admin/sliceimp.php, row 457
+// admin/sliceimp.php, row 458
 "2) If you have exported data in browser's window, insert the exported text into the textarea below:" => "2) Wenn Sie die exportierten Daten im Browserfenster haben, f\xFCgen Sie den exportierten Text in das Textfeld unten ein:", // ai 2026-06
 
-// admin/sliceimp.php, row 474
+// admin/sliceimp.php, row 475
 "Here specify, what do you want to import:" => "Geben Sie hier an, was Sie importieren m\xF6chten:", // ai 2026-06
 
-// admin/sliceimp.php, row 475
+// admin/sliceimp.php, row 476
 "Import slice definition" => "Rubrik-Definition importieren", // ai 2026-06
 
-// admin/sliceimp.php, row 476
+// admin/sliceimp.php, row 477
 "Import slice items" => "Rubrik-Artikel importieren", // ai 2026-06
 
-// admin/sliceimp.php, row 477
+// admin/sliceimp.php, row 478
 "Import into this slice - whatever file says" => "In diese Rubrik importieren - unabh\xE4ngig davon, was die Datei sagt", // ai 2026-06
 
-// admin/sliceimp.php, row 478
-// src/Import/DetailPage.php, row 393
-// src/Import/MappingEditor.php, row 458
+// admin/sliceimp.php, row 479
+// src/Import/DetailPage.php, row 640, 1799
+// src/Import/MappingEditor.php, row 542
 "Dry run" => "Testlauf", // ai 2026-06
 
-// admin/sliceimp.php, row 480
+// admin/sliceimp.php, row 481
 "Send the slice structure and data" => "Rubrik-Struktur und Daten senden", // ai 2026-06
 
 // admin/sliceimp_xml.php, row 86
@@ -4089,13 +4180,13 @@ return [
 
 // admin/slicewiz.php, row 86
 // admin/um_passwd.php, row 137
-// admin/um_uedit.php, row 345
+// admin/um_uedit.php, row 351
 // include/um_util.php, row 302
 "Retype password" => "Passwort wiederholen",
 
 // admin/slicewiz.php, row 88
 // admin/um_passwd.php, row 139
-// admin/um_uedit.php, row 347
+// admin/um_uedit.php, row 353
 // include/um_util.php, row 297
 "Surname" => "Nachname",
 
@@ -4109,26 +4200,26 @@ return [
 "Go: Add Slice" => "Los: Rubrik hinzuf\xFCgen", // ai 2026-06
 
 // admin/um_gedit.php, row 100
-// admin/um_uedit.php, row 116
+// admin/um_uedit.php, row 117
 "No permission to create new user" => "Keine Berechtigung, um einen neuen Benutzer anzulegen.",
 
 // admin/um_gedit.php, row 124
-// admin/um_uedit.php, row 146, 149, 166
+// admin/um_uedit.php, row 147, 150, 167
 "Too many groups found." => "Zu viele Gruppen gefunden.", // ai 2026-06
 
 // admin/um_gedit.php, row 124
-// admin/um_uedit.php, row 146, 149
+// admin/um_uedit.php, row 147, 150
 "No groups found" => "Keine Gruppen gefunden.",
 
 // admin/um_gedit.php, row 131, 139
-// admin/um_uedit.php, row 140, 155, 179
-// include/se_users.php, row 179
+// admin/um_uedit.php, row 141, 156, 180
+// include/se_users.php, row 168
 // include/um_gsrch.php, row 31
 "Too many users or groups found." => "Zu viele Benutzer oder Gruppen gefunden.",
 
 // admin/um_gedit.php, row 131
-// admin/um_uedit.php, row 140, 155
-// include/se_users.php, row 181
+// admin/um_uedit.php, row 141, 156
+// include/se_users.php, row 170
 // include/um_gsrch.php, row 34
 "No user (group) found" => "Keine Benutzer oder Gruppe gefunden",
 
@@ -4143,9 +4234,9 @@ return [
 "Are you sure you want to delete selected group from whole permission system?" => "Sind Sie sicher, dass Sie die ausgew\xE4hlte Gruppe aus dem gesamten Berechtigungssystem l\xF6schen m\xF6chten?", // ai 2026-06
 
 // admin/um_gedit.php, row 200, 210
-// admin/um_uedit.php, row 359, 365
-// include/menu_util.php, row 71
-// include/se_users.php, row 145
+// admin/um_uedit.php, row 367, 373
+// include/menu_util.php, row 76
+// include/se_users.php, row 147
 // include/um_gsrch.php, row 41
 "Groups" => "Gruppen",
 
@@ -4177,10 +4268,10 @@ return [
 "Superadmin group" => "Superadmin-Gruppe",
 
 // admin/um_gedit.php, row 330
-// admin/um_uedit.php, row 242, 253
-// include/logs.php, row 926
-// include/menu_util.php, row 70
-// include/se_users.php, row 140
+// admin/um_uedit.php, row 249, 260
+// include/logs.php, row 928
+// include/menu_util.php, row 75
+// include/se_users.php, row 142
 // src/Optimize/CheckLoginAddresses.php, row 101
 "Users" => "Benutzer",
 
@@ -4222,7 +4313,7 @@ return [
 
 // admin/um_passkeys.php, row 116
 // admin/um_passwd.php, row 130
-// admin/um_uedit.php, row 336
+// admin/um_uedit.php, row 342
 "Passkeys" => "Passkeys", // ai 2026-11
 
 // admin/um_passkeys.php, row 128
@@ -4267,6 +4358,7 @@ return [
 "Rename" => "Umbenennen", // ai 2026-06
 
 // admin/um_passkeys.php, row 156
+// src/Import/DetailPage.php, row 683
 "not yet" => "noch nie", // ai 2026-11
 
 // admin/um_passkeys.php, row 157
@@ -4340,18 +4432,18 @@ return [
 "Error in current password - password is not changed" => "Aktuelles Passwort falsch - Passwort wurde nicht ge\xE4ndert", // ai 2026-06
 
 // admin/um_passwd.php, row 98
-// admin/um_uedit.php, row 195
+// admin/um_uedit.php, row 202
 "User data modified" => "Benutzerdaten ge\xE4ndert", // ai 2026-06
 
 // admin/um_passwd.php, row 117
 "Change user data" => "Benutzerdaten \xE4ndern", // ai 2026-06
 
 // admin/um_passwd.php, row 127
-// admin/um_uedit.php, row 325
+// admin/um_uedit.php, row 331
 "Edit User" => "Benutzer editieren",
 
 // admin/um_passwd.php, row 129
-// admin/um_uedit.php, row 327
+// admin/um_uedit.php, row 333
 "User Id" => "Benutzer-ID", // ai 2026-06
 
 // admin/um_passwd.php, row 130
@@ -4366,40 +4458,46 @@ return [
 // admin/um_passwd.php, row 132
 "Not needed, but log in again first: a change needs a login of the last %1 minutes" => "Nicht n\xF6tig, aber melden Sie sich zuerst erneut an: Eine \xC4nderung erfordert eine Anmeldung innerhalb der letzten %1 Minuten", // ai 2026-11
 
-// admin/um_uedit.php, row 195
+// admin/um_uedit.php, row 202
 // include/um_util.php, row 344
 "User successfully added to permission system" => "Benutzer/in erfolgreich hinzugef\xFCgt.",
 
-// admin/um_uedit.php, row 210
+// admin/um_uedit.php, row 217
 "Are you sure you want to delete selected user from whole permission system?" => "M\xF6chten Sie den ausgew\xE4hlten Benutzer wirklich aus dem gesamten Berechtigungssystem l\xF6schen?", // ai 2026-06
 
-// admin/um_uedit.php, row 242
+// admin/um_uedit.php, row 249
 "Add new user" => "Neuen Benutzer hinzuf\xFCgen", // ai 2026-06
 
-// admin/um_uedit.php, row 250
+// admin/um_uedit.php, row 257
 "Add user" => "Benutzer hinzuf\xFCgen", // ai 2026-06
 
-// admin/um_uedit.php, row 259
+// admin/um_uedit.php, row 266
 "Find user" => "Benutzer suchen", // ai 2026-06
 
-// admin/um_uedit.php, row 336
+// admin/um_uedit.php, row 342
 "%1 - the account logs in only by them" => "%1 - das Konto meldet sich nur damit an", // ai 2026-11
 
-// admin/um_uedit.php, row 336
+// admin/um_uedit.php, row 342
 // src/Isds/Registry/Page.php, row 555, 653
 // src/Optimize/MissCacheRouting.php, row 98, 129
 "none" => "keine", // ai 2026-10
 
-// admin/um_uedit.php, row 339
+// admin/um_uedit.php, row 345
 "New user" => "Neuer Benutzer",
 
-// admin/um_uedit.php, row 365
+// admin/um_uedit.php, row 361
+"May add slices and modules" => "",
+
+// admin/um_uedit.php, row 361
+"New ones are copied from a slice marked as a template or from a module the user administers, or installed as an app - from such modules or from the app store. The user becomes the administrator of the new modules." => "",
+
+// admin/um_uedit.php, row 373
 "All Writable Groups" => "Alle beschreibbaren Gruppen", // ai 2026-06
 
-// admin/um_uedit.php, row 365
+// admin/um_uedit.php, row 373
 "User's Groups" => "Gruppen des/der Benutzer/in",
 
-// admin/um_uedit.php, row 370
+// admin/um_uedit.php, row 378
 "Member of Unwritable Groups" => "Mitglied nicht beschreibbarer Gruppen", // ai 2026-06
 
 // admin/usershow.php, row 76
@@ -4442,8 +4540,8 @@ return [
 
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
-// src/Import/Definition.php, row 97
-// src/Import/DetailConfig.php, row 598
+// src/Import/Definition.php, row 100
+// src/Import/DetailConfig.php, row 836
 "Filter" => "Filter", // ai 2026-10
 
 // admin/write_mail.php, row 203
@@ -4480,7 +4578,7 @@ return [
 "Send this email to other recipients" => "Diese E-Mail an weitere Empf\xE4nger senden", // ai 2026-11
 
 // admin/write_mail.php, row 275
-// include/logs.php, row 1075
+// include/logs.php, row 1077
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "Empf\xE4nger", // ai 2026-06
 
@@ -4497,12 +4595,12 @@ return [
 "Write the email" => "E-Mail schreiben", // ai 2026-06
 
 // admin/write_mail.php, row 301
-// include/sliceadd.php, row 93
+// include/sliceadd.php, row 95
 // src/Optimize/CheckPhpFatals.php, row 66
 "no" => "nein", // ai 2026-06
 
 // admin/write_mail.php, row 301
-// include/sliceadd.php, row 93
+// include/sliceadd.php, row 95
 // src/Optimize/CheckPhpFatals.php, row 66
 "yes" => "ja", // ai 2026-06
 
@@ -4519,68 +4617,69 @@ return [
 // include/feeding.php, row 450, 489
 "Run (queue)" => "Starten (Warteschlange)", // ai 2026-06
 
-// central/appstore.php, row 64
-"Only a superadmin may install apps from the app store." => "Nur ein Superadmin darf Apps aus dem App Store installieren.", // ai 2026-10
+// central/appstore.php, row 65
+// central/installapp.php, row 135, 136
+"You may not install apps (PS_INSTALL_APP)." => "Sie d\xFCrfen keine Apps installieren (PS_INSTALL_APP).", // ai 2026-10
 
-// central/appstore.php, row 71, 105
+// central/appstore.php, row 72, 106
 "App store" => "App Store", // ai 2026-10
 
-// central/appstore.php, row 100
+// central/appstore.php, row 101
 "The app store" => "Der App Store", // ai 2026-10
 
-// central/appstore.php, row 106
+// central/appstore.php, row 107
 "Apps of" => "Apps von", // ai 2026-10
 
-// central/appstore.php, row 106
+// central/appstore.php, row 107
 "This AA logs in to it by the public account of the app store; it lists the apps that AA publishes." => "Dieses AA meldet sich dort mit dem \xF6ffentlichen Konto des App Stores an; es listet die Apps auf, die das AA ver\xF6ffentlicht.", // ai 2026-10
 
-// central/appstore.php, row 108
+// central/appstore.php, row 109
 "Show the apps" => "Apps anzeigen", // ai 2026-10
 
-// central/appstore.php, row 115
-// central/installapp.php, row 463, 519
+// central/appstore.php, row 116
+// central/installapp.php, row 464, 520
 "No such AA in the Central list." => "Kein solches AA in der Central-Liste.", // ai 2026-10
 
-// central/appstore.php, row 123
+// central/appstore.php, row 124
 "That AA has no app store account (Optimize \"App store account\" creates it there), or it is too old." => "Dieses AA hat kein App-Store-Konto (die Optimierung ,,App-Store-Konto\" legt es dort an), oder es ist zu alt.", // ai 2026-10
 
-// central/appstore.php, row 130
+// central/appstore.php, row 131
 // central/installapp.php, row 387
 // central/optimize.php, row 112
 "A table of this AA has no transactions (not InnoDB) - convert it in AA > Optimize: %1" => "Eine Tabelle dieses AA unterst\xFCtzt keine Transaktionen (nicht InnoDB) - konvertieren Sie sie unter AA > Optimieren: %1", // ai 2026-10
 
-// central/appstore.php, row 142
-// central/installapp.php, row 723, 1214
+// central/appstore.php, row 143
+// central/installapp.php, row 724, 1215
 "This preview is no longer open - it was written already or forgotten." => "Diese Vorschau ist nicht mehr offen - sie wurde bereits geschrieben oder verworfen.", // ai 2026-10
 
-// central/appstore.php, row 160
+// central/appstore.php, row 161
 "That AA publishes no app." => "Dieses AA ver\xF6ffentlicht keine App.", // ai 2026-10
 
-// central/appstore.php, row 164
+// central/appstore.php, row 165
 "App" => "App", // ai 2026-10
 
-// central/appstore.php, row 164
-// include/logs.php, row 1217
+// central/appstore.php, row 165
+// include/logs.php, row 1219
 "Version" => "Version", // ai 2026-10
 
-// central/appstore.php, row 164
-// central/installapp.php, row 1357
+// central/appstore.php, row 165
+// central/installapp.php, row 1358
 // include/menu.php, row 235
-// include/menu_util.php, row 449, 759
-// include/slice.class.php, row 1583
+// include/menu_util.php, row 454, 764
+// include/slice.class.php, row 1700
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
 "Alerts" => "Benachrichtigungen", // ai 2026-06
 
-// central/appstore.php, row 166
+// central/appstore.php, row 167
 "not published" => "nicht ver\xF6ffentlicht", // ai 2026-10
 
-// central/appstore.php, row 171
-// central/installapp.php, row 479, 831, 1205
+// central/appstore.php, row 172
+// central/installapp.php, row 480, 832, 1206
 "Install" => "Installieren", // ai 2026-10
 
-// central/appstore.php, row 173
+// central/appstore.php, row 174
 "Install shows a preview first; nothing is written before you confirm it." => ",,Installieren\" zeigt zuerst eine Vorschau; nichts wird geschrieben, bevor Sie sie best\xE4tigen.", // ai 2026-10
 
 // central/import_csv.php, row 33
@@ -4630,7 +4729,7 @@ return [
 "CSV file for upload, fields separated by comma. The first row holds the column names, in any order; each following row is one AA. Accepted column names (others are ignored):<br>%1" => "CSV-Datei zum Hochladen, Felder durch Kommas getrennt. Die erste Zeile enth\xE4lt die Spaltennamen in beliebiger Reihenfolge; jede weitere Zeile ist ein AA. Akzeptierte Spaltennamen (andere werden ignoriert):<br>%1", // ai 2026-10
 
 // central/include/actionapps.class.php, row 276
-// include/menu_util.php, row 59
+// include/menu_util.php, row 64
 "Create new" => "Neu erstellen", // ai 2026-06
 
 // central/index.php, row 74
@@ -4672,9 +4771,6 @@ return [
 // central/index.php, row 142
 "Install an app from this AA..." => "App aus diesem AA installieren...", // ai 2026-10
 
-// central/installapp.php, row 135, 136
-"You may not install apps (PS_INSTALL_APP)." => "Sie d\xFCrfen keine Apps installieren (PS_INSTALL_APP).", // ai 2026-10
-
 // central/installapp.php, row 147, 148
 "Only a superadmin may transfer apps with their items." => "Nur ein Superadmin darf Apps mitsamt ihren Artikeln \xFCbertragen.", // ai 2026-10
 
@@ -4696,7 +4792,7 @@ return [
 // central/installapp.php, row 380
 "Open the app store again" => "App Store erneut \xF6ffnen", // ai 2026-10
 
-// central/installapp.php, row 381, 1434
+// central/installapp.php, row 381, 1435
 "Log in to the source AA again" => "Erneut beim Quell-AA anmelden", // ai 2026-10
 
 // central/installapp.php, row 417
@@ -4705,545 +4801,546 @@ return [
 // central/installapp.php, row 430
 "What to install from this AA" => "Was aus diesem AA installiert werden soll", // ai 2026-10
 
-// central/installapp.php, row 445
+// central/installapp.php, row 446
 "This AA" => "Dieses AA", // ai 2026-10
 
-// central/installapp.php, row 451
+// central/installapp.php, row 452
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1218
-// src/Import/Definition.php, row 90, 120
-// src/Import/DetailConfig.php, row 285, 299
+// include/logs.php, row 1220
+// src/Import/Definition.php, row 93
+// src/Import/DetailConfig.php, row 341, 394
+// src/Import/DetailPage.php, row 481
 // src/Optimize/CheckImports.php, row 186, 188
 // src/Widget/RichtextMarkup.php, row 84
 "Source" => "Quelle", // ai 2026-06
 
-// central/installapp.php, row 452
+// central/installapp.php, row 453
 "Install from" => "Installieren aus", // ai 2026-10
 
-// central/installapp.php, row 452
+// central/installapp.php, row 453
 "Another AA asks for the login of its superadmin." => "Ein anderes AA verlangt die Anmeldung seines Superadmins.", // ai 2026-10
 
-// central/installapp.php, row 454
+// central/installapp.php, row 455
 "Choose the source" => "Quelle w\xE4hlen", // ai 2026-10
 
-// central/installapp.php, row 467
+// central/installapp.php, row 468
 "Install an app from %1" => "App aus %1 installieren", // ai 2026-10
 
-// central/installapp.php, row 471
+// central/installapp.php, row 472
 "Log in and choose the app" => "Anmelden und App w\xE4hlen", // ai 2026-10
 
-// central/installapp.php, row 480
+// central/installapp.php, row 481
 "a site" => "eine Website", // ai 2026-10
 
-// central/installapp.php, row 481
+// central/installapp.php, row 482
 "slices and Alerts" => "Rubriken und Alerts", // ai 2026-10
 
-// central/installapp.php, row 484, 1357
-// include/slice.class.php, row 1281
+// central/installapp.php, row 485, 1358
+// include/slice.class.php, row 1347
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
 "Site" => "Website", // ai 2026-06
 
-// central/installapp.php, row 488
+// central/installapp.php, row 489
 "The site brings the slices and Alerts modules it uses." => "Die Website bringt die von ihr verwendeten Rubriken und Alerts-Module mit.", // ai 2026-10
 
-// central/installapp.php, row 491
+// central/installapp.php, row 492
 "Slices and Alerts" => "Rubriken und Alerts", // ai 2026-10
 
-// central/installapp.php, row 495
+// central/installapp.php, row 496
 "Hold Ctrl to choose more of them." => "Halten Sie Strg gedr\xFCckt, um mehrere zu w\xE4hlen.", // ai 2026-10
 
-// central/installapp.php, row 505
-// include/logs.php, row 801, 1260
+// central/installapp.php, row 506
+// include/logs.php, row 803, 1262
 "Mode" => "Modus", // ai 2026-06
 
-// central/installapp.php, row 506
+// central/installapp.php, row 507
 "Install - a clean app, no items" => "Installieren - eine leere App, ohne Artikel", // ai 2026-10
 
-// central/installapp.php, row 507
+// central/installapp.php, row 508
 "Transfer - a copy with the items and readers" => "\xDCbertragen - eine Kopie mit Artikeln und Lesern", // ai 2026-10
 
-// central/installapp.php, row 508
+// central/installapp.php, row 509
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 84
 "Items of" => "Artikel aus", // ai 2026-10
 
-// central/installapp.php, row 509
+// central/installapp.php, row 510
 "the active bin" => "der aktiven Ablage", // ai 2026-10
 
-// central/installapp.php, row 510
+// central/installapp.php, row 511
 "all bins" => "allen Ablagen", // ai 2026-10
 
-// central/installapp.php, row 540
+// central/installapp.php, row 541
 "Choose the app from the list of its apps" => "App aus der Liste seiner Apps w\xE4hlen", // ai 2026-10
 
-// central/installapp.php, row 555, 829
+// central/installapp.php, row 556, 830
 "What to install" => "Was installiert wird", // ai 2026-10
 
-// central/installapp.php, row 555, 1363
+// central/installapp.php, row 556, 1364
 "transfer with the items" => "\xDCbertragung mit Artikeln", // ai 2026-10
 
-// central/installapp.php, row 555, 1363
+// central/installapp.php, row 556, 1364
 "install, no items" => "Installation ohne Artikel", // ai 2026-10
 
-// central/installapp.php, row 564
+// central/installapp.php, row 565
 "Username on the source AA" => "Benutzername im Quell-AA", // ai 2026-10
 
-// central/installapp.php, row 565
+// central/installapp.php, row 566
 "A superadmin of the source AA. The password is used for this request only; this AA keeps a login token for a day, until the transfer ends." => "Ein Superadmin des Quell-AA. Das Passwort wird nur f\xFCr diese Anfrage verwendet; dieses AA beh\xE4lt ein Anmeldetoken f\xFCr einen Tag, bis die \xDCbertragung endet.", // ai 2026-10
 
-// central/installapp.php, row 567
+// central/installapp.php, row 568
 "2FA code" => "2FA-Code", // ai 2026-10
 
-// central/installapp.php, row 568
+// central/installapp.php, row 569
 "Only when the user has two-factor login on the source AA." => "Nur wenn der Benutzer im Quell-AA die Zwei-Faktor-Anmeldung nutzt.", // ai 2026-10
 
-// central/installapp.php, row 662
+// central/installapp.php, row 663
 "You may not change the module %1 - it cannot be exported." => "Sie d\xFCrfen das Modul %1 nicht \xE4ndern - es kann nicht exportiert werden.", // ai 2026-10
 
-// central/installapp.php, row 663
+// central/installapp.php, row 664
 "The source has no such app, or you may not export it." => "Die Quelle hat keine solche App, oder Sie d\xFCrfen sie nicht exportieren.", // ai 2026-10
 
-// central/installapp.php, row 672
+// central/installapp.php, row 673
 "Reading the app" => "Lesen der App", // ai 2026-10
 
-// central/installapp.php, row 699, 727
+// central/installapp.php, row 700, 728
 "Choose a site, or slices and Alerts modules - not both." => "W\xE4hlen Sie eine Website oder Rubriken und Alerts-Module - nicht beides.", // ai 2026-10
 
-// central/installapp.php, row 739
+// central/installapp.php, row 740
 "Choose another app" => "Andere App w\xE4hlen", // ai 2026-10
 
-// central/installapp.php, row 749
+// central/installapp.php, row 750
 "The run has moved on meanwhile." => "Der Lauf ist inzwischen fortgeschritten.", // ai 2026-10
 
-// central/installapp.php, row 749
+// central/installapp.php, row 750
 "Show the run" => "Lauf anzeigen", // ai 2026-10
 
-// central/installapp.php, row 779, 1239
+// central/installapp.php, row 780, 1240
 "The app cannot be installed - see the errors (E) above." => "Die App kann nicht installiert werden - siehe Fehler (E) oben.", // ai 2026-10
 
-// central/installapp.php, row 788
+// central/installapp.php, row 789
 "a new slice" => "eine neue Rubrik", // ai 2026-10
 
-// central/installapp.php, row 790
+// central/installapp.php, row 791
 "existing: %1" => "vorhanden: %1", // ai 2026-10
 
-// central/installapp.php, row 801
+// central/installapp.php, row 802
 "chosen by its role: %1" => "nach Rolle gew\xE4hlt: %1", // ai 2026-10
 
-// central/installapp.php, row 803
+// central/installapp.php, row 804
 "the views and fields of the app will work on its live reader data" => "Ansichten und Felder der App arbeiten mit den Live-Leserdaten dieser Rubrik", // ai 2026-10
 
-// central/installapp.php, row 831, 842
+// central/installapp.php, row 832, 843
 "Into" => "Ziel", // ai 2026-10
 
-// central/installapp.php, row 838, 839
+// central/installapp.php, row 839, 840
 "Install %1" => "%1 installieren", // ai 2026-10
 
-// central/installapp.php, row 841
+// central/installapp.php, row 842
 "not installed" => "nicht installiert", // ai 2026-10
 
-// central/installapp.php, row 843
+// central/installapp.php, row 844
 "a new module" => "ein neues Modul", // ai 2026-10
 
-// central/installapp.php, row 853
+// central/installapp.php, row 854
 "A slice you leave out is not installed; what points to it in the rest of the app is listed in the warnings below. A slice going into an existing slice keeps the name of that slice." => "Eine Rubrik, die Sie auslassen, wird nicht installiert; was im Rest der App auf sie verweist, steht in den Warnungen unten. Eine Rubrik, die in eine vorhandene Rubrik installiert wird, beh\xE4lt deren Namen.", // ai 2026-10
 
-// central/installapp.php, row 862
+// central/installapp.php, row 863
 "Check the changes" => "\xC4nderungen pr\xFCfen", // ai 2026-10
 
-// central/installapp.php, row 862
+// central/installapp.php, row 863
 "After a change, check it before installing." => "Pr\xFCfen Sie eine \xC4nderung vor dem Installieren.", // ai 2026-10
 
-// central/installapp.php, row 870
+// central/installapp.php, row 871
 "Check the changes first" => "Pr\xFCfen Sie zuerst die \xC4nderungen", // ai 2026-10
 
-// central/installapp.php, row 885
+// central/installapp.php, row 886
 "Links outside the app" => "Verweise au\xDFerhalb der App", // ai 2026-10
 
-// central/installapp.php, row 885
+// central/installapp.php, row 886
 "The app links to these slices (or sites), but neither the app nor this AA has them. Send the links to a slice of this AA, or keep the id - it then leads nowhere." => "Die App verweist auf diese Rubriken (oder Websites), die aber weder die App noch dieses AA hat. Leiten Sie die Verweise auf eine Rubrik dieses AA um, oder behalten Sie die ID - sie f\xFChrt dann ins Leere.", // ai 2026-10
 
-// central/installapp.php, row 886
+// central/installapp.php, row 887
 "Outside the app" => "Au\xDFerhalb der App", // ai 2026-10
 
-// central/installapp.php, row 886, 891
+// central/installapp.php, row 887, 892
 "Links go to" => "Verweise f\xFChren zu", // ai 2026-10
 
-// central/installapp.php, row 890, 1419, 1495
+// central/installapp.php, row 891, 1420, 1496
 "and %1 more" => "und %1 weitere", // ai 2026-10
 
-// central/installapp.php, row 892
+// central/installapp.php, row 893
 "keep the id - leads nowhere" => "ID behalten - f\xFChrt ins Leere", // ai 2026-10
 
-// central/installapp.php, row 896
+// central/installapp.php, row 897
 "as an earlier install from the same source" => "wie bei einer fr\xFCheren Installation aus derselben Quelle", // ai 2026-10
 
-// central/installapp.php, row 906, 908, 909, 910
+// central/installapp.php, row 907, 909, 910, 911
 "of %1 items" => "von %1 Artikeln", // ai 2026-10
 
-// central/installapp.php, row 907, 912
+// central/installapp.php, row 908, 913
 "items" => "Artikel", // ai 2026-10
 
-// central/installapp.php, row 924
+// central/installapp.php, row 925
 "Transfer only some items" => "Nur einige Artikel \xFCbertragen", // ai 2026-10
 
-// central/installapp.php, row 925
+// central/installapp.php, row 926
 "Empty takes every item. A condition: %1, for example %2. Check the changes then counts its items in the table above." => "Leer \xFCbernimmt alle Artikel. Eine Bedingung: %1, zum Beispiel %2. ,,\xC4nderungen pr\xFCfen\" z\xE4hlt dann die passenden Artikel in der Tabelle oben.", // ai 2026-10
 
-// central/installapp.php, row 943
+// central/installapp.php, row 944
 "all items" => "alle Artikel", // ai 2026-10
 
-// central/installapp.php, row 967
+// central/installapp.php, row 968
 "Cannot be used." => "Nicht verwendbar.", // ai 2026-10
 
-// central/installapp.php, row 968
+// central/installapp.php, row 969
 "Takes every item." => "\xDCbernimmt alle Artikel.", // ai 2026-10
 
-// central/installapp.php, row 968
+// central/installapp.php, row 969
 "It narrows nothing; empty the field if all the items should go." => "Sie schr\xE4nkt nichts ein; leeren Sie das Feld, wenn alle Artikel \xFCbertragen werden sollen.", // ai 2026-10
 
-// central/installapp.php, row 991
+// central/installapp.php, row 992
 "The slice has %1 \"%2\"." => "Die Rubrik hat %1 ,,%2\".", // ai 2026-10
 
-// central/installapp.php, row 1003
+// central/installapp.php, row 1004
 "Links will point nowhere." => "Verweise werden ins Leere f\xFChren.", // ai 2026-10
 
-// central/installapp.php, row 1005
+// central/installapp.php, row 1006
 "%1 values link to items a condition leaves behind." => "Werte mit Verweis auf Artikel, die eine Bedingung ausl\xE4sst: %1.", // ai 2026-10
 
-// central/installapp.php, row 1010
+// central/installapp.php, row 1011
 "%1 values link to items of %2 that stay behind." => "Werte mit Verweis auf zur\xFCckbleibende Artikel aus %2: %1.", // ai 2026-10
 
-// central/installapp.php, row 1011
+// central/installapp.php, row 1012
 "To take only the items linking to items that go:" => "Um nur Artikel zu \xFCbernehmen, die auf \xFCbertragene Artikel verweisen:", // ai 2026-10
 
-// central/installapp.php, row 1051
+// central/installapp.php, row 1052
 "relation to %1, holds the item id" => "Relation zu %1, enth\xE4lt die Artikel-ID", // ai 2026-10
 
-// central/installapp.php, row 1051, 1071
+// central/installapp.php, row 1052, 1072
 "another slice" => "eine andere Rubrik", // ai 2026-10
 
-// central/installapp.php, row 1052
+// central/installapp.php, row 1053
 "checkbox, 1 when ticked" => "Kontrollk\xE4stchen, 1 wenn angekreuzt", // ai 2026-10
 
-// central/installapp.php, row 1053
+// central/installapp.php, row 1054
 "date" => "Datum", // ai 2026-06
 
-// central/installapp.php, row 1071
+// central/installapp.php, row 1072
 "The items of %1 linked to one item of %2: %3 is a relation field, it holds the item id of the linked item (32 characters, the id= in the address of its edit page), not its name." => "Die Artikel aus %1, die mit einem Artikel aus %2 verkn\xFCpft sind: %3 ist ein Relationsfeld, es enth\xE4lt die Artikel-ID des verkn\xFCpften Artikels (32 Zeichen, das id= in der Adresse seiner Bearbeitungsseite), nicht seinen Namen.", // ai 2026-10
 
-// central/installapp.php, row 1078
+// central/installapp.php, row 1079
 "equals the value exactly" => "ist genau gleich dem Wert", // ai 2026-10
 
-// central/installapp.php, row 1078
+// central/installapp.php, row 1079
 "contains the text; \"a\" OR \"b\" for either" => "enth\xE4lt den Text; \"a\" OR \"b\" f\xFCr eines von beiden", // ai 2026-10
 
-// central/installapp.php, row 1078
+// central/installapp.php, row 1079
 "differs from the value (one word or number)" => "weicht vom Wert ab (ein Wort oder eine Zahl)", // ai 2026-10
 
-// central/installapp.php, row 1079
+// central/installapp.php, row 1080
 "is smaller or greater (numbers)" => "ist kleiner oder gr\xF6\xDFer (Zahlen)", // ai 2026-10
 
-// central/installapp.php, row 1079
+// central/installapp.php, row 1080
 "begins with the text" => "beginnt mit dem Text", // ai 2026-10
 
-// central/installapp.php, row 1079
+// central/installapp.php, row 1080
 "is not set (write any value)" => "ist nicht gesetzt (beliebigen Wert schreiben)", // ai 2026-10
 
-// central/installapp.php, row 1080
+// central/installapp.php, row 1081
 "is set (write any value)" => "ist gesetzt (beliebigen Wert schreiben)", // ai 2026-10
 
-// central/installapp.php, row 1080
+// central/installapp.php, row 1081
 "lies between two numbers" => "liegt zwischen zwei Zahlen", // ai 2026-10
 
-// central/installapp.php, row 1080
+// central/installapp.php, row 1081
 "matches the regular expression" => "passt auf den regul\xE4ren Ausdruck", // ai 2026-10
 
-// central/installapp.php, row 1081
+// central/installapp.php, row 1082
 "is before or after a date (any form PHP strtotime reads)" => "ist vor oder nach einem Datum (jede Form, die PHP strtotime liest)", // ai 2026-10
 
-// central/installapp.php, row 1081
+// central/installapp.php, row 1082
 "is before or after a date written dd.mm.yyyy" => "ist vor oder nach einem Datum im Format dd.mm.yyyy", // ai 2026-10
 
-// central/installapp.php, row 1082
+// central/installapp.php, row 1083
 "How to write a condition, with field ids" => "Wie man eine Bedingung schreibt, mit Feld-IDs", // ai 2026-10
 
-// central/installapp.php, row 1083
+// central/installapp.php, row 1084
 "Parts" => "Bestandteile", // ai 2026-10
 
-// central/installapp.php, row 1084
+// central/installapp.php, row 1085
 "field id" => "Feld-ID", // ai 2026-10
 
-// central/installapp.php, row 1084
+// central/installapp.php, row 1085
 "16 characters, a short id padded with dots: headline........, relation.......4. A dot too many or too few is an unknown field. The ids of every slice are listed at the end." => "16 Zeichen, eine kurze ID mit Punkten aufgef\xFCllt: headline........, relation.......4. Ein Punkt zu viel oder zu wenig ergibt ein unbekanntes Feld. Die IDs aller Rubriken stehen am Ende.", // ai 2026-10
 
-// central/installapp.php, row 1085
+// central/installapp.php, row 1086
 "operator" => "Operator", // ai 2026-10
 
-// central/installapp.php, row 1085
+// central/installapp.php, row 1086
 "how to compare, see the operators below." => "wie verglichen wird, siehe die Operatoren unten.", // ai 2026-10
 
-// central/installapp.php, row 1086
+// central/installapp.php, row 1087
 "value" => "Wert", // ai 2026-10
 
-// central/installapp.php, row 1086
+// central/installapp.php, row 1087
 "what to compare with. Capitals count. A dash inside a value is written doubled, see below." => "womit verglichen wird. Gro\xDF- und Kleinschreibung z\xE4hlt. Ein Bindestrich innerhalb eines Werts wird doppelt geschrieben, siehe unten.", // ai 2026-10
 
-// central/installapp.php, row 1087
+// central/installapp.php, row 1088
 // src/Optimize/CheckIsdsRunItems.php, row 93
 // src/Optimize/CheckIsdsRuns.php, row 185, 206
 // src/Util/Paramwizard.php, row 184
 "Examples" => "Beispiele", // ai 2026-10
 
-// central/installapp.php, row 1088
+// central/installapp.php, row 1089
 "Edited after 1 January %1. d:> is after, d:< before." => "Bearbeitet nach dem 1. Januar %1. d:> bedeutet nach, d:< vor.", // ai 2026-10
 
-// central/installapp.php, row 1089
+// central/installapp.php, row 1090
 "Operators" => "Operatoren", // ai 2026-10
 
-// central/installapp.php, row 1089
+// central/installapp.php, row 1090
 // include/searchlib.php, row 232
 // src/Search/ConditionsInput.php, row 36, 63
 "Operator" => "Operator", // ai 2026-10
 
-// central/installapp.php, row 1089
+// central/installapp.php, row 1090
 "Keeps the items whose field" => "Beh\xE4lt die Artikel, deren Feld", // ai 2026-10
 
-// central/installapp.php, row 1089
+// central/installapp.php, row 1090
 "Value, e.g." => "Wert, z. B.", // ai 2026-10
 
-// central/installapp.php, row 1093
+// central/installapp.php, row 1094
 "More than one condition" => "Mehrere Bedingungen", // ai 2026-10
 
-// central/installapp.php, row 1093
+// central/installapp.php, row 1094
 "Repeat field, operator and value after the first one, without a second d-. An item must match all of them. Up to %1 conditions and %2 characters." => "Wiederholen Sie nach der ersten Bedingung Feld, Operator und Wert, ohne ein zweites d-. Ein Artikel muss alle erf\xFCllen. Bis zu %1 Bedingungen und %2 Zeichen.", // ai 2026-10
 
-// central/installapp.php, row 1095
+// central/installapp.php, row 1096
 "A dash inside a value" => "Bindestrich innerhalb eines Werts", // ai 2026-10
 
-// central/installapp.php, row 1095
+// central/installapp.php, row 1096
 "A single dash ends the value, so a dash in a date or a name is written doubled (--). Otherwise the condition cannot be used." => "Ein einfacher Bindestrich beendet den Wert, daher wird ein Bindestrich in einem Datum oder Namen doppelt geschrieben (--). Sonst ist die Bedingung nicht verwendbar.", // ai 2026-10
 
-// central/installapp.php, row 1097
+// central/installapp.php, row 1098
 "Field ids" => "Feld-IDs", // ai 2026-10
 
-// central/installapp.php, row 1099
+// central/installapp.php, row 1100
 "%1 fields" => "Felder: %1", // ai 2026-10
 
-// central/installapp.php, row 1114, 1116
+// central/installapp.php, row 1115, 1117
 "Owner of the new modules" => "Eigent\xFCmer der neuen Module", // ai 2026-10
 
-// central/installapp.php, row 1122
+// central/installapp.php, row 1123
 // include/modutils.php, row 82
 "+ Add new owner" => "+ Neuen Besitzer hinzuf\xFCgen", // ai 2026-06
 
-// central/installapp.php, row 1123
+// central/installapp.php, row 1124
 // include/modutils.php, row 45, 93
-// include/slicedit.php, row 166
+// include/slicedit.php, row 178
 "New Owner" => "Neuer Inhaber",
 
-// central/installapp.php, row 1124
+// central/installapp.php, row 1125
 // include/modutils.php, row 46, 94
-// include/slicedit.php, row 167
+// include/slicedit.php, row 179
 "New Owner's E-mail" => "E-Mail des Inhabers",
 
-// central/installapp.php, row 1126
+// central/installapp.php, row 1127
 "A slice going into an existing slice keeps the owner of that slice." => "Eine Rubrik, die in eine vorhandene Rubrik installiert wird, beh\xE4lt deren Eigent\xFCmer.", // ai 2026-10
 
-// central/installapp.php, row 1164
+// central/installapp.php, row 1165
 "The field changes the value when it is saved - fill it in the slice after installing." => "Das Feld \xE4ndert den Wert beim Speichern - f\xFCllen Sie es nach der Installation in der Rubrik aus.", // ai 2026-10
 
-// central/installapp.php, row 1166, 1173
+// central/installapp.php, row 1167, 1174
 "keep the value of the app" => "Wert der App behalten", // ai 2026-10
 
-// central/installapp.php, row 1167
-// include/slice.class.php, row 1877, 1881, 1883
+// central/installapp.php, row 1168
+// include/slice.class.php, row 2018, 2022, 2024
 // include/stringexpand.php, row 1891
 "Yes" => "Yes<!--",
 
-// central/installapp.php, row 1178
+// central/installapp.php, row 1179
 // src/Util/ChangesMonitor.php, row 506
 "(empty)" => "(leer)", // ai 2026-06
 
-// central/installapp.php, row 1183
+// central/installapp.php, row 1184
 // src/Isds/SliceRules.php, row 175
 "Slice settings" => "Rubrik-Einstellungen", // ai 2026-10
 
-// central/installapp.php, row 1183
+// central/installapp.php, row 1184
 "Values that hold for the whole slice, not for single items. Leave a field empty to keep the value of the app; you can change them later in the slice under Setting." => "Werte, die f\xFCr die ganze Rubrik gelten, nicht f\xFCr einzelne Artikel. Lassen Sie ein Feld leer, um den Wert der App zu behalten; Sie k\xF6nnen sie sp\xE4ter in der Rubrik unter ,,Einstellungen\" \xE4ndern.", // ai 2026-10
 
-// central/installapp.php, row 1184
+// central/installapp.php, row 1185
 // include/menu.php, row 222
 // src/Optimize/CheckIsdsAccounts.php, row 102, 262, 331
 // src/Optimize/CheckIsdsConf.php, row 115, 122, 217, 237, 306, 307
 // src/Optimize/CheckRequiredSettings.php, row 71
 "Setting" => "Einstellungen", // ai 2026-06
 
-// central/installapp.php, row 1184
+// central/installapp.php, row 1185
 "Value of the app" => "Wert der App", // ai 2026-10
 
-// central/installapp.php, row 1184
+// central/installapp.php, row 1185
 "New value" => "Neuer Wert", // ai 2026-10
 
-// central/installapp.php, row 1200
+// central/installapp.php, row 1201
 "I have read the security findings (S) and want to install the app with them." => "Ich habe die Sicherheitsbefunde (S) gelesen und m\xF6chte die App trotzdem installieren.", // ai 2026-10
 
-// central/installapp.php, row 1203
+// central/installapp.php, row 1204
 "Do not edit the source while the transfer runs. The items then go in batches in the task queue of this AA - the progress page only shows them, it may be closed." => "Bearbeiten Sie die Quelle nicht, solange die \xDCbertragung l\xE4uft. Die Artikel werden dann stapelweise \xFCber die Aufgabenwarteschlange dieses AA \xFCbertragen - die Fortschrittsseite zeigt sie nur an und kann geschlossen werden.", // ai 2026-10
 
-// central/installapp.php, row 1205
+// central/installapp.php, row 1206
 "Writing the definitions\xE2\x80\xA6" => "Definitionen werden geschrieben...", // ai 2026-10
 
-// central/installapp.php, row 1205
+// central/installapp.php, row 1206
 "Write the definitions and transfer the items" => "Definitionen schreiben und Artikel \xFCbertragen", // ai 2026-10
 
-// central/installapp.php, row 1221, 1251
+// central/installapp.php, row 1222, 1252
 "The choice changed since the preview - preview again." => "Die Auswahl hat sich seit der Vorschau ge\xE4ndert - \xF6ffnen Sie die Vorschau erneut.", // ai 2026-10
 
-// central/installapp.php, row 1234
+// central/installapp.php, row 1235
 "The source changed since the preview - preview again." => "Die Quelle hat sich seit der Vorschau ge\xE4ndert - \xF6ffnen Sie die Vorschau erneut.", // ai 2026-10
 
-// central/installapp.php, row 1254
+// central/installapp.php, row 1255
 "Writing the app" => "Schreiben der App", // ai 2026-10
 
-// central/installapp.php, row 1273
+// central/installapp.php, row 1274
 "existing slice" => "vorhandene Rubrik", // ai 2026-10
 
-// central/installapp.php, row 1281
+// central/installapp.php, row 1282
 "The definitions are written; modules: %1" => "Die Definitionen sind geschrieben; Module: %1", // ai 2026-10
 
-// central/installapp.php, row 1287
+// central/installapp.php, row 1288
 "The definitions are written." => "Die Definitionen sind geschrieben.", // ai 2026-10
 
-// central/installapp.php, row 1300
+// central/installapp.php, row 1301
 "Slice settings to fill in" => "Auszuf\xFCllende Rubrik-Einstellungen", // ai 2026-10
 
-// central/installapp.php, row 1301
+// central/installapp.php, row 1302
 "Some slices have settings - values that hold for the whole slice, not for single items (an address, a version, a switch shown on the pages). These got no value: neither the app nor you gave one, so the pages that show them show nothing." => "Einige Rubriken haben Einstellungen - Werte, die f\xFCr die ganze Rubrik gelten, nicht f\xFCr einzelne Artikel (eine Adresse, eine Version, ein auf den Seiten angezeigter Schalter). Diese haben keinen Wert erhalten: Weder die App noch Sie haben einen angegeben, daher zeigen die Seiten, die sie anzeigen, nichts an.", // ai 2026-10
 
-// central/installapp.php, row 1302, 1340
+// central/installapp.php, row 1303, 1341
 // src/Central/TransferText.php, row 119
 "What to do" => "Was zu tun ist", // ai 2026-10
 
-// central/installapp.php, row 1303
+// central/installapp.php, row 1304
 "Fill them in by the links below, or later: in the slice open Setting in the menu of the item manager." => "F\xFCllen Sie sie \xFCber die Links unten aus oder sp\xE4ter: \xD6ffnen Sie in der Rubrik ,,Einstellungen\" im Men\xFC der Artikelverwaltung.", // ai 2026-10
 
-// central/installapp.php, row 1307
+// central/installapp.php, row 1308
 "fill them in" => "ausf\xFCllen", // ai 2026-10
 
-// central/installapp.php, row 1334
+// central/installapp.php, row 1335
 "in conditions" => "in Bedingungen", // ai 2026-10
 
-// central/installapp.php, row 1343
+// central/installapp.php, row 1344
 // src/Isds/Registry/Page.php, row 514
 // src/Optimize/CheckNightly.php, row 145, 153
 "Found" => "Gefunden", // ai 2026-10
 
-// central/installapp.php, row 1368
+// central/installapp.php, row 1369
 "Transferring the items" => "\xDCbertragung der Artikel", // ai 2026-10
 
-// central/installapp.php, row 1368
+// central/installapp.php, row 1369
 // central/optimize.php, row 402
 // src/Import/RunView.php, row 61, 63
 "Stopped by an error" => "Durch Fehler angehalten", // ai 2026-10
 
-// central/installapp.php, row 1369
+// central/installapp.php, row 1370
 // central/optimize.php, row 400
-// include/logs.php, row 803
+// include/logs.php, row 805
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 216, 219
 "Finished" => "Abgeschlossen", // ai 2026-10
 
-// central/installapp.php, row 1369
+// central/installapp.php, row 1370
 // central/optimize.php, row 401
 "Ended" => "Beendet", // ai 2026-10
 
-// central/installapp.php, row 1380
+// central/installapp.php, row 1381
 "No such install run of yours." => "Einen solchen Installationslauf von Ihnen gibt es nicht.", // ai 2026-10
 
-// central/installapp.php, row 1388
+// central/installapp.php, row 1389
 "This app was previewed, but not installed yet." => "F\xFCr diese App wurde eine Vorschau angezeigt, sie ist aber noch nicht installiert.", // ai 2026-10
 
-// central/installapp.php, row 1388
+// central/installapp.php, row 1389
 "Preview it again" => "Vorschau erneut anzeigen", // ai 2026-10
 
-// central/installapp.php, row 1393
+// central/installapp.php, row 1394
 "The app is installed." => "Die App ist installiert.", // ai 2026-10
 
-// central/installapp.php, row 1406
+// central/installapp.php, row 1407
 "Transferring a batch\xE2\x80\xA6" => "Stapel wird \xFCbertragen...", // ai 2026-10
 
-// central/installapp.php, row 1407
+// central/installapp.php, row 1408
 "Waiting for the task queue\xE2\x80\xA6" => "Warte auf die Aufgabenwarteschlange...", // ai 2026-10
 
-// central/installapp.php, row 1408
+// central/installapp.php, row 1409
 "The source failed (%1 of %2 tries) - the next try at %3" => "Die Quelle ist fehlgeschlagen (Versuch %1 von %2) - n\xE4chster Versuch um %3", // ai 2026-10
 
-// central/installapp.php, row 1409
+// central/installapp.php, row 1410
 "No batch has come for a long time - is the task queue of this AA running? Continue tries at once." => "Seit Langem ist kein Stapel gekommen - l\xE4uft die Aufgabenwarteschlange dieses AA? ,,Weiter\" versucht es sofort.", // ai 2026-10
 
-// central/installapp.php, row 1410
+// central/installapp.php, row 1411
 "Written %1 of %2 items (%3 %)" => "%1 von %2 Artikeln geschrieben (%3 %)", // ai 2026-10
 
-// central/installapp.php, row 1411
+// central/installapp.php, row 1412
 "Written %1 items" => "Geschriebene Artikel: %1", // ai 2026-10
 
-// central/installapp.php, row 1412
+// central/installapp.php, row 1413
 "Last progress: %1" => "Letzter Fortschritt: %1", // ai 2026-10
 
-// central/installapp.php, row 1413
+// central/installapp.php, row 1414
 "checked at %1" => "gepr\xFCft um %1", // ai 2026-10
 
-// central/installapp.php, row 1414
+// central/installapp.php, row 1415
 "This page lost the connection to the server - the transfer goes on without it. Asking again\xE2\x80\xA6" => "Diese Seite hat die Verbindung zum Server verloren - die \xDCbertragung l\xE4uft ohne sie weiter. Frage erneut an...", // ai 2026-10
 
-// central/installapp.php, row 1415
+// central/installapp.php, row 1416
 "A batch may still be working - press Continue again in a few minutes." => "Ein Stapel l\xE4uft m\xF6glicherweise noch - klicken Sie in einigen Minuten erneut auf ,,Weiter\".", // ai 2026-10
 
-// central/installapp.php, row 1416
+// central/installapp.php, row 1417
 "Log in to the source AA again, then press Continue." => "Melden Sie sich erneut beim Quell-AA an und klicken Sie dann auf ,,Weiter\".", // ai 2026-10
 
-// central/installapp.php, row 1417
+// central/installapp.php, row 1418
 "End the transfer? The items written so far stay." => "\xDCbertragung beenden? Die bisher geschriebenen Artikel bleiben erhalten.", // ai 2026-10
 
-// central/installapp.php, row 1418
+// central/installapp.php, row 1419
 "The session has expired - log in again and reload this page." => "Die Sitzung ist abgelaufen - melden Sie sich erneut an und laden Sie diese Seite neu.", // ai 2026-10
 
-// central/installapp.php, row 1422
+// central/installapp.php, row 1423
 "The app is installed and works - only the finish of its run waits for the task queue of this AA." => "Die App ist installiert und funktioniert - nur der Abschluss ihres Laufs wartet auf die Aufgabenwarteschlange dieses AA.", // ai 2026-10
 
-// central/installapp.php, row 1430
+// central/installapp.php, row 1431
 "The transfer runs in the task queue of this AA; you may close this page. Do not edit the source until it finishes." => "Die \xDCbertragung l\xE4uft in der Aufgabenwarteschlange dieses AA; Sie k\xF6nnen diese Seite schlie\xDFen. Bearbeiten Sie die Quelle nicht, bis sie abgeschlossen ist.", // ai 2026-10
 
-// central/installapp.php, row 1432
+// central/installapp.php, row 1433
 "Show the final check" => "Abschlusspr\xFCfung anzeigen", // ai 2026-10
 
-// central/installapp.php, row 1436
+// central/installapp.php, row 1437
 // central/optimize.php, row 312
-// src/Import/DetailPage.php, row 1081, 1090
+// src/Import/DetailPage.php, row 1498
 // src/Mailbulk/Gate.php, row 468
 "Continue" => "Weiter", // ai 2026-06
 
-// central/installapp.php, row 1436
+// central/installapp.php, row 1437
 // central/optimize.php, row 313
-// src/Import/DetailPage.php, row 1101
+// src/Import/DetailPage.php, row 1518
 "End" => "Beenden", // ai 2026-10
 
-// central/installapp.php, row 1437, 1472
+// central/installapp.php, row 1438, 1473
 "Written" => "Geschrieben", // ai 2026-10
 
-// central/installapp.php, row 1437, 1472
+// central/installapp.php, row 1438, 1473
 "On the source" => "In der Quelle", // ai 2026-10
 
-// central/installapp.php, row 1472
+// central/installapp.php, row 1473
 "The transfer is finished. Checked at %1:" => "Die \xDCbertragung ist abgeschlossen. Gepr\xFCft um %1:", // ai 2026-10
 
-// central/installapp.php, row 1472
+// central/installapp.php, row 1473
 "On this AA" => "In diesem AA", // ai 2026-10
 
-// central/installapp.php, row 1479
+// central/installapp.php, row 1480
 "Uploaded files are not transferred - copy them by hand. Switch the domain to the new site only after checking it." => "Hochgeladene Dateien werden nicht \xFCbertragen - kopieren Sie sie von Hand. Stellen Sie die Domain erst nach der Pr\xFCfung auf die neue Website um.", // ai 2026-10
 
 // central/optimize.php, row 95
@@ -5265,7 +5362,7 @@ return [
 "Optimize on several AAs" => "Optimieren auf mehreren AA", // ai 2026-11
 
 // central/optimize.php, row 143
-// src/Manager.php, row 1282
+// src/Manager.php, row 1289
 "Hold Shift and click to select multiple rows" => "Halten Sie die Umschalttaste gedr\xFCckt und klicken Sie, um mehrere Zeilen auszuw\xE4hlen", // ai 2026-06
 
 // central/optimize.php, row 184
@@ -5299,8 +5396,8 @@ return [
 "Allow long table locks" => "Lange Tabellensperren erlauben", // ai 2026-11
 
 // central/optimize.php, row 258, 319
-// include/logs.php, row 727
-// include/menu_util.php, row 45
+// include/logs.php, row 729
+// include/menu_util.php, row 50
 // src/Manageraction/Central_GetToken.php, row 55
 // src/Optimize/CheckCentralCredentials.php, row 51
 // src/Optimize/CheckEnvironment.php, row 50
@@ -5316,8 +5413,8 @@ return [
 "Last runs" => "Letzte L\xE4ufe", // ai 2026-11
 
 // central/optimize.php, row 276
-// include/logs.php, row 802
-// src/Import/DetailPage.php, row 419
+// include/logs.php, row 804
+// src/Import/DetailPage.php, row 747
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
 // src/Optimize/CheckInstallRuns.php, row 54
@@ -5348,8 +5445,8 @@ return [
 "While this page is open, it runs the steps one right after another. Closed, the run goes on in the task queue of this AA." => "Solange diese Seite ge\xF6ffnet ist, f\xFChrt sie die Schritte direkt nacheinander aus. Wird sie geschlossen, geht der Lauf in der Aufgabenwarteschlange dieser AA weiter.", // ai 2026-11
 
 // central/optimize.php, row 319
-// include/logs.php, row 1100
-// src/Import/DetailPage.php, row 1169
+// include/logs.php, row 1102
+// src/Import/DetailPage.php, row 1614
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Nachricht", // ai 2026-06
 
@@ -5411,7 +5508,7 @@ return [
 "Waiting to ask an AA again" => "Wartet auf erneute Abfrage einer AA", // ai 2026-11
 
 // central/optimize.php, row 405
-// src/Import/RunView.php, row 77, 183
+// src/Import/RunView.php, row 79, 190
 "Running" => "L\xE4uft", // ai 2026-10
 
 // central/optimize.php, row 415
@@ -5444,34 +5541,37 @@ return [
 // central/responder.php, row 232
 "Wrong command - %1" => "Falscher Befehl - %1", // ai 2026-10
 
-// central/responder.php, row 835
+// central/responder.php, row 486
+"Not repaired" => "",
+
+// central/responder.php, row 839
 "Login token refused (it lives a day, and a password change ends it) - authenticate this AA again in Central" => "Anmeldetoken abgelehnt (es gilt einen Tag, eine Passwort\xE4nderung beendet es) - authentifizieren Sie dieses AA erneut in Central", // ai 2026-10
 
-// central/responder.php, row 866
+// central/responder.php, row 870
 "No request sent for responder.php" => "Keine Anfrage an responder.php gesendet", // ai 2026-06
 
-// central/responder.php, row 872
+// central/responder.php, row 876
 "Bad request sent for responder.php - %1" => "Ung\xFCltige Anfrage an responder.php - %1", // ai 2026-06
 
-// central/responder.php, row 879
+// central/responder.php, row 883
 "This command is not accepted in the URL" => "Dieser Befehl wird in der URL nicht akzeptiert", // ai 2026-10
 
-// central/responder.php, row 883
+// central/responder.php, row 887
 "This command must be sent by POST" => "Dieser Befehl muss per POST gesendet werden", // ai 2026-10
 
-// central/responder.php, row 889
+// central/responder.php, row 893
 "Request from another site refused" => "Anfrage von einer anderen Website abgelehnt", // ai 2026-10
 
-// central/responder.php, row 906
+// central/responder.php, row 910
 "The login token does not allow %1" => "Das Anmeldetoken erlaubt %1 nicht", // ai 2026-10
 
-// central/responder.php, row 907
+// central/responder.php, row 911
 "The app store account may not run %1" => "Das App-Store-Konto darf %1 nicht ausf\xFChren", // ai 2026-10
 
-// central/responder.php, row 908
+// central/responder.php, row 912
 "The app store is busy - try again later" => "Der App-Store ist ausgelastet - versuchen Sie es sp\xE4ter erneut", // ai 2026-10
 
-// central/responder.php, row 909
+// central/responder.php, row 913
 "You (%2) don't have permissions to run %1" => "Sie (%2) haben keine Berechtigung, %1 auszuf\xFChren", // ai 2026-06
 
 // central/synchronize.php, row 31
@@ -5516,7 +5616,7 @@ return [
 
 // central/synchronize3.php, row 110
 // include/menu.php, row 173
-// include/menu_util.php, row 74
+// include/menu_util.php, row 79
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
 // src/Optimize/CheckQueuedClassMissing.php, row 72
@@ -5588,7 +5688,7 @@ return [
 "Short Id" => "ID (kurz)", // ai 2026-06
 
 // include/constants.php, row 456
-// include/logs.php, row 965, 997
+// include/logs.php, row 967, 999
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "Klasse", // ai 2026-06
 
@@ -5597,7 +5697,7 @@ return [
 "Level" => "Ebene", // ai 2026-06
 
 // include/constants.php, row 512
-// include/logs.php, row 1177
+// include/logs.php, row 1179
 "Feed" => "Exportieren",
 
 // include/constants.php, row 513
@@ -5935,7 +6035,7 @@ return [
 "Level count" => "Anzahl Ebenen", // ai 2026-06
 
 // include/constedit_util.php, row 137, 140
-// src/Import/Definition.php, row 147
+// src/Import/Definition.php, row 146
 "Select" => "Ausw\xE4hlen", // ai 2026-06
 
 // include/constedit_util.php, row 599
@@ -6192,7 +6292,7 @@ return [
 "Unable to create file" => "Datei kann nicht erstellt werden", // ai 2026-06
 
 // include/fileman.php, row 397
-// include/slicedit.php, row 199
+// include/slicedit.php, row 211
 "Wrong directory name." => "Ung\xFCltiger Verzeichnisname.", // ai 2026-06
 
 // include/fileman.php, row 403
@@ -6274,7 +6374,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1310
+// include/logs.php, row 1312
 // src/Manageraction/Item_Move2Slice.php, row 54
 // src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "Rubrik-ID", // ai 2026-06
@@ -6336,12 +6436,12 @@ return [
 "Edit in Editor" => "Im Editor bearbeiten", // ai 2026-06
 
 // include/formutil.php, row 1277
-// include/transformation.class.php, row 194, 383, 456, 550, 740
+// include/transformation.class.php, row 219, 414, 487, 581, 771
 // include/widget.class.php, row 665
 "Plain text" => "Normaler Text",
 
 // include/formutil.php, row 1319
-// include/transformation.class.php, row 662
+// include/transformation.class.php, row 693
 "Translate" => "\xDCbersetzen", // ai 2026-06
 
 // include/formutil.php, row 1832, 1836
@@ -6362,7 +6462,7 @@ return [
 "Offer" => "Angebot", // ai 2026-06
 
 // include/formutil.php, row 2230
-// include/stringexpand.php, row 11598, 11621
+// include/stringexpand.php, row 11631, 11654
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -6387,7 +6487,7 @@ return [
 "Group Name" => "Gruppenname", // ai 2026-06
 
 // include/formutil.php, row 3341
-// include/logs.php, row 758, 858, 1127
+// include/logs.php, row 760, 860, 1129
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Anzahl", // ai 2026-06
@@ -6423,7 +6523,7 @@ return [
 // include/locauth.php, row 137
 "Either your username or your password is not valid" => "Benutzername oder Passwort ist ung\xFCltig", // ai 2026-06
 
-// include/init_page.php, row 138
+// include/init_page.php, row 146
 "No slice found for you" => "Keine Rubrik f\xFCr Sie gefunden",
 
 // include/item.php, row 113
@@ -6730,7 +6830,7 @@ return [
 "Multivalue" => "Mehrwertig", // ai 2026-06
 
 // include/itemfunc.php, row 807
-// include/transformation.class.php, row 573
+// include/transformation.class.php, row 604
 "Delimiter" => "Trennzeichen", // ai 2026-06
 
 // include/itemfunc.php, row 969
@@ -6923,10 +7023,10 @@ return [
 // include/itemview.php, row 125
 "Selected item" => "Ausgew\xE4hlter Artikel", // ai 2026-06
 
-// include/itemview.php, row 380
+// include/itemview.php, row 381
 "No comment was selected" => "Es wurde kein Kommentar ausgew\xE4hlt", // ai 2026-06
 
-// include/itemview.php, row 727, 735
+// include/itemview.php, row 728, 736
 "exact group name" => "exakter Gruppenname", // ai 2026-06
 
 // include/locauth.php, row 134
@@ -6938,13 +7038,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "Wenn Sie sicher sind, dass Sie das richtige Passwort eingegeben haben, schreiben Sie bitte an <a href=mailto:%1>%1</a>", // ai 2026-06
 
-// include/logs.php, row 549
+// include/logs.php, row 551
 "Created time" => "Erstellungszeit", // ai 2026-06
 
-// include/logs.php, row 550
+// include/logs.php, row 552
 "Readers to be emailed" => "Leser, die per E-Mail benachrichtigt werden", // ai 2026-06
 
-// include/logs.php, row 562
+// include/logs.php, row 564
 // src/Optimize/CheckAjaxUnsigned.php, row 80
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
@@ -6953,216 +7053,217 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "Seite", // ai 2026-06
 
-// include/logs.php, row 637, 681, 699
+// include/logs.php, row 639, 683, 701
 "Time [s]" => "Zeit [s]", // ai 2026-06
 
-// include/logs.php, row 638, 683
+// include/logs.php, row 640, 685
 "Memory usage [MB]" => "Speicherverbrauch [MB]", // ai 2026-06
 
-// include/logs.php, row 639
+// include/logs.php, row 641
 "Memory peak [MB]" => "Speicherspitze [MB]", // ai 2026-06
 
-// include/logs.php, row 640
+// include/logs.php, row 642
 "Return code" => "R\xFCckgabecode", // ai 2026-06
 
-// include/logs.php, row 656
+// include/logs.php, row 658
 "Tasks done" => "Erledigte Aufgaben", // ai 2026-06
 
-// include/logs.php, row 657
+// include/logs.php, row 659
 "Tasks started" => "Gestartete Aufgaben", // ai 2026-06
 
-// include/logs.php, row 658
+// include/logs.php, row 660
 "Duration [s]" => "Dauer [s]", // ai 2026-06
 
-// include/logs.php, row 659
+// include/logs.php, row 661
 "Allowed [s]" => "Erlaubt [s]", // ai 2026-06
 
-// include/logs.php, row 679
+// include/logs.php, row 681
 "Cached" => "Aus Cache", // ai 2026-06
 
-// include/logs.php, row 680
+// include/logs.php, row 682
 "Not Modified (304)" => "Nicht ge\xE4ndert (304)", // ai 2026-06
 
-// include/logs.php, row 682
+// include/logs.php, row 684
 "Time + Cached + 304" => "Zeit + Aus Cache + 304", // ai 2026-06
 
-// include/logs.php, row 684, 700, 910, 1101
+// include/logs.php, row 686, 702, 912, 1103
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "URL", // ai 2026-06
 
-// include/logs.php, row 728
+// include/logs.php, row 730
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 729
+// include/logs.php, row 731
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 730
+// include/logs.php, row 732
 "DB" => "",
 
-// include/logs.php, row 731
+// include/logs.php, row 733
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "Speicher", // ai 2026-06
 
-// include/logs.php, row 732
+// include/logs.php, row 734
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 733
+// include/logs.php, row 735
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "Servereinstellungen", // ai 2026-10
 
-// include/logs.php, row 757, 856
+// include/logs.php, row 759, 858
 "Severity" => "Schweregrad", // ai 2026-10
 
-// include/logs.php, row 759, 854, 883
+// include/logs.php, row 761, 856, 885
 "Finding" => "Befund", // ai 2026-10
 
-// include/logs.php, row 777
+// include/logs.php, row 779
 "Problems" => "Probleme", // ai 2026-10
 
-// include/logs.php, row 778
+// include/logs.php, row 780
 "Warnings" => "Warnungen", // ai 2026-10
 
-// include/logs.php, row 779
+// include/logs.php, row 781
 "Recommendations" => "Empfehlungen", // ai 2026-10
 
-// include/logs.php, row 780
+// include/logs.php, row 782
 "Checks" => "Pr\xFCfungen", // ai 2026-10
 
-// include/logs.php, row 800, 831
-// src/Import/DetailPage.php, row 390, 457, 930
+// include/logs.php, row 802, 833
+// src/Import/DetailPage.php, row 645, 795, 1274
+// src/Import/MappingEditor.php, row 544
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 // src/Optimize/CheckMailbulkRuns.php, row 90
 "Run" => "Starten", // ai 2026-10
 
-// include/logs.php, row 804
+// include/logs.php, row 806
 "Last full run" => "Letzter vollst\xE4ndiger Lauf", // ai 2026-10
 
-// include/logs.php, row 805
+// include/logs.php, row 807
 "Last full run started" => "Beginn des letzten vollst\xE4ndigen Laufs", // ai 2026-10
 
-// include/logs.php, row 830, 855
+// include/logs.php, row 832, 857
 "Pair" => "Paar", // ai 2026-10
 
-// include/logs.php, row 832
+// include/logs.php, row 834
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "Ausgef\xFChrt", // ai 2026-10
 
-// include/logs.php, row 833, 857
+// include/logs.php, row 835, 859
 "Known issue" => "Bekanntes Problem", // ai 2026-10
 
-// include/logs.php, row 859
+// include/logs.php, row 861
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "Erstmals gesehen", // ai 2026-10
 
-// include/logs.php, row 860
+// include/logs.php, row 862
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "L\xE4ufe in Folge", // ai 2026-10
 
-// include/logs.php, row 884
+// include/logs.php, row 886
 "Evidence" => "Nachweis", // ai 2026-10
 
-// include/logs.php, row 907
+// include/logs.php, row 909
 "Identifier" => "Kennung", // ai 2026-06
 
-// include/logs.php, row 908, 1277, 1292
+// include/logs.php, row 910, 1279, 1294
 // modules/jump/modedit.php, row 191
 // src/Manager.php, row 810
 "Module ID" => "Modul-ID", // ai 2026-06
 
-// include/logs.php, row 925
+// include/logs.php, row 927
 "Template id" => "Vorlagen-ID", // ai 2026-06
 
-// include/logs.php, row 927
+// include/logs.php, row 929
 "Emails sent" => "Gesendete E-Mails", // ai 2026-06
 
-// include/logs.php, row 966
+// include/logs.php, row 968
 "Object id" => "Objekt-ID", // ai 2026-10
 
-// include/logs.php, row 998
+// include/logs.php, row 1000
 "Mail template" => "E-Mail-Vorlage", // ai 2026-10
 
-// include/logs.php, row 999
+// include/logs.php, row 1001
 "Reader item" => "Leser-Artikel", // ai 2026-10
 
-// include/logs.php, row 1000
+// include/logs.php, row 1002
 "Origin" => "Herkunft", // ai 2026-10
 
-// include/logs.php, row 1072
+// include/logs.php, row 1074
 "Transport" => "Transport", // ai 2026-10
 
-// include/logs.php, row 1073
+// include/logs.php, row 1075
 "Recipients sent" => "Gesendet an Empf\xE4nger", // ai 2026-10
 
-// include/logs.php, row 1074
+// include/logs.php, row 1076
 "Server response" => "Serverantwort", // ai 2026-10
 
-// include/logs.php, row 1087
+// include/logs.php, row 1089
 "Items selected" => "Ausgew\xE4hlte Artikel", // ai 2026-06
 
-// include/logs.php, row 1088
+// include/logs.php, row 1090
 "Items updated" => "Aktualisierte Artikel", // ai 2026-06
 
-// include/logs.php, row 1089
+// include/logs.php, row 1091
 "Items planned" => "Geplante Artikel", // ai 2026-06
 
-// include/logs.php, row 1102
+// include/logs.php, row 1104
 "Referer" => "Referer", // ai 2026-10
 
-// include/logs.php, row 1113
+// include/logs.php, row 1115
 "New name" => "Neuer Name", // ai 2026-06
 
-// include/logs.php, row 1114
+// include/logs.php, row 1116
 "Old name" => "Alter Name", // ai 2026-06
 
-// include/logs.php, row 1125, 1190
+// include/logs.php, row 1127, 1192
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "Phase", // ai 2026-10
 
-// include/logs.php, row 1126
+// include/logs.php, row 1128
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "Sammlung", // ai 2026-06
 
-// include/logs.php, row 1128, 1179, 1191, 1326
-// src/Import/Definition.php, row 161
+// include/logs.php, row 1130, 1181, 1193, 1328
+// src/Import/Definition.php, row 163
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Detail", // ai 2026-10
 
-// include/logs.php, row 1178
-// src/Import/Definition.php, row 142, 169
+// include/logs.php, row 1180
+// src/Import/Definition.php, row 141, 172
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Status", // ai 2026-10
 
-// include/logs.php, row 1230
+// include/logs.php, row 1232
 "Processed" => "Verarbeitet", // ai 2026-06
 
-// include/logs.php, row 1231
+// include/logs.php, row 1233
 "Stored" => "Gespeichert", // ai 2026-06
 
-// include/logs.php, row 1232
+// include/logs.php, row 1234
 "Errors" => "Fehler", // ai 2026-06
 
-// include/logs.php, row 1245
-// src/Import/DetailPage.php, row 419
+// include/logs.php, row 1247
+// src/Import/DetailPage.php, row 747
 "Outcome" => "Ergebnis", // ai 2026-06
 
-// include/logs.php, row 1261
+// include/logs.php, row 1263
 "Flags" => "Flags", // ai 2026-10
 
-// include/logs.php, row 1262
+// include/logs.php, row 1264
 "Context" => "Kontext", // ai 2026-06
 
-// include/logs.php, row 1278
+// include/logs.php, row 1280
 "Feed counterpart" => "Pooling-Gegenst\xFCck", // ai 2026-06
 
-// include/logs.php, row 1293
+// include/logs.php, row 1295
 "Field ID" => "Feld-ID", // ai 2026-06
 
-// include/logs.php, row 1311
+// include/logs.php, row 1313
 // src/Optimize/CheckAjaxUnsigned.php, row 102
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7178,7 +7279,7 @@ return [
 
 // include/mail.php, row 749
 // include/modutils.php, row 88, 192
-// include/slicedit.php, row 182
+// include/slicedit.php, row 194
 // include/statestore.php, row 1146
 // src/Optimize/CheckObjectFormRefusals.php, row 102
 "Owner" => "Inhaber",
@@ -7220,7 +7321,7 @@ return [
 "Email Notification" => "E-Mail-Benachrichtigung", // ai 2026-06
 
 // include/menu.php, row 139
-// include/menu_util.php, row 69
+// include/menu_util.php, row 74
 // include/um_util.php, row 100, 103
 // src/Optimize/CheckIsdsAccounts.php, row 331
 // src/Optimize/CheckIsdsConf.php, row 342
@@ -7261,12 +7362,11 @@ return [
 "Filters" => "Filter",
 
 // include/menu.php, row 159
-// src/Import/Definition.php, row 92
-// src/Import/DetailConfig.php, row 485, 494
+// src/Import/Definition.php, row 95
 "Mapping" => "Zuordnung", // ai 2026-06
 
 // include/menu.php, row 160
-// src/Import/UploadPage.php, row 233
+// src/Import/UploadPage.php, row 245
 "Import CSV" => "CSV-Import", // ai 2026-06
 
 // include/menu.php, row 161
@@ -7274,7 +7374,7 @@ return [
 "Export to file" => "In Datei exportieren", // ai 2026-06
 
 // include/menu.php, row 163, 221
-// include/menu_util.php, row 73, 126
+// include/menu_util.php, row 78, 131
 // src/Module/Poll/Menu.php, row 67
 "Misc" => "Sonstiges",
 
@@ -7291,7 +7391,7 @@ return [
 "Mailman: create list" => "Mailman: Liste anlegen", // ai 2026-06
 
 // include/menu.php, row 190
-// include/menu_util.php, row 121
+// include/menu_util.php, row 126
 // src/Module/Poll/Menu.php, row 60
 "Folders" => "Ordner",
 
@@ -7304,7 +7404,7 @@ return [
 "... expired" => "Abgelaufen",
 
 // include/menu.php, row 196
-// include/menu_util.php, row 124
+// include/menu_util.php, row 129
 // src/Module/Poll/Menu.php, row 65
 "Trash bin" => "Papierkorb",
 
@@ -7312,14 +7412,15 @@ return [
 "Bookmarks" => "Lesezeichen", // ai 2026-06
 
 // include/menu.php, row 223
-// include/menu_util.php, row 131
+// include/menu_util.php, row 136
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "Papierkorb leeren",
 
 // include/menu.php, row 224
-// include/menu_util.php, row 96
-// src/Import/Definition.php, row 142, 168
-// src/Import/UploadPage.php, row 297
+// include/menu_util.php, row 101
+// src/Import/Definition.php, row 141, 170
+// src/Import/DetailPage.php, row 1802
+// src/Import/UploadPage.php, row 237, 331
 // src/Optimize/CheckImportStores.php, row 53
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
 "Import" => "Import", // ai 2026-11
@@ -7348,139 +7449,138 @@ return [
 // include/menu.php, row 250
 "List of Alerts modules sending items from this slice." => "Liste der Alerts-Module, die Artikel aus dieser Rubrik versenden.", // ai 2026-06
 
-// include/menu_util.php, row 46
+// include/menu_util.php, row 51
 "AA Administration" => "AA-Verwaltung", // ai 2026-06
 
-// include/menu_util.php, row 58
+// include/menu_util.php, row 63
 "Slices / Modules" => "Rubriken / Module", // ai 2026-06
 
-// include/menu_util.php, row 64
+// include/menu_util.php, row 69
 "Edit Jump" => "Jump bearbeiten", // ai 2026-06
 
-// include/menu_util.php, row 80
+// include/menu_util.php, row 85
 // src/Optimize/CheckCron.php, row 77
 "Optimize" => "Optimieren", // ai 2026-06
 
-// include/menu_util.php, row 85
+// include/menu_util.php, row 90
 "Mgettext" => "",
 
-// include/menu_util.php, row 88
+// include/menu_util.php, row 93
 "Feeds" => "Pooling", // ai 2026-06
 
-// include/menu_util.php, row 89
+// include/menu_util.php, row 94
 "RSS test" => "RSS-Test", // ai 2026-06
 
-// include/menu_util.php, row 90
+// include/menu_util.php, row 95
 "AA RSS test" => "AA-RSS-Test", // ai 2026-06
 
-// include/menu_util.php, row 91
+// include/menu_util.php, row 96
 "Run feeding" => "Pooling starten", // ai 2026-06
 
-// include/menu_util.php, row 94
+// include/menu_util.php, row 99
 "Slice structure" => "Rubrikstruktur", // ai 2026-06
 
-// include/menu_util.php, row 98
+// include/menu_util.php, row 103
 "Wizard" => "Assistent",
 
-// include/menu_util.php, row 99
+// include/menu_util.php, row 104
 "Welcomes" => "Willkommensmails", // ai 2026-06
 
-// include/menu_util.php, row 100
+// include/menu_util.php, row 105
 "Templates" => "Vorlagen", // ai 2026-06
 
-// include/menu_util.php, row 102
+// include/menu_util.php, row 107
 "Documentation" => "Dokumentation", // ai 2026-06
 
-// include/menu_util.php, row 103
+// include/menu_util.php, row 108
 "Style Guide" => "Styleguide", // ai 2026-06
 
-// include/menu_util.php, row 109
+// include/menu_util.php, row 114
 "Central" => "",
 
-// include/menu_util.php, row 110
+// include/menu_util.php, row 115
 "AA Central" => "",
 
-// include/menu_util.php, row 127
+// include/menu_util.php, row 132
 "Install an app..." => "App installieren...", // ai 2026-10
 
-// include/menu_util.php, row 128
+// include/menu_util.php, row 133
 "App store..." => "App-Store...", // ai 2026-10
 
-// include/menu_util.php, row 129
+// include/menu_util.php, row 134
 "Synchronize..." => "Synchronisieren...", // ai 2026-06
 
-// include/menu_util.php, row 130
+// include/menu_util.php, row 135
 "Optimize on several AAs..." => "Optimieren auf mehreren AA...", // ai 2026-11
 
-// include/menu_util.php, row 132
+// include/menu_util.php, row 137
 "Import conf from CSV..." => "Konfiguration aus CSV importieren...", // ai 2026-06
 
-// include/menu_util.php, row 427
+// include/menu_util.php, row 432
 "Part of %s" => "Teil von %s", // ai 2026-06
 
-// include/menu_util.php, row 444
+// include/menu_util.php, row 449
 "Other slices" => "Andere Rubriken", // ai 2026-06
 
-// include/menu_util.php, row 448
+// include/menu_util.php, row 453
 "Reader Management Slice" => "Leserverwaltungs-Rubrik", // ai 2026-06
 
-// include/menu_util.php, row 450
+// include/menu_util.php, row 455
 "Jump inside control panel" => "Sprung innerhalb der Verwaltung", // ai 2026-06
 
-// include/menu_util.php, row 451
-// include/slice.class.php, row 1618
+// include/menu_util.php, row 456
+// include/slice.class.php, row 1737
 // src/Central/FindingText.php, row 311
 "Links" => "Links", // ai 2026-10
 
-// include/menu_util.php, row 452
+// include/menu_util.php, row 457
 "MySQL Auth (old version)" => "MySQL-Authentifizierung (alte Version)", // ai 2026-06
 
-// include/menu_util.php, row 453
+// include/menu_util.php, row 458
 // src/Module/Poll/Menu.php, row 83
 "Polls" => "Umfragen", // ai 2026-06
 
-// include/menu_util.php, row 474
+// include/menu_util.php, row 479
 "New slice" => "Neue Rubrik",
 
-// include/menu_util.php, row 478
+// include/menu_util.php, row 483
 "Switch module" => "Modul wechseln", // ai 2026-06
 
-// include/menu_util.php, row 612, 623
+// include/menu_util.php, row 617, 628
 "Apply" => "Anwenden", // ai 2026-06
 
-// include/menu_util.php, row 616
+// include/menu_util.php, row 621
 "-- Default for module --" => "-- Standard f\xFCr Modul --", // ai 2026-06
 
-// include/menu_util.php, row 624
+// include/menu_util.php, row 629
 "Switches the admin interface language; the page reloads." => "\xC4ndert die Sprache der Verwaltungsoberfl\xE4che; die Seite wird neu geladen.", // ai 2026-06
 
-// include/menu_util.php, row 629
+// include/menu_util.php, row 634
 "What's working, what isn't \xE2\x80\x94 tell the AA team." => "Was funktioniert, was nicht -- sagen Sie es dem AA-Team.", // ai 2026-06
 
-// include/menu_util.php, row 635
+// include/menu_util.php, row 640
 "Theme" => "Design", // ai 2026-10
 
-// include/menu_util.php, row 637
+// include/menu_util.php, row 642
 "Feedback" => "Feedback", // ai 2026-10
 
-// include/menu_util.php, row 763
-// include/slice.class.php, row 735
+// include/menu_util.php, row 768
+// include/slice.class.php, row 801
 "Reader management" => "Leserverwaltung", // ai 2026-06
 
-// include/menu_util.php, row 775
+// include/menu_util.php, row 780
 "logout" => "abmelden", // ai 2026-06
 
-// include/menu_util.php, row 783
+// include/menu_util.php, row 788
 "Search.." => "Suchen..", // ai 2026-06
 
-// include/menu_util.php, row 862
+// include/menu_util.php, row 867
 "Copyright (C) 2001 the <a href=\"https://www.apc.org\">Association for Progressive Communications (APC)</a>" => "Copyright (C) 2001 <a href=\"https://www.apc.org\">Association for Progressive Communications (APC)</a>", // ai 2026-06
 
-// include/menu_util.php, row 872
+// include/menu_util.php, row 877
 "Collapse / expand menu" => "Men\xFC ein-/ausklappen", // ai 2026-06
 
 // include/metabase.class.php, row 1638
-// src/Import/MappingEditor.php, row 648
 "More" => "Mehr", // ai 2026-06
 
 // include/mlx.php, row 385
@@ -7491,11 +7591,11 @@ return [
 "No ID for MLX" => "Keine ID f\xFCr MLX", // ai 2026-06
 
 // include/modutils.php, row 76, 193
-// include/slicedit.php, row 183
+// include/slicedit.php, row 195
 "URL of .shtml page (often leave blank)" => "URL der .shtml-Seite (Kann leer bleiben)",
 
 // include/modutils.php, row 77, 194
-// include/slicedit.php, row 186
+// include/slicedit.php, row 198
 "Priority (order in slice-menu)" => "Priorit\xE4t (Reihenfolge im Rubriken-Men\xFC)", // ai 2026-06
 
 // include/modutils.php, row 83
@@ -7508,16 +7608,20 @@ return [
 "by" => "von", // ai 2026-06
 
 // include/modutils.php, row 195
-// include/slicedit.php, row 190
+// include/slicedit.php, row 202
 "Used Language File" => "Sprach-Datei",
 
-// include/modutils.php, row 266
+// include/modutils.php, row 254
+// include/slicedit.php, row 354
+"The module was created, but your role in it was not stored." => "",
+
+// include/modutils.php, row 268
 "Select owner" => "Eigent\xFCmer ausw\xE4hlen",
 
-// include/perm_core.php, row 1461, 1491
+// include/perm_core.php, row 1507, 1537
 "Reader Slice" => "Leser-Rubrik", // ai 2026-06
 
-// include/perm_core.php, row 1476, 1493
+// include/perm_core.php, row 1522, 1539
 "Reader Set" => "Lesermenge", // ai 2026-06
 
 // include/profile.class.php, row 356, 366, 375, 384, 393, 402, 410
@@ -7530,7 +7634,7 @@ return [
 "Array returned" => "Array zur\xFCckgegeben", // ai 2026-06
 
 // include/scroller.php, row 87
-// src/Import/DetailPage.php, row 517
+// src/Import/DetailPage.php, row 856
 "Previous" => "Zur\xFCck",
 
 // include/scroller.php, row 306
@@ -7542,26 +7646,26 @@ return [
 // include/scroller.php, row 463
 "&laquo;" => "",
 
-// include/se_users.php, row 80
+// include/se_users.php, row 81
 "deleted user" => "gel\xF6schter Benutzer", // ai 2026-10
 
-// include/se_users.php, row 85
+// include/se_users.php, row 86
 "Reader" => "Leser", // ai 2026-06
 
-// include/se_users.php, row 88
+// include/se_users.php, row 89
 "ReaderGroup" => "Lesergruppe", // ai 2026-06
 
-// include/se_users.php, row 137
+// include/se_users.php, row 139
 "Search user or group" => "Benutzer oder Gruppe suchen",
 
-// include/se_users.php, row 152
+// include/se_users.php, row 154
 // include/um_util.php, row 108
 "Assign new permissions" => "Neue Berechtigungen zuweisen",
 
-// include/se_users.php, row 179
+// include/se_users.php, row 168
 "Try to be more specific." => "Bitte genauer spezifizieren.",
 
-// include/se_users.php, row 196
+// include/se_users.php, row 181
 "More users found. Refine your search." => "Weitere Benutzer gefunden. Grenzen Sie Ihre Suche ein.", // ai 2026-06
 
 // include/searchbar.class.php, row 55
@@ -7697,220 +7801,226 @@ return [
 // include/searchlib.php, row 505
 "Limit" => "Limit", // ai 2026-10
 
-// include/slice.class.php, row 483
+// include/slice.class.php, row 524
 "Error while loading module settings form:" => "Fehler beim Laden des Moduleinstellungs-Formulars:", // ai 2026-06
 
-// include/slice.class.php, row 736
+// include/slice.class.php, row 802
 "Code - Pages" => "Code - Seiten", // ai 2026-06
 
-// include/slice.class.php, row 737
+// include/slice.class.php, row 803
 "Code - Views / Snippets" => "Code - Ansichten / Snippets", // ai 2026-06
 
-// include/slice.class.php, row 738
+// include/slice.class.php, row 804
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "Konstante", // ai 2026-06
 
-// include/slice.class.php, row 739
-// include/transformation.class.php, row 753
+// include/slice.class.php, row 805
+// include/transformation.class.php, row 784
 "Translations" => "\xDCbersetzungen", // ai 2026-06
 
-// include/slice.class.php, row 740
+// include/slice.class.php, row 806
 "Field definitions" => "Felddefinitionen", // ai 2026-06
 
-// include/slice.class.php, row 1024
+// include/slice.class.php, row 1090
 // include/util.php, row 1001
 "Error: Missing Reading Password" => "Fehler: Lesepasswort fehlt", // ai 2026-06
 
-// include/slice.class.php, row 1483
+// include/slice.class.php, row 1404
+"Another site of this AA already answers to the address %1." => "",
+
+// include/slice.class.php, row 1600
 "Spot ID" => "Spot-ID", // ai 2026-06
 
-// include/slice.class.php, row 1483
+// include/slice.class.php, row 1600
 "You can include this spot code in another spot by using {sitespot:%1}" => "Sie k\xF6nnen den Code dieses Spots mit {sitespot:%1} in einen anderen Spot einbinden", // ai 2026-06
 
-// include/slice.class.php, row 1502
+// include/slice.class.php, row 1619
 "Spot name" => "Spot-Name", // ai 2026-06
 
-// include/slice.class.php, row 1646
+// include/slice.class.php, row 1765
 "Jump inside AA control panel" => "Sprung innerhalb der AA-Verwaltung", // ai 2026-06
 
-// include/slice.class.php, row 1671
+// include/slice.class.php, row 1792
 "Polls for AA" => "Umfragen f\xFCr AA", // ai 2026-06
 
-// include/slice.class.php, row 1794
+// include/slice.class.php, row 1915
 "Languages for translation" => "Sprachen f\xFCr die \xDCbersetzung", // ai 2026-06
 
-// include/slice.class.php, row 1794
+// include/slice.class.php, row 1915
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "Geben Sie die Sprachcodes an, in die Inhalte \xFCbersetzt werden sollen - Kleinbuchstaben, zwei Buchstaben - z.B.: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1795
+// include/slice.class.php, row 1916
 "Automatic field creation" => "Automatische Felderstellung", // ai 2026-06
 
-// include/slice.class.php, row 1795
+// include/slice.class.php, row 1916
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Wenn angekreuzt, erlaubt die Rubrik das Speichern von Werten in ein text....*-Feld, auch wenn das entsprechende text....* in der Rubrik nicht definiert ist. Das Feld wird mit dem Feld text............ als Vorlage erstellt.", // ai 2026-06
 
-// include/slice.class.php, row 1796
+// include/slice.class.php, row 1917
 "Fields defined by another slice" => "Von einer anderen Rubrik definierte Felder", // ai 2026-06
 
-// include/slice.class.php, row 1796
+// include/slice.class.php, row 1917
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Sie k\xF6nnen eine spezielle Rubrik f\xFCr die Definition zus\xE4tzlicher Felder verwenden. Tragen Sie hier die ID der Rubrik ein, die die Felder definiert.<br>Kann f\xFCr eine Daten-Rubrik verwendet werden, die Werte f\xFCr benutzererstellte Formulare speichert.", // ai 2026-06
 
-// include/slice.class.php, row 1797
+// include/slice.class.php, row 1918
 "Store item history for N days" => "Artikel-Historie N Tage speichern", // ai 2026-06
 
-// include/slice.class.php, row 1797
+// include/slice.class.php, row 1918
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - Verlaufsprotokoll nicht l\xF6schen (Standard)<br>0 - keine Artikel-Historie speichern (auch keine ITEM_UPD/ITEM_NEW-Ereignisse im Log)<br><em>Zahl</em> - Tage, nach denen die Artikel-Historie gel\xF6scht wird", // ai 2026-06
 
-// include/slice.class.php, row 1798
+// include/slice.class.php, row 1919
 "No pending items" => "Keine wartenden Artikel", // ai 2026-06
 
-// include/slice.class.php, row 1798
+// include/slice.class.php, row 1919
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - Wartend-Ordner in dieser Rubrik komplett deaktivieren (das Feld publish_date verh\xE4lt sich wie ein normales Feld)<br>{aa-expression} - wenn als 1 ausgewertet, wird die Wartend-Pr\xFCfung deaktiviert (f\xFCr Ansicht, Rubrik, {ids...}) (verwenden Sie hier einen {if:{qss:..}, {var:..}, {server:..}-Ausdruck)", // ai 2026-06
 
-// include/slice.class.php, row 1799
+// include/slice.class.php, row 1920
 "No expired items" => "Keine abgelaufenen Artikel", // ai 2026-06
 
-// include/slice.class.php, row 1799
+// include/slice.class.php, row 1920
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - deaktiviert den Ordner f\xFCr abgelaufene Artikel in dieser Rubrik vollst\xE4ndig (das Feld expiry_date verh\xE4lt sich wie ein normales Feld)<br>{aa-expression} - wenn als 1 ausgewertet, wird die Pr\xFCfung des Ablaufdatums deaktiviert (f\xFCr Ansicht, Rubrik, {ids...}) (verwenden Sie hier einen Ausdruck mit {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1864
+// include/slice.class.php, row 1985
+"An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "",
+
+// include/slice.class.php, row 2005
 "Slice with translations" => "Rubrik mit \xDCbersetzungen", // ai 2026-06
 
-// include/slice.class.php, row 1864
+// include/slice.class.php, row 2005
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "die Rubrik, die f\xFCr {tr:text...}-\xDCbersetzungen verwendet wird (in der Rubrik muss nur das Feld headline........ auf '\xDCbersetzung erlauben' gesetzt sein)", // ai 2026-06
 
-// include/slice.class.php, row 1865
+// include/slice.class.php, row 2006
 "Additional aliases" => "Zus\xE4tzliche Aliase", // ai 2026-06
 
-// include/slice.class.php, row 1865
+// include/slice.class.php, row 2006
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "W\xE4hlen Sie das Sitemodul, in dem nach zus\xE4tzlichen {_:...}-Aliasen gesucht werden soll", // ai 2026-06
 
-// include/slice.class.php, row 1866
+// include/slice.class.php, row 2007
 "sitemap.xml alias" => "sitemap.xml-Alias", // ai 2026-06
 
-// include/slice.class.php, row 1866
+// include/slice.class.php, row 2007
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Die sitemap.xml wird aus allen Rubriken (in obiger Reihenfolge) generiert, in denen der angegebene Alias (z.B. _#SMAP_URL) existiert. Der Alias sollte die vollst\xE4ndige URL des Artikels in der jeweiligen Rubrik generieren. F\xFCr private/versteckte Artikel sollte er einen leeren String generieren, damit die URL nicht angezeigt wird.", // ai 2026-06
 
-// include/slice.class.php, row 1867
+// include/slice.class.php, row 2008
 "Permission alias" => "Berechtigungs-Alias", // ai 2026-06
 
-// include/slice.class.php, row 1867
+// include/slice.class.php, row 2008
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Sie k\xF6nnen einen Alias definieren, der f\xFCr alle angezeigten {xid} (=Seiten) gepr\xFCft wird. Wenn der Wert das Wort \"Valid\" ist, wird die Seite angezeigt. Andernfalls wird das Login-Formular (siehe unten) angezeigt. Sie m\xFCssen diese Funktion nat\xFCrlich nicht verwenden und k\xF6nnen es auf die alte Art machen - direkt im Baum des Sitemoduls.", // ai 2026-06
 
-// include/slice.class.php, row 1868
+// include/slice.class.php, row 2009
 "HTML code for \"Login page\"" => "HTML-Code f\xFCr die \"Login-Seite\"", // ai 2026-06
 
-// include/slice.class.php, row 1869
+// include/slice.class.php, row 2010
 // src/Central/FindingText.php, row 434
 "User login databases" => "Datenbanken f\xFCr Benutzeranmeldung", // ai 2026-06
 
-// include/slice.class.php, row 1869
+// include/slice.class.php, row 2010
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "erste in 'Uses slices' aufgef\xFChrte Reader-Management-Rubrik", // ai 2026-06
 
-// include/slice.class.php, row 1869
+// include/slice.class.php, row 2010
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "alle in 'Uses slices' aufgef\xFChrten Reader-Management-Rubriken", // ai 2026-06
 
-// include/slice.class.php, row 1869
+// include/slice.class.php, row 2010
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + alle Reader-Management-Rubriken in AA (altes Verhalten)", // ai 2026-06
 
-// include/slice.class.php, row 1869
+// include/slice.class.php, row 2010
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Die Option 'Erste Reader-Management-Rubrik' wird empfohlen - nur Personen aus dieser Rubrik d\xFCrfen sich auf \xF6ffentlichen Seiten anmelden. Wenn nichts gew\xE4hlt ist, wird die Option \"AA + alle Reader-Management-Rubriken\" verwendet.", // ai 2026-06
 
-// include/slice.class.php, row 1870
+// include/slice.class.php, row 2011
 "Google analytics tracking id" => "Google-Analytics-Tracking-ID", // ai 2026-06
 
-// include/slice.class.php, row 1870
+// include/slice.class.php, row 2011
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Wenn Sie {generate:HEAD} und {generate:FOOT} in Ihrem Sitemodul-Code verwenden, wird der Google-Analytics-Code mit dieser Tracking-ID generiert. Der generierte Code kann sich in Zukunft \xE4ndern, wenn Google das Snippet \xE4ndert.<br>F\xFCr eine Cookie-Einwilligungsleiste f\xFCgen Sie {eucookies} oder {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in die Site ein.", // ai 2026-06
 
-// include/slice.class.php, row 1871
+// include/slice.class.php, row 2012
 "Alternate URL" => "Alternative URL", // ai 2026-06
 
-// include/slice.class.php, row 1871
+// include/slice.class.php, row 2012
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Weitere Domain(s), unter denen die Website erreichbar sein soll, z. B. https://www.example.org. Eine einzige Adresse pro Seite ist SEO-freundlicher - siehe ,,Auf die Haupt-URL umleiten\".", // ai 2026-11
 
-// include/slice.class.php, row 1873
+// include/slice.class.php, row 2014
 "Redirect to the main URL" => "Auf die Haupt-URL umleiten", // ai 2026-11
 
-// include/slice.class.php, row 1873
+// include/slice.class.php, row 2014
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Angekreuzt - ein Besuch \xFCber eine ,,Alternative URL\" wird dauerhaft (301) auf dieselbe Seite unter der URL der Website umgeleitet, sodass jede Seite eine einzige Adresse hat. Die URL der Website muss mit https:// (oder http://) eingetragen sein und eine Adresse sein, die der Webserver nicht auf eine andere umleitet - sonst bewirkt die Umleitung nichts oder l\xE4uft im Kreis. Browser merken sich eine 301-Umleitung; Besucher, die sie schon erhalten haben, werden daher auch nach dem Abw\xE4hlen weiter umgeleitet. Formular\xFCbermittlungen (POST) werden nicht umgeleitet; die www.-Form der Website-URL bleibt dem Webserver \xFCberlassen.", // ai 2026-11
 
-// include/slice.class.php, row 1874
+// include/slice.class.php, row 2015
 "Languages on website" => "Sprachen der Website", // ai 2026-06
 
-// include/slice.class.php, row 1874
+// include/slice.class.php, row 2015
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Listen Sie alle Sprachen auf, f\xFCr die Sie das Sitemodul verwenden m\xF6chten - en, es, cz, ..<br>Bitte <b>tun Sie es</b>, auch wenn Sie nur 1 Sprache verwenden. <br>Es ist notwendig, wenn Sie das Sitemodul auf die neuere Art \xFCber Apache aufrufen m\xF6chten:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 1875
+// include/slice.class.php, row 2016
 "Allowed {xflag} values" => "Erlaubte Werte f\xFCr {xflag}", // ai 2026-11
 
-// include/slice.class.php, row 1875
+// include/slice.class.php, row 2016
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Regul\xE4rer Ausdruck, dem der Teil {xflag} der URL vollst\xE4ndig entsprechen muss (^ oder \$ sind nicht n\xF6tig), sonst antwortet die Seite mit 404. {xflag} sind die Zeichen direkt nach der Sprache und der optionalen Seitennummer {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Er enth\xE4lt nie eine Ziffer oder ,,-\" - diese beenden ihn.<br>Auch die Seiten ohne {xflag} m\xFCssen passen - beenden Sie das Muster mit ? oder f\xFCgen Sie eine leere Alternative hinzu.<br><b>Leer</b> - jeder Wert ohne ,,=\".<br><b>^\$</b> - {xflag} wird nicht verwendet, nur Seiten ohne ihn.<br>Beispiele:<br>[a-z]? - ein Buchstabe oder nichts<br>[tp]? - ,,t\" oder ,,p\" oder nichts<br>(print|pdf)? - eines der aufgef\xFChrten W\xF6rter oder nichts", // ai 2026-11
 
-// include/slice.class.php, row 1876
+// include/slice.class.php, row 2017
 "Allowed {xcat} values" => "Erlaubte Werte f\xFCr {xcat}", // ai 2026-11
 
-// include/slice.class.php, row 1876
+// include/slice.class.php, row 2017
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Regul\xE4rer Ausdruck, dem der Teil {xcat} der URL vollst\xE4ndig entsprechen muss (^ oder \$ sind nicht n\xF6tig), sonst antwortet die Seite mit 404. {xcat} ist alles nach dem ersten ,,-\" im ersten Verzeichnis: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Er darf alles au\xDFer ,,/\" enthalten.<br>Auch die Seiten ohne {xcat} m\xFCssen passen - beenden Sie das Muster mit ? oder f\xFCgen Sie eine leere Alternative hinzu.<br><b>Leer</b> - jeder Wert ohne ,,=\".<br><b>^\$</b> - {xcat} wird nicht verwendet, nur Seiten ohne ihn.<br>Beispiele:<br>[a-z0-9-]* - Kleinbuchstaben, Ziffern und Bindestriche oder nichts<br>([0-9]+)? - eine Zahl oder nichts<br>(bioplyn|kompost)? - eines der aufgef\xFChrten W\xF6rter oder nichts", // ai 2026-11
 
-// include/slice.class.php, row 1877
+// include/slice.class.php, row 2018
 "Check the page path" => "Seitenpfad pr\xFCfen", // ai 2026-11
 
-// include/slice.class.php, row 1877
+// include/slice.class.php, row 2018
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Mit 404 antworten, wenn ein Teil des Pfads ({xseo1}, {xseo2}, ...) kein ver\xF6ffentlichter Artikel ist, sodass /cz/unsinn/ueber-uns nicht die Seite ueber-uns anzeigt. Antwortet mit 404 auch dann, wenn ,,Seite nicht gefunden\" auf ,,Ignorieren\" gesetzt ist.", // ai 2026-11
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 2019
 "Page not Found (404)" => "Seite nicht gefunden (404)", // ai 2026-06
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 2019
 "Do not care" => "Ignorieren", // ai 2026-06
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 2019
 "Send standard 404 page, when {xid} is empty" => "Standard-404-Seite senden, wenn {xid} leer ist", // ai 2026-06
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 2019
 "Send code below" => "Untenstehenden Code senden", // ai 2026-06
 
-// include/slice.class.php, row 1878
+// include/slice.class.php, row 2019
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Wenn die erste Option \"Ignorieren\" gew\xE4hlt ist (altes Verhalten), m\xFCssen Sie ein leeres {xid} in Ihrem Sitemodul selbst pr\xFCfen", // ai 2026-06
 
-// include/slice.class.php, row 1879
+// include/slice.class.php, row 2020
 "HTML code for \"Page not Found\" (404)" => "HTML-Code f\xFCr \"Seite nicht gefunden\" (404)", // ai 2026-06
 
-// include/slice.class.php, row 1881
+// include/slice.class.php, row 2022
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Ja - die Ansichten aller Rubriken, die diese Website verwendet, funktionieren nur innerhalb von Seiten und anderen Vorlagen ({view:...}, {view.php?...}); ihre eigenen Adressen (view.php?vid=..., jsview.php?vid=...) zeigen nichts und antworten mit 404. Pr\xFCfen Sie zuerst, dass keine Seite eine Ansicht \xFCber ihre Adresse l\xE4dt (AJAX, Lazy Loading, ein Include in einer .shtml-Seite) und dass kein RSS- oder anderer Feed eine Ansicht ist. Ein abgewiesener Aufruf wird in der Statuspr\xFCfung aufgef\xFChrt.", // ai 2026-11
 
-// include/slice.class.php, row 1883
+// include/slice.class.php, row 2024
 "Publish in the app store" => "Im App-Store ver\xF6ffentlichen", // ai 2026-10
 
-// include/slice.class.php, row 1883
+// include/slice.class.php, row 2024
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Jedes AA kann dann diese Website mit den Rubriken und Alerts installieren, die sie verwendet - deren Vorlagen, Felder und Ansichten, nie die Artikel. Konstantengruppen anderer Rubriken m\xFCssen ebenfalls zu einer ver\xF6ffentlichten Website geh\xF6ren.", // ai 2026-10
 
-// include/slice.class.php, row 1884
+// include/slice.class.php, row 2025
 "App description" => "App-Beschreibung", // ai 2026-10
 
-// include/slice.class.php, row 1884
+// include/slice.class.php, row 2025
 "What the app does, for the list of the app store." => "Was die App macht, f\xFCr die Liste im App-Store.", // ai 2026-10
 
-// include/slice.class.php, row 1885
+// include/slice.class.php, row 2026
 "App version" => "App-Version", // ai 2026-10
 
-// include/slice.class.php, row 1885
+// include/slice.class.php, row 2026
 "Like 1.2.0." => "Zum Beispiel 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 1887
+// include/slice.class.php, row 2028
 "Published modules" => "Ver\xF6ffentlichte Module", // ai 2026-10
 
-// include/slice.class.php, row 1896
+// include/slice.class.php, row 2037
 "Page address (URL)" => "Seitenadresse (URL)", // ai 2026-11
 
-// include/slice.class.php, row 1897
+// include/slice.class.php, row 2038
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} ist eine Zahl, {xflag} die Buchstaben danach, {xcat} alles nach dem ersten ,,-\" - alle drei sind optional. {xlang} kann entfallen, wenn ,,Sprachen der Website\" eingestellt sind.<br>Zum Beispiel /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 1923
+// include/slice.class.php, row 2064
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Die App-Version hat h\xF6chstens 32 Buchstaben, Ziffern und . + - (z. B. 1.2.0), die Beschreibung h\xF6chstens %1 Zeichen.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -7920,32 +8030,32 @@ return [
 "All categories" => "Alle Kategorien", // ai 2026-06
 
 // include/sliceadd.php, row 38
-// include/slicedit.php, row 151
+// include/slicedit.php, row 155
 "You do not have permissions to add slice" => "Sie haben keine Berechtigung, Rubriken hinzuzuf\xFCgen",
 
-// include/sliceadd.php, row 57
+// include/sliceadd.php, row 59
 "To create the new Slice, please choose a template.\n"
    ."        The new slice will inherit the template's default fields.  \n"
    ."        You can also choose a non-template slice to base the new slice on, \n"
    ."        if it has the fields you want."
  => "Bitte eine Vorlage ausw\xE4hlen, um eine neue Rubrik einzurichten. Die neue Rubrik enth\xE4lt die Vorgabe-Felder der Vorlage. Sie k\xF6nnen auch eine existierende Rubrik kopieren, wenn sie die gew\xFCnschten Felder enth\xE4lt.",
 
-// include/sliceadd.php, row 75
+// include/sliceadd.php, row 77
 "No templates" => "Keine Vorlagen",
 
-// include/sliceadd.php, row 89
+// include/sliceadd.php, row 91
 "No slices" => "Keine Rubriken",
 
-// include/sliceadd.php, row 93
+// include/sliceadd.php, row 95
 "Copy Views" => "Ansichten kopieren", // ai 2026-06
 
-// include/sliceadd.php, row 94
+// include/sliceadd.php, row 96
 "Categories/Constants" => "Kategorien/Konstanten", // ai 2026-06
 
-// include/sliceadd.php, row 95
+// include/sliceadd.php, row 97
 "Share with Template" => "Mit Vorlage teilen", // ai 2026-06
 
-// include/sliceadd.php, row 96
+// include/sliceadd.php, row 98
 "Copy from Template" => "Aus Vorlage kopieren", // ai 2026-06
 
 // include/slicedit.php, row 57
@@ -7957,25 +8067,31 @@ return [
 // include/slicedit.php, row 86
 "Error mailing" => "Fehler beim E-Mail-Versand", // ai 2026-06
 
-// include/slicedit.php, row 157
+// include/slicedit.php, row 146
+"Module not found." => "Modul nicht gefunden.", // ai 2026-06
+
+// include/slicedit.php, row 159
+"You may copy only a slice marked as a template or one you administer." => "",
+
+// include/slicedit.php, row 169
 "The settings and the other fields of this page were not saved." => "Die Einstellungen und die \xFCbrigen Felder dieser Seite wurden nicht gespeichert.", // ai 2026-10
 
-// include/slicedit.php, row 185
+// include/slicedit.php, row 197
 "Upload URL" => "Upload-URL", // ai 2026-06
 
-// include/slicedit.php, row 194
+// include/slicedit.php, row 206
 "Language Control Slice" => "Rubrik zur \xDCbersetzungsverwaltung", // ai 2026-06
 
-// include/slicedit.php, row 203
+// include/slicedit.php, row 215
 "This File Manager Directory is already used by another slice." => "Dieses Dateimanager-Verzeichnis wird bereits von einer anderen Rubrik verwendet.", // ai 2026-06
 
-// include/slicedit.php, row 347
+// include/slicedit.php, row 361
 "Error when copying constants." => "Fehler beim Kopieren der Konstanten.", // ai 2026-06
 
-// include/slicedit.php, row 358
+// include/slicedit.php, row 372
 "Error when copying views." => "Fehler beim Kopieren der Ansichten.", // ai 2026-06
 
-// include/slicedit.php, row 366
+// include/slicedit.php, row 381
 "Internal error when changing user role." => "Interner Fehler beim \xC4ndern der Benutzerrolle.", // ai 2026-06
 
 // include/statestore.php, row 1146
@@ -7999,215 +8115,215 @@ return [
 // include/stringexpand.php, row 941
 "Jabber Online Status Indicator" => "Jabber-Online-Status-Anzeige", // ai 2026-06
 
-// include/stringexpand.php, row 5515
+// include/stringexpand.php, row 5535
 "save changes" => "\xC4nderungen speichern", // ai 2026-06
 
-// include/stringexpand.php, row 5734
+// include/stringexpand.php, row 5754
 "No item ID" => "Keine Artikel-ID", // ai 2026-06
 
-// include/stringexpand.php, row 5741
+// include/stringexpand.php, row 5761
 "No transformations" => "Keine Transformationen", // ai 2026-06
 
-// include/stringexpand.php, row 5755
+// include/stringexpand.php, row 5775
 "No slice for item" => "Keine Rubrik f\xFCr den Artikel", // ai 2026-06
 
-// include/stringexpand.php, row 5756
+// include/stringexpand.php, row 5776
 "No current slice(s)" => "Keine aktuelle(n) Rubrik(en)", // ai 2026-06
 
-// include/stringexpand.php, row 5757
+// include/stringexpand.php, row 5777
 "Item slice is not in list of allowed slices" => "Die Rubrik des Artikels ist nicht in der Liste der erlaubten Rubriken", // ai 2026-06
 
-// include/stringexpand.php, row 5762
+// include/stringexpand.php, row 5782
 "No permit_anonymous_edit permission for the slice" => "Keine permit_anonymous_edit-Berechtigung f\xFCr die Rubrik", // ai 2026-06
 
-// include/stringexpand.php, row 6157
+// include/stringexpand.php, row 6177
 "No dictionaries specified for {dictionary}" => "Keine W\xF6rterb\xFCcher f\xFCr {dictionary} angegeben", // ai 2026-06
 
-// include/stringexpand.php, row 6287
+// include/stringexpand.php, row 6307
 "No module for dictionary slice" => "Kein Modul f\xFCr die W\xF6rterbuch-Rubrik", // ai 2026-06
 
-// include/stringexpand.php, row 8226
+// include/stringexpand.php, row 8246
 "version" => "Version", // ai 2026-06
 
-// include/stringexpand.php, row 8414
+// include/stringexpand.php, row 8434
 "show" => "anzeigen", // ai 2026-06
 
-// include/stringexpand.php, row 8415
+// include/stringexpand.php, row 8435
 "hide" => "ausblenden", // ai 2026-06
 
-// include/stringexpand.php, row 8416
+// include/stringexpand.php, row 8436
 "loading" => "wird geladen", // ai 2026-06
 
-// include/stringexpand.php, row 9567
+// include/stringexpand.php, row 9599
 "E-mail confirmed." => "E-Mail best\xE4tigt.", // ai 2026-06
 
-// include/stringexpand.php, row 9576
+// include/stringexpand.php, row 9609
 "E-mail unsubscribed" => "E-Mail abgemeldet", // ai 2026-06
 
-// include/stringexpand.php, row 10317
+// include/stringexpand.php, row 10350
 "Forgot your password? Fill in your email." => "Passwort vergessen? Geben Sie Ihre E-Mail-Adresse ein.", // ai 2026-06
 
-// include/stringexpand.php, row 10319
+// include/stringexpand.php, row 10352
 // src/Central/FindingText.php, row 457
 "e-mail" => "E-Mail", // ai 2026-06
 
-// include/stringexpand.php, row 10337, 10341
+// include/stringexpand.php, row 10370, 10374
 "Unable to find user - please check if it has been misspelled." => "Benutzer nicht gefunden - bitte pr\xFCfen Sie die Schreibweise.", // ai 2026-06
 
-// include/stringexpand.php, row 10355
+// include/stringexpand.php, row 10388
 "Password link" => "Passwort-Link", // ai 2026-06
 
-// include/stringexpand.php, row 10356
+// include/stringexpand.php, row 10389
 "Password change url parameter" => "URL-Parameter f\xFCr die Passwort\xE4nderung", // ai 2026-06
 
-// include/stringexpand.php, row 10368
+// include/stringexpand.php, row 10401
 "Password change" => "Passwort\xE4nderung", // ai 2026-06
 
-// include/stringexpand.php, row 10369
+// include/stringexpand.php, row 10402
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Um das Passwort zu \xE4ndern, besuchen Sie bitte folgende Adresse:<br>%1<br>Die \xC4nderung ist zwei Stunden lang m\xF6glich - danach l\xE4uft der Schl\xFCssel ab und Sie m\xFCssen einen neuen anfordern.", // ai 2026-06
 
-// include/stringexpand.php, row 10378
+// include/stringexpand.php, row 10411
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "Eine E-Mail mit dem Schl\xFCssel zur Passwort\xE4nderung wurde soeben an folgende E-Mail-Adresse gesendet: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10389, 10418
+// include/stringexpand.php, row 10422, 10451
 "Bad or expired key." => "Ung\xFCltiger oder abgelaufener Schl\xFCssel.", // ai 2026-06
 
-// include/stringexpand.php, row 10394
+// include/stringexpand.php, row 10427
 "Fill in the new password" => "Geben Sie das neue Passwort ein", // ai 2026-06
 
-// include/stringexpand.php, row 10396
+// include/stringexpand.php, row 10429
 "New password" => "Neues Passwort", // ai 2026-06
 
-// include/stringexpand.php, row 10397
+// include/stringexpand.php, row 10430
 "Retype New Password" => "Neues Passwort wiederholen", // ai 2026-06
 
-// include/stringexpand.php, row 10421
+// include/stringexpand.php, row 10454
 "Passwords do not match - please try again." => "Die Passw\xF6rter stimmen nicht \xFCberein - bitte versuchen Sie es erneut.", // ai 2026-06
 
-// include/stringexpand.php, row 10424
+// include/stringexpand.php, row 10457
 "The password must be at least 6 characters long." => "Das Passwort muss mindestens 6 Zeichen lang sein.", // ai 2026-06
 
-// include/stringexpand.php, row 10430
+// include/stringexpand.php, row 10463
 "Password changed." => "Passwort ge\xE4ndert.", // ai 2026-06
 
-// include/stringexpand.php, row 10432
+// include/stringexpand.php, row 10465
 "An error occurred during password change - please contact: %1." => "Bei der Passwort\xE4nderung ist ein Fehler aufgetreten - bitte wenden Sie sich an: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11595, 11618
+// include/stringexpand.php, row 11628, 11651
 "Are you sure you want to permanently DELETE this record?" => "Sind Sie sicher, dass Sie diesen Datensatz endg\xFCltig L\xD6SCHEN wollen?", // ai 2026-06
 
-// include/stringexpand.php, row 11601, 11604, 11624, 11627
+// include/stringexpand.php, row 11634, 11637, 11657, 11660
 // src/Widget/RimWidget.php, row 270
 "edit" => "bearbeiten", // ai 2026-06
 
-// include/stringexpand.php, row 11607, 11630
+// include/stringexpand.php, row 11640, 11663
 "back" => "zur\xFCck", // ai 2026-06
 
-// include/stringexpand.php, row 11610, 11633
+// include/stringexpand.php, row 11643, 11666
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "Dateien hier ablegen oder zum Hochladen klicken", // ai 2026-06
 
-// include/transformation.class.php, row 160
+// include/transformation.class.php, row 185
 "Fill by value" => "Mit Wert f\xFCllen", // ai 2026-06
 
-// include/transformation.class.php, row 168
+// include/transformation.class.php, row 193
 "Returns single value (not multivalue) which is created as result of AA expression specified in Expression. You can use any AA expressions like {ifset:{_#HEADLINE}:...}, ..." => "Gibt einen einzelnen Wert (keinen Mehrfachwert) zur\xFCck, der als Ergebnis des im Feld Ausdruck angegebenen AA-Ausdrucks erzeugt wird. Sie k\xF6nnen beliebige AA-Ausdr\xFCcke verwenden, wie {ifset:{_#HEADLINE}:...}, ...", // ai 2026-06
 
-// include/transformation.class.php, row 195, 457, 551
+// include/transformation.class.php, row 220, 488, 582
 "As for other values of this field" => "Wie bei den anderen Werten dieses Feldes", // ai 2026-06
 
-// include/transformation.class.php, row 204, 390, 466, 561, 750
+// include/transformation.class.php, row 229, 421, 497, 592, 781
 "Mark as" => "Markieren als", // ai 2026-06
 
-// include/transformation.class.php, row 207, 275, 469
+// include/transformation.class.php, row 232, 306, 500
 "New content" => "Neuer Inhalt", // ai 2026-06
 
-// include/transformation.class.php, row 212, 474, 569
+// include/transformation.class.php, row 237, 505, 600
 "You can use also aliases, so the content \"&lt;i&gt;{abstract........}&lt;/i&gt;&lt;br&gt;{full_text......1}\" is perfectly OK" => "Sie k\xF6nnen auch Aliase verwenden, der Inhalt \"&lt;i&gt;{abstract........}&lt;/i&gt;&lt;br&gt;{full_text......1}\" ist also v\xF6llig in Ordnung", // ai 2026-06
 
-// include/transformation.class.php, row 238
+// include/transformation.class.php, row 269
 "Fill by exact values" => "Mit exakten Werten f\xFCllen", // ai 2026-06
 
-// include/transformation.class.php, row 246
+// include/transformation.class.php, row 277
 "Returns values exactly as specified (no evaluation, ...)" => "Gibt die Werte genau wie angegeben zur\xFCck (keine Auswertung, ...)", // ai 2026-06
 
-// include/transformation.class.php, row 275
+// include/transformation.class.php, row 306
 "Exact value only - no AA expressions" => "Nur exakter Wert - keine AA-Ausdr\xFCcke", // ai 2026-06
 
-// include/transformation.class.php, row 296
+// include/transformation.class.php, row 327
 "Recompute field" => "Feld neu berechnen", // ai 2026-06
 
-// include/transformation.class.php, row 304
+// include/transformation.class.php, row 335
 "Just recomputes field as specified in the field setting. Works just for Computed fields, of course. No parameters needed. If the Silent is not checked, all the computed fields are recomputed (just like with other transformations)" => "Berechnet das Feld lediglich neu, wie in der Feldeinstellung angegeben. Funktioniert nat\xFCrlich nur f\xFCr berechnete Felder. Keine Parameter n\xF6tig. Wenn Silent nicht angekreuzt ist, werden alle berechneten Felder neu berechnet (wie bei den anderen Transformationen)", // ai 2026-06
 
-// include/transformation.class.php, row 351
+// include/transformation.class.php, row 382
 "Set HTML/Plain-text flag" => "HTML/Klartext-Kennzeichen setzen", // ai 2026-06
 
-// include/transformation.class.php, row 359
+// include/transformation.class.php, row 390
 "Changes the HTML or Plain-text flag for the field." => "\xC4ndert das HTML- bzw. Nur-Text-Kennzeichen des Feldes.", // ai 2026-06
 
-// include/transformation.class.php, row 421
+// include/transformation.class.php, row 452
 "Add value to field" => "Wert zum Feld hinzuf\xFCgen", // ai 2026-06
 
-// include/transformation.class.php, row 429
+// include/transformation.class.php, row 460
 "Add new value to current content of field, so the field becomes multivalue.<br>You can use any AA expressions like {ifset:{_#HEADLINE}:...}, ... for new value." => "F\xFCgt dem aktuellen Feldinhalt einen neuen Wert hinzu, sodass das Feld mehrwertig wird.<br>F\xFCr den neuen Wert k\xF6nnen Sie beliebige AA-Ausdr\xFCcke wie {ifset:{_#HEADLINE}:...}, ... verwenden.", // ai 2026-06
 
-// include/transformation.class.php, row 506
+// include/transformation.class.php, row 537
 "Divide the text to multiple values (also for multilingual values)" => "Text in mehrere Werte aufteilen (auch f\xFCr mehrsprachige Werte)", // ai 2026-06
 
-// include/transformation.class.php, row 514
+// include/transformation.class.php, row 545
 "Parses the input text and looks for the delimiter. Separates the parts and stores them as multiple values to destination field" => "Analysiert den Eingabetext und sucht nach dem Trennzeichen. Trennt die Teile und speichert sie als mehrere Werte im Zielfeld", // ai 2026-06
 
-// include/transformation.class.php, row 564
+// include/transformation.class.php, row 595
 "Source text" => "Ausgangstext", // ai 2026-06
 
-// include/transformation.class.php, row 578
+// include/transformation.class.php, row 609
 "use simple delimiter like | or longer like ---ENDTEXT---<br>use AA_LANG constant in delimiter to parse multilingual values like:   delimiter: |AA_LANG|   for Source text: |cz|text jedna|de|Ein text|en|text one" => "Verwenden Sie ein einfaches Trennzeichen wie | oder ein l\xE4ngeres wie ---ENDTEXT---<br>Verwenden Sie die Konstante AA_LANG im Trennzeichen, um mehrsprachige Werte zu verarbeiten, z. B.:   Trennzeichen: |AA_LANG|   f\xFCr Ausgangstext: |cz|text jedna|de|Ein text|en|text one", // ai 2026-06
 
-// include/transformation.class.php, row 670
+// include/transformation.class.php, row 701
 "Translates one value after other according to translation table. The result is multivalue, since each value of multivalue field is translated separately." => "\xDCbersetzt einen Wert nach dem anderen gem\xE4\xDF der \xDCbersetzungstabelle. Das Ergebnis ist mehrwertig, da jeder Wert eines mehrwertigen Feldes separat \xFCbersetzt wird.", // ai 2026-06
 
-// include/transformation.class.php, row 682
+// include/transformation.class.php, row 713
 "No translations specified." => "Keine \xDCbersetzungen angegeben.", // ai 2026-06
 
-// include/transformation.class.php, row 741
-// src/Import/DetailPage.php, row 419, 790
+// include/transformation.class.php, row 772
+// src/Import/DetailPage.php, row 747, 1116
 "Unchanged" => "Unver\xE4ndert", // ai 2026-06
 
-// include/transformation.class.php, row 758
+// include/transformation.class.php, row 789
 "Each translation on new line, translations separated by colon : (escape character for colon is #:).<br>You can use also aliases in the translation. There is also special alias _#0, which contain matching text - following translation is perfectly OK:<br><code> Bio:&lt;img src=\"_#0.jpg\"&gt; ({publish_date....})</code><br>You can also use Regular Expressions - in such case the line would be \"<code>:regexp:<regular expression>:<output></code>\". You can use _#0 alias in <output>, which contains whole matching text.<br>Sometimes you want to remove specific value. In such case use <code>AA_NULL</code> text as translated text:<br> <code>Bio:AA_NULL</code><br>You may want also create more than one value from a value. Then separate the values by colon:<br> <code>Bio:Environment:Ecology</code> (\"Bio\" is replaced by two values). You can use any number of values here." => "Jede \xDCbersetzung in einer eigenen Zeile, \xDCbersetzungen durch Doppelpunkt : getrennt (Escape-Zeichen f\xFCr den Doppelpunkt ist #:).<br>Sie k\xF6nnen in der \xDCbersetzung auch Aliase verwenden. Es gibt zudem den speziellen Alias _#0, der den gefundenen Text enth\xE4lt - folgende \xDCbersetzung ist v\xF6llig in Ordnung:<br><code> Bio:&lt;img src=\"_#0.jpg\"&gt; ({publish_date....})</code><br>Sie k\xF6nnen auch regul\xE4re Ausdr\xFCcke verwenden - in diesem Fall lautet die Zeile \"<code>:regexp:<regular expression>:<output></code>\". In <output> k\xF6nnen Sie den Alias _#0 verwenden, der den gesamten gefundenen Text enth\xE4lt.<br>Manchmal m\xF6chten Sie einen bestimmten Wert entfernen. Verwenden Sie in diesem Fall den Text <code>AA_NULL</code> als \xDCbersetzung:<br> <code>Bio:AA_NULL</code><br>Sie k\xF6nnen aus einem Wert auch mehrere Werte erzeugen. Trennen Sie die Werte dann durch Doppelpunkt:<br> <code>Bio:Environment:Ecology</code> (\"Bio\" wird durch zwei Werte ersetzt). Sie k\xF6nnen hier beliebig viele Werte verwenden.", // ai 2026-06
 
-// include/transformation.class.php, row 785
+// include/transformation.class.php, row 816
 "Search and Replace" => "Suchen und Ersetzen", // ai 2026-06
 
-// include/transformation.class.php, row 793
+// include/transformation.class.php, row 824
 "Search the content of text and replaces it with another text. No other transformations/unaliasing are applied - just basic search and replace." => "Durchsucht den Textinhalt und ersetzt ihn durch einen anderen Text. Es werden keine weiteren Transformationen/Alias-Aufl\xF6sungen angewendet - nur einfaches Suchen und Ersetzen.", // ai 2026-06
 
-// include/transformation.class.php, row 804, 877
+// include/transformation.class.php, row 835, 908
 "No searchstring specified." => "Kein Suchbegriff angegeben.", // ai 2026-06
 
-// include/transformation.class.php, row 831, 912
+// include/transformation.class.php, row 862, 943
 "Replace" => "Ersetzen", // ai 2026-06
 
-// include/transformation.class.php, row 858
+// include/transformation.class.php, row 889
 "Regular Expressions Search and Replace" => "Suchen und Ersetzen mit regul\xE4ren Ausdr\xFCcken", // ai 2026-06
 
-// include/transformation.class.php, row 866
+// include/transformation.class.php, row 897
 "Search the content of text and replaces it with another text using regular expressions. The aliases are unaliased in resulting string.<br>Example:<br> - Search: ^.*x=([0-9]*)\$<br> - Replace: {item:\$1:_#SEO_URL_}<br> - Unalias: Yes<br>Result: replaces all old-form links in the URL field from the new ones <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)" => "Durchsucht den Textinhalt und ersetzt ihn mithilfe regul\xE4rer Ausdr\xFCcke durch einen anderen Text. Die Aliase im Ergebnis-String werden aufgel\xF6st.<br>Beispiel:<br> - Suchen: ^.*x=([0-9]*)\$<br> - Ersetzen: {item:\$1:_#SEO_URL_}<br> - Aliase aufl\xF6sen: Ja<br>Ergebnis: ersetzt alle Links in alter Form im URL-Feld durch die neuen <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)", // ai 2026-06
 
-// include/transformation.class.php, row 913
+// include/transformation.class.php, row 944
 "Unalias" => "Aliase aufl\xF6sen", // ai 2026-06
 
-// include/transformation.class.php, row 913
+// include/transformation.class.php, row 944
 "perform unaliasing on result strings" => "Aliase in den Ergebnis-Strings aufl\xF6sen", // ai 2026-06
 
-// include/transformation.class.php, row 936, 977
+// include/transformation.class.php, row 972, 1013
 "Copy field" => "Feld kopieren", // ai 2026-06
 
-// include/transformation.class.php, row 944, 981
+// include/transformation.class.php, row 980, 1017
 "Selected field will be copied to the \"Field\" (including multivalues)" => "Das ausgew\xE4hlte Feld wird in das \"Feld\" kopiert (einschlie\xDFlich Mehrfachwerten)", // ai 2026-06
 
-// include/transformation.class.php, row 956
+// include/transformation.class.php, row 992
 "Source or destination field is not specified." => "Quell- oder Zielfeld ist nicht angegeben.", // ai 2026-06
 
 // include/um_gedit.php, row 44
@@ -9826,60 +9942,55 @@ return [
 // src/IO/Grabber/AARSS.php, row 126
 "Grabs data from generic RSS or AA RSS (used for item exchange between different AA installations)" => "Liest Daten aus generischem RSS oder AA RSS (f\xFCr den Artikelaustausch zwischen verschiedenen AA-Installationen)", // ai 2026-06
 
-// src/IO/Grabber/CSV.php, row 67
+// src/IO/Grabber/CSV.php, row 69
 "CSV" => "",
 
-// src/IO/Grabber/CSV.php, row 76
+// src/IO/Grabber/CSV.php, row 78
 "Import data from CSV (Comma Separated Values) format" => "Importiert Daten im CSV-Format (Comma Separated Values)", // ai 2026-06
 
-// src/IO/Grabber/CSV.php, row 94
+// src/IO/Grabber/CSV.php, row 96
 // src/IO/Grabber/JsonLD.php, row 104
 // src/IO/Grabber/XML.php, row 110
-// src/Import/Source/CsvurlSource.php, row 54
+// src/Import/Source/CsvurlSource.php, row 61
 "URL of the file" => "URL der Datei", // ai 2026-06
 
-// src/IO/Grabber/CSV.php, row 95
+// src/IO/Grabber/CSV.php, row 97
 // src/IO/Grabber/XML.php, row 112
 "use direct text instead of file" => "direkten Text statt einer Datei verwenden", // ai 2026-06
 
-// src/IO/Grabber/CSV.php, row 96
+// src/IO/Grabber/CSV.php, row 98
+// src/Import/Source/CsvurlSource.php, row 74
 "Delimiter of fields" => "Feldtrennzeichen", // ai 2026-06
 
-// src/IO/Grabber/CSV.php, row 99
+// src/IO/Grabber/CSV.php, row 101
 "comma" => "Komma", // ai 2026-12
 
-// src/IO/Grabber/CSV.php, row 100
+// src/IO/Grabber/CSV.php, row 102
 "semicolon" => "Semikolon", // ai 2026-12
 
-// src/IO/Grabber/CSV.php, row 101
+// src/IO/Grabber/CSV.php, row 103
 "tab character" => "Tabulatorzeichen", // ai 2026-12
 
-// src/IO/Grabber/CSV.php, row 102
+// src/IO/Grabber/CSV.php, row 104
 "vertical bar" => "senkrechter Strich", // ai 2026-12
 
-// src/IO/Grabber/CSV.php, row 103
+// src/IO/Grabber/CSV.php, row 105
 "tilde" => "Tilde", // ai 2026-12
 
-// src/IO/Grabber/CSV.php, row 104
+// src/IO/Grabber/CSV.php, row 106
 "another character" => "anderes Zeichen", // ai 2026-12
 
-// src/IO/Grabber/CSV.php, row 107
+// src/IO/Grabber/CSV.php, row 109
 "Enclosure" => "Texttrenner (enclosure)", // ai 2026-06
 
-// src/IO/Grabber/CSV.php, row 109
+// src/IO/Grabber/CSV.php, row 111
 "double quote" => "doppeltes Anf\xFChrungszeichen", // ai 2026-12
 
-// src/IO/Grabber/CSV.php, row 109
+// src/IO/Grabber/CSV.php, row 111
 "single quote" => "einfaches Anf\xFChrungszeichen", // ai 2026-12
 
-// src/IO/Grabber/CSV.php, row 111
+// src/IO/Grabber/CSV.php, row 113
 "Use first row as field names" => "Erste Zeile als Feldnamen verwenden", // ai 2026-06
-
-// src/IO/Grabber/CTK.php, row 51
-"CTK - xml import" => "CTK - XML-Import", // ai 2026-06
-
-// src/IO/Grabber/CTK.php, row 59
-"Process import xml file exported from CTK" => "Verarbeitet die aus CTK exportierte XML-Importdatei", // ai 2026-06
 
 // src/IO/Grabber/CtkNewsML.php, row 30
 "\xC4\x8CTK news (NewsML)" => "CTK-Nachrichten (NewsML)", // ai 2026-12
@@ -10039,117 +10150,149 @@ return [
 // src/IO/OnPageChanger.php, row 55
 "No permission - no user is authenticated. Try to relogin, please." => "Keine Berechtigung - kein Benutzer angemeldet. Bitte melden Sie sich erneut an.", // ai 2026-06
 
-// src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 593
+// src/Import/Definition.php, row 96
+// src/Import/DetailConfig.php, row 831
 "Key fields" => "Schl\xFCsselfelder", // ai 2026-10
 
-// src/Import/Definition.php, row 94
-// src/Import/DetailConfig.php, row 595
+// src/Import/Definition.php, row 97
+// src/Import/DetailConfig.php, row 833
 "Store mode" => "Speichermodus", // ai 2026-10
 
-// src/Import/Definition.php, row 95
-// src/Import/DetailConfig.php, row 596
+// src/Import/Definition.php, row 98
+// src/Import/DetailConfig.php, row 834
 "Validation" => "Validierung", // ai 2026-10
 
-// src/Import/Definition.php, row 96
-// src/Import/DetailConfig.php, row 597
+// src/Import/Definition.php, row 99
+// src/Import/DetailConfig.php, row 835
 "After a stream" => "Nach einem Stream", // ai 2026-10
 
-// src/Import/Definition.php, row 98
-// src/Optimize/CheckImports.php, row 225
+// src/Import/Definition.php, row 101
 "Enabled" => "Aktiviert", // ai 2026-10
 
-// src/Import/Definition.php, row 99
+// src/Import/Definition.php, row 102
 "Mapping edited" => "Zuordnung bearbeitet", // ai 2026-12
 
-// src/Import/Definition.php, row 100
-// src/Import/DetailConfig.php, row 594
+// src/Import/Definition.php, row 103
+// src/Import/DetailConfig.php, row 832
 "Key looks in" => "Schl\xFCssel sucht in", // ai 2026-12
 
-// src/Import/Definition.php, row 120
-"The source is changed in the import detail." => "Die Quelle wird im Import-Detail ge\xE4ndert.", // ai 2026-10
-
-// src/Import/Definition.php, row 136
+// src/Import/Definition.php, row 135
 "The slice has no import yet." => "Die Rubrik hat noch keinen Import.", // ai 2026-10
 
-// src/Import/Definition.php, row 142, 171
-"Next plan" => "N\xE4chster Lauf", // ai 2026-10
+// src/Import/Definition.php, row 141, 171
+"Where the data come from" => "",
 
-// src/Import/Definition.php, row 378
-// src/Import/DetailPage.php, row 856, 862
-"Not planned" => "Nicht geplant", // ai 2026-10
+// src/Import/Definition.php, row 141, 173
+// src/Import/DetailPage.php, row 732, 740
+"Runs" => "L\xE4ufe", // ai 2026-10
 
-// src/Import/Definition.php, row 381
+// src/Import/Definition.php, row 141, 174
+"Starts" => "",
+
+// src/Import/Definition.php, row 170
+"into the slice %1" => "",
+
+// src/Import/Definition.php, row 198
+"When a file is uploaded" => "",
+
+// src/Import/Definition.php, row 200
+// src/Import/DetailPage.php, row 625
+"Upload a file" => "",
+
+// src/Import/Definition.php, row 211
+// src/Import/DetailConfig.php, row 374
+// src/Import/DetailPage.php, row 602
+"This source is not available." => "",
+
+// src/Import/Definition.php, row 214
+"you upload the file; each upload is imported" => "",
+
+// src/Import/Definition.php, row 214
+"read again at every run" => "",
+
+// src/Import/Definition.php, row 222
+"Resolve it in the detail" => "",
+
+// src/Import/Definition.php, row 421
+"Runs only by hand." => "L\xE4uft nur von Hand.", // ai 2026-10
+
+// src/Import/Definition.php, row 424
 "Not planned - no task starts it" => "Nicht geplant - keine Aufgabe startet ihn", // ai 2026-10
 
-// src/Import/Definition.php, row 434
-"The import needs a name." => "Der Import braucht einen Namen.", // ai 2026-10
-
-// src/Import/Definition.php, row 438
-"The name of an import may not contain a colon (:) or look like an id." => "Der Name eines Imports darf keinen Doppelpunkt (:) enthalten und nicht wie eine ID aussehen.", // ai 2026-10
-
-// src/Import/Definition.php, row 441
-"Another import of the slice has this name." => "Ein anderer Import der Rubrik hat diesen Namen.", // ai 2026-10
-
-// src/Import/Definition.php, row 449
+// src/Import/Definition.php, row 496
 "Change the source in the import detail." => "\xC4ndern Sie die Quelle im Detail des Imports.", // ai 2026-10
 
-// src/Import/Definition.php, row 457
-// src/Import/DetailPage.php, row 659
+// src/Import/Definition.php, row 504
+// src/Import/DetailPage.php, row 1012
 "Imports cannot run here: their database tables (object_text, toexecute) do not support transactions (InnoDB)." => "Importe k\xF6nnen hier nicht laufen: ihre Datenbanktabellen (object_text, toexecute) unterst\xFCtzen keine Transaktionen (InnoDB).", // ai 2026-10
 
-// src/Import/Definition.php, row 466
+// src/Import/Definition.php, row 513
 "The mapping of the import is not valid." => "Die Zuordnung des Imports ist ung\xFCltig.", // ai 2026-10
 
-// src/Import/Definition.php, row 488
+// src/Import/Definition.php, row 530
+"The import needs a name." => "Der Import braucht einen Namen.", // ai 2026-10
+
+// src/Import/Definition.php, row 534
+"The name of an import may not contain an emoji or another character outside the basic set." => "",
+
+// src/Import/Definition.php, row 538
+"The name of an import may not contain a colon (:) or look like an id." => "Der Name eines Imports darf keinen Doppelpunkt (:) enthalten und nicht wie eine ID aussehen.", // ai 2026-10
+
+// src/Import/Definition.php, row 541
+"Another import of the slice has this name." => "Ein anderer Import der Rubrik hat diesen Namen.", // ai 2026-10
+
+// src/Import/Definition.php, row 556
 "The import source refused these settings: %1" => "Die Importquelle hat diese Einstellungen abgelehnt: %1", // ai 2026-10
 
-// src/Import/Definition.php, row 488
+// src/Import/Definition.php, row 556
 "The setting \"%1\" of the import source is not valid: %2" => "Die Einstellung ,,%1\" der Importquelle ist ung\xFCltig: %2", // ai 2026-11
 
-// src/Import/Definition.php, row 491
+// src/Import/Definition.php, row 559
 "Only a user who manages the feeding of the slice may change its imports." => "Nur ein Benutzer, der das Pooling der Rubrik verwaltet, darf ihre Importe \xE4ndern.", // ai 2026-10
 
-// src/Import/Definition.php, row 492
+// src/Import/Definition.php, row 560
 "This import uses API keys, so only a superadmin may change or delete it." => "Dieser Import verwendet API-Schl\xFCssel, daher darf ihn nur ein Superadmin \xE4ndern oder l\xF6schen.", // ai 2026-10
 
-// src/Import/Definition.php, row 493
+// src/Import/Definition.php, row 561
 "Only a superadmin may add or change an import from this source." => "Nur ein Superadmin darf einen Import aus dieser Quelle anlegen oder \xE4ndern.", // ai 2026-12
 
-// src/Import/Definition.php, row 494
+// src/Import/Definition.php, row 562
 "The import was not saved - it is not an import of this slice." => "Der Import wurde nicht gespeichert - er ist kein Import dieser Rubrik.", // ai 2026-10
 
-// src/Import/Definition.php, row 495
-// src/Import/DetailPage.php, row 660
+// src/Import/Definition.php, row 563
+// src/Import/DetailPage.php, row 1013
 "The import source is not available." => "Die Importquelle ist nicht verf\xFCgbar.", // ai 2026-10
 
-// src/Import/Definition.php, row 496
+// src/Import/Definition.php, row 564
 "The import source did not give its mapping." => "Die Importquelle hat ihre Zuordnung nicht geliefert.", // ai 2026-10
 
-// src/Import/Definition.php, row 497
+// src/Import/Definition.php, row 565
+"The mapping of this import is set on this tab; its source gives none to reset it from." => "",
+
+// src/Import/Definition.php, row 566
 "The mapping of the import does not fit the slice." => "Die Zuordnung des Imports passt nicht zur Rubrik.", // ai 2026-10
 
-// src/Import/Definition.php, row 498
-// src/Import/DetailPage.php, row 662
+// src/Import/Definition.php, row 567
+// src/Import/DetailPage.php, row 1015
 "A setting of the import source is not valid." => "Eine Einstellung der Importquelle ist ung\xFCltig.", // ai 2026-10
 
-// src/Import/Definition.php, row 498
+// src/Import/Definition.php, row 567
 "The setting \"%1\" of the import source is not valid." => "Die Einstellung ,,%1\" der Importquelle ist ung\xFCltig.", // ai 2026-10
 
-// src/Import/Definition.php, row 499
-// src/Import/DetailPage.php, row 663
+// src/Import/Definition.php, row 568
+// src/Import/DetailPage.php, row 1016
 "The settings name a slice whose feeding you do not manage." => "Die Einstellungen nennen eine Rubrik, deren Pooling Sie nicht verwalten.", // ai 2026-10
 
-// src/Import/Definition.php, row 499
+// src/Import/Definition.php, row 568
 "The setting \"%1\" names a slice whose feeding you do not manage." => "Die Einstellung ,,%1\" nennt eine Rubrik, deren Pooling Sie nicht verwalten.", // ai 2026-10
 
-// src/Import/Definition.php, row 500
+// src/Import/Definition.php, row 569
 "The settings of the import changed meanwhile. Reload the page and set them again." => "Die Einstellungen des Imports wurden inzwischen ge\xE4ndert. Laden Sie die Seite neu und setzen Sie sie erneut.", // ai 2026-10
 
-// src/Import/Definition.php, row 501
-"The stored mapping of the import cannot be read. Reset it from the source." => "Die gespeicherte Zuordnung des Imports kann nicht gelesen werden. Setzen Sie sie aus der Quelle zur\xFCck.", // ai 2026-12
+// src/Import/Definition.php, row 570
+"The stored mapping of the import cannot be read. Reset it on the tab Mapping to fields." => "",
 
-// src/Import/Definition.php, row 502
+// src/Import/Definition.php, row 572
 "The import source refused these settings." => "Die Importquelle hat diese Einstellungen abgelehnt.", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 33
@@ -10213,7 +10356,7 @@ return [
 "Renamed at the source" => "Bei der Quelle umbenannt", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141, 170
-// src/Import/DetailPage.php, row 467, 1169, 1190
+// src/Import/DetailPage.php, row 805, 1614, 1636
 "Stream" => "Stream", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141
@@ -10229,12 +10372,12 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Eintr\xE4ge auf dieser Seite, die weder hinzugef\xFCgt noch aktualisiert werden k\xF6nnen: %1 - %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 400
-// src/Import/MappingEditor.php, row 448
+// src/Import/DetailConfig.php, row 609
+// src/Import/MappingEditor.php, row 501
 "Key" => "Schl\xFCssel", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailPage.php, row 419, 790
+// src/Import/DetailPage.php, row 747, 1116
 "Updated" => "Aktualisiert", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -10249,1020 +10392,1304 @@ return [
 // src/Import/DetailCatalog.php, row 208
 "Catalog of the source" => "Katalog der Quelle", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 102
+// src/Import/DetailConfig.php, row 109
 "The form did not arrive whole, so nothing was saved. The server takes at most %1 inputs of a form (max_input_vars of PHP), and a mapping of many rows has more - then the administrator of the server has to raise the limit. Otherwise reload the page and try again." => "Das Formular ist nicht vollst\xE4ndig angekommen, daher wurde nichts gespeichert. Der Server nimmt h\xF6chstens %1 Eingaben eines Formulars an (max_input_vars von PHP), und eine Zuordnung mit vielen Zeilen hat mehr - dann muss der Administrator des Servers das Limit erh\xF6hen. Andernfalls laden Sie die Seite neu und versuchen Sie es erneut.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 103
-"The stored mapping cannot be read. Reset it from the source." => "Die gespeicherte Zuordnung kann nicht gelesen werden. Setzen Sie sie aus der Quelle zur\xFCck.", // ai 2026-12
-
-// src/Import/DetailConfig.php, row 104
-"The form sent something it does not offer, so nothing was saved. Reload the page and try again." => "Das Formular hat etwas gesendet, das es nicht anbietet, daher wurde nichts gespeichert. Laden Sie die Seite neu und versuchen Sie es erneut.", // ai 2026-12
-
-// src/Import/DetailConfig.php, row 106
-"Where the key looks is not a choice of the form." => "Die Angabe, wo der Schl\xFCssel sucht, ist keine Option des Formulars.", // ai 2026-12
-
-// src/Import/DetailConfig.php, row 107
-"A row takes its value from a column of the source, but names no column." => "Eine Zeile \xFCbernimmt ihren Wert aus einer Spalte der Quelle, nennt aber keine Spalte.", // ai 2026-12
-
-// src/Import/DetailConfig.php, row 108
-"The mapping is too long to be stored. Shorten its longest texts or expressions." => "Die Zuordnung ist zu lang, um gespeichert zu werden. K\xFCrzen Sie ihre l\xE4ngsten Texte oder Ausdr\xFCcke.", // ai 2026-12
-
-// src/Import/DetailConfig.php, row 109
-"A row with more values does not say what splits them." => "Eine Zeile mit mehreren Werten gibt nicht an, wodurch sie getrennt werden.", // ai 2026-12
-
 // src/Import/DetailConfig.php, row 110
-"%1 is not valid UTF-8 text, so nothing was saved. Type it again." => "%1 ist kein g\xFCltiger UTF-8-Text, daher wurde nichts gespeichert. Geben Sie den Text erneut ein.", // ai 2026-12
+"The stored mapping cannot be read. Reset it with the button below." => "",
 
 // src/Import/DetailConfig.php, row 111
+"The form sent something it does not offer, so nothing was saved. Reload the page and try again." => "Das Formular hat etwas gesendet, das es nicht anbietet, daher wurde nichts gespeichert. Laden Sie die Seite neu und versuchen Sie es erneut.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 113
+"Where the key looks is not a choice of the form." => "Die Angabe, wo der Schl\xFCssel sucht, ist keine Option des Formulars.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 114
+"A row takes its value from a column of the source, but names no column." => "Eine Zeile \xFCbernimmt ihren Wert aus einer Spalte der Quelle, nennt aber keine Spalte.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 115
+"The mapping is too long to be stored. Shorten its longest texts or expressions." => "Die Zuordnung ist zu lang, um gespeichert zu werden. K\xFCrzen Sie ihre l\xE4ngsten Texte oder Ausdr\xFCcke.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 116
+"%1 is not valid UTF-8 text, so nothing was saved. Type it again." => "%1 ist kein g\xFCltiger UTF-8-Text, daher wurde nichts gespeichert. Geben Sie den Text erneut ein.", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 117
 "%1 holds a character the database may not store, such as an emoji, so nothing was saved. Remove it." => "%1 enth\xE4lt ein Zeichen, das die Datenbank m\xF6glicherweise nicht speichern kann, etwa ein Emoji, daher wurde nichts gespeichert. Entfernen Sie es.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 120
+// src/Import/DetailConfig.php, row 126
 "The filter" => "Der Filter", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 121
+// src/Import/DetailConfig.php, row 127
 "The expression after a stream" => "Der Ausdruck nach einem Stream", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 122
+// src/Import/DetailConfig.php, row 128
 "A check before storing" => "Eine Pr\xFCfung vor dem Speichern", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 123
+// src/Import/DetailConfig.php, row 129
 "A value of field %1" => "Ein Wert des Feldes %1", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 207
-"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again. What the import knew of the streams stays." => "Die Zuordnung entspricht bereits dem, was die Quelle liefert, daher wurde nur ihre Markierung als von Hand bearbeitete Zuordnung entfernt: Neue Einstellungen der Quelle \xE4ndern sie wieder. Was der Import \xFCber die Streams wusste, bleibt erhalten.", // ai 2026-12
+// src/Import/DetailConfig.php, row 284
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again." => "",
 
-// src/Import/DetailConfig.php, row 208
-"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped. What the import knew of the streams stays." => "Die Zuordnung entspricht bereits der Quelle, daher wurde nur ihre Markierung ,,von Hand bearbeitet\" entfernt. Was der Import \xFCber die Streams wusste, bleibt erhalten.", // ai 2026-12
+// src/Import/DetailConfig.php, row 285
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped." => "",
 
-// src/Import/DetailConfig.php, row 209
-"The mapping is set again from the source. What the import knew of the streams - versions, import times and the last check of the source - is dropped, so the next run reads them all again." => "Die Zuordnung wurde erneut aus der Quelle gesetzt. Was der Import \xFCber die Streams wusste - Versionen, Importzeiten und die letzte Pr\xFCfung der Quelle - wurde verworfen, daher liest der n\xE4chste Lauf alle erneut.", // ai 2026-10
+// src/Import/DetailConfig.php, row 286
+"The mapping is empty again: set on this tab what fills the fields and which of them are the key." => "",
 
-// src/Import/DetailConfig.php, row 211
+// src/Import/DetailConfig.php, row 287
+"The mapping is set again from the source. The next run reads the whole source again." => "",
+
+// src/Import/DetailConfig.php, row 289
 "The mapping is the same as the source gives - nothing changed." => "Die Zuordnung ist dieselbe, die die Quelle liefert - nichts ge\xE4ndert.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 212, 213
+// src/Import/DetailConfig.php, row 290, 291
 "The mapping was not reset:" => "Die Zuordnung wurde nicht zur\xFCckgesetzt:", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 215
-"The mapping is saved. What the import knew of the streams is dropped, so the next run reads them all again." => "Die Zuordnung wurde gespeichert. Was der Import \xFCber die Streams wusste, wurde verworfen, daher liest der n\xE4chste Lauf sie alle erneut.", // ai 2026-12
+// src/Import/DetailConfig.php, row 293
+"The mapping is saved. The next run reads the whole source again." => "",
 
-// src/Import/DetailConfig.php, row 216
-"The mapping is saved. New settings of the source no longer change it. What the import knew of the streams is dropped, so the next run reads them all again." => "Die Zuordnung wurde gespeichert. Neue Einstellungen der Quelle \xE4ndern sie nicht mehr. Was der Import \xFCber die Streams wusste, wurde verworfen, daher liest der n\xE4chste Lauf sie alle erneut.", // ai 2026-12
+// src/Import/DetailConfig.php, row 294
+"The mapping is saved. New settings of the source no longer change it. The next run reads the whole source again." => "",
 
-// src/Import/DetailConfig.php, row 217
+// src/Import/DetailConfig.php, row 295
 "The mapping is the same as stored - nothing changed." => "Die Zuordnung ist dieselbe wie die gespeicherte - nichts wurde ge\xE4ndert.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 221
-"The settings are saved; the mapping edited by hand stays as it is. If a run was open, it is ended, and what the import knew of the streams is dropped." => "Die Einstellungen wurden gespeichert; die von Hand bearbeitete Zuordnung bleibt unver\xE4ndert. War ein Lauf offen, wurde er beendet, und was der Import \xFCber die Streams wusste, wurde verworfen.", // ai 2026-12
+// src/Import/DetailConfig.php, row 299
+"The settings are saved; the mapping edited by hand stays as it is." => "",
 
-// src/Import/DetailConfig.php, row 222
-"The settings are saved and the mapping is set again from the source. If a run was open, it is ended, and what the import knew of the streams is dropped." => "Die Einstellungen wurden gespeichert und die Zuordnung erneut aus der Quelle gesetzt. Ein offener Lauf wurde beendet, und was der Import \xFCber die Streams wusste, wurde verworfen.", // ai 2026-10
+// src/Import/DetailConfig.php, row 300
+// src/Isds/Registry/Page.php, row 325
+"The settings are saved." => "Die Einstellungen wurden gespeichert.", // ai 2026-11
 
-// src/Import/DetailConfig.php, row 223
+// src/Import/DetailConfig.php, row 301
+"The source is changed and the mapping is empty: set it on the tab Mapping to fields." => "",
+
+// src/Import/DetailConfig.php, row 302
+"The settings are saved and the mapping is set again from the source." => "",
+
+// src/Import/DetailConfig.php, row 304
+"The run that was open is ended." => "",
+
+// src/Import/DetailConfig.php, row 305
+"The next run reads the whole source again." => "",
+
+// src/Import/DetailConfig.php, row 306
 "The settings are the same as stored - nothing changed." => "Die Einstellungen sind dieselben wie gespeichert - nichts ge\xE4ndert.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 224
+// src/Import/DetailConfig.php, row 307
 // src/Isds/Registry/Page.php, row 326
 "The settings were not saved:" => "Die Einstellungen wurden nicht gespeichert:", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 226
+// src/Import/DetailConfig.php, row 309
 "Choose a source." => "W\xE4hlen Sie eine Quelle.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 237
+// src/Import/DetailConfig.php, row 310
+"The name is saved." => "",
+
+// src/Import/DetailConfig.php, row 311
+"A planned task of the slice calls the import by its old name \"%1\" and no longer starts it. Put the new name into the task, or give the import its old name back." => "",
+
+// src/Import/DetailConfig.php, row 312
+"The name is the same as stored - nothing changed." => "",
+
+// src/Import/DetailConfig.php, row 313
+"Planned starts are switched on." => "",
+
+// src/Import/DetailConfig.php, row 313
+"Planned starts are switched off. By hand the import starts as before." => "",
+
+// src/Import/DetailConfig.php, row 314
+"The import was not saved: it changed meanwhile. The page shows it as it is now - set it again." => "",
+
+// src/Import/DetailConfig.php, row 315
+"The import was not saved:" => "",
+
+// src/Import/DetailConfig.php, row 326
 "The form did not say which mapping it was made from, so nothing was saved. Check it and save again." => "Das Formular gab nicht an, aus welcher Zuordnung es erstellt wurde, daher wurde nichts gespeichert. Pr\xFCfen Sie es und speichern Sie erneut.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 238
+// src/Import/DetailConfig.php, row 327
 "The mapping was changed meanwhile, so it was not saved. The form shows what you sent; where it differs from what is saved now, the saved value is shown under it. Check them and save again." => "Die Zuordnung wurde inzwischen ge\xE4ndert, daher wurde sie nicht gespeichert. Das Formular zeigt, was Sie gesendet haben; wo es vom derzeit Gespeicherten abweicht, steht der gespeicherte Wert darunter. Pr\xFCfen Sie die Werte und speichern Sie erneut.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 239, 240
+// src/Import/DetailConfig.php, row 328, 329
 "The mapping was not saved:" => "Die Zuordnung wurde nicht gespeichert:", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 239
+// src/Import/DetailConfig.php, row 328
 "The form keeps what you sent." => "Das Formular beh\xE4lt, was Sie gesendet haben.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 251, 275
-"Settings of the source" => "Einstellungen der Quelle", // ai 2026-10
+// src/Import/DetailConfig.php, row 345
+"Planned starts still run with the stored settings; to run the import by hand, change them on the tab %1." => "",
 
-// src/Import/DetailConfig.php, row 255
-"Planned starts still run with the stored settings; to run the import by hand, change them in %1 below." => "Geplante Starts laufen weiterhin mit den gespeicherten Einstellungen; um den Import von Hand zu starten, \xE4ndern Sie sie unten in %1.", // ai 2026-10
+// src/Import/DetailConfig.php, row 347
+"Change the settings or the source on the tab %1." => "",
 
-// src/Import/DetailConfig.php, row 257
-"Change the settings or the source in %1 below." => "\xC4ndern Sie die Einstellungen oder die Quelle unten in %1.", // ai 2026-10
+// src/Import/DetailConfig.php, row 365
+"Where the import takes the data from" => "",
 
-// src/Import/DetailConfig.php, row 285
-"No other source is available." => "Keine andere Quelle verf\xFCgbar.", // ai 2026-10
+// src/Import/DetailConfig.php, row 379, 392
+"Kind of source" => "",
 
-// src/Import/DetailConfig.php, row 289
+// src/Import/DetailConfig.php, row 383
 "(current)" => "(aktuell)", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 300
+// src/Import/DetailConfig.php, row 392
+"Change the kind of source" => "",
+
+// src/Import/DetailConfig.php, row 395
 "Show its settings" => "Einstellungen anzeigen", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 301
+// src/Import/DetailConfig.php, row 396
 "Keep the current source" => "Aktuelle Quelle beibehalten", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 310
-"This source is not available, so its settings cannot be shown. Choose another source above." => "Diese Quelle ist nicht verf\xFCgbar, daher k\xF6nnen ihre Einstellungen nicht angezeigt werden. W\xE4hlen Sie oben eine andere Quelle.", // ai 2026-10
+// src/Import/DetailConfig.php, row 405
+"This source is not available, so its settings cannot be shown. Choose another kind of source above." => "",
 
-// src/Import/DetailConfig.php, row 318
+// src/Import/DetailConfig.php, row 413
 "The stored settings cannot be read; saving the form stores them again." => "Die gespeicherten Einstellungen k\xF6nnen nicht gelesen werden; beim Speichern des Formulars werden sie neu gespeichert.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 323
+// src/Import/DetailConfig.php, row 418
 "The source did not describe its settings, so they cannot be changed now." => "Die Quelle hat ihre Einstellungen nicht beschrieben, daher k\xF6nnen sie jetzt nicht ge\xE4ndert werden.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 328
-"You are changing the source from %1 to %2. Saving ends the open run, drops what the import knows of the streams and the catalog, and takes the mapping from the new source." => "Sie \xE4ndern die Quelle von %1 auf %2. Das Speichern beendet den offenen Lauf, verwirft, was der Import \xFCber die Streams und den Katalog wei\xDF, und \xFCbernimmt die Zuordnung aus der neuen Quelle.", // ai 2026-10
+// src/Import/DetailConfig.php, row 431
+"You are changing the source from %1 to %2. Saving empties the mapping: the new source gives none, it is set on the tab Mapping to fields." => "",
 
-// src/Import/DetailConfig.php, row 329
-"Change the source? The open run ends, what the import knows of the streams is dropped and the mapping comes from the new source." => "Quelle \xE4ndern? Der offene Lauf endet, was der Import \xFCber die Streams wei\xDF, wird verworfen, und die Zuordnung kommt aus der neuen Quelle.", // ai 2026-10
+// src/Import/DetailConfig.php, row 431
+"You are changing the source from %1 to %2." => "",
 
-// src/Import/DetailConfig.php, row 330
+// src/Import/DetailConfig.php, row 432
+"Change the source? The mapping is emptied." => "",
+
+// src/Import/DetailConfig.php, row 433, 437
 "Change the source and save" => "Quelle \xE4ndern und speichern", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 332
-"The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\". Saving changed settings ends the open run and drops what the import knows of the streams and the catalog. Unchanged settings change nothing." => "Die Zuordnung wurde von Hand bearbeitet, daher \xE4ndern die Einstellungen sie nicht mehr - f\xFCr die Zuordnung verwendet sie nur ,,Zuordnung aus der Quelle zur\xFCcksetzen\". Das Speichern ge\xE4nderter Einstellungen beendet den offenen Lauf und verwirft, was der Import \xFCber die Streams und den Katalog wei\xDF. Unver\xE4nderte Einstellungen \xE4ndern nichts.", // ai 2026-12
+// src/Import/DetailConfig.php, row 435
+"You are changing the source from %1 to %2. Saving takes the mapping from the new source." => "",
 
-// src/Import/DetailConfig.php, row 333
-"Save the settings? If they changed, the open run ends and what the import knows of the streams is dropped; the mapping edited by hand stays." => "Einstellungen speichern? Wenn sie sich ge\xE4ndert haben, endet der offene Lauf, und was der Import \xFCber die Streams wei\xDF, wird verworfen; die von Hand bearbeitete Zuordnung bleibt erhalten.", // ai 2026-12
+// src/Import/DetailConfig.php, row 436
+"Change the source? The mapping comes from the new source." => "",
 
-// src/Import/DetailConfig.php, row 334, 338
+// src/Import/DetailConfig.php, row 441, 445, 449
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Einstellungen speichern", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 336
-"Saving changed settings ends the open run, drops what the import knows of the streams and the catalog, and sets the mapping again from the source. Unchanged settings change nothing." => "Das Speichern ge\xE4nderter Einstellungen beendet den offenen Lauf, verwirft, was der Import \xFCber die Streams und den Katalog wei\xDF, und setzt die Zuordnung erneut aus der Quelle. Unver\xE4nderte Einstellungen \xE4ndern nichts.", // ai 2026-10
+// src/Import/DetailConfig.php, row 443
+"The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\"." => "",
 
-// src/Import/DetailConfig.php, row 337
-"Save the settings? If they changed, the open run ends, what the import knows of the streams is dropped and the mapping is set again from the source." => "Einstellungen speichern? Falls sie ge\xE4ndert wurden, endet der offene Lauf, was der Import \xFCber die Streams wei\xDF, wird verworfen, und die Zuordnung wird erneut aus der Quelle gesetzt.", // ai 2026-10
+// src/Import/DetailConfig.php, row 447
+"Changed settings set the mapping again from the source." => "",
 
-// src/Import/DetailConfig.php, row 381
+// src/Import/DetailConfig.php, row 452
+"A run of the import is open now: saving changed settings ends it." => "",
+
+// src/Import/DetailConfig.php, row 453
+"Save the settings?" => "",
+
+// src/Import/DetailConfig.php, row 453
+"A run of the import is open now: if the settings changed, it ends." => "",
+
+// src/Import/DetailConfig.php, row 456
+"After a save of changed settings the next run reads the whole source again." => "",
+
+// src/Import/DetailConfig.php, row 459
+"What the last check read of the catalog of the source is dropped too, until the next check." => "",
+
+// src/Import/DetailConfig.php, row 543
+// src/Optimize/CheckImports.php, row 225
+"Switch planned starts off" => "",
+
+// src/Import/DetailConfig.php, row 543
+"Switch planned starts on" => "",
+
+// src/Import/DetailConfig.php, row 545
+"Planned tasks then stop starting the import; by hand it starts as before." => "",
+
+// src/Import/DetailConfig.php, row 545
+"Planned tasks then start the import again." => "",
+
+// src/Import/DetailConfig.php, row 557
 "The source has no settings." => "Die Quelle hat keine Einstellungen.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 392
-"Keys" => "Schl\xFCssel", // ai 2026-10
+// src/Import/DetailConfig.php, row 600
+"Access keys" => "",
 
-// src/Import/DetailConfig.php, row 394
+// src/Import/DetailConfig.php, row 602
 "The source did not say which keys it needs." => "Die Quelle hat nicht angegeben, welche Schl\xFCssel sie braucht.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 397
-"The source needs no key." => "Die Quelle braucht keinen Schl\xFCssel.", // ai 2026-10
-
-// src/Import/DetailConfig.php, row 400
+// src/Import/DetailConfig.php, row 609
 // src/Widget/Widget.php, row 871
 "Hint" => "Hinweis", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 406
+// src/Import/DetailConfig.php, row 615
 "Key is set" => "Schl\xFCssel ist gesetzt", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 407
+// src/Import/DetailConfig.php, row 616
 "Key is damaged" => "Schl\xFCssel ist besch\xE4digt", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 408
+// src/Import/DetailConfig.php, row 617
 "Key is missing" => "Schl\xFCssel fehlt", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 414
+// src/Import/DetailConfig.php, row 623
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "Die Schl\xFCssel setzt der Serveradministrator in config.php, nie hier. Ohne ihren Schl\xFCssel schl\xE4gt die Quelle fehl, wenn sie ihn braucht; ein besch\xE4digter Schl\xFCssel enth\xE4lt einen Zeilenumbruch und wird nie gesendet.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 436
+// src/Import/DetailConfig.php, row 645
 "define one of %1 in config.php" => "definieren Sie eine von %1 in config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 471
+// src/Import/DetailConfig.php, row 684
 "The mapping was edited by hand." => "Die Zuordnung wurde von Hand bearbeitet.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 471
+// src/Import/DetailConfig.php, row 684
 "The mapping is as the source gives it." => "Die Zuordnung entspricht dem, was die Quelle liefert.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 472
+// src/Import/DetailConfig.php, row 685
 "The mapping was edited by hand, so new settings of the source no longer change it." => "Die Zuordnung wurde von Hand bearbeitet, daher \xE4ndern neue Einstellungen der Quelle sie nicht mehr.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 473
+// src/Import/DetailConfig.php, row 686
 "The mapping is as the source gives it for the stored settings." => "Die Zuordnung entspricht dem, was die Quelle f\xFCr die gespeicherten Einstellungen liefert.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 489
+// src/Import/DetailConfig.php, row 699
+"Columns of the source" => "",
+
+// src/Import/DetailConfig.php, row 700, 716
+"What the import fills the fields of the slice with" => "",
+
+// src/Import/DetailConfig.php, row 706
+"The mapping of the import cannot be read. Reset it and set it again." => "",
+
+// src/Import/DetailConfig.php, row 706
 "The mapping of the import cannot be read. Reset it from the source." => "Die Zuordnung des Imports kann nicht gelesen werden. Setzen Sie sie aus der Quelle zur\xFCck.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 492
-// src/Import/MappingEditor.php, row 460
+// src/Import/DetailConfig.php, row 711
+// src/Import/MappingEditor.php, row 546
 "Reset mapping from the source" => "Zuordnung aus der Quelle zur\xFCcksetzen", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 500
-"Reset the mapping from the source? The mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter are replaced by what the source gives." => "Zuordnung aus der Quelle zur\xFCcksetzen? Die Zuordnung, die Schl\xFCsselfelder, wo der Schl\xFCssel sucht, der Speichermodus, die Validierung, der Ausdruck nach einem Stream und der Filter werden durch das ersetzt, was die Quelle liefert.", // ai 2026-12
+// src/Import/DetailConfig.php, row 713
+"Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "",
 
-// src/Import/DetailConfig.php, row 506
-"Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them for the stored settings. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => ",,Zuordnung aus der Quelle zur\xFCcksetzen\" setzt die Zuordnung, die Schl\xFCsselfelder, wo der Schl\xFCssel sucht, den Speichermodus, die Validierung, den Ausdruck nach einem Stream und den Filter erneut so, wie die Quelle sie f\xFCr die gespeicherten Einstellungen liefert. Eine neue Zuordnung verwirft, was der Import \xFCber die Streams wusste, daher liest der n\xE4chste Lauf sie alle erneut. Speichern oder Zur\xFCcksetzen wird abgelehnt, solange ein Lauf offen ist, durch einen Fehler angehalten wurde oder noch abgeschlossen wird.", // ai 2026-12
+// src/Import/DetailConfig.php, row 713
+"Reset the mapping" => "",
 
-// src/Import/DetailConfig.php, row 507
-"Reset mapping from the source sets the mapping, the key fields, where the key looks, the store mode, the validation, the expression after a stream and the filter again as the source gives them. A new mapping drops what the import knew of the streams, so the next run reads them all again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => ",,Zuordnung aus der Quelle zur\xFCcksetzen\" setzt die Zuordnung, die Schl\xFCsselfelder, wo der Schl\xFCssel sucht, den Speichermodus, die Validierung, den Ausdruck nach einem Stream und den Filter erneut so, wie die Quelle sie liefert. Eine neue Zuordnung verwirft, was der Import \xFCber die Streams wusste, daher liest der n\xE4chste Lauf sie alle erneut. Speichern oder Zur\xFCcksetzen wird abgelehnt, solange ein Lauf offen ist, durch einen Fehler angehalten wurde oder noch abgeschlossen wird.", // ai 2026-12
+// src/Import/DetailConfig.php, row 722
+"Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "",
 
-// src/Import/DetailConfig.php, row 558
+// src/Import/DetailConfig.php, row 728
+"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "",
+
+// src/Import/DetailConfig.php, row 729
+"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "",
+
+// src/Import/DetailConfig.php, row 796
 "as the source says" => "wie die Quelle angibt", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 568
+// src/Import/DetailConfig.php, row 806
 "The mapping has no rows." => "Die Zuordnung hat keine Zeilen.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 571
+// src/Import/DetailConfig.php, row 809
 "Target" => "Ziel", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 571
+// src/Import/DetailConfig.php, row 809
 "Transformation" => "Transformation", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 581
-// src/Import/MappingEditor.php, row 585
+// src/Import/DetailConfig.php, row 819
+// src/Import/MappingEditor.php, row 738
 "the field the job parameter names" => "das vom Job-Parameter benannte Feld", // ai 2026-10
 
-// src/Import/DetailPage.php, row 289
+// src/Import/DetailPage.php, row 354
 "The action failed. The log of import failures has its cause." => "Die Aktion ist fehlgeschlagen. Die Ursache steht im Fehlerprotokoll der Importe.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 359
+// src/Import/DetailPage.php, row 414
+"The source was checked: it works." => "",
+
+// src/Import/DetailPage.php, row 420
+"The source was checked: it answers, but without columns the mapping takes." => "",
+
+// src/Import/DetailPage.php, row 420
+"The source was checked: it does not work." => "",
+
+// src/Import/DetailPage.php, row 425
+"The check of the source was ended before it found out. Check the source again." => "",
+
+// src/Import/DetailPage.php, row 427
+"The check of the source goes on in the background - it takes more steps. Its result shows on this page once it is done." => "",
+
+// src/Import/DetailPage.php, row 436
+"It has %1 rows or more." => "",
+
+// src/Import/DetailPage.php, row 437
+"Rows: %1." => "",
+
+// src/Import/DetailPage.php, row 481
+"Status and runs" => "",
+
+// src/Import/DetailPage.php, row 481, 1511
+"Mapping to fields" => "",
+
+// src/Import/DetailPage.php, row 486
+"Parts of the import" => "",
+
+// src/Import/DetailPage.php, row 573
 "This page is out of date \xE2\x80\x93 reload it." => "Diese Seite ist veraltet - laden Sie sie neu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 372
-"Last import" => "Letzter Import", // ai 2026-10
+// src/Import/DetailPage.php, row 601
+"Takes the data from %1 and stores them in the slice %2." => "",
 
-// src/Import/DetailPage.php, row 373
-"Next start" => "N\xE4chster Start", // ai 2026-10
+// src/Import/DetailPage.php, row 603
+"It reads a file you upload: every upload is one run, with the mapping saved here." => "",
 
-// src/Import/DetailPage.php, row 374
-"Last check of the source" => "Letzte Pr\xFCfung der Quelle", // ai 2026-10
+// src/Import/DetailPage.php, row 604
+"Every run reads the source again." => "",
 
-// src/Import/DetailPage.php, row 380
-"Overview" => "\xDCbersicht", // ai 2026-10
+// src/Import/DetailPage.php, row 625
+"Uploading a file needs the permission to edit all items of the slice." => "",
 
-// src/Import/DetailPage.php, row 390
-"Imports every stream." => "Importiert alle Streams.", // ai 2026-10
+// src/Import/DetailPage.php, row 626
+"The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too." => "",
 
-// src/Import/DetailPage.php, row 391, 931
+// src/Import/DetailPage.php, row 633, 1275
 "Run changed only" => "Nur Ge\xE4nderte starten", // ai 2026-10
 
-// src/Import/DetailPage.php, row 391
-"Skips the streams the source says did not change." => "\xDCberspringt die Streams, die laut Quelle unver\xE4ndert sind.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 392, 457, 932
+// src/Import/DetailPage.php, row 638, 795, 1276, 1325
 "Check source" => "Quelle pr\xFCfen", // ai 2026-10
 
-// src/Import/DetailPage.php, row 392
+// src/Import/DetailPage.php, row 638
 "Asks the source whether it works. Stores nothing." => "Fragt die Quelle, ob sie funktioniert. Speichert nichts.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 393
+// src/Import/DetailPage.php, row 641
 "Reads up to 500 items and shows what it would store. Stores nothing." => "Liest bis zu 500 Artikel und zeigt, was gespeichert w\xFCrde. Speichert nichts.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 399
-"More actions" => "Weitere Aktionen", // ai 2026-10
+// src/Import/DetailPage.php, row 646
+"Reads the source now and stores its items as the mapping says." => "",
 
-// src/Import/DetailPage.php, row 417, 442
-"Runs" => "L\xE4ufe", // ai 2026-10
+// src/Import/DetailPage.php, row 649
+"Skips the streams the source says did not change." => "\xDCberspringt die Streams, die laut Quelle unver\xE4ndert sind.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 417
+// src/Import/DetailPage.php, row 654
+"More ways to run: one stream, recording the state of the source" => "",
+
+// src/Import/DetailPage.php, row 655
+"More ways to run: changed only, the first items only, recording the state of the source" => "",
+
+// src/Import/DetailPage.php, row 657
+"Imports only when the source changed since the last import." => "",
+
+// src/Import/DetailPage.php, row 661
+// src/Manageraction/Plannedtask_Runnow.php, row 20, 27
+"Run now" => "Jetzt starten", // ai 2026-10
+
+// src/Import/DetailPage.php, row 671
+// src/Optimize/CheckImports.php, row 225
+"When it runs" => "",
+
+// src/Import/DetailPage.php, row 672
+"By hand" => "",
+
+// src/Import/DetailPage.php, row 672
+"By the button Run, here or in the list of imports." => "",
+
+// src/Import/DetailPage.php, row 673
+"On a schedule" => "",
+
+// src/Import/DetailPage.php, row 683
+"not among the last %1 runs" => "",
+
+// src/Import/DetailPage.php, row 686
+"What it would store" => "",
+
+// src/Import/DetailPage.php, row 693
+"Last time" => "",
+
+// src/Import/DetailPage.php, row 707, 1457
+"At most (items)" => "H\xF6chstens (Artikel)", // ai 2026-11
+
+// src/Import/DetailPage.php, row 709
+"Dry run of the first items" => "",
+
+// src/Import/DetailPage.php, row 710
+"Run the first items" => "",
+
+// src/Import/DetailPage.php, row 711
+"Takes only the first items of the source - to try the import on a few." => "",
+
+// src/Import/DetailPage.php, row 732
+// src/Import/RunView.php, row 198
 "No run yet." => "Noch kein Lauf.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 419, 796
+// src/Import/DetailPage.php, row 737
+"Older runs (%1)" => "",
+
+// src/Import/DetailPage.php, row 738
+"A run is one start of the import - also a dry run or a check of the source, which store nothing. Newest first, the last %1." => "",
+
+// src/Import/DetailPage.php, row 747
+"What ran" => "",
+
+// src/Import/DetailPage.php, row 747, 1122
 "Took" => "Dauer", // ai 2026-10
 
-// src/Import/DetailPage.php, row 419, 790
+// src/Import/DetailPage.php, row 747, 1116
 "Read" => "Gelesen", // ai 2026-10
 
-// src/Import/DetailPage.php, row 419, 790
+// src/Import/DetailPage.php, row 747, 1116
+"New items" => "",
+
+// src/Import/DetailPage.php, row 747, 1116
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "\xDCbersprungen", // ai 2026-10
 
-// src/Import/DetailPage.php, row 419, 790
+// src/Import/DetailPage.php, row 747, 1116
 "Filtered out" => "Ausgefiltert", // ai 2026-10
 
-// src/Import/DetailPage.php, row 419, 790
+// src/Import/DetailPage.php, row 747, 1116
 "Item errors" => "Artikelfehler", // ai 2026-10
 
-// src/Import/DetailPage.php, row 432
+// src/Import/DetailPage.php, row 763
 "working %1" => "davon aktiv %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 456
+// src/Import/DetailPage.php, row 769
+"The run is stopped; decide about it above, in \"The stopped run\"." => "",
+
+// src/Import/DetailPage.php, row 794
 "The stored state of the streams cannot be read." => "Der gespeicherte Zustand der Streams kann nicht gelesen werden.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 457
-"No stream has been imported or checked yet. %1 or %2 (Actions, above) fills this list." => "Noch kein Stream wurde importiert oder gepr\xFCft. Die Liste f\xFCllt %1 oder %2 (unter Aktionen oben).", // ai 2026-10
+// src/Import/DetailPage.php, row 795
+"No stream has been imported or checked yet. %1 or %2 fills this list." => "",
 
-// src/Import/DetailPage.php, row 458, 487
+// src/Import/DetailPage.php, row 796, 825
 "Streams" => "Streams", // ai 2026-10
 
-// src/Import/DetailPage.php, row 467
+// src/Import/DetailPage.php, row 805
 "Records" => "Datens\xE4tze", // ai 2026-10
 
-// src/Import/DetailPage.php, row 467
+// src/Import/DetailPage.php, row 805
 "Last recorded" => "Zuletzt erfasst", // ai 2026-10
 
-// src/Import/DetailPage.php, row 467
+// src/Import/DetailPage.php, row 805
 "Source checked" => "Quelle gepr\xFCft", // ai 2026-10
 
-// src/Import/DetailPage.php, row 467
+// src/Import/DetailPage.php, row 805
 "Data version" => "Datenversion", // ai 2026-10
 
-// src/Import/DetailPage.php, row 481
+// src/Import/DetailPage.php, row 806
+"A stream is a part of the source that is imported and watched on its own." => "",
+
+// src/Import/DetailPage.php, row 819
 "by the run started %1" => "im Lauf gestartet am %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 486
+// src/Import/DetailPage.php, row 824
 "Pages of the streams" => "Seiten der Streams", // ai 2026-10
 
-// src/Import/DetailPage.php, row 518
+// src/Import/DetailPage.php, row 857
 "Page %1 of %2" => "Seite %1 von %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 611
+// src/Import/DetailPage.php, row 964
 "The run is queued. It goes on in the background; reload the page to see how far it got." => "Der Lauf ist in der Warteschlange. Er l\xE4uft im Hintergrund weiter; laden Sie die Seite neu, um den Fortschritt zu sehen.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 612
+// src/Import/DetailPage.php, row 965
 "The run goes on - its next step is queued." => "Der Lauf geht weiter - sein n\xE4chster Schritt ist in der Warteschlange.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 613
+// src/Import/DetailPage.php, row 966
 "The run is ended. What it imported stays." => "Der Lauf wurde beendet. Was er importiert hat, bleibt erhalten.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 615
+// src/Import/DetailPage.php, row 968
 "No such action." => "Keine solche Aktion.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 616
+// src/Import/DetailPage.php, row 969
 "Choose a stream of the source." => "W\xE4hlen Sie einen Stream der Quelle.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 617
+// src/Import/DetailPage.php, row 970
 "At most (items) takes a whole number greater than 0, or nothing for all items (500 in a dry run)." => ",,H\xF6chstens (Artikel)\" erwartet eine ganze Zahl gr\xF6\xDFer als 0 oder nichts f\xFCr alle Artikel (500 bei einem Testlauf).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 618
+// src/Import/DetailPage.php, row 971
 // src/Import/UploadPage.php, row 204
 "Not started." => "Nicht gestartet.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 620
+// src/Import/DetailPage.php, row 973
 "Its last step may still be working. Try again in a few minutes." => "Sein letzter Schritt arbeitet m\xF6glicherweise noch. Versuchen Sie es in einigen Minuten erneut.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 621
+// src/Import/DetailPage.php, row 974
 "This import no longer exists in this slice." => "Dieser Import existiert in dieser Rubrik nicht mehr.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 623
+// src/Import/DetailPage.php, row 976
 "The run is finished already." => "Der Lauf ist bereits abgeschlossen.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 638
+// src/Import/DetailPage.php, row 991
 "The last run stopped by an error. Continue it or End it first." => "Der letzte Lauf wurde durch einen Fehler angehalten. W\xE4hlen Sie bei ihm zuerst ,,Weiter\" oder ,,Beenden\".", // ai 2026-10
 
-// src/Import/DetailPage.php, row 639
+// src/Import/DetailPage.php, row 992
 "The last run stopped by an error. The next upload replaces it once its last step has finished." => "Der letzte Lauf wurde durch einen Fehler angehalten. Der n\xE4chste Upload ersetzt ihn, sobald sein letzter Schritt abgeschlossen ist.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 640
+// src/Import/DetailPage.php, row 993
 "The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Der letzte Lauf wurde durch einen Fehler angehalten. W\xE4hlen Sie bei ihm zuerst ,,Weiter\" oder ,,Beenden\". Ein geplanter Start beendet ihn von selbst, ein Start von Hand nicht.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 643
+// src/Import/DetailPage.php, row 996
 "No step has worked on the last run for a long time. Continue it or End it first." => "Am letzten Lauf hat lange kein Schritt gearbeitet. W\xE4hlen Sie bei ihm zuerst ,,Weiter\" oder ,,Beenden\".", // ai 2026-10
 
-// src/Import/DetailPage.php, row 644
+// src/Import/DetailPage.php, row 997
 "No step has worked on the last run for a long time. The next upload replaces it once its last step has finished." => "Am letzten Lauf hat schon lange kein Schritt mehr gearbeitet. Der n\xE4chste Upload ersetzt ihn, sobald sein letzter Schritt abgeschlossen ist.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 645
+// src/Import/DetailPage.php, row 998
 "No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Am letzten Lauf hat lange kein Schritt gearbeitet. W\xE4hlen Sie bei ihm zuerst ,,Weiter\" oder ,,Beenden\". Ein geplanter Start beendet ihn von selbst, ein Start von Hand nicht.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 647
+// src/Import/DetailPage.php, row 1000
 "The last step of the previous run is still finishing. Try again in a few minutes." => "Der letzte Schritt des vorigen Laufs wird noch abgeschlossen. Versuchen Sie es in einigen Minuten erneut.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 648
+// src/Import/DetailPage.php, row 1001
 "Its next step is already on its way." => "Sein n\xE4chster Schritt ist bereits unterwegs.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 649
+// src/Import/DetailPage.php, row 1002
 "The last run is still running." => "Der letzte Lauf l\xE4uft noch.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 658
+// src/Import/DetailPage.php, row 1011
 "Only a user who manages the feeding of the slice may run its imports." => "Nur ein Benutzer, der das Pooling der Rubrik verwaltet, darf ihre Importe starten.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 661
+// src/Import/DetailPage.php, row 1014
 "The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "Die Definition des Imports kann nicht verwendet werden - ihre Zuordnung passt nicht zur Rubrik oder kann nicht gelesen werden (DEFINITION).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 664
+// src/Import/DetailPage.php, row 1017
 "The source has no such stream now." => "Die Quelle hat derzeit keinen solchen Stream.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 665
+// src/Import/DetailPage.php, row 1018
 "The code of the import source failed (SOURCE). The log of import failures has its class and line." => "Der Code der Importquelle ist fehlgeschlagen (SOURCE). Klasse und Zeile stehen im Fehlerprotokoll der Importe.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 666
+// src/Import/DetailPage.php, row 1019
 "The first row of the file lacks columns the mapping needs." => "Der ersten Zeile der Datei fehlen Spalten, die die Zuordnung braucht.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 667
+// src/Import/DetailPage.php, row 1020
 "The source did not accept the key." => "Die Quelle hat den Schl\xFCssel nicht akzeptiert.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 668
+// src/Import/DetailPage.php, row 1021
 "The key of the source is damaged in the configuration." => "Der Schl\xFCssel der Quelle ist in der Konfiguration besch\xE4digt.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 669
+// src/Import/DetailPage.php, row 1022
 "The source could not be reached." => "Die Quelle war nicht erreichbar.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 670
+// src/Import/DetailPage.php, row 1023
 "The database did not store the imported items; the source is not at fault." => "Die Datenbank hat die importierten Artikel nicht gespeichert; die Quelle ist nicht schuld.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 671
+// src/Import/DetailPage.php, row 1024
 "The run is finished; it cannot go on." => "Der Lauf ist abgeschlossen; er kann nicht fortgesetzt werden.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 672
+// src/Import/DetailPage.php, row 1025
 "The import runs only by hand, so a planned task does not start it." => "Der Import l\xE4uft nur manuell, daher startet ihn keine geplante Aufgabe.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 673
+// src/Import/DetailPage.php, row 1026
 "This import uses API keys, so only a superadmin may do this." => "Dieser Import verwendet API-Schl\xFCssel, daher darf das nur ein Superadmin.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 675
-"The import source cannot tell the versions of its streams, so there is no state of it to record." => "Die Importquelle kann die Versionen ihrer Streams nicht angeben, daher gibt es keinen Stand, der erfasst werden k\xF6nnte.", // ai 2026-10
+// src/Import/DetailPage.php, row 1028
+"The import source cannot tell whether its data changed, so there is no state of it to record." => "",
 
-// src/Import/DetailPage.php, row 676
+// src/Import/DetailPage.php, row 1029
 "This import reads an uploaded file, so it starts only when a file is uploaded." => "Dieser Import liest eine hochgeladene Datei und startet daher erst, wenn eine Datei hochgeladen wird.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 677
+// src/Import/DetailPage.php, row 1030
 "This import does not read an uploaded file." => "Dieser Import liest keine hochgeladene Datei.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 678
+// src/Import/DetailPage.php, row 1031
 "The file did not arrive whole, is empty or is too large." => "Die Datei ist nicht vollst\xE4ndig angekommen, ist leer oder zu gro\xDF.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 679
+// src/Import/DetailPage.php, row 1032
 "The uploaded file of the run is missing." => "Die hochgeladene Datei des Laufs fehlt.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 680
+// src/Import/DetailPage.php, row 1033
 "The uploaded file is not in the format this import reads." => "Die hochgeladene Datei hat nicht das Format, das dieser Import liest.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 681
+// src/Import/DetailPage.php, row 1034
 "The import source refused: %1" => "Die Importquelle hat abgelehnt: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 692
+// src/Import/DetailPage.php, row 1045
 "The source did not answer with the data." => "Die Quelle hat nicht die erwarteten Daten geliefert.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 693
+// src/Import/DetailPage.php, row 1046
 "The request to the source failed." => "Die Anfrage an die Quelle ist fehlgeschlagen.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 694
+// src/Import/DetailPage.php, row 1047
 "The source is not available now." => "Die Quelle ist derzeit nicht verf\xFCgbar.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 710
-// src/Import/RunView.php, row 189
-"No import yet" => "Noch kein Import", // ai 2026-10
+// src/Import/DetailPage.php, row 1066
+// src/Import/RunView.php, row 378
+"Last import: %1" => "Letzter Import: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 711
-"Latest run: %1" => "Letzter Lauf: %1", // ai 2026-10
+// src/Import/DetailPage.php, row 1076
+"Decide about the run" => "",
 
-// src/Import/DetailPage.php, row 717
-"Since then: %1" => "Seitdem: %1", // ai 2026-10
-
-// src/Import/DetailPage.php, row 726
-"Source: %1" => "Quelle: %1", // ai 2026-10
-
-// src/Import/DetailPage.php, row 726
-"this source is not available" => "diese Quelle ist nicht verf\xFCgbar", // ai 2026-10
-
-// src/Import/DetailPage.php, row 748
+// src/Import/DetailPage.php, row 1096
 "First item error:" => "Erster Artikelfehler:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 775
-"Latest runs" => "Letzte L\xE4ufe", // ai 2026-10
+// src/Import/DetailPage.php, row 1142
+"Started %1." => "",
 
-// src/Import/DetailPage.php, row 775
-"Outcomes of the latest runs, newest first" => "Ergebnisse der letzten L\xE4ufe, neueste zuerst", // ai 2026-10
-
-// src/Import/DetailPage.php, row 776
-"Newest first. A dashed circle is a run that stored nothing: a check, a dry run or a baseline. A filled square %1 is a run ended before it finished." => "Neueste zuerst. Ein gestrichelter Kreis ist ein Lauf, der nichts gespeichert hat: eine Pr\xFCfung, ein Testlauf oder eine Stand-Erfassung. Ein gef\xFClltes Quadrat %1 ist ein Lauf, der vor dem Abschluss beendet wurde.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 807
-"The open run" => "Offener Lauf", // ai 2026-10
-
-// src/Import/DetailPage.php, row 809
+// src/Import/DetailPage.php, row 1146
 "Streams done: %1 of %2." => "Fertige Streams: %1 von %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 812
+// src/Import/DetailPage.php, row 1149
 "Now at: %1." => "Gerade bei: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 814
+// src/Import/DetailPage.php, row 1152
 "Last progress: %1." => "Letzter Fortschritt: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 817
-"Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "Bis Sie eingreifen, wird nichts weiter aus der hochgeladenen Datei importiert; der n\xE4chste Upload ersetzt diesen Lauf.", // ai 2026-12
+// src/Import/DetailPage.php, row 1158
+"No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php)." => "",
 
-// src/Import/DetailPage.php, row 817
-"Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Es wird nichts mehr importiert, bis Sie eingreifen oder eine geplante Aufgabe den Import erneut startet (das beendet diesen Lauf).", // ai 2026-10
-
-// src/Import/DetailPage.php, row 818
-"Continue goes on from where it stopped once the cause is fixed; End stops it for good and keeps what was imported." => ",,Weiter\" setzt dort fort, wo der Lauf angehalten hat, sobald die Ursache behoben ist; ,,Beenden\" h\xE4lt ihn endg\xFCltig an und beh\xE4lt, was importiert wurde.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 820
-"No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. The next upload replaces this run." => "Schon lange hat kein Schritt daran gearbeitet - pr\xFCfen Sie, ob Cron die Aufgabenwarteschlange ausf\xFChrt und ob ihre Runden f\xFCr einen Schritt lang genug sind (TOEXECUTE_ALLOWED_TIME in config.php). ,,Weiter\" versucht es jetzt erneut; ,,Beenden\" beendet ihn endg\xFCltig und beh\xE4lt, was importiert wurde. Der n\xE4chste Upload ersetzt diesen Lauf.", // ai 2026-12
-
-// src/Import/DetailPage.php, row 821
-"No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php). Continue tries it again now; End stops it for good and keeps what was imported. A planned start of the import ends it and starts a new run." => "Lange hat kein Schritt daran gearbeitet - pr\xFCfen Sie, dass Cron die Aufgabenwarteschlange ausf\xFChrt und ihre Runden f\xFCr einen Schritt lang genug sind (TOEXECUTE_ALLOWED_TIME in config.php). ,,Weiter\" versucht es jetzt erneut; ,,Beenden\" h\xE4lt ihn endg\xFCltig an und beh\xE4lt, was importiert wurde. Ein geplanter Start des Imports beendet ihn und startet einen neuen Lauf.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 822
+// src/Import/DetailPage.php, row 1159
 "A step is working now." => "Gerade arbeitet ein Schritt.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 824
+// src/Import/DetailPage.php, row 1161
 "Waiting to try again at %1 after 1 failed try." => "Wartet auf neuen Versuch um %1 nach 1 fehlgeschlagenem Versuch.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 825
+// src/Import/DetailPage.php, row 1162
 "Waiting to try again at %1 after %2 failed tries." => "Wartet auf neuen Versuch um %1 - fehlgeschlagene Versuche: %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 826
+// src/Import/DetailPage.php, row 1163
 "Waiting to try again at %1." => "Wartet auf neuen Versuch um %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 828, 1087
+// src/Import/DetailPage.php, row 1165, 1494
 "Its last step may still be working." => "Sein letzter Schritt arbeitet m\xF6glicherweise noch.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 829
+// src/Import/DetailPage.php, row 1166
 "Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once." => "Sein letzter Schritt wurde vor dem Abschluss angehalten. Die Aufgabenwarteschlange versucht ihn innerhalb von %1 Minuten erneut; ,,Jetzt versuchen\" tut es sofort.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 838
+// src/Import/DetailPage.php, row 1172
+"Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "Bis Sie eingreifen, wird nichts weiter aus der hochgeladenen Datei importiert; der n\xE4chste Upload ersetzt diesen Lauf.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1173
+"Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Es wird nichts mehr importiert, bis Sie eingreifen oder eine geplante Aufgabe den Import erneut startet (das beendet diesen Lauf).", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1175
+"The stopped run: decide what to do" => "",
+
+// src/Import/DetailPage.php, row 1175
+"The run in progress" => "",
+
+// src/Import/DetailPage.php, row 1182
 "Its next step waits in the task queue until %1." => "Sein n\xE4chster Schritt wartet bis %1 in der Aufgabenwarteschlange.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 838
+// src/Import/DetailPage.php, row 1182
 "Its next step waits in the task queue." => "Sein n\xE4chster Schritt wartet in der Aufgabenwarteschlange.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 856
-"Planned tasks start it only once Enabled is ticked (Edit in the list of imports)." => ",,Geplante Aufgaben\" starten ihn erst, wenn ,,Aktiviert\" angekreuzt ist (,,Editieren\" in der Liste der Importe).", // ai 2026-11
+// src/Import/DetailPage.php, row 1200
+// src/Optimize/CheckSecurityProtections.php, row 82
+// src/Security/Settings.php, row 28
+"Switched off" => "Abgeschaltet", // ai 2026-10
 
-// src/Import/DetailPage.php, row 863
+// src/Import/DetailPage.php, row 1200
+"Planned tasks do not start the import now. By hand it starts as before." => "",
+
+// src/Import/DetailPage.php, row 1206
+"Not planned" => "Nicht geplant", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1207
 "A planned task calls it, but none has a time to start it." => "Eine geplante Aufgabe ruft ihn auf, aber keine hat eine Startzeit.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 864
+// src/Import/DetailPage.php, row 1208
 "It runs only when you start it. To run it on a schedule, add a planned task." => "Er l\xE4uft nur, wenn Sie ihn starten. F\xFCr einen Start nach Zeitplan f\xFCgen Sie eine geplante Aufgabe hinzu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 875
+// src/Import/DetailPage.php, row 1219
 "Written by hand, a planned task starts it with %1." => "Eine von Hand geschriebene geplante Aufgabe startet ihn mit %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 886
+// src/Import/DetailPage.php, row 1230
 "Planned tasks need the Forms permission" => "Geplante Aufgaben erfordern die Berechtigung ,,Formulare\"", // ai 2026-10
 
-// src/Import/DetailPage.php, row 890
+// src/Import/DetailPage.php, row 1234
 "Planned tasks: %1" => "Geplante Aufgaben: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 891
+// src/Import/DetailPage.php, row 1235
 "Planned tasks: %1, next %2" => "Geplante Aufgaben: %1, n\xE4chste %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 893, 908
+// src/Import/DetailPage.php, row 1237, 1252
 "Schedule" => "Planen", // ai 2026-10
 
-// src/Import/DetailPage.php, row 896
+// src/Import/DetailPage.php, row 1240
 "(does not start it now)" => "(startet ihn derzeit nicht)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 903
+// src/Import/DetailPage.php, row 1247
 "next %1" => "n\xE4chste %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 903
+// src/Import/DetailPage.php, row 1247
 "no time set" => "keine Zeit gesetzt", // ai 2026-10
 
-// src/Import/DetailPage.php, row 904
+// src/Import/DetailPage.php, row 1248
 "save the task again to let it start the import" => "speichern Sie die Aufgabe erneut, damit sie den Import starten kann", // ai 2026-10
 
-// src/Import/DetailPage.php, row 905
+// src/Import/DetailPage.php, row 1249
 "queued" => "in der Warteschlange", // ai 2026-10
 
-// src/Import/DetailPage.php, row 905
+// src/Import/DetailPage.php, row 1249
 "not queued" => "nicht in der Warteschlange", // ai 2026-10
 
-// src/Import/DetailPage.php, row 923
+// src/Import/DetailPage.php, row 1267
 "Import %1" => "Import %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 933
+// src/Import/DetailPage.php, row 1277
 "mode set by an expression" => "Modus durch einen Ausdruck bestimmt", // ai 2026-10
 
-// src/Import/DetailPage.php, row 933
+// src/Import/DetailPage.php, row 1277
 "unknown mode %1" => "unbekannter Modus %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 956, 963
+// src/Import/DetailPage.php, row 1297
 "Passed" => "Bestanden", // ai 2026-10
 
-// src/Import/DetailPage.php, row 956, 963
+// src/Import/DetailPage.php, row 1297
 // src/Mailbulk/StatsView.php, row 120
 "Failed" => "Fehlgeschlagen", // ai 2026-10
 
-// src/Import/DetailPage.php, row 958
-"Taken from the run list: the stream state holds no newer check result." => "Aus der Liste der L\xE4ufe \xFCbernommen: Der Zustand der Streams enth\xE4lt kein neueres Pr\xFCfergebnis.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 961
+// src/Import/DetailPage.php, row 1305
 "The stored result cannot be read." => "Das gespeicherte Ergebnis kann nicht gelesen werden.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 961
+// src/Import/DetailPage.php, row 1305
 "Never checked" => "Nie gepr\xFCft", // ai 2026-10
 
-// src/Import/DetailPage.php, row 983
-"The mapping of the import cannot be read; no run starts until it is set again." => "Die Zuordnung des Imports kann nicht gelesen werden; kein Lauf startet, bis sie erneut gesetzt ist.", // ai 2026-10
+// src/Import/DetailPage.php, row 1343
+"Its columns and first rows:" => "",
 
-// src/Import/DetailPage.php, row 990
-"The mapping does not fit the slice; no run starts until it is fixed:" => "Die Zuordnung passt nicht zur Rubrik; kein Lauf startet, bis sie korrigiert ist:", // ai 2026-10
+// src/Import/DetailPage.php, row 1344
+"Go on to the mapping to fields" => "",
 
-// src/Import/DetailPage.php, row 1002
-"The source is not set up yet." => "Die Quelle ist noch nicht eingerichtet.", // ai 2026-11
-
-// src/Import/DetailPage.php, row 1040
-"No stream is known yet - run the import or check the source first." => "Noch kein Stream bekannt - starten Sie zuerst den Import oder pr\xFCfen Sie die Quelle.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1044
-"One stream" => "Ein Stream", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1045
-"At most (items)" => "H\xF6chstens (Artikel)", // ai 2026-11
-
-// src/Import/DetailPage.php, row 1047
-"Dry run of the stream" => "Testlauf des Streams", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1048
-"Run the stream" => "Stream starten", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1061
-"Record the versions the source has now, as if they were imported? Streams that do not change afterwards will not be imported." => "Die Versionen, die die Quelle jetzt hat, so erfassen, als w\xE4ren sie importiert? Streams, die sich danach nicht \xE4ndern, werden nicht importiert.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1062
-"Record the current state of the source" => "Aktuellen Stand der Quelle erfassen", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1064
-"Saves the version each stream has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Speichert die aktuelle Version jedes Streams, ohne zu importieren, sodass ,,Nur Ge\xE4nderte starten\" danach nur \xFCbernimmt, was sich sp\xE4ter \xE4ndert. Nur verwenden, wenn die Daten der Quelle bereits in der Rubrik sind.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1080
-"No run is open." => "Kein Lauf ist offen.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1086
-"Its step is working now." => "Sein Schritt arbeitet gerade.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1090
-"Try now" => "Jetzt versuchen", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1100
-"End the run for good? What it imported stays; the next run starts from the beginning." => "Den Lauf endg\xFCltig beenden? Was er importiert hat, bleibt; der n\xE4chste Lauf beginnt von vorn.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1168
-"The first item errors (%1)" => "Die ersten Artikelfehler (%1)", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1169, 1190
-"Job" => "Job", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1180
-"Skipped - the key came out empty (%1)" => "\xDCbersprungen - der Schl\xFCssel ergab einen leeren Wert (%1)", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1190
-"Source value" => "Wert aus der Quelle", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1200
-"The filter kept no item of 1 job." => "Der Filter hat keinen Artikel aus 1 Job behalten.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1200
-"The filter kept no item of %1 jobs." => "Der Filter hat keinen Artikel aus %1 Jobs behalten.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1201
-"If those items should be imported, check the filter in Mapping." => "Wenn diese Artikel importiert werden sollen, pr\xFCfen Sie den Filter unter ,,Zuordnung\".", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1210
-"The source went round in 1 stream; the rest of it was skipped." => "Die Quelle ist in 1 Stream im Kreis gelaufen; der Rest davon wurde \xFCbersprungen.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1210
-"The source went round in %1 streams; the rest of each was skipped." => "Die Quelle ist in %1 Streams im Kreis gelaufen; der Rest jedes davon wurde \xFCbersprungen.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1211
-"The source pages wrongly or changed its paging; check the source, then run the import again." => "Die Quelle bl\xE4ttert fehlerhaft oder hat ihre Seitenaufteilung ge\xE4ndert; pr\xFCfen Sie die Quelle und starten Sie den Import dann erneut.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1226
-"Remarks of the source (%1)" => "Hinweise der Quelle (%1)", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1235
-"Remark" => "Hinweis", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1243
-"The dry run found no item to store." => "Der Testlauf hat keinen Artikel zum Speichern gefunden.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1245
-"What the dry run would store - the first %1 items" => "Was der Testlauf speichern w\xFCrde - die ersten Artikel (%1)", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1268
-"Last try failed:" => "Letzter Versuch fehlgeschlagen:", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1268
-"Error:" => "Fehler:", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1269
-"At: %1" => "Stelle: %1", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1271
-"What to do:" => "Was tun:", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1281
-"Check the address of the source in its settings, then Continue or End the run." => "Pr\xFCfen Sie die Adresse der Quelle in ihren Einstellungen und w\xE4hlen Sie dann beim Lauf ,,Weiter\" oder ,,Beenden\".", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1285
-"Fix the column mapping or the file so that the missing columns exist, then run Check source again." => "Korrigieren Sie die Spaltenzuordnung oder die Datei, sodass die fehlenden Spalten vorhanden sind, und f\xFChren Sie dann erneut ,,Quelle pr\xFCfen\" aus.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1286
-"Check the key of the source in its settings, then run Check source." => "Pr\xFCfen Sie den Schl\xFCssel der Quelle in ihren Einstellungen und f\xFChren Sie dann ,,Quelle pr\xFCfen\" aus.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1287
-"Enter the key of the source again in its settings, then run Check source." => "Geben Sie den Schl\xFCssel der Quelle in ihren Einstellungen erneut ein und f\xFChren Sie dann ,,Quelle pr\xFCfen\" aus.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1288
-"The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "Die Quelle war nicht erreichbar. Pr\xFCfen Sie ihre Adresse in den Einstellungen; ist sie richtig, w\xE4hlen Sie beim Lauf sp\xE4ter ,,Weiter\".", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1289
-"Correct the settings of the source, then run Check source." => "Korrigieren Sie die Einstellungen der Quelle und f\xFChren Sie dann ,,Quelle pr\xFCfen\" aus.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1290
-"Choose a stream the source still has, then start the import again." => "W\xE4hlen Sie einen Stream, den die Quelle noch hat, und starten Sie den Import dann erneut.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1291
-"Check that every mapped field exists in the slice, then start the import again." => "Pr\xFCfen Sie, dass jedes zugeordnete Feld in der Rubrik existiert, und starten Sie den Import dann erneut.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1292
-"Look the failure up in the log of import failures, then Continue or End the run." => "Suchen Sie den Fehler im Fehlerprotokoll der Importe und w\xE4hlen Sie dann beim Lauf ,,Weiter\" oder ,,Beenden\".", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1293
-"Upload the file again in the right format; the next upload replaces this run." => "Laden Sie die Datei im richtigen Format erneut hoch; der n\xE4chste Upload ersetzt diesen Lauf.", // ai 2026-12
-
-// src/Import/DetailPage.php, row 1294
-"Continue the run later; if the database keeps refusing, tell its administrator." => "Setzen Sie den Lauf sp\xE4ter fort; lehnt die Datenbank weiterhin ab, wenden Sie sich an ihren Administrator.", // ai 2026-11
-
-// src/Import/DetailPage.php, row 1308
-"full run" => "vollst\xE4ndiger Lauf", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1309
-"one stream: %1" => "ein Stream: %1", // ai 2026-11
-
-// src/Import/DetailPage.php, row 1310
-"%1 streams" => "Streams: %1", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1346
-"Baseline only" => "Nur Stand erfasst", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1346
-"Nothing imported yet. Run changed only takes what changes after this." => "Noch nichts importiert. ,,Nur Ge\xE4nderte starten\" \xFCbernimmt, was sich danach \xE4ndert.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1354, 1355
-"Imported with item errors" => "Mit Artikelfehlern importiert", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1354
-"1 item error in the run that imported it - see Runs." => "1 Artikelfehler im Lauf, der ihn importiert hat - siehe ,,L\xE4ufe\".", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1355
-"%1 item errors in the run that imported it - see Runs." => "Artikelfehler im Lauf, der ihn importiert hat: %1 - siehe ,,L\xE4ufe\".", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1357
-"Imported" => "Importiert", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1357
-"The source was asked again after the import." => "Die Quelle wurde nach dem Import erneut abgefragt.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1357
-"The source has not been asked since." => "Die Quelle wurde seitdem nicht mehr abgefragt.", // ai 2026-10
+// src/Import/DetailPage.php, row 1348
+"What the source gives" => "",
 
 // src/Import/DetailPage.php, row 1361
-"Checked, not imported yet" => "Gepr\xFCft, noch nicht importiert", // ai 2026-10
+"Row %1" => "",
 
-// src/Import/DetailPage.php, row 1361
-"Run imports it; Run changed only too, as it has no version to compare." => ",,Starten\" importiert ihn; ,,Nur Ge\xE4nderte starten\" ebenfalls, da es keine Version zum Vergleichen gibt.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1362
-"Not seen yet" => "Noch nicht gesehen", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1362
-"No run has imported or checked it." => "Kein Lauf hat ihn importiert oder gepr\xFCft.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1375
-"%1 read" => "%1 gelesen", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1376
-"%1 new, %2 updated, %3 skipped" => "%1 neu, %2 aktualisiert, %3 \xFCbersprungen", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1377
-"%1 unchanged" => "%1 unver\xE4ndert", // ai 2026-11
-
-// src/Import/DetailPage.php, row 1378
-"%1 filtered out" => "%1 herausgefiltert", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1379
-"dry run - nothing stored" => "Testlauf - nichts gespeichert", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1379
-"all streams of the run together" => "alle Streams des Laufs zusammen", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1398
-"None yet - an import records it" => "Noch keine - ein Import erfasst sie", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1399
-"None - the source gives no version" => "Keine - die Quelle liefert keine Version", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1452
-"took %1" => "dauerte %1", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1452
-"took %1, working %2" => "dauerte %1, davon aktiv %2", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1458
-"%1 s" => "%1 s", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1461
-"%1 min %2 s" => "%1 min %2 s", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1461, 1463
-// src/Optimize/StateCheckModel.php, row 260
-"%1 min" => "%1 min", // ai 2026-10
-
-// src/Import/DetailPage.php, row 1463
-// src/Optimize/StateCheckModel.php, row 261
-"%1 h" => "%1 Std.", // ai 2026-10
-
-// src/Import/Mapping.php, row 232
-"The slice of the import is not available." => "Die Rubrik des Imports ist nicht verf\xFCgbar.", // ai 2026-10
-
-// src/Import/Mapping.php, row 233
-"A row of the mapping uses a transformation that does not exist." => "Eine Zeile der Zuordnung verwendet eine Transformation, die nicht existiert.", // ai 2026-10
-
-// src/Import/Mapping.php, row 234
-"A row of the mapping has parameters its transformation does not take." => "Eine Zeile der Zuordnung hat Parameter, die ihre Transformation nicht annimmt.", // ai 2026-10
-
-// src/Import/Mapping.php, row 235
-"The mapping fills a field the slice does not have: %1." => "Die Zuordnung f\xFCllt ein Feld, das die Rubrik nicht hat: %1.", // ai 2026-10
-
-// src/Import/Mapping.php, row 235
-"The mapping fills a field the slice does not have." => "Die Zuordnung f\xFCllt ein Feld, das die Rubrik nicht hat.", // ai 2026-10
-
-// src/Import/Mapping.php, row 236
-"The mapping fills a field an import may not set." => "Die Zuordnung f\xFCllt ein Feld, das ein Import nicht setzen darf.", // ai 2026-10
-
-// src/Import/Mapping.php, row 237
-"Two rows of the mapping fill the same field." => "Zwei Zeilen der Zuordnung f\xFCllen dasselbe Feld.", // ai 2026-10
-
-// src/Import/Mapping.php, row 238
-"The mapping has no key field, so an item cannot be found again." => "Die Zuordnung hat kein Schl\xFCsselfeld, daher kann ein Artikel nicht wiedergefunden werden.", // ai 2026-10
-
-// src/Import/Mapping.php, row 240
-"A key field is not filled by the mapping." => "Ein Schl\xFCsselfeld wird von der Zuordnung nicht gef\xFCllt.", // ai 2026-10
-
-// src/Import/Mapping.php, row 241
-"The mapping does not fill the key field %1." => "Die Zuordnung f\xFCllt das Schl\xFCsselfeld %1 nicht.", // ai 2026-12
-
-// src/Import/Mapping.php, row 242
-"The mapping does not fill the key fields %1." => "Die Zuordnung f\xFCllt die Schl\xFCsselfelder %1 nicht.", // ai 2026-12
-
-// src/Import/Mapping.php, row 244
-"The mapping has a problem." => "Die Zuordnung hat ein Problem.", // ai 2026-10
-
-// src/Import/MappingEditor.php, row 448
-"Field of the slice" => "Feld der Rubrik", // ai 2026-12
-
-// src/Import/MappingEditor.php, row 448
-"Taken from" => "Herkunft", // ai 2026-12
-
-// src/Import/MappingEditor.php, row 448
-"Result for the sample" => "Ergebnis f\xFCr das Beispiel", // ai 2026-12
-
-// src/Import/MappingEditor.php, row 450
-"The mapping fills no field of the slice yet. Add one below." => "Die Zuordnung f\xFCllt noch kein Feld der Rubrik. F\xFCgen Sie unten eines hinzu.", // ai 2026-12
-
-// src/Import/MappingEditor.php, row 457
-"Save mapping" => "Zuordnung speichern", // ai 2026-12
-
-// src/Import/MappingEditor.php, row 459
-"A dry run and the items of the sample show the saved mapping - save the changes first." => "Ein Testlauf und die Artikel des Beispiels zeigen die gespeicherte Zuordnung - speichern Sie zuerst die \xC4nderungen.", // ai 2026-12
-
-// src/Import/MappingEditor.php, row 509, 536
-"do not import" => "nicht importieren", // ai 2026-12
-
-// src/Import/MappingEditor.php, row 509
-"column of the source" => "Spalte der Quelle", // ai 2026-12
-
-// src/Import/MappingEditor.php, row 509
-"fixed text" => "fester Text", // ai 2026-12
-
-// src/Import/MappingEditor.php, row 509
-"expression" => "Ausdruck", // ai 2026-06
-
-// src/Import/MappingEditor.php, row 509
-"expression, more values" => "Ausdruck, mehrere Werte", // ai 2026-12
-
-// src/Import/MappingEditor.php, row 512
-"keep as it is" => "unver\xE4ndert lassen", // ai 2026-12
-
-// src/Import/MappingEditor.php, row 531
+// src/Import/DetailPage.php, row 1372
+// src/Import/MappingEditor.php, row 649
 // src/Optimize/CentralTokenColumn.php, row 67
 // src/Optimize/ViewListingColumns.php, row 81
 "Column" => "Spalte", // ai 2026-11
 
-// src/Import/MappingEditor.php, row 534
+// src/Import/DetailPage.php, row 1373
+"And %1 more columns the sample does not show." => "",
+
+// src/Import/DetailPage.php, row 1385
+"The mapping of the import cannot be read; no run starts until it is set again." => "Die Zuordnung des Imports kann nicht gelesen werden; kein Lauf startet, bis sie erneut gesetzt ist.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1393
+"The mapping does not fit the slice; no import starts until it is fixed:" => "",
+
+// src/Import/DetailPage.php, row 1410
+"The source is not set up yet." => "Die Quelle ist noch nicht eingerichtet.", // ai 2026-11
+
+// src/Import/DetailPage.php, row 1416
+"The mapping has no key yet - tick \"Key\" at one field at least and save." => "",
+
+// src/Import/DetailPage.php, row 1417
+"The mapping has no key yet - tick \"Key\" at one field at least, on the tab Mapping to fields." => "",
+
+// src/Import/DetailPage.php, row 1452
+"No stream is known yet - run the import or check the source first." => "Noch kein Stream bekannt - starten Sie zuerst den Import oder pr\xFCfen Sie die Quelle.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1456
+"One stream" => "Ein Stream", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1459
+"Dry run of the stream" => "Testlauf des Streams", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1460
+"Run the stream" => "Stream starten", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1473
+"Record the state the source has now, as if it were imported? What does not change afterwards will not be imported." => "",
+
+// src/Import/DetailPage.php, row 1474
+"Record the current state of the source" => "Aktuellen Stand der Quelle erfassen", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1476
+"Saves the state the source has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "",
+
+// src/Import/DetailPage.php, row 1493
+"Its step is working now." => "Sein Schritt arbeitet gerade.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1498
+"Try now" => "Jetzt versuchen", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1502
+"Tries the step that failed again at once, without waiting." => "",
+
+// src/Import/DetailPage.php, row 1503
+"Continue goes on from where the run stopped - use it once the cause is fixed." => "",
+
+// src/Import/DetailPage.php, row 1505
+"End stops the run for good. What it imported stays; the next run starts from the beginning." => "",
+
+// src/Import/DetailPage.php, row 1507
+"Was the file wrong?" => "",
+
+// src/Import/DetailPage.php, row 1507
+"Fix it at the address of the source and press Continue. The import goes on from where it stopped." => "",
+
+// src/Import/DetailPage.php, row 1510
+"Are the columns named wrongly here?" => "",
+
+// src/Import/DetailPage.php, row 1510
+"End the run, correct them on the tab %1 and run the import again. What was imported stays." => "",
+
+// src/Import/DetailPage.php, row 1517
+"End the run for good? What it imported stays; the next run starts from the beginning." => "Den Lauf endg\xFCltig beenden? Was er importiert hat, bleibt; der n\xE4chste Lauf beginnt von vorn.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1613
+"The first item errors (%1)" => "Die ersten Artikelfehler (%1)", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1614, 1636
+"Job" => "Job", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1626
+"Skipped - the key came out empty (%1)" => "\xDCbersprungen - der Schl\xFCssel ergab einen leeren Wert (%1)", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1636
+"Source value" => "Wert aus der Quelle", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1646
+"The filter kept no item of 1 job." => "Der Filter hat keinen Artikel aus 1 Job behalten.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1646
+"The filter kept no item of %1 jobs." => "Der Filter hat keinen Artikel aus %1 Jobs behalten.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1647
+"If those items should be imported, check the filter in Mapping." => "Wenn diese Artikel importiert werden sollen, pr\xFCfen Sie den Filter unter ,,Zuordnung\".", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1656
+"The source went round in 1 stream; the rest of it was skipped." => "Die Quelle ist in 1 Stream im Kreis gelaufen; der Rest davon wurde \xFCbersprungen.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1656
+"The source went round in %1 streams; the rest of each was skipped." => "Die Quelle ist in %1 Streams im Kreis gelaufen; der Rest jedes davon wurde \xFCbersprungen.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1657
+"The source pages wrongly or changed its paging; check the source, then run the import again." => "Die Quelle bl\xE4ttert fehlerhaft oder hat ihre Seitenaufteilung ge\xE4ndert; pr\xFCfen Sie die Quelle und starten Sie den Import dann erneut.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1672
+"Remarks of the source (%1)" => "Hinweise der Quelle (%1)", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1681
+"Remark" => "Hinweis", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1691
+"The dry run found no item to store." => "Der Testlauf hat keinen Artikel zum Speichern gefunden.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1703
+"Item %1" => "",
+
+// src/Import/DetailPage.php, row 1719
+"1 more field would stay empty." => "",
+
+// src/Import/DetailPage.php, row 1720
+"%1 more fields would stay empty." => "",
+
+// src/Import/DetailPage.php, row 1722
+"What the dry run would store - the first %1 items" => "Was der Testlauf speichern w\xFCrde - die ersten Artikel (%1)", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1744
+"Last try failed:" => "Letzter Versuch fehlgeschlagen:", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1744
+"Error:" => "Fehler:", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1745
+"At: %1" => "Stelle: %1", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1747
+"What to do:" => "Was tun:", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1762
+"Check the address of the source in its settings, then start again." => "",
+
+// src/Import/DetailPage.php, row 1763
+"Check the address of the source in its settings. If it is right, Continue the run later; if not, correct it - the save ends this run - and start again." => "",
+
+// src/Import/DetailPage.php, row 1767
+"If the file was wrong, fix it. If the columns are named wrongly here, correct them in Mapping." => "",
+
+// src/Import/DetailPage.php, row 1768
+"The source could not be reached. Check its address in the settings; if it is right, try again later." => "",
+
+// src/Import/DetailPage.php, row 1769
+"Look the failure up in the log of import failures." => "",
+
+// src/Import/DetailPage.php, row 1778
+"If the file was wrong, fix it and Continue. If the columns are named wrongly here, End the run, correct them in Mapping, and run the import again." => "",
+
+// src/Import/DetailPage.php, row 1779
+"Check the key of the source in its settings, then run Check source." => "Pr\xFCfen Sie den Schl\xFCssel der Quelle in ihren Einstellungen und f\xFChren Sie dann ,,Quelle pr\xFCfen\" aus.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1780
+"Enter the key of the source again in its settings, then run Check source." => "Geben Sie den Schl\xFCssel der Quelle in ihren Einstellungen erneut ein und f\xFChren Sie dann ,,Quelle pr\xFCfen\" aus.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1781
+"The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "Die Quelle war nicht erreichbar. Pr\xFCfen Sie ihre Adresse in den Einstellungen; ist sie richtig, w\xE4hlen Sie beim Lauf sp\xE4ter ,,Weiter\".", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1782
+"Correct the settings of the source, then run Check source." => "Korrigieren Sie die Einstellungen der Quelle und f\xFChren Sie dann ,,Quelle pr\xFCfen\" aus.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1783
+"Choose a stream the source still has, then start the import again." => "W\xE4hlen Sie einen Stream, den die Quelle noch hat, und starten Sie den Import dann erneut.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1784
+"Check that every mapped field exists in the slice, then start the import again." => "Pr\xFCfen Sie, dass jedes zugeordnete Feld in der Rubrik existiert, und starten Sie den Import dann erneut.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1785
+"Look the failure up in the log of import failures, then Continue or End the run." => "Suchen Sie den Fehler im Fehlerprotokoll der Importe und w\xE4hlen Sie dann beim Lauf ,,Weiter\" oder ,,Beenden\".", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1786
+"Upload the file again in the right format; the next upload replaces this run." => "Laden Sie die Datei im richtigen Format erneut hoch; der n\xE4chste Upload ersetzt diesen Lauf.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1787
+"Continue the run later; if the database keeps refusing, tell its administrator." => "Setzen Sie den Lauf sp\xE4ter fort; lehnt die Datenbank weiterhin ab, wenden Sie sich an ihren Administrator.", // ai 2026-11
+
+// src/Import/DetailPage.php, row 1800
+"Source check" => "",
+
+// src/Import/DetailPage.php, row 1801
+"Recording the state of the source" => "",
+
+// src/Import/DetailPage.php, row 1807
+"one stream: %1" => "ein Stream: %1", // ai 2026-11
+
+// src/Import/DetailPage.php, row 1808
+"%1 streams" => "Streams: %1", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1844
+"Baseline only" => "Nur Stand erfasst", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1844
+"Nothing imported yet. Run changed only takes what changes after this." => "Noch nichts importiert. ,,Nur Ge\xE4nderte starten\" \xFCbernimmt, was sich danach \xE4ndert.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1852, 1853
+"Imported with item errors" => "Mit Artikelfehlern importiert", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1852
+"1 item error in the run that imported it - see Runs." => "1 Artikelfehler im Lauf, der ihn importiert hat - siehe ,,L\xE4ufe\".", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1853
+"%1 item errors in the run that imported it - see Runs." => "Artikelfehler im Lauf, der ihn importiert hat: %1 - siehe ,,L\xE4ufe\".", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1855
+"Imported" => "Importiert", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1855
+"The source was asked again after the import." => "Die Quelle wurde nach dem Import erneut abgefragt.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1855
+"The source has not been asked since." => "Die Quelle wurde seitdem nicht mehr abgefragt.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1859
+"Checked, not imported yet" => "Gepr\xFCft, noch nicht importiert", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1859
+"Run imports it; Run changed only too, as it has no version to compare." => ",,Starten\" importiert ihn; ,,Nur Ge\xE4nderte starten\" ebenfalls, da es keine Version zum Vergleichen gibt.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1860
+"Not seen yet" => "Noch nicht gesehen", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1860
+"No run has imported or checked it." => "Kein Lauf hat ihn importiert oder gepr\xFCft.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1873
+// src/Import/RunView.php, row 266
+"%1 read" => "%1 gelesen", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1874
+"%1 new, %2 updated, %3 skipped" => "%1 neu, %2 aktualisiert, %3 \xFCbersprungen", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1875
+// src/Import/RunView.php, row 270
+"%1 unchanged" => "%1 unver\xE4ndert", // ai 2026-11
+
+// src/Import/DetailPage.php, row 1876
+// src/Import/RunView.php, row 272
+"%1 filtered out" => "%1 herausgefiltert", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1877
+"dry run - nothing stored" => "Testlauf - nichts gespeichert", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1877
+"all streams of the run together" => "alle Streams des Laufs zusammen", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1896
+"None yet - an import records it" => "Noch keine - ein Import erfasst sie", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1897
+"None - the source gives no version" => "Keine - die Quelle liefert keine Version", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1950
+"took %1" => "dauerte %1", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1950
+"took %1, working %2" => "dauerte %1, davon aktiv %2", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1956
+"%1 s" => "%1 s", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1959
+"%1 min %2 s" => "%1 min %2 s", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1959, 1961
+// src/Optimize/StateCheckModel.php, row 260
+"%1 min" => "%1 min", // ai 2026-10
+
+// src/Import/DetailPage.php, row 1961
+// src/Optimize/StateCheckModel.php, row 261
+"%1 h" => "%1 Std.", // ai 2026-10
+
+// src/Import/Mapping.php, row 238
+"The slice of the import is not available." => "Die Rubrik des Imports ist nicht verf\xFCgbar.", // ai 2026-10
+
+// src/Import/Mapping.php, row 239
+"A row of the mapping uses a transformation that does not exist." => "Eine Zeile der Zuordnung verwendet eine Transformation, die nicht existiert.", // ai 2026-10
+
+// src/Import/Mapping.php, row 240
+"A row of the mapping has parameters its transformation does not take." => "Eine Zeile der Zuordnung hat Parameter, die ihre Transformation nicht annimmt.", // ai 2026-10
+
+// src/Import/Mapping.php, row 241
+"The mapping fills a field the slice does not have: %1." => "Die Zuordnung f\xFCllt ein Feld, das die Rubrik nicht hat: %1.", // ai 2026-10
+
+// src/Import/Mapping.php, row 241
+"The mapping fills a field the slice does not have." => "Die Zuordnung f\xFCllt ein Feld, das die Rubrik nicht hat.", // ai 2026-10
+
+// src/Import/Mapping.php, row 242
+"The mapping fills a field an import may not set." => "Die Zuordnung f\xFCllt ein Feld, das ein Import nicht setzen darf.", // ai 2026-10
+
+// src/Import/Mapping.php, row 243
+"Two rows of the mapping fill the same field." => "Zwei Zeilen der Zuordnung f\xFCllen dasselbe Feld.", // ai 2026-10
+
+// src/Import/Mapping.php, row 244
+"The mapping has no key, so an item already in the slice could not be found again. Tick \"Key\" at one field at least, on the tab Mapping to fields." => "",
+
+// src/Import/Mapping.php, row 246
+"A key field is not filled by the mapping." => "Ein Schl\xFCsselfeld wird von der Zuordnung nicht gef\xFCllt.", // ai 2026-10
+
+// src/Import/Mapping.php, row 247
+"The mapping does not fill the key field %1." => "Die Zuordnung f\xFCllt das Schl\xFCsselfeld %1 nicht.", // ai 2026-12
+
+// src/Import/Mapping.php, row 248
+"The mapping does not fill the key fields %1." => "Die Zuordnung f\xFCllt die Schl\xFCsselfelder %1 nicht.", // ai 2026-12
+
+// src/Import/Mapping.php, row 251
+"A field of the key is filled by an empty text or expression (%1), so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "",
+
+// src/Import/Mapping.php, row 252
+"A field of the key is filled by an empty text or expression, so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "",
+
+// src/Import/Mapping.php, row 253
+"The mapping has a problem." => "Die Zuordnung hat ein Problem.", // ai 2026-10
+
+// src/Import/MappingEditor.php, row 501
+"Field of the slice" => "Feld der Rubrik", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 501
+"Filled with" => "",
+
+// src/Import/MappingEditor.php, row 501
+"Result for the sample item" => "",
+
+// src/Import/MappingEditor.php, row 503
+"Listed are the fields of the slice the import fills; the others it leaves as they are." => "",
+
+// src/Import/MappingEditor.php, row 505
+"The import fills %1 of the %2 fields of the slice; the others it leaves as they are." => "",
+
+// src/Import/MappingEditor.php, row 522, 541
+"Save mapping" => "Zuordnung speichern", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 526
+"A tick in \"Key\" marks the fields by which the import knows an item that is already in the slice." => "",
+
+// src/Import/MappingEditor.php, row 527
+"Filled in by the names of the columns of the source: %1. Nothing of it is saved yet - check the rows, tick \"Key\" and save." => "",
+
+// src/Import/MappingEditor.php, row 528
+"The mapping fills no field of the slice yet. Add one below." => "Die Zuordnung f\xFCllt noch kein Feld der Rubrik. F\xFCgen Sie unten eines hinzu.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 531
+"Fields the import does not fill (%1)" => "",
+
+// src/Import/MappingEditor.php, row 544
+"Save the mapping first." => "",
+
+// src/Import/MappingEditor.php, row 549
+"Until it ends a save is refused; the form keeps what you filled in." => "",
+
+// src/Import/MappingEditor.php, row 550
+"See it on the tab Status and runs" => "",
+
+// src/Import/MappingEditor.php, row 550
+"Resolve it on the tab Status and runs" => "",
+
+// src/Import/MappingEditor.php, row 551
+"Dry run and the items of the sample use the saved mapping, and Run waits for it - save the changes first." => "",
+
+// src/Import/MappingEditor.php, row 626, 658
+"do not import" => "nicht importieren", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 626
+"column of the source" => "Spalte der Quelle", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 626
+"fixed text" => "fester Text", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 626
+"expression" => "Ausdruck", // ai 2026-06
+
+// src/Import/MappingEditor.php, row 629
+"keep as it is" => "unver\xE4ndert lassen", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 653
 "Split by" => "Trennen durch", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 535
-"Store as" => "Speichern als", // ai 2026-12
+// src/Import/MappingEditor.php, row 653
+"For a field of more values: what separates them, such as a comma. Empty = one value." => "",
 
-// src/Import/MappingEditor.php, row 535
-"text" => "Text", // ai 2026-06
+// src/Import/MappingEditor.php, row 657
+"HTML: %1" => "",
 
-// src/Import/MappingEditor.php, row 537
+// src/Import/MappingEditor.php, row 657
+"Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML." => "",
+
+// src/Import/MappingEditor.php, row 659
 "the key" => "Schl\xFCssel", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 537
+// src/Import/MappingEditor.php, row 659
 "not the key" => "kein Schl\xFCssel", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 538
+// src/Import/MappingEditor.php, row 660
 "What you sent for this row does not fit the saved row, so the form shows the saved one." => "Was Sie f\xFCr diese Zeile gesendet haben, passt nicht zur gespeicherten Zeile, daher zeigt das Formular die gespeicherte.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 540
+// src/Import/MappingEditor.php, row 662
 "From: %1" => "Von: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 542
+// src/Import/MappingEditor.php, row 664
 "Key: %1" => "Schl\xFCssel: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 559
+// src/Import/MappingEditor.php, row 676
+"- choose -" => "",
+
+// src/Import/MappingEditor.php, row 712
 "Saved now:" => "Derzeit gespeichert:", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 568
-"Not among the columns the dry run showed. If the source has no such column, the field is emptied." => "Nicht unter den Spalten, die der Testlauf gezeigt hat. Hat die Quelle keine solche Spalte, wird das Feld geleert.", // ai 2026-12
+// src/Import/MappingEditor.php, row 721
+"Not among the columns the source showed last time. If the source has no such column, the field is emptied." => "",
 
-// src/Import/MappingEditor.php, row 588
+// src/Import/MappingEditor.php, row 741
 "Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them." => "Zeilen, die dieses Formular nicht bearbeitet. Sie werden unver\xE4ndert gespeichert; ,,Zuordnung aus der Quelle zur\xFCcksetzen\" ersetzt sie.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 607
+// src/Import/MappingEditor.php, row 760
 "Only insert new items; skip the existing ones" => "Nur neue Artikel einf\xFCgen; vorhandene \xFCberspringen", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 607
+// src/Import/MappingEditor.php, row 760
 "Update existing items and insert new ones" => "Vorhandene Artikel aktualisieren und neue einf\xFCgen", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 607
+// src/Import/MappingEditor.php, row 760
 "Only update existing items" => "Nur vorhandene Artikel aktualisieren", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 612
+// src/Import/MappingEditor.php, row 765
 "As the source says" => "Wie die Quelle angibt", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 612
+// src/Import/MappingEditor.php, row 765
 "As the source says (%1)" => "Wie die Quelle angibt (%1)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 613
+// src/Import/MappingEditor.php, row 766
 "Only among active items" => "Nur unter aktiven Artikeln", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 614
+// src/Import/MappingEditor.php, row 767
 "Everywhere but the trash" => "\xDCberall au\xDFer im Papierkorb", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 615
+// src/Import/MappingEditor.php, row 768
 "As stored: %1" => "Wie gespeichert: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 630
+// src/Import/MappingEditor.php, row 783
 "Check before storing" => "Pr\xFCfung vor dem Speichern", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 645
-"What the import does with the items by the key" => "Was der Import anhand des Schl\xFCssels mit den Artikeln macht", // ai 2026-12
+// src/Import/MappingEditor.php, row 798
+"An item that is already in the slice" => "",
 
-// src/Import/MappingEditor.php, row 646
-"Where the key looks" => "Wo der Schl\xFCssel sucht", // ai 2026-12
+// src/Import/MappingEditor.php, row 799
+"Where the import looks for it" => "",
 
-// src/Import/MappingEditor.php, row 649
+// src/Import/MappingEditor.php, row 801
+"Filter, checks and the expression after the import" => "",
+
+// src/Import/MappingEditor.php, row 802
 "Leave out the items of the source for which this expression gives nothing or 0" => "Artikel der Quelle auslassen, f\xFCr die dieser Ausdruck nichts oder 0 ergibt", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 650
+// src/Import/MappingEditor.php, row 803
 "Checks before storing (an expression each; an empty one is dropped)" => "Pr\xFCfungen vor dem Speichern (je ein Ausdruck; ein leerer wird verworfen)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 651
+// src/Import/MappingEditor.php, row 804
+"Expression after the import is done" => "",
+
+// src/Import/MappingEditor.php, row 804
 "Expression after a stream is imported" => "Ausdruck nach dem Import eines Streams", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 685
+// src/Import/MappingEditor.php, row 838
 // src/Isds/Registry/Page.php, row 626
 "Choose a field" => "Feld w\xE4hlen", // ai 2026-11
 
-// src/Import/MappingEditor.php, row 689, 690
+// src/Import/MappingEditor.php, row 842, 843
 "Add field" => "Feld hinzuf\xFCgen", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 691
+// src/Import/MappingEditor.php, row 844
 "The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet." => "Die Rubrik hat viele Felder, daher sind nur die zugeordneten aufgef\xFChrt. Das Hinzuf\xFCgen eines Feldes speichert noch nichts.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 744
-"Source columns" => "Spalten der Quelle", // ai 2026-12
-
-// src/Import/MappingEditor.php, row 748
+// src/Import/MappingEditor.php, row 893
 "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Dieser Import liest eine hochgeladene Datei, daher gibt es hier noch kein Beispiel der Quelle. Die Spalten unten sind die, die die Zuordnung \xFCbernimmt.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 749
-"The columns of the source are not known yet. A dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "Die Spalten der Quelle sind noch nicht bekannt. Ein Testlauf liest sie mit Beispielwerten ein. Die Zuordnung l\xE4sst sich auch ohne ihn schreiben, nur ohne die angebotenen Spalten und das Ergebnis f\xFCr das Beispiel.", // ai 2026-12
+// src/Import/MappingEditor.php, row 894
+"The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "",
 
-// src/Import/MappingEditor.php, row 760
-"Item of the newest dry run" => "Artikel des neuesten Testlaufs", // ai 2026-12
+// src/Import/MappingEditor.php, row 907
+"Sample row of the last check of the source" => "",
 
-// src/Import/MappingEditor.php, row 762
+// src/Import/MappingEditor.php, row 907
+"Sample item of the newest dry run" => "",
+
+// src/Import/MappingEditor.php, row 908
+"A dry run shows what the mapping makes of it." => "",
+
+// src/Import/MappingEditor.php, row 910
 "The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now." => "Die Zuordnung oder die Einstellungen der Quelle haben sich seit diesem Testlauf ge\xE4ndert, daher zeigt das Ergebnis den damaligen Stand. Starten Sie den Testlauf erneut, um das aktuelle Ergebnis zu sehen.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 779
+// src/Import/MappingEditor.php, row 922
+"Column (a click inserts it)" => "",
+
+// src/Import/MappingEditor.php, row 923
+"Value in the sample" => "",
+
+// src/Import/MappingEditor.php, row 923
+"Where the mapping stores it" => "",
+
+// src/Import/MappingEditor.php, row 930
 "(a brace in the name: it cannot be written in an expression)" => "(geschweifte Klammer im Namen: in einem Ausdruck nicht verwendbar)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 780
+// src/Import/MappingEditor.php, row 931
 "(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)" => "(der Name enth\xE4lt %1, das AA in Ausdr\xFCcken verwendet: in einem Ausdruck nicht verwendbar)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 808
+// src/Import/MappingEditor.php, row 934
+"nowhere" => "",
+
+// src/Import/MappingEditor.php, row 974
 "A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}." => "Ein Klick auf eine Spalte f\xFCgt sie in den Ausdruck ein, in dem zuletzt der Cursor stand. Der Wert einer Spalte ist Text: \xDCbergeben Sie ihn nicht an Befehle, die Text erneut als Vorlage lesen, etwa {expand:...} oder die Parameter von {view...}.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 815
+// src/Import/MappingEditor.php, row 981
 "It would be stored." => "Er w\xFCrde gespeichert.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 816
+// src/Import/MappingEditor.php, row 982
 "It would stay unchanged: the stored item holds the same." => "Er bliebe unver\xE4ndert: Der gespeicherte Artikel enth\xE4lt dasselbe.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 817
+// src/Import/MappingEditor.php, row 983
 "It would be skipped by the store mode." => "Er w\xFCrde vom Speichermodus \xFCbersprungen.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 818
+// src/Import/MappingEditor.php, row 984
 "It would be skipped: its key came out empty." => "Er w\xFCrde \xFCbersprungen: Sein Schl\xFCssel ist leer.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 819
+// src/Import/MappingEditor.php, row 985
 "It would not be stored: it failed a check before storing." => "Er w\xFCrde nicht gespeichert: Er hat eine Pr\xFCfung vor dem Speichern nicht bestanden.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 820
+// src/Import/MappingEditor.php, row 986
 "It would not be stored: it could not be completed for storing." => "Er w\xFCrde nicht gespeichert: Er konnte f\xFCr das Speichern nicht vervollst\xE4ndigt werden.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 821
+// src/Import/MappingEditor.php, row 987
+"It would not be stored: the mapping has no key yet." => "",
+
+// src/Import/MappingEditor.php, row 988
 "It would not be stored: storing failed, or it is a duplicate that is skipped." => "Er w\xFCrde nicht gespeichert: Das Speichern ist fehlgeschlagen, oder er ist ein Duplikat, das \xFCbersprungen wird.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 822
+// src/Import/MappingEditor.php, row 989
 "It would not be stored: %1" => "Er w\xFCrde nicht gespeichert: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 60
@@ -11277,285 +11704,293 @@ return [
 // src/Import/RunView.php, row 66
 "then ended - a new file was uploaded" => "dann beendet - eine neue Datei wurde hochgeladen", // ai 2026-12
 
-// src/Import/RunView.php, row 67
+// src/Import/RunView.php, row 69
 "then ended by hand" => "dann von Hand beendet", // ai 2026-10
 
-// src/Import/RunView.php, row 70
+// src/Import/RunView.php, row 72
 "Ended - the settings changed" => "Beendet - die Einstellungen wurden ge\xE4ndert", // ai 2026-10
 
-// src/Import/RunView.php, row 71
+// src/Import/RunView.php, row 73
 "Ended - a planned run started" => "Beendet - ein geplanter Lauf hat begonnen", // ai 2026-10
 
-// src/Import/RunView.php, row 72
+// src/Import/RunView.php, row 74
 "Ended - a new file was uploaded" => "Beendet - eine neue Datei wurde hochgeladen", // ai 2026-12
 
-// src/Import/RunView.php, row 73
+// src/Import/RunView.php, row 75
 "Ended by hand" => "Von Hand beendet", // ai 2026-10
 
-// src/Import/RunView.php, row 76
+// src/Import/RunView.php, row 78
 "Stuck \xE2\x80\x94 see State Check" => "H\xE4ngt -- siehe Statuspr\xFCfung", // ai 2026-10
 
-// src/Import/RunView.php, row 78
+// src/Import/RunView.php, row 80
 "Waiting to retry" => "Wartet auf erneuten Versuch", // ai 2026-10
 
-// src/Import/RunView.php, row 79
+// src/Import/RunView.php, row 81
 "Queued" => "In der Warteschlange", // ai 2026-10
 
-// src/Import/RunView.php, row 99
+// src/Import/RunView.php, row 101
 "Ended before reading anything" => "Beendet, bevor etwas gelesen wurde", // ai 2026-10
 
-// src/Import/RunView.php, row 99
+// src/Import/RunView.php, row 101
 "Stopped before reading anything" => "Angehalten, bevor etwas gelesen wurde", // ai 2026-10
 
-// src/Import/RunView.php, row 108
+// src/Import/RunView.php, row 110
 "The source answered %1." => "Die Quelle antwortete mit %1.", // ai 2026-10
 
-// src/Import/RunView.php, row 111
+// src/Import/RunView.php, row 113
 "It is not valid XML: the first error is on line %1, column %2." => "Das ist kein g\xFCltiges XML: Der erste Fehler steht in Zeile %1, Spalte %2.", // ai 2026-12
 
-// src/Import/RunView.php, row 111
+// src/Import/RunView.php, row 113
 "It is not valid XML: the first error is on line %1." => "Das ist kein g\xFCltiges XML: Der erste Fehler steht in Zeile %1.", // ai 2026-12
 
-// src/Import/RunView.php, row 114
+// src/Import/RunView.php, row 116
 "The address of the source could not be resolved (DNS)." => "Die Adresse der Quelle konnte nicht aufgel\xF6st werden (DNS).", // ai 2026-10
 
-// src/Import/RunView.php, row 115
+// src/Import/RunView.php, row 117
 "The source did not answer in time." => "Die Quelle hat nicht rechtzeitig geantwortet.", // ai 2026-10
 
-// src/Import/RunView.php, row 116
+// src/Import/RunView.php, row 118
 "The secure connection to the source failed (TLS)." => "Die sichere Verbindung zur Quelle ist fehlgeschlagen (TLS).", // ai 2026-10
 
-// src/Import/RunView.php, row 117
+// src/Import/RunView.php, row 119
 "The source refused the connection." => "Die Quelle hat die Verbindung abgelehnt.", // ai 2026-10
 
-// src/Import/RunView.php, row 118
+// src/Import/RunView.php, row 120
 "The address of the source is not allowed or not valid." => "Die Adresse der Quelle ist nicht erlaubt oder ung\xFCltig.", // ai 2026-10
 
-// src/Import/RunView.php, row 119
+// src/Import/RunView.php, row 121
 "The answer of the source is too large." => "Die Antwort der Quelle ist zu gro\xDF.", // ai 2026-10
 
-// src/Import/RunView.php, row 120
+// src/Import/RunView.php, row 122
 "The source redirected too many times." => "Die Quelle hat zu oft weitergeleitet.", // ai 2026-10
 
-// src/Import/RunView.php, row 121
+// src/Import/RunView.php, row 123
 "It is XML, but has none of the records the import reads." => "Das ist XML, enth\xE4lt aber keinen der Datens\xE4tze, die der Import liest.", // ai 2026-12
 
-// src/Import/RunView.php, row 133
+// src/Import/RunView.php, row 124
+"It is a web page, not a data file." => "",
+
+// src/Import/RunView.php, row 136
 // src/Optimize/StateCheckModel.php, row 259
 "just now" => "gerade eben", // ai 2026-10
 
-// src/Import/RunView.php, row 134
+// src/Import/RunView.php, row 137
 "%1 min ago" => "vor %1 Min.", // ai 2026-10
 
-// src/Import/RunView.php, row 135
+// src/Import/RunView.php, row 138
 "%1 h ago" => "vor %1 Std.", // ai 2026-10
 
-// src/Import/RunView.php, row 136
+// src/Import/RunView.php, row 139
 "1 day ago" => "vor 1 Tag", // ai 2026-10
 
-// src/Import/RunView.php, row 137
+// src/Import/RunView.php, row 140
 "%1 days ago" => "vor %1 Tagen", // ai 2026-10
 
-// src/Import/RunView.php, row 168, 174, 177, 181
+// src/Import/RunView.php, row 174, 181, 184, 188
 "Failing" => "Schl\xE4gt fehl", // ai 2026-10
 
-// src/Import/RunView.php, row 168
+// src/Import/RunView.php, row 174
 "The source of this import is not available, so it cannot run." => "Die Quelle dieses Imports ist nicht verf\xFCgbar, daher kann er nicht laufen.", // ai 2026-10
 
-// src/Import/RunView.php, row 171
+// src/Import/RunView.php, row 177, 194
 "Not set up" => "Nicht eingerichtet", // ai 2026-11
 
-// src/Import/RunView.php, row 171
+// src/Import/RunView.php, row 177
 "Fill in these settings of the source: %1." => "F\xFCllen Sie diese Einstellungen der Quelle aus: %1.", // ai 2026-11
 
-// src/Import/RunView.php, row 174
+// src/Import/RunView.php, row 181
 "The mapping does not fit the slice, so no run can start until it is fixed." => "Die Zuordnung passt nicht zur Rubrik, daher kann kein Lauf starten, bis sie korrigiert ist.", // ai 2026-10
 
-// src/Import/RunView.php, row 181
+// src/Import/RunView.php, row 188
 "A run has made no progress for a long time - cron may not be running its steps." => "Ein Lauf kommt seit Langem nicht voran - Cron f\xFChrt seine Schritte m\xF6glicherweise nicht aus.", // ai 2026-10
 
-// src/Import/RunView.php, row 182, 190, 193, 194, 195
+// src/Import/RunView.php, row 189, 200, 203, 204, 205
 "Needs attention" => "Erfordert Aufmerksamkeit", // ai 2026-10
 
-// src/Import/RunView.php, row 182
+// src/Import/RunView.php, row 189
 "A run failed a step and waits to try again." => "Ein Lauf ist bei einem Schritt fehlgeschlagen und wartet auf einen erneuten Versuch.", // ai 2026-10
 
-// src/Import/RunView.php, row 183
+// src/Import/RunView.php, row 190
 "A run is in progress: %1." => "Ein Lauf ist im Gange: %1.", // ai 2026-10
 
-// src/Import/RunView.php, row 188
+// src/Import/RunView.php, row 194
+"The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and which of them are the key." => "",
+
+// src/Import/RunView.php, row 198
 "Never ran" => "Nie gelaufen", // ai 2026-10
 
-// src/Import/RunView.php, row 188
-"No run yet. Run starts the first import." => "Noch kein Lauf. ,,Starten\" beginnt den ersten Import.", // ai 2026-10
+// src/Import/RunView.php, row 199
+"No import yet" => "Noch kein Import", // ai 2026-10
 
-// src/Import/RunView.php, row 189
+// src/Import/RunView.php, row 199
 "Only source checks or dry runs so far - nothing was imported." => "Bisher nur Pr\xFCfungen der Quelle oder Testl\xE4ufe - nichts wurde importiert.", // ai 2026-10
 
-// src/Import/RunView.php, row 191
+// src/Import/RunView.php, row 201
 "The last import stopped by an error and was then ended, so the data may be incomplete." => "Der letzte Import wurde durch einen Fehler angehalten und dann beendet, daher k\xF6nnen die Daten unvollst\xE4ndig sein.", // ai 2026-10
 
-// src/Import/RunView.php, row 192
+// src/Import/RunView.php, row 202
 "The last import was ended before it finished, so the data may be incomplete." => "Der letzte Import wurde vor dem Abschluss beendet, daher k\xF6nnen die Daten unvollst\xE4ndig sein.", // ai 2026-10
 
-// src/Import/RunView.php, row 193
+// src/Import/RunView.php, row 203
 "The last import finished, but 1 item could not be stored." => "Der letzte Import ist abgeschlossen, aber 1 Artikel konnte nicht gespeichert werden.", // ai 2026-10
 
-// src/Import/RunView.php, row 194
+// src/Import/RunView.php, row 204
 "The last import finished, but %1 items could not be stored." => "Der letzte Import ist abgeschlossen, aber %1 Artikel konnten nicht gespeichert werden.", // ai 2026-10
 
-// src/Import/RunView.php, row 195
+// src/Import/RunView.php, row 205
 "The last full import read nothing - the source may be empty." => "Der letzte vollst\xE4ndige Import hat nichts gelesen - die Quelle ist m\xF6glicherweise leer.", // ai 2026-10
 
-// src/Import/RunView.php, row 196, 197
+// src/Import/RunView.php, row 206, 207
 "Healthy" => "In Ordnung", // ai 2026-10
 
-// src/Import/RunView.php, row 196
+// src/Import/RunView.php, row 206
 "The last import finished without errors; nothing had changed." => "Der letzte Import wurde ohne Fehler abgeschlossen; nichts hatte sich ge\xE4ndert.", // ai 2026-10
 
-// src/Import/RunView.php, row 197
+// src/Import/RunView.php, row 207
 "The last import finished without errors (%1 read)." => "Der letzte Import wurde ohne Fehler abgeschlossen (%1 gelesen).", // ai 2026-10
 
-// src/Import/RunView.php, row 204
+// src/Import/RunView.php, row 214
 "The source refuses its settings." => "Die Quelle lehnt ihre Einstellungen ab.", // ai 2026-11
 
-// src/Import/RunView.php, row 204
+// src/Import/RunView.php, row 214
 "The source refuses its settings: %1" => "Die Quelle lehnt ihre Einstellungen ab: %1", // ai 2026-11
 
-// src/Import/RunView.php, row 219
+// src/Import/RunView.php, row 229
 "The last dry run stopped by an error. Nothing more is imported until you act." => "Der letzte Testlauf wurde durch einen Fehler angehalten. Bis Sie eingreifen, wird nichts mehr importiert.", // ai 2026-10
 
-// src/Import/RunView.php, row 220
+// src/Import/RunView.php, row 230
 "The last source check stopped by an error. Nothing more is imported until you act." => "Die letzte Pr\xFCfung der Quelle wurde durch einen Fehler angehalten. Bis Sie eingreifen, wird nichts mehr importiert.", // ai 2026-10
 
-// src/Import/RunView.php, row 221
+// src/Import/RunView.php, row 231
 "Recording the state of the source stopped by an error. Nothing more is imported until you act." => "Die Erfassung des Quellstands wurde durch einen Fehler angehalten. Bis Sie eingreifen, wird nichts mehr importiert.", // ai 2026-10
 
-// src/Import/RunView.php, row 222
+// src/Import/RunView.php, row 232
 "The last import stopped by an error. Nothing more is imported until you act." => "Der letzte Import wurde durch einen Fehler angehalten. Bis Sie eingreifen, wird nichts mehr importiert.", // ai 2026-10
 
-// src/Import/RunView.php, row 234
+// src/Import/RunView.php, row 244
 "Source check failed - nothing imported" => "Pr\xFCfung der Quelle fehlgeschlagen - nichts importiert", // ai 2026-10
 
-// src/Import/RunView.php, row 235
+// src/Import/RunView.php, row 245
 "Source check under way" => "Pr\xFCfung der Quelle l\xE4uft", // ai 2026-10
 
-// src/Import/RunView.php, row 237
+// src/Import/RunView.php, row 247
 "Source reachable - nothing imported" => "Quelle erreichbar - nichts importiert", // ai 2026-10
 
-// src/Import/RunView.php, row 239
+// src/Import/RunView.php, row 249
 "Nothing had changed" => "Nichts hat sich ge\xE4ndert", // ai 2026-10
 
-// src/Import/RunView.php, row 240
+// src/Import/RunView.php, row 250
 "Nothing read" => "Nichts gelesen", // ai 2026-10
 
-// src/Import/RunView.php, row 241
+// src/Import/RunView.php, row 251
 "%1 read, %2 new, %3 changed" => "%1 gelesen, %2 neu, %3 ge\xE4ndert", // ai 2026-10
 
-// src/Import/RunView.php, row 243
+// src/Import/RunView.php, row 253
 "%1 (nothing stored)" => "%1 (nichts gespeichert)", // ai 2026-10
 
-// src/Import/RunView.php, row 249
-"Recorded the state of 1 stream - nothing imported" => "Stand von 1 Stream erfasst - nichts importiert", // ai 2026-10
-
-// src/Import/RunView.php, row 249
-"Recorded the state of %1 streams - nothing imported" => "Stand von %1 Streams erfasst - nichts importiert", // ai 2026-10
-
-// src/Import/RunView.php, row 250
-"%1 without a version" => "%1 ohne Version", // ai 2026-10
-
-// src/Import/RunView.php, row 260
-"changed only" => "nur ge\xE4nderte", // ai 2026-10
-
-// src/Import/RunView.php, row 261
-"check" => "Pr\xFCfung", // ai 2026-10
-
-// src/Import/RunView.php, row 262
-"recording the state of the source" => "Erfassung des Quellstands", // ai 2026-10
-
-// src/Import/RunView.php, row 265
-"dry run" => "Testlauf", // ai 2026-10
-
-// src/Import/RunView.php, row 267
-"first %1 items" => "erste %1 Artikel", // ai 2026-11
+// src/Import/RunView.php, row 268
+"%1 added" => "",
 
 // src/Import/RunView.php, row 269
-"by hand" => "von Hand", // ai 2026-10
-
-// src/Import/RunView.php, row 270
-"uploaded file" => "hochgeladene Datei", // ai 2026-12
+"%1 updated" => "",
 
 // src/Import/RunView.php, row 271
-"planned" => "geplant", // ai 2026-10
+"%1 skipped" => "",
 
-// src/Import/RunView.php, row 272
-"on an event" => "bei einem Ereignis", // ai 2026-10
-
-// src/Import/RunView.php, row 292
-"Runs only by hand." => "L\xE4uft nur von Hand.", // ai 2026-10
-
-// src/Import/RunView.php, row 301
-"No run yet" => "Noch kein Lauf", // ai 2026-10
-
-// src/Import/RunView.php, row 313
+// src/Import/RunView.php, row 274, 374
 "1 item error" => "1 Artikelfehler", // ai 2026-10
 
-// src/Import/RunView.php, row 314
+// src/Import/RunView.php, row 275, 375
 "%1 item errors" => "%1 Artikelfehler", // ai 2026-10
 
-// src/Import/RunView.php, row 317
-"Last import: %1" => "Letzter Import: %1", // ai 2026-10
+// src/Import/RunView.php, row 286
+"Recorded the state of the source - nothing imported" => "",
+
+// src/Import/RunView.php, row 286
+"The source gave no version" => "",
+
+// src/Import/RunView.php, row 288
+"Recorded the state of %1 streams - nothing imported" => "Stand von %1 Streams erfasst - nichts importiert", // ai 2026-10
+
+// src/Import/RunView.php, row 289
+"%1 without a version" => "%1 ohne Version", // ai 2026-10
+
+// src/Import/RunView.php, row 300
+"changed only" => "nur ge\xE4nderte", // ai 2026-10
+
+// src/Import/RunView.php, row 302
+"check" => "Pr\xFCfung", // ai 2026-10
+
+// src/Import/RunView.php, row 303
+"recording the state of the source" => "Erfassung des Quellstands", // ai 2026-10
+
+// src/Import/RunView.php, row 306
+"dry run" => "Testlauf", // ai 2026-10
+
+// src/Import/RunView.php, row 308
+"first %1 items" => "erste %1 Artikel", // ai 2026-11
+
+// src/Import/RunView.php, row 310
+"by hand" => "von Hand", // ai 2026-10
+
+// src/Import/RunView.php, row 311
+"uploaded file" => "hochgeladene Datei", // ai 2026-12
+
+// src/Import/RunView.php, row 312
+"planned" => "geplant", // ai 2026-10
+
+// src/Import/RunView.php, row 313
+"on an event" => "bei einem Ereignis", // ai 2026-10
+
+// src/Import/RunView.php, row 338
+"1 import" => "",
+
+// src/Import/RunView.php, row 339
+"%1 imports" => "",
+
+// src/Import/RunView.php, row 343
+"1 dry run" => "",
+
+// src/Import/RunView.php, row 344
+"%1 dry runs" => "",
+
+// src/Import/RunView.php, row 348
+"1 check" => "",
+
+// src/Import/RunView.php, row 349
+"%1 checks" => "",
+
+// src/Import/RunView.php, row 352
+"1 run" => "",
+
+// src/Import/RunView.php, row 352
+"%1 runs" => "",
+
+// src/Import/RunView.php, row 362
+"No run yet" => "Noch kein Lauf", // ai 2026-10
+
+// src/Import/RunView.php, row 369
+"the last one" => "",
 
 // src/Import/SliceIdSetting.php, row 22
 "No slice ID" => "Keine Rubrik-ID", // ai 2026-10
 
-// src/Import/Source/CsvColumnsSetting.php, row 66
-"no column" => "keine Spalte", // ai 2026-11
-
-// src/Import/Source/CsvColumnsSetting.php, row 66
-"more than %1 columns" => "mehr als %1 Spalten", // ai 2026-11
-
-// src/Import/Source/CsvColumnsSetting.php, row 73
-"not a field the import may fill" => "kein Feld, das der Import f\xFCllen darf", // ai 2026-11
-
-// src/Import/Source/CsvColumnsSetting.php, row 74
-"the column name is empty, too long or holds invisible characters" => "der Spaltenname ist leer, zu lang oder enth\xE4lt unsichtbare Zeichen", // ai 2026-11
-
-// src/Import/Source/CsvColumnsSetting.php, row 75
-"the column is named twice" => "die Spalte ist doppelt angegeben", // ai 2026-11
-
-// src/Import/Source/CsvColumnsSetting.php, row 89
-"Line %1: %2" => "Zeile %1: %2", // ai 2026-11
-
-// src/Import/Source/CsvColumnsSetting.php, row 119
-"expected \"column = field id\"" => "erwartet ,,Spalte = Feld-ID\"", // ai 2026-11
-
-// src/Import/Source/CsvurlSource.php, row 43
+// src/Import/Source/CsvurlSource.php, row 50
 "CSV file at a URL" => "CSV-Datei unter einer URL", // ai 2026-10
 
-// src/Import/Source/CsvurlSource.php, row 48
-"Imports the rows of a CSV file at a public http(s) address; the settings say which column fills which field." => "Importiert die Zeilen einer CSV-Datei von einer \xF6ffentlichen http(s)-Adresse; die Einstellungen legen fest, welche Spalte welches Feld f\xFCllt.", // ai 2026-10
+// src/Import/Source/CsvurlSource.php, row 55
+"Imports the rows of a CSV file at a public http(s) address; its first row names the columns." => "",
 
-// src/Import/Source/CsvurlSource.php, row 54
+// src/Import/Source/CsvurlSource.php, row 61
 "http or https only, on a public address, without a user name and password" => "nur http oder https, an einer \xF6ffentlichen Adresse, ohne Benutzername und Passwort", // ai 2026-10
 
-// src/Import/Source/CsvurlSource.php, row 56
-// src/Widget/Widget.php, row 766, 835
-"Columns" => "Spalten", // ai 2026-06
+// src/Import/Source/CsvurlSource.php, row 74
+"One character; write \\t for a tab. The list offers the usual ones." => "",
 
-// src/Import/Source/CsvurlSource.php, row 56
-"One line per column: its name in the first row = the id of the field it fills" => "Eine Zeile pro Spalte: ihr Name in der Kopfzeile = die ID des Feldes, das sie f\xFCllt", // ai 2026-11
-
-// src/Import/Source/CsvurlSource.php, row 57
-"Key column" => "Schl\xFCsselspalte", // ai 2026-10
-
-// src/Import/Source/CsvurlSource.php, row 57
-"The column that identifies the item; it must be one of the columns" => "Die Spalte, die den Artikel identifiziert; sie muss eine der Spalten sein", // ai 2026-10
-
-// src/Import/Source/CtkSource.php, row 26
+// src/Import/Source/CtkSource.php, row 27
 "\xC4\x8CTK news (XML file)" => "CTK-Nachrichten (XML-Datei)", // ai 2026-12
 
-// src/Import/Source/CtkSource.php, row 31
+// src/Import/Source/CtkSource.php, row 32
 "Imports the news of an XML file exported from \xC4\x8CTK into the holding bin; news already in the slice, outside the trash, are skipped." => "Importiert die Nachrichten einer aus der CTK exportierten XML-Datei in den Wartebereich; Nachrichten, die bereits in der Rubrik sind (au\xDFerhalb des Papierkorbs), werden \xFCbersprungen.", // ai 2026-12
 
 // src/Import/UploadPage.php, row 205
@@ -11564,23 +11999,53 @@ return [
 // src/Import/UploadPage.php, row 216
 "Show the last run" => "Letzten Lauf anzeigen", // ai 2026-12
 
-// src/Import/UploadPage.php, row 247, 291
-"Import from a file" => "Import aus einer Datei", // ai 2026-12
+// src/Import/UploadPage.php, row 233
+"The runs, source and mapping of this import" => "",
+
+// src/Import/UploadPage.php, row 235
+"Upload a file into a saved import" => "",
+
+// src/Import/UploadPage.php, row 240
+"Listed are the imports that read an uploaded file." => "",
+
+// src/Import/UploadPage.php, row 240
+"An import that fetches its data itself starts by Run in the table below." => "",
+
+// src/Import/UploadPage.php, row 241
+"the same mapping as last time" => "",
+
+// src/Import/UploadPage.php, row 245
+"Import a CSV file once" => "",
+
+// src/Import/UploadPage.php, row 245
+"The wizard %1 imports one CSV file; its columns and fields are set for that one file." => "",
+
+// src/Import/UploadPage.php, row 248
+"New saved import" => "",
+
+// src/Import/UploadPage.php, row 248
+"Add import" => "",
 
 // src/Import/UploadPage.php, row 249
-"Importer" => "Import", // ai 2026-12
+"for a source you will take data from again and again: by hand, by an upload or on a schedule" => "",
 
-// src/Import/UploadPage.php, row 254
-"Import the file" => "Datei importieren", // ai 2026-12
-
-// src/Import/UploadPage.php, row 283
-"The page looks again in a few seconds, until the run ends." => "Die Seite aktualisiert sich alle paar Sekunden, bis der Lauf endet.", // ai 2026-12
+// src/Import/UploadPage.php, row 251
+"Import data" => "",
 
 // src/Import/UploadPage.php, row 287
+"Import the file" => "Datei importieren", // ai 2026-12
+
+// src/Import/UploadPage.php, row 317
+"The page looks again in a few seconds, until the run ends." => "Die Seite aktualisiert sich alle paar Sekunden, bis der Lauf endet.", // ai 2026-12
+
+// src/Import/UploadPage.php, row 321
 "Open the holding bin" => "Wartebereich \xF6ffnen", // ai 2026-12
 
-// src/Import/UploadPage.php, row 288
+// src/Import/UploadPage.php, row 322
 "Import another file" => "Weitere Datei importieren", // ai 2026-12
+
+// src/Import/UploadPage.php, row 325
+"Import from a file" => "Import aus einer Datei", // ai 2026-12
 
 // src/Isds/Advice.php, row 48
 "The form has expired, or it does not belong to this page. Load the page again." => "Das Formular ist abgelaufen oder geh\xF6rt nicht zu dieser Seite. Laden Sie die Seite neu.", // ai 2026-11
@@ -11964,9 +12429,6 @@ return [
 
 // src/Isds/Registry/Page.php, row 324
 "You do not have permissions to do this in this slice." => "Sie haben keine Berechtigung, dies in dieser Rubrik zu tun.", // ai 2026-11
-
-// src/Isds/Registry/Page.php, row 325
-"The settings are saved." => "Die Einstellungen wurden gespeichert.", // ai 2026-11
 
 // src/Isds/Registry/Page.php, row 327
 "The register is downloaded." => "Das Register wurde heruntergeladen.", // ai 2026-11
@@ -12497,19 +12959,19 @@ return [
 // src/Manager.php, row 1187
 "The action was not performed - use the button on the page." => "Die Aktion wurde nicht ausgef\xFChrt - verwenden Sie die Schaltfl\xE4che auf der Seite.", // ai 2026-10
 
-// src/Manager.php, row 1268
+// src/Manager.php, row 1275
 "Edit id" => "ID zum Bearbeiten", // ai 2026-06
 
-// src/Manager.php, row 1320
+// src/Manager.php, row 1327
 "Are you sure you want to empty trash?" => "M\xF6chten Sie den Papierkorb wirklich leeren?", // ai 2026-06
 
-// src/Manager.php, row 1422
+// src/Manager.php, row 1429
 "Go" => "Los!",
 
-// src/Manager.php, row 1435
+// src/Manager.php, row 1442
 "No item selected. Perform action for all filtered items? " => "Kein Artikel ausgew\xE4hlt. Aktion f\xFCr alle gefilterten Artikel ausf\xFChren? ", // ai 2026-06
 
-// src/Manager.php, row 1435
+// src/Manager.php, row 1442
 "Run for %1 items" => "F\xFCr %1 Artikel ausf\xFChren", // ai 2026-06
 
 // src/Manageraction/AbstractManageraction.php, row 47
@@ -12582,7 +13044,7 @@ return [
 "Do you really want to delete this import? Its runs, its stream state and its catalog are deleted with it; a running import stops." => "M\xF6chten Sie diesen Import wirklich l\xF6schen? Seine L\xE4ufe, der Stand seiner Streams und sein Katalog werden mitgel\xF6scht; ein laufender Import wird angehalten.", // ai 2026-10
 
 // src/Manageraction/Import_Delete.php, row 38
-// src/Manageraction/Import_Run.php, row 42
+// src/Manageraction/Import_Run.php, row 44
 // src/Manageraction/Object_Delete.php, row 45
 // src/Manageraction/Object_Move2slice.php, row 52
 // src/Manageraction/Plannedtask_Runnow.php, row 41
@@ -12604,22 +13066,22 @@ return [
 // src/Manageraction/Import_Run.php, row 31
 "Run the import now? It stores the items of the source into the slice. The run goes on in the background; the import detail shows its progress." => "Den Import jetzt starten? Er speichert die Artikel der Quelle in die Rubrik. Der Lauf geht im Hintergrund weiter; das Importdetail zeigt seinen Fortschritt.", // ai 2026-10
 
-// src/Manageraction/Import_Run.php, row 47
+// src/Manageraction/Import_Run.php, row 49
 "Some of the selected objects were not run - they belong to a module you can not change them in." => "Einige der ausgew\xE4hlten Objekte wurden nicht gestartet - sie geh\xF6ren zu einem Modul, in dem Sie sie nicht \xE4ndern d\xFCrfen.", // ai 2026-10
 
-// src/Manageraction/Import_Run.php, row 89
+// src/Manageraction/Import_Run.php, row 92
 "Imports queued to run: %1. The import detail shows their progress." => "Zum Start eingereihte Importe: %1. Das Importdetail zeigt ihren Fortschritt.", // ai 2026-10
 
-// src/Manageraction/Import_Run.php, row 92
+// src/Manageraction/Import_Run.php, row 95
 "Imports not started - their last run is still running: %1." => "Importe nicht gestartet - ihr letzter Lauf l\xE4uft noch: %1.", // ai 2026-10
 
-// src/Manageraction/Import_Run.php, row 95
+// src/Manageraction/Import_Run.php, row 98
 "Imports not started - their last run stopped by an error; continue or end it in the import detail: %1." => "Importe nicht gestartet - ihr letzter Lauf wurde durch einen Fehler angehalten; setzen Sie ihn im Importdetail fort oder beenden Sie ihn: %1.", // ai 2026-10
 
-// src/Manageraction/Import_Run.php, row 98
+// src/Manageraction/Import_Run.php, row 101
 "Imports not started - the last step of their previous run is still finishing; try again in a few minutes: %1." => "Importe nicht gestartet - der letzte Schritt ihres vorigen Laufs wird noch abgeschlossen; versuchen Sie es in einigen Minuten erneut: %1.", // ai 2026-10
 
-// src/Manageraction/Import_Run.php, row 101
+// src/Manageraction/Import_Run.php, row 104
 "Imports not started: %1 (%2). The import detail tells more." => "Importe nicht gestartet: %1 (%2). Mehr zeigt das Importdetail.", // ai 2026-10
 
 // src/Manageraction/Item_Duplicate.php, row 25
@@ -12695,9 +13157,6 @@ return [
 
 // src/Manageraction/Object_Move2slice.php, row 62
 "The task %1 was not moved - only a user who manages the feeding of the slice may move a task with {import} there." => "Die Aufgabe %1 wurde nicht verschoben - eine Aufgabe mit {import} darf nur ein Benutzer dorthin verschieben, der das Pooling der Rubrik verwaltet.", // ai 2026-10
-
-// src/Manageraction/Plannedtask_Runnow.php, row 20, 27
-"Run now" => "Jetzt starten", // ai 2026-10
 
 // src/Manageraction/Plannedtask_Runnow.php, row 29
 "Run the task now? It may send e-mails or change data." => "Die Aufgabe jetzt starten? Sie kann E-Mails senden oder Daten \xE4ndern.", // ai 2026-10
@@ -13747,7 +14206,7 @@ return [
 "An enabled import has no planned task" => "Ein aktivierter Import hat keine geplante Aufgabe", // ai 2026-10
 
 // src/Optimize/CheckImports.php, row 225
-"No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch the import off: in \"%1\" of the slice click \"%2\" at the import and untick \"%3\"." => "Keine geplante Aufgabe der Rubrik ruft {import} mit dem Namen oder der ID des Imports auf, daher l\xE4uft er nur manuell. Planen Sie eine Aufgabe oder schalten Sie den Import aus: Klicken Sie in ,,%1\" der Rubrik beim Import auf ,,%2\" und entfernen Sie das H\xE4kchen bei ,,%3\".", // ai 2026-11
+"No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch its planned starts off: in the import detail, part \"%1\", press \"%2\"." => "",
 
 // src/Optimize/CheckImports.php, row 230
 "%1 imports of one slice have the same name" => "Importe einer Rubrik mit gleichem Namen: %1", // ai 2026-10
@@ -13812,7 +14271,7 @@ return [
 // src/Optimize/CheckImports.php, row 309
 "Other failures" => "Andere Fehler", // ai 2026-10
 
-// src/Optimize/CheckImports.php, row 407
+// src/Optimize/CheckImports.php, row 406
 "Import detail" => "Importdetail", // ai 2026-10
 
 // src/Optimize/CheckInstallRuns.php, row 16
@@ -14880,6 +15339,36 @@ return [
 // src/Optimize/CheckOptimizeRuns.php, row 72
 "No Optimize run of Central is stuck" => "Kein Lauf von ,,Optimieren\" in Central h\xE4ngt", // ai 2026-11
 
+// src/Optimize/CheckPagecacheInvalidation.php, row 29
+"Page cache invalidation" => "",
+
+// src/Optimize/CheckPagecacheInvalidation.php, row 34
+"Checks that this web server has the time of the database server and that the times of page cache invalidations get written." => "",
+
+// src/Optimize/CheckPagecacheInvalidation.php, row 69
+"This web server has the time of the database server" => "",
+
+// src/Optimize/CheckPagecacheInvalidation.php, row 75
+"The clock of this web server is %1 s ahead of the database server" => "",
+
+// src/Optimize/CheckPagecacheInvalidation.php, row 76
+"The clock of this web server is %1 s behind the database server" => "",
+
+// src/Optimize/CheckPagecacheInvalidation.php, row 77
+"Cached pages carry the time of the web server that stored them. With clocks apart, the nightly cleanup of pages changed by a publish or expiry date may leave an old page until it expires, and pages live shorter or longer than set. Synchronize the clocks of the servers (chrony, ntpd)." => "",
+
+// src/Optimize/CheckPagecacheInvalidation.php, row 88
+"The time of a page cache invalidation could not be written on %1 days of the last 30" => "",
+
+// src/Optimize/CheckPagecacheInvalidation.php, row 89
+"The database refused the row twice in a row, usually a lock wait on the pagecache table. A page rendered while its slice was changing may then be stored from the old data and served until it expires." => "",
+
+// src/Optimize/CheckPagecacheInvalidation.php, row 99
+"An invalidation of the page cache was outrun by newly stored pages on %1 days of the last 30" => "",
+
+// src/Optimize/CheckPagecacheInvalidation.php, row 100
+"While the pages of a slice were being deleted, new ones were stored, three times in a row. One of them may be made of an old part and stay until it expires. Deleting takes too long - look at the size of the pagecache table and at the load of the database." => "",
+
 // src/Optimize/CheckPasskeys.php, row 35
 "Passkey logins" => "Passkey-Anmeldungen", // ai 2026-11
 
@@ -15176,10 +15665,6 @@ return [
 
 // src/Optimize/CheckSecurityProtections.php, row 81
 "Protection" => "Schutz", // ai 2026-10
-
-// src/Optimize/CheckSecurityProtections.php, row 82
-// src/Security/Settings.php, row 28
-"Switched off" => "Abgeschaltet", // ai 2026-10
 
 // src/Optimize/CheckSecurityProtections.php, row 83
 "By" => "Von", // ai 2026-10
@@ -15900,17 +16385,20 @@ return [
 // src/Optimize/FixDatewidget.php, row 59
 "Fixed %1 fields" => "%1 Felder repariert", // ai 2026-06
 
-// src/Optimize/FixPagecache.php, row 25
+// src/Optimize/FixPagecache.php, row 26
 "Fix inconsistency in pagecache" => "Inkonsistenz im Pagecache reparieren", // ai 2026-06
 
-// src/Optimize/FixPagecache.php, row 33
+// src/Optimize/FixPagecache.php, row 34
 "Delete non-existent keys in pagecache_str2find table and vice versa" => "Nicht existierende Schl\xFCssel in der Tabelle pagecache_str2find l\xF6schen und umgekehrt", // ai 2026-06
 
-// src/Optimize/FixPagecache.php, row 82
+// src/Optimize/FixPagecache.php, row 86
 "%1 inconsistent rows in pagecache_str2find removed" => "%1 inkonsistente Zeilen in pagecache_str2find entfernt", // ai 2026-06
 
-// src/Optimize/FixPagecache.php, row 86
+// src/Optimize/FixPagecache.php, row 90
 "%1 inconsistent rows in pagecache removed" => "%1 inkonsistente Zeilen in pagecache entfernt", // ai 2026-06
+
+// src/Optimize/FixPagecache.php, row 98
+"The inconsistent rows in %1 were not removed - the database refused the DELETE" => "",
 
 // src/Optimize/GenerateJslibsArray.php, row 19
 "Generate JS Library definition array" => "JS-Bibliotheks-Definitionsarray generieren", // ai 2026-06
@@ -17180,6 +17668,9 @@ return [
 
 // src/Widget/Widget.php, row 763
 "max count of characters entered (maxlength parameter)" => "maximale Anzahl eingegebener Zeichen (Parameter maxlength)", // ai 2026-06
+
+// src/Widget/Widget.php, row 766, 835
+"Columns" => "Spalten", // ai 2026-06
 
 // src/Widget/Widget.php, row 769
 "Constants or slice" => "Konstanten oder Rubrik", // ai 2026-06

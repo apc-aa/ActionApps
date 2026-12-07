@@ -550,7 +550,7 @@ return [
 "No permissions to edit links" => "Não tem permissão para editar ligações", // ai 2026-06
 
 // modules/links/index.php, row 178
-// modules/links/modedit.php, row 115
+// modules/links/modedit.php, row 120
 "Module not found." => "Módulo não encontrado.", // ai 2026-06
 
 // modules/links/index.php, row 210
@@ -799,33 +799,36 @@ return [
 // modules/links/menu.php, row 178
 "New Link View" => "Nova vista de ligações", // ai 2026-06
 
-// modules/links/modedit.php, row 111
+// modules/links/modedit.php, row 112
 "No permission to add module" => "Não tem permissão para adicionar o módulo", // ai 2026-06
 
-// modules/links/modedit.php, row 119
+// modules/links/modedit.php, row 116
+"You may copy only a module you administer." => "",
+
+// modules/links/modedit.php, row 124
 "No permission to edit module" => "Não tem permissão para editar o módulo", // ai 2026-06
 
-// modules/links/modedit.php, row 128
+// modules/links/modedit.php, row 133
 "The form has expired; reload the page and try again." => "O formulário expirou; recarregue a página e tente novamente.", // ai 2026-10
 
-// modules/links/modedit.php, row 144, 229, 232
+// modules/links/modedit.php, row 149, 233, 236
 "Start category id" => "Id da categoria inicial", // ai 2026-06
 
-// modules/links/modedit.php, row 145, 235, 238
+// modules/links/modedit.php, row 150, 239, 242
 "Tree start id" => "Id de início da árvore", // ai 2026-06
 
-// modules/links/modedit.php, row 146, 236, 239
+// modules/links/modedit.php, row 151, 240, 243
 "Select start id" => "Selecione o id inicial", // ai 2026-06
 
-// modules/links/modedit.php, row 217
+// modules/links/modedit.php, row 221
 "Add Links module" => "Adicionar módulo de ligações", // ai 2026-06
 
-// modules/links/modedit.php, row 217
+// modules/links/modedit.php, row 221
 "Edit Links module" => "Editar módulo de ligações", // ai 2026-06
 
-// modules/links/modedit.php, row 220
+// modules/links/modedit.php, row 224
 "Module Links data" => "Dados do módulo de ligações", // ai 2026-06
 
-// modules/links/modedit.php, row 225
+// modules/links/modedit.php, row 229
 "Used Language File" => "Ficheiro de idioma utilizado", // ai 2026-06
 ];

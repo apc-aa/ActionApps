@@ -30,51 +30,51 @@ return [
 
 // modules/site/index.php, row 91
 // modules/site/moddelete.php, row 53
-// modules/site/modedit.php, row 220
+// modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "Formularz wygasł; odśwież stronę i spróbuj ponownie.", // ai 2026-10
 
-// modules/site/index.php, row 163
+// modules/site/index.php, row 161
 "Editor window - site code manager" => "Okno edycji - menedżer kodu witryny", // ai 2026-06
 
-// modules/site/index.php, row 175
+// modules/site/index.php, row 173
 "Add&nbsp;spot" => "Dodaj&nbsp;spot", // ai 2026-06
 
-// modules/site/index.php, row 176
+// modules/site/index.php, row 174
 "Add&nbsp;choice" => "Dodaj&nbsp;wybór", // ai 2026-06
 
-// modules/site/index.php, row 179
+// modules/site/index.php, row 177
 "Move&nbsp;up" => "Przesuń&nbsp;w górę", // ai 2026-06
 
-// modules/site/index.php, row 180
+// modules/site/index.php, row 178
 "Move&nbsp;down" => "Przesuń&nbsp;w dół", // ai 2026-06
 
-// modules/site/index.php, row 183
+// modules/site/index.php, row 181
 "Move&nbsp;left" => "Przesuń&nbsp;w lewo", // ai 2026-06
 
-// modules/site/index.php, row 184
+// modules/site/index.php, row 182
 "Move&nbsp;right" => "Przesuń&nbsp;w prawo", // ai 2026-06
 
-// modules/site/index.php, row 187
+// modules/site/index.php, row 185
 // modules/site/sitetree.php, row 1008, 1029
 "Delete" => "Usuń", // ai 2026-06
 
-// modules/site/index.php, row 187
+// modules/site/index.php, row 185
 "Are you sure you want to delete the spot?" => "Czy na pewno chcesz usunąć ten spot?", // ai 2026-06
 
-// modules/site/index.php, row 190
+// modules/site/index.php, row 188
 "Enable" => "Włącz", // ai 2026-06
 
-// modules/site/index.php, row 191
+// modules/site/index.php, row 189
 "Disable" => "Wyłącz", // ai 2026-06
 
-// modules/site/index.php, row 212
+// modules/site/index.php, row 210
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "Możliwe systemowe require - &lcub;require:...&rcub; lub &lcub;require:[\"...\",\"...\"]&rcub;", // ai 2026-06
 
 // modules/site/menu.php, row 47
 "View site" => "Pokaż witrynę", // ai 2026-06
 
 // modules/site/menu.php, row 55
-// modules/site/modedit.php, row 307
+// modules/site/modedit.php, row 323
 "Site" => "Witryna", // ai 2026-06
 
 // modules/site/menu.php, row 80
@@ -90,88 +90,91 @@ return [
 "You don't have permissions to delete a site." => "Nie masz uprawnień do usunięcia witryny.", // ai 2026-06
 
 // modules/site/moddelete.php, row 56
-// modules/site/modedit.php, row 120
+// modules/site/modedit.php, row 125
 "Module not found." => "Nie znaleziono modułu.", // ai 2026-06
 
 // modules/site/moddelete.php, row 76
 "Slice successfully deleted, tables are optimized" => "Rubryka została pomyślnie usunięta, tabele zostały zoptymalizowane", // ai 2026-06
 
-// modules/site/modedit.php, row 116
+// modules/site/modedit.php, row 117
 "You do not have permissions to add slice" => "Nie masz uprawnień do dodania rubryki", // ai 2026-06
 
-// modules/site/modedit.php, row 124
+// modules/site/modedit.php, row 121
+"You may copy only a module you administer." => "",
+
+// modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Nie masz uprawnień do edycji tej rubryki", // ai 2026-06
 
-// modules/site/modedit.php, row 132
+// modules/site/modedit.php, row 137
 "The settings and the other fields of this page were not saved." => "Ustawienia ani pozostałe pola tej strony nie zostały zapisane.", // ai 2026-10
 
-// modules/site/modedit.php, row 147
+// modules/site/modedit.php, row 156
 "State file" => "Plik stanu", // ai 2026-06
 
-// modules/site/modedit.php, row 148, 315
+// modules/site/modedit.php, row 157, 331
 "Router" => "Router", // ai 2026-10
 
-// modules/site/modedit.php, row 149, 336
+// modules/site/modedit.php, row 158, 352
 "Uses modules" => "Używa modułów", // ai 2026-06
 
-// modules/site/modedit.php, row 159
+// modules/site/modedit.php, row 168
 "You can not use these modules in the site - you have no permission to them: %1" => "Nie możesz używać tych modułów w witrynie – nie masz do nich uprawnień: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 231
+// modules/site/modedit.php, row 241
 "The app store settings were not saved - the store cannot give the site until these errors are fixed:" => "Ustawienia katalogu aplikacji nie zostały zapisane – katalog nie udostępni witryny, dopóki te błędy nie zostaną poprawione:", // ai 2026-10
 
-// modules/site/modedit.php, row 294
+// modules/site/modedit.php, row 310
 "Add Site" => "Dodaj witrynę", // ai 2026-06
 
-// modules/site/modedit.php, row 294
+// modules/site/modedit.php, row 310
 "Edit Site" => "Edytuj witrynę", // ai 2026-06
 
-// modules/site/modedit.php, row 314
+// modules/site/modedit.php, row 330
 "Used Language File" => "Używany plik językowy", // ai 2026-06
 
-// modules/site/modedit.php, row 315
+// modules/site/modedit.php, row 331
 "Use AA_Router_Seo. Otherwise you will use old sitemodule approach with 'control file', which we can't recommend." => "Użyj AA_Router_Seo. W przeciwnym razie zastosujesz stare podejście modułu site z 'plikiem sterującym', którego nie zalecamy.", // ai 2026-06
 
-// modules/site/modedit.php, row 316
+// modules/site/modedit.php, row 332
 "Home or State file" => "Strona główna lub plik stanu", // ai 2026-06
 
-// modules/site/modedit.php, row 316
+// modules/site/modedit.php, row 332
 "For AA_Router_Seo fill the <b>default url</b> (home) - like <em>/en/home</em> or leave it empty<br><br>For older sites without AA_Router_Seo fill in the name of <b>Site control file</b> - will be placed in /modules/site/sites/ directory. The name you specify will be prefixed by 'site_' prefix, so if you for example name the file as 'apc.php', the site control file will be /modules/site/sites/site_apc.php." => "Dla AA_Router_Seo wpisz <b>domyślny url</b> (stronę główną) - np. <em>/en/home</em> lub pozostaw puste<br><br>Dla starszych witryn bez AA_Router_Seo wpisz nazwę <b>pliku sterującego witryny</b> - zostanie umieszczony w katalogu /modules/site/sites/. Do podanej nazwy zostanie dodany przedrostek 'site_', więc jeśli na przykład nazwiesz plik 'apc.php', plik sterujący witryny będzie miał postać /modules/site/sites/site_apc.php.", // ai 2026-06
 
-// modules/site/modedit.php, row 341
+// modules/site/modedit.php, row 357
 "Additional setting" => "Ustawienie dodatkowe", // ai 2026-06
 
-// modules/site/modedit.php, row 346
+// modules/site/modedit.php, row 362
 "App store" => "Katalog aplikacji", // ai 2026-10
 
-// modules/site/modedit.php, row 348
+// modules/site/modedit.php, row 364
 "A published site can be installed by any AA from this one - with the slices and Alerts it uses: their templates, fields, views and constants, never the items. Only a superadmin sets this." => "Opublikowaną witrynę może z tego AA zainstalować dowolne AA – wraz z rubrykami i modułami Powiadomienia, których używa: ich szablonami, polami, widokami i stałymi, nigdy jednak z artykułami. Ustawić to może tylko superadmin.", // ai 2026-10
 
-// modules/site/modedit.php, row 352
+// modules/site/modedit.php, row 368
 "The site's modules changed since publishing: %1 - the app store does not give the site until a superadmin approves them." => "Moduły witryny zmieniły się od publikacji: %1 – katalog aplikacji nie udostępni witryny, dopóki superadmin ich nie zatwierdzi.", // ai 2026-10
 
-// modules/site/modedit.php, row 353
+// modules/site/modedit.php, row 369
 "Approve the changed modules: %1" => "Zatwierdź zmienione moduły: %1", // ai 2026-10
 
-// modules/site/modedit.php, row 353
+// modules/site/modedit.php, row 369
 "Their templates, fields, views and constants then go to the app store with the site." => "Ich szablony, pola, widoki i stałe trafią wtedy do katalogu aplikacji razem z witryną.", // ai 2026-10
 
-// modules/site/modedit.php, row 355
+// modules/site/modedit.php, row 371
 "Publish in the app store" => "Opublikuj w katalogu aplikacji", // ai 2026-10
 
-// modules/site/modedit.php, row 355
+// modules/site/modedit.php, row 371
 "The published app has no warnings: every warning of its export is an error. A constant group owned by a slice outside every published site stops it too." => "Opublikowana aplikacja nie ma ostrzeżeń: każde ostrzeżenie jej eksportu jest błędem. Zatrzymuje ją też grupa stałych należąca do rubryki spoza wszystkich opublikowanych witryn.", // ai 2026-10
 
-// modules/site/modedit.php, row 356
+// modules/site/modedit.php, row 372
 "App description" => "Opis aplikacji", // ai 2026-10
 
-// modules/site/modedit.php, row 356
+// modules/site/modedit.php, row 372
 "What the app does, for the list of the app store." => "Co aplikacja robi – do listy w katalogu aplikacji.", // ai 2026-10
 
-// modules/site/modedit.php, row 357
+// modules/site/modedit.php, row 373
 "App version" => "Wersja aplikacji", // ai 2026-10
 
-// modules/site/modedit.php, row 357
+// modules/site/modedit.php, row 373
 "Like 1.2.0." => "Np. 1.2.0.", // ai 2026-10
 
 // modules/site/sitetree.php, row 1005

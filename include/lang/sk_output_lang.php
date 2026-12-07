@@ -199,10 +199,10 @@ return [
 // include/itemview.php, row 132
 "number of found items" => "po\xE8et nalezen\xFDch \xE8l\xE1nk\xF9",
 
-// include/itemview.php, row 380
+// include/itemview.php, row 381
 "No comment was selected" => "Nebol vybran\xFD \x9Eiaden pr\xEDspevok",
 
-// include/itemview.php, row 727, 735
+// include/itemview.php, row 728, 736
 "exact group name" => "presn\xFD n\xE1zov skupiny", // ai 2026-06
 
 // include/scroller.php, row 86
