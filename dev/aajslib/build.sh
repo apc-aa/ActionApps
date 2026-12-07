@@ -30,6 +30,11 @@ here="$(cd "$(dirname "$0")" && pwd)"
 js="$(cd "$here/../../javascript" && pwd)"
 bundle="$here/prototype-bundle.min.js"
 
+case "${1:-}" in
+    ''|prototype) ;;
+    *) echo "usage: $(basename "$0") [prototype]" >&2; exit 1 ;;
+esac
+
 read -r -a uglify <<< "${UGLIFYJS:-uglifyjs}"
 command -v "${uglify[0]}" > /dev/null || { echo "uglifyjs not found - give the command in UGLIFYJS" >&2; exit 1; }
 
@@ -41,9 +46,10 @@ if [ "${1:-}" = prototype ]; then
     # no -c -m: Prototype finds $super by the name of the argument
     "${uglify[@]}" "$js/prototype/prototype.js" "$js/prototype/prototip.js" "$js/prototype/control.tabs.js" \
         "$here/prototype-ext.js" -o "$tmp/bundle.min.js"
-    cat "$tmp/bundle.min.js" > "$bundle"
-    echo "built: $bundle"
+else
+    cp "$bundle" "$tmp/bundle.min.js"
 fi
+[ -s "$tmp/bundle.min.js" ] || { echo "$bundle is empty - run $(basename "$0") prototype" >&2; exit 1; }
 
 # readable and minified build of aajslib-<name>-src.js into $tmp
 build() {
@@ -57,19 +63,22 @@ build() {
         r $tmp/common.js
         d
     }" "$src" > "$out"
-    if grep -n 'AA__LEGACY' "$out" | grep -v '^[0-9]*:[[:space:]]*\(//\|/\*\|\*\)'; then
-        echo "$src: AA__LEGACY left in the code" >&2; exit 1
-    fi
 
     "${uglify[@]}" "$out" -c directives=false -m -o "$tmp/aajslib-$1.min.js"
+    # the minified file has no comments, so the word there is code that was not replaced
+    if grep -q 'AA__LEGACY' "$tmp/aajslib-$1.min.js"; then
+        echo "$src: AA__LEGACY left in the code" >&2; exit 1
+    fi
 }
 
 build jquery
 build legacy
+{ cat "$tmp/aajslib-legacy.min.js"; echo; cat "$tmp/bundle.min.js"; } > "$tmp/legacy-with-prototype.min.js"
 
 # cat into the files of the tree, so that they keep their permissions
-cat "$tmp/aajslib-jquery.js"     > "$js/aajslib-jquery.js"
-cat "$tmp/aajslib-jquery.min.js" > "$js/aajslib-jquery.min.js"
-{ cat "$tmp/aajslib-legacy.min.js"; echo; cat "$bundle"; } > "$js/aajslib-legacy.min.js"
+[ "${1:-}" = prototype ] && cat "$tmp/bundle.min.js" > "$bundle"
+cat "$tmp/aajslib-jquery.js"             > "$js/aajslib-jquery.js"
+cat "$tmp/aajslib-jquery.min.js"         > "$js/aajslib-jquery.min.js"
+cat "$tmp/legacy-with-prototype.min.js"  > "$js/aajslib-legacy.min.js"
 
 echo "built: $js/aajslib-jquery.js, aajslib-jquery.min.js, aajslib-legacy.min.js"
