@@ -156,7 +156,8 @@ function show_digest_filters(): void
         $rowdesc = ($irow < $rows) ? $data[$irow]['description'] : '';
         $rowcond = ($irow < $rows) ? $data[$irow]['conds'] : '';
         FrmInputText("filters[$rowid][description]", _m("Alerts Selection") . " " . ($irow + 1) . " " . _m("Description"), $rowdesc, 100, 50);
-        FrmTextarea("filters[$rowid][conds]", "conds[]", $rowcond, get_row_count($rowcond, 50, 4), 50, false, "", "https://apc-aa.sourceforge.net/faq/#215", code: true);
+        // URL-style conditions, not a template: code without the conditions view
+        FrmTextarea("filters[$rowid][conds]", "conds[]", $rowcond, get_row_count($rowcond, 50, 4), 50, false, "", "https://apc-aa.sourceforge.net/faq/#215", code: 'html');
     }
     FrmStaticText("", _m("If you need more selections, use 'Update' and on next Edit two empty boxes appear."));
 }
@@ -643,7 +644,8 @@ foreach ($view_field_names as $k => $v) {
         case "field50": FrmInputText($k, $label, $value, 50, 50, true, $help); break;   // for name
         case "vid":     FrmInputText($k, $label . " - <a href=\"$view_url\" title=\"" . _m('show this view') . "\">$view_id</a>", $value, 15, 15, false, $help, '', false, '', '[a-z][a-z_0-9]+'); break;
         // usually a line or two; the editor grows with the text
-        case "area":    FrmTextarea($k, $label, $value, in_array($k, ['noitem_msg', 'group_title', 'group_bottom', 'after', 'row_delimiter', 'remove_string'], true) ? 2 : 4, 50, false, $help, '', 1, code: true); break;
+        // Remove strings are a template only as the comment form of a discussion view
+        case "area":    FrmTextarea($k, $label, $value, in_array($k, ['noitem_msg', 'group_title', 'group_bottom', 'after', 'row_delimiter', 'remove_string'], true) ? 2 : 4, 50, false, $help, '', 1, code: (($k === 'remove_string') && ($view_type !== 'discus')) ? 'html' : true); break;
         case "areabig": FrmTextarea($k, $label, $value, 15, 80, false, $help, '', 1, code: true); break;
         case "seltype": FrmInputSelect($k, $label, $view_type_info['modification'], $value, false, $help); break;
         case "selfld":  FrmInputSelect($k, $label, $lookup_fields, $value, false, $help); break;
