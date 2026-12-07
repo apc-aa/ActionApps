@@ -1527,6 +1527,21 @@ final class DetailPageTest extends TestCase
         $this->assertStringContainsString('Are the columns named wrongly here?', $html);
     }
 
+    /** an uploaded file has no address to fix it at: a corrected file is uploaded, which replaces the run */
+    public function test_openRun_uploadMissingColumns_asksForAnotherFile(): void
+    {
+        self::definition();
+        $id = self::start()->runId;
+        self::storedSet($id, 'trigger', Run::UPLOAD);
+        self::storedSet($id, 'state', Run::ERROR);
+        self::storedSet($id, 'error_code', 'COLUMNS');
+
+        $html = self::page()->openRunHtml(time());
+        $this->assertStringContainsString('<strong>Was the file wrong?</strong> Upload a file with these columns', $html);
+        $this->assertStringNotContainsString('address of the source', $html);
+        $this->assertMatchesRegularExpression('~Are the columns named wrongly here\?</strong> End the run, correct them on the tab <a [^>]*>Mapping to fields</a> and upload the file again~', $html);
+    }
+
     /** a POST is answered by the GET page, which shows the outcome once - a reload repeats nothing */
     public function test_post_redirectsToGetPageShowingOutcomeOnce(): void
     {

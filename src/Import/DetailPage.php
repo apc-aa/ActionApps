@@ -1769,12 +1769,16 @@ final class DetailPage
         };
         $end    = _m('End stops the run for good. What it imported stays; the next run starts from the beginning.');
         if ($code === 'COLUMNS') {
-            $file = '<strong>' . _m('Was the file wrong?') . '</strong> ' . _m('Fix it at the address of the source and press Continue. The import goes on from where it stopped.');
+            // Continue reads the same uploaded file again; only a new upload brings other columns
+            $file = '<strong>' . _m('Was the file wrong?') . '</strong> ' . ($open->isUpload()
+                ? _m('Upload a file with these columns - it replaces this run.')
+                : _m('Fix it at the address of the source and press Continue. The import goes on from where it stopped.'));
             $go   = (($whyGo !== '') || $retry) ? $go . ' ' . $file : $file;
             // the columns the check asks for are those the mapping copies
-            $end  = '<strong>' . _m('Are the columns named wrongly here?') . '</strong> ' . _m('End the run, correct them on the tab %1 and run the import again. What was imported stays.', [
-                a_href(self::urlOf($this->def, ['tab' => 'mapping']), _m('Mapping to fields')),
-            ]);
+            $mapping = a_href(self::urlOf($this->def, ['tab' => 'mapping']), _m('Mapping to fields'));
+            $end  = '<strong>' . _m('Are the columns named wrongly here?') . '</strong> ' . ($open->isUpload()
+                ? _m('End the run, correct them on the tab %1 and upload the file again. What was imported stays.', [$mapping])
+                : _m('End the run, correct them on the tab %1 and run the import again. What was imported stays.', [$mapping]));
         }
         return '<div class="aa-import-decide">'
             . '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions">' . $this->hidden('resume') . $run
