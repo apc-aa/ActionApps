@@ -1846,7 +1846,7 @@ namespace Tests\Unit\IO {
         {
             $this->slice->setFields(new FakeFields(self::SLICE, [$this->field('text...........2', ['input_insert_func' => 'pwd:'])]));
             $rows  = array_map(static fn(int $n): array => ["k$n", "v$n"], range(1, 7));
-            $saver = $this->importSaver($rows, ['text...........2' => new \AA_Transformation_CopyField(['field2copy' => 'val'])]);
+            $saver = $this->importSaver($rows, ['text...........2' => new \AA_Transformation_CopyField(['field2copy' => 'val'])])->setPasswordColumns(['val']);
 
             $this->assertSame([7, 0], $saver->run(false));
 
@@ -1854,7 +1854,7 @@ namespace Tests\Unit\IO {
             $this->assertCount(2, $saver->pairs(2));
             $this->assertSame([
                 // the id the test gives each item is a field of the source too
-                // the column copied into the password is shown masked
+                // the column copied into the password (setPasswordColumns()) is shown masked
                 'source' => ['unpacked_id.....' => sprintf('%032x', 1), 'key' => 'k1', 'val' => '***', 'relation........' => ''],
                 'names'  => ['id..............', 'unpacked_id.....', 'key', 'val', 'relation........'],
                 'result' => ['relation........' => ['k1'], 'text...........1' => ['v1']],
@@ -2066,7 +2066,7 @@ namespace Tests\Unit\IO {
                 'relation........' => $key ?? new \AA_Transformation_CopyField(['field2copy' => 'key']),
                 'password........' => new \AA_Transformation_CopyField(['field2copy' => 'Kennwort']),
             ] + $more;
-            $saver = (new RecordingSaver($grabber, $t13s, self::SLICE, $mode, '["relation........"]'))->setImportMode()->setPasswords();
+            $saver = (new RecordingSaver($grabber, $t13s, self::SLICE, $mode, '["relation........"]'))->setImportMode()->setPasswords()->setPasswordColumns(['Kennwort']);
             $saver->existing = ['known' => self::ITEM3];
             return $saver;
         }

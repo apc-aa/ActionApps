@@ -200,6 +200,22 @@ final class RunCheckTest extends TestCase
         self::assertSame(['k-s1:a-1', '***'], [$pairs[0]['source']['key'], $pairs[0]['source']['val']]);
     }
 
+    /** a dry run with the mapping shows the column copied into a password masked, the password itself too */
+    public function test_dryRun_passwordColumnOfTheMapping_isMasked(): void
+    {
+        self::withPassword();
+        self::starterPerms(PS_FEEDING . PS_EDIT_ALL_ITEMS);
+        $source = self::source(streams: 1, jobs: 1, items: 2);
+        $run    = self::startRun($source, ['dry' => '1'], [
+            'mapping' => '{"rows":[{"to":"relation........","t":"copyfield","p":{"field2copy":"key"}},{"to":"password........","t":"copyfield","p":{"field2copy":"val"}}]}',
+        ]);
+
+        self::runAll($run->getId());
+
+        $pairs = (TestRun::get($run->getId()) ?? throw new \LogicException('No run'))->pairs();
+        self::assertSame(['k-s1:a-1', '***', ['***']], [$pairs[0]['source']['key'], $pairs[0]['source']['val'], $pairs[0]['result']['password........'] ?? null]);
+    }
+
     /** a failed check shows no rows: the source did not pass */
     public function test_check_sourceOfColumns_failedCheck_noRows(): void
     {

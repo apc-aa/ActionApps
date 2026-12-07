@@ -181,11 +181,8 @@ class Saver implements AA\Later\LaterInterface
     /** @var array<string, list<string>> slice id => its fields kept in the item table: see keepUnfilled() */
     private array $item_table_ids = [];
 
-    /** @var ?array<string, true> the source fields copied into a password field of the target slice */
-    private ?array $password_columns = null;
-
-    /** @var array<string, true> source fields a preview masks besides: see setPasswordColumns() */
-    private array $masked_columns = [];
+    /** @var array<string, true> source fields a preview masks: see setPasswordColumns() */
+    private array $password_columns = [];
 
     /** id mode of a dry run of an import whose mapping has no key yet: every item is skipped */
     public const ID_NONE = 'none';
@@ -344,12 +341,12 @@ class Saver implements AA\Later\LaterInterface
         return $this;
     }
 
-    /** Source fields a preview shows masked besides those the transformations copy into a password: the columns
-     *  of passwords in the mapping, for a check of the source that reads it without the mapping.
+    /** Source fields a preview shows masked: the columns the mapping copies into a password
+     *  (Mapping::passwordColumns()) - also for a check of the source, which reads it without the mapping.
      *  @param list<string> $names */
     public function setPasswordColumns(array $names): static
     {
-        $this->masked_columns = array_fill_keys($names, true);
+        $this->password_columns = array_fill_keys($names, true);
         return $this;
     }
 
@@ -924,16 +921,7 @@ class Saver implements AA\Later\LaterInterface
     /** a source field copied into a password field of the target slice, or named as one */
     private function isPasswordSource(string $name): bool
     {
-        $ids = $this->targetPasswordIds();
-        if ($this->password_columns === null) {
-            $this->password_columns = [];
-            foreach ($this->transformations as $field_id => $t13n) {
-                if (isset($ids[(string) $field_id]) && ($t13n instanceof AA_Transformation_CopyField)) {
-                    $this->password_columns[(string) $t13n->field2copy] = true;
-                }
-            }
-        }
-        return isset($this->password_columns[$name]) || isset($this->masked_columns[$name]) || isset($ids[$name]);
+        return isset($this->password_columns[$name]) || isset($this->targetPasswordIds()[$name]);
     }
 
     /** @return array<string, true> AA_Field::passwordIds() of the slice the items go to */
