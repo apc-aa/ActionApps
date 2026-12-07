@@ -36,7 +36,12 @@ const button = (className, text, onclick) => {
 /** "%1" and "%2" of a label; a function as the replacement, so that "$&" in a template stays as it is */
 const fill = (label, ...values) => label.replace(/%([12])/g, (m, n) => String(values[n - 1] ?? m));
 
-const firstSentence = (text) => (text ?? '').split(/(?<=\.)\s/)[0];
+/** up to the first sentence end or line break; a help cut short with "…" ends with a whole word */
+const firstSentence = (text) => {
+    const first = (text ?? '').split(/[\r\n]|(?<=\.)\s/)[0].trim();
+    const word = first.endsWith('…') ? first.slice(0, -1).search(/\s\S*$/) : -1;
+    return (word > 0) ? `${first.slice(0, word)}…` : first;
+};
 
 /**
  * Blank lines around a code block stay in the text; the editor shows the code between them.
@@ -112,7 +117,7 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
     const status = el('div', 'aa-branching-problems');
     status.setAttribute('role', 'status');
     const resultText = el('pre', '');
-    const which = button('aa-branching-link', '', () => {
+    const which = button('aa-branching-which', '', () => {
         showOriginal = !showOriginal;
         showResult();
     });
@@ -124,6 +129,7 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
         }
         const changed = value !== original;
         which.hidden = !changed;
+        which.setAttribute('aria-pressed', String(showOriginal && changed));
         which.textContent = (showOriginal && changed) ? label('showNew', 'show the new') : label('showOriginal', 'show the original');
         resultText.textContent = (showOriginal && changed) ? original : value;
     };
@@ -252,6 +258,10 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
             item.setAttribute('role', (checked === undefined) ? 'menuitem' : 'menuitemradio');
             if (checked !== undefined) {
                 item.setAttribute('aria-checked', String(checked));
+                // the current one is marked apart from the focus, which can stand on it too
+                const check = el('span', 'aa-branching-check', { textContent: checked ? '✓' : '' });
+                check.setAttribute('aria-hidden', 'true');
+                item.append(check);
             }
             item.append(...content);
             item.addEventListener('click', () => {
@@ -335,6 +345,7 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
         // defaultValue: form.reset() must not empty it before the tree is read again
         const ta = el('textarea', '', { rows: 1, spellcheck: false, defaultValue: shownText });
         ta.setAttribute('aria-label', label('code', 'Code'));
+        ta.placeholder = label('code', 'Code');
         // the code editor reports its edits by a keypress on its textarea; input is the bare textarea before it loads
         const edited = () => {
             if (ta.value === shownText) {
@@ -353,12 +364,15 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
                 }
                 setCode(node, value);
             }
+            editor.classList.toggle('aa-branching-empty', !ta.value);
             update();
         };
         ta.addEventListener('keypress', edited);
         ta.addEventListener('input', edited);
-        const editor = mark(node, 'code', el('aa-code', 'aa-branching-code'));
+        const editor = mark(node, 'code', el('aa-code', shownText ? 'aa-branching-code' : 'aa-branching-code aa-branching-empty'));
         editor.setAttribute('syntax', 'html');
+        // the bundle has no placeholder of its own; the CSS shows this one over an empty editor
+        editor.setAttribute('placeholder', ta.placeholder);
         editor.append(ta);
         editor.addEventListener('focusout', (e) => {
             if (editor.contains(e.relatedTarget)) {
@@ -372,7 +386,19 @@ export function mount(host, { scan, commands, text, focus, write, toCode }) {
                 }
             });
         });
-        return editor;
+        if (shownText || (list.indexOf(node) === list.length - 1)) {
+            return editor;
+        }
+        // an empty block between two others is where a new branching goes
+        const gap = el('div', 'aa-branching-gap');
+        const [addIf, opener] = menuButton('aa-branching-link', [label('addIf', '+ if')], '', () => pickCommand(null, (cmd) => {
+            forget();
+            const b = insertBranching(list, list.indexOf(node), cmd, commands);
+            redraw(list, firstField(b.variants[0]));
+        }), 'aa-branching-cmds');
+        mark(node, 'addIf', opener);
+        gap.append(editor, addIf);
+        return gap;
     };
 
     /** an empty code block at the start or the end of a seq is hidden; between two branchings it is the place to type */
