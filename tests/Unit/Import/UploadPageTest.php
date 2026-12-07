@@ -450,13 +450,13 @@ final class UploadPageTest extends TestCase
         self::definition();
         $runId = self::upload();
         self::storedSet($runId, 'state', Run::DONE);
-        self::storedSet($runId, 'counts', '{"read":17,"new":12,"updated":0,"same":0,"skipped":5,"errors":0}');
+        self::storedSet($runId, 'counts', '{"read":17,"new":9,"updated":2,"same":1,"skipped":5,"errors":0}');
         $page = self::page();
 
         $html = $page->resultHtml($runId, time()) ?? '';
 
         $this->assertStringContainsString('Finished', $html);
-        foreach (['Read' => 17, 'New items' => 12, 'Skipped' => 5, 'Item errors' => 0] as $label => $count) {
+        foreach (['Read' => 17, 'New items' => 9, 'Updated' => 2, 'Unchanged' => 1, 'Skipped' => 5, 'Item errors' => 0] as $label => $count) {
             $this->assertMatchesRegularExpression('~<dt>' . $label . '</dt><dd>' . $count . '</dd>~', $html, $label);
         }
         $this->assertStringContainsString('Tab2=1', $html, 'the holding bin');

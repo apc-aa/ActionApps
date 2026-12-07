@@ -341,7 +341,7 @@ final class UploadPage
         if ($this->refresh !== null) {
             $html .= '<p>' . _m('The page looks again in a few seconds, until the run ends.') . '</p>';
         }
-        $html .= DetailPage::countsHtml($run, ['read', 'new', 'skipped', 'errors'], ((int) $run->getProperty('started') > 0) ? DetailPage::took($run, $now) : '') . DetailPage::itemErrorsHtml($run->errors(), $runId, true, !Definition::sourceOneStream($def->sourceType()))
+        $html .= DetailPage::countsHtml($run, ['read', 'new', 'updated', 'same', 'skipped', 'errors'], ((int) $run->getProperty('started') > 0) ? DetailPage::took($run, $now) : '') . DetailPage::itemErrorsHtml($run->errors(), $runId, true, !Definition::sourceOneStream($def->sourceType()))
             . DetailPage::runItemsHtml($run, $this->slice);
         $more  = [
             '<a class="btn" href="' . safe(get_admin_url('index.php', ['change_id' => $this->slice, 'Tab2' => '1'])) . '">' . _m('Open the holding bin') . '</a>',
