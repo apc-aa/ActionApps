@@ -103,6 +103,16 @@ final class DetailPage
     /** the check of the source the action started: its step runs in this request (stepStarted()) */
     private ?string $started = null;
 
+    /** an import of the file waiting for the import: the page after the action is its result page, which takes its steps */
+    private ?string $result = null;
+
+    /** @var ?array{0: mixed, 1: mixed} the outcome and the post of the mapping form the session held for this page, taken out
+     *  before a step closes the session (takeSession()); null = still in the session */
+    private ?array $fromSession = null;
+
+    /** seconds till the page looks again at the run it steps (lookOpen()); null = it steps none */
+    private ?int $refresh = null;
+
     /** seconds stepStarted() goes on taking the steps that are due at once */
     private const LOOK_SECONDS = 20;
 
@@ -257,6 +267,9 @@ final class DetailPage
      *  @return string the GET page to redirect to (303) */
     public function afterPost(array $outcome): string
     {
+        if ($this->result !== null) {
+            return UploadPage::resultUrl($this->slice(), $this->result);
+        }
         $_SESSION[self::FLASH][$this->id()] = $outcome;
         if ($this->posted !== null) {
             $_SESSION[self::POSTED][$this->id()] = $this->posted;
@@ -267,10 +280,10 @@ final class DetailPage
     /**
      * The run the action started takes its steps in this request, so the page after the redirect shows
      * its result - the one who asked does not wait for the queue. A check of the source, which evaluates
-     * nothing of the mapping, or a run of the file waiting for the import, which steps in the rights of
-     * who started it (Run::stepsFromPage()). Call it after afterPost(): the session is closed first, as
-     * a step may take a while and the other pages of the user must not wait for it. A run of more steps
-     * than fit LOOK_SECONDS goes on in the queue.
+     * nothing of the mapping, or a dry run of the file waiting for the import, which steps in the rights
+     * of who started it (Run::stepsFromPage()). Call it after afterPost(): the session is closed first,
+     * as a step may take a while and the other pages of the user must not wait for it. A run of more
+     * steps than fit LOOK_SECONDS goes on in the queue - or, of the file, by the next views (lookOpen()).
      */
     public function stepStarted(): void
     {
@@ -293,6 +306,57 @@ final class DetailPage
             // the run is queued - the queue goes on with it
             Definition::logError($this->id(), $e);
         }
+    }
+
+    /**
+     * The due step of a dry run or a check of the file waiting for the import: started on this page,
+     * it is stepped by each view of the page until it ends, in the rights of whoever looks - the queue
+     * would take it in its own rights (Run::stepsFromPage()). Call it before the page reads anything:
+     * the session closes first, so what the page shows once is taken out of it before.
+     * @return ?int seconds till the page looks again; null = no such run goes on
+     */
+    public function lookOpen(): ?int
+    {
+        $open = null;
+        foreach (Run::unfinished($this->id()) as $run) {
+            if (($run->state() === Run::RUNNING) && $run->isUpload() && (($run->mode() === 'check') || $run->isDry()) && $run->mayControl($this->uid)) {
+                $open = $run;
+                break;
+            }
+        }
+        if ($open === null) {
+            return null;
+        }
+        $this->takeSession();
+        $runId = (string) $open->getId();
+        try {
+            $wait = UploadPage::stepOf($runId, $this->uid);
+            Service::endFailedCheck($runId, $this->uid);
+        } catch (Throwable $e) {
+            // the run is queued - the queue goes on with it
+            Definition::logError($this->id(), $e);
+            return null;
+        }
+        return $this->refresh = (($wait === null) || (Run::get($runId)?->state() !== Run::RUNNING)) ? null : max(1, $wait);
+    }
+
+    /** what the session holds for this page, taken out of it - the session no longer stores once a step closes it */
+    private function takeSession(): void
+    {
+        $this->fromSession = [$_SESSION[self::FLASH][$this->id()] ?? null, $_SESSION[self::POSTED][$this->id()] ?? null];
+        unset($_SESSION[self::FLASH][$this->id()], $_SESSION[self::POSTED][$this->id()]);
+    }
+
+    /** what the session held for this page under $key - taken before or now - once
+     *  @param 0|1 $part the place of $key in takeSession() */
+    private function sessionOnce(int $part, string $key): mixed
+    {
+        $value = $this->fromSession[$part] ?? $_SESSION[$key][$this->id()] ?? null;
+        if ($this->fromSession !== null) {
+            $this->fromSession[$part] = null;
+        }
+        unset($_SESSION[$key][$this->id()]);
+        return $value;
     }
 
     /** The file or the pasted text waits for the import; its check takes its steps in this request
@@ -422,8 +486,7 @@ final class DetailPage
     /** the outcome of the last action on this import, once; '' = none */
     public function outcomeOnceHtml(): string
     {
-        $outcome = $_SESSION[self::FLASH][$this->id()] ?? null;
-        unset($_SESSION[self::FLASH][$this->id()]);
+        $outcome = $this->sessionOnce(0, self::FLASH);
         if (!is_array($outcome)) {
             return '';
         }
@@ -432,6 +495,9 @@ final class DetailPage
         }
         if (($outcome[0] ?? '') === 'staged') {
             return $this->stagedHtml((string) ($outcome[1] ?? ''), (string) ($outcome[2] ?? ''));
+        }
+        if (($outcome[0] ?? '') === 'dry_of_file') {
+            return $this->dryOfFileHtml($outcome[1] ?? null);
         }
         return self::outcomeHtml((string) ($outcome[0] ?? ''), (string) ($outcome[1] ?? ''), (string) ($outcome[2] ?? ''), self::urlOf($this->def, ['tab' => 'source']));
     }
@@ -471,6 +537,18 @@ final class DetailPage
         return $html . $this->checkedHtml($runId);
     }
 
+    /** how the dry run of the waiting file went - read from its run, which this page steps */
+    private function dryOfFileHtml(mixed $runId): string
+    {
+        $run = $this->runOfThis($runId);
+        return match ($run?->state()) {
+            null        => '',
+            Run::RUNNING => MsgOk(_m('The dry run goes on. The page looks again in a few seconds, until it ends.')),
+            Run::DONE    => MsgOk(_m('The dry run is done: the result for the sample item shows what it would store.')),
+            default      => MsgErr(_m('The dry run did not finish. The tab Status and runs says why.')),
+        };
+    }
+
     /** how many rows the check read: all of them, or the first ones of a longer source; '' when it did not count them */
     private static function rowsText(Run $run): string
     {
@@ -502,11 +580,13 @@ final class DetailPage
     public function pageHtml(int $now, array $get): string
     {
         $tab = $this->tabOf($get['tab'] ?? null);
-        return $this->liveHtml($now, $tab) . $this->headHtml($now) . $this->tabsHtml($tab) . match ($tab) {
-            'source'  => $this->config()->settingsHtml($get['source'] ?? null) . $this->checkHtml($now) . $this->catalog()->html($get['catalog_page'] ?? null),
-            'mapping' => $this->mappingTabHtml($get),
-            default   => $this->config()->basicsHtml() . $this->statusHtml($now, $this->streamsHtml($get['streams_page'] ?? null) . $this->planHtml($now)),
-        };
+        return $this->liveHtml($now, $tab) . $this->headHtml($now)
+            . (($this->refresh === null) ? '' : '<p class="aa-import-sub">' . _m('The page looks again in a few seconds, until the run ends.') . '</p>')
+            . $this->tabsHtml($tab) . match ($tab) {
+                'source'  => $this->config()->settingsHtml($get['source'] ?? null) . $this->checkHtml($now) . $this->catalog()->html($get['catalog_page'] ?? null),
+                'mapping' => $this->mappingTabHtml($get),
+                default   => $this->config()->basicsHtml() . $this->statusHtml($now, $this->streamsHtml($get['streams_page'] ?? null) . $this->planHtml($now)),
+            };
     }
 
     /** the tab the request asks for; without one the first - the source of an import not set up yet */
@@ -534,8 +614,7 @@ final class DetailPage
      *  @param array<mixed> $get */
     private function mappingTabHtml(array $get): string
     {
-        $posted = $_SESSION[self::POSTED][$this->id()] ?? null;
-        unset($_SESSION[self::POSTED][$this->id()]);
+        $posted = $this->sessionOnce(1, self::POSTED);
         $post   = is_array($posted['post'] ?? null) ? $posted['post'] : [];
         // a form shown after a stale save keeps showing what is saved until it saves; a post without the hash is no change of anyone
         $stale  = ((($posted['outcome'][0] ?? null) === 'mapping_stale') && (($posted['outcome'][1] ?? null) !== 'NO_HASH'))
@@ -940,8 +1019,13 @@ final class DetailPage
             return ['checked', $r->runId];
         }
         if (($r->code === 'queued') && $file) {
-            // the page of who started it takes its steps, in his rights - not the queue
-            $this->started = $r->runId;
+            // the pages of who started it take its steps, in his rights - not the queue: a dry run this
+            // one, an import the result page of the upload
+            if ($opt['dry'] ?? false) {
+                $this->started = $r->runId;
+                return ['dry_of_file', $r->runId];
+            }
+            $this->result = $r->runId;
         }
         return match ($r->code) {
             'queued'  => ['queued', ''],

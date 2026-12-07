@@ -388,6 +388,12 @@ final class UploadPage
         return Run::pageLook([$runId], $uid);
     }
 
+    /** the result page of run $runId of an uploaded file into slice $slice - it takes the steps of the run */
+    public static function resultUrl(string $slice, string $runId): string
+    {
+        return get_admin_url('se_dataimports.php', ['change_id' => strtolower($slice), 'run' => $runId]);
+    }
+
     /** @param array<string, string> $more further parameters of the page */
     private function url(array $more = []): string
     {

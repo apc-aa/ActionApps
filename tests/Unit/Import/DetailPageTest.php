@@ -1950,21 +1950,97 @@ final class DetailPageTest extends TestCase
         $outcome = $page->handle(['action' => 'dry', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']);
         $page->afterPost((array) $outcome);
         $page->stepStarted();
-        $this->assertSame(['queued', ''], $outcome);
         // a finished dry run: it was not left to the queue
         $dry = Run::get((string) Run::newestIds(self::DEF)[2]) ?? throw new \LogicException();
+        $this->assertSame(['dry_of_file', (string) $dry->getId()], $outcome);
         $this->assertSame([Run::UPLOAD, true, Run::DONE], [$dry->getProperty('trigger'), $dry->isDry(), $dry->state()]);
         $this->assertSame($staged, (Definition::fresh(self::DEF) ?? throw new \LogicException())->stagedFile(), 'the file goes on waiting');
 
-        $page    = self::page();
-        $outcome = $page->handle(['action' => 'run', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']);
-        $this->assertStringEndsWith('tab=status#aa-import-open', $page->afterPost((array) $outcome));
-        $page->stepStarted();
-        $run = Run::get((string) Run::newestIds(self::DEF)[1]) ?? throw new \LogicException();
+        $runId = self::runStaged();
+        $run   = Run::get($runId) ?? throw new \LogicException();
         $this->assertSame([Run::UPLOAD, false, $staged], [$run->getProperty('trigger'), $run->isDry(), $run->getProperty('upload')]);
-        $this->assertNotSame(Run::RUNNING, $run->state(), 'stepped by the page');
         $this->assertSame('', (Definition::fresh(self::DEF) ?? throw new \LogicException())->stagedFile(), 'taken over');
         $this->assertFalse(Service::hurryQueue());
+    }
+
+    /** an import of the waiting file goes on the result page of the upload, which takes its steps on
+     *  every view until it ends - never the queue, which would store in its own rights */
+    public function test_handle_runStaged_goesToItsResultPage(): void
+    {
+        self::csvFile(['key_fields' => '[]', 'store_mode' => 'insert']);
+        self::stage();
+        $page    = self::page();
+        $outcome = $page->handle(['action' => 'run', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']);
+        $url     = $page->afterPost((array) $outcome);
+        $page->stepStarted();
+
+        $runId = (string) Run::newestIds(self::DEF)[1];
+        $this->assertStringContainsString('admin/se_dataimports.php?', $url);
+        $this->assertStringContainsString('change_id=' . self::SLICE, $url);
+        $this->assertStringContainsString('run=' . $runId, $url);
+        $this->assertSame(Run::RUNNING, Run::get($runId)?->state(), 'left to its result page');
+        $this->assertSame('', self::page()->outcomeOnceHtml(), 'the result page says how it went');
+        $this->assertFalse(Service::hurryQueue());
+        $this->assertNull(self::page()->lookOpen(), 'not stepped by the detail - its result page does');
+
+        $result = (\AA\Import\UploadPage::forRequest(self::SLICE, AuthGetUid(), ['run' => $runId]) ?? throw new \LogicException())->resultHtml($runId, time());
+
+        $this->assertNotNull($result);
+        // the fake database stores no item, so the step ends it in error - but the page took it
+        $this->assertNotSame(Run::RUNNING, Run::get($runId)?->state(), 'stepped by the result page');
+    }
+
+    /** a dry run of the waiting file the request did not finish goes on with every view of the detail,
+     *  which looks again until it ends; what the session holds for the page is shown all the same */
+    public function test_view_stagedDryRun_isSteppedUntilItEnds(): void
+    {
+        self::csvFile(['key_fields' => '[]', 'store_mode' => 'insert']);
+        self::stage();
+        $post = self::page();
+        $post->afterPost((array) $post->handle(['action' => 'dry', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']));
+        $runId = (string) Run::newestIds(self::DEF)[0];
+        $this->assertSame(Run::RUNNING, Run::get($runId)?->state());
+        // its step is not due yet
+        foreach (TableDb::$tables['toexecute'] as $n => $row) {
+            TableDb::$tables['toexecute'][$n]['execute_after'] = time() + 3;
+        }
+
+        $page = self::page();
+        $wait = $page->lookOpen();
+
+        $this->assertIsInt($wait);
+        $this->assertGreaterThan(0, $wait);
+        $this->assertSame(Run::RUNNING, Run::get($runId)?->state());
+        $this->assertStringContainsString('The dry run goes on.', $page->outcomeOnceHtml(), 'taken before the step closed the session');
+        $this->assertArrayNotHasKey(self::DEF, $_SESSION['aa_dataimport_outcome'] ?? [], 'and gone from it');
+        $this->assertStringContainsString('The page looks again in a few seconds', $page->pageHtml(time(), ['tab' => 'mapping']));
+
+        foreach (TableDb::$tables['toexecute'] as $n => $row) {
+            TableDb::$tables['toexecute'][$n]['execute_after'] = time() - 1;
+        }
+        // as the refreshed page looks again
+        for ($views = 0; ((($wait = ($page = self::page())->lookOpen()) !== null) && ($views < 10)); $views++) {
+        }
+        $this->assertNull($wait);
+        $this->assertSame(Run::DONE, Run::get($runId)?->state());
+        $this->assertStringNotContainsString('The page looks again', $page->pageHtml(time(), ['tab' => 'mapping']));
+        $this->assertNull(self::page()->lookOpen(), 'nothing left to step');
+    }
+
+    /** the page after a dry run of the waiting file says how it went - not that it is queued */
+    public function test_outcome_stagedDryRun_finished_isNotQueued(): void
+    {
+        self::csvFile(['key_fields' => '[]', 'store_mode' => 'insert']);
+        self::stage();
+        $page = self::page();
+        $page->afterPost((array) $page->handle(['action' => 'dry', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']));
+        $page->stepStarted();
+
+        $shown = self::page()->outcomeOnceHtml();
+
+        $this->assertStringContainsString('The dry run is done', $shown);
+        $this->assertStringNotContainsString('queued', $shown);
+        $this->assertStringNotContainsString('goes on', $shown);
     }
 
     /** a refused start says why in the words of an upload and leaves the file waiting */
@@ -2325,6 +2401,17 @@ final class DetailPageTest extends TestCase
     {
         $GLOBALS['mgettext_lang'] = 'en-utf8';   // Files names the file in the charset of the language
         self::definition($props + ['source' => 'core:csvfile']);
+    }
+
+    /** Run of the waiting file from the mapping, and its steps as its result page takes them
+     *  @return string the id of the run */
+    private static function runStaged(): string
+    {
+        $page = self::page();
+        $page->afterPost((array) $page->handle(['action' => 'run', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']));
+        $runId = (string) Run::newestIds(self::DEF)[1];
+        (\AA\Import\UploadPage::forRequest(self::SLICE, AuthGetUid(), ['run' => $runId]) ?? throw new \LogicException())->resultHtml($runId, time());
+        return $runId;
     }
 
     /** CSV staged in DEF from the tab Source, its check stepped by the page
