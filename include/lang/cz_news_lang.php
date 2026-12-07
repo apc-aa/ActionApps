@@ -101,7 +101,7 @@ return [
 // "Source: %1" => "Zdroj: %1", // ai 2026-10
 // "Change the source" => "Zm\xECnit zdroj", // ai 2026-12
 // "This source is not available, so its settings cannot be shown. Choose another source above." => "Tento zdroj nen\xED k dispozici, tak\x9Ee jeho nastaven\xED nelze zobrazit. Zvolte v\xFD\x9Ae jin\xFD zdroj.", // ai 2026-10
-// "Access keys of the source" => "P\xF8\xEDstupov\xE9 kl\xED\xE8e ke zdroji", // ai 2026-12
+// "Access keys of the source" => "API kl\xED\xE8e ke zdroji", // ai 2026-12
 // "Reset the mapping from the source? Everything set in Mapping - the rows, the key, the store mode and what is under More - is replaced by what the source gives." => "Obnovit mapov\xE1n\xED ze zdroje? V\x9Ae nastaven\xE9 v \x84Mapov\xE1n\xED\x93 \x96 \xF8\xE1dky, kl\xED\xE8, zp\xF9sob ulo\x9Een\xED a to, co je pod \x84V\xEDce\x93 \x96 se nahrad\xED t\xEDm, co d\xE1v\xE1 zdroj.", // ai 2026-12
 // "Reset mapping from the source replaces everything set here - the rows, the key, the store mode and what is under More - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Tla\xE8\xEDtko \x84Obnovit mapov\xE1n\xED ze zdroje\x93 nahrad\xED v\x9Ae, co je zde nastaveno \x96 \xF8\xE1dky, kl\xED\xE8, zp\xF9sob ulo\x9Een\xED a to, co je pod \x84V\xEDce\x93 \x96 t\xEDm, co zdroj d\xE1v\xE1 pro ulo\x9Een\xE9 nastaven\xED. Po nov\xE9m mapov\xE1n\xED p\xF8\xED\x9At\xED b\xECh znovu na\xE8te cel\xFD zdroj. Ulo\x9Eit ani obnovit nelze, kdy\x9E je b\xECh otev\xF8en\xFD, zastavil se na chyb\xEC nebo se je\x9At\xEC dokon\xE8uje.", // ai 2026-12
 // "Reset mapping from the source replaces everything set here - the rows, the key, the store mode and what is under More - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Tla\xE8\xEDtko \x84Obnovit mapov\xE1n\xED ze zdroje\x93 nahrad\xED v\x9Ae, co je zde nastaveno \x96 \xF8\xE1dky, kl\xED\xE8, zp\xF9sob ulo\x9Een\xED a to, co je pod \x84V\xEDce\x93 \x96 t\xEDm, co d\xE1v\xE1 zdroj. Po nov\xE9m mapov\xE1n\xED p\xF8\xED\x9At\xED b\xECh znovu na\xE8te cel\xFD zdroj. Ulo\x9Eit ani obnovit nelze, kdy\x9E je b\xECh otev\xF8en\xFD, zastavil se na chyb\xEC nebo se je\x9At\xEC dokon\xE8uje.", // ai 2026-12
@@ -809,7 +809,7 @@ return [
 // admin/se_fields.php, row 384
 // admin/se_statistics.php, row 82
 // admin/se_views.php, row 175
-// include/formutil.php, row 1479, 1482, 2071
+// include/formutil.php, row 1481, 1484, 2073
 // src/Widget/FilWidget.php, row 157, 243
 // src/Widget/FldWidget.php, row 156
 "Show" => "Zobrazit",
@@ -1127,7 +1127,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1179
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "Web\xEDky",
 
@@ -1352,7 +1352,7 @@ return [
 // include/exporter.class.php, row 550
 // include/itemfunc.php, row 383
 // include/menu.php, row 135
-// include/searchlib.php, row 230
+// include/searchlib.php, row 232
 // src/Isds/SliceRules.php, row 176
 "Fields" => "Pol\xED\xE8ka",
 
@@ -1395,13 +1395,13 @@ return [
 // admin/aafinder.php, row 528
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 576
-// include/searchlib.php, row 50, 51, 186, 195
+// include/searchlib.php, row 52, 53, 188, 197
 "contains" => "obsahuje",
 
 // admin/aafinder.php, row 529
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 584
-// include/searchlib.php, row 159, 186, 195
+// include/searchlib.php, row 161, 188, 197
 "is" => "je",
 
 // admin/aafinder.php, row 530
@@ -1436,7 +1436,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10428, 10507
+// include/stringexpand.php, row 10471, 10550
 "Send" => "Po\x9Ali",
 
 // admin/anonym_wizard.php, row 151
@@ -1495,7 +1495,7 @@ return [
 // admin/sliceexp_text.php, row 365
 // include/field.class.php, row 1478, 1482
 // include/form.class.php, row 211
-// include/searchlib.php, row 503
+// include/searchlib.php, row 505
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
@@ -1547,6 +1547,7 @@ return [
 // include/stringexpand.php, row 99
 // src/Import/DetailPage.php, row 1896, 2037
 // src/Optimize/CheckImports.php, row 249, 251
+// src/Widget/BranchingMarkup.php, row 27
 "Code" => "K\xF3d",
 
 // admin/console.php, row 71
@@ -1616,7 +1617,7 @@ return [
 
 // admin/discedit.php, row 169
 // admin/discedit2.php, row 170
-// include/searchlib.php, row 151
+// include/searchlib.php, row 153
 // src/Widget/DteWidget.php, row 36
 "Date" => "Datum",
 
@@ -1625,6 +1626,7 @@ return [
 // admin/se_views.php, row 161
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
+// src/Widget/BranchingMarkup.php, row 38
 "Actions" => "Akce",
 
 // admin/discedit.php, row 176
@@ -1637,7 +1639,7 @@ return [
 // admin/um_uedit.php, row 284
 // include/field.class.php, row 777
 // include/filedit.php, row 113
-// include/formutil.php, row 1828, 3440
+// include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
 // include/statestore.php, row 1208
@@ -1660,7 +1662,7 @@ return [
 // admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
 // include/field.class.php, row 781
-// include/formutil.php, row 1839, 1976
+// include/formutil.php, row 1841, 1978
 // include/menu_util.php, row 66
 // include/profile.php, row 70
 // include/searchbar.class.php, row 1126
@@ -1668,6 +1670,7 @@ return [
 // src/Manageraction/Import_Delete.php, row 25
 // src/Manageraction/Object_Delete.php, row 26
 // src/Manageraction/Table_Row_Delete.php, row 23
+// src/Widget/BranchingMarkup.php, row 34
 // src/Widget/FilWidget.php, row 211
 "Delete" => "Smazat",
 
@@ -1956,7 +1959,7 @@ return [
 // admin/se_admin.php, row 101
 // admin/se_compact.php, row 128
 // admin/se_fulltext.php, row 107
-// admin/se_view.php, row 175, 421
+// admin/se_view.php, row 176, 422
 "Can't change slice settings" => "Nepoda\xF8ilo se zm\xECnit nastaven\xED web\xEDku",
 
 // admin/se_admin.php, row 113
@@ -2010,7 +2013,7 @@ return [
 // admin/se_admin.php, row 241
 // admin/se_compact.php, row 269
 // admin/se_fulltext.php, row 232
-// admin/se_view.php, row 701
+// admin/se_view.php, row 703
 "Use these aliases for database fields" => "Pou\x9Eij n\xE1sleduj\xEDc\xED aliasy datab\xE1zov\xFDch pol\xED",
 
 // admin/se_compact.php, row 84
@@ -2064,22 +2067,22 @@ return [
 
 // admin/se_compact.php, row 242
 // admin/se_profile.php, row 125
-// admin/se_view.php, row 193, 194, 245
+// admin/se_view.php, row 194, 195, 246
 "Ascending" => "Vzestupn\xEC",
 
 // admin/se_compact.php, row 243
 // admin/se_profile.php, row 125
-// admin/se_view.php, row 193, 194, 245
+// admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 504
+// include/searchlib.php, row 506
 "Descending" => "Sestupn\xEC",
 
 // admin/se_compact.php, row 244
-// admin/se_view.php, row 194
+// admin/se_view.php, row 195
 "Ascending by Priority" => "Vzestupn\xEC dle \xD8azen\xED",
 
 // admin/se_compact.php, row 245
-// admin/se_view.php, row 194
+// admin/se_view.php, row 195
 "Descending by Priority" => "Sestupn\xEC dle \xD8azen\xED",
 
 // admin/se_compact.php, row 248
@@ -2124,7 +2127,7 @@ return [
 // admin/se_showif.php, row 133
 // include/constants.php, row 453
 // include/constedit.php, row 76
-// include/searchlib.php, row 234
+// include/searchlib.php, row 236
 // src/Central/FindingText.php, row 94, 98
 // src/Import/MappingEditor.php, row 592
 // src/Search/ConditionsInput.php, row 36, 64
@@ -2290,7 +2293,7 @@ return [
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
-// include/searchlib.php, row 136
+// include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
 "Text" => "Text", // ai 2026-10
@@ -2561,7 +2564,8 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1173
+// include/searchlib.php, row 1175
+// src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "Podm\xEDnky",
 
 // admin/se_export.php, row 167
@@ -2569,9 +2573,9 @@ return [
 "conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "podm\xEDnky jsou ve tvaru \"d-...\" nebo \"conds[]\" - nap\xF8\xEDklad:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (v\xFDchoz\xEDm oper\xE1torem je zde RLIKE!)",
 
 // admin/se_export.php, row 168
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1177
 "Sort" => "\xD8azen\xED",
 
 // admin/se_export.php, row 168
@@ -2693,7 +2697,7 @@ return [
 // admin/um_gedit.php, row 297
 // admin/um_uedit.php, row 419
 // central/include/actionapps.class.php, row 279
-// include/formutil.php, row 206, 2998
+// include/formutil.php, row 207, 3010
 // modules/jump/modedit.php, row 193
 // src/Import/DetailCatalog.php, row 180
 "Update" => "Zm\xECnit",
@@ -2876,11 +2880,11 @@ return [
 "WARNING: Do not change this setting if you are not sure what you're doing!" => "POZOR: Nem\xEC\xF2te toto nastaven\xED, pokud si nejste jisti, co d\xECl\xE1te!",
 
 // admin/se_inputform.php, row 393
-// include/formutil.php, row 207
+// include/formutil.php, row 208
 "Update & Edit" => "Zm\xECnit a editovat d\xE1le",
 
 // admin/se_inputform.php, row 394
-// admin/se_view.php, row 560
+// admin/se_view.php, row 561
 // include/slice.class.php, row 1621
 "Show History" => "Zobrazit historii",
 
@@ -2926,14 +2930,14 @@ return [
 "Stored in <em>item</em> table - it is not possible to change store method" => "Ulo\x9Eeno v tabulce <em>item</em> - zp\xF9sob ulo\x9Een\xED nelze zm\xECnit",
 
 // admin/se_inputform.php, row 466, 467
-// include/searchlib.php, row 147
+// include/searchlib.php, row 149
 // src/Central/FindingText.php, row 176, 186
 "Number" => "\xC8\xEDslo",
 
 // admin/se_inputform.php, row 475
 // admin/sliceimp.php, row 437
 // include/form.class.php, row 474, 476
-// include/formutil.php, row 225, 3008
+// include/formutil.php, row 226, 3020
 "Insert" => "Vlo\x9Eit",
 
 // admin/se_inputform.php, row 478
@@ -3424,7 +3428,7 @@ return [
 "Rule" => "Pravidlo",
 
 // admin/se_profile.php, row 224
-// include/formutil.php, row 1274
+// include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
 // include/widget.class.php, row 664
 // src/Import/MappingEditor.php, row 759
@@ -3560,12 +3564,12 @@ return [
 "The form has expired. Close it and open it again." => "Formul\xE1\xF8 vypr\x9Ael. Zav\xF8ete ho a otev\xF8ete znovu.", // ai 2026-11
 
 // admin/se_showif.php, row 116
-// include/searchlib.php, row 159, 186, 195
+// include/searchlib.php, row 161, 188, 197
 "is not" => "nen\xED",
 
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 580
-// include/searchlib.php, row 53, 56, 186, 195
+// include/searchlib.php, row 55, 58, 188, 197
 "begins with" => "za\xE8\xEDn\xE1",
 
 // admin/se_showif.php, row 116
@@ -3626,7 +3630,7 @@ return [
 "Save the changes to this condition. They apply to every field that uses it." => "Ulo\x9Eit zm\xECny t\xE9to podm\xEDnky. Plat\xED pro v\x9Aechna pol\xED\xE8ka, kter\xE1 ji pou\x9E\xEDvaj\xED.", // ai 2026-11
 
 // admin/se_showif.php, row 186
-// admin/se_view.php, row 561
+// admin/se_view.php, row 562
 "Save as new" => "Ulo\x9Eit jako nov\xFD",
 
 // admin/se_showif.php, row 186
@@ -3639,7 +3643,7 @@ return [
 "Delete the condition? The fields that use it will be shown always." => "Smazat podm\xEDnku? Pol\xED\xE8ka, kter\xE1 ji pou\x9E\xEDvaj\xED, se budou zobrazovat v\x9Edy.", // ai 2026-11
 
 // admin/se_showif.php, row 191
-// include/formutil.php, row 223, 228, 3021, 3025
+// include/formutil.php, row 224, 229, 3033, 3037
 // include/searchbar.class.php, row 771
 // src/Widget/LupWidget.php, row 118
 "Cancel" => "Storno",
@@ -3760,106 +3764,106 @@ return [
 // admin/se_view.php, row 158
 "Alerts Selection" => "Zas\xEDl\xE1n\xED - v\xFDb\xECr",
 
-// admin/se_view.php, row 161
+// admin/se_view.php, row 162
 "If you need more selections, use 'Update' and on next Edit two empty boxes appear." => "Dal\x9A\xED dv\xEC pr\xE1zn\xE9 mo\x9Enosti se v\xE1m objev\xED po odesl\xE1n\xED formul\xE1\xF8e.",
 
-// admin/se_view.php, row 204
+// admin/se_view.php, row 205
 "For groups by the whole value of a field, ascending or descending. An item with more values of the field is then listed in each of its groups." => "Pro seskupen\xED podle cel\xE9 hodnoty pol\xED\xE8ka, vzestupn\xEC nebo sestupn\xEC. \xC8l\xE1nek s v\xEDce hodnotami pol\xED\xE8ka se pak vyp\xED\x9Ae v ka\x9Ed\xE9 ze sv\xFDch skupin.", // ai 2026-11
 
-// admin/se_view.php, row 205
+// admin/se_view.php, row 206
 "max. items in a group" => "max. \xE8l\xE1nk\xF9 ve skupin\xEC", // ai 2026-11
 
-// admin/se_view.php, row 208
+// admin/se_view.php, row 209
 "grouping by an alias is slow as well - the alias is computed for all the items of the listing" => "seskupen\xED podle aliasu je tak\xE9 pomal\xE9 - alias se po\xE8\xEDt\xE1 pro v\x9Aechny \xE8l\xE1nky v\xFDpisu", // ai 2026-11
 
-// admin/se_view.php, row 232
+// admin/se_view.php, row 233
 "Aliases (careful - slow)" => "Aliasy (pozor - pomal\xE9)", // ai 2026-11
 
-// admin/se_view.php, row 245
+// admin/se_view.php, row 246
 "Ascending (numeric)" => "Vzestupn\xEC (\xE8\xEDseln\xEC)",
 
-// admin/se_view.php, row 245
+// admin/se_view.php, row 246
 "Descending (numeric)" => "Sestupn\xEC (\xE8\xEDseln\xEC)",
 
-// admin/se_view.php, row 250
+// admin/se_view.php, row 251
 "you can sort items by alias instead of fields, but it is very slow (computed for all the items)" => "\xE8l\xE1nky m\xF9\x9Eete \xF8adit podle aliasu m\xEDsto pol\xED\xE8ek, je to ale velmi pomal\xE9 (po\xE8\xEDt\xE1 se pro v\x9Aechny \xE8l\xE1nky)",
 
-// admin/se_view.php, row 297
+// admin/se_view.php, row 298
 // src/Util/Paramwizard.php, row 175
 "more" => "v\xEDce", // ai 2026-11
 
-// admin/se_view.php, row 323
+// admin/se_view.php, row 324
 // admin/se_views.php, row 54
 // src/Manageraction/View_Flag.php, row 62
 "You do not have permission to change views" => "Nem\xE1te pr\xE1vo m\xECnit pohledy",
 
-// admin/se_view.php, row 368
+// admin/se_view.php, row 369
 "A condition was not read - its field or operator is not allowed here - so the view was not saved. The conditions are shown as they are stored." => "Jedna podm\xEDnka nebyla na\xE8tena - jej\xED pol\xED\xE8ko nebo oper\xE1tor zde nen\xED povolen - proto pohled nebyl ulo\x9Een. Podm\xEDnky jsou zobrazeny tak, jak jsou ulo\x9Een\xE9.", // ai 2026-11
 
-// admin/se_view.php, row 425
+// admin/se_view.php, row 426
 // admin/sliceimp_xml.php, row 260
 "Can't insert into view." => "Nemohu vlo\x9Eit do view.",
 
-// admin/se_view.php, row 440
+// admin/se_view.php, row 441
 "View successfully changed" => "Pohled byl \xFAsp\xEC\x9An\xEC zm\xECn\xECn",
 
-// admin/se_view.php, row 551
+// admin/se_view.php, row 552
 // admin/se_views.php, row 104
 "Admin - design View" => "Spr\xE1va web\xEDku - definice Pohledu",
 
-// admin/se_view.php, row 569
+// admin/se_view.php, row 570
 "Defined Views" => "Definovan\xE9 pohledy",
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 "Grouping" => "Seskupen\xED", // ai 2026-12
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/constants.php, row 909
 "Calendar" => "Kalend\xE1\xF8",
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // src/Optimize/CheckAlerts.php, row 173
 "Selection" => "V\xFDb\xECr", // ai 2026-10
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/constants.php, row 660
 "Show only if" => "Zobrazit, jen pokud", // ai 2026-11
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/menu_util.php, row 637
 // src/Import/Definition.php, row 104
 // src/Import/DetailConfig.php, row 410, 562
 "Settings" => "Nastaven\xED",
 
-// admin/se_view.php, row 594
+// admin/se_view.php, row 595
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Podm\xEDnka",
 
-// admin/se_view.php, row 644
+// admin/se_view.php, row 645
 // admin/se_views.php, row 175
 "show this view" => "zobraz pohled",
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 // central/installapp.php, row 1168
 // include/slice.class.php, row 2029, 2033, 2035
-// include/stringexpand.php, row 1891
+// include/stringexpand.php, row 1892
 // src/Import/DetailConfig.php, row 858
 "No" => "Ne",
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 "Accept {xpage}" => "P\xF8ij\xEDmat {xpage}",
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 "Use infinite scrolling" => "Pou\x9E\xEDt nekone\xE8n\xE9 rolov\xE1n\xED",
 
-// admin/se_view.php, row 719
+// admin/se_view.php, row 721
 "To include view in your sitemodule webpage use" => "Pro zahrnut\xED pohledu do str\xE1nky site modulu pou\x9Eijte",
 
-// admin/se_view.php, row 725
+// admin/se_view.php, row 727
 "See documentation" => "Viz dokumentace",
 
-// admin/se_view.php, row 729
+// admin/se_view.php, row 731
 "Last from log" => "Posledn\xED z logu",
 
 // admin/se_views.php, row 71
@@ -3889,7 +3893,7 @@ return [
 "Create new view from this one" => "Vytvo\xF8it z tohoto pohledu nov\xFD",
 
 // admin/se_views.php, row 176, 241, 261
-// include/formutil.php, row 1825, 1832
+// include/formutil.php, row 1827, 1834
 // include/logs.php, row 1274
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
@@ -3990,7 +3994,7 @@ return [
 "Password" => "Heslo",
 
 // admin/setup.php, row 104, 242
-// include/formutil.php, row 2251
+// include/formutil.php, row 2253
 "Retype Password" => "Zopakujte heslo",
 
 // admin/setup.php, row 105, 244
@@ -4061,7 +4065,7 @@ return [
 // admin/sliceadd.php, row 91
 // admin/um_gedit.php, row 290
 // admin/um_uedit.php, row 409
-// include/formutil.php, row 1822
+// include/formutil.php, row 1824
 // include/mlx.php, row 375
 // include/profile.php, row 171
 // include/sliceadd.php, row 73, 87
@@ -4122,7 +4126,7 @@ return [
 "Hold bin" => "Z\xE1sobn\xEDk",
 
 // admin/slicedit.php, row 159
-// include/formutil.php, row 3354
+// include/formutil.php, row 3366
 // src/Central/FindingText.php, row 417
 "All items" => "V\x9Aechny \xE8l\xE1nky",
 
@@ -4587,7 +4591,7 @@ return [
 "Added" => "P\xF8id\xE1no", // ai 2026-11
 
 // admin/um_passkeys.php, row 149
-// include/formutil.php, row 3346
+// include/formutil.php, row 3358
 "Last used" => "Naposledy pou\x9Eito",
 
 // admin/um_passkeys.php, row 149
@@ -5341,7 +5345,7 @@ return [
 "Operators" => "Oper\xE1tory", // ai 2026-10
 
 // central/installapp.php, row 1090
-// include/searchlib.php, row 232
+// include/searchlib.php, row 234
 // src/Search/ConditionsInput.php, row 36, 63
 "Operator" => "Oper\xE1tor",
 
@@ -5397,7 +5401,7 @@ return [
 
 // central/installapp.php, row 1168
 // include/slice.class.php, row 2029, 2033, 2035
-// include/stringexpand.php, row 1891
+// include/stringexpand.php, row 1892
 "Yes" => "Ano",
 
 // central/installapp.php, row 1179
@@ -6408,7 +6412,7 @@ return [
 "Edit the condition" => "Upravit podm\xEDnku", // ai 2026-11
 
 // include/field.class.php, row 1229
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "po\xE8et nalezen\xFDch \xE8l\xE1nk\xF9",
 
 // include/field.class.php, row 1230
@@ -6638,126 +6642,126 @@ return [
 // include/menu.php, row 148
 "Forms" => "Formul\xE1\xF8e",
 
-// include/formutil.php, row 209
+// include/formutil.php, row 210
 "Update & View" => "Zm\xECnit a prohl\xE9dnout",
 
-// include/formutil.php, row 216
+// include/formutil.php, row 217
 "Insert as new" => "Vlo\x9Eit jako nov\xFD",
 
-// include/formutil.php, row 220, 3029
+// include/formutil.php, row 221, 3041
 "Reset form" => "Vymazat formul\xE1\xF8",
 
-// include/formutil.php, row 226
+// include/formutil.php, row 227
 "Insert & Edit" => "Vlo\x9Eit a editovat d\xE1le",
 
-// include/formutil.php, row 227
+// include/formutil.php, row 228
 "Insert & View" => "Vlo\x9Eit a prohl\xE9dnout",
 
-// include/formutil.php, row 321
+// include/formutil.php, row 322
 "Part" => "Strana",
 
-// include/formutil.php, row 414
+// include/formutil.php, row 415
 "No fields defined for this slice" => "V tomto web\xEDku nejsou definov\xE1na \x9E\xE1dn\xE1 pole (co\x9E je divn\xE9)",
 
-// include/formutil.php, row 967
+// include/formutil.php, row 969
 "set" => "zapnuto",
 
-// include/formutil.php, row 967
+// include/formutil.php, row 969
 "unset" => "vypnuto",
 
-// include/formutil.php, row 1097
+// include/formutil.php, row 1099
 "Unable to find tagprefix table %1" => "Nelze naj\xEDt tabulku tagprefix %1",
 
-// include/formutil.php, row 1249
+// include/formutil.php, row 1251
 "import" => "na\xE8\xEDst",
 
-// include/formutil.php, row 1264
+// include/formutil.php, row 1266
 // src/Widget/RichtextMarkup.php, row 83
 // src/Widget/TxtWidget.php, row 232
 "Edit in Editor" => "Zobraz Editor",
 
-// include/formutil.php, row 1277
+// include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
 // include/widget.class.php, row 665
 "Plain text" => "Prost\xFD text",
 
-// include/formutil.php, row 1319
+// include/formutil.php, row 1321
 // include/transformation.class.php, row 693
 "Translate" => "P\xF8elo\x9Eit",
 
-// include/formutil.php, row 1832, 1836
+// include/formutil.php, row 1834, 1838
 "Enter the value" => "Vlo\x9Ete hodnotu",
 
-// include/formutil.php, row 1836
+// include/formutil.php, row 1838
 // include/menu.php, row 141
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Zm\xECnit",
 
-// include/formutil.php, row 1979, 2166
+// include/formutil.php, row 1981, 2168
 // src/Widget/MchWidget.php, row 135
 // src/Widget/Widget.php, row 859
 "Selected" => "Vybran\xE9",
 
-// include/formutil.php, row 2165
+// include/formutil.php, row 2167
 "Offer" => "Nab\xEDdnout",
 
-// include/formutil.php, row 2230
-// include/stringexpand.php, row 11704, 11727
+// include/formutil.php, row 2232
+// include/stringexpand.php, row 11747, 11770
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
 "new" => "nov\xFD",
 
-// include/formutil.php, row 2250
+// include/formutil.php, row 2252
 "Change Password" => "Zm\xECna Hesla",
 
-// include/formutil.php, row 2252
+// include/formutil.php, row 2254
 "Delete Password" => "Smazat Heslo",
 
-// include/formutil.php, row 2261
-// include/searchlib.php, row 61, 186, 189, 192, 195, 198
+// include/formutil.php, row 2263
+// include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
 // src/Credential/Store.php, row 53
 "not set" => "nenastaveno",
 
-// include/formutil.php, row 3032
+// include/formutil.php, row 3044
 "Submit" => "Poslat",
 
-// include/formutil.php, row 3340
+// include/formutil.php, row 3352
 "Group Name" => "Jm\xE9no skupiny",
 
-// include/formutil.php, row 3341
+// include/formutil.php, row 3353
 // include/logs.php, row 761, 861, 1130
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Po\xE8et",
 
-// include/formutil.php, row 3342
+// include/formutil.php, row 3354
 "Created on" => "Vytvo\xF8eno",
 
-// include/formutil.php, row 3343
+// include/formutil.php, row 3355
 "Created by" => "Vytvo\xF8il",
 
-// include/formutil.php, row 3344
+// include/formutil.php, row 3356
 "Last updated" => "Naposledy aktualizov\xE1no",
 
-// include/formutil.php, row 3345
+// include/formutil.php, row 3357
 "Updated by" => "Aktualizoval",
 
-// include/formutil.php, row 3353
+// include/formutil.php, row 3365
 "All active items" => "V\x9Aechy aktu\xE1ln\xED \xE8l\xE1nky",
 
-// include/formutil.php, row 3355
+// include/formutil.php, row 3367
 "All pending items" => "V\x9Aechny p\xF8ipravovan\xE9 \xE8l\xE1nky",
 
-// include/formutil.php, row 3356
+// include/formutil.php, row 3368
 "All expired items" => "V\x9Aechny expirovan\xE9 \xE8l\xE1nky",
 
-// include/formutil.php, row 3357
+// include/formutil.php, row 3369
 "All items in holding bin" => "V\x9Aechny \xE8l\xE1nky v z\xE1sobn\xEDku",
 
-// include/formutil.php, row 3358
+// include/formutil.php, row 3370
 "All items in trash bin" => "V\x9Aechny \xE8l\xE1nky v ko\x9Ai",
 
 // include/init_page.php, row 85
@@ -6767,40 +6771,40 @@ return [
 // include/init_page.php, row 146
 "No slice found for you" => "Nebyl nalezen \x9E\xE1dn\xFD web\xEDk, ke kter\xE9mu m\xE1te p\xF8\xEDstup",
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "Alias pro %1",
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "Alias pro p\xF8edm\xECt p\xF8\xEDsp\xECvku",
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "Alias pro diskusn\xED p\xF8\xEDsp\xECvek",
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "Alias pro autora diskusn\xEDho p\xF8\xEDsp\xECvku",
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "Alias pro e-mail autora",
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "Alias pro adresu WWW str\xE1nek autora ",
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "Alias for popis WWW str\xE1nek autora",
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "Alias pro datum a \xE8as posl\xE1n\xED p\xF8\xEDsp\xECvku",
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "Alias pro IP adresu pisatele",
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "Alias pro checkbox pro vybr\xE1n\xED p\xF8\xEDsp\xECvku",
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "Alias pro obr\xE1zky",
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -6808,7 +6812,7 @@ return [
    ."                             <i>Pou\x9Eit\xED: </i>v k\xF3du formul\xE1\xF8e<br>\n"
    ."                             <i>P\xF8\xEDklad: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">",
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -6816,7 +6820,7 @@ return [
    ."                             <i>Pou\x9Eit\xED: </i>v k\xF3du formul\xE1\xF8e<br>\n"
    ."                             <i>P\xF8\xEDklad: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">",
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -6824,7 +6828,7 @@ return [
    ."                             <i>Pou\x9Eit\xED: </i>v k\xF3du formul\xE1\xF8e<br>\n"
    ."                             <i>P\xF8\xEDklad: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">",
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -6832,7 +6836,7 @@ return [
    ."                             <i>U\x9Eit\xED: </i>v k\xF3du pro p\xF8ehledov\xE9 zobrazen\xED p\xF8\xEDsp\xECvku<br>\n"
    ."                             <i>P\xF8\xEDklad: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>",
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -6840,7 +6844,7 @@ return [
    ."                             <i>U\x9Eit\xED: </i>v k\xF3du pro pln\xE9 zn\xECn\xED p\xF8\xEDsp\xECvku<br>\n"
    ."                             <i>P\xF8\xEDklad: </i>&lt;a href=_#URLREPLY&gt;Odpov\xECd\xECt&lt;/a&gt;",
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -6848,52 +6852,52 @@ return [
    ."                             <i>U\x9Eit\xED: </i>v k\xF3du formul\xE1\xF8e<br>\n"
    ."                             <i>P\xF8\xEDklad: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">",
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Alias pro tla\xE8\xEDtka Zobraz v\x9Ae, Zobraz vybran\xE9, P\xF8idej nov\xFD<br>\n"
    ."                             <i>U\x9Eit\xED: </i>ve spodn\xEDm HTML k\xF3du",
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "3. parametr vypln\xECn\xFD v pol\xED\xE8ku DiscussionMailList",
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "%1. parametr vypln\xECn\xFD v pol\xED\xE8ku DiscussionMailList",
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Jm\xE9no",
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "P\xF8elo\x9Een\xFD n\xE1zev konstanty",
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Hodnota",
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "\xD8azen\xED",
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "Skupina hodnot",
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Nadkategorie (pou\x9Eiteln\xE9 jen pro kategorie)",
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "Po\xF8adov\xE9 \xE8\xEDslo hodnoty",
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "Jedine\xE8n\xE9 ID (32 hexa znak\xF9)",
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "Kr\xE1tk\xE9 jedine\xE8n\xE9 ID (po\xE8\xEDtadlo od '1' pro v\x9Aechny konstanty)",
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "Popis konstanty",
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "\xDArove\xF2 konstanty (pou\x9Eito v hierarchick\xFDch)",
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Chyba: \x9Apatn\xE1 funkce aliasu %1 pro %2",
 
 // include/item_content.php, row 1136, 1194
@@ -7261,13 +7265,13 @@ return [
 // include/itemfunc.php, row 1799
 "Wrong password or code" => "Chybn\xE9 heslo nebo k\xF3d", // ai 2026-11
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "Vybran\xFD \xE8l\xE1nek",
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "Nebyl vybr\xE1n \x9E\xE1dn\xFD p\xF8\xEDsp\xECvek",
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "p\xF8esn\xFD n\xE1zev skupiny",
 
 // include/locauth.php, row 134
@@ -7985,80 +7989,80 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Spr\xE1va filtr\xF9",
 
-// include/searchlib.php, row 57
+// include/searchlib.php, row 59
 "LLIKE" => "",
 
-// include/searchlib.php, row 58
+// include/searchlib.php, row 60
 "XLIKE" => "",
 
-// include/searchlib.php, row 59
+// include/searchlib.php, row 61
 "BETWEEN" => "",
 
-// include/searchlib.php, row 60
+// include/searchlib.php, row 62
 "bit is set" => "bit je nastaven",
 
-// include/searchlib.php, row 62, 186, 189, 192, 195, 198
+// include/searchlib.php, row 64, 188, 191, 194, 197, 200
 "is set" => "vypln\xECno",
 
-// include/searchlib.php, row 63, 186
+// include/searchlib.php, row 65, 188
 "is e-mail" => "je e-mail",
 
-// include/searchlib.php, row 64, 186
+// include/searchlib.php, row 66, 188
 "not e-mail" => "nen\xED e-mail",
 
-// include/searchlib.php, row 65, 186, 195
+// include/searchlib.php, row 67, 188, 197
 "match (RegExp)" => "odpov\xEDd\xE1 (RegExp)",
 
-// include/searchlib.php, row 66, 186, 195
+// include/searchlib.php, row 68, 188, 197
 "not match (RegExp)" => "neodpov\xEDd\xE1 (RegExp)",
 
-// include/searchlib.php, row 130
+// include/searchlib.php, row 132
 "exact match" => "p\xF8esn\xE1 shoda", // ai 2026-11
 
-// include/searchlib.php, row 139
+// include/searchlib.php, row 141
 "ends with" => "kon\xE8\xED", // ai 2026-11
 
-// include/searchlib.php, row 141
+// include/searchlib.php, row 143
 "contains, as written" => "obsahuje, p\xF8esn\xEC jak je ps\xE1no", // ai 2026-11
 
-// include/searchlib.php, row 142
+// include/searchlib.php, row 144
 "begins with, as written" => "za\xE8\xEDn\xE1, p\xF8esn\xEC jak je ps\xE1no", // ai 2026-11
 
-// include/searchlib.php, row 148
+// include/searchlib.php, row 150
 "between two numbers: 1,5" => "mezi dv\xECma \xE8\xEDsly: 1,5", // ai 2026-11
 
-// include/searchlib.php, row 149
+// include/searchlib.php, row 151
 "all the bits are set" => "v\x9Aechny bity nastaveny", // ai 2026-11
 
-// include/searchlib.php, row 150
+// include/searchlib.php, row 152
 "any of the bits is set" => "n\xECkter\xFD z bit\xF9 nastaven", // ai 2026-11
 
-// include/searchlib.php, row 154
+// include/searchlib.php, row 156
 "date as 12/31/2001 or -1 week" => "datum jako 12/31/2001 nebo -1 week", // ai 2026-11
 
-// include/searchlib.php, row 155
+// include/searchlib.php, row 157
 "date as 24. 12. 2001" => "datum jako 24. 12. 2001", // ai 2026-11
 
-// include/searchlib.php, row 156
+// include/searchlib.php, row 158
 "now - x [in seconds]" => "nyn\xED - x [v sekund\xE1ch]", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "before" => "p\xF8ed", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "not after" => "nejpozd\xECji", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "after" => "po", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "not before" => "nejd\xF8\xEDve", // ai 2026-11
 
-// include/searchlib.php, row 195, 198
+// include/searchlib.php, row 197, 200
 // include/statestore.php, row 1432
 "select ..." => "vyber ...",
 
-// include/searchlib.php, row 505
+// include/searchlib.php, row 507
 "Limit" => "Limit", // ai 2026-10
 
 // include/slice.class.php, row 524
@@ -8372,114 +8376,114 @@ return [
 // include/stringexpand.php, row 101
 "Usage example" => "P\xF8\xEDklad pou\x9Eit\xED",
 
-// include/stringexpand.php, row 941
+// include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Indik\xE1tor online stavu na Jabberu",
 
-// include/stringexpand.php, row 5574
+// include/stringexpand.php, row 5609
 "save changes" => "ulo\x9Eit zm\xECny",
 
-// include/stringexpand.php, row 5793
+// include/stringexpand.php, row 5828
 "No item ID" => "Chyb\xED ID \xE8l\xE1nku",
 
-// include/stringexpand.php, row 5800
+// include/stringexpand.php, row 5835
 "No transformations" => "\x8E\xE1dn\xE9 transformace",
 
-// include/stringexpand.php, row 5814
+// include/stringexpand.php, row 5849
 "No slice for item" => "Nenalezen web\xEDk pro \xE8l\xE1nek",
 
-// include/stringexpand.php, row 5815
+// include/stringexpand.php, row 5850
 "No current slice(s)" => "\x8E\xE1dn\xFD aktu\xE1ln\xED web\xEDk (web\xEDky)",
 
-// include/stringexpand.php, row 5816
+// include/stringexpand.php, row 5851
 "Item slice is not in list of allowed slices" => "Web\xEDk \xE8l\xE1nku nen\xED v seznamu povolen\xFDch web\xEDk\xF9",
 
-// include/stringexpand.php, row 5821
+// include/stringexpand.php, row 5856
 "No permit_anonymous_edit permission for the slice" => "Web\xEDk nem\xE1 pr\xE1vo permit_anonymous_edit",
 
-// include/stringexpand.php, row 6216
+// include/stringexpand.php, row 6251
 "No dictionaries specified for {dictionary}" => "Pro {dictionary} nejsou zad\xE1ny \x9E\xE1dn\xE9 slovn\xEDky",
 
-// include/stringexpand.php, row 6346
+// include/stringexpand.php, row 6381
 "No module for dictionary slice" => "Chyb\xED modul pro slovn\xEDkov\xFD web\xEDk",
 
-// include/stringexpand.php, row 8315
+// include/stringexpand.php, row 8347
 "version" => "verze",
 
-// include/stringexpand.php, row 8507
+// include/stringexpand.php, row 8540
 "show" => "zobrazit",
 
-// include/stringexpand.php, row 8508
+// include/stringexpand.php, row 8541
 "hide" => "skr\xFDt",
 
-// include/stringexpand.php, row 8509
+// include/stringexpand.php, row 8542
 "loading" => "na\xE8\xEDt\xE1m",
 
-// include/stringexpand.php, row 9672
+// include/stringexpand.php, row 9705
 "E-mail confirmed." => "E-mail potvrzen.",
 
-// include/stringexpand.php, row 9682
+// include/stringexpand.php, row 9715
 "E-mail unsubscribed" => "E-mail odhl\xE1\x9Aen",
 
-// include/stringexpand.php, row 10423
+// include/stringexpand.php, row 10466
 "Forgot your password? Fill in your email." => "Zapomn\xECli jste heslo? Vypl\xF2te sv\xF9j e-mail.",
 
-// include/stringexpand.php, row 10425
+// include/stringexpand.php, row 10468
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10443, 10447
+// include/stringexpand.php, row 10486, 10490
 "Unable to find user - please check if it has been misspelled." => "U\x9Eivatele se nepoda\xF8ilo naj\xEDt - zkontrolujte pros\xEDm p\xF8eklepy.",
 
-// include/stringexpand.php, row 10461
+// include/stringexpand.php, row 10504
 "Password link" => "Odkaz pro heslo",
 
-// include/stringexpand.php, row 10462
+// include/stringexpand.php, row 10505
 "Password change url parameter" => "URL parametr pro zm\xECnu hesla",
 
-// include/stringexpand.php, row 10474
+// include/stringexpand.php, row 10517
 "Password change" => "Zm\xECna hesla",
 
-// include/stringexpand.php, row 10475
+// include/stringexpand.php, row 10518
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Pro zm\xECnu hesla nav\x9Ativte pros\xEDm n\xE1sleduj\xEDc\xED adresu:<br>%1<br>Zm\xECna bude mo\x9En\xE1 po dobu dvou hodin - pot\xE9 platnost kl\xED\xE8e vypr\x9A\xED a budete muset po\x9E\xE1dat o nov\xFD.",
 
-// include/stringexpand.php, row 10484
+// include/stringexpand.php, row 10527
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "E-mail s kl\xED\xE8em pro zm\xECnu hesla byl pr\xE1v\xEC odesl\xE1n na e-mailovou adresu: %1",
 
-// include/stringexpand.php, row 10495, 10524
+// include/stringexpand.php, row 10538, 10567
 "Bad or expired key." => "Chybn\xFD nebo expirovan\xFD kl\xED\xE8.",
 
-// include/stringexpand.php, row 10500
+// include/stringexpand.php, row 10543
 "Fill in the new password" => "Vypl\xF2te nov\xE9 heslo",
 
-// include/stringexpand.php, row 10502
+// include/stringexpand.php, row 10545
 "New password" => "Nov\xE9 heslo",
 
-// include/stringexpand.php, row 10503
+// include/stringexpand.php, row 10546
 "Retype New Password" => "Zopakujte Nov\xE9 Heslo",
 
-// include/stringexpand.php, row 10527
+// include/stringexpand.php, row 10570
 "Passwords do not match - please try again." => "Hesla se neshoduj\xED - zkuste to pros\xEDm znovu.",
 
-// include/stringexpand.php, row 10530
+// include/stringexpand.php, row 10573
 "The password must be at least 6 characters long." => "Heslo mus\xED m\xEDt alespo\xF2 6 znak\xF9.",
 
-// include/stringexpand.php, row 10536
+// include/stringexpand.php, row 10579
 "Password changed." => "Heslo zm\xECn\xECno.",
 
-// include/stringexpand.php, row 10538
+// include/stringexpand.php, row 10581
 "An error occurred during password change - please contact: %1." => "P\xF8i zm\xECn\xEC hesla do\x9Alo k chyb\xEC - kontaktujte pros\xEDm: %1.",
 
-// include/stringexpand.php, row 11701, 11724
+// include/stringexpand.php, row 11744, 11767
 "Are you sure you want to permanently DELETE this record?" => "Chcete opravdu trvale SMAZAT tento z\xE1znam?",
 
-// include/stringexpand.php, row 11707, 11710, 11730, 11733
+// include/stringexpand.php, row 11750, 11753, 11773, 11776
 // src/Widget/RimWidget.php, row 270
 "edit" => "upravit",
 
-// include/stringexpand.php, row 11713, 11736
+// include/stringexpand.php, row 11756, 11779
 "back" => "zp\xECt",
 
-// include/stringexpand.php, row 11716, 11739
+// include/stringexpand.php, row 11759, 11782
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "p\xF8et\xE1hn\xECte soubory sem nebo klikn\xECte pro nahr\xE1n\xED",
 
@@ -8719,6 +8723,7 @@ return [
 
 // include/widget.class.php, row 180
 // src/Central/FindingText.php, row 474
+// src/Widget/BranchingMarkup.php, row 37
 "name" => "n\xE1zev",
 
 // include/widget.class.php, row 181
@@ -10886,7 +10891,7 @@ return [
 "The source has no settings." => "Zdroj nem\xE1 \x9E\xE1dn\xE1 nastaven\xED.", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 605
-"Access keys" => "P\xF8\xEDstupov\xE9 kl\xED\xE8e", // ai 2026-12
+"Access keys" => "API kl\xED\xE8e", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 607
 "The source did not say which keys it needs." => "Zdroj neuvedl, kter\xE9 kl\xED\xE8e pot\xF8ebuje.", // ai 2026-10
@@ -11108,10 +11113,10 @@ return [
 "At most (items)" => "Nejv\xFD\x9Ae (\xE8l\xE1nk\xF9)", // ai 2026-11
 
 // src/Import/DetailPage.php, row 885
-"Dry run of the first items" => "Zku\x9Aebn\xED b\xECh prvn\xEDch \xE8l\xE1nk\xF9", // ai 2026-12
+"Dry run of the first items" => "Zku\x9Aebn\xED b\xECh na prvn\xEDch \xE8l\xE1nc\xEDch", // ai 2026-12
 
 // src/Import/DetailPage.php, row 886
-"Run the first items" => "Spustit jen prvn\xED \xE8l\xE1nky", // ai 2026-12
+"Run the first items" => "Importovat jen prvn\xED \xE8l\xE1nky", // ai 2026-12
 
 // src/Import/DetailPage.php, row 887
 "Takes only the first items of the source - to try the import on a few." => "Zpracuje jen prvn\xED \xE8l\xE1nky zdroje \x96 import si tak vyzkou\x9A\xEDte na n\xECkolika z nich.", // ai 2026-12
@@ -18010,10 +18015,58 @@ return [
 // src/Util/UiPrefs.php, row 55
 "Gold" => "Zlat\xFD", // ai 2026-06
 
+// src/Widget/BranchingMarkup.php, row 28
+"+ option" => "+ mo\x9Enost", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 29
+"+ else if" => "+ else if", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 30
+"+ if" => "+ if", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 31
+"+ else" => "+ else", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 32
+"Add option below" => "P\xF8idat mo\x9Enost n\xED\x9Ee", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 33
+"Add code at the end" => "P\xF8idat k\xF3d na konec", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 35
+"%1 deleted." => "Smaz\xE1no: %1.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 36
+"Undo" => "Vr\xE1tit zp\xECt", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 39
+"Resulting code" => "V\xFDsledn\xFD k\xF3d", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 40
+"show the original" => "zobrazit p\xF9vodn\xED", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 41
+"show the new" => "zobrazit nov\xFD", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 42
+"Line %1: closing braces without an opening one: %2." => "\xD8\xE1dek %1: zav\xEDrac\xED slo\x9Een\xE9 z\xE1vorky bez otev\xEDrac\xED: %2.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 43
+"Line %1: opening braces that are not closed: %2." => "\xD8\xE1dek %1: neuzav\xF8en\xE9 otev\xEDrac\xED slo\x9Een\xE9 z\xE1vorky: %2.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 44
+"Line %1: this condition would read differently after saving. Check that it stands on its own lines and is not inside another expression." => "\xD8\xE1dek %1: tato podm\xEDnka by se po ulo\x9Een\xED \xE8etla jinak. Zkontrolujte, \x9Ee stoj\xED na samostatn\xFDch \xF8\xE1dc\xEDch a nen\xED uvnit\xF8 jin\xE9ho v\xFDrazu.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 45
+"Line %1: a parameter of this condition would read differently after saving. Check that it does not end with # and holds no command with unquoted output (_, dequote, mlx_view)." => "\xD8\xE1dek %1: parametr t\xE9to podm\xEDnky by se po ulo\x9Een\xED \xE8etl jinak. Zkontrolujte, \x9Ee nekon\xE8\xED znakem # a neobsahuje p\xF8\xEDkaz s neo\x9Aet\xF8en\xFDm v\xFDstupem (_, dequote, mlx_view).", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 46
+"The conditions editor is not available" => "Editor podm\xEDnek nen\xED k dispozici", // ai 2026-12
+
 // src/Widget/ChbWidget.php, row 80
 "Check Box" => "Za\x9Akrt\xE1vac\xED pol\xED\xE8ko",
 
-// src/Widget/CodWidget.php, row 26
+// src/Widget/CodWidget.php, row 29
 "Code editor" => "Editor k\xF3du",
 
 // src/Widget/EdtWidget.php, row 23

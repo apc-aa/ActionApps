@@ -807,7 +807,7 @@ return [
 "No permission to add module" => "Nem\xE1te pr\xE1vo prida\x9D modul", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Kop\xEDrova\x9D m\xF4\x9Eete len modul, ktor\xFD spravujete.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Nem\xE1te pr\xE1vo upravova\x9D modul", // ai 2026-06

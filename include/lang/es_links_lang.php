@@ -847,7 +847,7 @@ return [
 "No permission to add module" => "No hay permisos para a\xF1adir m\xF3dulo",
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Solo puede copiar un m\xF3dulo que administre.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "No tiene permisos para editar el m\xF3dulo",

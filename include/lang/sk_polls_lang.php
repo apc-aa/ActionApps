@@ -154,7 +154,7 @@ return [
 "You do not have permissions to add polls" => "Nem\xE1te pr\xE1vo prid\xE1va\x9D ankety", // ai 2026-06
 
 // modules/polls/modedit.php, row 109
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Kop\xEDrova\x9D m\xF4\x9Eete len modul, ktor\xFD spravujete.", // ai 2026-12
 
 // modules/polls/modedit.php, row 113
 "Module not found." => "Modul nebol n\xE1jden\xFD.", // ai 2026-06

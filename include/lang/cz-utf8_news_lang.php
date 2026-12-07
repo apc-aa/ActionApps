@@ -102,7 +102,7 @@ return [
 // "Source: %1" => "Zdroj: %1", // ai 2026-10
 // "Change the source" => "Změnit zdroj", // ai 2026-12
 // "This source is not available, so its settings cannot be shown. Choose another source above." => "Tento zdroj není k dispozici, takže jeho nastavení nelze zobrazit. Zvolte výše jiný zdroj.", // ai 2026-10
-// "Access keys of the source" => "Přístupové klíče ke zdroji", // ai 2026-12
+// "Access keys of the source" => "API klíče ke zdroji", // ai 2026-12
 // "Reset the mapping from the source? Everything set in Mapping - the rows, the key, the store mode and what is under More - is replaced by what the source gives." => "Obnovit mapování ze zdroje? Vše nastavené v „Mapování“ – řádky, klíč, způsob uložení a to, co je pod „Více“ – se nahradí tím, co dává zdroj.", // ai 2026-12
 // "Reset mapping from the source replaces everything set here - the rows, the key, the store mode and what is under More - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Tlačítko „Obnovit mapování ze zdroje“ nahradí vše, co je zde nastaveno – řádky, klíč, způsob uložení a to, co je pod „Více“ – tím, co zdroj dává pro uložené nastavení. Po novém mapování příští běh znovu načte celý zdroj. Uložit ani obnovit nelze, když je běh otevřený, zastavil se na chybě nebo se ještě dokončuje.", // ai 2026-12
 // "Reset mapping from the source replaces everything set here - the rows, the key, the store mode and what is under More - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Tlačítko „Obnovit mapování ze zdroje“ nahradí vše, co je zde nastaveno – řádky, klíč, způsob uložení a to, co je pod „Více“ – tím, co dává zdroj. Po novém mapování příští běh znovu načte celý zdroj. Uložit ani obnovit nelze, když je běh otevřený, zastavil se na chybě nebo se ještě dokončuje.", // ai 2026-12
@@ -810,7 +810,7 @@ return [
 // admin/se_fields.php, row 384
 // admin/se_statistics.php, row 82
 // admin/se_views.php, row 175
-// include/formutil.php, row 1479, 1482, 2071
+// include/formutil.php, row 1481, 1484, 2073
 // src/Widget/FilWidget.php, row 157, 243
 // src/Widget/FldWidget.php, row 156
 "Show" => "Zobrazit",
@@ -1128,7 +1128,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1179
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "Webíky",
 
@@ -1353,7 +1353,7 @@ return [
 // include/exporter.class.php, row 550
 // include/itemfunc.php, row 383
 // include/menu.php, row 135
-// include/searchlib.php, row 230
+// include/searchlib.php, row 232
 // src/Isds/SliceRules.php, row 176
 "Fields" => "Políčka",
 
@@ -1396,13 +1396,13 @@ return [
 // admin/aafinder.php, row 528
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 576
-// include/searchlib.php, row 50, 51, 186, 195
+// include/searchlib.php, row 52, 53, 188, 197
 "contains" => "obsahuje",
 
 // admin/aafinder.php, row 529
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 584
-// include/searchlib.php, row 159, 186, 195
+// include/searchlib.php, row 161, 188, 197
 "is" => "je",
 
 // admin/aafinder.php, row 530
@@ -1437,7 +1437,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10428, 10507
+// include/stringexpand.php, row 10471, 10550
 "Send" => "Pošli",
 
 // admin/anonym_wizard.php, row 151
@@ -1496,7 +1496,7 @@ return [
 // admin/sliceexp_text.php, row 365
 // include/field.class.php, row 1478, 1482
 // include/form.class.php, row 211
-// include/searchlib.php, row 503
+// include/searchlib.php, row 505
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
@@ -1548,6 +1548,7 @@ return [
 // include/stringexpand.php, row 99
 // src/Import/DetailPage.php, row 1896, 2037
 // src/Optimize/CheckImports.php, row 249, 251
+// src/Widget/BranchingMarkup.php, row 27
 "Code" => "Kód",
 
 // admin/console.php, row 71
@@ -1617,7 +1618,7 @@ return [
 
 // admin/discedit.php, row 169
 // admin/discedit2.php, row 170
-// include/searchlib.php, row 151
+// include/searchlib.php, row 153
 // src/Widget/DteWidget.php, row 36
 "Date" => "Datum",
 
@@ -1626,6 +1627,7 @@ return [
 // admin/se_views.php, row 161
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
+// src/Widget/BranchingMarkup.php, row 38
 "Actions" => "Akce",
 
 // admin/discedit.php, row 176
@@ -1638,7 +1640,7 @@ return [
 // admin/um_uedit.php, row 284
 // include/field.class.php, row 777
 // include/filedit.php, row 113
-// include/formutil.php, row 1828, 3440
+// include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
 // include/statestore.php, row 1208
@@ -1661,7 +1663,7 @@ return [
 // admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
 // include/field.class.php, row 781
-// include/formutil.php, row 1839, 1976
+// include/formutil.php, row 1841, 1978
 // include/menu_util.php, row 66
 // include/profile.php, row 70
 // include/searchbar.class.php, row 1126
@@ -1669,6 +1671,7 @@ return [
 // src/Manageraction/Import_Delete.php, row 25
 // src/Manageraction/Object_Delete.php, row 26
 // src/Manageraction/Table_Row_Delete.php, row 23
+// src/Widget/BranchingMarkup.php, row 34
 // src/Widget/FilWidget.php, row 211
 "Delete" => "Smazat",
 
@@ -1957,7 +1960,7 @@ return [
 // admin/se_admin.php, row 101
 // admin/se_compact.php, row 128
 // admin/se_fulltext.php, row 107
-// admin/se_view.php, row 175, 421
+// admin/se_view.php, row 176, 422
 "Can't change slice settings" => "Nepodařilo se změnit nastavení webíku",
 
 // admin/se_admin.php, row 113
@@ -2011,7 +2014,7 @@ return [
 // admin/se_admin.php, row 241
 // admin/se_compact.php, row 269
 // admin/se_fulltext.php, row 232
-// admin/se_view.php, row 701
+// admin/se_view.php, row 703
 "Use these aliases for database fields" => "Použij následující aliasy databázových polí",
 
 // admin/se_compact.php, row 84
@@ -2065,22 +2068,22 @@ return [
 
 // admin/se_compact.php, row 242
 // admin/se_profile.php, row 125
-// admin/se_view.php, row 193, 194, 245
+// admin/se_view.php, row 194, 195, 246
 "Ascending" => "Vzestupně",
 
 // admin/se_compact.php, row 243
 // admin/se_profile.php, row 125
-// admin/se_view.php, row 193, 194, 245
+// admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 504
+// include/searchlib.php, row 506
 "Descending" => "Sestupně",
 
 // admin/se_compact.php, row 244
-// admin/se_view.php, row 194
+// admin/se_view.php, row 195
 "Ascending by Priority" => "Vzestupně dle Řazení",
 
 // admin/se_compact.php, row 245
-// admin/se_view.php, row 194
+// admin/se_view.php, row 195
 "Descending by Priority" => "Sestupně dle Řazení",
 
 // admin/se_compact.php, row 248
@@ -2125,7 +2128,7 @@ return [
 // admin/se_showif.php, row 133
 // include/constants.php, row 453
 // include/constedit.php, row 76
-// include/searchlib.php, row 234
+// include/searchlib.php, row 236
 // src/Central/FindingText.php, row 94, 98
 // src/Import/MappingEditor.php, row 592
 // src/Search/ConditionsInput.php, row 36, 64
@@ -2291,7 +2294,7 @@ return [
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
-// include/searchlib.php, row 136
+// include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
 "Text" => "Text", // ai 2026-10
@@ -2562,7 +2565,8 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1173
+// include/searchlib.php, row 1175
+// src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "Podmínky",
 
 // admin/se_export.php, row 167
@@ -2570,9 +2574,9 @@ return [
 "conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "podmínky jsou ve tvaru \"d-...\" nebo \"conds[]\" - například:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (výchozím operátorem je zde RLIKE!)",
 
 // admin/se_export.php, row 168
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1177
 "Sort" => "Řazení",
 
 // admin/se_export.php, row 168
@@ -2694,7 +2698,7 @@ return [
 // admin/um_gedit.php, row 297
 // admin/um_uedit.php, row 419
 // central/include/actionapps.class.php, row 279
-// include/formutil.php, row 206, 2998
+// include/formutil.php, row 207, 3010
 // modules/jump/modedit.php, row 193
 // src/Import/DetailCatalog.php, row 180
 "Update" => "Změnit",
@@ -2877,11 +2881,11 @@ return [
 "WARNING: Do not change this setting if you are not sure what you're doing!" => "POZOR: Neměňte toto nastavení, pokud si nejste jisti, co děláte!",
 
 // admin/se_inputform.php, row 393
-// include/formutil.php, row 207
+// include/formutil.php, row 208
 "Update & Edit" => "Změnit a editovat dále",
 
 // admin/se_inputform.php, row 394
-// admin/se_view.php, row 560
+// admin/se_view.php, row 561
 // include/slice.class.php, row 1621
 "Show History" => "Zobrazit historii",
 
@@ -2927,14 +2931,14 @@ return [
 "Stored in <em>item</em> table - it is not possible to change store method" => "Uloženo v tabulce <em>item</em> - způsob uložení nelze změnit",
 
 // admin/se_inputform.php, row 466, 467
-// include/searchlib.php, row 147
+// include/searchlib.php, row 149
 // src/Central/FindingText.php, row 176, 186
 "Number" => "Číslo",
 
 // admin/se_inputform.php, row 475
 // admin/sliceimp.php, row 437
 // include/form.class.php, row 474, 476
-// include/formutil.php, row 225, 3008
+// include/formutil.php, row 226, 3020
 "Insert" => "Vložit",
 
 // admin/se_inputform.php, row 478
@@ -3425,7 +3429,7 @@ return [
 "Rule" => "Pravidlo",
 
 // admin/se_profile.php, row 224
-// include/formutil.php, row 1274
+// include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
 // include/widget.class.php, row 664
 // src/Import/MappingEditor.php, row 759
@@ -3561,12 +3565,12 @@ return [
 "The form has expired. Close it and open it again." => "Formulář vypršel. Zavřete ho a otevřete znovu.", // ai 2026-11
 
 // admin/se_showif.php, row 116
-// include/searchlib.php, row 159, 186, 195
+// include/searchlib.php, row 161, 188, 197
 "is not" => "není",
 
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 580
-// include/searchlib.php, row 53, 56, 186, 195
+// include/searchlib.php, row 55, 58, 188, 197
 "begins with" => "začíná",
 
 // admin/se_showif.php, row 116
@@ -3627,7 +3631,7 @@ return [
 "Save the changes to this condition. They apply to every field that uses it." => "Uložit změny této podmínky. Platí pro všechna políčka, která ji používají.", // ai 2026-11
 
 // admin/se_showif.php, row 186
-// admin/se_view.php, row 561
+// admin/se_view.php, row 562
 "Save as new" => "Uložit jako nový",
 
 // admin/se_showif.php, row 186
@@ -3640,7 +3644,7 @@ return [
 "Delete the condition? The fields that use it will be shown always." => "Smazat podmínku? Políčka, která ji používají, se budou zobrazovat vždy.", // ai 2026-11
 
 // admin/se_showif.php, row 191
-// include/formutil.php, row 223, 228, 3021, 3025
+// include/formutil.php, row 224, 229, 3033, 3037
 // include/searchbar.class.php, row 771
 // src/Widget/LupWidget.php, row 118
 "Cancel" => "Storno",
@@ -3761,106 +3765,106 @@ return [
 // admin/se_view.php, row 158
 "Alerts Selection" => "Zasílání - výběr",
 
-// admin/se_view.php, row 161
+// admin/se_view.php, row 162
 "If you need more selections, use 'Update' and on next Edit two empty boxes appear." => "Další dvě prázné možnosti se vám objeví po odeslání formuláře.",
 
-// admin/se_view.php, row 204
+// admin/se_view.php, row 205
 "For groups by the whole value of a field, ascending or descending. An item with more values of the field is then listed in each of its groups." => "Pro seskupení podle celé hodnoty políčka, vzestupně nebo sestupně. Článek s více hodnotami políčka se pak vypíše v každé ze svých skupin.", // ai 2026-11
 
-// admin/se_view.php, row 205
+// admin/se_view.php, row 206
 "max. items in a group" => "max. článků ve skupině", // ai 2026-11
 
-// admin/se_view.php, row 208
+// admin/se_view.php, row 209
 "grouping by an alias is slow as well - the alias is computed for all the items of the listing" => "seskupení podle aliasu je také pomalé - alias se počítá pro všechny články výpisu", // ai 2026-11
 
-// admin/se_view.php, row 232
+// admin/se_view.php, row 233
 "Aliases (careful - slow)" => "Aliasy (pozor - pomalé)", // ai 2026-11
 
-// admin/se_view.php, row 245
+// admin/se_view.php, row 246
 "Ascending (numeric)" => "Vzestupně (číselně)",
 
-// admin/se_view.php, row 245
+// admin/se_view.php, row 246
 "Descending (numeric)" => "Sestupně (číselně)",
 
-// admin/se_view.php, row 250
+// admin/se_view.php, row 251
 "you can sort items by alias instead of fields, but it is very slow (computed for all the items)" => "články můžete řadit podle aliasu místo políček, je to ale velmi pomalé (počítá se pro všechny články)",
 
-// admin/se_view.php, row 297
+// admin/se_view.php, row 298
 // src/Util/Paramwizard.php, row 175
 "more" => "více", // ai 2026-11
 
-// admin/se_view.php, row 323
+// admin/se_view.php, row 324
 // admin/se_views.php, row 54
 // src/Manageraction/View_Flag.php, row 62
 "You do not have permission to change views" => "Nemáte právo měnit pohledy",
 
-// admin/se_view.php, row 368
+// admin/se_view.php, row 369
 "A condition was not read - its field or operator is not allowed here - so the view was not saved. The conditions are shown as they are stored." => "Jedna podmínka nebyla načtena - její políčko nebo operátor zde není povolen - proto pohled nebyl uložen. Podmínky jsou zobrazeny tak, jak jsou uložené.", // ai 2026-11
 
-// admin/se_view.php, row 425
+// admin/se_view.php, row 426
 // admin/sliceimp_xml.php, row 260
 "Can't insert into view." => "Nemohu vložit do view.",
 
-// admin/se_view.php, row 440
+// admin/se_view.php, row 441
 "View successfully changed" => "Pohled byl úspěšně změněn",
 
-// admin/se_view.php, row 551
+// admin/se_view.php, row 552
 // admin/se_views.php, row 104
 "Admin - design View" => "Správa webíku - definice Pohledu",
 
-// admin/se_view.php, row 569
+// admin/se_view.php, row 570
 "Defined Views" => "Definované pohledy",
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 "Grouping" => "Seskupení", // ai 2026-12
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/constants.php, row 909
 "Calendar" => "Kalendář",
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // src/Optimize/CheckAlerts.php, row 173
 "Selection" => "Výběr", // ai 2026-10
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/constants.php, row 660
 "Show only if" => "Zobrazit, jen pokud", // ai 2026-11
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/menu_util.php, row 637
 // src/Import/Definition.php, row 104
 // src/Import/DetailConfig.php, row 410, 562
 "Settings" => "Nastavení",
 
-// admin/se_view.php, row 594
+// admin/se_view.php, row 595
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Podmínka",
 
-// admin/se_view.php, row 644
+// admin/se_view.php, row 645
 // admin/se_views.php, row 175
 "show this view" => "zobraz pohled",
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 // central/installapp.php, row 1168
 // include/slice.class.php, row 2029, 2033, 2035
-// include/stringexpand.php, row 1891
+// include/stringexpand.php, row 1892
 // src/Import/DetailConfig.php, row 858
 "No" => "Ne",
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 "Accept {xpage}" => "Přijímat {xpage}",
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 "Use infinite scrolling" => "Použít nekonečné rolování",
 
-// admin/se_view.php, row 719
+// admin/se_view.php, row 721
 "To include view in your sitemodule webpage use" => "Pro zahrnutí pohledu do stránky site modulu použijte",
 
-// admin/se_view.php, row 725
+// admin/se_view.php, row 727
 "See documentation" => "Viz dokumentace",
 
-// admin/se_view.php, row 729
+// admin/se_view.php, row 731
 "Last from log" => "Poslední z logu",
 
 // admin/se_views.php, row 71
@@ -3890,7 +3894,7 @@ return [
 "Create new view from this one" => "Vytvořit z tohoto pohledu nový",
 
 // admin/se_views.php, row 176, 241, 261
-// include/formutil.php, row 1825, 1832
+// include/formutil.php, row 1827, 1834
 // include/logs.php, row 1274
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
@@ -3991,7 +3995,7 @@ return [
 "Password" => "Heslo",
 
 // admin/setup.php, row 104, 242
-// include/formutil.php, row 2251
+// include/formutil.php, row 2253
 "Retype Password" => "Zopakujte heslo",
 
 // admin/setup.php, row 105, 244
@@ -4062,7 +4066,7 @@ return [
 // admin/sliceadd.php, row 91
 // admin/um_gedit.php, row 290
 // admin/um_uedit.php, row 409
-// include/formutil.php, row 1822
+// include/formutil.php, row 1824
 // include/mlx.php, row 375
 // include/profile.php, row 171
 // include/sliceadd.php, row 73, 87
@@ -4123,7 +4127,7 @@ return [
 "Hold bin" => "Zásobník",
 
 // admin/slicedit.php, row 159
-// include/formutil.php, row 3354
+// include/formutil.php, row 3366
 // src/Central/FindingText.php, row 417
 "All items" => "Všechny články",
 
@@ -4588,7 +4592,7 @@ return [
 "Added" => "Přidáno", // ai 2026-11
 
 // admin/um_passkeys.php, row 149
-// include/formutil.php, row 3346
+// include/formutil.php, row 3358
 "Last used" => "Naposledy použito",
 
 // admin/um_passkeys.php, row 149
@@ -5342,7 +5346,7 @@ return [
 "Operators" => "Operátory", // ai 2026-10
 
 // central/installapp.php, row 1090
-// include/searchlib.php, row 232
+// include/searchlib.php, row 234
 // src/Search/ConditionsInput.php, row 36, 63
 "Operator" => "Operátor",
 
@@ -5398,7 +5402,7 @@ return [
 
 // central/installapp.php, row 1168
 // include/slice.class.php, row 2029, 2033, 2035
-// include/stringexpand.php, row 1891
+// include/stringexpand.php, row 1892
 "Yes" => "Ano",
 
 // central/installapp.php, row 1179
@@ -6409,7 +6413,7 @@ return [
 "Edit the condition" => "Upravit podmínku", // ai 2026-11
 
 // include/field.class.php, row 1229
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "počet nalezených článků",
 
 // include/field.class.php, row 1230
@@ -6639,126 +6643,126 @@ return [
 // include/menu.php, row 148
 "Forms" => "Formuláře",
 
-// include/formutil.php, row 209
+// include/formutil.php, row 210
 "Update & View" => "Změnit a prohlédnout",
 
-// include/formutil.php, row 216
+// include/formutil.php, row 217
 "Insert as new" => "Vložit jako nový",
 
-// include/formutil.php, row 220, 3029
+// include/formutil.php, row 221, 3041
 "Reset form" => "Vymazat formulář",
 
-// include/formutil.php, row 226
+// include/formutil.php, row 227
 "Insert & Edit" => "Vložit a editovat dále",
 
-// include/formutil.php, row 227
+// include/formutil.php, row 228
 "Insert & View" => "Vložit a prohlédnout",
 
-// include/formutil.php, row 321
+// include/formutil.php, row 322
 "Part" => "Strana",
 
-// include/formutil.php, row 414
+// include/formutil.php, row 415
 "No fields defined for this slice" => "V tomto webíku nejsou definována žádná pole (což je divné)",
 
-// include/formutil.php, row 967
+// include/formutil.php, row 969
 "set" => "zapnuto",
 
-// include/formutil.php, row 967
+// include/formutil.php, row 969
 "unset" => "vypnuto",
 
-// include/formutil.php, row 1097
+// include/formutil.php, row 1099
 "Unable to find tagprefix table %1" => "Nelze najít tabulku tagprefix %1",
 
-// include/formutil.php, row 1249
+// include/formutil.php, row 1251
 "import" => "načíst",
 
-// include/formutil.php, row 1264
+// include/formutil.php, row 1266
 // src/Widget/RichtextMarkup.php, row 83
 // src/Widget/TxtWidget.php, row 232
 "Edit in Editor" => "Zobraz Editor",
 
-// include/formutil.php, row 1277
+// include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
 // include/widget.class.php, row 665
 "Plain text" => "Prostý text",
 
-// include/formutil.php, row 1319
+// include/formutil.php, row 1321
 // include/transformation.class.php, row 693
 "Translate" => "Přeložit",
 
-// include/formutil.php, row 1832, 1836
+// include/formutil.php, row 1834, 1838
 "Enter the value" => "Vložte hodnotu",
 
-// include/formutil.php, row 1836
+// include/formutil.php, row 1838
 // include/menu.php, row 141
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Změnit",
 
-// include/formutil.php, row 1979, 2166
+// include/formutil.php, row 1981, 2168
 // src/Widget/MchWidget.php, row 135
 // src/Widget/Widget.php, row 859
 "Selected" => "Vybrané",
 
-// include/formutil.php, row 2165
+// include/formutil.php, row 2167
 "Offer" => "Nabídnout",
 
-// include/formutil.php, row 2230
-// include/stringexpand.php, row 11704, 11727
+// include/formutil.php, row 2232
+// include/stringexpand.php, row 11747, 11770
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
 "new" => "nový",
 
-// include/formutil.php, row 2250
+// include/formutil.php, row 2252
 "Change Password" => "Změna Hesla",
 
-// include/formutil.php, row 2252
+// include/formutil.php, row 2254
 "Delete Password" => "Smazat Heslo",
 
-// include/formutil.php, row 2261
-// include/searchlib.php, row 61, 186, 189, 192, 195, 198
+// include/formutil.php, row 2263
+// include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
 // src/Credential/Store.php, row 53
 "not set" => "nenastaveno",
 
-// include/formutil.php, row 3032
+// include/formutil.php, row 3044
 "Submit" => "Poslat",
 
-// include/formutil.php, row 3340
+// include/formutil.php, row 3352
 "Group Name" => "Jméno skupiny",
 
-// include/formutil.php, row 3341
+// include/formutil.php, row 3353
 // include/logs.php, row 761, 861, 1130
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Počet",
 
-// include/formutil.php, row 3342
+// include/formutil.php, row 3354
 "Created on" => "Vytvořeno",
 
-// include/formutil.php, row 3343
+// include/formutil.php, row 3355
 "Created by" => "Vytvořil",
 
-// include/formutil.php, row 3344
+// include/formutil.php, row 3356
 "Last updated" => "Naposledy aktualizováno",
 
-// include/formutil.php, row 3345
+// include/formutil.php, row 3357
 "Updated by" => "Aktualizoval",
 
-// include/formutil.php, row 3353
+// include/formutil.php, row 3365
 "All active items" => "Všechy aktuální články",
 
-// include/formutil.php, row 3355
+// include/formutil.php, row 3367
 "All pending items" => "Všechny připravované články",
 
-// include/formutil.php, row 3356
+// include/formutil.php, row 3368
 "All expired items" => "Všechny expirované články",
 
-// include/formutil.php, row 3357
+// include/formutil.php, row 3369
 "All items in holding bin" => "Všechny články v zásobníku",
 
-// include/formutil.php, row 3358
+// include/formutil.php, row 3370
 "All items in trash bin" => "Všechny články v koši",
 
 // include/init_page.php, row 85
@@ -6768,40 +6772,40 @@ return [
 // include/init_page.php, row 146
 "No slice found for you" => "Nebyl nalezen žádný webík, ke kterému máte přístup",
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "Alias pro %1",
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "Alias pro předmět příspěvku",
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "Alias pro diskusní příspěvek",
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "Alias pro autora diskusního příspěvku",
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "Alias pro e-mail autora",
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "Alias pro adresu WWW stránek autora ",
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "Alias for popis WWW stránek autora",
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "Alias pro datum a čas poslání příspěvku",
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "Alias pro IP adresu pisatele",
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "Alias pro checkbox pro vybrání příspěvku",
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "Alias pro obrázky",
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -6809,7 +6813,7 @@ return [
    ."                             <i>Použití: </i>v kódu formuláře<br>\n"
    ."                             <i>Příklad: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">",
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -6817,7 +6821,7 @@ return [
    ."                             <i>Použití: </i>v kódu formuláře<br>\n"
    ."                             <i>Příklad: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">",
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -6825,7 +6829,7 @@ return [
    ."                             <i>Použití: </i>v kódu formuláře<br>\n"
    ."                             <i>Příklad: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">",
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -6833,7 +6837,7 @@ return [
    ."                             <i>Užití: </i>v kódu pro přehledové zobrazení příspěvku<br>\n"
    ."                             <i>Příklad: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>",
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -6841,7 +6845,7 @@ return [
    ."                             <i>Užití: </i>v kódu pro plné znění příspěvku<br>\n"
    ."                             <i>Příklad: </i>&lt;a href=_#URLREPLY&gt;Odpovědět&lt;/a&gt;",
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -6849,52 +6853,52 @@ return [
    ."                             <i>Užití: </i>v kódu formuláře<br>\n"
    ."                             <i>Příklad: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">",
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Alias pro tlačítka Zobraz vše, Zobraz vybrané, Přidej nový<br>\n"
    ."                             <i>Užití: </i>ve spodním HTML kódu",
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "3. parametr vyplněný v políčku DiscussionMailList",
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "%1. parametr vyplněný v políčku DiscussionMailList",
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Jméno",
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "Přeložený název konstanty",
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Hodnota",
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "Řazení",
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "Skupina hodnot",
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Nadkategorie (použitelné jen pro kategorie)",
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "Pořadové číslo hodnoty",
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "Jedinečné ID (32 hexa znaků)",
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "Krátké jedinečné ID (počítadlo od '1' pro všechny konstanty)",
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "Popis konstanty",
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "Úroveň konstanty (použito v hierarchických)",
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Chyba: špatná funkce aliasu %1 pro %2",
 
 // include/item_content.php, row 1136, 1194
@@ -7262,13 +7266,13 @@ return [
 // include/itemfunc.php, row 1799
 "Wrong password or code" => "Chybné heslo nebo kód", // ai 2026-11
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "Vybraný článek",
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "Nebyl vybrán žádný příspěvek",
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "přesný název skupiny",
 
 // include/locauth.php, row 134
@@ -7986,80 +7990,80 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Správa filtrů",
 
-// include/searchlib.php, row 57
+// include/searchlib.php, row 59
 "LLIKE" => "",
 
-// include/searchlib.php, row 58
+// include/searchlib.php, row 60
 "XLIKE" => "",
 
-// include/searchlib.php, row 59
+// include/searchlib.php, row 61
 "BETWEEN" => "",
 
-// include/searchlib.php, row 60
+// include/searchlib.php, row 62
 "bit is set" => "bit je nastaven",
 
-// include/searchlib.php, row 62, 186, 189, 192, 195, 198
+// include/searchlib.php, row 64, 188, 191, 194, 197, 200
 "is set" => "vyplněno",
 
-// include/searchlib.php, row 63, 186
+// include/searchlib.php, row 65, 188
 "is e-mail" => "je e-mail",
 
-// include/searchlib.php, row 64, 186
+// include/searchlib.php, row 66, 188
 "not e-mail" => "není e-mail",
 
-// include/searchlib.php, row 65, 186, 195
+// include/searchlib.php, row 67, 188, 197
 "match (RegExp)" => "odpovídá (RegExp)",
 
-// include/searchlib.php, row 66, 186, 195
+// include/searchlib.php, row 68, 188, 197
 "not match (RegExp)" => "neodpovídá (RegExp)",
 
-// include/searchlib.php, row 130
+// include/searchlib.php, row 132
 "exact match" => "přesná shoda", // ai 2026-11
 
-// include/searchlib.php, row 139
+// include/searchlib.php, row 141
 "ends with" => "končí", // ai 2026-11
 
-// include/searchlib.php, row 141
+// include/searchlib.php, row 143
 "contains, as written" => "obsahuje, přesně jak je psáno", // ai 2026-11
 
-// include/searchlib.php, row 142
+// include/searchlib.php, row 144
 "begins with, as written" => "začíná, přesně jak je psáno", // ai 2026-11
 
-// include/searchlib.php, row 148
+// include/searchlib.php, row 150
 "between two numbers: 1,5" => "mezi dvěma čísly: 1,5", // ai 2026-11
 
-// include/searchlib.php, row 149
+// include/searchlib.php, row 151
 "all the bits are set" => "všechny bity nastaveny", // ai 2026-11
 
-// include/searchlib.php, row 150
+// include/searchlib.php, row 152
 "any of the bits is set" => "některý z bitů nastaven", // ai 2026-11
 
-// include/searchlib.php, row 154
+// include/searchlib.php, row 156
 "date as 12/31/2001 or -1 week" => "datum jako 12/31/2001 nebo -1 week", // ai 2026-11
 
-// include/searchlib.php, row 155
+// include/searchlib.php, row 157
 "date as 24. 12. 2001" => "datum jako 24. 12. 2001", // ai 2026-11
 
-// include/searchlib.php, row 156
+// include/searchlib.php, row 158
 "now - x [in seconds]" => "nyní - x [v sekundách]", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "before" => "před", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "not after" => "nejpozději", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "after" => "po", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "not before" => "nejdříve", // ai 2026-11
 
-// include/searchlib.php, row 195, 198
+// include/searchlib.php, row 197, 200
 // include/statestore.php, row 1432
 "select ..." => "vyber ...",
 
-// include/searchlib.php, row 505
+// include/searchlib.php, row 507
 "Limit" => "Limit", // ai 2026-10
 
 // include/slice.class.php, row 524
@@ -8373,114 +8377,114 @@ return [
 // include/stringexpand.php, row 101
 "Usage example" => "Příklad použití",
 
-// include/stringexpand.php, row 941
+// include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Indikátor online stavu na Jabberu",
 
-// include/stringexpand.php, row 5574
+// include/stringexpand.php, row 5609
 "save changes" => "uložit změny",
 
-// include/stringexpand.php, row 5793
+// include/stringexpand.php, row 5828
 "No item ID" => "Chybí ID článku",
 
-// include/stringexpand.php, row 5800
+// include/stringexpand.php, row 5835
 "No transformations" => "Žádné transformace",
 
-// include/stringexpand.php, row 5814
+// include/stringexpand.php, row 5849
 "No slice for item" => "Nenalezen webík pro článek",
 
-// include/stringexpand.php, row 5815
+// include/stringexpand.php, row 5850
 "No current slice(s)" => "Žádný aktuální webík (webíky)",
 
-// include/stringexpand.php, row 5816
+// include/stringexpand.php, row 5851
 "Item slice is not in list of allowed slices" => "Webík článku není v seznamu povolených webíků",
 
-// include/stringexpand.php, row 5821
+// include/stringexpand.php, row 5856
 "No permit_anonymous_edit permission for the slice" => "Webík nemá právo permit_anonymous_edit",
 
-// include/stringexpand.php, row 6216
+// include/stringexpand.php, row 6251
 "No dictionaries specified for {dictionary}" => "Pro {dictionary} nejsou zadány žádné slovníky",
 
-// include/stringexpand.php, row 6346
+// include/stringexpand.php, row 6381
 "No module for dictionary slice" => "Chybí modul pro slovníkový webík",
 
-// include/stringexpand.php, row 8315
+// include/stringexpand.php, row 8347
 "version" => "verze",
 
-// include/stringexpand.php, row 8507
+// include/stringexpand.php, row 8540
 "show" => "zobrazit",
 
-// include/stringexpand.php, row 8508
+// include/stringexpand.php, row 8541
 "hide" => "skrýt",
 
-// include/stringexpand.php, row 8509
+// include/stringexpand.php, row 8542
 "loading" => "načítám",
 
-// include/stringexpand.php, row 9672
+// include/stringexpand.php, row 9705
 "E-mail confirmed." => "E-mail potvrzen.",
 
-// include/stringexpand.php, row 9682
+// include/stringexpand.php, row 9715
 "E-mail unsubscribed" => "E-mail odhlášen",
 
-// include/stringexpand.php, row 10423
+// include/stringexpand.php, row 10466
 "Forgot your password? Fill in your email." => "Zapomněli jste heslo? Vyplňte svůj e-mail.",
 
-// include/stringexpand.php, row 10425
+// include/stringexpand.php, row 10468
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10443, 10447
+// include/stringexpand.php, row 10486, 10490
 "Unable to find user - please check if it has been misspelled." => "Uživatele se nepodařilo najít - zkontrolujte prosím překlepy.",
 
-// include/stringexpand.php, row 10461
+// include/stringexpand.php, row 10504
 "Password link" => "Odkaz pro heslo",
 
-// include/stringexpand.php, row 10462
+// include/stringexpand.php, row 10505
 "Password change url parameter" => "URL parametr pro změnu hesla",
 
-// include/stringexpand.php, row 10474
+// include/stringexpand.php, row 10517
 "Password change" => "Změna hesla",
 
-// include/stringexpand.php, row 10475
+// include/stringexpand.php, row 10518
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Pro změnu hesla navštivte prosím následující adresu:<br>%1<br>Změna bude možná po dobu dvou hodin - poté platnost klíče vyprší a budete muset požádat o nový.",
 
-// include/stringexpand.php, row 10484
+// include/stringexpand.php, row 10527
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "E-mail s klíčem pro změnu hesla byl právě odeslán na e-mailovou adresu: %1",
 
-// include/stringexpand.php, row 10495, 10524
+// include/stringexpand.php, row 10538, 10567
 "Bad or expired key." => "Chybný nebo expirovaný klíč.",
 
-// include/stringexpand.php, row 10500
+// include/stringexpand.php, row 10543
 "Fill in the new password" => "Vyplňte nové heslo",
 
-// include/stringexpand.php, row 10502
+// include/stringexpand.php, row 10545
 "New password" => "Nové heslo",
 
-// include/stringexpand.php, row 10503
+// include/stringexpand.php, row 10546
 "Retype New Password" => "Zopakujte Nové Heslo",
 
-// include/stringexpand.php, row 10527
+// include/stringexpand.php, row 10570
 "Passwords do not match - please try again." => "Hesla se neshodují - zkuste to prosím znovu.",
 
-// include/stringexpand.php, row 10530
+// include/stringexpand.php, row 10573
 "The password must be at least 6 characters long." => "Heslo musí mít alespoň 6 znaků.",
 
-// include/stringexpand.php, row 10536
+// include/stringexpand.php, row 10579
 "Password changed." => "Heslo změněno.",
 
-// include/stringexpand.php, row 10538
+// include/stringexpand.php, row 10581
 "An error occurred during password change - please contact: %1." => "Při změně hesla došlo k chybě - kontaktujte prosím: %1.",
 
-// include/stringexpand.php, row 11701, 11724
+// include/stringexpand.php, row 11744, 11767
 "Are you sure you want to permanently DELETE this record?" => "Chcete opravdu trvale SMAZAT tento záznam?",
 
-// include/stringexpand.php, row 11707, 11710, 11730, 11733
+// include/stringexpand.php, row 11750, 11753, 11773, 11776
 // src/Widget/RimWidget.php, row 270
 "edit" => "upravit",
 
-// include/stringexpand.php, row 11713, 11736
+// include/stringexpand.php, row 11756, 11779
 "back" => "zpět",
 
-// include/stringexpand.php, row 11716, 11739
+// include/stringexpand.php, row 11759, 11782
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "přetáhněte soubory sem nebo klikněte pro nahrání",
 
@@ -8720,6 +8724,7 @@ return [
 
 // include/widget.class.php, row 180
 // src/Central/FindingText.php, row 474
+// src/Widget/BranchingMarkup.php, row 37
 "name" => "název",
 
 // include/widget.class.php, row 181
@@ -10887,7 +10892,7 @@ return [
 "The source has no settings." => "Zdroj nemá žádná nastavení.", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 605
-"Access keys" => "Přístupové klíče", // ai 2026-12
+"Access keys" => "API klíče", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 607
 "The source did not say which keys it needs." => "Zdroj neuvedl, které klíče potřebuje.", // ai 2026-10
@@ -11109,10 +11114,10 @@ return [
 "At most (items)" => "Nejvýše (článků)", // ai 2026-11
 
 // src/Import/DetailPage.php, row 885
-"Dry run of the first items" => "Zkušební běh prvních článků", // ai 2026-12
+"Dry run of the first items" => "Zkušební běh na prvních článcích", // ai 2026-12
 
 // src/Import/DetailPage.php, row 886
-"Run the first items" => "Spustit jen první články", // ai 2026-12
+"Run the first items" => "Importovat jen první články", // ai 2026-12
 
 // src/Import/DetailPage.php, row 887
 "Takes only the first items of the source - to try the import on a few." => "Zpracuje jen první články zdroje – import si tak vyzkoušíte na několika z nich.", // ai 2026-12
@@ -18011,10 +18016,58 @@ return [
 // src/Util/UiPrefs.php, row 55
 "Gold" => "Zlatý", // ai 2026-06
 
+// src/Widget/BranchingMarkup.php, row 28
+"+ option" => "+ možnost", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 29
+"+ else if" => "+ else if", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 30
+"+ if" => "+ if", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 31
+"+ else" => "+ else", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 32
+"Add option below" => "Přidat možnost níže", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 33
+"Add code at the end" => "Přidat kód na konec", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 35
+"%1 deleted." => "Smazáno: %1.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 36
+"Undo" => "Vrátit zpět", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 39
+"Resulting code" => "Výsledný kód", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 40
+"show the original" => "zobrazit původní", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 41
+"show the new" => "zobrazit nový", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 42
+"Line %1: closing braces without an opening one: %2." => "Řádek %1: zavírací složené závorky bez otevírací: %2.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 43
+"Line %1: opening braces that are not closed: %2." => "Řádek %1: neuzavřené otevírací složené závorky: %2.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 44
+"Line %1: this condition would read differently after saving. Check that it stands on its own lines and is not inside another expression." => "Řádek %1: tato podmínka by se po uložení četla jinak. Zkontrolujte, že stojí na samostatných řádcích a není uvnitř jiného výrazu.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 45
+"Line %1: a parameter of this condition would read differently after saving. Check that it does not end with # and holds no command with unquoted output (_, dequote, mlx_view)." => "Řádek %1: parametr této podmínky by se po uložení četl jinak. Zkontrolujte, že nekončí znakem # a neobsahuje příkaz s neošetřeným výstupem (_, dequote, mlx_view).", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 46
+"The conditions editor is not available" => "Editor podmínek není k dispozici", // ai 2026-12
+
 // src/Widget/ChbWidget.php, row 80
 "Check Box" => "Zaškrtávací políčko",
 
-// src/Widget/CodWidget.php, row 26
+// src/Widget/CodWidget.php, row 29
 "Code editor" => "Editor kódu",
 
 // src/Widget/EdtWidget.php, row 23

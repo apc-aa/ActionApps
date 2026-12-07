@@ -503,7 +503,7 @@ return [
 // admin/se_fields.php, row 384
 // admin/se_statistics.php, row 82
 // admin/se_views.php, row 175
-// include/formutil.php, row 1479, 1482, 2071
+// include/formutil.php, row 1481, 1484, 2073
 // src/Widget/FilWidget.php, row 157, 243
 // src/Widget/FldWidget.php, row 156
 "Show" => "Megjelen\xEDt\xE9s", // ai 2026-06
@@ -821,7 +821,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1179
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "Rovatok", // ai 2026-06
 
@@ -1046,7 +1046,7 @@ return [
 // include/exporter.class.php, row 550
 // include/itemfunc.php, row 383
 // include/menu.php, row 135
-// include/searchlib.php, row 230
+// include/searchlib.php, row 232
 // src/Isds/SliceRules.php, row 176
 "Fields" => "Mez\xF5k", // ai 2026-06
 
@@ -1089,13 +1089,13 @@ return [
 // admin/aafinder.php, row 528
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 576
-// include/searchlib.php, row 50, 51, 186, 195
+// include/searchlib.php, row 52, 53, 188, 197
 "contains" => "tartalmazza", // ai 2026-06
 
 // admin/aafinder.php, row 529
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 584
-// include/searchlib.php, row 159, 186, 195
+// include/searchlib.php, row 161, 188, 197
 "is" => "egyenl\xF5", // ai 2026-06
 
 // admin/aafinder.php, row 530
@@ -1130,7 +1130,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10428, 10507
+// include/stringexpand.php, row 10471, 10550
 "Send" => "K\xFCld\xE9s", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1189,7 +1189,7 @@ return [
 // admin/sliceexp_text.php, row 365
 // include/field.class.php, row 1478, 1482
 // include/form.class.php, row 211
-// include/searchlib.php, row 503
+// include/searchlib.php, row 505
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
@@ -1240,6 +1240,7 @@ return [
 // include/stringexpand.php, row 99
 // src/Import/DetailPage.php, row 1896, 2037
 // src/Optimize/CheckImports.php, row 249, 251
+// src/Widget/BranchingMarkup.php, row 27
 "Code" => "K\xF3d", // ai 2026-06
 
 // admin/console.php, row 71
@@ -1309,7 +1310,7 @@ return [
 
 // admin/discedit.php, row 169
 // admin/discedit2.php, row 170
-// include/searchlib.php, row 151
+// include/searchlib.php, row 153
 // src/Widget/DteWidget.php, row 36
 "Date" => "D\xE1tum", // ai 2026-06
 
@@ -1318,6 +1319,7 @@ return [
 // admin/se_views.php, row 161
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
+// src/Widget/BranchingMarkup.php, row 38
 "Actions" => "M\xFBveletek", // ai 2026-06
 
 // admin/discedit.php, row 176
@@ -1330,7 +1332,7 @@ return [
 // admin/um_uedit.php, row 284
 // include/field.class.php, row 777
 // include/filedit.php, row 113
-// include/formutil.php, row 1828, 3440
+// include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
 // include/statestore.php, row 1208
@@ -1353,7 +1355,7 @@ return [
 // admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
 // include/field.class.php, row 781
-// include/formutil.php, row 1839, 1976
+// include/formutil.php, row 1841, 1978
 // include/menu_util.php, row 66
 // include/profile.php, row 70
 // include/searchbar.class.php, row 1126
@@ -1361,6 +1363,7 @@ return [
 // src/Manageraction/Import_Delete.php, row 25
 // src/Manageraction/Object_Delete.php, row 26
 // src/Manageraction/Table_Row_Delete.php, row 23
+// src/Widget/BranchingMarkup.php, row 34
 // src/Widget/FilWidget.php, row 211
 "Delete" => "T\xF6rl\xE9s", // ai 2026-06
 
@@ -1649,7 +1652,7 @@ return [
 // admin/se_admin.php, row 101
 // admin/se_compact.php, row 128
 // admin/se_fulltext.php, row 107
-// admin/se_view.php, row 175, 421
+// admin/se_view.php, row 176, 422
 "Can't change slice settings" => "Nem m\xF3dos\xEDthatja a rovat be\xE1ll\xEDt\xE1sait", // ai 2026-06
 
 // admin/se_admin.php, row 113
@@ -1703,7 +1706,7 @@ return [
 // admin/se_admin.php, row 241
 // admin/se_compact.php, row 269
 // admin/se_fulltext.php, row 232
-// admin/se_view.php, row 701
+// admin/se_view.php, row 703
 "Use these aliases for database fields" => "Az adatb\xE1zismez\xF5kh\xF6z ezeket az aliasokat haszn\xE1lja", // ai 2026-06
 
 // admin/se_compact.php, row 84
@@ -1757,22 +1760,22 @@ return [
 
 // admin/se_compact.php, row 242
 // admin/se_profile.php, row 125
-// admin/se_view.php, row 193, 194, 245
+// admin/se_view.php, row 194, 195, 246
 "Ascending" => "N\xF6vekv\xF5", // ai 2026-06
 
 // admin/se_compact.php, row 243
 // admin/se_profile.php, row 125
-// admin/se_view.php, row 193, 194, 245
+// admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 504
+// include/searchlib.php, row 506
 "Descending" => "Cs\xF6kken\xF5", // ai 2026-06
 
 // admin/se_compact.php, row 244
-// admin/se_view.php, row 194
+// admin/se_view.php, row 195
 "Ascending by Priority" => "N\xF6vekv\xF5, priorit\xE1s szerint", // ai 2026-06
 
 // admin/se_compact.php, row 245
-// admin/se_view.php, row 194
+// admin/se_view.php, row 195
 "Descending by Priority" => "Cs\xF6kken\xF5, priorit\xE1s szerint", // ai 2026-06
 
 // admin/se_compact.php, row 248
@@ -1817,7 +1820,7 @@ return [
 // admin/se_showif.php, row 133
 // include/constants.php, row 453
 // include/constedit.php, row 76
-// include/searchlib.php, row 234
+// include/searchlib.php, row 236
 // src/Central/FindingText.php, row 94, 98
 // src/Import/MappingEditor.php, row 592
 // src/Search/ConditionsInput.php, row 36, 64
@@ -1983,7 +1986,7 @@ return [
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
-// include/searchlib.php, row 136
+// include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
 "Text" => "Sz\xF6veg", // ai 2026-06
@@ -2142,10 +2145,10 @@ return [
 "Import: %1" => "Import: %1", // ai 2026-10
 
 // admin/se_dataimports.php, row 71
-"Saved imports" => "",
+"Saved imports" => "Mentett import\xE1l\xE1sok", // ai 2026-12
 
 // admin/se_dataimports.php, row 76
-"An import brings items from another source into this slice. A saved import remembers where the data come from and which fields they fill, so you start it again without setting it up. Each start is one run; the detail of an import shows all its runs and how they went." => "",
+"An import brings items from another source into this slice. A saved import remembers where the data come from and which fields they fill, so you start it again without setting it up. Each start is one run; the detail of an import shows all its runs and how they went." => "Az import\xE1l\xE1s m\xE1s forr\xE1sb\xF3l hoz cikkeket ebbe a rovatba. A mentett import\xE1l\xE1s megjegyzi, honnan sz\xE1rmaznak az adatok \xE9s mely mez\xF5ket t\xF6ltik ki, \xEDgy be\xE1ll\xEDt\xE1s n\xE9lk\xFCl \xFAjra elind\xEDthatja. Minden ind\xEDt\xE1s egy futtat\xE1s; az import\xE1l\xE1s r\xE9szletei megmutatj\xE1k az \xF6sszes futtat\xE1s\xE1t \xE9s azok eredm\xE9ny\xE9t.", // ai 2026-12
 
 // admin/se_dataimports.php, row 89
 // src/Import/DetailPage.php, row 1169
@@ -2254,7 +2257,8 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1173
+// include/searchlib.php, row 1175
+// src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "Felt\xE9telek", // ai 2026-06
 
 // admin/se_export.php, row 167
@@ -2262,9 +2266,9 @@ return [
 "conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "a felt\xE9telek \"d-...\" vagy \"conds[]\" form\xE1ban adhat\xF3k meg - p\xE9ld\xE1ul:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (az alap\xE9rtelmezett oper\xE1tor itt a RLIKE!)", // ai 2026-06
 
 // admin/se_export.php, row 168
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1177
 "Sort" => "Rendez\xE9s", // ai 2026-06
 
 // admin/se_export.php, row 168
@@ -2383,7 +2387,7 @@ return [
 // admin/um_gedit.php, row 297
 // admin/um_uedit.php, row 419
 // central/include/actionapps.class.php, row 279
-// include/formutil.php, row 206, 2998
+// include/formutil.php, row 207, 3010
 // modules/jump/modedit.php, row 193
 // src/Import/DetailCatalog.php, row 180
 "Update" => "Friss\xEDt\xE9s", // ai 2026-06
@@ -2566,11 +2570,11 @@ return [
 "WARNING: Do not change this setting if you are not sure what you're doing!" => "FIGYELEM: Ne m\xF3dos\xEDtsa ezt a be\xE1ll\xEDt\xE1st, ha nem biztos abban, hogy mit csin\xE1l!", // ai 2026-06
 
 // admin/se_inputform.php, row 393
-// include/formutil.php, row 207
+// include/formutil.php, row 208
 "Update & Edit" => "Friss\xEDt\xE9s \xE9s szerkeszt\xE9s", // ai 2026-06
 
 // admin/se_inputform.php, row 394
-// admin/se_view.php, row 560
+// admin/se_view.php, row 561
 // include/slice.class.php, row 1621
 "Show History" => "El\xF5zm\xE9nyek megjelen\xEDt\xE9se", // ai 2026-06
 
@@ -2616,14 +2620,14 @@ return [
 "Stored in <em>item</em> table - it is not possible to change store method" => "Az <em>item</em> t\xE1bl\xE1ban t\xE1rolva - a t\xE1rol\xE1si m\xF3d nem m\xF3dos\xEDthat\xF3", // ai 2026-06
 
 // admin/se_inputform.php, row 466, 467
-// include/searchlib.php, row 147
+// include/searchlib.php, row 149
 // src/Central/FindingText.php, row 176, 186
 "Number" => "Sz\xE1m", // ai 2026-06
 
 // admin/se_inputform.php, row 475
 // admin/sliceimp.php, row 437
 // include/form.class.php, row 474, 476
-// include/formutil.php, row 225, 3008
+// include/formutil.php, row 226, 3020
 "Insert" => "Besz\xFAr\xE1s", // ai 2026-06
 
 // admin/se_inputform.php, row 478
@@ -3114,7 +3118,7 @@ return [
 "Rule" => "Szab\xE1ly", // ai 2026-06
 
 // admin/se_profile.php, row 224
-// include/formutil.php, row 1274
+// include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
 // include/widget.class.php, row 664
 // src/Import/MappingEditor.php, row 759
@@ -3250,12 +3254,12 @@ return [
 "The form has expired. Close it and open it again." => "Az \xFBrlap lej\xE1rt. Z\xE1rja be, \xE9s nyissa meg \xFAjra.", // ai 2026-11
 
 // admin/se_showif.php, row 116
-// include/searchlib.php, row 159, 186, 195
+// include/searchlib.php, row 161, 188, 197
 "is not" => "nem egyenl\xF5", // ai 2026-06
 
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 580
-// include/searchlib.php, row 53, 56, 186, 195
+// include/searchlib.php, row 55, 58, 188, 197
 "begins with" => "ezzel kezd\xF5dik", // ai 2026-06
 
 // admin/se_showif.php, row 116
@@ -3316,7 +3320,7 @@ return [
 "Save the changes to this condition. They apply to every field that uses it." => "Menti a felt\xE9tel m\xF3dos\xEDt\xE1sait. Ezek minden olyan mez\xF5re vonatkoznak, amely a felt\xE9telt haszn\xE1lja.", // ai 2026-11
 
 // admin/se_showif.php, row 186
-// admin/se_view.php, row 561
+// admin/se_view.php, row 562
 "Save as new" => "Ment\xE9s \xFAjk\xE9nt", // ai 2026-06
 
 // admin/se_showif.php, row 186
@@ -3329,7 +3333,7 @@ return [
 "Delete the condition? The fields that use it will be shown always." => "Biztosan t\xF6rli a felt\xE9telt? Az azt haszn\xE1l\xF3 mez\xF5k ezut\xE1n mindig megjelennek.", // ai 2026-11
 
 // admin/se_showif.php, row 191
-// include/formutil.php, row 223, 228, 3021, 3025
+// include/formutil.php, row 224, 229, 3033, 3037
 // include/searchbar.class.php, row 771
 // src/Widget/LupWidget.php, row 118
 "Cancel" => "M\xE9gse", // ai 2026-06
@@ -3450,106 +3454,106 @@ return [
 // admin/se_view.php, row 158
 "Alerts Selection" => "\xC9rtes\xEDt\xE9sek - kiv\xE1laszt\xE1s", // ai 2026-06
 
-// admin/se_view.php, row 161
+// admin/se_view.php, row 162
 "If you need more selections, use 'Update' and on next Edit two empty boxes appear." => "Ha t\xF6bb kiv\xE1laszt\xE1sra van sz\xFCks\xE9ge, haszn\xE1lja a 'Friss\xEDt\xE9s' gombot, \xE9s a k\xF6vetkez\xF5 szerkeszt\xE9skor k\xE9t \xFCres mez\xF5 jelenik meg.", // ai 2026-06
 
-// admin/se_view.php, row 204
+// admin/se_view.php, row 205
 "For groups by the whole value of a field, ascending or descending. An item with more values of the field is then listed in each of its groups." => "Mez\xF5 teljes \xE9rt\xE9ke szerinti csoportos\xEDt\xE1shoz, n\xF6vekv\xF5 vagy cs\xF6kken\xF5 sorrendben. Ha a cikkben a mez\xF5nek t\xF6bb \xE9rt\xE9ke van, a cikk mindegyik csoportj\xE1ban megjelenik.", // ai 2026-11
 
-// admin/se_view.php, row 205
+// admin/se_view.php, row 206
 "max. items in a group" => "max. cikk csoportonk\xE9nt", // ai 2026-11
 
-// admin/se_view.php, row 208
+// admin/se_view.php, row 209
 "grouping by an alias is slow as well - the alias is computed for all the items of the listing" => "az alias szerinti csoportos\xEDt\xE1s is lass\xFA - az aliast a lista \xF6sszes cikk\xE9re ki kell sz\xE1m\xEDtani", // ai 2026-11
 
-// admin/se_view.php, row 232
+// admin/se_view.php, row 233
 "Aliases (careful - slow)" => "Aliasok (vigy\xE1zat - lass\xFA)", // ai 2026-12
 
-// admin/se_view.php, row 245
+// admin/se_view.php, row 246
 "Ascending (numeric)" => "N\xF6vekv\xF5 (numerikus)", // ai 2026-06
 
-// admin/se_view.php, row 245
+// admin/se_view.php, row 246
 "Descending (numeric)" => "Cs\xF6kken\xF5 (numerikus)", // ai 2026-06
 
-// admin/se_view.php, row 250
+// admin/se_view.php, row 251
 "you can sort items by alias instead of fields, but it is very slow (computed for all the items)" => "a cikkeket mez\xF5k helyett alias szerint is rendezheti, de ez nagyon lass\xFA (minden cikkre kisz\xE1m\xEDt\xF3dik)", // ai 2026-06
 
-// admin/se_view.php, row 297
+// admin/se_view.php, row 298
 // src/Util/Paramwizard.php, row 175
 "more" => "t\xF6bb", // ai 2026-11
 
-// admin/se_view.php, row 323
+// admin/se_view.php, row 324
 // admin/se_views.php, row 54
 // src/Manageraction/View_Flag.php, row 62
 "You do not have permission to change views" => "Nincs jogosults\xE1ga a n\xE9zetek m\xF3dos\xEDt\xE1s\xE1hoz", // ai 2026-06
 
-// admin/se_view.php, row 368
+// admin/se_view.php, row 369
 "A condition was not read - its field or operator is not allowed here - so the view was not saved. The conditions are shown as they are stored." => "Egy felt\xE9telt nem siker\xFClt beolvasni - a mez\xF5je vagy az oper\xE1tora itt nem enged\xE9lyezett -, ez\xE9rt a n\xE9zet nem lett mentve. A felt\xE9telek a t\xE1rolt form\xE1jukban l\xE1that\xF3k.", // ai 2026-11
 
-// admin/se_view.php, row 425
+// admin/se_view.php, row 426
 // admin/sliceimp_xml.php, row 260
 "Can't insert into view." => "Nem lehet besz\xFArni a n\xE9zetbe.", // ai 2026-06
 
-// admin/se_view.php, row 440
+// admin/se_view.php, row 441
 "View successfully changed" => "A n\xE9zet sikeresen m\xF3dos\xEDtva", // ai 2026-06
 
-// admin/se_view.php, row 551
+// admin/se_view.php, row 552
 // admin/se_views.php, row 104
 "Admin - design View" => "Admin - n\xE9zet szerkeszt\xE9se", // ai 2026-06
 
-// admin/se_view.php, row 569
+// admin/se_view.php, row 570
 "Defined Views" => "Defini\xE1lt n\xE9zetek", // ai 2026-06
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 "Grouping" => "Csoportos\xEDt\xE1s", // ai 2026-12
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/constants.php, row 909
 "Calendar" => "Napt\xE1r", // ai 2026-06
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // src/Optimize/CheckAlerts.php, row 173
 "Selection" => "V\xE1logat\xE1s", // ai 2026-11
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/constants.php, row 660
 "Show only if" => "Csak akkor jelenjen meg, ha", // ai 2026-11
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/menu_util.php, row 637
 // src/Import/Definition.php, row 104
 // src/Import/DetailConfig.php, row 410, 562
 "Settings" => "Be\xE1ll\xEDt\xE1sok", // ai 2026-06
 
-// admin/se_view.php, row 594
+// admin/se_view.php, row 595
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Felt\xE9tel", // ai 2026-06
 
-// admin/se_view.php, row 644
+// admin/se_view.php, row 645
 // admin/se_views.php, row 175
 "show this view" => "n\xE9zet megjelen\xEDt\xE9se", // ai 2026-06
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 // central/installapp.php, row 1168
 // include/slice.class.php, row 2029, 2033, 2035
-// include/stringexpand.php, row 1891
+// include/stringexpand.php, row 1892
 // src/Import/DetailConfig.php, row 858
 "No" => "Nem", // ai 2026-06
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 "Accept {xpage}" => "{xpage} elfogad\xE1sa", // ai 2026-06
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 "Use infinite scrolling" => "V\xE9gtelen g\xF6rget\xE9s haszn\xE1lata", // ai 2026-06
 
-// admin/se_view.php, row 719
+// admin/se_view.php, row 721
 "To include view in your sitemodule webpage use" => "A n\xE9zet beilleszt\xE9s\xE9hez a site modul weboldal\xE1ba haszn\xE1lja", // ai 2026-06
 
-// admin/se_view.php, row 725
+// admin/se_view.php, row 727
 "See documentation" => "L\xE1sd a dokument\xE1ci\xF3t", // ai 2026-06
 
-// admin/se_view.php, row 729
+// admin/se_view.php, row 731
 "Last from log" => "Utols\xF3 a napl\xF3b\xF3l", // ai 2026-06
 
 // admin/se_views.php, row 71
@@ -3579,7 +3583,7 @@ return [
 "Create new view from this one" => "\xDAj n\xE9zet l\xE9trehoz\xE1sa ez alapj\xE1n", // ai 2026-06
 
 // admin/se_views.php, row 176, 241, 261
-// include/formutil.php, row 1825, 1832
+// include/formutil.php, row 1827, 1834
 // include/logs.php, row 1274
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
@@ -3680,7 +3684,7 @@ return [
 "Password" => "Jelsz\xF3", // ai 2026-06
 
 // admin/setup.php, row 104, 242
-// include/formutil.php, row 2251
+// include/formutil.php, row 2253
 "Retype Password" => "Jelsz\xF3 m\xE9g egyszer", // ai 2026-06
 
 // admin/setup.php, row 105, 244
@@ -3751,7 +3755,7 @@ return [
 // admin/sliceadd.php, row 91
 // admin/um_gedit.php, row 290
 // admin/um_uedit.php, row 409
-// include/formutil.php, row 1822
+// include/formutil.php, row 1824
 // include/mlx.php, row 375
 // include/profile.php, row 171
 // include/sliceadd.php, row 73, 87
@@ -3812,7 +3816,7 @@ return [
 "Hold bin" => "V\xE1r\xF3lista", // ai 2026-06
 
 // admin/slicedit.php, row 159
-// include/formutil.php, row 3354
+// include/formutil.php, row 3366
 // src/Central/FindingText.php, row 417
 "All items" => "Minden cikk", // ai 2026-06
 
@@ -4277,7 +4281,7 @@ return [
 "Added" => "Hozz\xE1adva", // ai 2026-11
 
 // admin/um_passkeys.php, row 149
-// include/formutil.php, row 3346
+// include/formutil.php, row 3358
 "Last used" => "Utolj\xE1ra haszn\xE1lva", // ai 2026-06
 
 // admin/um_passkeys.php, row 149
@@ -4416,10 +4420,10 @@ return [
 "New user" => "\xDAj felhaszn\xE1l\xF3", // ai 2026-06
 
 // admin/um_uedit.php, row 361
-"May add slices and modules" => "",
+"May add slices and modules" => "Rovatokat \xE9s modulokat adhat hozz\xE1", // ai 2026-12
 
 // admin/um_uedit.php, row 361
-"New ones are copied from a slice marked as a template or from a module the user administers, or installed as an app - from such modules or from the app store. The user becomes the administrator of the new modules." => "",
+"New ones are copied from a slice marked as a template or from a module the user administers, or installed as an app - from such modules or from the app store. The user becomes the administrator of the new modules." => "Az \xFAjak egy sablonk\xE9nt megjel\xF6lt rovatb\xF3l vagy a felhaszn\xE1l\xF3 \xE1ltal adminisztr\xE1lt modulb\xF3l m\xE1sol\xF3dnak, vagy alkalmaz\xE1sk\xE9nt telep\xFClnek - ilyen modulokb\xF3l vagy az Alkalmaz\xE1st\xE1rb\xF3l. A felhaszn\xE1l\xF3 az \xFAj modulok adminisztr\xE1tora lesz.", // ai 2026-12
 
 // admin/um_uedit.php, row 373
 "All Writable Groups" => "Minden \xEDrhat\xF3 csoport", // ai 2026-06
@@ -5031,7 +5035,7 @@ return [
 "Operators" => "Oper\xE1torok", // ai 2026-10
 
 // central/installapp.php, row 1090
-// include/searchlib.php, row 232
+// include/searchlib.php, row 234
 // src/Search/ConditionsInput.php, row 36, 63
 "Operator" => "Oper\xE1tor", // ai 2026-06
 
@@ -5087,7 +5091,7 @@ return [
 
 // central/installapp.php, row 1168
 // include/slice.class.php, row 2029, 2033, 2035
-// include/stringexpand.php, row 1891
+// include/stringexpand.php, row 1892
 "Yes" => "Igen", // ai 2026-06
 
 // central/installapp.php, row 1179
@@ -5473,7 +5477,7 @@ return [
 "Wrong command - %1" => "Hib\xE1s parancs - %1", // ai 2026-10
 
 // central/responder.php, row 486
-"Not repaired" => "",
+"Not repaired" => "Nincs jav\xEDtva", // ai 2026-12
 
 // central/responder.php, row 839
 "Login token refused (it lives a day, and a password change ends it) - authenticate this AA again in Central" => "A bejelentkez\xE9si token elutas\xEDtva (egy napig \xE9rv\xE9nyes, \xE9s jelsz\xF3v\xE1ltoztat\xE1ssal megsz\xFBnik) - hiteles\xEDtse \xFAjra ezt az AA-t a Centralban", // ai 2026-10
@@ -6099,7 +6103,7 @@ return [
 "Edit the condition" => "Felt\xE9tel szerkeszt\xE9se", // ai 2026-11
 
 // include/field.class.php, row 1229
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "a tal\xE1lt cikkek sz\xE1ma", // ai 2026-06
 
 // include/field.class.php, row 1230
@@ -6329,126 +6333,126 @@ return [
 // include/menu.php, row 148
 "Forms" => "\xDBrlapok", // ai 2026-06
 
-// include/formutil.php, row 209
+// include/formutil.php, row 210
 "Update & View" => "Friss\xEDt\xE9s \xE9s megtekint\xE9s", // ai 2026-06
 
-// include/formutil.php, row 216
+// include/formutil.php, row 217
 "Insert as new" => "Besz\xFAr\xE1s \xFAjk\xE9nt", // ai 2026-06
 
-// include/formutil.php, row 220, 3029
+// include/formutil.php, row 221, 3041
 "Reset form" => "\xDBrlap vissza\xE1ll\xEDt\xE1sa", // ai 2026-06
 
-// include/formutil.php, row 226
+// include/formutil.php, row 227
 "Insert & Edit" => "Besz\xFAr\xE1s \xE9s szerkeszt\xE9s", // ai 2026-06
 
-// include/formutil.php, row 227
+// include/formutil.php, row 228
 "Insert & View" => "Besz\xFAr\xE1s \xE9s megtekint\xE9s", // ai 2026-06
 
-// include/formutil.php, row 321
+// include/formutil.php, row 322
 "Part" => "R\xE9sz", // ai 2026-06
 
-// include/formutil.php, row 414
+// include/formutil.php, row 415
 "No fields defined for this slice" => "Ehhez a rovathoz nincsenek mez\xF5k defini\xE1lva", // ai 2026-06
 
-// include/formutil.php, row 967
+// include/formutil.php, row 969
 "set" => "bekapcsolva", // ai 2026-06
 
-// include/formutil.php, row 967
+// include/formutil.php, row 969
 "unset" => "kikapcsolva", // ai 2026-06
 
-// include/formutil.php, row 1097
+// include/formutil.php, row 1099
 "Unable to find tagprefix table %1" => "Nem tal\xE1lhat\xF3 a(z) %1 tagprefix t\xE1bla", // ai 2026-06
 
-// include/formutil.php, row 1249
+// include/formutil.php, row 1251
 "import" => "import\xE1l\xE1s", // ai 2026-06
 
-// include/formutil.php, row 1264
+// include/formutil.php, row 1266
 // src/Widget/RichtextMarkup.php, row 83
 // src/Widget/TxtWidget.php, row 232
 "Edit in Editor" => "Szerkeszt\xE9s a szerkeszt\xF5ben", // ai 2026-06
 
-// include/formutil.php, row 1277
+// include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
 // include/widget.class.php, row 665
 "Plain text" => "Egyszer\xFB sz\xF6veg", // ai 2026-06
 
-// include/formutil.php, row 1319
+// include/formutil.php, row 1321
 // include/transformation.class.php, row 693
 "Translate" => "Ford\xEDt\xE1s", // ai 2026-06
 
-// include/formutil.php, row 1832, 1836
+// include/formutil.php, row 1834, 1838
 "Enter the value" => "Adja meg az \xE9rt\xE9ket", // ai 2026-06
 
-// include/formutil.php, row 1836
+// include/formutil.php, row 1838
 // include/menu.php, row 141
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "M\xF3dos\xEDt\xE1s", // ai 2026-06
 
-// include/formutil.php, row 1979, 2166
+// include/formutil.php, row 1981, 2168
 // src/Widget/MchWidget.php, row 135
 // src/Widget/Widget.php, row 859
 "Selected" => "Kiv\xE1lasztott", // ai 2026-06
 
-// include/formutil.php, row 2165
+// include/formutil.php, row 2167
 "Offer" => "K\xEDn\xE1lat", // ai 2026-06
 
-// include/formutil.php, row 2230
-// include/stringexpand.php, row 11704, 11727
+// include/formutil.php, row 2232
+// include/stringexpand.php, row 11747, 11770
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
 "new" => "\xFAj", // ai 2026-06
 
-// include/formutil.php, row 2250
+// include/formutil.php, row 2252
 "Change Password" => "Jelsz\xF3 m\xF3dos\xEDt\xE1sa", // ai 2026-06
 
-// include/formutil.php, row 2252
+// include/formutil.php, row 2254
 "Delete Password" => "Jelsz\xF3 t\xF6rl\xE9se", // ai 2026-06
 
-// include/formutil.php, row 2261
-// include/searchlib.php, row 61, 186, 189, 192, 195, 198
+// include/formutil.php, row 2263
+// include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
 // src/Credential/Store.php, row 53
 "not set" => "nincs be\xE1ll\xEDtva", // ai 2026-06
 
-// include/formutil.php, row 3032
+// include/formutil.php, row 3044
 "Submit" => "K\xFCld\xE9s", // ai 2026-06
 
-// include/formutil.php, row 3340
+// include/formutil.php, row 3352
 "Group Name" => "Csoport neve", // ai 2026-06
 
-// include/formutil.php, row 3341
+// include/formutil.php, row 3353
 // include/logs.php, row 761, 861, 1130
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Darabsz\xE1m", // ai 2026-06
 
-// include/formutil.php, row 3342
+// include/formutil.php, row 3354
 "Created on" => "L\xE9trehozva", // ai 2026-06
 
-// include/formutil.php, row 3343
+// include/formutil.php, row 3355
 "Created by" => "L\xE9trehozta", // ai 2026-06
 
-// include/formutil.php, row 3344
+// include/formutil.php, row 3356
 "Last updated" => "Utolj\xE1ra friss\xEDtve", // ai 2026-06
 
-// include/formutil.php, row 3345
+// include/formutil.php, row 3357
 "Updated by" => "Friss\xEDtette", // ai 2026-06
 
-// include/formutil.php, row 3353
+// include/formutil.php, row 3365
 "All active items" => "Minden akt\xEDv cikk", // ai 2026-06
 
-// include/formutil.php, row 3355
+// include/formutil.php, row 3367
 "All pending items" => "Minden id\xF5z\xEDtett cikk", // ai 2026-06
 
-// include/formutil.php, row 3356
+// include/formutil.php, row 3368
 "All expired items" => "Minden lej\xE1rt cikk", // ai 2026-06
 
-// include/formutil.php, row 3357
+// include/formutil.php, row 3369
 "All items in holding bin" => "Minden cikk a v\xE1r\xF3list\xE1n", // ai 2026-06
 
-// include/formutil.php, row 3358
+// include/formutil.php, row 3370
 "All items in trash bin" => "Minden cikk a lomt\xE1rban", // ai 2026-06
 
 // include/init_page.php, row 85
@@ -6458,40 +6462,40 @@ return [
 // include/init_page.php, row 146
 "No slice found for you" => "Nem tal\xE1lhat\xF3 \xD6nh\xF6z tartoz\xF3 rovat", // ai 2026-06
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "A(z) %1 aliasa", // ai 2026-06
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "A hozz\xE1sz\xF3l\xE1s t\xE1rgy\xE1nak aliasa", // ai 2026-06
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "A hozz\xE1sz\xF3l\xE1s sz\xF6veg\xE9nek aliasa", // ai 2026-06
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "A szerz\xF5 nev\xE9nek aliasa", // ai 2026-06
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "A szerz\xF5 e-mail c\xEDm\xE9nek aliasa", // ai 2026-06
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "A szerz\xF5 webhelye URL-c\xEDm\xE9nek aliasa", // ai 2026-06
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "A szerz\xF5 webhelye le\xEDr\xE1s\xE1nak aliasa", // ai 2026-06
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "A k\xF6zz\xE9t\xE9tel d\xE1tum\xE1nak aliasa", // ai 2026-06
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "A szerz\xF5 sz\xE1m\xEDt\xF3g\xE9pe IP-c\xEDm\xE9nek aliasa", // ai 2026-06
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "A hozz\xE1sz\xF3l\xE1s kijel\xF6l\xE9s\xE9re szolg\xE1l\xF3 jel\xF6l\xF5n\xE9gyzet aliasa", // ai 2026-06
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "A k\xE9pek aliasa", // ai 2026-06
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -6499,7 +6503,7 @@ return [
    ."                             <i>Haszn\xE1lat: </i>az \xFBrlap k\xF3dj\xE1ban<br>\n"
    ."                             <i>P\xE9lda: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">", // ai 2026-06
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -6507,7 +6511,7 @@ return [
    ."                             <i>Haszn\xE1lat: </i>az \xFBrlap k\xF3dj\xE1ban<br>\n"
    ."                             <i>P\xE9lda: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">", // ai 2026-06
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -6515,7 +6519,7 @@ return [
    ."                             <i>Haszn\xE1lat: </i>az \xFBrlap k\xF3dj\xE1ban<br>\n"
    ."                             <i>P\xE9lda: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">", // ai 2026-06
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -6523,7 +6527,7 @@ return [
    ."                             <i>Haszn\xE1lat: </i>a hozz\xE1sz\xF3l\xE1s index n\xE9zet\xE9nek HTML-k\xF3dj\xE1ban<br>\n"
    ."                             <i>P\xE9lda: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>", // ai 2026-06
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -6531,7 +6535,7 @@ return [
    ."                             <i>Haszn\xE1lat: </i>a hozz\xE1sz\xF3l\xE1s teljes sz\xF6veges n\xE9zet\xE9nek HTML-k\xF3dj\xE1ban<br>\n"
    ."                             <i>P\xE9lda: </i>&lt;a href=_#URLREPLY&gt;V\xE1lasz&lt;/a&gt;", // ai 2026-06
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -6539,52 +6543,52 @@ return [
    ."                             <i>Haszn\xE1lat: </i>az \xFBrlap k\xF3dj\xE1ban<br>\n"
    ."                             <i>P\xE9lda: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">", // ai 2026-06
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Az \xD6sszes megjelen\xEDt\xE9se, Kijel\xF6ltek megjelen\xEDt\xE9se, \xDAj hozz\xE1ad\xE1sa gombok aliasa<br>\n"
    ."                             <i>Haszn\xE1lat: </i> az als\xF3 (Bottom) HTML-k\xF3dban", // ai 2026-06
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "A DiscussionMailList mez\xF5ben kit\xF6lt\xF6tt 3. param\xE9ter", // ai 2026-06
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "A DiscussionMailList mez\xF5ben kit\xF6lt\xF6tt %1. param\xE9ter", // ai 2026-06
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Konstans neve", // ai 2026-06
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "A konstans leford\xEDtott neve", // ai 2026-06
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Konstans \xE9rt\xE9ke", // ai 2026-06
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "Konstans priorit\xE1sa", // ai 2026-06
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "Konstanscsoport azonos\xEDt\xF3ja", // ai 2026-06
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Kateg\xF3riaoszt\xE1ly (csak kateg\xF3ri\xE1khoz)", // ai 2026-06
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "Konstans sz\xE1ma", // ai 2026-06
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "A konstans egyedi azonos\xEDt\xF3ja (32 hexadecim\xE1lis karakter)", // ai 2026-06
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "A konstans egyedi r\xF6vid azonos\xEDt\xF3ja (a rendszer minden konstans\xE1n\xE1l '1'-t\xF5l automatikusan n\xF6velve)", // ai 2026-06
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "A konstans le\xEDr\xE1sa", // ai 2026-06
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "A konstans szintje (hierarchikus konstansokn\xE1l haszn\xE1latos)", // ai 2026-06
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Hiba: hib\xE1s aliasf\xFCggv\xE9ny (%1) ehhez: %2", // ai 2026-06
 
 // include/item_content.php, row 1136, 1194
@@ -6952,13 +6956,13 @@ return [
 // include/itemfunc.php, row 1799
 "Wrong password or code" => "Hib\xE1s jelsz\xF3 vagy k\xF3d", // ai 2026-11
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "Kiv\xE1lasztott cikk", // ai 2026-06
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "Nincs kiv\xE1lasztott hozz\xE1sz\xF3l\xE1s", // ai 2026-06
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "pontos csoportn\xE9v", // ai 2026-06
 
 // include/locauth.php, row 134
@@ -7180,7 +7184,7 @@ return [
 "Errors" => "Hib\xE1k", // ai 2026-06
 
 // include/logs.php, row 1272
-"Started by" => "",
+"Started by" => "Ind\xEDtotta", // ai 2026-12
 
 // include/logs.php, row 1275
 // src/Import/DetailCatalog.php, row 170
@@ -7564,7 +7568,7 @@ return [
 
 // include/modutils.php, row 254
 // include/slicedit.php, row 354
-"The module was created, but your role in it was not stored." => "",
+"The module was created, but your role in it was not stored." => "A modul l\xE9trej\xF6tt, de az \xD6n szerepk\xF6re benne nem lett mentve.", // ai 2026-12
 
 // include/modutils.php, row 268
 "Select owner" => "Tulajdonos kiv\xE1laszt\xE1sa", // ai 2026-06
@@ -7676,80 +7680,80 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Sz\xFBr\xF5k kezel\xE9se", // ai 2026-06
 
-// include/searchlib.php, row 57
+// include/searchlib.php, row 59
 "LLIKE" => "",
 
-// include/searchlib.php, row 58
+// include/searchlib.php, row 60
 "XLIKE" => "",
 
-// include/searchlib.php, row 59
+// include/searchlib.php, row 61
 "BETWEEN" => "",
 
-// include/searchlib.php, row 60
+// include/searchlib.php, row 62
 "bit is set" => "bit be\xE1ll\xEDtva", // ai 2026-06
 
-// include/searchlib.php, row 62, 186, 189, 192, 195, 198
+// include/searchlib.php, row 64, 188, 191, 194, 197, 200
 "is set" => "kit\xF6ltve", // ai 2026-06
 
-// include/searchlib.php, row 63, 186
+// include/searchlib.php, row 65, 188
 "is e-mail" => "e-mail c\xEDm", // ai 2026-06
 
-// include/searchlib.php, row 64, 186
+// include/searchlib.php, row 66, 188
 "not e-mail" => "nem e-mail c\xEDm", // ai 2026-06
 
-// include/searchlib.php, row 65, 186, 195
+// include/searchlib.php, row 67, 188, 197
 "match (RegExp)" => "illeszkedik (RegExp)", // ai 2026-06
 
-// include/searchlib.php, row 66, 186, 195
+// include/searchlib.php, row 68, 188, 197
 "not match (RegExp)" => "nem illeszkedik (RegExp)", // ai 2026-06
 
-// include/searchlib.php, row 130
+// include/searchlib.php, row 132
 "exact match" => "pontos egyez\xE9s", // ai 2026-11
 
-// include/searchlib.php, row 139
+// include/searchlib.php, row 141
 "ends with" => "v\xE9gz\xF5dik", // ai 2026-11
 
-// include/searchlib.php, row 141
+// include/searchlib.php, row 143
 "contains, as written" => "tartalmazza, pontos \xEDr\xE1sm\xF3ddal", // ai 2026-11
 
-// include/searchlib.php, row 142
+// include/searchlib.php, row 144
 "begins with, as written" => "kezd\xF5dik, pontos \xEDr\xE1sm\xF3ddal", // ai 2026-11
 
-// include/searchlib.php, row 148
+// include/searchlib.php, row 150
 "between two numbers: 1,5" => "k\xE9t sz\xE1m k\xF6z\xF6tt: 1,5", // ai 2026-11
 
-// include/searchlib.php, row 149
+// include/searchlib.php, row 151
 "all the bits are set" => "minden bit be van \xE1ll\xEDtva", // ai 2026-11
 
-// include/searchlib.php, row 150
+// include/searchlib.php, row 152
 "any of the bits is set" => "b\xE1rmelyik bit be van \xE1ll\xEDtva", // ai 2026-11
 
-// include/searchlib.php, row 154
+// include/searchlib.php, row 156
 "date as 12/31/2001 or -1 week" => "d\xE1tum, pl. 12/31/2001 vagy -1 week", // ai 2026-11
 
-// include/searchlib.php, row 155
+// include/searchlib.php, row 157
 "date as 24. 12. 2001" => "d\xE1tum, pl. 24. 12. 2001", // ai 2026-11
 
-// include/searchlib.php, row 156
+// include/searchlib.php, row 158
 "now - x [in seconds]" => "most - x [m\xE1sodpercben]", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "before" => "kor\xE1bban", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "not after" => "nem k\xE9s\xF5bb", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "after" => "k\xE9s\xF5bb", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "not before" => "nem kor\xE1bban", // ai 2026-11
 
-// include/searchlib.php, row 195, 198
+// include/searchlib.php, row 197, 200
 // include/statestore.php, row 1432
 "select ..." => "v\xE1lasszon ...", // ai 2026-06
 
-// include/searchlib.php, row 505
+// include/searchlib.php, row 507
 "Limit" => "Korl\xE1t", // ai 2026-06
 
 // include/slice.class.php, row 524
@@ -7777,7 +7781,7 @@ return [
 "Error: Missing Reading Password" => "Hiba: hi\xE1nyzik az olvas\xE1si jelsz\xF3", // ai 2026-06
 
 // include/slice.class.php, row 1415
-"Another site of this AA already answers to the address %1." => "",
+"Another site of this AA already answers to the address %1." => "Ennek az AA-nak egy m\xE1sik webhelye m\xE1r v\xE1laszol a(z) %1 c\xEDmen.", // ai 2026-12
 
 // include/slice.class.php, row 1611
 "Spot ID" => "Spot azonos\xEDt\xF3ja", // ai 2026-06
@@ -7831,7 +7835,7 @@ return [
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - a Lej\xE1rt t\xE1rol\xF3 teljes kikapcsol\xE1sa ebben a rovatban (az expiry_date mez\xF5 norm\xE1l mez\xF5k\xE9nt m\xFBk\xF6dik)<br>{aa-expression} - ha ki\xE9rt\xE9kel\xE9se 1, kikapcsolja a lej\xE1rati d\xE1tum ellen\xF5rz\xE9s\xE9t (n\xE9zetre, rovatra, {ids...}-re) (haszn\xE1ljon itt {if:{qss:..}, {var:..}, {server:..} kifejez\xE9st)", // ai 2026-06
 
 // include/slice.class.php, row 1996
-"An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "",
+"An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Az Alternat\xEDv URL egy teljes tartom\xE1ny c\xEDme, p\xE9ld\xE1ul https://www.example.org - ez nem az: %1", // ai 2026-12
 
 // include/slice.class.php, row 2016
 "Slice with translations" => "Ford\xEDt\xE1sokat tartalmaz\xF3 rovat", // ai 2026-06
@@ -8025,7 +8029,7 @@ return [
 "Module not found." => "A modul nem tal\xE1lhat\xF3.", // ai 2026-06
 
 // include/slicedit.php, row 159
-"You may copy only a slice marked as a template or one you administer." => "",
+"You may copy only a slice marked as a template or one you administer." => "Csak sablonk\xE9nt megjel\xF6lt rovatot vagy olyat m\xE1solhat, amelyet \xD6n adminisztr\xE1l.", // ai 2026-12
 
 // include/slicedit.php, row 169
 "The settings and the other fields of this page were not saved." => "Az oldal be\xE1ll\xEDt\xE1sai \xE9s t\xF6bbi mez\xF5je nem lett mentve.", // ai 2026-10
@@ -8066,114 +8070,114 @@ return [
 // include/stringexpand.php, row 101
 "Usage example" => "Haszn\xE1lati p\xE9lda", // ai 2026-06
 
-// include/stringexpand.php, row 941
+// include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Jabber online \xE1llapotjelz\xF5", // ai 2026-06
 
-// include/stringexpand.php, row 5574
+// include/stringexpand.php, row 5609
 "save changes" => "v\xE1ltoztat\xE1sok ment\xE9se", // ai 2026-06
 
-// include/stringexpand.php, row 5793
+// include/stringexpand.php, row 5828
 "No item ID" => "Nincs cikkazonos\xEDt\xF3", // ai 2026-06
 
-// include/stringexpand.php, row 5800
+// include/stringexpand.php, row 5835
 "No transformations" => "Nincsenek transzform\xE1ci\xF3k", // ai 2026-06
 
-// include/stringexpand.php, row 5814
+// include/stringexpand.php, row 5849
 "No slice for item" => "Nincs rovat a cikkhez", // ai 2026-06
 
-// include/stringexpand.php, row 5815
+// include/stringexpand.php, row 5850
 "No current slice(s)" => "Nincs aktu\xE1lis rovat", // ai 2026-06
 
-// include/stringexpand.php, row 5816
+// include/stringexpand.php, row 5851
 "Item slice is not in list of allowed slices" => "A cikk rovata nem szerepel az enged\xE9lyezett rovatok list\xE1j\xE1n", // ai 2026-06
 
-// include/stringexpand.php, row 5821
+// include/stringexpand.php, row 5856
 "No permit_anonymous_edit permission for the slice" => "Nincs permit_anonymous_edit jogosults\xE1g a rovathoz", // ai 2026-06
 
-// include/stringexpand.php, row 6216
+// include/stringexpand.php, row 6251
 "No dictionaries specified for {dictionary}" => "Nincs sz\xF3t\xE1r megadva a {dictionary} sz\xE1m\xE1ra", // ai 2026-06
 
-// include/stringexpand.php, row 6346
+// include/stringexpand.php, row 6381
 "No module for dictionary slice" => "Nincs modul a sz\xF3t\xE1rrovathoz", // ai 2026-06
 
-// include/stringexpand.php, row 8315
+// include/stringexpand.php, row 8347
 "version" => "verzi\xF3", // ai 2026-06
 
-// include/stringexpand.php, row 8507
+// include/stringexpand.php, row 8540
 "show" => "megjelen\xEDt\xE9s", // ai 2026-06
 
-// include/stringexpand.php, row 8508
+// include/stringexpand.php, row 8541
 "hide" => "elrejt\xE9s", // ai 2026-06
 
-// include/stringexpand.php, row 8509
+// include/stringexpand.php, row 8542
 "loading" => "bet\xF6lt\xE9s", // ai 2026-06
 
-// include/stringexpand.php, row 9672
+// include/stringexpand.php, row 9705
 "E-mail confirmed." => "E-mail meger\xF5s\xEDtve.", // ai 2026-06
 
-// include/stringexpand.php, row 9682
+// include/stringexpand.php, row 9715
 "E-mail unsubscribed" => "E-mail leiratkoztatva", // ai 2026-06
 
-// include/stringexpand.php, row 10423
+// include/stringexpand.php, row 10466
 "Forgot your password? Fill in your email." => "Elfelejtette jelszav\xE1t? Adja meg e-mail-c\xEDm\xE9t.", // ai 2026-06
 
-// include/stringexpand.php, row 10425
+// include/stringexpand.php, row 10468
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10443, 10447
+// include/stringexpand.php, row 10486, 10490
 "Unable to find user - please check if it has been misspelled." => "A felhaszn\xE1l\xF3 nem tal\xE1lhat\xF3 - ellen\xF5rizze, nem \xEDrta-e el.", // ai 2026-06
 
-// include/stringexpand.php, row 10461
+// include/stringexpand.php, row 10504
 "Password link" => "Jelsz\xF3-hivatkoz\xE1s", // ai 2026-06
 
-// include/stringexpand.php, row 10462
+// include/stringexpand.php, row 10505
 "Password change url parameter" => "Jelsz\xF3v\xE1ltoztat\xE1si URL-param\xE9ter", // ai 2026-06
 
-// include/stringexpand.php, row 10474
+// include/stringexpand.php, row 10517
 "Password change" => "Jelsz\xF3v\xE1ltoztat\xE1s", // ai 2026-06
 
-// include/stringexpand.php, row 10475
+// include/stringexpand.php, row 10518
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "A jelsz\xF3 megv\xE1ltoztat\xE1s\xE1hoz keresse fel a k\xF6vetkez\xF5 c\xEDmet:<br>%1<br>A v\xE1ltoztat\xE1s k\xE9t \xF3r\xE1n bel\xFCl lehets\xE9ges - ut\xE1na a kulcs lej\xE1r, \xE9s \xFAjat kell k\xE9rnie.", // ai 2026-06
 
-// include/stringexpand.php, row 10484
+// include/stringexpand.php, row 10527
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "A jelsz\xF3v\xE1ltoztat\xE1shoz sz\xFCks\xE9ges kulcsot tartalmaz\xF3 e-mailt elk\xFCldt\xFCk a k\xF6vetkez\xF5 c\xEDmre: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10495, 10524
+// include/stringexpand.php, row 10538, 10567
 "Bad or expired key." => "Hib\xE1s vagy lej\xE1rt kulcs.", // ai 2026-06
 
-// include/stringexpand.php, row 10500
+// include/stringexpand.php, row 10543
 "Fill in the new password" => "Adja meg az \xFAj jelsz\xF3t", // ai 2026-06
 
-// include/stringexpand.php, row 10502
+// include/stringexpand.php, row 10545
 "New password" => "\xDAj jelsz\xF3", // ai 2026-06
 
-// include/stringexpand.php, row 10503
+// include/stringexpand.php, row 10546
 "Retype New Password" => "\xDAj jelsz\xF3 m\xE9g egyszer", // ai 2026-06
 
-// include/stringexpand.php, row 10527
+// include/stringexpand.php, row 10570
 "Passwords do not match - please try again." => "A jelszavak nem egyeznek - pr\xF3b\xE1lja \xFAjra.", // ai 2026-06
 
-// include/stringexpand.php, row 10530
+// include/stringexpand.php, row 10573
 "The password must be at least 6 characters long." => "A jelsz\xF3nak legal\xE1bb 6 karakter hossz\xFAnak kell lennie.", // ai 2026-06
 
-// include/stringexpand.php, row 10536
+// include/stringexpand.php, row 10579
 "Password changed." => "A jelsz\xF3 megv\xE1ltozott.", // ai 2026-06
 
-// include/stringexpand.php, row 10538
+// include/stringexpand.php, row 10581
 "An error occurred during password change - please contact: %1." => "Hiba t\xF6rt\xE9nt a jelsz\xF3v\xE1ltoztat\xE1s sor\xE1n - k\xE9rj\xFCk, forduljon a k\xF6vetkez\xF5h\xF6z: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11701, 11724
+// include/stringexpand.php, row 11744, 11767
 "Are you sure you want to permanently DELETE this record?" => "Biztosan V\xC9GLEGESEN t\xF6rli ezt a rekordot?", // ai 2026-06
 
-// include/stringexpand.php, row 11707, 11710, 11730, 11733
+// include/stringexpand.php, row 11750, 11753, 11773, 11776
 // src/Widget/RimWidget.php, row 270
 "edit" => "szerkeszt\xE9s", // ai 2026-06
 
-// include/stringexpand.php, row 11713, 11736
+// include/stringexpand.php, row 11756, 11779
 "back" => "vissza", // ai 2026-06
 
-// include/stringexpand.php, row 11716, 11739
+// include/stringexpand.php, row 11759, 11782
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "h\xFAzza ide a f\xE1jlokat, vagy kattintson a felt\xF6lt\xE9shez", // ai 2026-06
 
@@ -8413,6 +8417,7 @@ return [
 
 // include/widget.class.php, row 180
 // src/Central/FindingText.php, row 474
+// src/Widget/BranchingMarkup.php, row 37
 "name" => "n\xE9v", // ai 2026-06
 
 // include/widget.class.php, row 181
@@ -10130,56 +10135,56 @@ return [
 "Key looks in" => "Kulcs keres\xE9si helye", // ai 2026-12
 
 // src/Import/Definition.php, row 114
-"Item id column" => "",
+"Item id column" => "Cikkazonos\xEDt\xF3 oszlopa", // ai 2026-12
 
 // src/Import/Definition.php, row 115
 // src/Import/DetailConfig.php, row 857
-"Update mode" => "",
+"Update mode" => "Friss\xEDt\xE9si m\xF3d", // ai 2026-12
 
 // src/Import/Definition.php, row 116
 // src/Import/DetailConfig.php, row 858
 // src/Import/MappingEditor.php, row 912, 929
-"Silently" => "",
+"Silently" => "Csendben", // ai 2026-12
 
 // src/Import/Definition.php, row 117
-"Waiting file" => "",
+"Waiting file" => "V\xE1rakoz\xF3 f\xE1jl", // ai 2026-12
 
 // src/Import/Definition.php, row 149
 "The slice has no import yet." => "A rovatnak m\xE9g nincs importja.", // ai 2026-10
 
 // src/Import/Definition.php, row 155, 185
-"Where the data come from" => "",
+"Where the data come from" => "Adatforr\xE1s", // ai 2026-12
 
 // src/Import/Definition.php, row 155, 187
 // src/Import/DetailPage.php, row 910, 918
 "Runs" => "Futtat\xE1sok", // ai 2026-10
 
 // src/Import/Definition.php, row 155, 188
-"Starts" => "",
+"Starts" => "Ind\xEDt\xE1s", // ai 2026-12
 
 // src/Import/Definition.php, row 184
-"into the slice %1" => "",
+"into the slice %1" => "a(z) %1 rovatba", // ai 2026-12
 
 // src/Import/Definition.php, row 212
-"When a file is uploaded" => "",
+"When a file is uploaded" => "F\xE1jl felt\xF6lt\xE9sekor", // ai 2026-12
 
 // src/Import/Definition.php, row 214
 // src/Import/DetailPage.php, row 801
-"Upload a file" => "",
+"Upload a file" => "F\xE1jl felt\xF6lt\xE9se", // ai 2026-12
 
 // src/Import/Definition.php, row 225
 // src/Import/DetailConfig.php, row 375
 // src/Import/DetailPage.php, row 778
-"This source is not available." => "",
+"This source is not available." => "Ez a forr\xE1s nem \xE9rhet\xF5 el.", // ai 2026-12
 
 // src/Import/Definition.php, row 228
-"you upload the file; each upload is imported" => "",
+"you upload the file; each upload is imported" => "a f\xE1jlt \xD6n t\xF6lti fel; minden felt\xF6lt\xE9s import\xE1l\xE1sra ker\xFCl", // ai 2026-12
 
 // src/Import/Definition.php, row 228
-"read again at every run" => "",
+"read again at every run" => "minden futtat\xE1skor \xFAjraolvasva", // ai 2026-12
 
 // src/Import/Definition.php, row 236
-"Resolve it in the detail" => "",
+"Resolve it in the detail" => "Megold\xE1s a r\xE9szletekben", // ai 2026-12
 
 // src/Import/Definition.php, row 435
 "Runs only by hand." => "Csak k\xE9zzel indul.", // ai 2026-10
@@ -10201,7 +10206,7 @@ return [
 "The import needs a name." => "Az importnak nevet kell adni.", // ai 2026-10
 
 // src/Import/Definition.php, row 557
-"The name of an import may not contain an emoji or another character outside the basic set." => "",
+"The name of an import may not contain an emoji or another character outside the basic set." => "Az import\xE1l\xE1s neve nem tartalmazhat emojit vagy m\xE1s, az alapk\xE9szleten k\xEDv\xFCli karaktert.", // ai 2026-12
 
 // src/Import/Definition.php, row 561
 "The name of an import may not contain a colon (:) or look like an id." => "Az import neve nem tartalmazhat kett\xF5spontot (:), \xE9s nem n\xE9zhet ki azonos\xEDt\xF3nak.", // ai 2026-10
@@ -10225,10 +10230,10 @@ return [
 "Only a superadmin may add or change an import from this source." => "Ebb\xF5l a forr\xE1sb\xF3l csak szuperadminisztr\xE1tor vehet fel vagy m\xF3dos\xEDthat import\xE1l\xE1st.", // ai 2026-12
 
 // src/Import/Definition.php, row 585
-"The mapping has an expression (a validation and a filter are expressions too). Only a user who manages the feeding of the slice may write expressions or change an import whose mapping has them." => "",
+"The mapping has an expression (a validation and a filter are expressions too). Only a user who manages the feeding of the slice may write expressions or change an import whose mapping has them." => "A megfeleltet\xE9s kifejez\xE9st tartalmaz (az \xE9rv\xE9nyes\xEDt\xE9s \xE9s a sz\xFBr\xF5 is kifejez\xE9s). Kifejez\xE9st \xEDrni, illetve olyan import\xE1l\xE1st m\xF3dos\xEDtani, amelynek megfeleltet\xE9se kifejez\xE9st tartalmaz, csak a rovat tartalomcser\xE9j\xE9t kezel\xF5 felhaszn\xE1l\xF3 jogosult.", // ai 2026-12
 
 // src/Import/Definition.php, row 586
-"The mapping imports the passwords of readers. Only a user who manages the feeding of the slice may change or run such an import." => "",
+"The mapping imports the passwords of readers. Only a user who manages the feeding of the slice may change or run such an import." => "A megfeleltet\xE9s olvas\xF3k jelszavait import\xE1lja. Ilyen import\xE1l\xE1st csak a rovat tartalomcser\xE9j\xE9t kezel\xF5 felhaszn\xE1l\xF3 m\xF3dos\xEDthat vagy futtathat.", // ai 2026-12
 
 // src/Import/Definition.php, row 587
 "The import was not saved - it is not an import of this slice." => "Az import nem lett mentve - nem ennek a rovatnak az importja.", // ai 2026-10
@@ -10241,7 +10246,7 @@ return [
 "The import source did not give its mapping." => "Az import forr\xE1sa nem adta meg a megfeleltet\xE9s\xE9t.", // ai 2026-12
 
 // src/Import/Definition.php, row 590
-"The mapping of this import is set on this tab; its source gives none to reset it from." => "",
+"The mapping of this import is set on this tab; its source gives none to reset it from." => "Ennek az import\xE1l\xE1snak a megfeleltet\xE9se ezen a lapon \xE1ll\xEDthat\xF3 be; a forr\xE1sa nem ad olyat, amelyb\xF5l vissza\xE1ll\xEDthat\xF3 lenne.", // ai 2026-12
 
 // src/Import/Definition.php, row 591
 "The mapping of the import does not fit the slice." => "Az import megfeleltet\xE9se nem illik a rovathoz.", // ai 2026-12
@@ -10264,7 +10269,7 @@ return [
 "The settings of the import changed meanwhile. Reload the page and set them again." => "Az import be\xE1ll\xEDt\xE1sai id\xF5k\xF6zben megv\xE1ltoztak. T\xF6ltse be \xFAjra az oldalt, \xE9s \xE1ll\xEDtsa be \xF5ket ism\xE9t.", // ai 2026-10
 
 // src/Import/Definition.php, row 595
-"The stored mapping of the import cannot be read. Reset it on the tab Mapping to fields." => "",
+"The stored mapping of the import cannot be read. Reset it on the tab Mapping to fields." => "Az import\xE1l\xE1s t\xE1rolt megfeleltet\xE9se nem olvashat\xF3. \xC1ll\xEDtsa vissza a ,,Mez\xF5k megfeleltet\xE9se\" lapon.", // ai 2026-12
 
 // src/Import/Definition.php, row 597
 "The import source refused these settings." => "Az import forr\xE1sa elutas\xEDtotta ezeket a be\xE1ll\xEDt\xE1sokat.", // ai 2026-10
@@ -10366,7 +10371,7 @@ return [
 "The form did not arrive whole, so nothing was saved. The server takes at most %1 inputs of a form (max_input_vars of PHP), and a mapping of many rows has more - then the administrator of the server has to raise the limit. Otherwise reload the page and try again." => "Az \xFBrlap nem \xE9rkezett meg teljes eg\xE9sz\xE9ben, ez\xE9rt semmi sem lett mentve. A szerver egy \xFBrlapb\xF3l legfeljebb %1 mez\xF5t fogad (a PHP max_input_vars be\xE1ll\xEDt\xE1sa), egy sok soros megfeleltet\xE9snek pedig enn\xE9l t\xF6bb lehet - ilyenkor a szerver rendszergazd\xE1j\xE1nak kell megemelnie a korl\xE1tot. Egy\xE9bk\xE9nt t\xF6ltse \xFAjra az oldalt, \xE9s pr\xF3b\xE1lja \xFAjra.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 110
-"The stored mapping cannot be read. Reset it with the button below." => "",
+"The stored mapping cannot be read. Reset it with the button below." => "A t\xE1rolt megfeleltet\xE9s nem olvashat\xF3. \xC1ll\xEDtsa vissza az al\xE1bbi gombbal.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 111
 "The form sent something it does not offer, so nothing was saved. Reload the page and try again." => "Az \xFBrlap olyasmit k\xFCld\xF6tt, amit nem k\xEDn\xE1l fel, ez\xE9rt semmi sem lett mentve. T\xF6ltse \xFAjra az oldalt, \xE9s pr\xF3b\xE1lja \xFAjra.", // ai 2026-12
@@ -10399,16 +10404,16 @@ return [
 "A value of field %1" => "A(z) %1 mez\xF5 egyik \xE9rt\xE9ke", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 285
-"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again." => "",
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again." => "A megfeleltet\xE9s m\xE1r olyan, amilyet a forr\xE1s ad, ez\xE9rt csak a k\xE9zi szerkeszt\xE9st jelz\xF5 megjel\xF6l\xE9se lett elt\xE1vol\xEDtva: a forr\xE1s \xFAj be\xE1ll\xEDt\xE1sai ism\xE9t m\xF3dos\xEDtj\xE1k.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 286
-"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped." => "",
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped." => "A megfeleltet\xE9s m\xE1r olyan, amilyet a forr\xE1s ad, ez\xE9rt csak a k\xE9zi szerkeszt\xE9st jelz\xF5 megjel\xF6l\xE9se lett elt\xE1vol\xEDtva.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 287
-"The mapping is empty again: set on this tab what fills the fields and which of them are the key." => "",
+"The mapping is empty again: set on this tab what fills the fields and which of them are the key." => "A megfeleltet\xE9s ism\xE9t \xFCres: ezen a lapon \xE1ll\xEDtsa be, mi t\xF6lti ki a mez\xF5ket, \xE9s melyek k\xF6z\xFCl\xFCk a kulcs.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 288
-"The mapping is set again from the source. The next run reads the whole source again." => "",
+"The mapping is set again from the source. The next run reads the whole source again." => "A megfeleltet\xE9s \xFAjra a forr\xE1s szerint lett be\xE1ll\xEDtva. A k\xF6vetkez\xF5 futtat\xE1s ism\xE9t a teljes forr\xE1st olvassa be.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 290
 "The mapping is the same as the source gives - nothing changed." => "A megfeleltet\xE9s megegyezik azzal, amit a forr\xE1s ad - semmi sem v\xE1ltozott.", // ai 2026-10
@@ -10417,32 +10422,32 @@ return [
 "The mapping was not reset:" => "A megfeleltet\xE9s nem lett vissza\xE1ll\xEDtva:", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 294
-"The mapping is saved. The next run reads the whole source again." => "",
+"The mapping is saved. The next run reads the whole source again." => "A megfeleltet\xE9s mentve. A k\xF6vetkez\xF5 futtat\xE1s ism\xE9t a teljes forr\xE1st olvassa be.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 295
-"The mapping is saved. New settings of the source no longer change it. The next run reads the whole source again." => "",
+"The mapping is saved. New settings of the source no longer change it. The next run reads the whole source again." => "A megfeleltet\xE9s mentve. A forr\xE1s \xFAj be\xE1ll\xEDt\xE1sai m\xE1r nem m\xF3dos\xEDtj\xE1k. A k\xF6vetkez\xF5 futtat\xE1s ism\xE9t a teljes forr\xE1st olvassa be.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 296
 "The mapping is the same as stored - nothing changed." => "A megfeleltet\xE9s megegyezik a t\xE1rolttal - semmi sem v\xE1ltozott.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 300
-"The settings are saved; the mapping edited by hand stays as it is." => "",
+"The settings are saved; the mapping edited by hand stays as it is." => "A be\xE1ll\xEDt\xE1sok mentve; a k\xE9zzel szerkesztett megfeleltet\xE9s v\xE1ltozatlan marad.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 301
 // src/Isds/Registry/Page.php, row 325
 "The settings are saved." => "A be\xE1ll\xEDt\xE1sok elmentve.", // ai 2026-11
 
 // src/Import/DetailConfig.php, row 302
-"The source is changed and the mapping is empty: set it on the tab Mapping to fields." => "",
+"The source is changed and the mapping is empty: set it on the tab Mapping to fields." => "A forr\xE1s megv\xE1ltozott, \xE9s a megfeleltet\xE9s \xFCres: \xE1ll\xEDtsa be a ,,Mez\xF5k megfeleltet\xE9se\" lapon.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 303
-"The settings are saved and the mapping is set again from the source." => "",
+"The settings are saved and the mapping is set again from the source." => "A be\xE1ll\xEDt\xE1sok mentve, \xE9s a megfeleltet\xE9s \xFAjra a forr\xE1s szerint lett be\xE1ll\xEDtva.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 305
-"The run that was open is ended." => "",
+"The run that was open is ended." => "A nyitott futtat\xE1s le lett z\xE1rva.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 306
-"The next run reads the whole source again." => "",
+"The next run reads the whole source again." => "A k\xF6vetkez\xF5 futtat\xE1s ism\xE9t a teljes forr\xE1st olvassa be.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 307
 "The settings are the same as stored - nothing changed." => "A be\xE1ll\xEDt\xE1sok megegyeznek a t\xE1roltakkal - semmi sem v\xE1ltozott.", // ai 2026-10
@@ -10455,25 +10460,25 @@ return [
 "Choose a source." => "V\xE1lasszon forr\xE1st.", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 311
-"The name is saved." => "",
+"The name is saved." => "A n\xE9v mentve.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 312
-"A planned task of the slice calls the import by its old name \"%1\" and no longer starts it. Put the new name into the task, or give the import its old name back." => "",
+"A planned task of the slice calls the import by its old name \"%1\" and no longer starts it. Put the new name into the task, or give the import its old name back." => "A rovat egyik \xFCtemezett feladata a r\xE9gi ,,%1\" n\xE9ven h\xEDvja az import\xE1l\xE1st, ez\xE9rt m\xE1r nem ind\xEDtja el. \xCDrja be az \xFAj nevet a feladatba, vagy adja vissza az import\xE1l\xE1snak a r\xE9gi nev\xE9t.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 313
-"The name is the same as stored - nothing changed." => "",
+"The name is the same as stored - nothing changed." => "A n\xE9v megegyezik a t\xE1rolttal - nem v\xE1ltozott semmi.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 314
-"Planned starts are switched on." => "",
+"Planned starts are switched on." => "Az \xFCtemezett ind\xEDt\xE1s bekapcsolva.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 314
-"Planned starts are switched off. By hand the import starts as before." => "",
+"Planned starts are switched off. By hand the import starts as before." => "Az \xFCtemezett ind\xEDt\xE1s kikapcsolva. K\xE9zzel az import\xE1l\xE1s ugyan\xFAgy ind\xEDthat\xF3, mint eddig.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 315
-"The import was not saved: it changed meanwhile. The page shows it as it is now - set it again." => "",
+"The import was not saved: it changed meanwhile. The page shows it as it is now - set it again." => "Az import\xE1l\xE1s nem lett mentve: id\xF5k\xF6zben megv\xE1ltozott. Az oldal a jelenlegi \xE1llapot\xE1t mutatja - \xE1ll\xEDtsa be \xFAjra.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 316
-"The import was not saved:" => "",
+"The import was not saved:" => "Az import\xE1l\xE1s nem lett mentve:", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 327
 "The form did not say which mapping it was made from, so nothing was saved. Check it and save again." => "Az \xFBrlap nem jelezte, melyik megfeleltet\xE9sb\xF5l k\xE9sz\xFClt, ez\xE9rt semmi sem lett mentve. Ellen\xF5rizze, \xE9s mentse \xFAjra.", // ai 2026-12
@@ -10488,22 +10493,22 @@ return [
 "The form keeps what you sent." => "Az \xFBrlap meg\xF5rizte, amit elk\xFCld\xF6tt.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 346
-"Planned starts still run with the stored settings; to run the import by hand, change them on the tab %1." => "",
+"Planned starts still run with the stored settings; to run the import by hand, change them on the tab %1." => "Az \xFCtemezett ind\xEDt\xE1sok tov\xE1bbra is a t\xE1rolt be\xE1ll\xEDt\xE1sokkal futnak; az import\xE1l\xE1s k\xE9zi futtat\xE1s\xE1hoz m\xF3dos\xEDtsa \xF5ket a(z) %1 lapon.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 348
-"Change the settings or the source on the tab %1." => "",
+"Change the settings or the source on the tab %1." => "M\xF3dos\xEDtsa a be\xE1ll\xEDt\xE1sokat vagy a forr\xE1st a(z) %1 lapon.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 366
-"Where the import takes the data from" => "",
+"Where the import takes the data from" => "Honnan veszi az import\xE1l\xE1s az adatokat", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 384, 397
-"Kind of source" => "",
+"Kind of source" => "Forr\xE1s t\xEDpusa", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 388
 "(current)" => "(jelenlegi)", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 397
-"Change the kind of source" => "",
+"Change the kind of source" => "Forr\xE1s t\xEDpus\xE1nak m\xF3dos\xEDt\xE1sa", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 400
 "Show its settings" => "Be\xE1ll\xEDt\xE1sainak megjelen\xEDt\xE9se", // ai 2026-10
@@ -10512,7 +10517,7 @@ return [
 "Keep the current source" => "Jelenlegi forr\xE1s megtart\xE1sa", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 410
-"This source is not available, so its settings cannot be shown. Choose another kind of source above." => "",
+"This source is not available, so its settings cannot be shown. Choose another kind of source above." => "Ez a forr\xE1s nem \xE9rhet\xF5 el, ez\xE9rt a be\xE1ll\xEDt\xE1sai nem jelen\xEDthet\xF5k meg. V\xE1lasszon fent m\xE1sik forr\xE1st\xEDpust.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 418
 "The stored settings cannot be read; saving the form stores them again." => "A t\xE1rolt be\xE1ll\xEDt\xE1sok nem olvashat\xF3k; az \xFBrlap ment\xE9se \xFAjra elt\xE1rolja \xF5ket.", // ai 2026-10
@@ -10521,66 +10526,66 @@ return [
 "The source did not describe its settings, so they cannot be changed now." => "A forr\xE1s nem \xEDrta le a be\xE1ll\xEDt\xE1sait, ez\xE9rt most nem m\xF3dos\xEDthat\xF3k.", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 436
-"You are changing the source from %1 to %2. Saving empties the mapping: the new source gives none, it is set on the tab Mapping to fields." => "",
+"You are changing the source from %1 to %2. Saving empties the mapping: the new source gives none, it is set on the tab Mapping to fields." => "A forr\xE1st m\xF3dos\xEDtja - eddig: %1, \xFAj: %2. A ment\xE9s ki\xFCr\xEDti a megfeleltet\xE9st: az \xFAj forr\xE1s nem ad ilyet, a ,,Mez\xF5k megfeleltet\xE9se\" lapon kell be\xE1ll\xEDtani.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 436
-"You are changing the source from %1 to %2." => "",
+"You are changing the source from %1 to %2." => "A forr\xE1st m\xF3dos\xEDtja - eddig: %1, \xFAj: %2.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 437
-"Change the source? The mapping is emptied." => "",
+"Change the source? The mapping is emptied." => "M\xF3dos\xEDtja a forr\xE1st? A megfeleltet\xE9s ki\xFCr\xFCl.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 438, 442
 "Change the source and save" => "Forr\xE1s m\xF3dos\xEDt\xE1sa \xE9s ment\xE9s", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 440
-"You are changing the source from %1 to %2. Saving takes the mapping from the new source." => "",
+"You are changing the source from %1 to %2. Saving takes the mapping from the new source." => "A forr\xE1st m\xF3dos\xEDtja - eddig: %1, \xFAj: %2. A ment\xE9s az \xFAj forr\xE1sb\xF3l veszi \xE1t a megfeleltet\xE9st.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 441
-"Change the source? The mapping comes from the new source." => "",
+"Change the source? The mapping comes from the new source." => "M\xF3dos\xEDtja a forr\xE1st? A megfeleltet\xE9st az \xFAj forr\xE1s adja.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 446, 450, 454
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Be\xE1ll\xEDt\xE1sok ment\xE9se", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 448
-"The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\"." => "",
+"The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\"." => "A megfeleltet\xE9st k\xE9zzel szerkesztett\xE9k, ez\xE9rt a be\xE1ll\xEDt\xE1sok m\xE1r nem m\xF3dos\xEDtj\xE1k - a megfeleltet\xE9shez csak a ,,Megfeleltet\xE9s vissza\xE1ll\xEDt\xE1sa a forr\xE1sb\xF3l\" haszn\xE1lja \xF5ket.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 452
-"Changed settings set the mapping again from the source." => "",
+"Changed settings set the mapping again from the source." => "A m\xF3dos\xEDtott be\xE1ll\xEDt\xE1sok \xFAjra a forr\xE1s szerint \xE1ll\xEDtj\xE1k be a megfeleltet\xE9st.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 457
-"A run of the import is open now: saving changed settings ends it." => "",
+"A run of the import is open now: saving changed settings ends it." => "Az import\xE1l\xE1s egy futtat\xE1sa most nyitva van: a m\xF3dos\xEDtott be\xE1ll\xEDt\xE1sok ment\xE9se lez\xE1rja.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 458
-"Save the settings?" => "",
+"Save the settings?" => "Menti a be\xE1ll\xEDt\xE1sokat?", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 458
-"A run of the import is open now: if the settings changed, it ends." => "",
+"A run of the import is open now: if the settings changed, it ends." => "Az import\xE1l\xE1s egy futtat\xE1sa most nyitva van: ha a be\xE1ll\xEDt\xE1sok megv\xE1ltoztak, lez\xE1rul.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 461
-"After a save of changed settings the next run reads the whole source again." => "",
+"After a save of changed settings the next run reads the whole source again." => "A m\xF3dos\xEDtott be\xE1ll\xEDt\xE1sok ment\xE9se ut\xE1n a k\xF6vetkez\xF5 futtat\xE1s ism\xE9t a teljes forr\xE1st olvassa be.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 464
-"What the last check read of the catalog of the source is dropped too, until the next check." => "",
+"What the last check read of the catalog of the source is dropped too, until the next check." => "A forr\xE1s katal\xF3gus\xE1b\xF3l a legut\xF3bbi ellen\xF5rz\xE9s \xE1ltal beolvasott adatok is elvesznek a k\xF6vetkez\xF5 ellen\xF5rz\xE9sig.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 548
 // src/Optimize/CheckImports.php, row 225
-"Switch planned starts off" => "",
+"Switch planned starts off" => "\xDCtemezett ind\xEDt\xE1s kikapcsol\xE1sa", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 548
-"Switch planned starts on" => "",
+"Switch planned starts on" => "\xDCtemezett ind\xEDt\xE1s bekapcsol\xE1sa", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 550
-"Planned tasks then stop starting the import; by hand it starts as before." => "",
+"Planned tasks then stop starting the import; by hand it starts as before." => "Az \xFCtemezett feladatok ezut\xE1n nem ind\xEDtj\xE1k az import\xE1l\xE1st; k\xE9zzel ugyan\xFAgy ind\xEDthat\xF3, mint eddig.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 550
-"Planned tasks then start the import again." => "",
+"Planned tasks then start the import again." => "Az \xFCtemezett feladatok ezut\xE1n ism\xE9t ind\xEDtj\xE1k az import\xE1l\xE1st.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 562
 "The source has no settings." => "A forr\xE1snak nincsenek be\xE1ll\xEDt\xE1sai.", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 605
-"Access keys" => "",
+"Access keys" => "API-kulcsok", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 607
 "The source did not say which keys it needs." => "A forr\xE1s nem adta meg, milyen kulcsokra van sz\xFCks\xE9ge.", // ai 2026-10
@@ -10617,13 +10622,13 @@ return [
 "The mapping is as the source gives it for the stored settings." => "A megfeleltet\xE9s olyan, amilyennek a forr\xE1s a t\xE1rolt be\xE1ll\xEDt\xE1sokhoz adja.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 704
-"Columns of the source" => "",
+"Columns of the source" => "A forr\xE1s oszlopai", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 705, 715, 725
-"What the import fills the fields of the slice with" => "",
+"What the import fills the fields of the slice with" => "Mivel t\xF6lti ki az import\xE1l\xE1s a rovat mez\xF5it", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 711
-"The mapping of the import cannot be read. Reset it and set it again." => "",
+"The mapping of the import cannot be read. Reset it and set it again." => "Az import\xE1l\xE1s megfeleltet\xE9se nem olvashat\xF3. \xC1ll\xEDtsa vissza, \xE9s \xE1ll\xEDtsa be \xFAjra.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 711
 "The mapping of the import cannot be read. Reset it from the source." => "Az import\xE1l\xE1s megfeleltet\xE9se nem olvashat\xF3. \xC1ll\xEDtsa vissza a forr\xE1sb\xF3l.", // ai 2026-10
@@ -10633,19 +10638,19 @@ return [
 "Reset mapping from the source" => "Megfeleltet\xE9s vissza\xE1ll\xEDt\xE1sa a forr\xE1sb\xF3l", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 722
-"Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "",
+"Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "Vissza\xE1ll\xEDtja a megfeleltet\xE9st? Nem olvashat\xF3, ez\xE9rt \xFCresen indul, \xE9s ezen a lapon kell \xFAjra be\xE1ll\xEDtani.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 722
-"Reset the mapping" => "",
+"Reset the mapping" => "Megfeleltet\xE9s vissza\xE1ll\xEDt\xE1sa", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 731
-"Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "",
+"Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "Vissza\xE1ll\xEDtja a megfeleltet\xE9st a forr\xE1sb\xF3l? Minden, ami ezen a lapon be van \xE1ll\xEDtva - a sorok, a kulcs, hogy mi t\xF6rt\xE9njen a rovatban m\xE1r megl\xE9v\xF5 cikkel, a sz\xFBr\xF5 \xE9s az ellen\xF5rz\xE9sek - lecser\xE9l\xF5dik arra, amit a forr\xE1s ad.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 737
-"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "",
+"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "A ,,Megfeleltet\xE9s vissza\xE1ll\xEDt\xE1sa a forr\xE1sb\xF3l\" mindent, ami ezen a lapon be van \xE1ll\xEDtva - a sorokat, a kulcsot, hogy mi t\xF6rt\xE9njen a rovatban m\xE1r megl\xE9v\xF5 cikkel, a sz\xFBr\xF5t \xE9s az ellen\xF5rz\xE9seket - lecser\xE9l arra, amit a forr\xE1s a t\xE1rolt be\xE1ll\xEDt\xE1sokhoz ad. \xDAj megfeleltet\xE9s ut\xE1n a k\xF6vetkez\xF5 futtat\xE1s ism\xE9t a teljes forr\xE1st olvassa be. A ment\xE9st \xE9s a vissza\xE1ll\xEDt\xE1st a rendszer elutas\xEDtja, am\xEDg egy futtat\xE1s nyitva van, hiba miatt le\xE1llt, vagy m\xE9g befejez\xE9s alatt \xE1ll.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 738
-"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "",
+"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "A ,,Megfeleltet\xE9s vissza\xE1ll\xEDt\xE1sa a forr\xE1sb\xF3l\" mindent, ami ezen a lapon be van \xE1ll\xEDtva - a sorokat, a kulcsot, hogy mi t\xF6rt\xE9njen a rovatban m\xE1r megl\xE9v\xF5 cikkel, a sz\xFBr\xF5t \xE9s az ellen\xF5rz\xE9seket - lecser\xE9l arra, amit a forr\xE1s ad. \xDAj megfeleltet\xE9s ut\xE1n a k\xF6vetkez\xF5 futtat\xE1s ism\xE9t a teljes forr\xE1st olvassa be. A ment\xE9st \xE9s a vissza\xE1ll\xEDt\xE1st a rendszer elutas\xEDtja, am\xEDg egy futtat\xE1s nyitva van, hiba miatt le\xE1llt, vagy m\xE9g befejez\xE9s alatt \xE1ll.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 815
 "as the source says" => "a forr\xE1s szerint", // ai 2026-12
@@ -10664,86 +10669,86 @@ return [
 "the field the job parameter names" => "a feladat param\xE9tere \xE1ltal megnevezett mez\xF5", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 851
-"None - the item id in the column %1" => "",
+"None - the item id in the column %1" => "Nincs - a cikkazonos\xEDt\xF3 a(z) %1 oszlopban", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 852
-"None - every row is added as a new item" => "",
+"None - every row is added as a new item" => "Nincs - minden sor \xFAj cikk\xE9nt ker\xFCl hozz\xE1ad\xE1sra", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 858
-"Yes - no feeding, no notifications, the date of the last edit kept" => "",
+"Yes - no feeding, no notifications, the date of the last edit kept" => "Igen - tartalomcsere \xE9s \xE9rtes\xEDt\xE9sek n\xE9lk\xFCl, az utols\xF3 szerkeszt\xE9s d\xE1tuma megmarad", // ai 2026-12
 
 // src/Import/DetailPage.php, row 491
 "The action failed. The log of import failures has its cause." => "A m\xFBvelet sikertelen. Az ok\xE1t az importhib\xE1k napl\xF3ja tartalmazza.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 556
-"The source was checked: it works." => "",
+"The source was checked: it works." => "A forr\xE1s ellen\xF5rizve: m\xFBk\xF6dik.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 562
-"The source was checked: it answers, but without columns the mapping takes." => "",
+"The source was checked: it answers, but without columns the mapping takes." => "A forr\xE1s ellen\xF5rizve: v\xE1laszol, de a megfeleltet\xE9s \xE1ltal \xE1tvett oszlopok n\xE9lk\xFCl.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 562
-"The source was checked: it does not work." => "",
+"The source was checked: it does not work." => "A forr\xE1s ellen\xF5rizve: nem m\xFBk\xF6dik.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 567
-"The check of the source was ended before it found out. Check the source again." => "",
+"The check of the source was ended before it found out. Check the source again." => "A forr\xE1sellen\xF5rz\xE9s lez\xE1rult, miel\xF5tt eredm\xE9nyre jutott volna. Ellen\xF5rizze \xFAjra a forr\xE1st.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 569
-"The check of the source goes on in the background - it takes more steps. Its result shows on this page once it is done." => "",
+"The check of the source goes on in the background - it takes more steps. Its result shows on this page once it is done." => "A forr\xE1sellen\xF5rz\xE9s a h\xE1tt\xE9rben folytat\xF3dik - t\xF6bb l\xE9p\xE9st ig\xE9nyel. Eredm\xE9nye ezen az oldalon jelenik meg, amint elk\xE9sz\xFCl.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 575
-"The file is uploaded and waits for the import: Dry run and Run on the tab Mapping to fields read it." => "",
+"The file is uploaded and waits for the import: Dry run and Run on the tab Mapping to fields read it." => "A f\xE1jl felt\xF6ltve, \xE9s import\xE1l\xE1sra v\xE1r: a ,,Mez\xF5k megfeleltet\xE9se\" lapon a ,,Pr\xF3bafuttat\xE1s\" \xE9s a ,,Futtat\xE1s\" olvassa be.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 577, 1592
-"The file was not checked, so its columns and first rows are not shown. A dry run reads them all the same." => "",
+"The file was not checked, so its columns and first rows are not shown. A dry run reads them all the same." => "A f\xE1jl nem lett ellen\xF5rizve, ez\xE9rt az oszlopai \xE9s els\xF5 sorai nem jelennek meg. A pr\xF3bafuttat\xE1s ett\xF5l f\xFCggetlen\xFCl beolvassa \xF5ket.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 588
-"The dry run goes on. The page looks again in a few seconds, until it ends." => "",
+"The dry run goes on. The page looks again in a few seconds, until it ends." => "A pr\xF3bafuttat\xE1s folyamatban van. Az oldal n\xE9h\xE1ny m\xE1sodpercenk\xE9nt \xFAjra ellen\xF5rzi, am\xEDg be nem fejez\xF5dik.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 589
-"The dry run is done: the result for the sample item shows what it would store." => "",
+"The dry run is done: the result for the sample item shows what it would store." => "A pr\xF3bafuttat\xE1s k\xE9sz: a mintacikk eredm\xE9nye megmutatja, mit t\xE1rolna.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 590
-"The dry run did not finish. The tab Status and runs says why." => "",
+"The dry run did not finish. The tab Status and runs says why." => "A pr\xF3bafuttat\xE1s nem fejez\xF5d\xF6tt be. Az ok\xE1t az ,,\xC1llapot \xE9s futtat\xE1sok\" lap mutatja.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 600
-"It has %1 rows or more." => "",
+"It has %1 rows or more." => "%1 vagy t\xF6bb sora van.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 601
-"Rows: %1." => "",
+"Rows: %1." => "Sorok: %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 638
 // src/Import/UploadPage.php, row 348
 "The page looks again in a few seconds, until the run ends." => "Az oldal n\xE9h\xE1ny m\xE1sodpercenk\xE9nt friss\xFCl, am\xEDg a futtat\xE1s v\xE9get nem \xE9r.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 639
-"The run takes its next step when this page loads again; the tab Status and runs does so by itself." => "",
+"The run takes its next step when this page loads again; the tab Status and runs does so by itself." => "A futtat\xE1s a k\xF6vetkez\xF5 l\xE9p\xE9st akkor teszi meg, amikor ez az oldal \xFAjra bet\xF6lt\xF5dik; az ,,\xC1llapot \xE9s futtat\xE1sok\" lap ezt mag\xE1t\xF3l megteszi.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 640
-"Follow the run there" => "",
+"Follow the run there" => "A futtat\xE1s k\xF6vet\xE9se ott", // ai 2026-12
 
 // src/Import/DetailPage.php, row 657
-"Status and runs" => "",
+"Status and runs" => "\xC1llapot \xE9s futtat\xE1sok", // ai 2026-12
 
 // src/Import/DetailPage.php, row 657, 1791
-"Mapping to fields" => "",
+"Mapping to fields" => "Mez\xF5k megfeleltet\xE9se", // ai 2026-12
 
 // src/Import/DetailPage.php, row 662
-"Parts of the import" => "",
+"Parts of the import" => "Az import\xE1l\xE1s r\xE9szei", // ai 2026-12
 
 // src/Import/DetailPage.php, row 749
 "This page is out of date \xE2\x80\x93 reload it." => "Ez az oldal elavult - t\xF6ltse be \xFAjra.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 777
-"Takes the data from %1 and stores them in the slice %2." => "",
+"Takes the data from %1 and stores them in the slice %2." => "Az adatokat a(z) %1 forr\xE1sb\xF3l veszi, \xE9s a(z) %2 rovatban t\xE1rolja.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 779
-"It reads a file you upload: every upload is one run, with the mapping saved here." => "",
+"It reads a file you upload: every upload is one run, with the mapping saved here." => "Egy \xD6n \xE1ltal felt\xF6lt\xF6tt f\xE1jlt olvas: minden felt\xF6lt\xE9s egy futtat\xE1s, az itt mentett megfeleltet\xE9ssel.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 780
-"Every run reads the source again." => "",
+"Every run reads the source again." => "Minden futtat\xE1s \xFAjra beolvassa a forr\xE1st.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 802
-"The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too." => "",
+"The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too." => "Az import\xE1l\xE1s k\xF6zvetlen\xFCl a felt\xF6lt\xE9s ut\xE1n indul, az itt mentett megfeleltet\xE9ssel, \xE9s megjelenik a lenti futtat\xE1sok k\xF6z\xF6tt. Ez az import\xE1l\xE1s csak felt\xF6lt\xE9ssel indul; f\xE1jlt az import\xE1l\xE1sok list\xE1j\xE1ban is fel lehet t\xF6lteni.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 809, 1492
 "Run changed only" => "Csak a v\xE1ltozottak", // ai 2026-10
@@ -10758,19 +10763,19 @@ return [
 "Reads up to 500 items and shows what it would store. Stores nothing." => "Legfeljebb 500 cikket olvas be, \xE9s megmutatja, mit t\xE1rolna. Semmit sem t\xE1rol.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 822
-"Reads the source now and stores its items as the mapping says." => "",
+"Reads the source now and stores its items as the mapping says." => "Most beolvassa a forr\xE1st, \xE9s a cikkeit a megfeleltet\xE9s szerint t\xE1rolja.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 825
 "Skips the streams the source says did not change." => "Kihagyja azokat az adatfolyamokat, amelyek a forr\xE1s szerint nem v\xE1ltoztak.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 830
-"More ways to run: one stream, recording the state of the source" => "",
+"More ways to run: one stream, recording the state of the source" => "Tov\xE1bbi futtat\xE1si m\xF3dok: egy adatfolyam, a forr\xE1s \xE1llapot\xE1nak r\xF6gz\xEDt\xE9se", // ai 2026-12
 
 // src/Import/DetailPage.php, row 831
-"More ways to run: changed only, the first items only, recording the state of the source" => "",
+"More ways to run: changed only, the first items only, recording the state of the source" => "Tov\xE1bbi futtat\xE1si m\xF3dok: csak a v\xE1ltozottak, csak az els\xF5 cikkek, a forr\xE1s \xE1llapot\xE1nak r\xF6gz\xEDt\xE9se", // ai 2026-12
 
 // src/Import/DetailPage.php, row 833
-"Imports only when the source changed since the last import." => "",
+"Imports only when the source changed since the last import." => "Csak akkor import\xE1l, ha a forr\xE1s az utols\xF3 import\xE1l\xE1s \xF3ta megv\xE1ltozott.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 837
 // src/Manageraction/Plannedtask_Runnow.php, row 20, 27
@@ -10778,50 +10783,50 @@ return [
 
 // src/Import/DetailPage.php, row 847
 // src/Optimize/CheckImports.php, row 225
-"When it runs" => "",
+"When it runs" => "Mikor fut", // ai 2026-12
 
 // src/Import/DetailPage.php, row 848
-"By hand" => "",
+"By hand" => "K\xE9zzel", // ai 2026-12
 
 // src/Import/DetailPage.php, row 848
-"By the button Run, here or in the list of imports." => "",
+"By the button Run, here or in the list of imports." => "A ,,Futtat\xE1s\" gombbal, itt vagy az import\xE1l\xE1sok list\xE1j\xE1ban.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 849
-"On a schedule" => "",
+"On a schedule" => "\xDCtemezve", // ai 2026-12
 
 // src/Import/DetailPage.php, row 859
-"not among the last %1 runs" => "",
+"not among the last %1 runs" => "nincs az utols\xF3 %1 futtat\xE1s k\xF6z\xF6tt", // ai 2026-12
 
 // src/Import/DetailPage.php, row 862
-"What it would store" => "",
+"What it would store" => "Mit t\xE1rolna", // ai 2026-12
 
 // src/Import/DetailPage.php, row 869
-"Last time" => "",
+"Last time" => "Legut\xF3bb", // ai 2026-12
 
 // src/Import/DetailPage.php, row 883, 1735
 "At most (items)" => "Legfeljebb (cikk)", // ai 2026-11
 
 // src/Import/DetailPage.php, row 885
-"Dry run of the first items" => "",
+"Dry run of the first items" => "Pr\xF3bafuttat\xE1s az els\xF5 cikkekkel", // ai 2026-12
 
 // src/Import/DetailPage.php, row 886
-"Run the first items" => "",
+"Run the first items" => "Futtat\xE1s az els\xF5 cikkekkel", // ai 2026-12
 
 // src/Import/DetailPage.php, row 887
-"Takes only the first items of the source - to try the import on a few." => "",
+"Takes only the first items of the source - to try the import on a few." => "Csak a forr\xE1s els\xF5 cikkeit veszi - \xEDgy n\xE9h\xE1nyon kipr\xF3b\xE1lhatja az import\xE1l\xE1st.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 910
 // src/Import/RunView.php, row 198
 "No run yet." => "M\xE9g nem volt futtat\xE1s.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 915
-"Older runs (%1)" => "",
+"Older runs (%1)" => "Kor\xE1bbi futtat\xE1sok (%1)", // ai 2026-12
 
 // src/Import/DetailPage.php, row 916
-"A run is one start of the import - also a dry run or a check of the source, which store nothing. Newest first, the last %1." => "",
+"A run is one start of the import - also a dry run or a check of the source, which store nothing. Newest first, the last %1." => "A futtat\xE1s az import\xE1l\xE1s egy ind\xEDt\xE1sa - a pr\xF3bafuttat\xE1s \xE9s a forr\xE1sellen\xF5rz\xE9s is az, b\xE1r nem t\xE1rolnak semmit. A leg\xFAjabb el\xF6l, az utols\xF3 %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 926
-"What ran" => "",
+"What ran" => "Mi futott", // ai 2026-12
 
 // src/Import/DetailPage.php, row 926, 1339
 "Took" => "Id\xF5tartam", // ai 2026-10
@@ -10830,7 +10835,7 @@ return [
 "Read" => "Beolvasva", // ai 2026-10
 
 // src/Import/DetailPage.php, row 926, 1333, 1955
-"New items" => "",
+"New items" => "\xDAj cikkek", // ai 2026-12
 
 // src/Import/DetailPage.php, row 926, 1333
 "Filtered out" => "Kisz\xFBrve", // ai 2026-10
@@ -10842,13 +10847,13 @@ return [
 "working %1" => "ebb\xF5l munka %1", // ai 2026-10
 
 // src/Import/DetailPage.php, row 948
-"The run is stopped; decide about it above, in \"The stopped run\"." => "",
+"The run is stopped; decide about it above, in \"The stopped run\"." => "A futtat\xE1s le\xE1llt; d\xF6nts\xF6n r\xF3la fent, ,,A le\xE1llt futtat\xE1s\" r\xE9szben.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 973
 "The stored state of the streams cannot be read." => "Az adatfolyamok t\xE1rolt \xE1llapota nem olvashat\xF3.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 974
-"No stream has been imported or checked yet. %1 or %2 fills this list." => "",
+"No stream has been imported or checked yet. %1 or %2 fills this list." => "M\xE9g egyetlen adatfolyamot sem import\xE1ltak vagy ellen\xF5riztek. A list\xE1t a ,,%1\" vagy a ,,%2\" t\xF6lti fel.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 975, 1004
 "Streams" => "Adatfolyamok", // ai 2026-10
@@ -10866,7 +10871,7 @@ return [
 "Data version" => "Adatverzi\xF3", // ai 2026-10
 
 // src/Import/DetailPage.php, row 985
-"A stream is a part of the source that is imported and watched on its own." => "",
+"A stream is a part of the source that is imported and watched on its own." => "Az adatfolyam a forr\xE1s olyan r\xE9sze, amelyet k\xFCl\xF6n import\xE1lnak \xE9s figyelnek.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 998
 "by the run started %1" => "a(z) %1-kor ind\xEDtott futtat\xE1s \xE1ltal", // ai 2026-10
@@ -10909,7 +10914,7 @@ return [
 "The run is finished already." => "A futtat\xE1s m\xE1r befejez\xF5d\xF6tt.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1173
-"The file was not uploaded." => "",
+"The file was not uploaded." => "A f\xE1jl nem lett felt\xF6ltve.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1187
 "The last run stopped by an error. Continue it or End it first." => "Az utols\xF3 futtat\xE1s hiba miatt le\xE1llt. El\xF5bb v\xE1lassza n\xE1la a ,,Folytat\xE1s\" vagy a ,,Lez\xE1r\xE1s\" lehet\xF5s\xE9get.", // ai 2026-10
@@ -10975,7 +10980,7 @@ return [
 "This import uses API keys, so only a superadmin may do this." => "Ez az import\xE1l\xE1s API-kulcsokat haszn\xE1l, ez\xE9rt ezt csak szuperadminisztr\xE1tor teheti meg.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1226
-"The import source cannot tell whether its data changed, so there is no state of it to record." => "",
+"The import source cannot tell whether its data changed, so there is no state of it to record." => "Az import\xE1l\xE1s forr\xE1sa nem tudja meg\xE1llap\xEDtani, hogy az adatai megv\xE1ltoztak-e, ez\xE9rt nincs r\xF6gz\xEDthet\xF5 \xE1llapota.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1227
 "This import reads an uploaded file, so it starts only when a file is uploaded." => "Ez az import\xE1l\xE1s felt\xF6lt\xF6tt f\xE1jlt olvas, ez\xE9rt csak f\xE1jl felt\xF6lt\xE9sekor indul el.", // ai 2026-12
@@ -10984,7 +10989,7 @@ return [
 "This import does not read an uploaded file." => "Ez az import\xE1l\xE1s nem olvas felt\xF6lt\xF6tt f\xE1jlt.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1229
-"The file or the pasted text did not arrive whole or is empty." => "",
+"The file or the pasted text did not arrive whole or is empty." => "A f\xE1jl vagy a beillesztett sz\xF6veg nem \xE9rkezett meg teljesen, vagy \xFCres.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1230
 "The uploaded file of the run is missing." => "A futtat\xE1s felt\xF6lt\xF6tt f\xE1jlja hi\xE1nyzik.", // ai 2026-12
@@ -10996,16 +11001,16 @@ return [
 "The import source refused: %1" => "Az import\xE1l\xE1s forr\xE1sa elutas\xEDtotta: %1", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1241
-"Uploading a file needs the permission to edit all items of the slice." => "",
+"Uploading a file needs the permission to edit all items of the slice." => "F\xE1jl felt\xF6lt\xE9s\xE9hez a rovat \xF6sszes cikk\xE9nek szerkeszt\xE9si joga sz\xFCks\xE9ges.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1242
-"No file waits for the import. Upload one on the tab Source." => "",
+"No file waits for the import. Upload one on the tab Source." => "Nem v\xE1r f\xE1jl import\xE1l\xE1sra. T\xF6lts\xF6n fel egyet a ,,Forr\xE1s\" lapon.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1255
-"Send a file or the pasted text, not both." => "",
+"Send a file or the pasted text, not both." => "F\xE1jlt vagy beillesztett sz\xF6veget k\xFCldj\xF6n, ne mindkett\xF5t.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1256
-"The file or the pasted text is too large: the import takes at most %1." => "",
+"The file or the pasted text is too large: the import takes at most %1." => "A f\xE1jl vagy a beillesztett sz\xF6veg t\xFAl nagy: az import\xE1l\xE1s legfeljebb %1 m\xE9ret\xFB adatot fogad el.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1262
 "The source did not answer with the data." => "A forr\xE1s nem az adatokkal v\xE1laszolt.", // ai 2026-12
@@ -11021,13 +11026,13 @@ return [
 "Last import: %1" => "Utols\xF3 import\xE1l\xE1s: %1", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1293
-"Decide about the run" => "",
+"Decide about the run" => "D\xF6nt\xE9s a futtat\xE1sr\xF3l", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1313
 "First item error:" => "Az els\xF5 cikkhiba:", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1359
-"Started %1." => "",
+"Started %1." => "Ind\xEDtva: %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1363
 "Streams done: %1 of %2." => "K\xE9sz adatfolyamok: %1 / %2.", // ai 2026-10
@@ -11039,7 +11044,7 @@ return [
 "Last progress: %1." => "Utols\xF3 el\xF5rehalad\xE1s: %1.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1375
-"No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php)." => "",
+"No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php)." => "Hossz\xFA ideje egyetlen l\xE9p\xE9s sem dolgozott rajta - ellen\xF5rizze, hogy a cron futtatja-e a feladatsort, \xE9s hogy a k\xF6rei el\xE9g hossz\xFAak-e egy l\xE9p\xE9shez (TOEXECUTE_ALLOWED_TIME a config.php-ben).", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1376
 "A step is working now." => "Egy l\xE9p\xE9s \xE9ppen dolgozik.", // ai 2026-10
@@ -11066,10 +11071,10 @@ return [
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Semmi t\xF6bb nem ker\xFCl import\xE1l\xE1sra, am\xEDg \xD6n be nem avatkozik, vagy egy \xFCtemezett feladat \xFAjra el nem ind\xEDtja az import\xE1l\xE1st (ez lez\xE1rja ezt a futtat\xE1st).", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1392
-"The stopped run: decide what to do" => "",
+"The stopped run: decide what to do" => "A le\xE1llt futtat\xE1s: d\xF6ntse el, mi legyen", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1392
-"The run in progress" => "",
+"The run in progress" => "A folyamatban l\xE9v\xF5 futtat\xE1s", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1399
 "Its next step waits in the task queue until %1." => "A k\xF6vetkez\xF5 l\xE9p\xE9se %1-ig a feladatsorban v\xE1rakozik.", // ai 2026-10
@@ -11083,7 +11088,7 @@ return [
 "Switched off" => "Kikapcsolva", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1417
-"Planned tasks do not start the import now. By hand it starts as before." => "",
+"Planned tasks do not start the import now. By hand it starts as before." => "Az \xFCtemezett feladatok most nem ind\xEDtj\xE1k az import\xE1l\xE1st. K\xE9zzel ugyan\xFAgy ind\xEDthat\xF3, mint eddig.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1423
 "Not planned" => "Nincs \xFCtemezve", // ai 2026-10
@@ -11150,43 +11155,43 @@ return [
 "Never checked" => "M\xE9g nem volt ellen\xF5rizve", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1564, 1601
-"Its columns and first rows:" => "",
+"Its columns and first rows:" => "A forr\xE1s oszlopai \xE9s els\xF5 sorai:", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1565, 1602
-"Go on to the mapping to fields" => "",
+"Go on to the mapping to fields" => "Tov\xE1bb a mez\xF5k megfeleltet\xE9s\xE9hez", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1569
-"What the source gives" => "",
+"What the source gives" => "Mit ad a forr\xE1s", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1577
-"The file to import" => "",
+"The file to import" => "Az import\xE1land\xF3 f\xE1jl", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1581
-"Upload and check" => "",
+"Upload and check" => "Felt\xF6lt\xE9s \xE9s ellen\xF5rz\xE9s", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1586
-"Upload the file or paste its content. It is checked at once and waits for the import: its columns and first rows show here, and Dry run and Run on the tab Mapping to fields read it." => "",
+"Upload the file or paste its content. It is checked at once and waits for the import: its columns and first rows show here, and Dry run and Run on the tab Mapping to fields read it." => "T\xF6ltse fel a f\xE1jlt, vagy illessze be a tartalm\xE1t. A rendszer azonnal ellen\xF5rzi, \xE9s import\xE1l\xE1sra v\xE1r: itt jelennek meg az oszlopai \xE9s els\xF5 sorai, a ,,Mez\xF5k megfeleltet\xE9se\" lapon pedig a ,,Pr\xF3bafuttat\xE1s\" \xE9s a ,,Futtat\xE1s\" olvassa be.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1589
-"Uploaded" => "",
+"Uploaded" => "Felt\xF6ltve", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1593
-"The check of the file goes on. Reload the page to see its columns and first rows." => "",
+"The check of the file goes on. Reload the page to see its columns and first rows." => "A f\xE1jl ellen\xF5rz\xE9se folyamatban van. Az oszlopait \xE9s els\xF5 sorait az oldal \xFAjrat\xF6lt\xE9se ut\xE1n l\xE1thatja.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1604
-"Upload another file" => "",
+"Upload another file" => "M\xE1sik f\xE1jl felt\xF6lt\xE9se", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1623
-"%1 bytes" => "",
+"%1 bytes" => "%1 b\xE1jt", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1624
-"%1 kB" => "",
+"%1 kB" => "%1 kB", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1625
-"%1 MB" => "",
+"%1 MB" => "%1 MB", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1639
-"Row %1" => "",
+"Row %1" => "%1. sor", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1650
 // src/Import/MappingEditor.php, row 751, 1061
@@ -11195,22 +11200,22 @@ return [
 "Column" => "Oszlop", // ai 2026-11
 
 // src/Import/DetailPage.php, row 1651
-"And %1 more columns the sample does not show." => "",
+"And %1 more columns the sample does not show." => "\xC9s tov\xE1bbi %1 oszlop, amelyet a minta nem mutat.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1663
 "The mapping of the import cannot be read; no run starts until it is set again." => "Az import\xE1l\xE1s megfeleltet\xE9se nem olvashat\xF3; am\xEDg \xFAjra be nem \xE1ll\xEDtja, egyetlen futtat\xE1s sem indul el.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1671
-"The mapping does not fit the slice; no import starts until it is fixed:" => "",
+"The mapping does not fit the slice; no import starts until it is fixed:" => "A megfeleltet\xE9s nem illik a rovathoz; am\xEDg ki nem jav\xEDtja, egyetlen import\xE1l\xE1s sem indul el:", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1688
 "The source is not set up yet." => "A forr\xE1s m\xE9g nincs be\xE1ll\xEDtva.", // ai 2026-11
 
 // src/Import/DetailPage.php, row 1694
-"The mapping has no key yet - tick \"Key\" at one field at least and save." => "",
+"The mapping has no key yet - tick \"Key\" at one field at least and save." => "A megfeleltet\xE9snek m\xE9g nincs kulcsa - jel\xF6lje be a ,,Kulcs\" oszlopot legal\xE1bb egy mez\xF5n\xE9l, \xE9s mentse.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1695
-"The mapping has no key yet - tick \"Key\" at one field at least, on the tab Mapping to fields." => "",
+"The mapping has no key yet - tick \"Key\" at one field at least, on the tab Mapping to fields." => "A megfeleltet\xE9snek m\xE9g nincs kulcsa - jel\xF6lje be a ,,Kulcs\" oszlopot legal\xE1bb egy mez\xF5n\xE9l a ,,Mez\xF5k megfeleltet\xE9se\" lapon.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1730
 "No stream is known yet - run the import or check the source first." => "M\xE9g egyetlen adatfolyam sem ismert - el\xF5bb futtassa az import\xE1l\xE1st, vagy ellen\xF5rizze a forr\xE1st.", // ai 2026-10
@@ -11225,13 +11230,13 @@ return [
 "Run the stream" => "Adatfolyam futtat\xE1sa", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1751
-"Record the state the source has now, as if it were imported? What does not change afterwards will not be imported." => "",
+"Record the state the source has now, as if it were imported? What does not change afterwards will not be imported." => "R\xF6gz\xEDti a forr\xE1s jelenlegi \xE1llapot\xE1t, mintha import\xE1lva lett volna? Ami ezut\xE1n nem v\xE1ltozik, nem lesz import\xE1lva.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1752
 "Record the current state of the source" => "A forr\xE1s jelenlegi \xE1llapot\xE1nak r\xF6gz\xEDt\xE9se", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1754
-"Saves the state the source has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "",
+"Saves the state the source has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Import\xE1l\xE1s n\xE9lk\xFCl menti a forr\xE1s jelenlegi \xE1llapot\xE1t, \xEDgy a ,,Csak a v\xE1ltozottak\" ezut\xE1n csak azt veszi \xE1t, ami k\xE9s\xF5bb v\xE1ltozik. Csak akkor haszn\xE1lja, ha a forr\xE1s adatai m\xE1r a rovatban vannak.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1771
 "Its step is working now." => "A l\xE9p\xE9se \xE9ppen dolgozik.", // ai 2026-10
@@ -11240,31 +11245,31 @@ return [
 "Try now" => "Azonnali pr\xF3ba", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1780
-"Tries the step that failed again at once, without waiting." => "",
+"Tries the step that failed again at once, without waiting." => "Azonnal, v\xE1rakoz\xE1s n\xE9lk\xFCl \xFAjra megk\xEDs\xE9rli a sikertelen l\xE9p\xE9st.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1781
-"Continue goes on from where the run stopped - use it once the cause is fixed." => "",
+"Continue goes on from where the run stopped - use it once the cause is fixed." => "A ,,Folytat\xE1s\" onnan folytatja, ahol a futtat\xE1s le\xE1llt - haszn\xE1lja, miut\xE1n elh\xE1r\xEDtotta az okot.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1783
-"End stops the run for good. What it imported stays; the next run starts from the beginning." => "",
+"End stops the run for good. What it imported stays; the next run starts from the beginning." => "A ,,Lez\xE1r\xE1s\" v\xE9glegesen le\xE1ll\xEDtja a futtat\xE1st. Amit import\xE1lt, megmarad; a k\xF6vetkez\xF5 futtat\xE1s az elej\xE9r\xF5l indul.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1786
-"Was the file wrong?" => "",
+"Was the file wrong?" => "Hib\xE1s volt a f\xE1jl?", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1787
-"Upload a file with these columns - it replaces this run." => "",
+"Upload a file with these columns - it replaces this run." => "T\xF6lts\xF6n fel egy f\xE1jlt ezekkel az oszlopokkal - ez lecser\xE9li ezt a futtat\xE1st.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1788
-"Fix it at the address of the source and press Continue. The import goes on from where it stopped." => "",
+"Fix it at the address of the source and press Continue. The import goes on from where it stopped." => "Jav\xEDtsa ki a forr\xE1s c\xEDm\xE9n, \xE9s nyomja meg a ,,Folytat\xE1s\" gombot. Az import\xE1l\xE1s onnan folytat\xF3dik, ahol le\xE1llt.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1792
-"Are the columns named wrongly here?" => "",
+"Are the columns named wrongly here?" => "Rosszul vannak itt elnevezve az oszlopok?", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1793
-"End the run, correct them on the tab %1 and upload the file again. What was imported stays." => "",
+"End the run, correct them on the tab %1 and upload the file again. What was imported stays." => "Z\xE1rja le a futtat\xE1st, jav\xEDtsa ki \xF5ket a(z) %1 lapon, \xE9s t\xF6ltse fel \xFAjra a f\xE1jlt. Ami import\xE1lva lett, megmarad.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1794
-"End the run, correct them on the tab %1 and run the import again. What was imported stays." => "",
+"End the run, correct them on the tab %1 and run the import again. What was imported stays." => "Z\xE1rja le a futtat\xE1st, jav\xEDtsa ki \xF5ket a(z) %1 lapon, \xE9s futtassa \xFAjra az import\xE1l\xE1st. Ami import\xE1lva lett, megmarad.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1799
 "End the run for good? What it imported stays; the next run starts from the beginning." => "V\xE9glegesen lez\xE1rja a futtat\xE1st? Amit import\xE1lt, megmarad; a k\xF6vetkez\xF5 futtat\xE1s el\xF6lr\xF5l kezd\xF5dik.", // ai 2026-10
@@ -11276,25 +11281,25 @@ return [
 "Job" => "R\xE9szfeladat", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1913, 1944
-"Items of the run (%1)" => "",
+"Items of the run (%1)" => "A futtat\xE1s cikkei (%1)", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1933
-"The list is taken from the log of item changes, which keeps them %1 days, and only for a slice that keeps the history of its items." => "",
+"The list is taken from the log of item changes, which keeps them %1 days, and only for a slice that keeps the history of its items." => "A lista a cikkm\xF3dos\xEDt\xE1sok napl\xF3j\xE1b\xF3l sz\xE1rmazik, amely %1 napig \xF5rzi meg \xF5ket, \xE9s csak olyan rovatn\xE1l, amely vezeti cikkei el\xF5zm\xE9nyeit.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1935
-"The slice keeps no history of its items, so the items of a run cannot be listed - only counted." => "",
+"The slice keeps no history of its items, so the items of a run cannot be listed - only counted." => "A rovat nem vezeti cikkei el\xF5zm\xE9nyeit, ez\xE9rt egy futtat\xE1s cikkei nem list\xE1zhat\xF3k - csak megsz\xE1molhat\xF3k.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1937
-"The log keeps the items of a run %1 days; this run is older." => "",
+"The log keeps the items of a run %1 days; this run is older." => "A napl\xF3 %1 napig \xF5rzi egy futtat\xE1s cikkeit; ez a futtat\xE1s r\xE9gebbi.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1941
-"The log names no item of this run, so they cannot be listed - only counted. Runs of an older version did not mark their items there." => "",
+"The log names no item of this run, so they cannot be listed - only counted. Runs of an older version did not mark their items there." => "A napl\xF3 nem nevez meg egyetlen cikket sem ebb\xF5l a futtat\xE1sb\xF3l, ez\xE9rt nem list\xE1zhat\xF3k - csak megsz\xE1molhat\xF3k. Egy r\xE9gebbi verzi\xF3 futtat\xE1sai nem jel\xF6lt\xE9k meg ott a cikkeiket.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1969
-"None of them can be listed now: deleted, moved to another slice, or not to be read." => "",
+"None of them can be listed now: deleted, moved to another slice, or not to be read." => "Egyik sem list\xE1zhat\xF3 most: t\xF6r\xF6lve, m\xE1sik rovatba \xE1thelyezve, vagy nem olvashat\xF3.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1971
-"There are more; the list shows the first %1 of each." => "",
+"There are more; the list shows the first %1 of each." => "T\xF6bb is van; a lista csoportonk\xE9nt az els\xF5 %1 t\xE9telt mutatja.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1982
 "Skipped - the key came out empty (%1)" => "Kihagyva - a kulcs \xFCres lett (%1)", // ai 2026-10
@@ -11327,19 +11332,19 @@ return [
 "Remark" => "Megjegyz\xE9s", // ai 2026-10
 
 // src/Import/DetailPage.php, row 2045
-"The file is not in UTF-8; it was read as %1." => "",
+"The file is not in UTF-8; it was read as %1." => "A f\xE1jl nem UTF-8 k\xF3dol\xE1s\xFA; %1 k\xF3dol\xE1sk\xE9nt lett beolvasva.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2054
 "The dry run found no item to store." => "A pr\xF3bafuttat\xE1s nem tal\xE1lt t\xE1roland\xF3 cikket.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 2066
-"Item %1" => "",
+"Item %1" => "%1. cikk", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2082
-"1 more field would stay empty." => "",
+"1 more field would stay empty." => "Tov\xE1bbi 1 mez\xF5 \xFCres maradna.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2083
-"%1 more fields would stay empty." => "",
+"%1 more fields would stay empty." => "Tov\xE1bbi %1 mez\xF5 \xFCres maradna.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2085
 "What the dry run would store - the first %1 items" => "Amit a pr\xF3bafuttat\xE1s t\xE1rolna - az els\xF5 cikkek (%1)", // ai 2026-10
@@ -11357,22 +11362,22 @@ return [
 "What to do:" => "Teend\xF5:", // ai 2026-10
 
 // src/Import/DetailPage.php, row 2125
-"Check the address of the source in its settings, then start again." => "",
+"Check the address of the source in its settings, then start again." => "Ellen\xF5rizze a forr\xE1s c\xEDm\xE9t a be\xE1ll\xEDt\xE1saiban, majd ind\xEDtsa \xFAjra.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2126
-"Check the address of the source in its settings. If it is right, Continue the run later; if not, correct it - the save ends this run - and start again." => "",
+"Check the address of the source in its settings. If it is right, Continue the run later; if not, correct it - the save ends this run - and start again." => "Ellen\xF5rizze a forr\xE1s c\xEDm\xE9t a be\xE1ll\xEDt\xE1saiban. Ha helyes, k\xE9s\xF5bb folytassa a futtat\xE1st a ,,Folytat\xE1s\" gombbal; ha nem, jav\xEDtsa ki - a ment\xE9s lez\xE1rja ezt a futtat\xE1st -, \xE9s ind\xEDtsa \xFAjra.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2130
-"If the file was wrong, fix it. If the columns are named wrongly here, correct them in Mapping." => "",
+"If the file was wrong, fix it. If the columns are named wrongly here, correct them in Mapping." => "Ha a f\xE1jl volt hib\xE1s, jav\xEDtsa ki. Ha az oszlopok itt rosszul vannak elnevezve, jav\xEDtsa \xF5ket a ,,Mez\xF5k megfeleltet\xE9se\" lapon.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2131
-"The source could not be reached. Check its address in the settings; if it is right, try again later." => "",
+"The source could not be reached. Check its address in the settings; if it is right, try again later." => "A forr\xE1s nem \xE9rhet\xF5 el. Ellen\xF5rizze a c\xEDm\xE9t a be\xE1ll\xEDt\xE1sokban; ha helyes, pr\xF3b\xE1lja \xFAjra k\xE9s\xF5bb.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2132
-"Look the failure up in the log of import failures." => "",
+"Look the failure up in the log of import failures." => "Keresse meg a hib\xE1t az importhib\xE1k napl\xF3j\xE1ban.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2141
-"If the file was wrong, fix it and Continue. If the columns are named wrongly here, End the run, correct them in Mapping, and run the import again." => "",
+"If the file was wrong, fix it and Continue. If the columns are named wrongly here, End the run, correct them in Mapping, and run the import again." => "Ha a f\xE1jl volt hib\xE1s, jav\xEDtsa ki, \xE9s kattintson a ,,Folytat\xE1s\" gombra. Ha az oszlopok itt rosszul vannak elnevezve, z\xE1rja le a futtat\xE1st a ,,Lez\xE1r\xE1s\" gombbal, jav\xEDtsa \xF5ket a ,,Mez\xF5k megfeleltet\xE9se\" lapon, \xE9s futtassa \xFAjra az import\xE1l\xE1st.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2142
 "Check the key of the source in its settings, then run Check source." => "Ellen\xF5rizze a forr\xE1s kulcs\xE1t a be\xE1ll\xEDt\xE1saiban, majd futtassa a ,,Forr\xE1s ellen\xF5rz\xE9se\" m\xFBveletet.", // ai 2026-10
@@ -11402,10 +11407,10 @@ return [
 "Continue the run later; if the database keeps refusing, tell its administrator." => "Folytassa a futtat\xE1st k\xE9s\xF5bb; ha az adatb\xE1zis tov\xE1bbra is elutas\xEDtja, sz\xF3ljon az adminisztr\xE1tor\xE1nak.", // ai 2026-11
 
 // src/Import/DetailPage.php, row 2163
-"Source check" => "",
+"Source check" => "Forr\xE1sellen\xF5rz\xE9s", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2164
-"Recording the state of the source" => "",
+"Recording the state of the source" => "A forr\xE1s \xE1llapot\xE1nak r\xF6gz\xEDt\xE9se", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2170
 "one stream: %1" => "egy adatfolyam: %1", // ai 2026-11
@@ -11515,13 +11520,13 @@ return [
 "The mapping fills a field an import may not set." => "A megfeleltet\xE9s olyan mez\xF5t t\xF6lt ki, amelyet egy import\xE1l\xE1s nem \xE1ll\xEDthat be.", // ai 2026-10
 
 // src/Import/Mapping.php, row 274
-"A password is imported only from a column of the source, as it is: not from a fixed text or an expression, not split into more values, and not as the key." => "",
+"A password is imported only from a column of the source, as it is: not from a fixed text or an expression, not split into more values, and not as the key." => "Jelsz\xF3 csak a forr\xE1s egy oszlop\xE1b\xF3l import\xE1lhat\xF3, v\xE1ltozatlanul: nem r\xF6gz\xEDtett sz\xF6vegb\xF5l vagy kifejez\xE9sb\xF5l, nem t\xF6bb \xE9rt\xE9kre bontva, \xE9s nem kulcsk\xE9nt.", // ai 2026-12
 
 // src/Import/Mapping.php, row 275
 "Two rows of the mapping fill the same field." => "A megfeleltet\xE9s k\xE9t sora ugyanazt a mez\xF5t t\xF6lti ki.", // ai 2026-10
 
 // src/Import/Mapping.php, row 276
-"The mapping has no key, so an item already in the slice could not be found again. Tick \"Key\" at one field at least, on the tab Mapping to fields." => "",
+"The mapping has no key, so an item already in the slice could not be found again. Tick \"Key\" at one field at least, on the tab Mapping to fields." => "A megfeleltet\xE9snek nincs kulcsa, \xEDgy a rovatban m\xE1r megl\xE9v\xF5 cikk nem lenne \xFAjra megtal\xE1lhat\xF3. Jel\xF6lje be a ,,Kulcs\" oszlopot legal\xE1bb egy mez\xF5n\xE9l a ,,Mez\xF5k megfeleltet\xE9se\" lapon.", // ai 2026-12
 
 // src/Import/Mapping.php, row 278
 "A key field is not filled by the mapping." => "Egy kulcsmez\xF5t nem t\xF6lt ki a megfeleltet\xE9s.", // ai 2026-10
@@ -11533,10 +11538,10 @@ return [
 "The mapping does not fill the key fields %1." => "A megfeleltet\xE9s nem t\xF6lti ki ezeket a kulcsmez\xF5ket: %1.", // ai 2026-12
 
 // src/Import/Mapping.php, row 283
-"A field of the key is filled by an empty text or expression (%1), so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "",
+"A field of the key is filled by an empty text or expression (%1), so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "A kulcs egyik mez\xF5j\xE9t (%1) \xFCres sz\xF6veg vagy kifejez\xE9s t\xF6lti ki, \xEDgy minden cikk kulcsa \xFCres lenne, \xE9s egyetlen cikk sem t\xE1rol\xF3dna. Hagyja ki a mez\xF5t a kulcsb\xF3l, vagy t\xF6ltse ki a forr\xE1sb\xF3l.", // ai 2026-12
 
 // src/Import/Mapping.php, row 284
-"A field of the key is filled by an empty text or expression, so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "",
+"A field of the key is filled by an empty text or expression, so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "A kulcs egyik mez\xF5j\xE9t \xFCres sz\xF6veg vagy kifejez\xE9s t\xF6lti ki, \xEDgy minden cikk kulcsa \xFCres lenne, \xE9s egyetlen cikk sem t\xE1rol\xF3dna. Hagyja ki a mez\xF5t a kulcsb\xF3l, vagy t\xF6ltse ki a forr\xE1sb\xF3l.", // ai 2026-12
 
 // src/Import/Mapping.php, row 285
 "The mapping has a problem." => "A megfeleltet\xE9ssel probl\xE9ma van.", // ai 2026-10
@@ -11545,46 +11550,46 @@ return [
 "Field of the slice" => "Rovat mez\xF5je", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 592
-"Filled with" => "",
+"Filled with" => "Mivel t\xF6lt\xF5dik", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 592
-"Result for the sample item" => "",
+"Result for the sample item" => "Eredm\xE9ny a mintacikken", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 594
-"Listed are the fields of the slice the import fills; the others it leaves as they are." => "",
+"Listed are the fields of the slice the import fills; the others it leaves as they are." => "Itt a rovatnak azok a mez\xF5i szerepelnek, amelyeket az import\xE1l\xE1s kit\xF6lt; a t\xF6bbit v\xE1ltozatlanul hagyja.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 596
-"The import fills %1 of the %2 fields of the slice; the others it leaves as they are." => "",
+"The import fills %1 of the %2 fields of the slice; the others it leaves as they are." => "Az import\xE1l\xE1s a rovat mez\xF5i k\xF6z\xFCl ennyit t\xF6lt ki: %1 (\xF6sszesen %2); a t\xF6bbit v\xE1ltozatlanul hagyja.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 613, 633
 "Save mapping" => "Megfeleltet\xE9s ment\xE9se", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 617
-"A tick in \"Key\" marks the fields by which the import knows an item that is already in the slice." => "",
+"A tick in \"Key\" marks the fields by which the import knows an item that is already in the slice." => "A ,,Kulcs\" bejel\xF6l\xE9se azokat a mez\xF5ket jel\xF6li meg, amelyek alapj\xE1n az import\xE1l\xE1s felismeri a rovatban m\xE1r megl\xE9v\xF5 cikket.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 618
-"Filled in by the names of the columns of the source: %1. Nothing of it is saved yet - check the rows, tick \"Key\" and save." => "",
+"Filled in by the names of the columns of the source: %1. Nothing of it is saved yet - check the rows, tick \"Key\" and save." => "Kit\xF6ltve a forr\xE1s oszlopneveinek alapj\xE1n (sorok: %1). Ebb\xF5l m\xE9g semmi sincs mentve - ellen\xF5rizze a sorokat, jel\xF6lje be a ,,Kulcs\" oszlopot, \xE9s mentse.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 619
 "The mapping fills no field of the slice yet. Add one below." => "A megfeleltet\xE9s m\xE9g egyetlen rovatmez\xF5t sem t\xF6lt ki. Adjon hozz\xE1 egyet lent.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 622
-"Fields the import does not fill (%1)" => "",
+"Fields the import does not fill (%1)" => "Mez\xF5k, amelyeket az import\xE1l\xE1s nem t\xF6lt ki (%1)", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 636
-"Save the mapping first." => "",
+"Save the mapping first." => "El\xF5bb mentse a megfeleltet\xE9st.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 641
-"Until it ends a save is refused; the form keeps what you filled in." => "",
+"Until it ends a save is refused; the form keeps what you filled in." => "Am\xEDg be nem fejez\xF5dik, a ment\xE9s nem lehets\xE9ges; az \xFBrlap meg\xF5rzi, amit kit\xF6lt\xF6tt.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 642
-"See it on the tab Status and runs" => "",
+"See it on the tab Status and runs" => "Megtekint\xE9s az ,,\xC1llapot \xE9s futtat\xE1sok\" lapon", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 642
-"Resolve it on the tab Status and runs" => "",
+"Resolve it on the tab Status and runs" => "Megold\xE1s az ,,\xC1llapot \xE9s futtat\xE1sok\" lapon", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 643
-"Dry run and the items of the sample use the saved mapping, and Run waits for it - save the changes first." => "",
+"Dry run and the items of the sample use the saved mapping, and Run waits for it - save the changes first." => "A ,,Pr\xF3bafuttat\xE1s\" \xE9s a minta cikkei a mentett megfeleltet\xE9st haszn\xE1lj\xE1k, \xE9s a ,,Futtat\xE1s\" is erre v\xE1r - el\xF5bb mentse a m\xF3dos\xEDt\xE1sokat.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 726, 760
 "do not import" => "ne import\xE1lja", // ai 2026-12
@@ -11605,13 +11610,13 @@ return [
 "Split by" => "Elv\xE1laszt\xF3", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 755
-"For a field of more values: what separates them, such as a comma. Empty = one value." => "",
+"For a field of more values: what separates them, such as a comma. Empty = one value." => "T\xF6bb \xE9rt\xE9k\xFB mez\xF5n\xE9l: mi v\xE1lasztja el az \xE9rt\xE9keket, p\xE9ld\xE1ul vessz\xF5. \xDCres = egy \xE9rt\xE9k.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 759
-"HTML: %1" => "",
+"HTML: %1" => "HTML: %1", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 759
-"Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML." => "",
+"Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML." => "Jel\xF6lje be, ha az \xE9rt\xE9ket HTML-k\xE9nt kell t\xE1rolni. Bejel\xF6l\xE9s n\xE9lk\xFCl egyszer\xFB sz\xF6veg - csak az az oszlop marad HTML, amelyet maga a forr\xE1s HTML-k\xE9nt ad.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 761
 "the key" => "kulcs", // ai 2026-12
@@ -11629,13 +11634,13 @@ return [
 "Key: %1" => "Kulcs: %1", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 778
-"- choose -" => "",
+"- choose -" => "- v\xE1lasszon -", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 814
 "Saved now:" => "Jelenleg mentve:", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 823
-"Not among the columns the source showed last time. If the source has no such column, the field is emptied." => "",
+"Not among the columns the source showed last time. If the source has no such column, the field is emptied." => "Nincs azok k\xF6z\xF6tt az oszlopok k\xF6z\xF6tt, amelyeket a forr\xE1s legut\xF3bb mutatott. Ha a forr\xE1snak nincs ilyen oszlopa, a mez\xF5 ki\xFCr\xFCl.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 843
 "Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them." => "Sorok, amelyeket ez az \xFBrlap nem szerkeszt. V\xE1ltozatlanul ment\xF5dnek; a ,,Megfeleltet\xE9s vissza\xE1ll\xEDt\xE1sa a forr\xE1sb\xF3l\" lecser\xE9li \xF5ket.", // ai 2026-12
@@ -11650,16 +11655,16 @@ return [
 "Only update existing items" => "Csak a megl\xE9v\xF5 cikkek friss\xEDt\xE9se", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 866
-"Set the fields the import fills" => "",
+"Set the fields the import fills" => "Az import\xE1l\xE1s \xE1ltal kit\xF6lt\xF6tt mez\xF5k be\xE1ll\xEDt\xE1sa", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 867
-"Set the fields the import fills, but keep a stored value where the import has none" => "",
+"Set the fields the import fills, but keep a stored value where the import has none" => "Az import\xE1l\xE1s \xE1ltal kit\xF6lt\xF6tt mez\xF5k be\xE1ll\xEDt\xE1sa, de a t\xE1rolt \xE9rt\xE9k megtart\xE1sa, ahol az import\xE1l\xE1snak nincs \xE9rt\xE9ke", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 868
-"Add the values to those the item has" => "",
+"Add the values to those the item has" => "Az \xE9rt\xE9kek hozz\xE1ad\xE1sa a cikk megl\xE9v\xF5 \xE9rt\xE9keihez", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 869
-"Overwrite the whole item" => "",
+"Overwrite the whole item" => "A teljes cikk fel\xFCl\xEDr\xE1sa", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 876
 "As the source says" => "A forr\xE1s szerint", // ai 2026-12
@@ -11680,46 +11685,46 @@ return [
 "Check before storing" => "T\xE1rol\xE1s el\xF5tti ellen\xF5rz\xE9s", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 901
-"The fields ticked in \"Key\" tell an item that is already in the slice" => "",
+"The fields ticked in \"Key\" tell an item that is already in the slice" => "A rovatban m\xE1r megl\xE9v\xF5 cikket a ,,Kulcs\" oszlopban bejel\xF6lt mez\xF5k azonos\xEDtj\xE1k", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 902
-"The id of the item in a column tells it, as in a file exported from the slice" => "",
+"The id of the item in a column tells it, as in a file exported from the slice" => "A cikket egy oszlopban szerepl\xF5 azonos\xEDt\xF3ja azonos\xEDtja, mint a rovatb\xF3l export\xE1lt f\xE1jlban", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 903
-"The rows have no key - every row is added as a new item" => "",
+"The rows have no key - every row is added as a new item" => "A sorok kulcs n\xE9lk\xFCliek - minden sor \xFAj cikk\xE9nt ker\xFCl hozz\xE1ad\xE1sra", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 912
-"Not silently" => "",
+"Not silently" => "Nem csendben", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 920
-"If the file changes while the import runs, some rows may be added twice or left out." => "",
+"If the file changes while the import runs, some rows may be added twice or left out." => "Ha a f\xE1jl az import\xE1l\xE1s k\xF6zben megv\xE1ltozik, egyes sorok k\xE9tszer ker\xFClhetnek be, vagy kimaradhatnak.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 923
-"The column of the item id" => "",
+"The column of the item id" => "A cikkazonos\xEDt\xF3 oszlopa", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 924
-"Without a key, every run, a planned one too, adds all the rows again." => "",
+"Without a key, every run, a planned one too, adds all the rows again." => "Kulcs n\xE9lk\xFCl minden futtat\xE1s - az \xFCtemezett is - \xFAjra hozz\xE1adja az \xF6sszes sort.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 925
-"An item that is already in the slice" => "",
+"An item that is already in the slice" => "A rovatban m\xE1r megl\xE9v\xF5 cikk", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 926
-"How an item that is already in the slice is updated" => "",
+"How an item that is already in the slice is updated" => "Hogyan friss\xFClj\xF6n a rovatban m\xE1r megl\xE9v\xF5 cikk", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 927
-"Overwriting the whole item also clears the fields the import does not fill - not the passwords, and not the bin, dates, counts and author of the item unless the import fills them." => "",
+"Overwriting the whole item also clears the fields the import does not fill - not the passwords, and not the bin, dates, counts and author of the item unless the import fills them." => "A teljes cikk fel\xFCl\xEDr\xE1sa azokat a mez\xF5ket is t\xF6rli, amelyeket az import\xE1l\xE1s nem t\xF6lt ki - a jelszavakat nem, \xE9s a cikk t\xE1rol\xF3j\xE1t, d\xE1tumait, sz\xE1ml\xE1l\xF3it \xE9s szerz\xF5j\xE9t sem, hacsak az import\xE1l\xE1s ki nem t\xF6lti \xF5ket.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 928
-"Where the import looks for it" => "",
+"Where the import looks for it" => "Hol keresi az import\xE1l\xE1s", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 930
-"Do not feed the items to other slices, send no notifications and run no actions on saving them; the date of the last edit stays" => "",
+"Do not feed the items to other slices, send no notifications and run no actions on saving them; the date of the last edit stays" => "Ne adja \xE1t a cikkeket tartalomcser\xE9vel m\xE1s rovatoknak, ne k\xFCldj\xF6n \xE9rtes\xEDt\xE9seket, \xE9s ment\xE9skor ne futtasson m\xFBveleteket; az utols\xF3 szerkeszt\xE9s d\xE1tuma megmarad", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 931
-"The computed fields are computed and the pages of the site are renewed all the same." => "",
+"The computed fields are computed and the pages of the site are renewed all the same." => "A sz\xE1m\xEDtott mez\xF5k ett\xF5l f\xFCggetlen\xFCl kisz\xE1m\xEDt\xE1sra ker\xFClnek, \xE9s a webhely oldalai is meg\xFAjulnak.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 933
-"Filter, checks and the expression after the import" => "",
+"Filter, checks and the expression after the import" => "Sz\xFBr\xF5, ellen\xF5rz\xE9sek \xE9s az import\xE1l\xE1s ut\xE1ni kifejez\xE9s", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 934
 "Leave out the items of the source for which this expression gives nothing or 0" => "A forr\xE1s azon cikkeinek kihagy\xE1sa, amelyekre ez a kifejez\xE9s \xFCres \xE9rt\xE9ket vagy 0-t ad", // ai 2026-12
@@ -11728,7 +11733,7 @@ return [
 "Checks before storing (an expression each; an empty one is dropped)" => "T\xE1rol\xE1s el\xF5tti ellen\xF5rz\xE9sek (mindegyik egy-egy kifejez\xE9s; az \xFCres kimarad)", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 936
-"Expression after the import is done" => "",
+"Expression after the import is done" => "Kifejez\xE9s az import\xE1l\xE1s befejez\xE9se ut\xE1n", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 936
 "Expression after a stream is imported" => "Kifejez\xE9s egy adatfolyam import\xE1l\xE1sa ut\xE1n", // ai 2026-12
@@ -11744,31 +11749,31 @@ return [
 "The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet." => "A rovatnak sok mez\xF5je van, ez\xE9rt csak a megfeleltetett mez\xF5k szerepelnek a list\xE1ban. Egy mez\xF5 hozz\xE1ad\xE1sa m\xE9g nem ment semmit.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1031
-"This import reads an uploaded file, so there is no sample of the source here yet - upload the file on the tab Source. The columns below are those the mapping copies." => "",
+"This import reads an uploaded file, so there is no sample of the source here yet - upload the file on the tab Source. The columns below are those the mapping copies." => "Ez az import\xE1l\xE1s felt\xF6lt\xF6tt f\xE1jlt olvas, ez\xE9rt itt m\xE9g nincs minta a forr\xE1sb\xF3l - t\xF6ltse fel a f\xE1jlt a ,,Forr\xE1s\" lapon. Az al\xE1bbi oszlopokat veszi \xE1t a megfeleltet\xE9s.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1032
-"The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "",
+"The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "A forr\xE1s oszlopai m\xE9g nem ismertek. A forr\xE1sellen\xF5rz\xE9s vagy a pr\xF3bafuttat\xE1s minta\xE9rt\xE9kekkel egy\xFCtt beolvassa \xF5ket. A megfeleltet\xE9s n\xE9lk\xFCl\xFCk is meg\xEDrhat\xF3, csak a felk\xEDn\xE1lt oszlopok \xE9s a minta eredm\xE9nye n\xE9lk\xFCl.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1045
-"Sample row of the last check of the source" => "",
+"Sample row of the last check of the source" => "Mintasor a forr\xE1s legut\xF3bbi ellen\xF5rz\xE9s\xE9b\xF5l", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1045
-"Sample item of the newest dry run" => "",
+"Sample item of the newest dry run" => "Mintacikk a leg\xFAjabb pr\xF3bafuttat\xE1sb\xF3l", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1046
-"A dry run shows what the mapping makes of it." => "",
+"A dry run shows what the mapping makes of it." => "Hogy a megfeleltet\xE9s mit k\xE9sz\xEDt bel\xF5le, azt a pr\xF3bafuttat\xE1s mutatja meg.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1048
 "The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now." => "A megfeleltet\xE9s vagy a forr\xE1s be\xE1ll\xEDt\xE1sai megv\xE1ltoztak ezen pr\xF3bafuttat\xE1s \xF3ta, ez\xE9rt a l\xE1that\xF3 eredm\xE9ny az akkori \xE1llapotot mutatja. Futtassa \xFAjra a jelenlegi eredm\xE9ny megtekint\xE9s\xE9hez.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1061
-"Column (a click inserts it)" => "",
+"Column (a click inserts it)" => "Oszlop (kattint\xE1sra besz\xFArja)", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1062
-"Value in the sample" => "",
+"Value in the sample" => "\xC9rt\xE9k a mint\xE1ban", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1062
-"Where the mapping stores it" => "",
+"Where the mapping stores it" => "Hov\xE1 t\xE1rolja a megfeleltet\xE9s", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1069
 "(a brace in the name: it cannot be written in an expression)" => "(kapcsos z\xE1r\xF3jel a n\xE9vben: kifejez\xE9sben nem \xEDrhat\xF3 le)", // ai 2026-12
@@ -11777,7 +11782,7 @@ return [
 "(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)" => "(a n\xE9vben szerepel a(z) %1, amelyet az AA a kifejez\xE9seken bel\xFCl haszn\xE1l: kifejez\xE9sben nem \xEDrhat\xF3 le)", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1073
-"nowhere" => "",
+"nowhere" => "sehov\xE1", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1113
 "A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}." => "Egy oszlopra kattintva az beker\xFCl abba a kifejez\xE9sbe, amelyben utolj\xE1ra a kurzor volt. Az oszlop \xE9rt\xE9ke sz\xF6veg: ne adja \xE1t olyan parancsoknak, amelyek a sz\xF6veget ism\xE9t sablonk\xE9nt olvass\xE1k, p\xE9ld\xE1ul a {expand:...} parancsnak vagy a {view...} param\xE9tereinek.", // ai 2026-12
@@ -11801,22 +11806,22 @@ return [
 "It would not be stored: it could not be completed for storing." => "Nem ker\xFClne t\xE1rol\xE1sra: nem siker\xFClt kieg\xE9sz\xEDteni a t\xE1rol\xE1shoz.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1126
-"It would not be stored: the mapping has no key yet." => "",
+"It would not be stored: the mapping has no key yet." => "Nem t\xE1rol\xF3dna: a megfeleltet\xE9snek m\xE9g nincs kulcsa.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1127
 "It would not be stored: storing failed, or it is a duplicate that is skipped." => "Nem ker\xFClne t\xE1rol\xE1sra: a t\xE1rol\xE1s nem siker\xFClt, vagy kihagyand\xF3 duplik\xE1tum.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1128
-"It would not be stored: its item id is not an id an item may have." => "",
+"It would not be stored: its item id is not an id an item may have." => "Nem t\xE1rol\xF3dna: a cikkazonos\xEDt\xF3ja nem \xE9rv\xE9nyes cikkazonos\xEDt\xF3.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1129
-"It would not be stored: its item id is of an item of another slice." => "",
+"It would not be stored: its item id is of an item of another slice." => "Nem t\xE1rol\xF3dna: a cikkazonos\xEDt\xF3ja egy m\xE1sik rovat cikk\xE9hez tartozik.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1130
-"It would not be stored: its item id is in the source once more, in an earlier row." => "",
+"It would not be stored: its item id is in the source once more, in an earlier row." => "Nem t\xE1rol\xF3dna: a cikkazonos\xEDt\xF3ja egy kor\xE1bbi sorban m\xE1r szerepel a forr\xE1sban.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1131
-"It would not be stored: its password is not the password itself but the form AA passes one in inside (AA_PASSWD:...)." => "",
+"It would not be stored: its password is not the password itself but the form AA passes one in inside (AA_PASSWD:...)." => "Nem t\xE1rol\xF3dna: a jelszava nem maga a jelsz\xF3, hanem az a forma, amelyben az AA bels\xF5leg tov\xE1bb\xEDtja (AA_PASSWD:...).", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1132
 "It would not be stored: %1" => "Nem ker\xFClne t\xE1rol\xE1sra: %1", // ai 2026-12
@@ -11897,7 +11902,7 @@ return [
 "It is XML, but has none of the records the import reads." => "Ez XML, de nem tartalmaz egyetlen olyan rekordot sem, amelyet az import beolvas.", // ai 2026-12
 
 // src/Import/RunView.php, row 124
-"It is a web page, not a data file." => "",
+"It is a web page, not a data file." => "Ez egy weboldal, nem adatf\xE1jl.", // ai 2026-12
 
 // src/Import/RunView.php, row 136
 // src/Optimize/StateCheckModel.php, row 259
@@ -11943,7 +11948,7 @@ return [
 "A run is in progress: %1." => "Futtat\xE1s folyamatban: %1.", // ai 2026-10
 
 // src/Import/RunView.php, row 194
-"The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and which of them are the key." => "",
+"The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and which of them are the key." => "A megfeleltet\xE9s m\xE9g nem teljes: a ,,Mez\xF5k megfeleltet\xE9se\" lapon \xE1ll\xEDtsa be, mi t\xF6lti ki a mez\xF5ket, \xE9s melyek k\xF6z\xFCl\xFCk a kulcs.", // ai 2026-12
 
 // src/Import/RunView.php, row 198
 "Never ran" => "M\xE9g nem futott", // ai 2026-10
@@ -12018,13 +12023,13 @@ return [
 "%1 (nothing stored)" => "%1 (semmi sem lett mentve)", // ai 2026-10
 
 // src/Import/RunView.php, row 268
-"%1 added" => "",
+"%1 added" => "%1 hozz\xE1adva", // ai 2026-12
 
 // src/Import/RunView.php, row 269
-"%1 updated" => "",
+"%1 updated" => "%1 friss\xEDtve", // ai 2026-12
 
 // src/Import/RunView.php, row 271
-"%1 skipped" => "",
+"%1 skipped" => "%1 kihagyva", // ai 2026-12
 
 // src/Import/RunView.php, row 274, 374
 "1 item error" => "1 cikkhiba", // ai 2026-10
@@ -12033,10 +12038,10 @@ return [
 "%1 item errors" => "%1 cikkhiba", // ai 2026-10
 
 // src/Import/RunView.php, row 286
-"Recorded the state of the source - nothing imported" => "",
+"Recorded the state of the source - nothing imported" => "A forr\xE1s \xE1llapota r\xF6gz\xEDtve - semmi sem lett import\xE1lva", // ai 2026-12
 
 // src/Import/RunView.php, row 286
-"The source gave no version" => "",
+"The source gave no version" => "A forr\xE1s nem adott meg verzi\xF3t", // ai 2026-12
 
 // src/Import/RunView.php, row 288
 "Recorded the state of %1 streams - nothing imported" => "%1 adatfolyam \xE1llapota r\xF6gz\xEDtve - semmi sem lett import\xE1lva", // ai 2026-10
@@ -12072,67 +12077,67 @@ return [
 "on an event" => "esem\xE9nyre", // ai 2026-10
 
 // src/Import/RunView.php, row 338
-"1 import" => "",
+"1 import" => "1 import\xE1l\xE1s", // ai 2026-12
 
 // src/Import/RunView.php, row 339
-"%1 imports" => "",
+"%1 imports" => "%1 import\xE1l\xE1s", // ai 2026-12
 
 // src/Import/RunView.php, row 343
-"1 dry run" => "",
+"1 dry run" => "1 pr\xF3bafuttat\xE1s", // ai 2026-12
 
 // src/Import/RunView.php, row 344
-"%1 dry runs" => "",
+"%1 dry runs" => "%1 pr\xF3bafuttat\xE1s", // ai 2026-12
 
 // src/Import/RunView.php, row 348
-"1 check" => "",
+"1 check" => "1 ellen\xF5rz\xE9s", // ai 2026-12
 
 // src/Import/RunView.php, row 349
-"%1 checks" => "",
+"%1 checks" => "%1 ellen\xF5rz\xE9s", // ai 2026-12
 
 // src/Import/RunView.php, row 352
-"1 run" => "",
+"1 run" => "1 futtat\xE1s", // ai 2026-12
 
 // src/Import/RunView.php, row 352
-"%1 runs" => "",
+"%1 runs" => "%1 futtat\xE1s", // ai 2026-12
 
 // src/Import/RunView.php, row 362
 "No run yet" => "M\xE9g nem volt futtat\xE1s", // ai 2026-10
 
 // src/Import/RunView.php, row 369
-"the last one" => "",
+"the last one" => "a legut\xF3bbi", // ai 2026-12
 
 // src/Import/SliceIdSetting.php, row 22
 "No slice ID" => "Hi\xE1nyzik a rovatazonos\xEDt\xF3", // ai 2026-10
 
 // src/Import/Source/CsvSettings.php, row 33
-"One character; write \\t for a tab. The list offers the usual ones." => "",
+"One character; write \\t for a tab. The list offers the usual ones." => "Egyetlen karakter; tabul\xE1torhoz \xEDrja be: \\t. A list\xE1ban a szok\xE1sosak szerepelnek.", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 41
-"The character around a value that holds the delimiter or a line break" => "",
+"The character around a value that holds the delimiter or a line break" => "Az a karakter, amely az elv\xE1laszt\xF3t vagy sort\xF6r\xE9st tartalmaz\xF3 \xE9rt\xE9ket k\xF6zrefogja", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 48
-"First row" => "",
+"First row" => "Els\xF5 sor", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 48
-"names the columns" => "",
+"names the columns" => "az oszlopok nev\xE9t tartalmazza", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 48
-"is data; the columns are field1, field2, ..." => "",
+"is data; the columns are field1, field2, ..." => "adatokat tartalmaz; az oszlopok neve field1, field2, ...", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 54
-"Encoding" => "",
+"Encoding" => "K\xF3dol\xE1s", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 54
-"A file in UTF-8 is read as UTF-8 whatever is set here; a file in another encoding is read in this one." => "",
+"A file in UTF-8 is read as UTF-8 whatever is set here; a file in another encoding is read in this one." => "Az UTF-8 k\xF3dol\xE1s\xFA f\xE1jlt az itteni be\xE1ll\xEDt\xE1st\xF3l f\xFCggetlen\xFCl UTF-8-k\xE9nt olvassa be a rendszer; a m\xE1s k\xF3dol\xE1s\xFA f\xE1jlt az itt megadott k\xF3dol\xE1sban.", // ai 2026-12
 
 // src/Import/Source/CsvfileSource.php, row 44
-"Imports the rows of a CSV file you upload, or of its text pasted in; a file not in UTF-8 is read in the encoding set here." => "",
+"Imports the rows of a CSV file you upload, or of its text pasted in; a file not in UTF-8 is read in the encoding set here." => "Egy felt\xF6lt\xF6tt CSV-f\xE1jl vagy beillesztett sz\xF6veg\xE9nek sorait import\xE1lja; a nem UTF-8 k\xF3dol\xE1s\xFA f\xE1jlt az itt be\xE1ll\xEDtott k\xF3dol\xE1sban olvassa be.", // ai 2026-12
 
 // src/Import/Source/CsvurlSource.php, row 43
 "CSV file at a URL" => "CSV-f\xE1jl URL-c\xEDmen", // ai 2026-10
 
 // src/Import/Source/CsvurlSource.php, row 48
-"Imports the rows of a CSV file at a public http(s) address; its first row names the columns." => "",
+"Imports the rows of a CSV file at a public http(s) address; its first row names the columns." => "Egy nyilv\xE1nos http(s) c\xEDmen el\xE9rhet\xF5 CSV-f\xE1jl sorait import\xE1lja; a f\xE1jl els\xF5 sora az oszlopok nev\xE9t tartalmazza.", // ai 2026-12
 
 // src/Import/Source/CsvurlSource.php, row 54
 "http or https only, on a public address, without a user name and password" => "csak http vagy https, nyilv\xE1nos c\xEDmen, felhaszn\xE1l\xF3n\xE9v \xE9s jelsz\xF3 n\xE9lk\xFCl", // ai 2026-10
@@ -12150,49 +12155,49 @@ return [
 "Show the last run" => "A legut\xF3bbi futtat\xE1s megjelen\xEDt\xE9se", // ai 2026-12
 
 // src/Import/UploadPage.php, row 252
-"The runs, source and mapping of this import" => "",
+"The runs, source and mapping of this import" => "Az import\xE1l\xE1s futtat\xE1sai, forr\xE1sa \xE9s megfeleltet\xE9se", // ai 2026-12
 
 // src/Import/UploadPage.php, row 254
-"Upload a file into a saved import" => "",
+"Upload a file into a saved import" => "F\xE1jl felt\xF6lt\xE9se egy mentett import\xE1l\xE1sba", // ai 2026-12
 
 // src/Import/UploadPage.php, row 259
-"Listed are the imports that read an uploaded file." => "",
+"Listed are the imports that read an uploaded file." => "A list\xE1ban a felt\xF6lt\xF6tt f\xE1jlt beolvas\xF3 import\xE1l\xE1sok szerepelnek.", // ai 2026-12
 
 // src/Import/UploadPage.php, row 259
-"An import that fetches its data itself starts by Run in the table below." => "",
+"An import that fetches its data itself starts by Run in the table below." => "Az adatait maga let\xF6lt\xF5 import\xE1l\xE1s az al\xE1bbi t\xE1bl\xE1zat ,,Futtat\xE1s\" gombj\xE1val indul.", // ai 2026-12
 
 // src/Import/UploadPage.php, row 260
-"the same mapping as last time" => "",
+"the same mapping as last time" => "ugyanazzal a megfeleltet\xE9ssel, mint legut\xF3bb", // ai 2026-12
 
 // src/Import/UploadPage.php, row 264, 265
-"New CSV import" => "",
+"New CSV import" => "\xDAj CSV-import\xE1l\xE1s", // ai 2026-12
 
 // src/Import/UploadPage.php, row 266
-"a saved import of CSV files: you set its columns and fields once, then upload a file whenever you need" => "",
+"a saved import of CSV files: you set its columns and fields once, then upload a file whenever you need" => "mentett CSV-import\xE1l\xE1s: oszlopait \xE9s mez\xF5it egyszer \xE1ll\xEDtja be, majd b\xE1rmikor felt\xF6lthet f\xE1jlt", // ai 2026-12
 
 // src/Import/UploadPage.php, row 268
-"Import a CSV file once" => "",
+"Import a CSV file once" => "CSV-f\xE1jl egyszeri import\xE1l\xE1sa", // ai 2026-12
 
 // src/Import/UploadPage.php, row 268
-"The wizard %1 imports one CSV file; its columns and fields are set for that one file." => "",
+"The wizard %1 imports one CSV file; its columns and fields are set for that one file." => "A(z) %1 var\xE1zsl\xF3 egyetlen CSV-f\xE1jlt import\xE1l; oszlopai \xE9s mez\xF5i csak erre az egy f\xE1jlra vonatkoznak.", // ai 2026-12
 
 // src/Import/UploadPage.php, row 271
-"New saved import" => "",
+"New saved import" => "\xDAj mentett import\xE1l\xE1s", // ai 2026-12
 
 // src/Import/UploadPage.php, row 271
-"Add import" => "",
+"Add import" => "Import\xE1l\xE1s hozz\xE1ad\xE1sa", // ai 2026-12
 
 // src/Import/UploadPage.php, row 272
-"for a source you will take data from again and again: by hand, by an upload or on a schedule" => "",
+"for a source you will take data from again and again: by hand, by an upload or on a schedule" => "olyan forr\xE1shoz, amelyb\xF5l \xFAjra \xE9s \xFAjra vesz \xE1t adatokat: k\xE9zzel, felt\xF6lt\xE9ssel vagy \xFCtemezetten", // ai 2026-12
 
 // src/Import/UploadPage.php, row 274
-"Import data" => "",
+"Import data" => "Adatok import\xE1l\xE1sa", // ai 2026-12
 
 // src/Import/UploadPage.php, row 295
 "Import the file" => "F\xE1jl import\xE1l\xE1sa", // ai 2026-12
 
 // src/Import/UploadPage.php, row 316
-"or paste the content of the file" => "",
+"or paste the content of the file" => "vagy illessze be a f\xE1jl tartalm\xE1t", // ai 2026-12
 
 // src/Import/UploadPage.php, row 354
 "Import another file" => "M\xE1sik f\xE1jl import\xE1l\xE1sa", // ai 2026-12
@@ -12201,22 +12206,22 @@ return [
 "Import from a file" => "Import\xE1l\xE1s f\xE1jlb\xF3l", // ai 2026-12
 
 // src/Import/UploadPage.php, row 377
-"Open the active items" => "",
+"Open the active items" => "J\xF3v\xE1hagyott cikkek megnyit\xE1sa", // ai 2026-12
 
 // src/Import/UploadPage.php, row 378
-"Open the pending items" => "",
+"Open the pending items" => "Id\xF5z\xEDtett cikkek megnyit\xE1sa", // ai 2026-12
 
 // src/Import/UploadPage.php, row 379
-"Open the expired items" => "",
+"Open the expired items" => "Lej\xE1rt cikkek megnyit\xE1sa", // ai 2026-12
 
 // src/Import/UploadPage.php, row 380
 "Open the holding bin" => "V\xE1r\xF3lista megnyit\xE1sa", // ai 2026-12
 
 // src/Import/UploadPage.php, row 381
-"Open the trash" => "",
+"Open the trash" => "Lomt\xE1r megnyit\xE1sa", // ai 2026-12
 
 // src/Import/UploadPage.php, row 382
-"Open the item manager" => "",
+"Open the item manager" => "Cikk-kezel\xF5 megnyit\xE1sa", // ai 2026-12
 
 // src/Isds/Advice.php, row 48
 "The form has expired, or it does not belong to this page. Load the page again." => "Az \xFBrlap lej\xE1rt, vagy nem ehhez az oldalhoz tartozik. T\xF6ltse be \xFAjra az oldalt.", // ai 2026-11
@@ -14267,25 +14272,25 @@ return [
 "No template writes an address in front of {img}" => "Egyetlen sablon sem \xEDr c\xEDmet az {img} el\xE9", // ai 2026-11
 
 // src/Optimize/CheckImportFiles.php, row 21
-"Import files" => "",
+"Import files" => "Importf\xE1jlok", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 26
-"Lists the slices whose upload directory holds import files older than a week - uploaded files never imported, files of imports deleted or of runs in error." => "",
+"Lists the slices whose upload directory holds import files older than a week - uploaded files never imported, files of imports deleted or of runs in error." => "Felsorolja azokat a rovatokat, amelyek felt\xF6lt\xE9si k\xF6nyvt\xE1r\xE1ban egy h\xE9tn\xE9l r\xE9gebbi importf\xE1jlok vannak - soha nem import\xE1lt felt\xF6lt\xF6tt f\xE1jlok, t\xF6r\xF6lt import\xE1l\xE1sok vagy hib\xE1s futtat\xE1sok f\xE1jljai.", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 51
-"Import files older than a week lie in the upload directory of a slice" => "",
+"Import files older than a week lie in the upload directory of a slice" => "Egy rovat felt\xF6lt\xE9si k\xF6nyvt\xE1r\xE1ban egy h\xE9tn\xE9l r\xE9gebbi importf\xE1jlok vannak", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 53
-"Files" => "",
+"Files" => "F\xE1jlok", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 54
-"Repair deletes them; a file still waiting for its import is then uploaded again." => "",
+"Repair deletes them; a file still waiting for its import is then uploaded again." => "A ,,Jav\xEDt\xE1s\" t\xF6rli \xF5ket; a m\xE9g import\xE1l\xE1sra v\xE1r\xF3 f\xE1jlt ezut\xE1n \xFAjra fel kell t\xF6lteni.", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 60
-"No import file is older than a week" => "",
+"No import file is older than a week" => "Egyik importf\xE1jl sem r\xE9gebbi egy h\xE9tn\xE9l", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 71
-"Deleted %1 import files older than a week." => "",
+"Deleted %1 import files older than a week." => "Egy h\xE9tn\xE9l r\xE9gebbi importf\xE1jlok t\xF6r\xF6lve: %1.", // ai 2026-12
 
 // src/Optimize/CheckImportStores.php, row 19
 "Import stream states and catalogs" => "Import\xE1l\xE1sok adatfolyam-\xE1llapotai \xE9s katal\xF3gusai", // ai 2026-10
@@ -14398,7 +14403,7 @@ return [
 "An enabled import has no planned task" => "Egy enged\xE9lyezett import\xE1l\xE1shoz nincs \xFCtemezett feladat", // ai 2026-10
 
 // src/Optimize/CheckImports.php, row 225
-"No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch its planned starts off: in the import detail, part \"%1\", press \"%2\"." => "",
+"No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch its planned starts off: in the import detail, part \"%1\", press \"%2\"." => "A rovat egyik \xFCtemezett feladata sem h\xEDvja meg az {import} parancsot az import\xE1l\xE1s nev\xE9vel vagy azonos\xEDt\xF3j\xE1val, \xEDgy az csak k\xE9zzel fut. \xDCtemezzen be egy feladatot, vagy kapcsolja ki az \xFCtemezett ind\xEDt\xE1sokat: az import\xE1l\xE1s r\xE9szletein\xE9l a ,,%1\" r\xE9szben nyomja meg a ,,%2\" gombot.", // ai 2026-12
 
 // src/Optimize/CheckImports.php, row 230
 "%1 imports of one slice have the same name" => "Egy rovat azonos nev\xFB import\xE1l\xE1sai: %1", // ai 2026-10
@@ -15532,34 +15537,34 @@ return [
 "No Optimize run of Central is stuck" => "A Central egyetlen optimaliz\xE1l\xE1si futtat\xE1sa sem akadt el", // ai 2026-11
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 29
-"Page cache invalidation" => "",
+"Page cache invalidation" => "Oldal-gyors\xEDt\xF3t\xE1r \xE9rv\xE9nytelen\xEDt\xE9se", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 34
-"Checks that this web server has the time of the database server and that the times of page cache invalidations get written." => "",
+"Checks that this web server has the time of the database server and that the times of page cache invalidations get written." => "Ellen\xF5rzi, hogy ennek a webszervernek az ideje egyezik-e az adatb\xE1zis-szerver\xE9vel, \xE9s hogy a rendszer r\xF6gz\xEDti-e az oldal-gyors\xEDt\xF3t\xE1r \xE9rv\xE9nytelen\xEDt\xE9seinek id\xF5pontj\xE1t.", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 69
-"This web server has the time of the database server" => "",
+"This web server has the time of the database server" => "Ennek a webszervernek az ideje egyezik az adatb\xE1zis-szerver\xE9vel", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 75
-"The clock of this web server is %1 s ahead of the database server" => "",
+"The clock of this web server is %1 s ahead of the database server" => "Ennek a webszervernek az \xF3r\xE1ja %1 m\xE1sodperccel siet az adatb\xE1zis-szerverhez k\xE9pest", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 76
-"The clock of this web server is %1 s behind the database server" => "",
+"The clock of this web server is %1 s behind the database server" => "Ennek a webszervernek az \xF3r\xE1ja %1 m\xE1sodperccel k\xE9sik az adatb\xE1zis-szerverhez k\xE9pest", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 77
-"Cached pages carry the time of the web server that stored them. With clocks apart, the nightly cleanup of pages changed by a publish or expiry date may leave an old page until it expires, and pages live shorter or longer than set. Synchronize the clocks of the servers (chrony, ntpd)." => "",
+"Cached pages carry the time of the web server that stored them. With clocks apart, the nightly cleanup of pages changed by a publish or expiry date may leave an old page until it expires, and pages live shorter or longer than set. Synchronize the clocks of the servers (chrony, ntpd)." => "A gyors\xEDt\xF3t\xE1rban l\xE9v\xF5 oldalak az \xF5ket elt\xE1rol\xF3 webszerver idej\xE9t hordozz\xE1k. Elt\xE9r\xF5 \xF3r\xE1k eset\xE9n a k\xF6zz\xE9t\xE9teli vagy lej\xE1rati d\xE1tum miatt megv\xE1ltozott oldalak \xE9jszakai t\xF6rl\xE9se egy r\xE9gi oldalt a lej\xE1rat\xE1ig meghagyhat, \xE9s az oldalak a be\xE1ll\xEDtottn\xE1l r\xF6videbb vagy hosszabb ideig maradnak meg. Szinkroniz\xE1lja a szerverek \xF3r\xE1it (chrony, ntpd).", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 88
-"The time of a page cache invalidation could not be written on %1 days of the last 30" => "",
+"The time of a page cache invalidation could not be written on %1 days of the last 30" => "Az oldal-gyors\xEDt\xF3t\xE1r \xE9rv\xE9nytelen\xEDt\xE9s\xE9nek id\xF5pontj\xE1t az elm\xFAlt 30 napb\xF3l %1 napon nem siker\xFClt r\xF6gz\xEDteni", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 89
-"The database refused the row twice in a row, usually a lock wait on the pagecache table. A page rendered while its slice was changing may then be stored from the old data and served until it expires." => "",
+"The database refused the row twice in a row, usually a lock wait on the pagecache table. A page rendered while its slice was changing may then be stored from the old data and served until it expires." => "Az adatb\xE1zis k\xE9tszer egym\xE1s ut\xE1n elutas\xEDtotta a sort, \xE1ltal\xE1ban a pagecache t\xE1bla z\xE1rol\xE1s\xE1ra val\xF3 v\xE1rakoz\xE1s miatt. A rovata v\xE1ltoz\xE1sa k\xF6zben el\xF5\xE1ll\xEDtott oldal ilyenkor a r\xE9gi adatokb\xF3l t\xE1rol\xF3dhat el, \xE9s a lej\xE1rat\xE1ig azt szolg\xE1lja ki a rendszer.", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 99
-"An invalidation of the page cache was outrun by newly stored pages on %1 days of the last 30" => "",
+"An invalidation of the page cache was outrun by newly stored pages on %1 days of the last 30" => "Az oldal-gyors\xEDt\xF3t\xE1r \xE9rv\xE9nytelen\xEDt\xE9s\xE9t az elm\xFAlt 30 napb\xF3l %1 napon megel\xF5zt\xE9k az \xFAjonnan t\xE1rolt oldalak", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 100
-"While the pages of a slice were being deleted, new ones were stored, three times in a row. One of them may be made of an old part and stay until it expires. Deleting takes too long - look at the size of the pagecache table and at the load of the database." => "",
+"While the pages of a slice were being deleted, new ones were stored, three times in a row. One of them may be made of an old part and stay until it expires. Deleting takes too long - look at the size of the pagecache table and at the load of the database." => "Mik\xF6zben egy rovat oldalai t\xF6rl\xF5dtek, h\xE1romszor egym\xE1s ut\xE1n \xFAj oldalak t\xE1rol\xF3dtak. Ezek egyike tartalmazhat elavult r\xE9szt, \xE9s a lej\xE1rat\xE1ig megmaradhat. A t\xF6rl\xE9s t\xFAl sok\xE1ig tart - n\xE9zze meg a pagecache t\xE1bla m\xE9ret\xE9t \xE9s az adatb\xE1zis terhel\xE9s\xE9t.", // ai 2026-12
 
 // src/Optimize/CheckPasskeys.php, row 35
 "Passkey logins" => "Azonos\xEDt\xF3kulcsos bejelentkez\xE9sek", // ai 2026-11
@@ -16590,7 +16595,7 @@ return [
 "%1 inconsistent rows in pagecache removed" => "%1 inkonzisztens sor elt\xE1vol\xEDtva a pagecache t\xE1bl\xE1b\xF3l", // ai 2026-06
 
 // src/Optimize/FixPagecache.php, row 98
-"The inconsistent rows in %1 were not removed - the database refused the DELETE" => "",
+"The inconsistent rows in %1 were not removed - the database refused the DELETE" => "A(z) %1 t\xE1bla inkonzisztens sorai nem lettek elt\xE1vol\xEDtva - az adatb\xE1zis elutas\xEDtotta a DELETE parancsot", // ai 2026-12
 
 // src/Optimize/GenerateJslibsArray.php, row 19
 "Generate JS Library definition array" => "JS k\xF6nyvt\xE1rdefin\xEDci\xF3s t\xF6mb gener\xE1l\xE1sa", // ai 2026-06
@@ -17704,10 +17709,58 @@ return [
 // src/Util/UiPrefs.php, row 55
 "Gold" => "Arany", // ai 2026-06
 
+// src/Widget/BranchingMarkup.php, row 28
+"+ option" => "+ opci\xF3", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 29
+"+ else if" => "+ else if", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 30
+"+ if" => "+ if", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 31
+"+ else" => "+ else", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 32
+"Add option below" => "Opci\xF3 hozz\xE1ad\xE1sa alatta", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 33
+"Add code at the end" => "K\xF3d hozz\xE1ad\xE1sa a v\xE9g\xE9re", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 35
+"%1 deleted." => "%1 t\xF6r\xF6lve.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 36
+"Undo" => "Visszavon\xE1s", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 39
+"Resulting code" => "Eredm\xE9ny\xFCl kapott k\xF3d", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 40
+"show the original" => "az eredeti megjelen\xEDt\xE9se", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 41
+"show the new" => "az \xFAj megjelen\xEDt\xE9se", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 42
+"Line %1: closing braces without an opening one: %2." => "%1. sor: z\xE1r\xF3 kapcsos z\xE1r\xF3jelek nyit\xF3 p\xE1r n\xE9lk\xFCl: %2.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 43
+"Line %1: opening braces that are not closed: %2." => "%1. sor: le nem z\xE1rt nyit\xF3 kapcsos z\xE1r\xF3jelek: %2.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 44
+"Line %1: this condition would read differently after saving. Check that it stands on its own lines and is not inside another expression." => "%1. sor: ez a felt\xE9tel ment\xE9s ut\xE1n m\xE1sk\xE9pp \xE9rtelmez\xF5dne. Ellen\xF5rizze, hogy k\xFCl\xF6n sorokban \xE1ll-e, \xE9s nincs-e egy m\xE1sik kifejez\xE9sen bel\xFCl.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 45
+"Line %1: a parameter of this condition would read differently after saving. Check that it does not end with # and holds no command with unquoted output (_, dequote, mlx_view)." => "%1. sor: ennek a felt\xE9telnek egy param\xE9tere ment\xE9s ut\xE1n m\xE1sk\xE9pp \xE9rtelmez\xF5dne. Ellen\xF5rizze, hogy nem v\xE9gz\xF5dik-e #-re, \xE9s nem tartalmaz-e olyan parancsot, amelynek kimenete nincs escape-elve (_, dequote, mlx_view).", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 46
+"The conditions editor is not available" => "A felt\xE9telszerkeszt\xF5 nem \xE9rhet\xF5 el", // ai 2026-12
+
 // src/Widget/ChbWidget.php, row 80
 "Check Box" => "Jel\xF6l\xF5n\xE9gyzet", // ai 2026-06
 
-// src/Widget/CodWidget.php, row 26
+// src/Widget/CodWidget.php, row 29
 "Code editor" => "K\xF3dszerkeszt\xF5", // ai 2026-06
 
 // src/Widget/EdtWidget.php, row 23

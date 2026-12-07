@@ -506,7 +506,7 @@ return [
 // admin/se_fields.php, row 384
 // admin/se_statistics.php, row 82
 // admin/se_views.php, row 175
-// include/formutil.php, row 1479, 1482, 2071
+// include/formutil.php, row 1481, 1484, 2073
 // src/Widget/FilWidget.php, row 157, 243
 // src/Widget/FldWidget.php, row 156
 "Show" => "Megjelenítés", // ai 2026-06
@@ -824,7 +824,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1179
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "Rovatok", // ai 2026-06
 
@@ -1049,7 +1049,7 @@ return [
 // include/exporter.class.php, row 550
 // include/itemfunc.php, row 383
 // include/menu.php, row 135
-// include/searchlib.php, row 230
+// include/searchlib.php, row 232
 // src/Isds/SliceRules.php, row 176
 "Fields" => "Mezők", // ai 2026-06
 
@@ -1092,13 +1092,13 @@ return [
 // admin/aafinder.php, row 528
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 576
-// include/searchlib.php, row 50, 51, 186, 195
+// include/searchlib.php, row 52, 53, 188, 197
 "contains" => "tartalmazza", // ai 2026-06
 
 // admin/aafinder.php, row 529
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 584
-// include/searchlib.php, row 159, 186, 195
+// include/searchlib.php, row 161, 188, 197
 "is" => "egyenlő", // ai 2026-06
 
 // admin/aafinder.php, row 530
@@ -1133,7 +1133,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10428, 10507
+// include/stringexpand.php, row 10471, 10550
 "Send" => "Küldés", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1192,7 +1192,7 @@ return [
 // admin/sliceexp_text.php, row 365
 // include/field.class.php, row 1478, 1482
 // include/form.class.php, row 211
-// include/searchlib.php, row 503
+// include/searchlib.php, row 505
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
@@ -1243,6 +1243,7 @@ return [
 // include/stringexpand.php, row 99
 // src/Import/DetailPage.php, row 1896, 2037
 // src/Optimize/CheckImports.php, row 249, 251
+// src/Widget/BranchingMarkup.php, row 27
 "Code" => "Kód", // ai 2026-06
 
 // admin/console.php, row 71
@@ -1312,7 +1313,7 @@ return [
 
 // admin/discedit.php, row 169
 // admin/discedit2.php, row 170
-// include/searchlib.php, row 151
+// include/searchlib.php, row 153
 // src/Widget/DteWidget.php, row 36
 "Date" => "Dátum", // ai 2026-06
 
@@ -1321,6 +1322,7 @@ return [
 // admin/se_views.php, row 161
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
+// src/Widget/BranchingMarkup.php, row 38
 "Actions" => "Műveletek", // ai 2026-06
 
 // admin/discedit.php, row 176
@@ -1333,7 +1335,7 @@ return [
 // admin/um_uedit.php, row 284
 // include/field.class.php, row 777
 // include/filedit.php, row 113
-// include/formutil.php, row 1828, 3440
+// include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
 // include/statestore.php, row 1208
@@ -1356,7 +1358,7 @@ return [
 // admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
 // include/field.class.php, row 781
-// include/formutil.php, row 1839, 1976
+// include/formutil.php, row 1841, 1978
 // include/menu_util.php, row 66
 // include/profile.php, row 70
 // include/searchbar.class.php, row 1126
@@ -1364,6 +1366,7 @@ return [
 // src/Manageraction/Import_Delete.php, row 25
 // src/Manageraction/Object_Delete.php, row 26
 // src/Manageraction/Table_Row_Delete.php, row 23
+// src/Widget/BranchingMarkup.php, row 34
 // src/Widget/FilWidget.php, row 211
 "Delete" => "Törlés", // ai 2026-06
 
@@ -1652,7 +1655,7 @@ return [
 // admin/se_admin.php, row 101
 // admin/se_compact.php, row 128
 // admin/se_fulltext.php, row 107
-// admin/se_view.php, row 175, 421
+// admin/se_view.php, row 176, 422
 "Can't change slice settings" => "Nem módosíthatja a rovat beállításait", // ai 2026-06
 
 // admin/se_admin.php, row 113
@@ -1706,7 +1709,7 @@ return [
 // admin/se_admin.php, row 241
 // admin/se_compact.php, row 269
 // admin/se_fulltext.php, row 232
-// admin/se_view.php, row 701
+// admin/se_view.php, row 703
 "Use these aliases for database fields" => "Az adatbázismezőkhöz ezeket az aliasokat használja", // ai 2026-06
 
 // admin/se_compact.php, row 84
@@ -1760,22 +1763,22 @@ return [
 
 // admin/se_compact.php, row 242
 // admin/se_profile.php, row 125
-// admin/se_view.php, row 193, 194, 245
+// admin/se_view.php, row 194, 195, 246
 "Ascending" => "Növekvő", // ai 2026-06
 
 // admin/se_compact.php, row 243
 // admin/se_profile.php, row 125
-// admin/se_view.php, row 193, 194, 245
+// admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 504
+// include/searchlib.php, row 506
 "Descending" => "Csökkenő", // ai 2026-06
 
 // admin/se_compact.php, row 244
-// admin/se_view.php, row 194
+// admin/se_view.php, row 195
 "Ascending by Priority" => "Növekvő, prioritás szerint", // ai 2026-06
 
 // admin/se_compact.php, row 245
-// admin/se_view.php, row 194
+// admin/se_view.php, row 195
 "Descending by Priority" => "Csökkenő, prioritás szerint", // ai 2026-06
 
 // admin/se_compact.php, row 248
@@ -1820,7 +1823,7 @@ return [
 // admin/se_showif.php, row 133
 // include/constants.php, row 453
 // include/constedit.php, row 76
-// include/searchlib.php, row 234
+// include/searchlib.php, row 236
 // src/Central/FindingText.php, row 94, 98
 // src/Import/MappingEditor.php, row 592
 // src/Search/ConditionsInput.php, row 36, 64
@@ -1986,7 +1989,7 @@ return [
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
-// include/searchlib.php, row 136
+// include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
 "Text" => "Szöveg", // ai 2026-06
@@ -2145,10 +2148,10 @@ return [
 "Import: %1" => "Import: %1", // ai 2026-10
 
 // admin/se_dataimports.php, row 71
-"Saved imports" => "",
+"Saved imports" => "Mentett importálások", // ai 2026-12
 
 // admin/se_dataimports.php, row 76
-"An import brings items from another source into this slice. A saved import remembers where the data come from and which fields they fill, so you start it again without setting it up. Each start is one run; the detail of an import shows all its runs and how they went." => "",
+"An import brings items from another source into this slice. A saved import remembers where the data come from and which fields they fill, so you start it again without setting it up. Each start is one run; the detail of an import shows all its runs and how they went." => "Az importálás más forrásból hoz cikkeket ebbe a rovatba. A mentett importálás megjegyzi, honnan származnak az adatok és mely mezőket töltik ki, így beállítás nélkül újra elindíthatja. Minden indítás egy futtatás; az importálás részletei megmutatják az összes futtatását és azok eredményét.", // ai 2026-12
 
 // admin/se_dataimports.php, row 89
 // src/Import/DetailPage.php, row 1169
@@ -2257,7 +2260,8 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1173
+// include/searchlib.php, row 1175
+// src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "Feltételek", // ai 2026-06
 
 // admin/se_export.php, row 167
@@ -2265,9 +2269,9 @@ return [
 "conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "a feltételek \"d-...\" vagy \"conds[]\" formában adhatók meg - például:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (az alapértelmezett operátor itt a RLIKE!)", // ai 2026-06
 
 // admin/se_export.php, row 168
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1177
 "Sort" => "Rendezés", // ai 2026-06
 
 // admin/se_export.php, row 168
@@ -2386,7 +2390,7 @@ return [
 // admin/um_gedit.php, row 297
 // admin/um_uedit.php, row 419
 // central/include/actionapps.class.php, row 279
-// include/formutil.php, row 206, 2998
+// include/formutil.php, row 207, 3010
 // modules/jump/modedit.php, row 193
 // src/Import/DetailCatalog.php, row 180
 "Update" => "Frissítés", // ai 2026-06
@@ -2569,11 +2573,11 @@ return [
 "WARNING: Do not change this setting if you are not sure what you're doing!" => "FIGYELEM: Ne módosítsa ezt a beállítást, ha nem biztos abban, hogy mit csinál!", // ai 2026-06
 
 // admin/se_inputform.php, row 393
-// include/formutil.php, row 207
+// include/formutil.php, row 208
 "Update & Edit" => "Frissítés és szerkesztés", // ai 2026-06
 
 // admin/se_inputform.php, row 394
-// admin/se_view.php, row 560
+// admin/se_view.php, row 561
 // include/slice.class.php, row 1621
 "Show History" => "Előzmények megjelenítése", // ai 2026-06
 
@@ -2619,14 +2623,14 @@ return [
 "Stored in <em>item</em> table - it is not possible to change store method" => "Az <em>item</em> táblában tárolva - a tárolási mód nem módosítható", // ai 2026-06
 
 // admin/se_inputform.php, row 466, 467
-// include/searchlib.php, row 147
+// include/searchlib.php, row 149
 // src/Central/FindingText.php, row 176, 186
 "Number" => "Szám", // ai 2026-06
 
 // admin/se_inputform.php, row 475
 // admin/sliceimp.php, row 437
 // include/form.class.php, row 474, 476
-// include/formutil.php, row 225, 3008
+// include/formutil.php, row 226, 3020
 "Insert" => "Beszúrás", // ai 2026-06
 
 // admin/se_inputform.php, row 478
@@ -3117,7 +3121,7 @@ return [
 "Rule" => "Szabály", // ai 2026-06
 
 // admin/se_profile.php, row 224
-// include/formutil.php, row 1274
+// include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
 // include/widget.class.php, row 664
 // src/Import/MappingEditor.php, row 759
@@ -3253,12 +3257,12 @@ return [
 "The form has expired. Close it and open it again." => "Az űrlap lejárt. Zárja be, és nyissa meg újra.", // ai 2026-11
 
 // admin/se_showif.php, row 116
-// include/searchlib.php, row 159, 186, 195
+// include/searchlib.php, row 161, 188, 197
 "is not" => "nem egyenlő", // ai 2026-06
 
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 580
-// include/searchlib.php, row 53, 56, 186, 195
+// include/searchlib.php, row 55, 58, 188, 197
 "begins with" => "ezzel kezdődik", // ai 2026-06
 
 // admin/se_showif.php, row 116
@@ -3319,7 +3323,7 @@ return [
 "Save the changes to this condition. They apply to every field that uses it." => "Menti a feltétel módosításait. Ezek minden olyan mezőre vonatkoznak, amely a feltételt használja.", // ai 2026-11
 
 // admin/se_showif.php, row 186
-// admin/se_view.php, row 561
+// admin/se_view.php, row 562
 "Save as new" => "Mentés újként", // ai 2026-06
 
 // admin/se_showif.php, row 186
@@ -3332,7 +3336,7 @@ return [
 "Delete the condition? The fields that use it will be shown always." => "Biztosan törli a feltételt? Az azt használó mezők ezután mindig megjelennek.", // ai 2026-11
 
 // admin/se_showif.php, row 191
-// include/formutil.php, row 223, 228, 3021, 3025
+// include/formutil.php, row 224, 229, 3033, 3037
 // include/searchbar.class.php, row 771
 // src/Widget/LupWidget.php, row 118
 "Cancel" => "Mégse", // ai 2026-06
@@ -3453,106 +3457,106 @@ return [
 // admin/se_view.php, row 158
 "Alerts Selection" => "Értesítések - kiválasztás", // ai 2026-06
 
-// admin/se_view.php, row 161
+// admin/se_view.php, row 162
 "If you need more selections, use 'Update' and on next Edit two empty boxes appear." => "Ha több kiválasztásra van szüksége, használja a 'Frissítés' gombot, és a következő szerkesztéskor két üres mező jelenik meg.", // ai 2026-06
 
-// admin/se_view.php, row 204
+// admin/se_view.php, row 205
 "For groups by the whole value of a field, ascending or descending. An item with more values of the field is then listed in each of its groups." => "Mező teljes értéke szerinti csoportosításhoz, növekvő vagy csökkenő sorrendben. Ha a cikkben a mezőnek több értéke van, a cikk mindegyik csoportjában megjelenik.", // ai 2026-11
 
-// admin/se_view.php, row 205
+// admin/se_view.php, row 206
 "max. items in a group" => "max. cikk csoportonként", // ai 2026-11
 
-// admin/se_view.php, row 208
+// admin/se_view.php, row 209
 "grouping by an alias is slow as well - the alias is computed for all the items of the listing" => "az alias szerinti csoportosítás is lassú – az aliast a lista összes cikkére ki kell számítani", // ai 2026-11
 
-// admin/se_view.php, row 232
+// admin/se_view.php, row 233
 "Aliases (careful - slow)" => "Aliasok (vigyázat - lassú)", // ai 2026-12
 
-// admin/se_view.php, row 245
+// admin/se_view.php, row 246
 "Ascending (numeric)" => "Növekvő (numerikus)", // ai 2026-06
 
-// admin/se_view.php, row 245
+// admin/se_view.php, row 246
 "Descending (numeric)" => "Csökkenő (numerikus)", // ai 2026-06
 
-// admin/se_view.php, row 250
+// admin/se_view.php, row 251
 "you can sort items by alias instead of fields, but it is very slow (computed for all the items)" => "a cikkeket mezők helyett alias szerint is rendezheti, de ez nagyon lassú (minden cikkre kiszámítódik)", // ai 2026-06
 
-// admin/se_view.php, row 297
+// admin/se_view.php, row 298
 // src/Util/Paramwizard.php, row 175
 "more" => "több", // ai 2026-11
 
-// admin/se_view.php, row 323
+// admin/se_view.php, row 324
 // admin/se_views.php, row 54
 // src/Manageraction/View_Flag.php, row 62
 "You do not have permission to change views" => "Nincs jogosultsága a nézetek módosításához", // ai 2026-06
 
-// admin/se_view.php, row 368
+// admin/se_view.php, row 369
 "A condition was not read - its field or operator is not allowed here - so the view was not saved. The conditions are shown as they are stored." => "Egy feltételt nem sikerült beolvasni – a mezője vagy az operátora itt nem engedélyezett –, ezért a nézet nem lett mentve. A feltételek a tárolt formájukban láthatók.", // ai 2026-11
 
-// admin/se_view.php, row 425
+// admin/se_view.php, row 426
 // admin/sliceimp_xml.php, row 260
 "Can't insert into view." => "Nem lehet beszúrni a nézetbe.", // ai 2026-06
 
-// admin/se_view.php, row 440
+// admin/se_view.php, row 441
 "View successfully changed" => "A nézet sikeresen módosítva", // ai 2026-06
 
-// admin/se_view.php, row 551
+// admin/se_view.php, row 552
 // admin/se_views.php, row 104
 "Admin - design View" => "Admin - nézet szerkesztése", // ai 2026-06
 
-// admin/se_view.php, row 569
+// admin/se_view.php, row 570
 "Defined Views" => "Definiált nézetek", // ai 2026-06
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 "Grouping" => "Csoportosítás", // ai 2026-12
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/constants.php, row 909
 "Calendar" => "Naptár", // ai 2026-06
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // src/Optimize/CheckAlerts.php, row 173
 "Selection" => "Válogatás", // ai 2026-11
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/constants.php, row 660
 "Show only if" => "Csak akkor jelenjen meg, ha", // ai 2026-11
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/menu_util.php, row 637
 // src/Import/Definition.php, row 104
 // src/Import/DetailConfig.php, row 410, 562
 "Settings" => "Beállítások", // ai 2026-06
 
-// admin/se_view.php, row 594
+// admin/se_view.php, row 595
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Feltétel", // ai 2026-06
 
-// admin/se_view.php, row 644
+// admin/se_view.php, row 645
 // admin/se_views.php, row 175
 "show this view" => "nézet megjelenítése", // ai 2026-06
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 // central/installapp.php, row 1168
 // include/slice.class.php, row 2029, 2033, 2035
-// include/stringexpand.php, row 1891
+// include/stringexpand.php, row 1892
 // src/Import/DetailConfig.php, row 858
 "No" => "Nem", // ai 2026-06
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 "Accept {xpage}" => "{xpage} elfogadása", // ai 2026-06
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 "Use infinite scrolling" => "Végtelen görgetés használata", // ai 2026-06
 
-// admin/se_view.php, row 719
+// admin/se_view.php, row 721
 "To include view in your sitemodule webpage use" => "A nézet beillesztéséhez a site modul weboldalába használja", // ai 2026-06
 
-// admin/se_view.php, row 725
+// admin/se_view.php, row 727
 "See documentation" => "Lásd a dokumentációt", // ai 2026-06
 
-// admin/se_view.php, row 729
+// admin/se_view.php, row 731
 "Last from log" => "Utolsó a naplóból", // ai 2026-06
 
 // admin/se_views.php, row 71
@@ -3582,7 +3586,7 @@ return [
 "Create new view from this one" => "Új nézet létrehozása ez alapján", // ai 2026-06
 
 // admin/se_views.php, row 176, 241, 261
-// include/formutil.php, row 1825, 1832
+// include/formutil.php, row 1827, 1834
 // include/logs.php, row 1274
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
@@ -3683,7 +3687,7 @@ return [
 "Password" => "Jelszó", // ai 2026-06
 
 // admin/setup.php, row 104, 242
-// include/formutil.php, row 2251
+// include/formutil.php, row 2253
 "Retype Password" => "Jelszó még egyszer", // ai 2026-06
 
 // admin/setup.php, row 105, 244
@@ -3754,7 +3758,7 @@ return [
 // admin/sliceadd.php, row 91
 // admin/um_gedit.php, row 290
 // admin/um_uedit.php, row 409
-// include/formutil.php, row 1822
+// include/formutil.php, row 1824
 // include/mlx.php, row 375
 // include/profile.php, row 171
 // include/sliceadd.php, row 73, 87
@@ -3815,7 +3819,7 @@ return [
 "Hold bin" => "Várólista", // ai 2026-06
 
 // admin/slicedit.php, row 159
-// include/formutil.php, row 3354
+// include/formutil.php, row 3366
 // src/Central/FindingText.php, row 417
 "All items" => "Minden cikk", // ai 2026-06
 
@@ -4280,7 +4284,7 @@ return [
 "Added" => "Hozzáadva", // ai 2026-11
 
 // admin/um_passkeys.php, row 149
-// include/formutil.php, row 3346
+// include/formutil.php, row 3358
 "Last used" => "Utoljára használva", // ai 2026-06
 
 // admin/um_passkeys.php, row 149
@@ -4419,10 +4423,10 @@ return [
 "New user" => "Új felhasználó", // ai 2026-06
 
 // admin/um_uedit.php, row 361
-"May add slices and modules" => "",
+"May add slices and modules" => "Rovatokat és modulokat adhat hozzá", // ai 2026-12
 
 // admin/um_uedit.php, row 361
-"New ones are copied from a slice marked as a template or from a module the user administers, or installed as an app - from such modules or from the app store. The user becomes the administrator of the new modules." => "",
+"New ones are copied from a slice marked as a template or from a module the user administers, or installed as an app - from such modules or from the app store. The user becomes the administrator of the new modules." => "Az újak egy sablonként megjelölt rovatból vagy a felhasználó által adminisztrált modulból másolódnak, vagy alkalmazásként települnek – ilyen modulokból vagy az Alkalmazástárból. A felhasználó az új modulok adminisztrátora lesz.", // ai 2026-12
 
 // admin/um_uedit.php, row 373
 "All Writable Groups" => "Minden írható csoport", // ai 2026-06
@@ -5034,7 +5038,7 @@ return [
 "Operators" => "Operátorok", // ai 2026-10
 
 // central/installapp.php, row 1090
-// include/searchlib.php, row 232
+// include/searchlib.php, row 234
 // src/Search/ConditionsInput.php, row 36, 63
 "Operator" => "Operátor", // ai 2026-06
 
@@ -5090,7 +5094,7 @@ return [
 
 // central/installapp.php, row 1168
 // include/slice.class.php, row 2029, 2033, 2035
-// include/stringexpand.php, row 1891
+// include/stringexpand.php, row 1892
 "Yes" => "Igen", // ai 2026-06
 
 // central/installapp.php, row 1179
@@ -5476,7 +5480,7 @@ return [
 "Wrong command - %1" => "Hibás parancs – %1", // ai 2026-10
 
 // central/responder.php, row 486
-"Not repaired" => "",
+"Not repaired" => "Nincs javítva", // ai 2026-12
 
 // central/responder.php, row 839
 "Login token refused (it lives a day, and a password change ends it) - authenticate this AA again in Central" => "A bejelentkezési token elutasítva (egy napig érvényes, és jelszóváltoztatással megszűnik) – hitelesítse újra ezt az AA-t a Centralban", // ai 2026-10
@@ -6102,7 +6106,7 @@ return [
 "Edit the condition" => "Feltétel szerkesztése", // ai 2026-11
 
 // include/field.class.php, row 1229
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "a talált cikkek száma", // ai 2026-06
 
 // include/field.class.php, row 1230
@@ -6332,126 +6336,126 @@ return [
 // include/menu.php, row 148
 "Forms" => "Űrlapok", // ai 2026-06
 
-// include/formutil.php, row 209
+// include/formutil.php, row 210
 "Update & View" => "Frissítés és megtekintés", // ai 2026-06
 
-// include/formutil.php, row 216
+// include/formutil.php, row 217
 "Insert as new" => "Beszúrás újként", // ai 2026-06
 
-// include/formutil.php, row 220, 3029
+// include/formutil.php, row 221, 3041
 "Reset form" => "Űrlap visszaállítása", // ai 2026-06
 
-// include/formutil.php, row 226
+// include/formutil.php, row 227
 "Insert & Edit" => "Beszúrás és szerkesztés", // ai 2026-06
 
-// include/formutil.php, row 227
+// include/formutil.php, row 228
 "Insert & View" => "Beszúrás és megtekintés", // ai 2026-06
 
-// include/formutil.php, row 321
+// include/formutil.php, row 322
 "Part" => "Rész", // ai 2026-06
 
-// include/formutil.php, row 414
+// include/formutil.php, row 415
 "No fields defined for this slice" => "Ehhez a rovathoz nincsenek mezők definiálva", // ai 2026-06
 
-// include/formutil.php, row 967
+// include/formutil.php, row 969
 "set" => "bekapcsolva", // ai 2026-06
 
-// include/formutil.php, row 967
+// include/formutil.php, row 969
 "unset" => "kikapcsolva", // ai 2026-06
 
-// include/formutil.php, row 1097
+// include/formutil.php, row 1099
 "Unable to find tagprefix table %1" => "Nem található a(z) %1 tagprefix tábla", // ai 2026-06
 
-// include/formutil.php, row 1249
+// include/formutil.php, row 1251
 "import" => "importálás", // ai 2026-06
 
-// include/formutil.php, row 1264
+// include/formutil.php, row 1266
 // src/Widget/RichtextMarkup.php, row 83
 // src/Widget/TxtWidget.php, row 232
 "Edit in Editor" => "Szerkesztés a szerkesztőben", // ai 2026-06
 
-// include/formutil.php, row 1277
+// include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
 // include/widget.class.php, row 665
 "Plain text" => "Egyszerű szöveg", // ai 2026-06
 
-// include/formutil.php, row 1319
+// include/formutil.php, row 1321
 // include/transformation.class.php, row 693
 "Translate" => "Fordítás", // ai 2026-06
 
-// include/formutil.php, row 1832, 1836
+// include/formutil.php, row 1834, 1838
 "Enter the value" => "Adja meg az értéket", // ai 2026-06
 
-// include/formutil.php, row 1836
+// include/formutil.php, row 1838
 // include/menu.php, row 141
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Módosítás", // ai 2026-06
 
-// include/formutil.php, row 1979, 2166
+// include/formutil.php, row 1981, 2168
 // src/Widget/MchWidget.php, row 135
 // src/Widget/Widget.php, row 859
 "Selected" => "Kiválasztott", // ai 2026-06
 
-// include/formutil.php, row 2165
+// include/formutil.php, row 2167
 "Offer" => "Kínálat", // ai 2026-06
 
-// include/formutil.php, row 2230
-// include/stringexpand.php, row 11704, 11727
+// include/formutil.php, row 2232
+// include/stringexpand.php, row 11747, 11770
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
 "new" => "új", // ai 2026-06
 
-// include/formutil.php, row 2250
+// include/formutil.php, row 2252
 "Change Password" => "Jelszó módosítása", // ai 2026-06
 
-// include/formutil.php, row 2252
+// include/formutil.php, row 2254
 "Delete Password" => "Jelszó törlése", // ai 2026-06
 
-// include/formutil.php, row 2261
-// include/searchlib.php, row 61, 186, 189, 192, 195, 198
+// include/formutil.php, row 2263
+// include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
 // src/Credential/Store.php, row 53
 "not set" => "nincs beállítva", // ai 2026-06
 
-// include/formutil.php, row 3032
+// include/formutil.php, row 3044
 "Submit" => "Küldés", // ai 2026-06
 
-// include/formutil.php, row 3340
+// include/formutil.php, row 3352
 "Group Name" => "Csoport neve", // ai 2026-06
 
-// include/formutil.php, row 3341
+// include/formutil.php, row 3353
 // include/logs.php, row 761, 861, 1130
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Darabszám", // ai 2026-06
 
-// include/formutil.php, row 3342
+// include/formutil.php, row 3354
 "Created on" => "Létrehozva", // ai 2026-06
 
-// include/formutil.php, row 3343
+// include/formutil.php, row 3355
 "Created by" => "Létrehozta", // ai 2026-06
 
-// include/formutil.php, row 3344
+// include/formutil.php, row 3356
 "Last updated" => "Utoljára frissítve", // ai 2026-06
 
-// include/formutil.php, row 3345
+// include/formutil.php, row 3357
 "Updated by" => "Frissítette", // ai 2026-06
 
-// include/formutil.php, row 3353
+// include/formutil.php, row 3365
 "All active items" => "Minden aktív cikk", // ai 2026-06
 
-// include/formutil.php, row 3355
+// include/formutil.php, row 3367
 "All pending items" => "Minden időzített cikk", // ai 2026-06
 
-// include/formutil.php, row 3356
+// include/formutil.php, row 3368
 "All expired items" => "Minden lejárt cikk", // ai 2026-06
 
-// include/formutil.php, row 3357
+// include/formutil.php, row 3369
 "All items in holding bin" => "Minden cikk a várólistán", // ai 2026-06
 
-// include/formutil.php, row 3358
+// include/formutil.php, row 3370
 "All items in trash bin" => "Minden cikk a lomtárban", // ai 2026-06
 
 // include/init_page.php, row 85
@@ -6461,40 +6465,40 @@ return [
 // include/init_page.php, row 146
 "No slice found for you" => "Nem található Önhöz tartozó rovat", // ai 2026-06
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "A(z) %1 aliasa", // ai 2026-06
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "A hozzászólás tárgyának aliasa", // ai 2026-06
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "A hozzászólás szövegének aliasa", // ai 2026-06
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "A szerző nevének aliasa", // ai 2026-06
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "A szerző e-mail címének aliasa", // ai 2026-06
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "A szerző webhelye URL-címének aliasa", // ai 2026-06
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "A szerző webhelye leírásának aliasa", // ai 2026-06
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "A közzététel dátumának aliasa", // ai 2026-06
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "A szerző számítógépe IP-címének aliasa", // ai 2026-06
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "A hozzászólás kijelölésére szolgáló jelölőnégyzet aliasa", // ai 2026-06
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "A képek aliasa", // ai 2026-06
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -6502,7 +6506,7 @@ return [
    ."                             <i>Használat: </i>az űrlap kódjában<br>\n"
    ."                             <i>Példa: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">", // ai 2026-06
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -6510,7 +6514,7 @@ return [
    ."                             <i>Használat: </i>az űrlap kódjában<br>\n"
    ."                             <i>Példa: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">", // ai 2026-06
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -6518,7 +6522,7 @@ return [
    ."                             <i>Használat: </i>az űrlap kódjában<br>\n"
    ."                             <i>Példa: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">", // ai 2026-06
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -6526,7 +6530,7 @@ return [
    ."                             <i>Használat: </i>a hozzászólás index nézetének HTML-kódjában<br>\n"
    ."                             <i>Példa: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>", // ai 2026-06
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -6534,7 +6538,7 @@ return [
    ."                             <i>Használat: </i>a hozzászólás teljes szöveges nézetének HTML-kódjában<br>\n"
    ."                             <i>Példa: </i>&lt;a href=_#URLREPLY&gt;Válasz&lt;/a&gt;", // ai 2026-06
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -6542,52 +6546,52 @@ return [
    ."                             <i>Használat: </i>az űrlap kódjában<br>\n"
    ."                             <i>Példa: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">", // ai 2026-06
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Az Összes megjelenítése, Kijelöltek megjelenítése, Új hozzáadása gombok aliasa<br>\n"
    ."                             <i>Használat: </i> az alsó (Bottom) HTML-kódban", // ai 2026-06
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "A DiscussionMailList mezőben kitöltött 3. paraméter", // ai 2026-06
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "A DiscussionMailList mezőben kitöltött %1. paraméter", // ai 2026-06
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Konstans neve", // ai 2026-06
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "A konstans lefordított neve", // ai 2026-06
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Konstans értéke", // ai 2026-06
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "Konstans prioritása", // ai 2026-06
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "Konstanscsoport azonosítója", // ai 2026-06
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Kategóriaosztály (csak kategóriákhoz)", // ai 2026-06
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "Konstans száma", // ai 2026-06
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "A konstans egyedi azonosítója (32 hexadecimális karakter)", // ai 2026-06
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "A konstans egyedi rövid azonosítója (a rendszer minden konstansánál '1'-től automatikusan növelve)", // ai 2026-06
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "A konstans leírása", // ai 2026-06
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "A konstans szintje (hierarchikus konstansoknál használatos)", // ai 2026-06
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Hiba: hibás aliasfüggvény (%1) ehhez: %2", // ai 2026-06
 
 // include/item_content.php, row 1136, 1194
@@ -6955,13 +6959,13 @@ return [
 // include/itemfunc.php, row 1799
 "Wrong password or code" => "Hibás jelszó vagy kód", // ai 2026-11
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "Kiválasztott cikk", // ai 2026-06
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "Nincs kiválasztott hozzászólás", // ai 2026-06
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "pontos csoportnév", // ai 2026-06
 
 // include/locauth.php, row 134
@@ -7183,7 +7187,7 @@ return [
 "Errors" => "Hibák", // ai 2026-06
 
 // include/logs.php, row 1272
-"Started by" => "",
+"Started by" => "Indította", // ai 2026-12
 
 // include/logs.php, row 1275
 // src/Import/DetailCatalog.php, row 170
@@ -7567,7 +7571,7 @@ return [
 
 // include/modutils.php, row 254
 // include/slicedit.php, row 354
-"The module was created, but your role in it was not stored." => "",
+"The module was created, but your role in it was not stored." => "A modul létrejött, de az Ön szerepköre benne nem lett mentve.", // ai 2026-12
 
 // include/modutils.php, row 268
 "Select owner" => "Tulajdonos kiválasztása", // ai 2026-06
@@ -7679,80 +7683,80 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Szűrők kezelése", // ai 2026-06
 
-// include/searchlib.php, row 57
+// include/searchlib.php, row 59
 "LLIKE" => "",
 
-// include/searchlib.php, row 58
+// include/searchlib.php, row 60
 "XLIKE" => "",
 
-// include/searchlib.php, row 59
+// include/searchlib.php, row 61
 "BETWEEN" => "",
 
-// include/searchlib.php, row 60
+// include/searchlib.php, row 62
 "bit is set" => "bit beállítva", // ai 2026-06
 
-// include/searchlib.php, row 62, 186, 189, 192, 195, 198
+// include/searchlib.php, row 64, 188, 191, 194, 197, 200
 "is set" => "kitöltve", // ai 2026-06
 
-// include/searchlib.php, row 63, 186
+// include/searchlib.php, row 65, 188
 "is e-mail" => "e-mail cím", // ai 2026-06
 
-// include/searchlib.php, row 64, 186
+// include/searchlib.php, row 66, 188
 "not e-mail" => "nem e-mail cím", // ai 2026-06
 
-// include/searchlib.php, row 65, 186, 195
+// include/searchlib.php, row 67, 188, 197
 "match (RegExp)" => "illeszkedik (RegExp)", // ai 2026-06
 
-// include/searchlib.php, row 66, 186, 195
+// include/searchlib.php, row 68, 188, 197
 "not match (RegExp)" => "nem illeszkedik (RegExp)", // ai 2026-06
 
-// include/searchlib.php, row 130
+// include/searchlib.php, row 132
 "exact match" => "pontos egyezés", // ai 2026-11
 
-// include/searchlib.php, row 139
+// include/searchlib.php, row 141
 "ends with" => "végződik", // ai 2026-11
 
-// include/searchlib.php, row 141
+// include/searchlib.php, row 143
 "contains, as written" => "tartalmazza, pontos írásmóddal", // ai 2026-11
 
-// include/searchlib.php, row 142
+// include/searchlib.php, row 144
 "begins with, as written" => "kezdődik, pontos írásmóddal", // ai 2026-11
 
-// include/searchlib.php, row 148
+// include/searchlib.php, row 150
 "between two numbers: 1,5" => "két szám között: 1,5", // ai 2026-11
 
-// include/searchlib.php, row 149
+// include/searchlib.php, row 151
 "all the bits are set" => "minden bit be van állítva", // ai 2026-11
 
-// include/searchlib.php, row 150
+// include/searchlib.php, row 152
 "any of the bits is set" => "bármelyik bit be van állítva", // ai 2026-11
 
-// include/searchlib.php, row 154
+// include/searchlib.php, row 156
 "date as 12/31/2001 or -1 week" => "dátum, pl. 12/31/2001 vagy -1 week", // ai 2026-11
 
-// include/searchlib.php, row 155
+// include/searchlib.php, row 157
 "date as 24. 12. 2001" => "dátum, pl. 24. 12. 2001", // ai 2026-11
 
-// include/searchlib.php, row 156
+// include/searchlib.php, row 158
 "now - x [in seconds]" => "most - x [másodpercben]", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "before" => "korábban", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "not after" => "nem később", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "after" => "később", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "not before" => "nem korábban", // ai 2026-11
 
-// include/searchlib.php, row 195, 198
+// include/searchlib.php, row 197, 200
 // include/statestore.php, row 1432
 "select ..." => "válasszon ...", // ai 2026-06
 
-// include/searchlib.php, row 505
+// include/searchlib.php, row 507
 "Limit" => "Korlát", // ai 2026-06
 
 // include/slice.class.php, row 524
@@ -7780,7 +7784,7 @@ return [
 "Error: Missing Reading Password" => "Hiba: hiányzik az olvasási jelszó", // ai 2026-06
 
 // include/slice.class.php, row 1415
-"Another site of this AA already answers to the address %1." => "",
+"Another site of this AA already answers to the address %1." => "Ennek az AA-nak egy másik webhelye már válaszol a(z) %1 címen.", // ai 2026-12
 
 // include/slice.class.php, row 1611
 "Spot ID" => "Spot azonosítója", // ai 2026-06
@@ -7834,7 +7838,7 @@ return [
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - a Lejárt tároló teljes kikapcsolása ebben a rovatban (az expiry_date mező normál mezőként működik)<br>{aa-expression} - ha kiértékelése 1, kikapcsolja a lejárati dátum ellenőrzését (nézetre, rovatra, {ids...}-re) (használjon itt {if:{qss:..}, {var:..}, {server:..} kifejezést)", // ai 2026-06
 
 // include/slice.class.php, row 1996
-"An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "",
+"An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Az Alternatív URL egy teljes tartomány címe, például https://www.example.org – ez nem az: %1", // ai 2026-12
 
 // include/slice.class.php, row 2016
 "Slice with translations" => "Fordításokat tartalmazó rovat", // ai 2026-06
@@ -8028,7 +8032,7 @@ return [
 "Module not found." => "A modul nem található.", // ai 2026-06
 
 // include/slicedit.php, row 159
-"You may copy only a slice marked as a template or one you administer." => "",
+"You may copy only a slice marked as a template or one you administer." => "Csak sablonként megjelölt rovatot vagy olyat másolhat, amelyet Ön adminisztrál.", // ai 2026-12
 
 // include/slicedit.php, row 169
 "The settings and the other fields of this page were not saved." => "Az oldal beállításai és többi mezője nem lett mentve.", // ai 2026-10
@@ -8069,114 +8073,114 @@ return [
 // include/stringexpand.php, row 101
 "Usage example" => "Használati példa", // ai 2026-06
 
-// include/stringexpand.php, row 941
+// include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Jabber online állapotjelző", // ai 2026-06
 
-// include/stringexpand.php, row 5574
+// include/stringexpand.php, row 5609
 "save changes" => "változtatások mentése", // ai 2026-06
 
-// include/stringexpand.php, row 5793
+// include/stringexpand.php, row 5828
 "No item ID" => "Nincs cikkazonosító", // ai 2026-06
 
-// include/stringexpand.php, row 5800
+// include/stringexpand.php, row 5835
 "No transformations" => "Nincsenek transzformációk", // ai 2026-06
 
-// include/stringexpand.php, row 5814
+// include/stringexpand.php, row 5849
 "No slice for item" => "Nincs rovat a cikkhez", // ai 2026-06
 
-// include/stringexpand.php, row 5815
+// include/stringexpand.php, row 5850
 "No current slice(s)" => "Nincs aktuális rovat", // ai 2026-06
 
-// include/stringexpand.php, row 5816
+// include/stringexpand.php, row 5851
 "Item slice is not in list of allowed slices" => "A cikk rovata nem szerepel az engedélyezett rovatok listáján", // ai 2026-06
 
-// include/stringexpand.php, row 5821
+// include/stringexpand.php, row 5856
 "No permit_anonymous_edit permission for the slice" => "Nincs permit_anonymous_edit jogosultság a rovathoz", // ai 2026-06
 
-// include/stringexpand.php, row 6216
+// include/stringexpand.php, row 6251
 "No dictionaries specified for {dictionary}" => "Nincs szótár megadva a {dictionary} számára", // ai 2026-06
 
-// include/stringexpand.php, row 6346
+// include/stringexpand.php, row 6381
 "No module for dictionary slice" => "Nincs modul a szótárrovathoz", // ai 2026-06
 
-// include/stringexpand.php, row 8315
+// include/stringexpand.php, row 8347
 "version" => "verzió", // ai 2026-06
 
-// include/stringexpand.php, row 8507
+// include/stringexpand.php, row 8540
 "show" => "megjelenítés", // ai 2026-06
 
-// include/stringexpand.php, row 8508
+// include/stringexpand.php, row 8541
 "hide" => "elrejtés", // ai 2026-06
 
-// include/stringexpand.php, row 8509
+// include/stringexpand.php, row 8542
 "loading" => "betöltés", // ai 2026-06
 
-// include/stringexpand.php, row 9672
+// include/stringexpand.php, row 9705
 "E-mail confirmed." => "E-mail megerősítve.", // ai 2026-06
 
-// include/stringexpand.php, row 9682
+// include/stringexpand.php, row 9715
 "E-mail unsubscribed" => "E-mail leiratkoztatva", // ai 2026-06
 
-// include/stringexpand.php, row 10423
+// include/stringexpand.php, row 10466
 "Forgot your password? Fill in your email." => "Elfelejtette jelszavát? Adja meg e-mail-címét.", // ai 2026-06
 
-// include/stringexpand.php, row 10425
+// include/stringexpand.php, row 10468
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10443, 10447
+// include/stringexpand.php, row 10486, 10490
 "Unable to find user - please check if it has been misspelled." => "A felhasználó nem található – ellenőrizze, nem írta-e el.", // ai 2026-06
 
-// include/stringexpand.php, row 10461
+// include/stringexpand.php, row 10504
 "Password link" => "Jelszó-hivatkozás", // ai 2026-06
 
-// include/stringexpand.php, row 10462
+// include/stringexpand.php, row 10505
 "Password change url parameter" => "Jelszóváltoztatási URL-paraméter", // ai 2026-06
 
-// include/stringexpand.php, row 10474
+// include/stringexpand.php, row 10517
 "Password change" => "Jelszóváltoztatás", // ai 2026-06
 
-// include/stringexpand.php, row 10475
+// include/stringexpand.php, row 10518
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "A jelszó megváltoztatásához keresse fel a következő címet:<br>%1<br>A változtatás két órán belül lehetséges – utána a kulcs lejár, és újat kell kérnie.", // ai 2026-06
 
-// include/stringexpand.php, row 10484
+// include/stringexpand.php, row 10527
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "A jelszóváltoztatáshoz szükséges kulcsot tartalmazó e-mailt elküldtük a következő címre: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10495, 10524
+// include/stringexpand.php, row 10538, 10567
 "Bad or expired key." => "Hibás vagy lejárt kulcs.", // ai 2026-06
 
-// include/stringexpand.php, row 10500
+// include/stringexpand.php, row 10543
 "Fill in the new password" => "Adja meg az új jelszót", // ai 2026-06
 
-// include/stringexpand.php, row 10502
+// include/stringexpand.php, row 10545
 "New password" => "Új jelszó", // ai 2026-06
 
-// include/stringexpand.php, row 10503
+// include/stringexpand.php, row 10546
 "Retype New Password" => "Új jelszó még egyszer", // ai 2026-06
 
-// include/stringexpand.php, row 10527
+// include/stringexpand.php, row 10570
 "Passwords do not match - please try again." => "A jelszavak nem egyeznek – próbálja újra.", // ai 2026-06
 
-// include/stringexpand.php, row 10530
+// include/stringexpand.php, row 10573
 "The password must be at least 6 characters long." => "A jelszónak legalább 6 karakter hosszúnak kell lennie.", // ai 2026-06
 
-// include/stringexpand.php, row 10536
+// include/stringexpand.php, row 10579
 "Password changed." => "A jelszó megváltozott.", // ai 2026-06
 
-// include/stringexpand.php, row 10538
+// include/stringexpand.php, row 10581
 "An error occurred during password change - please contact: %1." => "Hiba történt a jelszóváltoztatás során – kérjük, forduljon a következőhöz: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11701, 11724
+// include/stringexpand.php, row 11744, 11767
 "Are you sure you want to permanently DELETE this record?" => "Biztosan VÉGLEGESEN törli ezt a rekordot?", // ai 2026-06
 
-// include/stringexpand.php, row 11707, 11710, 11730, 11733
+// include/stringexpand.php, row 11750, 11753, 11773, 11776
 // src/Widget/RimWidget.php, row 270
 "edit" => "szerkesztés", // ai 2026-06
 
-// include/stringexpand.php, row 11713, 11736
+// include/stringexpand.php, row 11756, 11779
 "back" => "vissza", // ai 2026-06
 
-// include/stringexpand.php, row 11716, 11739
+// include/stringexpand.php, row 11759, 11782
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "húzza ide a fájlokat, vagy kattintson a feltöltéshez", // ai 2026-06
 
@@ -8416,6 +8420,7 @@ return [
 
 // include/widget.class.php, row 180
 // src/Central/FindingText.php, row 474
+// src/Widget/BranchingMarkup.php, row 37
 "name" => "név", // ai 2026-06
 
 // include/widget.class.php, row 181
@@ -10133,56 +10138,56 @@ return [
 "Key looks in" => "Kulcs keresési helye", // ai 2026-12
 
 // src/Import/Definition.php, row 114
-"Item id column" => "",
+"Item id column" => "Cikkazonosító oszlopa", // ai 2026-12
 
 // src/Import/Definition.php, row 115
 // src/Import/DetailConfig.php, row 857
-"Update mode" => "",
+"Update mode" => "Frissítési mód", // ai 2026-12
 
 // src/Import/Definition.php, row 116
 // src/Import/DetailConfig.php, row 858
 // src/Import/MappingEditor.php, row 912, 929
-"Silently" => "",
+"Silently" => "Csendben", // ai 2026-12
 
 // src/Import/Definition.php, row 117
-"Waiting file" => "",
+"Waiting file" => "Várakozó fájl", // ai 2026-12
 
 // src/Import/Definition.php, row 149
 "The slice has no import yet." => "A rovatnak még nincs importja.", // ai 2026-10
 
 // src/Import/Definition.php, row 155, 185
-"Where the data come from" => "",
+"Where the data come from" => "Adatforrás", // ai 2026-12
 
 // src/Import/Definition.php, row 155, 187
 // src/Import/DetailPage.php, row 910, 918
 "Runs" => "Futtatások", // ai 2026-10
 
 // src/Import/Definition.php, row 155, 188
-"Starts" => "",
+"Starts" => "Indítás", // ai 2026-12
 
 // src/Import/Definition.php, row 184
-"into the slice %1" => "",
+"into the slice %1" => "a(z) %1 rovatba", // ai 2026-12
 
 // src/Import/Definition.php, row 212
-"When a file is uploaded" => "",
+"When a file is uploaded" => "Fájl feltöltésekor", // ai 2026-12
 
 // src/Import/Definition.php, row 214
 // src/Import/DetailPage.php, row 801
-"Upload a file" => "",
+"Upload a file" => "Fájl feltöltése", // ai 2026-12
 
 // src/Import/Definition.php, row 225
 // src/Import/DetailConfig.php, row 375
 // src/Import/DetailPage.php, row 778
-"This source is not available." => "",
+"This source is not available." => "Ez a forrás nem érhető el.", // ai 2026-12
 
 // src/Import/Definition.php, row 228
-"you upload the file; each upload is imported" => "",
+"you upload the file; each upload is imported" => "a fájlt Ön tölti fel; minden feltöltés importálásra kerül", // ai 2026-12
 
 // src/Import/Definition.php, row 228
-"read again at every run" => "",
+"read again at every run" => "minden futtatáskor újraolvasva", // ai 2026-12
 
 // src/Import/Definition.php, row 236
-"Resolve it in the detail" => "",
+"Resolve it in the detail" => "Megoldás a részletekben", // ai 2026-12
 
 // src/Import/Definition.php, row 435
 "Runs only by hand." => "Csak kézzel indul.", // ai 2026-10
@@ -10204,7 +10209,7 @@ return [
 "The import needs a name." => "Az importnak nevet kell adni.", // ai 2026-10
 
 // src/Import/Definition.php, row 557
-"The name of an import may not contain an emoji or another character outside the basic set." => "",
+"The name of an import may not contain an emoji or another character outside the basic set." => "Az importálás neve nem tartalmazhat emojit vagy más, az alapkészleten kívüli karaktert.", // ai 2026-12
 
 // src/Import/Definition.php, row 561
 "The name of an import may not contain a colon (:) or look like an id." => "Az import neve nem tartalmazhat kettőspontot (:), és nem nézhet ki azonosítónak.", // ai 2026-10
@@ -10228,10 +10233,10 @@ return [
 "Only a superadmin may add or change an import from this source." => "Ebből a forrásból csak szuperadminisztrátor vehet fel vagy módosíthat importálást.", // ai 2026-12
 
 // src/Import/Definition.php, row 585
-"The mapping has an expression (a validation and a filter are expressions too). Only a user who manages the feeding of the slice may write expressions or change an import whose mapping has them." => "",
+"The mapping has an expression (a validation and a filter are expressions too). Only a user who manages the feeding of the slice may write expressions or change an import whose mapping has them." => "A megfeleltetés kifejezést tartalmaz (az érvényesítés és a szűrő is kifejezés). Kifejezést írni, illetve olyan importálást módosítani, amelynek megfeleltetése kifejezést tartalmaz, csak a rovat tartalomcseréjét kezelő felhasználó jogosult.", // ai 2026-12
 
 // src/Import/Definition.php, row 586
-"The mapping imports the passwords of readers. Only a user who manages the feeding of the slice may change or run such an import." => "",
+"The mapping imports the passwords of readers. Only a user who manages the feeding of the slice may change or run such an import." => "A megfeleltetés olvasók jelszavait importálja. Ilyen importálást csak a rovat tartalomcseréjét kezelő felhasználó módosíthat vagy futtathat.", // ai 2026-12
 
 // src/Import/Definition.php, row 587
 "The import was not saved - it is not an import of this slice." => "Az import nem lett mentve – nem ennek a rovatnak az importja.", // ai 2026-10
@@ -10244,7 +10249,7 @@ return [
 "The import source did not give its mapping." => "Az import forrása nem adta meg a megfeleltetését.", // ai 2026-12
 
 // src/Import/Definition.php, row 590
-"The mapping of this import is set on this tab; its source gives none to reset it from." => "",
+"The mapping of this import is set on this tab; its source gives none to reset it from." => "Ennek az importálásnak a megfeleltetése ezen a lapon állítható be; a forrása nem ad olyat, amelyből visszaállítható lenne.", // ai 2026-12
 
 // src/Import/Definition.php, row 591
 "The mapping of the import does not fit the slice." => "Az import megfeleltetése nem illik a rovathoz.", // ai 2026-12
@@ -10267,7 +10272,7 @@ return [
 "The settings of the import changed meanwhile. Reload the page and set them again." => "Az import beállításai időközben megváltoztak. Töltse be újra az oldalt, és állítsa be őket ismét.", // ai 2026-10
 
 // src/Import/Definition.php, row 595
-"The stored mapping of the import cannot be read. Reset it on the tab Mapping to fields." => "",
+"The stored mapping of the import cannot be read. Reset it on the tab Mapping to fields." => "Az importálás tárolt megfeleltetése nem olvasható. Állítsa vissza a „Mezők megfeleltetése” lapon.", // ai 2026-12
 
 // src/Import/Definition.php, row 597
 "The import source refused these settings." => "Az import forrása elutasította ezeket a beállításokat.", // ai 2026-10
@@ -10369,7 +10374,7 @@ return [
 "The form did not arrive whole, so nothing was saved. The server takes at most %1 inputs of a form (max_input_vars of PHP), and a mapping of many rows has more - then the administrator of the server has to raise the limit. Otherwise reload the page and try again." => "Az űrlap nem érkezett meg teljes egészében, ezért semmi sem lett mentve. A szerver egy űrlapból legfeljebb %1 mezőt fogad (a PHP max_input_vars beállítása), egy sok soros megfeleltetésnek pedig ennél több lehet - ilyenkor a szerver rendszergazdájának kell megemelnie a korlátot. Egyébként töltse újra az oldalt, és próbálja újra.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 110
-"The stored mapping cannot be read. Reset it with the button below." => "",
+"The stored mapping cannot be read. Reset it with the button below." => "A tárolt megfeleltetés nem olvasható. Állítsa vissza az alábbi gombbal.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 111
 "The form sent something it does not offer, so nothing was saved. Reload the page and try again." => "Az űrlap olyasmit küldött, amit nem kínál fel, ezért semmi sem lett mentve. Töltse újra az oldalt, és próbálja újra.", // ai 2026-12
@@ -10402,16 +10407,16 @@ return [
 "A value of field %1" => "A(z) %1 mező egyik értéke", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 285
-"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again." => "",
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again." => "A megfeleltetés már olyan, amilyet a forrás ad, ezért csak a kézi szerkesztést jelző megjelölése lett eltávolítva: a forrás új beállításai ismét módosítják.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 286
-"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped." => "",
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped." => "A megfeleltetés már olyan, amilyet a forrás ad, ezért csak a kézi szerkesztést jelző megjelölése lett eltávolítva.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 287
-"The mapping is empty again: set on this tab what fills the fields and which of them are the key." => "",
+"The mapping is empty again: set on this tab what fills the fields and which of them are the key." => "A megfeleltetés ismét üres: ezen a lapon állítsa be, mi tölti ki a mezőket, és melyek közülük a kulcs.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 288
-"The mapping is set again from the source. The next run reads the whole source again." => "",
+"The mapping is set again from the source. The next run reads the whole source again." => "A megfeleltetés újra a forrás szerint lett beállítva. A következő futtatás ismét a teljes forrást olvassa be.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 290
 "The mapping is the same as the source gives - nothing changed." => "A megfeleltetés megegyezik azzal, amit a forrás ad – semmi sem változott.", // ai 2026-10
@@ -10420,32 +10425,32 @@ return [
 "The mapping was not reset:" => "A megfeleltetés nem lett visszaállítva:", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 294
-"The mapping is saved. The next run reads the whole source again." => "",
+"The mapping is saved. The next run reads the whole source again." => "A megfeleltetés mentve. A következő futtatás ismét a teljes forrást olvassa be.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 295
-"The mapping is saved. New settings of the source no longer change it. The next run reads the whole source again." => "",
+"The mapping is saved. New settings of the source no longer change it. The next run reads the whole source again." => "A megfeleltetés mentve. A forrás új beállításai már nem módosítják. A következő futtatás ismét a teljes forrást olvassa be.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 296
 "The mapping is the same as stored - nothing changed." => "A megfeleltetés megegyezik a tárolttal - semmi sem változott.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 300
-"The settings are saved; the mapping edited by hand stays as it is." => "",
+"The settings are saved; the mapping edited by hand stays as it is." => "A beállítások mentve; a kézzel szerkesztett megfeleltetés változatlan marad.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 301
 // src/Isds/Registry/Page.php, row 325
 "The settings are saved." => "A beállítások elmentve.", // ai 2026-11
 
 // src/Import/DetailConfig.php, row 302
-"The source is changed and the mapping is empty: set it on the tab Mapping to fields." => "",
+"The source is changed and the mapping is empty: set it on the tab Mapping to fields." => "A forrás megváltozott, és a megfeleltetés üres: állítsa be a „Mezők megfeleltetése” lapon.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 303
-"The settings are saved and the mapping is set again from the source." => "",
+"The settings are saved and the mapping is set again from the source." => "A beállítások mentve, és a megfeleltetés újra a forrás szerint lett beállítva.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 305
-"The run that was open is ended." => "",
+"The run that was open is ended." => "A nyitott futtatás le lett zárva.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 306
-"The next run reads the whole source again." => "",
+"The next run reads the whole source again." => "A következő futtatás ismét a teljes forrást olvassa be.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 307
 "The settings are the same as stored - nothing changed." => "A beállítások megegyeznek a tároltakkal – semmi sem változott.", // ai 2026-10
@@ -10458,25 +10463,25 @@ return [
 "Choose a source." => "Válasszon forrást.", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 311
-"The name is saved." => "",
+"The name is saved." => "A név mentve.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 312
-"A planned task of the slice calls the import by its old name \"%1\" and no longer starts it. Put the new name into the task, or give the import its old name back." => "",
+"A planned task of the slice calls the import by its old name \"%1\" and no longer starts it. Put the new name into the task, or give the import its old name back." => "A rovat egyik ütemezett feladata a régi „%1” néven hívja az importálást, ezért már nem indítja el. Írja be az új nevet a feladatba, vagy adja vissza az importálásnak a régi nevét.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 313
-"The name is the same as stored - nothing changed." => "",
+"The name is the same as stored - nothing changed." => "A név megegyezik a tárolttal – nem változott semmi.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 314
-"Planned starts are switched on." => "",
+"Planned starts are switched on." => "Az ütemezett indítás bekapcsolva.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 314
-"Planned starts are switched off. By hand the import starts as before." => "",
+"Planned starts are switched off. By hand the import starts as before." => "Az ütemezett indítás kikapcsolva. Kézzel az importálás ugyanúgy indítható, mint eddig.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 315
-"The import was not saved: it changed meanwhile. The page shows it as it is now - set it again." => "",
+"The import was not saved: it changed meanwhile. The page shows it as it is now - set it again." => "Az importálás nem lett mentve: időközben megváltozott. Az oldal a jelenlegi állapotát mutatja – állítsa be újra.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 316
-"The import was not saved:" => "",
+"The import was not saved:" => "Az importálás nem lett mentve:", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 327
 "The form did not say which mapping it was made from, so nothing was saved. Check it and save again." => "Az űrlap nem jelezte, melyik megfeleltetésből készült, ezért semmi sem lett mentve. Ellenőrizze, és mentse újra.", // ai 2026-12
@@ -10491,22 +10496,22 @@ return [
 "The form keeps what you sent." => "Az űrlap megőrizte, amit elküldött.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 346
-"Planned starts still run with the stored settings; to run the import by hand, change them on the tab %1." => "",
+"Planned starts still run with the stored settings; to run the import by hand, change them on the tab %1." => "Az ütemezett indítások továbbra is a tárolt beállításokkal futnak; az importálás kézi futtatásához módosítsa őket a(z) %1 lapon.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 348
-"Change the settings or the source on the tab %1." => "",
+"Change the settings or the source on the tab %1." => "Módosítsa a beállításokat vagy a forrást a(z) %1 lapon.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 366
-"Where the import takes the data from" => "",
+"Where the import takes the data from" => "Honnan veszi az importálás az adatokat", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 384, 397
-"Kind of source" => "",
+"Kind of source" => "Forrás típusa", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 388
 "(current)" => "(jelenlegi)", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 397
-"Change the kind of source" => "",
+"Change the kind of source" => "Forrás típusának módosítása", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 400
 "Show its settings" => "Beállításainak megjelenítése", // ai 2026-10
@@ -10515,7 +10520,7 @@ return [
 "Keep the current source" => "Jelenlegi forrás megtartása", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 410
-"This source is not available, so its settings cannot be shown. Choose another kind of source above." => "",
+"This source is not available, so its settings cannot be shown. Choose another kind of source above." => "Ez a forrás nem érhető el, ezért a beállításai nem jeleníthetők meg. Válasszon fent másik forrástípust.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 418
 "The stored settings cannot be read; saving the form stores them again." => "A tárolt beállítások nem olvashatók; az űrlap mentése újra eltárolja őket.", // ai 2026-10
@@ -10524,66 +10529,66 @@ return [
 "The source did not describe its settings, so they cannot be changed now." => "A forrás nem írta le a beállításait, ezért most nem módosíthatók.", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 436
-"You are changing the source from %1 to %2. Saving empties the mapping: the new source gives none, it is set on the tab Mapping to fields." => "",
+"You are changing the source from %1 to %2. Saving empties the mapping: the new source gives none, it is set on the tab Mapping to fields." => "A forrást módosítja – eddig: %1, új: %2. A mentés kiüríti a megfeleltetést: az új forrás nem ad ilyet, a „Mezők megfeleltetése” lapon kell beállítani.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 436
-"You are changing the source from %1 to %2." => "",
+"You are changing the source from %1 to %2." => "A forrást módosítja – eddig: %1, új: %2.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 437
-"Change the source? The mapping is emptied." => "",
+"Change the source? The mapping is emptied." => "Módosítja a forrást? A megfeleltetés kiürül.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 438, 442
 "Change the source and save" => "Forrás módosítása és mentés", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 440
-"You are changing the source from %1 to %2. Saving takes the mapping from the new source." => "",
+"You are changing the source from %1 to %2. Saving takes the mapping from the new source." => "A forrást módosítja – eddig: %1, új: %2. A mentés az új forrásból veszi át a megfeleltetést.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 441
-"Change the source? The mapping comes from the new source." => "",
+"Change the source? The mapping comes from the new source." => "Módosítja a forrást? A megfeleltetést az új forrás adja.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 446, 450, 454
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Beállítások mentése", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 448
-"The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\"." => "",
+"The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\"." => "A megfeleltetést kézzel szerkesztették, ezért a beállítások már nem módosítják – a megfeleltetéshez csak a „Megfeleltetés visszaállítása a forrásból” használja őket.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 452
-"Changed settings set the mapping again from the source." => "",
+"Changed settings set the mapping again from the source." => "A módosított beállítások újra a forrás szerint állítják be a megfeleltetést.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 457
-"A run of the import is open now: saving changed settings ends it." => "",
+"A run of the import is open now: saving changed settings ends it." => "Az importálás egy futtatása most nyitva van: a módosított beállítások mentése lezárja.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 458
-"Save the settings?" => "",
+"Save the settings?" => "Menti a beállításokat?", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 458
-"A run of the import is open now: if the settings changed, it ends." => "",
+"A run of the import is open now: if the settings changed, it ends." => "Az importálás egy futtatása most nyitva van: ha a beállítások megváltoztak, lezárul.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 461
-"After a save of changed settings the next run reads the whole source again." => "",
+"After a save of changed settings the next run reads the whole source again." => "A módosított beállítások mentése után a következő futtatás ismét a teljes forrást olvassa be.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 464
-"What the last check read of the catalog of the source is dropped too, until the next check." => "",
+"What the last check read of the catalog of the source is dropped too, until the next check." => "A forrás katalógusából a legutóbbi ellenőrzés által beolvasott adatok is elvesznek a következő ellenőrzésig.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 548
 // src/Optimize/CheckImports.php, row 225
-"Switch planned starts off" => "",
+"Switch planned starts off" => "Ütemezett indítás kikapcsolása", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 548
-"Switch planned starts on" => "",
+"Switch planned starts on" => "Ütemezett indítás bekapcsolása", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 550
-"Planned tasks then stop starting the import; by hand it starts as before." => "",
+"Planned tasks then stop starting the import; by hand it starts as before." => "Az ütemezett feladatok ezután nem indítják az importálást; kézzel ugyanúgy indítható, mint eddig.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 550
-"Planned tasks then start the import again." => "",
+"Planned tasks then start the import again." => "Az ütemezett feladatok ezután ismét indítják az importálást.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 562
 "The source has no settings." => "A forrásnak nincsenek beállításai.", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 605
-"Access keys" => "",
+"Access keys" => "API-kulcsok", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 607
 "The source did not say which keys it needs." => "A forrás nem adta meg, milyen kulcsokra van szüksége.", // ai 2026-10
@@ -10620,13 +10625,13 @@ return [
 "The mapping is as the source gives it for the stored settings." => "A megfeleltetés olyan, amilyennek a forrás a tárolt beállításokhoz adja.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 704
-"Columns of the source" => "",
+"Columns of the source" => "A forrás oszlopai", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 705, 715, 725
-"What the import fills the fields of the slice with" => "",
+"What the import fills the fields of the slice with" => "Mivel tölti ki az importálás a rovat mezőit", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 711
-"The mapping of the import cannot be read. Reset it and set it again." => "",
+"The mapping of the import cannot be read. Reset it and set it again." => "Az importálás megfeleltetése nem olvasható. Állítsa vissza, és állítsa be újra.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 711
 "The mapping of the import cannot be read. Reset it from the source." => "Az importálás megfeleltetése nem olvasható. Állítsa vissza a forrásból.", // ai 2026-10
@@ -10636,19 +10641,19 @@ return [
 "Reset mapping from the source" => "Megfeleltetés visszaállítása a forrásból", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 722
-"Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "",
+"Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "Visszaállítja a megfeleltetést? Nem olvasható, ezért üresen indul, és ezen a lapon kell újra beállítani.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 722
-"Reset the mapping" => "",
+"Reset the mapping" => "Megfeleltetés visszaállítása", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 731
-"Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "",
+"Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "Visszaállítja a megfeleltetést a forrásból? Minden, ami ezen a lapon be van állítva – a sorok, a kulcs, hogy mi történjen a rovatban már meglévő cikkel, a szűrő és az ellenőrzések – lecserélődik arra, amit a forrás ad.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 737
-"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "",
+"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "A „Megfeleltetés visszaállítása a forrásból” mindent, ami ezen a lapon be van állítva – a sorokat, a kulcsot, hogy mi történjen a rovatban már meglévő cikkel, a szűrőt és az ellenőrzéseket – lecserél arra, amit a forrás a tárolt beállításokhoz ad. Új megfeleltetés után a következő futtatás ismét a teljes forrást olvassa be. A mentést és a visszaállítást a rendszer elutasítja, amíg egy futtatás nyitva van, hiba miatt leállt, vagy még befejezés alatt áll.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 738
-"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "",
+"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "A „Megfeleltetés visszaállítása a forrásból” mindent, ami ezen a lapon be van állítva – a sorokat, a kulcsot, hogy mi történjen a rovatban már meglévő cikkel, a szűrőt és az ellenőrzéseket – lecserél arra, amit a forrás ad. Új megfeleltetés után a következő futtatás ismét a teljes forrást olvassa be. A mentést és a visszaállítást a rendszer elutasítja, amíg egy futtatás nyitva van, hiba miatt leállt, vagy még befejezés alatt áll.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 815
 "as the source says" => "a forrás szerint", // ai 2026-12
@@ -10667,86 +10672,86 @@ return [
 "the field the job parameter names" => "a feladat paramétere által megnevezett mező", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 851
-"None - the item id in the column %1" => "",
+"None - the item id in the column %1" => "Nincs – a cikkazonosító a(z) %1 oszlopban", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 852
-"None - every row is added as a new item" => "",
+"None - every row is added as a new item" => "Nincs – minden sor új cikként kerül hozzáadásra", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 858
-"Yes - no feeding, no notifications, the date of the last edit kept" => "",
+"Yes - no feeding, no notifications, the date of the last edit kept" => "Igen – tartalomcsere és értesítések nélkül, az utolsó szerkesztés dátuma megmarad", // ai 2026-12
 
 // src/Import/DetailPage.php, row 491
 "The action failed. The log of import failures has its cause." => "A művelet sikertelen. Az okát az importhibák naplója tartalmazza.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 556
-"The source was checked: it works." => "",
+"The source was checked: it works." => "A forrás ellenőrizve: működik.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 562
-"The source was checked: it answers, but without columns the mapping takes." => "",
+"The source was checked: it answers, but without columns the mapping takes." => "A forrás ellenőrizve: válaszol, de a megfeleltetés által átvett oszlopok nélkül.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 562
-"The source was checked: it does not work." => "",
+"The source was checked: it does not work." => "A forrás ellenőrizve: nem működik.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 567
-"The check of the source was ended before it found out. Check the source again." => "",
+"The check of the source was ended before it found out. Check the source again." => "A forrásellenőrzés lezárult, mielőtt eredményre jutott volna. Ellenőrizze újra a forrást.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 569
-"The check of the source goes on in the background - it takes more steps. Its result shows on this page once it is done." => "",
+"The check of the source goes on in the background - it takes more steps. Its result shows on this page once it is done." => "A forrásellenőrzés a háttérben folytatódik – több lépést igényel. Eredménye ezen az oldalon jelenik meg, amint elkészül.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 575
-"The file is uploaded and waits for the import: Dry run and Run on the tab Mapping to fields read it." => "",
+"The file is uploaded and waits for the import: Dry run and Run on the tab Mapping to fields read it." => "A fájl feltöltve, és importálásra vár: a „Mezők megfeleltetése” lapon a „Próbafuttatás” és a „Futtatás” olvassa be.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 577, 1592
-"The file was not checked, so its columns and first rows are not shown. A dry run reads them all the same." => "",
+"The file was not checked, so its columns and first rows are not shown. A dry run reads them all the same." => "A fájl nem lett ellenőrizve, ezért az oszlopai és első sorai nem jelennek meg. A próbafuttatás ettől függetlenül beolvassa őket.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 588
-"The dry run goes on. The page looks again in a few seconds, until it ends." => "",
+"The dry run goes on. The page looks again in a few seconds, until it ends." => "A próbafuttatás folyamatban van. Az oldal néhány másodpercenként újra ellenőrzi, amíg be nem fejeződik.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 589
-"The dry run is done: the result for the sample item shows what it would store." => "",
+"The dry run is done: the result for the sample item shows what it would store." => "A próbafuttatás kész: a mintacikk eredménye megmutatja, mit tárolna.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 590
-"The dry run did not finish. The tab Status and runs says why." => "",
+"The dry run did not finish. The tab Status and runs says why." => "A próbafuttatás nem fejeződött be. Az okát az „Állapot és futtatások” lap mutatja.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 600
-"It has %1 rows or more." => "",
+"It has %1 rows or more." => "%1 vagy több sora van.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 601
-"Rows: %1." => "",
+"Rows: %1." => "Sorok: %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 638
 // src/Import/UploadPage.php, row 348
 "The page looks again in a few seconds, until the run ends." => "Az oldal néhány másodpercenként frissül, amíg a futtatás véget nem ér.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 639
-"The run takes its next step when this page loads again; the tab Status and runs does so by itself." => "",
+"The run takes its next step when this page loads again; the tab Status and runs does so by itself." => "A futtatás a következő lépést akkor teszi meg, amikor ez az oldal újra betöltődik; az „Állapot és futtatások” lap ezt magától megteszi.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 640
-"Follow the run there" => "",
+"Follow the run there" => "A futtatás követése ott", // ai 2026-12
 
 // src/Import/DetailPage.php, row 657
-"Status and runs" => "",
+"Status and runs" => "Állapot és futtatások", // ai 2026-12
 
 // src/Import/DetailPage.php, row 657, 1791
-"Mapping to fields" => "",
+"Mapping to fields" => "Mezők megfeleltetése", // ai 2026-12
 
 // src/Import/DetailPage.php, row 662
-"Parts of the import" => "",
+"Parts of the import" => "Az importálás részei", // ai 2026-12
 
 // src/Import/DetailPage.php, row 749
 "This page is out of date – reload it." => "Ez az oldal elavult – töltse be újra.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 777
-"Takes the data from %1 and stores them in the slice %2." => "",
+"Takes the data from %1 and stores them in the slice %2." => "Az adatokat a(z) %1 forrásból veszi, és a(z) %2 rovatban tárolja.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 779
-"It reads a file you upload: every upload is one run, with the mapping saved here." => "",
+"It reads a file you upload: every upload is one run, with the mapping saved here." => "Egy Ön által feltöltött fájlt olvas: minden feltöltés egy futtatás, az itt mentett megfeleltetéssel.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 780
-"Every run reads the source again." => "",
+"Every run reads the source again." => "Minden futtatás újra beolvassa a forrást.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 802
-"The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too." => "",
+"The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too." => "Az importálás közvetlenül a feltöltés után indul, az itt mentett megfeleltetéssel, és megjelenik a lenti futtatások között. Ez az importálás csak feltöltéssel indul; fájlt az importálások listájában is fel lehet tölteni.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 809, 1492
 "Run changed only" => "Csak a változottak", // ai 2026-10
@@ -10761,19 +10766,19 @@ return [
 "Reads up to 500 items and shows what it would store. Stores nothing." => "Legfeljebb 500 cikket olvas be, és megmutatja, mit tárolna. Semmit sem tárol.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 822
-"Reads the source now and stores its items as the mapping says." => "",
+"Reads the source now and stores its items as the mapping says." => "Most beolvassa a forrást, és a cikkeit a megfeleltetés szerint tárolja.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 825
 "Skips the streams the source says did not change." => "Kihagyja azokat az adatfolyamokat, amelyek a forrás szerint nem változtak.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 830
-"More ways to run: one stream, recording the state of the source" => "",
+"More ways to run: one stream, recording the state of the source" => "További futtatási módok: egy adatfolyam, a forrás állapotának rögzítése", // ai 2026-12
 
 // src/Import/DetailPage.php, row 831
-"More ways to run: changed only, the first items only, recording the state of the source" => "",
+"More ways to run: changed only, the first items only, recording the state of the source" => "További futtatási módok: csak a változottak, csak az első cikkek, a forrás állapotának rögzítése", // ai 2026-12
 
 // src/Import/DetailPage.php, row 833
-"Imports only when the source changed since the last import." => "",
+"Imports only when the source changed since the last import." => "Csak akkor importál, ha a forrás az utolsó importálás óta megváltozott.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 837
 // src/Manageraction/Plannedtask_Runnow.php, row 20, 27
@@ -10781,50 +10786,50 @@ return [
 
 // src/Import/DetailPage.php, row 847
 // src/Optimize/CheckImports.php, row 225
-"When it runs" => "",
+"When it runs" => "Mikor fut", // ai 2026-12
 
 // src/Import/DetailPage.php, row 848
-"By hand" => "",
+"By hand" => "Kézzel", // ai 2026-12
 
 // src/Import/DetailPage.php, row 848
-"By the button Run, here or in the list of imports." => "",
+"By the button Run, here or in the list of imports." => "A „Futtatás” gombbal, itt vagy az importálások listájában.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 849
-"On a schedule" => "",
+"On a schedule" => "Ütemezve", // ai 2026-12
 
 // src/Import/DetailPage.php, row 859
-"not among the last %1 runs" => "",
+"not among the last %1 runs" => "nincs az utolsó %1 futtatás között", // ai 2026-12
 
 // src/Import/DetailPage.php, row 862
-"What it would store" => "",
+"What it would store" => "Mit tárolna", // ai 2026-12
 
 // src/Import/DetailPage.php, row 869
-"Last time" => "",
+"Last time" => "Legutóbb", // ai 2026-12
 
 // src/Import/DetailPage.php, row 883, 1735
 "At most (items)" => "Legfeljebb (cikk)", // ai 2026-11
 
 // src/Import/DetailPage.php, row 885
-"Dry run of the first items" => "",
+"Dry run of the first items" => "Próbafuttatás az első cikkekkel", // ai 2026-12
 
 // src/Import/DetailPage.php, row 886
-"Run the first items" => "",
+"Run the first items" => "Futtatás az első cikkekkel", // ai 2026-12
 
 // src/Import/DetailPage.php, row 887
-"Takes only the first items of the source - to try the import on a few." => "",
+"Takes only the first items of the source - to try the import on a few." => "Csak a forrás első cikkeit veszi – így néhányon kipróbálhatja az importálást.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 910
 // src/Import/RunView.php, row 198
 "No run yet." => "Még nem volt futtatás.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 915
-"Older runs (%1)" => "",
+"Older runs (%1)" => "Korábbi futtatások (%1)", // ai 2026-12
 
 // src/Import/DetailPage.php, row 916
-"A run is one start of the import - also a dry run or a check of the source, which store nothing. Newest first, the last %1." => "",
+"A run is one start of the import - also a dry run or a check of the source, which store nothing. Newest first, the last %1." => "A futtatás az importálás egy indítása – a próbafuttatás és a forrásellenőrzés is az, bár nem tárolnak semmit. A legújabb elöl, az utolsó %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 926
-"What ran" => "",
+"What ran" => "Mi futott", // ai 2026-12
 
 // src/Import/DetailPage.php, row 926, 1339
 "Took" => "Időtartam", // ai 2026-10
@@ -10833,7 +10838,7 @@ return [
 "Read" => "Beolvasva", // ai 2026-10
 
 // src/Import/DetailPage.php, row 926, 1333, 1955
-"New items" => "",
+"New items" => "Új cikkek", // ai 2026-12
 
 // src/Import/DetailPage.php, row 926, 1333
 "Filtered out" => "Kiszűrve", // ai 2026-10
@@ -10845,13 +10850,13 @@ return [
 "working %1" => "ebből munka %1", // ai 2026-10
 
 // src/Import/DetailPage.php, row 948
-"The run is stopped; decide about it above, in \"The stopped run\"." => "",
+"The run is stopped; decide about it above, in \"The stopped run\"." => "A futtatás leállt; döntsön róla fent, „A leállt futtatás” részben.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 973
 "The stored state of the streams cannot be read." => "Az adatfolyamok tárolt állapota nem olvasható.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 974
-"No stream has been imported or checked yet. %1 or %2 fills this list." => "",
+"No stream has been imported or checked yet. %1 or %2 fills this list." => "Még egyetlen adatfolyamot sem importáltak vagy ellenőriztek. A listát a „%1” vagy a „%2” tölti fel.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 975, 1004
 "Streams" => "Adatfolyamok", // ai 2026-10
@@ -10869,7 +10874,7 @@ return [
 "Data version" => "Adatverzió", // ai 2026-10
 
 // src/Import/DetailPage.php, row 985
-"A stream is a part of the source that is imported and watched on its own." => "",
+"A stream is a part of the source that is imported and watched on its own." => "Az adatfolyam a forrás olyan része, amelyet külön importálnak és figyelnek.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 998
 "by the run started %1" => "a(z) %1-kor indított futtatás által", // ai 2026-10
@@ -10912,7 +10917,7 @@ return [
 "The run is finished already." => "A futtatás már befejeződött.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1173
-"The file was not uploaded." => "",
+"The file was not uploaded." => "A fájl nem lett feltöltve.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1187
 "The last run stopped by an error. Continue it or End it first." => "Az utolsó futtatás hiba miatt leállt. Előbb válassza nála a „Folytatás” vagy a „Lezárás” lehetőséget.", // ai 2026-10
@@ -10978,7 +10983,7 @@ return [
 "This import uses API keys, so only a superadmin may do this." => "Ez az importálás API-kulcsokat használ, ezért ezt csak szuperadminisztrátor teheti meg.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1226
-"The import source cannot tell whether its data changed, so there is no state of it to record." => "",
+"The import source cannot tell whether its data changed, so there is no state of it to record." => "Az importálás forrása nem tudja megállapítani, hogy az adatai megváltoztak-e, ezért nincs rögzíthető állapota.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1227
 "This import reads an uploaded file, so it starts only when a file is uploaded." => "Ez az importálás feltöltött fájlt olvas, ezért csak fájl feltöltésekor indul el.", // ai 2026-12
@@ -10987,7 +10992,7 @@ return [
 "This import does not read an uploaded file." => "Ez az importálás nem olvas feltöltött fájlt.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1229
-"The file or the pasted text did not arrive whole or is empty." => "",
+"The file or the pasted text did not arrive whole or is empty." => "A fájl vagy a beillesztett szöveg nem érkezett meg teljesen, vagy üres.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1230
 "The uploaded file of the run is missing." => "A futtatás feltöltött fájlja hiányzik.", // ai 2026-12
@@ -10999,16 +11004,16 @@ return [
 "The import source refused: %1" => "Az importálás forrása elutasította: %1", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1241
-"Uploading a file needs the permission to edit all items of the slice." => "",
+"Uploading a file needs the permission to edit all items of the slice." => "Fájl feltöltéséhez a rovat összes cikkének szerkesztési joga szükséges.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1242
-"No file waits for the import. Upload one on the tab Source." => "",
+"No file waits for the import. Upload one on the tab Source." => "Nem vár fájl importálásra. Töltsön fel egyet a „Forrás” lapon.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1255
-"Send a file or the pasted text, not both." => "",
+"Send a file or the pasted text, not both." => "Fájlt vagy beillesztett szöveget küldjön, ne mindkettőt.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1256
-"The file or the pasted text is too large: the import takes at most %1." => "",
+"The file or the pasted text is too large: the import takes at most %1." => "A fájl vagy a beillesztett szöveg túl nagy: az importálás legfeljebb %1 méretű adatot fogad el.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1262
 "The source did not answer with the data." => "A forrás nem az adatokkal válaszolt.", // ai 2026-12
@@ -11024,13 +11029,13 @@ return [
 "Last import: %1" => "Utolsó importálás: %1", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1293
-"Decide about the run" => "",
+"Decide about the run" => "Döntés a futtatásról", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1313
 "First item error:" => "Az első cikkhiba:", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1359
-"Started %1." => "",
+"Started %1." => "Indítva: %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1363
 "Streams done: %1 of %2." => "Kész adatfolyamok: %1 / %2.", // ai 2026-10
@@ -11042,7 +11047,7 @@ return [
 "Last progress: %1." => "Utolsó előrehaladás: %1.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1375
-"No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php)." => "",
+"No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php)." => "Hosszú ideje egyetlen lépés sem dolgozott rajta – ellenőrizze, hogy a cron futtatja-e a feladatsort, és hogy a körei elég hosszúak-e egy lépéshez (TOEXECUTE_ALLOWED_TIME a config.php-ben).", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1376
 "A step is working now." => "Egy lépés éppen dolgozik.", // ai 2026-10
@@ -11069,10 +11074,10 @@ return [
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Semmi több nem kerül importálásra, amíg Ön be nem avatkozik, vagy egy ütemezett feladat újra el nem indítja az importálást (ez lezárja ezt a futtatást).", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1392
-"The stopped run: decide what to do" => "",
+"The stopped run: decide what to do" => "A leállt futtatás: döntse el, mi legyen", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1392
-"The run in progress" => "",
+"The run in progress" => "A folyamatban lévő futtatás", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1399
 "Its next step waits in the task queue until %1." => "A következő lépése %1-ig a feladatsorban várakozik.", // ai 2026-10
@@ -11086,7 +11091,7 @@ return [
 "Switched off" => "Kikapcsolva", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1417
-"Planned tasks do not start the import now. By hand it starts as before." => "",
+"Planned tasks do not start the import now. By hand it starts as before." => "Az ütemezett feladatok most nem indítják az importálást. Kézzel ugyanúgy indítható, mint eddig.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1423
 "Not planned" => "Nincs ütemezve", // ai 2026-10
@@ -11153,43 +11158,43 @@ return [
 "Never checked" => "Még nem volt ellenőrizve", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1564, 1601
-"Its columns and first rows:" => "",
+"Its columns and first rows:" => "A forrás oszlopai és első sorai:", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1565, 1602
-"Go on to the mapping to fields" => "",
+"Go on to the mapping to fields" => "Tovább a mezők megfeleltetéséhez", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1569
-"What the source gives" => "",
+"What the source gives" => "Mit ad a forrás", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1577
-"The file to import" => "",
+"The file to import" => "Az importálandó fájl", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1581
-"Upload and check" => "",
+"Upload and check" => "Feltöltés és ellenőrzés", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1586
-"Upload the file or paste its content. It is checked at once and waits for the import: its columns and first rows show here, and Dry run and Run on the tab Mapping to fields read it." => "",
+"Upload the file or paste its content. It is checked at once and waits for the import: its columns and first rows show here, and Dry run and Run on the tab Mapping to fields read it." => "Töltse fel a fájlt, vagy illessze be a tartalmát. A rendszer azonnal ellenőrzi, és importálásra vár: itt jelennek meg az oszlopai és első sorai, a „Mezők megfeleltetése” lapon pedig a „Próbafuttatás” és a „Futtatás” olvassa be.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1589
-"Uploaded" => "",
+"Uploaded" => "Feltöltve", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1593
-"The check of the file goes on. Reload the page to see its columns and first rows." => "",
+"The check of the file goes on. Reload the page to see its columns and first rows." => "A fájl ellenőrzése folyamatban van. Az oszlopait és első sorait az oldal újratöltése után láthatja.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1604
-"Upload another file" => "",
+"Upload another file" => "Másik fájl feltöltése", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1623
-"%1 bytes" => "",
+"%1 bytes" => "%1 bájt", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1624
-"%1 kB" => "",
+"%1 kB" => "%1 kB", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1625
-"%1 MB" => "",
+"%1 MB" => "%1 MB", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1639
-"Row %1" => "",
+"Row %1" => "%1. sor", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1650
 // src/Import/MappingEditor.php, row 751, 1061
@@ -11198,22 +11203,22 @@ return [
 "Column" => "Oszlop", // ai 2026-11
 
 // src/Import/DetailPage.php, row 1651
-"And %1 more columns the sample does not show." => "",
+"And %1 more columns the sample does not show." => "És további %1 oszlop, amelyet a minta nem mutat.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1663
 "The mapping of the import cannot be read; no run starts until it is set again." => "Az importálás megfeleltetése nem olvasható; amíg újra be nem állítja, egyetlen futtatás sem indul el.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1671
-"The mapping does not fit the slice; no import starts until it is fixed:" => "",
+"The mapping does not fit the slice; no import starts until it is fixed:" => "A megfeleltetés nem illik a rovathoz; amíg ki nem javítja, egyetlen importálás sem indul el:", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1688
 "The source is not set up yet." => "A forrás még nincs beállítva.", // ai 2026-11
 
 // src/Import/DetailPage.php, row 1694
-"The mapping has no key yet - tick \"Key\" at one field at least and save." => "",
+"The mapping has no key yet - tick \"Key\" at one field at least and save." => "A megfeleltetésnek még nincs kulcsa – jelölje be a „Kulcs” oszlopot legalább egy mezőnél, és mentse.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1695
-"The mapping has no key yet - tick \"Key\" at one field at least, on the tab Mapping to fields." => "",
+"The mapping has no key yet - tick \"Key\" at one field at least, on the tab Mapping to fields." => "A megfeleltetésnek még nincs kulcsa – jelölje be a „Kulcs” oszlopot legalább egy mezőnél a „Mezők megfeleltetése” lapon.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1730
 "No stream is known yet - run the import or check the source first." => "Még egyetlen adatfolyam sem ismert – előbb futtassa az importálást, vagy ellenőrizze a forrást.", // ai 2026-10
@@ -11228,13 +11233,13 @@ return [
 "Run the stream" => "Adatfolyam futtatása", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1751
-"Record the state the source has now, as if it were imported? What does not change afterwards will not be imported." => "",
+"Record the state the source has now, as if it were imported? What does not change afterwards will not be imported." => "Rögzíti a forrás jelenlegi állapotát, mintha importálva lett volna? Ami ezután nem változik, nem lesz importálva.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1752
 "Record the current state of the source" => "A forrás jelenlegi állapotának rögzítése", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1754
-"Saves the state the source has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "",
+"Saves the state the source has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Importálás nélkül menti a forrás jelenlegi állapotát, így a „Csak a változottak” ezután csak azt veszi át, ami később változik. Csak akkor használja, ha a forrás adatai már a rovatban vannak.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1771
 "Its step is working now." => "A lépése éppen dolgozik.", // ai 2026-10
@@ -11243,31 +11248,31 @@ return [
 "Try now" => "Azonnali próba", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1780
-"Tries the step that failed again at once, without waiting." => "",
+"Tries the step that failed again at once, without waiting." => "Azonnal, várakozás nélkül újra megkísérli a sikertelen lépést.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1781
-"Continue goes on from where the run stopped - use it once the cause is fixed." => "",
+"Continue goes on from where the run stopped - use it once the cause is fixed." => "A „Folytatás” onnan folytatja, ahol a futtatás leállt – használja, miután elhárította az okot.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1783
-"End stops the run for good. What it imported stays; the next run starts from the beginning." => "",
+"End stops the run for good. What it imported stays; the next run starts from the beginning." => "A „Lezárás” véglegesen leállítja a futtatást. Amit importált, megmarad; a következő futtatás az elejéről indul.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1786
-"Was the file wrong?" => "",
+"Was the file wrong?" => "Hibás volt a fájl?", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1787
-"Upload a file with these columns - it replaces this run." => "",
+"Upload a file with these columns - it replaces this run." => "Töltsön fel egy fájlt ezekkel az oszlopokkal – ez lecseréli ezt a futtatást.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1788
-"Fix it at the address of the source and press Continue. The import goes on from where it stopped." => "",
+"Fix it at the address of the source and press Continue. The import goes on from where it stopped." => "Javítsa ki a forrás címén, és nyomja meg a „Folytatás” gombot. Az importálás onnan folytatódik, ahol leállt.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1792
-"Are the columns named wrongly here?" => "",
+"Are the columns named wrongly here?" => "Rosszul vannak itt elnevezve az oszlopok?", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1793
-"End the run, correct them on the tab %1 and upload the file again. What was imported stays." => "",
+"End the run, correct them on the tab %1 and upload the file again. What was imported stays." => "Zárja le a futtatást, javítsa ki őket a(z) %1 lapon, és töltse fel újra a fájlt. Ami importálva lett, megmarad.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1794
-"End the run, correct them on the tab %1 and run the import again. What was imported stays." => "",
+"End the run, correct them on the tab %1 and run the import again. What was imported stays." => "Zárja le a futtatást, javítsa ki őket a(z) %1 lapon, és futtassa újra az importálást. Ami importálva lett, megmarad.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1799
 "End the run for good? What it imported stays; the next run starts from the beginning." => "Véglegesen lezárja a futtatást? Amit importált, megmarad; a következő futtatás elölről kezdődik.", // ai 2026-10
@@ -11279,25 +11284,25 @@ return [
 "Job" => "Részfeladat", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1913, 1944
-"Items of the run (%1)" => "",
+"Items of the run (%1)" => "A futtatás cikkei (%1)", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1933
-"The list is taken from the log of item changes, which keeps them %1 days, and only for a slice that keeps the history of its items." => "",
+"The list is taken from the log of item changes, which keeps them %1 days, and only for a slice that keeps the history of its items." => "A lista a cikkmódosítások naplójából származik, amely %1 napig őrzi meg őket, és csak olyan rovatnál, amely vezeti cikkei előzményeit.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1935
-"The slice keeps no history of its items, so the items of a run cannot be listed - only counted." => "",
+"The slice keeps no history of its items, so the items of a run cannot be listed - only counted." => "A rovat nem vezeti cikkei előzményeit, ezért egy futtatás cikkei nem listázhatók – csak megszámolhatók.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1937
-"The log keeps the items of a run %1 days; this run is older." => "",
+"The log keeps the items of a run %1 days; this run is older." => "A napló %1 napig őrzi egy futtatás cikkeit; ez a futtatás régebbi.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1941
-"The log names no item of this run, so they cannot be listed - only counted. Runs of an older version did not mark their items there." => "",
+"The log names no item of this run, so they cannot be listed - only counted. Runs of an older version did not mark their items there." => "A napló nem nevez meg egyetlen cikket sem ebből a futtatásból, ezért nem listázhatók – csak megszámolhatók. Egy régebbi verzió futtatásai nem jelölték meg ott a cikkeiket.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1969
-"None of them can be listed now: deleted, moved to another slice, or not to be read." => "",
+"None of them can be listed now: deleted, moved to another slice, or not to be read." => "Egyik sem listázható most: törölve, másik rovatba áthelyezve, vagy nem olvasható.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1971
-"There are more; the list shows the first %1 of each." => "",
+"There are more; the list shows the first %1 of each." => "Több is van; a lista csoportonként az első %1 tételt mutatja.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1982
 "Skipped - the key came out empty (%1)" => "Kihagyva – a kulcs üres lett (%1)", // ai 2026-10
@@ -11330,19 +11335,19 @@ return [
 "Remark" => "Megjegyzés", // ai 2026-10
 
 // src/Import/DetailPage.php, row 2045
-"The file is not in UTF-8; it was read as %1." => "",
+"The file is not in UTF-8; it was read as %1." => "A fájl nem UTF-8 kódolású; %1 kódolásként lett beolvasva.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2054
 "The dry run found no item to store." => "A próbafuttatás nem talált tárolandó cikket.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 2066
-"Item %1" => "",
+"Item %1" => "%1. cikk", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2082
-"1 more field would stay empty." => "",
+"1 more field would stay empty." => "További 1 mező üres maradna.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2083
-"%1 more fields would stay empty." => "",
+"%1 more fields would stay empty." => "További %1 mező üres maradna.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2085
 "What the dry run would store - the first %1 items" => "Amit a próbafuttatás tárolna – az első cikkek (%1)", // ai 2026-10
@@ -11360,22 +11365,22 @@ return [
 "What to do:" => "Teendő:", // ai 2026-10
 
 // src/Import/DetailPage.php, row 2125
-"Check the address of the source in its settings, then start again." => "",
+"Check the address of the source in its settings, then start again." => "Ellenőrizze a forrás címét a beállításaiban, majd indítsa újra.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2126
-"Check the address of the source in its settings. If it is right, Continue the run later; if not, correct it - the save ends this run - and start again." => "",
+"Check the address of the source in its settings. If it is right, Continue the run later; if not, correct it - the save ends this run - and start again." => "Ellenőrizze a forrás címét a beállításaiban. Ha helyes, később folytassa a futtatást a „Folytatás” gombbal; ha nem, javítsa ki – a mentés lezárja ezt a futtatást –, és indítsa újra.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2130
-"If the file was wrong, fix it. If the columns are named wrongly here, correct them in Mapping." => "",
+"If the file was wrong, fix it. If the columns are named wrongly here, correct them in Mapping." => "Ha a fájl volt hibás, javítsa ki. Ha az oszlopok itt rosszul vannak elnevezve, javítsa őket a „Mezők megfeleltetése” lapon.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2131
-"The source could not be reached. Check its address in the settings; if it is right, try again later." => "",
+"The source could not be reached. Check its address in the settings; if it is right, try again later." => "A forrás nem érhető el. Ellenőrizze a címét a beállításokban; ha helyes, próbálja újra később.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2132
-"Look the failure up in the log of import failures." => "",
+"Look the failure up in the log of import failures." => "Keresse meg a hibát az importhibák naplójában.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2141
-"If the file was wrong, fix it and Continue. If the columns are named wrongly here, End the run, correct them in Mapping, and run the import again." => "",
+"If the file was wrong, fix it and Continue. If the columns are named wrongly here, End the run, correct them in Mapping, and run the import again." => "Ha a fájl volt hibás, javítsa ki, és kattintson a „Folytatás” gombra. Ha az oszlopok itt rosszul vannak elnevezve, zárja le a futtatást a „Lezárás” gombbal, javítsa őket a „Mezők megfeleltetése” lapon, és futtassa újra az importálást.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2142
 "Check the key of the source in its settings, then run Check source." => "Ellenőrizze a forrás kulcsát a beállításaiban, majd futtassa a „Forrás ellenőrzése” műveletet.", // ai 2026-10
@@ -11405,10 +11410,10 @@ return [
 "Continue the run later; if the database keeps refusing, tell its administrator." => "Folytassa a futtatást később; ha az adatbázis továbbra is elutasítja, szóljon az adminisztrátorának.", // ai 2026-11
 
 // src/Import/DetailPage.php, row 2163
-"Source check" => "",
+"Source check" => "Forrásellenőrzés", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2164
-"Recording the state of the source" => "",
+"Recording the state of the source" => "A forrás állapotának rögzítése", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2170
 "one stream: %1" => "egy adatfolyam: %1", // ai 2026-11
@@ -11518,13 +11523,13 @@ return [
 "The mapping fills a field an import may not set." => "A megfeleltetés olyan mezőt tölt ki, amelyet egy importálás nem állíthat be.", // ai 2026-10
 
 // src/Import/Mapping.php, row 274
-"A password is imported only from a column of the source, as it is: not from a fixed text or an expression, not split into more values, and not as the key." => "",
+"A password is imported only from a column of the source, as it is: not from a fixed text or an expression, not split into more values, and not as the key." => "Jelszó csak a forrás egy oszlopából importálható, változatlanul: nem rögzített szövegből vagy kifejezésből, nem több értékre bontva, és nem kulcsként.", // ai 2026-12
 
 // src/Import/Mapping.php, row 275
 "Two rows of the mapping fill the same field." => "A megfeleltetés két sora ugyanazt a mezőt tölti ki.", // ai 2026-10
 
 // src/Import/Mapping.php, row 276
-"The mapping has no key, so an item already in the slice could not be found again. Tick \"Key\" at one field at least, on the tab Mapping to fields." => "",
+"The mapping has no key, so an item already in the slice could not be found again. Tick \"Key\" at one field at least, on the tab Mapping to fields." => "A megfeleltetésnek nincs kulcsa, így a rovatban már meglévő cikk nem lenne újra megtalálható. Jelölje be a „Kulcs” oszlopot legalább egy mezőnél a „Mezők megfeleltetése” lapon.", // ai 2026-12
 
 // src/Import/Mapping.php, row 278
 "A key field is not filled by the mapping." => "Egy kulcsmezőt nem tölt ki a megfeleltetés.", // ai 2026-10
@@ -11536,10 +11541,10 @@ return [
 "The mapping does not fill the key fields %1." => "A megfeleltetés nem tölti ki ezeket a kulcsmezőket: %1.", // ai 2026-12
 
 // src/Import/Mapping.php, row 283
-"A field of the key is filled by an empty text or expression (%1), so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "",
+"A field of the key is filled by an empty text or expression (%1), so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "A kulcs egyik mezőjét (%1) üres szöveg vagy kifejezés tölti ki, így minden cikk kulcsa üres lenne, és egyetlen cikk sem tárolódna. Hagyja ki a mezőt a kulcsból, vagy töltse ki a forrásból.", // ai 2026-12
 
 // src/Import/Mapping.php, row 284
-"A field of the key is filled by an empty text or expression, so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "",
+"A field of the key is filled by an empty text or expression, so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "A kulcs egyik mezőjét üres szöveg vagy kifejezés tölti ki, így minden cikk kulcsa üres lenne, és egyetlen cikk sem tárolódna. Hagyja ki a mezőt a kulcsból, vagy töltse ki a forrásból.", // ai 2026-12
 
 // src/Import/Mapping.php, row 285
 "The mapping has a problem." => "A megfeleltetéssel probléma van.", // ai 2026-10
@@ -11548,46 +11553,46 @@ return [
 "Field of the slice" => "Rovat mezője", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 592
-"Filled with" => "",
+"Filled with" => "Mivel töltődik", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 592
-"Result for the sample item" => "",
+"Result for the sample item" => "Eredmény a mintacikken", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 594
-"Listed are the fields of the slice the import fills; the others it leaves as they are." => "",
+"Listed are the fields of the slice the import fills; the others it leaves as they are." => "Itt a rovatnak azok a mezői szerepelnek, amelyeket az importálás kitölt; a többit változatlanul hagyja.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 596
-"The import fills %1 of the %2 fields of the slice; the others it leaves as they are." => "",
+"The import fills %1 of the %2 fields of the slice; the others it leaves as they are." => "Az importálás a rovat mezői közül ennyit tölt ki: %1 (összesen %2); a többit változatlanul hagyja.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 613, 633
 "Save mapping" => "Megfeleltetés mentése", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 617
-"A tick in \"Key\" marks the fields by which the import knows an item that is already in the slice." => "",
+"A tick in \"Key\" marks the fields by which the import knows an item that is already in the slice." => "A „Kulcs” bejelölése azokat a mezőket jelöli meg, amelyek alapján az importálás felismeri a rovatban már meglévő cikket.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 618
-"Filled in by the names of the columns of the source: %1. Nothing of it is saved yet - check the rows, tick \"Key\" and save." => "",
+"Filled in by the names of the columns of the source: %1. Nothing of it is saved yet - check the rows, tick \"Key\" and save." => "Kitöltve a forrás oszlopneveinek alapján (sorok: %1). Ebből még semmi sincs mentve – ellenőrizze a sorokat, jelölje be a „Kulcs” oszlopot, és mentse.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 619
 "The mapping fills no field of the slice yet. Add one below." => "A megfeleltetés még egyetlen rovatmezőt sem tölt ki. Adjon hozzá egyet lent.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 622
-"Fields the import does not fill (%1)" => "",
+"Fields the import does not fill (%1)" => "Mezők, amelyeket az importálás nem tölt ki (%1)", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 636
-"Save the mapping first." => "",
+"Save the mapping first." => "Előbb mentse a megfeleltetést.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 641
-"Until it ends a save is refused; the form keeps what you filled in." => "",
+"Until it ends a save is refused; the form keeps what you filled in." => "Amíg be nem fejeződik, a mentés nem lehetséges; az űrlap megőrzi, amit kitöltött.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 642
-"See it on the tab Status and runs" => "",
+"See it on the tab Status and runs" => "Megtekintés az „Állapot és futtatások” lapon", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 642
-"Resolve it on the tab Status and runs" => "",
+"Resolve it on the tab Status and runs" => "Megoldás az „Állapot és futtatások” lapon", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 643
-"Dry run and the items of the sample use the saved mapping, and Run waits for it - save the changes first." => "",
+"Dry run and the items of the sample use the saved mapping, and Run waits for it - save the changes first." => "A „Próbafuttatás” és a minta cikkei a mentett megfeleltetést használják, és a „Futtatás” is erre vár – előbb mentse a módosításokat.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 726, 760
 "do not import" => "ne importálja", // ai 2026-12
@@ -11608,13 +11613,13 @@ return [
 "Split by" => "Elválasztó", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 755
-"For a field of more values: what separates them, such as a comma. Empty = one value." => "",
+"For a field of more values: what separates them, such as a comma. Empty = one value." => "Több értékű mezőnél: mi választja el az értékeket, például vessző. Üres = egy érték.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 759
-"HTML: %1" => "",
+"HTML: %1" => "HTML: %1", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 759
-"Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML." => "",
+"Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML." => "Jelölje be, ha az értéket HTML-ként kell tárolni. Bejelölés nélkül egyszerű szöveg – csak az az oszlop marad HTML, amelyet maga a forrás HTML-ként ad.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 761
 "the key" => "kulcs", // ai 2026-12
@@ -11632,13 +11637,13 @@ return [
 "Key: %1" => "Kulcs: %1", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 778
-"- choose -" => "",
+"- choose -" => "- válasszon -", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 814
 "Saved now:" => "Jelenleg mentve:", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 823
-"Not among the columns the source showed last time. If the source has no such column, the field is emptied." => "",
+"Not among the columns the source showed last time. If the source has no such column, the field is emptied." => "Nincs azok között az oszlopok között, amelyeket a forrás legutóbb mutatott. Ha a forrásnak nincs ilyen oszlopa, a mező kiürül.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 843
 "Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them." => "Sorok, amelyeket ez az űrlap nem szerkeszt. Változatlanul mentődnek; a „Megfeleltetés visszaállítása a forrásból” lecseréli őket.", // ai 2026-12
@@ -11653,16 +11658,16 @@ return [
 "Only update existing items" => "Csak a meglévő cikkek frissítése", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 866
-"Set the fields the import fills" => "",
+"Set the fields the import fills" => "Az importálás által kitöltött mezők beállítása", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 867
-"Set the fields the import fills, but keep a stored value where the import has none" => "",
+"Set the fields the import fills, but keep a stored value where the import has none" => "Az importálás által kitöltött mezők beállítása, de a tárolt érték megtartása, ahol az importálásnak nincs értéke", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 868
-"Add the values to those the item has" => "",
+"Add the values to those the item has" => "Az értékek hozzáadása a cikk meglévő értékeihez", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 869
-"Overwrite the whole item" => "",
+"Overwrite the whole item" => "A teljes cikk felülírása", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 876
 "As the source says" => "A forrás szerint", // ai 2026-12
@@ -11683,46 +11688,46 @@ return [
 "Check before storing" => "Tárolás előtti ellenőrzés", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 901
-"The fields ticked in \"Key\" tell an item that is already in the slice" => "",
+"The fields ticked in \"Key\" tell an item that is already in the slice" => "A rovatban már meglévő cikket a „Kulcs” oszlopban bejelölt mezők azonosítják", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 902
-"The id of the item in a column tells it, as in a file exported from the slice" => "",
+"The id of the item in a column tells it, as in a file exported from the slice" => "A cikket egy oszlopban szereplő azonosítója azonosítja, mint a rovatból exportált fájlban", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 903
-"The rows have no key - every row is added as a new item" => "",
+"The rows have no key - every row is added as a new item" => "A sorok kulcs nélküliek – minden sor új cikként kerül hozzáadásra", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 912
-"Not silently" => "",
+"Not silently" => "Nem csendben", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 920
-"If the file changes while the import runs, some rows may be added twice or left out." => "",
+"If the file changes while the import runs, some rows may be added twice or left out." => "Ha a fájl az importálás közben megváltozik, egyes sorok kétszer kerülhetnek be, vagy kimaradhatnak.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 923
-"The column of the item id" => "",
+"The column of the item id" => "A cikkazonosító oszlopa", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 924
-"Without a key, every run, a planned one too, adds all the rows again." => "",
+"Without a key, every run, a planned one too, adds all the rows again." => "Kulcs nélkül minden futtatás – az ütemezett is – újra hozzáadja az összes sort.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 925
-"An item that is already in the slice" => "",
+"An item that is already in the slice" => "A rovatban már meglévő cikk", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 926
-"How an item that is already in the slice is updated" => "",
+"How an item that is already in the slice is updated" => "Hogyan frissüljön a rovatban már meglévő cikk", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 927
-"Overwriting the whole item also clears the fields the import does not fill - not the passwords, and not the bin, dates, counts and author of the item unless the import fills them." => "",
+"Overwriting the whole item also clears the fields the import does not fill - not the passwords, and not the bin, dates, counts and author of the item unless the import fills them." => "A teljes cikk felülírása azokat a mezőket is törli, amelyeket az importálás nem tölt ki – a jelszavakat nem, és a cikk tárolóját, dátumait, számlálóit és szerzőjét sem, hacsak az importálás ki nem tölti őket.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 928
-"Where the import looks for it" => "",
+"Where the import looks for it" => "Hol keresi az importálás", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 930
-"Do not feed the items to other slices, send no notifications and run no actions on saving them; the date of the last edit stays" => "",
+"Do not feed the items to other slices, send no notifications and run no actions on saving them; the date of the last edit stays" => "Ne adja át a cikkeket tartalomcserével más rovatoknak, ne küldjön értesítéseket, és mentéskor ne futtasson műveleteket; az utolsó szerkesztés dátuma megmarad", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 931
-"The computed fields are computed and the pages of the site are renewed all the same." => "",
+"The computed fields are computed and the pages of the site are renewed all the same." => "A számított mezők ettől függetlenül kiszámításra kerülnek, és a webhely oldalai is megújulnak.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 933
-"Filter, checks and the expression after the import" => "",
+"Filter, checks and the expression after the import" => "Szűrő, ellenőrzések és az importálás utáni kifejezés", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 934
 "Leave out the items of the source for which this expression gives nothing or 0" => "A forrás azon cikkeinek kihagyása, amelyekre ez a kifejezés üres értéket vagy 0-t ad", // ai 2026-12
@@ -11731,7 +11736,7 @@ return [
 "Checks before storing (an expression each; an empty one is dropped)" => "Tárolás előtti ellenőrzések (mindegyik egy-egy kifejezés; az üres kimarad)", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 936
-"Expression after the import is done" => "",
+"Expression after the import is done" => "Kifejezés az importálás befejezése után", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 936
 "Expression after a stream is imported" => "Kifejezés egy adatfolyam importálása után", // ai 2026-12
@@ -11747,31 +11752,31 @@ return [
 "The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet." => "A rovatnak sok mezője van, ezért csak a megfeleltetett mezők szerepelnek a listában. Egy mező hozzáadása még nem ment semmit.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1031
-"This import reads an uploaded file, so there is no sample of the source here yet - upload the file on the tab Source. The columns below are those the mapping copies." => "",
+"This import reads an uploaded file, so there is no sample of the source here yet - upload the file on the tab Source. The columns below are those the mapping copies." => "Ez az importálás feltöltött fájlt olvas, ezért itt még nincs minta a forrásból – töltse fel a fájlt a „Forrás” lapon. Az alábbi oszlopokat veszi át a megfeleltetés.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1032
-"The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "",
+"The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "A forrás oszlopai még nem ismertek. A forrásellenőrzés vagy a próbafuttatás mintaértékekkel együtt beolvassa őket. A megfeleltetés nélkülük is megírható, csak a felkínált oszlopok és a minta eredménye nélkül.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1045
-"Sample row of the last check of the source" => "",
+"Sample row of the last check of the source" => "Mintasor a forrás legutóbbi ellenőrzéséből", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1045
-"Sample item of the newest dry run" => "",
+"Sample item of the newest dry run" => "Mintacikk a legújabb próbafuttatásból", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1046
-"A dry run shows what the mapping makes of it." => "",
+"A dry run shows what the mapping makes of it." => "Hogy a megfeleltetés mit készít belőle, azt a próbafuttatás mutatja meg.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1048
 "The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now." => "A megfeleltetés vagy a forrás beállításai megváltoztak ezen próbafuttatás óta, ezért a látható eredmény az akkori állapotot mutatja. Futtassa újra a jelenlegi eredmény megtekintéséhez.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1061
-"Column (a click inserts it)" => "",
+"Column (a click inserts it)" => "Oszlop (kattintásra beszúrja)", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1062
-"Value in the sample" => "",
+"Value in the sample" => "Érték a mintában", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1062
-"Where the mapping stores it" => "",
+"Where the mapping stores it" => "Hová tárolja a megfeleltetés", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1069
 "(a brace in the name: it cannot be written in an expression)" => "(kapcsos zárójel a névben: kifejezésben nem írható le)", // ai 2026-12
@@ -11780,7 +11785,7 @@ return [
 "(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)" => "(a névben szerepel a(z) %1, amelyet az AA a kifejezéseken belül használ: kifejezésben nem írható le)", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1073
-"nowhere" => "",
+"nowhere" => "sehová", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1113
 "A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}." => "Egy oszlopra kattintva az bekerül abba a kifejezésbe, amelyben utoljára a kurzor volt. Az oszlop értéke szöveg: ne adja át olyan parancsoknak, amelyek a szöveget ismét sablonként olvassák, például a {expand:...} parancsnak vagy a {view...} paramétereinek.", // ai 2026-12
@@ -11804,22 +11809,22 @@ return [
 "It would not be stored: it could not be completed for storing." => "Nem kerülne tárolásra: nem sikerült kiegészíteni a tároláshoz.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1126
-"It would not be stored: the mapping has no key yet." => "",
+"It would not be stored: the mapping has no key yet." => "Nem tárolódna: a megfeleltetésnek még nincs kulcsa.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1127
 "It would not be stored: storing failed, or it is a duplicate that is skipped." => "Nem kerülne tárolásra: a tárolás nem sikerült, vagy kihagyandó duplikátum.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1128
-"It would not be stored: its item id is not an id an item may have." => "",
+"It would not be stored: its item id is not an id an item may have." => "Nem tárolódna: a cikkazonosítója nem érvényes cikkazonosító.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1129
-"It would not be stored: its item id is of an item of another slice." => "",
+"It would not be stored: its item id is of an item of another slice." => "Nem tárolódna: a cikkazonosítója egy másik rovat cikkéhez tartozik.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1130
-"It would not be stored: its item id is in the source once more, in an earlier row." => "",
+"It would not be stored: its item id is in the source once more, in an earlier row." => "Nem tárolódna: a cikkazonosítója egy korábbi sorban már szerepel a forrásban.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1131
-"It would not be stored: its password is not the password itself but the form AA passes one in inside (AA_PASSWD:...)." => "",
+"It would not be stored: its password is not the password itself but the form AA passes one in inside (AA_PASSWD:...)." => "Nem tárolódna: a jelszava nem maga a jelszó, hanem az a forma, amelyben az AA belsőleg továbbítja (AA_PASSWD:...).", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1132
 "It would not be stored: %1" => "Nem kerülne tárolásra: %1", // ai 2026-12
@@ -11900,7 +11905,7 @@ return [
 "It is XML, but has none of the records the import reads." => "Ez XML, de nem tartalmaz egyetlen olyan rekordot sem, amelyet az import beolvas.", // ai 2026-12
 
 // src/Import/RunView.php, row 124
-"It is a web page, not a data file." => "",
+"It is a web page, not a data file." => "Ez egy weboldal, nem adatfájl.", // ai 2026-12
 
 // src/Import/RunView.php, row 136
 // src/Optimize/StateCheckModel.php, row 259
@@ -11946,7 +11951,7 @@ return [
 "A run is in progress: %1." => "Futtatás folyamatban: %1.", // ai 2026-10
 
 // src/Import/RunView.php, row 194
-"The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and which of them are the key." => "",
+"The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and which of them are the key." => "A megfeleltetés még nem teljes: a „Mezők megfeleltetése” lapon állítsa be, mi tölti ki a mezőket, és melyek közülük a kulcs.", // ai 2026-12
 
 // src/Import/RunView.php, row 198
 "Never ran" => "Még nem futott", // ai 2026-10
@@ -12021,13 +12026,13 @@ return [
 "%1 (nothing stored)" => "%1 (semmi sem lett mentve)", // ai 2026-10
 
 // src/Import/RunView.php, row 268
-"%1 added" => "",
+"%1 added" => "%1 hozzáadva", // ai 2026-12
 
 // src/Import/RunView.php, row 269
-"%1 updated" => "",
+"%1 updated" => "%1 frissítve", // ai 2026-12
 
 // src/Import/RunView.php, row 271
-"%1 skipped" => "",
+"%1 skipped" => "%1 kihagyva", // ai 2026-12
 
 // src/Import/RunView.php, row 274, 374
 "1 item error" => "1 cikkhiba", // ai 2026-10
@@ -12036,10 +12041,10 @@ return [
 "%1 item errors" => "%1 cikkhiba", // ai 2026-10
 
 // src/Import/RunView.php, row 286
-"Recorded the state of the source - nothing imported" => "",
+"Recorded the state of the source - nothing imported" => "A forrás állapota rögzítve – semmi sem lett importálva", // ai 2026-12
 
 // src/Import/RunView.php, row 286
-"The source gave no version" => "",
+"The source gave no version" => "A forrás nem adott meg verziót", // ai 2026-12
 
 // src/Import/RunView.php, row 288
 "Recorded the state of %1 streams - nothing imported" => "%1 adatfolyam állapota rögzítve - semmi sem lett importálva", // ai 2026-10
@@ -12075,67 +12080,67 @@ return [
 "on an event" => "eseményre", // ai 2026-10
 
 // src/Import/RunView.php, row 338
-"1 import" => "",
+"1 import" => "1 importálás", // ai 2026-12
 
 // src/Import/RunView.php, row 339
-"%1 imports" => "",
+"%1 imports" => "%1 importálás", // ai 2026-12
 
 // src/Import/RunView.php, row 343
-"1 dry run" => "",
+"1 dry run" => "1 próbafuttatás", // ai 2026-12
 
 // src/Import/RunView.php, row 344
-"%1 dry runs" => "",
+"%1 dry runs" => "%1 próbafuttatás", // ai 2026-12
 
 // src/Import/RunView.php, row 348
-"1 check" => "",
+"1 check" => "1 ellenőrzés", // ai 2026-12
 
 // src/Import/RunView.php, row 349
-"%1 checks" => "",
+"%1 checks" => "%1 ellenőrzés", // ai 2026-12
 
 // src/Import/RunView.php, row 352
-"1 run" => "",
+"1 run" => "1 futtatás", // ai 2026-12
 
 // src/Import/RunView.php, row 352
-"%1 runs" => "",
+"%1 runs" => "%1 futtatás", // ai 2026-12
 
 // src/Import/RunView.php, row 362
 "No run yet" => "Még nem volt futtatás", // ai 2026-10
 
 // src/Import/RunView.php, row 369
-"the last one" => "",
+"the last one" => "a legutóbbi", // ai 2026-12
 
 // src/Import/SliceIdSetting.php, row 22
 "No slice ID" => "Hiányzik a rovatazonosító", // ai 2026-10
 
 // src/Import/Source/CsvSettings.php, row 33
-"One character; write \\t for a tab. The list offers the usual ones." => "",
+"One character; write \\t for a tab. The list offers the usual ones." => "Egyetlen karakter; tabulátorhoz írja be: \\t. A listában a szokásosak szerepelnek.", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 41
-"The character around a value that holds the delimiter or a line break" => "",
+"The character around a value that holds the delimiter or a line break" => "Az a karakter, amely az elválasztót vagy sortörést tartalmazó értéket közrefogja", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 48
-"First row" => "",
+"First row" => "Első sor", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 48
-"names the columns" => "",
+"names the columns" => "az oszlopok nevét tartalmazza", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 48
-"is data; the columns are field1, field2, ..." => "",
+"is data; the columns are field1, field2, ..." => "adatokat tartalmaz; az oszlopok neve field1, field2, ...", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 54
-"Encoding" => "",
+"Encoding" => "Kódolás", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 54
-"A file in UTF-8 is read as UTF-8 whatever is set here; a file in another encoding is read in this one." => "",
+"A file in UTF-8 is read as UTF-8 whatever is set here; a file in another encoding is read in this one." => "Az UTF-8 kódolású fájlt az itteni beállítástól függetlenül UTF-8-ként olvassa be a rendszer; a más kódolású fájlt az itt megadott kódolásban.", // ai 2026-12
 
 // src/Import/Source/CsvfileSource.php, row 44
-"Imports the rows of a CSV file you upload, or of its text pasted in; a file not in UTF-8 is read in the encoding set here." => "",
+"Imports the rows of a CSV file you upload, or of its text pasted in; a file not in UTF-8 is read in the encoding set here." => "Egy feltöltött CSV-fájl vagy beillesztett szövegének sorait importálja; a nem UTF-8 kódolású fájlt az itt beállított kódolásban olvassa be.", // ai 2026-12
 
 // src/Import/Source/CsvurlSource.php, row 43
 "CSV file at a URL" => "CSV-fájl URL-címen", // ai 2026-10
 
 // src/Import/Source/CsvurlSource.php, row 48
-"Imports the rows of a CSV file at a public http(s) address; its first row names the columns." => "",
+"Imports the rows of a CSV file at a public http(s) address; its first row names the columns." => "Egy nyilvános http(s) címen elérhető CSV-fájl sorait importálja; a fájl első sora az oszlopok nevét tartalmazza.", // ai 2026-12
 
 // src/Import/Source/CsvurlSource.php, row 54
 "http or https only, on a public address, without a user name and password" => "csak http vagy https, nyilvános címen, felhasználónév és jelszó nélkül", // ai 2026-10
@@ -12153,49 +12158,49 @@ return [
 "Show the last run" => "A legutóbbi futtatás megjelenítése", // ai 2026-12
 
 // src/Import/UploadPage.php, row 252
-"The runs, source and mapping of this import" => "",
+"The runs, source and mapping of this import" => "Az importálás futtatásai, forrása és megfeleltetése", // ai 2026-12
 
 // src/Import/UploadPage.php, row 254
-"Upload a file into a saved import" => "",
+"Upload a file into a saved import" => "Fájl feltöltése egy mentett importálásba", // ai 2026-12
 
 // src/Import/UploadPage.php, row 259
-"Listed are the imports that read an uploaded file." => "",
+"Listed are the imports that read an uploaded file." => "A listában a feltöltött fájlt beolvasó importálások szerepelnek.", // ai 2026-12
 
 // src/Import/UploadPage.php, row 259
-"An import that fetches its data itself starts by Run in the table below." => "",
+"An import that fetches its data itself starts by Run in the table below." => "Az adatait maga letöltő importálás az alábbi táblázat „Futtatás” gombjával indul.", // ai 2026-12
 
 // src/Import/UploadPage.php, row 260
-"the same mapping as last time" => "",
+"the same mapping as last time" => "ugyanazzal a megfeleltetéssel, mint legutóbb", // ai 2026-12
 
 // src/Import/UploadPage.php, row 264, 265
-"New CSV import" => "",
+"New CSV import" => "Új CSV-importálás", // ai 2026-12
 
 // src/Import/UploadPage.php, row 266
-"a saved import of CSV files: you set its columns and fields once, then upload a file whenever you need" => "",
+"a saved import of CSV files: you set its columns and fields once, then upload a file whenever you need" => "mentett CSV-importálás: oszlopait és mezőit egyszer állítja be, majd bármikor feltölthet fájlt", // ai 2026-12
 
 // src/Import/UploadPage.php, row 268
-"Import a CSV file once" => "",
+"Import a CSV file once" => "CSV-fájl egyszeri importálása", // ai 2026-12
 
 // src/Import/UploadPage.php, row 268
-"The wizard %1 imports one CSV file; its columns and fields are set for that one file." => "",
+"The wizard %1 imports one CSV file; its columns and fields are set for that one file." => "A(z) %1 varázsló egyetlen CSV-fájlt importál; oszlopai és mezői csak erre az egy fájlra vonatkoznak.", // ai 2026-12
 
 // src/Import/UploadPage.php, row 271
-"New saved import" => "",
+"New saved import" => "Új mentett importálás", // ai 2026-12
 
 // src/Import/UploadPage.php, row 271
-"Add import" => "",
+"Add import" => "Importálás hozzáadása", // ai 2026-12
 
 // src/Import/UploadPage.php, row 272
-"for a source you will take data from again and again: by hand, by an upload or on a schedule" => "",
+"for a source you will take data from again and again: by hand, by an upload or on a schedule" => "olyan forráshoz, amelyből újra és újra vesz át adatokat: kézzel, feltöltéssel vagy ütemezetten", // ai 2026-12
 
 // src/Import/UploadPage.php, row 274
-"Import data" => "",
+"Import data" => "Adatok importálása", // ai 2026-12
 
 // src/Import/UploadPage.php, row 295
 "Import the file" => "Fájl importálása", // ai 2026-12
 
 // src/Import/UploadPage.php, row 316
-"or paste the content of the file" => "",
+"or paste the content of the file" => "vagy illessze be a fájl tartalmát", // ai 2026-12
 
 // src/Import/UploadPage.php, row 354
 "Import another file" => "Másik fájl importálása", // ai 2026-12
@@ -12204,22 +12209,22 @@ return [
 "Import from a file" => "Importálás fájlból", // ai 2026-12
 
 // src/Import/UploadPage.php, row 377
-"Open the active items" => "",
+"Open the active items" => "Jóváhagyott cikkek megnyitása", // ai 2026-12
 
 // src/Import/UploadPage.php, row 378
-"Open the pending items" => "",
+"Open the pending items" => "Időzített cikkek megnyitása", // ai 2026-12
 
 // src/Import/UploadPage.php, row 379
-"Open the expired items" => "",
+"Open the expired items" => "Lejárt cikkek megnyitása", // ai 2026-12
 
 // src/Import/UploadPage.php, row 380
 "Open the holding bin" => "Várólista megnyitása", // ai 2026-12
 
 // src/Import/UploadPage.php, row 381
-"Open the trash" => "",
+"Open the trash" => "Lomtár megnyitása", // ai 2026-12
 
 // src/Import/UploadPage.php, row 382
-"Open the item manager" => "",
+"Open the item manager" => "Cikk-kezelő megnyitása", // ai 2026-12
 
 // src/Isds/Advice.php, row 48
 "The form has expired, or it does not belong to this page. Load the page again." => "Az űrlap lejárt, vagy nem ehhez az oldalhoz tartozik. Töltse be újra az oldalt.", // ai 2026-11
@@ -14270,25 +14275,25 @@ return [
 "No template writes an address in front of {img}" => "Egyetlen sablon sem ír címet az {img} elé", // ai 2026-11
 
 // src/Optimize/CheckImportFiles.php, row 21
-"Import files" => "",
+"Import files" => "Importfájlok", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 26
-"Lists the slices whose upload directory holds import files older than a week - uploaded files never imported, files of imports deleted or of runs in error." => "",
+"Lists the slices whose upload directory holds import files older than a week - uploaded files never imported, files of imports deleted or of runs in error." => "Felsorolja azokat a rovatokat, amelyek feltöltési könyvtárában egy hétnél régebbi importfájlok vannak – soha nem importált feltöltött fájlok, törölt importálások vagy hibás futtatások fájljai.", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 51
-"Import files older than a week lie in the upload directory of a slice" => "",
+"Import files older than a week lie in the upload directory of a slice" => "Egy rovat feltöltési könyvtárában egy hétnél régebbi importfájlok vannak", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 53
-"Files" => "",
+"Files" => "Fájlok", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 54
-"Repair deletes them; a file still waiting for its import is then uploaded again." => "",
+"Repair deletes them; a file still waiting for its import is then uploaded again." => "A „Javítás” törli őket; a még importálásra váró fájlt ezután újra fel kell tölteni.", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 60
-"No import file is older than a week" => "",
+"No import file is older than a week" => "Egyik importfájl sem régebbi egy hétnél", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 71
-"Deleted %1 import files older than a week." => "",
+"Deleted %1 import files older than a week." => "Egy hétnél régebbi importfájlok törölve: %1.", // ai 2026-12
 
 // src/Optimize/CheckImportStores.php, row 19
 "Import stream states and catalogs" => "Importálások adatfolyam-állapotai és katalógusai", // ai 2026-10
@@ -14401,7 +14406,7 @@ return [
 "An enabled import has no planned task" => "Egy engedélyezett importáláshoz nincs ütemezett feladat", // ai 2026-10
 
 // src/Optimize/CheckImports.php, row 225
-"No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch its planned starts off: in the import detail, part \"%1\", press \"%2\"." => "",
+"No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch its planned starts off: in the import detail, part \"%1\", press \"%2\"." => "A rovat egyik ütemezett feladata sem hívja meg az {import} parancsot az importálás nevével vagy azonosítójával, így az csak kézzel fut. Ütemezzen be egy feladatot, vagy kapcsolja ki az ütemezett indításokat: az importálás részleteinél a „%1” részben nyomja meg a „%2” gombot.", // ai 2026-12
 
 // src/Optimize/CheckImports.php, row 230
 "%1 imports of one slice have the same name" => "Egy rovat azonos nevű importálásai: %1", // ai 2026-10
@@ -15535,34 +15540,34 @@ return [
 "No Optimize run of Central is stuck" => "A Central egyetlen optimalizálási futtatása sem akadt el", // ai 2026-11
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 29
-"Page cache invalidation" => "",
+"Page cache invalidation" => "Oldal-gyorsítótár érvénytelenítése", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 34
-"Checks that this web server has the time of the database server and that the times of page cache invalidations get written." => "",
+"Checks that this web server has the time of the database server and that the times of page cache invalidations get written." => "Ellenőrzi, hogy ennek a webszervernek az ideje egyezik-e az adatbázis-szerverével, és hogy a rendszer rögzíti-e az oldal-gyorsítótár érvénytelenítéseinek időpontját.", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 69
-"This web server has the time of the database server" => "",
+"This web server has the time of the database server" => "Ennek a webszervernek az ideje egyezik az adatbázis-szerverével", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 75
-"The clock of this web server is %1 s ahead of the database server" => "",
+"The clock of this web server is %1 s ahead of the database server" => "Ennek a webszervernek az órája %1 másodperccel siet az adatbázis-szerverhez képest", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 76
-"The clock of this web server is %1 s behind the database server" => "",
+"The clock of this web server is %1 s behind the database server" => "Ennek a webszervernek az órája %1 másodperccel késik az adatbázis-szerverhez képest", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 77
-"Cached pages carry the time of the web server that stored them. With clocks apart, the nightly cleanup of pages changed by a publish or expiry date may leave an old page until it expires, and pages live shorter or longer than set. Synchronize the clocks of the servers (chrony, ntpd)." => "",
+"Cached pages carry the time of the web server that stored them. With clocks apart, the nightly cleanup of pages changed by a publish or expiry date may leave an old page until it expires, and pages live shorter or longer than set. Synchronize the clocks of the servers (chrony, ntpd)." => "A gyorsítótárban lévő oldalak az őket eltároló webszerver idejét hordozzák. Eltérő órák esetén a közzétételi vagy lejárati dátum miatt megváltozott oldalak éjszakai törlése egy régi oldalt a lejáratáig meghagyhat, és az oldalak a beállítottnál rövidebb vagy hosszabb ideig maradnak meg. Szinkronizálja a szerverek óráit (chrony, ntpd).", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 88
-"The time of a page cache invalidation could not be written on %1 days of the last 30" => "",
+"The time of a page cache invalidation could not be written on %1 days of the last 30" => "Az oldal-gyorsítótár érvénytelenítésének időpontját az elmúlt 30 napból %1 napon nem sikerült rögzíteni", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 89
-"The database refused the row twice in a row, usually a lock wait on the pagecache table. A page rendered while its slice was changing may then be stored from the old data and served until it expires." => "",
+"The database refused the row twice in a row, usually a lock wait on the pagecache table. A page rendered while its slice was changing may then be stored from the old data and served until it expires." => "Az adatbázis kétszer egymás után elutasította a sort, általában a pagecache tábla zárolására való várakozás miatt. A rovata változása közben előállított oldal ilyenkor a régi adatokból tárolódhat el, és a lejáratáig azt szolgálja ki a rendszer.", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 99
-"An invalidation of the page cache was outrun by newly stored pages on %1 days of the last 30" => "",
+"An invalidation of the page cache was outrun by newly stored pages on %1 days of the last 30" => "Az oldal-gyorsítótár érvénytelenítését az elmúlt 30 napból %1 napon megelőzték az újonnan tárolt oldalak", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 100
-"While the pages of a slice were being deleted, new ones were stored, three times in a row. One of them may be made of an old part and stay until it expires. Deleting takes too long - look at the size of the pagecache table and at the load of the database." => "",
+"While the pages of a slice were being deleted, new ones were stored, three times in a row. One of them may be made of an old part and stay until it expires. Deleting takes too long - look at the size of the pagecache table and at the load of the database." => "Miközben egy rovat oldalai törlődtek, háromszor egymás után új oldalak tárolódtak. Ezek egyike tartalmazhat elavult részt, és a lejáratáig megmaradhat. A törlés túl sokáig tart – nézze meg a pagecache tábla méretét és az adatbázis terhelését.", // ai 2026-12
 
 // src/Optimize/CheckPasskeys.php, row 35
 "Passkey logins" => "Azonosítókulcsos bejelentkezések", // ai 2026-11
@@ -16593,7 +16598,7 @@ return [
 "%1 inconsistent rows in pagecache removed" => "%1 inkonzisztens sor eltávolítva a pagecache táblából", // ai 2026-06
 
 // src/Optimize/FixPagecache.php, row 98
-"The inconsistent rows in %1 were not removed - the database refused the DELETE" => "",
+"The inconsistent rows in %1 were not removed - the database refused the DELETE" => "A(z) %1 tábla inkonzisztens sorai nem lettek eltávolítva – az adatbázis elutasította a DELETE parancsot", // ai 2026-12
 
 // src/Optimize/GenerateJslibsArray.php, row 19
 "Generate JS Library definition array" => "JS könyvtárdefiníciós tömb generálása", // ai 2026-06
@@ -17707,10 +17712,58 @@ return [
 // src/Util/UiPrefs.php, row 55
 "Gold" => "Arany", // ai 2026-06
 
+// src/Widget/BranchingMarkup.php, row 28
+"+ option" => "+ opció", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 29
+"+ else if" => "+ else if", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 30
+"+ if" => "+ if", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 31
+"+ else" => "+ else", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 32
+"Add option below" => "Opció hozzáadása alatta", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 33
+"Add code at the end" => "Kód hozzáadása a végére", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 35
+"%1 deleted." => "%1 törölve.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 36
+"Undo" => "Visszavonás", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 39
+"Resulting code" => "Eredményül kapott kód", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 40
+"show the original" => "az eredeti megjelenítése", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 41
+"show the new" => "az új megjelenítése", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 42
+"Line %1: closing braces without an opening one: %2." => "%1. sor: záró kapcsos zárójelek nyitó pár nélkül: %2.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 43
+"Line %1: opening braces that are not closed: %2." => "%1. sor: le nem zárt nyitó kapcsos zárójelek: %2.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 44
+"Line %1: this condition would read differently after saving. Check that it stands on its own lines and is not inside another expression." => "%1. sor: ez a feltétel mentés után másképp értelmeződne. Ellenőrizze, hogy külön sorokban áll-e, és nincs-e egy másik kifejezésen belül.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 45
+"Line %1: a parameter of this condition would read differently after saving. Check that it does not end with # and holds no command with unquoted output (_, dequote, mlx_view)." => "%1. sor: ennek a feltételnek egy paramétere mentés után másképp értelmeződne. Ellenőrizze, hogy nem végződik-e #-re, és nem tartalmaz-e olyan parancsot, amelynek kimenete nincs escape-elve (_, dequote, mlx_view).", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 46
+"The conditions editor is not available" => "A feltételszerkesztő nem érhető el", // ai 2026-12
+
 // src/Widget/ChbWidget.php, row 80
 "Check Box" => "Jelölőnégyzet", // ai 2026-06
 
-// src/Widget/CodWidget.php, row 26
+// src/Widget/CodWidget.php, row 29
 "Code editor" => "Kódszerkesztő", // ai 2026-06
 
 // src/Widget/EdtWidget.php, row 23

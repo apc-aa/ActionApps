@@ -804,7 +804,7 @@ return [
 "No permission to add module" => "Nincs jogosults\xE1ga modul hozz\xE1ad\xE1s\xE1hoz", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Csak olyan modult m\xE1solhat, amelyet \xD6n adminisztr\xE1l.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Nincs jogosults\xE1ga a modul szerkeszt\xE9s\xE9hez", // ai 2026-06

@@ -50,7 +50,7 @@ return [
 "page length (number of items)" => "duljina stranice (broj stavki)", // ai 2026-06
 
 // ./slice.php, row 643
-// include/view.php, row 391
+// include/view.php, row 450
 "No item found" => "Nije prona\xF0ena stavka",
 
 // include/discussion.php, row 211
@@ -62,40 +62,40 @@ return [
 // include/discussion.php, row 213
 "Add new" => "Dodajte novo",
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "Sinonim za %1",
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "Sinonim za naslov komentara diskusije",
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "Sinonim za tekst komentara diskusije",
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "Sininim za napisao/la",
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "Sininim za e-mail autora/ice",
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "Sinonim za web adresu web stranica autora/ice",
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "Sinonim za opis web stranica autora/ice",
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "Sinonim za objavljeno dana",
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "Sinonim za IP adresu ra\xE8unala autora/ice",
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "Sinonim za ku\xE6icu kori\x9Atenu za odabir komentara diskusije",
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "Sinonim za slikovne datoteke",
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -103,7 +103,7 @@ return [
    ."                             <i>Upotreba: </i>u kodu forme<br>\n"
    ."                             <i>Primjer: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">", // ai 2026-06
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -111,87 +111,87 @@ return [
    ."                             <i>Upotreba: </i>u kodu forme<br>\n"
    ."                             <i>Primjer: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">", // ai 2026-06
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
  => "Sinonim za stavku",
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
  => "Sinonim za vezu na tekst kometara diskusije",
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
  => "Sinonim za vezu na formu",
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
  => "Sinonim za vezu na diskusije",
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Sinonim za gumbe Prika\x9Ei sve, Prika\x9Ei odabrano, Dodaj novo",
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "tre\xE6i parametar ispunjen u polju mailimng lista diskusija",
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "prvi parametar ispunjen u polju mailimng lista diskusija",
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Ime konstante",
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "Prevedeni naziv konstante", // ai 2026-06
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Vrijednost konstante",
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "Va\x9Enost konstante",
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "Oznaka grupe konstanti",
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Vrsta kategorije (samo za kategorije)",
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "Broj konstante",
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "Jedinstveni ID konstante (32 heksadecimalna znaka)", // ai 2026-06
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "Jedinstvena oznaka konstante (samorastu\xE8a od '1' za svaku konstantu na sistemu",
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "Opis konstanti",
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "Razina konstante (koristi se za hijerarhijske konstante)", // ai 2026-06
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Gre\x9Aka: pogre\x9Ana funkcija sinonima %1 za %2", // ai 2026-06
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "Odabrana stavka", // ai 2026-06
 
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "broj prona\xF0enih stavki",
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "Nije odabran nijedan komentar",
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "to\xE8an naziv grupe", // ai 2026-06
 
 // include/scroller.php, row 86

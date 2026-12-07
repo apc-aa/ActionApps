@@ -100,7 +100,7 @@ return [
 "You do not have permissions to add slice" => "Nie masz uprawnień do dodania rubryki", // ai 2026-06
 
 // modules/site/modedit.php, row 121
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Możesz kopiować tylko moduł, którym administrujesz.", // ai 2026-12
 
 // modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Nie masz uprawnień do edycji tej rubryki", // ai 2026-06

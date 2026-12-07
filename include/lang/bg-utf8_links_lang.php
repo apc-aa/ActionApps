@@ -803,7 +803,7 @@ return [
 "No permission to add module" => "Нямате право да добавяте модул", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Можете да копирате само модул, който администрирате.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Нямате право да редактирате модул", // ai 2026-06

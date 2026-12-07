@@ -154,7 +154,7 @@ return [
 "You do not have permissions to add polls" => "Nu aveti dreptul s\xE3 ad\xE3ugati sondaje", // ai 2026-06
 
 // modules/polls/modedit.php, row 109
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Puteti copia doar un modul pe care \xEEl administrati.", // ai 2026-12
 
 // modules/polls/modedit.php, row 113
 "Module not found." => "Modulul nu a fost g\xE3sit.", // ai 2026-06

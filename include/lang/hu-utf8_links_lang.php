@@ -807,7 +807,7 @@ return [
 "No permission to add module" => "Nincs jogosultsága modul hozzáadásához", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Csak olyan modult másolhat, amelyet Ön adminisztrál.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Nincs jogosultsága a modul szerkesztéséhez", // ai 2026-06

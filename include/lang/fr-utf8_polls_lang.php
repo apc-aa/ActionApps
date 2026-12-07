@@ -157,7 +157,7 @@ return [
 "You do not have permissions to add polls" => "Vous n'avez pas la permission d'ajouter des sondages", // ai 2026-06
 
 // modules/polls/modedit.php, row 109
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Vous ne pouvez copier qu'un module que vous administrez.", // ai 2026-12
 
 // modules/polls/modedit.php, row 113
 "Module not found." => "Module introuvable.", // ai 2026-06

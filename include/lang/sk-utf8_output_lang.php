@@ -55,7 +55,7 @@ return [
 "page length (number of items)" => "dĺžka stránky (počet správ)", // ai 2026-06
 
 // ./slice.php, row 643
-// include/view.php, row 391
+// include/view.php, row 450
 "No item found" => "Nenalezena žádná zpráva",
 
 // include/discussion.php, row 211
@@ -67,40 +67,40 @@ return [
 // include/discussion.php, row 213
 "Add new" => "Pridaj nový",
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "Alias pre %1", // ai 2026-06
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "Alias pre predmet príspevku",
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "Alias pre text príspevku", // ai 2026-06
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "Alias pre autora príspevku", // ai 2026-06
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "Alias pre e-mail autora",
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "Alias pre adresu WWW stránok autora ",
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "Alias pre popis WWW stránok autora",
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "Alias pre dátum a cas odoslania príspevku",
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "Alias pre IP adresu počítača autora", // ai 2026-06
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "Alias pre checkbox pre vybranie príspevku",
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "Alias pre obrázky",
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -108,7 +108,7 @@ return [
    ."                             <i>Použitie: </i>v kóde formulára<br>\n"
    ."                             <i>Príklad: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">", // ai 2026-06
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -116,7 +116,7 @@ return [
    ."                             <i>Použitie: </i>v kóde formulára<br>\n"
    ."                             <i>Príklad: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">", // ai 2026-06
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -124,7 +124,7 @@ return [
    ."                             <i>Požitie: </i>v kóde formulára<br>\n"
    ."                             <i>Príklad: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">", // ai 2026-06
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -132,7 +132,7 @@ return [
    ."                             <i>Použitie: </i>v kóde pre prehladové zobrazenie príspevkov<br>\n"
    ."                             <i>Príklad: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>",
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -140,7 +140,7 @@ return [
    ."                             <i>Použitie: </i>v kóde pre plné znenie príspevku<br>\n"
    ."                             <i>Príklad: </i>&lt;a href=_#URLREPLY&gt;Odpovedat&lt;/a&gt;",
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -148,64 +148,64 @@ return [
    ."                             <i>Požitie: </i>v kóde formulára<br>\n"
    ."                             <i>Príklad: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">",
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Alias pre tlacítka Zobrazit všetko, Zobrazit vybrané, Pridat nový<br>\n"
    ."                             <i>Použitie: </i>v spodnom HTML kóde",
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "3. parameter vyplnený v položke DiscussionMailList", // ai 2026-06
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "%1. parameter vyplnený v položke DiscussionMailList", // ai 2026-06
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Meno",
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "Preložený názov konštanty", // ai 2026-06
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Hodnota",
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "Priorita",
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "Skupina hodnôt",
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Nadkategórie (použitelné len pre kategórie)",
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "Poradové císlo hodnoty",
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "Jedinečné id konštanty (32 hexadecimálnych znakov)", // ai 2026-06
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "Jedinečné krátke id konštanty (automaticky zvyšované od '1' pre každú konštantu v systéme)", // ai 2026-06
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "Popis konštanty", // ai 2026-06
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "Úroveň konštanty (používa sa pre hierarchické konštanty)", // ai 2026-06
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Chyba: nesprávna funkcia aliasu %1 pre %2", // ai 2026-06
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "Vybraná správa", // ai 2026-06
 
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "počet nalezených článků",
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "Nebol vybraný žiaden príspevok",
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "presný názov skupiny", // ai 2026-06
 
 // include/scroller.php, row 86

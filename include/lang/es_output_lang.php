@@ -69,7 +69,7 @@ return [
 "page length (number of items)" => "longitud de la p\xE1gina (n\xFAmero de \xEDtems)",
 
 // ./slice.php, row 643
-// include/view.php, row 391
+// include/view.php, row 450
 "No item found" => "No se encontraron items",
 
 // include/discussion.php, row 211
@@ -81,40 +81,40 @@ return [
 // include/discussion.php, row 213
 "Add new" => "A\xF1adir nuevo",
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "Alias para %1",
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "Alias para el asunto del comentario",
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "Alias para el texto del comentario",
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "Alias para el autor",
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "Alias para el e-mail del autor",
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "Alias para url del autor del sitio",
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "Alias para la descripci\xF3n del sitio del autor",
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "Alias para la fecha de publicaci\xF3n",
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "Alias para la direcci\xF3n IP del computador del autor",
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "Alias para la caja de selecci\xF3n utilizada para seleccionar un comentario de la discusi\xF3n",
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "Alias para im\xE1genes",
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -122,7 +122,7 @@ return [
    ."                             <i>Uso: </i>en el c\xF3digo del formulario<br>\n"
    ."                             <i>Ejemplo: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">",
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -130,7 +130,7 @@ return [
    ."                             <i>Uso: </i>en el c\xF3digo del formulario<br>\n"
    ."                             <i>Ejemplo: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">",
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -138,7 +138,7 @@ return [
    ."                             <i>Uso: </i>c\xF3digo de entrada en formulario<br>\n"
    ."                             <i>Ejemplo: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">",
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -146,7 +146,7 @@ return [
    ."                             <i>Uso: </i>en c\xF3digo HTML para indexar la vista del comentario<br>\n"
    ."                             <i>Ejemplo: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>",
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -154,7 +154,7 @@ return [
    ."                             <i>Uso: </i>en c\xF3digo HTML para la vista de texto completo del comentario<br>\n"
    ."                             <i>Ejemplo: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;",
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -162,64 +162,64 @@ return [
    ."                             <i>Uso: </i>c\xF3digo de entrada en formulario<br>\n"
    ."                             <i>Ejemplo: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">",
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Alias para botones de Mostrar todo, Mostrar seleccionados, A\xF1adir nuevo<br>\n"
    ."                             <i>Uso: </i> al final del c\xF3digo HMTL",
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "Tercer par\xE1metro llenado en el campo DiscussionMailList",
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "%1 par\xE1metro llenado en el campo DiscussionMailList",
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Nombre de constante",
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "Nombre de constante traducido",
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Valor de constante",
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "Prioridad de constante",
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "ID grupo de constante",
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Clase de constante (solo para categor\xEDas)",
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "N\xFAmero de constante",
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "ID \xFAnico de constante (32 caracteres hexadecimales)",
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "ID \xFAnico de constante (autoincrementa desde 1 para cada constante en el sistema)",
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "Descripci\xF3n de constante",
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "Nivel jer\xE1rquico (para constantes jer\xE1rquicas)",
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Error: funci\xF3n de alias %1 incorrecta para %2",
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "\xCDtem seleccionado",
 
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "n\xFAmero de registros encontrados",
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "No hay ning\xFAn comentario seleccionado",
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "nombre exacto del grupo",
 
 // include/scroller.php, row 86

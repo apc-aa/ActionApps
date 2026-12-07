@@ -635,7 +635,7 @@ return [
 // admin/se_fields.php, row 384
 // admin/se_statistics.php, row 82
 // admin/se_views.php, row 175
-// include/formutil.php, row 1479, 1482, 2071
+// include/formutil.php, row 1481, 1484, 2073
 // src/Widget/FilWidget.php, row 157, 243
 // src/Widget/FldWidget.php, row 156
 "Show" => "Arat\xE3",
@@ -953,7 +953,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1179
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "Sectiuni", // ai 2026-06
 
@@ -1178,7 +1178,7 @@ return [
 // include/exporter.class.php, row 550
 // include/itemfunc.php, row 383
 // include/menu.php, row 135
-// include/searchlib.php, row 230
+// include/searchlib.php, row 232
 // src/Isds/SliceRules.php, row 176
 "Fields" => "C\xEEmpuri",
 
@@ -1221,13 +1221,13 @@ return [
 // admin/aafinder.php, row 528
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 576
-// include/searchlib.php, row 50, 51, 186, 195
+// include/searchlib.php, row 52, 53, 188, 197
 "contains" => "contine", // ai 2026-06
 
 // admin/aafinder.php, row 529
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 584
-// include/searchlib.php, row 159, 186, 195
+// include/searchlib.php, row 161, 188, 197
 "is" => "este", // ai 2026-06
 
 // admin/aafinder.php, row 530
@@ -1262,7 +1262,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10428, 10507
+// include/stringexpand.php, row 10471, 10550
 "Send" => "Trimite", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1321,7 +1321,7 @@ return [
 // admin/sliceexp_text.php, row 365
 // include/field.class.php, row 1478, 1482
 // include/form.class.php, row 211
-// include/searchlib.php, row 503
+// include/searchlib.php, row 505
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
@@ -1372,6 +1372,7 @@ return [
 // include/stringexpand.php, row 99
 // src/Import/DetailPage.php, row 1896, 2037
 // src/Optimize/CheckImports.php, row 249, 251
+// src/Widget/BranchingMarkup.php, row 27
 "Code" => "Cod", // ai 2026-06
 
 // admin/console.php, row 71
@@ -1441,7 +1442,7 @@ return [
 
 // admin/discedit.php, row 169
 // admin/discedit2.php, row 170
-// include/searchlib.php, row 151
+// include/searchlib.php, row 153
 // src/Widget/DteWidget.php, row 36
 "Date" => "Data",
 
@@ -1450,6 +1451,7 @@ return [
 // admin/se_views.php, row 161
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
+// src/Widget/BranchingMarkup.php, row 38
 "Actions" => "Ac\xFEiuni",
 
 // admin/discedit.php, row 176
@@ -1462,7 +1464,7 @@ return [
 // admin/um_uedit.php, row 284
 // include/field.class.php, row 777
 // include/filedit.php, row 113
-// include/formutil.php, row 1828, 3440
+// include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
 // include/statestore.php, row 1208
@@ -1485,7 +1487,7 @@ return [
 // admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
 // include/field.class.php, row 781
-// include/formutil.php, row 1839, 1976
+// include/formutil.php, row 1841, 1978
 // include/menu_util.php, row 66
 // include/profile.php, row 70
 // include/searchbar.class.php, row 1126
@@ -1493,6 +1495,7 @@ return [
 // src/Manageraction/Import_Delete.php, row 25
 // src/Manageraction/Object_Delete.php, row 26
 // src/Manageraction/Table_Row_Delete.php, row 23
+// src/Widget/BranchingMarkup.php, row 34
 // src/Widget/FilWidget.php, row 211
 "Delete" => "\xAAterge",
 
@@ -1781,7 +1784,7 @@ return [
 // admin/se_admin.php, row 101
 // admin/se_compact.php, row 128
 // admin/se_fulltext.php, row 107
-// admin/se_view.php, row 175, 421
+// admin/se_view.php, row 176, 422
 "Can't change slice settings" => "Nu pot schimba set\xE3rile sec\xFEiunii",
 
 // admin/se_admin.php, row 113
@@ -1835,7 +1838,7 @@ return [
 // admin/se_admin.php, row 241
 // admin/se_compact.php, row 269
 // admin/se_fulltext.php, row 232
-// admin/se_view.php, row 701
+// admin/se_view.php, row 703
 "Use these aliases for database fields" => "Folosi\xFEi aceste denumiri pentru c\xEEmpuri de baz\xE3 de date",
 
 // admin/se_compact.php, row 84
@@ -1889,22 +1892,22 @@ return [
 
 // admin/se_compact.php, row 242
 // admin/se_profile.php, row 125
-// admin/se_view.php, row 193, 194, 245
+// admin/se_view.php, row 194, 195, 246
 "Ascending" => "Cresc\xE3tor",
 
 // admin/se_compact.php, row 243
 // admin/se_profile.php, row 125
-// admin/se_view.php, row 193, 194, 245
+// admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 504
+// include/searchlib.php, row 506
 "Descending" => "Descresc\xE3tor",
 
 // admin/se_compact.php, row 244
-// admin/se_view.php, row 194
+// admin/se_view.php, row 195
 "Ascending by Priority" => "Cresc\xE3tor \xEEn func\xFEie de prioritate",
 
 // admin/se_compact.php, row 245
-// admin/se_view.php, row 194
+// admin/se_view.php, row 195
 "Descending by Priority" => "Descresc\xE3tor \xEEn func\xFEie de prioritate",
 
 // admin/se_compact.php, row 248
@@ -1949,7 +1952,7 @@ return [
 // admin/se_showif.php, row 133
 // include/constants.php, row 453
 // include/constedit.php, row 76
-// include/searchlib.php, row 234
+// include/searchlib.php, row 236
 // src/Central/FindingText.php, row 94, 98
 // src/Import/MappingEditor.php, row 592
 // src/Search/ConditionsInput.php, row 36, 64
@@ -2115,7 +2118,7 @@ return [
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
-// include/searchlib.php, row 136
+// include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
 "Text" => "Text", // ai 2026-10
@@ -2274,10 +2277,10 @@ return [
 "Import: %1" => "Import: %1", // ai 2026-10
 
 // admin/se_dataimports.php, row 71
-"Saved imports" => "",
+"Saved imports" => "Importuri salvate", // ai 2026-12
 
 // admin/se_dataimports.php, row 76
-"An import brings items from another source into this slice. A saved import remembers where the data come from and which fields they fill, so you start it again without setting it up. Each start is one run; the detail of an import shows all its runs and how they went." => "",
+"An import brings items from another source into this slice. A saved import remembers where the data come from and which fields they fill, so you start it again without setting it up. Each start is one run; the detail of an import shows all its runs and how they went." => "Un import aduce articole dintr-o alt\xE3 surs\xE3 \xEEn aceast\xE3 sectiune. Un import salvat retine de unde provin datele si ce c\xE2mpuri completeaz\xE3, astfel \xEEnc\xE2t \xEEl porniti din nou f\xE3r\xE3 a-l configura. Fiecare pornire este o rulare; detaliul importului arat\xE3 toate rul\xE3rile sale si cum s-au \xEEncheiat.", // ai 2026-12
 
 // admin/se_dataimports.php, row 89
 // src/Import/DetailPage.php, row 1169
@@ -2386,7 +2389,8 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1173
+// include/searchlib.php, row 1175
+// src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "Conditii", // ai 2026-06
 
 // admin/se_export.php, row 167
@@ -2394,9 +2398,9 @@ return [
 "conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "conditiile sunt \xEEn forma \"d-...\" sau \"conds[]\" - exact ca:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (operatorul implicit aici este RLIKE!)", // ai 2026-06
 
 // admin/se_export.php, row 168
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1177
 "Sort" => "Sortare", // ai 2026-06
 
 // admin/se_export.php, row 168
@@ -2515,7 +2519,7 @@ return [
 // admin/um_gedit.php, row 297
 // admin/um_uedit.php, row 419
 // central/include/actionapps.class.php, row 279
-// include/formutil.php, row 206, 2998
+// include/formutil.php, row 207, 3010
 // modules/jump/modedit.php, row 193
 // src/Import/DetailCatalog.php, row 180
 "Update" => "Actualizare",
@@ -2698,11 +2702,11 @@ return [
 "WARNING: Do not change this setting if you are not sure what you're doing!" => "ATENTIE: Nu schimbati aceast\xE3 setare dac\xE3 nu sunteti sigur de ceea ce faceti!", // ai 2026-06
 
 // admin/se_inputform.php, row 393
-// include/formutil.php, row 207
+// include/formutil.php, row 208
 "Update & Edit" => "Actualizeaz\xE3 si editeaz\xE3", // ai 2026-06
 
 // admin/se_inputform.php, row 394
-// admin/se_view.php, row 560
+// admin/se_view.php, row 561
 // include/slice.class.php, row 1621
 "Show History" => "Arat\xE3 istoricul", // ai 2026-06
 
@@ -2748,14 +2752,14 @@ return [
 "Stored in <em>item</em> table - it is not possible to change store method" => "Stocat \xEEn tabelul <em>item</em> - nu este posibil\xE3 schimbarea metodei de stocare", // ai 2026-06
 
 // admin/se_inputform.php, row 466, 467
-// include/searchlib.php, row 147
+// include/searchlib.php, row 149
 // src/Central/FindingText.php, row 176, 186
 "Number" => "Num\xE3r",
 
 // admin/se_inputform.php, row 475
 // admin/sliceimp.php, row 437
 // include/form.class.php, row 474, 476
-// include/formutil.php, row 225, 3008
+// include/formutil.php, row 226, 3020
 "Insert" => "Inserare",
 
 // admin/se_inputform.php, row 478
@@ -3246,7 +3250,7 @@ return [
 "Rule" => "Regul\xE3",
 
 // admin/se_profile.php, row 224
-// include/formutil.php, row 1274
+// include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
 // include/widget.class.php, row 664
 // src/Import/MappingEditor.php, row 759
@@ -3382,12 +3386,12 @@ return [
 "The form has expired. Close it and open it again." => "Formularul a expirat. \xCEnchideti-l si deschideti-l din nou.", // ai 2026-11
 
 // admin/se_showif.php, row 116
-// include/searchlib.php, row 159, 186, 195
+// include/searchlib.php, row 161, 188, 197
 "is not" => "nu este", // ai 2026-06
 
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 580
-// include/searchlib.php, row 53, 56, 186, 195
+// include/searchlib.php, row 55, 58, 188, 197
 "begins with" => "\xEEncepe cu", // ai 2026-06
 
 // admin/se_showif.php, row 116
@@ -3448,7 +3452,7 @@ return [
 "Save the changes to this condition. They apply to every field that uses it." => "Salveaz\xE3 modific\xE3rile acestei conditii. Ele se aplic\xE3 tuturor c\xE2mpurilor care o folosesc.", // ai 2026-11
 
 // admin/se_showif.php, row 186
-// admin/se_view.php, row 561
+// admin/se_view.php, row 562
 "Save as new" => "Salveaz\xE3 ca nou", // ai 2026-06
 
 // admin/se_showif.php, row 186
@@ -3461,7 +3465,7 @@ return [
 "Delete the condition? The fields that use it will be shown always." => "Stergeti conditia? C\xE2mpurile care o folosesc vor fi afisate \xEEntotdeauna.", // ai 2026-11
 
 // admin/se_showif.php, row 191
-// include/formutil.php, row 223, 228, 3021, 3025
+// include/formutil.php, row 224, 229, 3033, 3037
 // include/searchbar.class.php, row 771
 // src/Widget/LupWidget.php, row 118
 "Cancel" => "Anulare",
@@ -3582,106 +3586,106 @@ return [
 // admin/se_view.php, row 158
 "Alerts Selection" => "Selectie alerte", // ai 2026-06
 
-// admin/se_view.php, row 161
+// admin/se_view.php, row 162
 "If you need more selections, use 'Update' and on next Edit two empty boxes appear." => "Dac\xE3 aveti nevoie de mai multe selectii, folositi 'Actualizeaz\xE3' si la urm\xE3toarea editare apar dou\xE3 casete goale.", // ai 2026-06
 
-// admin/se_view.php, row 204
+// admin/se_view.php, row 205
 "For groups by the whole value of a field, ascending or descending. An item with more values of the field is then listed in each of its groups." => "Pentru grup\xE3ri dup\xE3 \xEEntreaga valoare a unui c\xE2mp, cresc\xE3tor sau descresc\xE3tor. Un articol cu mai multe valori ale c\xE2mpului este listat apoi \xEEn fiecare dintre grupurile sale.", // ai 2026-11
 
-// admin/se_view.php, row 205
+// admin/se_view.php, row 206
 "max. items in a group" => "max. articole \xEEntr-un grup", // ai 2026-11
 
-// admin/se_view.php, row 208
+// admin/se_view.php, row 209
 "grouping by an alias is slow as well - the alias is computed for all the items of the listing" => "gruparea dup\xE3 un alias este de asemenea lent\xE3 - aliasul se calculeaz\xE3 pentru toate articolele din list\xE3", // ai 2026-11
 
-// admin/se_view.php, row 232
+// admin/se_view.php, row 233
 "Aliases (careful - slow)" => "Aliasuri (atentie - lente)", // ai 2026-12
 
-// admin/se_view.php, row 245
+// admin/se_view.php, row 246
 "Ascending (numeric)" => "Cresc\xE3tor (numeric)", // ai 2026-06
 
-// admin/se_view.php, row 245
+// admin/se_view.php, row 246
 "Descending (numeric)" => "Descresc\xE3tor (numeric)", // ai 2026-06
 
-// admin/se_view.php, row 250
+// admin/se_view.php, row 251
 "you can sort items by alias instead of fields, but it is very slow (computed for all the items)" => "puteti sorta articolele dup\xE3 alias \xEEn loc de c\xE2mpuri, dar este foarte lent (se calculeaz\xE3 pentru toate articolele)", // ai 2026-06
 
-// admin/se_view.php, row 297
+// admin/se_view.php, row 298
 // src/Util/Paramwizard.php, row 175
 "more" => "mai mult", // ai 2026-11
 
-// admin/se_view.php, row 323
+// admin/se_view.php, row 324
 // admin/se_views.php, row 54
 // src/Manageraction/View_Flag.php, row 62
 "You do not have permission to change views" => "Nu ave\xFEi dreptul s\xE3 schimba\xFEi  vederi",
 
-// admin/se_view.php, row 368
+// admin/se_view.php, row 369
 "A condition was not read - its field or operator is not allowed here - so the view was not saved. The conditions are shown as they are stored." => "O conditie nu a fost citit\xE3 - c\xE2mpul sau operatorul ei nu este permis aici -, asa c\xE3 vederea nu a fost salvat\xE3. Conditiile sunt afisate asa cum sunt stocate.", // ai 2026-11
 
-// admin/se_view.php, row 425
+// admin/se_view.php, row 426
 // admin/sliceimp_xml.php, row 260
 "Can't insert into view." => "Nu se poate insera \xEEn vedere.", // ai 2026-06
 
-// admin/se_view.php, row 440
+// admin/se_view.php, row 441
 "View successfully changed" => "Vedere schimbat\xE3 cu succes",
 
-// admin/se_view.php, row 551
+// admin/se_view.php, row 552
 // admin/se_views.php, row 104
 "Admin - design View" => "Admin - design Vedere",
 
-// admin/se_view.php, row 569
+// admin/se_view.php, row 570
 "Defined Views" => "Vederi definite",
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 "Grouping" => "Grupare", // ai 2026-12
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/constants.php, row 909
 "Calendar" => "Calendar", // ai 2026-10
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // src/Optimize/CheckAlerts.php, row 173
 "Selection" => "Selectie", // ai 2026-11
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/constants.php, row 660
 "Show only if" => "Afiseaz\xE3 doar dac\xE3", // ai 2026-11
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/menu_util.php, row 637
 // src/Import/Definition.php, row 104
 // src/Import/DetailConfig.php, row 410, 562
 "Settings" => "Set\xE3ri", // ai 2026-06
 
-// admin/se_view.php, row 594
+// admin/se_view.php, row 595
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Conditie", // ai 2026-06
 
-// admin/se_view.php, row 644
+// admin/se_view.php, row 645
 // admin/se_views.php, row 175
 "show this view" => "arat\xE3 aceast\xE3 vedere", // ai 2026-06
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 // central/installapp.php, row 1168
 // include/slice.class.php, row 2029, 2033, 2035
-// include/stringexpand.php, row 1891
+// include/stringexpand.php, row 1892
 // src/Import/DetailConfig.php, row 858
 "No" => "Nu", // ai 2026-06
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 "Accept {xpage}" => "Accept\xE3 {xpage}", // ai 2026-06
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 "Use infinite scrolling" => "Foloseste derulare infinit\xE3", // ai 2026-06
 
-// admin/se_view.php, row 719
+// admin/se_view.php, row 721
 "To include view in your sitemodule webpage use" => "Pentru a include vederea \xEEn pagina modulului site folositi", // ai 2026-06
 
-// admin/se_view.php, row 725
+// admin/se_view.php, row 727
 "See documentation" => "Vezi documentatia", // ai 2026-06
 
-// admin/se_view.php, row 729
+// admin/se_view.php, row 731
 "Last from log" => "Ultimele din jurnal", // ai 2026-06
 
 // admin/se_views.php, row 71
@@ -3711,7 +3715,7 @@ return [
 "Create new view from this one" => "Creeaz\xE3 o vedere nou\xE3 din aceasta", // ai 2026-06
 
 // admin/se_views.php, row 176, 241, 261
-// include/formutil.php, row 1825, 1832
+// include/formutil.php, row 1827, 1834
 // include/logs.php, row 1274
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
@@ -3812,7 +3816,7 @@ return [
 "Password" => "Parola",
 
 // admin/setup.php, row 104, 242
-// include/formutil.php, row 2251
+// include/formutil.php, row 2253
 "Retype Password" => "Reintroduceti parola", // ai 2026-06
 
 // admin/setup.php, row 105, 244
@@ -3883,7 +3887,7 @@ return [
 // admin/sliceadd.php, row 91
 // admin/um_gedit.php, row 290
 // admin/um_uedit.php, row 409
-// include/formutil.php, row 1822
+// include/formutil.php, row 1824
 // include/mlx.php, row 375
 // include/profile.php, row 171
 // include/sliceadd.php, row 73, 87
@@ -3944,7 +3948,7 @@ return [
 "Hold bin" => "Re\xFEinut",
 
 // admin/slicedit.php, row 159
-// include/formutil.php, row 3354
+// include/formutil.php, row 3366
 // src/Central/FindingText.php, row 417
 "All items" => "Toate articolele", // ai 2026-06
 
@@ -4409,7 +4413,7 @@ return [
 "Added" => "Ad\xE3ugat\xE3", // ai 2026-11
 
 // admin/um_passkeys.php, row 149
-// include/formutil.php, row 3346
+// include/formutil.php, row 3358
 "Last used" => "Ultima utilizare", // ai 2026-06
 
 // admin/um_passkeys.php, row 149
@@ -4548,10 +4552,10 @@ return [
 "New user" => "Utilizator nou",
 
 // admin/um_uedit.php, row 361
-"May add slices and modules" => "",
+"May add slices and modules" => "Poate ad\xE3uga sectiuni si module", // ai 2026-12
 
 // admin/um_uedit.php, row 361
-"New ones are copied from a slice marked as a template or from a module the user administers, or installed as an app - from such modules or from the app store. The user becomes the administrator of the new modules." => "",
+"New ones are copied from a slice marked as a template or from a module the user administers, or installed as an app - from such modules or from the app store. The user becomes the administrator of the new modules." => "Cele noi se copiaz\xE3 dintr-o sectiune marcat\xE3 ca sablon sau dintr-un modul pe care utilizatorul \xEEl administreaz\xE3, ori se instaleaz\xE3 ca aplicatie - din astfel de module sau din catalogul de aplicatii. Utilizatorul devine administratorul noilor module.", // ai 2026-12
 
 // admin/um_uedit.php, row 373
 "All Writable Groups" => "Toate grupurile cu drept de scriere", // ai 2026-06
@@ -5163,7 +5167,7 @@ return [
 "Operators" => "Operatori", // ai 2026-10
 
 // central/installapp.php, row 1090
-// include/searchlib.php, row 232
+// include/searchlib.php, row 234
 // src/Search/ConditionsInput.php, row 36, 63
 "Operator" => "Operator", // ai 2026-10
 
@@ -5219,7 +5223,7 @@ return [
 
 // central/installapp.php, row 1168
 // include/slice.class.php, row 2029, 2033, 2035
-// include/stringexpand.php, row 1891
+// include/stringexpand.php, row 1892
 "Yes" => "Da", // ai 2026-06
 
 // central/installapp.php, row 1179
@@ -5605,7 +5609,7 @@ return [
 "Wrong command - %1" => "Comand\xE3 gresit\xE3 - %1", // ai 2026-10
 
 // central/responder.php, row 486
-"Not repaired" => "",
+"Not repaired" => "Nereparat", // ai 2026-12
 
 // central/responder.php, row 839
 "Login token refused (it lives a day, and a password change ends it) - authenticate this AA again in Central" => "Token de autentificare refuzat (este valabil o zi, iar o schimbare de parol\xE3 \xEEl anuleaz\xE3) - autentificati din nou acest AA \xEEn Central", // ai 2026-10
@@ -6231,7 +6235,7 @@ return [
 "Edit the condition" => "Editeaz\xE3 conditia", // ai 2026-11
 
 // include/field.class.php, row 1229
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "num\xE3rul articolelor g\xE3site",
 
 // include/field.class.php, row 1230
@@ -6461,126 +6465,126 @@ return [
 // include/menu.php, row 148
 "Forms" => "Formulare", // ai 2026-06
 
-// include/formutil.php, row 209
+// include/formutil.php, row 210
 "Update & View" => "Trimite & Vizualizeaz\xE3",
 
-// include/formutil.php, row 216
+// include/formutil.php, row 217
 "Insert as new" => "Insereaz\xE3 ca nou", // ai 2026-06
 
-// include/formutil.php, row 220, 3029
+// include/formutil.php, row 221, 3041
 "Reset form" => "Resetare formular",
 
-// include/formutil.php, row 226
+// include/formutil.php, row 227
 "Insert & Edit" => "Insereaz\xE3 si editeaz\xE3", // ai 2026-06
 
-// include/formutil.php, row 227
+// include/formutil.php, row 228
 "Insert & View" => "Insereaz\xE3 si vizualizeaz\xE3", // ai 2026-06
 
-// include/formutil.php, row 321
+// include/formutil.php, row 322
 "Part" => "Partea", // ai 2026-06
 
-// include/formutil.php, row 414
+// include/formutil.php, row 415
 "No fields defined for this slice" => "Nici un c\xEEmp definit pentru aceast\xE3 sec\xFEiune",
 
-// include/formutil.php, row 967
+// include/formutil.php, row 969
 "set" => "activat", // ai 2026-06
 
-// include/formutil.php, row 967
+// include/formutil.php, row 969
 "unset" => "dezactivat", // ai 2026-06
 
-// include/formutil.php, row 1097
+// include/formutil.php, row 1099
 "Unable to find tagprefix table %1" => "Nu s-a putut g\xE3si tabelul tagprefix %1", // ai 2026-06
 
-// include/formutil.php, row 1249
+// include/formutil.php, row 1251
 "import" => "import\xE3", // ai 2026-06
 
-// include/formutil.php, row 1264
+// include/formutil.php, row 1266
 // src/Widget/RichtextMarkup.php, row 83
 // src/Widget/TxtWidget.php, row 232
 "Edit in Editor" => "Editare \xEEn editor", // ai 2026-06
 
-// include/formutil.php, row 1277
+// include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
 // include/widget.class.php, row 665
 "Plain text" => "Text simplu",
 
-// include/formutil.php, row 1319
+// include/formutil.php, row 1321
 // include/transformation.class.php, row 693
 "Translate" => "Tradu", // ai 2026-06
 
-// include/formutil.php, row 1832, 1836
+// include/formutil.php, row 1834, 1838
 "Enter the value" => "Introduceti valoarea", // ai 2026-06
 
-// include/formutil.php, row 1836
+// include/formutil.php, row 1838
 // include/menu.php, row 141
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Schimb\xE3",
 
-// include/formutil.php, row 1979, 2166
+// include/formutil.php, row 1981, 2168
 // src/Widget/MchWidget.php, row 135
 // src/Widget/Widget.php, row 859
 "Selected" => "Selectat",
 
-// include/formutil.php, row 2165
+// include/formutil.php, row 2167
 "Offer" => "Ofer\xE3",
 
-// include/formutil.php, row 2230
-// include/stringexpand.php, row 11704, 11727
+// include/formutil.php, row 2232
+// include/stringexpand.php, row 11747, 11770
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
 "new" => "nou", // ai 2026-06
 
-// include/formutil.php, row 2250
+// include/formutil.php, row 2252
 "Change Password" => "Schimb\xE3 parola", // ai 2026-06
 
-// include/formutil.php, row 2252
+// include/formutil.php, row 2254
 "Delete Password" => "Sterge parola", // ai 2026-06
 
-// include/formutil.php, row 2261
-// include/searchlib.php, row 61, 186, 189, 192, 195, 198
+// include/formutil.php, row 2263
+// include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
 // src/Credential/Store.php, row 53
 "not set" => "nesetat", // ai 2026-06
 
-// include/formutil.php, row 3032
+// include/formutil.php, row 3044
 "Submit" => "Trimite",
 
-// include/formutil.php, row 3340
+// include/formutil.php, row 3352
 "Group Name" => "Nume grup", // ai 2026-06
 
-// include/formutil.php, row 3341
+// include/formutil.php, row 3353
 // include/logs.php, row 761, 861, 1130
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Num\xE3r", // ai 2026-06
 
-// include/formutil.php, row 3342
+// include/formutil.php, row 3354
 "Created on" => "Creat la", // ai 2026-06
 
-// include/formutil.php, row 3343
+// include/formutil.php, row 3355
 "Created by" => "Creat de", // ai 2026-06
 
-// include/formutil.php, row 3344
+// include/formutil.php, row 3356
 "Last updated" => "Ultima actualizare", // ai 2026-06
 
-// include/formutil.php, row 3345
+// include/formutil.php, row 3357
 "Updated by" => "Actualizat de", // ai 2026-06
 
-// include/formutil.php, row 3353
+// include/formutil.php, row 3365
 "All active items" => "Toate articolele active", // ai 2026-06
 
-// include/formutil.php, row 3355
+// include/formutil.php, row 3367
 "All pending items" => "Toate articolele programate", // ai 2026-06
 
-// include/formutil.php, row 3356
+// include/formutil.php, row 3368
 "All expired items" => "Toate articolele expirate", // ai 2026-06
 
-// include/formutil.php, row 3357
+// include/formutil.php, row 3369
 "All items in holding bin" => "Toate articolele \xEEn asteptare", // ai 2026-06
 
-// include/formutil.php, row 3358
+// include/formutil.php, row 3370
 "All items in trash bin" => "Toate articolele din cos", // ai 2026-06
 
 // include/init_page.php, row 85
@@ -6590,40 +6594,40 @@ return [
 // include/init_page.php, row 146
 "No slice found for you" => "Nu am g\xE3sit nici o sec\xFEiune",
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "Alias pentru %1", // ai 2026-06
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "Alias pentru subiectul la comentariu discu\xFEie",
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "Alias pentru textul comentariului la discu\xFEie", // ai 2026-06
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "Alias pentru scris de", // ai 2026-06
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "Alias pentru adresa e-mail al autorului",
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "Alias pentru adresa url al sitului autorului",
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "Alias pentru descrierea sitului autorului",
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "Alias pentru data public\xE3rii",
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "Alias pentru adresa IP a calculatorului autorului", // ai 2026-06
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "Alias pentru c\xE3su\xFEa folosit\xE3 la alegerea comentariului discu\xFEiei",
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "Alias pentru imagini",
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -6631,7 +6635,7 @@ return [
    ."                             <i>Utilizare: </i>\xEEn codul formularului<br>\n"
    ."                             <i>Exemplu: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">", // ai 2026-06
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -6639,7 +6643,7 @@ return [
    ."                             <i>Utilizare: </i>\xEEn codul formularului<br>\n"
    ."                             <i>Exemplu: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">", // ai 2026-06
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -6647,7 +6651,7 @@ return [
    ."                             <i>Utilizare: </i>\xEEn codul formularului<br>\n"
    ."                             <i>Exemplu: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">", // ai 2026-06
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -6655,7 +6659,7 @@ return [
    ."                             <i>Utilizare: </i>\xEEn codul HTML pentru vederea sumar al comentariului<br>\n"
    ."                             <i>Exemplu: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>",
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -6663,7 +6667,7 @@ return [
    ."                             <i>Utilizare: </i>\xEEn codul HTML pentru vederea de text \xEEntreg al comentariului<br>\n"
    ."                             <i>Exemplu: </i>&lt;a href=_#URLREPLY&gt;R\xE3spuns&lt;/a&gt;",
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -6671,52 +6675,52 @@ return [
    ."                             <i>Utilizare: </i>\xEEn codul formularului<br>\n"
    ."                             <i>Exemplu: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">",
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Alias pentru butoane Afi\xBAeaz\xE3 tot, Afi\xBAeaz\xE3 selectat, Adaug\xE3 nou<br>\n"
    ."                             <i>Utilizare: </i> \xEEn codul HTML de la sf\xEEr\xBAit",
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "parametrul al 3-lea completat \xEEn c\xEEmpul DiscussionMailList",
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "parametrul nr. %1 completat \xEEn c\xEEmpul DiscussionMailList",
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Nume constant\xE3",
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "Numele tradus al constantei", // ai 2026-06
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Valoare constant\xE3",
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "Prioritate constant\xE3",
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "grup id al constantei",
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Clas\xE3 categorie (numai pentru categorii)",
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "Num\xE3r constante",
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "ID unic al constantei (32 de caractere hexazecimale)", // ai 2026-06
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "ID scurt unic al constantei (autoincrementat de la '1' pentru fiecare constant\xE3 din sistem)", // ai 2026-06
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "Descrierea constantei", // ai 2026-06
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "Nivelul constantei (folosit pentru constante ierarhice)", // ai 2026-06
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Eroare: functie de alias %1 gresit\xE3 pentru %2", // ai 2026-06
 
 // include/item_content.php, row 1136, 1194
@@ -7084,13 +7088,13 @@ return [
 // include/itemfunc.php, row 1799
 "Wrong password or code" => "Parol\xE3 sau cod gresit", // ai 2026-11
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "Articol selectat", // ai 2026-06
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "Nu a fost selectat nici un comentariu",
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "numele exact al grupului", // ai 2026-06
 
 // include/locauth.php, row 134
@@ -7312,7 +7316,7 @@ return [
 "Errors" => "Erori", // ai 2026-06
 
 // include/logs.php, row 1272
-"Started by" => "",
+"Started by" => "Pornit de", // ai 2026-12
 
 // include/logs.php, row 1275
 // src/Import/DetailCatalog.php, row 170
@@ -7696,7 +7700,7 @@ return [
 
 // include/modutils.php, row 254
 // include/slicedit.php, row 354
-"The module was created, but your role in it was not stored." => "",
+"The module was created, but your role in it was not stored." => "Modulul a fost creat, dar rolul dumneavoastr\xE3 \xEEn el nu a fost salvat.", // ai 2026-12
 
 // include/modutils.php, row 268
 "Select owner" => "Alege proprietar",
@@ -7808,80 +7812,80 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Administrare filtre", // ai 2026-06
 
-// include/searchlib.php, row 57
+// include/searchlib.php, row 59
 "LLIKE" => "",
 
-// include/searchlib.php, row 58
+// include/searchlib.php, row 60
 "XLIKE" => "",
 
-// include/searchlib.php, row 59
+// include/searchlib.php, row 61
 "BETWEEN" => "",
 
-// include/searchlib.php, row 60
+// include/searchlib.php, row 62
 "bit is set" => "bitul este setat", // ai 2026-06
 
-// include/searchlib.php, row 62, 186, 189, 192, 195, 198
+// include/searchlib.php, row 64, 188, 191, 194, 197, 200
 "is set" => "are valoare", // ai 2026-06
 
-// include/searchlib.php, row 63, 186
+// include/searchlib.php, row 65, 188
 "is e-mail" => "este e-mail", // ai 2026-06
 
-// include/searchlib.php, row 64, 186
+// include/searchlib.php, row 66, 188
 "not e-mail" => "nu este e-mail", // ai 2026-06
 
-// include/searchlib.php, row 65, 186, 195
+// include/searchlib.php, row 67, 188, 197
 "match (RegExp)" => "se potriveste (RegExp)", // ai 2026-06
 
-// include/searchlib.php, row 66, 186, 195
+// include/searchlib.php, row 68, 188, 197
 "not match (RegExp)" => "nu se potriveste (RegExp)", // ai 2026-06
 
-// include/searchlib.php, row 130
+// include/searchlib.php, row 132
 "exact match" => "potrivire exact\xE3", // ai 2026-11
 
-// include/searchlib.php, row 139
+// include/searchlib.php, row 141
 "ends with" => "se termin\xE3 cu", // ai 2026-11
 
-// include/searchlib.php, row 141
+// include/searchlib.php, row 143
 "contains, as written" => "contine, exact cum e scris", // ai 2026-11
 
-// include/searchlib.php, row 142
+// include/searchlib.php, row 144
 "begins with, as written" => "\xEEncepe cu, exact cum e scris", // ai 2026-11
 
-// include/searchlib.php, row 148
+// include/searchlib.php, row 150
 "between two numbers: 1,5" => "\xEEntre dou\xE3 numere: 1,5", // ai 2026-11
 
-// include/searchlib.php, row 149
+// include/searchlib.php, row 151
 "all the bits are set" => "toti bitii sunt setati", // ai 2026-11
 
-// include/searchlib.php, row 150
+// include/searchlib.php, row 152
 "any of the bits is set" => "oricare dintre biti este setat", // ai 2026-11
 
-// include/searchlib.php, row 154
+// include/searchlib.php, row 156
 "date as 12/31/2001 or -1 week" => "dat\xE3 ca 12/31/2001 sau -1 week", // ai 2026-11
 
-// include/searchlib.php, row 155
+// include/searchlib.php, row 157
 "date as 24. 12. 2001" => "dat\xE3 ca 24. 12. 2001", // ai 2026-11
 
-// include/searchlib.php, row 156
+// include/searchlib.php, row 158
 "now - x [in seconds]" => "acum - x [\xEEn secunde]", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "before" => "\xEEnainte de", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "not after" => "nu dup\xE3", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "after" => "dup\xE3", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "not before" => "nu \xEEnainte de", // ai 2026-11
 
-// include/searchlib.php, row 195, 198
+// include/searchlib.php, row 197, 200
 // include/statestore.php, row 1432
 "select ..." => "selectati ...", // ai 2026-06
 
-// include/searchlib.php, row 505
+// include/searchlib.php, row 507
 "Limit" => "Limit\xE3", // ai 2026-06
 
 // include/slice.class.php, row 524
@@ -7909,7 +7913,7 @@ return [
 "Error: Missing Reading Password" => "Eroare: Lipseste parola de citire", // ai 2026-06
 
 // include/slice.class.php, row 1415
-"Another site of this AA already answers to the address %1." => "",
+"Another site of this AA already answers to the address %1." => "Un alt site al acestui AA r\xE3spunde deja la adresa %1.", // ai 2026-12
 
 // include/slice.class.php, row 1611
 "Spot ID" => "ID spot", // ai 2026-06
@@ -7963,7 +7967,7 @@ return [
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - dezactiveaz\xE3 complet cosul ,,Expirate\" \xEEn aceast\xE3 sectiune (c\xE2mpul expiry_date functioneaz\xE3 ca un c\xE2mp normal)<br>{aa-expression} - dac\xE3 este evaluat\xE3 ca 1, dezactiveaz\xE3 verificarea datei de expirare (pentru vedere, sectiune, {ids...}) (folositi aici expresia {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
 // include/slice.class.php, row 1996
-"An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "",
+"An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Un URL alternativ este adresa unui domeniu \xEEntreg, de ex. https://www.example.org - aceasta nu este: %1", // ai 2026-12
 
 // include/slice.class.php, row 2016
 "Slice with translations" => "Sectiune cu traduceri", // ai 2026-06
@@ -8157,7 +8161,7 @@ return [
 "Module not found." => "Modulul nu a fost g\xE3sit.", // ai 2026-06
 
 // include/slicedit.php, row 159
-"You may copy only a slice marked as a template or one you administer." => "",
+"You may copy only a slice marked as a template or one you administer." => "Puteti copia doar o sectiune marcat\xE3 ca sablon sau una pe care o administrati.", // ai 2026-12
 
 // include/slicedit.php, row 169
 "The settings and the other fields of this page were not saved." => "Set\xE3rile si celelalte c\xE2mpuri ale acestei pagini nu au fost salvate.", // ai 2026-10
@@ -8198,114 +8202,114 @@ return [
 // include/stringexpand.php, row 101
 "Usage example" => "Exemplu de utilizare", // ai 2026-06
 
-// include/stringexpand.php, row 941
+// include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Indicator de stare online Jabber", // ai 2026-06
 
-// include/stringexpand.php, row 5574
+// include/stringexpand.php, row 5609
 "save changes" => "salveaz\xE3 modific\xE3rile", // ai 2026-06
 
-// include/stringexpand.php, row 5793
+// include/stringexpand.php, row 5828
 "No item ID" => "Lipseste ID-ul articolului", // ai 2026-06
 
-// include/stringexpand.php, row 5800
+// include/stringexpand.php, row 5835
 "No transformations" => "F\xE3r\xE3 transform\xE3ri", // ai 2026-06
 
-// include/stringexpand.php, row 5814
+// include/stringexpand.php, row 5849
 "No slice for item" => "Nicio sectiune pentru articol", // ai 2026-06
 
-// include/stringexpand.php, row 5815
+// include/stringexpand.php, row 5850
 "No current slice(s)" => "Nicio sectiune curent\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 5816
+// include/stringexpand.php, row 5851
 "Item slice is not in list of allowed slices" => "Sectiunea articolului nu este \xEEn lista sectiunilor permise", // ai 2026-06
 
-// include/stringexpand.php, row 5821
+// include/stringexpand.php, row 5856
 "No permit_anonymous_edit permission for the slice" => "Lipseste permisiunea permit_anonymous_edit pentru sectiune", // ai 2026-06
 
-// include/stringexpand.php, row 6216
+// include/stringexpand.php, row 6251
 "No dictionaries specified for {dictionary}" => "Niciun dictionar specificat pentru {dictionary}", // ai 2026-06
 
-// include/stringexpand.php, row 6346
+// include/stringexpand.php, row 6381
 "No module for dictionary slice" => "Niciun modul pentru sectiunea de dictionar", // ai 2026-06
 
-// include/stringexpand.php, row 8315
+// include/stringexpand.php, row 8347
 "version" => "versiune", // ai 2026-06
 
-// include/stringexpand.php, row 8507
+// include/stringexpand.php, row 8540
 "show" => "arat\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 8508
+// include/stringexpand.php, row 8541
 "hide" => "ascunde", // ai 2026-06
 
-// include/stringexpand.php, row 8509
+// include/stringexpand.php, row 8542
 "loading" => "se \xEEncarc\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 9672
+// include/stringexpand.php, row 9705
 "E-mail confirmed." => "E-mail confirmat.", // ai 2026-06
 
-// include/stringexpand.php, row 9682
+// include/stringexpand.php, row 9715
 "E-mail unsubscribed" => "E-mail dezabonat", // ai 2026-06
 
-// include/stringexpand.php, row 10423
+// include/stringexpand.php, row 10466
 "Forgot your password? Fill in your email." => "Ati uitat parola? Introduceti adresa de e-mail.", // ai 2026-06
 
-// include/stringexpand.php, row 10425
+// include/stringexpand.php, row 10468
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10443, 10447
+// include/stringexpand.php, row 10486, 10490
 "Unable to find user - please check if it has been misspelled." => "Utilizatorul nu a fost g\xE3sit - verificati dac\xE3 nu a fost scris gresit.", // ai 2026-06
 
-// include/stringexpand.php, row 10461
+// include/stringexpand.php, row 10504
 "Password link" => "Link pentru parol\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 10462
+// include/stringexpand.php, row 10505
 "Password change url parameter" => "Parametru URL pentru schimbarea parolei", // ai 2026-06
 
-// include/stringexpand.php, row 10474
+// include/stringexpand.php, row 10517
 "Password change" => "Schimbarea parolei", // ai 2026-06
 
-// include/stringexpand.php, row 10475
+// include/stringexpand.php, row 10518
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Pentru a schimba parola, accesati urm\xE3toarea adres\xE3:<br>%1<br>Schimbarea va fi posibil\xE3 timp de dou\xE3 ore - dup\xE3 aceea cheia va expira si va trebui s\xE3 solicitati una nou\xE3.", // ai 2026-06
 
-// include/stringexpand.php, row 10484
+// include/stringexpand.php, row 10527
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "Un e-mail cu cheia pentru schimbarea parolei tocmai a fost trimis la adresa de e-mail: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10495, 10524
+// include/stringexpand.php, row 10538, 10567
 "Bad or expired key." => "Cheie gresit\xE3 sau expirat\xE3.", // ai 2026-06
 
-// include/stringexpand.php, row 10500
+// include/stringexpand.php, row 10543
 "Fill in the new password" => "Introduceti parola nou\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 10502
+// include/stringexpand.php, row 10545
 "New password" => "Parol\xE3 nou\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 10503
+// include/stringexpand.php, row 10546
 "Retype New Password" => "Reintroduceti parola nou\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 10527
+// include/stringexpand.php, row 10570
 "Passwords do not match - please try again." => "Parolele nu se potrivesc - v\xE3 rug\xE3m s\xE3 \xEEncercati din nou.", // ai 2026-06
 
-// include/stringexpand.php, row 10530
+// include/stringexpand.php, row 10573
 "The password must be at least 6 characters long." => "Parola trebuie s\xE3 aib\xE3 cel putin 6 caractere.", // ai 2026-06
 
-// include/stringexpand.php, row 10536
+// include/stringexpand.php, row 10579
 "Password changed." => "Parola a fost schimbat\xE3.", // ai 2026-06
 
-// include/stringexpand.php, row 10538
+// include/stringexpand.php, row 10581
 "An error occurred during password change - please contact: %1." => "A ap\xE3rut o eroare la schimbarea parolei - v\xE3 rug\xE3m s\xE3 contactati: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11701, 11724
+// include/stringexpand.php, row 11744, 11767
 "Are you sure you want to permanently DELETE this record?" => "Sunte\xFEi sigur c\xE3 vre\xFEi s\xE3 \xAATERGE\xDEI irevocabil aceast\xE3 \xEEnregistrare?",
 
-// include/stringexpand.php, row 11707, 11710, 11730, 11733
+// include/stringexpand.php, row 11750, 11753, 11773, 11776
 // src/Widget/RimWidget.php, row 270
 "edit" => "editare",
 
-// include/stringexpand.php, row 11713, 11736
+// include/stringexpand.php, row 11756, 11779
 "back" => "\xEEnapoi", // ai 2026-06
 
-// include/stringexpand.php, row 11716, 11739
+// include/stringexpand.php, row 11759, 11782
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "trageti fisierele aici sau dati clic pentru a \xEEnc\xE3rca", // ai 2026-06
 
@@ -8545,6 +8549,7 @@ return [
 
 // include/widget.class.php, row 180
 // src/Central/FindingText.php, row 474
+// src/Widget/BranchingMarkup.php, row 37
 "name" => "nume", // ai 2026-06
 
 // include/widget.class.php, row 181
@@ -10262,56 +10267,56 @@ return [
 "Key looks in" => "Cheia caut\xE3 \xEEn", // ai 2026-12
 
 // src/Import/Definition.php, row 114
-"Item id column" => "",
+"Item id column" => "Coloana cu id-ul articolului", // ai 2026-12
 
 // src/Import/Definition.php, row 115
 // src/Import/DetailConfig.php, row 857
-"Update mode" => "",
+"Update mode" => "Mod de actualizare", // ai 2026-12
 
 // src/Import/Definition.php, row 116
 // src/Import/DetailConfig.php, row 858
 // src/Import/MappingEditor.php, row 912, 929
-"Silently" => "",
+"Silently" => "Silentios", // ai 2026-12
 
 // src/Import/Definition.php, row 117
-"Waiting file" => "",
+"Waiting file" => "Fisier \xEEn asteptare", // ai 2026-12
 
 // src/Import/Definition.php, row 149
 "The slice has no import yet." => "Sectiunea nu are \xEEnc\xE3 niciun import.", // ai 2026-10
 
 // src/Import/Definition.php, row 155, 185
-"Where the data come from" => "",
+"Where the data come from" => "Sursa datelor", // ai 2026-12
 
 // src/Import/Definition.php, row 155, 187
 // src/Import/DetailPage.php, row 910, 918
 "Runs" => "Rul\xE3ri", // ai 2026-10
 
 // src/Import/Definition.php, row 155, 188
-"Starts" => "",
+"Starts" => "Porniri", // ai 2026-12
 
 // src/Import/Definition.php, row 184
-"into the slice %1" => "",
+"into the slice %1" => "\xEEn sectiunea %1", // ai 2026-12
 
 // src/Import/Definition.php, row 212
-"When a file is uploaded" => "",
+"When a file is uploaded" => "La \xEEnc\xE3rcarea unui fisier", // ai 2026-12
 
 // src/Import/Definition.php, row 214
 // src/Import/DetailPage.php, row 801
-"Upload a file" => "",
+"Upload a file" => "\xCEncarc\xE3 un fisier", // ai 2026-12
 
 // src/Import/Definition.php, row 225
 // src/Import/DetailConfig.php, row 375
 // src/Import/DetailPage.php, row 778
-"This source is not available." => "",
+"This source is not available." => "Aceast\xE3 surs\xE3 nu este disponibil\xE3.", // ai 2026-12
 
 // src/Import/Definition.php, row 228
-"you upload the file; each upload is imported" => "",
+"you upload the file; each upload is imported" => "fisierul \xEEl \xEEnc\xE3rcati dumneavoastr\xE3; fiecare \xEEnc\xE3rcare se import\xE3", // ai 2026-12
 
 // src/Import/Definition.php, row 228
-"read again at every run" => "",
+"read again at every run" => "se citeste din nou la fiecare rulare", // ai 2026-12
 
 // src/Import/Definition.php, row 236
-"Resolve it in the detail" => "",
+"Resolve it in the detail" => "Rezolvati \xEEn detaliul importului", // ai 2026-12
 
 // src/Import/Definition.php, row 435
 "Runs only by hand." => "Ruleaz\xE3 doar manual.", // ai 2026-10
@@ -10333,7 +10338,7 @@ return [
 "The import needs a name." => "Importul trebuie s\xE3 aib\xE3 un nume.", // ai 2026-10
 
 // src/Import/Definition.php, row 557
-"The name of an import may not contain an emoji or another character outside the basic set." => "",
+"The name of an import may not contain an emoji or another character outside the basic set." => "Numele unui import nu poate contine emoji sau alt caracter din afara setului de baz\xE3.", // ai 2026-12
 
 // src/Import/Definition.php, row 561
 "The name of an import may not contain a colon (:) or look like an id." => "Numele unui import nu poate contine dou\xE3 puncte (:) si nici nu poate ar\xE3ta ca un id.", // ai 2026-10
@@ -10357,10 +10362,10 @@ return [
 "Only a superadmin may add or change an import from this source." => "Doar un superadministrator poate ad\xE3uga sau modifica un import din aceast\xE3 surs\xE3.", // ai 2026-12
 
 // src/Import/Definition.php, row 585
-"The mapping has an expression (a validation and a filter are expressions too). Only a user who manages the feeding of the slice may write expressions or change an import whose mapping has them." => "",
+"The mapping has an expression (a validation and a filter are expressions too). Only a user who manages the feeding of the slice may write expressions or change an import whose mapping has them." => "Maparea contine o expresie (validarea si filtrul sunt tot expresii). Doar un utilizator care administreaz\xE3 alimentarea sectiunii poate scrie expresii sau modifica un import a c\xE3rui mapare le contine.", // ai 2026-12
 
 // src/Import/Definition.php, row 586
-"The mapping imports the passwords of readers. Only a user who manages the feeding of the slice may change or run such an import." => "",
+"The mapping imports the passwords of readers. Only a user who manages the feeding of the slice may change or run such an import." => "Maparea import\xE3 parolele cititorilor. Doar un utilizator care administreaz\xE3 alimentarea sectiunii poate modifica sau rula un astfel de import.", // ai 2026-12
 
 // src/Import/Definition.php, row 587
 "The import was not saved - it is not an import of this slice." => "Importul nu a fost salvat - nu este un import al acestei sectiuni.", // ai 2026-10
@@ -10373,7 +10378,7 @@ return [
 "The import source did not give its mapping." => "Sursa importului nu a furnizat maparea sa.", // ai 2026-10
 
 // src/Import/Definition.php, row 590
-"The mapping of this import is set on this tab; its source gives none to reset it from." => "",
+"The mapping of this import is set on this tab; its source gives none to reset it from." => "Maparea acestui import se seteaz\xE3 pe aceast\xE3 fil\xE3; sursa sa nu ofer\xE3 niciuna din care s\xE3 poat\xE3 fi resetat\xE3.", // ai 2026-12
 
 // src/Import/Definition.php, row 591
 "The mapping of the import does not fit the slice." => "Maparea importului nu corespunde sectiunii.", // ai 2026-10
@@ -10396,7 +10401,7 @@ return [
 "The settings of the import changed meanwhile. Reload the page and set them again." => "\xCEntre timp, set\xE3rile importului s-au modificat. Re\xEEnc\xE3rcati pagina si setati-le din nou.", // ai 2026-10
 
 // src/Import/Definition.php, row 595
-"The stored mapping of the import cannot be read. Reset it on the tab Mapping to fields." => "",
+"The stored mapping of the import cannot be read. Reset it on the tab Mapping to fields." => "Maparea salvat\xE3 a importului nu poate fi citit\xE3. Resetati-o pe fila ,,Mapare pe c\xE2mpuri\".", // ai 2026-12
 
 // src/Import/Definition.php, row 597
 "The import source refused these settings." => "Sursa de import a refuzat aceste set\xE3ri.", // ai 2026-10
@@ -10498,7 +10503,7 @@ return [
 "The form did not arrive whole, so nothing was saved. The server takes at most %1 inputs of a form (max_input_vars of PHP), and a mapping of many rows has more - then the administrator of the server has to raise the limit. Otherwise reload the page and try again." => "Formularul nu a sosit complet, asa c\xE3 nu s-a salvat nimic. Serverul accept\xE3 cel mult %1 intr\xE3ri ale unui formular (max_input_vars din PHP), iar o mapare cu multe r\xE2nduri are mai multe - atunci administratorul serverului trebuie s\xE3 m\xE3reasc\xE3 limita. Altfel re\xEEnc\xE3rcati pagina si \xEEncercati din nou.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 110
-"The stored mapping cannot be read. Reset it with the button below." => "",
+"The stored mapping cannot be read. Reset it with the button below." => "Maparea salvat\xE3 nu poate fi citit\xE3. Resetati-o cu butonul de mai jos.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 111
 "The form sent something it does not offer, so nothing was saved. Reload the page and try again." => "Formularul a trimis ceva ce nu ofer\xE3, asa c\xE3 nu s-a salvat nimic. Re\xEEnc\xE3rcati pagina si \xEEncercati din nou.", // ai 2026-12
@@ -10531,16 +10536,16 @@ return [
 "A value of field %1" => "O valoare a c\xE2mpului %1", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 285
-"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again." => "",
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again." => "Maparea este deja asa cum o d\xE3 sursa, asa c\xE3 s-a eliminat doar marcajul de mapare editat\xE3 manual: noile set\xE3ri ale sursei o vor modifica din nou.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 286
-"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped." => "",
+"The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped." => "Maparea este deja asa cum o d\xE3 sursa, asa c\xE3 s-a eliminat doar marcajul de mapare editat\xE3 manual.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 287
-"The mapping is empty again: set on this tab what fills the fields and which of them are the key." => "",
+"The mapping is empty again: set on this tab what fills the fields and which of them are the key." => "Maparea este din nou goal\xE3: setati pe aceast\xE3 fil\xE3 ce completeaz\xE3 c\xE2mpurile si care dintre ele formeaz\xE3 cheia.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 288
-"The mapping is set again from the source. The next run reads the whole source again." => "",
+"The mapping is set again from the source. The next run reads the whole source again." => "Maparea a fost setat\xE3 din nou din surs\xE3. Urm\xE3toarea rulare citeste din nou \xEEntreaga surs\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 290
 "The mapping is the same as the source gives - nothing changed." => "Maparea este aceeasi cu cea dat\xE3 de surs\xE3 - nu s-a modificat nimic.", // ai 2026-10
@@ -10549,32 +10554,32 @@ return [
 "The mapping was not reset:" => "Maparea nu a fost resetat\xE3:", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 294
-"The mapping is saved. The next run reads the whole source again." => "",
+"The mapping is saved. The next run reads the whole source again." => "Maparea a fost salvat\xE3. Urm\xE3toarea rulare citeste din nou \xEEntreaga surs\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 295
-"The mapping is saved. New settings of the source no longer change it. The next run reads the whole source again." => "",
+"The mapping is saved. New settings of the source no longer change it. The next run reads the whole source again." => "Maparea a fost salvat\xE3. Noile set\xE3ri ale sursei nu o mai modific\xE3. Urm\xE3toarea rulare citeste din nou \xEEntreaga surs\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 296
 "The mapping is the same as stored - nothing changed." => "Maparea este aceeasi ca cea salvat\xE3 - nu s-a schimbat nimic.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 300
-"The settings are saved; the mapping edited by hand stays as it is." => "",
+"The settings are saved; the mapping edited by hand stays as it is." => "Set\xE3rile au fost salvate; maparea editat\xE3 manual r\xE3m\xE2ne neschimbat\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 301
 // src/Isds/Registry/Page.php, row 325
 "The settings are saved." => "Set\xE3rile au fost salvate.", // ai 2026-11
 
 // src/Import/DetailConfig.php, row 302
-"The source is changed and the mapping is empty: set it on the tab Mapping to fields." => "",
+"The source is changed and the mapping is empty: set it on the tab Mapping to fields." => "Sursa a fost schimbat\xE3 si maparea este goal\xE3: setati-o pe fila ,,Mapare pe c\xE2mpuri\".", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 303
-"The settings are saved and the mapping is set again from the source." => "",
+"The settings are saved and the mapping is set again from the source." => "Set\xE3rile au fost salvate si maparea a fost setat\xE3 din nou din surs\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 305
-"The run that was open is ended." => "",
+"The run that was open is ended." => "Rularea care era deschis\xE3 a fost \xEEncheiat\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 306
-"The next run reads the whole source again." => "",
+"The next run reads the whole source again." => "Urm\xE3toarea rulare citeste din nou \xEEntreaga surs\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 307
 "The settings are the same as stored - nothing changed." => "Set\xE3rile sunt aceleasi cu cele salvate - nu s-a modificat nimic.", // ai 2026-10
@@ -10587,25 +10592,25 @@ return [
 "Choose a source." => "Alegeti o surs\xE3.", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 311
-"The name is saved." => "",
+"The name is saved." => "Numele a fost salvat.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 312
-"A planned task of the slice calls the import by its old name \"%1\" and no longer starts it. Put the new name into the task, or give the import its old name back." => "",
+"A planned task of the slice calls the import by its old name \"%1\" and no longer starts it. Put the new name into the task, or give the import its old name back." => "O sarcin\xE3 planificat\xE3 a sectiunii apeleaz\xE3 importul cu vechiul s\xE3u nume ,,%1\" si nu \xEEl mai porneste. Introduceti noul nume \xEEn sarcin\xE3 sau redati importului vechiul nume.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 313
-"The name is the same as stored - nothing changed." => "",
+"The name is the same as stored - nothing changed." => "Numele este identic cu cel salvat - nu s-a modificat nimic.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 314
-"Planned starts are switched on." => "",
+"Planned starts are switched on." => "Pornirile planificate au fost activate.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 314
-"Planned starts are switched off. By hand the import starts as before." => "",
+"Planned starts are switched off. By hand the import starts as before." => "Pornirile planificate au fost dezactivate. Manual, importul porneste ca \xEEnainte.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 315
-"The import was not saved: it changed meanwhile. The page shows it as it is now - set it again." => "",
+"The import was not saved: it changed meanwhile. The page shows it as it is now - set it again." => "Importul nu a fost salvat: \xEEntre timp s-a modificat. Pagina \xEEl arat\xE3 asa cum este acum - setati-l din nou.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 316
-"The import was not saved:" => "",
+"The import was not saved:" => "Importul nu a fost salvat:", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 327
 "The form did not say which mapping it was made from, so nothing was saved. Check it and save again." => "Formularul nu a indicat din ce mapare a pornit, deci nu s-a salvat nimic. Verificati-l si salvati din nou.", // ai 2026-12
@@ -10620,22 +10625,22 @@ return [
 "The form keeps what you sent." => "Formularul p\xE3streaz\xE3 ce ati trimis.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 346
-"Planned starts still run with the stored settings; to run the import by hand, change them on the tab %1." => "",
+"Planned starts still run with the stored settings; to run the import by hand, change them on the tab %1." => "Pornirile planificate ruleaz\xE3 \xEEn continuare cu set\xE3rile salvate; pentru a rula importul manual, modificati-le pe fila %1.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 348
-"Change the settings or the source on the tab %1." => "",
+"Change the settings or the source on the tab %1." => "Modificati set\xE3rile sau sursa pe fila %1.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 366
-"Where the import takes the data from" => "",
+"Where the import takes the data from" => "De unde preia importul datele", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 384, 397
-"Kind of source" => "",
+"Kind of source" => "Tipul sursei", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 388
 "(current)" => "(actual\xE3)", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 397
-"Change the kind of source" => "",
+"Change the kind of source" => "Schimb\xE3 tipul sursei", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 400
 "Show its settings" => "Afiseaz\xE3 set\xE3rile ei", // ai 2026-10
@@ -10644,7 +10649,7 @@ return [
 "Keep the current source" => "P\xE3streaz\xE3 sursa actual\xE3", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 410
-"This source is not available, so its settings cannot be shown. Choose another kind of source above." => "",
+"This source is not available, so its settings cannot be shown. Choose another kind of source above." => "Aceast\xE3 surs\xE3 nu este disponibil\xE3, asa c\xE3 set\xE3rile ei nu pot fi afisate. Alegeti mai sus alt tip de surs\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 418
 "The stored settings cannot be read; saving the form stores them again." => "Set\xE3rile salvate nu pot fi citite; salvarea formularului le salveaz\xE3 din nou.", // ai 2026-10
@@ -10653,66 +10658,66 @@ return [
 "The source did not describe its settings, so they cannot be changed now." => "Sursa nu si-a descris set\xE3rile, asa c\xE3 acum nu pot fi modificate.", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 436
-"You are changing the source from %1 to %2. Saving empties the mapping: the new source gives none, it is set on the tab Mapping to fields." => "",
+"You are changing the source from %1 to %2. Saving empties the mapping: the new source gives none, it is set on the tab Mapping to fields." => "Schimbati sursa din %1 \xEEn %2. Salvarea goleste maparea: noua surs\xE3 nu ofer\xE3 niciuna, ea se seteaz\xE3 pe fila ,,Mapare pe c\xE2mpuri\".", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 436
-"You are changing the source from %1 to %2." => "",
+"You are changing the source from %1 to %2." => "Schimbati sursa din %1 \xEEn %2.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 437
-"Change the source? The mapping is emptied." => "",
+"Change the source? The mapping is emptied." => "Schimbati sursa? Maparea se goleste.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 438, 442
 "Change the source and save" => "Schimb\xE3 sursa si salveaz\xE3", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 440
-"You are changing the source from %1 to %2. Saving takes the mapping from the new source." => "",
+"You are changing the source from %1 to %2. Saving takes the mapping from the new source." => "Schimbati sursa din %1 \xEEn %2. Salvarea preia maparea din noua surs\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 441
-"Change the source? The mapping comes from the new source." => "",
+"Change the source? The mapping comes from the new source." => "Schimbati sursa? Maparea se preia din noua surs\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 446, 450, 454
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Salveaz\xE3 set\xE3rile", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 448
-"The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\"." => "",
+"The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\"." => "Maparea a fost editat\xE3 manual, asa c\xE3 set\xE3rile nu o mai modific\xE3 - pentru mapare le foloseste doar ,,Reseteaz\xE3 maparea din surs\xE3\".", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 452
-"Changed settings set the mapping again from the source." => "",
+"Changed settings set the mapping again from the source." => "Set\xE3rile modificate seteaz\xE3 din nou maparea din surs\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 457
-"A run of the import is open now: saving changed settings ends it." => "",
+"A run of the import is open now: saving changed settings ends it." => "O rulare a importului este acum deschis\xE3: salvarea set\xE3rilor modificate o \xEEncheie.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 458
-"Save the settings?" => "",
+"Save the settings?" => "Salvati set\xE3rile?", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 458
-"A run of the import is open now: if the settings changed, it ends." => "",
+"A run of the import is open now: if the settings changed, it ends." => "O rulare a importului este acum deschis\xE3: dac\xE3 set\xE3rile s-au modificat, ea se \xEEncheie.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 461
-"After a save of changed settings the next run reads the whole source again." => "",
+"After a save of changed settings the next run reads the whole source again." => "Dup\xE3 salvarea set\xE3rilor modificate, urm\xE3toarea rulare citeste din nou \xEEntreaga surs\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 464
-"What the last check read of the catalog of the source is dropped too, until the next check." => "",
+"What the last check read of the catalog of the source is dropped too, until the next check." => "Se elimin\xE3 si ceea ce a citit ultima verificare din catalogul sursei, p\xE2n\xE3 la urm\xE3toarea verificare.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 548
 // src/Optimize/CheckImports.php, row 225
-"Switch planned starts off" => "",
+"Switch planned starts off" => "Dezactiveaz\xE3 pornirile planificate", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 548
-"Switch planned starts on" => "",
+"Switch planned starts on" => "Activeaz\xE3 pornirile planificate", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 550
-"Planned tasks then stop starting the import; by hand it starts as before." => "",
+"Planned tasks then stop starting the import; by hand it starts as before." => "Sarcinile planificate nu mai pornesc atunci importul; manual porneste ca \xEEnainte.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 550
-"Planned tasks then start the import again." => "",
+"Planned tasks then start the import again." => "Sarcinile planificate pornesc atunci din nou importul.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 562
 "The source has no settings." => "Sursa nu are set\xE3ri.", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 605
-"Access keys" => "",
+"Access keys" => "Chei API", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 607
 "The source did not say which keys it needs." => "Sursa nu a precizat de ce chei are nevoie.", // ai 2026-10
@@ -10749,13 +10754,13 @@ return [
 "The mapping is as the source gives it for the stored settings." => "Maparea este cea dat\xE3 de surs\xE3 pentru set\xE3rile salvate.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 704
-"Columns of the source" => "",
+"Columns of the source" => "Coloanele sursei", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 705, 715, 725
-"What the import fills the fields of the slice with" => "",
+"What the import fills the fields of the slice with" => "Cu ce completeaz\xE3 importul c\xE2mpurile sectiunii", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 711
-"The mapping of the import cannot be read. Reset it and set it again." => "",
+"The mapping of the import cannot be read. Reset it and set it again." => "Maparea importului nu poate fi citit\xE3. Resetati-o si setati-o din nou.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 711
 "The mapping of the import cannot be read. Reset it from the source." => "Maparea importului nu poate fi citit\xE3. Resetati-o din surs\xE3.", // ai 2026-10
@@ -10765,19 +10770,19 @@ return [
 "Reset mapping from the source" => "Reseteaz\xE3 maparea din surs\xE3", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 722
-"Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "",
+"Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "Resetati maparea? Nu poate fi citit\xE3, asa c\xE3 porneste goal\xE3 si se seteaz\xE3 din nou pe aceast\xE3 fil\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 722
-"Reset the mapping" => "",
+"Reset the mapping" => "Reseteaz\xE3 maparea", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 731
-"Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "",
+"Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "Resetati maparea din surs\xE3? Tot ce este setat pe aceast\xE3 fil\xE3 - r\xE2ndurile, cheia, ce se \xEEnt\xE2mpl\xE3 cu un articol aflat deja \xEEn sectiune, filtrul si verific\xE3rile - se \xEEnlocuieste cu ceea ce ofer\xE3 sursa.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 737
-"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "",
+"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Butonul ,,Reseteaz\xE3 maparea din surs\xE3\" \xEEnlocuieste tot ce este setat pe aceast\xE3 fil\xE3 - r\xE2ndurile, cheia, ce se \xEEnt\xE2mpl\xE3 cu un articol aflat deja \xEEn sectiune, filtrul si verific\xE3rile - cu ceea ce ofer\xE3 sursa pentru set\xE3rile salvate. Dup\xE3 o mapare nou\xE3, urm\xE3toarea rulare citeste din nou \xEEntreaga surs\xE3. Salvarea sau resetarea este refuzat\xE3 c\xE2t timp o rulare este deschis\xE3, oprit\xE3 de o eroare sau \xEEnc\xE3 se finalizeaz\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 738
-"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "",
+"Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Butonul ,,Reseteaz\xE3 maparea din surs\xE3\" \xEEnlocuieste tot ce este setat pe aceast\xE3 fil\xE3 - r\xE2ndurile, cheia, ce se \xEEnt\xE2mpl\xE3 cu un articol aflat deja \xEEn sectiune, filtrul si verific\xE3rile - cu ceea ce ofer\xE3 sursa. Dup\xE3 o mapare nou\xE3, urm\xE3toarea rulare citeste din nou \xEEntreaga surs\xE3. Salvarea sau resetarea este refuzat\xE3 c\xE2t timp o rulare este deschis\xE3, oprit\xE3 de o eroare sau \xEEnc\xE3 se finalizeaz\xE3.", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 815
 "as the source says" => "conform sursei", // ai 2026-12
@@ -10796,86 +10801,86 @@ return [
 "the field the job parameter names" => "c\xE2mpul indicat de parametrul lucr\xE3rii", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 851
-"None - the item id in the column %1" => "",
+"None - the item id in the column %1" => "Niciuna - id-ul articolului \xEEn coloana %1", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 852
-"None - every row is added as a new item" => "",
+"None - every row is added as a new item" => "Niciuna - fiecare r\xE2nd se adaug\xE3 ca articol nou", // ai 2026-12
 
 // src/Import/DetailConfig.php, row 858
-"Yes - no feeding, no notifications, the date of the last edit kept" => "",
+"Yes - no feeding, no notifications, the date of the last edit kept" => "Da - f\xE3r\xE3 alimentare, f\xE3r\xE3 notific\xE3ri, data ultimei edit\xE3ri se p\xE3streaz\xE3", // ai 2026-12
 
 // src/Import/DetailPage.php, row 491
 "The action failed. The log of import failures has its cause." => "Actiunea a esuat. Cauza se afl\xE3 \xEEn jurnalul erorilor de import.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 556
-"The source was checked: it works." => "",
+"The source was checked: it works." => "Sursa a fost verificat\xE3: functioneaz\xE3.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 562
-"The source was checked: it answers, but without columns the mapping takes." => "",
+"The source was checked: it answers, but without columns the mapping takes." => "Sursa a fost verificat\xE3: r\xE3spunde, dar f\xE3r\xE3 coloanele pe care le preia maparea.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 562
-"The source was checked: it does not work." => "",
+"The source was checked: it does not work." => "Sursa a fost verificat\xE3: nu functioneaz\xE3.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 567
-"The check of the source was ended before it found out. Check the source again." => "",
+"The check of the source was ended before it found out. Check the source again." => "Verificarea sursei a fost \xEEncheiat\xE3 \xEEnainte de a ajunge la un rezultat. Verificati din nou sursa.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 569
-"The check of the source goes on in the background - it takes more steps. Its result shows on this page once it is done." => "",
+"The check of the source goes on in the background - it takes more steps. Its result shows on this page once it is done." => "Verificarea sursei continu\xE3 \xEEn fundal - necesit\xE3 mai multi pasi. Rezultatul ei apare pe aceast\xE3 pagin\xE3 c\xE2nd se termin\xE3.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 575
-"The file is uploaded and waits for the import: Dry run and Run on the tab Mapping to fields read it." => "",
+"The file is uploaded and waits for the import: Dry run and Run on the tab Mapping to fields read it." => "Fisierul a fost \xEEnc\xE3rcat si asteapt\xE3 importul: \xEEl citesc butoanele ,,Rulare de prob\xE3\" si ,,Ruleaz\xE3\" de pe fila ,,Mapare pe c\xE2mpuri\".", // ai 2026-12
 
 // src/Import/DetailPage.php, row 577, 1592
-"The file was not checked, so its columns and first rows are not shown. A dry run reads them all the same." => "",
+"The file was not checked, so its columns and first rows are not shown. A dry run reads them all the same." => "Fisierul nu a fost verificat, asa c\xE3 coloanele si primele sale r\xE2nduri nu sunt afisate. O rulare de prob\xE3 le citeste oricum.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 588
-"The dry run goes on. The page looks again in a few seconds, until it ends." => "",
+"The dry run goes on. The page looks again in a few seconds, until it ends." => "Rularea de prob\xE3 continu\xE3. Pagina verific\xE3 din nou peste c\xE2teva secunde, p\xE2n\xE3 c\xE2nd se termin\xE3.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 589
-"The dry run is done: the result for the sample item shows what it would store." => "",
+"The dry run is done: the result for the sample item shows what it would store." => "Rularea de prob\xE3 s-a \xEEncheiat: rezultatul pentru articolul-esantion arat\xE3 ce ar stoca.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 590
-"The dry run did not finish. The tab Status and runs says why." => "",
+"The dry run did not finish. The tab Status and runs says why." => "Rularea de prob\xE3 nu s-a terminat. Fila ,,Stare si rul\xE3ri\" arat\xE3 de ce.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 600
-"It has %1 rows or more." => "",
+"It has %1 rows or more." => "R\xE2nduri: %1 sau mai multe.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 601
-"Rows: %1." => "",
+"Rows: %1." => "R\xE2nduri: %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 638
 // src/Import/UploadPage.php, row 348
 "The page looks again in a few seconds, until the run ends." => "Pagina se re\xEEmprosp\xE3teaz\xE3 la c\xE2teva secunde, p\xE2n\xE3 se \xEEncheie rularea.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 639
-"The run takes its next step when this page loads again; the tab Status and runs does so by itself." => "",
+"The run takes its next step when this page loads again; the tab Status and runs does so by itself." => "Rularea face urm\xE3torul pas c\xE2nd aceast\xE3 pagin\xE3 se re\xEEncarc\xE3; fila ,,Stare si rul\xE3ri\" face asta singur\xE3.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 640
-"Follow the run there" => "",
+"Follow the run there" => "Urm\xE3riti rularea acolo", // ai 2026-12
 
 // src/Import/DetailPage.php, row 657
-"Status and runs" => "",
+"Status and runs" => "Stare si rul\xE3ri", // ai 2026-12
 
 // src/Import/DetailPage.php, row 657, 1791
-"Mapping to fields" => "",
+"Mapping to fields" => "Mapare pe c\xE2mpuri", // ai 2026-12
 
 // src/Import/DetailPage.php, row 662
-"Parts of the import" => "",
+"Parts of the import" => "P\xE3rtile importului", // ai 2026-12
 
 // src/Import/DetailPage.php, row 749
 "This page is out of date \xE2\x80\x93 reload it." => "Aceast\xE3 pagin\xE3 este \xEEnvechit\xE3 - re\xEEnc\xE3rcati-o.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 777
-"Takes the data from %1 and stores them in the slice %2." => "",
+"Takes the data from %1 and stores them in the slice %2." => "Preia datele din %1 si le stocheaz\xE3 \xEEn sectiunea %2.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 779
-"It reads a file you upload: every upload is one run, with the mapping saved here." => "",
+"It reads a file you upload: every upload is one run, with the mapping saved here." => "Citeste un fisier pe care \xEEl \xEEnc\xE3rcati: fiecare \xEEnc\xE3rcare este o rulare, cu maparea salvat\xE3 aici.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 780
-"Every run reads the source again." => "",
+"Every run reads the source again." => "Fiecare rulare citeste din nou sursa.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 802
-"The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too." => "",
+"The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too." => "Importul porneste imediat dup\xE3 \xEEnc\xE3rcare, cu maparea salvat\xE3 aici, si apare printre rul\xE3rile de mai jos. Acest import porneste doar prin \xEEnc\xE3rcarea unui fisier; un fisier poate fi \xEEnc\xE3rcat si \xEEn lista importurilor.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 809, 1492
 "Run changed only" => "Ruleaz\xE3 doar modificate", // ai 2026-10
@@ -10890,19 +10895,19 @@ return [
 "Reads up to 500 items and shows what it would store. Stores nothing." => "Citeste p\xE2n\xE3 la 500 de articole si arat\xE3 ce ar salva. Nu salveaz\xE3 nimic.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 822
-"Reads the source now and stores its items as the mapping says." => "",
+"Reads the source now and stores its items as the mapping says." => "Citeste sursa acum si stocheaz\xE3 articolele ei conform map\xE3rii.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 825
 "Skips the streams the source says did not change." => "Omite fluxurile care, potrivit sursei, nu s-au modificat.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 830
-"More ways to run: one stream, recording the state of the source" => "",
+"More ways to run: one stream, recording the state of the source" => "Alte moduri de rulare: un singur flux, \xEEnregistrarea st\xE3rii sursei", // ai 2026-12
 
 // src/Import/DetailPage.php, row 831
-"More ways to run: changed only, the first items only, recording the state of the source" => "",
+"More ways to run: changed only, the first items only, recording the state of the source" => "Alte moduri de rulare: doar modificate, doar primele articole, \xEEnregistrarea st\xE3rii sursei", // ai 2026-12
 
 // src/Import/DetailPage.php, row 833
-"Imports only when the source changed since the last import." => "",
+"Imports only when the source changed since the last import." => "Import\xE3 doar dac\xE3 sursa s-a modificat de la ultimul import.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 837
 // src/Manageraction/Plannedtask_Runnow.php, row 20, 27
@@ -10910,50 +10915,50 @@ return [
 
 // src/Import/DetailPage.php, row 847
 // src/Optimize/CheckImports.php, row 225
-"When it runs" => "",
+"When it runs" => "C\xE2nd ruleaz\xE3", // ai 2026-12
 
 // src/Import/DetailPage.php, row 848
-"By hand" => "",
+"By hand" => "Manual", // ai 2026-12
 
 // src/Import/DetailPage.php, row 848
-"By the button Run, here or in the list of imports." => "",
+"By the button Run, here or in the list of imports." => "Cu butonul ,,Ruleaz\xE3\", aici sau \xEEn lista importurilor.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 849
-"On a schedule" => "",
+"On a schedule" => "Planificat", // ai 2026-12
 
 // src/Import/DetailPage.php, row 859
-"not among the last %1 runs" => "",
+"not among the last %1 runs" => "nu printre ultimele rul\xE3ri (%1)", // ai 2026-12
 
 // src/Import/DetailPage.php, row 862
-"What it would store" => "",
+"What it would store" => "Ce ar stoca", // ai 2026-12
 
 // src/Import/DetailPage.php, row 869
-"Last time" => "",
+"Last time" => "Ultima dat\xE3", // ai 2026-12
 
 // src/Import/DetailPage.php, row 883, 1735
 "At most (items)" => "Cel mult (articole)", // ai 2026-11
 
 // src/Import/DetailPage.php, row 885
-"Dry run of the first items" => "",
+"Dry run of the first items" => "Rulare de prob\xE3 pe primele articole", // ai 2026-12
 
 // src/Import/DetailPage.php, row 886
-"Run the first items" => "",
+"Run the first items" => "Ruleaz\xE3 importul pe primele articole", // ai 2026-12
 
 // src/Import/DetailPage.php, row 887
-"Takes only the first items of the source - to try the import on a few." => "",
+"Takes only the first items of the source - to try the import on a few." => "Preia doar primele articole ale sursei - pentru a \xEEncerca importul pe c\xE2teva.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 910
 // src/Import/RunView.php, row 198
 "No run yet." => "\xCEnc\xE3 nicio rulare.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 915
-"Older runs (%1)" => "",
+"Older runs (%1)" => "Rul\xE3ri mai vechi (%1)", // ai 2026-12
 
 // src/Import/DetailPage.php, row 916
-"A run is one start of the import - also a dry run or a check of the source, which store nothing. Newest first, the last %1." => "",
+"A run is one start of the import - also a dry run or a check of the source, which store nothing. Newest first, the last %1." => "O rulare este o pornire a importului - inclusiv o rulare de prob\xE3 sau o verificare a sursei, care nu stocheaz\xE3 nimic. Cele mai noi primele; ultimele %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 926
-"What ran" => "",
+"What ran" => "Ce a rulat", // ai 2026-12
 
 // src/Import/DetailPage.php, row 926, 1339
 "Took" => "Durat\xE3", // ai 2026-10
@@ -10962,7 +10967,7 @@ return [
 "Read" => "Citite", // ai 2026-10
 
 // src/Import/DetailPage.php, row 926, 1333, 1955
-"New items" => "",
+"New items" => "Articole noi", // ai 2026-12
 
 // src/Import/DetailPage.php, row 926, 1333
 "Filtered out" => "Filtrate", // ai 2026-10
@@ -10974,13 +10979,13 @@ return [
 "working %1" => "din care lucru %1", // ai 2026-10
 
 // src/Import/DetailPage.php, row 948
-"The run is stopped; decide about it above, in \"The stopped run\"." => "",
+"The run is stopped; decide about it above, in \"The stopped run\"." => "Rularea este oprit\xE3; decideti asupra ei mai sus, \xEEn ,,Rularea oprit\xE3\".", // ai 2026-12
 
 // src/Import/DetailPage.php, row 973
 "The stored state of the streams cannot be read." => "Starea salvat\xE3 a fluxurilor nu poate fi citit\xE3.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 974
-"No stream has been imported or checked yet. %1 or %2 fills this list." => "",
+"No stream has been imported or checked yet. %1 or %2 fills this list." => "Niciun flux nu a fost \xEEnc\xE3 importat sau verificat. ,,%1\" sau ,,%2\" completeaz\xE3 aceast\xE3 list\xE3.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 975, 1004
 "Streams" => "Fluxuri", // ai 2026-10
@@ -10998,7 +11003,7 @@ return [
 "Data version" => "Versiune date", // ai 2026-10
 
 // src/Import/DetailPage.php, row 985
-"A stream is a part of the source that is imported and watched on its own." => "",
+"A stream is a part of the source that is imported and watched on its own." => "Un flux este o parte a sursei care se import\xE3 si se urm\xE3reste separat.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 998
 "by the run started %1" => "de rularea pornit\xE3 la %1", // ai 2026-10
@@ -11041,7 +11046,7 @@ return [
 "The run is finished already." => "Rularea este deja terminat\xE3.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1173
-"The file was not uploaded." => "",
+"The file was not uploaded." => "Fisierul nu a fost \xEEnc\xE3rcat.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1187
 "The last run stopped by an error. Continue it or End it first." => "Ultima rulare s-a oprit din cauza unei erori. Mai \xEEnt\xE2i alegeti pentru ea ,,Continu\xE3\" sau ,,\xCEncheie\".", // ai 2026-10
@@ -11107,7 +11112,7 @@ return [
 "This import uses API keys, so only a superadmin may do this." => "Acest import foloseste chei API, de aceea doar un superadministrator poate face acest lucru.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1226
-"The import source cannot tell whether its data changed, so there is no state of it to record." => "",
+"The import source cannot tell whether its data changed, so there is no state of it to record." => "Sursa importului nu poate spune dac\xE3 datele ei s-au modificat, asa c\xE3 nu are o stare de \xEEnregistrat.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1227
 "This import reads an uploaded file, so it starts only when a file is uploaded." => "Acest import citeste un fisier \xEEnc\xE3rcat, deci porneste doar c\xE2nd se \xEEncarc\xE3 un fisier.", // ai 2026-12
@@ -11116,7 +11121,7 @@ return [
 "This import does not read an uploaded file." => "Acest import nu citeste un fisier \xEEnc\xE3rcat.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1229
-"The file or the pasted text did not arrive whole or is empty." => "",
+"The file or the pasted text did not arrive whole or is empty." => "Fisierul sau textul lipit nu a sosit complet sau este gol.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1230
 "The uploaded file of the run is missing." => "Lipseste fisierul \xEEnc\xE3rcat al rul\xE3rii.", // ai 2026-12
@@ -11128,16 +11133,16 @@ return [
 "The import source refused: %1" => "Sursa de import a refuzat: %1", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1241
-"Uploading a file needs the permission to edit all items of the slice." => "",
+"Uploading a file needs the permission to edit all items of the slice." => "\xCEnc\xE3rcarea unui fisier necesit\xE3 dreptul de a edita toate articolele sectiunii.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1242
-"No file waits for the import. Upload one on the tab Source." => "",
+"No file waits for the import. Upload one on the tab Source." => "Niciun fisier nu asteapt\xE3 importul. \xCEnc\xE3rcati unul pe fila ,,Surs\xE3\".", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1255
-"Send a file or the pasted text, not both." => "",
+"Send a file or the pasted text, not both." => "Trimiteti un fisier sau textul lipit, nu ambele.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1256
-"The file or the pasted text is too large: the import takes at most %1." => "",
+"The file or the pasted text is too large: the import takes at most %1." => "Fisierul sau textul lipit este prea mare: importul accept\xE3 cel mult %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1262
 "The source did not answer with the data." => "Sursa nu a r\xE3spuns cu datele.", // ai 2026-12
@@ -11153,13 +11158,13 @@ return [
 "Last import: %1" => "Ultimul import: %1", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1293
-"Decide about the run" => "",
+"Decide about the run" => "Decideti asupra rul\xE3rii", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1313
 "First item error:" => "Prima eroare de articol:", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1359
-"Started %1." => "",
+"Started %1." => "Pornit\xE3: %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1363
 "Streams done: %1 of %2." => "Fluxuri terminate: %1 din %2.", // ai 2026-10
@@ -11171,7 +11176,7 @@ return [
 "Last progress: %1." => "Ultimul progres: %1.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1375
-"No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php)." => "",
+"No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php)." => "Niciun pas nu a lucrat la ea de mult timp - verificati c\xE3 cron-ul ruleaz\xE3 coada de sarcini si c\xE3 rundele ei sunt suficient de lungi pentru un pas (TOEXECUTE_ALLOWED_TIME \xEEn config.php).", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1376
 "A step is working now." => "Un pas lucreaz\xE3 acum.", // ai 2026-10
@@ -11198,10 +11203,10 @@ return [
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Nu se mai import\xE3 nimic p\xE2n\xE3 c\xE2nd nu interveniti sau p\xE2n\xE3 c\xE2nd o sarcin\xE3 planificat\xE3 porneste din nou importul (ceea ce \xEEncheie aceast\xE3 rulare).", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1392
-"The stopped run: decide what to do" => "",
+"The stopped run: decide what to do" => "Rularea oprit\xE3: decideti ce urmeaz\xE3", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1392
-"The run in progress" => "",
+"The run in progress" => "Rularea \xEEn curs", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1399
 "Its next step waits in the task queue until %1." => "Urm\xE3torul ei pas asteapt\xE3 \xEEn coada de sarcini p\xE2n\xE3 la %1.", // ai 2026-10
@@ -11215,7 +11220,7 @@ return [
 "Switched off" => "Dezactivat\xE3", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1417
-"Planned tasks do not start the import now. By hand it starts as before." => "",
+"Planned tasks do not start the import now. By hand it starts as before." => "Sarcinile planificate nu pornesc acum importul. Manual porneste ca \xEEnainte.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1423
 "Not planned" => "Neplanificat", // ai 2026-10
@@ -11282,43 +11287,43 @@ return [
 "Never checked" => "Niciodat\xE3 verificat", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1564, 1601
-"Its columns and first rows:" => "",
+"Its columns and first rows:" => "Coloanele si primele sale r\xE2nduri:", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1565, 1602
-"Go on to the mapping to fields" => "",
+"Go on to the mapping to fields" => "Continuati la maparea pe c\xE2mpuri", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1569
-"What the source gives" => "",
+"What the source gives" => "Ce ofer\xE3 sursa", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1577
-"The file to import" => "",
+"The file to import" => "Fisierul de importat", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1581
-"Upload and check" => "",
+"Upload and check" => "\xCEncarc\xE3 si verific\xE3", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1586
-"Upload the file or paste its content. It is checked at once and waits for the import: its columns and first rows show here, and Dry run and Run on the tab Mapping to fields read it." => "",
+"Upload the file or paste its content. It is checked at once and waits for the import: its columns and first rows show here, and Dry run and Run on the tab Mapping to fields read it." => "\xCEnc\xE3rcati fisierul sau lipiti continutul lui. Este verificat imediat si asteapt\xE3 importul: coloanele si primele sale r\xE2nduri apar aici, iar butoanele ,,Rulare de prob\xE3\" si ,,Ruleaz\xE3\" de pe fila ,,Mapare pe c\xE2mpuri\" \xEEl citesc.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1589
-"Uploaded" => "",
+"Uploaded" => "\xCEnc\xE3rcat", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1593
-"The check of the file goes on. Reload the page to see its columns and first rows." => "",
+"The check of the file goes on. Reload the page to see its columns and first rows." => "Verificarea fisierului continu\xE3. Re\xEEnc\xE3rcati pagina pentru a vedea coloanele si primele sale r\xE2nduri.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1604
-"Upload another file" => "",
+"Upload another file" => "\xCEncarc\xE3 alt fisier", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1623
-"%1 bytes" => "",
+"%1 bytes" => "%1 B", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1624
-"%1 kB" => "",
+"%1 kB" => "%1 kB", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1625
-"%1 MB" => "",
+"%1 MB" => "%1 MB", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1639
-"Row %1" => "",
+"Row %1" => "R\xE2ndul %1", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1650
 // src/Import/MappingEditor.php, row 751, 1061
@@ -11327,22 +11332,22 @@ return [
 "Column" => "Coloan\xE3", // ai 2026-11
 
 // src/Import/DetailPage.php, row 1651
-"And %1 more columns the sample does not show." => "",
+"And %1 more columns the sample does not show." => "Coloane suplimentare pe care esantionul nu le arat\xE3: %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1663
 "The mapping of the import cannot be read; no run starts until it is set again." => "Maparea importului nu poate fi citit\xE3; nicio rulare nu porneste p\xE2n\xE3 c\xE2nd nu este setat\xE3 din nou.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1671
-"The mapping does not fit the slice; no import starts until it is fixed:" => "",
+"The mapping does not fit the slice; no import starts until it is fixed:" => "Maparea nu se potriveste cu sectiunea; niciun import nu porneste p\xE2n\xE3 nu este corectat\xE3:", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1688
 "The source is not set up yet." => "Sursa nu este \xEEnc\xE3 configurat\xE3.", // ai 2026-11
 
 // src/Import/DetailPage.php, row 1694
-"The mapping has no key yet - tick \"Key\" at one field at least and save." => "",
+"The mapping has no key yet - tick \"Key\" at one field at least and save." => "Maparea nu are \xEEnc\xE3 o cheie - bifati ,,Cheie\" la cel putin un c\xE2mp si salvati.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1695
-"The mapping has no key yet - tick \"Key\" at one field at least, on the tab Mapping to fields." => "",
+"The mapping has no key yet - tick \"Key\" at one field at least, on the tab Mapping to fields." => "Maparea nu are \xEEnc\xE3 o cheie - bifati ,,Cheie\" la cel putin un c\xE2mp, pe fila ,,Mapare pe c\xE2mpuri\".", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1730
 "No stream is known yet - run the import or check the source first." => "\xCEnc\xE3 nu se cunoaste niciun flux - mai \xEEnt\xE2i rulati importul sau verificati sursa.", // ai 2026-10
@@ -11357,13 +11362,13 @@ return [
 "Run the stream" => "Ruleaz\xE3 fluxul", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1751
-"Record the state the source has now, as if it were imported? What does not change afterwards will not be imported." => "",
+"Record the state the source has now, as if it were imported? What does not change afterwards will not be imported." => "\xCEnregistrati starea actual\xE3 a sursei, ca si cum ar fi fost importat\xE3? Ce nu se modific\xE3 ulterior nu va fi importat.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1752
 "Record the current state of the source" => "\xCEnregistreaz\xE3 starea actual\xE3 a sursei", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1754
-"Saves the state the source has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "",
+"Saves the state the source has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Salveaz\xE3 starea actual\xE3 a sursei f\xE3r\xE3 import, astfel \xEEnc\xE2t ,,Ruleaz\xE3 doar modificate\" preia apoi doar ce se modific\xE3 ulterior. Folositi-o doar c\xE2nd datele sursei sunt deja \xEEn sectiune.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1771
 "Its step is working now." => "Pasul ei lucreaz\xE3 acum.", // ai 2026-10
@@ -11372,31 +11377,31 @@ return [
 "Try now" => "\xCEncearc\xE3 acum", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1780
-"Tries the step that failed again at once, without waiting." => "",
+"Tries the step that failed again at once, without waiting." => "\xCEncearc\xE3 imediat din nou pasul esuat, f\xE3r\xE3 asteptare.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1781
-"Continue goes on from where the run stopped - use it once the cause is fixed." => "",
+"Continue goes on from where the run stopped - use it once the cause is fixed." => ",,Continu\xE3\" reia rularea de unde s-a oprit - folositi-l dup\xE3 ce ati \xEEnl\xE3turat cauza.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1783
-"End stops the run for good. What it imported stays; the next run starts from the beginning." => "",
+"End stops the run for good. What it imported stays; the next run starts from the beginning." => ",,\xCEncheie\" opreste definitiv rularea. Ce s-a importat r\xE3m\xE2ne; urm\xE3toarea rulare porneste de la \xEEnceput.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1786
-"Was the file wrong?" => "",
+"Was the file wrong?" => "Fisierul a fost gresit?", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1787
-"Upload a file with these columns - it replaces this run." => "",
+"Upload a file with these columns - it replaces this run." => "\xCEnc\xE3rcati un fisier cu aceste coloane - el \xEEnlocuieste aceast\xE3 rulare.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1788
-"Fix it at the address of the source and press Continue. The import goes on from where it stopped." => "",
+"Fix it at the address of the source and press Continue. The import goes on from where it stopped." => "Corectati-l la adresa sursei si ap\xE3sati ,,Continu\xE3\". Importul reia de unde s-a oprit.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1792
-"Are the columns named wrongly here?" => "",
+"Are the columns named wrongly here?" => "Coloanele sunt denumite gresit aici?", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1793
-"End the run, correct them on the tab %1 and upload the file again. What was imported stays." => "",
+"End the run, correct them on the tab %1 and upload the file again. What was imported stays." => "\xCEncheiati rularea, corectati-le pe fila %1 si \xEEnc\xE3rcati din nou fisierul. Ce s-a importat r\xE3m\xE2ne.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1794
-"End the run, correct them on the tab %1 and run the import again. What was imported stays." => "",
+"End the run, correct them on the tab %1 and run the import again. What was imported stays." => "\xCEncheiati rularea, corectati-le pe fila %1 si rulati din nou importul. Ce s-a importat r\xE3m\xE2ne.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1799
 "End the run for good? What it imported stays; the next run starts from the beginning." => "\xCEncheiati definitiv rularea? Ce a importat r\xE3m\xE2ne; urm\xE3toarea rulare \xEEncepe de la \xEEnceput.", // ai 2026-10
@@ -11408,25 +11413,25 @@ return [
 "Job" => "Lucrare", // ai 2026-10
 
 // src/Import/DetailPage.php, row 1913, 1944
-"Items of the run (%1)" => "",
+"Items of the run (%1)" => "Articolele rul\xE3rii (%1)", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1933
-"The list is taken from the log of item changes, which keeps them %1 days, and only for a slice that keeps the history of its items." => "",
+"The list is taken from the log of item changes, which keeps them %1 days, and only for a slice that keeps the history of its items." => "Lista este preluat\xE3 din jurnalul modific\xE3rilor articolelor, care le p\xE3streaz\xE3 doar o perioad\xE3 limitat\xE3 (zile: %1), si doar pentru o sectiune care p\xE3streaz\xE3 istoricul articolelor sale.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1935
-"The slice keeps no history of its items, so the items of a run cannot be listed - only counted." => "",
+"The slice keeps no history of its items, so the items of a run cannot be listed - only counted." => "Sectiunea nu p\xE3streaz\xE3 istoricul articolelor sale, asa c\xE3 articolele unei rul\xE3ri nu pot fi listate - doar num\xE3rate.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1937
-"The log keeps the items of a run %1 days; this run is older." => "",
+"The log keeps the items of a run %1 days; this run is older." => "Jurnalul p\xE3streaz\xE3 articolele unei rul\xE3ri doar o perioad\xE3 limitat\xE3 (zile: %1); aceast\xE3 rulare este mai veche.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1941
-"The log names no item of this run, so they cannot be listed - only counted. Runs of an older version did not mark their items there." => "",
+"The log names no item of this run, so they cannot be listed - only counted. Runs of an older version did not mark their items there." => "Jurnalul nu numeste niciun articol al acestei rul\xE3ri, asa c\xE3 ele nu pot fi listate - doar num\xE3rate. Rul\xE3rile unei versiuni mai vechi nu \xEEsi marcau articolele acolo.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1969
-"None of them can be listed now: deleted, moved to another slice, or not to be read." => "",
+"None of them can be listed now: deleted, moved to another slice, or not to be read." => "Niciunul dintre ele nu poate fi listat acum: a fost sters, mutat \xEEn alt\xE3 sectiune sau nu poate fi citit.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1971
-"There are more; the list shows the first %1 of each." => "",
+"There are more; the list shows the first %1 of each." => "Sunt mai multe; lista le arat\xE3 pe primele %1 din fiecare grup.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1982
 "Skipped - the key came out empty (%1)" => "Omise - cheia a iesit goal\xE3 (%1)", // ai 2026-10
@@ -11459,19 +11464,19 @@ return [
 "Remark" => "Observatie", // ai 2026-10
 
 // src/Import/DetailPage.php, row 2045
-"The file is not in UTF-8; it was read as %1." => "",
+"The file is not in UTF-8; it was read as %1." => "Fisierul nu este \xEEn UTF-8; a fost citit ca %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2054
 "The dry run found no item to store." => "Rularea de prob\xE3 nu a g\xE3sit niciun articol de salvat.", // ai 2026-10
 
 // src/Import/DetailPage.php, row 2066
-"Item %1" => "",
+"Item %1" => "Articolul %1", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2082
-"1 more field would stay empty." => "",
+"1 more field would stay empty." => "\xCEnc\xE3 1 c\xE2mp ar r\xE3m\xE2ne gol.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2083
-"%1 more fields would stay empty." => "",
+"%1 more fields would stay empty." => "Alte c\xE2mpuri care ar r\xE3m\xE2ne goale: %1.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2085
 "What the dry run would store - the first %1 items" => "Ce ar salva rularea de prob\xE3 - primele articole (%1)", // ai 2026-10
@@ -11489,22 +11494,22 @@ return [
 "What to do:" => "Ce trebuie f\xE3cut:", // ai 2026-10
 
 // src/Import/DetailPage.php, row 2125
-"Check the address of the source in its settings, then start again." => "",
+"Check the address of the source in its settings, then start again." => "Verificati adresa sursei \xEEn set\xE3rile ei, apoi porniti din nou.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2126
-"Check the address of the source in its settings. If it is right, Continue the run later; if not, correct it - the save ends this run - and start again." => "",
+"Check the address of the source in its settings. If it is right, Continue the run later; if not, correct it - the save ends this run - and start again." => "Verificati adresa sursei \xEEn set\xE3rile ei. Dac\xE3 este corect\xE3, ap\xE3sati mai t\xE2rziu ,,Continu\xE3\" la rulare; dac\xE3 nu, corectati-o - salvarea \xEEncheie aceast\xE3 rulare - si porniti din nou importul.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2130
-"If the file was wrong, fix it. If the columns are named wrongly here, correct them in Mapping." => "",
+"If the file was wrong, fix it. If the columns are named wrongly here, correct them in Mapping." => "Dac\xE3 fisierul a fost gresit, corectati-l. Dac\xE3 coloanele sunt denumite gresit aici, corectati-le pe fila ,,Mapare pe c\xE2mpuri\".", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2131
-"The source could not be reached. Check its address in the settings; if it is right, try again later." => "",
+"The source could not be reached. Check its address in the settings; if it is right, try again later." => "Sursa nu a putut fi accesat\xE3. Verificati adresa ei \xEEn set\xE3ri; dac\xE3 este corect\xE3, \xEEncercati din nou mai t\xE2rziu.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2132
-"Look the failure up in the log of import failures." => "",
+"Look the failure up in the log of import failures." => "C\xE3utati esecul \xEEn jurnalul esecurilor de import.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2141
-"If the file was wrong, fix it and Continue. If the columns are named wrongly here, End the run, correct them in Mapping, and run the import again." => "",
+"If the file was wrong, fix it and Continue. If the columns are named wrongly here, End the run, correct them in Mapping, and run the import again." => "Dac\xE3 fisierul a fost gresit, corectati-l si ap\xE3sati ,,Continu\xE3\". Dac\xE3 coloanele sunt denumite gresit aici, \xEEncheiati rularea cu ,,\xCEncheie\", corectati-le pe fila ,,Mapare pe c\xE2mpuri\" si rulati din nou importul.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2142
 "Check the key of the source in its settings, then run Check source." => "Verificati cheia sursei \xEEn set\xE3rile ei, apoi rulati ,,Verific\xE3 sursa\".", // ai 2026-10
@@ -11534,10 +11539,10 @@ return [
 "Continue the run later; if the database keeps refusing, tell its administrator." => "Continuati rularea mai t\xE2rziu; dac\xE3 baza de date refuz\xE3 \xEEn continuare, anuntati administratorul ei.", // ai 2026-11
 
 // src/Import/DetailPage.php, row 2163
-"Source check" => "",
+"Source check" => "Verificarea sursei", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2164
-"Recording the state of the source" => "",
+"Recording the state of the source" => "\xCEnregistrarea st\xE3rii sursei", // ai 2026-12
 
 // src/Import/DetailPage.php, row 2170
 "one stream: %1" => "un flux: %1", // ai 2026-11
@@ -11647,13 +11652,13 @@ return [
 "The mapping fills a field an import may not set." => "Maparea completeaz\xE3 un c\xE2mp pe care un import nu \xEEl poate seta.", // ai 2026-10
 
 // src/Import/Mapping.php, row 274
-"A password is imported only from a column of the source, as it is: not from a fixed text or an expression, not split into more values, and not as the key." => "",
+"A password is imported only from a column of the source, as it is: not from a fixed text or an expression, not split into more values, and not as the key." => "O parol\xE3 se import\xE3 doar dintr-o coloan\xE3 a sursei, asa cum este: nu dintr-un text fix sau o expresie, nu \xEEmp\xE3rtit\xE3 \xEEn mai multe valori si nu ca cheie.", // ai 2026-12
 
 // src/Import/Mapping.php, row 275
 "Two rows of the mapping fill the same field." => "Dou\xE3 r\xE2nduri ale map\xE3rii completeaz\xE3 acelasi c\xE2mp.", // ai 2026-10
 
 // src/Import/Mapping.php, row 276
-"The mapping has no key, so an item already in the slice could not be found again. Tick \"Key\" at one field at least, on the tab Mapping to fields." => "",
+"The mapping has no key, so an item already in the slice could not be found again. Tick \"Key\" at one field at least, on the tab Mapping to fields." => "Maparea nu are cheie, asa c\xE3 un articol aflat deja \xEEn sectiune nu ar putea fi reg\xE3sit. Bifati ,,Cheie\" la cel putin un c\xE2mp, pe fila ,,Mapare pe c\xE2mpuri\".", // ai 2026-12
 
 // src/Import/Mapping.php, row 278
 "A key field is not filled by the mapping." => "Un c\xE2mp cheie nu este completat de mapare.", // ai 2026-10
@@ -11665,10 +11670,10 @@ return [
 "The mapping does not fill the key fields %1." => "Maparea nu completeaz\xE3 c\xE2mpurile cheie %1.", // ai 2026-12
 
 // src/Import/Mapping.php, row 283
-"A field of the key is filled by an empty text or expression (%1), so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "",
+"A field of the key is filled by an empty text or expression (%1), so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "Un c\xE2mp al cheii (%1) este completat cu un text sau o expresie goal\xE3, asa c\xE3 cheia fiec\xE3rui articol ar fi goal\xE3 si niciun articol nu ar fi stocat. Scoateti c\xE2mpul din cheie sau completati-l din surs\xE3.", // ai 2026-12
 
 // src/Import/Mapping.php, row 284
-"A field of the key is filled by an empty text or expression, so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "",
+"A field of the key is filled by an empty text or expression, so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "Un c\xE2mp al cheii este completat cu un text sau o expresie goal\xE3, asa c\xE3 cheia fiec\xE3rui articol ar fi goal\xE3 si niciun articol nu ar fi stocat. Scoateti c\xE2mpul din cheie sau completati-l din surs\xE3.", // ai 2026-12
 
 // src/Import/Mapping.php, row 285
 "The mapping has a problem." => "Maparea are o problem\xE3.", // ai 2026-10
@@ -11677,46 +11682,46 @@ return [
 "Field of the slice" => "C\xE2mpul sectiunii", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 592
-"Filled with" => "",
+"Filled with" => "Completat cu", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 592
-"Result for the sample item" => "",
+"Result for the sample item" => "Rezultat pentru articolul-esantion", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 594
-"Listed are the fields of the slice the import fills; the others it leaves as they are." => "",
+"Listed are the fields of the slice the import fills; the others it leaves as they are." => "Sunt listate c\xE2mpurile sectiunii pe care importul le completeaz\xE3; pe celelalte le las\xE3 neschimbate.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 596
-"The import fills %1 of the %2 fields of the slice; the others it leaves as they are." => "",
+"The import fills %1 of the %2 fields of the slice; the others it leaves as they are." => "C\xE2mpuri ale sectiunii completate de import: %1 din %2; pe celelalte le las\xE3 neschimbate.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 613, 633
 "Save mapping" => "Salveaz\xE3 maparea", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 617
-"A tick in \"Key\" marks the fields by which the import knows an item that is already in the slice." => "",
+"A tick in \"Key\" marks the fields by which the import knows an item that is already in the slice." => "O bif\xE3 \xEEn ,,Cheie\" marcheaz\xE3 c\xE2mpurile dup\xE3 care importul recunoaste un articol aflat deja \xEEn sectiune.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 618
-"Filled in by the names of the columns of the source: %1. Nothing of it is saved yet - check the rows, tick \"Key\" and save." => "",
+"Filled in by the names of the columns of the source: %1. Nothing of it is saved yet - check the rows, tick \"Key\" and save." => "Completat dup\xE3 numele coloanelor sursei (r\xE2nduri: %1). Nimic din acestea nu este \xEEnc\xE3 salvat - verificati r\xE2ndurile, bifati ,,Cheie\" si salvati.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 619
 "The mapping fills no field of the slice yet. Add one below." => "Maparea nu completeaz\xE3 \xEEnc\xE3 niciun c\xE2mp al sectiunii. Ad\xE3ugati unul mai jos.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 622
-"Fields the import does not fill (%1)" => "",
+"Fields the import does not fill (%1)" => "C\xE2mpuri pe care importul nu le completeaz\xE3 (%1)", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 636
-"Save the mapping first." => "",
+"Save the mapping first." => "Salvati mai \xEEnt\xE2i maparea.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 641
-"Until it ends a save is refused; the form keeps what you filled in." => "",
+"Until it ends a save is refused; the form keeps what you filled in." => "P\xE2n\xE3 la \xEEncheierea ei, salvarea este refuzat\xE3; formularul p\xE3streaz\xE3 ce ati completat.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 642
-"See it on the tab Status and runs" => "",
+"See it on the tab Status and runs" => "Vedeti-o pe fila ,,Stare si rul\xE3ri\"", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 642
-"Resolve it on the tab Status and runs" => "",
+"Resolve it on the tab Status and runs" => "Rezolvati-o pe fila ,,Stare si rul\xE3ri\"", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 643
-"Dry run and the items of the sample use the saved mapping, and Run waits for it - save the changes first." => "",
+"Dry run and the items of the sample use the saved mapping, and Run waits for it - save the changes first." => ",,Rulare de prob\xE3\" si articolele esantionului folosesc maparea salvat\xE3, iar ,,Ruleaz\xE3\" o asteapt\xE3 - salvati mai \xEEnt\xE2i modific\xE3rile.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 726, 760
 "do not import" => "nu importa", // ai 2026-12
@@ -11737,13 +11742,13 @@ return [
 "Split by" => "Separat prin", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 755
-"For a field of more values: what separates them, such as a comma. Empty = one value." => "",
+"For a field of more values: what separates them, such as a comma. Empty = one value." => "Pentru un c\xE2mp cu mai multe valori: ce le separ\xE3, de ex. o virgul\xE3. Gol = o singur\xE3 valoare.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 759
-"HTML: %1" => "",
+"HTML: %1" => "HTML: %1", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 759
-"Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML." => "",
+"Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML." => "Bifati pentru a stoca valoarea ca HTML. Nebifat, este text simplu - doar o coloan\xE3 pe care sursa \xEEns\xE3si o d\xE3 ca HTML r\xE3m\xE2ne HTML.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 761
 "the key" => "este cheie", // ai 2026-12
@@ -11761,13 +11766,13 @@ return [
 "Key: %1" => "Cheie: %1", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 778
-"- choose -" => "",
+"- choose -" => "- alegeti -", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 814
 "Saved now:" => "Salvat \xEEn prezent:", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 823
-"Not among the columns the source showed last time. If the source has no such column, the field is emptied." => "",
+"Not among the columns the source showed last time. If the source has no such column, the field is emptied." => "Nu se afl\xE3 printre coloanele pe care sursa le-a ar\xE3tat ultima dat\xE3. Dac\xE3 sursa nu are o astfel de coloan\xE3, c\xE2mpul se goleste.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 843
 "Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them." => "R\xE2nduri pe care acest formular nu le editeaz\xE3. Sunt salvate neschimbate; ,,Reseteaz\xE3 maparea din surs\xE3\" le \xEEnlocuieste.", // ai 2026-12
@@ -11782,16 +11787,16 @@ return [
 "Only update existing items" => "Doar actualizeaz\xE3 articolele existente", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 866
-"Set the fields the import fills" => "",
+"Set the fields the import fills" => "Seteaz\xE3 c\xE2mpurile pe care le completeaz\xE3 importul", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 867
-"Set the fields the import fills, but keep a stored value where the import has none" => "",
+"Set the fields the import fills, but keep a stored value where the import has none" => "Seteaz\xE3 c\xE2mpurile pe care le completeaz\xE3 importul, dar p\xE3streaz\xE3 valoarea stocat\xE3 acolo unde importul nu are niciuna", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 868
-"Add the values to those the item has" => "",
+"Add the values to those the item has" => "Adaug\xE3 valorile la cele pe care le are articolul", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 869
-"Overwrite the whole item" => "",
+"Overwrite the whole item" => "Suprascrie \xEEntregul articol", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 876
 "As the source says" => "Conform sursei", // ai 2026-12
@@ -11812,46 +11817,46 @@ return [
 "Check before storing" => "Verificare \xEEnainte de stocare", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 901
-"The fields ticked in \"Key\" tell an item that is already in the slice" => "",
+"The fields ticked in \"Key\" tell an item that is already in the slice" => "C\xE2mpurile bifate \xEEn ,,Cheie\" recunosc un articol aflat deja \xEEn sectiune", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 902
-"The id of the item in a column tells it, as in a file exported from the slice" => "",
+"The id of the item in a column tells it, as in a file exported from the slice" => "\xCEl recunoaste id-ul articolului dintr-o coloan\xE3, ca \xEEntr-un fisier exportat din sectiune", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 903
-"The rows have no key - every row is added as a new item" => "",
+"The rows have no key - every row is added as a new item" => "R\xE2ndurile nu au cheie - fiecare r\xE2nd se adaug\xE3 ca articol nou", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 912
-"Not silently" => "",
+"Not silently" => "Nu silentios", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 920
-"If the file changes while the import runs, some rows may be added twice or left out." => "",
+"If the file changes while the import runs, some rows may be added twice or left out." => "Dac\xE3 fisierul se modific\xE3 \xEEn timpul importului, unele r\xE2nduri pot fi ad\xE3ugate de dou\xE3 ori sau omise.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 923
-"The column of the item id" => "",
+"The column of the item id" => "Coloana cu id-ul articolului", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 924
-"Without a key, every run, a planned one too, adds all the rows again." => "",
+"Without a key, every run, a planned one too, adds all the rows again." => "F\xE3r\xE3 cheie, fiecare rulare, inclusiv una planificat\xE3, adaug\xE3 din nou toate r\xE2ndurile.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 925
-"An item that is already in the slice" => "",
+"An item that is already in the slice" => "Un articol aflat deja \xEEn sectiune", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 926
-"How an item that is already in the slice is updated" => "",
+"How an item that is already in the slice is updated" => "Cum se actualizeaz\xE3 un articol aflat deja \xEEn sectiune", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 927
-"Overwriting the whole item also clears the fields the import does not fill - not the passwords, and not the bin, dates, counts and author of the item unless the import fills them." => "",
+"Overwriting the whole item also clears the fields the import does not fill - not the passwords, and not the bin, dates, counts and author of the item unless the import fills them." => "Suprascrierea \xEEntregului articol goleste si c\xE2mpurile pe care importul nu le completeaz\xE3 - nu \xEEns\xE3 parolele si nici dosarul, datele, contoarele si autorul articolului, dac\xE3 importul nu le completeaz\xE3.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 928
-"Where the import looks for it" => "",
+"Where the import looks for it" => "Unde \xEEl caut\xE3 importul", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 930
-"Do not feed the items to other slices, send no notifications and run no actions on saving them; the date of the last edit stays" => "",
+"Do not feed the items to other slices, send no notifications and run no actions on saving them; the date of the last edit stays" => "Articolele nu se alimenteaz\xE3 c\xE3tre alte sectiuni, nu se trimit notific\xE3ri si nu se ruleaz\xE3 actiuni la salvarea lor; data ultimei edit\xE3ri r\xE3m\xE2ne", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 931
-"The computed fields are computed and the pages of the site are renewed all the same." => "",
+"The computed fields are computed and the pages of the site are renewed all the same." => "C\xE2mpurile calculate se calculeaz\xE3 totusi, iar paginile site-ului se re\xEEnnoiesc.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 933
-"Filter, checks and the expression after the import" => "",
+"Filter, checks and the expression after the import" => "Filtru, verific\xE3ri si expresia de dup\xE3 import", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 934
 "Leave out the items of the source for which this expression gives nothing or 0" => "Omite articolele sursei pentru care aceast\xE3 expresie nu d\xE3 nimic sau 0", // ai 2026-12
@@ -11860,7 +11865,7 @@ return [
 "Checks before storing (an expression each; an empty one is dropped)" => "Verific\xE3ri \xEEnainte de stocare (c\xE2te o expresie; una goal\xE3 este eliminat\xE3)", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 936
-"Expression after the import is done" => "",
+"Expression after the import is done" => "Expresie dup\xE3 finalizarea importului", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 936
 "Expression after a stream is imported" => "Expresie dup\xE3 importul unui flux", // ai 2026-12
@@ -11876,31 +11881,31 @@ return [
 "The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet." => "Sectiunea are multe c\xE2mpuri, asa c\xE3 sunt listate doar cele mapate. Ad\xE3ugarea unui c\xE2mp nu salveaz\xE3 \xEEnc\xE3 nimic.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1031
-"This import reads an uploaded file, so there is no sample of the source here yet - upload the file on the tab Source. The columns below are those the mapping copies." => "",
+"This import reads an uploaded file, so there is no sample of the source here yet - upload the file on the tab Source. The columns below are those the mapping copies." => "Acest import citeste un fisier \xEEnc\xE3rcat, asa c\xE3 aici nu exist\xE3 \xEEnc\xE3 un esantion al sursei - \xEEnc\xE3rcati fisierul pe fila ,,Surs\xE3\". Mai jos sunt coloanele pe care le preia maparea.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1032
-"The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "",
+"The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "Coloanele sursei nu sunt \xEEnc\xE3 cunoscute. O verificare a sursei sau o rulare de prob\xE3 le citeste \xEEmpreun\xE3 cu valori-esantion. Maparea poate fi scris\xE3 si f\xE3r\xE3 ea, doar f\xE3r\xE3 coloanele oferite si rezultatul pentru esantion.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1045
-"Sample row of the last check of the source" => "",
+"Sample row of the last check of the source" => "R\xE2nd-esantion din ultima verificare a sursei", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1045
-"Sample item of the newest dry run" => "",
+"Sample item of the newest dry run" => "Articol-esantion din cea mai recent\xE3 rulare de prob\xE3", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1046
-"A dry run shows what the mapping makes of it." => "",
+"A dry run shows what the mapping makes of it." => "Ce face maparea din el arat\xE3 o rulare de prob\xE3.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1048
 "The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now." => "Maparea sau set\xE3rile sursei s-au schimbat de la aceast\xE3 rulare de prob\xE3, asa c\xE3 rezultatul afisat este cel de atunci. Rulati-o din nou pentru a vedea rezultatul actual.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1061
-"Column (a click inserts it)" => "",
+"Column (a click inserts it)" => "Coloan\xE3 (un clic o insereaz\xE3)", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1062
-"Value in the sample" => "",
+"Value in the sample" => "Valoare \xEEn esantion", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1062
-"Where the mapping stores it" => "",
+"Where the mapping stores it" => "Unde o stocheaz\xE3 maparea", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1069
 "(a brace in the name: it cannot be written in an expression)" => "(o acolad\xE3 \xEEn nume: coloana nu poate fi scris\xE3 \xEEntr-o expresie)", // ai 2026-12
@@ -11909,7 +11914,7 @@ return [
 "(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)" => "(numele contine %1, pe care AA \xEEl foloseste \xEEn expresii: coloana nu poate fi scris\xE3 \xEEntr-o expresie)", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1073
-"nowhere" => "",
+"nowhere" => "nic\xE3ieri", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1113
 "A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}." => "Un clic pe o coloan\xE3 o insereaz\xE3 \xEEn expresia \xEEn care a fost ultima dat\xE3 cursorul. Valoarea unei coloane este text: nu o transmiteti comenzilor care citesc textul din nou ca sablon, cum ar fi {expand:...} sau parametrii lui {view...}.", // ai 2026-12
@@ -11933,22 +11938,22 @@ return [
 "It would not be stored: it could not be completed for storing." => "Nu ar fi stocat: nu a putut fi completat pentru stocare.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1126
-"It would not be stored: the mapping has no key yet." => "",
+"It would not be stored: the mapping has no key yet." => "Nu ar fi stocat: maparea nu are \xEEnc\xE3 o cheie.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1127
 "It would not be stored: storing failed, or it is a duplicate that is skipped." => "Nu ar fi stocat: stocarea a esuat sau este un duplicat care se omite.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1128
-"It would not be stored: its item id is not an id an item may have." => "",
+"It would not be stored: its item id is not an id an item may have." => "Nu ar fi stocat: id-ul s\xE3u de articol nu este un id valid de articol.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1129
-"It would not be stored: its item id is of an item of another slice." => "",
+"It would not be stored: its item id is of an item of another slice." => "Nu ar fi stocat: id-ul s\xE3u apartine unui articol din alt\xE3 sectiune.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1130
-"It would not be stored: its item id is in the source once more, in an earlier row." => "",
+"It would not be stored: its item id is in the source once more, in an earlier row." => "Nu ar fi stocat: id-ul s\xE3u de articol apare \xEEn surs\xE3 \xEEnc\xE3 o dat\xE3, \xEEntr-un r\xE2nd anterior.", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1131
-"It would not be stored: its password is not the password itself but the form AA passes one in inside (AA_PASSWD:...)." => "",
+"It would not be stored: its password is not the password itself but the form AA passes one in inside (AA_PASSWD:...)." => "Nu ar fi stocat: parola sa nu este parola \xEEns\xE3si, ci forma \xEEn care AA o transmite intern (AA_PASSWD:...).", // ai 2026-12
 
 // src/Import/MappingEditor.php, row 1132
 "It would not be stored: %1" => "Nu ar fi stocat: %1", // ai 2026-12
@@ -12029,7 +12034,7 @@ return [
 "It is XML, but has none of the records the import reads." => "Este XML, dar nu contine niciuna dintre \xEEnregistr\xE3rile pe care le citeste importul.", // ai 2026-12
 
 // src/Import/RunView.php, row 124
-"It is a web page, not a data file." => "",
+"It is a web page, not a data file." => "Este o pagin\xE3 web, nu un fisier de date.", // ai 2026-12
 
 // src/Import/RunView.php, row 136
 // src/Optimize/StateCheckModel.php, row 259
@@ -12075,7 +12080,7 @@ return [
 "A run is in progress: %1." => "O rulare este \xEEn curs: %1.", // ai 2026-10
 
 // src/Import/RunView.php, row 194
-"The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and which of them are the key." => "",
+"The mapping is not complete yet: set on the tab Mapping to fields what fills the fields and which of them are the key." => "Maparea nu este \xEEnc\xE3 complet\xE3: setati pe fila ,,Mapare pe c\xE2mpuri\" ce completeaz\xE3 c\xE2mpurile si care dintre ele formeaz\xE3 cheia.", // ai 2026-12
 
 // src/Import/RunView.php, row 198
 "Never ran" => "Nu a rulat niciodat\xE3", // ai 2026-10
@@ -12150,13 +12155,13 @@ return [
 "%1 (nothing stored)" => "%1 (nimic stocat)", // ai 2026-10
 
 // src/Import/RunView.php, row 268
-"%1 added" => "",
+"%1 added" => "ad\xE3ugate: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 269
-"%1 updated" => "",
+"%1 updated" => "actualizate: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 271
-"%1 skipped" => "",
+"%1 skipped" => "omise: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 274, 374
 "1 item error" => "1 eroare la articole", // ai 2026-10
@@ -12165,10 +12170,10 @@ return [
 "%1 item errors" => "erori la articole: %1", // ai 2026-10
 
 // src/Import/RunView.php, row 286
-"Recorded the state of the source - nothing imported" => "",
+"Recorded the state of the source - nothing imported" => "S-a \xEEnregistrat starea sursei - nu s-a importat nimic", // ai 2026-12
 
 // src/Import/RunView.php, row 286
-"The source gave no version" => "",
+"The source gave no version" => "Sursa nu a indicat nicio versiune", // ai 2026-12
 
 // src/Import/RunView.php, row 288
 "Recorded the state of %1 streams - nothing imported" => "S-a \xEEnregistrat starea fluxurilor: %1 - nu s-a importat nimic", // ai 2026-10
@@ -12204,67 +12209,67 @@ return [
 "on an event" => "la un eveniment", // ai 2026-10
 
 // src/Import/RunView.php, row 338
-"1 import" => "",
+"1 import" => "1 import", // ai 2026-12
 
 // src/Import/RunView.php, row 339
-"%1 imports" => "",
+"%1 imports" => "importuri: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 343
-"1 dry run" => "",
+"1 dry run" => "1 rulare de prob\xE3", // ai 2026-12
 
 // src/Import/RunView.php, row 344
-"%1 dry runs" => "",
+"%1 dry runs" => "rul\xE3ri de prob\xE3: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 348
-"1 check" => "",
+"1 check" => "1 verificare", // ai 2026-12
 
 // src/Import/RunView.php, row 349
-"%1 checks" => "",
+"%1 checks" => "verific\xE3ri: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 352
-"1 run" => "",
+"1 run" => "1 rulare", // ai 2026-12
 
 // src/Import/RunView.php, row 352
-"%1 runs" => "",
+"%1 runs" => "rul\xE3ri: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 362
 "No run yet" => "\xCEnc\xE3 nicio rulare", // ai 2026-10
 
 // src/Import/RunView.php, row 369
-"the last one" => "",
+"the last one" => "ultima", // ai 2026-12
 
 // src/Import/SliceIdSetting.php, row 22
 "No slice ID" => "Lipseste ID-ul sectiunii", // ai 2026-10
 
 // src/Import/Source/CsvSettings.php, row 33
-"One character; write \\t for a tab. The list offers the usual ones." => "",
+"One character; write \\t for a tab. The list offers the usual ones." => "Un singur caracter; pentru tab scrieti \\t. Lista ofer\xE3 delimitatorii uzuali.", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 41
-"The character around a value that holds the delimiter or a line break" => "",
+"The character around a value that holds the delimiter or a line break" => "Caracterul din jurul unei valori care contine delimitatorul sau un sf\xE2rsit de r\xE2nd", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 48
-"First row" => "",
+"First row" => "Primul r\xE2nd", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 48
-"names the columns" => "",
+"names the columns" => "denumeste coloanele", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 48
-"is data; the columns are field1, field2, ..." => "",
+"is data; the columns are field1, field2, ..." => "contine date; coloanele sunt field1, field2, ...", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 54
-"Encoding" => "",
+"Encoding" => "Codificare", // ai 2026-12
 
 // src/Import/Source/CsvSettings.php, row 54
-"A file in UTF-8 is read as UTF-8 whatever is set here; a file in another encoding is read in this one." => "",
+"A file in UTF-8 is read as UTF-8 whatever is set here; a file in another encoding is read in this one." => "Un fisier \xEEn UTF-8 se citeste ca UTF-8 indiferent de setarea de aici; un fisier \xEEn alt\xE3 codificare se citeste \xEEn aceasta.", // ai 2026-12
 
 // src/Import/Source/CsvfileSource.php, row 44
-"Imports the rows of a CSV file you upload, or of its text pasted in; a file not in UTF-8 is read in the encoding set here." => "",
+"Imports the rows of a CSV file you upload, or of its text pasted in; a file not in UTF-8 is read in the encoding set here." => "Import\xE3 r\xE2ndurile unui fisier CSV pe care \xEEl \xEEnc\xE3rcati sau ale textului s\xE3u lipit; un fisier care nu este \xEEn UTF-8 se citeste \xEEn codificarea setat\xE3 aici.", // ai 2026-12
 
 // src/Import/Source/CsvurlSource.php, row 43
 "CSV file at a URL" => "Fisier CSV la un URL", // ai 2026-10
 
 // src/Import/Source/CsvurlSource.php, row 48
-"Imports the rows of a CSV file at a public http(s) address; its first row names the columns." => "",
+"Imports the rows of a CSV file at a public http(s) address; its first row names the columns." => "Import\xE3 r\xE2ndurile unui fisier CSV de la o adres\xE3 public\xE3 http(s); primul s\xE3u r\xE2nd denumeste coloanele.", // ai 2026-12
 
 // src/Import/Source/CsvurlSource.php, row 54
 "http or https only, on a public address, without a user name and password" => "doar http sau https, la o adres\xE3 public\xE3, f\xE3r\xE3 nume de utilizator si parol\xE3", // ai 2026-10
@@ -12282,49 +12287,49 @@ return [
 "Show the last run" => "Afiseaz\xE3 ultima rulare", // ai 2026-12
 
 // src/Import/UploadPage.php, row 252
-"The runs, source and mapping of this import" => "",
+"The runs, source and mapping of this import" => "Rul\xE3rile, sursa si maparea acestui import", // ai 2026-12
 
 // src/Import/UploadPage.php, row 254
-"Upload a file into a saved import" => "",
+"Upload a file into a saved import" => "\xCEnc\xE3rcare fisier \xEEntr-un import salvat", // ai 2026-12
 
 // src/Import/UploadPage.php, row 259
-"Listed are the imports that read an uploaded file." => "",
+"Listed are the imports that read an uploaded file." => "Sunt listate importurile care citesc un fisier \xEEnc\xE3rcat.", // ai 2026-12
 
 // src/Import/UploadPage.php, row 259
-"An import that fetches its data itself starts by Run in the table below." => "",
+"An import that fetches its data itself starts by Run in the table below." => "Un import care \xEEsi preia singur datele se porneste cu ,,Ruleaz\xE3\" din tabelul de mai jos.", // ai 2026-12
 
 // src/Import/UploadPage.php, row 260
-"the same mapping as last time" => "",
+"the same mapping as last time" => "cu aceeasi mapare ca data trecut\xE3", // ai 2026-12
 
 // src/Import/UploadPage.php, row 264, 265
-"New CSV import" => "",
+"New CSV import" => "Import CSV nou", // ai 2026-12
 
 // src/Import/UploadPage.php, row 266
-"a saved import of CSV files: you set its columns and fields once, then upload a file whenever you need" => "",
+"a saved import of CSV files: you set its columns and fields once, then upload a file whenever you need" => "un import salvat de fisiere CSV: \xEEi setati coloanele si c\xE2mpurile o singur\xE3 dat\xE3, apoi \xEEnc\xE3rcati un fisier oric\xE2nd aveti nevoie", // ai 2026-12
 
 // src/Import/UploadPage.php, row 268
-"Import a CSV file once" => "",
+"Import a CSV file once" => "Import unic al unui fisier CSV", // ai 2026-12
 
 // src/Import/UploadPage.php, row 268
-"The wizard %1 imports one CSV file; its columns and fields are set for that one file." => "",
+"The wizard %1 imports one CSV file; its columns and fields are set for that one file." => "Asistentul %1 import\xE3 un singur fisier CSV; coloanele si c\xE2mpurile se seteaz\xE3 doar pentru acel fisier.", // ai 2026-12
 
 // src/Import/UploadPage.php, row 271
-"New saved import" => "",
+"New saved import" => "Import salvat nou", // ai 2026-12
 
 // src/Import/UploadPage.php, row 271
-"Add import" => "",
+"Add import" => "Adaug\xE3 import", // ai 2026-12
 
 // src/Import/UploadPage.php, row 272
-"for a source you will take data from again and again: by hand, by an upload or on a schedule" => "",
+"for a source you will take data from again and again: by hand, by an upload or on a schedule" => "pentru o surs\xE3 din care veti prelua date \xEEn mod repetat: manual, prin \xEEnc\xE3rcare sau dup\xE3 un program", // ai 2026-12
 
 // src/Import/UploadPage.php, row 274
-"Import data" => "",
+"Import data" => "Import de date", // ai 2026-12
 
 // src/Import/UploadPage.php, row 295
 "Import the file" => "Import\xE3 fisierul", // ai 2026-12
 
 // src/Import/UploadPage.php, row 316
-"or paste the content of the file" => "",
+"or paste the content of the file" => "sau lipiti continutul fisierului", // ai 2026-12
 
 // src/Import/UploadPage.php, row 354
 "Import another file" => "Import\xE3 alt fisier", // ai 2026-12
@@ -12333,22 +12338,22 @@ return [
 "Import from a file" => "Import dintr-un fisier", // ai 2026-12
 
 // src/Import/UploadPage.php, row 377
-"Open the active items" => "",
+"Open the active items" => "Deschide articolele active", // ai 2026-12
 
 // src/Import/UploadPage.php, row 378
-"Open the pending items" => "",
+"Open the pending items" => "Deschide articolele preg\xE3tite", // ai 2026-12
 
 // src/Import/UploadPage.php, row 379
-"Open the expired items" => "",
+"Open the expired items" => "Deschide articolele expirate", // ai 2026-12
 
 // src/Import/UploadPage.php, row 380
 "Open the holding bin" => "Deschide ,,\xCEn asteptare\"", // ai 2026-12
 
 // src/Import/UploadPage.php, row 381
-"Open the trash" => "",
+"Open the trash" => "Deschide cosul de gunoi", // ai 2026-12
 
 // src/Import/UploadPage.php, row 382
-"Open the item manager" => "",
+"Open the item manager" => "Deschide administrarea articolelor", // ai 2026-12
 
 // src/Isds/Advice.php, row 48
 "The form has expired, or it does not belong to this page. Load the page again." => "Formularul a expirat sau nu apartine acestei pagini. \xCEnc\xE3rcati din nou pagina.", // ai 2026-11
@@ -14399,25 +14404,25 @@ return [
 "No template writes an address in front of {img}" => "Niciun sablon nu scrie o adres\xE3 \xEEn fata {img}", // ai 2026-11
 
 // src/Optimize/CheckImportFiles.php, row 21
-"Import files" => "",
+"Import files" => "Fisiere de import", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 26
-"Lists the slices whose upload directory holds import files older than a week - uploaded files never imported, files of imports deleted or of runs in error." => "",
+"Lists the slices whose upload directory holds import files older than a week - uploaded files never imported, files of imports deleted or of runs in error." => "Listeaz\xE3 sectiunile al c\xE3ror director de \xEEnc\xE3rcare contine fisiere de import mai vechi de o s\xE3pt\xE3m\xE2n\xE3 - fisiere \xEEnc\xE3rcate, dar niciodat\xE3 importate, fisiere ale importurilor sterse sau ale rul\xE3rilor cu eroare.", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 51
-"Import files older than a week lie in the upload directory of a slice" => "",
+"Import files older than a week lie in the upload directory of a slice" => "\xCEn directorul de \xEEnc\xE3rcare al unei sectiuni se afl\xE3 fisiere de import mai vechi de o s\xE3pt\xE3m\xE2n\xE3", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 53
-"Files" => "",
+"Files" => "Fisiere", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 54
-"Repair deletes them; a file still waiting for its import is then uploaded again." => "",
+"Repair deletes them; a file still waiting for its import is then uploaded again." => ",,Repar\xE3\" le sterge; un fisier care \xEEnc\xE3 \xEEsi asteapt\xE3 importul trebuie apoi \xEEnc\xE3rcat din nou.", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 60
-"No import file is older than a week" => "",
+"No import file is older than a week" => "Niciun fisier de import nu este mai vechi de o s\xE3pt\xE3m\xE2n\xE3", // ai 2026-12
 
 // src/Optimize/CheckImportFiles.php, row 71
-"Deleted %1 import files older than a week." => "",
+"Deleted %1 import files older than a week." => "Fisiere de import mai vechi de o s\xE3pt\xE3m\xE2n\xE3 sterse: %1.", // ai 2026-12
 
 // src/Optimize/CheckImportStores.php, row 19
 "Import stream states and catalogs" => "St\xE3rile fluxurilor si cataloagele importurilor", // ai 2026-10
@@ -14530,7 +14535,7 @@ return [
 "An enabled import has no planned task" => "Un import activat nu are nicio sarcin\xE3 planificat\xE3", // ai 2026-10
 
 // src/Optimize/CheckImports.php, row 225
-"No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch its planned starts off: in the import detail, part \"%1\", press \"%2\"." => "",
+"No planned task of the slice calls {import} with its name or id, so it runs only by hand. Plan a task, or switch its planned starts off: in the import detail, part \"%1\", press \"%2\"." => "Nicio sarcin\xE3 planificat\xE3 a sectiunii nu apeleaz\xE3 {import} cu numele sau id-ul lui, asa c\xE3 ruleaz\xE3 doar manual. Planificati o sarcin\xE3 sau dezactivati-i pornirile planificate: \xEEn detaliul importului, partea ,,%1\", ap\xE3sati ,,%2\".", // ai 2026-12
 
 // src/Optimize/CheckImports.php, row 230
 "%1 imports of one slice have the same name" => "Importuri ale aceleiasi sectiuni cu acelasi nume: %1", // ai 2026-10
@@ -15664,34 +15669,34 @@ return [
 "No Optimize run of Central is stuck" => "Nicio rulare Optimizare din Central nu este blocat\xE3", // ai 2026-11
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 29
-"Page cache invalidation" => "",
+"Page cache invalidation" => "Invalidarea cache-ului de pagini", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 34
-"Checks that this web server has the time of the database server and that the times of page cache invalidations get written." => "",
+"Checks that this web server has the time of the database server and that the times of page cache invalidations get written." => "Verific\xE3 dac\xE3 acest server web are ora serverului de baze de date si dac\xE3 orele invalid\xE3rilor cache-ului de pagini se \xEEnregistreaz\xE3.", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 69
-"This web server has the time of the database server" => "",
+"This web server has the time of the database server" => "Acest server web are ora serverului de baze de date", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 75
-"The clock of this web server is %1 s ahead of the database server" => "",
+"The clock of this web server is %1 s ahead of the database server" => "Ceasul acestui server web este cu %1 s \xEEnaintea serverului de baze de date", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 76
-"The clock of this web server is %1 s behind the database server" => "",
+"The clock of this web server is %1 s behind the database server" => "Ceasul acestui server web este cu %1 s \xEEn urma serverului de baze de date", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 77
-"Cached pages carry the time of the web server that stored them. With clocks apart, the nightly cleanup of pages changed by a publish or expiry date may leave an old page until it expires, and pages live shorter or longer than set. Synchronize the clocks of the servers (chrony, ntpd)." => "",
+"Cached pages carry the time of the web server that stored them. With clocks apart, the nightly cleanup of pages changed by a publish or expiry date may leave an old page until it expires, and pages live shorter or longer than set. Synchronize the clocks of the servers (chrony, ntpd)." => "Paginile din cache poart\xE3 ora serverului web care le-a stocat. Cu ceasurile decalate, cur\xE3tarea nocturn\xE3 a paginilor modificate de o dat\xE3 de publicare sau de expirare poate l\xE3sa o pagin\xE3 veche p\xE2n\xE3 expir\xE3, iar paginile r\xE3m\xE2n \xEEn cache mai putin sau mai mult dec\xE2t s-a setat. Sincronizati ceasurile serverelor (chrony, ntpd).", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 88
-"The time of a page cache invalidation could not be written on %1 days of the last 30" => "",
+"The time of a page cache invalidation could not be written on %1 days of the last 30" => "Zile din ultimele 30 \xEEn care ora unei invalid\xE3ri a cache-ului de pagini nu a putut fi \xEEnregistrat\xE3: %1", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 89
-"The database refused the row twice in a row, usually a lock wait on the pagecache table. A page rendered while its slice was changing may then be stored from the old data and served until it expires." => "",
+"The database refused the row twice in a row, usually a lock wait on the pagecache table. A page rendered while its slice was changing may then be stored from the old data and served until it expires." => "Baza de date a refuzat r\xE2ndul de dou\xE3 ori la r\xE2nd, de obicei din cauza astept\xE3rii unei bloc\xE3ri pe tabelul pagecache. O pagin\xE3 generat\xE3 \xEEn timp ce sectiunea ei se modifica poate fi atunci stocat\xE3 din datele vechi si servit\xE3 p\xE2n\xE3 expir\xE3.", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 99
-"An invalidation of the page cache was outrun by newly stored pages on %1 days of the last 30" => "",
+"An invalidation of the page cache was outrun by newly stored pages on %1 days of the last 30" => "Zile din ultimele 30 \xEEn care o invalidare a cache-ului de pagini a fost dep\xE3sit\xE3 de pagini nou stocate: %1", // ai 2026-12
 
 // src/Optimize/CheckPagecacheInvalidation.php, row 100
-"While the pages of a slice were being deleted, new ones were stored, three times in a row. One of them may be made of an old part and stay until it expires. Deleting takes too long - look at the size of the pagecache table and at the load of the database." => "",
+"While the pages of a slice were being deleted, new ones were stored, three times in a row. One of them may be made of an old part and stay until it expires. Deleting takes too long - look at the size of the pagecache table and at the load of the database." => "\xCEn timp ce paginile unei sectiuni erau sterse, s-au stocat altele noi, de trei ori la r\xE2nd. Una dintre ele poate contine o parte veche si r\xE3m\xE2ne p\xE2n\xE3 expir\xE3. Stergerea dureaz\xE3 prea mult - verificati dimensiunea tabelului pagecache si \xEEnc\xE3rcarea bazei de date.", // ai 2026-12
 
 // src/Optimize/CheckPasskeys.php, row 35
 "Passkey logins" => "Autentific\xE3ri cu cheie de acces", // ai 2026-11
@@ -16722,7 +16727,7 @@ return [
 "%1 inconsistent rows in pagecache removed" => "%1 r\xE2nduri inconsistente eliminate din pagecache", // ai 2026-06
 
 // src/Optimize/FixPagecache.php, row 98
-"The inconsistent rows in %1 were not removed - the database refused the DELETE" => "",
+"The inconsistent rows in %1 were not removed - the database refused the DELETE" => "R\xE2ndurile inconsistente din %1 nu au fost eliminate - baza de date a refuzat DELETE", // ai 2026-12
 
 // src/Optimize/GenerateJslibsArray.php, row 19
 "Generate JS Library definition array" => "Genereaz\xE3 array-ul de definitii al bibliotecilor JS", // ai 2026-06
@@ -17836,10 +17841,58 @@ return [
 // src/Util/UiPrefs.php, row 55
 "Gold" => "Auriu", // ai 2026-06
 
+// src/Widget/BranchingMarkup.php, row 28
+"+ option" => "+ optiune", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 29
+"+ else if" => "+ else if", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 30
+"+ if" => "+ if", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 31
+"+ else" => "+ else", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 32
+"Add option below" => "Adaug\xE3 optiune dedesubt", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 33
+"Add code at the end" => "Adaug\xE3 cod la final", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 35
+"%1 deleted." => "Sters: %1.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 36
+"Undo" => "Anuleaz\xE3", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 39
+"Resulting code" => "Codul rezultat", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 40
+"show the original" => "arat\xE3 originalul", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 41
+"show the new" => "arat\xE3 noul", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 42
+"Line %1: closing braces without an opening one: %2." => "Linia %1: acolade de \xEEnchidere f\xE3r\xE3 una de deschidere: %2.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 43
+"Line %1: opening braces that are not closed: %2." => "Linia %1: acolade de deschidere ne\xEEnchise: %2.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 44
+"Line %1: this condition would read differently after saving. Check that it stands on its own lines and is not inside another expression." => "Linia %1: aceast\xE3 conditie s-ar citi altfel dup\xE3 salvare. Verificati c\xE3 st\xE3 pe r\xE2nduri proprii si nu se afl\xE3 \xEEn interiorul altei expresii.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 45
+"Line %1: a parameter of this condition would read differently after saving. Check that it does not end with # and holds no command with unquoted output (_, dequote, mlx_view)." => "Linia %1: un parametru al acestei conditii s-ar citi altfel dup\xE3 salvare. Verificati c\xE3 nu se termin\xE3 cu # si nu contine nicio comand\xE3 a c\xE3rei iesire nu este escapat\xE3 (_, dequote, mlx_view).", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 46
+"The conditions editor is not available" => "Editorul de conditii nu este disponibil", // ai 2026-12
+
 // src/Widget/ChbWidget.php, row 80
 "Check Box" => "C\xE3su\xFE\xE3",
 
-// src/Widget/CodWidget.php, row 26
+// src/Widget/CodWidget.php, row 29
 "Code editor" => "Editor de cod", // ai 2026-06
 
 // src/Widget/EdtWidget.php, row 23

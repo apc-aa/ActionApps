@@ -110,7 +110,7 @@ return [
 "You do not have permissions to add slice" => "No tiene permisos para añadir un canal",
 
 // modules/site/modedit.php, row 121
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Solo puede copiar un módulo que administre.", // ai 2026-12
 
 // modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Ud. no tiene permisos para editar este canal",

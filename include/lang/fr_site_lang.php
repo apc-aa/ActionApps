@@ -97,7 +97,7 @@ return [
 "You do not have permissions to add slice" => "Vous n'avez pas la permission d'ajouter des sections",
 
 // modules/site/modedit.php, row 121
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Vous ne pouvez copier qu'un module que vous administrez.", // ai 2026-12
 
 // modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Vous n'avez pas la permission de modifier cette section",

@@ -803,7 +803,7 @@ return [
 "No permission to add module" => "Pas de permission pour ajouter un module", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Vous ne pouvez copier qu'un module que vous administrez.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Pas de permission pour modifier le module", // ai 2026-06

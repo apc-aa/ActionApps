@@ -810,7 +810,7 @@ return [
 "No permission to add module" => "Nemáte právo pridať modul", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Kopírovať môžete len modul, ktorý spravujete.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Nemáte právo upravovať modul", // ai 2026-06

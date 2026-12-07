@@ -157,7 +157,7 @@ return [
 "You do not have permissions to add polls" => "Ви не маєте права додавати опитування", // ai 2026-06
 
 // modules/polls/modedit.php, row 109
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Копіювати можна лише модуль, який Ви адмініструєте.", // ai 2026-12
 
 // modules/polls/modedit.php, row 113
 "Module not found." => "Модуль не знайдено.", // ai 2026-06
