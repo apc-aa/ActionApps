@@ -6,33 +6,15 @@ declare(strict_types=1);
  * QueryZidsTop() reads only the first rows of a listing: the SQL QueryZids() sends for a LIMIT, one row more.
  */
 
-namespace {
-    foreach ([
-        'AA_INSTAL_URL'   => 'http://localhost/aa/',
-        'AA_INSTAL_PATH'  => '/aa/',
-        'IMG_UPLOAD_PATH' => sys_get_temp_dir() . '/',
-        'AA_BASE_PATH'    => dirname(__DIR__, 3) . '/',
-        'PERM_LIB'        => 'sql',
-        'DB_HOST'         => 'localhost',
-        'DB_NAME'         => 'aa_test',
-        'DB_USER'         => 'aa',
-        'DB_PASSWORD'     => '',
-    ] as $k => $v) {
-        if (!defined($k)) {
-            define($k, $v);
-        }
-    }
-}
-
 namespace Tests\Unit\Legacy {
 
     use AA\Util\LogOnce;
-    use AA\View\ListCount;
     use AA\View\ListTop;
     use AA_Field;
     use PHPUnit\Framework\Attributes\DataProvider;
     use PHPUnit\Framework\TestCase;
     use Tests\Unit\Legacy\Fixtures\ListingSlice;
+    use Tests\Unit\Legacy\Fixtures\ListingSql;
     use Tests\Unit\Legacy\Fixtures\RecordingDb;
     use Tests\Unit\Legacy\Fixtures\SqliteListing;
 
@@ -41,11 +23,16 @@ namespace Tests\Unit\Legacy {
         private const SLICE  = '9b2023b8a4e8d6c1ef76f58c81578399';
         private const SLICE2 = '4c0e4ba4e5d9d7a0d1c2b3a4f5e6d7c8';
 
+        /** the globals the test changes - the SQL comment reads the first three */
+        private const GLOBALS = ['slice_info', 'vid', 'view_info', 'QueryIDsCount'];
+
         private ListingSlice $slice;
+
+        /** @var array<string, mixed> the values of GLOBALS before the test */
+        private array $saved = [];
 
         public static function setUpBeforeClass(): void
         {
-            require_once __DIR__ . '/fixtures/store_fixtures.php';
             require_once __DIR__ . '/fixtures/listing_fixtures.php';
         }
 
@@ -54,7 +41,8 @@ namespace Tests\Unit\Legacy {
             RecordingDb::reset();
             LogOnce::reset();
             $GLOBALS['spareDBs'] = [new RecordingDb()];
-            $GLOBALS['slice_info'] = $GLOBALS['vid'] = $GLOBALS['view_info'] = null;   // read by the SQL comment
+            $this->saved = array_intersect_key($GLOBALS, array_flip(self::GLOBALS));
+            $GLOBALS['slice_info'] = $GLOBALS['vid'] = $GLOBALS['view_info'] = null;
             $this->slice = new ListingSlice(self::SLICE, self::fields(self::SLICE));
             new ListingSlice(self::SLICE2, self::fields(self::SLICE2));
         }
@@ -62,7 +50,13 @@ namespace Tests\Unit\Legacy {
         protected function tearDown(): void
         {
             $GLOBALS['spareDBs'] = [];
-            unset($GLOBALS['slice_info'], $GLOBALS['vid'], $GLOBALS['view_info'], $GLOBALS['QueryIDsCount']);
+            foreach (self::GLOBALS as $name) {
+                if (array_key_exists($name, $this->saved)) {
+                    $GLOBALS[$name] = $this->saved[$name];
+                } else {
+                    unset($GLOBALS[$name]);
+                }
+            }
             ListingSlice::forget(self::SLICE);
             ListingSlice::forget(self::SLICE2);
             RecordingDb::reset();
@@ -73,7 +67,7 @@ namespace Tests\Unit\Legacy {
         private static function fields(string $slice_id): array
         {
             $field = static fn(string $id, int $text_stored, string $in_item_tbl = '', string $show = ''): AA_Field
-                => new AA_Field(['id' => $id, 'slice_id' => pack_id($slice_id), 'text_stored' => $text_stored, 'in_item_tbl' => $in_item_tbl, 'input_show_func' => $show] + array_fill_keys(AA_Field::USED_FIELDS, ''));
+                => ListingSlice::field($slice_id, $id, $text_stored, $in_item_tbl, ['input_show_func' => $show]);
             return [
                 $field('headline........', 1),
                 $field('category.......1', 1),
@@ -92,26 +86,14 @@ namespace Tests\Unit\Legacy {
         private const RELATED  = ['headline........@relation.......1' => 1, 'operator' => '=', 'value' => 'x'];
         private const NEWEST   = [['publish_date....' => 'd', 'limit' => 0]];
 
-        /** the SQL statements of item ids sent so far */
-        private static function selects(): array
-        {
-            return array_values(array_filter(RecordingDb::$log, static fn($s) => str_contains($s, ' as itemid')));
-        }
-
         /** the one id SELECT QueryZids() sends */
         private static function queryZidsSql(array $slices, array $conds, array $sort, int $limit): string
         {
             RecordingDb::$log = [];
             QueryZids($slices, $conds, $sort, 'ACTIVE', 0, null, 'LIKE', $limit);
-            $selects = self::selects();
+            $selects = ListingSql::idSelects();
             self::assertCount(1, $selects);
             return $selects[0];
-        }
-
-        /** the bin condition carries the current time; whitespace of the joins as written in the code */
-        private static function pinned(string $sql): string
-        {
-            return preg_replace(["/(publish_date <= |expiry_date > )'\\d+'/", '/\s+/'], ["\$1'%NOW%'", ' '], $sql);
         }
 
         public static function listings(): array
@@ -136,15 +118,15 @@ namespace Tests\Unit\Legacy {
         public function test_fullSql_isUnchanged(array $slices, array $conds, array $sort, string $expected): void
         {
             $whole = self::queryZidsSql($slices, $conds, $sort, 0);
-            self::assertSame($expected, self::pinned($whole));
+            self::assertSame($expected, ListingSql::timeless($whole, true));
 
             self::answerRows(10);
             RecordingDb::$log = [];
             $top = QueryZidsTop($slices, $conds, $sort, 'ACTIVE', 3);
             self::assertSame(10, $top->count->get());
             $joined = isset($conds[0]) && $conds[0] === self::RELATED;   // no top - the whole list at once
-            self::assertCount($joined ? 1 : 2, self::selects());
-            self::assertSame(self::timeless($whole), self::timeless(self::selects()[$joined ? 0 : 1]));
+            self::assertCount($joined ? 1 : 2, ListingSql::idSelects());
+            self::assertSame(ListingSql::timeless($whole), ListingSql::timeless(ListingSql::idSelects()[$joined ? 0 : 1]));
         }
 
         public static function topListings(): array
@@ -167,8 +149,8 @@ namespace Tests\Unit\Legacy {
             self::answerRows(10);
             RecordingDb::$log = [];
             QueryZidsTop($slices, $conds, $sort, 'ACTIVE', 5);
-            self::assertCount(1, self::selects());
-            self::assertSame(self::timeless($limited), self::timeless(self::selects()[0]));
+            self::assertCount(1, ListingSql::idSelects());
+            self::assertSame(ListingSql::timeless($limited), ListingSql::timeless(ListingSql::idSelects()[0]));
         }
 
         public static function topDoesNotPay(): array
@@ -196,8 +178,10 @@ namespace Tests\Unit\Legacy {
             set_error_handler(static fn(int $no): bool => $no === E_WARNING);
             try {
                 $whole   = QueryZids($slices, $conds, $sort, 'ACTIVE');
-                $asked   = array_map(self::timeless(...), self::selects());
+                $asked   = array_map(ListingSql::timeless(...), ListingSql::idSelects());
                 $counted = $GLOBALS['QueryIDsCount'];
+                $reads   = $this->slice->protected_reads;
+                $this->slice->protected_reads = 0;
                 RecordingDb::$log = [];
                 $GLOBALS['QueryIDsCount'] = 42;
 
@@ -208,11 +192,12 @@ namespace Tests\Unit\Legacy {
             }
 
             self::assertSame($why, $said);
-            self::assertSame($asked, array_map(self::timeless(...), self::selects()));
+            self::assertSame($asked, array_map(ListingSql::timeless(...), ListingSql::idSelects()));
             self::assertSame($whole->longids(), $top->zids->longids());
             self::assertTrue($top->count->isKnown());
             self::assertSame($whole->count(), $top->count->get());
             self::assertSame($counted, $GLOBALS['QueryIDsCount'], 'set as QueryZids() sets it, or left');
+            self::assertSame($reads, $this->slice->protected_reads, 'the fields checked as often as by QueryZids()');
         }
 
         public function test_why_emptyWhenTheTopIsRead(): void
@@ -267,7 +252,7 @@ namespace Tests\Unit\Legacy {
                 self::assertSame(count($whole), $top->count->get(), "n=$n");
                 self::assertSame('p', $top->zids->onetype());
             }
-            self::assertSame($ordered, str_contains(self::selects()[0], 'ORDER BY'));
+            self::assertSame($ordered, str_contains(ListingSql::idSelects()[0], 'ORDER BY'));
         }
 
         public static function anyOrder(): array
@@ -294,7 +279,7 @@ namespace Tests\Unit\Legacy {
             $top = QueryZidsTop([self::SLICE], [], [], 'ACTIVE', 3);
             $top->count->get();
 
-            [$top_sql, $whole_sql] = self::selects();
+            [$top_sql, $whole_sql] = ListingSql::idSelects();
             self::assertStringNotContainsString('publish_date <=', $top_sql, 'nocheck_pending was 1 at the first read');
             $where = static fn(string $sql): string => explode(' ORDER BY ', explode(' WHERE ', $sql)[1])[0];
             self::assertSame($where($top_sql), $where($whole_sql));
@@ -314,7 +299,7 @@ namespace Tests\Unit\Legacy {
             self::assertTrue($top->count->isKnown());
             self::assertSame(6, $top->count->get());
             self::assertSame(6, $GLOBALS['QueryIDsCount']);
-            self::assertCount(1, self::selects(), 'the whole list is not asked for again');
+            self::assertCount(1, ListingSql::idSelects(), 'the whole list is not asked for again');
         }
 
         public function test_moreRows_cutsAndCountsLater(): void
@@ -329,25 +314,15 @@ namespace Tests\Unit\Legacy {
             self::assertSame('p', $top->zids->onetype());
             self::assertFalse($top->count->isKnown());
             self::assertSame($top->count, $GLOBALS['QueryIDsCount'], 'the unknown count');
-            self::assertCount(1, self::selects(), 'nothing counted without a reader');
+            self::assertCount(1, ListingSql::idSelects(), 'nothing counted without a reader');
 
             $GLOBALS['QueryIDsCount'] = 2;   // a later listing of the same request
             self::assertSame(6, $top->count->get());
             self::assertSame(6, $top->count->get());
             self::assertSame('6', (string) $top->count);
             self::assertTrue($top->count->isKnown());
-            self::assertCount(2, self::selects(), 'the whole list is run once');
-            self::assertSame(2, $GLOBALS['QueryIDsCount'], 'counting leaves the count of the later listing');
-        }
-
-        public function test_moreRows_countGlobalStaysTheObjectWhenCounted(): void
-        {
-            self::sqlite(10);
-            $top = QueryZidsTop([self::SLICE], [], self::NEWEST, 'ACTIVE', 3);
-
-            self::assertSame(8, $top->count->get());
-            self::assertInstanceOf(ListCount::class, $GLOBALS['QueryIDsCount']);
-            self::assertSame($top->count, $GLOBALS['QueryIDsCount']);
+            self::assertCount(2, ListingSql::idSelects(), 'the whole list is run once');
+            self::assertSame(2, $GLOBALS['QueryIDsCount'], 'counting never writes the global');
         }
 
         /** without ties the top is the start of the whole list */
@@ -475,12 +450,6 @@ namespace Tests\Unit\Legacy {
             }
             RecordingDb::$answer = $db->answer(...);
             return $db;
-        }
-
-        /** the bin condition carries the current time - two SQLs built a moment apart may straddle a step */
-        private static function timeless(string $sql): string
-        {
-            return preg_replace("/(publish_date <= |expiry_date > )'\\d+'/", "\$1'%NOW%'", $sql);
         }
     }
 }

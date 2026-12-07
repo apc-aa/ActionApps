@@ -15,6 +15,7 @@ use Closure;
 use itemview;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Unit\Legacy\Fixtures\CompactListing;
 use Tests\Unit\Legacy\Fixtures\RecordingDb;
 use zids;
 
@@ -30,19 +31,7 @@ final class ItemviewTopTest extends TestCase
 
     public static function setUpBeforeClass(): void
     {
-        foreach (['DEFAULT_LANG_INCLUDE' => 'en-utf8_news_lang.php', 'SCROLLER_LENGTH' => 3] as $name => $value) {   // of include/config.php
-            if (!defined($name)) {
-                define($name, $value);
-            }
-        }
-        // loading locsess.php warns about the missing web request
-        set_error_handler(static fn(): bool => true);
-        try {
-            require_once __DIR__ . '/../fixtures/util_shims.php';
-            require_once __DIR__ . '/fixtures/store_fixtures.php';   // RecordingDb - a banner view logs its first use
-        } finally {
-            restore_error_handler();
-        }
+        require_once __DIR__ . '/fixtures/listing_fixtures.php';   // RecordingDb - a banner view logs its first use
     }
 
     protected function setUp(): void
@@ -51,7 +40,7 @@ final class ItemviewTopTest extends TestCase
         $GLOBALS['spareDBs'] = [new RecordingDb()];
     }
 
-    /** AA_Views and the globals of a listing live for the whole request - what a test put there must not reach the next one */
+    /** AA_Views lives for the whole request - what a test put there must not reach the next one */
     protected function tearDown(): void
     {
         $vids = $this->fake_views;
@@ -60,9 +49,7 @@ final class ItemviewTopTest extends TestCase
                 unset($this->a[$vid]);
             }
         }, AA_Views::singleton(), AA_Views::class)();
-        foreach (['QueryIDsCount', 'QueryIDsIndex', 'QueryIDsPageIndex', 'QueryIDsGroupIndex', 'QueryIDsItemGroupIndex'] as $global) {
-            unset($GLOBALS[$global]);
-        }
+        CompactListing::forgetGlobals();
         $GLOBALS['spareDBs'] = [];
         RecordingDb::reset();
         $this->setRequestGate(null);
@@ -75,22 +62,6 @@ final class ItemviewTopTest extends TestCase
         }, null, ViewSlices::class)();
     }
 
-    /** the ids 1..$count, as the database would have found them */
-    private static function ids(int $count): zids
-    {
-        return new zids($count ? array_map('strval', range(1, $count)) : [], 's');
-    }
-
-    /** content of each asked item - its headline names it, so a row shows which item it is */
-    private static function content(zids $zids): array
-    {
-        $content = [];
-        foreach ($zids->shortids() as $id) {
-            $content[$id] = ['headline........' => [['value' => "h$id", 'flag' => 0]]];
-        }
-        return $content;
-    }
-
     /**
      * A listing of these ids from the row $from, $rows long; $GLOBALS['QueryIDsCount'] is the count of the whole
      * result, as QueryZids() leaves it.
@@ -98,40 +69,10 @@ final class ItemviewTopTest extends TestCase
      */
     private static function listing(zids $zids, int $from, int $rows, int $found, array $format = []): itemview
     {
-        $GLOBALS['QueryIDsCount'] = $found;
         $aliases = (new AA_Aliases())
-            ->addAlias(new AA_Alias('_#HEADLINE', 'f_h', 'headline........'))
             ->addAlias(new AA_Alias('_#ITEMINDX', 'f_e:itemindex', 'id..............'))
             ->addAlias(new AA_Alias('_#PAGEINDX', 'f_e:pageindex', 'id..............'));
-        $slice_info = $format + [
-            'vid'             => 9400,
-            'group_by'        => '',
-            'selected_item'   => '',
-            'banners'         => [],
-            'compact_top'     => '[',
-            'odd_row_format'  => '<_#HEADLINE>',
-            'even_row_format' => '(_#HEADLINE)',
-            'even_odd_differ' => '1',
-            'row_delimiter'   => '|',
-            'compact_remove'  => '',
-            'compact_bottom'  => ']',
-            'category_top'    => '',
-            'category_format' => '',
-            'category_bottom' => '',
-        ];
-        return (new itemview($slice_info, $aliases, $zids, $from, $rows))
-            ->setContentFunct([static fn(zids $asked, mixed $param): array => self::content($asked), null]);
-    }
-
-    /** get_output() of a compact listing, without the notices of its legacy code about unset variables */
-    private static function render(itemview $listing): string
-    {
-        set_error_handler(static fn(int $no, string $msg, string $file): bool => str_ends_with($file, '/include/itemview.php'), E_WARNING);
-        try {
-            return $listing->get_output('view');
-        } finally {
-            restore_error_handler();
-        }
+        return CompactListing::make($zids, $from, $rows, $found, $aliases, $format + ['even_row_format' => '(_#HEADLINE)', 'even_odd_differ' => '1']);
     }
 
     /**
@@ -141,8 +82,8 @@ final class ItemviewTopTest extends TestCase
     private static function wholeAndCut(int $items, int $from, int $rows, array $format = []): array
     {
         return [
-            self::render(self::listing(self::ids($items), $from, $rows, $items, $format)),
-            self::render(self::listing(self::ids(min($items, $from + $rows)), $from, $rows, $items, $format)),
+            CompactListing::render(self::listing(CompactListing::ids($items), $from, $rows, $items, $format)),
+            CompactListing::render(self::listing(CompactListing::ids(min($items, $from + $rows)), $from, $rows, $items, $format)),
         ];
     }
 
@@ -256,7 +197,7 @@ final class ItemviewTopTest extends TestCase
     #[DataProvider('counts')]
     public function test_idCount_isTheGlobalAtConstruction(int $found, string $printed): void
     {
-        $listing = self::listing(self::ids(2), 0, 5, $found, [
+        $listing = self::listing(CompactListing::ids(2), 0, 5, $found, [
             'compact_top'     => 'top _#ID_COUNT [',
             'odd_row_format'  => '<_#ID_COUNT>',
             'even_odd_differ' => '',
@@ -264,7 +205,7 @@ final class ItemviewTopTest extends TestCase
         ]);
         $GLOBALS['QueryIDsCount'] = 99;
 
-        self::assertSame("top $printed [<$printed>|<$printed>] $printed bottom", self::render($listing));
+        self::assertSame("top $printed [<$printed>|<$printed>] $printed bottom", CompactListing::render($listing));
     }
 
     /** {scroller} pages by idcount() - the ids the listing got, not the count found, unless the listing was told
@@ -273,17 +214,17 @@ final class ItemviewTopTest extends TestCase
     {
         $format = ['compact_bottom' => ']{scroller}'];
 
-        $whole   = self::listing(self::ids(5), 0, 2, 5, $format);
-        $cut     = self::listing(self::ids(2), 0, 2, 5, $format);
-        $counted = self::listing(self::ids(2), 0, 2, 5, $format)->countLater(ListCount::known(5));
+        $whole   = self::listing(CompactListing::ids(5), 0, 2, 5, $format);
+        $cut     = self::listing(CompactListing::ids(2), 0, 2, 5, $format);
+        $counted = self::listing(CompactListing::ids(2), 0, 2, 5, $format)->countLater(ListCount::known(5));
 
         self::assertSame(5, $whole->idcount());
         self::assertSame(2, $cut->idcount());
         self::assertSame(5, $counted->idcount());
-        $pages = self::render($whole);
+        $pages = CompactListing::render($whole);
         self::assertStringContainsString('>3</a>', $pages, 'pages 1 to 3 of 5 items');
         self::assertStringNotContainsString('>4</a>', $pages);
-        self::assertStringEndsWith(']', self::render($cut), 'one page - no scroller');
-        self::assertSame($pages, self::render($counted));
+        self::assertStringEndsWith(']', CompactListing::render($cut), 'one page - no scroller');
+        self::assertSame($pages, CompactListing::render($counted));
     }
 }

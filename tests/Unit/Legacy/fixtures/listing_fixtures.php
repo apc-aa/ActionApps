@@ -1,27 +1,46 @@
 <?php
 
 /**
- * Stand-ins for the tests of listing queries (QueryZids(), QueryZidsTop()) that run the SQL for real.
+ * Stand-ins for the tests of listings (QueryZids(), QueryZidsTop(), views, itemview) - loads what they need
+ * (util.php, store_fixtures.php with the real locsess.php), so a test requires only this file.
  *
- *  - SqliteListing  `item` and `content` in SQLite in memory; answers the id SELECTs RecordingDb receives (and
- *                   the item rows and content of a rendered listing)
- *  - ListingSlice   a slice in AA_Module's module cache whose settings may change between reads and which
- *                   counts how often its protected fields are asked
- *
- * Load store_fixtures.php first (RecordingDb, FakeFields and the real locsess.php).
+ *  - SqliteListing   `item` and `content` in SQLite in memory; answers the id SELECTs RecordingDb receives (and
+ *                    the item rows and content of a rendered listing)
+ *  - ListingSlice    a FakeSlice whose settings may change between reads and which counts how often its
+ *                    protected fields are asked
+ *  - ListingSql      the id SELECTs sent so far, and SQL without the current time
+ *  - CompactListing  an itemview over ids 1..n, whose items show their headline
  */
 
 declare(strict_types=1);
 
 namespace Tests\Unit\Legacy\Fixtures;
 
+use AA\View\ListCount;
+use AA_Alias;
+use AA_Aliases;
 use AA_Field;
-use AA_Fields;
 use AA_Module;
-use AA_Slice;
 use Closure;
+use itemview;
 use Pdo\Sqlite;
 use PDO;
+use zids;
+
+// of include/config.php
+foreach (['DEFAULT_LANG_INCLUDE' => 'en-utf8_news_lang.php', 'SCROLLER_LENGTH' => 3] as $name => $value) {
+    if (!\defined($name)) {
+        \define($name, $value);
+    }
+}
+// loading locsess.php warns about the missing web request; the classes below extend what it loads
+\set_error_handler(static fn(): bool => true);
+try {
+    require_once __DIR__ . '/../../fixtures/util_shims.php';
+    require_once __DIR__ . '/store_fixtures.php';
+} finally {
+    \restore_error_handler();
+}
 
 final class SqliteListing
 {
@@ -87,12 +106,6 @@ final class SqliteListing
         return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    /** the ids (hex) the SQL selects, in its order */
-    public function ids(string $sql): array
-    {
-        return array_map(static fn(array $row): string => bin2hex((string) reset($row)), $this->answer($sql));
-    }
-
     /** the value of an item column of the item, for comparing orders */
     public function column(string $id, string $column): int|string
     {
@@ -103,7 +116,7 @@ final class SqliteListing
     }
 }
 
-final class ListingSlice extends AA_Slice
+final class ListingSlice extends FakeSlice
 {
     /** @var array<string, string|Closure(): string> slice settings; a closure is asked on every read */
     public array $settings = [];
@@ -112,15 +125,17 @@ final class ListingSlice extends AA_Slice
     /** how many times the protected fields were asked */
     public int $protected_reads = 0;
 
-    private FakeFields $fake_fields;
-
     /** @param AA_Field[] $fields */
     public function __construct(string $slice_id, array $fields)
     {
-        // no parent::__construct() - it would load the fields from the database
-        $this->module_id   = $slice_id;
-        $this->fake_fields = new FakeFields($slice_id, $fields);
-        AA_Module::$_modules[$slice_id] = $this;
+        parent::__construct($slice_id);
+        $this->setFields(new FakeFields($slice_id, $fields));
+    }
+
+    /** a field of the slice as its row in `field` would make it */
+    public static function field(string $slice_id, string $id, int $text_stored, string $in_item_tbl = '', array $more = []): AA_Field
+    {
+        return new AA_Field($more + ['id' => $id, 'slice_id' => pack_id($slice_id), 'text_stored' => $text_stored, 'in_item_tbl' => $in_item_tbl] + array_fill_keys(AA_Field::USED_FIELDS, ''));
     }
 
     public static function forget(string $slice_id): void
@@ -128,39 +143,10 @@ final class ListingSlice extends AA_Slice
         unset(AA_Module::$_modules[$slice_id]);
     }
 
-    public function getId(): string
-    {
-        return $this->module_id;
-    }
-
-    public function deleted()
-    {
-        return false;
-    }
-
-    public function isValid(): bool
-    {
-        return true;
-    }
-
-    public function getField($field_id): ?AA_Field
-    {
-        return $this->fake_fields->getField($field_id);
-    }
-
-    public function isField($fname): bool
-    {
-        return $this->fake_fields->isField($fname);
-    }
-
-    public function getFields($dynamic_fields = false): AA_Fields
-    {
-        return $this->fake_fields;
-    }
-
+    /** the aliases of its fields */
     public function aliases($additional_aliases = null, $type = ''): ?array
     {
-        return $this->fake_fields->getAliases($additional_aliases, $type);
+        return $this->getFields()->getAliases($additional_aliases, $type);
     }
 
     public function getProperty($prop)
@@ -173,5 +159,92 @@ final class ListingSlice extends AA_Slice
     {
         ++$this->protected_reads;
         return $this->protected;
+    }
+}
+
+final class ListingSql
+{
+    /** the SELECTs of item ids sent so far */
+    public static function idSelects(): array
+    {
+        return array_values(array_filter(RecordingDb::$log, static fn(string $sql): bool => str_contains($sql, ' as itemid')));
+    }
+
+    /** the bins condition carries the current time - two SQLs built a moment apart may straddle a step;
+     *  $one_line also joins the lines the joins are written on */
+    public static function timeless(string $sql, bool $one_line = false): string
+    {
+        $sql = (string) preg_replace("/(publish_date <= |expiry_date > )'\\d+'/", "\$1'%NOW%'", $sql);
+        return $one_line ? (string) preg_replace('/\s+/', ' ', $sql) : $sql;
+    }
+}
+
+final class CompactListing
+{
+    private const FORMAT = [
+        'vid'             => 9400,
+        'group_by'        => '',
+        'selected_item'   => '',
+        'banners'         => [],
+        'compact_top'     => '[',
+        'odd_row_format'  => '<_#HEADLINE>',
+        'even_row_format' => '',
+        'even_odd_differ' => '',
+        'row_delimiter'   => '|',
+        'compact_remove'  => '',
+        'compact_bottom'  => ']',
+        'category_top'    => '',
+        'category_format' => '',
+        'category_bottom' => '',
+    ];
+
+    /** the ids 1..$count, as the database would have found them */
+    public static function ids(int $count): zids
+    {
+        return new zids($count ? array_map('strval', range(1, $count)) : [], 's');
+    }
+
+    /**
+     * A compact listing of these ids from the row $from, $rows long, made while $GLOBALS['QueryIDsCount'] is $found.
+     * @param array<string, mixed> $format parts of slice_info
+     * @param array{0?: string, 1?: string} $slices the slices of the odd and of the even items
+     */
+    public static function make(zids $zids, int $from, int $rows, int|ListCount $found, AA_Aliases $aliases, array $format = [], array $slices = []): itemview
+    {
+        $GLOBALS['QueryIDsCount'] = $found;
+        return (new itemview($format + self::FORMAT, $aliases->addAlias(new AA_Alias('_#HEADLINE', 'f_h', 'headline........')), $zids, $from, $rows))
+            ->setContentFunct([static fn(zids $asked, mixed $param): array => self::content($asked, $slices), null]);
+    }
+
+    /** content of each asked item - its headline names it, so a row shows which item it is */
+    private static function content(zids $zids, array $slices): array
+    {
+        $content = [];
+        foreach ($zids->shortids() as $id) {
+            $content[$id] = ['headline........' => [['value' => "h$id", 'flag' => 0]]];
+            if ($slice_id = $slices[((int) $id % 2) ? 0 : 1] ?? '') {
+                $content[$id]['slice_id........'] = [['value' => pack_id($slice_id), 'flag' => 0]];
+            }
+        }
+        return $content;
+    }
+
+    /** get_output() of a compact listing, without the notices of its legacy code about unset variables */
+    public static function render(itemview $listing): string
+    {
+        set_error_handler(static fn(int $no, string $msg, string $file): bool => str_ends_with($file, '/include/itemview.php'), E_WARNING);
+        try {
+            return $listing->get_output('view');
+        } finally {
+            restore_error_handler();
+        }
+    }
+
+    /** the globals of a listing live for the whole request - what a test left there must not reach the next one */
+    public static function forgetGlobals(): void
+    {
+        foreach (['QueryIDsCount', 'QueryIDsIndex', 'QueryIDsPageIndex', 'QueryIDsGroupIndex', 'QueryIDsItemGroupIndex'] as $global) {
+            unset($GLOBALS[$global]);
+        }
     }
 }

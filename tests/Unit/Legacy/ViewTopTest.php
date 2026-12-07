@@ -7,26 +7,6 @@ declare(strict_types=1);
  * shows needs the whole list - and shows what it showed with the whole list.
  */
 
-namespace {
-    foreach ([
-        'AA_INSTAL_URL'        => 'http://localhost/aa/',
-        'AA_INSTAL_PATH'       => '/aa/',
-        'IMG_UPLOAD_PATH'      => sys_get_temp_dir() . '/',
-        'AA_BASE_PATH'         => dirname(__DIR__, 3) . '/',
-        'PERM_LIB'             => 'sql',
-        'DB_HOST'              => 'localhost',
-        'DB_NAME'              => 'aa_test',
-        'DB_USER'              => 'aa',
-        'DB_PASSWORD'          => '',
-        'DEFAULT_LANG_INCLUDE' => 'en-utf8_news_lang.php',
-        'SCROLLER_LENGTH'      => 3,
-    ] as $k => $v) {
-        if (!defined($k)) {
-            define($k, $v);
-        }
-    }
-}
-
 namespace Tests\Unit\Legacy {
 
     use AA;
@@ -43,6 +23,7 @@ namespace Tests\Unit\Legacy {
     use PHPUnit\Framework\TestCase;
     use ReflectionProperty;
     use Tests\Unit\Legacy\Fixtures\ListingSlice;
+    use Tests\Unit\Legacy\Fixtures\ListingSql;
     use Tests\Unit\Legacy\Fixtures\RecordingDb;
     use Tests\Unit\Legacy\Fixtures\SqliteListing;
     use zids;
@@ -62,16 +43,8 @@ namespace Tests\Unit\Legacy {
 
         public static function setUpBeforeClass(): void
         {
-            // loading locsess.php warns about the missing web request
-            set_error_handler(static fn(): bool => true);
-            try {
-                require_once __DIR__ . '/../fixtures/util_shims.php';
-                require_once __DIR__ . '/fixtures/store_fixtures.php';
-                require_once __DIR__ . '/fixtures/listing_fixtures.php';
-                require_once __DIR__ . '/../../../include/view.php';
-            } finally {
-                restore_error_handler();
-            }
+            require_once __DIR__ . '/fixtures/listing_fixtures.php';
+            require_once __DIR__ . '/../../../include/view.php';
         }
 
         protected function setUp(): void
@@ -107,7 +80,7 @@ namespace Tests\Unit\Legacy {
         private static function fields(string $slice_id): array
         {
             $field = static fn(string $id, int $text_stored, string $in_item_tbl = '', array $more = []): AA_Field
-                => new AA_Field($more + ['id' => $id, 'slice_id' => pack_id($slice_id), 'text_stored' => $text_stored, 'in_item_tbl' => $in_item_tbl] + array_fill_keys(AA_Field::USED_FIELDS, ''));
+                => ListingSlice::field($slice_id, $id, $text_stored, $in_item_tbl, $more);
             return [
                 // the count through an alias of the slice - not in the texts of the view
                 $field('headline........', 1, '', ['alias1' => '_#HEADLINE', 'alias1_func' => 'f_h', 'alias2' => '_#FOUND___', 'alias2_func' => 'f_t:found _#ID_COUNT']),
@@ -181,15 +154,10 @@ namespace Tests\Unit\Legacy {
             }
         }
 
-        /** the id SELECTs asked, the top ones are those with LIMIT */
-        private static function idSelects(): array
-        {
-            return array_values(array_filter(RecordingDb::$log, static fn(string $sql): bool => str_contains($sql, ' as itemid')));
-        }
-
+        /** an id SELECT with LIMIT was asked */
         private static function readTop(): bool
         {
-            return (bool) array_filter(self::idSelects(), static fn(string $sql): bool => str_contains($sql, ' LIMIT '));
+            return (bool) array_filter(ListingSql::idSelects(), static fn(string $sql): bool => str_contains($sql, ' LIMIT '));
         }
 
         /** @return array<string, array{array<string, string>, array<string, mixed>, bool}> settings of the view, parameters of the call, read the top */
@@ -253,7 +221,7 @@ namespace Tests\Unit\Legacy {
             } catch (\Throwable) {
                 // the continuing scroller asks the site router, which the test has not - the query is done by then
             }
-            self::assertNotSame([], self::idSelects());
+            self::assertNotSame([], ListingSql::idSelects());
             self::assertSame($top, self::readTop());
         }
 
@@ -284,7 +252,7 @@ namespace Tests\Unit\Legacy {
             self::assertFalse(self::readTop());
         }
 
-        /** @return array<string, array{int, array<string, string>, array<string, mixed>, string}> items, settings of the view, parameters of the call, output */
+        /** @return array<string, array{int, array<string, string>, array<string, mixed>, string, int}> items, settings of the view, parameters of the call, output, id SELECTs */
         public static function outputs(): array
         {
             $rows = static fn(int ...$i): string => '<ul>' . implode('', array_map(static fn(int $i): string => "<li>h$i</li>", $i)) . '</ul>';
@@ -317,7 +285,7 @@ namespace Tests\Unit\Legacy {
 
             self::assertSame($output, self::show($param));
             self::assertTrue(self::readTop(), 'the top path');
-            self::assertCount($selects, self::idSelects(), 'the whole list only for a count printed');
+            self::assertCount($selects, ListingSql::idSelects(), 'the whole list only for a count printed');
             RecordingDb::$log = [];
             self::assertSame($output, self::show($param, false));
             self::assertFalse(self::readTop());
@@ -439,7 +407,7 @@ namespace Tests\Unit\Legacy {
 
             self::assertSame('<ul>' . $row(1) . $row(2) . $row(3) . '</ul>', self::show([]));
             self::assertTrue(self::readTop());
-            $counted = array_filter(self::idSelects(), static fn(string $sql): bool => str_contains($sql, '0x' . self::SLICE) && !str_contains($sql, ' LIMIT '));
+            $counted = array_filter(ListingSql::idSelects(), static fn(string $sql): bool => str_contains($sql, '0x' . self::SLICE) && !str_contains($sql, ' LIMIT '));
             self::assertCount(1, $counted, 'the outer listing counted once');
         }
 
@@ -448,18 +416,18 @@ namespace Tests\Unit\Legacy {
         {
             $this->items(7);
             self::views(['order1' => 'headline........', 'o1_direction' => '0']);
-            $asked = static fn(): array => array_map(static fn(string $sql): string => (string) preg_replace("/'\\d{10}'/", "'NOW'", $sql), RecordingDb::$log);
+            $asked = static fn(): array => array_map(ListingSql::timeless(...), RecordingDb::$log);
 
             self::assertSame('<ul><li>h1</li><li>h2</li><li>h3</li></ul>', self::show([]));
             $with_top = $asked();
             RecordingDb::$log = [];
             self::show([], false);
             self::assertSame($with_top, $asked());
-            self::assertCount(1, self::idSelects());
+            self::assertCount(1, ListingSql::idSelects());
             // the join is written over several lines
             self::assertSame(
-                "SELECT DISTINCT item.id as itemid FROM item LEFT JOIN content as c0 ON (c0.item_id=item.id AND (c0.field_id='headline........' OR c0.field_id is NULL)) WHERE item.slice_id = 0x" . self::SLICE . " AND item.status_code=1 AND item.publish_date <= 'NOW' AND item.expiry_date > 'NOW' ORDER BY c0.text -- AA slice: " . self::SLICE,
-                (string) preg_replace(["/'\\d{10}'/", '/\\s+/'], ["'NOW'", ' '], self::idSelects()[0]),
+                "SELECT DISTINCT item.id as itemid FROM item LEFT JOIN content as c0 ON (c0.item_id=item.id AND (c0.field_id='headline........' OR c0.field_id is NULL)) WHERE item.slice_id = 0x" . self::SLICE . " AND item.status_code=1 AND item.publish_date <= '%NOW%' AND item.expiry_date > '%NOW%' ORDER BY c0.text -- AA slice: " . self::SLICE,
+                ListingSql::timeless(ListingSql::idSelects()[0], true),
             );
         }
     }

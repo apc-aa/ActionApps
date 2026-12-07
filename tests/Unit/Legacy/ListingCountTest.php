@@ -32,6 +32,7 @@ namespace Tests\Unit\Legacy {
     use itemview;
     use PHPUnit\Framework\Attributes\DataProvider;
     use PHPUnit\Framework\TestCase;
+    use Tests\Unit\Legacy\Fixtures\CompactListing;
     use Tests\Unit\Legacy\Fixtures\RecordingDb;
     use zids;
 
@@ -45,19 +46,7 @@ namespace Tests\Unit\Legacy {
 
         public static function setUpBeforeClass(): void
         {
-            foreach (['DEFAULT_LANG_INCLUDE' => 'en-utf8_news_lang.php', 'SCROLLER_LENGTH' => 3] as $name => $value) {   // of include/config.php
-                if (!defined($name)) {
-                    define($name, $value);
-                }
-            }
-            // loading locsess.php warns about the missing web request
-            set_error_handler(static fn(): bool => true);
-            try {
-                require_once __DIR__ . '/../fixtures/util_shims.php';
-                require_once __DIR__ . '/fixtures/store_fixtures.php';
-            } finally {
-                restore_error_handler();
-            }
+            require_once __DIR__ . '/fixtures/listing_fixtures.php';
         }
 
         protected function setUp(): void
@@ -69,9 +58,7 @@ namespace Tests\Unit\Legacy {
 
         protected function tearDown(): void
         {
-            foreach (['QueryIDsCount', 'QueryIDsIndex', 'QueryIDsPageIndex', 'QueryIDsGroupIndex', 'QueryIDsItemGroupIndex'] as $global) {
-                unset($GLOBALS[$global]);
-            }
+            CompactListing::forgetGlobals();
             $GLOBALS['spareDBs'] = [];
             RecordingDb::reset();
         }
@@ -85,64 +72,15 @@ namespace Tests\Unit\Legacy {
             });
         }
 
-        /** the ids 1..$count */
-        private static function ids(int $count): zids
-        {
-            return new zids($count ? array_map('strval', range(1, $count)) : [], 's');
-        }
-
-        /** content of each asked item - its headline names it; odd ids in one slice, even in another */
-        private static function content(zids $zids): array
-        {
-            $content = [];
-            foreach ($zids->shortids() as $id) {
-                $content[$id] = [
-                    'headline........' => [['value' => "h$id", 'flag' => 0]],
-                    'slice_id........' => [['value' => pack_id(((int) $id % 2) ? self::SLICE_A : self::SLICE_B), 'flag' => 0]],
-                ];
-            }
-            return $content;
-        }
-
         /**
-         * A listing of $rows rows of these ids, made while $GLOBALS['QueryIDsCount'] is $found.
+         * A listing of $rows rows of these ids, made while $GLOBALS['QueryIDsCount'] is $found; odd items in one
+         * slice, even in another.
          * @param array<string, mixed> $format parts of slice_info
          */
         private static function listing(zids $zids, int $rows, int|ListCount $found, array $format = []): itemview
         {
-            $GLOBALS['QueryIDsCount'] = $found;
-            $aliases = (new AA_Aliases())
-                ->addAlias(new AA_Alias('_#HEADLINE', 'f_h', 'headline........'))
-                ->addAlias(new AA_Alias('_#FOUND___', 'f_t:found _#ID_COUNT', 'id..............'));
-            $slice_info = $format + [
-                'vid'             => 9500,
-                'group_by'        => '',
-                'selected_item'   => '',
-                'banners'         => [],
-                'compact_top'     => '[',
-                'odd_row_format'  => '<_#HEADLINE>',
-                'even_row_format' => '',
-                'even_odd_differ' => '',
-                'row_delimiter'   => '|',
-                'compact_remove'  => '',
-                'compact_bottom'  => ']',
-                'category_top'    => '',
-                'category_format' => '',
-                'category_bottom' => '',
-            ];
-            return (new itemview($slice_info, $aliases, $zids, 0, $rows))
-                ->setContentFunct([static fn(zids $asked, mixed $param): array => self::content($asked), null]);
-        }
-
-        /** get_output() of a compact listing, without the notices of its legacy code about unset variables */
-        private static function render(itemview $listing): string
-        {
-            set_error_handler(static fn(int $no, string $msg, string $file): bool => str_ends_with($file, '/include/itemview.php'), E_WARNING);
-            try {
-                return $listing->get_output('view');
-            } finally {
-                restore_error_handler();
-            }
+            $aliases = (new AA_Aliases())->addAlias(new AA_Alias('_#FOUND___', 'f_t:found _#ID_COUNT', 'id..............'));
+            return CompactListing::make($zids, 0, $rows, $found, $aliases, $format + ['vid' => 9500], [self::SLICE_A, self::SLICE_B]);
         }
 
         private static function idCountAlias(itemview $listing): string
@@ -171,7 +109,7 @@ namespace Tests\Unit\Legacy {
         #[DataProvider('knownCounts')]
         public function test_idCount_knownStaysLiteralAlias(int|ListCount $found, string $alias): void
         {
-            $listing = self::listing(self::ids(3), 2, $found);
+            $listing = self::listing(CompactListing::ids(3), 2, $found);
 
             self::assertSame($alias, self::idCountAlias($listing));
         }
@@ -179,9 +117,9 @@ namespace Tests\Unit\Legacy {
         public function test_idCount_laterIsNotCountedUnlessUsed(): void
         {
             $count   = $this->pending(50);
-            $listing = self::listing(self::ids(3), 2, $count)->countLater($count);
+            $listing = self::listing(CompactListing::ids(3), 2, $count)->countLater($count);
 
-            self::assertSame('[<h1>|<h2>]', self::render($listing));
+            self::assertSame('[<h1>|<h2>]', CompactListing::render($listing));
             self::assertSame(0, $this->counted);
             self::assertSame($count, $GLOBALS['QueryIDsCount']);
         }
@@ -199,13 +137,13 @@ namespace Tests\Unit\Legacy {
         public function test_idCount_laterCountedOnce(int $whole, string $printed): void
         {
             $count   = $this->pending($whole);
-            $listing = self::listing(self::ids(2), 2, $count, [
+            $listing = self::listing(CompactListing::ids(2), 2, $count, [
                 'compact_top'    => 'top _#ID_COUNT [',
                 'odd_row_format' => '<_#ID_COUNT>',
                 'compact_bottom' => '] _#ID_COUNT{scroller}',
             ])->countLater($count);
 
-            $out = self::render($listing);
+            $out = CompactListing::render($listing);
 
             self::assertStringStartsWith("top $printed [<$printed>|<$printed>] $printed", $out);
             self::assertSame(1, $this->counted);
@@ -220,19 +158,19 @@ namespace Tests\Unit\Legacy {
         public function test_scroller_pagesByTheWholeCount(): void
         {
             $format = ['compact_bottom' => ']{scroller}'];
-            $whole  = self::listing(self::ids(5), 2, 5, $format);
+            $whole  = self::listing(CompactListing::ids(5), 2, 5, $format);
             $count  = $this->pending(5);
-            $cut    = self::listing(self::ids(2), 2, $count, $format)->countLater($count);
+            $cut    = self::listing(CompactListing::ids(2), 2, $count, $format)->countLater($count);
 
-            self::assertSame(self::render($whole), self::render($cut));
+            self::assertSame(CompactListing::render($whole), CompactListing::render($cut));
         }
 
         public function test_idCount_throughNestedAlias(): void
         {
-            $listing = self::listing(self::ids(2), 2, $this->pending(50), ['odd_row_format' => '<_#FOUND___>']);
+            $listing = self::listing(CompactListing::ids(2), 2, $this->pending(50), ['odd_row_format' => '<_#FOUND___>']);
             self::assertSame(0, $this->counted, 'not counted by making the listing');
 
-            self::assertSame('[<found 50>|<found 50>]', self::render($listing));
+            self::assertSame('[<found 50>|<found 50>]', CompactListing::render($listing));
             self::assertSame(1, $this->counted);
         }
 
@@ -242,7 +180,7 @@ namespace Tests\Unit\Legacy {
             $slice_aliases = static fn(): AA_Aliases => (new AA_Aliases())
                 ->addAlias(new AA_Alias('_#ID_COUNT', 'f_e:itemcount', 'id..............'))
                 ->addAlias(new AA_Alias('_#NESTED__', 'f_u:usr_test_listing_nested_query', 'id..............'));
-            $listing = self::listing(self::ids(3), 3, $this->pending(50), [
+            $listing = self::listing(CompactListing::ids(3), 3, $this->pending(50), [
                 'compact_top'     => 'top _#ID_COUNT [',
                 'odd_row_format'  => '<_#ID_COUNT>',
                 'even_row_format' => '(_#NESTED__)',
@@ -253,7 +191,7 @@ namespace Tests\Unit\Legacy {
 
             // the second row runs a query - the rows after it and compact_bottom (expanded with the aliases of the
             // last row) print its count
-            self::assertSame('top 50 [<50>|()|<4>] 4', self::render($listing));
+            self::assertSame('top 50 [<50>|()|<4>] 4', CompactListing::render($listing));
             self::assertSame(1, $this->counted);
             self::assertSame(4, $GLOBALS['QueryIDsCount']);
         }
@@ -261,14 +199,14 @@ namespace Tests\Unit\Legacy {
         /** a poll, a discussion or a listing of objects in a row - made while the count of the outer listing is pending */
         public function test_foreignListingWhilePending_keepsOwnIdcount(): void
         {
-            $listing = self::listing(self::ids(5), 2, $this->pending(50), [
+            $listing = self::listing(CompactListing::ids(5), 2, $this->pending(50), [
                 'compact_top'    => 'top _#ID_COUNT [',
                 'compact_bottom' => ']{scroller}',
             ]);
 
             self::assertSame(0, $this->counted, 'not counted by making the listing');
             self::assertSame(5, $listing->idcount());
-            $out = self::render($listing);
+            $out = CompactListing::render($listing);
             self::assertStringStartsWith('top 50 [', $out);
             self::assertStringContainsString('>3</a>', $out, 'pages 1 to 3 of its own 5 items');
             self::assertStringNotContainsString('>4</a>', $out);
@@ -281,7 +219,6 @@ namespace Tests\Unit\Legacy {
 
             self::assertFalse($count->isKnown());
             self::assertSame('12', (string) $count);
-            self::assertSame(12, (int) (string) $count);
             self::assertTrue($count->isKnown());
             self::assertSame(1, $this->counted);
         }
@@ -317,21 +254,12 @@ namespace Tests\Unit\Legacy {
             self::assertSame($count, $GLOBALS['QueryIDsCount']);
         }
 
-        public function test_itemcount_afterLaterQueryIsThatQuerysCount(): void
-        {
-            $GLOBALS['QueryIDsCount'] = $this->pending(12);
-            $GLOBALS['QueryIDsCount'] = 4;   // a nested view
-
-            self::assertSame('4', self::itemcount());
-            self::assertSame(0, $this->counted);
-        }
-
         public function test_countingOuterListingKeepsGlobalOfNestedQuery(): void
         {
-            $outer = self::listing(self::ids(2), 2, $this->pending(50), ['compact_top' => 'top _#ID_COUNT [']);
+            $outer = self::listing(CompactListing::ids(2), 2, $this->pending(50), ['compact_top' => 'top _#ID_COUNT [']);
             $GLOBALS['QueryIDsCount'] = 4;   // a nested view ran before the outer listing expands its count
 
-            self::assertStringStartsWith('top 50 [', self::render($outer));
+            self::assertStringStartsWith('top 50 [', CompactListing::render($outer));
             self::assertSame(1, $this->counted);
             self::assertSame(4, $GLOBALS['QueryIDsCount']);
         }

@@ -348,7 +348,7 @@ final class FakeFields extends AA_Fields
     }
 }
 
-final class FakeSlice extends AA_Slice
+class FakeSlice extends AA_Slice
 {
     private FakeFields $fake_fields;
     /** the `module.deleted` flag - a soft-deleted slice must store like a live one */
