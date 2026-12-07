@@ -178,10 +178,10 @@ final class DetailConfigTest extends TestCase
         $page = self::page();
         TableDb::$log = [];
 
-        $this->assertNull($page->handle(['action' => 'reset_mapping', 'token' => self::token()], ['REQUEST_METHOD' => 'GET']), 'a GET');
-        $msg = self::shown($page, $page->handle(['action' => 'reset_mapping'], self::POST));
+        $this->assertNull($page->handle(['action' => 'reset_mapping', 'token' => self::token()], [], ['REQUEST_METHOD' => 'GET']), 'a GET');
+        $msg = self::shown($page, $page->handle(['action' => 'reset_mapping'], [], self::POST));
         $this->assertStringContainsString('expired', $msg, 'no token');
-        $msg = self::shown($page, $page->handle(['action' => 'reset_mapping', 'token' => FormToken::get('import-' . self::OTHER)], self::POST));
+        $msg = self::shown($page, $page->handle(['action' => 'reset_mapping', 'token' => FormToken::get('import-' . self::OTHER)], [], self::POST));
         $this->assertStringContainsString('expired', $msg, 'a token of another import');
         $this->assertSame([], TableDb::writes());
         $this->assertSame(self::NO_PARAM_MAPPING, self::stored(self::DEF)['mapping']);
@@ -324,7 +324,7 @@ final class DetailConfigTest extends TestCase
         $this->assertStringNotContainsString(' run', self::text($form));
         $post = self::browserPost($form);
         $post['aa']['u' . $id]['url'] = ['https://example.org/data.csv'];
-        $outcome = $page->handle($post + ['token' => FormToken::get('import-' . $id)], self::POST);
+        $outcome = $page->handle($post + ['token' => FormToken::get('import-' . $id)], [], self::POST);
         $this->assertSame(['settings_saved', 'MAPPING_BY_HAND', ''], $outcome);
         $this->assertSame('The settings are saved.', self::text(DetailPage::outcomeHtml(...$outcome)));
         // the saved source is checked at once - the page after the save shows its columns and first rows
@@ -755,18 +755,18 @@ final class DetailConfigTest extends TestCase
         $post = self::browserPost(self::config()->settingsHtml(self::SOURCE));
         $post['aa']['u' . self::DEF]['year'] = ['MMVI'];
 
-        $outcome = $page->handle($post + ['token' => self::token()], self::POST);
+        $outcome = $page->handle($post + ['token' => self::token()], [], self::POST);
 
         $this->assertSame('settings_refused', $outcome[0] ?? null);
         $this->assertStringContainsString('source=' . rawurlencode(self::SOURCE), $page->afterPost($outcome));
 
         $post['aa']['u' . self::DEF]['year'] = ['2006'];
-        $outcome = $page->handle($post + ['token' => self::token()], self::POST);
+        $outcome = $page->handle($post + ['token' => self::token()], [], self::POST);
         $this->assertSame('settings_saved', $outcome[0] ?? null);
         $this->assertStringNotContainsString('source=', $page->afterPost($outcome));
 
         $page    = self::page();
-        $outcome = $page->handle(self::settingsPost(['year' => 'MMVI']) + ['token' => self::token()], self::POST);
+        $outcome = $page->handle(self::settingsPost(['year' => 'MMVI']) + ['token' => self::token()], [], self::POST);
         $this->assertSame('settings_refused', $outcome[0] ?? null);
         $this->assertStringNotContainsString('source=', $page->afterPost($outcome), 'the current source needs no pick');
     }
@@ -979,8 +979,8 @@ final class DetailConfigTest extends TestCase
         $page = self::page();
         TableDb::$log = [];
 
-        $this->assertNull($page->handle(self::settingsPost(['territory' => 'sk']) + ['token' => self::token()], ['REQUEST_METHOD' => 'GET']));
-        $this->assertStringContainsString('expired', self::shown($page, $page->handle(self::settingsPost(['territory' => 'sk']), self::POST)));
+        $this->assertNull($page->handle(self::settingsPost(['territory' => 'sk']) + ['token' => self::token()], [], ['REQUEST_METHOD' => 'GET']));
+        $this->assertStringContainsString('expired', self::shown($page, $page->handle(self::settingsPost(['territory' => 'sk']), [], self::POST)));
         $this->assertSame([], TableDb::writes());
     }
 
@@ -1137,10 +1137,10 @@ final class DetailConfigTest extends TestCase
         $post['aa']['u' . self::DEF][$key] = ['a: b'];
         $page = self::page();
 
-        $this->assertStringEndsWith('tab=status', $page->afterPost($page->handle($post + ['token' => self::token()], self::POST, ['tab' => 'mapping'])));
+        $this->assertStringEndsWith('tab=status', $page->afterPost($page->handle($post + ['token' => self::token()], [], self::POST, ['tab' => 'mapping'])));
 
         $page = self::page();
-        $this->assertStringEndsWith('tab=status#aa-import-plan', $page->afterPost($page->handle(self::browserPost(self::page()->planHtml(time()), 'enabled') + ['token' => self::token()], self::POST)));
+        $this->assertStringEndsWith('tab=status#aa-import-plan', $page->afterPost($page->handle(self::browserPost(self::page()->planHtml(time()), 'enabled') + ['token' => self::token()], [], self::POST)));
     }
 
     /** a planned task that calls the import by its name stops calling it: the rename says so; one calling the id goes on */
@@ -1350,7 +1350,7 @@ final class DetailConfigTest extends TestCase
     private static function act(array $post): string
     {
         $page = self::page();
-        return self::shown($page, $page->handle($post + ['token' => self::token()], self::POST));
+        return self::shown($page, $page->handle($post + ['token' => self::token()], [], self::POST));
     }
 
     /** @param ?array{string, string} $outcome */

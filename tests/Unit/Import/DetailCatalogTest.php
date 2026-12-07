@@ -449,7 +449,7 @@ final class DetailCatalogTest extends TestCase
         self::catalog([new CatalogEntry('e3', 'Rents')], []);
         $page = self::page();
         self::perms(PS_EDIT_ALL_ITEMS, PS_EDIT_ALL_ITEMS);
-        $this->assertStringContainsString('aa-err', self::shown($page, $page->handle(['action' => 'adopt', 'key' => 'e3', 'token' => self::token()], self::POST)), 'the feeding right lost after the page opened');
+        $this->assertStringContainsString('aa-err', self::shown($page, $page->handle(['action' => 'adopt', 'key' => 'e3', 'token' => self::token()], [], self::POST)), 'the feeding right lost after the page opened');
 
         self::perms(PS_FEEDING, PS_EDIT_ALL_ITEMS);
         \AdoptSource::$credentials = [['vendor' => 'csu', 'context' => '']];
@@ -463,14 +463,14 @@ final class DetailCatalogTest extends TestCase
         self::catalog([new CatalogEntry('e3', 'Rents')], []);
         $page = self::page();
 
-        $this->assertNull($page->handle(['action' => 'adopt', 'key' => 'e3', 'token' => self::token()], ['REQUEST_METHOD' => 'GET']), 'a GET');
-        $this->assertStringContainsString('expired', self::shown($page, $page->handle(['action' => 'adopt', 'key' => 'e3'], self::POST)), 'no token');
+        $this->assertNull($page->handle(['action' => 'adopt', 'key' => 'e3', 'token' => self::token()], [], ['REQUEST_METHOD' => 'GET']), 'a GET');
+        $this->assertStringContainsString('expired', self::shown($page, $page->handle(['action' => 'adopt', 'key' => 'e3'], [], self::POST)), 'no token');
         $other = FormToken::get('import-' . self::OTHER);
-        $this->assertStringContainsString('expired', self::shown($page, $page->handle(['action' => 'adopt', 'key' => 'e3', 'token' => $other], self::POST)), 'a token of another import');
+        $this->assertStringContainsString('expired', self::shown($page, $page->handle(['action' => 'adopt', 'key' => 'e3', 'token' => $other], [], self::POST)), 'a token of another import');
         $this->assertSame([], \AdoptSource::$calls);
 
         $page = self::page();
-        $outcome = $page->handle(['action' => 'adopt', 'key' => 'e3', 'token' => self::token()], self::POST);
+        $outcome = $page->handle(['action' => 'adopt', 'key' => 'e3', 'token' => self::token()], [], self::POST);
         $this->assertNotNull($outcome);
         $this->assertSame(DetailPage::urlOf(self::page()->definition(), ['tab' => 'source']) . '#aa-import-catalog', $page->afterPost($outcome), 'back to the GET page, at the catalog on its tab');
         $this->assertStringContainsString('aa-ok', $page->outcomeOnceHtml());
@@ -541,7 +541,7 @@ final class DetailCatalogTest extends TestCase
         self::definition();
         self::catalog([new CatalogEntry('e3', 'Rents')], []);
         $page    = self::page();
-        $outcome = $page->handle(['action' => 'adopt', 'key' => 'e3', 'catalog_page' => '2', 'token' => self::token()], self::POST);
+        $outcome = $page->handle(['action' => 'adopt', 'key' => 'e3', 'catalog_page' => '2', 'token' => self::token()], [], self::POST);
         $this->assertNotNull($outcome);
 
         $this->assertSame(DetailPage::urlOf($page->definition(), ['tab' => 'source', 'catalog_page' => '2']) . '#aa-import-catalog', $page->afterPost($outcome));
@@ -626,7 +626,7 @@ final class DetailCatalogTest extends TestCase
         $page = self::page();
         self::storedSet(self::DEF, 'aa_owner', self::OTHER);
 
-        $msg = self::shown($page, $page->handle(['action' => 'adopt', 'key' => 'e3', 'token' => self::token()], self::POST));
+        $msg = self::shown($page, $page->handle(['action' => 'adopt', 'key' => 'e3', 'token' => self::token()], [], self::POST));
 
         $this->assertStringContainsString('aa-err', $msg);
         $this->assertSame([], \AdoptSource::$calls);
@@ -705,7 +705,7 @@ final class DetailCatalogTest extends TestCase
     private static function act(array $post): string
     {
         $page = self::page();
-        return self::shown($page, $page->handle($post + ['token' => self::token()], self::POST));
+        return self::shown($page, $page->handle($post + ['token' => self::token()], [], self::POST));
     }
 
     /** @param ?array{string, string} $outcome */

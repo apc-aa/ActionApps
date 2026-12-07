@@ -69,12 +69,14 @@ if ($page === null) {
 }
 
 // an action is answered by a redirect to this page, so a reload never repeats it
-$outcome = $page->handle($_POST, $_SERVER, $_GET);
+$outcome = $page->handle($_POST, $_FILES, $_SERVER, $_GET);
 if ($outcome !== null) {
     $after = $page->afterPost($outcome);
-    // a check of the source is answered at once: its step runs here, the page after the redirect shows the result
+    // a check of the source, or a run of the uploaded file, is answered at once: its steps run here,
+    // the page after the redirect shows the result
     $page->stepStarted();
-    // a dry run or an import waits for the queue: it is asked to run now
+    // a dry run or an import of a source the import reads itself waits for the queue: it is asked to
+    // run now. A run of an uploaded file is not hurried - the queue would take it in its own rights.
     Service::hurryQueue();
     go_url($after, '', false, 303);
 }

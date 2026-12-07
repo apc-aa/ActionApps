@@ -546,8 +546,8 @@ final class MappingEditor
         $sample = ($this->pairs === []) ? 0 : max(1, min($sample, count($this->pairs)));
         $pair   = ($sample === 0) ? null : $this->pairs[$sample - 1];
         $this->known = array_map('strval', array_keys($this->sourceNames() + array_fill_keys($mapping->copiedColumns(), true)));
-        // a file comes with its upload: nothing to read for a dry run, so no button that only refuses
-        $dry    = !Definition::sourceUploadable($this->def->sourceType());
+        // a source fed by a file has nothing to read until a file waits for the import: no button that only refuses
+        $dry    = !Definition::sourceUploadable($this->def->sourceType()) || ($this->def->stagedFile() !== '');
         // an empty mapping starts with the columns named as the fields - shown as if typed, saved only by the user
         $suggest = (($posted === []) && ($error === '') && !$stale) ? $this->suggested($mapping) : [];
         // a form shown again with what was typed differs from the saved mapping already; else the script shows the reminder at the first change
@@ -995,7 +995,7 @@ final class MappingEditor
         $file = Definition::sourceUploadable($this->def->sourceType());
         if ($this->pairs === []) {
             $html .= '<p>' . ($file
-                ? _m('This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies.')
+                ? _m('This import reads an uploaded file, so there is no sample of the source here yet - upload the file on the tab Source. The columns below are those the mapping copies.')
                 : _m('The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample.')) . '</p>';
             // without a dry run the known columns are those the stored rows copy
             return $html . $this->columnTableHtml(array_fill_keys(array_keys($known), ''), $mapping, false) . self::hintHtml() . '</div>';

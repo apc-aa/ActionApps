@@ -608,7 +608,7 @@ final class MappingEditorTest extends TestCase
         TableDb::$log = [];
 
         $page    = self::page();
-        $outcome = $page->handle($post + ['token' => self::token()], self::POST);
+        $outcome = $page->handle($post + ['token' => self::token()], [], self::POST);
 
         $this->assertSame(['mapping_field_added', ''], $outcome);
         $this->assertStringEndsWith('#aa-import-mapping', $page->afterPost($outcome));
@@ -1046,7 +1046,7 @@ final class MappingEditorTest extends TestCase
         $this->assertMatchesRegularExpression('~<form method="post" action="[^"]*" id="aa-import-maprun" class="aa-import-actions">.*name="action" value="run"~', $html);
 
         $page = self::page();
-        $this->assertStringEndsWith('tab=status#aa-import-open', $page->afterPost((array) $page->handle(['action' => 'run', 'token' => self::token()], self::POST, ['tab' => 'mapping'])));
+        $this->assertStringEndsWith('tab=status#aa-import-open', $page->afterPost((array) $page->handle(['action' => 'run', 'token' => self::token()], [], self::POST, ['tab' => 'mapping'])));
         $this->assertSame('', self::submit($html, 'Dry run')->getAttribute('disabled'));
     }
 
@@ -1363,7 +1363,7 @@ final class MappingEditorTest extends TestCase
         $post = self::changed(['headline........' => ['kind' => 'column', 'col' => 'h']]);
 
         $page    = self::page();
-        $outcome = $page->handle($post + ['token' => self::token()], self::POST);
+        $outcome = $page->handle($post + ['token' => self::token()], [], self::POST);
 
         $this->assertSame(['mapping_saved', ''], $outcome);
         $page->afterPost($outcome);
@@ -1453,7 +1453,7 @@ final class MappingEditorTest extends TestCase
         TableDb::$fail = static fn(string $sql): bool => str_contains($sql, '`object_text`') && !str_starts_with($sql, 'SELECT');
 
         $page    = self::page();
-        $outcome = $page->handle($post + ['token' => self::token()], self::POST);
+        $outcome = $page->handle($post + ['token' => self::token()], [], self::POST);
         TableDb::$fail = null;
 
         $this->assertSame(['failed', ''], $outcome);
@@ -1464,7 +1464,7 @@ final class MappingEditorTest extends TestCase
         $this->assertStringContainsString('The action failed', self::text($html), 'the form says why');
 
         $expired = self::page();
-        $expired->afterPost((array) $expired->handle($post + ['token' => 'wrong'], self::POST));
+        $expired->afterPost((array) $expired->handle($post + ['token' => 'wrong'], [], self::POST));
         $this->assertSame('', self::valueOf(self::pageHtml(), 'm[headline........][col]'), 'a post with a wrong token is not shown');
     }
 
@@ -1641,7 +1641,7 @@ final class MappingEditorTest extends TestCase
     private static function act(array $post): string
     {
         $page    = self::page();
-        $outcome = $page->handle($post + ['token' => self::token()], self::POST);
+        $outcome = $page->handle($post + ['token' => self::token()], [], self::POST);
         if ($outcome === null) {
             return '';
         }

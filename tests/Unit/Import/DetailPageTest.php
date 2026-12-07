@@ -16,6 +16,7 @@ use AA\Import\Service;
 use AA\Import\Stream;
 use AA\Import\StreamState;
 use AA\IO\DB\DB_AA;
+use AA\IO\ImportFile;
 use AA\Util\FormToken;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -51,6 +52,8 @@ final class DetailPageTest extends TestCase
     private const OF_SITE = 'a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2';
     /** what a start disables while a run is in the way */
     private const STARTS = ['run', 'changed', 'check', 'dry', 'stream', 'baseline'];
+    /** a file of the CSV source: two rows, one value of them HTML */
+    private const CSV = "key,name\nk1,<b>x</b>\nk2,y";
 
     protected function setUp(): void
     {
@@ -75,6 +78,8 @@ final class DetailPageTest extends TestCase
         $_SESSION = [];
         \AA::$module_id = null;
         session_id('');
+        // the files share the directory of the slice with the other tests
+        array_map('unlink', glob(ImportFile::dirOf(self::SLICE) . '/' . ImportFile::PREFIX . '_*') ?: []);
         Registry::setCustomRootForTests(null);
         $this->stepsTearDown();
     }
@@ -458,7 +463,7 @@ final class DetailPageTest extends TestCase
         TableDb::$log = [];
 
         foreach (['none' => [], 'wrong' => ['token' => 'x'], 'of another import' => ['token' => FormToken::get('import-' . self::SIBLING)], 'array' => ['token' => [self::token()]]] as $case => $token) {
-            $msg = self::shown($page, $page->handle(['action' => 'run'] + $token, self::POST));
+            $msg = self::shown($page, $page->handle(['action' => 'run'] + $token, [], self::POST));
 
             $this->assertStringContainsString('expired', $msg, $case);
             $this->assertSame([], TableDb::writes(), $case);
@@ -471,9 +476,9 @@ final class DetailPageTest extends TestCase
         TableDb::$log = [];
 
         foreach (['GET', 'HEAD', ''] as $method) {
-            $this->assertNull(self::page()->handle(['action' => 'run', 'token' => self::token()], ['REQUEST_METHOD' => $method]), $method);
+            $this->assertNull(self::page()->handle(['action' => 'run', 'token' => self::token()], [], ['REQUEST_METHOD' => $method]), $method);
         }
-        $this->assertNull(self::page()->handle(['token' => self::token()], self::POST), 'a POST without an action');
+        $this->assertNull(self::page()->handle(['token' => self::token()], [], self::POST), 'a POST without an action');
         $this->assertSame([], TableDb::writes());
     }
 
@@ -588,7 +593,7 @@ final class DetailPageTest extends TestCase
         self::perms(PS_EDIT_ALL_ITEMS, PS_FEEDING);
         TableDb::$log = [];
 
-        $msg = self::shown($page, $page->handle(['action' => 'run', 'token' => self::token()], self::POST));
+        $msg = self::shown($page, $page->handle(['action' => 'run', 'token' => self::token()], [], self::POST));
 
         $this->assertStringContainsString('aa-err', $msg);
         $this->assertSame([], TableDb::writes());
@@ -1093,10 +1098,10 @@ final class DetailPageTest extends TestCase
         $page = self::page();
         TableDb::$log = [];
 
-        $this->assertNull($page->handle(['action' => 'baseline', 'token' => self::token()], ['REQUEST_METHOD' => 'GET']), 'a GET');
-        $this->assertStringContainsString('expired', self::shown($page, $page->handle(['action' => 'baseline'], self::POST)), 'no token');
+        $this->assertNull($page->handle(['action' => 'baseline', 'token' => self::token()], [], ['REQUEST_METHOD' => 'GET']), 'a GET');
+        $this->assertStringContainsString('expired', self::shown($page, $page->handle(['action' => 'baseline'], [], self::POST)), 'no token');
         self::perms(PS_EDIT_ALL_ITEMS, PS_FEEDING);
-        $this->assertStringContainsString('aa-err', self::shown($page, $page->handle(['action' => 'baseline', 'token' => self::token()], self::POST)), 'no right to the imports of the slice');
+        $this->assertStringContainsString('aa-err', self::shown($page, $page->handle(['action' => 'baseline', 'token' => self::token()], [], self::POST)), 'no right to the imports of the slice');
         $this->assertSame([], TableDb::writes());
 
         self::perms(PS_FEEDING . PS_EDIT_ALL_ITEMS, PS_EDIT_ALL_ITEMS);
@@ -1247,10 +1252,10 @@ final class DetailPageTest extends TestCase
         $this->assertStringContainsString('id="aa-import-head"', $page->html(time(), 'mapping'));
         $this->assertStringNotContainsString('id="aa-import-runs"', $page->html(time(), 'mapping'), 'a page of another tab gets only the head it shows');
 
-        $outcome = $page->handle(['action' => 'check', 'token' => self::token()], self::POST, ['tab' => 'mapping']);
+        $outcome = $page->handle(['action' => 'check', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']);
         $this->assertStringContainsString('tab=mapping', $page->afterPost((array) $outcome));
         $page    = self::page();
-        $outcome = $page->handle(['action' => 'check', 'token' => self::token()], self::POST, ['tab' => '<b>']);
+        $outcome = $page->handle(['action' => 'check', 'token' => self::token()], [], self::POST, ['tab' => '<b>']);
         $this->assertStringNotContainsString('tab=', $page->afterPost((array) $outcome), 'an unknown tab is none: the page opens as without one');
         $this->assertMatchesRegularExpression('~<form method="post" action="[^"]*tab=status" class="aa-import-actions aa-import-start">~', $page->startHtml(time()), 'the forms of the first tab name it');
     }
@@ -1342,7 +1347,7 @@ final class DetailPageTest extends TestCase
         self::definition([], self::SIBLING);
         $page = self::page();
 
-        $outcome = $page->handle(['action' => 'dry', 'token' => self::token()], self::POST);
+        $outcome = $page->handle(['action' => 'dry', 'token' => self::token()], [], self::POST);
         $url     = $page->afterPost((array) $outcome);
 
         $this->assertSame(['queued', ''], $outcome);
@@ -1364,7 +1369,7 @@ final class DetailPageTest extends TestCase
         self::definition();
         $page = self::page();
 
-        $outcome = $page->handle(['action' => 'check', 'token' => self::token()], self::POST);
+        $outcome = $page->handle(['action' => 'check', 'token' => self::token()], [], self::POST);
         $url     = $page->afterPost((array) $outcome);
         $page->stepStarted();
 
@@ -1397,7 +1402,7 @@ final class DetailPageTest extends TestCase
     {
         self::definition();
         $page = self::page();
-        $page->handle(['action' => 'check', 'token' => self::token()], self::POST);
+        $page->handle(['action' => 'check', 'token' => self::token()], [], self::POST);
         [$runId] = self::runIds();
         self::storedSet($runId, 'state', Run::ERROR);
         self::storedSet($runId, 'error_code', 'TRANSPORT');
@@ -1421,7 +1426,7 @@ final class DetailPageTest extends TestCase
     {
         self::definition();
         $page    = self::page();
-        $outcome = $page->handle(['action' => 'check', 'token' => self::token()], self::POST, ['tab' => 'source']);
+        $outcome = $page->handle(['action' => 'check', 'token' => self::token()], [], self::POST, ['tab' => 'source']);
         $url     = $page->afterPost((array) $outcome);
         \ServiceSource::$failStreams = new \AA\IO\SourceRefused('SOURCE', 'HTTP 404 from https://1.1.1.1/x?token=tok3n6262', 'http:404');
         try {
@@ -1525,7 +1530,7 @@ final class DetailPageTest extends TestCase
         $page = self::page();
         TableDb::$tables['object_text'] = array_values(array_filter(TableDb::rows('object_text'), static fn(array $r): bool => $r['object_id'] !== self::DEF));
 
-        $msg = self::shown($page, $page->handle(['action' => 'run', 'token' => self::token()], self::POST));
+        $msg = self::shown($page, $page->handle(['action' => 'run', 'token' => self::token()], [], self::POST));
 
         $this->assertStringContainsString('no longer exists', $msg);
     }
@@ -1830,6 +1835,164 @@ final class DetailPageTest extends TestCase
         $this->assertStringContainsString('Uploading a file needs the permission to edit all items of the slice.', $html);
     }
 
+    // ------------------------------------------------------------ the file waiting for the import
+
+    /** the file or the pasted text sent on the tab Source waits for the import; its check runs in the
+     *  request, so the page after it shows what the file holds - the queue is not asked */
+    public function test_handle_stagePost_storesTheFile(): void
+    {
+        self::csvFile();
+        $page = self::page();
+
+        $outcome = $page->handle(['action' => 'stage', 'token' => self::token(), 'text' => self::CSV], [], self::POST, ['tab' => 'source']);
+        $url     = $page->afterPost((array) $outcome);
+        $page->stepStarted();
+
+        [$runId] = self::runIds();
+        $this->assertSame(['staged', $runId], $outcome);
+        $this->assertStringContainsString('tab=source', $url);
+        $staged = (Definition::fresh(self::DEF) ?? throw new \LogicException())->stagedFile();
+        $this->assertSame(self::CSV, ImportFile::read(ImportFile::dirOf(self::SLICE), $staged));
+        $this->assertSame([Run::UPLOAD, 'check', Run::DONE], [Run::get($runId)?->getProperty('trigger'), Run::get($runId)?->mode(), Run::get($runId)?->state()]);
+        $this->assertFalse(Service::hurryQueue(), 'its steps are the page\'s, in the rights of who uploaded it');
+        $shown = self::text(self::page()->outcomeOnceHtml());
+        $this->assertStringContainsString('The file is uploaded', $shown);
+        $this->assertStringContainsString('Rows: 2.', $shown);
+    }
+
+    /** the texts of the refusals are those of an upload - not of a change of the import nor of its feeding */
+    public function test_handle_stagePost_refused_saysWhy(): void
+    {
+        self::csvFile();
+        $stage = static fn(array $post = ['text' => self::CSV]): string => self::shown(self::page(), self::page()->handle(['action' => 'stage', 'token' => self::token()] + $post, [], self::POST));
+
+        $this->assertStringContainsString('too large', $stage(['text' => '']), 'neither a file nor text');
+        $this->assertStringContainsString('too large', $stage(['text' => ['a']]), 'not a text');
+        $GLOBALS['permission_to']['slice'][self::SLICE] = PS_FEEDING;
+        $forbidden = $stage();
+        $this->assertStringContainsString('Uploading a file needs the permission to edit all items of the slice.', $forbidden);
+        $this->assertStringNotContainsString('feeding', $forbidden);
+        $this->assertStringNotContainsString('settings', $forbidden);
+        self::perms(PS_FEEDING . PS_EDIT_ALL_ITEMS, '');
+        self::definition([], self::SIBLING);
+        $page = DetailPage::forRequest(self::SLICE, self::SIBLING, AuthGetUid()) ?? throw new \LogicException();
+        $this->assertStringContainsString(DetailPage::reasonText('NOT_UPLOADABLE'), self::shown($page, $page->handle(['action' => 'stage', 'token' => FormToken::get('import-' . self::SIBLING), 'text' => self::CSV], [], self::POST)));
+        $this->assertSame('', (Definition::fresh(self::DEF) ?? throw new \LogicException())->stagedFile());
+        $this->assertSame([], self::runIds());
+    }
+
+    /** only with the token of this import - not with that of the upload form of the imports page */
+    public function test_handle_stagePost_needsTheToken(): void
+    {
+        self::csvFile();
+
+        foreach (['none' => [], 'wrong' => ['token' => 'x'], 'imports page' => ['token' => FormToken::get('import-upload-' . self::SLICE)]] as $case => $token) {
+            $this->assertSame(['expired', ''], self::page()->handle(['action' => 'stage', 'text' => self::CSV] + $token, [], self::POST), $case);
+        }
+        $this->assertSame('', (Definition::fresh(self::DEF) ?? throw new \LogicException())->stagedFile());
+        $this->assertSame([], glob(ImportFile::dirOf(self::SLICE) . '/' . ImportFile::PREFIX . '_*') ?: []);
+        $this->assertSame([], self::runIds());
+    }
+
+    /** a body over post_max_size arrives as an empty POST: too large, said on the tab it was sent from - not an expired form */
+    public function test_handle_bodyOverPostMaxSize_saysTooBig(): void
+    {
+        self::csvFile();
+        $page = self::page();
+
+        $outcome = $page->handle([], [], self::POST + ['CONTENT_LENGTH' => '90000000'], ['tab' => 'source']);
+
+        $this->assertNotNull($outcome);
+        $this->assertStringContainsString('tab=source', $page->afterPost($outcome));
+        $shown = $page->outcomeOnceHtml();
+        $this->assertStringContainsString('too large', $shown);
+        $this->assertStringNotContainsString('expired', $shown);
+        $this->assertNull(self::page()->handle([], [], self::POST), 'an empty POST');
+    }
+
+    /** the tab Source of an import fed by a file: the upload form; once a file waits, its size, when
+     *  it came, its rows and the first ones - data of the file, escaped - and a way to upload another */
+    public function test_sourceTab_stagedFile_showsItsSizeAndRows(): void
+    {
+        self::csvFile();
+        $before = self::page()->pageHtml(time(), ['tab' => 'source']);
+        $this->assertMatchesRegularExpression('~<form[^>]*method="post"[^>]*enctype="multipart/form-data"[^>]*>.*name="token" value="' . self::token() . '".*name="action" value="stage".*<input type="file"[^>]*name="file".*<textarea[^>]*name="text"~s', $before);
+        $this->assertSame('Upload and check', self::buttons($before)['stage']['label']);
+        $this->assertStringNotContainsString('Upload another file', $before);
+
+        self::stage();
+        $html = self::page()->pageHtml(time(), ['tab' => 'source']);
+
+        $text = self::text($html);
+        $this->assertStringContainsString(strlen(self::CSV) . ' bytes', $text);
+        $this->assertStringContainsString(date('Y-m-d'), $text);
+        $this->assertStringContainsString('Rows: 2.', $text);
+        $this->assertStringContainsString('<td>&lt;b&gt;x&lt;/b&gt;</td>', $html);
+        $this->assertStringNotContainsString('<b>x', $html);
+        $this->assertStringContainsString('Upload another file', $html);
+        $this->assertStringContainsString('Go on to the mapping to fields', $html);
+    }
+
+    /** a file that waits can be tried and imported from the mapping: a dry run reads a copy, Run takes
+     *  the file over; the page takes their steps - they never wait for the queue */
+    public function test_mappingTab_stagedFile_offersDryRunAndRun(): void
+    {
+        // every row a new item: the fake database answers no search for an item by its key
+        self::csvFile(['key_fields' => '[]', 'store_mode' => 'insert']);
+        $this->assertStringNotContainsString('aa-import-mapdry', self::page()->pageHtml(time(), ['tab' => 'mapping']), 'no file waits');
+        $staged = self::stage();
+
+        $html = self::page()->pageHtml(time(), ['tab' => 'mapping']);
+
+        $this->assertMatchesRegularExpression('~<form method="post" action="[^"]*" id="aa-import-mapdry" class="aa-import-actions">.*name="action" value="dry"~', $html);
+        $this->assertMatchesRegularExpression('~<form method="post" action="[^"]*" id="aa-import-maprun" class="aa-import-actions">.*name="action" value="run"~', $html);
+        $page    = self::page();
+        $outcome = $page->handle(['action' => 'dry', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']);
+        $page->afterPost((array) $outcome);
+        $page->stepStarted();
+        $this->assertSame(['queued', ''], $outcome);
+        // a finished dry run: it was not left to the queue
+        $dry = Run::get((string) Run::newestIds(self::DEF)[2]) ?? throw new \LogicException();
+        $this->assertSame([Run::UPLOAD, true, Run::DONE], [$dry->getProperty('trigger'), $dry->isDry(), $dry->state()]);
+        $this->assertSame($staged, (Definition::fresh(self::DEF) ?? throw new \LogicException())->stagedFile(), 'the file goes on waiting');
+
+        $page    = self::page();
+        $outcome = $page->handle(['action' => 'run', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']);
+        $this->assertStringEndsWith('tab=status#aa-import-open', $page->afterPost((array) $outcome));
+        $page->stepStarted();
+        $run = Run::get((string) Run::newestIds(self::DEF)[1]) ?? throw new \LogicException();
+        $this->assertSame([Run::UPLOAD, false, $staged], [$run->getProperty('trigger'), $run->isDry(), $run->getProperty('upload')]);
+        $this->assertNotSame(Run::RUNNING, $run->state(), 'stepped by the page');
+        $this->assertSame('', (Definition::fresh(self::DEF) ?? throw new \LogicException())->stagedFile(), 'taken over');
+        $this->assertFalse(Service::hurryQueue());
+    }
+
+    /** a refused start says why in the words of an upload and leaves the file waiting */
+    public function test_handle_runStaged_refused_saysWhyAndKeepsTheFile(): void
+    {
+        self::csvFile();
+        $GLOBALS['mgettext_lang'] = 'en-utf8';
+        // the check of the file is not stepped: it is the run in the way
+        self::page()->handle(['action' => 'stage', 'token' => self::token(), 'text' => self::CSV], [], self::POST);
+        $staged = (Definition::fresh(self::DEF) ?? throw new \LogicException())->stagedFile();
+
+        foreach (['run', 'dry'] as $action) {
+            $shown = self::post($action);
+            $this->assertStringContainsString('Not started.', $shown, $action);
+            $this->assertStringContainsString(DetailPage::busyText(Run::RUNNING), self::text($shown), $action);
+        }
+        self::storedSet((string) Run::newestIds(self::DEF)[0], 'state', Run::DONE);
+        TableDb::$tables['toexecute'] = [];
+        $GLOBALS['permission_to']['slice'][self::SLICE] = PS_FEEDING;
+        $forbidden = self::post('run');
+        $this->assertStringContainsString('Uploading a file needs the permission to edit all items of the slice.', $forbidden);
+        $this->assertStringNotContainsString('feeding', $forbidden);
+
+        $this->assertSame($staged, (Definition::fresh(self::DEF) ?? throw new \LogicException())->stagedFile());
+        $this->assertNotNull(ImportFile::path(ImportFile::dirOf(self::SLICE), $staged));
+        $this->assertCount(1, self::runIds(), 'only the check');
+    }
+
     /** an error stops the clock at the last progress, not at now */
     public function test_took_stopsWithTheRun(): void
     {
@@ -2049,7 +2212,7 @@ final class DetailPageTest extends TestCase
         \ServiceSource::$failStreams = new \AA\IO\SourceUnavailable('TRANSPORT', 'down at https://1.1.1.1/?token=tok3n6363', 'timeout');
         $page = self::page();
 
-        $outcome = $page->handle(['action' => 'run', 'token' => self::token()], self::POST);
+        $outcome = $page->handle(['action' => 'run', 'token' => self::token()], [], self::POST);
         $page->afterPost((array) $outcome);
 
         $this->assertSame(['refused', 'TRANSPORT', 'timeout'], $outcome);
@@ -2156,6 +2319,25 @@ final class DetailPageTest extends TestCase
         return FormToken::get('import-' . self::DEF);
     }
 
+    /** DEF over the CSV file source, its mapping copying the column key - by default its key too */
+    /** @param array<string, string> $props */
+    private static function csvFile(array $props = []): void
+    {
+        $GLOBALS['mgettext_lang'] = 'en-utf8';   // Files names the file in the charset of the language
+        self::definition($props + ['source' => 'core:csvfile']);
+    }
+
+    /** CSV staged in DEF from the tab Source, its check stepped by the page
+     *  @return string the name of the waiting file */
+    private static function stage(): string
+    {
+        $page = self::page();
+        $page->afterPost((array) $page->handle(['action' => 'stage', 'token' => self::token(), 'text' => self::CSV], [], self::POST, ['tab' => 'source']));
+        $page->stepStarted();
+        self::page()->outcomeOnceHtml();
+        return (Definition::fresh(self::DEF) ?? throw new \LogicException())->stagedFile();
+    }
+
     /** the text of $html, entities decoded */
     private static function text(string $html): string
     {
@@ -2172,7 +2354,7 @@ final class DetailPageTest extends TestCase
     private static function act(array $post): string
     {
         $page = self::page();
-        return self::shown($page, $page->handle($post + ['token' => self::token()], self::POST));
+        return self::shown($page, $page->handle($post + ['token' => self::token()], [], self::POST));
     }
 
     /** @param ?array{string, string} $outcome  @return string what the page after the redirect shows */

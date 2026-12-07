@@ -268,12 +268,19 @@ final class UploadPage
     }
 
     /** the form that uploads a file into import $def: the token of the slice, the import, $picker -
-     *  the choice among the imports, where there is one - the file input limited to what the source
-     *  reads, the text area for its pasted content, and the button */
+     *  the choice among the imports, where there is one - and the file or its pasted content */
     private static function uploadFormHtml(Definition $def, string $picker = ''): string
     {
         $slice = strtolower((string) $def->getOwnerId());
         $id    = (string) $def->getId();
+        return self::fileFormHtml($def, get_admin_url('se_dataimports.php', ['change_id' => $slice, 'imp' => $id]), DetailPage::tokenFields(self::tokenPurpose($slice), 'upload') . DetailPage::hiddenInput('imp', $id) . $picker, _m('Import the file'));
+    }
+
+    /** A form that sends a file of import $def, or its pasted content, to $url: $fields - the token,
+     *  the action and what else the page needs - the file input limited to what the source reads, the
+     *  text area and the button $button. One per page: the ids of its inputs are fixed. */
+    public static function fileFormHtml(Definition $def, string $url, string $fields, string $button): string
+    {
         // of an Uploadable source only; a text failing in the code of a source is left out
         /** @var ?class-string<SourceInterface&Uploadable> $class */
         $class = Registry::sources()[$def->sourceType()] ?? null;
@@ -282,16 +289,14 @@ final class UploadPage
         } catch (Throwable) {
             $accept = '';
         }
-        return '<form' . htmlattr(['method' => 'post', 'enctype' => 'multipart/form-data', 'action' => get_admin_url('se_dataimports.php', ['change_id' => $slice, 'imp' => $id]), 'class' => 'aa-import-upload']) . '>'
-            . DetailPage::tokenFields(self::tokenPurpose($slice), 'upload') . DetailPage::hiddenInput('imp', $id)
-            . $picker
-            // the id is unique on a page: a page shows one upload form
+        return '<form' . htmlattr(['method' => 'post', 'enctype' => 'multipart/form-data', 'action' => $url, 'class' => 'aa-import-upload']) . '>'
+            . $fields
             . '<label class="aa-import-label" for="aa-import-file">' . _m('File') . '</label>'
             // not required: either the file or the text, the server tells which came
             . '<div><input' . htmlattr(['type' => 'file', 'id' => 'aa-import-file', 'name' => 'file'] + (($accept === '') ? [] : ['accept' => $accept])) . '></div>'
             . '<label class="aa-import-label" for="aa-import-text">' . _m('or paste the content of the file') . '</label>'
             . '<div><textarea' . htmlattr(['id' => 'aa-import-text', 'name' => 'text', 'rows' => '6', 'cols' => '60', 'spellcheck' => 'false']) . '></textarea></div>'
-            . '<div class="aa-import-go">' . DetailPage::button(_m('Import the file'), '', ['class' => 'aa-once btn-primary']) . '</div>'
+            . '<div class="aa-import-go">' . DetailPage::button($button, '', ['class' => 'aa-once btn-primary']) . '</div>'
             . '</form>';
     }
 
