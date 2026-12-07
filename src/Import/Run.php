@@ -763,7 +763,13 @@ class Run extends BatchRun
     /** an import started by hand or by an upload - what it did is kept in the log */
     private function logsItsEnd(): bool
     {
-        return $this->storesItems() && in_array((string) $this->trigger, self::LOGGED_TRIGGERS, true);
+        return self::logsEnd((string) $this->trigger, $this->mode(), $this->isDry());
+    }
+
+    /** logsItsEnd() of a run read as its record - for the runs of a definition, without a lock on each */
+    private static function logsEnd(string $trigger, string $mode, bool $dry): bool
+    {
+        return self::stores($mode, $dry) && in_array($trigger, self::LOGGED_TRIGGERS, true);
     }
 
     /** The log row of the run, once: marked under the run's lock in the transaction that writes the row.
@@ -787,8 +793,8 @@ class Run extends BatchRun
         foreach (self::recordsOfSubject($id, ['trigger', 'mode', 'dry', 'state', 'logged', 'counts']) as $runId => $r) {
             $counts = self::countsOf($r['counts'] ?? '');
             if (
-                (($r['logged'] ?? '') === '1') || !in_array($r['trigger'] ?? '', self::LOGGED_TRIGGERS, true)
-                || !self::stores($r['mode'] ?? '', ($r['dry'] ?? '') === '1') || (($counts['new'] + $counts['updated']) === 0)
+                (($r['logged'] ?? '') === '1') || !self::logsEnd((string) ($r['trigger'] ?? ''), (string) ($r['mode'] ?? ''), ($r['dry'] ?? '') === '1')
+                || (($counts['new'] + $counts['updated']) === 0)
             ) {
                 continue;
             }
