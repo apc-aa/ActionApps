@@ -473,6 +473,13 @@
             "output": "x\n\nz"
         },
         {
+            "name": "deleting the only variant keeps the name of the else, which prints nothing",
+            "text": "x\n{ifset:a:A:{# other}B}\nz",
+            "edits": [{"remove": [1, 0]}],
+            "after": "x\n{# other}B\nz",
+            "output": "x\nB\nz"
+        },
+        {
             "name": "deleting the first variant",
             "text": "{ifset:a:A:{ifeq:b:1:B:C}}",
             "edits": [{"remove": [1, 0]}],

@@ -756,7 +756,7 @@ function writeBranching(branching, ctx, path) {
     const kept = written(branching, ctx.scan);
     const els = writtenElse(branching, ctx.scan);
     if (!kept.length) {
-        return { text: els ? writeIn(els.seq, ctx, [...path, 'else']) : '', plain: true };
+        return { text: els ? writeElseAlone(els, ctx, [...path, 'else']) : '', plain: true };
     }
     const groups = [];
     kept.forEach((i) => {
@@ -856,13 +856,28 @@ function writeBody(body, ctx, path, wrap = false) {
     if (!wrap && bodyKept(body, code)) {
         return src.text;
     }
-    // no line end after the name: a comment prints nothing, a line end would be printed
-    const at = Math.min(src.nameAt ?? 0, code.length - code.trimStart().length);
-    const name = body.name ? `{# ${body.name}}` : '';
-    const text = code.slice(0, at) + name + code.slice(at);
+    const text = withName(body, code);
     wrap ||= needsWrap(text, lexer(ctx));
     const [lead, trail] = src.wrap ?? ['', ''];
     const before = lead + (wrap ? WRAP : '');
-    adopt(ctx, inner, before.length + name.length);
+    adopt(ctx, inner, before.length + text.length - code.length);
     return before + text + (wrap ? '}' : '') + trail;
+}
+
+/** the else of a branching with no variant left: its text without the wrap, the name kept */
+function writeElseAlone(els, ctx, path) {
+    const inner = nested(ctx);
+    const code = writeIn(els.seq, inner, path);
+    const text = withName(els, code);
+    adopt(ctx, inner, text.length - code.length);
+    return text;
+}
+
+/** no line end after the name: a comment prints nothing, a line end would be printed */
+function withName(body, code) {
+    if (!body.name) {
+        return code;
+    }
+    const at = Math.min(body.src?.nameAt ?? 0, code.length - code.trimStart().length);
+    return `${code.slice(0, at)}{# ${body.name}}${code.slice(at)}`;
 }
