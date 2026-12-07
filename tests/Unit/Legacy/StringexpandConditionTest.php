@@ -199,10 +199,105 @@ final class StringexpandConditionTest extends TestCase
         self::assertSame('22', AA::Un('{define:ch2:1}{ifeq:{var:ch2}:1:{define:ch2:2}{var:ch2}:no}{var:ch2}'));
     }
 
+    /** {and} and {or}: 1 or nothing, the same whether the parameters are expanded first or only until the result is known */
+    #[DataProvider('andOr')]
+    public function test_unalias_andOr_givesOneOrNothing(string $input, string $output): void
+    {
+        self::assertSame($output, AA::Un($input));
+        self::assertSame($output, self::eager($input), 'with every parameter expanded first');
+    }
+
+    public static function andOr(): array
+    {
+        return [
+            'and: all 1'                   => ['{and:1:1:1}', '1'],
+            'and: one is not 1'            => ['{and:1:0:1}', ''],
+            'and: an empty one is not 1'   => ['{and:1:}', ''],
+            'and: 11 is not 1'             => ['{and:11}', ''],
+            'and: no condition'            => ['{and:}', ''],
+            'and: conditions'              => ['{and:{ifset:x:1}:{ifeq:a:a:1}}', '1'],
+            'and: a condition fails'       => ['{and:{ifset::1}:{ifeq:a:a:1}}', ''],
+            'and: the last one fails'      => ['{and:{ifset:x:1}:{ifeq:a:b:1}}', ''],
+            'and: each on its line'        => ["{and:\n  {ifset:x:1}:\n  {ifeq:a:a:1}\n}", '1'],
+            'and: spaces around'           => ["{and: 1 :\t1 }", '1'],
+            'or: one is 1'                 => ['{or:0:1:0}', '1'],
+            'or: none is 1'                => ['{or:0::2}', ''],
+            'or: no condition'             => ['{or:}', ''],
+            'or: conditions'               => ['{or:{ifset::1}:{ifeq:a:a:1}}', '1'],
+            'or: no condition holds'       => ['{or:{ifset::1}:{ifeq:a:b:1}}', ''],
+            'or: each on its line'         => ["{or:\n  {ifeq:a:b:1}:\n  {ifeq:a:a:1}\n}", '1'],
+            'upper case'                   => ['{AND:1:{Or:0:1}}', '1'],
+            'nested in a condition'        => ['{if1:{and:{or:{ifset::1}:{ifset:x:1}}:{ifeq:a:a:1}}:yes:no}', 'yes'],
+            'nested, fails'                => ['{if1:{and:{or:{ifset::1}:{ifset::1}}:{ifeq:a:a:1}}:yes:no}', 'no'],
+            'shortcut output'              => ['{and:{_:One}:{strlen:x}}', '1'],
+            'shortcut brings a colon'      => ['{or:{_:Colon}:{strlen:x}}', '1'],
+            // unquoted output is not left out - its brace pairs with the text around as before
+            'shortcut brings a brace'      => ['{and:0:{_:Close}X}', 'X}'],
+            'shortcut brace after a 1'     => ['{or:1:{strlen:x}:{_:Close}X}', '1X}'],
+            // more parameters with a bracket than the expander asks about - the rest is expanded, the result holds
+            'many parameters'              => ['{and:' . str_repeat('{strlen:x}:', 40) . '0:{strlen:x}}', ''],
+            'many parameters, all 1'       => ['{or:' . str_repeat('{strlen:}:', 40) . '{strlen:x}}', '1'],
+            // written with a colon only - the JavaScript of the same look stays as it is
+            'or( is text'                  => ['if(a){or(y,"display")==="none"&&z()}', 'if(a){or(y,"display")==="none"&&z()}'],
+            'and( is text'                 => ['{and(1)1}', '{and(1)1}'],
+            'and alone is text'            => ['{and}', '{and}'],
+            'or alone is text'             => ['{or}', '{or}'],
+        ];
+    }
+
+    /** once {and} or {or} knows the result, the parameters right of it do not run */
+    #[DataProvider('notNeeded')]
+    public function test_unalias_andOrDecided_restDoesNotRun(string $input, string $output, string $before): void
+    {
+        self::assertSame($output, AA::Un($input));
+        self::assertSame($before, self::eager($input), 'with every parameter expanded first');
+    }
+
+    public static function notNeeded(): array
+    {
+        return [
+            'and: after one which fails'   => ['{and:{ifeq:a:b:1}:{define:ao1:ran}1}[{var:ao1}]', '[]', '[ran]'],
+            'and: after a plain 0'         => ['{and:0:{define:ao2:ran}1}[{var:ao2}]', '[]', '[ran]'],
+            'and: the third one'           => ['{and:{strlen:x}:{ifset::1}:{define:ao3:ran}1}[{var:ao3}]', '[]', '[ran]'],
+            'or: after one which holds'    => ['{or:{ifeq:a:a:1}:{define:ao4:ran}}[{var:ao4}]', '1[]', '1[ran]'],
+            'or: after a plain 1'          => ['{or:1:{define:ao5:ran}}[{var:ao5}]', '1[]', '1[ran]'],
+            'or: the third one'            => ['{or:{ifset::1}:{strlen:x}:{define:ao6:ran}}[{var:ao6}]', '1[]', '1[ran]'],
+            'right of a shortcut'          => ['{and:{_:One}:{ifset::1}:{define:ao11:ran}1}[{var:ao11}]', '[]', '[ran]'],
+            'nested or decides the and'    => ['{and:{or:{ifset::1}:{ifset::1}}:{define:ao7:ran}1}[{var:ao7}]', '[]', '[ran]'],
+        ];
+    }
+
+    /** until the result is known the parameters run, in the same order as before */
+    public function test_unalias_andOrNotDecided_runsInOrder(): void
+    {
+        self::assertSame('1[ran]', AA::Un('{and:{ifeq:a:a:1}:{define:ao8:ran}1}[{var:ao8}]'));
+        self::assertSame('[ran]', AA::Un('{or:{ifeq:a:b:1}:{define:ao9:ran}}[{var:ao9}]'));
+        self::assertSame('12', AA::Un('{define:ao10:1}{and:{var:ao10}:{define:ao10:2}1}{var:ao10}'));
+    }
+
     /** where a {_:...} splits the condition differently, the rest expands as before - the branch not chosen too */
     public function test_unalias_shortcutSplitsTheCondition_restRunsAsBefore(): void
     {
         self::assertSame('[ran]', AA::Un('{ifeq:a:b:{_:Colon}:{define:sp1:ran}}[{var:sp1}]'));
+    }
+
+    /** a condition which is not closed ('{or: ' in a text) is text - the conditions after it still leave out
+     *  the branch they do not choose */
+    #[DataProvider('notClosed')]
+    public function test_unalias_conditionNotClosed_laterBranchesDoNotRun(string $text, string $expected): void
+    {
+        self::assertSame($expected, AA::Un($text));
+    }
+
+    /** @return array<string, array{string, string}> */
+    public static function notClosed(): array
+    {
+        return [
+            'or'            => ['{or: x {ifeq:a:b:{define:nc1:ran}:no}[{var:nc1}]', '{or: x no[]'],
+            'and'           => ['{and:1 {ifeq:a:b:{define:nc2:ran}:no}[{var:nc2}]', '{and:1 no[]'],
+            'ifeq'          => ['{ifeq:a {ifeq:a:b:{define:nc3:ran}:no}[{var:nc3}]', '{ifeq:a no[]'],
+            'a few of them' => [str_repeat('{or:', 8) . '{ifeq:a:b:{define:nc4:ran}:no}[{var:nc4}]', str_repeat('{or:', 8) . 'no[]'],
+        ];
     }
 
     /** a condition not closed shows on the page as before - the conditions in it do not take quadratic time */
@@ -224,6 +319,7 @@ final class StringexpandConditionTest extends TestCase
     public function test_unalias_randomText_sameAsBefore(): void
     {
         $parts = ['{ifeq:a:a:', '{ifeq:a:b:', '{ifeq:{strlen:x}:1:', '{ifset:', '{ifset:1:', '{if:2:>:1:', '{ifin:abc:b:', '{if1:1:',
+            '{and:', '{and:1:', '{or:', '{or:{strlen:x}:', '1',
             '{', '}', '}', '}', '}', ':', ':', '#', '#:', '{}', 'a', ' ', '{strlen:', '{-x', '{-', 'tp://', 'ht', 'tp', '//',
             '{(', ')}', '{#', '{_:One}', '{_:Colon}', '{_:Hash}', '{_:Http}', '{_:Slashes}', "\x1E|~@a", '{dequote:'];
         mt_srand(20261021);

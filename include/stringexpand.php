@@ -4855,6 +4855,45 @@ class AA_Stringexpand_If extends AA_Stringexpand_Nevercachenotrim {
 
 }
 
+/** Prints 1 when every condition is 1, otherwise nothing.
+ *  A condition is an expression which prints 1 when it holds ({ifset:...:1}, {ifeq:...:...:1}, another {and} or {or}).
+ *  Spaces and line breaks around a condition do not matter, so each one may stand on its own line.
+ *  The conditions are expanded from the left and only until one of them fails - the rest does not run
+ *  (past 32 conditions with a command inside they all do; the result is the same).
+ *  Example: {and:{ifset:{headline........}:1}:{ifeq:{xlang}:en:1}}
+ */
+class AA_Stringexpand_And extends AA_Stringexpand_Nevercache {
+    public const PARAMS      = [['condition']];
+    public const OTHER_FORMS = [];
+
+    function expand(...$conditions): string
+    {
+        foreach ($conditions as $condition) {
+            if ($condition !== '1') {
+                return '';
+            }
+        }
+        return $conditions ? '1' : '';
+    }
+}
+
+/** Prints 1 when at least one condition is 1, otherwise nothing.
+ *  A condition is an expression which prints 1 when it holds ({ifset:...:1}, {ifeq:...:...:1}, another {and} or {or}).
+ *  Spaces and line breaks around a condition do not matter, so each one may stand on its own line.
+ *  The conditions are expanded from the left and only until one of them holds - the rest does not run
+ *  (past 32 conditions with a command inside they all do; the result is the same).
+ *  Example: {or:{ifeq:{xlang}:en:1}:{ifeq:{xlang}:de:1}}
+ */
+class AA_Stringexpand_Or extends AA_Stringexpand_Nevercache {
+    public const PARAMS      = [['condition']];
+    public const OTHER_FORMS = [];
+
+    function expand(...$conditions): string
+    {
+        return in_array('1', $conditions, true) ? '1' : '';
+    }
+}
+
 
 /** If any value of the (multivalue) $field is equal to $var, then print $text,
  *  else print $else_text.
@@ -6848,7 +6887,7 @@ class AA_Unalias_Callback {
             $outparam = aa_substr($out,$initiallen+1);  // skip one more char - delimiter
 
             /** @var class-string<AA_Stringexpand> $class_name */
-            if (class_exists($class_name = AA_Serializable::constructClassName($outcmd, 'AA_Stringexpand_'))) {
+            if (class_exists($class_name = AA_Serializable::constructClassName($outcmd, 'AA_Stringexpand_')) && (($cmd_delim === ':') || in_array($cmd_delim, $class_name::OTHER_FORMS, true))) {
                 return StrExpand($class_name, $class_name::parseParam($outparam, $cmd_delim), ['item'=>$this->item, 'itemview'=> $this->itemview], true);
             }
 
@@ -7130,8 +7169,13 @@ class AA_Stringexpander implements LaterInterface {
         return $ret . substr($text, $pos);
     }
 
-    /** the conditions which expand just the branch they choose - see expandCondition() */
-    private const CONDITION = '/\{if(?:eq|in|set|text|1|bit|intersect|type|eqfield)?:/i';
+    /** the conditions which expand just the branch they choose, and {and}, {or}, which expand their parameters
+     *  only until the result is known - see expandCondition(). The first letter is a class and the names look back
+     *  at it: an alternation right after '{' scans a text with many braces (JavaScript) markedly slower */
+    private const CONDITION = '/\{[iao](?:(?<=i)f(?:eq|in|set|text|1|bit|intersect|type|eqfield)?|(?<=a)nd|(?<=o)r):/i';
+
+    /** what {and}, {or} print once no further parameter can change it */
+    private const DECIDED = ['and' => '', 'or' => '1'];
 
     /** with the number of the parameter it stands for a branch when the condition is asked which branch it chooses -
      *  no quoting changes it */
@@ -7140,9 +7184,13 @@ class AA_Stringexpander implements LaterInterface {
     /** conditions nested deeper are expanded as before - each level keeps its own copy of the text */
     private const NESTING = 30;
 
-    /** a condition asked more times (bracket options between the branches) expands the rest as before - each question
-     *  repeats the parameters left of the branch */
+    /** a condition asked more times (bracket options between the branches, bracket parameters of {and}, {or})
+     *  expands the rest as before - each question repeats the parameters left of the branch */
     private const ASKS = 32;
+
+    /** past so many conditions not closed the rest of the text is expanded as before - each one is scanned
+     *  to the end of the text */
+    private const NOT_CLOSED = 8;
 
     /** expands the brackets - the innermost first, the leftmost first; empty braces {} too (they become text),
      *  so the brackets around them are reached. A condition the loop reaches goes
@@ -7154,14 +7202,19 @@ class AA_Stringexpander implements LaterInterface {
     {
         $condition = self::nextCondition($text, 0);
         $lazy      = true;
+        $open      = 0;   // conditions not closed
         while ($found = preg_match('/[{]([^{}]*)[}]/s', $text, $match, PREG_OFFSET_CAPTURE)) {
             [$bracket, $start] = $match[0];
             while (($condition >= 0) && ($condition < $start)) {
                 // the bracket is inside the condition
                 $expanded = self::expandCondition($text, $condition, $callback, $count, $nesting);
                 if ($expanded === false) {
-                    // a condition not closed shows on the page - the text is expanded as before, without scanning
-                    // the conditions again and again
+                    // a condition not closed shows on the page ('{or: ' in a text) - the loop goes on to the next one
+                    if (++$open <= self::NOT_CLOSED) {
+                        $condition = self::nextCondition($text, $condition + 1);
+                        continue;
+                    }
+                    // too many of them: the text is expanded as before, without scanning to its end again and again
                     $condition = -1;
                     $lazy      = false;
                     break;
@@ -7200,6 +7253,8 @@ class AA_Stringexpander implements LaterInterface {
      *  would, except the branches: the condition is asked, with a mark in place of a branch, which branch it chooses,
      *  and only that one is expanded - the branches not chosen are left out, so a view or rss in them costs nothing.
      *  A condition decides by its other parameters only, so it chooses the same as when everything was expanded first.
+     *  {and} and {or} have no branches: before each parameter with a bracket they are asked with the parameters
+     *  they have so far, and once the result is known, the rest is left out the same way.
      *  Where the expansion could split the parameters other than the brackets do now (the unquoted output
      *  of {_:...}, '#' or 'tp' next to a separator...), the condition, or its rest, is left to the loop as before.
      * @return string|false|null  $text with the parameters of the condition expanded - all of them, or those it
@@ -7257,17 +7312,22 @@ class AA_Stringexpander implements LaterInterface {
         }
         $params[] = [$begin, $i - $begin, $bracket, $unquoted];
         $end      = $i;
+        $decided  = self::DECIDED[strtolower($name)] ?? null;   // null for a condition with branches
         $branches = self::branches($name, count($params));
         $marks    = [];   // [parameter => mark] - the branches to ask about
         $last     = -1;   // the last of the other parameters with a bracket
+        $loose    = -1;   // the last parameter with unquoted output - {and}, {or} leave out only what is right of it
         foreach ($params as $k => [, , $bracket, $unquoted]) {
+            if ($unquoted) {
+                $loose = $k;
+            }
             if ($branches[$k] && $bracket && !$unquoted) {
                 $marks[$k] = self::BRANCH . $k;
             } elseif ($bracket) {
                 $last = $k;
             }
         }
-        if (!$marks || preg_match('/##S|~@\|_/', substr($text, $from, $end - $from))) {
+        if ((!$marks && ($decided === null)) || preg_match('/##S|~@\|_/', substr($text, $from, $end - $from))) {
             // no bracket to leave out, or text ParamExplode() reads its own way (also when a bracket joins '##S' and 'x')
             return null;
         }
@@ -7278,7 +7338,15 @@ class AA_Stringexpander implements LaterInterface {
         $done   = [];      // the expanded parameters - a fallback puts them back to the text
         $chosen = null;    // the branch the condition chooses, false for none, null until known
         $asked  = 0;
+        $skip   = false;   // {and}, {or}: the result is known
         foreach ($params as $k => [$offset, $length, $bracket]) {
+            if (($decided !== null) && $bracket && $k && !$skip && ($k > $loose)) {
+                $ask = $name . ':' . implode(':', $flat);
+                if (++$asked > self::ASKS) {
+                    return substr_replace($text, self::loopParams($text, $params, $done), $from, $end - $from);
+                }
+                $skip = ($callback(['{' . $ask . '}', $ask]) === $decided);
+            }
             if (isset($marks[$k]) && ($chosen === null)) {
                 $ask = $flat;
                 $put = 0;   // marks in the question
@@ -7297,8 +7365,8 @@ class AA_Stringexpander implements LaterInterface {
                     $chosen = $answer;
                 }
             }
-            if (isset($marks[$k]) && ($chosen !== $k)) {
-                $flat[] = '';      // not chosen
+            if ($skip || (isset($marks[$k]) && ($chosen !== $k))) {
+                $flat[] = '';      // not chosen, or not needed
                 continue;
             }
             $flat[] = $param = $bracket ? self::expandBrackets(substr($text, $offset, $length), $callback, $count, $nesting + 1) : substr($text, $offset, $length);
@@ -8285,6 +8353,10 @@ class AA_Tools {
  * const PARAMS = ['etalon', ['option', 'text'], 'else_text'] - the inner list repeats.
  */
 class AA_Stringexpand {
+
+    /** how the command is written besides {name:...} - '' for {name} alone, '(' for {name(...)}. In another form
+     *  the brackets stay text, so a command may leave the JavaScript of the same look ({or(a,b)...}) as it is */
+    public const OTHER_FORMS = ['', '('];
 
     /** @var bool switches caching ON and OFF for cacheable stringexpands - default is true - Cache  */
     protected static $doCache = true;

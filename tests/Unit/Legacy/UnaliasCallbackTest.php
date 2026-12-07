@@ -40,6 +40,7 @@ final class UnaliasCallbackTest extends TestCase
                 return "expanded";
             }
             class AA_Test_Stringexpand_Now {
+                public const OTHER_FORMS = [""];
                 public static function parseParam(string $params, string $delimiter = ":"): array {
                     return ($params === "") ? [] : explode($delimiter, $params);
                 }
