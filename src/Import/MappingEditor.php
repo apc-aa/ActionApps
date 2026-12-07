@@ -1116,6 +1116,7 @@ final class MappingEditor
             'STORE'     => _m('It would not be stored: storing failed, or it is a duplicate that is skipped.'),
             'BAD_ID'    => _m('It would not be stored: its item id is not an id an item may have.'),
             'FOREIGN'   => _m('It would not be stored: its item id is of an item of another slice.'),
+            'DUPLICATE_ID' => _m('It would not be stored: its item id is in the source once more, in an earlier row.'),
             'PASSWORD'  => _m('It would not be stored: its password is not the password itself but the form AA passes one in inside (AA_PASSWD:...).'),
             default     => _m('It would not be stored: %1', [$why]),
         };

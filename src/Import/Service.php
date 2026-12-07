@@ -509,7 +509,28 @@ final class Service
         } catch (Throwable) {
             return new ChangeResult('NO_MAPPING');
         }
-        $id   = new_id();
+        $id = new_id();
+        return DB_AA::transaction(static function () use ($slice, $id, $mapping): ChangeResult {
+            // two users adding one at once would both find the same name free: the row of the slice lets
+            // one in at a time (an existing row - FOR UPDATE on a missing one locks a gap and deadlocks)
+            DB_AA::select([], 'SELECT id FROM `module` ' . DB_AA::makeWhere([['id', $slice, 'l']]) . ' FOR UPDATE');
+            [$name, $why] = self::freeCsvName($slice, $id);
+            if ($why !== null) {
+                return new ChangeResult('NAME', '', $why);
+            }
+            $def = new Definition();
+            $def->setNew($id, $slice, $name);
+            $def->setProperty('source', self::CSV_SOURCE)->setProperty('enabled', '');
+            $def->applyMapping($mapping);
+            $saved = $def->save();
+            return is_string($saved) ? new ChangeResult('CHANGED', $saved) : new ChangeResult('NOT_OF_SLICE');
+        });
+    }
+
+    /** @return array{string, ?string} the first of "Import CSV", "Import CSV 2"... that no import of $slice
+     *          but $id has, and why none is free */
+    private static function freeCsvName(string $slice, string $id): array
+    {
         $base = _m('Import CSV');
         $name = $base;
         $why  = Definition::nameRefusal($slice, $id, $name);
@@ -517,15 +538,7 @@ final class Service
             $name = "$base $i";
             $why  = Definition::nameRefusal($slice, $id, $name);
         }
-        if ($why !== null) {
-            return new ChangeResult('NAME', '', $why);
-        }
-        $def = new Definition();
-        $def->setNew($id, $slice, $name);
-        $def->setProperty('source', self::CSV_SOURCE)->setProperty('enabled', '');
-        $def->applyMapping($mapping);
-        $saved = $def->save();
-        return is_string($saved) ? new ChangeResult('CHANGED', $saved) : new ChangeResult('NOT_OF_SLICE');
+        return [$name, $why];
     }
 
     /**

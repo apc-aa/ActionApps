@@ -2704,6 +2704,26 @@ final class ServiceTest extends TestCase
         $this->assertCount(3, array_unique([$first->detail, $second->detail, $third->detail]));
     }
 
+    /** two users adding one at once would both find the same name free: the name is chosen and stored
+     *  while the row of the slice is locked */
+    public function test_addCsvImport_choosesTheNameUnderTheLockOfTheSlice(): void
+    {
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        TableDb::$log = [];
+
+        $this->assertSame('CHANGED', Service::addCsvImport(self::SLICE, AuthGetUid())->code);
+
+        $lock  = array_keys(array_filter(TableDb::$log, static fn(string $q): bool => str_starts_with($q, 'SELECT id FROM `module`') && str_ends_with($q, 'FOR UPDATE')));
+        $named = array_keys(array_filter(TableDb::$log, static fn(string $q): bool => str_contains($q, "'aa_name'")));
+        $writes = array_keys(array_filter(TableDb::$log, static fn(string $q): bool => (bool) preg_match('/^(INSERT|REPLACE)\b/', $q)));
+        $this->assertCount(1, $lock);
+        $this->assertSame(['BEGIN'], array_values(array_intersect(array_slice(TableDb::$log, 0, $lock[0]), ['BEGIN', 'COMMIT'])), 'inside one transaction');
+        $this->assertLessThan(min($named), $lock[0], 'before the name is looked for');
+        $this->assertLessThan(min($writes), $lock[0], 'and stored');
+        $this->assertNotContains('COMMIT', array_slice(TableDb::$log, $lock[0], max($writes) - $lock[0]), 'till it is stored');
+        $this->assertStringContainsString(strtoupper(self::SLICE), strtoupper(TableDb::$log[$lock[0]]));
+    }
+
     public function test_addCsvImport_withoutUploadRight_isForbidden(): void
     {
         self::perms(PS_EDIT_SELF_ITEMS, PS_EDIT_ALL_ITEMS);

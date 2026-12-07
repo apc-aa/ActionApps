@@ -162,6 +162,9 @@ class Saver implements AA\Later\LaterInterface
     /** the source field the id mode ID_ITEM reads the id of the item from: see setIdColumn() */
     private string $id_column = '';
 
+    /** @var array<string, true> the item ids ID_ITEM met so far - in one step of an import, not across its steps */
+    private array $item_ids = [];
+
     /** how an item the key finds is stored: see setUpdateMode() */
     private string $update_mode = 'update';
 
@@ -232,6 +235,7 @@ class Saver implements AA\Later\LaterInterface
         'STORE'     => 'the item was not stored (failed, or a skipped duplicate)',
         'BAD_ID'    => 'the item id "%s" is not an id an item may have',
         'FOREIGN'   => 'the item %s belongs to another slice',
+        'DUPLICATE_ID' => 'the item id "%s" is in an earlier row of the source too',
         'PASSWORD'  => 'the value of the password %s is not a password but the form AA passes one in inside (AA_PASSWD:...)',
     ];
 
@@ -640,6 +644,13 @@ class Saver implements AA\Later\LaterInterface
                         $this->itemError('BAD_ID', $taken, '', 'AA\IO\Saver->run(): not an item id', $new_item_id);
                         continue 2;
                     }
+                    // the second row would overwrite the first, or insert the item twice
+                    if (isset($this->item_ids[$new_item_id])) {
+                        $err_count++;
+                        $this->itemError('DUPLICATE_ID', $taken, '', 'AA\IO\Saver->run(): the item id once more', $new_item_id);
+                        continue 2;
+                    }
+                    $this->item_ids[$new_item_id] = true;
                     $slice = $this->itemSlice($new_item_id);
                     if (($slice !== null) && strcasecmp($slice, (string) $this->slice_id)) {
                         // storing would move the item of another slice here

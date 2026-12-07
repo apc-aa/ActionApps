@@ -751,6 +751,21 @@ namespace Tests\Unit\IO {
             $this->assertSame([$id], $found->storedIds());
         }
 
+        /** a source with an item id twice (a row copied in Excel) would store the item twice, one row
+         *  over the other: the second is an error that names the id */
+        public function test_itemId_twiceInTheSource_secondIsError(): void
+        {
+            $saver = $this->byItemId([$this->idRow(self::ITEM1, 'First'), $this->idRow(' ' . strtoupper(self::ITEM1), 'Second'), $this->idRow(self::ITEM2)]);
+
+            $this->assertSame([2, 1], $saver->run());
+
+            $this->assertSame([self::ITEM1, self::ITEM2], $saver->storedIds());
+            $this->assertSame(['First'], $saver->stored[0]['content']->getValuesArray('headline........'));
+            $this->assertSame('DUPLICATE_ID', $saver->errors()[0]['code'] ?? null);
+            $this->assertStringStartsWith('Item 2', $saver->errors()[0]['msg']);
+            $this->assertStringContainsString(self::ITEM1, $saver->errors()[0]['msg']);
+        }
+
         /** an item of another slice is never moved here, whatever the store mode */
         public function test_itemId_ofAnotherSlice_isForeignError(): void
         {
