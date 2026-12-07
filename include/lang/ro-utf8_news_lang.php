@@ -572,7 +572,7 @@ return [
 // central/installapp.php, row 139, 140
 // central/optimize.php, row 76
 // modules/jump/modedit.php, row 91
-// src/Import/DetailPage.php, row 1160
+// src/Import/DetailPage.php, row 1161
 // src/Isds/Registry/Page.php, row 323
 "The form has expired; reload the page and try again." => "Formularul a expirat; reîncărcați pagina și încercați din nou.", // ai 2026-10
 
@@ -1265,7 +1265,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10356, 10435
+// include/stringexpand.php, row 10428, 10507
 "Send" => "Trimite", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1325,7 +1325,7 @@ return [
 // include/field.class.php, row 1478, 1482
 // include/form.class.php, row 211
 // include/searchlib.php, row 503
-// src/Import/DetailPage.php, row 2062
+// src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
@@ -1373,7 +1373,7 @@ return [
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
 // include/stringexpand.php, row 99
-// src/Import/DetailPage.php, row 1879, 2020
+// src/Import/DetailPage.php, row 1896, 2037
 // src/Optimize/CheckImports.php, row 249, 251
 "Code" => "Cod", // ai 2026-06
 
@@ -1954,7 +1954,7 @@ return [
 // include/constedit.php, row 76
 // include/searchlib.php, row 234
 // src/Central/FindingText.php, row 94, 98
-// src/Import/MappingEditor.php, row 590
+// src/Import/MappingEditor.php, row 592
 // src/Search/ConditionsInput.php, row 36, 64
 "Value" => "Valoare",
 
@@ -2101,7 +2101,7 @@ return [
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
 // include/logs.php, row 1292
-// src/Import/UploadPage.php, row 307
+// src/Import/UploadPage.php, row 313
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
 // src/Optimize/CheckIsdsAccounts.php, row 262, 331
@@ -2119,7 +2119,7 @@ return [
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
 // include/searchlib.php, row 136
-// src/Import/MappingEditor.php, row 742
+// src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
 "Text" => "Text", // ai 2026-10
 
@@ -2134,7 +2134,7 @@ return [
 
 // admin/se_csv_import.php, row 278
 // include/scroller.php, row 86
-// src/Import/DetailPage.php, row 1036
+// src/Import/DetailPage.php, row 1037
 "Next" => "Următor",
 
 // admin/se_csv_import2.php, row 205
@@ -2269,11 +2269,11 @@ return [
 "You do not have permissions to manage the imports of this slice" => "Nu aveți dreptul să administrați importurile acestei secțiuni", // ai 2026-10
 
 // admin/se_dataimport.php, row 68
-// src/Import/UploadPage.php, row 214
+// src/Import/UploadPage.php, row 220
 "There is no such import in this slice." => "Această secțiune nu are un astfel de import.", // ai 2026-10
 
 // admin/se_dataimport.php, row 92
-// src/Import/UploadPage.php, row 357
+// src/Import/UploadPage.php, row 390
 "Import: %1" => "Import: %1", // ai 2026-10
 
 // admin/se_dataimports.php, row 71
@@ -2283,7 +2283,7 @@ return [
 "An import brings items from another source into this slice. A saved import remembers where the data come from and which fields they fill, so you start it again without setting it up. Each start is one run; the detail of an import shows all its runs and how they went." => "",
 
 // admin/se_dataimports.php, row 89
-// src/Import/DetailPage.php, row 1168
+// src/Import/DetailPage.php, row 1169
 "No such run of this import." => "Nu există o astfel de rulare a acestui import.", // ai 2026-10
 
 // admin/se_dataimports.php, row 97
@@ -2860,7 +2860,7 @@ return [
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
 // src/Import/DetailConfig.php, row 614
-// src/Import/DetailPage.php, row 983
+// src/Import/DetailPage.php, row 984
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Util/Note.php, row 64
@@ -3252,7 +3252,7 @@ return [
 // include/formutil.php, row 1274
 // include/transformation.class.php, row 218, 413, 486, 580, 770
 // include/widget.class.php, row 664
-// src/Import/MappingEditor.php, row 749
+// src/Import/MappingEditor.php, row 759
 "HTML" => "",
 
 // admin/se_profile.php, row 231
@@ -3425,7 +3425,7 @@ return [
 "AA expression (optional)" => "Expresie AA (opțional)", // ai 2026-11
 
 // admin/se_showif.php, row 171
-// src/Import/MappingEditor.php, row 743
+// src/Import/MappingEditor.php, row 753
 // src/Optimize/ImgMeasuring.php, row 54
 "Expression" => "Expresie", // ai 2026-10
 
@@ -4208,8 +4208,8 @@ return [
 "Import into this slice - whatever file says" => "Importă în această secțiune - indiferent ce spune fișierul", // ai 2026-06
 
 // admin/sliceimp.php, row 479
-// src/Import/DetailPage.php, row 815, 2138
-// src/Import/MappingEditor.php, row 631
+// src/Import/DetailPage.php, row 816, 2162
+// src/Import/MappingEditor.php, row 634
 "Dry run" => "Rulare de probă", // ai 2026-06
 
 // admin/sliceimp.php, row 481
@@ -4423,7 +4423,7 @@ return [
 "Rename" => "Redenumește", // ai 2026-06
 
 // admin/um_passkeys.php, row 156
-// src/Import/DetailPage.php, row 858
+// src/Import/DetailPage.php, row 859
 "not yet" => "încă nu", // ai 2026-11
 
 // admin/um_passkeys.php, row 157
@@ -4875,7 +4875,7 @@ return [
 // include/logs.php, row 1221, 1271
 // src/Import/Definition.php, row 103
 // src/Import/DetailConfig.php, row 342, 399
-// src/Import/DetailPage.php, row 656
+// src/Import/DetailPage.php, row 657
 // src/Optimize/CheckImports.php, row 186, 188
 // src/Widget/RichtextMarkup.php, row 84
 "Source" => "Sursă", // ai 2026-06
@@ -5385,13 +5385,13 @@ return [
 
 // central/installapp.php, row 1437
 // central/optimize.php, row 312
-// src/Import/DetailPage.php, row 1763
+// src/Import/DetailPage.php, row 1776
 // src/Mailbulk/Gate.php, row 468
 "Continue" => "Continuă", // ai 2026-06
 
 // central/installapp.php, row 1437
 // central/optimize.php, row 313
-// src/Import/DetailPage.php, row 1783
+// src/Import/DetailPage.php, row 1800
 "End" => "Încheie", // ai 2026-10
 
 // central/installapp.php, row 1438, 1473
@@ -5480,7 +5480,7 @@ return [
 
 // central/optimize.php, row 276
 // include/logs.php, row 805
-// src/Import/DetailPage.php, row 925
+// src/Import/DetailPage.php, row 926
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
 // src/Optimize/CheckInstallRuns.php, row 54
@@ -5512,7 +5512,7 @@ return [
 
 // central/optimize.php, row 319
 // include/logs.php, row 1103
-// src/Import/DetailPage.php, row 1879
+// src/Import/DetailPage.php, row 1896
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Mesaj", // ai 2026-06
 
@@ -6333,7 +6333,7 @@ return [
 "I can't view it. If you want to view or edit it, change its extension." => "Nu pot vizualiza. Dacă vreţi să vizualizaţi sau să editaţi, schimbaţi extensia.",
 
 // include/fileman.php, row 35
-// src/Import/DetailPage.php, row 1580
+// src/Import/DetailPage.php, row 1589
 "Size" => "Mărime",
 
 // include/fileman.php, row 37
@@ -6529,7 +6529,7 @@ return [
 "Offer" => "Oferă",
 
 // include/formutil.php, row 2230
-// include/stringexpand.php, row 11632, 11655
+// include/stringexpand.php, row 11704, 11727
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -6731,16 +6731,16 @@ return [
 // include/item_content.php, row 1198
 "Bad Item Id" => "ID de articol invalid", // ai 2026-06
 
-// include/item_content.php, row 1358
+// include/item_content.php, row 1360
 "No Id specified (%1 - %2)" => "Niciun ID specificat (%1 - %2)", // ai 2026-06
 
-// include/item_content.php, row 1363
+// include/item_content.php, row 1365
 "Duplicated ID - skipped (%1 - %2)" => "ID duplicat - omis (%1 - %2)", // ai 2026-06
 
-// include/item_content.php, row 1385
+// include/item_content.php, row 1387
 "StoreItem for slice %1 - failed parameter check for id = '%2'" => "StoreItem pentru secțiunea %1 - verificarea parametrilor a eșuat pentru id = '%2'", // ai 2026-06
 
-// include/item_content.php, row 1395
+// include/item_content.php, row 1397
 "No Status code" => "Lipsește codul de stare", // ai 2026-06
 
 // include/itemfunc.php, row 67
@@ -6955,136 +6955,136 @@ return [
 // include/itemfunc.php, row 1221
 "Inserts the current time, no matter what the user sets." => "Inserează ora curentă, indiferent ce setează utilizatorul.", // ai 2026-06
 
-// include/itemfunc.php, row 1255
+// include/itemfunc.php, row 1257
 "Computed field for INSERT/UPDATE" => "Câmp calculat pentru INSERT/UPDATE", // ai 2026-06
 
-// include/itemfunc.php, row 1259
+// include/itemfunc.php, row 1261
 "The field is the result of expression written in \"Code for unaliasing\". It is a good solution for all values, which could be precomputed, since its computation on item-show-time would be slow. Yes, you can use {view...}, {include...}, {switch...} here" => "Câmpul este rezultatul expresiei scrise în \"Cod pentru rezolvarea aliasurilor\". Este o soluție bună pentru toate valorile care pot fi precalculate, deoarece calcularea lor la afișarea articolului ar fi lentă. Da, puteți folosi aici {view...}, {include...}, {switch...}", // ai 2026-06
 
-// include/itemfunc.php, row 1268
+// include/itemfunc.php, row 1270
 "Code for unaliasing (INSERT)" => "Cod pentru rezolvarea aliasurilor (INSERT)", // ai 2026-06
 
-// include/itemfunc.php, row 1268, 1304
+// include/itemfunc.php, row 1270, 1306
 "There you can write any string. The string will be unaliased on item store, so you can use any {...} construct as well as field aliases here" => "Aici puteți scrie orice șir. La salvarea articolului, aliasurile din șir vor fi rezolvate, deci puteți folosi orice construcție {...}, precum și aliasuri de câmp", // ai 2026-06
 
-// include/itemfunc.php, row 1269
+// include/itemfunc.php, row 1271
 "Code for unaliasing (UPDATE)" => "Cod pentru rezolvarea aliasurilor (UPDATE)", // ai 2026-06
 
-// include/itemfunc.php, row 1269
+// include/itemfunc.php, row 1271
 "The same as above, but just for UPDATE operation. If unfilled, the value of the field stays unchanged" => "La fel ca mai sus, dar doar pentru operația UPDATE. Dacă nu este completat, valoarea câmpului rămâne neschimbată", // ai 2026-06
 
-// include/itemfunc.php, row 1270
+// include/itemfunc.php, row 1272
 "Multivalue delimiter" => "Delimitator multivaloare", // ai 2026-06
 
-// include/itemfunc.php, row 1270
+// include/itemfunc.php, row 1272
 "Character or string, which will split the computed string into multiple values (the same field)" => "Caracter sau șir care va împărți șirul calculat în mai multe valori (același câmp)", // ai 2026-06
 
-// include/itemfunc.php, row 1271
+// include/itemfunc.php, row 1273
 "Recompute every" => "Recalculează la fiecare", // ai 2026-06
 
-// include/itemfunc.php, row 1271
+// include/itemfunc.php, row 1273
 "The field will be recomputed every minute, hour, ... (using UPDATE code above). The times are not exact - the minute means something 1-10 minutes. If not filled, the field will be recomputed only on insert/update of the item." => "Câmpul va fi recalculat la fiecare minut, oră, ... (folosind codul UPDATE de mai sus). Timpii nu sunt exacți - minutul înseamnă ceva între 1-10 minute. Dacă nu este completat, câmpul va fi recalculat doar la inserarea/actualizarea articolului.", // ai 2026-06
 
-// include/itemfunc.php, row 1291
+// include/itemfunc.php, row 1293
 "Computed field" => "Câmp calculat", // ai 2026-06
 
-// include/itemfunc.php, row 1295
+// include/itemfunc.php, row 1297
 "The field is the result of expression written in \\\"Code for unaliasing\\\". It is good solution for all values, which could be precomputed, since its computation on item-show-time would be slow. Yes, you can use {view...}, {include...}, {switch...} here" => "Câmpul este rezultatul expresiei scrise în \\\"Cod pentru expandarea aliasurilor\\\". Este o soluție bună pentru toate valorile care pot fi precalculate, deoarece calcularea lor la momentul afișării articolului ar fi lentă. Da, puteți folosi {view...}, {include...}, {switch...} aici", // ai 2026-06
 
-// include/itemfunc.php, row 1304
+// include/itemfunc.php, row 1306
 "Code for unaliasing (INSERT+UPDATE)" => "Cod pentru expandarea aliasurilor (INSERT+UPDATE)", // ai 2026-06
 
-// include/itemfunc.php, row 1326
+// include/itemfunc.php, row 1328
 "SEO Name" => "Nume SEO", // ai 2026-06
 
-// include/itemfunc.php, row 1330
+// include/itemfunc.php, row 1332
 "If the field is not filled, compute seoname from _#HEADLINE alias (or another if specified) unique to all slices in sitemodules, where the slice is mentioned in \"Uses slices\" settings. Basically the SEO Name alias is shortcut for computed field with {ifset:{seo.............}:_#1:{seoname:{_#HEADLINE}:all:CHARSET}}" => "Dacă câmpul nu este completat, calculează seoname din aliasul _#HEADLINE (sau altul, dacă este specificat), unic pentru toate secțiunile din modulele site unde secțiunea este menționată în setările \"Uses slices\". Practic, aliasul Nume SEO este o prescurtare pentru un câmp calculat cu {ifset:{seo.............}:_#1:{seoname:{_#HEADLINE}:all:CHARSET}}", // ai 2026-06
 
-// include/itemfunc.php, row 1339
+// include/itemfunc.php, row 1341
 "Alias to compute from" => "Alias din care se calculează", // ai 2026-06
 
-// include/itemfunc.php, row 1339
+// include/itemfunc.php, row 1341
 "if not specified, the _#HEADLINE is used" => "dacă nu este specificat, se folosește _#HEADLINE", // ai 2026-06
 
-// include/itemfunc.php, row 1359
+// include/itemfunc.php, row 1361
 "Unique number for this field (from 1,..)" => "Număr unic pentru acest câmp (de la 1,..)", // ai 2026-06
 
-// include/itemfunc.php, row 1363
+// include/itemfunc.php, row 1365
 "A new item gets the highest number of this field in the slice + 1 (1 for the first item). Items in all bins count, trash included, so a number is never given twice. Any value the new item brings (a copy of another item, an import, a restored slice backup) is replaced. An existing item keeps its number when the field comes empty and when a feed updates it. Needs InnoDB tables - with MyISAM two inserts at the same moment may get the same number." => "Un articol nou primește cel mai mare număr din acest câmp în secțiune + 1 (1 pentru primul articol). Se numără articolele din toate stările, inclusiv coșul de gunoi, așa că un număr nu este dat niciodată de două ori. Orice valoare adusă de articolul nou (o copie a altui articol, un import, o copie de rezervă restaurată a secțiunii) este înlocuită. Un articol existent își păstrează numărul când câmpul vine gol și când o alimentare îl actualizează. Necesită tabele InnoDB - cu MyISAM, două inserări în același moment pot primi același număr.", // ai 2026-10
 
-// include/itemfunc.php, row 1489
+// include/itemfunc.php, row 1491
 "File = uploaded file" => "Fișier = fișier încărcat", // ai 2026-06
 
-// include/itemfunc.php, row 1493
+// include/itemfunc.php, row 1495
 "Stores the uploaded file and a link to it, parameters only apply if type is image/something." => "Stochează fișierul încărcat și un link către acesta; parametrii se aplică doar dacă tipul este image/ceva.", // ai 2026-06
 
-// include/itemfunc.php, row 1502
+// include/itemfunc.php, row 1504
 "Mime types accepted" => "Tipuri MIME acceptate", // ai 2026-06
 
-// include/itemfunc.php, row 1502
+// include/itemfunc.php, row 1504
 "Only files of matching mime types will be accepted" => "Vor fi acceptate doar fișierele cu tipuri MIME corespunzătoare", // ai 2026-06
 
-// include/itemfunc.php, row 1503
+// include/itemfunc.php, row 1505
 "Maximum image width" => "Lățime maximă imagine", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1506
 "Maximum image height" => "Înălțime maximă imagine", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1506
 "The image will be resampled to be within these limits, while retaining aspect ratio." => "Imaginea va fi redimensionată pentru a se încadra în aceste limite, păstrând raportul de aspect.", // ai 2026-06
 
-// include/itemfunc.php, row 1505
+// include/itemfunc.php, row 1507
 "Other fields" => "Alte câmpuri", // ai 2026-06
 
-// include/itemfunc.php, row 1505
+// include/itemfunc.php, row 1507
 "List of other fields to receive this image, separated by ##. Does not work well for multi uploads." => "Lista altor câmpuri care vor primi această imagine, separate prin ##. Nu funcționează bine la încărcări multiple.", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1508
 "Upload policy" => "Politica de încărcare", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1508
 "new | overwrite | backup<br>This parameter controls what to do if uploaded file alredy exists:<br>new - AA creates new filename (by adding _x postfix) and store it with this new name (default)<br>overwrite - the old file of the same name is overwritten<br>backup - the old file is copied to new (non-existing) file and current file is stored with current name.<br>In all cases the filename is escaped, so any non-word characters will be replaced by an underscore." => "new | overwrite | backup<br>Acest parametru controlează ce se întâmplă dacă fișierul încărcat există deja:<br>new - AA creează un nume de fișier nou (adăugând sufixul _x) și îl stochează cu acest nume nou (implicit)<br>overwrite - fișierul vechi cu același nume este suprascris<br>backup - fișierul vechi este copiat într-un fișier nou (inexistent), iar fișierul curent este stocat cu numele curent.<br>În toate cazurile numele fișierului este escapat, astfel orice caracter care nu este literă sau cifră va fi înlocuit cu o liniuță de subliniere.", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1509
 "Exact dimensions" => "Dimensiuni exacte", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1509
 "If set to 1 the image will be downsized exactly to the specified dimensions (and cropped if needed). Default is 0 or empty: Maintain aspect ratio while resizing the image." => "Dacă este setat la 1, imaginea va fi micșorată exact la dimensiunile specificate (și decupată dacă este necesar). Implicit este 0 sau gol: raportul de aspect este păstrat la redimensionarea imaginii.", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1510
 "Filename template" => "Șablon nume fișier", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1510
 "Renames file according to template. You can use AA expressions as well as special alias _#name and _#ext or _#full (file name, extension and fullname). The item aliases in AA expressions do not work on INSERT (item does not exist at time of file write). They will work on UPDATE." => "Redenumește fișierul conform șablonului. Puteți folosi expresii AA, precum și aliasurile speciale _#name și _#ext sau _#full (numele fișierului, extensia și numele complet). Aliasurile articolului din expresiile AA nu funcționează la INSERT (articolul nu există în momentul scrierii fișierului). Vor funcționa la UPDATE.", // ai 2026-06
 
-// include/itemfunc.php, row 1669
+// include/itemfunc.php, row 1671
 "Password and Change Password" => "Parolă și schimbare parolă", // ai 2026-06
 
-// include/itemfunc.php, row 1673
+// include/itemfunc.php, row 1675
 "Stores value from a \"Password and Change Password\" field type. First proves the new password matches the retyped new password, and if so, encrypts the new password and stores it." => "Stochează valoarea dintr-un câmp de tip \"Parolă și schimbare parolă\". Mai întâi verifică dacă parola nouă corespunde cu parola nouă retastată și, dacă da, criptează parola nouă și o stochează.", // ai 2026-06
 
-// include/itemfunc.php, row 1682
+// include/itemfunc.php, row 1684
 "Copy of password" => "Copie a parolei", // ai 2026-06
 
-// include/itemfunc.php, row 1682
+// include/itemfunc.php, row 1684
 "Field_id, where you want to store the copy of the password. Sometimes useful if you want to allow people to get his/her old password. It is strongly recommended to not store it in plaintext and encrypt it. See second parameter." => "Field_id în care doriți să stocați copia parolei. Uneori util dacă vreți să permiteți utilizatorilor să-și recupereze parola veche. Se recomandă insistent să nu o stocați în text simplu, ci criptată. Vedeți al doilea parametru.", // ai 2026-06
 
-// include/itemfunc.php, row 1683, 1736
+// include/itemfunc.php, row 1685, 1738
 "Encrypt phrase" => "Frază de criptare", // ai 2026-06
 
-// include/itemfunc.php, row 1683
+// include/itemfunc.php, row 1685
 "If you specify the \"Copy of password\" field, it is recommended to encrypt the password in the database. Fill there any string. If you then need the password, you can decrypt it from the field by using the same phrase - {decrypt:{password.......1}:Some Phrase}" => "Dacă specificați câmpul \"Copie a parolei\", se recomandă criptarea parolei în baza de date. Introduceți aici orice șir. Dacă apoi aveți nevoie de parolă, o puteți decripta din câmp folosind aceeași frază - {decrypt:{password.......1}:Some Phrase}", // ai 2026-06
 
-// include/itemfunc.php, row 1723
+// include/itemfunc.php, row 1725
 "2FA Secret" => "Secret 2FA", // ai 2026-06
 
-// include/itemfunc.php, row 1727
+// include/itemfunc.php, row 1729
 "Generates and stores secret for Two-factor authentication, possibly encrypted by password" => "Generează și stochează secretul pentru autentificarea cu doi factori, eventual criptat cu parolă", // ai 2026-06
 
-// include/itemfunc.php, row 1736
+// include/itemfunc.php, row 1738
 "Password to be applied for encrypting this field value. Could contain AA expressions or aliases (for user item in Reader Management slice)" => "Parola folosită pentru criptarea valorii acestui câmp. Poate conține expresii AA sau aliasuri (pentru articolul utilizatorului din secțiunea Administrare cititori)", // ai 2026-06
 
-// include/itemfunc.php, row 1797
+// include/itemfunc.php, row 1799
 "Wrong password or code" => "Parolă sau cod greșit", // ai 2026-11
 
 // include/itemview.php, row 125
@@ -7198,8 +7198,8 @@ return [
 "Checks" => "Verificări", // ai 2026-10
 
 // include/logs.php, row 803, 834
-// src/Import/DetailPage.php, row 820, 973, 1482
-// src/Import/MappingEditor.php, row 633
+// src/Import/DetailPage.php, row 821, 974, 1491
+// src/Import/MappingEditor.php, row 636
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 // src/Optimize/CheckMailbulkRuns.php, row 90
@@ -7319,21 +7319,21 @@ return [
 
 // include/logs.php, row 1275
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailPage.php, row 925, 1324, 1938
+// src/Import/DetailPage.php, row 926, 1333, 1955
 "Updated" => "Actualizat", // ai 2026-10
 
 // include/logs.php, row 1276
 // include/transformation.class.php, row 772
-// src/Import/DetailPage.php, row 925, 1324
+// src/Import/DetailPage.php, row 926, 1333
 "Unchanged" => "Neschimbat", // ai 2026-06
 
 // include/logs.php, row 1277
-// src/Import/DetailPage.php, row 925, 1324
+// src/Import/DetailPage.php, row 926, 1333
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Omise", // ai 2026-10
 
 // include/logs.php, row 1291
-// src/Import/DetailPage.php, row 925
+// src/Import/DetailPage.php, row 926
 "Outcome" => "Rezultat", // ai 2026-06
 
 // include/logs.php, row 1307
@@ -7451,8 +7451,8 @@ return [
 "Mapping" => "Mapare",
 
 // include/menu.php, row 160
-// src/Import/Service.php, row 534
-// src/Import/UploadPage.php, row 262
+// src/Import/Service.php, row 569
+// src/Import/UploadPage.php, row 268
 "Import CSV" => "Importă CSV", // ai 2026-06
 
 // include/menu.php, row 161
@@ -7505,8 +7505,8 @@ return [
 // include/menu.php, row 224
 // include/menu_util.php, row 101
 // src/Import/Definition.php, row 155, 184
-// src/Import/DetailPage.php, row 2141
-// src/Import/UploadPage.php, row 250, 357
+// src/Import/DetailPage.php, row 2165
+// src/Import/UploadPage.php, row 256, 390
 // src/Optimize/CheckImportStores.php, row 53
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
 "Import" => "Import", // ai 2026-11
@@ -7720,7 +7720,7 @@ return [
 "Array returned" => "Array returnat", // ai 2026-06
 
 // include/scroller.php, row 87
-// src/Import/DetailPage.php, row 1034
+// src/Import/DetailPage.php, row 1035
 "Previous" => "Precedent",
 
 // include/scroller.php, row 306
@@ -8204,111 +8204,111 @@ return [
 // include/stringexpand.php, row 941
 "Jabber Online Status Indicator" => "Indicator de stare online Jabber", // ai 2026-06
 
-// include/stringexpand.php, row 5535
+// include/stringexpand.php, row 5574
 "save changes" => "salvează modificările", // ai 2026-06
 
-// include/stringexpand.php, row 5754
+// include/stringexpand.php, row 5793
 "No item ID" => "Lipsește ID-ul articolului", // ai 2026-06
 
-// include/stringexpand.php, row 5761
+// include/stringexpand.php, row 5800
 "No transformations" => "Fără transformări", // ai 2026-06
 
-// include/stringexpand.php, row 5775
+// include/stringexpand.php, row 5814
 "No slice for item" => "Nicio secțiune pentru articol", // ai 2026-06
 
-// include/stringexpand.php, row 5776
+// include/stringexpand.php, row 5815
 "No current slice(s)" => "Nicio secțiune curentă", // ai 2026-06
 
-// include/stringexpand.php, row 5777
+// include/stringexpand.php, row 5816
 "Item slice is not in list of allowed slices" => "Secțiunea articolului nu este în lista secțiunilor permise", // ai 2026-06
 
-// include/stringexpand.php, row 5782
+// include/stringexpand.php, row 5821
 "No permit_anonymous_edit permission for the slice" => "Lipsește permisiunea permit_anonymous_edit pentru secțiune", // ai 2026-06
 
-// include/stringexpand.php, row 6177
+// include/stringexpand.php, row 6216
 "No dictionaries specified for {dictionary}" => "Niciun dicționar specificat pentru {dictionary}", // ai 2026-06
 
-// include/stringexpand.php, row 6307
+// include/stringexpand.php, row 6346
 "No module for dictionary slice" => "Niciun modul pentru secțiunea de dicționar", // ai 2026-06
 
-// include/stringexpand.php, row 8247
+// include/stringexpand.php, row 8315
 "version" => "versiune", // ai 2026-06
 
-// include/stringexpand.php, row 8435
+// include/stringexpand.php, row 8507
 "show" => "arată", // ai 2026-06
 
-// include/stringexpand.php, row 8436
+// include/stringexpand.php, row 8508
 "hide" => "ascunde", // ai 2026-06
 
-// include/stringexpand.php, row 8437
+// include/stringexpand.php, row 8509
 "loading" => "se încarcă", // ai 2026-06
 
-// include/stringexpand.php, row 9600
+// include/stringexpand.php, row 9672
 "E-mail confirmed." => "E-mail confirmat.", // ai 2026-06
 
-// include/stringexpand.php, row 9610
+// include/stringexpand.php, row 9682
 "E-mail unsubscribed" => "E-mail dezabonat", // ai 2026-06
 
-// include/stringexpand.php, row 10351
+// include/stringexpand.php, row 10423
 "Forgot your password? Fill in your email." => "Ați uitat parola? Introduceți adresa de e-mail.", // ai 2026-06
 
-// include/stringexpand.php, row 10353
+// include/stringexpand.php, row 10425
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10371, 10375
+// include/stringexpand.php, row 10443, 10447
 "Unable to find user - please check if it has been misspelled." => "Utilizatorul nu a fost găsit - verificați dacă nu a fost scris greșit.", // ai 2026-06
 
-// include/stringexpand.php, row 10389
+// include/stringexpand.php, row 10461
 "Password link" => "Link pentru parolă", // ai 2026-06
 
-// include/stringexpand.php, row 10390
+// include/stringexpand.php, row 10462
 "Password change url parameter" => "Parametru URL pentru schimbarea parolei", // ai 2026-06
 
-// include/stringexpand.php, row 10402
+// include/stringexpand.php, row 10474
 "Password change" => "Schimbarea parolei", // ai 2026-06
 
-// include/stringexpand.php, row 10403
+// include/stringexpand.php, row 10475
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Pentru a schimba parola, accesați următoarea adresă:<br>%1<br>Schimbarea va fi posibilă timp de două ore - după aceea cheia va expira și va trebui să solicitați una nouă.", // ai 2026-06
 
-// include/stringexpand.php, row 10412
+// include/stringexpand.php, row 10484
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "Un e-mail cu cheia pentru schimbarea parolei tocmai a fost trimis la adresa de e-mail: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10423, 10452
+// include/stringexpand.php, row 10495, 10524
 "Bad or expired key." => "Cheie greșită sau expirată.", // ai 2026-06
 
-// include/stringexpand.php, row 10428
+// include/stringexpand.php, row 10500
 "Fill in the new password" => "Introduceți parola nouă", // ai 2026-06
 
-// include/stringexpand.php, row 10430
+// include/stringexpand.php, row 10502
 "New password" => "Parolă nouă", // ai 2026-06
 
-// include/stringexpand.php, row 10431
+// include/stringexpand.php, row 10503
 "Retype New Password" => "Reintroduceți parola nouă", // ai 2026-06
 
-// include/stringexpand.php, row 10455
+// include/stringexpand.php, row 10527
 "Passwords do not match - please try again." => "Parolele nu se potrivesc - vă rugăm să încercați din nou.", // ai 2026-06
 
-// include/stringexpand.php, row 10458
+// include/stringexpand.php, row 10530
 "The password must be at least 6 characters long." => "Parola trebuie să aibă cel puțin 6 caractere.", // ai 2026-06
 
-// include/stringexpand.php, row 10464
+// include/stringexpand.php, row 10536
 "Password changed." => "Parola a fost schimbată.", // ai 2026-06
 
-// include/stringexpand.php, row 10466
+// include/stringexpand.php, row 10538
 "An error occurred during password change - please contact: %1." => "A apărut o eroare la schimbarea parolei - vă rugăm să contactați: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11629, 11652
+// include/stringexpand.php, row 11701, 11724
 "Are you sure you want to permanently DELETE this record?" => "Sunteţi sigur că vreţi să ŞTERGEŢI irevocabil această înregistrare?",
 
-// include/stringexpand.php, row 11635, 11638, 11658, 11661
+// include/stringexpand.php, row 11707, 11710, 11730, 11733
 // src/Widget/RimWidget.php, row 270
 "edit" => "editare",
 
-// include/stringexpand.php, row 11641, 11664
+// include/stringexpand.php, row 11713, 11736
 "back" => "înapoi", // ai 2026-06
 
-// include/stringexpand.php, row 11644, 11667
+// include/stringexpand.php, row 11716, 11739
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "trageți fișierele aici sau dați clic pentru a încărca", // ai 2026-06
 
@@ -10273,7 +10273,7 @@ return [
 
 // src/Import/Definition.php, row 116
 // src/Import/DetailConfig.php, row 858
-// src/Import/MappingEditor.php, row 901, 918
+// src/Import/MappingEditor.php, row 912, 929
 "Silently" => "",
 
 // src/Import/Definition.php, row 117
@@ -10286,7 +10286,7 @@ return [
 "Where the data come from" => "",
 
 // src/Import/Definition.php, row 155, 187
-// src/Import/DetailPage.php, row 909, 917
+// src/Import/DetailPage.php, row 910, 918
 "Runs" => "Rulări", // ai 2026-10
 
 // src/Import/Definition.php, row 155, 188
@@ -10299,12 +10299,12 @@ return [
 "When a file is uploaded" => "",
 
 // src/Import/Definition.php, row 214
-// src/Import/DetailPage.php, row 800
+// src/Import/DetailPage.php, row 801
 "Upload a file" => "",
 
 // src/Import/Definition.php, row 225
 // src/Import/DetailConfig.php, row 375
-// src/Import/DetailPage.php, row 777
+// src/Import/DetailPage.php, row 778
 "This source is not available." => "",
 
 // src/Import/Definition.php, row 228
@@ -10326,7 +10326,7 @@ return [
 "Change the source in the import detail." => "Modificați sursa în detaliile importului.", // ai 2026-10
 
 // src/Import/Definition.php, row 526
-// src/Import/DetailPage.php, row 1207
+// src/Import/DetailPage.php, row 1208
 "Imports cannot run here: their database tables (object_text, toexecute) do not support transactions (InnoDB)." => "Importurile nu pot rula aici: tabelele lor din baza de date (object_text, toexecute) nu suportă tranzacții (InnoDB).", // ai 2026-10
 
 // src/Import/Definition.php, row 536
@@ -10369,7 +10369,7 @@ return [
 "The import was not saved - it is not an import of this slice." => "Importul nu a fost salvat – nu este un import al acestei secțiuni.", // ai 2026-10
 
 // src/Import/Definition.php, row 588
-// src/Import/DetailPage.php, row 1208
+// src/Import/DetailPage.php, row 1209
 "The import source is not available." => "Sursa importului nu este disponibilă.", // ai 2026-10
 
 // src/Import/Definition.php, row 589
@@ -10382,14 +10382,14 @@ return [
 "The mapping of the import does not fit the slice." => "Maparea importului nu corespunde secțiunii.", // ai 2026-10
 
 // src/Import/Definition.php, row 592
-// src/Import/DetailPage.php, row 1210
+// src/Import/DetailPage.php, row 1211
 "A setting of the import source is not valid." => "O setare a sursei de import nu este validă.", // ai 2026-10
 
 // src/Import/Definition.php, row 592
 "The setting \"%1\" of the import source is not valid." => "Setarea „%1” a sursei de import nu este validă.", // ai 2026-10
 
 // src/Import/Definition.php, row 593
-// src/Import/DetailPage.php, row 1211
+// src/Import/DetailPage.php, row 1212
 "The settings name a slice whose feeding you do not manage." => "Setările indică o secțiune a cărei alimentare nu o administrați.", // ai 2026-10
 
 // src/Import/Definition.php, row 593
@@ -10465,7 +10465,7 @@ return [
 "Renamed at the source" => "Redenumite la sursă", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141, 170
-// src/Import/DetailPage.php, row 983, 1879, 1975
+// src/Import/DetailPage.php, row 984, 1896, 1992
 "Stream" => "Flux", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141
@@ -10482,7 +10482,7 @@ return [
 
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailConfig.php, row 614
-// src/Import/MappingEditor.php, row 590, 911
+// src/Import/MappingEditor.php, row 592, 922
 "Key" => "Cheie", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -10764,7 +10764,7 @@ return [
 "The mapping of the import cannot be read. Reset it from the source." => "Maparea importului nu poate fi citită. Resetați-o din sursă.", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 720
-// src/Import/MappingEditor.php, row 635
+// src/Import/MappingEditor.php, row 638
 "Reset mapping from the source" => "Resetează maparea din sursă", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 722
@@ -10795,7 +10795,7 @@ return [
 "Transformation" => "Transformare", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 838
-// src/Import/MappingEditor.php, row 830
+// src/Import/MappingEditor.php, row 840
 "the field the job parameter names" => "câmpul indicat de parametrul lucrării", // ai 2026-10
 
 // src/Import/DetailConfig.php, row 851
@@ -10807,809 +10807,827 @@ return [
 // src/Import/DetailConfig.php, row 858
 "Yes - no feeding, no notifications, the date of the last edit kept" => "",
 
-// src/Import/DetailPage.php, row 490
+// src/Import/DetailPage.php, row 491
 "The action failed. The log of import failures has its cause." => "Acțiunea a eșuat. Cauza se află în jurnalul erorilor de import.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 555
+// src/Import/DetailPage.php, row 556
 "The source was checked: it works." => "",
 
-// src/Import/DetailPage.php, row 561
+// src/Import/DetailPage.php, row 562
 "The source was checked: it answers, but without columns the mapping takes." => "",
 
-// src/Import/DetailPage.php, row 561
+// src/Import/DetailPage.php, row 562
 "The source was checked: it does not work." => "",
 
-// src/Import/DetailPage.php, row 566
+// src/Import/DetailPage.php, row 567
 "The check of the source was ended before it found out. Check the source again." => "",
 
-// src/Import/DetailPage.php, row 568
+// src/Import/DetailPage.php, row 569
 "The check of the source goes on in the background - it takes more steps. Its result shows on this page once it is done." => "",
 
-// src/Import/DetailPage.php, row 574
+// src/Import/DetailPage.php, row 575
 "The file is uploaded and waits for the import: Dry run and Run on the tab Mapping to fields read it." => "",
 
-// src/Import/DetailPage.php, row 576, 1583
+// src/Import/DetailPage.php, row 577, 1592
 "The file was not checked, so its columns and first rows are not shown. A dry run reads them all the same." => "",
 
-// src/Import/DetailPage.php, row 587
+// src/Import/DetailPage.php, row 588
 "The dry run goes on. The page looks again in a few seconds, until it ends." => "",
 
-// src/Import/DetailPage.php, row 588
+// src/Import/DetailPage.php, row 589
 "The dry run is done: the result for the sample item shows what it would store." => "",
 
-// src/Import/DetailPage.php, row 589
+// src/Import/DetailPage.php, row 590
 "The dry run did not finish. The tab Status and runs says why." => "",
 
-// src/Import/DetailPage.php, row 599
+// src/Import/DetailPage.php, row 600
 "It has %1 rows or more." => "",
 
-// src/Import/DetailPage.php, row 600
+// src/Import/DetailPage.php, row 601
 "Rows: %1." => "",
 
-// src/Import/DetailPage.php, row 637
-// src/Import/UploadPage.php, row 342
+// src/Import/DetailPage.php, row 638
+// src/Import/UploadPage.php, row 348
 "The page looks again in a few seconds, until the run ends." => "Pagina se reîmprospătează la câteva secunde, până se încheie rularea.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 638
+// src/Import/DetailPage.php, row 639
 "The run takes its next step when this page loads again; the tab Status and runs does so by itself." => "",
 
-// src/Import/DetailPage.php, row 639
+// src/Import/DetailPage.php, row 640
 "Follow the run there" => "",
 
-// src/Import/DetailPage.php, row 656
+// src/Import/DetailPage.php, row 657
 "Status and runs" => "",
 
-// src/Import/DetailPage.php, row 656, 1776
+// src/Import/DetailPage.php, row 657, 1791
 "Mapping to fields" => "",
 
-// src/Import/DetailPage.php, row 661
+// src/Import/DetailPage.php, row 662
 "Parts of the import" => "",
 
-// src/Import/DetailPage.php, row 748
+// src/Import/DetailPage.php, row 749
 "This page is out of date – reload it." => "Această pagină este învechită – reîncărcați-o.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 776
+// src/Import/DetailPage.php, row 777
 "Takes the data from %1 and stores them in the slice %2." => "",
 
-// src/Import/DetailPage.php, row 778
+// src/Import/DetailPage.php, row 779
 "It reads a file you upload: every upload is one run, with the mapping saved here." => "",
 
-// src/Import/DetailPage.php, row 779
+// src/Import/DetailPage.php, row 780
 "Every run reads the source again." => "",
 
-// src/Import/DetailPage.php, row 801
+// src/Import/DetailPage.php, row 802
 "The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too." => "",
 
-// src/Import/DetailPage.php, row 808, 1483
+// src/Import/DetailPage.php, row 809, 1492
 "Run changed only" => "Rulează doar modificate", // ai 2026-10
 
-// src/Import/DetailPage.php, row 813, 973, 1484, 1537
+// src/Import/DetailPage.php, row 814, 974, 1493, 1546
 "Check source" => "Verifică sursa", // ai 2026-10
 
-// src/Import/DetailPage.php, row 813
+// src/Import/DetailPage.php, row 814
 "Asks the source whether it works. Stores nothing." => "Întreabă sursa dacă funcționează. Nu salvează nimic.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 816
+// src/Import/DetailPage.php, row 817
 "Reads up to 500 items and shows what it would store. Stores nothing." => "Citește până la 500 de articole și arată ce ar salva. Nu salvează nimic.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 821
+// src/Import/DetailPage.php, row 822
 "Reads the source now and stores its items as the mapping says." => "",
 
-// src/Import/DetailPage.php, row 824
+// src/Import/DetailPage.php, row 825
 "Skips the streams the source says did not change." => "Omite fluxurile care, potrivit sursei, nu s-au modificat.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 829
+// src/Import/DetailPage.php, row 830
 "More ways to run: one stream, recording the state of the source" => "",
 
-// src/Import/DetailPage.php, row 830
+// src/Import/DetailPage.php, row 831
 "More ways to run: changed only, the first items only, recording the state of the source" => "",
 
-// src/Import/DetailPage.php, row 832
+// src/Import/DetailPage.php, row 833
 "Imports only when the source changed since the last import." => "",
 
-// src/Import/DetailPage.php, row 836
+// src/Import/DetailPage.php, row 837
 // src/Manageraction/Plannedtask_Runnow.php, row 20, 27
 "Run now" => "Rulează acum", // ai 2026-10
 
-// src/Import/DetailPage.php, row 846
+// src/Import/DetailPage.php, row 847
 // src/Optimize/CheckImports.php, row 225
 "When it runs" => "",
 
-// src/Import/DetailPage.php, row 847
+// src/Import/DetailPage.php, row 848
 "By hand" => "",
 
-// src/Import/DetailPage.php, row 847
+// src/Import/DetailPage.php, row 848
 "By the button Run, here or in the list of imports." => "",
 
-// src/Import/DetailPage.php, row 848
+// src/Import/DetailPage.php, row 849
 "On a schedule" => "",
 
-// src/Import/DetailPage.php, row 858
+// src/Import/DetailPage.php, row 859
 "not among the last %1 runs" => "",
 
-// src/Import/DetailPage.php, row 861
+// src/Import/DetailPage.php, row 862
 "What it would store" => "",
 
-// src/Import/DetailPage.php, row 868
+// src/Import/DetailPage.php, row 869
 "Last time" => "",
 
-// src/Import/DetailPage.php, row 882, 1722
+// src/Import/DetailPage.php, row 883, 1735
 "At most (items)" => "Cel mult (articole)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 884
+// src/Import/DetailPage.php, row 885
 "Dry run of the first items" => "",
 
-// src/Import/DetailPage.php, row 885
+// src/Import/DetailPage.php, row 886
 "Run the first items" => "",
 
-// src/Import/DetailPage.php, row 886
+// src/Import/DetailPage.php, row 887
 "Takes only the first items of the source - to try the import on a few." => "",
 
-// src/Import/DetailPage.php, row 909
+// src/Import/DetailPage.php, row 910
 // src/Import/RunView.php, row 198
 "No run yet." => "Încă nicio rulare.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 914
+// src/Import/DetailPage.php, row 915
 "Older runs (%1)" => "",
 
-// src/Import/DetailPage.php, row 915
+// src/Import/DetailPage.php, row 916
 "A run is one start of the import - also a dry run or a check of the source, which store nothing. Newest first, the last %1." => "",
 
-// src/Import/DetailPage.php, row 925
+// src/Import/DetailPage.php, row 926
 "What ran" => "",
 
-// src/Import/DetailPage.php, row 925, 1330
+// src/Import/DetailPage.php, row 926, 1339
 "Took" => "Durată", // ai 2026-10
 
-// src/Import/DetailPage.php, row 925, 1324
+// src/Import/DetailPage.php, row 926, 1333
 "Read" => "Citite", // ai 2026-10
 
-// src/Import/DetailPage.php, row 925, 1324, 1938
+// src/Import/DetailPage.php, row 926, 1333, 1955
 "New items" => "",
 
-// src/Import/DetailPage.php, row 925, 1324
+// src/Import/DetailPage.php, row 926, 1333
 "Filtered out" => "Filtrate", // ai 2026-10
 
-// src/Import/DetailPage.php, row 925, 1324
+// src/Import/DetailPage.php, row 926, 1333
 "Item errors" => "Erori articole", // ai 2026-10
 
-// src/Import/DetailPage.php, row 941
+// src/Import/DetailPage.php, row 942
 "working %1" => "din care lucru %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 947
+// src/Import/DetailPage.php, row 948
 "The run is stopped; decide about it above, in \"The stopped run\"." => "",
 
-// src/Import/DetailPage.php, row 972
+// src/Import/DetailPage.php, row 973
 "The stored state of the streams cannot be read." => "Starea salvată a fluxurilor nu poate fi citită.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 973
+// src/Import/DetailPage.php, row 974
 "No stream has been imported or checked yet. %1 or %2 fills this list." => "",
 
-// src/Import/DetailPage.php, row 974, 1003
+// src/Import/DetailPage.php, row 975, 1004
 "Streams" => "Fluxuri", // ai 2026-10
 
-// src/Import/DetailPage.php, row 983
+// src/Import/DetailPage.php, row 984
 "Records" => "Înregistrări", // ai 2026-10
 
-// src/Import/DetailPage.php, row 983
+// src/Import/DetailPage.php, row 984
 "Last recorded" => "Ultima înregistrare", // ai 2026-10
 
-// src/Import/DetailPage.php, row 983
+// src/Import/DetailPage.php, row 984
 "Source checked" => "Sursă verificată", // ai 2026-10
 
-// src/Import/DetailPage.php, row 983
+// src/Import/DetailPage.php, row 984
 "Data version" => "Versiune date", // ai 2026-10
 
-// src/Import/DetailPage.php, row 984
+// src/Import/DetailPage.php, row 985
 "A stream is a part of the source that is imported and watched on its own." => "",
 
-// src/Import/DetailPage.php, row 997
+// src/Import/DetailPage.php, row 998
 "by the run started %1" => "de rularea pornită la %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1002
+// src/Import/DetailPage.php, row 1003
 "Pages of the streams" => "Paginile fluxurilor", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1035
+// src/Import/DetailPage.php, row 1036
 "Page %1 of %2" => "Pagina %1 din %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1157
+// src/Import/DetailPage.php, row 1158
 "The run is queued. It goes on in the background; reload the page to see how far it got." => "Rularea a fost pusă în coadă. Continuă în fundal; reîncărcați pagina pentru a vedea cât a avansat.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1158
+// src/Import/DetailPage.php, row 1159
 "The run goes on - its next step is queued." => "Rularea continuă – următorul ei pas este în coadă.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1159
+// src/Import/DetailPage.php, row 1160
 "The run is ended. What it imported stays." => "Rularea a fost încheiată. Ce a importat rămâne.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1161
+// src/Import/DetailPage.php, row 1162
 "No such action." => "Nu există o astfel de acțiune.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1162
+// src/Import/DetailPage.php, row 1163
 "Choose a stream of the source." => "Alegeți un flux al sursei.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1163
+// src/Import/DetailPage.php, row 1164
 "At most (items) takes a whole number greater than 0, or nothing for all items (500 in a dry run)." => "„Cel mult (articole)” acceptă un număr întreg mai mare decât 0 sau nimic pentru toate articolele (500 la o rulare de probă).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1164, 1171
-// src/Import/UploadPage.php, row 215
+// src/Import/DetailPage.php, row 1165, 1172
+// src/Import/UploadPage.php, row 221
 "Not started." => "Nu a pornit.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1166
+// src/Import/DetailPage.php, row 1167
 "Its last step may still be working. Try again in a few minutes." => "Ultimul ei pas poate fi încă în lucru. Încercați din nou peste câteva minute.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1167
+// src/Import/DetailPage.php, row 1168
 "This import no longer exists in this slice." => "Acest import nu mai există în această secțiune.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1169
+// src/Import/DetailPage.php, row 1170
 "The run is finished already." => "Rularea este deja terminată.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1172
+// src/Import/DetailPage.php, row 1173
 "The file was not uploaded." => "",
 
-// src/Import/DetailPage.php, row 1186
+// src/Import/DetailPage.php, row 1187
 "The last run stopped by an error. Continue it or End it first." => "Ultima rulare s-a oprit din cauza unei erori. Mai întâi alegeți pentru ea „Continuă” sau „Încheie”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1187
+// src/Import/DetailPage.php, row 1188
 "The last run stopped by an error. The next upload replaces it once its last step has finished." => "Ultima rulare s-a oprit din cauza unei erori. Următoarea încărcare o înlocuiește după ce se încheie ultimul ei pas.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1188
+// src/Import/DetailPage.php, row 1189
 "The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Ultima rulare s-a oprit din cauza unei erori. Mai întâi alegeți pentru ea „Continuă” sau „Încheie”. O pornire planificată o încheie singură; o pornire manuală nu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1191
+// src/Import/DetailPage.php, row 1192
 "No step has worked on the last run for a long time. Continue it or End it first." => "De mult timp niciun pas nu a lucrat la ultima rulare. Mai întâi alegeți pentru ea „Continuă” sau „Încheie”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1192
+// src/Import/DetailPage.php, row 1193
 "No step has worked on the last run for a long time. The next upload replaces it once its last step has finished." => "De mult timp niciun pas nu a mai lucrat la ultima rulare. Următoarea încărcare o înlocuiește după ce se încheie ultimul ei pas.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1193
+// src/Import/DetailPage.php, row 1194
 "No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "De mult timp niciun pas nu a lucrat la ultima rulare. Mai întâi alegeți pentru ea „Continuă” sau „Încheie”. O pornire planificată o încheie singură; o pornire manuală nu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1195
+// src/Import/DetailPage.php, row 1196
 "The last step of the previous run is still finishing. Try again in a few minutes." => "Ultimul pas al rulării anterioare încă se finalizează. Încercați din nou peste câteva minute.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1196
+// src/Import/DetailPage.php, row 1197
 "Its next step is already on its way." => "Următorul ei pas este deja pe drum.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1197
+// src/Import/DetailPage.php, row 1198
 "The last run is still running." => "Ultima rulare încă rulează.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1206
+// src/Import/DetailPage.php, row 1207
 "Only a user who manages the feeding of the slice may run its imports." => "Importurile secțiunii le poate rula doar un utilizator care administrează alimentarea ei.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1209
+// src/Import/DetailPage.php, row 1210
 "The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "Definiția importului nu poate fi folosită – maparea ei nu se potrivește cu secțiunea sau nu poate fi citită (DEFINITION).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1212
+// src/Import/DetailPage.php, row 1213
 "The source has no such stream now." => "Sursa nu are acum un astfel de flux.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1213
+// src/Import/DetailPage.php, row 1214
 "The code of the import source failed (SOURCE). The log of import failures has its class and line." => "Codul sursei de import a eșuat (SOURCE). Clasa și linia se află în jurnalul erorilor de import.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1214
+// src/Import/DetailPage.php, row 1215
 "The first row of the file lacks columns the mapping needs." => "Primului rând al fișierului îi lipsesc coloane de care are nevoie maparea.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1215
+// src/Import/DetailPage.php, row 1216
 "The source did not accept the key." => "Sursa nu a acceptat cheia.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1216
+// src/Import/DetailPage.php, row 1217
 "The key of the source is damaged in the configuration." => "Cheia sursei este deteriorată în configurație.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1217
+// src/Import/DetailPage.php, row 1218
 "The source could not be reached." => "Sursa nu a putut fi contactată.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1218
+// src/Import/DetailPage.php, row 1219
 "The database did not store the imported items; the source is not at fault." => "Baza de date nu a stocat articolele importate; sursa nu este de vină.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1219
+// src/Import/DetailPage.php, row 1220
 "The run is finished; it cannot go on." => "Rularea este terminată; nu poate continua.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1220
+// src/Import/DetailPage.php, row 1221
 "The import runs only by hand, so a planned task does not start it." => "Importul rulează doar manual, deci o sarcină planificată nu îl pornește.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1221
+// src/Import/DetailPage.php, row 1222
 "This import uses API keys, so only a superadmin may do this." => "Acest import folosește chei API, de aceea doar un superadministrator poate face acest lucru.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1225
+// src/Import/DetailPage.php, row 1226
 "The import source cannot tell whether its data changed, so there is no state of it to record." => "",
 
-// src/Import/DetailPage.php, row 1226
+// src/Import/DetailPage.php, row 1227
 "This import reads an uploaded file, so it starts only when a file is uploaded." => "Acest import citește un fișier încărcat, deci pornește doar când se încarcă un fișier.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1227
+// src/Import/DetailPage.php, row 1228
 "This import does not read an uploaded file." => "Acest import nu citește un fișier încărcat.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1228
-"The file or the pasted text did not arrive whole, is empty or is too large. Send one of the two, not both." => "",
-
 // src/Import/DetailPage.php, row 1229
-"The uploaded file of the run is missing." => "Lipsește fișierul încărcat al rulării.", // ai 2026-12
+"The file or the pasted text did not arrive whole or is empty." => "",
 
 // src/Import/DetailPage.php, row 1230
-"The uploaded file is not in the format this import reads." => "Fișierul încărcat nu este în formatul pe care îl citește acest import.", // ai 2026-12
+"The uploaded file of the run is missing." => "Lipsește fișierul încărcat al rulării.", // ai 2026-12
 
 // src/Import/DetailPage.php, row 1231
+"The uploaded file is not in the format this import reads." => "Fișierul încărcat nu este în formatul pe care îl citește acest import.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1232
 "The import source refused: %1" => "Sursa de import a refuzat: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1240
+// src/Import/DetailPage.php, row 1241
 "Uploading a file needs the permission to edit all items of the slice." => "",
 
-// src/Import/DetailPage.php, row 1241
+// src/Import/DetailPage.php, row 1242
 "No file waits for the import. Upload one on the tab Source." => "",
 
-// src/Import/DetailPage.php, row 1253
+// src/Import/DetailPage.php, row 1255
+"Send a file or the pasted text, not both." => "",
+
+// src/Import/DetailPage.php, row 1256
+"The file or the pasted text is too large: the import takes at most %1." => "",
+
+// src/Import/DetailPage.php, row 1262
 "The source did not answer with the data." => "Sursa nu a răspuns cu datele.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1254
+// src/Import/DetailPage.php, row 1263
 "The request to the source failed." => "Cererea către sursă a eșuat.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1255
+// src/Import/DetailPage.php, row 1264
 "The source is not available now." => "Sursa nu este disponibilă acum.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1274
+// src/Import/DetailPage.php, row 1283
 // src/Import/RunView.php, row 378
 "Last import: %1" => "Ultimul import: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1284
+// src/Import/DetailPage.php, row 1293
 "Decide about the run" => "",
 
-// src/Import/DetailPage.php, row 1304
+// src/Import/DetailPage.php, row 1313
 "First item error:" => "Prima eroare de articol:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1350
+// src/Import/DetailPage.php, row 1359
 "Started %1." => "",
 
-// src/Import/DetailPage.php, row 1354
+// src/Import/DetailPage.php, row 1363
 "Streams done: %1 of %2." => "Fluxuri terminate: %1 din %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1357
+// src/Import/DetailPage.php, row 1366
 "Now at: %1." => "Se procesează acum: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1360
+// src/Import/DetailPage.php, row 1369
 "Last progress: %1." => "Ultimul progres: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1366
+// src/Import/DetailPage.php, row 1375
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php)." => "",
 
-// src/Import/DetailPage.php, row 1367
+// src/Import/DetailPage.php, row 1376
 "A step is working now." => "Un pas lucrează acum.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1369
+// src/Import/DetailPage.php, row 1378
 "Waiting to try again at %1 after 1 failed try." => "Așteaptă o nouă încercare la %1 după 1 încercare eșuată.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1370
+// src/Import/DetailPage.php, row 1379
 "Waiting to try again at %1 after %2 failed tries." => "Așteaptă o nouă încercare la %1 după încercări eșuate: %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1371
+// src/Import/DetailPage.php, row 1380
 "Waiting to try again at %1." => "Așteaptă o nouă încercare la %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1373, 1759
+// src/Import/DetailPage.php, row 1382, 1772
 "Its last step may still be working." => "Ultimul ei pas poate fi încă în lucru.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1374
+// src/Import/DetailPage.php, row 1383
 "Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once." => "Ultimul ei pas s-a oprit fără să se termine. Coada de sarcini îl încearcă din nou în cel mult %1 min.; „Încearcă acum” o face imediat.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1380
+// src/Import/DetailPage.php, row 1389
 "Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "Nimic altceva din fișierul încărcat nu se mai importă până nu interveniți; următoarea încărcare înlocuiește această rulare.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1381
+// src/Import/DetailPage.php, row 1390
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Nu se mai importă nimic până când nu interveniți sau până când o sarcină planificată pornește din nou importul (ceea ce încheie această rulare).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1383
+// src/Import/DetailPage.php, row 1392
 "The stopped run: decide what to do" => "",
 
-// src/Import/DetailPage.php, row 1383
+// src/Import/DetailPage.php, row 1392
 "The run in progress" => "",
 
-// src/Import/DetailPage.php, row 1390
+// src/Import/DetailPage.php, row 1399
 "Its next step waits in the task queue until %1." => "Următorul ei pas așteaptă în coada de sarcini până la %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1390
+// src/Import/DetailPage.php, row 1399
 "Its next step waits in the task queue." => "Următorul ei pas așteaptă în coada de sarcini.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1408
+// src/Import/DetailPage.php, row 1417
 // src/Optimize/CheckSecurityProtections.php, row 82
 // src/Security/Settings.php, row 28
 "Switched off" => "Dezactivată", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1408
+// src/Import/DetailPage.php, row 1417
 "Planned tasks do not start the import now. By hand it starts as before." => "",
 
-// src/Import/DetailPage.php, row 1414
+// src/Import/DetailPage.php, row 1423
 "Not planned" => "Neplanificat", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1415
+// src/Import/DetailPage.php, row 1424
 "A planned task calls it, but none has a time to start it." => "O sarcină planificată îl apelează, dar niciuna nu are setată o oră de pornire.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1416
+// src/Import/DetailPage.php, row 1425
 "It runs only when you start it. To run it on a schedule, add a planned task." => "Rulează doar când îl porniți. Pentru a-l rula după un program, adăugați o sarcină planificată.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1427
+// src/Import/DetailPage.php, row 1436
 "Written by hand, a planned task starts it with %1." => "Scrisă manual, o sarcină planificată îl pornește cu %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1438
+// src/Import/DetailPage.php, row 1447
 "Planned tasks need the Forms permission" => "„Sarcini planificate” necesită dreptul „Formulare”", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1442
+// src/Import/DetailPage.php, row 1451
 "Planned tasks: %1" => "Sarcini planificate: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1443
+// src/Import/DetailPage.php, row 1452
 "Planned tasks: %1, next %2" => "Sarcini planificate: %1, următoarea %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1445, 1460
+// src/Import/DetailPage.php, row 1454, 1469
 "Schedule" => "Planificare", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1448
+// src/Import/DetailPage.php, row 1457
 "(does not start it now)" => "(acum nu îl pornește)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1455
+// src/Import/DetailPage.php, row 1464
 "next %1" => "următoarea %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1455
+// src/Import/DetailPage.php, row 1464
 "no time set" => "fără oră setată", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1456
+// src/Import/DetailPage.php, row 1465
 "save the task again to let it start the import" => "salvați din nou sarcina pentru ca ea să poată porni importul", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1457
+// src/Import/DetailPage.php, row 1466
 "queued" => "în coadă", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1457
+// src/Import/DetailPage.php, row 1466
 "not queued" => "nu este în coadă", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1475
+// src/Import/DetailPage.php, row 1484
 "Import %1" => "Import %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1485
+// src/Import/DetailPage.php, row 1494
 "mode set by an expression" => "mod setat printr-o expresie", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1485
+// src/Import/DetailPage.php, row 1494
 "unknown mode %1" => "mod necunoscut %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1505
+// src/Import/DetailPage.php, row 1514
 "Passed" => "Reușit", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1505
+// src/Import/DetailPage.php, row 1514
 // src/Mailbulk/StatsView.php, row 120
 "Failed" => "Eșuat", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1513
+// src/Import/DetailPage.php, row 1522
 "The stored result cannot be read." => "Rezultatul salvat nu poate fi citit.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1513
+// src/Import/DetailPage.php, row 1522
 "Never checked" => "Niciodată verificat", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1555, 1592
+// src/Import/DetailPage.php, row 1564, 1601
 "Its columns and first rows:" => "",
 
-// src/Import/DetailPage.php, row 1556, 1593
+// src/Import/DetailPage.php, row 1565, 1602
 "Go on to the mapping to fields" => "",
 
-// src/Import/DetailPage.php, row 1560
+// src/Import/DetailPage.php, row 1569
 "What the source gives" => "",
 
-// src/Import/DetailPage.php, row 1568
+// src/Import/DetailPage.php, row 1577
 "The file to import" => "",
 
-// src/Import/DetailPage.php, row 1572
+// src/Import/DetailPage.php, row 1581
 "Upload and check" => "",
 
-// src/Import/DetailPage.php, row 1577
+// src/Import/DetailPage.php, row 1586
 "Upload the file or paste its content. It is checked at once and waits for the import: its columns and first rows show here, and Dry run and Run on the tab Mapping to fields read it." => "",
 
-// src/Import/DetailPage.php, row 1580
+// src/Import/DetailPage.php, row 1589
 "Uploaded" => "",
 
-// src/Import/DetailPage.php, row 1584
+// src/Import/DetailPage.php, row 1593
 "The check of the file goes on. Reload the page to see its columns and first rows." => "",
 
-// src/Import/DetailPage.php, row 1595
+// src/Import/DetailPage.php, row 1604
 "Upload another file" => "",
 
-// src/Import/DetailPage.php, row 1613
+// src/Import/DetailPage.php, row 1623
 "%1 bytes" => "",
 
-// src/Import/DetailPage.php, row 1613
+// src/Import/DetailPage.php, row 1624
 "%1 kB" => "",
 
-// src/Import/DetailPage.php, row 1626
+// src/Import/DetailPage.php, row 1625
+"%1 MB" => "",
+
+// src/Import/DetailPage.php, row 1639
 "Row %1" => "",
 
-// src/Import/DetailPage.php, row 1637
-// src/Import/MappingEditor.php, row 741, 1050
+// src/Import/DetailPage.php, row 1650
+// src/Import/MappingEditor.php, row 751, 1061
 // src/Optimize/CentralTokenColumn.php, row 67
 // src/Optimize/ViewListingColumns.php, row 81
 "Column" => "Coloană", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1638
+// src/Import/DetailPage.php, row 1651
 "And %1 more columns the sample does not show." => "",
 
-// src/Import/DetailPage.php, row 1650
+// src/Import/DetailPage.php, row 1663
 "The mapping of the import cannot be read; no run starts until it is set again." => "Maparea importului nu poate fi citită; nicio rulare nu pornește până când nu este setată din nou.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1658
+// src/Import/DetailPage.php, row 1671
 "The mapping does not fit the slice; no import starts until it is fixed:" => "",
 
-// src/Import/DetailPage.php, row 1675
+// src/Import/DetailPage.php, row 1688
 "The source is not set up yet." => "Sursa nu este încă configurată.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1681
+// src/Import/DetailPage.php, row 1694
 "The mapping has no key yet - tick \"Key\" at one field at least and save." => "",
 
-// src/Import/DetailPage.php, row 1682
+// src/Import/DetailPage.php, row 1695
 "The mapping has no key yet - tick \"Key\" at one field at least, on the tab Mapping to fields." => "",
 
-// src/Import/DetailPage.php, row 1717
+// src/Import/DetailPage.php, row 1730
 "No stream is known yet - run the import or check the source first." => "Încă nu se cunoaște niciun flux – mai întâi rulați importul sau verificați sursa.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1721
+// src/Import/DetailPage.php, row 1734
 "One stream" => "Un flux", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1724
+// src/Import/DetailPage.php, row 1737
 "Dry run of the stream" => "Rulare de probă a fluxului", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1725
+// src/Import/DetailPage.php, row 1738
 "Run the stream" => "Rulează fluxul", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1738
+// src/Import/DetailPage.php, row 1751
 "Record the state the source has now, as if it were imported? What does not change afterwards will not be imported." => "",
 
-// src/Import/DetailPage.php, row 1739
+// src/Import/DetailPage.php, row 1752
 "Record the current state of the source" => "Înregistrează starea actuală a sursei", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1741
+// src/Import/DetailPage.php, row 1754
 "Saves the state the source has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "",
 
-// src/Import/DetailPage.php, row 1758
+// src/Import/DetailPage.php, row 1771
 "Its step is working now." => "Pasul ei lucrează acum.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1763
+// src/Import/DetailPage.php, row 1776
 "Try now" => "Încearcă acum", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1767
+// src/Import/DetailPage.php, row 1780
 "Tries the step that failed again at once, without waiting." => "",
 
-// src/Import/DetailPage.php, row 1768
+// src/Import/DetailPage.php, row 1781
 "Continue goes on from where the run stopped - use it once the cause is fixed." => "",
 
-// src/Import/DetailPage.php, row 1770
+// src/Import/DetailPage.php, row 1783
 "End stops the run for good. What it imported stays; the next run starts from the beginning." => "",
 
-// src/Import/DetailPage.php, row 1772
+// src/Import/DetailPage.php, row 1786
 "Was the file wrong?" => "",
 
-// src/Import/DetailPage.php, row 1772
+// src/Import/DetailPage.php, row 1787
+"Upload a file with these columns - it replaces this run." => "",
+
+// src/Import/DetailPage.php, row 1788
 "Fix it at the address of the source and press Continue. The import goes on from where it stopped." => "",
 
-// src/Import/DetailPage.php, row 1775
+// src/Import/DetailPage.php, row 1792
 "Are the columns named wrongly here?" => "",
 
-// src/Import/DetailPage.php, row 1775
+// src/Import/DetailPage.php, row 1793
+"End the run, correct them on the tab %1 and upload the file again. What was imported stays." => "",
+
+// src/Import/DetailPage.php, row 1794
 "End the run, correct them on the tab %1 and run the import again. What was imported stays." => "",
 
-// src/Import/DetailPage.php, row 1782
+// src/Import/DetailPage.php, row 1799
 "End the run for good? What it imported stays; the next run starts from the beginning." => "Încheiați definitiv rularea? Ce a importat rămâne; următoarea rulare începe de la început.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1878
+// src/Import/DetailPage.php, row 1895
 "The first item errors (%1)" => "Primele erori de articol (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1879, 1975
+// src/Import/DetailPage.php, row 1896, 1992
 "Job" => "Lucrare", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1896, 1927
+// src/Import/DetailPage.php, row 1913, 1944
 "Items of the run (%1)" => "",
 
-// src/Import/DetailPage.php, row 1916
+// src/Import/DetailPage.php, row 1933
 "The list is taken from the log of item changes, which keeps them %1 days, and only for a slice that keeps the history of its items." => "",
 
-// src/Import/DetailPage.php, row 1918
+// src/Import/DetailPage.php, row 1935
 "The slice keeps no history of its items, so the items of a run cannot be listed - only counted." => "",
 
-// src/Import/DetailPage.php, row 1920
+// src/Import/DetailPage.php, row 1937
 "The log keeps the items of a run %1 days; this run is older." => "",
 
-// src/Import/DetailPage.php, row 1924
+// src/Import/DetailPage.php, row 1941
 "The log names no item of this run, so they cannot be listed - only counted. Runs of an older version did not mark their items there." => "",
 
-// src/Import/DetailPage.php, row 1952
+// src/Import/DetailPage.php, row 1969
 "None of them can be listed now: deleted, moved to another slice, or not to be read." => "",
 
-// src/Import/DetailPage.php, row 1954
+// src/Import/DetailPage.php, row 1971
 "There are more; the list shows the first %1 of each." => "",
 
-// src/Import/DetailPage.php, row 1965
+// src/Import/DetailPage.php, row 1982
 "Skipped - the key came out empty (%1)" => "Omise – cheia a ieșit goală (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1975
+// src/Import/DetailPage.php, row 1992
 "Source value" => "Valoare din sursă", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1985
+// src/Import/DetailPage.php, row 2002
 "The filter kept no item of 1 job." => "Filtrul nu a păstrat niciun articol din 1 lucrare.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1985
+// src/Import/DetailPage.php, row 2002
 "The filter kept no item of %1 jobs." => "Lucrări din care filtrul nu a păstrat niciun articol: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1986
+// src/Import/DetailPage.php, row 2003
 "If those items should be imported, check the filter in Mapping." => "Dacă acele articole trebuie importate, verificați filtrul din „Mapare”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1995
+// src/Import/DetailPage.php, row 2012
 "The source went round in 1 stream; the rest of it was skipped." => "Sursa s-a ciclat într-un flux; restul lui a fost omis.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1995
+// src/Import/DetailPage.php, row 2012
 "The source went round in %1 streams; the rest of each was skipped." => "Sursa s-a ciclat în fluxuri: %1; restul fiecăruia a fost omis.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1996
+// src/Import/DetailPage.php, row 2013
 "The source pages wrongly or changed its paging; check the source, then run the import again." => "Sursa paginează greșit sau și-a schimbat paginarea; verificați sursa, apoi rulați din nou importul.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2011
+// src/Import/DetailPage.php, row 2028
 "Remarks of the source (%1)" => "Observațiile sursei (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2020
+// src/Import/DetailPage.php, row 2037
 "Remark" => "Observație", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2030
+// src/Import/DetailPage.php, row 2045
+"The file is not in UTF-8; it was read as %1." => "",
+
+// src/Import/DetailPage.php, row 2054
 "The dry run found no item to store." => "Rularea de probă nu a găsit niciun articol de salvat.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2042
+// src/Import/DetailPage.php, row 2066
 "Item %1" => "",
 
-// src/Import/DetailPage.php, row 2058
+// src/Import/DetailPage.php, row 2082
 "1 more field would stay empty." => "",
 
-// src/Import/DetailPage.php, row 2059
+// src/Import/DetailPage.php, row 2083
 "%1 more fields would stay empty." => "",
 
-// src/Import/DetailPage.php, row 2061
+// src/Import/DetailPage.php, row 2085
 "What the dry run would store - the first %1 items" => "Ce ar salva rularea de probă – primele articole (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2083
+// src/Import/DetailPage.php, row 2107
 "Last try failed:" => "Ultima încercare a eșuat:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2083
+// src/Import/DetailPage.php, row 2107
 "Error:" => "Eroare:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2084
+// src/Import/DetailPage.php, row 2108
 "At: %1" => "Loc: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2086
+// src/Import/DetailPage.php, row 2110
 "What to do:" => "Ce trebuie făcut:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2101
+// src/Import/DetailPage.php, row 2125
 "Check the address of the source in its settings, then start again." => "",
 
-// src/Import/DetailPage.php, row 2102
+// src/Import/DetailPage.php, row 2126
 "Check the address of the source in its settings. If it is right, Continue the run later; if not, correct it - the save ends this run - and start again." => "",
 
-// src/Import/DetailPage.php, row 2106
+// src/Import/DetailPage.php, row 2130
 "If the file was wrong, fix it. If the columns are named wrongly here, correct them in Mapping." => "",
 
-// src/Import/DetailPage.php, row 2107
+// src/Import/DetailPage.php, row 2131
 "The source could not be reached. Check its address in the settings; if it is right, try again later." => "",
 
-// src/Import/DetailPage.php, row 2108
+// src/Import/DetailPage.php, row 2132
 "Look the failure up in the log of import failures." => "",
 
-// src/Import/DetailPage.php, row 2117
+// src/Import/DetailPage.php, row 2141
 "If the file was wrong, fix it and Continue. If the columns are named wrongly here, End the run, correct them in Mapping, and run the import again." => "",
 
-// src/Import/DetailPage.php, row 2118
+// src/Import/DetailPage.php, row 2142
 "Check the key of the source in its settings, then run Check source." => "Verificați cheia sursei în setările ei, apoi rulați „Verifică sursa”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2119
+// src/Import/DetailPage.php, row 2143
 "Enter the key of the source again in its settings, then run Check source." => "Introduceți din nou cheia sursei în setările ei, apoi rulați „Verifică sursa”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2120
+// src/Import/DetailPage.php, row 2144
 "The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "Sursa nu a putut fi contactată. Verificați-i adresa în setări; dacă este corectă, alegeți mai târziu „Continuă” pentru rulare.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2121
+// src/Import/DetailPage.php, row 2145
 "Correct the settings of the source, then run Check source." => "Corectați setările sursei, apoi rulați „Verifică sursa”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2122
+// src/Import/DetailPage.php, row 2146
 "Choose a stream the source still has, then start the import again." => "Alegeți un flux pe care sursa încă îl are, apoi porniți din nou importul.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2123
+// src/Import/DetailPage.php, row 2147
 "Check that every mapped field exists in the slice, then start the import again." => "Verificați că fiecare câmp mapat există în secțiune, apoi porniți din nou importul.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2124
+// src/Import/DetailPage.php, row 2148
 "Look the failure up in the log of import failures, then Continue or End the run." => "Căutați eroarea în jurnalul erorilor de import, apoi alegeți pentru rulare „Continuă” sau „Încheie”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2125
+// src/Import/DetailPage.php, row 2149
 "Upload the file again in the right format; the next upload replaces this run." => "Încărcați din nou fișierul în formatul corect; următoarea încărcare înlocuiește această rulare.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 2126
+// src/Import/DetailPage.php, row 2150
 "Continue the run later; if the database keeps refusing, tell its administrator." => "Continuați rularea mai târziu; dacă baza de date refuză în continuare, anunțați administratorul ei.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 2139
+// src/Import/DetailPage.php, row 2163
 "Source check" => "",
 
-// src/Import/DetailPage.php, row 2140
+// src/Import/DetailPage.php, row 2164
 "Recording the state of the source" => "",
 
-// src/Import/DetailPage.php, row 2146
+// src/Import/DetailPage.php, row 2170
 "one stream: %1" => "un flux: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 2147
+// src/Import/DetailPage.php, row 2171
 "%1 streams" => "fluxuri: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2183
+// src/Import/DetailPage.php, row 2207
 "Baseline only" => "Doar starea înregistrată", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2183
+// src/Import/DetailPage.php, row 2207
 "Nothing imported yet. Run changed only takes what changes after this." => "Încă nimic importat. „Rulează doar modificate” preia ce se modifică de acum înainte.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2191, 2192
+// src/Import/DetailPage.php, row 2215, 2216
 "Imported with item errors" => "Importat cu erori de articol", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2191
+// src/Import/DetailPage.php, row 2215
 "1 item error in the run that imported it - see Runs." => "1 eroare de articol în rularea care l-a importat – vezi „Rulări”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2192
+// src/Import/DetailPage.php, row 2216
 "%1 item errors in the run that imported it - see Runs." => "Erori de articol (%1) în rularea care l-a importat – vezi „Rulări”.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2194
+// src/Import/DetailPage.php, row 2218
 "Imported" => "Importat", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2194
+// src/Import/DetailPage.php, row 2218
 "The source was asked again after the import." => "Sursa a fost interogată din nou după import.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2194
+// src/Import/DetailPage.php, row 2218
 "The source has not been asked since." => "De atunci sursa nu a mai fost interogată.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2198
+// src/Import/DetailPage.php, row 2222
 "Checked, not imported yet" => "Verificat, încă neimportat", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2198
+// src/Import/DetailPage.php, row 2222
 "Run imports it; Run changed only too, as it has no version to compare." => "„Rulează” îl importă; și „Rulează doar modificate”, deoarece nu are o versiune de comparat.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2199
+// src/Import/DetailPage.php, row 2223
 "Not seen yet" => "Încă nevăzut", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2199
+// src/Import/DetailPage.php, row 2223
 "No run has imported or checked it." => "Nicio rulare nu l-a importat sau verificat.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2212
+// src/Import/DetailPage.php, row 2236
 // src/Import/RunView.php, row 266
 "%1 read" => "citite: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2213
+// src/Import/DetailPage.php, row 2237
 "%1 new, %2 updated, %3 skipped" => "noi: %1, actualizate: %2, omise: %3", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2214
+// src/Import/DetailPage.php, row 2238
 // src/Import/RunView.php, row 270
 "%1 unchanged" => "neschimbate: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 2215
+// src/Import/DetailPage.php, row 2239
 // src/Import/RunView.php, row 272
 "%1 filtered out" => "filtrate: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2216
+// src/Import/DetailPage.php, row 2240
 "dry run - nothing stored" => "rulare de probă – nimic salvat", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2216
+// src/Import/DetailPage.php, row 2240
 "all streams of the run together" => "toate fluxurile rulării împreună", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2235
+// src/Import/DetailPage.php, row 2259
 "None yet - an import records it" => "Încă niciuna - o înregistrează un import", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2236
+// src/Import/DetailPage.php, row 2260
 "None - the source gives no version" => "Niciuna - sursa nu indică versiunea", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2289
+// src/Import/DetailPage.php, row 2313
 "took %1" => "a durat %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2289
+// src/Import/DetailPage.php, row 2313
 "took %1, working %2" => "a durat %1, din care lucru %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2295
+// src/Import/DetailPage.php, row 2319
 "%1 s" => "%1 s", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2298
+// src/Import/DetailPage.php, row 2322
 "%1 min %2 s" => "%1 min %2 s", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2298, 2300
+// src/Import/DetailPage.php, row 2322, 2324
 // src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "%1 min", // ai 2026-10
 
-// src/Import/DetailPage.php, row 2300
+// src/Import/DetailPage.php, row 2324
 // src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "%1 h", // ai 2026-10
 
@@ -11658,284 +11676,284 @@ return [
 // src/Import/Mapping.php, row 285
 "The mapping has a problem." => "Maparea are o problemă.", // ai 2026-10
 
-// src/Import/MappingEditor.php, row 590
+// src/Import/MappingEditor.php, row 592
 "Field of the slice" => "Câmpul secțiunii", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 590
+// src/Import/MappingEditor.php, row 592
 "Filled with" => "",
 
-// src/Import/MappingEditor.php, row 590
+// src/Import/MappingEditor.php, row 592
 "Result for the sample item" => "",
 
-// src/Import/MappingEditor.php, row 592
+// src/Import/MappingEditor.php, row 594
 "Listed are the fields of the slice the import fills; the others it leaves as they are." => "",
 
-// src/Import/MappingEditor.php, row 594
+// src/Import/MappingEditor.php, row 596
 "The import fills %1 of the %2 fields of the slice; the others it leaves as they are." => "",
 
-// src/Import/MappingEditor.php, row 611, 630
+// src/Import/MappingEditor.php, row 613, 633
 "Save mapping" => "Salvează maparea", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 615
+// src/Import/MappingEditor.php, row 617
 "A tick in \"Key\" marks the fields by which the import knows an item that is already in the slice." => "",
 
-// src/Import/MappingEditor.php, row 616
+// src/Import/MappingEditor.php, row 618
 "Filled in by the names of the columns of the source: %1. Nothing of it is saved yet - check the rows, tick \"Key\" and save." => "",
 
-// src/Import/MappingEditor.php, row 617
+// src/Import/MappingEditor.php, row 619
 "The mapping fills no field of the slice yet. Add one below." => "Maparea nu completează încă niciun câmp al secțiunii. Adăugați unul mai jos.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 620
+// src/Import/MappingEditor.php, row 622
 "Fields the import does not fill (%1)" => "",
 
-// src/Import/MappingEditor.php, row 633
+// src/Import/MappingEditor.php, row 636
 "Save the mapping first." => "",
 
-// src/Import/MappingEditor.php, row 638
+// src/Import/MappingEditor.php, row 641
 "Until it ends a save is refused; the form keeps what you filled in." => "",
 
-// src/Import/MappingEditor.php, row 639
+// src/Import/MappingEditor.php, row 642
 "See it on the tab Status and runs" => "",
 
-// src/Import/MappingEditor.php, row 639
+// src/Import/MappingEditor.php, row 642
 "Resolve it on the tab Status and runs" => "",
 
-// src/Import/MappingEditor.php, row 640
+// src/Import/MappingEditor.php, row 643
 "Dry run and the items of the sample use the saved mapping, and Run waits for it - save the changes first." => "",
 
-// src/Import/MappingEditor.php, row 716, 750
+// src/Import/MappingEditor.php, row 726, 760
 "do not import" => "nu importa", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 716
+// src/Import/MappingEditor.php, row 726
 "column of the source" => "coloana sursei", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 716
+// src/Import/MappingEditor.php, row 726
 "fixed text" => "text fix", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 716
+// src/Import/MappingEditor.php, row 726
 "expression" => "expresie", // ai 2026-06
 
-// src/Import/MappingEditor.php, row 721
+// src/Import/MappingEditor.php, row 731
 "keep as it is" => "păstrează cum este", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 745
+// src/Import/MappingEditor.php, row 755
 "Split by" => "Separat prin", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 745
+// src/Import/MappingEditor.php, row 755
 "For a field of more values: what separates them, such as a comma. Empty = one value." => "",
 
-// src/Import/MappingEditor.php, row 749
+// src/Import/MappingEditor.php, row 759
 "HTML: %1" => "",
 
-// src/Import/MappingEditor.php, row 749
+// src/Import/MappingEditor.php, row 759
 "Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML." => "",
 
-// src/Import/MappingEditor.php, row 751
+// src/Import/MappingEditor.php, row 761
 "the key" => "este cheie", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 751
+// src/Import/MappingEditor.php, row 761
 "not the key" => "nu este cheie", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 752
+// src/Import/MappingEditor.php, row 762
 "What you sent for this row does not fit the saved row, so the form shows the saved one." => "Ce ați trimis pentru acest rând nu se potrivește cu rândul salvat, deci formularul îl arată pe cel salvat.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 754
+// src/Import/MappingEditor.php, row 764
 "From: %1" => "De unde provine valoarea câmpului %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 756
+// src/Import/MappingEditor.php, row 766
 "Key: %1" => "Cheie: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 768
+// src/Import/MappingEditor.php, row 778
 "- choose -" => "",
 
-// src/Import/MappingEditor.php, row 804
+// src/Import/MappingEditor.php, row 814
 "Saved now:" => "Salvat în prezent:", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 813
+// src/Import/MappingEditor.php, row 823
 "Not among the columns the source showed last time. If the source has no such column, the field is emptied." => "",
 
-// src/Import/MappingEditor.php, row 833
+// src/Import/MappingEditor.php, row 843
 "Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them." => "Rânduri pe care acest formular nu le editează. Sunt salvate neschimbate; „Resetează maparea din sursă” le înlocuiește.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 852
+// src/Import/MappingEditor.php, row 863
 "Only insert new items; skip the existing ones" => "Doar inserează articole noi; omite-le pe cele existente", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 852
+// src/Import/MappingEditor.php, row 863
 "Update existing items and insert new ones" => "Actualizează articolele existente și inserează-le pe cele noi", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 852
+// src/Import/MappingEditor.php, row 863
 "Only update existing items" => "Doar actualizează articolele existente", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 855
+// src/Import/MappingEditor.php, row 866
 "Set the fields the import fills" => "",
 
-// src/Import/MappingEditor.php, row 856
+// src/Import/MappingEditor.php, row 867
 "Set the fields the import fills, but keep a stored value where the import has none" => "",
 
-// src/Import/MappingEditor.php, row 857
+// src/Import/MappingEditor.php, row 868
 "Add the values to those the item has" => "",
 
-// src/Import/MappingEditor.php, row 858
+// src/Import/MappingEditor.php, row 869
 "Overwrite the whole item" => "",
 
-// src/Import/MappingEditor.php, row 865
+// src/Import/MappingEditor.php, row 876
 "As the source says" => "Conform sursei", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 865
+// src/Import/MappingEditor.php, row 876
 "As the source says (%1)" => "Conform sursei (%1)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 866
+// src/Import/MappingEditor.php, row 877
 "Only among active items" => "Doar printre articolele active", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 867
+// src/Import/MappingEditor.php, row 878
 "Everywhere but the trash" => "Peste tot, cu excepția coșului de gunoi", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 868
+// src/Import/MappingEditor.php, row 879
 "As stored: %1" => "Cum este salvat: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 883
+// src/Import/MappingEditor.php, row 894
 "Check before storing" => "Verificare înainte de stocare", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 890
+// src/Import/MappingEditor.php, row 901
 "The fields ticked in \"Key\" tell an item that is already in the slice" => "",
 
-// src/Import/MappingEditor.php, row 891
+// src/Import/MappingEditor.php, row 902
 "The id of the item in a column tells it, as in a file exported from the slice" => "",
 
-// src/Import/MappingEditor.php, row 892
+// src/Import/MappingEditor.php, row 903
 "The rows have no key - every row is added as a new item" => "",
 
-// src/Import/MappingEditor.php, row 901
+// src/Import/MappingEditor.php, row 912
 "Not silently" => "",
 
-// src/Import/MappingEditor.php, row 909
+// src/Import/MappingEditor.php, row 920
 "If the file changes while the import runs, some rows may be added twice or left out." => "",
 
-// src/Import/MappingEditor.php, row 912
+// src/Import/MappingEditor.php, row 923
 "The column of the item id" => "",
 
-// src/Import/MappingEditor.php, row 913
+// src/Import/MappingEditor.php, row 924
 "Without a key, every run, a planned one too, adds all the rows again." => "",
 
-// src/Import/MappingEditor.php, row 914
+// src/Import/MappingEditor.php, row 925
 "An item that is already in the slice" => "",
 
-// src/Import/MappingEditor.php, row 915
+// src/Import/MappingEditor.php, row 926
 "How an item that is already in the slice is updated" => "",
 
-// src/Import/MappingEditor.php, row 916
+// src/Import/MappingEditor.php, row 927
 "Overwriting the whole item also clears the fields the import does not fill - not the passwords, and not the bin, dates, counts and author of the item unless the import fills them." => "",
 
-// src/Import/MappingEditor.php, row 917
+// src/Import/MappingEditor.php, row 928
 "Where the import looks for it" => "",
 
-// src/Import/MappingEditor.php, row 919
+// src/Import/MappingEditor.php, row 930
 "Do not feed the items to other slices, send no notifications and run no actions on saving them; the date of the last edit stays" => "",
 
-// src/Import/MappingEditor.php, row 920
+// src/Import/MappingEditor.php, row 931
 "The computed fields are computed and the pages of the site are renewed all the same." => "",
 
-// src/Import/MappingEditor.php, row 922
+// src/Import/MappingEditor.php, row 933
 "Filter, checks and the expression after the import" => "",
 
-// src/Import/MappingEditor.php, row 923
+// src/Import/MappingEditor.php, row 934
 "Leave out the items of the source for which this expression gives nothing or 0" => "Omite articolele sursei pentru care această expresie nu dă nimic sau 0", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 924
+// src/Import/MappingEditor.php, row 935
 "Checks before storing (an expression each; an empty one is dropped)" => "Verificări înainte de stocare (câte o expresie; una goală este eliminată)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 925
+// src/Import/MappingEditor.php, row 936
 "Expression after the import is done" => "",
 
-// src/Import/MappingEditor.php, row 925
+// src/Import/MappingEditor.php, row 936
 "Expression after a stream is imported" => "Expresie după importul unui flux", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 965
+// src/Import/MappingEditor.php, row 976
 // src/Isds/Registry/Page.php, row 626
 "Choose a field" => "Alegeți un câmp", // ai 2026-11
 
-// src/Import/MappingEditor.php, row 969, 970
+// src/Import/MappingEditor.php, row 980, 981
 "Add field" => "Adaugă câmp", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 971
+// src/Import/MappingEditor.php, row 982
 "The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet." => "Secțiunea are multe câmpuri, așa că sunt listate doar cele mapate. Adăugarea unui câmp nu salvează încă nimic.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 1020
+// src/Import/MappingEditor.php, row 1031
 "This import reads an uploaded file, so there is no sample of the source here yet - upload the file on the tab Source. The columns below are those the mapping copies." => "",
 
-// src/Import/MappingEditor.php, row 1021
+// src/Import/MappingEditor.php, row 1032
 "The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "",
 
-// src/Import/MappingEditor.php, row 1034
+// src/Import/MappingEditor.php, row 1045
 "Sample row of the last check of the source" => "",
 
-// src/Import/MappingEditor.php, row 1034
+// src/Import/MappingEditor.php, row 1045
 "Sample item of the newest dry run" => "",
 
-// src/Import/MappingEditor.php, row 1035
+// src/Import/MappingEditor.php, row 1046
 "A dry run shows what the mapping makes of it." => "",
 
-// src/Import/MappingEditor.php, row 1037
+// src/Import/MappingEditor.php, row 1048
 "The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now." => "Maparea sau setările sursei s-au schimbat de la această rulare de probă, așa că rezultatul afișat este cel de atunci. Rulați-o din nou pentru a vedea rezultatul actual.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 1050
+// src/Import/MappingEditor.php, row 1061
 "Column (a click inserts it)" => "",
 
-// src/Import/MappingEditor.php, row 1051
+// src/Import/MappingEditor.php, row 1062
 "Value in the sample" => "",
 
-// src/Import/MappingEditor.php, row 1051
+// src/Import/MappingEditor.php, row 1062
 "Where the mapping stores it" => "",
 
-// src/Import/MappingEditor.php, row 1058
+// src/Import/MappingEditor.php, row 1069
 "(a brace in the name: it cannot be written in an expression)" => "(o acoladă în nume: coloana nu poate fi scrisă într-o expresie)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 1059
+// src/Import/MappingEditor.php, row 1070
 "(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)" => "(numele conține %1, pe care AA îl folosește în expresii: coloana nu poate fi scrisă într-o expresie)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 1062
+// src/Import/MappingEditor.php, row 1073
 "nowhere" => "",
 
-// src/Import/MappingEditor.php, row 1102
+// src/Import/MappingEditor.php, row 1113
 "A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}." => "Un clic pe o coloană o inserează în expresia în care a fost ultima dată cursorul. Valoarea unei coloane este text: nu o transmiteți comenzilor care citesc textul din nou ca șablon, cum ar fi {expand:...} sau parametrii lui {view...}.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 1109
+// src/Import/MappingEditor.php, row 1120
 "It would be stored." => "Ar fi stocat.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 1110
+// src/Import/MappingEditor.php, row 1121
 "It would stay unchanged: the stored item holds the same." => "Ar rămâne neschimbat: articolul stocat conține același lucru.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 1111
+// src/Import/MappingEditor.php, row 1122
 "It would be skipped by the store mode." => "Ar fi omis din cauza modului de stocare.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 1112
+// src/Import/MappingEditor.php, row 1123
 "It would be skipped: its key came out empty." => "Ar fi omis: cheia sa a rezultat goală.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 1113
+// src/Import/MappingEditor.php, row 1124
 "It would not be stored: it failed a check before storing." => "Nu ar fi stocat: nu a trecut o verificare înainte de stocare.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 1114
+// src/Import/MappingEditor.php, row 1125
 "It would not be stored: it could not be completed for storing." => "Nu ar fi stocat: nu a putut fi completat pentru stocare.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 1115
+// src/Import/MappingEditor.php, row 1126
 "It would not be stored: the mapping has no key yet." => "",
 
-// src/Import/MappingEditor.php, row 1116
+// src/Import/MappingEditor.php, row 1127
 "It would not be stored: storing failed, or it is a duplicate that is skipped." => "Nu ar fi stocat: stocarea a eșuat sau este un duplicat care se omite.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 1117
+// src/Import/MappingEditor.php, row 1128
 "It would not be stored: its item id is not an id an item may have." => "",
 
-// src/Import/MappingEditor.php, row 1118
+// src/Import/MappingEditor.php, row 1129
 "It would not be stored: its item id is of an item of another slice." => "",
 
-// src/Import/MappingEditor.php, row 1119
+// src/Import/MappingEditor.php, row 1130
 "It would not be stored: its item id is in the source once more, in an earlier row." => "",
 
-// src/Import/MappingEditor.php, row 1120
+// src/Import/MappingEditor.php, row 1131
 "It would not be stored: its password is not the password itself but the form AA passes one in inside (AA_PASSWD:...)." => "",
 
-// src/Import/MappingEditor.php, row 1121
+// src/Import/MappingEditor.php, row 1132
 "It would not be stored: %1" => "Nu ar fi stocat: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 60
@@ -12260,65 +12278,80 @@ return [
 // src/Import/Source/CtkSource.php, row 32
 "Imports the news of an XML file exported from ČTK into the holding bin; news already in the slice, outside the trash, are skipped." => "Importă știrile dintr-un fișier XML exportat din ČTK în „În așteptare”; știrile aflate deja în secțiune, în afara coșului de gunoi, sunt omise.", // ai 2026-12
 
-// src/Import/UploadPage.php, row 216
+// src/Import/UploadPage.php, row 222
 "You do not have permissions to import into this slice" => "Nu aveți dreptul să importați în această secțiune", // ai 2026-12
 
-// src/Import/UploadPage.php, row 228
+// src/Import/UploadPage.php, row 234
 "Show the last run" => "Afișează ultima rulare", // ai 2026-12
 
-// src/Import/UploadPage.php, row 246
+// src/Import/UploadPage.php, row 252
 "The runs, source and mapping of this import" => "",
 
-// src/Import/UploadPage.php, row 248
+// src/Import/UploadPage.php, row 254
 "Upload a file into a saved import" => "",
 
-// src/Import/UploadPage.php, row 253
+// src/Import/UploadPage.php, row 259
 "Listed are the imports that read an uploaded file." => "",
 
-// src/Import/UploadPage.php, row 253
+// src/Import/UploadPage.php, row 259
 "An import that fetches its data itself starts by Run in the table below." => "",
 
-// src/Import/UploadPage.php, row 254
+// src/Import/UploadPage.php, row 260
 "the same mapping as last time" => "",
 
-// src/Import/UploadPage.php, row 258, 259
+// src/Import/UploadPage.php, row 264, 265
 "New CSV import" => "",
 
-// src/Import/UploadPage.php, row 260
+// src/Import/UploadPage.php, row 266
 "a saved import of CSV files: you set its columns and fields once, then upload a file whenever you need" => "",
 
-// src/Import/UploadPage.php, row 262
+// src/Import/UploadPage.php, row 268
 "Import a CSV file once" => "",
 
-// src/Import/UploadPage.php, row 262
+// src/Import/UploadPage.php, row 268
 "The wizard %1 imports one CSV file; its columns and fields are set for that one file." => "",
 
-// src/Import/UploadPage.php, row 265
+// src/Import/UploadPage.php, row 271
 "New saved import" => "",
 
-// src/Import/UploadPage.php, row 265
+// src/Import/UploadPage.php, row 271
 "Add import" => "",
 
-// src/Import/UploadPage.php, row 266
+// src/Import/UploadPage.php, row 272
 "for a source you will take data from again and again: by hand, by an upload or on a schedule" => "",
 
-// src/Import/UploadPage.php, row 268
+// src/Import/UploadPage.php, row 274
 "Import data" => "",
 
-// src/Import/UploadPage.php, row 289
+// src/Import/UploadPage.php, row 295
 "Import the file" => "Importă fișierul", // ai 2026-12
 
-// src/Import/UploadPage.php, row 310
+// src/Import/UploadPage.php, row 316
 "or paste the content of the file" => "",
 
-// src/Import/UploadPage.php, row 347
-"Open the holding bin" => "Deschide „În așteptare”", // ai 2026-12
-
-// src/Import/UploadPage.php, row 348
+// src/Import/UploadPage.php, row 354
 "Import another file" => "Importă alt fișier", // ai 2026-12
 
-// src/Import/UploadPage.php, row 351
+// src/Import/UploadPage.php, row 357
 "Import from a file" => "Import dintr-un fișier", // ai 2026-12
+
+// src/Import/UploadPage.php, row 377
+"Open the active items" => "",
+
+// src/Import/UploadPage.php, row 378
+"Open the pending items" => "",
+
+// src/Import/UploadPage.php, row 379
+"Open the expired items" => "",
+
+// src/Import/UploadPage.php, row 380
+"Open the holding bin" => "Deschide „În așteptare”", // ai 2026-12
+
+// src/Import/UploadPage.php, row 381
+"Open the trash" => "",
+
+// src/Import/UploadPage.php, row 382
+"Open the item manager" => "",
 
 // src/Isds/Advice.php, row 48
 "The form has expired, or it does not belong to this page. Load the page again." => "Formularul a expirat sau nu aparține acestei pagini. Încărcați din nou pagina.", // ai 2026-11
