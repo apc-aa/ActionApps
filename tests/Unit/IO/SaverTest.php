@@ -1975,7 +1975,7 @@ namespace Tests\Unit\IO {
             $saver->run(false);
 
             $source = $saver->pairs()[0]['source'];
-            $this->assertSame(['api_token' => '***', 'Password' => '***', 'author' => '***', 'geo' => 'CZ'], array_intersect_key($source, array_flip(['api_token', 'Password', 'author', 'geo'])));
+            $this->assertSame(['api_token' => '***', 'Password' => '***', 'author' => 'Novák', 'geo' => 'CZ'], array_intersect_key($source, array_flip(['api_token', 'Password', 'author', 'geo'])), 'an author is no secret');
             $this->assertArrayNotHasKey('password........', $source, 'a protected field of the slice');
         }
 
