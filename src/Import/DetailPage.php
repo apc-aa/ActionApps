@@ -1167,6 +1167,7 @@ final class DetailPage
             'OFF'            => _m('The import runs only by hand, so a planned task does not start it.'),
             'KEYS'           => _m('This import uses API keys, so only a superadmin may do this.'),
             'RESTRICTED'     => Definition::refusal('RESTRICTED'),
+            'EXPRESSION'     => Definition::refusal('EXPRESSION'),
             'NO_VERSIONS'    => _m('The import source cannot tell whether its data changed, so there is no state of it to record.'),
             'NEEDS_FILE'     => _m('This import reads an uploaded file, so it starts only when a file is uploaded.'),
             'NOT_UPLOADABLE' => _m('This import does not read an uploaded file.'),

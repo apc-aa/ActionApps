@@ -333,6 +333,19 @@ final class Mapping
         return ($this->keyFields === []) && ($this->idColumn === '') && ($this->storeMode === 'insert');
     }
 
+    /** Whether the mapping holds an AA expression: a row other than a copied column or a fixed text - both
+     *  store the data as they are -, a validation, a filter or an expression after a stream. Only whoever
+     *  manages the feeding of the slice writes them (Definition::manageRefusal()). */
+    public function hasExpression(): bool
+    {
+        foreach ($this->rows as $row) {
+            if (!in_array(strtolower($row['t']), ['copyfield', 'exactvalues'], true)) {
+                return true;
+            }
+        }
+        return ($this->validate !== []) || ($this->filter !== '') || ($this->afterStream !== '');
+    }
+
     /** The id mode of the Saver: the item is found by the key fields (Saver reads them as a JSON list) or
      *  by its id in the column idColumn; without a key (keyless()) each item is new, under the id of its row. */
     public function idMode(): string

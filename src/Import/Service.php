@@ -44,6 +44,12 @@ final class Service
     /** what adopt() may spend on the network - it runs in the request of the page */
     private const ADOPT_SECONDS = 20;
 
+    /** the source of the import addCsvImport() sets up */
+    private const CSV_SOURCE = 'core:csvfile';
+
+    /** names addCsvImport() tries: "Import CSV", "Import CSV 2", ... */
+    private const CSV_NAMES = 100;
+
     /** when (time()) this request last queued a run that someone waits for - see hurryQueue() */
     private static ?int $waits = null;
 
@@ -469,6 +475,47 @@ final class Service
     }
 
     /**
+     * A new import of an uploaded CSV file into slice $slice, for whoever may upload into it
+     * (Definition::mayUpload()) - so an editor of the items sets up his own. Named "Import CSV", or the
+     * first of "Import CSV 2", "Import CSV 3"... the slice has not; off for planned tasks, with the
+     * mapping of the source - an empty one, set on the page of the import.
+     * @return ChangeResult CHANGED with the id of the new import as its detail; FORBIDDEN, NO_SOURCE,
+     *                      NO_MAPPING, NAME (with why in the message) or NOT_OF_SLICE (not stored)
+     */
+    public static function addCsvImport(string $slice, string $user): ChangeResult
+    {
+        $slice = strtolower($slice);
+        if (!Definition::mayUpload($user, $slice)) {
+            return new ChangeResult('FORBIDDEN');
+        }
+        if (!isset(Registry::sources()[self::CSV_SOURCE])) {
+            return new ChangeResult('NO_SOURCE');
+        }
+        try {
+            $mapping = Registry::create(self::CSV_SOURCE, [])->defaultMapping();
+        } catch (Throwable) {
+            return new ChangeResult('NO_MAPPING');
+        }
+        $id   = new_id();
+        $base = _m('Import CSV');
+        $name = $base;
+        $why  = Definition::nameRefusal($slice, $id, $name);
+        for ($i = 2; ($why !== null) && ($i <= self::CSV_NAMES); $i++) {
+            $name = "$base $i";
+            $why  = Definition::nameRefusal($slice, $id, $name);
+        }
+        if ($why !== null) {
+            return new ChangeResult('NAME', '', $why);
+        }
+        $def = new Definition();
+        $def->setNew($id, $slice, $name);
+        $def->setProperty('source', self::CSV_SOURCE)->setProperty('enabled', '');
+        $def->applyMapping($mapping);
+        $saved = $def->save();
+        return is_string($saved) ? new ChangeResult('CHANGED', $saved) : new ChangeResult('NOT_OF_SLICE');
+    }
+
+    /**
      * A new source or new settings: the unfinished run ends (SETTINGS_CHANGED), the stream state and
      * the catalog go, the definition takes them with the source's default mapping for them - its
      * expressions may hold a setting - all in one transaction under the lock of the definition, so
@@ -533,6 +580,11 @@ final class Service
             if ($refused !== null) {
                 return $refused;
             }
+            // the stored source, and the mapping it ends with: an editor's may hold no expression
+            $refused = self::manageRefusal($def, $user, $source);
+            if ($refused !== null) {
+                return $refused;
+            }
             if (!$kept) {
                 $def->setProperty('mapping_edited', '');
             }
@@ -561,7 +613,8 @@ final class Service
      * with why in the message - asked only of a new name, so an import whose stored name is no longer
      * allowed can still be switched off.
      * @param ?string $name null = as stored: the switch of the planned starts sends no name
-     * @param ?bool $enabled null = as stored: the form of the name has no switch
+     * @param ?bool $enabled null = as stored: the form of the name has no switch. The switch is for the
+     *                      planned tasks, so only whoever imports into the slice sends it - else FORBIDDEN
      * @param ?string $expected basicsHash() of the definition the form was made from; another one = STALE
      */
     public static function changeBasics(Definition $d, ?string $name, ?bool $enabled, string $user, ?string $expected = null): ChangeResult
@@ -576,12 +629,20 @@ final class Service
         if ($refused !== null) {
             return $refused;
         }
+        if (($enabled !== null) && !Definition::mayImportInto($user, $slice)) {
+            return new ChangeResult('FORBIDDEN');
+        }
         $name = ($name === null) ? null : trim($name);
 
-        return DB_AA::transaction(static function () use ($id, $slice, $name, $enabled, $expected): ChangeResult {
+        return DB_AA::transaction(static function () use ($id, $slice, $name, $enabled, $user, $expected): ChangeResult {
             $def = Definition::fresh($id, true);
             if (!self::isOf($def, $slice)) {
                 return new ChangeResult('NOT_OF_SLICE');
+            }
+            // the mapping may have got an expression meanwhile
+            $refused = self::manageRefusal($def, $user);
+            if ($refused !== null) {
+                return $refused;
             }
             // a page left open must not undo what another user saved meanwhile
             if (($expected !== null) && !hash_equals(self::basicsHash($def), $expected)) {
@@ -682,7 +743,7 @@ final class Service
             }
             $stored  = self::mappingProps($def);
             $edited  = $def->isMappingEdited();
-            $refused = self::takeDefaultMapping($def, $source, $slice);
+            $refused = self::takeDefaultMapping($def, $source, $slice) ?? self::manageRefusal($def, $user);
             if ($refused !== null) {
                 return $refused;
             }
@@ -708,7 +769,8 @@ final class Service
      * @param ?int $keyBins AA_BIN_* mask the key looks in, stored with the mapping; null = as the source says
      * @param ?string $expected mappingHash() of the definition the form was made from; another one = STALE
      * @return ChangeResult CHANGED, SAME (the stored mapping already), STALE, MAPPING (with the problems
-     *                      of $m), BUSY, or a refusal of manageRefusal() / NOT_OF_SLICE
+     *                      of $m), BUSY, or a refusal of manageRefusal() - of the stored mapping and of $m,
+     *                      EXPRESSION for an editor's expression - / NOT_OF_SLICE
      */
     public static function changeMapping(Definition $d, Mapping $m, ?int $keyBins, string $user, ?string $expected = null): ChangeResult
     {
@@ -740,6 +802,11 @@ final class Service
             }
             $stored = self::mappingProps($def);
             $def->applyMapping($m);
+            // an expression of a forged post, too, is refused to whoever may not write them
+            $refused = self::manageRefusal($def, $user);
+            if ($refused !== null) {
+                return $refused;
+            }
             $def->setProperty('key_bins', ($keyBins === null) ? '' : (string) $keyBins);
             // saving the form unchanged must not take the mapping from the source's hands
             if (self::mappingProps($def) === $stored) {
@@ -785,6 +852,10 @@ final class Service
         $id  = (string) $d->getId();
         $def = Definition::fresh($id);
         if (!self::isOf($def, strtolower((string) $d->getOwnerId()))) {
+            return new ChangeResult('FORBIDDEN');
+        }
+        // it runs the source as a start from the network does - never an editor's
+        if (!Definition::mayImportInto($user, strtolower((string) $d->getOwnerId()))) {
             return new ChangeResult('FORBIDDEN');
         }
         $refused = self::manageRefusal($def, $user);

@@ -2524,6 +2524,153 @@ final class ServiceTest extends TestCase
         $this->assertSame('', self::stored(self::DEF)['mapping_edited'] ?? '');
     }
 
+    // ------------------------------------------------------------ an editor of the items: his CSV import
+
+    public function test_changeMapping_editorPostsAnExpression_isRefused(): void
+    {
+        $def = self::csvDefinition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $before = TableDb::$tables;
+        $expr   = new Mapping([['to' => 'relation........', 't' => 'value', 'p' => ['new_flag' => 'h', 'new_content' => '{index:key}']]], ['relation........']);
+        $valid  = new Mapping([['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key']]], ['relation........'], 'update', validate: ['{ids:x}']);
+
+        $r = Service::changeMapping($def, $expr, null, AuthGetUid(), Service::mappingHash($def));
+
+        $this->assertSame('EXPRESSION', $r->code);
+        $this->assertSame(Definition::refusal('EXPRESSION'), $r->refusal());
+        $this->assertSame('EXPRESSION', Service::changeMapping($def, $valid, null, AuthGetUid())->code, 'a validation is an expression too');
+        $this->assertSame($before, TableDb::$tables, 'nothing stored');
+
+        $columns = new Mapping([['to' => 'relation........', 't' => 'copyfield', 'p' => ['field2copy' => 'key', 'new_flag' => 'h']], ['to' => 'text...........1', 't' => 'exactvalues', 'p' => ['new_content' => 'x']]], [], 'insert', updateMode: 'overwrite', silent: true);
+        $this->assertSame('CHANGED', Service::changeMapping($def, $columns, null, AuthGetUid())->code, 'columns and fixed texts he may');
+        $this->assertSame($columns->toJson(), self::stored(self::DEF)['mapping']);
+    }
+
+    public function test_changeMapping_feedingAdmin_mayWriteExpressions(): void
+    {
+        $def = self::csvDefinition();
+        self::perms(PS_FEEDING, '');
+        $expr = new Mapping([['to' => 'relation........', 't' => 'value', 'p' => ['new_flag' => 'h', 'new_content' => '{index:key}']]], ['relation........'], filter: '{index:key}');
+
+        $this->assertSame('CHANGED', Service::changeMapping($def, $expr, null, AuthGetUid())->code);
+        $this->assertSame('{index:key}', self::stored(self::DEF)['filter']);
+
+        // the editor may still upload into it, not change it
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $this->assertSame('EXPRESSION', Service::changeBasics($def, 'renamed', null, AuthGetUid())->code);
+        $this->assertSame('EXPRESSION', Service::changeMapping($def, new Mapping([], [], 'insert'), null, AuthGetUid())->code, 'nor drop the expressions');
+    }
+
+    public function test_addCsvImport_editor_createsOne(): void
+    {
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        $r = Service::addCsvImport(strtoupper(self::SLICE), AuthGetUid());
+
+        $this->assertSame('CHANGED', $r->code);
+        $def = Definition::fresh($r->detail);
+        $this->assertNotNull($def);
+        $this->assertSame(self::SLICE, strtolower((string) $def->getOwnerId()));
+        $this->assertSame(['Import CSV', 'core:csvfile', false], [(string) $def->getName(), $def->sourceType(), $def->isEnabled()]);
+        $this->assertSame((new Mapping([]))->toJson(), $def->mapping()->toJson());
+        $this->assertNull($def->manageRefusal(AuthGetUid()), 'his to set up');
+        $this->assertSame([], self::runIds());
+    }
+
+    public function test_addCsvImport_nameTaken_takesTheNext(): void
+    {
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        $first  = Service::addCsvImport(self::SLICE, AuthGetUid());
+        $second = Service::addCsvImport(self::SLICE, AuthGetUid());
+        Service::changeBasics(Definition::fresh($first->detail) ?? throw new \LogicException('none'), 'Import CSV 3', null, AuthGetUid());
+        $third  = Service::addCsvImport(self::SLICE, AuthGetUid());
+
+        $this->assertSame('Import CSV 2', (string) Definition::fresh($second->detail)?->getName());
+        $this->assertSame('Import CSV', (string) Definition::fresh($third->detail)?->getName(), 'the first free one');
+        $this->assertCount(3, array_unique([$first->detail, $second->detail, $third->detail]));
+    }
+
+    public function test_addCsvImport_withoutUploadRight_isForbidden(): void
+    {
+        self::perms(PS_EDIT_SELF_ITEMS, PS_EDIT_ALL_ITEMS);
+        $before = TableDb::$tables;
+
+        $this->assertSame('FORBIDDEN', Service::addCsvImport(self::SLICE, AuthGetUid())->code);
+        $this->assertSame('FORBIDDEN', Service::addCsvImport(self::SLICE, 'uid-other')->code, 'another user');
+        $this->assertSame($before, TableDb::$tables);
+    }
+
+    /** a file starts his run; a start without one - by hand or planned - is not his */
+    public function test_start_editor_manualStartOfHisImport_isForbidden(): void
+    {
+        $def = self::csvDefinition(['enabled' => '1']);
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        $this->assertSame(['invalid', 'NEEDS_FILE'], self::codeOf(Service::start($def, 'run', [], 'manual', AuthGetUid())));
+        $this->assertSame(['invalid', 'NEEDS_FILE'], self::codeOf(Service::start($def, 'run', [], 'plan:' . self::TASK, AuthGetUid())));
+        $this->assertSame(['invalid', 'MODE'], self::codeOf(Service::start($def, 'baseline', [], 'plan:' . self::TASK, AuthGetUid())));
+        $this->assertSame(['invalid', 'FORBIDDEN'], self::codeOf(Service::start(self::definition([], self::SIBLING), 'run', [], 'manual', AuthGetUid())), 'nor of another import');
+        $this->assertSame([], self::runIds());
+    }
+
+    public function test_resetMapping_editor_csvImport_isByHand(): void
+    {
+        $def = self::csvDefinition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $before = TableDb::$tables;
+
+        $this->assertSame('BY_HAND', Service::resetMapping($def, AuthGetUid())->code);
+        $this->assertSame($before, TableDb::$tables);
+    }
+
+    /** "Enabled" is for the planned tasks, which are the feeding right's */
+    public function test_changeBasics_editorSwitchesEnabled_isForbidden(): void
+    {
+        $def = self::csvDefinition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $before = TableDb::$tables;
+
+        $this->assertSame('FORBIDDEN', Service::changeBasics($def, null, true, AuthGetUid())->code);
+        $this->assertSame('FORBIDDEN', Service::changeBasics($def, 'renamed', false, AuthGetUid())->code, 'not even unchanged');
+        $this->assertSame($before, TableDb::$tables);
+
+        self::perms(PS_FEEDING, '');
+        $this->assertSame('CHANGED', Service::changeBasics($def, null, true, AuthGetUid())->code);
+    }
+
+    public function test_changeBasics_editorRenames_mayDo(): void
+    {
+        $def = self::csvDefinition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        $this->assertSame('CHANGED', Service::changeBasics($def, 'Prices from Excel', null, AuthGetUid())->code);
+        $this->assertSame('Prices from Excel', (string) Definition::fresh(self::DEF)?->getName());
+        $this->assertFalse(Definition::fresh(self::DEF)?->isEnabled());
+    }
+
+    /** the settings of his source he may change, to another source only one he could manage */
+    public function test_changeSettings_editor_onlyToAnUploadableSource(): void
+    {
+        $def = self::csvDefinition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        $this->assertSame('FORBIDDEN', Service::changeSettings($def, self::SOURCE, [], AuthGetUid())->code);
+        $this->assertSame('FORBIDDEN', Service::changeSettings($def, 'core:ctk', [], AuthGetUid())->code);
+        $this->assertSame('CHANGED', Service::changeSettings($def, 'core:csvfile', ['delimiter' => ';'], AuthGetUid())->code);
+        $this->assertSame('{"delimiter":";"}', self::stored(self::DEF)['settings']);
+        $this->assertSame('core:csvfile', self::stored(self::DEF)['source']);
+    }
+
+    /** adding from a catalog runs the source - the feeding right's, as a start from the network */
+    public function test_adopt_editor_isForbidden(): void
+    {
+        $def = self::csvDefinition();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        $this->assertSame('FORBIDDEN', Service::adopt($def, 'a', AuthGetUid())->code);
+    }
+
     // ------------------------------------------------------------ helpers
 
     /** a changed run of $def started and stepped to its end */
@@ -2605,6 +2752,12 @@ final class ServiceTest extends TestCase
     private static function storedFiles(): array
     {
         return glob(ImportFile::dirOf(self::SLICE) . '/' . ImportFile::PREFIX . '_*') ?: [];
+    }
+
+    /** @param array<string, string> $props  a stored import of an uploaded CSV file, its mapping of a column, switched off */
+    private static function csvDefinition(array $props = []): Definition
+    {
+        return self::definition($props + ['source' => 'core:csvfile', 'enabled' => '']);
     }
 
     /** @param array<string, string> $props  a stored definition over ServiceSource */

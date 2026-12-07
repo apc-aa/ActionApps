@@ -6,6 +6,7 @@ namespace Tests\Unit\Import;
 
 use AA\Import\Definition;
 use AA\Import\DetailPage;
+use AA\Import\Mapping;
 use AA\Import\Registry;
 use AA\Import\Run;
 use AA\Later\BatchBudget;
@@ -36,6 +37,8 @@ final class DefinitionKeysTest extends TestCase
     private const KEYLESS = 'custom:keyless';
     private const RESTRICTED = 'custom:restricted';
     private const DEF     = '0123456789abcdef0123456789abcdef';
+    private const CSVFILE = 'core:csvfile';
+    private const CSVURL  = 'core:csvurl';
 
     protected function setUp(): void
     {
@@ -224,6 +227,94 @@ final class DefinitionKeysTest extends TestCase
     {
         self::assertSame('This import uses API keys, so only a superadmin may change or delete it.', self::definition(self::KEYED)->formRefusal());
         self::assertSame('This import uses API keys, so only a superadmin may change or delete it.', Definition::refusal('KEYS'));
+    }
+
+    // ------------------------------------------------------------ an editor of the items: a CSV import without expressions
+
+    public function test_manageRefusal_editor_csvImportWithoutExpression_mayManage(): void
+    {
+        self::perms(PS_EDIT_ALL_ITEMS);
+        $csv = self::csvDefinition(new Mapping([['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'Title', 'new_flag' => 'h']]], [], 'insert'));
+
+        self::assertNull($csv->manageRefusal(AuthGetUid()), 'whoever made it');
+        self::assertNull($csv->manageRefusal(AuthGetUid(), self::CSVFILE));
+
+        self::assertSame('FORBIDDEN', self::definition(self::CSVFILE)->manageRefusal(AuthGetUid()), 'a mapping that cannot be read may hold anything');
+        self::perms(PS_EDIT_SELF_ITEMS);
+        self::assertSame('FORBIDDEN', $csv->manageRefusal(AuthGetUid()), 'he does not edit all items');
+    }
+
+    public function test_manageRefusal_editor_withExpression_isExpression(): void
+    {
+        self::perms(PS_EDIT_ALL_ITEMS);
+        $expr = self::csvDefinition(new Mapping([['to' => 'headline........', 't' => 'value', 'p' => ['new_flag' => 'h', 'new_content' => '{index:Title}']]], [], 'insert'));
+        $filtered = self::csvDefinition(new Mapping([], [], 'insert', filter: '{index:x}'));
+
+        self::assertSame('EXPRESSION', $expr->manageRefusal(AuthGetUid()));
+        self::assertSame('EXPRESSION', $filtered->manageRefusal(AuthGetUid()));
+        self::assertNotSame(Definition::refusal('FORBIDDEN'), Definition::refusal('EXPRESSION'));
+        self::assertSame(Definition::refusal('EXPRESSION'), DetailPage::reasonText('EXPRESSION'));
+
+        self::perms(PS_FEEDING);
+        self::assertNull($expr->manageRefusal(AuthGetUid()), 'the feeding right writes expressions');
+    }
+
+    public function test_manageRefusal_editor_networkSource_isForbidden(): void
+    {
+        self::perms(PS_EDIT_ALL_ITEMS);
+        $def = self::definition(self::CSVURL);
+        $def->applyMapping(new Mapping([], [], 'insert'));
+
+        self::assertSame('FORBIDDEN', $def->manageRefusal(AuthGetUid()));
+        self::assertSame('FORBIDDEN', self::definition(self::KEYLESS)->manageRefusal(AuthGetUid()));
+    }
+
+    public function test_manageRefusal_editor_restrictedUploadable_isForbidden(): void
+    {
+        self::perms(PS_EDIT_ALL_ITEMS);
+        $ctk = self::definition('core:ctk');
+        $ctk->applyMapping(new Mapping([], [], 'insert'));
+
+        self::assertTrue(Definition::sourceUploadable('core:ctk'));
+        self::assertSame('FORBIDDEN', $ctk->manageRefusal(AuthGetUid()));
+        self::assertSame('FORBIDDEN', self::csvDefinition(new Mapping([], [], 'insert'))->manageRefusal(AuthGetUid(), 'core:ctk'), 'to it');
+    }
+
+    public function test_manageRefusal_editor_changeToANetworkSource_isForbidden(): void
+    {
+        self::perms(PS_EDIT_ALL_ITEMS);
+        $csv = self::csvDefinition(new Mapping([], [], 'insert'));
+
+        self::assertSame('FORBIDDEN', $csv->manageRefusal(AuthGetUid(), self::CSVURL));
+        self::assertSame('FORBIDDEN', $csv->manageRefusal(AuthGetUid(), self::KEYED));
+        self::assertSame('FORBIDDEN', $csv->manageRefusal(AuthGetUid(), 'custom:gone'), 'a source that is gone takes no file');
+    }
+
+    /** deleting an import is the feeding right's, also one the editor may change */
+    public function test_deleteWithRuns_editor_isForbidden(): void
+    {
+        $def = self::csvDefinition(new Mapping([], [], 'insert'));
+        self::assertSame(self::DEF, $def->save());
+        self::perms(PS_EDIT_ALL_ITEMS);
+
+        try {
+            $def->deleteWithRuns(AuthGetUid());
+            self::fail('deleted by an editor of the items');
+        } catch (BatchFailed $e) {
+            self::assertSame('FORBIDDEN', $e->reason);
+        }
+        self::assertNotNull(Definition::fresh(self::DEF));
+
+        self::perms(PS_FEEDING);
+        $def->deleteWithRuns(AuthGetUid());
+        self::assertNull(Definition::fresh(self::DEF));
+    }
+
+    private static function csvDefinition(Mapping $mapping): Definition
+    {
+        $def = self::definition(self::CSVFILE);
+        $def->applyMapping($mapping);
+        return $def;
     }
 
     private static function definition(string $source): Definition

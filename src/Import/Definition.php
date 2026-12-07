@@ -493,7 +493,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
     /** formRefusal() as plain text - it names the fields the mapping lacks, translations are data too */
     private function formRefusalText(): ?string
     {
-        $refused = $this->manageRefusal(AuthGetUid());
+        // the form switches "enabled" - the planned tasks' switch, never an editor's
+        $refused = self::mayImportInto(AuthGetUid(), (string) $this->getOwnerId()) ? $this->manageRefusal(AuthGetUid()) : 'FORBIDDEN';
         if ($refused !== null) {
             return self::refusal($refused);
         }
@@ -559,7 +560,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
 
     /**
      * Why a definition or a change of it is refused, for the user - plain text.
-     * @param string $code FORBIDDEN, KEYS, RESTRICTED, NOT_OF_SLICE, NO_SOURCE, NO_MAPPING, MAPPING (with the problem
+     * @param string $code FORBIDDEN, KEYS, RESTRICTED, EXPRESSION, NOT_OF_SLICE, NO_SOURCE, NO_MAPPING, MAPPING (with the problem
      *                     codes in $detail), SETTINGS and SLICE (with the label of the setting in $detail,
      *                     if known), STALE, NAME (with why in $message); any other = the source refused the settings
      * @param string $message the source's own words on refused SETTINGS (ChangeResult::$message)
@@ -573,6 +574,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'FORBIDDEN'    => _m('Only a user who manages the feeding of the slice may change its imports.'),
             'KEYS'         => _m('This import uses API keys, so only a superadmin may change or delete it.'),
             'RESTRICTED'   => _m('Only a superadmin may add or change an import from this source.'),
+            'EXPRESSION'   => _m('The mapping has an expression (a validation and a filter are expressions too). Only a user who manages the feeding of the slice may write expressions or change an import whose mapping has them.'),
             'NOT_OF_SLICE' => _m('The import was not saved - it is not an import of this slice.'),
             'NO_SOURCE'    => _m('The import source is not available.'),
             'NO_MAPPING'   => _m('The import source did not give its mapping.'),
@@ -597,14 +599,17 @@ final class Definition extends AA_Object implements InternalExpandInterface
      * The one check of who may create, change or delete a definition - its name, settings, mapping,
      * the definition itself: whoever imports into the slice, and only a superadmin when the source
      * needs keys, before or after a change, as its settings decide where the keys are sent, or when
-     * the source is restricted. Running it stays the slice's.
+     * the source is restricted. Running it stays the slice's. An editor of all its items manages an
+     * import of an uploaded file without expressions too (editorRefusal()) - but neither "enabled",
+     * nor its deletion: the callers ask mayImportInto() for those.
      * @param ?string $source the source the definition is to have; null = its own
-     * @return ?string null = he may; FORBIDDEN, or KEYS / RESTRICTED when only the source stops him
+     * @return ?string null = he may; FORBIDDEN, EXPRESSION (an editor, its mapping has one), or KEYS /
+     *                 RESTRICTED when only the source stops him
      */
     public function manageRefusal(string $uid, ?string $source = null): ?string
     {
         if (!self::mayImportInto($uid, (string) $this->getOwnerId())) {
-            return 'FORBIDDEN';
+            return $this->editorRefusal($uid, $source);
         }
         if (self::isSuperadmin($uid)) {
             return null;
@@ -615,6 +620,30 @@ final class Definition extends AA_Object implements InternalExpandInterface
         }
         $restricted = self::sourceRestricted($this->sourceType()) || (($source !== null) && self::sourceRestricted($source));
         return $restricted ? 'RESTRICTED' : null;
+    }
+
+    /**
+     * manageRefusal() of whoever does not import into the slice: one who edits all its items could
+     * write them by hand, so he manages an import that reads an uploaded file - before and after a
+     * change of its source - from a source neither restricted nor with keys. Its mapping must hold no
+     * expression: a run of a file goes in the rights of whoever uploaded it, and expressions are the
+     * feeding right's. A mapping that cannot be read may hold anything.
+     */
+    private function editorRefusal(string $uid, ?string $source): ?string
+    {
+        if (!self::mayUpload($uid, (string) $this->getOwnerId())) {
+            return 'FORBIDDEN';
+        }
+        foreach ([$this->sourceType(), $source ?? $this->sourceType()] as $type) {
+            if (!self::sourceUploadable($type) || (self::sourceKeys($type) !== []) || self::sourceRestricted($type)) {
+                return 'FORBIDDEN';
+            }
+        }
+        try {
+            return $this->mapping()->hasExpression() ? 'EXPRESSION' : null;
+        } catch (SourceRefused) {
+            return 'FORBIDDEN';
+        }
     }
 
     /** Whether only a superadmin may add an import from source $type - SourceInterface::restricted().
@@ -799,7 +828,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
      * A step working during the delete may still store items until its lease ends (the step's budget,
      * a minute at most, plus 60 s); its run is gone, so it writes nothing back. The waiting file and the files
      * of the runs go after the commit. Nothing happens when the definition is no longer stored.
-     * @throws BatchFailed FORBIDDEN, KEYS or RESTRICTED (manageRefusal()) when $uid may not delete it
+     * @throws BatchFailed FORBIDDEN (also whoever does not import into the slice), KEYS or RESTRICTED
+     *                     (manageRefusal()) when $uid may not delete it
      */
     public function deleteWithRuns(string $uid): void
     {
@@ -809,8 +839,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
             if ($def === null) {
                 return null;
             }
-            // decided by the stored slice and source under the lock, not by the page that asks
-            $refused = $def->manageRefusal($uid);
+            // decided by the stored slice and source under the lock, not by the page that asks;
+            // an editor who may change the import may not delete it
+            $refused = self::mayImportInto($uid, (string) $def->getOwnerId()) ? $def->manageRefusal($uid) : 'FORBIDDEN';
             if ($refused !== null) {
                 throw new BatchFailed($refused);
             }

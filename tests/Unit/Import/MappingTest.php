@@ -105,6 +105,12 @@ namespace Tests\Unit\Import {
 
         // ------------------------------------------------------------ helpers
 
+        /** @return array{to:string, t:string, p:array<string, string>} a row copying column "key" */
+        private static function column(string $to): array
+        {
+            return ['to' => $to, 't' => 'copyfield', 'p' => ['field2copy' => 'key']];
+        }
+
         /** @return array{to:string, t:string, p:array<string, string>} */
         private static function row(string $to, string $content = 'x', string $t = 'value'): array
         {
@@ -558,6 +564,47 @@ namespace Tests\Unit\Import {
         {
             self::assertFalse((new Mapping([self::row('relation........')], ['relation........']))->silent);
             self::assertTrue((new Mapping([self::row('relation........')], ['relation........'], silent: true))->silent);
+        }
+
+        // ------------------------------------------------------------ hasExpression()
+
+        /** what the form makes of a column - also with HTML or a delimiter - and of a fixed text is no expression */
+        public function test_hasExpression_generatedIndex_isNot(): void
+        {
+            $rows = [
+                ['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'Title']],
+                ['to' => 'text...........1', 't' => 'copyfield', 'p' => ['field2copy' => 'Body', 'new_flag' => 'h']],
+                ['to' => 'text...........2', 't' => 'CopyField', 'p' => ['field2copy' => 'Tags', 'delimiter' => ',']],
+                ['to' => 'relation........', 't' => 'exactvalues', 'p' => ['new_content' => '{date:Y}', 'delimiter' => ';']],
+            ];
+
+            self::assertFalse((new Mapping($rows, ['headline........']))->hasExpression());
+            self::assertFalse((new Mapping($rows, [], 'insert'))->hasExpression(), 'keyless');
+            self::assertFalse((new Mapping($rows, [], 'update', idColumn: 'id', updateMode: 'overwrite', silent: true))->hasExpression(), 'the plain choices');
+            self::assertFalse((new Mapping([]))->hasExpression());
+        }
+
+        public function test_hasExpression_otherExpression_is(): void
+        {
+            foreach ([
+                'value'      => ['new_flag' => 'h', 'new_content' => '{index:Title}'],
+                'parsemulti' => ['new_flag' => 'h', 'source' => '{index:Tags}', 'delimiter' => ','],
+                'addvalue'   => ['new_content' => 'x'],
+                'setflag'    => ['new_flag' => 'h'],
+                'replace'    => ['searchpattern' => 'a', 'replacestring' => 'b'],
+            ] as $t => $p) {
+                $rows = [self::column('relation........'), ['to' => 'headline........', 't' => $t, 'p' => $p]];
+                self::assertTrue((new Mapping($rows, ['relation........']))->hasExpression(), $t);
+            }
+        }
+
+        public function test_hasExpression_filterOrValidate_is(): void
+        {
+            $rows = [self::column('relation........')];
+
+            self::assertTrue((new Mapping($rows, ['relation........'], validate: ['{ids:x}']))->hasExpression(), 'validation');
+            self::assertTrue((new Mapping($rows, ['relation........'], filter: '{index:x}'))->hasExpression(), 'filter');
+            self::assertTrue((new Mapping($rows, ['relation........'], afterStream: '{recompute:y}'))->hasExpression(), 'after a stream');
         }
 
         /** "[]" would let the Saver match any item of the slice */
