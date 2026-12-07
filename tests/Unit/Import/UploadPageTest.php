@@ -75,23 +75,15 @@ final class UploadPageTest extends TestCase
         $this->assertSame('refuse', self::route(['upload' => '1']));
     }
 
-    /** the Import item of the item manager leads the editors of every slice to the CSV wizard */
-    public function test_route_editorWithUploadFlag_sliceWithoutFileImporter_goesToCsv(): void
+    /** an editor of a slice without an import of a file gets the page - its button sets one up */
+    public function test_route_editorWithoutImports_getsThePage(): void
     {
         self::definition([], self::SIBLING, self::SLICE, 'core:csvurl');
         self::definition([], self::FOREIGN, self::OTHER);
         self::perms(PS_EDIT_ALL_ITEMS, '');
 
-        $this->assertSame('csv', self::route(['upload' => '1']));
-    }
-
-    public function test_route_editorWithoutUploadFlag_sliceWithoutFileImporter_isRefused(): void
-    {
-        self::definition([], self::SIBLING, self::SLICE, 'core:csvurl');
-        self::perms(PS_EDIT_ALL_ITEMS, '');
-
-        $this->assertSame('refuse', self::route([]));
-        $this->assertSame('refuse', self::route(['upload' => ['1']]), 'no flag');
+        $this->assertSame('page', self::route(['upload' => '1']), 'the Import item of the item manager');
+        $this->assertSame('page', self::route([]));
     }
 
     public function test_route_editor_sliceWithFileImporter_isPage(): void
@@ -141,7 +133,7 @@ final class UploadPageTest extends TestCase
         $this->assertMatchesRegularExpression('/<button[^>]*class="[^"]*aa-once/', $html, 'sent once');
         $this->assertDoesNotMatchRegularExpression('~<ul class="aa-import-pick".*?se_csv_import\.php.*?</ul>~s', $html, 'the wizard is another page, not one of the imports to pick');
         $this->assertStringContainsString('the same mapping as last time', $html);
-        $this->assertStringNotContainsString('se_dataimport.php', $html, 'the detail of the import is for who manages the imports');
+        $this->assertMatchesRegularExpression('~<a href="[^"]*se_dataimport\\.php\\?[^"]*\\bid=' . self::DEF . '"[^>]*>The runs, source and mapping of this import</a>~', $html, 'he sees what the file goes through');
         $this->assertStringNotContainsString('table below', $html, 'and so is their list');
         $this->assertStringNotContainsString('add=1', $html, 'a new import too');
     }
@@ -207,6 +199,20 @@ final class UploadPageTest extends TestCase
         $this->assertMatchesRegularExpression('~<a href="[^"]*se_dataimports\.php\?[^"]*add=1"[^>]*>Add import</a>~', $html, 'who manages the imports adds one');
     }
 
+    /** whoever edits all items sets up an import of a CSV file of their own: a POST with the token of the slice, sent once */
+    public function test_formHtml_offersNewCsvImport(): void
+    {
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        $html = self::page()->formHtml();
+
+        $this->assertMatchesRegularExpression('~<form method="post" action="[^"]*se_dataimports\\.php\\?[^"]*change_id=' . self::SLICE . '[^"]*"[^>]*>(?:(?!</form>).)*name="token" value="' . self::token() . '"(?:(?!</form>).)*name="action" value="add_csv"(?:(?!</form>).)*<button[^>]*class="[^"]*aa-once[^"]*"[^>]*>New CSV import</button>~s', $html);
+        self::perms(PS_FEEDING . PS_EDIT_ALL_ITEMS, '');
+        $this->assertStringContainsString('value="add_csv"', self::page()->formHtml(), 'who manages the imports too');
+        self::perms(PS_FEEDING, '');
+        $this->assertStringNotContainsString('add_csv', self::page()->formHtml(), 'not without the right to upload');
+    }
+
     public function test_picked_idOfAnotherSlice_fallsBackToTheFirst(): void
     {
         self::definition();
@@ -234,6 +240,38 @@ final class UploadPageTest extends TestCase
         $this->assertNull($page->handle(self::post(), ['file' => self::file()], ['REQUEST_METHOD' => 'GET']), 'a GET');
         $this->assertNull($page->handle(['token' => self::token()], ['file' => self::file()], self::POST), 'no action');
         $this->assertSame([], self::runIds());
+    }
+
+    /** a new import of a CSV file opens on its source, the first thing it needs */
+    public function test_handle_addCsv_redirectsToTheSourceTab(): void
+    {
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $page = self::page();
+
+        $outcome = $page->handle(['action' => 'add_csv', 'token' => self::token()], [], self::POST);
+
+        $this->assertSame('added', $outcome[0] ?? null);
+        $def = Definition::fresh((string) $outcome[1]) ?? throw new \LogicException('not stored');
+        $this->assertSame([self::SLICE, 'core:csvfile'], [strtolower((string) $def->getOwnerId()), $def->sourceType()]);
+        $url = $page->afterPost($outcome);
+        $this->assertMatchesRegularExpression('~se_dataimport\\.php\\?.*\\bid=' . $def->getId() . '\\b~', $url);
+        $this->assertStringContainsString('tab=source', $url);
+        $this->assertSame('', self::page()->outcomeOnceHtml(), 'its page says the rest');
+        $this->assertSame([], self::runIds());
+    }
+
+    public function test_handle_addCsv_needsTheToken(): void
+    {
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $page = self::page();
+
+        foreach (['none' => [], 'wrong' => ['token' => 'x'], 'of the import detail' => ['token' => FormToken::get('import-' . self::DEF)], 'of another slice' => ['token' => FormToken::get('import-upload-' . self::OTHER)]] as $case => $token) {
+            $this->assertSame(['expired', ''], $page->handle(['action' => 'add_csv'] + $token, [], self::POST), $case);
+        }
+        $this->assertNull($page->handle(['action' => 'add_csv', 'token' => self::token()], [], ['REQUEST_METHOD' => 'GET']), 'a GET');
+        self::perms(PS_FEEDING, '');
+        $this->assertSame(['refused', 'FORBIDDEN'], self::page()->handle(['action' => 'add_csv', 'token' => self::token()], [], self::POST), 'not without the right to upload');
+        $this->assertSame([], array_filter(TableDb::rows('object_text'), static fn(array $r): bool => ($r['property'] === 'aa_type') && ($r['value'] === Definition::class)));
     }
 
     public function test_handle_readerOnly_isRefused(): void
@@ -427,6 +465,20 @@ final class UploadPageTest extends TestCase
         $this->assertStringContainsString('aa-import-chip" data-kind="ok"', $html, 'the outcome as a chip');
         $this->assertMatchesRegularExpression('~<dt>Took</dt><dd>[^<]+</dd>~', $html);
         $this->assertSame('Import: zpravy', $page->title(), 'the name of the import');
+    }
+
+    /** the items the run stored, as the detail of the import lists them */
+    public function test_resultHtml_finishedRun_listsItsItems(): void
+    {
+        self::definition();
+        $runId = self::upload();
+        self::storedSet($runId, 'state', Run::DONE);
+        self::storedSet($runId, 'counts', '{"read":3,"new":2,"updated":1}');
+
+        $html = self::page()->resultHtml($runId, time()) ?? '';
+
+        $this->assertStringContainsString('id="aa-import-items-' . $runId . '"><summary>Items of the run (3)</summary>', $html);
+        $this->assertStringContainsString('The slice keeps no history of its items', $html);
     }
 
     /** the chip holds the outcome word only; what came after stands beside it, where it may wrap */

@@ -290,7 +290,8 @@ final class MappingEditor
             return $stored ?? throw self::bad('keep without a stored row');
         }
         if (!in_array($kind, $this->kinds, true)) {
-            throw self::bad('a kind the form does not offer');
+            // a form without expressions is of a user who may not write them
+            throw ($kind === 'expr') ? new SourceRefused('EXPRESSION', 'Mapping form: an expression') : self::bad('a kind the form does not offer');
         }
         $flag = $in['flag'] ?? 't';
         if (!in_array($flag, ['t', 'h'], true)) {
@@ -582,8 +583,8 @@ final class MappingEditor
         $busy   = $off['why'] ?? '';
         // a run that goes on leaves Save on: the page does not follow its end here, and a refused save keeps the form
         $goesOn = ($busy !== '') && ($off['goesOn'] ?? false);
-        // a source that gives no mapping has nothing to reset it from
-        $reset  = !Definition::sourceMappingByHand($this->def->sourceType());
+        // a source that gives no mapping has nothing to reset it from; the one it gives may hold expressions
+        $reset  = !Definition::sourceMappingByHand($this->def->sourceType()) && $this->offersExpressions();
         $whys   = array_unique(array_filter([$busy, $dry ? ($off['dry'] ?? '') : '', $dry ? ($off['run'] ?? '') : '', $reset ? ($off['reset'] ?? '') : '']));
         $saveOff = $goesOn ? '' : $busy;
         $url  = DetailPage::urlOf($this->def, ['tab' => 'mapping']);
@@ -724,7 +725,7 @@ final class MappingEditor
         $value  = ($keep ? '<p class="aa-import-kept">' . self::rowText($stored) . '</p>' : '')
             . $label(_m('Column'), 'column', $this->columnControl($n . '[col]', $v['col']) . $this->columnWarning($v['kind'], $v['col']))
             . $label(_m('Text'), 'text', self::textarea($n . '[text]', $v['text'], ''))
-            . $label(_m('Expression'), 'expr', self::textarea($n . '[expr]', $v['expr'], 'aa-import-expr'))
+            . ($this->offersExpressions() ? $label(_m('Expression'), 'expr', self::textarea($n . '[expr]', $v['expr'], 'aa-import-expr')) : '')
             // every kind may give more values and HTML: one short line under the value
             . '<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr"><span>' . _m('Split by') . '</span> <input' . htmlattr(['type' => 'text', 'name' => $n . '[delim]', 'value' => $v['delim'], 'size' => '3', 'title' => _m('For a field of more values: what separates them, such as a comma. Empty = one value.')]) . '></label>'
             // not ticked sends nothing: a column then keeps what the source says of its value, the rest is plain text
@@ -903,11 +904,11 @@ final class MappingEditor
                 . _m('Do not feed the items to other slices, send no notifications and run no actions on saving them; the date of the last edit stays') . '</label>'
                 . '<small>' . _m('The computed fields are computed and the pages of the site are renewed all the same.') . '</small>' . $notes['silent'] . '</fieldset>'
             . '</div>'
-            . '<details class="aa-import-more"' . ($open ? ' open' : '') . '><summary>' . _m('Filter, checks and the expression after the import') . '</summary>'
+            . (!$this->offersExpressions() ? '' : '<details class="aa-import-more"' . ($open ? ' open' : '') . '><summary>' . _m('Filter, checks and the expression after the import') . '</summary>'
             . '<label class="aa-import-in"><span>' . _m('Leave out the items of the source for which this expression gives nothing or 0') . '</span> ' . self::textarea('filter', $filter, 'aa-import-expr') . '</label>' . $notes['filter']
             . '<div class="aa-import-in"><span>' . _m('Checks before storing (an expression each; an empty one is dropped)') . '</span> ' . $checks . '</div>' . $notes['validate']
             . '<label class="aa-import-in"><span>' . (Definition::sourceOneStream($this->def->sourceType()) ? _m('Expression after the import is done') : _m('Expression after a stream is imported')) . '</span> ' . self::textarea('after_stream', $after, '') . '</label>' . $notes['after']
-            . '</details>';
+            . '</details>');
     }
 
     /** @param list<string> $checks  @return list<string> those a save keeps, as it stores them */
@@ -925,6 +926,12 @@ final class MappingEditor
             // a page that only reads logs nothing - a run asks the source again
             return null;
         }
+    }
+
+    /** whether the form offers expressions - not to a user who may not write them */
+    private function offersExpressions(): bool
+    {
+        return in_array('expr', $this->kinds, true);
     }
 
     /** a slice with more fields offered than ALL_ROWS_UP_TO */
@@ -998,7 +1005,7 @@ final class MappingEditor
                 ? _m('This import reads an uploaded file, so there is no sample of the source here yet - upload the file on the tab Source. The columns below are those the mapping copies.')
                 : _m('The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample.')) . '</p>';
             // without a dry run the known columns are those the stored rows copy
-            return $html . $this->columnTableHtml(array_fill_keys(array_keys($known), ''), $mapping, false) . self::hintHtml() . '</div>';
+            return $html . $this->columnTableHtml(array_fill_keys(array_keys($known), ''), $mapping, false) . $this->hintHtml() . '</div>';
         }
         $pair  = $this->pairs[$sample - 1];
         $links = [];
@@ -1014,7 +1021,7 @@ final class MappingEditor
         if (!$this->pairsCurrent) {
             $html .= '<p class="aa-import-warn">' . _m('The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now.') . '</p>';
         }
-        return $html . $this->columnTableHtml($pair['source'], $mapping, true) . self::hintHtml() . '</div>';
+        return $html . $this->columnTableHtml($pair['source'], $mapping, true) . $this->hintHtml() . '</div>';
     }
 
     /** @param array<string, string> $columns name => value of the sample ('' = none)
@@ -1024,17 +1031,18 @@ final class MappingEditor
         if (!$columns) {
             return '';
         }
-        $html = '<table class="aa-import-cols"><thead><tr><th scope="col">' . _m('Column (a click inserts it)') . '</th>'
+        $expr = $this->offersExpressions();
+        $html = '<table class="aa-import-cols"><thead><tr><th scope="col">' . ($expr ? _m('Column (a click inserts it)') : _m('Column')) . '</th>'
             . ($values ? '<th scope="col">' . _m('Value in the sample') . '</th>' : '') . '<th scope="col">' . _m('Where the mapping stores it') . '</th></tr></thead><tbody>';
         foreach ($columns as $name => $value) {
             $code  = self::indexOf((string) $name);
             $mark  = self::separatorIn((string) $name);
             $used  = $this->fieldsOf((string) $name, $code, $mapping);
-            $html .= '<tr><td>' . (($code === null)
+            $html .= '<tr><td>' . (!$expr ? '<code>' . safe((string) $name) . '</code>' : (($code === null)
                 ? '<code>' . safe((string) $name) . '</code> <small>' . (($mark === null)
                     ? _m('(a brace in the name: it cannot be written in an expression)')
                     : safe(_m('(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)', [$mark]))) . '</small>'
-                : '<button type="button" class="aa-import-col" data-aa-insert="' . safe($code) . '">' . safe($code) . '</button>') . '</td>'
+                : '<button type="button" class="aa-import-col" data-aa-insert="' . safe($code) . '">' . safe($code) . '</button>')) . '</td>'
                 . ($values ? '<td>' . safe($value) . '</td>' : '')
                 . '<td>' . ($used ? safe(implode(', ', $used)) : '<span class="aa-import-nowhere">' . _m('nowhere') . '</span>') . '</td></tr>';
         }
@@ -1074,9 +1082,9 @@ final class MappingEditor
         return null;
     }
 
-    private static function hintHtml(): string
+    private function hintHtml(): string
     {
-        return '<p><small>' . _m('A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}.') . '</small></p>';
+        return !$this->offersExpressions() ? '' : '<p><small>' . _m('A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}.') . '</small></p>';
     }
 
     /** what the import would do with the item of the sample shown */

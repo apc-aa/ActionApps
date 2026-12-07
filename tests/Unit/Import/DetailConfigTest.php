@@ -14,6 +14,7 @@ use AA\Import\RunCursor;
 use AA\Import\Service;
 use AA\Import\StreamState;
 use AA\IO\DB\DB_AA;
+use AA\IO\ImportFile;
 use AA\IO\SourceRefused;
 use AA\Managed_Object;
 use AA\Util\FormToken;
@@ -72,6 +73,8 @@ final class DetailConfigTest extends TestCase
         \AA::$module_id = null;
         unset($GLOBALS['r_superuser']);
         session_id('');
+        // the files share the directory of the slice with the other tests
+        array_map('unlink', glob(ImportFile::dirOf(self::SLICE) . '/' . ImportFile::PREFIX . '_*') ?: []);
         Registry::setCustomRootForTests(null);
         $this->stepsTearDown();
     }
@@ -1322,7 +1325,119 @@ final class DetailConfigTest extends TestCase
         $this->assertStringContainsString('did not say which keys', self::config()->settingsHtml(), 'a list of another shape');
     }
 
+    // ------------------------------------------------------------ an editor of the items: his CSV import
+
+    /** an editor sets up and runs his import of an uploaded file from its page; what is the feeding
+     *  right's - the switch of planned starts, a mapping from the source, a start from the network -
+     *  stays refused, and so does an expression of a forged post */
+    public function test_handle_editor_actionsOfAnUploadableImport_pass(): void
+    {
+        self::editorCsv();
+        foreach (['enabled' => ['enabled' => '1'], 'reset_mapping' => [], 'adopt' => ['key' => 'a'], 'check' => [], 'changed' => [], 'baseline' => []] as $action => $more) {
+            $this->assertSame(['refused', 'FORBIDDEN'], self::page()->handle(['action' => $action, 'token' => self::token()] + $more, [], self::POST), $action);
+        }
+
+        $name = self::browserPost(self::config()->basicsHtml(), 'basics');
+        $name['aa']['u' . self::DEF] = [array_key_first($name['aa']['u' . self::DEF]) => ['Prices']];
+        $this->assertStringContainsString('The name is saved.', self::act($name));
+        $settings = self::browserPost(self::config()->settingsHtml());
+        $settings['aa']['u' . self::DEF]['delimiter'] = [';'];
+        $this->assertSame('settings_saved', self::page()->handle($settings + ['token' => self::token()], [], self::POST)[0] ?? null);
+
+        $page   = self::page();
+        $staged = $page->handle(['action' => 'stage', 'token' => self::token(), 'text' => "key;name\nk1;x\nk2;y"], [], self::POST, ['tab' => 'source']);
+        $this->assertSame('staged', $staged[0] ?? null);
+        $page->afterPost($staged);
+        $page->stepStarted();
+        self::page()->outcomeOnceHtml();
+
+        $mapping = self::browserPost(self::config()->mappingHtml(), 'mapping');
+        $mapping['m']['headline........'] = ['kind' => 'column', 'col' => 'name'];
+        $this->assertStringContainsString('aa-ok', self::act($mapping));
+        $this->assertContains(['to' => 'headline........', 't' => 'copyfield', 'p' => ['field2copy' => 'name']], (Definition::fresh(self::DEF) ?? throw new \LogicException())->mapping()->rows);
+
+        $stored = self::stored(self::DEF)['mapping'];
+        $forged = self::browserPost(self::config()->mappingHtml(), 'mapping');
+        $forged['m']['text...........1'] = ['kind' => 'expr', 'expr' => '{user:password}'];
+        $this->assertStringContainsString(Definition::refusal('EXPRESSION'), self::text(self::act($forged)), 'a row of an expression');
+        $forged = self::browserPost(self::config()->mappingHtml(), 'mapping') + ['filter' => '{user:password}'];
+        $this->assertStringContainsString(Definition::refusal('EXPRESSION'), self::text(self::act($forged)), 'a filter');
+        $this->assertSame($stored, self::stored(self::DEF)['mapping'], 'nothing stored');
+
+        $page = self::page();
+        $dry  = $page->handle(['action' => 'dry', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']);
+        $this->assertSame('dry_of_file', $dry[0] ?? null);
+        $page->afterPost($dry);
+        $page->stepStarted();
+        $page = self::page();
+        $this->assertStringContainsString('se_dataimports.php?', $page->afterPost((array) $page->handle(['action' => 'run', 'token' => self::token()], [], self::POST, ['tab' => 'mapping'])), 'the run of his file goes to its result page');
+    }
+
+    /** his mapping form: a column or a fixed text - no expression, nor the filter, the checks and the
+     *  expression after the import, nor a reset from the source */
+    public function test_mappingHtml_editor_offersColumnAndTextOnly(): void
+    {
+        self::editorCsv();
+
+        $html = self::config()->mappingHtml();
+
+        $this->assertStringContainsString('id="aa-import-mapform"', $html, 'his to change');
+        $this->assertSame(['none', 'column', 'text'], self::options($html, 'm[relation........][kind]'));
+        foreach (['m[relation........][expr]', 'filter', 'validate[]', 'after_stream'] as $name) {
+            $this->assertStringNotContainsString('name="' . $name . '"', $html, $name);
+        }
+        $this->assertStringNotContainsString('data-aa-insert', $html, 'no column to put into an expression');
+        $this->assertStringNotContainsString('reset_mapping', $html);
+
+        self::perms(PS_FEEDING . PS_EDIT_ALL_ITEMS, '');
+        $all = self::config()->mappingHtml();
+        $this->assertSame(['none', 'column', 'text', 'expr'], self::options($all, 'm[relation........][kind]'), 'the feeding right writes expressions');
+        $this->assertStringContainsString('name="filter"', $all);
+        $this->assertStringContainsString('data-aa-insert', $all);
+    }
+
+    /** a mapping with an expression - of the feeding right - he sees as text, with why he may not change it */
+    public function test_mappingHtml_editor_expressionMapping_isReadOnly(): void
+    {
+        self::editorCsv(['mapping' => (new Mapping([['to' => 'relation........', 't' => 'value', 'p' => ['new_flag' => 'h', 'new_content' => '{index:key}']]]))->toJson()]);
+        $stored = self::stored(self::DEF)['mapping'];
+
+        $html = self::config()->mappingHtml();
+
+        $this->assertStringNotContainsString('id="aa-import-mapform"', $html);
+        $this->assertStringContainsString('<code>{index:key}</code>', $html, 'its rows as text');
+        $this->assertStringContainsString(Definition::refusal('EXPRESSION'), self::text($html), 'why he may not change it');
+        $this->assertStringNotContainsString('reset_mapping', $html);
+        $msg = self::act(['action' => 'mapping', 'stored' => Service::mappingHash(Definition::fresh(self::DEF) ?? throw new \LogicException()), 'end' => '1', 'm' => ['relation........' => ['kind' => 'column', 'col' => 'key']], 'store_mode' => 'insert', 'keyless' => '1']);
+        $this->assertStringContainsString(Definition::refusal('EXPRESSION'), self::text($msg));
+        $this->assertSame($stored, self::stored(self::DEF)['mapping']);
+    }
+
     // ------------------------------------------------------------ helpers
+
+    /** DEF over the CSV file source, every row a new item; the user edits all items, without the feeding right
+     *  @param array<string, string> $props */
+    private static function editorCsv(array $props = []): void
+    {
+        // Files names the file in the charset of the language
+        $GLOBALS['mgettext_lang'] = 'en-utf8';
+        self::definition($props + ['source' => 'core:csvfile', 'key_fields' => '[]', 'store_mode' => 'insert', 'enabled' => '']);
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+    }
+
+    /** @return list<string> the values of the options of the select $name in $html */
+    private static function options(string $html, string $name): array
+    {
+        $values = [];
+        foreach (self::dom($html)->getElementsByTagName('select') as $select) {
+            if ($select->getAttribute('name') === $name) {
+                foreach ($select->getElementsByTagName('option') as $option) {
+                    $values[] = $option->getAttribute('value');
+                }
+            }
+        }
+        return $values;
+    }
 
     /** a source with keys: the user, no superadmin, gets the mapping as a list */
     private static function listOnly(): void

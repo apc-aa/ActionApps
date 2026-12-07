@@ -55,8 +55,9 @@ if ((isset($_GET['progress']) || isset($_GET['sections'])) && (($_SERVER['REQUES
 
 require_once __DIR__ . "/../include/init_page.php";
 
-// imports fill slices only - a site or alerts admin holds the feeding right too
-if (!Definition::mayImportInto(AuthGetUid(), (string) AA::$module_id)) {
+// imports fill slices only - a site or alerts admin holds the feeding right too; an editor of all
+// items opens an import of an uploaded file (DetailPage::mayOpen())
+if (!Definition::mayImportInto(AuthGetUid(), (string) AA::$module_id) && !Definition::mayUpload(AuthGetUid(), (string) AA::$module_id)) {
     AA_Adminpageutil::MsgPageMenu(StateUrl(self_base()) . "index.php", _m("You do not have permissions to manage the imports of this slice"), "admin");
     exit;
 }
@@ -81,7 +82,7 @@ if ($outcome !== null) {
     go_url($after, '', false, 303);
 }
 
-$apage = new AA_Adminpageutil('sliceadmin', 'dataimports');
+$apage = new AA_Adminpageutil(...$page->frame());
 // a dry run or a check of the uploaded file goes on from this page, in the rights of who looks
 if (($refresh = $page->lookOpen()) !== null) {
     $apage->addRequire('<meta http-equiv="refresh" content="' . (int) $refresh . '">', 'AA_Req_Headcode');

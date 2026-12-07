@@ -376,6 +376,10 @@ final class DetailConfig
         $fact    = '<p class="aa-import-sourceline"><strong>' . safe(Definition::sourceName($current)) . '</strong>' . (($about === '') ? '' : ' &ndash; ' . safe($about)) . '</p>';
         // the current source stays listed even when he could not choose it, as it is what the import has
         $sources = array_keys(Definition::sourcesFor($this->uid) + array_intersect_key(Registry::sources(), [$current => true]));
+        if (!$this->writesExpressions()) {
+            // an editor's import may have only a source he could manage
+            $sources = array_values(array_filter($sources, fn(string $t): bool => ($t === $current) || ($this->def->manageRefusal($this->uid, $t) === null)));
+        }
         if (array_diff($sources, [$current]) === []) {
             return DetailPage::rowHtml(_m('Kind of source'), $fact);
         }
@@ -706,6 +710,10 @@ final class DetailConfig
             $unreadable = true;
             $html       = '<div class="aa-err">' . ($byHand ? _m('The mapping of the import cannot be read. Reset it and set it again.') : _m('The mapping of the import cannot be read. Reset it from the source.')) . '</div>';
         }
+        // the mapping of the source may hold expressions: not reset by an editor
+        if (!$this->writesExpressions()) {
+            return DetailPage::section('mapping', _m('What the import fills the fields of the slice with'), $html . (($manageWhy === '') ? '' : '<p class="aa-import-why aa-import-whybox">' . safe($manageWhy) . '</p>'), false);
+        }
         $form = fn(string $confirm, string $button): string => '<form method="post" action="' . safe(DetailPage::urlOf($this->def, ['tab' => 'mapping'])) . '" class="aa-import-actions" data-aa-confirm="' . safe($confirm) . '">'
             . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping') . DetailPage::button($button, $resetWhy, []) . DetailPage::whyHtml($resetWhy) . '</form>';
         $html .= match (true) {
@@ -746,7 +754,15 @@ final class DetailConfig
     private function editor(array $pairs = [], bool $current = false, bool $columns = true): ?MappingEditor
     {
         $slice = \AA_Slice::getModule(strtolower((string) $this->def->getOwnerId()));
-        return ($slice instanceof \AA_Slice) ? new MappingEditor($this->def, $slice, $pairs, $current, columnsCurrent: $columns) : null;
+        $kinds = $this->writesExpressions() ? MappingEditor::KINDS : array_values(array_diff(MappingEditor::KINDS, ['expr']));
+        return ($slice instanceof \AA_Slice) ? new MappingEditor($this->def, $slice, $pairs, $current, $kinds, $columns) : null;
+    }
+
+    /** Whether the user writes expressions into the mapping: whoever imports into the slice. An editor of
+     *  its items gets a form of columns and fixed texts - the run of a file goes in his rights. */
+    private function writesExpressions(): bool
+    {
+        return Definition::mayImportInto($this->uid, strtolower((string) $this->def->getOwnerId()));
     }
 
     /** What the mapping is written from: the pairs of the newest finished dry run of the source and settings

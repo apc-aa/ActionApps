@@ -52,19 +52,16 @@ final class UploadPage
 
     /**
      * What the page does: 'refuse' who neither manages the imports nor edits all items; 'csv' - the
-     * CSV wizard - for an editor coming by the Import item (?upload=1) to a slice with no import fed
-     * by a file; 'refuse' an editor who came otherwise to such a slice; else 'page'.
+     * CSV wizard - for whoever manages the imports and edits all items, coming by the Import item
+     * (?upload=1) to a slice with no import fed by a file; else 'page' - an editor sets up his own there.
      */
     public function route(): string
     {
         if (!$this->manages() && !$this->uploads()) {
             return 'refuse';
         }
-        if ($this->uploads() && (($this->get['upload'] ?? '') === '1') && !$this->importers()) {
+        if ($this->manages() && $this->uploads() && (($this->get['upload'] ?? '') === '1') && !$this->importers()) {
             return 'csv';
-        }
-        if (!$this->manages() && !$this->importers()) {
-            return 'refuse';
         }
         return 'page';
     }
@@ -115,14 +112,15 @@ final class UploadPage
     }
 
     /**
-     * Starts a run of the uploaded file. The caller then redirects (afterPost()). Anything but a POST
-     * with action=upload does nothing. A queued run takes its first step here, with the session closed.
+     * Starts a run of the uploaded file, or sets up a new import of a CSV file (action add_csv). The
+     * caller then redirects (afterPost()). Anything but a POST with one of the two actions does nothing.
+     * A queued run takes its first step here, with the session closed.
      * @param array<mixed> $post   $_POST
      * @param array<mixed> $files  $_FILES
      * @param array<mixed> $server $_SERVER
      * @return ?array{0: string, 1: string, 2?: string} the outcome - a code of outcomeHtml(), the run id
-     *         of a queued run or a reason code, maybe the detail of a refusal of the source or the run
-     *         in the way of a busy one; null = nothing asked
+     *         of a queued run, the id of the import added or a reason code, maybe the detail of a refusal
+     *         of the source or the run in the way of a busy one; null = nothing asked
      */
     public function handle(array $post, array $files, array $server): ?array
     {
@@ -133,7 +131,8 @@ final class UploadPage
         if (($post === []) && ($files === []) && ((int) ($server['CONTENT_LENGTH'] ?? 0) > 0)) {
             return ['refused', 'UPLOAD'];
         }
-        if (($post['action'] ?? null) !== 'upload') {
+        $action = $post['action'] ?? null;
+        if (!in_array($action, ['upload', 'add_csv'], true)) {
             return null;
         }
         $token = $post['token'] ?? '';
@@ -142,6 +141,10 @@ final class UploadPage
         }
         if (!$this->uploads()) {
             return ['refused', 'FORBIDDEN'];
+        }
+        if ($action === 'add_csv') {
+            $r = Service::addCsvImport($this->slice, $this->uid);
+            return ($r->code === 'CHANGED') ? ['added', $r->detail] : ['not_added', $r->code, ...(($r->message === '') ? [] : [$r->message])];
         }
         $def = $this->importer($post['imp'] ?? null);
         if ($def === null) {
@@ -183,6 +186,10 @@ final class UploadPage
         if ($outcome[0] === 'queued') {
             return $this->url(['run' => $outcome[1]]);
         }
+        if ($outcome[0] === 'added') {
+            // a new import needs its source first
+            return DetailPage::urlFor($this->slice, $outcome[1], ['tab' => 'source']);
+        }
         $_SESSION[self::FLASH][$this->slice] = $outcome;
         $picked = $this->picked();
         return $this->url(($picked === null) ? [] : ['imp' => (string) $picked->getId()]);
@@ -207,6 +214,7 @@ final class UploadPage
             $code === 'gone'                                     => MsgErr(_m('There is no such import in this slice.')),
             $code === 'busy'                                     => MsgErr(_m('Not started.') . ' ' . safe(DetailPage::busyText($reason, true, true)) . $this->runLinkHtml($detail)),
             ($code === 'refused') && ($reason === 'FORBIDDEN')   => MsgErr(_m('You do not have permissions to import into this slice')),
+            $code === 'not_added'                                => MsgErr(safe(Definition::refusal($reason, '', $detail))),
             // without the pointer of the import detail to its settings - this page has none
             $code === 'refused'                                  => MsgErr(safe(DetailPage::failureText($reason, $detail))),
             in_array($code, ['expired', 'failed'], true)         => DetailPage::outcomeHtml($code, $reason),
@@ -221,8 +229,9 @@ final class UploadPage
     }
 
     /** The ways to bring data in, a row each: a file into a saved import (the imports fed by a file,
-     *  the description of the one picked, the file and the button), the CSV wizard - another page -
-     *  and, for whoever manages the imports, a new saved import. '' when the user has none of them. */
+     *  the description of the one picked, the file and the button), a new import of CSV files, the CSV
+     *  wizard - another page - and, for whoever manages the imports, a new saved import. '' when the
+     *  user has none of them. */
     public function formHtml(): string
     {
         $rows = '';
@@ -233,8 +242,8 @@ final class UploadPage
                 $current = ($d === $def) ? ' aria-current="page"' : '';
                 $links[] = '<a href="' . safe($this->url(['imp' => (string) $d->getId()])) . '"' . $current . '>' . safe((string) $d->getName()) . '</a>';
             }
-            // whoever manages the imports may look at what the file goes through
-            $saved = $this->manages() ? ' ' . a_href(DetailPage::urlOf($def), _m('The runs, source and mapping of this import')) : '';
+            // what the file goes through; an editor changes it there when it is his to change
+            $saved = ' ' . a_href(DetailPage::urlOf($def), _m('The runs, source and mapping of this import'));
             $about = Definition::sourceDescription($def->sourceType());
             $rows .= DetailPage::rowHtml(_m('Upload a file into a saved import'), self::uploadFormHtml(
                 $def,
@@ -245,6 +254,10 @@ final class UploadPage
             ), _m('the same mapping as last time'));
         }
         if ($this->uploads()) {
+            // an editor sets up the import of his CSV files himself
+            $rows .= DetailPage::rowHtml(_m('New CSV import'), '<form' . htmlattr(['method' => 'post', 'action' => $this->url(), 'class' => 'aa-import-actions']) . '>'
+                . DetailPage::tokenFields(self::tokenPurpose($this->slice), 'add_csv') . DetailPage::button(_m('New CSV import'), '', ['class' => 'aa-once aa-button-new']) . '</form>'
+                . '<small class="aa-import-about">' . _m('a saved import of CSV files: you set its columns and fields once, then upload a file whenever you need') . '</small>');
             // an editor has no other way to the CSV wizard
             $rows .= DetailPage::rowHtml(_m('Import a CSV file once'), _m('The wizard %1 imports one CSV file; its columns and fields are set for that one file.', ['<a href="' . safe(get_admin_url('se_csv_import.php', ['change_id' => $this->slice])) . '">' . _m('Import CSV') . '</a>']));
         }
@@ -328,7 +341,8 @@ final class UploadPage
         if ($this->refresh !== null) {
             $html .= '<p>' . _m('The page looks again in a few seconds, until the run ends.') . '</p>';
         }
-        $html .= DetailPage::countsHtml($run, ['read', 'new', 'skipped', 'errors'], ((int) $run->getProperty('started') > 0) ? DetailPage::took($run, $now) : '') . DetailPage::itemErrorsHtml($run->errors(), $runId, true, !Definition::sourceOneStream($def->sourceType()));
+        $html .= DetailPage::countsHtml($run, ['read', 'new', 'skipped', 'errors'], ((int) $run->getProperty('started') > 0) ? DetailPage::took($run, $now) : '') . DetailPage::itemErrorsHtml($run->errors(), $runId, true, !Definition::sourceOneStream($def->sourceType()))
+            . DetailPage::runItemsHtml($run, $this->slice, $now);
         $more  = [
             '<a class="btn" href="' . safe(get_admin_url('index.php', ['change_id' => $this->slice, 'Tab2' => '1'])) . '">' . _m('Open the holding bin') . '</a>',
             '<a class="btn btn-secondary" href="' . safe($this->url(['imp' => $run->definitionId(), 'upload' => '1'])) . '">' . _m('Import another file') . '</a>',

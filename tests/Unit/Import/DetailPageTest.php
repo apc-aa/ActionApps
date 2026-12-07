@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Import;
 
+use AA\Api\JsonResponse;
 use AA\Import\Catalog;
 use AA\Import\CatalogPage;
 use AA\Import\CheckResult;
@@ -21,10 +22,12 @@ use AA\Util\FormToken;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
+use Tests\Unit\Api\Fixtures\JsonResponseReader;
 use Tests\Unit\Central\Package\Fixtures\TableDb;
 use Tests\Unit\Import\Fixtures\RunSteps;
 
 require_once __DIR__ . '/fixtures/RunSteps.php';
+require_once __DIR__ . '/../Api/Fixtures/JsonResponseReader.php';
 
 /**
  * The detail page of an import: an overview, the actions - each only a POST with the token of
@@ -97,6 +100,87 @@ final class DetailPageTest extends TestCase
             $this->assertNull(DetailPage::forRequest(self::SLICE, $id, AuthGetUid()), $case);
         }
         $this->assertNull(DetailPage::forRequest(self::OTHER, self::DEF, AuthGetUid()), 'not on the page of another slice');
+    }
+
+    // ------------------------------------------------------------ an editor of the items
+
+    /** an editor of all items of the slice opens an import of an uploaded file - also one he may only upload into */
+    public function test_forRequest_editor_uploadableImport_opens(): void
+    {
+        self::csvFile();
+        self::definition(['source' => 'core:ctk', 'settings' => ''], self::SIBLING);
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        $this->assertInstanceOf(DetailPage::class, DetailPage::forRequest(self::SLICE, self::DEF, AuthGetUid()));
+        $this->assertInstanceOf(DetailPage::class, DetailPage::forRequest(self::SLICE, self::SIBLING, AuthGetUid()), 'one he may not change: he uploads into it');
+        self::perms(PS_EDIT_SELF_ITEMS, PS_EDIT_ALL_ITEMS);
+        $this->assertNull(DetailPage::forRequest(self::SLICE, self::DEF, AuthGetUid()), 'not an editor of all items of this slice');
+    }
+
+    /** an import that reads its source itself is the feeding right's - its page, its sections, of this slice or another */
+    public function test_forRequest_editor_networkImport_isRefused(): void
+    {
+        self::definition();
+        self::definition(['source' => 'core:csvurl', 'mapping' => '', 'key_fields' => ''], self::SIBLING);
+        self::definition(['source' => 'core:csvfile'], self::FOREIGN, self::OTHER);
+        self::loggedIn();
+        self::perms(PS_EDIT_ALL_ITEMS, PS_EDIT_ALL_ITEMS);
+
+        foreach (['network' => self::DEF, 'csv at an address' => self::SIBLING, 'of another slice' => self::FOREIGN] as $case => $id) {
+            $this->assertNull(DetailPage::forRequest(self::SLICE, $id, AuthGetUid()), $case);
+        }
+        $answer = DetailPage::sectionsAnswer(self::SLICE, self::DEF, AuthGetUid(), time());
+        $this->assertInstanceOf(JsonResponse::class, $answer);
+        $this->assertSame(403, JsonResponseReader::read($answer)['status']);
+    }
+
+    /** the script of his page follows the run of his file as it follows any other */
+    public function test_forRequest_editor_progressJsonOfHisImport_isServed(): void
+    {
+        self::loggedIn();
+        self::csvFile(['key_fields' => '[]', 'store_mode' => 'insert']);
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        self::stage();
+        $page = self::page();
+        $page->afterPost((array) $page->handle(['action' => 'run', 'token' => self::token()], [], self::POST, ['tab' => 'mapping']));
+        $runId = (string) Run::newestIds(self::DEF)[1];
+
+        ['status' => $status, 'body' => $body] = JsonResponseReader::read(DetailPage::progressJson(self::SLICE, self::DEF, $runId, AuthGetUid()));
+
+        $this->assertSame([200, Run::RUNNING], [$status, $body['state'] ?? null]);
+        $this->assertIsString(DetailPage::sectionsAnswer(self::SLICE, self::DEF, AuthGetUid(), time()), 'and the sections of the page');
+    }
+
+    /** what is the feeding right's is not offered him: a plan, a start that reads the network, the
+     *  switch of the planned starts, a source he could not manage */
+    public function test_pageHtml_editor_noPlanNoNetworkRunNoEnabledNoDelete(): void
+    {
+        self::csvFile();
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+
+        $status = self::page()->pageHtml(time(), ['tab' => 'status']);
+        $source = self::page()->pageHtml(time(), ['tab' => 'source']);
+
+        $buttons = self::buttons($status . $source);
+        $this->assertSame([], array_intersect(['run', 'changed', 'check', 'dry', 'stream', 'baseline', 'enabled', 'reset_mapping', 'adopt'], array_keys($buttons)));
+        $this->assertArrayHasKey('upload', $buttons, 'he uploads');
+        $this->assertStringContainsString('name="action" value="basics"', $status, 'he names it');
+        $this->assertArrayHasKey('stage', $buttons, 'he uploads a file to set it up');
+        $this->assertStringNotContainsString('On a schedule', $status);
+        $this->assertStringNotContainsString('planned starts', $status);
+        $this->assertStringNotContainsString('Delete', $status . $source);
+        $this->assertStringNotContainsString('<select name="source"', $source, 'no other source he could manage: nothing to choose');
+        $this->assertStringNotContainsString('core:csvurl', $source);
+    }
+
+    /** he came from the item manager: the page stays in its menu, not in the settings of the slice */
+    public function test_pageHtml_editor_hasTheItemManagerMenu(): void
+    {
+        self::csvFile();
+        $this->assertSame(['sliceadmin', 'dataimports'], self::page()->frame());
+
+        self::perms(PS_EDIT_ALL_ITEMS, '');
+        $this->assertSame(['itemmanager', 'CSVimport'], self::page()->frame());
     }
 
     // ------------------------------------------------------------ overview
@@ -2446,6 +2530,17 @@ final class DetailPageTest extends TestCase
     }
 
     // ------------------------------------------------------------ helpers
+
+    /** a user is logged in: the endpoints of the script tell nobody (uid '') from a user */
+    private static function loggedIn(): void
+    {
+        $GLOBALS['auth'] = new class {
+            public function getUid(): string
+            {
+                return '1';
+            }
+        };
+    }
 
     private static function page(): DetailPage
     {

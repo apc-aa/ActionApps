@@ -630,6 +630,8 @@ final class MappingEditorTest extends TestCase
         $this->assertContains(['to' => 'headline........', 't' => 'exactvalues', 'p' => ['new_content' => 'x']], $editor->fromPost($ok, self::mapping())[0]->rows);
 
         $post['m']['headline........'] = ['kind' => 'expr', 'expr' => '{x}'];
+        $this->assertSame(['EXPRESSION', ''], self::refusal($post, $editor), 'a forged expression is refused as one');
+        $post['m']['headline........'] = ['kind' => 'multi', 'expr' => '{x}'];
         $this->assertSame(['DEFINITION', ''], self::refusal($post, $editor));
     }
 
@@ -859,6 +861,33 @@ final class MappingEditorTest extends TestCase
 
         $this->assertSame('none', self::selected($html, 'm[headline........][kind]'));
         $this->assertStringNotContainsString('Filled in by the names', self::text($html));
+    }
+
+    /** a form for who may not write expressions offers none: no kind, no input, neither the filter, the
+     *  checks and the expression after the import, nor a reset from the source, whose mapping may hold
+     *  them. An empty mapping starts without one too: a date column that would need {timestamp} gets no
+     *  row - copied, its text would store a date of 1970 - one of timestamps is copied */
+    public function test_formHtml_withoutExpressions_offersAndSuggestsNone(): void
+    {
+        self::fields(['headline........' => 'Headline', 'publish_date....' => 'Published', 'expiry_date.....' => 'Expiry'], ['publish_date....', 'expiry_date.....']);
+        self::definition(['mapping' => self::json([]), 'key_fields' => '[]']);
+        $pairs = [['source' => ['Headline' => 'First', 'Published' => '2026-12-01', 'Expiry' => '1764547200'], 'result' => null, 'why' => 'NO_KEY']];
+
+        $editor = self::editor($pairs, true, ['column', 'text']);
+        $html   = $editor->formHtml(self::mapping(), Service::mappingHash(self::def()), 1) . $editor->columnsHtml(self::mapping(), 1);
+
+        $this->assertSame(['column', 'Headline'], [self::selected($html, 'm[headline........][kind]'), self::valueOf($html, 'm[headline........][col]')]);
+        $this->assertSame(['column', 'Expiry'], [self::selected($html, 'm[expiry_date.....][kind]'), self::valueOf($html, 'm[expiry_date.....][col]')]);
+        $this->assertSame('none', self::selected($html, 'm[publish_date....][kind]'));
+        foreach (['{timestamp', 'value="expr"', '[expr]', 'name="filter"', 'name="validate[]"', 'name="after_stream"', 'data-aa-insert', 'mapreset'] as $absent) {
+            $this->assertStringNotContainsString($absent, $html, $absent);
+        }
+
+        $all = self::editor($pairs)->formHtml(self::mapping(), Service::mappingHash(self::def()), 1) . self::editor($pairs)->columnsHtml(self::mapping(), 1);
+        $this->assertSame(['expr', '{timestamp:{index:Published}}'], [self::selected($all, 'm[publish_date....][kind]'), self::valueOf($all, 'm[publish_date....][expr]')]);
+        foreach (['name="filter"', 'data-aa-insert', 'mapreset'] as $present) {
+            $this->assertStringContainsString($present, $all, $present);
+        }
     }
 
     /** a big slice lists only the fields asked for: the suggested ones are among them */
@@ -1478,8 +1507,8 @@ final class MappingEditorTest extends TestCase
         Registry::sources();
     }
 
-    /** @param array<string, string> $fields id => name: the fields of SLICE */
-    private static function fields(array $fields): void
+    /** @param array<string, string> $fields id => name: the fields of SLICE  @param list<string> $dates those that hold a date */
+    private static function fields(array $fields, array $dates = []): void
     {
         $list = [];
         foreach ($fields as $id => $name) {
@@ -1491,7 +1520,7 @@ final class MappingEditorTest extends TestCase
                 'in_item_tbl'       => '',
                 'input_show_func'   => 'fld',
                 'input_insert_func' => str_starts_with($id, 'password') ? 'pwd' : 'qte',
-                'input_validate'    => '',
+                'input_validate'    => in_array($id, $dates, true) ? 'date' : '',
                 'content_edit'      => 0,
                 'html_default'      => 0,
                 'multiple'          => 0,

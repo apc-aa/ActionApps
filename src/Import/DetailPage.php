@@ -118,6 +118,10 @@ final class DetailPage
     /** seconds till the page looks again at the run it steps (lookOpen()); null = it steps none */
     private ?int $refresh = null;
 
+    /** what an editor without the feeding right does with an import of a file: uploads, sets up, runs it
+     *  - Service decides whether he may change this one */
+    private const EDITOR_ACTIONS = ['stage', 'dry', 'run', 'resume', 'end', 'mapping', 'settings', 'basics'];
+
     /** seconds stepStarted() goes on taking the steps that are due at once */
     private const LOOK_SECONDS = 20;
 
@@ -129,15 +133,31 @@ final class DetailPage
 
     /**
      * The page of import $id of $slice for user $uid. null when there is no such import of the slice
-     * - one of another slice is no different - or the user does not import into the slice.
+     * - one of another slice is no different - or the user may not open it (mayOpen()).
      */
     public static function forRequest(string $slice, mixed $id, string $uid): ?self
     {
-        if (!is_string($id) || (preg_match(self::ID, $id) !== 1) || !Definition::mayImportInto($uid, $slice)) {
+        if (!is_string($id) || (preg_match(self::ID, $id) !== 1) || (!Definition::mayImportInto($uid, $slice) && !Definition::mayUpload($uid, $slice))) {
             return null;
         }
         $def = Definition::byNameOrId($slice, $id);
-        return ($def === null) ? null : new self($def, $uid);
+        return (($def === null) || !self::mayOpen($def, $uid)) ? null : new self($def, $uid);
+    }
+
+    /** Whether $uid opens the page of import $def: whoever imports into its slice; an editor of all its
+     *  items an import of an uploaded file - he uploads into it, and maybe sets it up (manageRefusal()). */
+    public static function mayOpen(Definition $def, string $uid): bool
+    {
+        $slice = strtolower((string) $def->getOwnerId());
+        return Definition::mayImportInto($uid, $slice) || (Definition::mayUpload($uid, $slice) && Definition::sourceUploadable($def->sourceType()));
+    }
+
+    /** the frame of the page (AA_Adminpageutil): the settings of the slice for whoever imports into it,
+     *  else the item manager, where the Import item led the editor to his imports
+     *  @return array{0: string, 1: string} */
+    public function frame(): array
+    {
+        return Definition::mayImportInto($this->uid, $this->slice()) ? ['sliceadmin', 'dataimports'] : ['itemmanager', 'CSVimport'];
     }
 
     /**
@@ -238,10 +258,10 @@ final class DetailPage
         if (!FormToken::checkPost(self::tokenPurpose($id), is_string($token) ? $token : '', $server)) {
             return ['expired', ''];
         }
-        if (!Definition::mayImportInto($this->uid, $this->slice())) {
+        $action = $post['action'];
+        if (!self::mayOpen($this->def, $this->uid) || (!Definition::mayImportInto($this->uid, $this->slice()) && !in_array($action, self::EDITOR_ACTIONS, true))) {
             return ['refused', 'FORBIDDEN'];
         }
-        $action = $post['action'];
         try {
             return match (true) {
                 !is_string($action)          => ['no_action', ''],
