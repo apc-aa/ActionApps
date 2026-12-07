@@ -421,9 +421,9 @@ final class RunWorkTest extends TestCase
     public static function silentSwitch(): array
     {
         return [
-            'none: as ever' => [[], [false], 0],
-            'off'           => [['silent' => ''], [false], 0],
-            'silent'        => [['silent' => '1'], [false, false, false, false, true], 1],
+            'none: as ever' => [[], [false, null, null, null, null, true], 0],
+            'off'           => [['silent' => ''], [false, null, null, null, null, true], 0],
+            'silent'        => [['silent' => '1'], [false, false, false, false, true, true], 1],
         ];
     }
 
