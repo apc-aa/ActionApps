@@ -369,6 +369,13 @@ final class DetailPage
         return $this->refresh = (($wait === null) || (Run::get($runId)?->state() !== Run::RUNNING)) ? null : max(1, $wait);
     }
 
+    /** seconds till the page of $tab reloads itself to step the run lookOpen() stepped; null = it does not. Only
+     *  the first tab does: the others hold the forms of the source and the mapping, which a reload would empty. */
+    public function refreshOn(string $tab): ?int
+    {
+        return ($tab === self::TABS[0]) ? $this->refresh : null;
+    }
+
     /** @return list<string> the columns whose values the page never shows: the mapping hashes them as passwords */
     private function masked(): array
     {
@@ -615,13 +622,23 @@ final class DetailPage
     public function pageHtml(int $now, array $get): string
     {
         $tab = $this->tabOf($get['tab'] ?? null);
-        return $this->liveHtml($now, $tab) . $this->headHtml($now)
-            . (($this->refresh === null) ? '' : '<p class="aa-import-sub">' . _m('The page looks again in a few seconds, until the run ends.') . '</p>')
+        return $this->liveHtml($now, $tab) . $this->headHtml($now) . $this->steppedHtml($tab)
             . $this->tabsHtml($tab) . match ($tab) {
                 'source'  => $this->config()->settingsHtml($get['source'] ?? null) . $this->checkHtml($now) . $this->catalog()->html($get['catalog_page'] ?? null),
                 'mapping' => $this->mappingTabHtml($get),
                 default   => $this->config()->basicsHtml() . $this->statusHtml($now, $this->streamsHtml($get['streams_page'] ?? null) . $this->planHtml($now)),
             };
+    }
+
+    /** what the page says of the run it steps (lookOpen()): it looks again by itself, or where it does */
+    private function steppedHtml(string $tab): string
+    {
+        return match (true) {
+            $this->refresh === null          => '',
+            $this->refreshOn($tab) !== null  => '<p class="aa-import-sub">' . _m('The page looks again in a few seconds, until the run ends.') . '</p>',
+            default                          => '<p class="aa-import-sub">' . _m('The run takes its next step when this page loads again; the tab Status and runs does so by itself.')
+                . ' ' . a_href($this->openRunUrl(), _m('Follow the run there')) . '</p>',
+        };
     }
 
     /** the tab the request asks for; without one the first - the source of an import not set up yet */

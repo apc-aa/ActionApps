@@ -2159,7 +2159,13 @@ final class DetailPageTest extends TestCase
         $this->assertSame(Run::RUNNING, Run::get($runId)?->state());
         $this->assertStringContainsString('The dry run goes on.', $page->outcomeOnceHtml(), 'taken before the step closed the session');
         $this->assertArrayNotHasKey(self::DEF, $_SESSION['aa_dataimport_outcome'] ?? [], 'and gone from it');
-        $this->assertStringContainsString('The page looks again in a few seconds', $page->pageHtml(time(), ['tab' => 'mapping']));
+        $this->assertSame($wait, $page->refreshOn('status'), 'the tab of the runs looks again by itself');
+        $this->assertNull($page->refreshOn('mapping'), 'a reload would empty the form being edited');
+        $this->assertNull($page->refreshOn('source'));
+        $this->assertStringContainsString('The page looks again in a few seconds', $page->pageHtml(time(), ['tab' => 'status']));
+        $mapping = $page->pageHtml(time(), ['tab' => 'mapping']);
+        $this->assertStringNotContainsString('The page looks again', $mapping);
+        $this->assertStringContainsString('the tab Status and runs does so by itself', $mapping, 'it says where the run goes on');
 
         foreach (TableDb::$tables['toexecute'] as $n => $row) {
             TableDb::$tables['toexecute'][$n]['execute_after'] = time() - 1;
