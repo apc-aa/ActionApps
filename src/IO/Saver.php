@@ -746,8 +746,8 @@ class Saver implements AA\Later\LaterInterface
             }
 
             // the password a reader has already is no change - storing it would only hash it anew (overwrite
-            // stores the row as it is)
-            $kept = $this->import_mode && $key_found && ($this->update_mode !== 'overwrite') && $this->dropSamePasswords($content4id, $mapped);
+            // stores the row as it is). Never in a dry run: its outcome would tell a guess from the password.
+            $kept = $fire && $this->import_mode && $key_found && ($this->update_mode !== 'overwrite') && $this->dropSamePasswords($content4id, $mapped);
 
             // a repeated import reads mostly what is stored; storeItem() would rewrite it all the same.
             // A direct-fill item or one changed in place has no known set of fields - it is stored. An

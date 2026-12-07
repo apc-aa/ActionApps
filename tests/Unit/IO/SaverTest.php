@@ -2188,6 +2188,26 @@ namespace Tests\Unit\IO {
             $this->assertSame(['AA_PASSWD:heslo'], $saver->stored[0]['content']->getValuesArray('password........'));
         }
 
+        /** a dry run tells nothing about whether a password is the one stored - else it would test guesses
+         *  against the readers' hashes, as often as one likes and with no login throttle */
+        public function test_dryRun_passwordMatchOrNot_sameOutcome(): void
+        {
+            $hash     = password_hash('tajne:heslo', PASSWORD_BCRYPT, ['cost' => 4]);
+            $outcomes = [];
+            foreach (['tajne:heslo', 'jine'] as $guess) {
+                foreach (['update', 'update_filled'] as $mode) {
+                    $saver = $this->passwordSaver([$guess])->setUpdateMode($mode);
+                    $saver->current = [self::ITEM3 => ['relation........' => ['known'], 'password........' => [$hash]]];
+                    $saver->run(false);
+                    $this->assertSame([], $saver->stored);
+                    $outcomes[$mode][$guess] = [$saver->counts(), $saver->errors(), array_column($saver->pairs(), 'why')];
+                }
+            }
+            foreach ($outcomes as $mode => $byGuess) {
+                $this->assertSame($byGuess['jine'], $byGuess['tajne:heslo'], $mode);
+            }
+        }
+
         /** the stored hash is of the very password: no change, and the password is not hashed anew - an
          *  import run again finds its readers as they are */
         public function test_password_sameAsStored_isNoChange(): void
