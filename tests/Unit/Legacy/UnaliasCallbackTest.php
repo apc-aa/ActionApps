@@ -28,30 +28,16 @@ final class UnaliasCallbackTest extends TestCase
         }
         $source = (string) file_get_contents(__DIR__ . '/../../../include/stringexpand.php');
 
-        // keeps its name - the definition in include/util.php, if loaded, does the same job
-        if (!function_exists('aa_substr')) {
-            eval('function aa_substr($text, $start, $len = null): string { return \AA\Util\Txt::substr($text, $start, $len); }');
-        }
-        eval('
-            function aa_test_unalias_quote_colons($text) { return "quoted(" . $text . ")"; }
-            function aa_test_unalias_class_name($name, $mask) { return $mask . ucwords(strtolower($name)); }
-            function aa_test_unalias_strexpand($class_name, array $params = []) {
-                \Tests\Unit\Legacy\UnaliasCallbackTest::$expanded[] = [$class_name, $params];
-                return "expanded";
-            }
-            class AA_Test_Stringexpand_Now {
-                public const OTHER_FORMS = [""];
-                public static function parseParam(string $params, string $delimiter = ":"): array {
-                    return ($params === "") ? [] : explode($delimiter, $params);
-                }
-            }
-        ');
+        require_once __DIR__ . '/../fixtures/unalias_callback_stubs.php';
         eval(strtr(self::extract($source, 'AA_Unalias_Callback'), [
             'class AA_Unalias_Callback'            => 'class AA_Test_Unalias_Callback',
             'QuoteColons('                         => 'aa_test_unalias_quote_colons(',
             'AA_Serializable::constructClassName(' => 'aa_test_unalias_class_name(',
             "'AA_Stringexpand_'"                   => "'AA_Test_Stringexpand_'",
             'StrExpand('                           => 'aa_test_unalias_strexpand(',
+            "'DeQuoteColons'"                      => "'aa_test_unalias_dequote'",
+            'ParamExplode('                        => 'aa_test_unalias_explode(',
+            'parseLoop('                           => 'aa_test_unalias_loop(',
         ]));
     }
 
@@ -120,6 +106,40 @@ final class UnaliasCallbackTest extends TestCase
 
         self::assertSame([], $warnings);
         self::assertSame([['AA_Test_Stringexpand_Now', ['U', 'x']]], self::$expanded);
+    }
+
+    /** {now(U)} of a command which is not written with a parenthesis is text - JavaScript looks like that */
+    public function test_expandBracketed_parenthesisNotOfTheCommand_staysText(): void
+    {
+        [$out, $warnings] = self::expand('now(U)x');
+
+        self::assertSame([], $warnings);
+        self::assertSame('quoted({now(U)x})', $out);
+        self::assertSame([], self::$expanded);
+    }
+
+    public function test_expandBracketed_parenthesisOfTheCommand_runsIt(): void
+    {
+        [$out] = self::expand('par(U)x');
+
+        self::assertSame('expanded', $out);
+        self::assertSame([['AA_Test_Stringexpand_Par', ['U)x']]], self::$expanded);
+    }
+
+    /** the functions of old custom setups are written with a colon, or alone */
+    public function test_expandBracketed_oldFunction_colonOnly(): void
+    {
+        self::assertSame('quoted(old(a,b))', self::expand('unaliascallbackprobe:a:b')[0]);
+        self::assertSame('quoted(old())', self::expand('unaliascallbackprobe')[0]);
+        self::assertSame('quoted({unaliascallbackprobe(a)})', self::expand('unaliascallbackprobe(a)')[0]);
+    }
+
+    /** the parenthesis after the field of a loop is not the one after a command name - a CSV view lists
+     *  its fields with {@fieldlist(_#CSV_FMTD):,:_#1} */
+    public function test_expandBracketed_loopWithParenthesis_isStillALoop(): void
+    {
+        self::assertSame('quoted(loop(@fieldlist(_#CSV_FMTD):,:_#1))', self::expand('@fieldlist(_#CSV_FMTD):,:_#1')[0]);
+        self::assertSame('quoted(loop(list:relation........(_#GET_HEAD): ,:_#1))', self::expand('list:relation........(_#GET_HEAD): ,:_#1')[0]);
     }
 
     /** an unknown {xyz} stays in the page as it was written */

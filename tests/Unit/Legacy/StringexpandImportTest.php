@@ -199,7 +199,6 @@ final class StringexpandImportTest extends TestCase
             'one more argument' => ['{import:prices:run:x}'],
             'no import'         => ['{import::run}'],
             'bare'              => ['{import}'],
-            'parenthesis'       => ['{import(prices)}'],
         ];
     }
 
@@ -209,6 +208,15 @@ final class StringexpandImportTest extends TestCase
         self::definition('Prices');
 
         $this->assertSame('nightly:=imp:invalid', self::task($call)->toexecutelater());
+        $this->assertSame([], self::runIds());
+    }
+
+    /** {import(prices)} is no command - the brackets stay text, as the import() of JavaScript does */
+    public function test_import_parenthesisIsText(): void
+    {
+        self::definition('Prices');
+
+        $this->assertSame('nightly:={import(prices)}', self::task('{import(prices)}')->toexecutelater());
         $this->assertSame([], self::runIds());
     }
 

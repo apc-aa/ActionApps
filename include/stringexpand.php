@@ -264,7 +264,8 @@ class AA_Stringexpand_Colonescape extends AA_Stringexpand_Nevercachenotrim {
  *  _#1 in the text stands for the condition
  */
 class AA_Stringexpand_Switch extends AA_Stringexpand_Nevercache {
-    public const PARAMS = ['condition', ['pattern', 'text'], 'default'];
+    public const PARAMS      = ['condition', ['pattern', 'text'], 'default'];
+    public const OTHER_FORMS = ['', '('];
 
     /** redefine parseParam - we can't use the standard function - there is problem with:
      *  {switch({text............}).:OK} if the text.. contain ')' - we do not know, where the parameters are separated
@@ -6428,8 +6429,6 @@ class AA_Stringexpand_Dictionary extends AA_Stringexpand {
  */
 class AA_Stringexpand_Import extends AA_Stringexpand_Nevercache {
     public const PARAMS = ['import', 'mode'];
-    /** stands for the arguments of {import(..)} - only {import:..} reaches an import */
-    private const NOT_COLON = "\x00(";
     public const PREFIX = 'imp:';
     /** the answer, besides those of StartResult::CODES, of a task whose saver may not import */
     public const DENIED = 'denied';
@@ -6441,11 +6440,6 @@ class AA_Stringexpand_Import extends AA_Stringexpand_Nevercache {
         return array_map(static fn(string $code): string => self::PREFIX . $code, [...\AA\Import\StartResult::CODES, self::DENIED]);
     }
 
-    public static function parseParam(string $params, string $delimiter=':'): array
-    {
-        return ($delimiter === '(') ? [self::NOT_COLON] : parent::parseParam($params, $delimiter);
-    }
-
     /** the log of a task keeps 40 bytes of its name and output - so a short code, nothing more */
     function expand($ref='', $mode='', ...$more): string
     {
@@ -6454,7 +6448,7 @@ class AA_Stringexpand_Import extends AA_Stringexpand_Nevercache {
         if (!$task || \AA\Later\BatchStep::running()) {
             return '';
         }
-        if ($more || ($ref === self::NOT_COLON)) {
+        if ($more) {
             return 'imp:invalid';
         }
         [$ref, $mode] = AA_Plannedtask::importCall((string)$ref, (string)$mode);
@@ -6891,7 +6885,7 @@ class AA_Unalias_Callback {
                 return StrExpand($class_name, $class_name::parseParam($outparam, $cmd_delim), ['item'=>$this->item, 'itemview'=> $this->itemview], true);
             }
 
-            if (is_callable($fnctn = "stringexpand_$outcmd")) {  // old version of stringexpand_ functions (could be in old custom aa setups)
+            if (($cmd_delim !== '(') && is_callable($fnctn = "stringexpand_$outcmd")) {  // old version of stringexpand_ functions (could be in old custom aa setups)
                 if (!strlen($outparam)) {
                     $ebres = @$fnctn();
                 } else {
@@ -7284,7 +7278,7 @@ class AA_Stringexpander implements LaterInterface {
                 }
                 $bracket  = true;
                 $later    = $later || $params;
-                $unquoted = $unquoted || preg_match('/^\{(?:_[:(]|dequote:|mlx_view)/', $match[1]);
+                $unquoted = $unquoted || preg_match('/^\{(?:_:|dequote:|mlx_view)/', $match[1]);
                 $i       += strlen($match[1]);
                 continue;
             }
@@ -8354,9 +8348,10 @@ class AA_Tools {
  */
 class AA_Stringexpand {
 
-    /** how the command is written besides {name:...} - '' for {name} alone, '(' for {name(...)}. In another form
-     *  the brackets stay text, so a command may leave the JavaScript of the same look ({or(a,b)...}) as it is */
-    public const OTHER_FORMS = ['', '('];
+    /** how the command is written besides {name:...} - '' for {name} alone, '(' for {name(...)}, which only
+     *  a command with its own parseParam() can read. In another form the brackets stay text, so the JavaScript
+     *  of the same look ({if(a){...}}) is left as it is */
+    public const OTHER_FORMS = [''];
 
     /** @var bool switches caching ON and OFF for cacheable stringexpands - default is true - Cache  */
     protected static $doCache = true;

@@ -134,8 +134,11 @@ final class StringexpandConditionTest extends TestCase
             'tp before slashes'            => ['{ifeq:a:b:{_:Http}:{_:Slashes}}', ''],
             'quoted tp before slashes'     => ['{ifeq:a:b:{-http}:{-//x}}', ''],
             'dequote'                      => ["{ifeq:a:a:{dequote:x\x1E|~@ay}:no}", 'x'],
-            'shortcut with ('              => ['{ifeq:a:b:{_(Colon}:else}', ''],
-            '# from a shortcut with ('     => ['{ifeq:a:b:{_(Hash}:{strlen:x}}', ''],
+            // a parenthesis after the name is a command only where the command reads it - {switch(..)}
+            'shortcut with ( is text'      => ['{ifeq:a:b:{_(Colon}:else}', 'else'],
+            'command with ( is text'       => ['{ifeq:a:a:{strlen(abc)}:else}', '{strlen(abc)}'],
+            'JavaScript if( is text'       => ['x{if(a){b()}}{ifeq:a:a:{strlen:x}:no}', 'x{if(a){b()}}1'],
+            'switch with ('                => ['{ifeq:a:a:{switch({strlen:x})1:one:two}:no}', 'one'],
             'separator joined in a branch' => ['{ifeq:a:b:##S{-}x:else}', ''],
             'mark in the data'             => ["{ifeq:{-\x1E|~@?2}:a:{strlen:x}:_#1}", "\x1E|~@?2"],
         ];
