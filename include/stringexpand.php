@@ -3343,6 +3343,33 @@ class AA_Stringexpand_View extends AA_Stringexpand {
     }
 }
 
+/** Expands {poll:<poll_ids>:<aa_expression>} and displays the aa_expression
+ *  for the poll
+ *  @param $poll_id       - id of the poll (not poll module, but poll as one question)
+ *  @param $aa_expression - field from 'polls' table or any other expression
+ */
+class AA_Stringexpand_Poll extends AA_Stringexpand {
+    /** expand function
+     * @param $ids_string
+     * @param $expression
+     * @return string
+     */
+    public function expand($ids_string = '', $expression = ''): string {
+        require_once __DIR__ . "/../modules/polls/include/util.php";
+        $ids     = explode_ids($ids_string);
+        $results = [];
+        foreach ($ids as $poll_id) {
+            if ($poll_id) {
+                $poll = AA_Polls::getPoll($poll_id);
+                if ($poll && $expression) {
+                    $results[$poll_id] = $poll->unalias($expression);
+                }
+            }
+        }
+        return implode('', $results);
+    }
+}
+
 /** displays current poll from polls module specified by its pid
  *  {polls:5ad0d95a490b383ac7d23650e7aa49ee:design_id=4326b8bf6b64b2a216147d896b3860b2&listlen=50&conds[0][operator]=>&conds[0][value]=1&conds[0][expiry_date]=1}
  *  {polls:24ad0d95a490b383ac7d23650e7aa49ee:poll_id=c148d685bfdc21e9f8731037539e8b90}  - display concrete poll
