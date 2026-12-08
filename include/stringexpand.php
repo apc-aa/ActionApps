@@ -1941,6 +1941,9 @@ class AA_Stringexpand_Math extends AA_Stringexpand_Nevercachenotrim {
             return "Math Parse Err: $exp";
         } catch (DivisionByZeroError $e) {
             return "Math Division by zero Err: $exp";
+        } catch (Error $e) {
+            // "E", "E(1)" or "(1)(2)" pass the character check but are no number - a visitor's value must not stop the page
+            return "Math Err: $exp";
         }
 
         return ($ret === false) ? "Math Err: $exp" : $ret;
