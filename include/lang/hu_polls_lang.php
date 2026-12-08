@@ -154,7 +154,7 @@ return [
 "You do not have permissions to add polls" => "Nincs jogosults\xE1ga szavaz\xE1sok hozz\xE1ad\xE1s\xE1hoz", // ai 2026-06
 
 // modules/polls/modedit.php, row 109
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Csak olyan modult m\xE1solhat, amelyet \xD6n adminisztr\xE1l.", // ai 2026-12
 
 // modules/polls/modedit.php, row 113
 "Module not found." => "A modul nem tal\xE1lhat\xF3.", // ai 2026-06

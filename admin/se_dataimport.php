@@ -55,8 +55,9 @@ if ((isset($_GET['progress']) || isset($_GET['sections'])) && (($_SERVER['REQUES
 
 require_once __DIR__ . "/../include/init_page.php";
 
-// imports fill slices only - a site or alerts admin holds the feeding right too
-if (!Definition::mayImportInto(AuthGetUid(), (string) AA::$module_id)) {
+// imports fill slices only - a site or alerts admin holds the feeding right too; an editor of all
+// items opens an import of an uploaded file (DetailPage::mayOpen())
+if (!Definition::mayImportInto(AuthGetUid(), (string) AA::$module_id) && !Definition::mayUpload(AuthGetUid(), (string) AA::$module_id)) {
     AA_Adminpageutil::MsgPageMenu(StateUrl(self_base()) . "index.php", _m("You do not have permissions to manage the imports of this slice"), "admin");
     exit;
 }
@@ -69,17 +70,25 @@ if ($page === null) {
 }
 
 // an action is answered by a redirect to this page, so a reload never repeats it
-$outcome = $page->handle($_POST, $_SERVER, $_GET);
+$outcome = $page->handle($_POST, $_FILES, $_SERVER, $_GET);
 if ($outcome !== null) {
     $after = $page->afterPost($outcome);
-    // a check of the source is answered at once: its step runs here, the page after the redirect shows the result
+    // a check of the source, or a dry run of the uploaded file, is answered at once: its steps run
+    // here, the page after the redirect shows the result; an import of the file goes to its result page
     $page->stepStarted();
-    // a dry run or an import waits for the queue: it is asked to run now
+    // a dry run or an import of a source the import reads itself waits for the queue: it is asked to
+    // run now. A run of an uploaded file is not hurried - the queue would take it in its own rights.
     Service::hurryQueue();
     go_url($after, '', false, 303);
 }
 
-$apage = new AA_Adminpageutil('sliceadmin', 'dataimports');
+$apage = new AA_Adminpageutil(...$page->frame());
+// a dry run or a check of the uploaded file goes on from this page, in the rights of who looks
+$page->lookOpen();
+if (($refresh = $page->refreshOn($page->tabOf($_GET['tab'] ?? null))) !== null) {
+    // the script reloads it, but not over a field being filled in
+    $apage->addRequire('<meta name="aa-import-reload" content="' . (int) $refresh . '"><noscript><meta http-equiv="refresh" content="' . (int) $refresh . '"></noscript>', 'AA_Req_Headcode');
+}
 $apage->setTitle(_m('Import: %1', [safe((string) $page->definition()->getName())]));
 // each action has its own form
 $apage->setForm();

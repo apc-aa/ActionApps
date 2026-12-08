@@ -322,18 +322,17 @@ class Files
             $dir = $slice->getUploadBase();
             $upload_dir = $dir['path'];
         }
+        self::deleteOldTmpFiles((string) $ident, (string) $upload_dir);
+    }
+
+    /** deleteTmpFiles() of the directory $upload_dir: its files isOldTmpFile() */
+    public static function deleteOldTmpFiles(string $ident, string $upload_dir): void
+    {
         if ($handle = opendir($upload_dir)) {
+            $now = time();
             while (false !== ($file = readdir($handle))) {
-                if (!str_starts_with($file, $ident)) {
-                    continue;
-                }
-                if (strlen($ident) + 42 !== strlen($file)) {
-                    continue;
-                }
-                $date = mktime(0, 0, 0, date("m"), date("d") - 7, date("Y")) ;
-                $filedate = mktime(0, 0, 0, substr($file, -8, 2), substr($file, -6, 2), substr($file, -4, 4));
-                $fileName = self::makeFile($upload_dir, $file);
-                if ($filedate < $date) {
+                if (self::isOldTmpFile($ident, $file, $now)) {
+                    $fileName = self::makeFile($upload_dir, $file);
                     if (self::delFile($fileName)) {
                         AA_Log::write("FILE IMP.", '', new AA_Logentry_File(['outcome' => 'deleted', 'file' => $fileName]));
                     } else {
@@ -345,6 +344,18 @@ class Files
         } else {
             AA_Log::write("FILE IMP:", '', new AA_Logentry_File(['outcome' => 'invalid directory', 'file' => $upload_dir]));
         }
+    }
+
+    /** Whether $file is a temporary file of $ident (getTmpFilename()) that deleteTmpFiles() deletes: dated
+     *  in its name before midnight a week before $now. A name without a date there is none. */
+    public static function isOldTmpFile(string $ident, string $file, int $now): bool
+    {
+        $date = substr($file, -8);
+        if (!str_starts_with($file, $ident) || (strlen($file) !== strlen($ident) + 42) || !ctype_digit($date)) {
+            return false;
+        }
+        $limit = mktime(0, 0, 0, (int) date('m', $now), (int) date('d', $now) - 7, (int) date('Y', $now));
+        return mktime(0, 0, 0, (int) substr($date, 0, 2), (int) substr($date, 2, 2), (int) substr($date, 4, 4)) < $limit;
     }
 
 

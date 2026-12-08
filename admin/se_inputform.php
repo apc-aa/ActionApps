@@ -521,7 +521,7 @@ for ($iAlias = 1; $iAlias <= 3; ++$iAlias) {
     FrmStaticText(_m("Alias") . " $iAlias", $aname_row, '', "", false);
     FrmInputSelect($alias_func_f, _m("Function"), $func_types, $$alias_func_f, false, $alias_hlp);
     FrmTextarea($alias_func, _m("Parameters"), $$alias_func, 8, 60, false, AA_View::getViewJumpLinks('view.php?' . $$alias_func), code: true); // added for f_v parameters
-    FrmTextarea($alias_help, _m("Description"), $$alias_help, 2, 0, code: true);
+    FrmTextarea($alias_help, _m("Description"), $$alias_help, 2, 0, code: 'html');
     if ($iAlias !== 3) {
         echo "\n    \n<tr class='aa-tab-line'><td colspan=2></td></tr>\n";
     }

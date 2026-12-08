@@ -264,7 +264,8 @@ class AA_Stringexpand_Colonescape extends AA_Stringexpand_Nevercachenotrim {
  *  _#1 in the text stands for the condition
  */
 class AA_Stringexpand_Switch extends AA_Stringexpand_Nevercache {
-    public const PARAMS = ['condition', ['pattern', 'text'], 'default'];
+    public const PARAMS      = ['condition', ['pattern', 'text'], 'default'];
+    public const OTHER_FORMS = ['', '('];
 
     /** redefine parseParam - we can't use the standard function - there is problem with:
      *  {switch({text............}).:OK} if the text.. contain ')' - we do not know, where the parameters are separated
@@ -2655,6 +2656,40 @@ class AA_Stringexpand_Safetext extends AA_Stringexpand_Nevercache {
     }
 }
 
+/** Text of an alias of the current page item for <title> or content="...", or the default text:
+ *    <meta name="keywords" content="{xtext:_#HEAD_KEY:Horses, riding school}">
+ *  Like {safetext:{ifset:{xid:_#HEAD_KEY}:_#1:Horses, riding school}}, but an empty HTML field (<p>&nbsp;</p>)
+ *  gives the default too. The default is used on a page without an item (and outside a site), when the value
+ *  is empty and when the expression is just an alias the slice of the page item lacks.
+ *  Both texts come out as {safetext} gives them: no tags, escaped exactly once.
+ */
+class AA_Stringexpand_Xtext extends AA_Stringexpand_Nevercache {
+    /** expand function
+     * @param string $expression alias (or text with aliases) read from the current page item
+     * @param string $default    text used when the page gives none
+     */
+    function expand($expression = '', $default = ''): string
+    {
+        $text = StrExp('safetext', [$this->pageValue((string)$expression)]);
+        // an editor leaves <p></p> in an empty HTML field; the alias the slice lacks comes back as its name
+        if (($text === '') || IsAlias($text)) {
+            $text = StrExp('safetext', [(string)$default]);
+        }
+        return $text;
+    }
+
+    /** the expression expanded for the item of the current page; '' when there is none (also outside a site) */
+    protected function pageValue(string $expression): string
+    {
+        $router_class = $GLOBALS['apc_state']['router'] ?? '';
+        if (!$router_class || ($expression === '') || !($id = AA_Router::singleton($router_class)->xid())) {
+            return '';
+        }
+        // the colon came in written as #: - keep it text, not a parameter separator of {item}
+        return AA::Un('{item:' . $id . ':' . str_replace(':', '#:', $expression) . '}');
+    }
+}
+
 /** AA counterpart of PHP htmlspecialchars()
  * @deprecated - use {safe:...} instead
  */
@@ -4803,7 +4838,7 @@ class AA_Stringexpand_Ifeq extends AA_Stringexpand_Nevercachenotrim {
     }
 }
 
-/** Numeric comparison with the operator specified by parameter You can as
+/** Numeric comparison with the operator specified by parameter. You can as
  *  in {ifeq} use multiple conditions - the first matching is returned, then
  *  Example: {if:{_#IMGCOUNT}:>:10:big:6:medium:small}
  *  Comparison is always numeric (also for security reasons)
@@ -4853,6 +4888,45 @@ class AA_Stringexpand_If extends AA_Stringexpand_Nevercachenotrim {
         return str_replace(['_#1','_#2'], [PhpFloat($etalon), $arg_list[0]], $ret);
     }
 
+}
+
+/** Prints 1 when every condition is 1, otherwise nothing.
+ *  A condition is an expression which prints 1 when it holds ({ifset:...:1}, {ifeq:...:...:1}, another {and} or {or}).
+ *  Spaces and line breaks around a condition do not matter, so each one may stand on its own line.
+ *  The conditions are expanded from the left and only until one of them fails - the rest does not run
+ *  (past 32 conditions with a command inside they all do; the result is the same).
+ *  Example: {and:{ifset:{headline........}:1}:{ifeq:{xlang}:en:1}}
+ */
+class AA_Stringexpand_And extends AA_Stringexpand_Nevercache {
+    public const PARAMS      = [['condition']];
+    public const OTHER_FORMS = [];
+
+    function expand(...$conditions): string
+    {
+        foreach ($conditions as $condition) {
+            if ($condition !== '1') {
+                return '';
+            }
+        }
+        return $conditions ? '1' : '';
+    }
+}
+
+/** Prints 1 when at least one condition is 1, otherwise nothing.
+ *  A condition is an expression which prints 1 when it holds ({ifset:...:1}, {ifeq:...:...:1}, another {and} or {or}).
+ *  Spaces and line breaks around a condition do not matter, so each one may stand on its own line.
+ *  The conditions are expanded from the left and only until one of them holds - the rest does not run
+ *  (past 32 conditions with a command inside they all do; the result is the same).
+ *  Example: {or:{ifeq:{xlang}:en:1}:{ifeq:{xlang}:de:1}}
+ */
+class AA_Stringexpand_Or extends AA_Stringexpand_Nevercache {
+    public const PARAMS      = [['condition']];
+    public const OTHER_FORMS = [];
+
+    function expand(...$conditions): string
+    {
+        return in_array('1', $conditions, true) ? '1' : '';
+    }
 }
 
 
@@ -6389,8 +6463,6 @@ class AA_Stringexpand_Dictionary extends AA_Stringexpand {
  */
 class AA_Stringexpand_Import extends AA_Stringexpand_Nevercache {
     public const PARAMS = ['import', 'mode'];
-    /** stands for the arguments of {import(..)} - only {import:..} reaches an import */
-    private const NOT_COLON = "\x00(";
     public const PREFIX = 'imp:';
     /** the answer, besides those of StartResult::CODES, of a task whose saver may not import */
     public const DENIED = 'denied';
@@ -6402,11 +6474,6 @@ class AA_Stringexpand_Import extends AA_Stringexpand_Nevercache {
         return array_map(static fn(string $code): string => self::PREFIX . $code, [...\AA\Import\StartResult::CODES, self::DENIED]);
     }
 
-    public static function parseParam(string $params, string $delimiter=':'): array
-    {
-        return ($delimiter === '(') ? [self::NOT_COLON] : parent::parseParam($params, $delimiter);
-    }
-
     /** the log of a task keeps 40 bytes of its name and output - so a short code, nothing more */
     function expand($ref='', $mode='', ...$more): string
     {
@@ -6415,7 +6482,7 @@ class AA_Stringexpand_Import extends AA_Stringexpand_Nevercache {
         if (!$task || \AA\Later\BatchStep::running()) {
             return '';
         }
-        if ($more || ($ref === self::NOT_COLON)) {
+        if ($more) {
             return 'imp:invalid';
         }
         [$ref, $mode] = AA_Plannedtask::importCall((string)$ref, (string)$mode);
@@ -6671,6 +6738,7 @@ class AA_Unalias_Callback {
         //   - or in $GLOBALS[apc_state][xxxx]
         //   - als[xxxx]
         //   - aliases[xxxx]
+        // {}                                               - return "{}"
         // {_#ABCDEFGH}
         // {const_<what>:<field_id>} - returns <what> column from constants for the value from <field_id>
         // {any text}                                       - return "any text"
@@ -6678,6 +6746,10 @@ class AA_Unalias_Callback {
         // all parameters could contain aliases (like "{any _#HEADLINE text}"),
         // which are processed after expanding the function
 
+        if ($out === '') {
+            // {} is text - the empty object of JavaScript. Left in place it would stop every bracket around it.
+            return QuoteColons('{}');
+        }
         $outlen     = strlen($out);
 
         switch ($out[0]) {
@@ -6843,11 +6915,11 @@ class AA_Unalias_Callback {
             $outparam = aa_substr($out,$initiallen+1);  // skip one more char - delimiter
 
             /** @var class-string<AA_Stringexpand> $class_name */
-            if (class_exists($class_name = AA_Serializable::constructClassName($outcmd, 'AA_Stringexpand_'))) {
+            if (class_exists($class_name = AA_Serializable::constructClassName($outcmd, 'AA_Stringexpand_')) && (($cmd_delim === ':') || in_array($cmd_delim, $class_name::OTHER_FORMS, true))) {
                 return StrExpand($class_name, $class_name::parseParam($outparam, $cmd_delim), ['item'=>$this->item, 'itemview'=> $this->itemview], true);
             }
 
-            if (is_callable($fnctn = "stringexpand_$outcmd")) {  // old version of stringexpand_ functions (could be in old custom aa setups)
+            if (($cmd_delim !== '(') && is_callable($fnctn = "stringexpand_$outcmd")) {  // old version of stringexpand_ functions (could be in old custom aa setups)
                 if (!strlen($outparam)) {
                     $ebres = @$fnctn();
                 } else {
@@ -7089,8 +7161,8 @@ class AA_Stringexpander implements LaterInterface {
     }
 
     /** cuts {#comments} out before the expansion, so nothing inside them runs (a commented-out view costs nothing).
-     *  The braces pair as in the expansion loop, which removes a comment once it is innermost: a comment with {} inside
-     *  (the loop never expands {}) or without its closing brace stays as it is.
+     *  The braces pair as in the expansion loop, which removes a comment once it is innermost: a comment without
+     *  its closing brace stays as it is.
      * @param int $removed  increased by the number of comments cut out
      */
     static function removeComments(string $text, int &$removed = 0): string
@@ -7101,17 +7173,11 @@ class AA_Stringexpander implements LaterInterface {
         }
         $open = [];   // offsets of the braces not closed yet
         $cuts = [];   // [start, end] of the outermost comments
-        $wall = -1;   // offset of the last {} - no bracket around it is ever removed
         $len  = strlen($text);
         for (; $i < $len; $i += 1 + strcspn($text, '{}', $i + 1)) {
             if ($text[$i] === '{') {
-                if (($text[$i + 1] ?? '') === '}') {
-                    $wall = $i;
-                    ++$i;     // its } closes nothing
-                } else {
-                    $open[] = $i;
-                }
-            } elseif ($open && (($start = array_pop($open)) > $wall) && ($text[$start + 1] === '#')) {
+                $open[] = $i;
+            } elseif ($open && ($text[($start = array_pop($open)) + 1] === '#')) {
                 while ($cuts && (end($cuts)[0] > $start)) {
                     array_pop($cuts);
                 }
@@ -7131,8 +7197,17 @@ class AA_Stringexpander implements LaterInterface {
         return $ret . substr($text, $pos);
     }
 
-    /** the conditions which expand just the branch they choose - see expandCondition() */
-    private const CONDITION = '/\{if(?:eq|in|set|text|1|bit|intersect|type|eqfield)?:/i';
+    /** the conditions which expand just the branch they choose, and {and}, {or}, which expand their parameters
+     *  only until the result is known - see expandCondition(). The first letter is a class and the names look back
+     *  at it: an alternation right after '{' scans a text with many braces (JavaScript) markedly slower */
+    private const CONDITION = '/\{[iao](?:(?<=i)f(?:eq|in|set|text|1|bit|intersect|type|eqfield)?|(?<=a)nd|(?<=o)r):/i';
+
+    /** what {and}, {or} print once no further parameter can change it */
+    private const DECIDED = ['and' => '', 'or' => '1'];
+
+    /** the commands whose output stays unquoted, so its colons split the parameters around - the branching editor
+     *  (javascript/widgets/aa-branching-core.js) uses the same pattern, CatalogTest keeps them equal */
+    private const UNQUOTED = '/^\{(?:_:|dequote:|mlx_view)/';
 
     /** with the number of the parameter it stands for a branch when the condition is asked which branch it chooses -
      *  no quoting changes it */
@@ -7141,11 +7216,16 @@ class AA_Stringexpander implements LaterInterface {
     /** conditions nested deeper are expanded as before - each level keeps its own copy of the text */
     private const NESTING = 30;
 
-    /** a condition asked more times (bracket options between the branches) expands the rest as before - each question
-     *  repeats the parameters left of the branch */
+    /** a condition asked more times (bracket options between the branches, bracket parameters of {and}, {or})
+     *  expands the rest as before - each question repeats the parameters left of the branch */
     private const ASKS = 32;
 
-    /** expands the brackets - the innermost first, the leftmost first. A condition the loop reaches goes
+    /** past so many conditions not closed the rest of the text is expanded as before - each one is scanned
+     *  to the end of the text */
+    private const NOT_CLOSED = 8;
+
+    /** expands the brackets - the innermost first, the leftmost first; empty braces {} too (they become text),
+     *  so the brackets around them are reached. A condition the loop reaches goes
      *  to expandCondition(), so the branches it does not choose are never expanded.
      * @param int $count    increased by the number of brackets expanded
      * @param int $nesting  how many conditions the text is in
@@ -7154,14 +7234,19 @@ class AA_Stringexpander implements LaterInterface {
     {
         $condition = self::nextCondition($text, 0);
         $lazy      = true;
-        while ($found = preg_match('/[{]([^{}]+)[}]/s', $text, $match, PREG_OFFSET_CAPTURE)) {
+        $open      = 0;   // conditions not closed
+        while ($found = preg_match('/[{]([^{}]*)[}]/s', $text, $match, PREG_OFFSET_CAPTURE)) {
             [$bracket, $start] = $match[0];
             while (($condition >= 0) && ($condition < $start)) {
                 // the bracket is inside the condition
                 $expanded = self::expandCondition($text, $condition, $callback, $count, $nesting);
                 if ($expanded === false) {
-                    // a condition not closed shows on the page - the text is expanded as before, without scanning
-                    // the conditions again and again
+                    // a condition not closed shows on the page ('{or: ' in a text) - the loop goes on to the next one
+                    if (++$open <= self::NOT_CLOSED) {
+                        $condition = self::nextCondition($text, $condition + 1);
+                        continue;
+                    }
+                    // too many of them: the text is expanded as before, without scanning to its end again and again
                     $condition = -1;
                     $lazy      = false;
                     break;
@@ -7200,6 +7285,8 @@ class AA_Stringexpander implements LaterInterface {
      *  would, except the branches: the condition is asked, with a mark in place of a branch, which branch it chooses,
      *  and only that one is expanded - the branches not chosen are left out, so a view or rss in them costs nothing.
      *  A condition decides by its other parameters only, so it chooses the same as when everything was expanded first.
+     *  {and} and {or} have no branches: before each parameter with a bracket they are asked with the parameters
+     *  they have so far, and once the result is known, the rest is left out the same way.
      *  Where the expansion could split the parameters other than the brackets do now (the unquoted output
      *  of {_:...}, '#' or 'tp' next to a separator...), the condition, or its rest, is left to the loop as before.
      * @return string|false|null  $text with the parameters of the condition expanded - all of them, or those it
@@ -7223,13 +7310,13 @@ class AA_Stringexpander implements LaterInterface {
                 if (!preg_match('/\G(\{(?:[^{}]++|(?1))*+\})/', $text, $match, 0, $i)) {
                     return false;
                 }
-                if (($text[$i - 1] === '#') || str_contains($match[1], '{}')) {
-                    // an empty output would make '#:' of the separator, and the loop never expands {}
+                if ($text[$i - 1] === '#') {
+                    // an empty output would make '#:' of the separator
                     return null;
                 }
                 $bracket  = true;
                 $later    = $later || $params;
-                $unquoted = $unquoted || preg_match('/^\{(?:_[:(]|dequote:|mlx_view)/', $match[1]);
+                $unquoted = $unquoted || preg_match(self::UNQUOTED, $match[1]);
                 $i       += strlen($match[1]);
                 continue;
             }
@@ -7257,17 +7344,22 @@ class AA_Stringexpander implements LaterInterface {
         }
         $params[] = [$begin, $i - $begin, $bracket, $unquoted];
         $end      = $i;
+        $decided  = self::DECIDED[strtolower($name)] ?? null;   // null for a condition with branches
         $branches = self::branches($name, count($params));
         $marks    = [];   // [parameter => mark] - the branches to ask about
         $last     = -1;   // the last of the other parameters with a bracket
+        $loose    = -1;   // the last parameter with unquoted output - {and}, {or} leave out only what is right of it
         foreach ($params as $k => [, , $bracket, $unquoted]) {
+            if ($unquoted) {
+                $loose = $k;
+            }
             if ($branches[$k] && $bracket && !$unquoted) {
                 $marks[$k] = self::BRANCH . $k;
             } elseif ($bracket) {
                 $last = $k;
             }
         }
-        if (!$marks || preg_match('/##S|~@\|_/', substr($text, $from, $end - $from))) {
+        if ((!$marks && ($decided === null)) || preg_match('/##S|~@\|_/', substr($text, $from, $end - $from))) {
             // no bracket to leave out, or text ParamExplode() reads its own way (also when a bracket joins '##S' and 'x')
             return null;
         }
@@ -7278,7 +7370,15 @@ class AA_Stringexpander implements LaterInterface {
         $done   = [];      // the expanded parameters - a fallback puts them back to the text
         $chosen = null;    // the branch the condition chooses, false for none, null until known
         $asked  = 0;
+        $skip   = false;   // {and}, {or}: the result is known
         foreach ($params as $k => [$offset, $length, $bracket]) {
+            if (($decided !== null) && $bracket && $k && !$skip && ($k > $loose)) {
+                $ask = $name . ':' . implode(':', $flat);
+                if (++$asked > self::ASKS) {
+                    return substr_replace($text, self::loopParams($text, $params, $done), $from, $end - $from);
+                }
+                $skip = ($callback(['{' . $ask . '}', $ask]) === $decided);
+            }
             if (isset($marks[$k]) && ($chosen === null)) {
                 $ask = $flat;
                 $put = 0;   // marks in the question
@@ -7297,8 +7397,8 @@ class AA_Stringexpander implements LaterInterface {
                     $chosen = $answer;
                 }
             }
-            if (isset($marks[$k]) && ($chosen !== $k)) {
-                $flat[] = '';      // not chosen
+            if ($skip || (isset($marks[$k]) && ($chosen !== $k))) {
+                $flat[] = '';      // not chosen, or not needed
                 continue;
             }
             $flat[] = $param = $bracket ? self::expandBrackets(substr($text, $offset, $length), $callback, $count, $nesting + 1) : substr($text, $offset, $length);
@@ -7408,7 +7508,8 @@ class AA_Stringexpander implements LaterInterface {
         }
 
         if (is_object($item)) {
-            $text = $item->substitute_alias_and_remove($text, (string)$remove!=='' ? explode('##',$remove) : []);
+            // the expansion made every {} quoted text, so a remove string with {} has to look for the quoted one
+            $text = $item->substitute_alias_and_remove($text, (string)$remove!=='' ? str_replace('{}', QuoteColons('{}'), explode('##',$remove)) : []);
         }
 
         // if ( !$dequote ) { }
@@ -8284,6 +8385,11 @@ class AA_Tools {
  * const PARAMS = ['etalon', ['option', 'text'], 'else_text'] - the inner list repeats.
  */
 class AA_Stringexpand {
+
+    /** how the command is written besides {name:...} - '' for {name} alone, '(' for {name(...)}, which only
+     *  a command with its own parseParam() can read. In another form the brackets stay text, so the JavaScript
+     *  of the same look ({if(a){...}}) is left as it is */
+    public const OTHER_FORMS = [''];
 
     /** @var bool switches caching ON and OFF for cacheable stringexpands - default is true - Cache  */
     protected static $doCache = true;
@@ -9767,7 +9873,12 @@ class AA_Stringexpand__ extends AA_Stringexpand {
      */
     function additionalCacheParam(array $params= []): string {
         // is it necessary to have $this->item here?
-        return serialize([is_object($this->item) ? $this->item->getCacheId() : '']);
+        return serialize([is_object($this->item) ? $this->item->getCacheId() : '', self::context()]);
+    }
+
+    /** The same shortcut name may mean other code on another site - see getAliasSiteGroups() */
+    private static function context(): string {
+        return AA::$site_id ? 'site:' . AA::$site_id : 'slice:' . AA::$slice_id;
     }
 
     /** Do not qoute results - it is just shortcut, so we need to expand
@@ -9782,7 +9893,7 @@ class AA_Stringexpand__ extends AA_Stringexpand {
     function expand(...$arg_list): string
     {
         static $saliases = [];
-        static $smodules = null;
+        static $sgroups  = [];
 
         $name = trim(array_shift($arg_list) ?? '');
         if (!strlen($name)) {
@@ -9794,23 +9905,20 @@ class AA_Stringexpand__ extends AA_Stringexpand {
         if ( isset($GLOBALS['STRINGEXPAND_SHORTCUTS'][$name]) ) { // old deprecated listing of aliases in custom file
             $text = $GLOBALS['STRINGEXPAND_SHORTCUTS'][$name];
         } else {
-            if (is_null($saliases[$name])) {
-                if (is_null($smodules)) {
-                    if (AA::$site_id) {
-                        $smodules = self::getAliasSites(AA::$site_id);
-                    } elseif (AA::$slice_id) {
-                        $smodules = explode_ids(StrExp('modulefield', [AA::$slice_id, 'site_ids']));
-                    } else {
-                        $smodules = [];
+            // outside a site one run may expand in several slices (an import recomputes items
+            // of another slice), and each sees the shortcuts of its own sites
+            $context = self::context();
+            if (!isset($saliases[$context][$name])) {
+                $saliases[$context][$name] = '';     // a missing shortcut is not looked up again for every item
+                foreach ($sgroups[$context] ??= self::getAliasSiteGroups() as $owners) {
+                    $zids = AA_Object::querySet('AA_Aliasfunc', new AA_Set($owners, new AA_Condition('alias', '==', $name)));
+                    if (!$zids->isEmpty()) {
+                        $saliases[$context][$name] = (string)AA_Object::loadProperty($zids->longids(0), 'code');
+                        break;
                     }
                 }
-                $zids = AA_Object::querySet('AA_Aliasfunc', new AA_Set($smodules, new AA_Condition('alias', '==', $name)));
-                $saliases[$name] = AA_Object::loadProperty($zids->longids(0),'code');
-
-                // another approach read all at once - not used
-                // huhl( AA_Object::loadProperties($zids->longids(), 'aa_name'));
             }
-            $text = $saliases[$name];
+            $text = $saliases[$context][$name];
         }
         AA::$debug&32 && AA::$dbg->traceend('{_:.. load}', $text);
 
@@ -9827,18 +9935,26 @@ class AA_Stringexpand__ extends AA_Stringexpand {
         return $text;
     }
 
-    /** Get all sites which uses this _Aliases
-     * @param string $site_id
-     * @return array
+    /** Sites to look a {_:...} shortcut up in, as groups - the first group that has it wins.
+     *  On a site page: the site and the sites of its "Additional aliases" together (the newest shortcut wins).
+     *  Outside a site (import, cron, admin): the sites of the current slice first, then their "Additional
+     *  aliases", so a shortcut of the slice's own site is never replaced by one of another site.
+     * @return string[][]
      */
-    protected static function getAliasSites(string $site_id): array {
-        $ret = [$site_id];
-        if ($site = AA_Module_Site::getModule($site_id)) {
-            if (is_array($add_modules = $site->getProperty('add_aliases'))) {
-                $ret = array_merge($ret, array_filter($add_modules));
+    protected static function getAliasSiteGroups(): array {
+        $sites = AA::$site_id ? [AA::$site_id] : (AA::$slice_id ? AA_Module_Site::belongsToSites(AA::$slice_id) : []);
+        $add   = [];
+        foreach ($sites as $site_id) {
+            if (is_array($add_modules = AA_Module_Site::getOwnModule($site_id)?->getProperty('add_aliases'))) {
+                array_push($add, ...array_filter($add_modules));
             }
         }
-        return $ret;
+        $add = array_values(array_diff(array_unique($add), $sites));
+        if (AA::$site_id) {
+            return [[...$sites, ...$add]];
+        }
+        // a slice in no site gets [] - no owner condition, the shortcuts of all sites, as before
+        return $add ? [$sites, $add] : [$sites];
     }
 }
 

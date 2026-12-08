@@ -97,7 +97,7 @@ return [
 "You do not have permissions to add slice" => "Nincs jogosults\xE1ga rovat hozz\xE1ad\xE1s\xE1hoz", // ai 2026-06
 
 // modules/site/modedit.php, row 121
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Csak olyan modult m\xE1solhat, amelyet \xD6n adminisztr\xE1l.", // ai 2026-12
 
 // modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Nincs jogosults\xE1ga szerkeszteni ezt a rovatot", // ai 2026-06

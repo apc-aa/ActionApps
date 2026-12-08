@@ -6,6 +6,7 @@ namespace AA\Import;
 
 use AA;
 use AA\Http\TransportException;
+use AA\IO\DB\DB_AA;
 use AA\IO\DB\TransactionFailed;
 use AA\IO\Grabber\AbstractGrabber;
 use AA\IO\ImportFile;
@@ -20,9 +21,12 @@ use AA\Later\BatchPosition;
 use AA\Later\BatchRun;
 use AA\Later\BatchStates;
 use AA\Later\BatchStepResult;
+use AA\Later\LogCleanup;
 use AA\Later\Toexecute;
 use AA_Item;
 use AA_Log;
+use AA_Logentry_Importrun;
+use AA_Mysqlauth_Maintain;
 use AA_Property;
 use AA_Value;
 use JsonException;
@@ -97,6 +101,22 @@ class Run extends BatchRun
     /** the trigger of a run fed by an uploaded file (Service::startUpload()) */
     public const UPLOAD = 'upload';
 
+    /** the AA log type of the end of an import started by hand or by an upload - kept past the log cleanup */
+    public const LOG_EVENT = 'IMPORT_RUN';
+
+    /** the triggers whose runs leave a log row: the import's own runs are traced by their schedule */
+    private const LOGGED_TRIGGERS = ['manual', self::UPLOAD];
+
+    /** the kind of the mark an import run gives its stores (Saver::setStoreMark()) */
+    private const STORE_MARK = 'import';
+
+    /** why the log names no item of a run (storeWindow()): the run did not start; the log no longer keeps its time */
+    public const LOG_NO_START = 'NO_START';
+    public const LOG_TOO_OLD  = 'TOO_OLD';
+
+    /** log rows read at once when the items of a run are looked for */
+    private const LOG_CHUNK = 500;
+
     /** the run's error code when the database refused to commit what a job stored - not the source's fault */
     public const COMMIT = 'COMMIT';
 
@@ -147,6 +167,8 @@ class Run extends BatchRun
      *  the queue; '' for a run from before it was counted. A lower bound: a step that died, rolled back
      *  or threw adds nothing, nor do onRetriesExhausted() and the final phase. */
     protected $work_ms = '';
+    /** '1' = its row is in the log (LOG_EVENT): the end of a run may come more than once */
+    protected $logged = '';
 
     /** @var array<string, int> what the step counted so far */
     private array $tally = self::COUNTS;
@@ -156,6 +178,8 @@ class Run extends BatchRun
     private array $itemErrors = [];
     /** @var array<string, true> slices the step stored items into */
     private array $touched = [];
+    /** the step stored an item silently - no event kept the readers' logins */
+    private bool $silentStored = false;
     /** @var array<string, array<string, string|int>> stream key => what StreamState records of it */
     private array $streamRecords = [];
     /** @var list<array<string, list<string>>> what the dry run of the step would store */
@@ -176,11 +200,13 @@ class Run extends BatchRun
     private array $runRemarks = [];
     /** when work() of the step began */
     private ?float $workFrom = null;
+    /** the mapping of the step fills the passwords of readers, and whoever started the run may (mapping()) */
+    private bool $passwords = false;
 
     public static function getClassProperties(): array
     {
         $props = parent::getClassProperties();
-        foreach (['mode', 'dry', 'limit', 'snapshot', 'stream_keys', 'streams_chosen', 'trigger', 'upload', 'errors', 'samples', 'pairs', 'check', 'collisions', 'replaced', 'empty_keys', 'remarks', 'work_ms'] as $id) {
+        foreach (['mode', 'dry', 'limit', 'snapshot', 'stream_keys', 'streams_chosen', 'trigger', 'upload', 'errors', 'samples', 'pairs', 'check', 'collisions', 'replaced', 'empty_keys', 'remarks', 'work_ms', 'logged'] as $id) {
             $props[$id] = new AA_Property($id, $id, 'text', false, true, 'text');
         }
         return $props;
@@ -202,6 +228,12 @@ class Run extends BatchRun
     public function mayControl(string $uid): bool
     {
         return ($this->isUpload() && Definition::mayUpload($uid, $this->targetSlice())) || Definition::mayImportInto($uid, $this->targetSlice());
+    }
+
+    /** the user who started the run */
+    public function user(): string
+    {
+        return (string) $this->user;
     }
 
     /** started by an uploaded file (Service::startUpload()) */
@@ -331,6 +363,12 @@ class Run extends BatchRun
         return self::newestIds($id)[2];
     }
 
+    /** @return list<string> the names of the files the runs of definition $id carry (ImportFile) */
+    public static function uploadsOf(string $id): array
+    {
+        return array_values(array_filter(array_map(static fn(array $r): string => (string) ($r['upload'] ?? ''), self::recordsOfSubject($id, ['upload']))));
+    }
+
     /** the id of the newest check of definition $id that is done - the one that shows what the source gives */
     public static function newestCheckId(string $id): ?string
     {
@@ -440,9 +478,12 @@ class Run extends BatchRun
      *  made of them (null = nothing), and why ('' = it would be stored, else Saver::pairs()'s code);
      *  names = all source field names, absent in a run of a version that did not keep them.
      *  Data of the source - escape it, never expand it.
+     *  @param list<string> $masked source fields shown as *** - the mapping hashes them as passwords now
+     *         (Definition::passwordColumns()), a run made before kept them as they were read
      *  @return list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> */
-    public function pairs(): array
+    public function pairs(array $masked = []): array
     {
+        $masked = array_fill_keys($masked, true);
         $pairs = [];
         foreach (self::listOf((string) $this->pairs) as $pair) {
             if (!is_array($pair)) {
@@ -451,7 +492,7 @@ class Run extends BatchRun
             $source = [];
             // a source of column names 0, 1, … comes back as a JSON list
             foreach (is_array($pair['source'] ?? null) ? $pair['source'] : [] as $name => $value) {
-                $source[(string) $name] = self::text($value);
+                $source[(string) $name] = self::shown($value, isset($masked[(string) $name]));
             }
             $read = [
                 'source' => $source,
@@ -468,21 +509,30 @@ class Run extends BatchRun
 
     /** Items skipped as their key came out empty, and the source values of the first ones. Data of
      *  the source - escape it, never expand it.
+     *  @param list<string> $masked as in pairs()
      *  @return array{count: int, samples: list<array{stream: string, job: string, values: array<string, string>}>} */
-    public function emptyKeys(): array
+    public function emptyKeys(array $masked = []): array
     {
+        $masked  = array_fill_keys($masked, true);
         $stored  = json_decode((string) $this->empty_keys, true);
         $samples = [];
         foreach (is_array($stored['samples'] ?? null) ? $stored['samples'] : [] as $s) {
             if (is_array($s)) {
                 $values = [];
                 foreach (is_array($s['values'] ?? null) ? $s['values'] : [] as $field => $value) {
-                    $values[(string) $field] = self::text($value);
+                    $values[(string) $field] = self::shown($value, isset($masked[(string) $field]));
                 }
                 $samples[] = ['stream' => self::text($s['stream'] ?? ''), 'job' => self::text($s['job'] ?? ''), 'values' => $values];
             }
         }
         return ['count' => (int) (is_array($stored) ? ($stored['count'] ?? 0) : 0), 'samples' => $samples];
+    }
+
+    /** a stored value of the source as text, *** when $masked (an empty one stays empty, as the Saver shows it) */
+    private static function shown(mixed $value, bool $masked): string
+    {
+        $text = self::text($value);
+        return ($masked && (trim($text) !== '')) ? '***' : $text;
     }
 
     /** The remarks of the source (Context::remark()), each code and text once. Text of the source -
@@ -520,6 +570,81 @@ class Run extends BatchRun
         return is_scalar($value) ? (string) $value : '';
     }
 
+    /**
+     * The items the run stored, from the ITEM_NEW / ITEM_UPD log rows its stores marked - each once, in the
+     * order stored, an item new in the run not also as updated; at most $limit of each kind, more = there
+     * are others. Only what the log keeps: none in a slice without the history of items (historylog 0),
+     * none past LogCleanup::KEEP_DAYS. Ids only - whether the user may see an item is the caller's to ask.
+     * @return array{new: list<string>, updated: list<string>, more: bool}
+     */
+    public function storedItems(int $limit): array
+    {
+        $window = $this->storeWindow();
+        if (!$this->storesItems() || !is_array($window)) {
+            return ['new' => [], 'updated' => [], 'more' => false];
+        }
+        $new     = $this->markedItems('ITEM_NEW', $window, $limit + 1);
+        $updated = $this->markedItems('ITEM_UPD', $window, $limit + 1, $new);
+        if ($updated && (count($new) > $limit)) {
+            // an item new in the run past the new ones read may be among them
+            $updated = $this->markedItems('ITEM_UPD', $window, $limit + 1, $this->markedItems('ITEM_NEW', $window));
+        }
+        return ['new' => array_slice($new, 0, $limit), 'updated' => array_slice($updated, 0, $limit), 'more' => (count($new) > $limit) || (count($updated) > $limit)];
+    }
+
+    /**
+     * The items of the log rows of $type the stores of the run marked, each once, in the order stored: the
+     * first $count of them (null = all), none of $skip. The rows are read a chunk at a time along the index
+     * type_time - a run may have stored thousands of items, and an item more than once.
+     * @param array{int, int} $window @param list<string> $skip @return list<string>
+     */
+    private function markedItems(string $type, array $window, ?int $count = null, array $skip = []): array
+    {
+        // the log row keeps the context as ParamImplode() wrote it: its colon escaped
+        $mark  = ['params', ':' . self::STORE_MARK . '#:' . $this->getId(), 'CONTAIN'];
+        $skip  = array_flip($skip);
+        $found = [];
+        for ($from = $window[0]; ($from <= $window[1]) && (($count === null) || (count($found) < $count)); $from = $next) {
+            $rows = DB_AA::select([], 'SELECT time, selector FROM `log`', [['type', $type], ['time', $from, '>='], ['time', $window[1], '<='], $mark], ['time', 'id'], null, self::LOG_CHUNK);
+            $next = $window[1] + 1;
+            if (count($rows) === self::LOG_CHUNK) {
+                $next = (int) end($rows)['time'];
+                if ((int) $rows[0]['time'] === $next) {
+                    // one second holds more rows than a chunk: all of them at once
+                    $rows = DB_AA::select([], 'SELECT time, selector FROM `log`', [['type', $type], ['time', $next, 'i'], $mark], ['id']);
+                    ++$next;
+                } else {
+                    // the rows of the last second come whole with the next chunk
+                    $rows = array_filter($rows, static fn(array $row): bool => (int) $row['time'] < $next);
+                }
+            }
+            foreach ($rows as $row) {
+                // the selector of the row begins with the id of the item (AA_Log::context())
+                if ((preg_match('/^([0-9a-f]{32}):/', (string) $row['selector'], $m) === 1) && !isset($skip[$m[1]])) {
+                    $found[$m[1]] = true;
+                }
+            }
+        }
+        $ids = array_map('strval', array_keys($found));
+        return ($count === null) ? $ids : array_slice($ids, 0, $count);
+    }
+
+    /**
+     * The times the log rows of the run's stores can bear - or why the log keeps none of them: LOG_NO_START,
+     * LOG_TOO_OLD. The one place that decides whether the items of a run can be looked for.
+     * @return array{int, int}|string
+     */
+    public function storeWindow(): array|string
+    {
+        $from = (int) $this->started;
+        if ($from <= 0) {
+            return self::LOG_NO_START;
+        }
+        // a step working when the run ended may store on till its lease is over
+        $to = max((int) $this->finished, (int) $this->moved, $from) + self::DEAD_GRACE;
+        return ($to < static::now() - (LogCleanup::KEEP_DAYS * 86400)) ? self::LOG_TOO_OLD : [$from, $to];
+    }
+
     /** the source of the snapshot */
     protected function source(): SourceInterface
     {
@@ -532,10 +657,11 @@ class Run extends BatchRun
         return new Saver($g, $transformations, $this->targetSlice(), $mapping->storeMode, $this->idMode($mapping));
     }
 
-    /** how the Saver finds the item: by the key fields; only a dry run comes here without them (mapping()) */
+    /** how the Saver finds the item: by the key fields, by its id from a column, or each is new
+     *  (Mapping::keyless()); only a dry run comes here with a mapping whose key is not written yet (mapping()) */
     protected function idMode(Mapping $mapping): string
     {
-        return ($this->isDry() && ($mapping->keyFields === [])) ? Saver::ID_NONE : $mapping->idMode();
+        return ($this->isDry() && !$mapping->hasKey()) ? Saver::ID_NONE : $mapping->idMode();
     }
 
     /** the way out of the step, with its keys and its budget */
@@ -582,6 +708,7 @@ class Run extends BatchRun
         $this->notes          = [];
         $this->itemErrors     = [];
         $this->touched        = [];
+        $this->silentStored   = false;
         $this->streamRecords  = [];
         $this->stepSamples    = [];
         $this->stepPairs      = [];
@@ -598,7 +725,17 @@ class Run extends BatchRun
         } finally {
             // the Saver of an import leaves the page cache alone; also items stored before a failure count
             $this->invalidatePages(array_keys($this->touched));
+            if ($this->silentStored) {
+                $this->keepReaders();
+            }
         }
+    }
+
+    /** Readers stored silently get their login only by the upkeep, which the events of an item would plan
+     *  - planned once for the step, as after a bulk change of items without events */
+    protected function keepReaders(): void
+    {
+        (new AA_Mysqlauth_Maintain())->schedule();
     }
 
     /** the dead step may have stored items and never got to invalidate their pages */
@@ -616,6 +753,55 @@ class Run extends BatchRun
         }
         if ((string) $this->upload !== '') {
             ImportFile::delete(ImportFile::dirOf($this->targetSlice()), (string) $this->upload);
+        }
+        if ($this->logsItsEnd()) {
+            $id = (string) $this->getId();
+            DB_AA::transaction(static fn() => static::lockForUpdate($id)?->writeLogRow());
+        }
+    }
+
+    /** an import started by hand or by an upload - what it did is kept in the log */
+    private function logsItsEnd(): bool
+    {
+        return self::logsEnd((string) $this->trigger, $this->mode(), $this->isDry());
+    }
+
+    /** logsItsEnd() of a run read as its record - for the runs of a definition, without a lock on each */
+    private static function logsEnd(string $trigger, string $mode, bool $dry): bool
+    {
+        return self::stores($mode, $dry) && in_array($trigger, self::LOGGED_TRIGGERS, true);
+    }
+
+    /** The log row of the run, once: marked under the run's lock in the transaction that writes the row.
+     *  Only on an instance of lockForUpdate(). */
+    private function writeLogRow(): void
+    {
+        if ((string) $this->logged === '1') {
+            return;
+        }
+        $this->logged = '1';
+        $this->update(['logged']);
+        $source = (string) ($this->snapshot()['source'] ?? '');
+        AA_Log::write(self::LOG_EVENT, 'Import_' . $this->definitionId(), AA_Logentry_Importrun::make($this->targetSlice(), $source, (string) $this->trigger, (string) $this->user, $this->counts()));
+    }
+
+    /** The log rows no end will write: runs of definition $id that are being deleted, started by hand or
+     *  by an upload, that stored items - unfinished, or ended with their close still waiting. In the
+     *  caller's transaction, before the runs go. */
+    public static function logDeleted(string $id): void
+    {
+        foreach (self::recordsOfSubject($id, ['trigger', 'mode', 'dry', 'state', 'logged', 'counts']) as $runId => $r) {
+            $counts = self::countsOf($r['counts'] ?? '');
+            if (
+                (($r['logged'] ?? '') === '1') || !self::logsEnd((string) ($r['trigger'] ?? ''), (string) ($r['mode'] ?? ''), ($r['dry'] ?? '') === '1')
+                || (($counts['new'] + $counts['updated']) === 0)
+            ) {
+                continue;
+            }
+            $run = self::lockForUpdate((string) $runId);
+            if (($run !== null) && (in_array($run->state(), [self::RUNNING, self::ERROR], true) || (($run->state() === self::ENDED) && $run->closeWaits()))) {
+                $run->writeLogRow();
+            }
         }
     }
 
@@ -1080,6 +1266,12 @@ class Run extends BatchRun
      */
     private function sampleRows(SourceInterface $source, Context $ctx, BatchBudget $budget): void
     {
+        // the values of the columns the mapping hashes as passwords are masked all the same
+        try {
+            $passwords = Definition::mappingOf($this->snapshot())->passwordColumns($this->targetSlice());
+        } catch (SourceRefused) {
+            $passwords = [];
+        }
         foreach (self::streamsOf($source) as $stream) {
             foreach ($source->jobs($stream, $ctx, null) as $job) {
                 $inner = $job->grabber;
@@ -1090,7 +1282,7 @@ class Run extends BatchRun
                 $params  = $job->params($stream);
                 $grabber = new ParamsGrabber($inner, $params, budget: $budget);
                 $grabber->setHttp($ctx->http());
-                $saver = (new Saver($grabber, [], $this->targetSlice(), 'insert', Saver::ID_NONE))->setImportMode()->setContext($params)->setRedact($ctx->redact(...));
+                $saver = (new Saver($grabber, [], $this->targetSlice(), 'insert', Saver::ID_NONE))->setImportMode()->setPasswordColumns($passwords)->setContext($params)->setRedact($ctx->redact(...));
                 $saver->run(false, $budget, Service::DRY_LIMIT);
                 // counted only when the count says something: the whole source, or the limit - not where the time of the step cut it
                 $this->tally['read'] += ($saver->reachedEnd() || ($grabber->offset() >= Service::DRY_LIMIT)) ? $grabber->offset() : 0;
@@ -1370,9 +1562,16 @@ class Run extends BatchRun
         $params  = $job->params($stream);
         // a stream that started over once already cannot be followed: refused before anything is stored
         $grabber = new ParamsGrabber($inner, $params, $pos['offset'], $pos['fp'], $stream->versionField, $pos['restarts'] < 1, $mapping->filter, $budget);
-        $t13s    = $mapping->forJob($params, $this->targetSlice());
+        $t13s    = $mapping->forJob($params, $this->targetSlice(), $this->passwords);
         $grabber->setHttp($ctx->http());
-        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($this->keyBins($source))->setContext($params)->setRedact($ctx->redact(...));
+        $saver = $this->saver($grabber, $t13s, $mapping)->setImportMode()->setKeyBins($this->keyBins($source))->setIdColumn($mapping->idColumn)->setUpdateMode($mapping->updateMode)->setSilent($mapping->silent)->setGivenPostDate(Definition::mayImportInto((string) $this->user, $this->targetSlice(), true))->setPasswords($this->isDry() && Definition::mayImportInto((string) $this->user, $this->targetSlice()))->setPasswordColumns($mapping->passwordColumns($this->targetSlice()))->setContext($params)->setRedact($ctx->redact(...));
+        // Without a key the id of a row is given by its place: a step run again from the same cursor (it
+        // died, the cursor is saved at its end) finds the rows it stored. A restart starts over under new ids.
+        $saver->setRowSeed(json_encode([(string) $this->getId(), $stream->key, $job->key, $pos['restarts']], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE), $pos['offset']);
+        if ($this->storesItems()) {
+            // the log rows of its items name the run: storedItems()
+            $saver->setStoreMark(self::STORE_MARK . ':' . $this->getId());
+        }
         foreach ($mapping->validate as $expression) {
             $saver->addValidate($expression);
         }
@@ -1388,6 +1587,7 @@ class Run extends BatchRun
         } finally {
             if (!$this->isDry()) {
                 $this->touched += array_fill_keys($saver->changedModules(), true);
+                $this->silentStored = $this->silentStored || ($mapping->silent && ($saver->changedModules() !== []));
             }
         }
         if ($grabber->fingerprint() === '') {
@@ -1478,7 +1678,9 @@ class Run extends BatchRun
         return $source->checkColumns($ctx, $columns);
     }
 
-    /** the mapping of the snapshot, refused as a whole when it does not fit the slice - not item by item */
+    /** The mapping of the snapshot, refused as a whole when it does not fit the slice - not item by item.
+     *  The passwords of readers only in a run of whoever manages the feeding of the slice, asked at
+     *  every step: the run of an editor's file, or a right lost since, stops before a password is stored. */
     private function mapping(): Mapping
     {
         try {
@@ -1486,7 +1688,8 @@ class Run extends BatchRun
         } catch (SourceRefused) {
             throw new BatchFailed('DEFINITION', 'mapping');
         }
-        $problems = $mapping->runProblems($this->targetSlice(), $this->storesItems());
+        $this->passwords = Definition::runsPasswords($mapping, (string) $this->user, $this->targetSlice());
+        $problems = $mapping->runProblems($this->targetSlice(), $this->storesItems(), $this->passwords);
         if ($problems) {
             throw new BatchFailed('DEFINITION', implode(' ', $problems));
         }

@@ -5,14 +5,21 @@ declare(strict_types=1);
 namespace AA\Import;
 
 use AA\Api\JsonResponse;
+use AA\Import\Source\CsvSettings;
 use AA\Http\TransportException;
+use AA\IO\ImportFile;
 use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
 use AA\Later\BatchFailed;
+use AA\Later\LogCleanup;
 use AA\Later\Toexecute;
+use AA\Util\Adminlink;
 use AA\Util\FormToken;
 use AA\Util\Langs;
+use AA_Items;
 use AA_Plannedtask;
+use AA_Slice;
+use zids;
 use Throwable;
 
 /**
@@ -102,6 +109,23 @@ final class DetailPage
     /** the check of the source the action started: its step runs in this request (stepStarted()) */
     private ?string $started = null;
 
+    /** an import of the file waiting for the import: the page after the action is its result page, which takes its steps */
+    private ?string $result = null;
+
+    /** @var ?list<string> masked(), once known */
+    private ?array $masked = null;
+
+    /** @var ?array<string, mixed> the outcome (FLASH) and the post of the mapping form (POSTED) the session held for this page, taken out
+     *  before a step closes the session (takeSession()); null = still in the session */
+    private ?array $fromSession = null;
+
+    /** seconds till the page looks again at the run it steps (lookOpen()); null = it steps none */
+    private ?int $refresh = null;
+
+    /** what an editor without the feeding right does with an import of a file: uploads, sets up, runs it
+     *  - Service decides whether he may change this one */
+    private const EDITOR_ACTIONS = ['stage', 'dry', 'run', 'resume', 'end', 'mapping', 'settings', 'basics'];
+
     /** seconds stepStarted() goes on taking the steps that are due at once */
     private const LOOK_SECONDS = 20;
 
@@ -113,15 +137,31 @@ final class DetailPage
 
     /**
      * The page of import $id of $slice for user $uid. null when there is no such import of the slice
-     * - one of another slice is no different - or the user does not import into the slice.
+     * - one of another slice is no different - or the user may not open it (mayOpen()).
      */
     public static function forRequest(string $slice, mixed $id, string $uid): ?self
     {
-        if (!is_string($id) || (preg_match(self::ID, $id) !== 1) || !Definition::mayImportInto($uid, $slice)) {
+        if (!is_string($id) || (preg_match(self::ID, $id) !== 1) || (!Definition::mayImportInto($uid, $slice) && !Definition::mayUpload($uid, $slice))) {
             return null;
         }
         $def = Definition::byNameOrId($slice, $id);
-        return ($def === null) ? null : new self($def, $uid);
+        return (($def === null) || !self::mayOpen($def, $uid)) ? null : new self($def, $uid);
+    }
+
+    /** Whether $uid opens the page of import $def: whoever imports into its slice; an editor of all its
+     *  items an import of an uploaded file - he uploads into it, and maybe sets it up (manageRefusal()). */
+    public static function mayOpen(Definition $def, string $uid): bool
+    {
+        $slice = strtolower((string) $def->getOwnerId());
+        return Definition::mayImportInto($uid, $slice) || (Definition::mayUpload($uid, $slice) && Definition::sourceUploadable($def->sourceType()));
+    }
+
+    /** the frame of the page (AA_Adminpageutil): the settings of the slice for whoever imports into it,
+     *  else the item manager, where the Import item led the editor to his imports
+     *  @return array{0: string, 1: string} */
+    public function frame(): array
+    {
+        return Definition::mayImportInto($this->uid, $this->slice()) ? ['sliceadmin', 'dataimports'] : ['itemmanager', 'CSVimport'];
     }
 
     /**
@@ -197,27 +237,35 @@ final class DetailPage
      * Does the action a POST asks for. The caller then redirects (afterPost()) before the page reads
      * anything. A GET, or a POST without an action, does nothing.
      * @param array<mixed> $post   $_POST
+     * @param array<mixed> $files  $_FILES: the file the tab Source uploads
      * @param array<mixed> $server $_SERVER
      * @param array<mixed> $get    $_GET: the tab the form was on, where its answer returns
      * @return ?array{0: string, 1: string, 2?: string} the outcome - a code of outcomeHtml(), a reason code and maybe the detail of a
      *         refusal of the source or its words on refused settings; null = nothing asked
      */
-    public function handle(array $post, array $server, array $get = []): ?array
+    public function handle(array $post, array $files, array $server, array $get = []): ?array
     {
-        if ((($server['REQUEST_METHOD'] ?? '') !== 'POST') || !isset($post['action'])) {
+        if (($server['REQUEST_METHOD'] ?? '') !== 'POST') {
             return null;
         }
         // the forms name their tab; an address without one opens the tab it came from
         $this->back = in_array($get['tab'] ?? null, self::TABS, true) ? ['tab' => $get['tab']] : [];
+        // a body over post_max_size arrives as nothing at all - its token too
+        if (($post === []) && ($files === []) && ((int) ($server['CONTENT_LENGTH'] ?? 0) > 0)) {
+            return ['upload_refused', 'UPLOAD', 'max:' . Service::uploadLimit($this->def)];
+        }
+        if (!isset($post['action'])) {
+            return null;
+        }
         $id    = $this->id();
         $token = $post['token'] ?? '';
         if (!FormToken::checkPost(self::tokenPurpose($id), is_string($token) ? $token : '', $server)) {
             return ['expired', ''];
         }
-        if (!Definition::mayImportInto($this->uid, $this->slice())) {
+        $action = $post['action'];
+        if (!self::mayOpen($this->def, $this->uid) || (!Definition::mayImportInto($this->uid, $this->slice()) && !in_array($action, self::EDITOR_ACTIONS, true))) {
             return ['refused', 'FORBIDDEN'];
         }
-        $action = $post['action'];
         try {
             return match (true) {
                 !is_string($action)          => ['no_action', ''],
@@ -230,6 +278,7 @@ final class DetailPage
                 $action === 'basics'         => $this->changeBasics($post),
                 $action === 'enabled'        => $this->changeEnabled($post),
                 $action === 'adopt'          => $this->adopt($post),
+                $action === 'stage'          => $this->stage($post, $files),
                 default                      => ['no_action', ''],
             };
         } catch (Throwable $e) {
@@ -247,6 +296,9 @@ final class DetailPage
      *  @return string the GET page to redirect to (303) */
     public function afterPost(array $outcome): string
     {
+        if ($this->result !== null) {
+            return UploadPage::resultUrl($this->slice(), $this->result);
+        }
         $_SESSION[self::FLASH][$this->id()] = $outcome;
         if ($this->posted !== null) {
             $_SESSION[self::POSTED][$this->id()] = $this->posted;
@@ -255,11 +307,12 @@ final class DetailPage
     }
 
     /**
-     * The check of the source the action started takes its steps in this request, so the page after
-     * the redirect shows its result - the one who asked does not wait for the queue. Only a check: it
-     * evaluates nothing of the mapping (Run::stepsFromPage()). Call it after afterPost(): the session is
-     * closed first, as a step may take a while and the other pages of the user must not wait for it.
-     * A check of more steps than fit LOOK_SECONDS goes on in the queue.
+     * The run the action started takes its steps in this request, so the page after the redirect shows
+     * its result - the one who asked does not wait for the queue. A check of the source, which evaluates
+     * nothing of the mapping, or a dry run of the file waiting for the import, which steps in the rights
+     * of who started it (Run::stepsFromPage()). Call it after afterPost(): the session is closed first,
+     * as a step may take a while and the other pages of the user must not wait for it. A run of more
+     * steps than fit LOOK_SECONDS goes on in the queue - or, of the file, by the next views (lookOpen()).
      */
     public function stepStarted(): void
     {
@@ -282,6 +335,90 @@ final class DetailPage
             // the run is queued - the queue goes on with it
             Definition::logError($this->id(), $e);
         }
+    }
+
+    /**
+     * The due step of a dry run or a check of the file waiting for the import: started on this page,
+     * it is stepped by each view of its starter's page until it ends, in his rights - the queue would
+     * take it in its own rights (Run::stepsFromPage()); another viewer's rights may differ, so he only
+     * watches. Call it before the page reads anything:
+     * the session closes first, so what the page shows once is taken out of it before.
+     * @return ?int seconds till the page looks again; null = no such run goes on
+     */
+    public function lookOpen(): ?int
+    {
+        $open = null;
+        foreach (Run::unfinished($this->id()) as $run) {
+            if (($run->state() === Run::RUNNING) && $run->isUpload() && (($run->mode() === 'check') || $run->isDry()) && ($run->user() === $this->uid) && $run->mayControl($this->uid)) {
+                $open = $run;
+                break;
+            }
+        }
+        if ($open === null) {
+            return null;
+        }
+        $this->takeSession();
+        $runId = (string) $open->getId();
+        try {
+            $wait = UploadPage::stepOf($runId, $this->uid);
+            Service::endFailedCheck($runId, $this->uid);
+        } catch (Throwable $e) {
+            // the run is queued - the queue goes on with it
+            Definition::logError($this->id(), $e);
+            return null;
+        }
+        return $this->refresh = (($wait === null) || (Run::get($runId)?->state() !== Run::RUNNING)) ? null : max(1, $wait);
+    }
+
+    /** seconds till the page of $tab reloads itself to step the run lookOpen() stepped; null = it does not. Only
+     *  the first tab does: the others hold the forms of the source and the mapping, which a reload would empty. */
+    public function refreshOn(string $tab): ?int
+    {
+        return ($tab === self::TABS[0]) ? $this->refresh : null;
+    }
+
+    /** @return list<string> the columns whose values the page never shows: the mapping hashes them as passwords */
+    private function masked(): array
+    {
+        return $this->masked ??= $this->def->passwordColumns();
+    }
+
+    /** what the session holds for this page, taken out of it - the session no longer stores once a step closes it */
+    private function takeSession(): void
+    {
+        $this->fromSession = [self::FLASH => $_SESSION[self::FLASH][$this->id()] ?? null, self::POSTED => $_SESSION[self::POSTED][$this->id()] ?? null];
+        unset($_SESSION[self::FLASH][$this->id()], $_SESSION[self::POSTED][$this->id()]);
+    }
+
+    /** what the session held for this page under $key (FLASH, POSTED) - taken before or now - once */
+    private function sessionOnce(string $key): mixed
+    {
+        $value = $this->fromSession[$key] ?? $_SESSION[$key][$this->id()] ?? null;
+        if ($this->fromSession !== null) {
+            $this->fromSession[$key] = null;
+        }
+        unset($_SESSION[$key][$this->id()]);
+        return $value;
+    }
+
+    /** The file or the pasted text waits for the import; its check takes its steps in this request
+     *  (stepStarted()), so the tab Source after the redirect shows what the file holds
+     *  @param array<mixed> $post @param array<mixed> $files @return array{0: string, 1: string, 2?: string} */
+    private function stage(array $post, array $files): array
+    {
+        $this->back   = ['tab' => 'source'];
+        $this->anchor = '#aa-import-check';
+        $file = $files['file'] ?? null;
+        $text = $post['text'] ?? '';
+        if (!is_string($text)) {
+            return ['upload_refused', 'UPLOAD'];
+        }
+        $r = Service::stageUpload($this->def, is_array($file) ? $file : [], $this->uid, $text);
+        if (!$r->done()) {
+            return ['upload_refused', $r->code, ...(($r->detail === '') ? [] : [$r->detail])];
+        }
+        $this->started = ($r->runId === '') ? null : $r->runId;
+        return ['staged', $r->runId, ...(($r->detail === '') ? [] : [$r->detail])];
     }
 
     /** @param array<mixed> $post @return array{0: string, 1: string, 2?: string} */
@@ -391,13 +528,18 @@ final class DetailPage
     /** the outcome of the last action on this import, once; '' = none */
     public function outcomeOnceHtml(): string
     {
-        $outcome = $_SESSION[self::FLASH][$this->id()] ?? null;
-        unset($_SESSION[self::FLASH][$this->id()]);
+        $outcome = $this->sessionOnce(self::FLASH);
         if (!is_array($outcome)) {
             return '';
         }
         if (($outcome[0] ?? '') === 'checked') {
             return $this->checkedHtml($outcome[1] ?? null);
+        }
+        if (($outcome[0] ?? '') === 'staged') {
+            return $this->stagedHtml((string) ($outcome[1] ?? ''), (string) ($outcome[2] ?? ''));
+        }
+        if (($outcome[0] ?? '') === 'dry_of_file') {
+            return $this->dryOfFileHtml($outcome[1] ?? null);
         }
         return self::outcomeHtml((string) ($outcome[0] ?? ''), (string) ($outcome[1] ?? ''), (string) ($outcome[2] ?? ''), self::urlOf($this->def, ['tab' => 'source']));
     }
@@ -425,6 +567,28 @@ final class DetailPage
             return MsgErr(_m('The check of the source was ended before it found out. Check the source again.'));
         }
         return MsgOk(_m('The check of the source goes on in the background - it takes more steps. Its result shows on this page once it is done.'));
+    }
+
+    /** a file uploaded to wait for the import, and how its check went - or why it was not checked */
+    private function stagedHtml(string $runId, string $detail): string
+    {
+        $html = MsgOk(_m('The file is uploaded and waits for the import: Dry run and Run on the tab Mapping to fields read it.'));
+        if (($runId === '') || ($detail === 'NO_CHECK')) {
+            return $html . MsgErr(_m('The file was not checked, so its columns and first rows are not shown. A dry run reads them all the same.'));
+        }
+        return $html . $this->checkedHtml($runId);
+    }
+
+    /** how the dry run of the waiting file went - read from its run, which this page steps */
+    private function dryOfFileHtml(mixed $runId): string
+    {
+        $run = $this->runOfThis($runId);
+        return match ($run?->state()) {
+            null        => '',
+            Run::RUNNING => MsgOk(_m('The dry run goes on. The page looks again in a few seconds, until it ends.')),
+            Run::DONE    => MsgOk(_m('The dry run is done: the result for the sample item shows what it would store.')),
+            default      => MsgErr(_m('The dry run did not finish. The tab Status and runs says why.')),
+        };
     }
 
     /** how many rows the check read: all of them, or the first ones of a longer source; '' when it did not count them */
@@ -458,10 +622,22 @@ final class DetailPage
     public function pageHtml(int $now, array $get): string
     {
         $tab = $this->tabOf($get['tab'] ?? null);
-        return $this->liveHtml($now, $tab) . $this->headHtml($now) . $this->tabsHtml($tab) . match ($tab) {
-            'source'  => $this->config()->settingsHtml($get['source'] ?? null) . $this->checkHtml($now) . $this->catalog()->html($get['catalog_page'] ?? null),
-            'mapping' => $this->mappingTabHtml($get),
-            default   => $this->config()->basicsHtml() . $this->statusHtml($now, $this->streamsHtml($get['streams_page'] ?? null) . $this->planHtml($now)),
+        return $this->liveHtml($now, $tab) . $this->headHtml($now) . $this->steppedHtml($tab)
+            . $this->tabsHtml($tab) . match ($tab) {
+                'source'  => $this->config()->settingsHtml($get['source'] ?? null) . $this->checkHtml($now) . $this->catalog()->html($get['catalog_page'] ?? null),
+                'mapping' => $this->mappingTabHtml($get),
+                default   => $this->config()->basicsHtml() . $this->statusHtml($now, $this->streamsHtml($get['streams_page'] ?? null) . $this->planHtml($now), $get['items'] ?? null),
+            };
+    }
+
+    /** what the page says of the run it steps (lookOpen()): it looks again by itself, or where it does */
+    private function steppedHtml(string $tab): string
+    {
+        return match (true) {
+            $this->refresh === null          => '',
+            $this->refreshOn($tab) !== null  => '<p class="aa-import-sub">' . _m('The page looks again in a few seconds, until the run ends.') . '</p>',
+            default                          => '<p class="aa-import-sub">' . _m('The run takes its next step when this page loads again; the tab Status and runs does so by itself.')
+                . ' ' . a_href($this->openRunUrl(), _m('Follow the run there')) . '</p>',
         };
     }
 
@@ -490,8 +666,7 @@ final class DetailPage
      *  @param array<mixed> $get */
     private function mappingTabHtml(array $get): string
     {
-        $posted = $_SESSION[self::POSTED][$this->id()] ?? null;
-        unset($_SESSION[self::POSTED][$this->id()]);
+        $posted = $this->sessionOnce(self::POSTED);
         $post   = is_array($posted['post'] ?? null) ? $posted['post'] : [];
         // a form shown after a stale save keeps showing what is saved until it saves; a post without the hash is no change of anyone
         $stale  = ((($posted['outcome'][0] ?? null) === 'mapping_stale') && (($posted['outcome'][1] ?? null) !== 'NO_HASH'))
@@ -509,10 +684,11 @@ final class DetailPage
     }
 
     /** the sections of the first tab that follow a running run; $still: the streams of the source
-     *  and the schedule, which no run changes, in their place among them */
-    private function statusHtml(int $now, string $still = ''): string
+     *  and the schedule, which no run changes, in their place among them; $items: the run whose items
+     *  the page lists (?items=) - the script of the page asks for none */
+    private function statusHtml(int $now, string $still = '', mixed $items = null): string
     {
-        return $this->openRunHtml($now) . $this->startHtml($now) . $still . $this->runsHtml($now);
+        return $this->openRunHtml($now) . $this->startHtml($now) . $still . $this->runsHtml($now, $items);
     }
 
     /** the catalog of the source: a section no run but a check changes, and only at its end */
@@ -622,7 +798,7 @@ final class DetailPage
     {
         if (Definition::sourceUploadable($this->def->sourceType())) {
             $form = UploadPage::formOf($this->def, $this->uid);
-            return self::section('actions', _m('Upload a file'), (($form === '') ? self::whyHtml(_m('Uploading a file needs the permission to edit all items of the slice.')) : $form)
+            return self::section('actions', _m('Upload a file'), (($form === '') ? self::whyHtml(self::fileRefusalText('FORBIDDEN')) : $form)
                 . '<p class="aa-import-sub">' . _m('The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too.') . '</p>');
         }
         [$why, $whyNoStore] = $this->startBlocked($now);
@@ -724,25 +900,28 @@ final class DetailPage
 
     /** The history: the last runs as a table, newest first - when, what ran, how it went and its
      *  counts; under a run its failure, its item errors and what a dry run would store. The older
-     *  ones are one click away. */
-    public function runsHtml(int $now): string
+     *  ones are one click away.
+     *  @param mixed $items the run whose items are listed (?items=); the others have a link that asks */
+    public function runsHtml(int $now, mixed $items = null): string
     {
+        $items = (is_string($items) && (preg_match(self::ID, $items) === 1)) ? $items : '';
         $runs = array_slice($this->runs(), 0, self::RUNS_SHOWN);
         if (!$runs) {
             return self::section('runs', _m('Runs'), '<p class="aa-empty-note">' . _m('No run yet.') . '</p>');
         }
         $older = array_slice($runs, self::RUNS_OPEN);
-        $html  = $this->runsTableHtml(array_slice($runs, 0, self::RUNS_OPEN), $now, true)
+        $html  = $this->runsTableHtml(array_slice($runs, 0, self::RUNS_OPEN), $now, true, $items)
             // the id lets a refreshed page keep it open
-            . ($older ? '<details id="aa-import-older" class="aa-import-older"><summary>' . _m('Older runs (%1)', [count($older)]) . '</summary>' . $this->runsTableHtml($older, $now, false) . '</details>' : '')
+            . ($older ? '<details id="aa-import-older" class="aa-import-older"><summary>' . _m('Older runs (%1)', [count($older)]) . '</summary>' . $this->runsTableHtml($older, $now, false, $items) . '</details>' : '')
             . '<p class="aa-import-sub">' . _m('A run is one start of the import - also a dry run or a check of the source, which store nothing. Newest first, the last %1.', [self::RUNS_SHOWN]) . '</p>';
         $count = (count($runs) < self::RUNS_SHOWN) ? count($runs) : $this->overview()[2]['all'];
         return self::section('runs', _m('Runs') . ' <span class="aa-import-count">' . $count . '</span>', $html);
     }
 
     /** @param list<Run> $runs
-     *  @param bool $heads with the visible heads of the columns - the table of the older runs continues the first one */
-    private function runsTableHtml(array $runs, int $now, bool $heads): string
+     *  @param bool $heads with the visible heads of the columns - the table of the older runs continues the first one
+     *  @param string $items the run whose items are listed */
+    private function runsTableHtml(array $runs, int $now, bool $heads, string $items = ''): string
     {
         $names = [_m('Started'), _m('What ran'), _m('Outcome'), _m('Took'), _m('Read'), _m('New items'), _m('Updated'), _m('Unchanged'), _m('Skipped'), _m('Filtered out'), _m('Item errors')];
         $html  = '<table class="aa-import-runs"><thead' . ($heads ? '' : ' class="aa-import-conthead"') . '><tr><th scope="col">' . implode('</th><th scope="col">', $names) . '</th></tr></thead><tbody>';
@@ -768,7 +947,7 @@ final class DetailPage
             $failure = ($isOpen && ($run->state() === Run::ERROR))
                 ? self::runErrorHtml($p['error'] ?? null, false, false, _m('The run is stopped; decide about it above, in "The stopped run".'))
                 : self::runErrorHtml($p['error'] ?? null, ($p['role'] ?? '') === 'active', true, '', $run->state() === Run::ENDED);
-            $more    = $failure . self::itemErrorsHtml($errors, (string) $run->getId(), false, $this->hasManyStreams()) . self::emptyKeysHtml($run->emptyKeys(), (string) $run->getId(), $this->hasManyStreams()) . self::filterKeptNoneHtml((int) ($p['warnings'][Run::FILTER_KEPT_NONE] ?? 0)) . self::sourceCycleHtml((int) ($p['warnings'][Run::SOURCE_CYCLE] ?? 0)) . self::remarksHtml($run->remarks(), $p['warnings'][Run::REMARK] ?? [], (string) $run->getId()) . (($samples || ($run->isDry() && ($run->state() === Run::DONE))) ? self::samplesHtml($samples, (string) $run->getId()) : '');
+            $more    = $failure . self::itemErrorsHtml($errors, (string) $run->getId(), false, $this->hasManyStreams()) . $this->runItemsAskedHtml($run, $items) . self::emptyKeysHtml($run->emptyKeys($this->masked()), (string) $run->getId(), $this->hasManyStreams()) . self::filterKeptNoneHtml((int) ($p['warnings'][Run::FILTER_KEPT_NONE] ?? 0)) . self::sourceCycleHtml((int) ($p['warnings'][Run::SOURCE_CYCLE] ?? 0)) . self::remarksHtml($run->remarks(), $p['warnings'][Run::REMARK] ?? [], (string) $run->getId()) . (($samples || ($run->isDry() && ($run->state() === Run::DONE))) ? self::samplesHtml($samples, (string) $run->getId()) : '');
             if ($more !== '') {
                 $html .= '<tr class="aa-import-run-more"' . ($isOpen ? ' data-open' : '') . '><td colspan="' . count($names) . '">' . $more . '</td></tr>';
             }
@@ -881,7 +1060,9 @@ final class DetailPage
             }
             $opt = ($one ? [] : ['streams' => [$key]]) + ((($post['dry'] ?? '') === '1') ? ['dry' => true] : []) + (($limit === null) ? [] : ['limit' => $limit]);
         }
-        $r = Service::start($this->def, $mode, $opt, 'manual', $this->uid);
+        // a source fed by a file runs the file waiting for the import
+        $file = Definition::sourceUploadable($this->def->sourceType()) && in_array($action, ['run', 'dry'], true);
+        $r    = $file ? Service::startStaged($this->def, $opt['dry'] ?? false, $this->uid) : Service::start($this->def, $mode, $opt, 'manual', $this->uid);
         // an import started from the mapping is watched where the runs are
         if (($r->code === 'queued') && Run::stores($mode, $opt['dry'] ?? false) && (($this->back['tab'] ?? self::TABS[0]) !== self::TABS[0])) {
             $this->back   = ['tab' => self::TABS[0]];
@@ -893,11 +1074,20 @@ final class DetailPage
             $this->anchor  = (($this->back['tab'] ?? '') === 'source') ? '#aa-import-check' : '';
             return ['checked', $r->runId];
         }
+        if (($r->code === 'queued') && $file) {
+            // the pages of who started it take its steps, in his rights - not the queue: a dry run this
+            // one, an import the result page of the upload
+            if ($opt['dry'] ?? false) {
+                $this->started = $r->runId;
+                return ['dry_of_file', $r->runId];
+            }
+            $this->result = $r->runId;
+        }
         return match ($r->code) {
             'queued'  => ['queued', ''],
             'busy'    => ['busy', $this->busyReason($r)],
             'unknown' => ['gone', ''],
-            default   => ['refused', ($r->reason !== '') ? $r->reason : strtoupper($r->code), ...(($r->detail === '') ? [] : [$r->detail])],
+            default   => [$file ? 'file_refused' : 'refused', ($r->reason !== '') ? $r->reason : strtoupper($r->code), ...(($r->detail === '') ? [] : [$r->detail])],
         };
     }
 
@@ -909,6 +1099,10 @@ final class DetailPage
             return ['no_run', ''];
         }
         $r = Service::resume((string) $run->getId(), $this->uid);
+        if (($r->code === 'queued') && $run->isUpload() && $run->storesItems()) {
+            // the queue does not step an import of a file: its result page does
+            $this->result = (string) $run->getId();
+        }
         return match ($r->code) {
             'queued'  => ['resumed', ''],
             'busy'    => ($r->reason === 'LEASE') ? ['still_working', ''] : ['busy_resume', $r->reason],
@@ -975,6 +1169,8 @@ final class DetailPage
             'no_run'      => MsgErr(_m('No such run of this import.')),
             'finished'    => MsgErr(_m('The run is finished already.')),
             'refused'     => MsgErr(safe(self::failureText($reason, $detail)) . DetailConfig::settingsPointer($reason, true, '', $sourceUrl)),
+            'file_refused' => MsgErr(_m('Not started.') . ' ' . safe(self::fileRefusalText($reason, $detail)) . DetailConfig::settingsPointer($reason, true, '', $sourceUrl)),
+            'upload_refused' => MsgErr(_m('The file was not uploaded.') . ' ' . safe(self::fileRefusalText($reason, $detail))),
             'failed'      => MsgErr(self::failedText()),
             'adopted', 'no_entry', 'adopt_busy', 'adopt_refused' => DetailCatalog::outcomeHtml($code, $reason, $detail),
             default       => DetailConfig::outcomeHtml($code, $reason, $detail, $sourceUrl),
@@ -1025,13 +1221,26 @@ final class DetailPage
             'OFF'            => _m('The import runs only by hand, so a planned task does not start it.'),
             'KEYS'           => _m('This import uses API keys, so only a superadmin may do this.'),
             'RESTRICTED'     => Definition::refusal('RESTRICTED'),
+            'EXPRESSION'     => Definition::refusal('EXPRESSION'),
+            'READER_PASSWORD' => Definition::refusal('READER_PASSWORD'),
             'NO_VERSIONS'    => _m('The import source cannot tell whether its data changed, so there is no state of it to record.'),
             'NEEDS_FILE'     => _m('This import reads an uploaded file, so it starts only when a file is uploaded.'),
             'NOT_UPLOADABLE' => _m('This import does not read an uploaded file.'),
-            'UPLOAD'         => _m('The file did not arrive whole, is empty or is too large.'),
+            'UPLOAD'         => _m('The file or the pasted text did not arrive whole or is empty.'),
             'NO_UPLOAD'      => _m('The uploaded file of the run is missing.'),
             'FILE'           => _m('The uploaded file is not in the format this import reads.'),
             default          => _m('The import source refused: %1', [$code]),
+        };
+    }
+
+    /** Why a file was not uploaded to wait for the import, or its run not started - the user manages
+     *  the imports, so what he lacks is the right to upload. Plain text. */
+    public static function fileRefusalText(string $code, string $detail = ''): string
+    {
+        return match ($code) {
+            'FORBIDDEN'  => _m('Uploading a file needs the permission to edit all items of the slice.'),
+            'NEEDS_FILE' => _m('No file waits for the import. Upload one on the tab Source.'),
+            default      => self::failureText($code, $detail),
         };
     }
 
@@ -1040,6 +1249,14 @@ final class DetailPage
      *  reached, only it was down. Plain text. */
     public static function failureText(string $code, string $detail): string
     {
+        if ($code === 'UPLOAD') {
+            // the detail of Service::storeUpload(): both sent, or too large and the limit
+            return match (true) {
+                $detail === 'both' => _m('Send a file or the pasted text, not both.'),
+                preg_match('/^max:([0-9]{1,18})$/D', $detail, $m) === 1 => _m('The file or the pasted text is too large: the import takes at most %1.', [self::sizeText((int) $m[1])]),
+                default => self::reasonText($code),
+            };
+        }
         $reason = match (true) {
             $detail === ''                                                => self::reasonText($code),
             ($code === 'SOURCE') && (str_starts_with($detail, 'xml_') || ($detail === SourceFailure::WEB_PAGE)) => _m('The source did not answer with the data.'),
@@ -1312,12 +1529,16 @@ final class DetailPage
     /**
      * The check of the source where its settings are: the button, how it went last time and - of a
      * source of columns - what it read: how many rows, and the first ones column by column. Data of
-     * the source: escaped, never expanded. '' for a source fed by a file or not set up yet.
+     * the source: escaped, never expanded. A source fed by a file has the file there (fileHtml()); '' for
+     * a source not set up yet.
      */
     public function checkHtml(int $now): string
     {
-        if (Definition::sourceUploadable($this->def->sourceType()) || !$this->hasSource() || $this->notSetUp()) {
+        if (!$this->hasSource() || $this->notSetUp()) {
             return '';
+        }
+        if (Definition::sourceUploadable($this->def->sourceType())) {
+            return $this->fileHtml();
         }
         [, $why] = $this->startBlocked($now);
         $runs    = $this->runs();
@@ -1335,7 +1556,7 @@ final class DetailPage
             }
             // the newest check of these settings: one that failed shows no rows of an older one - its own
             // when it read them (the source answered, only the columns of the mapping are not there)
-            $pairs = $run->pairs();
+            $pairs = $run->pairs($this->masked());
             if (self::checkOutcome($run) === false) {
                 $html .= self::runErrorHtml($this->progressOf($run)['error'] ?? null, false, true, '', $run->state() === Run::ENDED);
             }
@@ -1346,6 +1567,63 @@ final class DetailPage
             break;
         }
         return self::section('check', _m('What the source gives'), $html, false);
+    }
+
+    /** The file of an import fed by one: the form that uploads it - it is checked at once and waits for
+     *  the import - and, while a file waits, its size, when it came, its rows and the first ones. Data
+     *  of the file: escaped, never expanded; the name it had is not kept. */
+    private function fileHtml(): string
+    {
+        $title = _m('The file to import');
+        if (!Definition::mayUpload($this->uid, $this->slice())) {
+            return self::section('check', $title, '<p>' . self::fileRefusalText('FORBIDDEN') . '</p>', false);
+        }
+        $form   = UploadPage::fileFormHtml($this->def, self::urlOf($this->def, ['tab' => 'source']), $this->hidden('stage'), _m('Upload and check'));
+        $staged = $this->def->stagedFile();
+        // the name stays when the week-old sweep took the file
+        $path   = ($staged === '') ? null : ImportFile::path(ImportFile::dirOf($this->slice()), $staged);
+        if ($path === null) {
+            return self::section('check', $title, '<p>' . _m('Upload the file or paste its content. It is checked at once and waits for the import: its columns and first rows show here, and Dry run and Run on the tab Mapping to fields read it.') . '</p>' . $form, false);
+        }
+        $time  = (int) filemtime($path);
+        $html  = self::factsHtml([_m('Size') => safe(self::sizeText((int) filesize($path))), _m('Uploaded') => safe(date('Y-m-d H:i', $time))]);
+        $check = $this->checkOfFile($time);
+        $html .= match (true) {
+            $check === null                     => '<p>' . _m('The file was not checked, so its columns and first rows are not shown. A dry run reads them all the same.') . '</p>',
+            self::checkOutcome($check) === null => '<p>' . _m('The check of the file goes on. Reload the page to see its columns and first rows.') . '</p>',
+            default                             => '',
+        };
+        if (($check !== null) && (self::checkOutcome($check) === false)) {
+            $html .= self::runErrorHtml($this->progressOf($check)['error'] ?? null, false, true, '', $check->state() === Run::ENDED);
+        }
+        $pairs = $check?->pairs($this->masked()) ?? [];
+        if ($pairs) {
+            $html .= '<p>' . safe(self::rowsText($check)) . ' ' . _m('Its columns and first rows:') . '</p>' . self::sampleRowsHtml($pairs)
+                . '<p>' . a_href(self::urlOf($this->def, ['tab' => 'mapping']), _m('Go on to the mapping to fields')) . '</p>';
+        }
+        return self::section('check', $title, $html . '<details id="aa-import-another" class="aa-import-more"><summary>' . _m('Upload another file') . '</summary>' . $form . '</details>', false);
+    }
+
+    /** the newest check of the file that came at $since; null when it was not checked. A check started
+     *  before read the file that waited before. */
+    private function checkOfFile(int $since): ?Run
+    {
+        foreach ($this->runs() as $run) {
+            // the clock of the file system may run a little apart from that of the page
+            if (($run->mode() === 'check') && ((int) $run->getProperty('started') >= $since - 5)) {
+                return $run;
+            }
+        }
+        return null;
+    }
+
+    private static function sizeText(int $bytes): string
+    {
+        return match (true) {
+            $bytes < 1024        => _m('%1 bytes', [(string) $bytes]),
+            $bytes < 1024 * 1024 => _m('%1 kB', [number_format($bytes / 1024, 1)]),
+            default              => _m('%1 MB', [(string) round($bytes / (1024 * 1024), 1)]),
+        };
     }
 
     /** the rows of a check, a column of the source on each line - a source may have many columns and long values
@@ -1388,7 +1666,7 @@ final class DetailPage
         if (!$problems || (Mapping::onlyKeyMissing($problems) && ($this->lastImport() === null))) {
             return '';
         }
-        $fields  = $this->def->mapping()->problemFields($this->slice());
+        $fields  = $this->def->mapping()->problemFields($this->slice(), true);
         $items   = array_map(static fn(string $code): string => '<li>' . safe(Mapping::problemText($code, $fields[$code] ?? [])) . ' <code>' . safe($code) . '</code></li>', $problems);
         return '<div class="aa-err">' . _m('The mapping does not fit the slice; no import starts until it is fixed:') . '<ul>' . implode('', $items) . '</ul></div>';
     }
@@ -1504,12 +1782,16 @@ final class DetailPage
         };
         $end    = _m('End stops the run for good. What it imported stays; the next run starts from the beginning.');
         if ($code === 'COLUMNS') {
-            $file = '<strong>' . _m('Was the file wrong?') . '</strong> ' . _m('Fix it at the address of the source and press Continue. The import goes on from where it stopped.');
+            // Continue reads the same uploaded file again; only a new upload brings other columns
+            $file = '<strong>' . _m('Was the file wrong?') . '</strong> ' . ($open->isUpload()
+                ? _m('Upload a file with these columns - it replaces this run.')
+                : _m('Fix it at the address of the source and press Continue. The import goes on from where it stopped.'));
             $go   = (($whyGo !== '') || $retry) ? $go . ' ' . $file : $file;
             // the columns the check asks for are those the mapping copies
-            $end  = '<strong>' . _m('Are the columns named wrongly here?') . '</strong> ' . _m('End the run, correct them on the tab %1 and run the import again. What was imported stays.', [
-                a_href(self::urlOf($this->def, ['tab' => 'mapping']), _m('Mapping to fields')),
-            ]);
+            $mapping = a_href(self::urlOf($this->def, ['tab' => 'mapping']), _m('Mapping to fields'));
+            $end  = '<strong>' . _m('Are the columns named wrongly here?') . '</strong> ' . ($open->isUpload()
+                ? _m('End the run, correct them on the tab %1 and upload the file again. What was imported stays.', [$mapping])
+                : _m('End the run, correct them on the tab %1 and run the import again. What was imported stays.', [$mapping]));
         }
         return '<div class="aa-import-decide">'
             . '<form method="post" action="' . safe($this->url()) . '" class="aa-import-actions">' . $this->hidden('resume') . $run
@@ -1615,6 +1897,80 @@ final class DetailPage
             . '<tbody>' . $rows . '</tbody></table></details>';
     }
 
+    /** how many items of a run the list shows at most, of the new and of the updated each */
+    private const RUN_ITEMS_SHOWN = 100;
+
+    /** The items of a run when the page asks for them (?items=<run>), else a link that asks: a list reads
+     *  the log and the items, too much for each view and each look of the script of the page. */
+    private function runItemsAskedHtml(Run $run, string $items): string
+    {
+        $id = (string) $run->getId();
+        if ($items === $id) {
+            return self::runItemsHtml($run, $this->slice(), true);
+        }
+        $stored = self::storedCount($run);
+        return ($stored === 0) ? '' : '<p id="aa-import-items-' . safe($id) . '">'
+            . a_href(self::urlOf($this->def, ['tab' => self::TABS[0], 'items' => $id]) . '#aa-import-items-' . $id, _m('Items of the run (%1)', [$stored])) . '</p>';
+    }
+
+    /** how many items a finished run stored, which runItemsHtml() lists; 0 = it lists none */
+    private static function storedCount(Run $run): int
+    {
+        $counts = $run->counts();
+        return (!$run->storesItems() || ($run->state() === Run::RUNNING)) ? 0 : ($counts['new'] + $counts['updated']);
+    }
+
+    /** The items a finished import run stored, from the log (Run::storedItems()), each a link to the item
+     *  editor with its _#HEADLINE - only the items of $slice the user may read now; '' for a run that stored
+     *  none. Where the log has no rows of them it says why: the counts are all there is then.
+     *  @param bool $open shown unfolded - the page asked for it */
+    public static function runItemsHtml(Run $run, string $slice, bool $open = false): string
+    {
+        $stored = self::storedCount($run);
+        if ($stored === 0) {
+            return '';
+        }
+        $html = '<p class="aa-import-sub">' . _m('The list is taken from the log of item changes, which keeps them %1 days, and only for a slice that keeps the history of its items.', [LogCleanup::KEEP_DAYS]) . '</p>';
+        if ((string) AA_Slice::getModule($slice)?->getProperty('historylog') === '0') {
+            $html = '<p>' . _m('The slice keeps no history of its items, so the items of a run cannot be listed - only counted.') . '</p>';
+        } elseif ($run->storeWindow() === Run::LOG_TOO_OLD) {
+            $html = '<p>' . _m('The log keeps the items of a run %1 days; this run is older.', [LogCleanup::KEEP_DAYS]) . '</p>';
+        } else {
+            $found = $run->storedItems(self::RUN_ITEMS_SHOWN);
+            $html  = ([...$found['new'], ...$found['updated']] === [])
+                ? '<p>' . _m('The log names no item of this run, so they cannot be listed - only counted. Runs of an older version did not mark their items there.') . '</p>'
+                : $html . self::storedItemsHtml($found, $slice);
+        }
+        return '<details id="aa-import-items-' . safe((string) $run->getId()) . '"' . ($open ? ' open' : '') . '><summary>' . _m('Items of the run (%1)', [$stored]) . '</summary>' . $html . '</details>';
+    }
+
+    /** the lists of the items the log names (Run::storedItems()), new and updated, each a link to the item
+     *  editor with its _#HEADLINE - only the items of $slice the user may read now
+     *  @param array{new: list<string>, updated: list<string>, more: bool} $found */
+    private static function storedItemsHtml(array $found, string $slice): string
+    {
+        // as the item manager shows them; also an item in the trash
+        $titles = AA_Items::getFormatted(new zids([...$found['new'], ...$found['updated']], 'l'), '_#HEADLINE', AA_BIN_ALL);
+        $html   = '';
+        foreach (['new' => _m('New items'), 'updated' => _m('Updated')] as $kind => $label) {
+            $links = [];
+            foreach ($found[$kind] as $id) {
+                // deleted, moved to another slice or hidden by the reading password since
+                if (!isset($titles[$id]) || (AA_Items::getItem(new zids($id, 'l'))?->getSliceID() !== $slice)) {
+                    continue;
+                }
+                // a slice without the alias gives it back as it is
+                $title   = ($titles[$id] === '_#HEADLINE') ? '' : trim(Adminlink::headlineText((string) $titles[$id]));
+                $links[] = '<li><a href="' . safe(Adminlink::itemUrl($id, $slice)) . '">' . (($title === '') ? safe($id) : $title) . '</a></li>';
+            }
+            $html .= $links ? '<h4>' . $label . ' (' . count($links) . ')</h4><ul>' . implode('', $links) . '</ul>' : '';
+        }
+        if ($html === '') {
+            $html = '<p>' . _m('None of them can be listed now: deleted, moved to another slice, or not to be read.') . '</p>';
+        }
+        return $html . ($found['more'] ? '<p>' . _m('There are more; the list shows the first %1 of each.', [self::RUN_ITEMS_SHOWN]) . '</p>' : '');
+    }
+
     /** items skipped as their key came out empty: the source values the key was computed from
      *  @param array{count: int, samples: list<array{stream: string, job: string, values: array<string, string>}>} $skipped
      *  @param bool $streams with the column of the stream - not for a source of one stream */
@@ -1675,11 +2031,18 @@ final class DetailPage
         }
         $rows = '';
         foreach ($remarks as $r) {
-            $rows .= '<tr><td><code>' . safe($r['code']) . '</code></td><td>' . safe($r['text']) . '</td></tr>';
+            $rows .= '<tr><td><code>' . safe($r['code']) . '</code></td><td>' . safe(self::remarkText($r['code'], $r['text'])) . '</td></tr>';
         }
         return '<details id="aa-import-remarks-' . safe($runId) . '"><summary>' . $summary . '</summary>'
             . '<table><thead><tr><th scope="col">' . _m('Code') . '</th><th scope="col">' . _m('Remark') . '</th></tr></thead>'
             . '<tbody>' . $rows . '</tbody></table></details>';
+    }
+
+    /** A remark of a source as the page shows it: the core CSV source keeps only the encoding it read a file in
+     *  (ENCODING), the page words it in the language of the user; any other text is the source's own. Plain text. */
+    private static function remarkText(string $code, string $text): string
+    {
+        return (($code === 'ENCODING') && in_array($text, CsvSettings::ENCODINGS, true)) ? _m('The file is not in UTF-8; it was read as %1.', [$text]) : $text;
     }
 
     /** What a dry run would store: its first items side by side, a row per field any of them fills -
@@ -2042,7 +2405,8 @@ final class DetailPage
     {
         if ($this->problems === false) {
             try {
-                $this->problems = $this->def->mapping()->problems($this->slice());
+                // stored: whoever saved it might map the passwords
+                $this->problems = $this->def->mapping()->problems($this->slice(), true);
             } catch (SourceRefused) {
                 $this->problems = null;
             }

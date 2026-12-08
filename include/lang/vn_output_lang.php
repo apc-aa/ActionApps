@@ -35,7 +35,7 @@ return [
 "page length (number of items)" => "độ dài trang (số bài viết)", // ai 2026-06
 
 // ./slice.php, row 643
-// include/view.php, row 391
+// include/view.php, row 450
 "No item found" => "Không tìm thấy bài viết nào", // ai 2026-06
 
 // include/discussion.php, row 211
@@ -47,40 +47,40 @@ return [
 // include/discussion.php, row 213
 "Add new" => "Thêm mới", // ai 2026-06
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "Bí danh cho %1", // ai 2026-06
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "Bí danh cho chủ đề của bình luận thảo luận", // ai 2026-06
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "Bí danh cho nội dung của bình luận thảo luận", // ai 2026-06
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "Bí danh cho người viết", // ai 2026-06
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "Bí danh cho e-mail của tác giả", // ai 2026-06
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "Bí danh cho địa chỉ url trang web của tác giả", // ai 2026-06
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "Bí danh cho mô tả trang web của tác giả", // ai 2026-06
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "Bí danh cho ngày xuất bản", // ai 2026-06
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "Bí danh cho địa chỉ IP máy tính của tác giả", // ai 2026-06
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "Bí danh cho ô đánh dấu dùng để chọn bình luận thảo luận", // ai 2026-06
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "Bí danh cho hình ảnh", // ai 2026-06
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -88,7 +88,7 @@ return [
    ."                             <i>Cách dùng: </i>trong mã biểu mẫu<br>\n"
    ."                             <i>Ví dụ: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">", // ai 2026-06
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -96,7 +96,7 @@ return [
    ."                             <i>Cách dùng: </i>trong mã biểu mẫu<br>\n"
    ."                             <i>Ví dụ: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">", // ai 2026-06
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -104,7 +104,7 @@ return [
    ."                             <i>Cách dùng: </i>trong mã biểu mẫu<br>\n"
    ."                             <i>Ví dụ: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">", // ai 2026-06
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -112,7 +112,7 @@ return [
    ."                             <i>Cách dùng: </i>trong mã HTML cho khung hiển thị danh mục của bình luận<br>\n"
    ."                             <i>Ví dụ: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>", // ai 2026-06
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -120,7 +120,7 @@ return [
    ."                             <i>Cách dùng: </i>trong mã HTML cho khung hiển thị toàn văn của bình luận<br>\n"
    ."                             <i>Ví dụ: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;", // ai 2026-06
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -128,64 +128,64 @@ return [
    ."                             <i>Cách dùng: </i>trong mã biểu mẫu<br>\n"
    ."                             <i>Ví dụ: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">", // ai 2026-06
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Bí danh cho các nút Hiện tất cả, Hiện đã chọn, Thêm mới<br>\n"
    ."                             <i>Cách dùng: </i>trong mã HTML phần dưới", // ai 2026-06
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "Tham số thứ 3 điền trong trường DiscussionMailList", // ai 2026-06
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "Tham số thứ %1 điền trong trường DiscussionMailList", // ai 2026-06
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Tên hằng số", // ai 2026-06
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "Tên hằng số đã dịch", // ai 2026-06
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Giá trị hằng số", // ai 2026-06
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "Thứ tự hằng số", // ai 2026-06
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "ID nhóm hằng số", // ai 2026-06
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Lớp danh mục (chỉ cho danh mục)", // ai 2026-06
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "Số hằng số", // ai 2026-06
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "ID duy nhất của hằng số (32 ký tự thập lục phân)", // ai 2026-06
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "ID ngắn duy nhất của hằng số (tự tăng từ '1' cho mỗi hằng số trong hệ thống)", // ai 2026-06
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "Mô tả hằng số", // ai 2026-06
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "Cấp của hằng số (dùng cho các hằng số phân cấp)", // ai 2026-06
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Lỗi: hàm bí danh %1 không đúng cho %2", // ai 2026-06
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "Bài viết đã chọn", // ai 2026-06
 
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "số bài viết tìm thấy", // ai 2026-06
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "Không có bình luận nào được chọn", // ai 2026-06
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "tên nhóm chính xác", // ai 2026-06
 
 // include/scroller.php, row 86
@@ -212,16 +212,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Tất cả danh mục", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Lỗi: Thiếu mật khẩu đọc", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Thông báo tin tức Toolkit", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "Quay lại", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Đăng nhập lại", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110

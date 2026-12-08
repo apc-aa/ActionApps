@@ -3,7 +3,8 @@
 declare(strict_types=1);
 
 /**
- * Logged-in user check shared by the AA API controllers that serve admin work.
+ * Logged-in user check shared by the AA API controllers that serve admin work,
+ * and by CodWidget, which offers the conditions view only to whom the expressions catalog answers.
  *
  * @package Api
  */

@@ -38,7 +38,7 @@ return [
 "page length (number of items)" => "longueur de page (nombre d'items)", // ai 2026-06
 
 // ./slice.php, row 643
-// include/view.php, row 391
+// include/view.php, row 450
 "No item found" => "Pas d'item trouvé", // ai 2026-10
 
 // include/discussion.php, row 211
@@ -50,40 +50,40 @@ return [
 // include/discussion.php, row 213
 "Add new" => "Ajouter nouveau",
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "Alias pour %1",
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "Alias pour le sujet du commentaire",
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "Alias pour le texte du commentaire",
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "Alais pour auteur",
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "Alias pour le courriel de l'auteur",
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "Alias pour l'URL du site web de l'auteur",
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "Alias pour la description du site web de l'auteur",
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "Alais pour la date de publication",
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "Alias pour adresse IP de l'ordinateur de l'auteur",
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "Alias pour la boîte de contrôle utilisée pour choisir le commentaire", // ai 2026-10
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "Alias pour images",
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -91,7 +91,7 @@ return [
    ."                             <i>Usage : </i>dans le code du formulaire<br>\n"
    ."                             <i>Exemple : </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">", // ai 2026-06
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -99,7 +99,7 @@ return [
    ."                             <i>Usage : </i>dans le code du formulaire<br>\n"
    ."                             <i>Exemple : </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">", // ai 2026-06
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -107,7 +107,7 @@ return [
    ."                             <i>Usage: </i>dans le code du formulaire<br>\n"
    ."                             <i>Exemple: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">", // ai 2026-10
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -115,7 +115,7 @@ return [
    ."                             <i>Usage: </i>dans le code HTML pour vue de l'index du commentaire<br>\n"
    ."                             <i>Exemple: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>",
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -123,7 +123,7 @@ return [
    ."                             <i>Usage: </i>dans le cade HTML pour une vue complète du commentaire<br>\n"
    ."                             <i>Exemple: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt", // ai 2026-10
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -131,64 +131,64 @@ return [
    ."                             <i>Usage: </i>dans le code du formulaire<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">", // ai 2026-10
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Alias pour les boutons Montrer tout, montrer sélection, Ajouter nouveau<br>\n"
    ."                             <i>Usage: </i> à la fi ndu code HTML", // ai 2026-10
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "3e paramètre rempli dans le champ de discussion de liste courrier", // ai 2026-10
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "%1e paramètre rempli dans le champ de discussion de liste courrier", // ai 2026-10
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Nom constant",
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "Nom traduit de la constante", // ai 2026-06
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Valeur constante",
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "priorité constante", // ai 2026-10
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "Identité constante du groupe", // ai 2026-10
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Catégorie de classe (pour catégories seulement)", // ai 2026-10
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "Nombre constant",
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "Identité constante unique (32 caractères hexadécimals)", // ai 2026-10
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "Courte identité unique et constante (incrémenté automatiquement de '1' pour chaque constante dans le système", // ai 2026-10
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "Decription constante",
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "Niveau constant (utilisé pour les constantes hierarchiques)", // ai 2026-10
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Erreur : fonction d'alias %1 incorrecte pour %2", // ai 2026-06
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "Item sélectionné", // ai 2026-06
 
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "Nombre d'items trouvés", // ai 2026-10
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "Aucun commentaire sélectionné", // ai 2026-10
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "nom exact du groupe", // ai 2026-06
 
 // include/scroller.php, row 86
@@ -215,16 +215,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Toute les categories",
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Erreur: mot de passe de lecture manquant",
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "message de Kit d'outils de nouvelles",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "Retour",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Se reconnecter", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110

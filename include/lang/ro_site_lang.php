@@ -97,7 +97,7 @@ return [
 "You do not have permissions to add slice" => "Nu ave\xFEi dreptul s\xE3 ad\xE3uga\xFEi sec\xFEiune",
 
 // modules/site/modedit.php, row 121
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Puteti copia doar un modul pe care \xEEl administrati.", // ai 2026-12
 
 // modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Nu ave\xFEi dreptul s\xE3 edita\xFEi aceast\xE3 sec\xFEiune",

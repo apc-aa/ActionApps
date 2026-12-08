@@ -72,6 +72,52 @@ final class ImportFile
         return (self::path($dir, $name) !== null) ? $name : null;
     }
 
+    /**
+     * Stores pasted text in $dir under newName(), as store() an uploaded file.
+     * @return ?string the generated name; null for text of white space only or longer than $maxBytes, or when it cannot be stored
+     */
+    public static function storeText(string $text, string $dir, int $maxBytes): ?string
+    {
+        if ((trim($text) === '') || (strlen($text) > $maxBytes) || ($dir === '')) {
+            return null;
+        }
+        return self::write($text, $dir);
+    }
+
+    /**
+     * A copy of the import file $name in $dir under newName() - for a run that must not take the file
+     * itself, as its end deletes its file.
+     * @return ?string the name of the copy; null when there is no such file, or it cannot be copied
+     */
+    public static function copy(string $dir, string $name): ?string
+    {
+        // realpath() trusts its cache for a while: a link put there since would pass path()
+        clearstatcache(true);
+        $path = self::path($dir, $name);
+        if ($path === null) {
+            return null;
+        }
+        $copy = self::newName();
+        // not through the memory of PHP: the file may have megabytes
+        if (!@copy($path, Files::makeFile($dir, $copy))) {
+            self::delete($dir, $copy);
+            return null;
+        }
+        return (self::path($dir, $copy) !== null) ? $copy : null;
+    }
+
+    /** $content stored in $dir under newName(); null when it cannot be stored */
+    private static function write(string $content, string $dir): ?string
+    {
+        $name = self::newName();
+        if (Files::createFileFromString($content, $dir, $name) === false) {
+            // a write that failed half way leaves the file
+            self::delete($dir, $name);
+            return null;
+        }
+        return (self::path($dir, $name) !== null) ? $name : null;
+    }
+
     /** the content of the import file $name in $dir; null when there is no such file or it cannot be read */
     public static function read(string $dir, string $name): ?string
     {

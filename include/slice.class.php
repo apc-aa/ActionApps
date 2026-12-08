@@ -1114,19 +1114,30 @@ class AA_Slice extends AA_Module
         return true;
     }
 
+    /** the upload directory of slice $slice_id whose fileman_dir is $fileman_dir - getUploadBase() without the slice */
+    public static function uploadPathOf(string $slice_id, string $fileman_dir): string
+    {
+        return self::isFilemanDir($fileman_dir) ? FILEMAN_BASE_DIR . $fileman_dir . '/items' : IMG_UPLOAD_PATH . $slice_id;
+    }
+
+    private static function isFilemanDir(string $fileman_dir): bool
+    {
+        return $fileman_dir && is_dir(FILEMAN_BASE_DIR . $fileman_dir);
+    }
+
     /** Get the base for the file uploads
      */
     public function getUploadBase(): array
     {
         $ret = [];
-        $fileman_dir = $this->getProperty('fileman_dir');
-        if ($fileman_dir && is_dir(FILEMAN_BASE_DIR . $fileman_dir)) {
-            $ret['path']  = FILEMAN_BASE_DIR . $fileman_dir . "/items";
+        $fileman_dir = (string) $this->getProperty('fileman_dir');
+        if (self::isFilemanDir($fileman_dir)) {
+            $ret['path']  = self::uploadPathOf((string) $this->getId(), $fileman_dir);
             $ret['url']   = FILEMAN_BASE_URL . $fileman_dir . "/items";
             $ret['perms'] = (int) FILEMAN_MODE_DIR;
         } else {
             // files are copied to subdirectory of IMG_UPLOAD_PATH named as slice_id
-            $ret['path']  = IMG_UPLOAD_PATH . $this->getId();
+            $ret['path']  = self::uploadPathOf((string) $this->getId(), $fileman_dir);
             $ret['url']   = get_if($this->getProperty('_upload_url.....'), IMG_UPLOAD_URL . $this->getId());
             $ret['perms'] = (int) IMG_UPLOAD_DIR_MODE;
         }

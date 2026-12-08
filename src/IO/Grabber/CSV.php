@@ -144,10 +144,7 @@ class CSV extends AbstractGrabber
             // read the first data row
             $array = $this->nextRow($stream);
         } else {
-            $this->_colnames = array_fill(0, count($array), 'field');
-            array_walk($this->_colnames, function (&$v, $k) {
-                $v .= $k + 1;
-            });
+            $this->_colnames = self::numberedNames(count($array));
         }
 
         while ($array !== false) {
@@ -157,6 +154,20 @@ class CSV extends AbstractGrabber
         $this->message(__CLASS__ . ' -> ' . __FUNCTION__);
         $this->message("parsed items " . count($this->_items));
         reset($this->_items);
+    }
+
+    /** The names of the columns as prepare() gives them - the first row, or field1, field2, ... when the
+     *  first row is data -, without parsing the rest; [] = no first row */
+    public function columnNames(): array
+    {
+        $row = $this->firstRow();
+        return ($this->caption || !$row) ? $row : self::numberedNames(count($row));
+    }
+
+    /** @return list<string> field1 ... field$count */
+    private static function numberedNames(int $count): array
+    {
+        return ($count > 0) ? array_map(static fn(int $i): string => "field$i", range(1, $count)) : [];
     }
 
     /** The first row - the column names when the first row names them - without parsing the rest */

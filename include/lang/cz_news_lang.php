@@ -25,6 +25,9 @@ return [
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "The file or the pasted text did not arrive whole, is empty or is too large. Send one of the two, not both." => "Soubor nebo vlo\x9Een\xFD text nedorazil cel\xFD, je pr\xE1zdn\xFD nebo p\xF8\xEDli\x9A velk\xFD. Po\x9Alete jen jedno z toho, ne oboj\xED.", // ai 2026-12
+// "The file did not arrive whole, is empty or is too large." => "Soubor nedorazil cel\xFD, je pr\xE1zdn\xFD nebo je p\xF8\xEDli\x9A velk\xFD.", // ai 2026-12
+// "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Tento import \xE8te nahran\xFD soubor, proto tu zat\xEDm nen\xED \x9E\xE1dn\xFD vzorek zdroje. N\xED\x9Ee jsou sloupce, kter\xE9 mapov\xE1n\xED kop\xEDruje.", // ai 2026-12
 // "Check the address of the source in its settings, then Continue or End the run." => "Zkontrolujte adresu zdroje v jeho nastaven\xED a pak u b\xEChu zvolte Pokra\xE8ovat, nebo Ukon\xE8it.", // ai 2026-10
 // "A row with more values does not say what splits them." => "\xD8\xE1dek s v\xEDce hodnotami neuv\xE1d\xED, \xE8\xEDm se hodnoty odd\xECluj\xED.", // ai 2026-12
 // "The mapping is empty again: set on this tab what fills the fields and what the items are matched by." => "Mapov\xE1n\xED je op\xECt pr\xE1zdn\xE9: na t\xE9to z\xE1lo\x9Ece nastavte, \xE8\xEDm se pln\xED pol\xED\xE8ka a podle \xE8eho se \xE8l\xE1nky p\xE1ruj\xED.", // ai 2026-12
@@ -98,7 +101,7 @@ return [
 // "Source: %1" => "Zdroj: %1", // ai 2026-10
 // "Change the source" => "Zm\xECnit zdroj", // ai 2026-12
 // "This source is not available, so its settings cannot be shown. Choose another source above." => "Tento zdroj nen\xED k dispozici, tak\x9Ee jeho nastaven\xED nelze zobrazit. Zvolte v\xFD\x9Ae jin\xFD zdroj.", // ai 2026-10
-// "Access keys of the source" => "P\xF8\xEDstupov\xE9 kl\xED\xE8e ke zdroji", // ai 2026-12
+// "Access keys of the source" => "API kl\xED\xE8e ke zdroji", // ai 2026-12
 // "Reset the mapping from the source? Everything set in Mapping - the rows, the key, the store mode and what is under More - is replaced by what the source gives." => "Obnovit mapov\xE1n\xED ze zdroje? V\x9Ae nastaven\xE9 v \x84Mapov\xE1n\xED\x93 \x96 \xF8\xE1dky, kl\xED\xE8, zp\xF9sob ulo\x9Een\xED a to, co je pod \x84V\xEDce\x93 \x96 se nahrad\xED t\xEDm, co d\xE1v\xE1 zdroj.", // ai 2026-12
 // "Reset mapping from the source replaces everything set here - the rows, the key, the store mode and what is under More - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Tla\xE8\xEDtko \x84Obnovit mapov\xE1n\xED ze zdroje\x93 nahrad\xED v\x9Ae, co je zde nastaveno \x96 \xF8\xE1dky, kl\xED\xE8, zp\xF9sob ulo\x9Een\xED a to, co je pod \x84V\xEDce\x93 \x96 t\xEDm, co zdroj d\xE1v\xE1 pro ulo\x9Een\xE9 nastaven\xED. Po nov\xE9m mapov\xE1n\xED p\xF8\xED\x9At\xED b\xECh znovu na\xE8te cel\xFD zdroj. Ulo\x9Eit ani obnovit nelze, kdy\x9E je b\xECh otev\xF8en\xFD, zastavil se na chyb\xEC nebo se je\x9At\xEC dokon\xE8uje.", // ai 2026-12
 // "Reset mapping from the source replaces everything set here - the rows, the key, the store mode and what is under More - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Tla\xE8\xEDtko \x84Obnovit mapov\xE1n\xED ze zdroje\x93 nahrad\xED v\x9Ae, co je zde nastaveno \x96 \xF8\xE1dky, kl\xED\xE8, zp\xF9sob ulo\x9Een\xED a to, co je pod \x84V\xEDce\x93 \x96 t\xEDm, co d\xE1v\xE1 zdroj. Po nov\xE9m mapov\xE1n\xED p\xF8\xED\x9At\xED b\xECh znovu na\xE8te cel\xFD zdroj. Ulo\x9Eit ani obnovit nelze, kdy\x9E je b\xECh otev\xF8en\xFD, zastavil se na chyb\xEC nebo se je\x9At\xEC dokon\xE8uje.", // ai 2026-12
@@ -642,7 +645,7 @@ return [
 "never" => "nikdy",
 
 // admin/aa_cron.php, row 100
-// include/field.class.php, row 770
+// include/field.class.php, row 795
 // src/Util/Adminlink.php, row 31
 "disabled" => "vypnuto",
 
@@ -740,7 +743,7 @@ return [
 // central/installapp.php, row 139, 140
 // central/optimize.php, row 76
 // modules/jump/modedit.php, row 91
-// src/Import/DetailPage.php, row 967
+// src/Import/DetailPage.php, row 1161
 // src/Isds/Registry/Page.php, row 323
 "The form has expired; reload the page and try again." => "Platnost formul\xE1\xF8e vypr\x9Aela; obnovte str\xE1nku a zkuste to znovu.", // ai 2026-10
 
@@ -806,7 +809,7 @@ return [
 // admin/se_fields.php, row 384
 // admin/se_statistics.php, row 82
 // admin/se_views.php, row 175
-// include/formutil.php, row 1479, 1482, 2071
+// include/formutil.php, row 1481, 1484, 2073
 // src/Widget/FilWidget.php, row 157, 243
 // src/Widget/FldWidget.php, row 156
 "Show" => "Zobrazit",
@@ -920,7 +923,7 @@ return [
 // admin/se_csv_import2.php, row 428
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
-// src/Import/DetailConfig.php, row 522
+// src/Import/DetailConfig.php, row 527
 // src/Util/Notes.php, row 140
 // src/Widget/MflWidget.php, row 103
 // src/Widget/RioWidget.php, row 124
@@ -1124,7 +1127,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1179
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "Web\xEDky",
 
@@ -1253,7 +1256,7 @@ return [
 // admin/slicedit.php, row 263
 // central/installapp.php, row 1358, 1438, 1473
 // include/itemfunc.php, row 197
-// include/logs.php, row 1231
+// include/logs.php, row 1232, 1270
 // include/menu.php, row 134
 // include/slice.class.php, row 713
 // include/sliceadd.php, row 56, 81
@@ -1264,6 +1267,7 @@ return [
 // src/Optimize/CheckDiscussionRefusals.php, row 74
 // src/Optimize/CheckFileReadRefusals.php, row 79
 // src/Optimize/CheckFormRobotRefusals.php, row 74
+// src/Optimize/CheckImportFiles.php, row 53
 // src/Optimize/CheckImports.php, row 400
 // src/Optimize/CheckIsdsRegistry.php, row 179
 // src/Optimize/CheckIsdsViews.php, row 163
@@ -1291,7 +1295,7 @@ return [
 
 // admin/aafinder.php, row 151
 // include/itemfunc.php, row 306
-// include/logs.php, row 368
+// include/logs.php, row 369
 // src/AA_Plannedtask.php, row 204
 "Log" => "Log", // ai 2026-10
 
@@ -1348,7 +1352,7 @@ return [
 // include/exporter.class.php, row 550
 // include/itemfunc.php, row 383
 // include/menu.php, row 135
-// include/searchlib.php, row 230
+// include/searchlib.php, row 232
 // src/Isds/SliceRules.php, row 176
 "Fields" => "Pol\xED\xE8ka",
 
@@ -1391,13 +1395,13 @@ return [
 // admin/aafinder.php, row 528
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 576
-// include/searchlib.php, row 50, 51, 186, 195
+// include/searchlib.php, row 52, 53, 188, 197
 "contains" => "obsahuje",
 
 // admin/aafinder.php, row 529
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 584
-// include/searchlib.php, row 159, 186, 195
+// include/searchlib.php, row 161, 188, 197
 "is" => "je",
 
 // admin/aafinder.php, row 530
@@ -1432,7 +1436,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10355, 10434
+// include/stringexpand.php, row 10471, 10550
 "Send" => "Po\x9Ali",
 
 // admin/anonym_wizard.php, row 151
@@ -1489,10 +1493,10 @@ return [
 // admin/se_showif.php, row 124
 // admin/search_replace.php, row 198
 // admin/sliceexp_text.php, row 365
-// include/field.class.php, row 1453, 1457
+// include/field.class.php, row 1478, 1482
 // include/form.class.php, row 211
-// include/searchlib.php, row 503
-// src/Import/DetailPage.php, row 1723
+// include/searchlib.php, row 505
+// src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
@@ -1541,8 +1545,9 @@ return [
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
 // include/stringexpand.php, row 99
-// src/Import/DetailPage.php, row 1614, 1681
+// src/Import/DetailPage.php, row 1896, 2037
 // src/Optimize/CheckImports.php, row 249, 251
+// src/Widget/BranchingMarkup.php, row 27
 "Code" => "K\xF3d",
 
 // admin/console.php, row 71
@@ -1607,12 +1612,12 @@ return [
 "Author" => "Autor",
 
 // admin/discedit.php, row 168
-// include/logs.php, row 911, 1327
+// include/logs.php, row 912, 1371
 "IP Address" => "IP adresa",
 
 // admin/discedit.php, row 169
 // admin/discedit2.php, row 170
-// include/searchlib.php, row 151
+// include/searchlib.php, row 153
 // src/Widget/DteWidget.php, row 36
 "Date" => "Datum",
 
@@ -1621,6 +1626,7 @@ return [
 // admin/se_views.php, row 161
 // src/Manager.php, row 230
 // src/Optimize/AbstractOptimize.php, row 178
+// src/Widget/BranchingMarkup.php, row 38
 "Actions" => "Akce",
 
 // admin/discedit.php, row 176
@@ -1631,9 +1637,9 @@ return [
 // admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
 // admin/um_uedit.php, row 284
-// include/field.class.php, row 752
+// include/field.class.php, row 777
 // include/filedit.php, row 113
-// include/formutil.php, row 1828, 3440
+// include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
 // include/statestore.php, row 1208
@@ -1655,8 +1661,8 @@ return [
 // admin/um_passkeys.php, row 158
 // admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
-// include/field.class.php, row 756
-// include/formutil.php, row 1839, 1976
+// include/field.class.php, row 781
+// include/formutil.php, row 1841, 1978
 // include/menu_util.php, row 66
 // include/profile.php, row 70
 // include/searchbar.class.php, row 1126
@@ -1664,13 +1670,14 @@ return [
 // src/Manageraction/Import_Delete.php, row 25
 // src/Manageraction/Object_Delete.php, row 26
 // src/Manageraction/Table_Row_Delete.php, row 23
+// src/Widget/BranchingMarkup.php, row 34
 // src/Widget/FilWidget.php, row 211
 "Delete" => "Smazat",
 
 // admin/discedit.php, row 207
 // include/adminpage.class.php, row 398
 // include/se_users.php, row 134
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "Zp\xECt",
 
 // admin/discedit.php, row 208
@@ -1681,7 +1688,7 @@ return [
 
 // admin/discedit2.php, row 111, 166
 // admin/write_mail.php, row 137, 285
-// include/logs.php, row 1078
+// include/logs.php, row 1079
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "P\xF8edm\xECt",
@@ -1738,7 +1745,7 @@ return [
 // include/menu.php, row 192
 // include/menu_util.php, row 127
 // src/Central/FindingText.php, row 416
-// src/Import/DetailConfig.php, row 798
+// src/Import/DetailConfig.php, row 817
 // src/Module/Poll/Menu.php, row 61
 "Active" => "Aktu\xE1ln\xED",
 
@@ -1810,7 +1817,7 @@ return [
 
 // admin/itemedit.php, row 326
 // include/date.php, row 189
-// include/field.class.php, row 1453
+// include/field.class.php, row 1478
 // include/validate.php, row 54, 58
 "Error in" => "Chyba v",
 
@@ -1952,7 +1959,7 @@ return [
 // admin/se_admin.php, row 101
 // admin/se_compact.php, row 128
 // admin/se_fulltext.php, row 107
-// admin/se_view.php, row 175, 421
+// admin/se_view.php, row 176, 422
 "Can't change slice settings" => "Nepoda\xF8ilo se zm\xECnit nastaven\xED web\xEDku",
 
 // admin/se_admin.php, row 113
@@ -2006,7 +2013,7 @@ return [
 // admin/se_admin.php, row 241
 // admin/se_compact.php, row 269
 // admin/se_fulltext.php, row 232
-// admin/se_view.php, row 701
+// admin/se_view.php, row 703
 "Use these aliases for database fields" => "Pou\x9Eij n\xE1sleduj\xEDc\xED aliasy datab\xE1zov\xFDch pol\xED",
 
 // admin/se_compact.php, row 84
@@ -2060,22 +2067,22 @@ return [
 
 // admin/se_compact.php, row 242
 // admin/se_profile.php, row 125
-// admin/se_view.php, row 193, 194, 245
+// admin/se_view.php, row 194, 195, 246
 "Ascending" => "Vzestupn\xEC",
 
 // admin/se_compact.php, row 243
 // admin/se_profile.php, row 125
-// admin/se_view.php, row 193, 194, 245
+// admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 504
+// include/searchlib.php, row 506
 "Descending" => "Sestupn\xEC",
 
 // admin/se_compact.php, row 244
-// admin/se_view.php, row 194
+// admin/se_view.php, row 195
 "Ascending by Priority" => "Vzestupn\xEC dle \xD8azen\xED",
 
 // admin/se_compact.php, row 245
-// admin/se_view.php, row 194
+// admin/se_view.php, row 195
 "Descending by Priority" => "Sestupn\xEC dle \xD8azen\xED",
 
 // admin/se_compact.php, row 248
@@ -2101,13 +2108,13 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1218
+// include/logs.php, row 1219
 // include/se_users.php, row 173
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
 // src/AA_Plannedtask.php, row 182
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 219, 518
+// src/Import/DetailConfig.php, row 220, 523
 // src/Optimize/AbstractOptimize.php, row 176
 // src/Optimize/CheckRequiredSettings.php, row 69
 // src/Optimize/CheckServerRefusals.php, row 67
@@ -2120,9 +2127,9 @@ return [
 // admin/se_showif.php, row 133
 // include/constants.php, row 453
 // include/constedit.php, row 76
-// include/searchlib.php, row 234
+// include/searchlib.php, row 236
 // src/Central/FindingText.php, row 94, 98
-// src/Import/MappingEditor.php, row 501
+// src/Import/MappingEditor.php, row 592
 // src/Search/ConditionsInput.php, row 36, 64
 "Value" => "Hodnota",
 
@@ -2142,7 +2149,7 @@ return [
 // admin/se_fields.php, row 382
 // include/constants.php, row 454
 // include/constedit.php, row 82
-// include/field.class.php, row 1457
+// include/field.class.php, row 1482
 // src/Optimize/AbstractOptimize.php, row 180
 "Priority" => "\xD8azen\xED",
 
@@ -2268,8 +2275,8 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1248
-// src/Import/UploadPage.php, row 285
+// include/logs.php, row 1292
+// src/Import/UploadPage.php, row 313
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
 // src/Optimize/CheckIsdsAccounts.php, row 262, 331
@@ -2286,8 +2293,8 @@ return [
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
 // include/itemfunc.php, row 668, 777, 806
-// include/searchlib.php, row 136
-// src/Import/MappingEditor.php, row 650
+// include/searchlib.php, row 138
+// src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
 "Text" => "Text", // ai 2026-10
 
@@ -2302,7 +2309,7 @@ return [
 
 // admin/se_csv_import.php, row 278
 // include/scroller.php, row 86
-// src/Import/DetailPage.php, row 858
+// src/Import/DetailPage.php, row 1037
 "Next" => "Dal\x9A\xED",
 
 // admin/se_csv_import2.php, row 205
@@ -2360,7 +2367,7 @@ return [
 // include/metabase.class.php, row 1643
 // include/statestore.php, row 1146, 1483
 // src/AA_Plannedtask.php, row 182
-// src/Import/Definition.php, row 141, 175
+// src/Import/Definition.php, row 155, 189
 // src/Import/DetailCatalog.php, row 170
 // src/Optimize/CheckIsdsAccounts.php, row 203
 "Action" => "Akce",
@@ -2432,16 +2439,16 @@ return [
 // admin/se_csv_import2.php, row 582
 "Admin - Import CSV (2/2) - Mapping and Actions" => "Spr\xE1va web\xEDku - Na\xE8ten\xED .csv (2/2) - Mapov\xE1n\xED",
 
-// admin/se_dataimport.php, row 60
+// admin/se_dataimport.php, row 61
 // admin/se_dataimports.php, row 42
 "You do not have permissions to manage the imports of this slice" => "Nem\xE1te opr\xE1vn\xECn\xED spravovat importy tohoto web\xEDku", // ai 2026-10
 
-// admin/se_dataimport.php, row 67
-// src/Import/UploadPage.php, row 203
+// admin/se_dataimport.php, row 68
+// src/Import/UploadPage.php, row 220
 "There is no such import in this slice." => "V tomto web\xEDku takov\xFD import nen\xED.", // ai 2026-10
 
-// admin/se_dataimport.php, row 83
-// src/Import/UploadPage.php, row 331
+// admin/se_dataimport.php, row 92
+// src/Import/UploadPage.php, row 390
 "Import: %1" => "Import: %1", // ai 2026-10
 
 // admin/se_dataimports.php, row 71
@@ -2451,7 +2458,7 @@ return [
 "An import brings items from another source into this slice. A saved import remembers where the data come from and which fields they fill, so you start it again without setting it up. Each start is one run; the detail of an import shows all its runs and how they went." => "Import p\xF8en\xE1\x9A\xED \xE8l\xE1nky z jin\xE9ho zdroje do tohoto web\xEDku. Ulo\x9Een\xFD import si pamatuje, odkud data poch\xE1zej\xED a kter\xE1 pol\xED\xE8ka pln\xED, tak\x9Ee ho spust\xEDte znovu bez nastavov\xE1n\xED. Ka\x9Ed\xE9 spu\x9At\xECn\xED je jeden b\xECh; v detailu importu najdete v\x9Aechny jeho b\xEChy a jak dopadly.", // ai 2026-12
 
 // admin/se_dataimports.php, row 89
-// src/Import/DetailPage.php, row 975
+// src/Import/DetailPage.php, row 1169
 "No such run of this import." => "Takov\xFD b\xECh tohoto importu neexistuje.", // ai 2026-10
 
 // admin/se_dataimports.php, row 97
@@ -2487,13 +2494,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
-// src/Import/DetailConfig.php, row 798
+// src/Import/DetailConfig.php, row 817
 "Pending" => "Aktu\xE1ln\xED - P\xF8ipraven\xE9",
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
-// src/Import/DetailConfig.php, row 798
+// src/Import/DetailConfig.php, row 817
 "Expired" => "Vypr\x9Aeno",
 
 // admin/se_export.php, row 134
@@ -2502,13 +2509,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
-// src/Import/DetailConfig.php, row 798
+// src/Import/DetailConfig.php, row 817
 "Holding" => "Z\xE1sobn\xEDk",
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
-// src/Import/DetailConfig.php, row 798
+// src/Import/DetailConfig.php, row 817
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Ko\x9A",
 
@@ -2535,7 +2542,7 @@ return [
 // central/installapp.php, row 832, 1272
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 563
+// include/logs.php, row 564
 // include/se_users.php, row 173
 // src/Isds/Registry/Page.php, row 512
 // src/Optimize/ViewListingColumns.php, row 81
@@ -2557,7 +2564,8 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1173
+// include/searchlib.php, row 1175
+// src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "Podm\xEDnky",
 
 // admin/se_export.php, row 167
@@ -2565,9 +2573,9 @@ return [
 "conditions are in \"d-...\" or \"conds[]\" form - just like:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (default operator is RLIKE, here!)" => "podm\xEDnky jsou ve tvaru \"d-...\" nebo \"conds[]\" - nap\xF8\xEDklad:<br> &nbsp; d-headline........,category.......1-BEGIN-Bio (d-&lt;fields&gt;-&lt;operator&gt;-&lt;value&gt;-&lt;fields&gt;-&lt;op...)<br> &nbsp; conds[0][category........]=first&conds[1][switch.........1]=1 (v\xFDchoz\xEDm oper\xE1torem je zde RLIKE!)",
 
 // admin/se_export.php, row 168
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1177
 "Sort" => "\xD8azen\xED",
 
 // admin/se_export.php, row 168
@@ -2689,7 +2697,7 @@ return [
 // admin/um_gedit.php, row 297
 // admin/um_uedit.php, row 419
 // central/include/actionapps.class.php, row 279
-// include/formutil.php, row 206, 2998
+// include/formutil.php, row 207, 3010
 // modules/jump/modedit.php, row 193
 // src/Import/DetailCatalog.php, row 180
 "Update" => "Zm\xECnit",
@@ -2776,6 +2784,7 @@ return [
 // admin/se_history.php, row 143, 165, 166
 // admin/um_uedit.php, row 281
 // admin/usershow.php, row 89
+// include/logs.php, row 1273
 // include/perm_sql.php, row 385, 444, 486
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
@@ -2858,7 +2867,7 @@ return [
 "Function" => "Funkce",
 
 // admin/se_inputform.php, row 258
-// include/field.class.php, row 1489
+// include/field.class.php, row 1514
 "You can relate only to a slice where you may edit all items" => "Vazbu lze nastavit jen na web\xEDk, v n\xECm\x9E sm\xEDte upravovat v\x9Aechny \xE8l\xE1nky", // ai 2026-10
 
 // admin/se_inputform.php, row 307
@@ -2871,12 +2880,12 @@ return [
 "WARNING: Do not change this setting if you are not sure what you're doing!" => "POZOR: Nem\xEC\xF2te toto nastaven\xED, pokud si nejste jisti, co d\xECl\xE1te!",
 
 // admin/se_inputform.php, row 393
-// include/formutil.php, row 207
+// include/formutil.php, row 208
 "Update & Edit" => "Zm\xECnit a editovat d\xE1le",
 
 // admin/se_inputform.php, row 394
-// admin/se_view.php, row 560
-// include/slice.class.php, row 1610
+// admin/se_view.php, row 561
+// include/slice.class.php, row 1621
 "Show History" => "Zobrazit historii",
 
 // admin/se_inputform.php, row 398
@@ -2896,8 +2905,8 @@ return [
 "Choose a Constant Group or a Slice." => "Vyberte Skupinu Konstant nebo Web\xEDk.",
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
-// include/logs.php, row 643
-// src/Import/DetailConfig.php, row 809
+// include/logs.php, row 644
+// src/Import/DetailConfig.php, row 828
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Parametry",
 
@@ -2921,14 +2930,14 @@ return [
 "Stored in <em>item</em> table - it is not possible to change store method" => "Ulo\x9Eeno v tabulce <em>item</em> - zp\xF9sob ulo\x9Een\xED nelze zm\xECnit",
 
 // admin/se_inputform.php, row 466, 467
-// include/searchlib.php, row 147
+// include/searchlib.php, row 149
 // src/Central/FindingText.php, row 176, 186
 "Number" => "\xC8\xEDslo",
 
 // admin/se_inputform.php, row 475
 // admin/sliceimp.php, row 437
 // include/form.class.php, row 474, 476
-// include/formutil.php, row 225, 3008
+// include/formutil.php, row 226, 3020
 "Insert" => "Vlo\x9Eit",
 
 // admin/se_inputform.php, row 478
@@ -3029,8 +3038,8 @@ return [
 // admin/se_inter_import.php, row 103
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 609
-// src/Import/DetailPage.php, row 805
+// src/Import/DetailConfig.php, row 614
+// src/Import/DetailPage.php, row 984
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
 // src/Util/Note.php, row 64
@@ -3419,10 +3428,10 @@ return [
 "Rule" => "Pravidlo",
 
 // admin/se_profile.php, row 224
-// include/formutil.php, row 1274
+// include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
 // include/widget.class.php, row 664
-// src/Import/MappingEditor.php, row 657
+// src/Import/MappingEditor.php, row 759
 "HTML" => "",
 
 // admin/se_profile.php, row 231
@@ -3555,12 +3564,12 @@ return [
 "The form has expired. Close it and open it again." => "Formul\xE1\xF8 vypr\x9Ael. Zav\xF8ete ho a otev\xF8ete znovu.", // ai 2026-11
 
 // admin/se_showif.php, row 116
-// include/searchlib.php, row 159, 186, 195
+// include/searchlib.php, row 161, 188, 197
 "is not" => "nen\xED",
 
 // admin/se_showif.php, row 116
 // include/searchbar.class.php, row 580
-// include/searchlib.php, row 53, 56, 186, 195
+// include/searchlib.php, row 55, 58, 188, 197
 "begins with" => "za\xE8\xEDn\xE1",
 
 // admin/se_showif.php, row 116
@@ -3585,7 +3594,7 @@ return [
 "Values, one per line" => "Hodnoty, jedna na \xF8\xE1dek", // ai 2026-11
 
 // admin/se_showif.php, row 156
-// include/field.class.php, row 800
+// include/field.class.php, row 825
 "Display condition" => "Podm\xEDnka zobrazen\xED", // ai 2026-11
 
 // admin/se_showif.php, row 168
@@ -3595,7 +3604,7 @@ return [
 "AA expression (optional)" => "AA v\xFDraz (nepovinn\xE9)", // ai 2026-11
 
 // admin/se_showif.php, row 171
-// src/Import/MappingEditor.php, row 651
+// src/Import/MappingEditor.php, row 753
 // src/Optimize/ImgMeasuring.php, row 54
 "Expression" => "V\xFDraz", // ai 2026-10
 
@@ -3621,7 +3630,7 @@ return [
 "Save the changes to this condition. They apply to every field that uses it." => "Ulo\x9Eit zm\xECny t\xE9to podm\xEDnky. Plat\xED pro v\x9Aechna pol\xED\xE8ka, kter\xE1 ji pou\x9E\xEDvaj\xED.", // ai 2026-11
 
 // admin/se_showif.php, row 186
-// admin/se_view.php, row 561
+// admin/se_view.php, row 562
 "Save as new" => "Ulo\x9Eit jako nov\xFD",
 
 // admin/se_showif.php, row 186
@@ -3634,7 +3643,7 @@ return [
 "Delete the condition? The fields that use it will be shown always." => "Smazat podm\xEDnku? Pol\xED\xE8ka, kter\xE1 ji pou\x9E\xEDvaj\xED, se budou zobrazovat v\x9Edy.", // ai 2026-11
 
 // admin/se_showif.php, row 191
-// include/formutil.php, row 223, 228, 3021, 3025
+// include/formutil.php, row 224, 229, 3033, 3037
 // include/searchbar.class.php, row 771
 // src/Widget/LupWidget.php, row 118
 "Cancel" => "Storno",
@@ -3755,105 +3764,106 @@ return [
 // admin/se_view.php, row 158
 "Alerts Selection" => "Zas\xEDl\xE1n\xED - v\xFDb\xECr",
 
-// admin/se_view.php, row 161
+// admin/se_view.php, row 162
 "If you need more selections, use 'Update' and on next Edit two empty boxes appear." => "Dal\x9A\xED dv\xEC pr\xE1zn\xE9 mo\x9Enosti se v\xE1m objev\xED po odesl\xE1n\xED formul\xE1\xF8e.",
 
-// admin/se_view.php, row 204
+// admin/se_view.php, row 205
 "For groups by the whole value of a field, ascending or descending. An item with more values of the field is then listed in each of its groups." => "Pro seskupen\xED podle cel\xE9 hodnoty pol\xED\xE8ka, vzestupn\xEC nebo sestupn\xEC. \xC8l\xE1nek s v\xEDce hodnotami pol\xED\xE8ka se pak vyp\xED\x9Ae v ka\x9Ed\xE9 ze sv\xFDch skupin.", // ai 2026-11
 
-// admin/se_view.php, row 205
+// admin/se_view.php, row 206
 "max. items in a group" => "max. \xE8l\xE1nk\xF9 ve skupin\xEC", // ai 2026-11
 
-// admin/se_view.php, row 208
+// admin/se_view.php, row 209
 "grouping by an alias is slow as well - the alias is computed for all the items of the listing" => "seskupen\xED podle aliasu je tak\xE9 pomal\xE9 - alias se po\xE8\xEDt\xE1 pro v\x9Aechny \xE8l\xE1nky v\xFDpisu", // ai 2026-11
 
-// admin/se_view.php, row 232
+// admin/se_view.php, row 233
 "Aliases (careful - slow)" => "Aliasy (pozor - pomal\xE9)", // ai 2026-11
 
-// admin/se_view.php, row 245
+// admin/se_view.php, row 246
 "Ascending (numeric)" => "Vzestupn\xEC (\xE8\xEDseln\xEC)",
 
-// admin/se_view.php, row 245
+// admin/se_view.php, row 246
 "Descending (numeric)" => "Sestupn\xEC (\xE8\xEDseln\xEC)",
 
-// admin/se_view.php, row 250
+// admin/se_view.php, row 251
 "you can sort items by alias instead of fields, but it is very slow (computed for all the items)" => "\xE8l\xE1nky m\xF9\x9Eete \xF8adit podle aliasu m\xEDsto pol\xED\xE8ek, je to ale velmi pomal\xE9 (po\xE8\xEDt\xE1 se pro v\x9Aechny \xE8l\xE1nky)",
 
-// admin/se_view.php, row 297
+// admin/se_view.php, row 298
 // src/Util/Paramwizard.php, row 175
 "more" => "v\xEDce", // ai 2026-11
 
-// admin/se_view.php, row 323
+// admin/se_view.php, row 324
 // admin/se_views.php, row 54
 // src/Manageraction/View_Flag.php, row 62
 "You do not have permission to change views" => "Nem\xE1te pr\xE1vo m\xECnit pohledy",
 
-// admin/se_view.php, row 368
+// admin/se_view.php, row 369
 "A condition was not read - its field or operator is not allowed here - so the view was not saved. The conditions are shown as they are stored." => "Jedna podm\xEDnka nebyla na\xE8tena - jej\xED pol\xED\xE8ko nebo oper\xE1tor zde nen\xED povolen - proto pohled nebyl ulo\x9Een. Podm\xEDnky jsou zobrazeny tak, jak jsou ulo\x9Een\xE9.", // ai 2026-11
 
-// admin/se_view.php, row 425
+// admin/se_view.php, row 426
 // admin/sliceimp_xml.php, row 260
 "Can't insert into view." => "Nemohu vlo\x9Eit do view.",
 
-// admin/se_view.php, row 440
+// admin/se_view.php, row 441
 "View successfully changed" => "Pohled byl \xFAsp\xEC\x9An\xEC zm\xECn\xECn",
 
-// admin/se_view.php, row 551
+// admin/se_view.php, row 552
 // admin/se_views.php, row 104
 "Admin - design View" => "Spr\xE1va web\xEDku - definice Pohledu",
 
-// admin/se_view.php, row 569
+// admin/se_view.php, row 570
 "Defined Views" => "Definovan\xE9 pohledy",
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 "Grouping" => "Seskupen\xED", // ai 2026-12
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/constants.php, row 909
 "Calendar" => "Kalend\xE1\xF8",
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // src/Optimize/CheckAlerts.php, row 173
 "Selection" => "V\xFDb\xECr", // ai 2026-10
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/constants.php, row 660
 "Show only if" => "Zobrazit, jen pokud", // ai 2026-11
 
-// admin/se_view.php, row 583
+// admin/se_view.php, row 584
 // include/menu_util.php, row 637
-// src/Import/Definition.php, row 94
-// src/Import/DetailConfig.php, row 405, 557
+// src/Import/Definition.php, row 104
+// src/Import/DetailConfig.php, row 410, 562
 "Settings" => "Nastaven\xED",
 
-// admin/se_view.php, row 594
+// admin/se_view.php, row 595
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Podm\xEDnka",
 
-// admin/se_view.php, row 644
+// admin/se_view.php, row 645
 // admin/se_views.php, row 175
 "show this view" => "zobraz pohled",
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2018, 2022, 2024
-// include/stringexpand.php, row 1891
+// include/slice.class.php, row 2029, 2033, 2035
+// include/stringexpand.php, row 1892
+// src/Import/DetailConfig.php, row 858
 "No" => "Ne",
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 "Accept {xpage}" => "P\xF8ij\xEDmat {xpage}",
 
-// admin/se_view.php, row 674
+// admin/se_view.php, row 676
 "Use infinite scrolling" => "Pou\x9E\xEDt nekone\xE8n\xE9 rolov\xE1n\xED",
 
-// admin/se_view.php, row 719
+// admin/se_view.php, row 721
 "To include view in your sitemodule webpage use" => "Pro zahrnut\xED pohledu do str\xE1nky site modulu pou\x9Eijte",
 
-// admin/se_view.php, row 725
+// admin/se_view.php, row 727
 "See documentation" => "Viz dokumentace",
 
-// admin/se_view.php, row 729
+// admin/se_view.php, row 731
 "Last from log" => "Posledn\xED z logu",
 
 // admin/se_views.php, row 71
@@ -3883,7 +3893,8 @@ return [
 "Create new view from this one" => "Vytvo\xF8it z tohoto pohledu nov\xFD",
 
 // admin/se_views.php, row 176, 241, 261
-// include/formutil.php, row 1825, 1832
+// include/formutil.php, row 1827, 1834
+// include/logs.php, row 1274
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Nov\xFD",
@@ -3892,7 +3903,7 @@ return [
 "Are you sure you want to delete selected view?" => "V\xEDte ur\xE8it\xEC, \x9Ee chcete smazat zvolen\xFD pohled?",
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2033
 "Views only inside pages" => "Pohledy jen uvnit\xF8 str\xE1nek", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3983,7 +3994,7 @@ return [
 "Password" => "Heslo",
 
 // admin/setup.php, row 104, 242
-// include/formutil.php, row 2251
+// include/formutil.php, row 2253
 "Retype Password" => "Zopakujte heslo",
 
 // admin/setup.php, row 105, 244
@@ -4054,7 +4065,7 @@ return [
 // admin/sliceadd.php, row 91
 // admin/um_gedit.php, row 290
 // admin/um_uedit.php, row 409
-// include/formutil.php, row 1822
+// include/formutil.php, row 1824
 // include/mlx.php, row 375
 // include/profile.php, row 171
 // include/sliceadd.php, row 73, 87
@@ -4115,7 +4126,7 @@ return [
 "Hold bin" => "Z\xE1sobn\xEDk",
 
 // admin/slicedit.php, row 159
-// include/formutil.php, row 3354
+// include/formutil.php, row 3366
 // src/Central/FindingText.php, row 417
 "All items" => "V\x9Aechny \xE8l\xE1nky",
 
@@ -4376,8 +4387,8 @@ return [
 "Import into this slice - whatever file says" => "Importovat do tohoto web\xEDku - bez ohledu na to, co \xF8\xEDk\xE1 soubor",
 
 // admin/sliceimp.php, row 479
-// src/Import/DetailPage.php, row 640, 1799
-// src/Import/MappingEditor.php, row 542
+// src/Import/DetailPage.php, row 816, 2162
+// src/Import/MappingEditor.php, row 634
 "Dry run" => "Zku\x9Aebn\xED b\xECh",
 
 // admin/sliceimp.php, row 481
@@ -4502,7 +4513,7 @@ return [
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
-// include/logs.php, row 928
+// include/logs.php, row 929
 // include/menu_util.php, row 75
 // include/se_users.php, row 142
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -4580,7 +4591,7 @@ return [
 "Added" => "P\xF8id\xE1no", // ai 2026-11
 
 // admin/um_passkeys.php, row 149
-// include/formutil.php, row 3346
+// include/formutil.php, row 3358
 "Last used" => "Naposledy pou\x9Eito",
 
 // admin/um_passkeys.php, row 149
@@ -4591,7 +4602,7 @@ return [
 "Rename" => "P\xF8ejmenovat",
 
 // admin/um_passkeys.php, row 156
-// src/Import/DetailPage.php, row 683
+// src/Import/DetailPage.php, row 859
 "not yet" => "zat\xEDm ne", // ai 2026-11
 
 // admin/um_passkeys.php, row 157
@@ -4773,8 +4784,8 @@ return [
 
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
-// src/Import/Definition.php, row 100
-// src/Import/DetailConfig.php, row 836
+// src/Import/Definition.php, row 110
+// src/Import/DetailConfig.php, row 861
 "Filter" => "Filtr",
 
 // admin/write_mail.php, row 203
@@ -4811,7 +4822,7 @@ return [
 "Send this email to other recipients" => "Odeslat tento e-mail dal\x9A\xEDm p\xF8\xEDjemc\xF9m", // ai 2026-11
 
 // admin/write_mail.php, row 275
-// include/logs.php, row 1077
+// include/logs.php, row 1078
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "P\xF8\xEDjemci",
 
@@ -4892,14 +4903,14 @@ return [
 "App" => "Aplikace", // ai 2026-10
 
 // central/appstore.php, row 165
-// include/logs.php, row 1219
+// include/logs.php, row 1220
 "Version" => "Verze", // ai 2026-10
 
 // central/appstore.php, row 165
 // central/installapp.php, row 1358
 // include/menu.php, row 235
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1700
+// include/slice.class.php, row 1711
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4956,6 +4967,7 @@ return [
 "Central - Import Sites from CSV" => "Central - Import web\xF9 z CSV",
 
 // central/import_csv.php, row 106
+// src/Import/Source/CsvfileSource.php, row 39
 "CSV file" => "CSV soubor",
 
 // central/import_csv.php, row 106
@@ -5039,10 +5051,10 @@ return [
 
 // central/installapp.php, row 452
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1220
-// src/Import/Definition.php, row 93
-// src/Import/DetailConfig.php, row 341, 394
-// src/Import/DetailPage.php, row 481
+// include/logs.php, row 1221, 1271
+// src/Import/Definition.php, row 103
+// src/Import/DetailConfig.php, row 342, 399
+// src/Import/DetailPage.php, row 657
 // src/Optimize/CheckImports.php, row 186, 188
 // src/Widget/RichtextMarkup.php, row 84
 "Source" => "Zdroj",
@@ -5069,7 +5081,7 @@ return [
 "slices and Alerts" => "web\xEDky a Zas\xEDl\xE1n\xED", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1347
+// include/slice.class.php, row 1358
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -5085,7 +5097,7 @@ return [
 "Hold Ctrl to choose more of them." => "Pro v\xFDb\xECr v\xEDce polo\x9Eek dr\x9Ete Ctrl.", // ai 2026-10
 
 // central/installapp.php, row 506
-// include/logs.php, row 803, 1262
+// include/logs.php, row 804, 1306
 "Mode" => "Re\x9Eim", // ai 2026-06
 
 // central/installapp.php, row 507
@@ -5333,7 +5345,7 @@ return [
 "Operators" => "Oper\xE1tory", // ai 2026-10
 
 // central/installapp.php, row 1090
-// include/searchlib.php, row 232
+// include/searchlib.php, row 234
 // src/Search/ConditionsInput.php, row 36, 63
 "Operator" => "Oper\xE1tor",
 
@@ -5388,8 +5400,8 @@ return [
 "keep the value of the app" => "ponechat hodnotu aplikace", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2018, 2022, 2024
-// include/stringexpand.php, row 1891
+// include/slice.class.php, row 2029, 2033, 2035
+// include/stringexpand.php, row 1892
 "Yes" => "Ano",
 
 // central/installapp.php, row 1179
@@ -5480,7 +5492,7 @@ return [
 
 // central/installapp.php, row 1370
 // central/optimize.php, row 400
-// include/logs.php, row 805
+// include/logs.php, row 806
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 216, 219
@@ -5552,13 +5564,13 @@ return [
 
 // central/installapp.php, row 1437
 // central/optimize.php, row 312
-// src/Import/DetailPage.php, row 1498
+// src/Import/DetailPage.php, row 1776
 // src/Mailbulk/Gate.php, row 468
 "Continue" => "Pokra\xE8ovat",
 
 // central/installapp.php, row 1437
 // central/optimize.php, row 313
-// src/Import/DetailPage.php, row 1518
+// src/Import/DetailPage.php, row 1800
 "End" => "Ukon\xE8it", // ai 2026-10
 
 // central/installapp.php, row 1438, 1473
@@ -5629,7 +5641,7 @@ return [
 "Allow long table locks" => "Povolit dlouh\xE9 zam\xE8en\xED tabulek", // ai 2026-11
 
 // central/optimize.php, row 258, 319
-// include/logs.php, row 729
+// include/logs.php, row 730
 // include/menu_util.php, row 50
 // src/Manageraction/Central_GetToken.php, row 55
 // src/Optimize/CheckCentralCredentials.php, row 51
@@ -5646,8 +5658,8 @@ return [
 "Last runs" => "Posledn\xED b\xEChy", // ai 2026-11
 
 // central/optimize.php, row 276
-// include/logs.php, row 804
-// src/Import/DetailPage.php, row 747
+// include/logs.php, row 805
+// src/Import/DetailPage.php, row 926
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
 // src/Optimize/CheckInstallRuns.php, row 54
@@ -5678,8 +5690,8 @@ return [
 "While this page is open, it runs the steps one right after another. Closed, the run goes on in the task queue of this AA." => "Dokud je tato str\xE1nka otev\xF8en\xE1, spou\x9At\xED kroky jeden hned po druh\xE9m. Po jej\xEDm zav\xF8en\xED b\xECh pokra\xE8uje ve front\xEC \xFAloh tohoto AA.", // ai 2026-11
 
 // central/optimize.php, row 319
-// include/logs.php, row 1102
-// src/Import/DetailPage.php, row 1614
+// include/logs.php, row 1103
+// src/Import/DetailPage.php, row 1896
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Zpr\xE1va", // ai 2026-06
 
@@ -5921,7 +5933,7 @@ return [
 "Short Id" => "ID (kr\xE1tk\xE9)",
 
 // include/constants.php, row 456
-// include/logs.php, row 967, 999
+// include/logs.php, row 968, 1000
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "T\xF8\xEDda",
 
@@ -5930,7 +5942,7 @@ return [
 "Level" => "\xDArove\xF2",
 
 // include/constants.php, row 512
-// include/logs.php, row 1179
+// include/logs.php, row 1180
 "Feed" => "Kop\xEDrovat obsah",
 
 // include/constants.php, row 513
@@ -6267,7 +6279,7 @@ return [
 "Level count" => "Po\xE8et \xFArovn\xED",
 
 // include/constedit_util.php, row 137, 140
-// src/Import/Definition.php, row 146
+// src/Import/Definition.php, row 160
 "Select" => "Zvolit",
 
 // include/constedit_util.php, row 599
@@ -6369,93 +6381,93 @@ return [
 // include/feeding.php, row 525
 "Remote node" => "Vzd\xE1len\xFD uzel",
 
-// include/field.class.php, row 207
+// include/field.class.php, row 232
 "unique value - it is checked before it is trimmed, so a duplicate could slip through" => "jedine\xE8n\xE1 hodnota \x96 kontroluje se p\xF8ed o\xF8\xEDznut\xEDm, tak\x9Ee m\xF9\x9Ee proklouznout duplik\xE1t", // ai 2026-10
 
-// include/field.class.php, row 212
+// include/field.class.php, row 237
 "code - its indentation and the last new line are kept on purpose" => "k\xF3d \x96 jeho odsazen\xED a posledn\xED nov\xFD \xF8\xE1dek se zachov\xE1vaj\xED z\xE1m\xECrn\xEC", // ai 2026-10
 
-// include/field.class.php, row 216
+// include/field.class.php, row 241
 "multi-line text - its new lines at the start or end may be relied on" => "v\xEDce\xF8\xE1dkov\xFD text - na od\xF8\xE1dkov\xE1n\xED na jeho za\xE8\xE1tku \xE8i konci se m\xF9\x9Ee spol\xE9hat", // ai 2026-11
 
-// include/field.class.php, row 223
+// include/field.class.php, row 248
 "stores the text of the selected items" => "ukl\xE1d\xE1 text vybran\xFDch polo\x9Eek", // ai 2026-10
 
-// include/field.class.php, row 229
+// include/field.class.php, row 254
 "constants of a group" => "hodnoty skupiny", // ai 2026-10
 
-// include/field.class.php, row 236
+// include/field.class.php, row 261
 "the constant \"%1\" has spaces or new lines around - trim the constants first" => "hodnota \x84%1\x93 m\xE1 kolem sebe mezery nebo nov\xE9 \xF8\xE1dky \x96 nejd\xF8\xEDv hodnoty o\xF8\xEDzn\xECte", // ai 2026-10
 
-// include/field.class.php, row 765
+// include/field.class.php, row 790
 "Move to another field" => "P\xF8esunout do jin\xE9ho pol\xED\xE8ka",
 
-// include/field.class.php, row 792
+// include/field.class.php, row 817
 "always" => "v\x9Edy", // ai 2026-11
 
-// include/field.class.php, row 797
+// include/field.class.php, row 822
 "(missing condition)" => "(chyb\xECj\xEDc\xED podm\xEDnka)", // ai 2026-11
 
-// include/field.class.php, row 801
+// include/field.class.php, row 826
 "Edit the condition" => "Upravit podm\xEDnku", // ai 2026-11
 
-// include/field.class.php, row 1204
-// include/itemview.php, row 132
+// include/field.class.php, row 1229
+// include/itemview.php, row 143
 "number of found items" => "po\xE8et nalezen\xFDch \xE8l\xE1nk\xF9",
 
-// include/field.class.php, row 1205
+// include/field.class.php, row 1230
 "index of item within whole listing (begins with 0)" => "po\xF8ad\xED \xE8l\xE1nku v cel\xE9m v\xFDpisu (\xE8\xEDslov\xE1no od 0)",
 
-// include/field.class.php, row 1206
+// include/field.class.php, row 1231
 "index of item within a page (it begins from 0 on each page listed by pagescroller)" => "po\xF8ad\xED \xE8l\xE1nku v na str\xE1nce (\xE8\xEDslov\xE1no od 0 pro ka\x9Edou str\xE1nku)",
 
-// include/field.class.php, row 1207
+// include/field.class.php, row 1232
 "index of a group on page (it begins from 0 on each page)" => "index skupiny na str\xE1nce (na ka\x9Ed\xE9 str\xE1nce za\xE8\xEDn\xE1 od 0)",
 
-// include/field.class.php, row 1208
+// include/field.class.php, row 1233
 "index of item within a group on page (it begins from 0 on each group)" => "index \xE8l\xE1nku ve skupin\xEC na str\xE1nce (v ka\x9Ed\xE9 skupin\xEC za\xE8\xEDn\xE1 od 0)",
 
-// include/field.class.php, row 1209
+// include/field.class.php, row 1234
 "alias for Item ID" => "alias pro \xE8\xEDslo \xE8l\xE1nku",
 
-// include/field.class.php, row 1210
+// include/field.class.php, row 1235
 "alias for Short Item ID" => "alias pro zkr\xE1cen\xE9 \xE8\xEDslo \xE8l\xE1nku",
 
-// include/field.class.php, row 1218, 1219
+// include/field.class.php, row 1243, 1244
 "alias used on admin page index.php for itemedit url" => "alias pou\x9E\xEDvan\xFD v administrativn\xEDch str\xE1nk\xE1ch index.php pro URL itemedit.php",
 
-// include/field.class.php, row 1220
+// include/field.class.php, row 1245
 "Alias used on admin page index.php for edit discussion url" => "Alias pou\x9E\xEDvan\xFD v administrativn\xEDch str\xE1nk\xE1ch index.php pro URL discedit.php",
 
-// include/field.class.php, row 1221
+// include/field.class.php, row 1246
 "Title of Slice for RSS" => "Jm\xE9no web\xEDku pro RSS",
 
-// include/field.class.php, row 1222
+// include/field.class.php, row 1247
 "Link to the Slice for RSS" => "Odkaz na web\xEDk pro RSS",
 
-// include/field.class.php, row 1223
+// include/field.class.php, row 1248
 "Short description (owner and name) of slice for RSS" => "Kr\xE1tk\xFD popisek (vlastn\xEDk a jm\xE9no) web\xEDku pro RSS",
 
-// include/field.class.php, row 1224
+// include/field.class.php, row 1249
 "Date RSS information is generated, in RSS date format" => "Datum v RSS p\xF8ehledu je generov\xE1no v datov\xE9m form\xE1tu RSS",
 
-// include/field.class.php, row 1225
+// include/field.class.php, row 1250
 "Slice name" => "N\xE1zev web\xEDku",
 
-// include/field.class.php, row 1227
+// include/field.class.php, row 1252
 "Current MLX language" => "Sou\xE8asn\xFD jazyk MLX",
 
-// include/field.class.php, row 1228
+// include/field.class.php, row 1253
 "HTML markup direction tag (e.g. DIR=RTL)" => "HTML zna\xE8ka sm\xECru textu (nap\xF8. DIR=RTL)",
 
-// include/field.class.php, row 1311, 1608
+// include/field.class.php, row 1336, 1633
 // src/Util/Searchfields.php, row 199
 "-- any text field --" => "-- libovoln\xE9 textov\xE9 pol\xED\xE8ko --",
 
-// include/field.class.php, row 1420
+// include/field.class.php, row 1445
 " (this)" => " (toto)",
 
-// include/field.class.php, row 1483, 1502, 1516
+// include/field.class.php, row 1508, 1527, 1541
 "Can't copy field" => "Pol\xED\xE8ko nelze zkop\xEDrovat", // ai 2026-10
 
 // include/filedit.php, row 82
@@ -6499,6 +6511,7 @@ return [
 "I can't view it. If you want to view or edit it, change its extension." => "Nemohu zobrazit. Chcete-li zobrazit nebo upravit tento soubor, zm\xEC\xF2te jeho p\xF8\xEDponu.",
 
 // include/fileman.php, row 35
+// src/Import/DetailPage.php, row 1589
 "Size" => "Velikost",
 
 // include/fileman.php, row 37
@@ -6590,10 +6603,10 @@ return [
 // include/files.class.php, row 294
 "Can't write to file: %1" => "Do souboru %1 nelze zapisovat",
 
-// include/files.class.php, row 368
+// include/files.class.php, row 379
 "can't create backup of the file" => "Nelze vytvo\xF8it z\xE1lohu souboru",
 
-// include/files.class.php, row 1447
+// include/files.class.php, row 1458
 ": No such directory" => ": Adres\xE1\xF8 neexistuje",
 
 // include/form.class.php, row 104
@@ -6606,7 +6619,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1312
+// include/logs.php, row 1356
 // src/Manageraction/Item_Move2Slice.php, row 54
 // src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "ID web\xEDku",
@@ -6629,126 +6642,126 @@ return [
 // include/menu.php, row 148
 "Forms" => "Formul\xE1\xF8e",
 
-// include/formutil.php, row 209
+// include/formutil.php, row 210
 "Update & View" => "Zm\xECnit a prohl\xE9dnout",
 
-// include/formutil.php, row 216
+// include/formutil.php, row 217
 "Insert as new" => "Vlo\x9Eit jako nov\xFD",
 
-// include/formutil.php, row 220, 3029
+// include/formutil.php, row 221, 3041
 "Reset form" => "Vymazat formul\xE1\xF8",
 
-// include/formutil.php, row 226
+// include/formutil.php, row 227
 "Insert & Edit" => "Vlo\x9Eit a editovat d\xE1le",
 
-// include/formutil.php, row 227
+// include/formutil.php, row 228
 "Insert & View" => "Vlo\x9Eit a prohl\xE9dnout",
 
-// include/formutil.php, row 321
+// include/formutil.php, row 322
 "Part" => "Strana",
 
-// include/formutil.php, row 414
+// include/formutil.php, row 415
 "No fields defined for this slice" => "V tomto web\xEDku nejsou definov\xE1na \x9E\xE1dn\xE1 pole (co\x9E je divn\xE9)",
 
-// include/formutil.php, row 967
+// include/formutil.php, row 969
 "set" => "zapnuto",
 
-// include/formutil.php, row 967
+// include/formutil.php, row 969
 "unset" => "vypnuto",
 
-// include/formutil.php, row 1097
+// include/formutil.php, row 1099
 "Unable to find tagprefix table %1" => "Nelze naj\xEDt tabulku tagprefix %1",
 
-// include/formutil.php, row 1249
+// include/formutil.php, row 1251
 "import" => "na\xE8\xEDst",
 
-// include/formutil.php, row 1264
+// include/formutil.php, row 1266
 // src/Widget/RichtextMarkup.php, row 83
 // src/Widget/TxtWidget.php, row 232
 "Edit in Editor" => "Zobraz Editor",
 
-// include/formutil.php, row 1277
+// include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
 // include/widget.class.php, row 665
 "Plain text" => "Prost\xFD text",
 
-// include/formutil.php, row 1319
+// include/formutil.php, row 1321
 // include/transformation.class.php, row 693
 "Translate" => "P\xF8elo\x9Eit",
 
-// include/formutil.php, row 1832, 1836
+// include/formutil.php, row 1834, 1838
 "Enter the value" => "Vlo\x9Ete hodnotu",
 
-// include/formutil.php, row 1836
+// include/formutil.php, row 1838
 // include/menu.php, row 141
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Zm\xECnit",
 
-// include/formutil.php, row 1979, 2166
+// include/formutil.php, row 1981, 2168
 // src/Widget/MchWidget.php, row 135
 // src/Widget/Widget.php, row 859
 "Selected" => "Vybran\xE9",
 
-// include/formutil.php, row 2165
+// include/formutil.php, row 2167
 "Offer" => "Nab\xEDdnout",
 
-// include/formutil.php, row 2230
-// include/stringexpand.php, row 11631, 11654
+// include/formutil.php, row 2232
+// include/stringexpand.php, row 11747, 11770
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
 "new" => "nov\xFD",
 
-// include/formutil.php, row 2250
+// include/formutil.php, row 2252
 "Change Password" => "Zm\xECna Hesla",
 
-// include/formutil.php, row 2252
+// include/formutil.php, row 2254
 "Delete Password" => "Smazat Heslo",
 
-// include/formutil.php, row 2261
-// include/searchlib.php, row 61, 186, 189, 192, 195, 198
+// include/formutil.php, row 2263
+// include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
 // src/Credential/Store.php, row 53
 "not set" => "nenastaveno",
 
-// include/formutil.php, row 3032
+// include/formutil.php, row 3044
 "Submit" => "Poslat",
 
-// include/formutil.php, row 3340
+// include/formutil.php, row 3352
 "Group Name" => "Jm\xE9no skupiny",
 
-// include/formutil.php, row 3341
-// include/logs.php, row 760, 860, 1129
+// include/formutil.php, row 3353
+// include/logs.php, row 761, 861, 1130
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Po\xE8et",
 
-// include/formutil.php, row 3342
+// include/formutil.php, row 3354
 "Created on" => "Vytvo\xF8eno",
 
-// include/formutil.php, row 3343
+// include/formutil.php, row 3355
 "Created by" => "Vytvo\xF8il",
 
-// include/formutil.php, row 3344
+// include/formutil.php, row 3356
 "Last updated" => "Naposledy aktualizov\xE1no",
 
-// include/formutil.php, row 3345
+// include/formutil.php, row 3357
 "Updated by" => "Aktualizoval",
 
-// include/formutil.php, row 3353
+// include/formutil.php, row 3365
 "All active items" => "V\x9Aechy aktu\xE1ln\xED \xE8l\xE1nky",
 
-// include/formutil.php, row 3355
+// include/formutil.php, row 3367
 "All pending items" => "V\x9Aechny p\xF8ipravovan\xE9 \xE8l\xE1nky",
 
-// include/formutil.php, row 3356
+// include/formutil.php, row 3368
 "All expired items" => "V\x9Aechny expirovan\xE9 \xE8l\xE1nky",
 
-// include/formutil.php, row 3357
+// include/formutil.php, row 3369
 "All items in holding bin" => "V\x9Aechny \xE8l\xE1nky v z\xE1sobn\xEDku",
 
-// include/formutil.php, row 3358
+// include/formutil.php, row 3370
 "All items in trash bin" => "V\x9Aechny \xE8l\xE1nky v ko\x9Ai",
 
 // include/init_page.php, row 85
@@ -6758,40 +6771,40 @@ return [
 // include/init_page.php, row 146
 "No slice found for you" => "Nebyl nalezen \x9E\xE1dn\xFD web\xEDk, ke kter\xE9mu m\xE1te p\xF8\xEDstup",
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "Alias pro %1",
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "Alias pro p\xF8edm\xECt p\xF8\xEDsp\xECvku",
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "Alias pro diskusn\xED p\xF8\xEDsp\xECvek",
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "Alias pro autora diskusn\xEDho p\xF8\xEDsp\xECvku",
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "Alias pro e-mail autora",
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "Alias pro adresu WWW str\xE1nek autora ",
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "Alias for popis WWW str\xE1nek autora",
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "Alias pro datum a \xE8as posl\xE1n\xED p\xF8\xEDsp\xECvku",
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "Alias pro IP adresu pisatele",
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "Alias pro checkbox pro vybr\xE1n\xED p\xF8\xEDsp\xECvku",
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "Alias pro obr\xE1zky",
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -6799,7 +6812,7 @@ return [
    ."                             <i>Pou\x9Eit\xED: </i>v k\xF3du formul\xE1\xF8e<br>\n"
    ."                             <i>P\xF8\xEDklad: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">",
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -6807,7 +6820,7 @@ return [
    ."                             <i>Pou\x9Eit\xED: </i>v k\xF3du formul\xE1\xF8e<br>\n"
    ."                             <i>P\xF8\xEDklad: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">",
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -6815,7 +6828,7 @@ return [
    ."                             <i>Pou\x9Eit\xED: </i>v k\xF3du formul\xE1\xF8e<br>\n"
    ."                             <i>P\xF8\xEDklad: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">",
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -6823,7 +6836,7 @@ return [
    ."                             <i>U\x9Eit\xED: </i>v k\xF3du pro p\xF8ehledov\xE9 zobrazen\xED p\xF8\xEDsp\xECvku<br>\n"
    ."                             <i>P\xF8\xEDklad: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>",
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -6831,7 +6844,7 @@ return [
    ."                             <i>U\x9Eit\xED: </i>v k\xF3du pro pln\xE9 zn\xECn\xED p\xF8\xEDsp\xECvku<br>\n"
    ."                             <i>P\xF8\xEDklad: </i>&lt;a href=_#URLREPLY&gt;Odpov\xECd\xECt&lt;/a&gt;",
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -6839,52 +6852,52 @@ return [
    ."                             <i>U\x9Eit\xED: </i>v k\xF3du formul\xE1\xF8e<br>\n"
    ."                             <i>P\xF8\xEDklad: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">",
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Alias pro tla\xE8\xEDtka Zobraz v\x9Ae, Zobraz vybran\xE9, P\xF8idej nov\xFD<br>\n"
    ."                             <i>U\x9Eit\xED: </i>ve spodn\xEDm HTML k\xF3du",
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "3. parametr vypln\xECn\xFD v pol\xED\xE8ku DiscussionMailList",
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "%1. parametr vypln\xECn\xFD v pol\xED\xE8ku DiscussionMailList",
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Jm\xE9no",
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "P\xF8elo\x9Een\xFD n\xE1zev konstanty",
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Hodnota",
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "\xD8azen\xED",
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "Skupina hodnot",
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Nadkategorie (pou\x9Eiteln\xE9 jen pro kategorie)",
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "Po\xF8adov\xE9 \xE8\xEDslo hodnoty",
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "Jedine\xE8n\xE9 ID (32 hexa znak\xF9)",
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "Kr\xE1tk\xE9 jedine\xE8n\xE9 ID (po\xE8\xEDtadlo od '1' pro v\x9Aechny konstanty)",
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "Popis konstanty",
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "\xDArove\xF2 konstanty (pou\x9Eito v hierarchick\xFDch)",
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Chyba: \x9Apatn\xE1 funkce aliasu %1 pro %2",
 
 // include/item_content.php, row 1136, 1194
@@ -6896,16 +6909,16 @@ return [
 // include/item_content.php, row 1198
 "Bad Item Id" => "\x8Apatn\xE9 ID \xE8l\xE1nku",
 
-// include/item_content.php, row 1339
+// include/item_content.php, row 1360
 "No Id specified (%1 - %2)" => "ID nezad\xE1no (%1 - %2)",
 
-// include/item_content.php, row 1344
+// include/item_content.php, row 1365
 "Duplicated ID - skipped (%1 - %2)" => "Duplicitn\xED ID - p\xF8esko\xE8eno (%1 - %2)",
 
-// include/item_content.php, row 1369
+// include/item_content.php, row 1387
 "StoreItem for slice %1 - failed parameter check for id = '%2'" => "StoreItem pro web\xEDk %1 - selhala kontrola parametru pro id = '%2'",
 
-// include/item_content.php, row 1379
+// include/item_content.php, row 1397
 "No Status code" => "Chyb\xED stavov\xFD k\xF3d",
 
 // include/itemfunc.php, row 67
@@ -7120,145 +7133,145 @@ return [
 // include/itemfunc.php, row 1221
 "Inserts the current time, no matter what the user sets." => "Vlo\x9E\xED aktu\xE1ln\xED \xE8as bez ohledu na to, co u\x9Eivatel zad\xE1.",
 
-// include/itemfunc.php, row 1255
+// include/itemfunc.php, row 1257
 "Computed field for INSERT/UPDATE" => "Po\xE8\xEDtan\xE9 pol\xED\xE8ko pro INSERT/UPDATE",
 
-// include/itemfunc.php, row 1259
+// include/itemfunc.php, row 1261
 "The field is the result of expression written in \"Code for unaliasing\". It is a good solution for all values, which could be precomputed, since its computation on item-show-time would be slow. Yes, you can use {view...}, {include...}, {switch...} here" => "Hodnota pol\xED\xE8ka je v\xFDsledkem v\xFDrazu zapsan\xE9ho v \"K\xF3du pro unaliasing\". Je to dobr\xE9 \xF8e\x9Aen\xED pro v\x9Aechny hodnoty, kter\xE9 lze p\xF8edpo\xE8\xEDtat, proto\x9Ee jejich v\xFDpo\xE8et p\xF8i zobrazen\xED \xE8l\xE1nku by byl pomal\xFD. Ano, m\xF9\x9Eete zde pou\x9E\xEDt {view...}, {include...}, {switch...}",
 
-// include/itemfunc.php, row 1268
+// include/itemfunc.php, row 1270
 "Code for unaliasing (INSERT)" => "K\xF3d pro unaliasing (INSERT)",
 
-// include/itemfunc.php, row 1268, 1304
+// include/itemfunc.php, row 1270, 1306
 "There you can write any string. The string will be unaliased on item store, so you can use any {...} construct as well as field aliases here" => "Sem m\xF9\x9Eete napsat libovoln\xFD \xF8et\xECzec. \xD8et\xECzec bude p\xF8i ukl\xE1d\xE1n\xED \xE8l\xE1nku unaliasov\xE1n, tak\x9Ee zde m\xF9\x9Eete pou\x9E\xEDt libovolnou konstrukci {...} i aliasy pol\xED\xE8ek",
 
-// include/itemfunc.php, row 1269
+// include/itemfunc.php, row 1271
 "Code for unaliasing (UPDATE)" => "K\xF3d pro unaliasing (UPDATE)",
 
-// include/itemfunc.php, row 1269
+// include/itemfunc.php, row 1271
 "The same as above, but just for UPDATE operation. If unfilled, the value of the field stays unchanged" => "Stejn\xE9 jako v\xFD\x9Ae, ale pouze pro operaci UPDATE. Nen\xED-li vypln\xECno, hodnota pol\xED\xE8ka z\xF9stane nezm\xECn\xECna",
 
-// include/itemfunc.php, row 1270
+// include/itemfunc.php, row 1272
 "Multivalue delimiter" => "Odd\xEClova\xE8 v\xEDcen\xE1sobn\xFDch hodnot",
 
-// include/itemfunc.php, row 1270
+// include/itemfunc.php, row 1272
 "Character or string, which will split the computed string into multiple values (the same field)" => "Znak nebo \xF8et\xECzec, kter\xFDm se vypo\xE8ten\xFD \xF8et\xECzec rozd\xECl\xED na v\xEDce hodnot (t\xE9ho\x9E pol\xED\xE8ka)",
 
-// include/itemfunc.php, row 1271
+// include/itemfunc.php, row 1273
 "Recompute every" => "Interval p\xF8epo\xE8tu",
 
-// include/itemfunc.php, row 1271
+// include/itemfunc.php, row 1273
 "The field will be recomputed every minute, hour, ... (using UPDATE code above). The times are not exact - the minute means something 1-10 minutes. If not filled, the field will be recomputed only on insert/update of the item." => "Pol\xED\xE8ko bude p\xF8epo\xE8\xEDt\xE1v\xE1no ka\x9Edou minutu, hodinu, ... (pomoc\xED UPDATE k\xF3du v\xFD\x9Ae). \xC8asy nejsou p\xF8esn\xE9 - minuta znamen\xE1 p\xF8ibli\x9En\xEC 1-10 minut. Nen\xED-li vypln\xECno, pol\xED\xE8ko se p\xF8epo\xE8\xEDt\xE1 pouze p\xF8i vlo\x9Een\xED/aktualizaci \xE8l\xE1nku.",
 
-// include/itemfunc.php, row 1291
+// include/itemfunc.php, row 1293
 "Computed field" => "Po\xE8\xEDtan\xE9 pol\xED\xE8ko",
 
-// include/itemfunc.php, row 1295
+// include/itemfunc.php, row 1297
 "The field is the result of expression written in \\\"Code for unaliasing\\\". It is good solution for all values, which could be precomputed, since its computation on item-show-time would be slow. Yes, you can use {view...}, {include...}, {switch...} here" => "Hodnota pol\xED\xE8ka je v\xFDsledkem v\xFDrazu zapsan\xE9ho v \\\"K\xF3du pro unaliasing\\\". Je to dobr\xE9 \xF8e\x9Aen\xED pro v\x9Aechny hodnoty, kter\xE9 lze p\xF8edpo\xE8\xEDtat, proto\x9Ee jejich v\xFDpo\xE8et p\xF8i zobrazen\xED \xE8l\xE1nku by byl pomal\xFD. Ano, m\xF9\x9Eete zde pou\x9E\xEDt {view...}, {include...}, {switch...}",
 
-// include/itemfunc.php, row 1304
+// include/itemfunc.php, row 1306
 "Code for unaliasing (INSERT+UPDATE)" => "K\xF3d pro unaliasing (INSERT+UPDATE)",
 
-// include/itemfunc.php, row 1326
+// include/itemfunc.php, row 1328
 "SEO Name" => "SEO n\xE1zev",
 
-// include/itemfunc.php, row 1330
+// include/itemfunc.php, row 1332
 "If the field is not filled, compute seoname from _#HEADLINE alias (or another if specified) unique to all slices in sitemodules, where the slice is mentioned in \"Uses slices\" settings. Basically the SEO Name alias is shortcut for computed field with {ifset:{seo.............}:_#1:{seoname:{_#HEADLINE}:all:CHARSET}}" => "Nen\xED-li pol\xED\xE8ko vypln\xECno, vypo\xE8te se seoname z aliasu _#HEADLINE (nebo jin\xE9ho, je-li zad\xE1n), unik\xE1tn\xED nap\xF8\xED\xE8 v\x9Aemi web\xEDky v sitemodulech, kde je web\xEDk uveden v nastaven\xED \"Uses slices\". SEO n\xE1zev je v podstat\xEC zkratka pro po\xE8\xEDtan\xE9 pol\xED\xE8ko s {ifset:{seo.............}:_#1:{seoname:{_#HEADLINE}:all:CHARSET}}",
 
-// include/itemfunc.php, row 1339
+// include/itemfunc.php, row 1341
 "Alias to compute from" => "Alias, ze kter\xE9ho se po\xE8\xEDt\xE1",
 
-// include/itemfunc.php, row 1339
+// include/itemfunc.php, row 1341
 "if not specified, the _#HEADLINE is used" => "nen\xED-li zad\xE1n, pou\x9Eije se _#HEADLINE",
 
-// include/itemfunc.php, row 1359
+// include/itemfunc.php, row 1361
 "Unique number for this field (from 1,..)" => "Unik\xE1tn\xED \xE8\xEDslo pro toto pol\xED\xE8ko (od 1,..)",
 
-// include/itemfunc.php, row 1363
+// include/itemfunc.php, row 1365
 "A new item gets the highest number of this field in the slice + 1 (1 for the first item). Items in all bins count, trash included, so a number is never given twice. Any value the new item brings (a copy of another item, an import, a restored slice backup) is replaced. An existing item keeps its number when the field comes empty and when a feed updates it. Needs InnoDB tables - with MyISAM two inserts at the same moment may get the same number." => "Nov\xFD \xE8l\xE1nek dostane nejvy\x9A\x9A\xED \xE8\xEDslo tohoto pol\xED\xE8ka ve web\xEDku + 1 (prvn\xED \xE8l\xE1nek 1). Po\xE8\xEDtaj\xED se \xE8l\xE1nky ve v\x9Aech schr\xE1nk\xE1ch v\xE8etn\xEC ko\x9Ae, tak\x9Ee se \x9E\xE1dn\xE9 \xE8\xEDslo nep\xF8id\xECl\xED dvakr\xE1t. Jakoukoli hodnotu, kterou nov\xFD \xE8l\xE1nek p\xF8inese (kopie jin\xE9ho \xE8l\xE1nku, import, obnoven\xE1 z\xE1loha web\xEDku), nahrad\xED. Existuj\xEDc\xED \xE8l\xE1nek si \xE8\xEDslo ponech\xE1, kdy\x9E pol\xED\xE8ko p\xF8ijde pr\xE1zdn\xE9 a kdy\x9E ho aktualizuje v\xFDm\xECna zpr\xE1v. Vy\x9Eaduje tabulky InnoDB \x96 s MyISAM mohou dv\xEC vlo\x9Een\xED ve stejn\xE9 chv\xEDli dostat stejn\xE9 \xE8\xEDslo.", // ai 2026-10
 
-// include/itemfunc.php, row 1489
+// include/itemfunc.php, row 1491
 "File = uploaded file" => "Soubor = nahran\xFD soubor",
 
-// include/itemfunc.php, row 1493
+// include/itemfunc.php, row 1495
 "Stores the uploaded file and a link to it, parameters only apply if type is image/something." => "Ulo\x9E\xED nahran\xFD soubor a odkaz na n\xECj; parametry se uplatn\xED, jen pokud je typ image/something.",
 
-// include/itemfunc.php, row 1502
+// include/itemfunc.php, row 1504
 "Mime types accepted" => "Povolen\xE9 mime typy",
 
-// include/itemfunc.php, row 1502
+// include/itemfunc.php, row 1504
 "Only files of matching mime types will be accepted" => "P\xF8ijaty budou pouze soubory odpov\xEDdaj\xEDc\xEDch mime typ\xF9",
 
-// include/itemfunc.php, row 1503
+// include/itemfunc.php, row 1505
 "Maximum image width" => "Maxim\xE1ln\xED \x9A\xED\xF8ka obr\xE1zku",
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1506
 "Maximum image height" => "Maxim\xE1ln\xED v\xFD\x9Aka obr\xE1zku",
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1506
 "The image will be resampled to be within these limits, while retaining aspect ratio." => "Obr\xE1zek bude p\xF8evzorkov\xE1n tak, aby se ve\x9Ael do t\xECchto limit\xF9, p\xF8i zachov\xE1n\xED pom\xECru stran.",
 
-// include/itemfunc.php, row 1505
+// include/itemfunc.php, row 1507
 "Other fields" => "Dal\x9A\xED pol\xED\xE8ka",
 
-// include/itemfunc.php, row 1505
+// include/itemfunc.php, row 1507
 "List of other fields to receive this image, separated by ##. Does not work well for multi uploads." => "Seznam dal\x9A\xEDch pol\xED\xE8ek, do kter\xFDch se obr\xE1zek ulo\x9E\xED, odd\xEClen\xFD ##. Nefunguje dob\xF8e pro v\xEDcen\xE1sobn\xE9 nahr\xE1v\xE1n\xED.",
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1508
 "Upload policy" => "Chov\xE1n\xED p\xF8i nahr\xE1v\xE1n\xED",
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1508
 "new | overwrite | backup<br>This parameter controls what to do if uploaded file alredy exists:<br>new - AA creates new filename (by adding _x postfix) and store it with this new name (default)<br>overwrite - the old file of the same name is overwritten<br>backup - the old file is copied to new (non-existing) file and current file is stored with current name.<br>In all cases the filename is escaped, so any non-word characters will be replaced by an underscore." => "new | overwrite | backup<br>Tento parametr ur\xE8uje, co se stane, pokud nahr\xE1van\xFD soubor ji\x9E existuje:<br>new - AA vytvo\xF8\xED nov\xFD n\xE1zev souboru (p\xF8id\xE1n\xEDm p\xF8\xEDpony _x) a ulo\x9E\xED jej pod t\xEDmto nov\xFDm n\xE1zvem (v\xFDchoz\xED)<br>overwrite - star\xFD soubor stejn\xE9ho jm\xE9na je p\xF8eps\xE1n<br>backup - star\xFD soubor je zkop\xEDrov\xE1n do nov\xE9ho (neexistuj\xEDc\xEDho) souboru a aktu\xE1ln\xED soubor je ulo\x9Een pod p\xF9vodn\xEDm n\xE1zvem.<br>Ve v\x9Aech p\xF8\xEDpadech je n\xE1zev souboru escapov\xE1n, tak\x9Ee v\x9Aechny ne-slovn\xED znaky budou nahrazeny podtr\x9E\xEDtkem.",
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1509
 "Exact dimensions" => "P\xF8esn\xE9 rozm\xECry",
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1509
 "If set to 1 the image will be downsized exactly to the specified dimensions (and cropped if needed). Default is 0 or empty: Maintain aspect ratio while resizing the image." => "P\xF8i nastaven\xED na 1 bude obr\xE1zek zmen\x9Aen p\xF8esn\xEC na zadan\xE9 rozm\xECry (a v p\xF8\xEDpad\xEC pot\xF8eby o\xF8\xEDznut). V\xFDchoz\xED je 0 nebo pr\xE1zdn\xE9: p\xF8i zmen\x9Aov\xE1n\xED obr\xE1zku se zachov\xE1 pom\xECr stran.",
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1510
 "Filename template" => "\x8Aablona n\xE1zvu souboru",
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1510
 "Renames file according to template. You can use AA expressions as well as special alias _#name and _#ext or _#full (file name, extension and fullname). The item aliases in AA expressions do not work on INSERT (item does not exist at time of file write). They will work on UPDATE." => "P\xF8ejmenuje soubor podle \x9Aablony. M\xF9\x9Eete pou\x9E\xEDt AA v\xFDrazy i speci\xE1ln\xED aliasy _#name a _#ext nebo _#full (n\xE1zev souboru, p\xF8\xEDpona a cel\xE9 jm\xE9no). Aliasy \xE8l\xE1nku v AA v\xFDrazech nefunguj\xED p\xF8i INSERT (\xE8l\xE1nek v okam\x9Eiku z\xE1pisu souboru neexistuje). P\xF8i UPDATE fungovat budou.",
 
-// include/itemfunc.php, row 1669
+// include/itemfunc.php, row 1671
 "Password and Change Password" => "Heslo a Zm\xECna hesla",
 
-// include/itemfunc.php, row 1673
+// include/itemfunc.php, row 1675
 "Stores value from a \"Password and Change Password\" field type. First proves the new password matches the retyped new password, and if so, encrypts the new password and stores it." => "Ulo\x9E\xED hodnotu z pol\xED\xE8ka typu \"Heslo a Zm\xECna hesla\". Nejprve ov\xEC\xF8\xED, \x9Ee se nov\xE9 heslo shoduje se znovu zadan\xFDm nov\xFDm heslem, a pokud ano, nov\xE9 heslo za\x9Aifruje a ulo\x9E\xED.",
 
-// include/itemfunc.php, row 1682
+// include/itemfunc.php, row 1684
 "Copy of password" => "Kopie hesla",
 
-// include/itemfunc.php, row 1682
+// include/itemfunc.php, row 1684
 "Field_id, where you want to store the copy of the password. Sometimes useful if you want to allow people to get his/her old password. It is strongly recommended to not store it in plaintext and encrypt it. See second parameter." => "Field_id, kam chcete ulo\x9Eit kopii hesla. N\xECkdy se hod\xED, pokud chcete lidem umo\x9Enit z\xEDskat jejich star\xE9 heslo. D\xF9razn\xEC doporu\xE8ujeme neukl\xE1dat je v \xE8iteln\xE9 podob\xEC, ale za\x9Aifrovat. Viz druh\xFD parametr.",
 
-// include/itemfunc.php, row 1683, 1736
+// include/itemfunc.php, row 1685, 1738
 "Encrypt phrase" => "\x8Aifrovac\xED fr\xE1ze",
 
-// include/itemfunc.php, row 1683
+// include/itemfunc.php, row 1685
 "If you specify the \"Copy of password\" field, it is recommended to encrypt the password in the database. Fill there any string. If you then need the password, you can decrypt it from the field by using the same phrase - {decrypt:{password.......1}:Some Phrase}" => "Pokud zad\xE1te pol\xED\xE8ko \"Kopie hesla\", doporu\xE8ujeme heslo v datab\xE1zi za\x9Aifrovat. Vypl\xF2te libovoln\xFD \xF8et\xECzec. Budete-li pak heslo pot\xF8ebovat, m\xF9\x9Eete je z pol\xED\xE8ka de\x9Aifrovat pomoc\xED stejn\xE9 fr\xE1ze - {decrypt:{password.......1}:Some Phrase}",
 
-// include/itemfunc.php, row 1723
+// include/itemfunc.php, row 1725
 "2FA Secret" => "Tajn\xFD kl\xED\xE8 2FA",
 
-// include/itemfunc.php, row 1727
+// include/itemfunc.php, row 1729
 "Generates and stores secret for Two-factor authentication, possibly encrypted by password" => "Vygeneruje a ulo\x9E\xED tajn\xFD kl\xED\xE8 pro dvoufaktorov\xE9 ov\xEC\xF8en\xED, p\xF8\xEDpadn\xEC za\x9Aifrovan\xFD heslem",
 
-// include/itemfunc.php, row 1736
+// include/itemfunc.php, row 1738
 "Password to be applied for encrypting this field value. Could contain AA expressions or aliases (for user item in Reader Management slice)" => "Heslo pou\x9Eit\xE9 pro za\x9Aifrov\xE1n\xED hodnoty tohoto pol\xED\xE8ka. M\xF9\x9Ee obsahovat AA v\xFDrazy nebo aliasy (pro \xE8l\xE1nek u\x9Eivatele ve web\xEDku Spr\xE1va \xE8ten\xE1\xF8\xF9)",
 
-// include/itemfunc.php, row 1797
+// include/itemfunc.php, row 1799
 "Wrong password or code" => "Chybn\xE9 heslo nebo k\xF3d", // ai 2026-11
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "Vybran\xFD \xE8l\xE1nek",
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "Nebyl vybr\xE1n \x9E\xE1dn\xFD p\xF8\xEDsp\xECvek",
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "p\xF8esn\xFD n\xE1zev skupiny",
 
 // include/locauth.php, row 134
@@ -7270,13 +7283,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "Pokud jste si jisti, \x9Ee zad\xE1v\xE1te spr\xE1vn\xE9 jm\xE9no a heslo, obra\x9Dte se pros\xEDm na <a href=\"mailto:%1\">%1</a>.<br>If you are sure you have typed the correct password, please e-mail  <a href=\"mailto:%1\">%1</a>.",
 
-// include/logs.php, row 551
+// include/logs.php, row 552
 "Created time" => "\xC8as vytvo\xF8en\xED",
 
-// include/logs.php, row 552
+// include/logs.php, row 553
 "Readers to be emailed" => "\xC8ten\xE1\xF8i, kter\xFDm se m\xE1 poslat e-mail",
 
-// include/logs.php, row 564
+// include/logs.php, row 565
 // src/Optimize/CheckAjaxUnsigned.php, row 80
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
@@ -7285,217 +7298,235 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "Str\xE1nka",
 
-// include/logs.php, row 639, 683, 701
+// include/logs.php, row 640, 684, 702
 "Time [s]" => "\xC8as [s]",
 
-// include/logs.php, row 640, 685
+// include/logs.php, row 641, 686
 "Memory usage [MB]" => "Vyu\x9Eit\xED pam\xECti [MB]",
 
-// include/logs.php, row 641
+// include/logs.php, row 642
 "Memory peak [MB]" => "\x8Api\xE8ka pam\xECti [MB]",
 
-// include/logs.php, row 642
+// include/logs.php, row 643
 "Return code" => "N\xE1vratov\xFD k\xF3d",
 
-// include/logs.php, row 658
+// include/logs.php, row 659
 "Tasks done" => "Hotov\xE9 \xFAlohy", // ai 2026-06
 
-// include/logs.php, row 659
+// include/logs.php, row 660
 "Tasks started" => "Spu\x9At\xECn\xE9 \xFAlohy", // ai 2026-06
 
-// include/logs.php, row 660
+// include/logs.php, row 661
 "Duration [s]" => "Doba trv\xE1n\xED [s]", // ai 2026-06
 
-// include/logs.php, row 661
+// include/logs.php, row 662
 "Allowed [s]" => "\xC8asov\xFD limit [s]", // ai 2026-10
 
-// include/logs.php, row 681
+// include/logs.php, row 682
 "Cached" => "Z cache",
 
-// include/logs.php, row 682
+// include/logs.php, row 683
 "Not Modified (304)" => "Nezm\xECn\xECno (304)", // ai 2026-06
 
-// include/logs.php, row 684
+// include/logs.php, row 685
 "Time + Cached + 304" => "\xC8as + cache + 304",
 
-// include/logs.php, row 686, 702, 912, 1103
+// include/logs.php, row 687, 703, 913, 1104
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "URL",
 
-// include/logs.php, row 730
+// include/logs.php, row 731
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 731
+// include/logs.php, row 732
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 732
+// include/logs.php, row 733
 "DB" => "",
 
-// include/logs.php, row 733
+// include/logs.php, row 734
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "Pam\xEC\x9D",
 
-// include/logs.php, row 734
+// include/logs.php, row 735
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 735
+// include/logs.php, row 736
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "Nastaven\xED serveru", // ai 2026-10
 
-// include/logs.php, row 759, 858
+// include/logs.php, row 760, 859
 "Severity" => "Z\xE1va\x9Enost", // ai 2026-10
 
-// include/logs.php, row 761, 856, 885
+// include/logs.php, row 762, 857, 886
 "Finding" => "Zji\x9At\xECn\xED", // ai 2026-10
 
-// include/logs.php, row 779
+// include/logs.php, row 780
 "Problems" => "Probl\xE9my", // ai 2026-10
 
-// include/logs.php, row 780
+// include/logs.php, row 781
 "Warnings" => "Varov\xE1n\xED", // ai 2026-10
 
-// include/logs.php, row 781
+// include/logs.php, row 782
 "Recommendations" => "Doporu\xE8en\xED", // ai 2026-10
 
-// include/logs.php, row 782
+// include/logs.php, row 783
 "Checks" => "Kontroly", // ai 2026-10
 
-// include/logs.php, row 802, 833
-// src/Import/DetailPage.php, row 645, 795, 1274
-// src/Import/MappingEditor.php, row 544
+// include/logs.php, row 803, 834
+// src/Import/DetailPage.php, row 821, 974, 1491
+// src/Import/MappingEditor.php, row 636
 // src/Manageraction/Import_Run.php, row 29
 // src/Optimize/CheckIsdsRuns.php, row 309
 // src/Optimize/CheckMailbulkRuns.php, row 90
 "Run" => "Spustit", // ai 2026-10
 
-// include/logs.php, row 806
+// include/logs.php, row 807
 "Last full run" => "Posledn\xED \xFApln\xFD b\xECh", // ai 2026-10
 
-// include/logs.php, row 807
+// include/logs.php, row 808
 "Last full run started" => "Za\xE8\xE1tek posledn\xEDho \xFApln\xE9ho b\xEChu", // ai 2026-10
 
-// include/logs.php, row 832, 857
+// include/logs.php, row 833, 858
 "Pair" => "Dvojice", // ai 2026-10
 
-// include/logs.php, row 834
+// include/logs.php, row 835
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "Spu\x9At\xECno", // ai 2026-10
 
-// include/logs.php, row 835, 859
+// include/logs.php, row 836, 860
 "Known issue" => "Zn\xE1m\xFD probl\xE9m", // ai 2026-10
 
-// include/logs.php, row 861
+// include/logs.php, row 862
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "Poprv\xE9 zji\x9At\xECno", // ai 2026-10
 
-// include/logs.php, row 862
+// include/logs.php, row 863
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "B\xECh\xF9 po sob\xEC", // ai 2026-10
 
-// include/logs.php, row 886
+// include/logs.php, row 887
 "Evidence" => "Doklady", // ai 2026-10
 
-// include/logs.php, row 909
+// include/logs.php, row 910
 "Identifier" => "Identifik\xE1tor",
 
-// include/logs.php, row 910, 1279, 1294
+// include/logs.php, row 911, 1323, 1338
 // modules/jump/modedit.php, row 191
 // src/Manager.php, row 810
 "Module ID" => "ID modulu",
 
-// include/logs.php, row 927
+// include/logs.php, row 928
 "Template id" => "ID \x9Aablony", // ai 2026-06
 
-// include/logs.php, row 929
+// include/logs.php, row 930
 "Emails sent" => "Odeslan\xE9 e-maily", // ai 2026-06
 
-// include/logs.php, row 968
+// include/logs.php, row 969
 "Object id" => "Id objektu", // ai 2026-10
 
-// include/logs.php, row 1000
+// include/logs.php, row 1001
 "Mail template" => "\x8Aablona e-mailu", // ai 2026-10
 
-// include/logs.php, row 1001
+// include/logs.php, row 1002
 "Reader item" => "\xC8l\xE1nek \xE8ten\xE1\xF8e", // ai 2026-10
 
-// include/logs.php, row 1002
+// include/logs.php, row 1003
 "Origin" => "P\xF9vod", // ai 2026-10
 
-// include/logs.php, row 1074
+// include/logs.php, row 1075
 "Transport" => "Zp\xF9sob odesl\xE1n\xED", // ai 2026-10
 
-// include/logs.php, row 1075
+// include/logs.php, row 1076
 "Recipients sent" => "Odesl\xE1no p\xF8\xEDjemc\xF9m", // ai 2026-10
 
-// include/logs.php, row 1076
+// include/logs.php, row 1077
 "Server response" => "Odpov\xEC\xEF serveru", // ai 2026-10
 
-// include/logs.php, row 1089
+// include/logs.php, row 1090
 "Items selected" => "Vybran\xE9 \xE8l\xE1nky", // ai 2026-10
 
-// include/logs.php, row 1090
+// include/logs.php, row 1091
 "Items updated" => "Aktualizovan\xE9 \xE8l\xE1nky", // ai 2026-10
 
-// include/logs.php, row 1091
+// include/logs.php, row 1092
 "Items planned" => "Napl\xE1novan\xE9 \xE8l\xE1nky", // ai 2026-10
 
-// include/logs.php, row 1104
+// include/logs.php, row 1105
 "Referer" => "Odkazuj\xEDc\xED str\xE1nka", // ai 2026-06
 
-// include/logs.php, row 1115
+// include/logs.php, row 1116
 "New name" => "Nov\xFD n\xE1zev", // ai 2026-06
 
-// include/logs.php, row 1116
+// include/logs.php, row 1117
 "Old name" => "Star\xFD n\xE1zev", // ai 2026-06
 
-// include/logs.php, row 1127, 1192
+// include/logs.php, row 1128, 1193
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "F\xE1ze", // ai 2026-06
 
-// include/logs.php, row 1128
+// include/logs.php, row 1129
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "Kolekce", // ai 2026-06
 
-// include/logs.php, row 1130, 1181, 1193, 1328
-// src/Import/Definition.php, row 163
+// include/logs.php, row 1131, 1182, 1194, 1372
+// src/Import/Definition.php, row 177
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Detail", // ai 2026-10
 
-// include/logs.php, row 1180
-// src/Import/Definition.php, row 141, 172
+// include/logs.php, row 1181
+// src/Import/Definition.php, row 155, 186
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Stav", // ai 2026-06
 
-// include/logs.php, row 1232
+// include/logs.php, row 1233
 "Processed" => "Zpracov\xE1no", // ai 2026-06
 
-// include/logs.php, row 1233
+// include/logs.php, row 1234
 "Stored" => "Ulo\x9Eeno", // ai 2026-06
 
-// include/logs.php, row 1234
+// include/logs.php, row 1235, 1278
 "Errors" => "Chyby", // ai 2026-06
 
-// include/logs.php, row 1247
-// src/Import/DetailPage.php, row 747
+// include/logs.php, row 1272
+"Started by" => "Spustil", // ai 2026-12
+
+// include/logs.php, row 1275
+// src/Import/DetailCatalog.php, row 170
+// src/Import/DetailPage.php, row 926, 1333, 1955
+"Updated" => "Aktualizov\xE1no", // ai 2026-10
+
+// include/logs.php, row 1276
+// include/transformation.class.php, row 772
+// src/Import/DetailPage.php, row 926, 1333
+"Unchanged" => "Nezm\xECn\xECno",
+
+// include/logs.php, row 1277
+// src/Import/DetailPage.php, row 926, 1333
+// src/Mailbulk/StatsView.php, row 121
+"Skipped" => "P\xF8esko\xE8eno", // ai 2026-10
+
+// include/logs.php, row 1291
+// src/Import/DetailPage.php, row 926
 "Outcome" => "V\xFDsledek", // ai 2026-06
 
-// include/logs.php, row 1263
+// include/logs.php, row 1307
 "Flags" => "P\xF8\xEDznaky", // ai 2026-06
 
-// include/logs.php, row 1264
+// include/logs.php, row 1308
 "Context" => "Kontext", // ai 2026-06
 
-// include/logs.php, row 1280
+// include/logs.php, row 1324
 "Feed counterpart" => "Prot\xECj\x9Aek ve v\xFDm\xECn\xEC zpr\xE1v", // ai 2026-10
 
-// include/logs.php, row 1295
+// include/logs.php, row 1339
 "Field ID" => "ID Pol\xED\xE8ka",
 
-// include/logs.php, row 1313
+// include/logs.php, row 1357
 // src/Optimize/CheckAjaxUnsigned.php, row 102
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7594,11 +7625,12 @@ return [
 "Filters" => "Filtry",
 
 // include/menu.php, row 159
-// src/Import/Definition.php, row 95
+// src/Import/Definition.php, row 105
 "Mapping" => "Mapov\xE1n\xED",
 
 // include/menu.php, row 160
-// src/Import/UploadPage.php, row 245
+// src/Import/Service.php, row 569
+// src/Import/UploadPage.php, row 268
 "Import CSV" => "Importovat CSV", // ai 2026-10
 
 // include/menu.php, row 161
@@ -7650,9 +7682,9 @@ return [
 
 // include/menu.php, row 224
 // include/menu_util.php, row 101
-// src/Import/Definition.php, row 141, 170
-// src/Import/DetailPage.php, row 1802
-// src/Import/UploadPage.php, row 237, 331
+// src/Import/Definition.php, row 155, 184
+// src/Import/DetailPage.php, row 2165
+// src/Import/UploadPage.php, row 256, 390
 // src/Optimize/CheckImportStores.php, row 53
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
 "Import" => "Import", // ai 2026-11
@@ -7761,7 +7793,7 @@ return [
 "Jump inside control panel" => "Skok uvnit\xF8 administrace",
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1737
+// include/slice.class.php, row 1748
 // src/Central/FindingText.php, row 311
 "Links" => "Spr\xE1va odkaz\xF9",
 
@@ -7866,7 +7898,7 @@ return [
 "Array returned" => "Vr\xE1ceno pole",
 
 // include/scroller.php, row 87
-// src/Import/DetailPage.php, row 856
+// src/Import/DetailPage.php, row 1035
 "Previous" => "P\xF8edchoz\xED",
 
 // include/scroller.php, row 306
@@ -7957,80 +7989,80 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Spr\xE1va filtr\xF9",
 
-// include/searchlib.php, row 57
+// include/searchlib.php, row 59
 "LLIKE" => "",
 
-// include/searchlib.php, row 58
+// include/searchlib.php, row 60
 "XLIKE" => "",
 
-// include/searchlib.php, row 59
+// include/searchlib.php, row 61
 "BETWEEN" => "",
 
-// include/searchlib.php, row 60
+// include/searchlib.php, row 62
 "bit is set" => "bit je nastaven",
 
-// include/searchlib.php, row 62, 186, 189, 192, 195, 198
+// include/searchlib.php, row 64, 188, 191, 194, 197, 200
 "is set" => "vypln\xECno",
 
-// include/searchlib.php, row 63, 186
+// include/searchlib.php, row 65, 188
 "is e-mail" => "je e-mail",
 
-// include/searchlib.php, row 64, 186
+// include/searchlib.php, row 66, 188
 "not e-mail" => "nen\xED e-mail",
 
-// include/searchlib.php, row 65, 186, 195
+// include/searchlib.php, row 67, 188, 197
 "match (RegExp)" => "odpov\xEDd\xE1 (RegExp)",
 
-// include/searchlib.php, row 66, 186, 195
+// include/searchlib.php, row 68, 188, 197
 "not match (RegExp)" => "neodpov\xEDd\xE1 (RegExp)",
 
-// include/searchlib.php, row 130
+// include/searchlib.php, row 132
 "exact match" => "p\xF8esn\xE1 shoda", // ai 2026-11
 
-// include/searchlib.php, row 139
+// include/searchlib.php, row 141
 "ends with" => "kon\xE8\xED", // ai 2026-11
 
-// include/searchlib.php, row 141
+// include/searchlib.php, row 143
 "contains, as written" => "obsahuje, p\xF8esn\xEC jak je ps\xE1no", // ai 2026-11
 
-// include/searchlib.php, row 142
+// include/searchlib.php, row 144
 "begins with, as written" => "za\xE8\xEDn\xE1, p\xF8esn\xEC jak je ps\xE1no", // ai 2026-11
 
-// include/searchlib.php, row 148
+// include/searchlib.php, row 150
 "between two numbers: 1,5" => "mezi dv\xECma \xE8\xEDsly: 1,5", // ai 2026-11
 
-// include/searchlib.php, row 149
+// include/searchlib.php, row 151
 "all the bits are set" => "v\x9Aechny bity nastaveny", // ai 2026-11
 
-// include/searchlib.php, row 150
+// include/searchlib.php, row 152
 "any of the bits is set" => "n\xECkter\xFD z bit\xF9 nastaven", // ai 2026-11
 
-// include/searchlib.php, row 154
+// include/searchlib.php, row 156
 "date as 12/31/2001 or -1 week" => "datum jako 12/31/2001 nebo -1 week", // ai 2026-11
 
-// include/searchlib.php, row 155
+// include/searchlib.php, row 157
 "date as 24. 12. 2001" => "datum jako 24. 12. 2001", // ai 2026-11
 
-// include/searchlib.php, row 156
+// include/searchlib.php, row 158
 "now - x [in seconds]" => "nyn\xED - x [v sekund\xE1ch]", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "before" => "p\xF8ed", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "not after" => "nejpozd\xECji", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "after" => "po", // ai 2026-11
 
-// include/searchlib.php, row 159
+// include/searchlib.php, row 161
 "not before" => "nejd\xF8\xEDve", // ai 2026-11
 
-// include/searchlib.php, row 195, 198
+// include/searchlib.php, row 197, 200
 // include/statestore.php, row 1432
 "select ..." => "vyber ...",
 
-// include/searchlib.php, row 505
+// include/searchlib.php, row 507
 "Limit" => "Limit", // ai 2026-10
 
 // include/slice.class.php, row 524
@@ -8054,205 +8086,205 @@ return [
 "Field definitions" => "Definice pol\xED\xE8ek",
 
 // include/slice.class.php, row 1090
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Chyba: Sch\xE1z\xED Heslo pro \xC8ten\xED",
 
-// include/slice.class.php, row 1404
+// include/slice.class.php, row 1415
 "Another site of this AA already answers to the address %1." => "Na adresu %1 u\x9E odpov\xEDd\xE1 jin\xFD web tohoto AA.", // ai 2026-12
 
-// include/slice.class.php, row 1600
+// include/slice.class.php, row 1611
 "Spot ID" => "ID spotu",
 
-// include/slice.class.php, row 1600
+// include/slice.class.php, row 1611
 "You can include this spot code in another spot by using {sitespot:%1}" => "K\xF3d tohoto spotu m\xF9\x9Eete vlo\x9Eit do jin\xE9ho spotu pomoc\xED {sitespot:%1}",
 
-// include/slice.class.php, row 1619
+// include/slice.class.php, row 1630
 "Spot name" => "N\xE1zev spotu",
 
-// include/slice.class.php, row 1765
+// include/slice.class.php, row 1776
 "Jump inside AA control panel" => "Skok uvnit\xF8 administrace",
 
-// include/slice.class.php, row 1792
+// include/slice.class.php, row 1803
 "Polls for AA" => "Anketa v AA",
 
-// include/slice.class.php, row 1915
+// include/slice.class.php, row 1926
 "Languages for translation" => "Jazyky pro p\xF8eklad",
 
-// include/slice.class.php, row 1915
+// include/slice.class.php, row 1926
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "zadejte k\xF3dy jazyk\xF9, do kter\xFDch chcete obsah p\xF8ekl\xE1dat - mal\xFDmi p\xEDsmeny, dv\xEC p\xEDsmena - nap\xF8.: en, es, de, ...",
 
-// include/slice.class.php, row 1916
+// include/slice.class.php, row 1927
 "Automatic field creation" => "Automatick\xE9 vytv\xE1\xF8en\xED pol\xED\xE8ek",
 
-// include/slice.class.php, row 1916
+// include/slice.class.php, row 1927
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Je-li za\x9Akrtnuto, web\xEDk umo\x9En\xED ukl\xE1dat hodnoty do pol\xED\xE8ka text....*, i kdy\x9E p\xF8\xEDslu\x9An\xE9 text....* nen\xED ve web\xEDku definov\xE1no. Pol\xED\xE8ko bude vytvo\xF8eno s pou\x9Eit\xEDm pol\xED\xE8ka text............ jako \x9Aablony.",
 
-// include/slice.class.php, row 1917
+// include/slice.class.php, row 1928
 "Fields defined by another slice" => "Pol\xED\xE8ka definovan\xE1 jin\xFDm web\xEDkem",
 
-// include/slice.class.php, row 1917
+// include/slice.class.php, row 1928
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Pro definici dal\x9A\xEDch pol\xED\xE8ek m\xF9\x9Eete pou\x9E\xEDt speci\xE1ln\xED web\xEDk. Sem napi\x9Ate ID web\xEDku, kter\xFD pol\xED\xE8ka definuje.<br>Lze vyu\x9E\xEDt pro datov\xFD web\xEDk, kter\xFD ukl\xE1d\xE1 hodnoty u\x9Eivatelsky vytvo\xF8en\xFDch formul\xE1\xF8\xF9.",
 
-// include/slice.class.php, row 1918
+// include/slice.class.php, row 1929
 "Store item history for N days" => "Ukl\xE1dat historii \xE8l\xE1nk\xF9 po N dn\xED",
 
-// include/slice.class.php, row 1918
+// include/slice.class.php, row 1929
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - nemazat log historie (v\xFDchoz\xED)<br>0 - neukl\xE1dat historii \xE8l\xE1nk\xF9 (ani ud\xE1losti ITEM_UPD/ITEM_NEW v Logu)<br><em>\xE8\xEDslo</em> - po\xE8et dn\xED, po kter\xFDch bude historie \xE8l\xE1nk\xF9 smaz\xE1na",
 
-// include/slice.class.php, row 1919
+// include/slice.class.php, row 1930
 "No pending items" => "Bez p\xF8ipravovan\xFDch \xE8l\xE1nk\xF9",
 
-// include/slice.class.php, row 1919
+// include/slice.class.php, row 1930
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - zcela vypne p\xF8ipravovan\xE9 v tomto web\xEDku (pol\xED\xE8ko publish_date funguje jako b\xEC\x9En\xE9)<br>{aa-expression} - vyhodnot\xED-li se jako 1, vypne kontrolu p\xF8ipravovan\xFDch (pro pohled, web\xEDk, {ids...}) (pou\x9Eijte zde v\xFDrazy {if:{qss:..}, {var:..}, {server:..})",
 
-// include/slice.class.php, row 1920
+// include/slice.class.php, row 1931
 "No expired items" => "Bez expirovan\xFDch \xE8l\xE1nk\xF9",
 
-// include/slice.class.php, row 1920
+// include/slice.class.php, row 1931
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - zcela vypne expirovan\xE9 v tomto web\xEDku (pol\xED\xE8ko expiry_date funguje jako b\xEC\x9En\xE9)<br>{aa-expression} - vyhodnot\xED-li se jako 1, vypne kontrolu data expirace (pro pohled, web\xEDk, {ids...}) (pou\x9Eijte zde v\xFDrazy {if:{qss:..}, {var:..}, {server:..})",
 
-// include/slice.class.php, row 1985
+// include/slice.class.php, row 1996
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Alternativn\xED URL je adresa cel\xE9 dom\xE9ny, nap\xF8. https://www.example.org \x96 tato URL takov\xE1 nen\xED: %1", // ai 2026-12
 
-// include/slice.class.php, row 2005
+// include/slice.class.php, row 2016
 "Slice with translations" => "Web\xEDk s p\xF8eklady",
 
-// include/slice.class.php, row 2005
+// include/slice.class.php, row 2016
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "web\xEDk pou\x9E\xEDvan\xFD pro p\xF8eklady {tr:text...} (web\xEDk mus\xED m\xEDt nastaveno 'Allow translation' pouze u pol\xED\xE8ka headline........)",
 
-// include/slice.class.php, row 2006
+// include/slice.class.php, row 2017
 "Additional aliases" => "Dal\x9A\xED aliasy",
 
-// include/slice.class.php, row 2006
+// include/slice.class.php, row 2017
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Vyberte sitemodul, ve kter\xE9m se maj\xED hledat dal\x9A\xED aliasy {_:...}",
 
-// include/slice.class.php, row 2007
+// include/slice.class.php, row 2018
 "sitemap.xml alias" => "Alias pro sitemap.xml",
 
-// include/slice.class.php, row 2007
+// include/slice.class.php, row 2018
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Soubor sitemap.xml se vygeneruje ze v\x9Aech web\xEDk\xF9 (v po\xF8ad\xED v\xFD\x9Ae), ve kter\xFDch existuje zadan\xFD alias (nap\xF8. _#SMAP_URL). Alias by m\xECl generovat pln\xE9 URL \xE8l\xE1nku v ka\x9Ed\xE9m web\xEDku. Pro soukrom\xE9/skryt\xE9 \xE8l\xE1nky by m\xECl generovat pr\xE1zdn\xFD \xF8et\xECzec, aby se jejich URL nezobrazilo.",
 
-// include/slice.class.php, row 2008
+// include/slice.class.php, row 2019
 "Permission alias" => "Alias pro pr\xE1va",
 
-// include/slice.class.php, row 2008
+// include/slice.class.php, row 2019
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "M\xF9\x9Eete definovat alias, kter\xFD se vyhodnot\xED pro v\x9Aechna zobrazovan\xE1 {xid} (=str\xE1nky). Pokud bude hodnotou slovo \"Valid\", str\xE1nka se zobraz\xED. Jinak se zobraz\xED p\xF8ihla\x9Aovac\xED formul\xE1\xF8 (viz n\xED\x9Ee). Tuto funkci samoz\xF8ejm\xEC nemus\xEDte pou\x9E\xEDvat a m\xF9\x9Eete v\x9Ae \xF8e\x9Ait postaru - p\xF8\xEDmo ve stromu sitemodulu.",
 
-// include/slice.class.php, row 2009
+// include/slice.class.php, row 2020
 "HTML code for \"Login page\"" => "HTML k\xF3d pro \"P\xF8ihla\x9Aovac\xED str\xE1nku\"",
 
-// include/slice.class.php, row 2010
+// include/slice.class.php, row 2021
 // src/Central/FindingText.php, row 434
 "User login databases" => "Datab\xE1ze pro p\xF8ihla\x9Aov\xE1n\xED u\x9Eivatel\xF9",
 
-// include/slice.class.php, row 2010
+// include/slice.class.php, row 2021
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "prvn\xED web\xEDk pro spr\xE1vu \xE8ten\xE1\xF8\xF9 uveden\xFD v Pou\x9E\xEDv\xE1 web\xEDky",
 
-// include/slice.class.php, row 2010
+// include/slice.class.php, row 2021
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "v\x9Aechny web\xEDky pro spr\xE1vu \xE8ten\xE1\xF8\xF9 uveden\xE9 v Pou\x9E\xEDv\xE1 web\xEDky",
 
-// include/slice.class.php, row 2010
+// include/slice.class.php, row 2021
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + v\x9Aechny web\xEDky pro spr\xE1vu \xE8ten\xE1\xF8\xF9 v AA (star\xE9 chov\xE1n\xED)",
 
-// include/slice.class.php, row 2010
+// include/slice.class.php, row 2021
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Doporu\xE8en\xE1 volba je \"prvn\xED web\xEDk pro spr\xE1vu \xE8ten\xE1\xF8\xF9\" - na ve\xF8ejn\xE9 str\xE1nky se pak mohou p\xF8ihl\xE1sit pouze lid\xE9 z tohoto web\xEDku. Pokud nen\xED vybr\xE1no, pou\x9Eije se volba \"AA + v\x9Aechny web\xEDky pro spr\xE1vu \xE8ten\xE1\xF8\xF9\".",
 
-// include/slice.class.php, row 2011
+// include/slice.class.php, row 2022
 "Google analytics tracking id" => "M\xEC\xF8ic\xED ID Google Analytics",
 
-// include/slice.class.php, row 2011
+// include/slice.class.php, row 2022
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Pokud v k\xF3du sitemodulu pou\x9E\xEDv\xE1te {generate:HEAD} a {generate:FOOT}, vygeneruje se k\xF3d Google Analytics s t\xEDmto m\xEC\xF8ic\xEDm ID. Generovan\xFD k\xF3d se m\xF9\x9Ee v budoucnu zm\xECnit, pokud Google zm\xECn\xED sv\xF9j snippet.<br>Pro li\x9Atu souhlasu s cookies p\xF8idejte na str\xE1nky {eucookies} nebo {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top}",
 
-// include/slice.class.php, row 2012
+// include/slice.class.php, row 2023
 "Alternate URL" => "Alternativn\xED URL",
 
-// include/slice.class.php, row 2012
+// include/slice.class.php, row 2023
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Dal\x9A\xED dom\xE9na (dom\xE9ny), na kter\xE9 m\xE1 b\xFDt web vid\xECt, nap\xF8. https://www.example.org. Jedna adresa ka\x9Ed\xE9 str\xE1nky je lep\x9A\xED pro SEO - viz \x84P\xF8esm\xECrovat na hlavn\xED URL\x93.", // ai 2026-11
 
-// include/slice.class.php, row 2014
+// include/slice.class.php, row 2025
 "Redirect to the main URL" => "P\xF8esm\xECrovat na hlavn\xED URL", // ai 2026-11
 
-// include/slice.class.php, row 2014
+// include/slice.class.php, row 2025
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Za\x9Akrtnuto - n\xE1v\x9At\xECva na adrese z \x84Alternativn\xED URL\x93 se trvale p\xF8esm\xECruje (301) na tut\xE9\x9E str\xE1nku na URL webu, tak\x9Ee ka\x9Ed\xE1 str\xE1nka m\xE1 jednu adresu. URL webu mus\xED za\xE8\xEDnat https:// (nebo http://) a mus\xED to b\xFDt adresa, ze kter\xE9 webov\xFD server nep\xF8esm\xECrov\xE1v\xE1 jinam - jinak p\xF8esm\xECrov\xE1n\xED nic ned\xECl\xE1 nebo se zacykl\xED. Prohl\xED\x9Ee\xE8e si p\xF8esm\xECrov\xE1n\xED 301 pamatuj\xED, tak\x9Ee po zru\x9Aen\xED za\x9Akrtnut\xED z\xF9st\xE1v\xE1 u n\xE1v\x9At\xECvn\xEDk\xF9, kte\xF8\xED ho u\x9E dostali. Odesl\xE1n\xED formul\xE1\xF8\xF9 (POST) se nep\xF8esm\xECrov\xE1v\xE1; variantu URL webu s www. \xF8e\x9A\xED webov\xFD server.", // ai 2026-11
 
-// include/slice.class.php, row 2015
+// include/slice.class.php, row 2026
 "Languages on website" => "Jazyky na webu",
 
-// include/slice.class.php, row 2015
+// include/slice.class.php, row 2026
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Vyjmenujte v\x9Aechny jazyky, pro kter\xE9 chcete sitemodul pou\x9E\xEDvat - en, es, cz, ..<br>Pros\xEDme, <b>vypl\xF2te</b> i v p\xF8\xEDpad\xEC, \x9Ee pou\x9E\xEDv\xE1te jen 1 jazyk. <br>Je to nutn\xE9, pokud chcete sitemodul volat nov\xECj\x9A\xEDm zp\xF9sobem z Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>",
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2027
 "Allowed {xflag} values" => "Povolen\xE9 hodnoty {xflag}", // ai 2026-10
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2027
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Regul\xE1rn\xED v\xFDraz, kter\xE9mu mus\xED \xE8\xE1st URL {xflag} odpov\xEDdat cel\xE1 (^ ani \$ nejsou pot\xF8eba), jinak str\xE1nka odpov\xED 404. {xflag} jsou znaky hned za jazykem a nepovinn\xFDm \xE8\xEDslem str\xE1nky {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Nikdy neobsahuje \xE8\xEDslici ani \x84-\x93 \x96 ty ji ukon\xE8uj\xED.<br>Proj\xEDt mus\xED i str\xE1nky bez {xflag} \x96 zakon\xE8ete vzor znakem ? nebo p\xF8idejte pr\xE1zdnou alternativu.<br><b>Pr\xE1zdn\xE9</b> \x96 jak\xE1koli hodnota bez \x84=\x93.<br><b>^\$</b> \x96 {xflag} se nepou\x9E\xEDv\xE1, jen str\xE1nky bez n\xECj.<br>P\xF8\xEDklady:<br>[a-z]? \x96 jedno p\xEDsmeno, nebo nic<br>[tp]? \x96 \x84t\x93 nebo \x84p\x93, nebo nic<br>(print|pdf)? \x96 jedno z uveden\xFDch slov, nebo nic", // ai 2026-10
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2028
 "Allowed {xcat} values" => "Povolen\xE9 hodnoty {xcat}", // ai 2026-10
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2028
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Regul\xE1rn\xED v\xFDraz, kter\xE9mu mus\xED \xE8\xE1st URL {xcat} odpov\xEDdat cel\xE1 (^ ani \$ nejsou pot\xF8eba), jinak str\xE1nka odpov\xED 404. {xcat} je v\x9Ae za prvn\xEDm \x84-\x93 v prvn\xEDm adres\xE1\xF8i: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... M\xF9\x9Ee obsahovat cokoli krom\xEC \x84/\x93.<br>Proj\xEDt mus\xED i str\xE1nky bez {xcat} \x96 zakon\xE8ete vzor znakem ? nebo p\xF8idejte pr\xE1zdnou alternativu.<br><b>Pr\xE1zdn\xE9</b> \x96 jak\xE1koli hodnota bez \x84=\x93.<br><b>^\$</b> \x96 {xcat} se nepou\x9E\xEDv\xE1, jen str\xE1nky bez n\xECj.<br>P\xF8\xEDklady:<br>[a-z0-9-]* \x96 mal\xE1 p\xEDsmena, \xE8\xEDslice a poml\xE8ky, nebo nic<br>([0-9]+)? \x96 \xE8\xEDslo, nebo nic<br>(bioplyn|kompost)? \x96 jedno z uveden\xFDch slov, nebo nic", // ai 2026-10
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2029
 "Check the page path" => "Kontrolovat cestu str\xE1nky", // ai 2026-10
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2029
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Odpov\xECd\xECt 404, kdy\x9E n\xECkter\xE1 \xE8\xE1st cesty ({xseo1}, {xseo2}, ...) nen\xED zve\xF8ejn\xECn\xFD \xE8l\xE1nek, tak\x9Ee /cz/nesmysl/o-nas nezobraz\xED str\xE1nku o-nas. Odpov\xED 404, i kdy\x9E je \x84Str\xE1nka nenalezena\x93 nastaveno na \x84Ne\xF8e\x9Ait\x93.", // ai 2026-10
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2030
 "Page not Found (404)" => "Str\xE1nka nenalezena (404)",
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2030
 "Do not care" => "Ne\xF8e\x9Ait",
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2030
 "Send standard 404 page, when {xid} is empty" => "Poslat standardn\xED str\xE1nku 404, pokud je {xid} pr\xE1zdn\xE9",
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2030
 "Send code below" => "Poslat n\xED\x9Ee uveden\xFD k\xF3d",
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2030
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Pokud je vybr\xE1na prvn\xED volba \"Ne\xF8e\x9Ait\" (star\xE9 chov\xE1n\xED), mus\xEDte nevypln\xECn\xE9 {xid} testovat ve sv\xE9m sitemodulu sami",
 
-// include/slice.class.php, row 2020
+// include/slice.class.php, row 2031
 "HTML code for \"Page not Found\" (404)" => "HTML k\xF3d pro \"Str\xE1nka nenalezena\" (404)",
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2033
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Ano - pohledy v\x9Aech web\xEDk\xF9, kter\xE9 tento web pou\x9E\xEDv\xE1, funguj\xED jen uvnit\xF8 str\xE1nek a jin\xFDch \x9Aablon ({view:...}, {view.php?...}); jejich vlastn\xED adresy (view.php?vid=..., jsview.php?vid=...) nezobraz\xED nic a vr\xE1t\xED 404. Nejd\xF8\xEDv ov\xEC\xF8te, \x9Ee \x9E\xE1dn\xE1 str\xE1nka nena\xE8\xEDt\xE1 pohled jeho adresou (AJAX, l\xEDn\xE9 na\xE8\xEDt\xE1n\xED, include ve str\xE1nce .shtml) a \x9Ee \x9E\xE1dn\xFD RSS ani jin\xFD feed nen\xED pohled. Odm\xEDtnut\xE9 vol\xE1n\xED se zobraz\xED v Kontrole stavu.", // ai 2026-11
 
-// include/slice.class.php, row 2024
+// include/slice.class.php, row 2035
 "Publish in the app store" => "Zve\xF8ejnit v katalogu aplikac\xED", // ai 2026-10
 
-// include/slice.class.php, row 2024
+// include/slice.class.php, row 2035
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Jak\xE9koli AA pak m\xF9\x9Ee tento web nainstalovat i s web\xEDky a Zas\xEDl\xE1n\xEDm, kter\xE9 pou\x9E\xEDv\xE1 \x96 jejich \x9Aablony, pol\xED\xE8ka a pohledy, nikdy \xE8l\xE1nky. Skupiny hodnot jin\xFDch web\xEDk\xF9 mus\xED tak\xE9 pat\xF8it ke zve\xF8ejn\xECn\xE9mu webu.", // ai 2026-10
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2036
 "App description" => "Popis aplikace", // ai 2026-10
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2036
 "What the app does, for the list of the app store." => "Co aplikace d\xECl\xE1, pro seznam v katalogu aplikac\xED.", // ai 2026-10
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2037
 "App version" => "Verze aplikace", // ai 2026-10
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2037
 "Like 1.2.0." => "Nap\xF8\xEDklad 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2039
 "Published modules" => "Zve\xF8ejn\xECn\xE9 moduly", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2048
 "Page address (URL)" => "Adresa str\xE1nky (URL)", // ai 2026-10
 
-// include/slice.class.php, row 2038
+// include/slice.class.php, row 2049
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} je \xE8\xEDslo, {xflag} p\xEDsmena za n\xEDm, {xcat} v\x9Ae za prvn\xEDm \x84-\x93 \x96 v\x9Aechny t\xF8i jsou nepovinn\xE9. {xlang} lze vynechat, jsou-li nastaveny \x84Jazyky na webu\x93.<br>Nap\xF8\xEDklad /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-10
 
-// include/slice.class.php, row 2064
+// include/slice.class.php, row 2075
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Verze aplikace m\xE1 nejv\xFD\x9Ae 32 p\xEDsmen, \xE8\xEDslic a znak\xF9 . + - (nap\xF8. 1.2.0), popis nejv\xFD\x9Ae %1 znak\xF9.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8344,114 +8376,114 @@ return [
 // include/stringexpand.php, row 101
 "Usage example" => "P\xF8\xEDklad pou\x9Eit\xED",
 
-// include/stringexpand.php, row 941
+// include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Indik\xE1tor online stavu na Jabberu",
 
-// include/stringexpand.php, row 5535
+// include/stringexpand.php, row 5609
 "save changes" => "ulo\x9Eit zm\xECny",
 
-// include/stringexpand.php, row 5754
+// include/stringexpand.php, row 5828
 "No item ID" => "Chyb\xED ID \xE8l\xE1nku",
 
-// include/stringexpand.php, row 5761
+// include/stringexpand.php, row 5835
 "No transformations" => "\x8E\xE1dn\xE9 transformace",
 
-// include/stringexpand.php, row 5775
+// include/stringexpand.php, row 5849
 "No slice for item" => "Nenalezen web\xEDk pro \xE8l\xE1nek",
 
-// include/stringexpand.php, row 5776
+// include/stringexpand.php, row 5850
 "No current slice(s)" => "\x8E\xE1dn\xFD aktu\xE1ln\xED web\xEDk (web\xEDky)",
 
-// include/stringexpand.php, row 5777
+// include/stringexpand.php, row 5851
 "Item slice is not in list of allowed slices" => "Web\xEDk \xE8l\xE1nku nen\xED v seznamu povolen\xFDch web\xEDk\xF9",
 
-// include/stringexpand.php, row 5782
+// include/stringexpand.php, row 5856
 "No permit_anonymous_edit permission for the slice" => "Web\xEDk nem\xE1 pr\xE1vo permit_anonymous_edit",
 
-// include/stringexpand.php, row 6177
+// include/stringexpand.php, row 6251
 "No dictionaries specified for {dictionary}" => "Pro {dictionary} nejsou zad\xE1ny \x9E\xE1dn\xE9 slovn\xEDky",
 
-// include/stringexpand.php, row 6307
+// include/stringexpand.php, row 6381
 "No module for dictionary slice" => "Chyb\xED modul pro slovn\xEDkov\xFD web\xEDk",
 
-// include/stringexpand.php, row 8246
+// include/stringexpand.php, row 8347
 "version" => "verze",
 
-// include/stringexpand.php, row 8434
+// include/stringexpand.php, row 8540
 "show" => "zobrazit",
 
-// include/stringexpand.php, row 8435
+// include/stringexpand.php, row 8541
 "hide" => "skr\xFDt",
 
-// include/stringexpand.php, row 8436
+// include/stringexpand.php, row 8542
 "loading" => "na\xE8\xEDt\xE1m",
 
-// include/stringexpand.php, row 9599
+// include/stringexpand.php, row 9705
 "E-mail confirmed." => "E-mail potvrzen.",
 
-// include/stringexpand.php, row 9609
+// include/stringexpand.php, row 9715
 "E-mail unsubscribed" => "E-mail odhl\xE1\x9Aen",
 
-// include/stringexpand.php, row 10350
+// include/stringexpand.php, row 10466
 "Forgot your password? Fill in your email." => "Zapomn\xECli jste heslo? Vypl\xF2te sv\xF9j e-mail.",
 
-// include/stringexpand.php, row 10352
+// include/stringexpand.php, row 10468
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10370, 10374
+// include/stringexpand.php, row 10486, 10490
 "Unable to find user - please check if it has been misspelled." => "U\x9Eivatele se nepoda\xF8ilo naj\xEDt - zkontrolujte pros\xEDm p\xF8eklepy.",
 
-// include/stringexpand.php, row 10388
+// include/stringexpand.php, row 10504
 "Password link" => "Odkaz pro heslo",
 
-// include/stringexpand.php, row 10389
+// include/stringexpand.php, row 10505
 "Password change url parameter" => "URL parametr pro zm\xECnu hesla",
 
-// include/stringexpand.php, row 10401
+// include/stringexpand.php, row 10517
 "Password change" => "Zm\xECna hesla",
 
-// include/stringexpand.php, row 10402
+// include/stringexpand.php, row 10518
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Pro zm\xECnu hesla nav\x9Ativte pros\xEDm n\xE1sleduj\xEDc\xED adresu:<br>%1<br>Zm\xECna bude mo\x9En\xE1 po dobu dvou hodin - pot\xE9 platnost kl\xED\xE8e vypr\x9A\xED a budete muset po\x9E\xE1dat o nov\xFD.",
 
-// include/stringexpand.php, row 10411
+// include/stringexpand.php, row 10527
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "E-mail s kl\xED\xE8em pro zm\xECnu hesla byl pr\xE1v\xEC odesl\xE1n na e-mailovou adresu: %1",
 
-// include/stringexpand.php, row 10422, 10451
+// include/stringexpand.php, row 10538, 10567
 "Bad or expired key." => "Chybn\xFD nebo expirovan\xFD kl\xED\xE8.",
 
-// include/stringexpand.php, row 10427
+// include/stringexpand.php, row 10543
 "Fill in the new password" => "Vypl\xF2te nov\xE9 heslo",
 
-// include/stringexpand.php, row 10429
+// include/stringexpand.php, row 10545
 "New password" => "Nov\xE9 heslo",
 
-// include/stringexpand.php, row 10430
+// include/stringexpand.php, row 10546
 "Retype New Password" => "Zopakujte Nov\xE9 Heslo",
 
-// include/stringexpand.php, row 10454
+// include/stringexpand.php, row 10570
 "Passwords do not match - please try again." => "Hesla se neshoduj\xED - zkuste to pros\xEDm znovu.",
 
-// include/stringexpand.php, row 10457
+// include/stringexpand.php, row 10573
 "The password must be at least 6 characters long." => "Heslo mus\xED m\xEDt alespo\xF2 6 znak\xF9.",
 
-// include/stringexpand.php, row 10463
+// include/stringexpand.php, row 10579
 "Password changed." => "Heslo zm\xECn\xECno.",
 
-// include/stringexpand.php, row 10465
+// include/stringexpand.php, row 10581
 "An error occurred during password change - please contact: %1." => "P\xF8i zm\xECn\xEC hesla do\x9Alo k chyb\xEC - kontaktujte pros\xEDm: %1.",
 
-// include/stringexpand.php, row 11628, 11651
+// include/stringexpand.php, row 11744, 11767
 "Are you sure you want to permanently DELETE this record?" => "Chcete opravdu trvale SMAZAT tento z\xE1znam?",
 
-// include/stringexpand.php, row 11634, 11637, 11657, 11660
+// include/stringexpand.php, row 11750, 11753, 11773, 11776
 // src/Widget/RimWidget.php, row 270
 "edit" => "upravit",
 
-// include/stringexpand.php, row 11640, 11663
+// include/stringexpand.php, row 11756, 11779
 "back" => "zp\xECt",
 
-// include/stringexpand.php, row 11643, 11666
+// include/stringexpand.php, row 11759, 11782
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "p\xF8et\xE1hn\xECte soubory sem nebo klikn\xECte pro nahr\xE1n\xED",
 
@@ -8518,10 +8550,6 @@ return [
 // include/transformation.class.php, row 713
 "No translations specified." => "Nejsou zad\xE1ny \x9E\xE1dn\xE9 p\xF8eklady.",
 
-// include/transformation.class.php, row 772
-// src/Import/DetailPage.php, row 747, 1116
-"Unchanged" => "Nezm\xECn\xECno",
-
 // include/transformation.class.php, row 789
 "Each translation on new line, translations separated by colon : (escape character for colon is #:).<br>You can use also aliases in the translation. There is also special alias _#0, which contain matching text - following translation is perfectly OK:<br><code> Bio:&lt;img src=\"_#0.jpg\"&gt; ({publish_date....})</code><br>You can also use Regular Expressions - in such case the line would be \"<code>:regexp:<regular expression>:<output></code>\". You can use _#0 alias in <output>, which contains whole matching text.<br>Sometimes you want to remove specific value. In such case use <code>AA_NULL</code> text as translated text:<br> <code>Bio:AA_NULL</code><br>You may want also create more than one value from a value. Then separate the values by colon:<br> <code>Bio:Environment:Ecology</code> (\"Bio\" is replaced by two values). You can use any number of values here." => "Ka\x9Ed\xFD p\xF8eklad na nov\xE9m \xF8\xE1dku, p\xF8eklady odd\xEClen\xE9 dvojte\xE8kou : (escape znak pro dvojte\xE8ku je #:).<br>V p\xF8ekladu m\xF9\x9Eete pou\x9E\xEDt i aliasy. Existuje tak\xE9 speci\xE1ln\xED alias _#0, kter\xFD obsahuje nalezen\xFD text - n\xE1sleduj\xEDc\xED p\xF8eklad je tedy zcela v po\xF8\xE1dku:<br><code> Bio:&lt;img src=\"_#0.jpg\"&gt; ({publish_date....})</code><br>M\xF9\x9Eete pou\x9E\xEDt i regul\xE1rn\xED v\xFDrazy - v takov\xE9m p\xF8\xEDpad\xEC m\xE1 \xF8\xE1dek tvar \"<code>:regexp:<regular expression>:<output></code>\". V <output> m\xF9\x9Eete pou\x9E\xEDt alias _#0, kter\xFD obsahuje cel\xFD nalezen\xFD text.<br>N\xECkdy pot\xF8ebujete ur\xE8itou hodnotu odstranit. V takov\xE9m p\xF8\xEDpad\xEC pou\x9Eijte jako p\xF8eklad text <code>AA_NULL</code>:<br> <code>Bio:AA_NULL</code><br>Z jedn\xE9 hodnoty m\xF9\x9Eete tak\xE9 vytvo\xF8it v\xEDce hodnot. Hodnoty pak odd\xEClte dvojte\xE8kou:<br> <code>Bio:Environment:Ecology</code> (\"Bio\" se nahrad\xED dv\xECma hodnotami). Po\xE8et hodnot nen\xED omezen.",
 
@@ -8576,10 +8604,10 @@ return [
 // include/um_util.php, row 358
 "Can't change user" => "Nelze zm\xECnit data u\x9Eivatele",
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Zpr\xE1va aplikace",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Znovu p\xF8ihl\xE1sit",
 
 // include/validate.php, row 54
@@ -8695,6 +8723,7 @@ return [
 
 // include/widget.class.php, row 180
 // src/Central/FindingText.php, row 474
+// src/Widget/BranchingMarkup.php, row 37
 "name" => "n\xE1zev",
 
 // include/widget.class.php, row 181
@@ -10183,7 +10212,7 @@ return [
 // src/IO/Grabber/CSV.php, row 96
 // src/IO/Grabber/JsonLD.php, row 104
 // src/IO/Grabber/XML.php, row 110
-// src/Import/Source/CsvurlSource.php, row 61
+// src/Import/Source/CsvurlSource.php, row 54
 "URL of the file" => "URL souboru",
 
 // src/IO/Grabber/CSV.php, row 97
@@ -10191,7 +10220,7 @@ return [
 "use direct text instead of file" => "pou\x9E\xEDt p\xF8\xEDmo text m\xEDsto souboru",
 
 // src/IO/Grabber/CSV.php, row 98
-// src/Import/Source/CsvurlSource.php, row 74
+// src/Import/Source/CsvSettings.php, row 33
 "Delimiter of fields" => "Odd\xEClova\xE8 pol\xED\xE8ek",
 
 // src/IO/Grabber/CSV.php, row 101
@@ -10213,12 +10242,15 @@ return [
 "another character" => "jin\xFD znak", // ai 2026-12
 
 // src/IO/Grabber/CSV.php, row 109
+// src/Import/Source/CsvSettings.php, row 41
 "Enclosure" => "Uvozuj\xEDc\xED znak (enclosure)",
 
 // src/IO/Grabber/CSV.php, row 111
+// src/Import/Source/CsvSettings.php, row 41
 "double quote" => "dvojit\xE1 uvozovka", // ai 2026-12
 
 // src/IO/Grabber/CSV.php, row 111
+// src/Import/Source/CsvSettings.php, row 41
 "single quote" => "jednoduch\xE1 uvozovka", // ai 2026-12
 
 // src/IO/Grabber/CSV.php, row 113
@@ -10382,149 +10414,170 @@ return [
 // src/IO/OnPageChanger.php, row 55
 "No permission - no user is authenticated. Try to relogin, please." => "Bez pr\xE1v - \x9E\xE1dn\xFD u\x9Eivatel nen\xED p\xF8ihl\xE1\x9Aen. Zkuste se pros\xEDm znovu p\xF8ihl\xE1sit.",
 
-// src/Import/Definition.php, row 96
-// src/Import/DetailConfig.php, row 831
+// src/Import/Definition.php, row 106
+// src/Import/DetailConfig.php, row 850
 "Key fields" => "Kl\xED\xE8ov\xE1 pol\xED\xE8ka", // ai 2026-10
 
-// src/Import/Definition.php, row 97
-// src/Import/DetailConfig.php, row 833
+// src/Import/Definition.php, row 107
+// src/Import/DetailConfig.php, row 856
 "Store mode" => "Zp\xF9sob ulo\x9Een\xED", // ai 2026-10
 
-// src/Import/Definition.php, row 98
-// src/Import/DetailConfig.php, row 834
+// src/Import/Definition.php, row 108
+// src/Import/DetailConfig.php, row 859
 "Validation" => "Validace", // ai 2026-10
 
-// src/Import/Definition.php, row 99
-// src/Import/DetailConfig.php, row 835
+// src/Import/Definition.php, row 109
+// src/Import/DetailConfig.php, row 860
 "After a stream" => "Po skon\xE8en\xED proudu", // ai 2026-10
 
-// src/Import/Definition.php, row 101
+// src/Import/Definition.php, row 111
 "Enabled" => "Povoleno", // ai 2026-10
 
-// src/Import/Definition.php, row 102
+// src/Import/Definition.php, row 112
 "Mapping edited" => "Mapov\xE1n\xED upraveno ru\xE8n\xEC", // ai 2026-12
 
-// src/Import/Definition.php, row 103
-// src/Import/DetailConfig.php, row 832
+// src/Import/Definition.php, row 113
+// src/Import/DetailConfig.php, row 855
 "Key looks in" => "Kl\xED\xE8 hled\xE1 v", // ai 2026-12
 
-// src/Import/Definition.php, row 135
+// src/Import/Definition.php, row 114
+"Item id column" => "Sloupec s id \xE8l\xE1nku", // ai 2026-12
+
+// src/Import/Definition.php, row 115
+// src/Import/DetailConfig.php, row 857
+"Update mode" => "Zp\xF9sob aktualizace", // ai 2026-12
+
+// src/Import/Definition.php, row 116
+// src/Import/DetailConfig.php, row 858
+// src/Import/MappingEditor.php, row 912, 929
+"Silently" => "Ti\x9Ae", // ai 2026-12
+
+// src/Import/Definition.php, row 117
+"Waiting file" => "\xC8ekaj\xEDc\xED soubor", // ai 2026-12
+
+// src/Import/Definition.php, row 149
 "The slice has no import yet." => "Web\xEDk zat\xEDm nem\xE1 \x9E\xE1dn\xFD import.", // ai 2026-10
 
-// src/Import/Definition.php, row 141, 171
+// src/Import/Definition.php, row 155, 185
 "Where the data come from" => "Zdroj dat", // ai 2026-12
 
-// src/Import/Definition.php, row 141, 173
-// src/Import/DetailPage.php, row 732, 740
+// src/Import/Definition.php, row 155, 187
+// src/Import/DetailPage.php, row 910, 918
 "Runs" => "B\xEChy", // ai 2026-10
 
-// src/Import/Definition.php, row 141, 174
+// src/Import/Definition.php, row 155, 188
 "Starts" => "Spou\x9At\xECn\xED", // ai 2026-12
 
-// src/Import/Definition.php, row 170
+// src/Import/Definition.php, row 184
 "into the slice %1" => "do web\xEDku %1", // ai 2026-12
 
-// src/Import/Definition.php, row 198
+// src/Import/Definition.php, row 212
 "When a file is uploaded" => "P\xF8i nahr\xE1n\xED souboru", // ai 2026-12
 
-// src/Import/Definition.php, row 200
-// src/Import/DetailPage.php, row 625
+// src/Import/Definition.php, row 214
+// src/Import/DetailPage.php, row 801
 "Upload a file" => "Nahr\xE1t soubor", // ai 2026-12
 
-// src/Import/Definition.php, row 211
-// src/Import/DetailConfig.php, row 374
-// src/Import/DetailPage.php, row 602
+// src/Import/Definition.php, row 225
+// src/Import/DetailConfig.php, row 375
+// src/Import/DetailPage.php, row 778
 "This source is not available." => "Tento zdroj nen\xED k dispozici.", // ai 2026-12
 
-// src/Import/Definition.php, row 214
+// src/Import/Definition.php, row 228
 "you upload the file; each upload is imported" => "soubor nahr\xE1v\xE1te vy; ka\x9Ed\xE9 nahr\xE1n\xED se naimportuje", // ai 2026-12
 
-// src/Import/Definition.php, row 214
+// src/Import/Definition.php, row 228
 "read again at every run" => "p\xF8i ka\x9Ed\xE9m b\xEChu se \xE8te znovu", // ai 2026-12
 
-// src/Import/Definition.php, row 222
+// src/Import/Definition.php, row 236
 "Resolve it in the detail" => "Vy\xF8e\x9Ait v detailu", // ai 2026-12
 
-// src/Import/Definition.php, row 421
+// src/Import/Definition.php, row 435
 "Runs only by hand." => "Spou\x9At\xED se jen ru\xE8n\xEC.", // ai 2026-10
 
-// src/Import/Definition.php, row 424
+// src/Import/Definition.php, row 438
 "Not planned - no task starts it" => "Nepl\xE1nov\xE1no \x96 \x9E\xE1dn\xE1 \xFAloha ho nespou\x9At\xED", // ai 2026-10
 
-// src/Import/Definition.php, row 496
+// src/Import/Definition.php, row 518
 "Change the source in the import detail." => "Zdroj zm\xEC\xF2te v detailu importu.", // ai 2026-10
 
-// src/Import/Definition.php, row 504
-// src/Import/DetailPage.php, row 1012
+// src/Import/Definition.php, row 526
+// src/Import/DetailPage.php, row 1208
 "Imports cannot run here: their database tables (object_text, toexecute) do not support transactions (InnoDB)." => "Importy zde nemohou b\xEC\x9Eet: jejich datab\xE1zov\xE9 tabulky (object_text, toexecute) nepodporuj\xED transakce (InnoDB).", // ai 2026-10
 
-// src/Import/Definition.php, row 513
+// src/Import/Definition.php, row 536
 "The mapping of the import is not valid." => "Mapov\xE1n\xED importu nen\xED platn\xE9.", // ai 2026-10
 
-// src/Import/Definition.php, row 530
+// src/Import/Definition.php, row 553
 "The import needs a name." => "Import pot\xF8ebuje jm\xE9no.", // ai 2026-12
 
-// src/Import/Definition.php, row 534
+// src/Import/Definition.php, row 557
 "The name of an import may not contain an emoji or another character outside the basic set." => "Jm\xE9no importu nesm\xED obsahovat emoji ani jin\xFD znak mimo z\xE1kladn\xED sadu.", // ai 2026-12
 
-// src/Import/Definition.php, row 538
+// src/Import/Definition.php, row 561
 "The name of an import may not contain a colon (:) or look like an id." => "Jm\xE9no importu nesm\xED obsahovat dvojte\xE8ku (:) ani vypadat jako id.", // ai 2026-12
 
-// src/Import/Definition.php, row 541
+// src/Import/Definition.php, row 564
 "Another import of the slice has this name." => "Toto jm\xE9no u\x9E m\xE1 jin\xFD import tohoto web\xEDku.", // ai 2026-12
 
-// src/Import/Definition.php, row 556
+// src/Import/Definition.php, row 579
 "The import source refused these settings: %1" => "Zdroj importu odm\xEDtl tato nastaven\xED: %1", // ai 2026-10
 
-// src/Import/Definition.php, row 556
+// src/Import/Definition.php, row 579
 "The setting \"%1\" of the import source is not valid: %2" => "Nastaven\xED \x84%1\x93 zdroje importu nen\xED platn\xE9: %2", // ai 2026-11
 
-// src/Import/Definition.php, row 559
+// src/Import/Definition.php, row 582
 "Only a user who manages the feeding of the slice may change its imports." => "Importy web\xEDku sm\xED m\xECnit jen u\x9Eivatel, kter\xFD spravuje v\xFDm\xECnu zpr\xE1v web\xEDku.", // ai 2026-10
 
-// src/Import/Definition.php, row 560
+// src/Import/Definition.php, row 583
 "This import uses API keys, so only a superadmin may change or delete it." => "Tento import pou\x9E\xEDv\xE1 API kl\xED\xE8e, proto ho sm\xED m\xECnit nebo mazat jen superadmin.", // ai 2026-10
 
-// src/Import/Definition.php, row 561
+// src/Import/Definition.php, row 584
 "Only a superadmin may add or change an import from this source." => "Import z tohoto zdroje sm\xED p\xF8idat nebo zm\xECnit jen superadmin.", // ai 2026-12
 
-// src/Import/Definition.php, row 562
+// src/Import/Definition.php, row 585
+"The mapping has an expression (a validation and a filter are expressions too). Only a user who manages the feeding of the slice may write expressions or change an import whose mapping has them." => "Mapov\xE1n\xED obsahuje v\xFDraz (validace i filtr jsou tak\xE9 v\xFDrazy). Ps\xE1t v\xFDrazy a m\xECnit import, jeho\x9E mapov\xE1n\xED je obsahuje, sm\xED jen u\x9Eivatel, kter\xFD spravuje v\xFDm\xECnu zpr\xE1v web\xEDku.", // ai 2026-12
+
+// src/Import/Definition.php, row 586
+"The mapping imports the passwords of readers. Only a user who manages the feeding of the slice may change or run such an import." => "Mapov\xE1n\xED importuje hesla \xE8ten\xE1\xF8\xF9. Takov\xFD import sm\xED m\xECnit nebo spou\x9At\xECt jen u\x9Eivatel, kter\xFD spravuje v\xFDm\xECnu zpr\xE1v web\xEDku.", // ai 2026-12
+
+// src/Import/Definition.php, row 587
 "The import was not saved - it is not an import of this slice." => "Import nebyl ulo\x9Een \x96 nejde o import tohoto web\xEDku.", // ai 2026-10
 
-// src/Import/Definition.php, row 563
-// src/Import/DetailPage.php, row 1013
+// src/Import/Definition.php, row 588
+// src/Import/DetailPage.php, row 1209
 "The import source is not available." => "Zdroj importu nen\xED k dispozici.", // ai 2026-10
 
-// src/Import/Definition.php, row 564
+// src/Import/Definition.php, row 589
 "The import source did not give its mapping." => "Zdroj importu neposkytl sv\xE9 mapov\xE1n\xED.", // ai 2026-10
 
-// src/Import/Definition.php, row 565
+// src/Import/Definition.php, row 590
 "The mapping of this import is set on this tab; its source gives none to reset it from." => "Mapov\xE1n\xED tohoto importu se nastavuje na t\xE9to z\xE1lo\x9Ece; zdroj \x9E\xE1dn\xE9 ned\xE1v\xE1, tak\x9Ee ho ze zdroje obnovit nelze.", // ai 2026-12
 
-// src/Import/Definition.php, row 566
+// src/Import/Definition.php, row 591
 "The mapping of the import does not fit the slice." => "Mapov\xE1n\xED importu neodpov\xEDd\xE1 web\xEDku.", // ai 2026-10
 
-// src/Import/Definition.php, row 567
-// src/Import/DetailPage.php, row 1015
+// src/Import/Definition.php, row 592
+// src/Import/DetailPage.php, row 1211
 "A setting of the import source is not valid." => "Nastaven\xED zdroje importu nen\xED platn\xE9.", // ai 2026-10
 
-// src/Import/Definition.php, row 567
+// src/Import/Definition.php, row 592
 "The setting \"%1\" of the import source is not valid." => "Nastaven\xED \x84%1\x93 zdroje importu nen\xED platn\xE9.", // ai 2026-10
 
-// src/Import/Definition.php, row 568
-// src/Import/DetailPage.php, row 1016
+// src/Import/Definition.php, row 593
+// src/Import/DetailPage.php, row 1212
 "The settings name a slice whose feeding you do not manage." => "Nastaven\xED uv\xE1d\xECj\xED web\xEDk, jeho\x9E v\xFDm\xECnu zpr\xE1v nespravujete.", // ai 2026-10
 
-// src/Import/Definition.php, row 568
+// src/Import/Definition.php, row 593
 "The setting \"%1\" names a slice whose feeding you do not manage." => "Nastaven\xED \x84%1\x93 uv\xE1d\xED web\xEDk, jeho\x9E v\xFDm\xECnu zpr\xE1v nespravujete.", // ai 2026-10
 
-// src/Import/Definition.php, row 569
+// src/Import/Definition.php, row 594
 "The settings of the import changed meanwhile. Reload the page and set them again." => "Nastaven\xED importu se mezit\xEDm zm\xECnila. Na\xE8t\xECte str\xE1nku znovu a nastavte je znovu.", // ai 2026-10
 
-// src/Import/Definition.php, row 570
+// src/Import/Definition.php, row 595
 "The stored mapping of the import cannot be read. Reset it on the tab Mapping to fields." => "Ulo\x9Een\xE9 mapov\xE1n\xED importu nelze p\xF8e\xE8\xEDst. Obnovte ho na z\xE1lo\x9Ece \x84Mapov\xE1n\xED na pol\xED\xE8ka\x93.", // ai 2026-12
 
-// src/Import/Definition.php, row 572
+// src/Import/Definition.php, row 597
 "The import source refused these settings." => "Zdroj importu tato nastaven\xED odm\xEDtl.", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 33
@@ -10588,7 +10641,7 @@ return [
 "Renamed at the source" => "U zdroje p\xF8ejmenov\xE1no", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141, 170
-// src/Import/DetailPage.php, row 805, 1614, 1636
+// src/Import/DetailPage.php, row 984, 1896, 1992
 "Stream" => "Proud", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 141
@@ -10604,13 +10657,9 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Z\xE1znamy na t\xE9to str\xE1nce, kter\xE9 nelze p\xF8idat ani aktualizovat (%1): %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 609
-// src/Import/MappingEditor.php, row 501
+// src/Import/DetailConfig.php, row 614
+// src/Import/MappingEditor.php, row 592, 922
 "Key" => "Kl\xED\xE8", // ai 2026-10
-
-// src/Import/DetailCatalog.php, row 170
-// src/Import/DetailPage.php, row 747, 1116
-"Updated" => "Aktualizov\xE1no", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
 "%1 of %2 entries on this page" => "%1 z %2 z\xE1znam\xF9 na t\xE9to str\xE1nce", // ai 2026-11
@@ -10639,1289 +10688,1448 @@ return [
 // src/Import/DetailConfig.php, row 114
 "A row takes its value from a column of the source, but names no column." => "\xD8\xE1dek bere hodnotu ze sloupce zdroje, ale \x9E\xE1dn\xFD sloupec neuv\xE1d\xED.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 115
+// src/Import/DetailConfig.php, row 116
 "The mapping is too long to be stored. Shorten its longest texts or expressions." => "Mapov\xE1n\xED je p\xF8\xEDli\x9A dlouh\xE9 na ulo\x9Een\xED. Zkra\x9Dte jeho nejdel\x9A\xED texty nebo v\xFDrazy.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 116
+// src/Import/DetailConfig.php, row 117
 "%1 is not valid UTF-8 text, so nothing was saved. Type it again." => "%1 nen\xED platn\xFD text v UTF-8, proto se nic neulo\x9Eilo. Zadejte text znovu.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 117
+// src/Import/DetailConfig.php, row 118
 "%1 holds a character the database may not store, such as an emoji, so nothing was saved. Remove it." => "%1 obsahuje znak, kter\xFD datab\xE1ze nemus\xED um\xECt ulo\x9Eit (t\xF8eba emoji), proto se nic neulo\x9Eilo. Odstra\xF2te ho.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 126
+// src/Import/DetailConfig.php, row 127
 "The filter" => "Filtr", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 127
+// src/Import/DetailConfig.php, row 128
 "The expression after a stream" => "V\xFDraz po importu proudu", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 128
+// src/Import/DetailConfig.php, row 129
 "A check before storing" => "Kontrola p\xF8ed ulo\x9Een\xEDm", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 129
+// src/Import/DetailConfig.php, row 130
 "A value of field %1" => "Hodnota pol\xED\xE8ka %1", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 284
+// src/Import/DetailConfig.php, row 285
 "The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped: new settings of the source change it again." => "Mapov\xE1n\xED u\x9E odpov\xEDd\xE1 tomu, co d\xE1v\xE1 zdroj, proto se jen zru\x9Ailo jeho ozna\xE8en\xED jako ru\xE8n\xEC upraven\xE9ho: nov\xE9 nastaven\xED zdroje ho op\xECt zm\xECn\xED.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 285
+// src/Import/DetailConfig.php, row 286
 "The mapping already is as the source gives it, so only its mark of a mapping edited by hand is dropped." => "Mapov\xE1n\xED u\x9E odpov\xEDd\xE1 tomu, co d\xE1v\xE1 zdroj, proto se jen zru\x9Ailo jeho ozna\xE8en\xED jako ru\xE8n\xEC upraven\xE9ho.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 286
+// src/Import/DetailConfig.php, row 287
 "The mapping is empty again: set on this tab what fills the fields and which of them are the key." => "Mapov\xE1n\xED je znovu pr\xE1zdn\xE9: na t\xE9to z\xE1lo\x9Ece nastavte, \xE8\xEDm se pln\xED pol\xED\xE8ka a kter\xE1 z nich tvo\xF8\xED kl\xED\xE8.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 287
+// src/Import/DetailConfig.php, row 288
 "The mapping is set again from the source. The next run reads the whole source again." => "Mapov\xE1n\xED bylo znovu nastaveno ze zdroje. P\xF8\xED\x9At\xED b\xECh znovu na\xE8te cel\xFD zdroj.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 289
+// src/Import/DetailConfig.php, row 290
 "The mapping is the same as the source gives - nothing changed." => "Mapov\xE1n\xED je stejn\xE9, jak\xE9 d\xE1v\xE1 zdroj \x96 nic se nezm\xECnilo.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 290, 291
+// src/Import/DetailConfig.php, row 291, 292
 "The mapping was not reset:" => "Mapov\xE1n\xED nebylo obnoveno:", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 293
+// src/Import/DetailConfig.php, row 294
 "The mapping is saved. The next run reads the whole source again." => "Mapov\xE1n\xED bylo ulo\x9Eeno. P\xF8\xED\x9At\xED b\xECh znovu na\xE8te cel\xFD zdroj.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 294
+// src/Import/DetailConfig.php, row 295
 "The mapping is saved. New settings of the source no longer change it. The next run reads the whole source again." => "Mapov\xE1n\xED bylo ulo\x9Eeno. Nov\xE9 nastaven\xED zdroje ho u\x9E nezm\xECn\xED. P\xF8\xED\x9At\xED b\xECh znovu na\xE8te cel\xFD zdroj.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 295
+// src/Import/DetailConfig.php, row 296
 "The mapping is the same as stored - nothing changed." => "Mapov\xE1n\xED je stejn\xE9 jako ulo\x9Een\xE9 \x96 nic se nezm\xECnilo.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 299
+// src/Import/DetailConfig.php, row 300
 "The settings are saved; the mapping edited by hand stays as it is." => "Nastaven\xED bylo ulo\x9Eeno; ru\xE8n\xEC upraven\xE9 mapov\xE1n\xED z\xF9st\xE1v\xE1 beze zm\xECny.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 300
+// src/Import/DetailConfig.php, row 301
 // src/Isds/Registry/Page.php, row 325
 "The settings are saved." => "Nastaven\xED bylo ulo\x9Eeno.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 301
+// src/Import/DetailConfig.php, row 302
 "The source is changed and the mapping is empty: set it on the tab Mapping to fields." => "Zdroj byl zm\xECn\xECn a mapov\xE1n\xED je pr\xE1zdn\xE9: nastavte ho na z\xE1lo\x9Ece \x84Mapov\xE1n\xED na pol\xED\xE8ka\x93.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 302
+// src/Import/DetailConfig.php, row 303
 "The settings are saved and the mapping is set again from the source." => "Nastaven\xED bylo ulo\x9Eeno a mapov\xE1n\xED bylo znovu nastaveno ze zdroje.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 304
+// src/Import/DetailConfig.php, row 305
 "The run that was open is ended." => "Otev\xF8en\xFD b\xECh byl ukon\xE8en.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 305
+// src/Import/DetailConfig.php, row 306
 "The next run reads the whole source again." => "P\xF8\xED\x9At\xED b\xECh p\xF8e\xE8te cel\xFD zdroj znovu.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 306
+// src/Import/DetailConfig.php, row 307
 "The settings are the same as stored - nothing changed." => "Nastaven\xED jsou stejn\xE1 jako ulo\x9Een\xE1 \x96 nic se nezm\xECnilo.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 307
+// src/Import/DetailConfig.php, row 308
 // src/Isds/Registry/Page.php, row 326
 "The settings were not saved:" => "Nastaven\xED nebyla ulo\x9Eena:", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 309
+// src/Import/DetailConfig.php, row 310
 "Choose a source." => "Zvolte zdroj.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 310
+// src/Import/DetailConfig.php, row 311
 "The name is saved." => "Jm\xE9no bylo ulo\x9Eeno.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 311
+// src/Import/DetailConfig.php, row 312
 "A planned task of the slice calls the import by its old name \"%1\" and no longer starts it. Put the new name into the task, or give the import its old name back." => "Napl\xE1novan\xE1 \xFAloha web\xEDku vol\xE1 import star\xFDm jm\xE9nem \x84%1\x93, a proto ho u\x9E nespou\x9At\xED. Zadejte do \xFAlohy nov\xE9 jm\xE9no, nebo importu vra\x9Dte star\xE9 jm\xE9no.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 312
+// src/Import/DetailConfig.php, row 313
 "The name is the same as stored - nothing changed." => "Jm\xE9no je stejn\xE9 jako ulo\x9Een\xE9 \x96 nic se nezm\xECnilo.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 313
+// src/Import/DetailConfig.php, row 314
 "Planned starts are switched on." => "Pl\xE1novan\xE9 spou\x9At\xECn\xED je zapnuto.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 313
+// src/Import/DetailConfig.php, row 314
 "Planned starts are switched off. By hand the import starts as before." => "Pl\xE1novan\xE9 spou\x9At\xECn\xED je vypnuto. Ru\xE8n\xEC se import spou\x9At\xED jako dosud.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 314
+// src/Import/DetailConfig.php, row 315
 "The import was not saved: it changed meanwhile. The page shows it as it is now - set it again." => "Import nebyl ulo\x9Een: mezit\xEDm se zm\xECnil. Str\xE1nka ho ukazuje v nyn\xECj\x9A\xEDm stavu - nastavte ho znovu.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 315
+// src/Import/DetailConfig.php, row 316
 "The import was not saved:" => "Import nebyl ulo\x9Een:", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 326
+// src/Import/DetailConfig.php, row 327
 "The form did not say which mapping it was made from, so nothing was saved. Check it and save again." => "Formul\xE1\xF8 neuvedl, ze kter\xE9ho mapov\xE1n\xED vznikl, tak\x9Ee se nic neulo\x9Eilo. Zkontrolujte ho a ulo\x9Ete znovu.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 327
+// src/Import/DetailConfig.php, row 328
 "The mapping was changed meanwhile, so it was not saved. The form shows what you sent; where it differs from what is saved now, the saved value is shown under it. Check them and save again." => "Mapov\xE1n\xED se mezit\xEDm zm\xECnilo, a proto nebylo ulo\x9Eeno. Formul\xE1\xF8 ukazuje, co jste odeslali; kde se to li\x9A\xED od nyn\xED ulo\x9Een\xE9ho, je pod t\xEDm uvedena ulo\x9Een\xE1 hodnota. Zkontrolujte je a ulo\x9Ete znovu.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 328, 329
+// src/Import/DetailConfig.php, row 329, 330
 "The mapping was not saved:" => "Mapov\xE1n\xED nebylo ulo\x9Eeno:", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 328
+// src/Import/DetailConfig.php, row 329
 "The form keeps what you sent." => "Formul\xE1\xF8 zachov\xE1v\xE1, co jste odeslali.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 345
+// src/Import/DetailConfig.php, row 346
 "Planned starts still run with the stored settings; to run the import by hand, change them on the tab %1." => "Napl\xE1novan\xE1 spu\x9At\xECn\xED b\xEC\x9E\xED d\xE1l s ulo\x9Een\xFDm nastaven\xEDm; chcete-li import spustit ru\xE8n\xEC, zm\xEC\xF2te nastaven\xED na z\xE1lo\x9Ece %1.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 347
+// src/Import/DetailConfig.php, row 348
 "Change the settings or the source on the tab %1." => "Nastaven\xED nebo zdroj zm\xEC\xF2te na z\xE1lo\x9Ece %1.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 365
+// src/Import/DetailConfig.php, row 366
 "Where the import takes the data from" => "Odkud import bere data", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 379, 392
+// src/Import/DetailConfig.php, row 384, 397
 "Kind of source" => "Druh zdroje", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 383
+// src/Import/DetailConfig.php, row 388
 "(current)" => "(aktu\xE1ln\xED)", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 392
+// src/Import/DetailConfig.php, row 397
 "Change the kind of source" => "Zm\xECnit druh zdroje", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 395
+// src/Import/DetailConfig.php, row 400
 "Show its settings" => "Zobrazit jeho nastaven\xED", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 396
+// src/Import/DetailConfig.php, row 401
 "Keep the current source" => "Ponechat aktu\xE1ln\xED zdroj", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 405
+// src/Import/DetailConfig.php, row 410
 "This source is not available, so its settings cannot be shown. Choose another kind of source above." => "Tento zdroj nen\xED k dispozici, proto nelze zobrazit jeho nastaven\xED. Zvolte v\xFD\x9Ae jin\xFD druh zdroje.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 413
+// src/Import/DetailConfig.php, row 418
 "The stored settings cannot be read; saving the form stores them again." => "Ulo\x9Een\xE1 nastaven\xED nelze p\xF8e\xE8\xEDst; ulo\x9Een\xEDm formul\xE1\xF8e se ulo\x9E\xED znovu.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 418
+// src/Import/DetailConfig.php, row 423
 "The source did not describe its settings, so they cannot be changed now." => "Zdroj sv\xE1 nastaven\xED nepopsal, tak\x9Ee je te\xEF nelze zm\xECnit.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 431
+// src/Import/DetailConfig.php, row 436
 "You are changing the source from %1 to %2. Saving empties the mapping: the new source gives none, it is set on the tab Mapping to fields." => "M\xECn\xEDte zdroj z %1 na %2. Ulo\x9Een\xEDm se mapov\xE1n\xED vypr\xE1zdn\xED: nov\xFD zdroj \x9E\xE1dn\xE9 ned\xE1v\xE1, nastavuje se na z\xE1lo\x9Ece \x84Mapov\xE1n\xED na pol\xED\xE8ka\x93.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 431
+// src/Import/DetailConfig.php, row 436
 "You are changing the source from %1 to %2." => "M\xECn\xEDte zdroj z %1 na %2.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 432
+// src/Import/DetailConfig.php, row 437
 "Change the source? The mapping is emptied." => "Zm\xECnit zdroj? Mapov\xE1n\xED se vypr\xE1zdn\xED.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 433, 437
+// src/Import/DetailConfig.php, row 438, 442
 "Change the source and save" => "Zm\xECnit zdroj a ulo\x9Eit", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 435
+// src/Import/DetailConfig.php, row 440
 "You are changing the source from %1 to %2. Saving takes the mapping from the new source." => "M\xECn\xEDte zdroj z %1 na %2. Ulo\x9Een\xEDm se mapov\xE1n\xED p\xF8evezme z nov\xE9ho zdroje.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 436
+// src/Import/DetailConfig.php, row 441
 "Change the source? The mapping comes from the new source." => "Zm\xECnit zdroj? Mapov\xE1n\xED se p\xF8evezme z nov\xE9ho zdroje.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 441, 445, 449
+// src/Import/DetailConfig.php, row 446, 450, 454
 // src/Isds/Registry/Page.php, row 617
 "Save the settings" => "Ulo\x9Eit nastaven\xED", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 443
+// src/Import/DetailConfig.php, row 448
 "The mapping was edited by hand, so the settings no longer change it - they are used for the mapping only by \"Reset mapping from the source\"." => "Mapov\xE1n\xED bylo upraveno ru\xE8n\xEC, tak\x9Ee ho nastaven\xED u\x9E nem\xECn\xED - pro mapov\xE1n\xED je pou\x9Eije jen tla\xE8\xEDtko \x84Obnovit mapov\xE1n\xED ze zdroje\x93.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 447
+// src/Import/DetailConfig.php, row 452
 "Changed settings set the mapping again from the source." => "Zm\xECn\xECn\xE9 nastaven\xED znovu nastav\xED mapov\xE1n\xED ze zdroje.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 452
+// src/Import/DetailConfig.php, row 457
 "A run of the import is open now: saving changed settings ends it." => "Pr\xE1v\xEC je otev\xF8en\xFD b\xECh importu: ulo\x9Een\xED zm\xECn\xECn\xE9ho nastaven\xED ho ukon\xE8\xED.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 453
+// src/Import/DetailConfig.php, row 458
 "Save the settings?" => "Ulo\x9Eit nastaven\xED?", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 453
+// src/Import/DetailConfig.php, row 458
 "A run of the import is open now: if the settings changed, it ends." => "Pr\xE1v\xEC je otev\xF8en\xFD b\xECh importu: pokud se nastaven\xED zm\xECnilo, ukon\xE8\xED se.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 456
+// src/Import/DetailConfig.php, row 461
 "After a save of changed settings the next run reads the whole source again." => "Po ulo\x9Een\xED zm\xECn\xECn\xE9ho nastaven\xED p\xF8e\xE8te p\xF8\xED\x9At\xED b\xECh cel\xFD zdroj znovu.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 459
+// src/Import/DetailConfig.php, row 464
 "What the last check read of the catalog of the source is dropped too, until the next check." => "Zahod\xED se i obsah katalogu zdroje na\xE8ten\xFD posledn\xED kontrolou \x96 a\x9E do p\xF8\xED\x9At\xED kontroly.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 543
+// src/Import/DetailConfig.php, row 548
 // src/Optimize/CheckImports.php, row 225
 "Switch planned starts off" => "Vypnout pl\xE1novan\xE9 spou\x9At\xECn\xED", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 543
+// src/Import/DetailConfig.php, row 548
 "Switch planned starts on" => "Zapnout pl\xE1novan\xE9 spou\x9At\xECn\xED", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 545
+// src/Import/DetailConfig.php, row 550
 "Planned tasks then stop starting the import; by hand it starts as before." => "Napl\xE1novan\xE9 \xFAlohy pak import p\xF8estanou spou\x9At\xECt; ru\xE8n\xEC se spou\x9At\xED jako dosud.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 545
+// src/Import/DetailConfig.php, row 550
 "Planned tasks then start the import again." => "Napl\xE1novan\xE9 \xFAlohy pak import zase za\xE8nou spou\x9At\xECt.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 557
+// src/Import/DetailConfig.php, row 562
 "The source has no settings." => "Zdroj nem\xE1 \x9E\xE1dn\xE1 nastaven\xED.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 600
-"Access keys" => "P\xF8\xEDstupov\xE9 kl\xED\xE8e", // ai 2026-12
+// src/Import/DetailConfig.php, row 605
+"Access keys" => "API kl\xED\xE8e", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 602
+// src/Import/DetailConfig.php, row 607
 "The source did not say which keys it needs." => "Zdroj neuvedl, kter\xE9 kl\xED\xE8e pot\xF8ebuje.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 609
+// src/Import/DetailConfig.php, row 614
 // src/Widget/Widget.php, row 871
 "Hint" => "N\xE1pov\xECda",
 
-// src/Import/DetailConfig.php, row 615
+// src/Import/DetailConfig.php, row 620
 "Key is set" => "Kl\xED\xE8 je nastaven", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 616
+// src/Import/DetailConfig.php, row 621
 "Key is damaged" => "Kl\xED\xE8 je po\x9Akozen\xFD", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 617
+// src/Import/DetailConfig.php, row 622
 "Key is missing" => "Kl\xED\xE8 chyb\xED", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 623
+// src/Import/DetailConfig.php, row 628
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "Kl\xED\xE8e nastavuje spr\xE1vce serveru v config.php, nikdy zde. Bez kl\xED\xE8e zdroj sel\x9Ee, kdy\x9E ho pot\xF8ebuje; po\x9Akozen\xFD kl\xED\xE8 obsahuje zalomen\xED \xF8\xE1dku a nikdy se neode\x9Ale.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 645
+// src/Import/DetailConfig.php, row 650
 "define one of %1 in config.php" => "definujte jednu z %1 v config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 684
+// src/Import/DetailConfig.php, row 689
 "The mapping was edited by hand." => "Mapov\xE1n\xED bylo upraveno ru\xE8n\xEC.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 684
+// src/Import/DetailConfig.php, row 689
 "The mapping is as the source gives it." => "Mapov\xE1n\xED je takov\xE9, jak\xE9 ho d\xE1v\xE1 zdroj.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 685
+// src/Import/DetailConfig.php, row 690
 "The mapping was edited by hand, so new settings of the source no longer change it." => "Mapov\xE1n\xED bylo upraveno ru\xE8n\xEC, tak\x9Ee ho nov\xE1 nastaven\xED zdroje u\x9E nem\xECn\xED.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 686
+// src/Import/DetailConfig.php, row 691
 "The mapping is as the source gives it for the stored settings." => "Mapov\xE1n\xED odpov\xEDd\xE1 tomu, co zdroj d\xE1v\xE1 pro ulo\x9Een\xE9 nastaven\xED.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 699
+// src/Import/DetailConfig.php, row 704
 "Columns of the source" => "Sloupce zdroje", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 700, 716
+// src/Import/DetailConfig.php, row 705, 715, 725
 "What the import fills the fields of the slice with" => "\xC8\xEDm import pln\xED pol\xED\xE8ka web\xEDku", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 706
+// src/Import/DetailConfig.php, row 711
 "The mapping of the import cannot be read. Reset it and set it again." => "Mapov\xE1n\xED importu nelze p\xF8e\xE8\xEDst. Obnovte ho a nastavte znovu.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 706
+// src/Import/DetailConfig.php, row 711
 "The mapping of the import cannot be read. Reset it from the source." => "Mapov\xE1n\xED importu nelze p\xF8e\xE8\xEDst. Obnovte ho ze zdroje.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 711
-// src/Import/MappingEditor.php, row 546
+// src/Import/DetailConfig.php, row 720
+// src/Import/MappingEditor.php, row 638
 "Reset mapping from the source" => "Obnovit mapov\xE1n\xED ze zdroje", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 713
+// src/Import/DetailConfig.php, row 722
 "Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "Obnovit mapov\xE1n\xED? Nelze ho p\xF8e\xE8\xEDst, proto za\xE8ne pr\xE1zdn\xE9 a nastav\xEDte ho znovu na t\xE9to z\xE1lo\x9Ece.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 713
+// src/Import/DetailConfig.php, row 722
 "Reset the mapping" => "Obnovit mapov\xE1n\xED", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 731
 "Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "Obnovit mapov\xE1n\xED ze zdroje? V\x9Ae, co je nastaveno na t\xE9to z\xE1lo\x9Ece - \xF8\xE1dky, kl\xED\xE8, co se stane s \xE8l\xE1nkem, kter\xFD u\x9E ve web\xEDku je, filtr a kontroly - se nahrad\xED t\xEDm, co d\xE1v\xE1 zdroj.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 728
+// src/Import/DetailConfig.php, row 737
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Tla\xE8\xEDtko \x84Obnovit mapov\xE1n\xED ze zdroje\x93 nahrad\xED v\x9Ae, co je nastaveno na t\xE9to z\xE1lo\x9Ece - \xF8\xE1dky, kl\xED\xE8, co se stane s \xE8l\xE1nkem, kter\xFD u\x9E ve web\xEDku je, filtr a kontroly - t\xEDm, co zdroj d\xE1v\xE1 pro ulo\x9Een\xE9 nastaven\xED. Po nov\xE9m mapov\xE1n\xED p\xF8e\xE8te p\xF8\xED\x9At\xED b\xECh cel\xFD zdroj znovu. Ulo\x9Een\xED i obnoven\xED se odm\xEDtne, dokud je b\xECh otev\xF8en\xFD, zastavil se na chyb\xEC nebo se je\x9At\xEC dokon\xE8uje.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 729
+// src/Import/DetailConfig.php, row 738
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Tla\xE8\xEDtko \x84Obnovit mapov\xE1n\xED ze zdroje\x93 nahrad\xED v\x9Ae, co je nastaveno na t\xE9to z\xE1lo\x9Ece - \xF8\xE1dky, kl\xED\xE8, co se stane s \xE8l\xE1nkem, kter\xFD u\x9E ve web\xEDku je, filtr a kontroly - t\xEDm, co d\xE1v\xE1 zdroj. Po nov\xE9m mapov\xE1n\xED p\xF8e\xE8te p\xF8\xED\x9At\xED b\xECh cel\xFD zdroj znovu. Ulo\x9Een\xED i obnoven\xED se odm\xEDtne, dokud je b\xECh otev\xF8en\xFD, zastavil se na chyb\xEC nebo se je\x9At\xEC dokon\xE8uje.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 796
+// src/Import/DetailConfig.php, row 815
 "as the source says" => "podle zdroje", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 806
+// src/Import/DetailConfig.php, row 825
 "The mapping has no rows." => "Mapov\xE1n\xED nem\xE1 \x9E\xE1dn\xE9 \xF8\xE1dky.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 809
+// src/Import/DetailConfig.php, row 828
 "Target" => "C\xEDl", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 809
+// src/Import/DetailConfig.php, row 828
 "Transformation" => "Transformace", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 819
-// src/Import/MappingEditor.php, row 738
+// src/Import/DetailConfig.php, row 838
+// src/Import/MappingEditor.php, row 840
 "the field the job parameter names" => "pol\xED\xE8ko ur\xE8en\xE9 parametrem \xFAlohy", // ai 2026-10
 
-// src/Import/DetailPage.php, row 354
+// src/Import/DetailConfig.php, row 851
+"None - the item id in the column %1" => "\x8E\xE1dn\xFD - id \xE8l\xE1nku ve sloupci %1", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 852
+"None - every row is added as a new item" => "\x8E\xE1dn\xFD - ka\x9Ed\xFD \xF8\xE1dek se p\xF8id\xE1 jako nov\xFD \xE8l\xE1nek", // ai 2026-12
+
+// src/Import/DetailConfig.php, row 858
+"Yes - no feeding, no notifications, the date of the last edit kept" => "Ano - bez v\xFDm\xECny zpr\xE1v, bez upozorn\xECn\xED, datum posledn\xED \xFApravy z\xF9st\xE1v\xE1", // ai 2026-12
+
+// src/Import/DetailPage.php, row 491
 "The action failed. The log of import failures has its cause." => "Akce selhala. P\xF8\xED\xE8inu najdete v logu chyb importu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 414
+// src/Import/DetailPage.php, row 556
 "The source was checked: it works." => "Zdroj byl zkontrolov\xE1n: funguje.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 420
+// src/Import/DetailPage.php, row 562
 "The source was checked: it answers, but without columns the mapping takes." => "Zdroj byl zkontrolov\xE1n: odpov\xEDd\xE1, ale bez sloupc\xF9, kter\xE9 mapov\xE1n\xED p\xF8eb\xEDr\xE1.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 420
+// src/Import/DetailPage.php, row 562
 "The source was checked: it does not work." => "Zdroj byl zkontrolov\xE1n: nefunguje.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 425
+// src/Import/DetailPage.php, row 567
 "The check of the source was ended before it found out. Check the source again." => "Kontrola zdroje byla ukon\xE8ena d\xF8\xEDv, ne\x9E do\x9Ala k v\xFDsledku. Zkontrolujte zdroj znovu.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 427
+// src/Import/DetailPage.php, row 569
 "The check of the source goes on in the background - it takes more steps. Its result shows on this page once it is done." => "Kontrola zdroje pokra\xE8uje na pozad\xED - pot\xF8ebuje v\xEDc krok\xF9. Jej\xED v\xFDsledek se zobraz\xED na t\xE9to str\xE1nce, a\x9E skon\xE8\xED.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 436
+// src/Import/DetailPage.php, row 575
+"The file is uploaded and waits for the import: Dry run and Run on the tab Mapping to fields read it." => "Soubor je nahran\xFD a \xE8ek\xE1 na import: \xE8tou ho tla\xE8\xEDtka \x84Zku\x9Aebn\xED b\xECh\x93 a \x84Spustit\x93 na z\xE1lo\x9Ece \x84Mapov\xE1n\xED na pol\xED\xE8ka\x93.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 577, 1592
+"The file was not checked, so its columns and first rows are not shown. A dry run reads them all the same." => "Soubor nebyl zkontrolov\xE1n, proto se jeho sloupce a prvn\xED \xF8\xE1dky nezobrazuj\xED. Zku\x9Aebn\xED b\xECh je p\xF8esto p\xF8e\xE8te.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 588
+"The dry run goes on. The page looks again in a few seconds, until it ends." => "Zku\x9Aebn\xED b\xECh prob\xEDh\xE1. Str\xE1nka se ka\x9Ed\xFDch n\xECkolik sekund znovu na\xE8te, dokud neskon\xE8\xED.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 589
+"The dry run is done: the result for the sample item shows what it would store." => "Zku\x9Aebn\xED b\xECh je hotov: v\xFDsledek pro vzorov\xFD \xE8l\xE1nek ukazuje, co by se ulo\x9Eilo.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 590
+"The dry run did not finish. The tab Status and runs says why." => "Zku\x9Aebn\xED b\xECh nedob\xEChl. Pro\xE8, uv\xE1d\xED z\xE1lo\x9Eka \x84Stav a b\xEChy\x93.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 600
 "It has %1 rows or more." => "\xD8\xE1dk\xF9: %1 nebo v\xEDc.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 437
+// src/Import/DetailPage.php, row 601
 "Rows: %1." => "\xD8\xE1dk\xF9: %1.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 481
-"Status and runs" => "Stav a b\xEChy", // ai 2026-12
-
-// src/Import/DetailPage.php, row 481, 1511
-"Mapping to fields" => "Mapov\xE1n\xED na pol\xED\xE8ka", // ai 2026-12
-
-// src/Import/DetailPage.php, row 486
-"Parts of the import" => "\xC8\xE1sti importu", // ai 2026-12
-
-// src/Import/DetailPage.php, row 573
-"This page is out of date \xE2\x80\x93 reload it." => "Tato str\xE1nka je zastaral\xE1 \x96 na\xE8t\xECte ji znovu.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 601
-"Takes the data from %1 and stores them in the slice %2." => "Data bere ze zdroje %1 a ukl\xE1d\xE1 je do web\xEDku %2.", // ai 2026-12
-
-// src/Import/DetailPage.php, row 603
-"It reads a file you upload: every upload is one run, with the mapping saved here." => "\xC8te soubor, kter\xFD nahrajete: ka\x9Ed\xE9 nahr\xE1n\xED je jeden b\xECh s mapov\xE1n\xEDm ulo\x9Een\xFDm zde.", // ai 2026-12
-
-// src/Import/DetailPage.php, row 604
-"Every run reads the source again." => "Ka\x9Ed\xFD b\xECh \xE8te zdroj znovu.", // ai 2026-12
-
-// src/Import/DetailPage.php, row 625
-"Uploading a file needs the permission to edit all items of the slice." => "Nahr\xE1t soubor sm\xED jen ten, kdo m\xE1 pr\xE1vo upravovat v\x9Aechny \xE8l\xE1nky web\xEDku.", // ai 2026-12
-
-// src/Import/DetailPage.php, row 626
-"The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too." => "Import za\xE8ne hned po nahr\xE1n\xED, s mapov\xE1n\xEDm ulo\x9Een\xFDm zde, a objev\xED se mezi b\xEChy n\xED\x9Ee. Tento import se spou\x9At\xED jen nahr\xE1n\xEDm souboru; soubor lze nahr\xE1t i v seznamu import\xF9.", // ai 2026-12
-
-// src/Import/DetailPage.php, row 633, 1275
-"Run changed only" => "Spustit jen zm\xECn\xECn\xE9", // ai 2026-10
-
-// src/Import/DetailPage.php, row 638, 795, 1276, 1325
-"Check source" => "Zkontrolovat zdroj", // ai 2026-10
-
 // src/Import/DetailPage.php, row 638
-"Asks the source whether it works. Stores nothing." => "Zept\xE1 se zdroje, zda funguje. Nic neukl\xE1d\xE1.", // ai 2026-10
+// src/Import/UploadPage.php, row 348
+"The page looks again in a few seconds, until the run ends." => "Str\xE1nka se ka\x9Ed\xFDch p\xE1r sekund obnov\xED, dokud b\xECh neskon\xE8\xED.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 641
-"Reads up to 500 items and shows what it would store. Stores nothing." => "Na\xE8te a\x9E 500 \xE8l\xE1nk\xF9 a uk\xE1\x9Ee, co by ulo\x9Eil. Nic neukl\xE1d\xE1.", // ai 2026-10
+// src/Import/DetailPage.php, row 639
+"The run takes its next step when this page loads again; the tab Status and runs does so by itself." => "B\xECh ud\xECl\xE1 dal\x9A\xED krok, a\x9E se tato str\xE1nka znovu na\xE8te; z\xE1lo\x9Eka \x84Stav a b\xEChy\x93 se na\xE8\xEDt\xE1 sama.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 646
-"Reads the source now and stores its items as the mapping says." => "Na\xE8te zdroj hned te\xEF a ulo\x9E\xED jeho \xE8l\xE1nky podle mapov\xE1n\xED.", // ai 2026-12
-
-// src/Import/DetailPage.php, row 649
-"Skips the streams the source says did not change." => "P\xF8esko\xE8\xED proudy, kter\xE9 se podle zdroje nezm\xECnily.", // ai 2026-10
-
-// src/Import/DetailPage.php, row 654
-"More ways to run: one stream, recording the state of the source" => "Dal\x9A\xED zp\xF9soby spu\x9At\xECn\xED: jeden proud, zaznamen\xE1n\xED stavu zdroje", // ai 2026-12
-
-// src/Import/DetailPage.php, row 655
-"More ways to run: changed only, the first items only, recording the state of the source" => "Dal\x9A\xED zp\xF9soby spu\x9At\xECn\xED: jen zm\xECn\xECn\xE9, jen prvn\xED \xE8l\xE1nky, zaznamen\xE1n\xED stavu zdroje", // ai 2026-12
+// src/Import/DetailPage.php, row 640
+"Follow the run there" => "Sledovat b\xECh tam", // ai 2026-12
 
 // src/Import/DetailPage.php, row 657
+"Status and runs" => "Stav a b\xEChy", // ai 2026-12
+
+// src/Import/DetailPage.php, row 657, 1791
+"Mapping to fields" => "Mapov\xE1n\xED na pol\xED\xE8ka", // ai 2026-12
+
+// src/Import/DetailPage.php, row 662
+"Parts of the import" => "\xC8\xE1sti importu", // ai 2026-12
+
+// src/Import/DetailPage.php, row 749
+"This page is out of date \xE2\x80\x93 reload it." => "Tato str\xE1nka je zastaral\xE1 \x96 na\xE8t\xECte ji znovu.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 777
+"Takes the data from %1 and stores them in the slice %2." => "Data bere ze zdroje %1 a ukl\xE1d\xE1 je do web\xEDku %2.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 779
+"It reads a file you upload: every upload is one run, with the mapping saved here." => "\xC8te soubor, kter\xFD nahrajete: ka\x9Ed\xE9 nahr\xE1n\xED je jeden b\xECh s mapov\xE1n\xEDm ulo\x9Een\xFDm zde.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 780
+"Every run reads the source again." => "Ka\x9Ed\xFD b\xECh \xE8te zdroj znovu.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 802
+"The import starts right after the upload, with the mapping saved here, and is listed among the runs below. This import starts only by an upload; a file can be uploaded in the list of imports too." => "Import za\xE8ne hned po nahr\xE1n\xED, s mapov\xE1n\xEDm ulo\x9Een\xFDm zde, a objev\xED se mezi b\xEChy n\xED\x9Ee. Tento import se spou\x9At\xED jen nahr\xE1n\xEDm souboru; soubor lze nahr\xE1t i v seznamu import\xF9.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 809, 1492
+"Run changed only" => "Spustit jen zm\xECn\xECn\xE9", // ai 2026-10
+
+// src/Import/DetailPage.php, row 814, 974, 1493, 1546
+"Check source" => "Zkontrolovat zdroj", // ai 2026-10
+
+// src/Import/DetailPage.php, row 814
+"Asks the source whether it works. Stores nothing." => "Zept\xE1 se zdroje, zda funguje. Nic neukl\xE1d\xE1.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 817
+"Reads up to 500 items and shows what it would store. Stores nothing." => "Na\xE8te a\x9E 500 \xE8l\xE1nk\xF9 a uk\xE1\x9Ee, co by ulo\x9Eil. Nic neukl\xE1d\xE1.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 822
+"Reads the source now and stores its items as the mapping says." => "Na\xE8te zdroj hned te\xEF a ulo\x9E\xED jeho \xE8l\xE1nky podle mapov\xE1n\xED.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 825
+"Skips the streams the source says did not change." => "P\xF8esko\xE8\xED proudy, kter\xE9 se podle zdroje nezm\xECnily.", // ai 2026-10
+
+// src/Import/DetailPage.php, row 830
+"More ways to run: one stream, recording the state of the source" => "Dal\x9A\xED zp\xF9soby spu\x9At\xECn\xED: jeden proud, zaznamen\xE1n\xED stavu zdroje", // ai 2026-12
+
+// src/Import/DetailPage.php, row 831
+"More ways to run: changed only, the first items only, recording the state of the source" => "Dal\x9A\xED zp\xF9soby spu\x9At\xECn\xED: jen zm\xECn\xECn\xE9, jen prvn\xED \xE8l\xE1nky, zaznamen\xE1n\xED stavu zdroje", // ai 2026-12
+
+// src/Import/DetailPage.php, row 833
 "Imports only when the source changed since the last import." => "Importuje, jen pokud se zdroj od posledn\xEDho importu zm\xECnil.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 661
+// src/Import/DetailPage.php, row 837
 // src/Manageraction/Plannedtask_Runnow.php, row 20, 27
 "Run now" => "Spustit hned", // ai 2026-10
 
-// src/Import/DetailPage.php, row 671
+// src/Import/DetailPage.php, row 847
 // src/Optimize/CheckImports.php, row 225
 "When it runs" => "Kdy se spou\x9At\xED", // ai 2026-12
 
-// src/Import/DetailPage.php, row 672
+// src/Import/DetailPage.php, row 848
 "By hand" => "Ru\xE8n\xEC", // ai 2026-12
 
-// src/Import/DetailPage.php, row 672
+// src/Import/DetailPage.php, row 848
 "By the button Run, here or in the list of imports." => "Tla\xE8\xEDtkem \x84Spustit\x93, zde nebo v seznamu import\xF9.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 673
+// src/Import/DetailPage.php, row 849
 "On a schedule" => "Podle pl\xE1nu", // ai 2026-12
 
-// src/Import/DetailPage.php, row 683
+// src/Import/DetailPage.php, row 859
 "not among the last %1 runs" => "ne mezi posledn\xEDmi %1 b\xEChy", // ai 2026-12
 
-// src/Import/DetailPage.php, row 686
+// src/Import/DetailPage.php, row 862
 "What it would store" => "Co by se ulo\x9Eilo", // ai 2026-12
 
-// src/Import/DetailPage.php, row 693
+// src/Import/DetailPage.php, row 869
 "Last time" => "Naposledy", // ai 2026-12
 
-// src/Import/DetailPage.php, row 707, 1457
+// src/Import/DetailPage.php, row 883, 1735
 "At most (items)" => "Nejv\xFD\x9Ae (\xE8l\xE1nk\xF9)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 709
-"Dry run of the first items" => "Zku\x9Aebn\xED b\xECh prvn\xEDch \xE8l\xE1nk\xF9", // ai 2026-12
+// src/Import/DetailPage.php, row 885
+"Dry run of the first items" => "Zku\x9Aebn\xED b\xECh na prvn\xEDch \xE8l\xE1nc\xEDch", // ai 2026-12
 
-// src/Import/DetailPage.php, row 710
-"Run the first items" => "Spustit jen prvn\xED \xE8l\xE1nky", // ai 2026-12
+// src/Import/DetailPage.php, row 886
+"Run the first items" => "Importovat jen prvn\xED \xE8l\xE1nky", // ai 2026-12
 
-// src/Import/DetailPage.php, row 711
+// src/Import/DetailPage.php, row 887
 "Takes only the first items of the source - to try the import on a few." => "Zpracuje jen prvn\xED \xE8l\xE1nky zdroje \x96 import si tak vyzkou\x9A\xEDte na n\xECkolika z nich.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 732
+// src/Import/DetailPage.php, row 910
 // src/Import/RunView.php, row 198
 "No run yet." => "Zat\xEDm \x9E\xE1dn\xFD b\xECh.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 737
+// src/Import/DetailPage.php, row 915
 "Older runs (%1)" => "Star\x9A\xED b\xEChy (%1)", // ai 2026-12
 
-// src/Import/DetailPage.php, row 738
+// src/Import/DetailPage.php, row 916
 "A run is one start of the import - also a dry run or a check of the source, which store nothing. Newest first, the last %1." => "B\xECh je jedno spu\x9At\xECn\xED importu \x96 i zku\x9Aebn\xED b\xECh nebo kontrola zdroje, kter\xE9 nic neukl\xE1daj\xED. Nejnov\xECj\x9A\xED naho\xF8e, posledn\xEDch %1.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 747
+// src/Import/DetailPage.php, row 926
 "What ran" => "Co b\xEC\x9Eelo", // ai 2026-12
 
-// src/Import/DetailPage.php, row 747, 1122
+// src/Import/DetailPage.php, row 926, 1339
 "Took" => "Trv\xE1n\xED", // ai 2026-10
 
-// src/Import/DetailPage.php, row 747, 1116
+// src/Import/DetailPage.php, row 926, 1333
 "Read" => "Na\xE8teno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 747, 1116
+// src/Import/DetailPage.php, row 926, 1333, 1955
 "New items" => "Nov\xE9", // ai 2026-12
 
-// src/Import/DetailPage.php, row 747, 1116
-// src/Mailbulk/StatsView.php, row 121
-"Skipped" => "P\xF8esko\xE8eno", // ai 2026-10
-
-// src/Import/DetailPage.php, row 747, 1116
+// src/Import/DetailPage.php, row 926, 1333
 "Filtered out" => "Odfiltrov\xE1no", // ai 2026-10
 
-// src/Import/DetailPage.php, row 747, 1116
+// src/Import/DetailPage.php, row 926, 1333
 "Item errors" => "Chyby \xE8l\xE1nk\xF9", // ai 2026-10
 
-// src/Import/DetailPage.php, row 763
+// src/Import/DetailPage.php, row 942
 "working %1" => "z toho pr\xE1ce %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 769
+// src/Import/DetailPage.php, row 948
 "The run is stopped; decide about it above, in \"The stopped run\"." => "B\xECh je zastaven\xFD; rozhodn\xECte o n\xECm v\xFD\x9Ae, v \xE8\xE1sti \x84Zastaven\xFD b\xECh\x93.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 794
+// src/Import/DetailPage.php, row 973
 "The stored state of the streams cannot be read." => "Ulo\x9Een\xFD stav proud\xF9 nelze p\xF8e\xE8\xEDst.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 795
+// src/Import/DetailPage.php, row 974
 "No stream has been imported or checked yet. %1 or %2 fills this list." => "Zat\xEDm nebyl importov\xE1n ani zkontrolov\xE1n \x9E\xE1dn\xFD proud. Seznam se napln\xED po stisku \x84%1\x93 nebo \x84%2\x93.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 796, 825
+// src/Import/DetailPage.php, row 975, 1004
 "Streams" => "Proudy", // ai 2026-10
 
-// src/Import/DetailPage.php, row 805
+// src/Import/DetailPage.php, row 984
 "Records" => "Z\xE1znamy", // ai 2026-10
 
-// src/Import/DetailPage.php, row 805
+// src/Import/DetailPage.php, row 984
 "Last recorded" => "Posledn\xED z\xE1pis", // ai 2026-10
 
-// src/Import/DetailPage.php, row 805
+// src/Import/DetailPage.php, row 984
 "Source checked" => "Kontrola zdroje", // ai 2026-10
 
-// src/Import/DetailPage.php, row 805
+// src/Import/DetailPage.php, row 984
 "Data version" => "Verze dat", // ai 2026-10
 
-// src/Import/DetailPage.php, row 806
+// src/Import/DetailPage.php, row 985
 "A stream is a part of the source that is imported and watched on its own." => "Proud je \xE8\xE1st zdroje, kter\xE1 se importuje a sleduje samostatn\xEC.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 819
+// src/Import/DetailPage.php, row 998
 "by the run started %1" => "v b\xEChu zah\xE1jen\xE9m %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 824
+// src/Import/DetailPage.php, row 1003
 "Pages of the streams" => "Str\xE1nky proud\xF9", // ai 2026-10
 
-// src/Import/DetailPage.php, row 857
+// src/Import/DetailPage.php, row 1036
 "Page %1 of %2" => "Str\xE1nka %1 z %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 964
+// src/Import/DetailPage.php, row 1158
 "The run is queued. It goes on in the background; reload the page to see how far it got." => "B\xECh je za\xF8azen do fronty. Pokra\xE8uje na pozad\xED; jak daleko do\x9Ael, uvid\xEDte po obnoven\xED str\xE1nky.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 965
+// src/Import/DetailPage.php, row 1159
 "The run goes on - its next step is queued." => "B\xECh pokra\xE8uje - jeho dal\x9A\xED krok \xE8ek\xE1 ve front\xEC.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 966
+// src/Import/DetailPage.php, row 1160
 "The run is ended. What it imported stays." => "B\xECh je ukon\xE8en. Co naimportoval, z\xF9st\xE1v\xE1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 968
+// src/Import/DetailPage.php, row 1162
 "No such action." => "Takov\xE1 akce neexistuje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 969
+// src/Import/DetailPage.php, row 1163
 "Choose a stream of the source." => "Vyberte proud zdroje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 970
+// src/Import/DetailPage.php, row 1164
 "At most (items) takes a whole number greater than 0, or nothing for all items (500 in a dry run)." => "\x84Nejv\xFD\x9Ae (\xE8l\xE1nk\xF9)\x93 mus\xED b\xFDt cel\xE9 \xE8\xEDslo v\xECt\x9A\xED ne\x9E 0, nebo pr\xE1zdn\xE9 pro v\x9Aechny \xE8l\xE1nky (p\xF8i zku\x9Aebn\xEDm b\xEChu 500).", // ai 2026-11
 
-// src/Import/DetailPage.php, row 971
-// src/Import/UploadPage.php, row 204
+// src/Import/DetailPage.php, row 1165, 1172
+// src/Import/UploadPage.php, row 221
 "Not started." => "Nespu\x9At\xECno.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 973
+// src/Import/DetailPage.php, row 1167
 "Its last step may still be working. Try again in a few minutes." => "Jeho posledn\xED krok mo\x9En\xE1 je\x9At\xEC b\xEC\x9E\xED. Zkuste to znovu za n\xECkolik minut.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 974
+// src/Import/DetailPage.php, row 1168
 "This import no longer exists in this slice." => "Tento import u\x9E v tomto web\xEDku neexistuje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 976
+// src/Import/DetailPage.php, row 1170
 "The run is finished already." => "B\xECh u\x9E je dokon\xE8en.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 991
+// src/Import/DetailPage.php, row 1173
+"The file was not uploaded." => "Soubor nebyl nahr\xE1n.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1187
 "The last run stopped by an error. Continue it or End it first." => "Posledn\xED b\xECh skon\xE8il chybou. Nejd\xF8\xEDv u n\xECj zvolte Pokra\xE8ovat, nebo Ukon\xE8it.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 992
+// src/Import/DetailPage.php, row 1188
 "The last run stopped by an error. The next upload replaces it once its last step has finished." => "Posledn\xED b\xECh se zastavil na chyb\xEC. P\xF8\xED\x9At\xED nahr\xE1n\xED souboru ho nahrad\xED, jakmile skon\xE8\xED jeho posledn\xED krok.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 993
+// src/Import/DetailPage.php, row 1189
 "The last run stopped by an error. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Posledn\xED b\xECh skon\xE8il chybou. Nejd\xF8\xEDv u n\xECj zvolte Pokra\xE8ovat, nebo Ukon\xE8it. Pl\xE1novan\xE9 spu\x9At\xECn\xED ho ukon\xE8\xED samo, ru\xE8n\xED spu\x9At\xECn\xED ne.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 996
+// src/Import/DetailPage.php, row 1192
 "No step has worked on the last run for a long time. Continue it or End it first." => "Na posledn\xEDm b\xEChu u\x9E dlouho nepracoval \x9E\xE1dn\xFD krok. Nejd\xF8\xEDv u n\xECj zvolte Pokra\xE8ovat, nebo Ukon\xE8it.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 997
+// src/Import/DetailPage.php, row 1193
 "No step has worked on the last run for a long time. The next upload replaces it once its last step has finished." => "Na posledn\xEDm b\xEChu dlouho nepracoval \x9E\xE1dn\xFD krok. P\xF8\xED\x9At\xED nahr\xE1n\xED souboru ho nahrad\xED, jakmile skon\xE8\xED jeho posledn\xED krok.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 998
+// src/Import/DetailPage.php, row 1194
 "No step has worked on the last run for a long time. Continue it or End it first. A planned start ends it on its own; a start by hand does not." => "Na posledn\xEDm b\xEChu u\x9E dlouho nepracoval \x9E\xE1dn\xFD krok. Nejd\xF8\xEDv u n\xECj zvolte Pokra\xE8ovat, nebo Ukon\xE8it. Pl\xE1novan\xE9 spu\x9At\xECn\xED ho ukon\xE8\xED samo, ru\xE8n\xED spu\x9At\xECn\xED ne.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1000
+// src/Import/DetailPage.php, row 1196
 "The last step of the previous run is still finishing. Try again in a few minutes." => "Posledn\xED krok p\xF8edchoz\xEDho b\xEChu se je\x9At\xEC dokon\xE8uje. Zkuste to znovu za n\xECkolik minut.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1001
+// src/Import/DetailPage.php, row 1197
 "Its next step is already on its way." => "Jeho dal\x9A\xED krok u\x9E je na cest\xEC.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1002
+// src/Import/DetailPage.php, row 1198
 "The last run is still running." => "Posledn\xED b\xECh je\x9At\xEC b\xEC\x9E\xED.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1011
+// src/Import/DetailPage.php, row 1207
 "Only a user who manages the feeding of the slice may run its imports." => "Importy web\xEDku sm\xED spou\x9At\xECt jen u\x9Eivatel, kter\xFD spravuje jeho v\xFDm\xECnu zpr\xE1v.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1014
+// src/Import/DetailPage.php, row 1210
 "The definition of the import cannot be used - its mapping does not fit the slice or cannot be read (DEFINITION)." => "Definici importu nelze pou\x9E\xEDt - jej\xED mapov\xE1n\xED neodpov\xEDd\xE1 web\xEDku nebo ho nelze p\xF8e\xE8\xEDst (DEFINITION).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1017
+// src/Import/DetailPage.php, row 1213
 "The source has no such stream now." => "Zdroj te\xEF takov\xFD proud nem\xE1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1018
+// src/Import/DetailPage.php, row 1214
 "The code of the import source failed (SOURCE). The log of import failures has its class and line." => "K\xF3d zdroje importu selhal (SOURCE). T\xF8\xEDdu a \xF8\xE1dek najdete v logu chyb importu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1019
+// src/Import/DetailPage.php, row 1215
 "The first row of the file lacks columns the mapping needs." => "Prvn\xEDmu \xF8\xE1dku souboru chyb\xED sloupce, kter\xE9 mapov\xE1n\xED pot\xF8ebuje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1020
+// src/Import/DetailPage.php, row 1216
 "The source did not accept the key." => "Zdroj nep\xF8ijal kl\xED\xE8.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1021
+// src/Import/DetailPage.php, row 1217
 "The key of the source is damaged in the configuration." => "Kl\xED\xE8 zdroje je v konfiguraci po\x9Akozen\xFD.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1022
+// src/Import/DetailPage.php, row 1218
 "The source could not be reached." => "Ke zdroji se nepoda\xF8ilo p\xF8ipojit.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1023
+// src/Import/DetailPage.php, row 1219
 "The database did not store the imported items; the source is not at fault." => "Datab\xE1ze importovan\xE9 \xE8l\xE1nky neulo\x9Eila; chyba nen\xED na stran\xEC zdroje.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1024
+// src/Import/DetailPage.php, row 1220
 "The run is finished; it cannot go on." => "B\xECh je dokon\xE8en; nem\xF9\x9Ee pokra\xE8ovat.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1025
+// src/Import/DetailPage.php, row 1221
 "The import runs only by hand, so a planned task does not start it." => "Import se spou\x9At\xED jen ru\xE8n\xEC, napl\xE1novan\xE1 \xFAloha ho proto nespust\xED.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1026
+// src/Import/DetailPage.php, row 1222
 "This import uses API keys, so only a superadmin may do this." => "Tento import pou\x9E\xEDv\xE1 API kl\xED\xE8e, proto to sm\xED ud\xEClat jen superadmin.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1028
+// src/Import/DetailPage.php, row 1226
 "The import source cannot tell whether its data changed, so there is no state of it to record." => "Zdroj importu neum\xED poznat, zda se jeho data zm\xECnila, tak\x9Ee nem\xE1 stav, kter\xFD by \x9Alo zaznamenat.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1029
+// src/Import/DetailPage.php, row 1227
 "This import reads an uploaded file, so it starts only when a file is uploaded." => "Tento import \xE8te nahran\xFD soubor, spust\xED se tedy jen po nahr\xE1n\xED souboru.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1030
+// src/Import/DetailPage.php, row 1228
 "This import does not read an uploaded file." => "Tento import ne\xE8te nahran\xFD soubor.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1031
-"The file did not arrive whole, is empty or is too large." => "Soubor nedorazil cel\xFD, je pr\xE1zdn\xFD nebo je p\xF8\xEDli\x9A velk\xFD.", // ai 2026-12
+// src/Import/DetailPage.php, row 1229
+"The file or the pasted text did not arrive whole or is empty." => "Soubor nebo vlo\x9Een\xFD text nedorazil cel\xFD, nebo je pr\xE1zdn\xFD.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1032
+// src/Import/DetailPage.php, row 1230
 "The uploaded file of the run is missing." => "Nahran\xFD soubor tohoto b\xEChu chyb\xED.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1033
+// src/Import/DetailPage.php, row 1231
 "The uploaded file is not in the format this import reads." => "Nahran\xFD soubor nen\xED ve form\xE1tu, kter\xFD tento import \xE8te.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1034
+// src/Import/DetailPage.php, row 1232
 "The import source refused: %1" => "Zdroj importu odm\xEDtl: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1045
+// src/Import/DetailPage.php, row 1241
+"Uploading a file needs the permission to edit all items of the slice." => "Nahr\xE1t soubor sm\xED jen ten, kdo m\xE1 pr\xE1vo upravovat v\x9Aechny \xE8l\xE1nky web\xEDku.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1242
+"No file waits for the import. Upload one on the tab Source." => "Na import ne\xE8ek\xE1 \x9E\xE1dn\xFD soubor. Nahrajte ho na z\xE1lo\x9Ece \x84Zdroj\x93.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1255
+"Send a file or the pasted text, not both." => "Po\x9Alete bu\xEF soubor, nebo vlo\x9Een\xFD text, ne oboj\xED.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1256
+"The file or the pasted text is too large: the import takes at most %1." => "Soubor nebo vlo\x9Een\xFD text je p\xF8\xEDli\x9A velk\xFD: import p\xF8ijme nejv\xFD\x9Ae %1.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1262
 "The source did not answer with the data." => "Zdroj nevr\xE1til o\xE8ek\xE1van\xE1 data.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1046
+// src/Import/DetailPage.php, row 1263
 "The request to the source failed." => "Po\x9Eadavek na zdroj selhal.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1047
+// src/Import/DetailPage.php, row 1264
 "The source is not available now." => "Zdroj te\xEF nen\xED dostupn\xFD.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1066
+// src/Import/DetailPage.php, row 1283
 // src/Import/RunView.php, row 378
 "Last import: %1" => "Posledn\xED import: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1076
+// src/Import/DetailPage.php, row 1293
 "Decide about the run" => "Rozhodnout o b\xEChu", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1096
+// src/Import/DetailPage.php, row 1313
 "First item error:" => "Prvn\xED chyba \xE8l\xE1nku:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1142
+// src/Import/DetailPage.php, row 1359
 "Started %1." => "Spu\x9At\xECn %1.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1146
+// src/Import/DetailPage.php, row 1363
 "Streams done: %1 of %2." => "Hotov\xE9 proudy: %1 z %2.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1149
+// src/Import/DetailPage.php, row 1366
 "Now at: %1." => "Pr\xE1v\xEC zpracov\xE1v\xE1: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1152
+// src/Import/DetailPage.php, row 1369
 "Last progress: %1." => "Posledn\xED pokrok: %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1158
+// src/Import/DetailPage.php, row 1375
 "No step has worked on it for a long time - check that cron runs the task queue and that its rounds are long enough for a step (TOEXECUTE_ALLOWED_TIME in config.php)." => "\x8E\xE1dn\xFD krok na n\xECm dlouho nepracoval \x96 zkontrolujte, \x9Ee cron spou\x9At\xED frontu \xFAloh a \x9Ee jej\xED kola jsou dost dlouh\xE1 na jeden krok (TOEXECUTE_ALLOWED_TIME v config.php).", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1159
+// src/Import/DetailPage.php, row 1376
 "A step is working now." => "Pr\xE1v\xEC pracuje krok.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1161
+// src/Import/DetailPage.php, row 1378
 "Waiting to try again at %1 after 1 failed try." => "\xC8ek\xE1 na nov\xFD pokus v %1 po 1 ne\xFAsp\xEC\x9An\xE9m pokusu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1162
+// src/Import/DetailPage.php, row 1379
 "Waiting to try again at %1 after %2 failed tries." => "\xC8ek\xE1 na nov\xFD pokus v %1 po %2 ne\xFAsp\xEC\x9An\xFDch pokusech.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1163
+// src/Import/DetailPage.php, row 1380
 "Waiting to try again at %1." => "\xC8ek\xE1 na nov\xFD pokus v %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1165, 1494
+// src/Import/DetailPage.php, row 1382, 1772
 "Its last step may still be working." => "Jeho posledn\xED krok mo\x9En\xE1 je\x9At\xEC b\xEC\x9E\xED.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1166
+// src/Import/DetailPage.php, row 1383
 "Its last step stopped without finishing. The task queue tries it again within %1 minutes; Try now does it at once." => "Jeho posledn\xED krok se zastavil p\xF8ed dokon\xE8en\xEDm. Fronta \xFAloh ho zkus\xED znovu do %1 minut; \x84Zkusit hned\x93 to ud\xECl\xE1 okam\x9Eit\xEC.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1172
+// src/Import/DetailPage.php, row 1389
 "Nothing more of the uploaded file is imported until you act; the next upload replaces this run." => "Z nahran\xE9ho souboru se u\x9E nic dal\x9A\xEDho neimportuje, dokud nezas\xE1hnete; p\xF8\xED\x9At\xED nahr\xE1n\xED souboru tento b\xECh nahrad\xED.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1173
+// src/Import/DetailPage.php, row 1390
 "Nothing more is imported until you act or a planned task starts the import again (that ends this run)." => "Nic dal\x9A\xEDho se neimportuje, dokud nezas\xE1hnete nebo dokud import znovu nespust\xED napl\xE1novan\xE1 \xFAloha (t\xEDm se tento b\xECh ukon\xE8\xED).", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1175
+// src/Import/DetailPage.php, row 1392
 "The stopped run: decide what to do" => "Zastaven\xFD b\xECh: rozhodn\xECte, co d\xE1l", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1175
+// src/Import/DetailPage.php, row 1392
 "The run in progress" => "Prob\xEDhaj\xEDc\xED b\xECh", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1182
+// src/Import/DetailPage.php, row 1399
 "Its next step waits in the task queue until %1." => "Jeho dal\x9A\xED krok \xE8ek\xE1 ve front\xEC \xFAloh do %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1182
+// src/Import/DetailPage.php, row 1399
 "Its next step waits in the task queue." => "Jeho dal\x9A\xED krok \xE8ek\xE1 ve front\xEC \xFAloh.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1200
+// src/Import/DetailPage.php, row 1417
 // src/Optimize/CheckSecurityProtections.php, row 82
 // src/Security/Settings.php, row 28
 "Switched off" => "Vypnuto", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1200
+// src/Import/DetailPage.php, row 1417
 "Planned tasks do not start the import now. By hand it starts as before." => "Napl\xE1novan\xE9 \xFAlohy te\xEF import nespou\x9At\xECj\xED. Ru\xE8n\xEC se spou\x9At\xED jako dosud.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1206
+// src/Import/DetailPage.php, row 1423
 "Not planned" => "Nepl\xE1nov\xE1no", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1207
+// src/Import/DetailPage.php, row 1424
 "A planned task calls it, but none has a time to start it." => "Vol\xE1 ho napl\xE1novan\xE1 \xFAloha, ale \x9E\xE1dn\xE1 nem\xE1 nastaven\xFD \xE8as spu\x9At\xECn\xED.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1208
+// src/Import/DetailPage.php, row 1425
 "It runs only when you start it. To run it on a schedule, add a planned task." => "B\xEC\x9E\xED, jen kdy\x9E ho spust\xEDte. Pro spou\x9At\xECn\xED podle pl\xE1nu p\xF8idejte napl\xE1novanou \xFAlohu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1219
+// src/Import/DetailPage.php, row 1436
 "Written by hand, a planned task starts it with %1." => "Ru\xE8n\xEC zapsan\xE1 napl\xE1novan\xE1 \xFAloha ho spust\xED pomoc\xED %1.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1230
+// src/Import/DetailPage.php, row 1447
 "Planned tasks need the Forms permission" => "Napl\xE1novan\xE9 \xFAlohy vy\x9Eaduj\xED opr\xE1vn\xECn\xED Formul\xE1\xF8e", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1234
+// src/Import/DetailPage.php, row 1451
 "Planned tasks: %1" => "Napl\xE1novan\xE9 \xFAlohy: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1235
+// src/Import/DetailPage.php, row 1452
 "Planned tasks: %1, next %2" => "Napl\xE1novan\xE9 \xFAlohy: %1, p\xF8\xED\x9At\xEC %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1237, 1252
+// src/Import/DetailPage.php, row 1454, 1469
 "Schedule" => "Napl\xE1novat", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1240
+// src/Import/DetailPage.php, row 1457
 "(does not start it now)" => "(te\xEF ho nespou\x9At\xED)", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1247
+// src/Import/DetailPage.php, row 1464
 "next %1" => "p\xF8\xED\x9At\xEC %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1247
+// src/Import/DetailPage.php, row 1464
 "no time set" => "bez nastaven\xE9ho \xE8asu", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1248
+// src/Import/DetailPage.php, row 1465
 "save the task again to let it start the import" => "ulo\x9Ete \xFAlohu znovu, aby mohla import spustit", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1249
+// src/Import/DetailPage.php, row 1466
 "queued" => "ve front\xEC", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1249
+// src/Import/DetailPage.php, row 1466
 "not queued" => "nen\xED ve front\xEC", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1267
+// src/Import/DetailPage.php, row 1484
 "Import %1" => "Import %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1277
+// src/Import/DetailPage.php, row 1494
 "mode set by an expression" => "re\x9Eim ur\xE8en\xFD v\xFDrazem", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1277
+// src/Import/DetailPage.php, row 1494
 "unknown mode %1" => "nezn\xE1m\xFD re\x9Eim %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1297
+// src/Import/DetailPage.php, row 1514
 "Passed" => "V po\xF8\xE1dku", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1297
+// src/Import/DetailPage.php, row 1514
 // src/Mailbulk/StatsView.php, row 120
 "Failed" => "Selhalo", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1305
+// src/Import/DetailPage.php, row 1522
 "The stored result cannot be read." => "Ulo\x9Een\xFD v\xFDsledek nelze p\xF8e\xE8\xEDst.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1305
+// src/Import/DetailPage.php, row 1522
 "Never checked" => "Nikdy nezkontrolov\xE1no", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1343
+// src/Import/DetailPage.php, row 1564, 1601
 "Its columns and first rows:" => "Sloupce a prvn\xED \xF8\xE1dky zdroje:", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1344
+// src/Import/DetailPage.php, row 1565, 1602
 "Go on to the mapping to fields" => "Pokra\xE8ovat k mapov\xE1n\xED na pol\xED\xE8ka", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1348
+// src/Import/DetailPage.php, row 1569
 "What the source gives" => "Co d\xE1v\xE1 zdroj", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1361
+// src/Import/DetailPage.php, row 1577
+"The file to import" => "Soubor k importu", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1581
+"Upload and check" => "Nahr\xE1t a zkontrolovat", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1586
+"Upload the file or paste its content. It is checked at once and waits for the import: its columns and first rows show here, and Dry run and Run on the tab Mapping to fields read it." => "Nahrajte soubor nebo vlo\x9Ete jeho obsah. Hned se zkontroluje a \xE8ek\xE1 na import: zobraz\xED se tu jeho sloupce a prvn\xED \xF8\xE1dky a \xE8tou ho tla\xE8\xEDtka \x84Zku\x9Aebn\xED b\xECh\x93 a \x84Spustit\x93 na z\xE1lo\x9Ece \x84Mapov\xE1n\xED na pol\xED\xE8ka\x93.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1589
+"Uploaded" => "Nahr\xE1no", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1593
+"The check of the file goes on. Reload the page to see its columns and first rows." => "Kontrola souboru prob\xEDh\xE1. Jeho sloupce a prvn\xED \xF8\xE1dky uvid\xEDte po obnoven\xED str\xE1nky.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1604
+"Upload another file" => "Nahr\xE1t jin\xFD soubor", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1623
+"%1 bytes" => "%1 B", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1624
+"%1 kB" => "%1 kB", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1625
+"%1 MB" => "%1 MB", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1639
 "Row %1" => "\xD8\xE1dek %1", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1372
-// src/Import/MappingEditor.php, row 649
+// src/Import/DetailPage.php, row 1650
+// src/Import/MappingEditor.php, row 751, 1061
 // src/Optimize/CentralTokenColumn.php, row 67
 // src/Optimize/ViewListingColumns.php, row 81
 "Column" => "Sloupec", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1373
+// src/Import/DetailPage.php, row 1651
 "And %1 more columns the sample does not show." => "Dal\x9A\xED sloupce, kter\xE9 vzorek neukazuje: %1.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1385
+// src/Import/DetailPage.php, row 1663
 "The mapping of the import cannot be read; no run starts until it is set again." => "Mapov\xE1n\xED importu nelze p\xF8e\xE8\xEDst; dokud ho znovu nenastav\xEDte, \x9E\xE1dn\xFD b\xECh se nespust\xED.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1393
+// src/Import/DetailPage.php, row 1671
 "The mapping does not fit the slice; no import starts until it is fixed:" => "Mapov\xE1n\xED neodpov\xEDd\xE1 web\xEDku; dokud se neoprav\xED, \x9E\xE1dn\xFD import se nespust\xED:", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1410
+// src/Import/DetailPage.php, row 1688
 "The source is not set up yet." => "Zdroj zat\xEDm nen\xED nastaven.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1416
+// src/Import/DetailPage.php, row 1694
 "The mapping has no key yet - tick \"Key\" at one field at least and save." => "Mapov\xE1n\xED zat\xEDm nem\xE1 kl\xED\xE8 - za\x9Akrtn\xECte \x84Kl\xED\xE8\x93 aspo\xF2 u jednoho pol\xED\xE8ka a ulo\x9Ete.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1417
+// src/Import/DetailPage.php, row 1695
 "The mapping has no key yet - tick \"Key\" at one field at least, on the tab Mapping to fields." => "Mapov\xE1n\xED zat\xEDm nem\xE1 kl\xED\xE8 - za\x9Akrtn\xECte \x84Kl\xED\xE8\x93 aspo\xF2 u jednoho pol\xED\xE8ka na z\xE1lo\x9Ece \x84Mapov\xE1n\xED na pol\xED\xE8ka\x93.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1452
+// src/Import/DetailPage.php, row 1730
 "No stream is known yet - run the import or check the source first." => "Zat\xEDm nen\xED zn\xE1m \x9E\xE1dn\xFD proud - nejd\xF8\xEDv spus\x9Dte import nebo zkontrolujte zdroj.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1456
+// src/Import/DetailPage.php, row 1734
 "One stream" => "Jeden proud", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1459
+// src/Import/DetailPage.php, row 1737
 "Dry run of the stream" => "Zku\x9Aebn\xED b\xECh proudu", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1460
+// src/Import/DetailPage.php, row 1738
 "Run the stream" => "Spustit proud", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1473
+// src/Import/DetailPage.php, row 1751
 "Record the state the source has now, as if it were imported? What does not change afterwards will not be imported." => "Zaznamenat sou\xE8asn\xFD stav zdroje, jako by byl importov\xE1n? Co se potom nezm\xECn\xED, nebude importov\xE1no.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1474
+// src/Import/DetailPage.php, row 1752
 "Record the current state of the source" => "Zaznamenat aktu\xE1ln\xED stav zdroje", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1476
+// src/Import/DetailPage.php, row 1754
 "Saves the state the source has now without importing, so Run changed only then takes just what changes later. Use it only when the source data are already in the slice." => "Ulo\x9E\xED sou\xE8asn\xFD stav zdroje bez importu, tak\x9Ee tla\xE8\xEDtko \x84Spustit jen zm\xECn\xECn\xE9\x93 pak vezme jen to, co se zm\xECn\xED pozd\xECji. Pou\x9Eijte jen tehdy, kdy\x9E u\x9E data zdroje ve web\xEDku jsou.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1493
+// src/Import/DetailPage.php, row 1771
 "Its step is working now." => "Jeho krok pr\xE1v\xEC pracuje.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1498
+// src/Import/DetailPage.php, row 1776
 "Try now" => "Zkusit hned", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1502
+// src/Import/DetailPage.php, row 1780
 "Tries the step that failed again at once, without waiting." => "Zkus\xED ne\xFAsp\xEC\x9An\xFD krok znovu hned, bez \xE8ek\xE1n\xED.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1503
+// src/Import/DetailPage.php, row 1781
 "Continue goes on from where the run stopped - use it once the cause is fixed." => "\x84Pokra\xE8ovat\x93 nav\xE1\x9Ee tam, kde se b\xECh zastavil \x96 pou\x9Eijte ho, a\x9E odstran\xEDte p\xF8\xED\xE8inu.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1505
+// src/Import/DetailPage.php, row 1783
 "End stops the run for good. What it imported stays; the next run starts from the beginning." => "\x84Ukon\xE8it\x93 b\xECh definitivn\xEC zastav\xED. Co se naimportovalo, z\xF9stane; p\xF8\xED\x9At\xED b\xECh za\xE8ne od za\xE8\xE1tku.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1507
+// src/Import/DetailPage.php, row 1786
 "Was the file wrong?" => "Byl chybn\xFD soubor?", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1507
+// src/Import/DetailPage.php, row 1787
+"Upload a file with these columns - it replaces this run." => "Nahrajte soubor s t\xECmito sloupci - nahrad\xED tento b\xECh.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1788
 "Fix it at the address of the source and press Continue. The import goes on from where it stopped." => "Opravte ho na adrese zdroje a stiskn\xECte tla\xE8\xEDtko \x84Pokra\xE8ovat\x93. Import nav\xE1\x9Ee tam, kde se zastavil.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1510
+// src/Import/DetailPage.php, row 1792
 "Are the columns named wrongly here?" => "Jsou tu \x9Apatn\xEC pojmenovan\xE9 sloupce?", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1510
+// src/Import/DetailPage.php, row 1793
+"End the run, correct them on the tab %1 and upload the file again. What was imported stays." => "Ukon\xE8ete b\xECh, opravte je na z\xE1lo\x9Ece %1 a nahrajte soubor znovu. Co se u\x9E naimportovalo, z\xF9stane.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1794
 "End the run, correct them on the tab %1 and run the import again. What was imported stays." => "Ukon\xE8ete b\xECh, opravte je na z\xE1lo\x9Ece %1 a spus\x9Dte import znovu. Co u\x9E bylo naimportov\xE1no, z\xF9stane.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1517
+// src/Import/DetailPage.php, row 1799
 "End the run for good? What it imported stays; the next run starts from the beginning." => "Definitivn\xEC ukon\xE8it b\xECh? Co naimportoval, z\xF9stane; dal\x9A\xED b\xECh za\xE8ne od za\xE8\xE1tku.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1613
+// src/Import/DetailPage.php, row 1895
 "The first item errors (%1)" => "Prvn\xED chyby \xE8l\xE1nk\xF9 (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1614, 1636
+// src/Import/DetailPage.php, row 1896, 1992
 "Job" => "\xDAloha", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1626
+// src/Import/DetailPage.php, row 1913, 1944
+"Items of the run (%1)" => "\xC8l\xE1nky b\xEChu (%1)", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1933
+"The list is taken from the log of item changes, which keeps them %1 days, and only for a slice that keeps the history of its items." => "Seznam se bere z logu zm\xECn \xE8l\xE1nk\xF9, kter\xFD je uchov\xE1v\xE1 %1 dn\xED, a jen u web\xEDku, kter\xFD vede historii sv\xFDch \xE8l\xE1nk\xF9.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1935
+"The slice keeps no history of its items, so the items of a run cannot be listed - only counted." => "Web\xEDk nevede historii sv\xFDch \xE8l\xE1nk\xF9, tak\x9Ee \xE8l\xE1nky b\xEChu nelze vypsat - jen spo\xE8\xEDtat.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1937
+"The log keeps the items of a run %1 days; this run is older." => "Log uchov\xE1v\xE1 \xE8l\xE1nky b\xEChu %1 dn\xED; tento b\xECh je star\x9A\xED.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1941
+"The log names no item of this run, so they cannot be listed - only counted. Runs of an older version did not mark their items there." => "Log neuv\xE1d\xED \x9E\xE1dn\xFD \xE8l\xE1nek tohoto b\xEChu, tak\x9Ee je nelze vypsat - jen spo\xE8\xEDtat. B\xEChy star\x9A\xED verze v n\xECm sv\xE9 \xE8l\xE1nky neozna\xE8ovaly.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1969
+"None of them can be listed now: deleted, moved to another slice, or not to be read." => "\x8E\xE1dn\xFD z nich te\xEF nelze vypsat: je smazan\xFD, p\xF8esunut\xFD do jin\xE9ho web\xEDku nebo ho nelze \xE8\xEDst.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1971
+"There are more; the list shows the first %1 of each." => "Je jich v\xEDc; seznam ukazuje prvn\xEDch %1 z ka\x9Ed\xE9 skupiny.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 1982
 "Skipped - the key came out empty (%1)" => "P\xF8esko\xE8eno - kl\xED\xE8 vy\x9Ael pr\xE1zdn\xFD (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1636
+// src/Import/DetailPage.php, row 1992
 "Source value" => "Hodnota ze zdroje", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1646
+// src/Import/DetailPage.php, row 2002
 "The filter kept no item of 1 job." => "Filtr neponechal \x9E\xE1dn\xFD \xE8l\xE1nek z 1 \xFAlohy.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1646
+// src/Import/DetailPage.php, row 2002
 "The filter kept no item of %1 jobs." => "Filtr neponechal \x9E\xE1dn\xFD \xE8l\xE1nek z %1 \xFAloh.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1647
+// src/Import/DetailPage.php, row 2003
 "If those items should be imported, check the filter in Mapping." => "Pokud se ty \xE8l\xE1nky maj\xED importovat, zkontrolujte filtr v Mapov\xE1n\xED.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1656
+// src/Import/DetailPage.php, row 2012
 "The source went round in 1 stream; the rest of it was skipped." => "Zdroj se v 1 proudu zacyklil; jeho zbytek byl p\xF8esko\xE8en.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1656
+// src/Import/DetailPage.php, row 2012
 "The source went round in %1 streams; the rest of each was skipped." => "Zdroj se zacyklil v %1 proudech; zbytek ka\x9Ed\xE9ho z nich byl p\xF8esko\xE8en.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1657
+// src/Import/DetailPage.php, row 2013
 "The source pages wrongly or changed its paging; check the source, then run the import again." => "Zdroj str\xE1nkuje chybn\xEC nebo zm\xECnil str\xE1nkov\xE1n\xED; zkontrolujte zdroj a pak import spus\x9Dte znovu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1672
+// src/Import/DetailPage.php, row 2028
 "Remarks of the source (%1)" => "Pozn\xE1mky zdroje (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1681
+// src/Import/DetailPage.php, row 2037
 "Remark" => "Pozn\xE1mka", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1691
+// src/Import/DetailPage.php, row 2045
+"The file is not in UTF-8; it was read as %1." => "Soubor nen\xED v UTF-8; byl na\xE8ten jako %1.", // ai 2026-12
+
+// src/Import/DetailPage.php, row 2054
 "The dry run found no item to store." => "Zku\x9Aebn\xED b\xECh nena\x9Ael \x9E\xE1dn\xFD \xE8l\xE1nek k ulo\x9Een\xED.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1703
+// src/Import/DetailPage.php, row 2066
 "Item %1" => "\xC8l\xE1nek %1", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1719
+// src/Import/DetailPage.php, row 2082
 "1 more field would stay empty." => "Pr\xE1zdn\xE9 by z\xF9stalo je\x9At\xEC 1 pol\xED\xE8ko.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1720
+// src/Import/DetailPage.php, row 2083
 "%1 more fields would stay empty." => "Po\xE8et dal\x9A\xEDch pol\xED\xE8ek, kter\xE1 by z\xF9stala pr\xE1zdn\xE1: %1.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1722
+// src/Import/DetailPage.php, row 2085
 "What the dry run would store - the first %1 items" => "Co by zku\x9Aebn\xED b\xECh ulo\x9Eil - prvn\xED \xE8l\xE1nky (%1)", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1744
+// src/Import/DetailPage.php, row 2107
 "Last try failed:" => "Posledn\xED pokus selhal:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1744
+// src/Import/DetailPage.php, row 2107
 "Error:" => "Chyba:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1745
+// src/Import/DetailPage.php, row 2108
 "At: %1" => "Kde: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1747
+// src/Import/DetailPage.php, row 2110
 "What to do:" => "Co d\xEClat:", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1762
+// src/Import/DetailPage.php, row 2125
 "Check the address of the source in its settings, then start again." => "Zkontrolujte adresu zdroje v jeho nastaven\xED a pak to zkuste znovu.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1763
+// src/Import/DetailPage.php, row 2126
 "Check the address of the source in its settings. If it is right, Continue the run later; if not, correct it - the save ends this run - and start again." => "Zkontrolujte adresu zdroje v jeho nastaven\xED. Pokud je spr\xE1vn\xE1, klikn\xECte pozd\xECji u b\xEChu na \x84Pokra\xE8ovat\x93; pokud ne, opravte ji \x96 ulo\x9Een\xEDm se tento b\xECh ukon\xE8\xED \x96 a import spus\x9Dte znovu.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1767
+// src/Import/DetailPage.php, row 2130
 "If the file was wrong, fix it. If the columns are named wrongly here, correct them in Mapping." => "Pokud byl chybn\xFD soubor, opravte ho. Pokud jsou chybn\xEC pojmenovan\xE9 sloupce zde, opravte je na z\xE1lo\x9Ece \x84Mapov\xE1n\xED na pol\xED\xE8ka\x93.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1768
+// src/Import/DetailPage.php, row 2131
 "The source could not be reached. Check its address in the settings; if it is right, try again later." => "Ke zdroji se nepoda\xF8ilo p\xF8ipojit. Zkontrolujte jeho adresu v nastaven\xED; pokud je spr\xE1vn\xE1, zkuste to pozd\xECji znovu.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1769
+// src/Import/DetailPage.php, row 2132
 "Look the failure up in the log of import failures." => "Vyhledejte chybu v logu chyb importu.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1778
+// src/Import/DetailPage.php, row 2141
 "If the file was wrong, fix it and Continue. If the columns are named wrongly here, End the run, correct them in Mapping, and run the import again." => "Pokud byl chybn\xFD soubor, opravte ho a klikn\xECte na \x84Pokra\xE8ovat\x93. Pokud jsou chybn\xEC pojmenovan\xE9 sloupce zde, b\xECh ukon\xE8ete tla\xE8\xEDtkem \x84Ukon\xE8it\x93, opravte je na z\xE1lo\x9Ece \x84Mapov\xE1n\xED na pol\xED\xE8ka\x93 a spus\x9Dte import znovu.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1779
+// src/Import/DetailPage.php, row 2142
 "Check the key of the source in its settings, then run Check source." => "Zkontrolujte kl\xED\xE8 zdroje v jeho nastaven\xED a pak spus\x9Dte Zkontrolovat zdroj.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1780
+// src/Import/DetailPage.php, row 2143
 "Enter the key of the source again in its settings, then run Check source." => "Zadejte kl\xED\xE8 zdroje v jeho nastaven\xED znovu a pak spus\x9Dte Zkontrolovat zdroj.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1781
+// src/Import/DetailPage.php, row 2144
 "The source could not be reached. Check its address in the settings; if it is right, Continue the run later." => "Ke zdroji se nepoda\xF8ilo p\xF8ipojit. Zkontrolujte jeho adresu v nastaven\xED; pokud je spr\xE1vn\xE1, zvolte u b\xEChu pozd\xECji Pokra\xE8ovat.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1782
+// src/Import/DetailPage.php, row 2145
 "Correct the settings of the source, then run Check source." => "Opravte nastaven\xED zdroje a pak spus\x9Dte Zkontrolovat zdroj.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1783
+// src/Import/DetailPage.php, row 2146
 "Choose a stream the source still has, then start the import again." => "Vyberte proud, kter\xFD zdroj st\xE1le m\xE1, a pak import spus\x9Dte znovu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1784
+// src/Import/DetailPage.php, row 2147
 "Check that every mapped field exists in the slice, then start the import again." => "Ov\xEC\xF8te, \x9Ee ka\x9Ed\xE9 mapovan\xE9 pol\xED\xE8ko ve web\xEDku existuje, a pak import spus\x9Dte znovu.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1785
+// src/Import/DetailPage.php, row 2148
 "Look the failure up in the log of import failures, then Continue or End the run." => "Vyhledejte chybu v logu chyb importu a pak u b\xEChu zvolte Pokra\xE8ovat, nebo Ukon\xE8it.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1786
+// src/Import/DetailPage.php, row 2149
 "Upload the file again in the right format; the next upload replaces this run." => "Nahrajte soubor znovu ve spr\xE1vn\xE9m form\xE1tu; p\xF8\xED\x9At\xED nahr\xE1n\xED souboru tento b\xECh nahrad\xED.", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1787
+// src/Import/DetailPage.php, row 2150
 "Continue the run later; if the database keeps refusing, tell its administrator." => "V b\xEChu pokra\xE8ujte pozd\xECji; pokud datab\xE1ze bude d\xE1l odm\xEDtat, obra\x9Dte se na jej\xEDho spr\xE1vce.", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1800
+// src/Import/DetailPage.php, row 2163
 "Source check" => "Kontrola zdroje", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1801
+// src/Import/DetailPage.php, row 2164
 "Recording the state of the source" => "Zaznamen\xE1n\xED stavu zdroje", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1807
+// src/Import/DetailPage.php, row 2170
 "one stream: %1" => "jeden proud: %1", // ai 2026-11
 
-// src/Import/DetailPage.php, row 1808
+// src/Import/DetailPage.php, row 2171
 "%1 streams" => "proud\xF9: %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1844
+// src/Import/DetailPage.php, row 2207
 "Baseline only" => "Jen zaznamenan\xFD stav", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1844
+// src/Import/DetailPage.php, row 2207
 "Nothing imported yet. Run changed only takes what changes after this." => "Zat\xEDm nic nenaimportov\xE1no. Spustit jen zm\xECn\xECn\xE9 vezme jen to, co se zm\xECn\xED potom.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1852, 1853
+// src/Import/DetailPage.php, row 2215, 2216
 "Imported with item errors" => "Naimportov\xE1no s chybami \xE8l\xE1nk\xF9", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1852
+// src/Import/DetailPage.php, row 2215
 "1 item error in the run that imported it - see Runs." => "1 chyba \xE8l\xE1nku v b\xEChu, kter\xFD ho naimportoval - viz B\xEChy.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1853
+// src/Import/DetailPage.php, row 2216
 "%1 item errors in the run that imported it - see Runs." => "Chyby \xE8l\xE1nk\xF9 (%1) v b\xEChu, kter\xFD ho naimportoval - viz B\xEChy.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1855
+// src/Import/DetailPage.php, row 2218
 "Imported" => "Naimportov\xE1no", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1855
+// src/Import/DetailPage.php, row 2218
 "The source was asked again after the import." => "Zdroj byl po importu znovu dot\xE1z\xE1n.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1855
+// src/Import/DetailPage.php, row 2218
 "The source has not been asked since." => "Zdroj od t\xE9 doby dot\xE1z\xE1n nebyl.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1859
+// src/Import/DetailPage.php, row 2222
 "Checked, not imported yet" => "Zkontrolov\xE1no, zat\xEDm nenaimportov\xE1no", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1859
+// src/Import/DetailPage.php, row 2222
 "Run imports it; Run changed only too, as it has no version to compare." => "Spustit ho naimportuje; Spustit jen zm\xECn\xECn\xE9 tak\xE9, proto\x9Ee nem\xE1 verzi k porovn\xE1n\xED.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1860
+// src/Import/DetailPage.php, row 2223
 "Not seen yet" => "Zat\xEDm nezji\x9At\xECno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1860
+// src/Import/DetailPage.php, row 2223
 "No run has imported or checked it." => "\x8E\xE1dn\xFD b\xECh ho nenaimportoval ani nezkontroloval.", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1873
+// src/Import/DetailPage.php, row 2236
 // src/Import/RunView.php, row 266
 "%1 read" => "na\xE8teno %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1874
+// src/Import/DetailPage.php, row 2237
 "%1 new, %2 updated, %3 skipped" => "nov\xFDch %1, aktualizovan\xFDch %2, p\xF8esko\xE8en\xFDch %3", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1875
+// src/Import/DetailPage.php, row 2238
 // src/Import/RunView.php, row 270
 "%1 unchanged" => "beze zm\xECny %1", // ai 2026-12
 
-// src/Import/DetailPage.php, row 1876
+// src/Import/DetailPage.php, row 2239
 // src/Import/RunView.php, row 272
 "%1 filtered out" => "odfiltrov\xE1no %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1877
+// src/Import/DetailPage.php, row 2240
 "dry run - nothing stored" => "zku\x9Aebn\xED b\xECh - nic neulo\x9Eeno", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1877
+// src/Import/DetailPage.php, row 2240
 "all streams of the run together" => "v\x9Aechny proudy b\xEChu dohromady", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1896
+// src/Import/DetailPage.php, row 2259
 "None yet - an import records it" => "Zat\xEDm \x9E\xE1dn\xE1 - zaznamen\xE1 ji import", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1897
+// src/Import/DetailPage.php, row 2260
 "None - the source gives no version" => "\x8E\xE1dn\xE1 - zdroj verzi neuv\xE1d\xED", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1950
+// src/Import/DetailPage.php, row 2313
 "took %1" => "trvalo %1", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1950
+// src/Import/DetailPage.php, row 2313
 "took %1, working %2" => "trvalo %1, z toho pr\xE1ce %2", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1956
+// src/Import/DetailPage.php, row 2319
 "%1 s" => "%1 s", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1959
+// src/Import/DetailPage.php, row 2322
 "%1 min %2 s" => "%1 min %2 s", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1959, 1961
+// src/Import/DetailPage.php, row 2322, 2324
 // src/Optimize/StateCheckModel.php, row 260
 "%1 min" => "%1 min", // ai 2026-10
 
-// src/Import/DetailPage.php, row 1961
+// src/Import/DetailPage.php, row 2324
 // src/Optimize/StateCheckModel.php, row 261
 "%1 h" => "%1 h", // ai 2026-10
 
-// src/Import/Mapping.php, row 238
+// src/Import/Mapping.php, row 269
 "The slice of the import is not available." => "Web\xEDk importu nen\xED dostupn\xFD.", // ai 2026-10
 
-// src/Import/Mapping.php, row 239
+// src/Import/Mapping.php, row 270
 "A row of the mapping uses a transformation that does not exist." => "\xD8\xE1dek mapov\xE1n\xED pou\x9E\xEDv\xE1 transformaci, kter\xE1 neexistuje.", // ai 2026-10
 
-// src/Import/Mapping.php, row 240
+// src/Import/Mapping.php, row 271
 "A row of the mapping has parameters its transformation does not take." => "\xD8\xE1dek mapov\xE1n\xED m\xE1 parametry, kter\xE9 jeho transformace nep\xF8ij\xEDm\xE1.", // ai 2026-10
 
-// src/Import/Mapping.php, row 241
+// src/Import/Mapping.php, row 272
 "The mapping fills a field the slice does not have: %1." => "Mapov\xE1n\xED pln\xED pol\xED\xE8ko, kter\xE9 web\xEDk nem\xE1: %1.", // ai 2026-10
 
-// src/Import/Mapping.php, row 241
+// src/Import/Mapping.php, row 272
 "The mapping fills a field the slice does not have." => "Mapov\xE1n\xED pln\xED pol\xED\xE8ko, kter\xE9 web\xEDk nem\xE1.", // ai 2026-10
 
-// src/Import/Mapping.php, row 242
+// src/Import/Mapping.php, row 273
 "The mapping fills a field an import may not set." => "Mapov\xE1n\xED pln\xED pol\xED\xE8ko, kter\xE9 import nesm\xED nastavit.", // ai 2026-10
 
-// src/Import/Mapping.php, row 243
+// src/Import/Mapping.php, row 274
+"A password is imported only from a column of the source, as it is: not from a fixed text or an expression, not split into more values, and not as the key." => "Heslo se importuje jen ze sloupce zdroje, tak jak je: ne z pevn\xE9ho textu ani z v\xFDrazu, nerozd\xEClen\xE9 na v\xEDce hodnot a ne jako kl\xED\xE8.", // ai 2026-12
+
+// src/Import/Mapping.php, row 275
 "Two rows of the mapping fill the same field." => "Dva \xF8\xE1dky mapov\xE1n\xED pln\xED tot\xE9\x9E pol\xED\xE8ko.", // ai 2026-10
 
-// src/Import/Mapping.php, row 244
+// src/Import/Mapping.php, row 276
 "The mapping has no key, so an item already in the slice could not be found again. Tick \"Key\" at one field at least, on the tab Mapping to fields." => "Mapov\xE1n\xED nem\xE1 kl\xED\xE8, tak\x9Ee \xE8l\xE1nek, kter\xFD u\x9E ve web\xEDku je, by ne\x9Alo znovu naj\xEDt. Za\x9Akrtn\xECte \x84Kl\xED\xE8\x93 aspo\xF2 u jednoho pol\xED\xE8ka na z\xE1lo\x9Ece \x84Mapov\xE1n\xED na pol\xED\xE8ka\x93.", // ai 2026-12
 
-// src/Import/Mapping.php, row 246
+// src/Import/Mapping.php, row 278
 "A key field is not filled by the mapping." => "Mapov\xE1n\xED nepln\xED kl\xED\xE8ov\xE9 pol\xED\xE8ko.", // ai 2026-10
 
-// src/Import/Mapping.php, row 247
+// src/Import/Mapping.php, row 279
 "The mapping does not fill the key field %1." => "Mapov\xE1n\xED nevypl\xF2uje kl\xED\xE8ov\xE9 pol\xED\xE8ko %1.", // ai 2026-12
 
-// src/Import/Mapping.php, row 248
+// src/Import/Mapping.php, row 280
 "The mapping does not fill the key fields %1." => "Mapov\xE1n\xED nevypl\xF2uje kl\xED\xE8ov\xE1 pol\xED\xE8ka %1.", // ai 2026-12
 
-// src/Import/Mapping.php, row 251
+// src/Import/Mapping.php, row 283
 "A field of the key is filled by an empty text or expression (%1), so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "Pol\xED\xE8ko kl\xED\xE8e (%1) se pln\xED pr\xE1zdn\xFDm textem nebo v\xFDrazem, tak\x9Ee kl\xED\xE8 ka\x9Ed\xE9ho \xE8l\xE1nku by byl pr\xE1zdn\xFD a \x9E\xE1dn\xFD \xE8l\xE1nek by se neulo\x9Eil. Vy\xF8a\xEFte pol\xED\xE8ko z kl\xED\xE8e, nebo ho pl\xF2te ze zdroje.", // ai 2026-12
 
-// src/Import/Mapping.php, row 252
+// src/Import/Mapping.php, row 284
 "A field of the key is filled by an empty text or expression, so the key of every item would be empty and no item would be stored. Leave the field out of the key, or fill it from the source." => "Pol\xED\xE8ko kl\xED\xE8e se pln\xED pr\xE1zdn\xFDm textem nebo v\xFDrazem, tak\x9Ee kl\xED\xE8 ka\x9Ed\xE9ho \xE8l\xE1nku by byl pr\xE1zdn\xFD a \x9E\xE1dn\xFD \xE8l\xE1nek by se neulo\x9Eil. Vy\xF8a\xEFte pol\xED\xE8ko z kl\xED\xE8e, nebo ho pl\xF2te ze zdroje.", // ai 2026-12
 
-// src/Import/Mapping.php, row 253
+// src/Import/Mapping.php, row 285
 "The mapping has a problem." => "Mapov\xE1n\xED m\xE1 probl\xE9m.", // ai 2026-10
 
-// src/Import/MappingEditor.php, row 501
+// src/Import/MappingEditor.php, row 592
 "Field of the slice" => "Pol\xED\xE8ko web\xEDku", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 501
+// src/Import/MappingEditor.php, row 592
 "Filled with" => "\xC8\xEDm se pln\xED", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 501
+// src/Import/MappingEditor.php, row 592
 "Result for the sample item" => "V\xFDsledek pro vzorov\xFD \xE8l\xE1nek", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 503
+// src/Import/MappingEditor.php, row 594
 "Listed are the fields of the slice the import fills; the others it leaves as they are." => "Uvedena jsou pol\xED\xE8ka web\xEDku, kter\xE1 import pln\xED; ostatn\xED nech\xE1v\xE1 beze zm\xECny.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 505
+// src/Import/MappingEditor.php, row 596
 "The import fills %1 of the %2 fields of the slice; the others it leaves as they are." => "Import pln\xED %1 z %2 pol\xED\xE8ek web\xEDku; ostatn\xED nech\xE1v\xE1 beze zm\xECny.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 522, 541
+// src/Import/MappingEditor.php, row 613, 633
 "Save mapping" => "Ulo\x9Eit mapov\xE1n\xED", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 526
+// src/Import/MappingEditor.php, row 617
 "A tick in \"Key\" marks the fields by which the import knows an item that is already in the slice." => "Za\x9Akrtnut\xEDm \x84Kl\xED\xE8\x93 ozna\xE8\xEDte pol\xED\xE8ka, podle kter\xFDch import pozn\xE1 \xE8l\xE1nek, kter\xFD u\x9E ve web\xEDku je.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 527
+// src/Import/MappingEditor.php, row 618
 "Filled in by the names of the columns of the source: %1. Nothing of it is saved yet - check the rows, tick \"Key\" and save." => "P\xF8edvypln\xECno podle jmen sloupc\xF9 zdroje (\xF8\xE1dk\xF9: %1). Nic z toho je\x9At\xEC nen\xED ulo\x9Eeno - zkontrolujte \xF8\xE1dky, za\x9Akrtn\xECte \x84Kl\xED\xE8\x93 a ulo\x9Ete.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 528
+// src/Import/MappingEditor.php, row 619
 "The mapping fills no field of the slice yet. Add one below." => "Mapov\xE1n\xED zat\xEDm nepln\xED \x9E\xE1dn\xE9 pol\xED\xE8ko web\xEDku. P\xF8idejte n\xECjak\xE9 n\xED\x9Ee.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 531
+// src/Import/MappingEditor.php, row 622
 "Fields the import does not fill (%1)" => "Pol\xED\xE8ka, kter\xE1 import nepln\xED (%1)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 544
+// src/Import/MappingEditor.php, row 636
 "Save the mapping first." => "Nejd\xF8\xEDv ulo\x9Ete mapov\xE1n\xED.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 549
+// src/Import/MappingEditor.php, row 641
 "Until it ends a save is refused; the form keeps what you filled in." => "Dokud neskon\xE8\xED, ulo\x9Eit nelze; formul\xE1\xF8 si ponech\xE1, co jste vyplnili.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 550
+// src/Import/MappingEditor.php, row 642
 "See it on the tab Status and runs" => "Zobrazit na z\xE1lo\x9Ece \x84Stav a b\xEChy\x93", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 550
+// src/Import/MappingEditor.php, row 642
 "Resolve it on the tab Status and runs" => "Vy\xF8e\x9Ait na z\xE1lo\x9Ece \x84Stav a b\xEChy\x93", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 551
+// src/Import/MappingEditor.php, row 643
 "Dry run and the items of the sample use the saved mapping, and Run waits for it - save the changes first." => "Zku\x9Aebn\xED b\xECh i vzorov\xE9 \xE8l\xE1nky pou\x9E\xEDvaj\xED ulo\x9Een\xE9 mapov\xE1n\xED a tla\xE8\xEDtko \x84Spustit\x93 na n\xECj \xE8ek\xE1 - nejd\xF8\xEDv ulo\x9Ete zm\xECny.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 626, 658
+// src/Import/MappingEditor.php, row 726, 760
 "do not import" => "neimportovat", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 626
+// src/Import/MappingEditor.php, row 726
 "column of the source" => "sloupec zdroje", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 626
+// src/Import/MappingEditor.php, row 726
 "fixed text" => "pevn\xFD text", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 626
+// src/Import/MappingEditor.php, row 726
 "expression" => "v\xFDraz",
 
-// src/Import/MappingEditor.php, row 629
+// src/Import/MappingEditor.php, row 731
 "keep as it is" => "ponechat beze zm\xECny", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 653
+// src/Import/MappingEditor.php, row 755
 "Split by" => "Odd\xEClova\xE8", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 653
+// src/Import/MappingEditor.php, row 755
 "For a field of more values: what separates them, such as a comma. Empty = one value." => "U v\xEDcehodnotov\xE9ho pol\xED\xE8ka: \xE8\xEDm jsou hodnoty odd\xEClen\xE9, nap\xF8. \xE8\xE1rka. Pr\xE1zdn\xE9 = jedna hodnota.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 657
+// src/Import/MappingEditor.php, row 759
 "HTML: %1" => "HTML: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 657
+// src/Import/MappingEditor.php, row 759
 "Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML." => "Za\x9Akrtn\xECte, m\xE1-li se hodnota ulo\x9Eit jako HTML. Bez za\x9Akrtnut\xED je to prost\xFD text - HTML z\xF9stane jen sloupec, kter\xFD zdroj s\xE1m d\xE1v\xE1 jako HTML.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 659
+// src/Import/MappingEditor.php, row 761
 "the key" => "je kl\xED\xE8", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 659
+// src/Import/MappingEditor.php, row 761
 "not the key" => "nen\xED kl\xED\xE8", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 660
+// src/Import/MappingEditor.php, row 762
 "What you sent for this row does not fit the saved row, so the form shows the saved one." => "To, co jste pro tento \xF8\xE1dek odeslali, neodpov\xEDd\xE1 ulo\x9Een\xE9mu \xF8\xE1dku, a proto formul\xE1\xF8 ukazuje ulo\x9Een\xFD.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 662
+// src/Import/MappingEditor.php, row 764
 "From: %1" => "Odkud: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 664
+// src/Import/MappingEditor.php, row 766
 "Key: %1" => "Kl\xED\xE8: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 676
+// src/Import/MappingEditor.php, row 778
 "- choose -" => "- vyberte -", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 712
+// src/Import/MappingEditor.php, row 814
 "Saved now:" => "Nyn\xED ulo\x9Eeno:", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 721
+// src/Import/MappingEditor.php, row 823
 "Not among the columns the source showed last time. If the source has no such column, the field is emptied." => "Nen\xED mezi sloupci, kter\xE9 zdroj uk\xE1zal minule. Pokud zdroj takov\xFD sloupec nem\xE1, pol\xED\xE8ko se vypr\xE1zdn\xED.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 741
+// src/Import/MappingEditor.php, row 843
 "Rows this form does not edit. They are saved unchanged; Reset mapping from the source replaces them." => "\xD8\xE1dky, kter\xE9 tento formul\xE1\xF8 neupravuje. Ulo\x9E\xED se beze zm\xECny; \x84Obnovit mapov\xE1n\xED ze zdroje\x93 je nahrad\xED.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 760
+// src/Import/MappingEditor.php, row 863
 "Only insert new items; skip the existing ones" => "Jen vkl\xE1dat nov\xE9 \xE8l\xE1nky; existuj\xEDc\xED p\xF8esko\xE8it", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 760
+// src/Import/MappingEditor.php, row 863
 "Update existing items and insert new ones" => "Aktualizovat existuj\xEDc\xED \xE8l\xE1nky a vkl\xE1dat nov\xE9", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 760
+// src/Import/MappingEditor.php, row 863
 "Only update existing items" => "Jen aktualizovat existuj\xEDc\xED \xE8l\xE1nky", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 765
+// src/Import/MappingEditor.php, row 866
+"Set the fields the import fills" => "Nastavit pol\xED\xE8ka, kter\xE1 import pln\xED", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 867
+"Set the fields the import fills, but keep a stored value where the import has none" => "Nastavit pol\xED\xE8ka, kter\xE1 import pln\xED, ale ponechat ulo\x9Eenou hodnotu, kde import \x9E\xE1dnou nem\xE1", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 868
+"Add the values to those the item has" => "P\xF8idat hodnoty k t\xECm, kter\xE9 \xE8l\xE1nek m\xE1", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 869
+"Overwrite the whole item" => "P\xF8epsat cel\xFD \xE8l\xE1nek", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 876
 "As the source says" => "Podle zdroje", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 765
+// src/Import/MappingEditor.php, row 876
 "As the source says (%1)" => "Podle zdroje (%1)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 766
+// src/Import/MappingEditor.php, row 877
 "Only among active items" => "Jen mezi aktu\xE1ln\xEDmi \xE8l\xE1nky", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 767
+// src/Import/MappingEditor.php, row 878
 "Everywhere but the trash" => "V\x9Aude krom\xEC ko\x9Ae", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 768
+// src/Import/MappingEditor.php, row 879
 "As stored: %1" => "Jak je ulo\x9Eeno: %1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 783
+// src/Import/MappingEditor.php, row 894
 "Check before storing" => "Kontrola p\xF8ed ulo\x9Een\xEDm", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 798
+// src/Import/MappingEditor.php, row 901
+"The fields ticked in \"Key\" tell an item that is already in the slice" => "\xC8l\xE1nek, kter\xFD u\x9E ve web\xEDku je, se pozn\xE1 podle pol\xED\xE8ek za\x9Akrtnut\xFDch ve sloupci \x84Kl\xED\xE8\x93", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 902
+"The id of the item in a column tells it, as in a file exported from the slice" => "Pozn\xE1 se podle id \xE8l\xE1nku ve sloupci, jako v souboru exportovan\xE9m z web\xEDku", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 903
+"The rows have no key - every row is added as a new item" => "\xD8\xE1dky nemaj\xED kl\xED\xE8 - ka\x9Ed\xFD \xF8\xE1dek se p\xF8id\xE1 jako nov\xFD \xE8l\xE1nek", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 912
+"Not silently" => "Ne ti\x9Ae", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 920
+"If the file changes while the import runs, some rows may be added twice or left out." => "Zm\xECn\xED-li se soubor b\xEChem importu, n\xECkter\xE9 \xF8\xE1dky se mohou p\xF8idat dvakr\xE1t nebo vynechat.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 923
+"The column of the item id" => "Sloupec s id \xE8l\xE1nku", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 924
+"Without a key, every run, a planned one too, adds all the rows again." => "Bez kl\xED\xE8e p\xF8id\xE1 ka\x9Ed\xFD b\xECh, i pl\xE1novan\xFD, v\x9Aechny \xF8\xE1dky znovu.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 925
 "An item that is already in the slice" => "\xC8l\xE1nek, kter\xFD u\x9E ve web\xEDku je", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 799
+// src/Import/MappingEditor.php, row 926
+"How an item that is already in the slice is updated" => "Jak aktualizovat \xE8l\xE1nek, kter\xFD u\x9E ve web\xEDku je", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 927
+"Overwriting the whole item also clears the fields the import does not fill - not the passwords, and not the bin, dates, counts and author of the item unless the import fills them." => "P\xF8eps\xE1n\xED cel\xE9ho \xE8l\xE1nku vypr\xE1zdn\xED i pol\xED\xE8ka, kter\xE1 import nepln\xED - ne v\x9Aak hesla a ne schr\xE1nku, datumy, po\xE8ty a autora \xE8l\xE1nku, pokud je import nepln\xED.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 928
 "Where the import looks for it" => "Kde ho import hled\xE1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 801
+// src/Import/MappingEditor.php, row 930
+"Do not feed the items to other slices, send no notifications and run no actions on saving them; the date of the last edit stays" => "Nep\xF8ed\xE1vat \xE8l\xE1nky v\xFDm\xECnou zpr\xE1v do jin\xFDch web\xEDk\xF9, nepos\xEDlat upozorn\xECn\xED a p\xF8i ulo\x9Een\xED nespou\x9At\xECt \x9E\xE1dn\xE9 akce; datum posledn\xED \xFApravy z\xF9stane", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 931
+"The computed fields are computed and the pages of the site are renewed all the same." => "Po\xE8\xEDtan\xE1 pol\xED\xE8ka se p\xF8esto spo\xE8\xEDtaj\xED a str\xE1nky webu se obnov\xED.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 933
 "Filter, checks and the expression after the import" => "Filtr, kontroly a v\xFDraz po importu", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 802
+// src/Import/MappingEditor.php, row 934
 "Leave out the items of the source for which this expression gives nothing or 0" => "Vynechat \xE8l\xE1nky zdroje, pro kter\xE9 tento v\xFDraz ned\xE1 nic nebo 0", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 803
+// src/Import/MappingEditor.php, row 935
 "Checks before storing (an expression each; an empty one is dropped)" => "Kontroly p\xF8ed ulo\x9Een\xEDm (ka\x9Ed\xE1 jeden v\xFDraz; pr\xE1zdn\xE1 se vypust\xED)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 804
+// src/Import/MappingEditor.php, row 936
 "Expression after the import is done" => "V\xFDraz po dokon\xE8en\xED importu", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 804
+// src/Import/MappingEditor.php, row 936
 "Expression after a stream is imported" => "V\xFDraz po importu proudu", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 838
+// src/Import/MappingEditor.php, row 976
 // src/Isds/Registry/Page.php, row 626
 "Choose a field" => "Zvolte pol\xED\xE8ko", // ai 2026-10
 
-// src/Import/MappingEditor.php, row 842, 843
+// src/Import/MappingEditor.php, row 980, 981
 "Add field" => "P\xF8idat pol\xED\xE8ko", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 844
+// src/Import/MappingEditor.php, row 982
 "The slice has many fields, so only the mapped ones are listed. Adding a field saves nothing yet." => "Web\xEDk m\xE1 mnoho pol\xED\xE8ek, proto jsou uvedena jen namapovan\xE1. P\xF8id\xE1n\xEDm pol\xED\xE8ka se zat\xEDm nic neulo\x9E\xED.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 893
-"This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Tento import \xE8te nahran\xFD soubor, proto tu zat\xEDm nen\xED \x9E\xE1dn\xFD vzorek zdroje. N\xED\x9Ee jsou sloupce, kter\xE9 mapov\xE1n\xED kop\xEDruje.", // ai 2026-12
+// src/Import/MappingEditor.php, row 1031
+"This import reads an uploaded file, so there is no sample of the source here yet - upload the file on the tab Source. The columns below are those the mapping copies." => "Tento import \xE8te nahran\xFD soubor, tak\x9Ee tu zat\xEDm nen\xED vzorek zdroje - nahrajte soubor na z\xE1lo\x9Ece \x84Zdroj\x93. N\xED\x9Ee jsou sloupce, kter\xE9 mapov\xE1n\xED p\xF8eb\xEDr\xE1.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 894
+// src/Import/MappingEditor.php, row 1032
 "The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample." => "Sloupce zdroje zat\xEDm nejsou zn\xE1m\xE9. Kontrola zdroje nebo zku\x9Aebn\xED b\xECh je na\xE8te i se vzorov\xFDmi hodnotami. Mapov\xE1n\xED lze napsat i bez nich, jen bez nab\xEDzen\xFDch sloupc\xF9 a v\xFDsledku pro vzorek.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 907
+// src/Import/MappingEditor.php, row 1045
 "Sample row of the last check of the source" => "Vzorov\xFD \xF8\xE1dek z posledn\xED kontroly zdroje", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 907
+// src/Import/MappingEditor.php, row 1045
 "Sample item of the newest dry run" => "Vzorov\xFD \xE8l\xE1nek z posledn\xEDho zku\x9Aebn\xEDho b\xEChu", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 908
+// src/Import/MappingEditor.php, row 1046
 "A dry run shows what the mapping makes of it." => "Co z n\xECj mapov\xE1n\xED ud\xECl\xE1, uk\xE1\x9Ee zku\x9Aebn\xED b\xECh.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 910
+// src/Import/MappingEditor.php, row 1048
 "The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now." => "Mapov\xE1n\xED nebo nastaven\xED zdroje se od tohoto zku\x9Aebn\xEDho b\xEChu zm\xECnilo, proto zobrazen\xFD v\xFDsledek odpov\xEDd\xE1 tehdej\x9A\xEDmu stavu. Spus\x9Dte zku\x9Aebn\xED b\xECh znovu, abyste vid\xECli aktu\xE1ln\xED v\xFDsledek.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 922
+// src/Import/MappingEditor.php, row 1061
 "Column (a click inserts it)" => "Sloupec (kliknut\xEDm ho vlo\x9E\xEDte)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 923
+// src/Import/MappingEditor.php, row 1062
 "Value in the sample" => "Hodnota ve vzorku", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 923
+// src/Import/MappingEditor.php, row 1062
 "Where the mapping stores it" => "Kam ho mapov\xE1n\xED ukl\xE1d\xE1", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 930
+// src/Import/MappingEditor.php, row 1069
 "(a brace in the name: it cannot be written in an expression)" => "(slo\x9Een\xE1 z\xE1vorka v n\xE1zvu: nelze ho zapsat do v\xFDrazu)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 931
+// src/Import/MappingEditor.php, row 1070
 "(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)" => "(n\xE1zev obsahuje %1, co\x9E AA pou\x9E\xEDv\xE1 uvnit\xF8 v\xFDraz\xF9: nelze ho zapsat do v\xFDrazu)", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 934
+// src/Import/MappingEditor.php, row 1073
 "nowhere" => "nikam", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 974
+// src/Import/MappingEditor.php, row 1113
 "A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}." => "Kliknut\xEDm na sloupec ho vlo\x9E\xEDte do v\xFDrazu, v n\xECm\x9E byl naposledy kurzor. Hodnota sloupce je text: nep\xF8ed\xE1vejte ji p\xF8\xEDkaz\xF9m, kter\xE9 text znovu \xE8tou jako \x9Aablonu, nap\xF8\xEDklad {expand:...} nebo parametr\xF9m {view...}.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 981
+// src/Import/MappingEditor.php, row 1120
 "It would be stored." => "Ulo\x9Eil by se.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 982
+// src/Import/MappingEditor.php, row 1121
 "It would stay unchanged: the stored item holds the same." => "Z\xF9stal by beze zm\xECny: ulo\x9Een\xFD \xE8l\xE1nek obsahuje tot\xE9\x9E.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 983
+// src/Import/MappingEditor.php, row 1122
 "It would be skipped by the store mode." => "Zp\xF9sob ulo\x9Een\xED by ho p\xF8esko\xE8il.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 984
+// src/Import/MappingEditor.php, row 1123
 "It would be skipped: its key came out empty." => "P\xF8esko\xE8il by se: jeho kl\xED\xE8 vy\x9Ael pr\xE1zdn\xFD.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 985
+// src/Import/MappingEditor.php, row 1124
 "It would not be stored: it failed a check before storing." => "Neulo\x9Eil by se: nepro\x9Ael kontrolou p\xF8ed ulo\x9Een\xEDm.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 986
+// src/Import/MappingEditor.php, row 1125
 "It would not be stored: it could not be completed for storing." => "Neulo\x9Eil by se: nepoda\xF8ilo se ho doplnit pro ulo\x9Een\xED.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 987
+// src/Import/MappingEditor.php, row 1126
 "It would not be stored: the mapping has no key yet." => "Neulo\x9Eil by se: mapov\xE1n\xED zat\xEDm nem\xE1 kl\xED\xE8.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 988
+// src/Import/MappingEditor.php, row 1127
 "It would not be stored: storing failed, or it is a duplicate that is skipped." => "Neulo\x9Eil by se: ulo\x9Een\xED selhalo, nebo jde o duplik\xE1t, kter\xFD se p\xF8eskakuje.", // ai 2026-12
 
-// src/Import/MappingEditor.php, row 989
+// src/Import/MappingEditor.php, row 1128
+"It would not be stored: its item id is not an id an item may have." => "Neulo\x9Eil by se: jeho id \xE8l\xE1nku nen\xED platn\xE9 id \xE8l\xE1nku.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 1129
+"It would not be stored: its item id is of an item of another slice." => "Neulo\x9Eil by se: jeho id pat\xF8\xED \xE8l\xE1nku jin\xE9ho web\xEDku.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 1130
+"It would not be stored: its item id is in the source once more, in an earlier row." => "Neulo\x9Eil by se: stejn\xE9 id \xE8l\xE1nku je ve zdroji je\x9At\xEC jednou, v d\xF8\xEDv\xECj\x9A\xEDm \xF8\xE1dku.", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 1131
+"It would not be stored: its password is not the password itself but the form AA passes one in inside (AA_PASSWD:...)." => "Neulo\x9Eil by se: jeho heslo nen\xED samotn\xE9 heslo, ale tvar, v n\xECm\x9E ho AA p\xF8ed\xE1v\xE1 intern\xEC (AA_PASSWD:...).", // ai 2026-12
+
+// src/Import/MappingEditor.php, row 1132
 "It would not be stored: %1" => "Neulo\x9Eil by se: %1", // ai 2026-12
 
 // src/Import/RunView.php, row 60
@@ -12207,17 +12415,38 @@ return [
 // src/Import/SliceIdSetting.php, row 22
 "No slice ID" => "Chyb\xED ID web\xEDku", // ai 2026-10
 
-// src/Import/Source/CsvurlSource.php, row 50
+// src/Import/Source/CsvSettings.php, row 33
+"One character; write \\t for a tab. The list offers the usual ones." => "Jeden znak; tabul\xE1tor zapi\x9Ate jako \\t. Obvykl\xE9 odd\xEClova\xE8e nab\xEDz\xED seznam.", // ai 2026-12
+
+// src/Import/Source/CsvSettings.php, row 41
+"The character around a value that holds the delimiter or a line break" => "Znak kolem hodnoty, kter\xE1 obsahuje odd\xEClova\xE8 nebo zalomen\xED \xF8\xE1dku", // ai 2026-12
+
+// src/Import/Source/CsvSettings.php, row 48
+"First row" => "Prvn\xED \xF8\xE1dek", // ai 2026-12
+
+// src/Import/Source/CsvSettings.php, row 48
+"names the columns" => "pojmenov\xE1v\xE1 sloupce", // ai 2026-12
+
+// src/Import/Source/CsvSettings.php, row 48
+"is data; the columns are field1, field2, ..." => "obsahuje data; sloupce se jmenuj\xED field1, field2, ...", // ai 2026-12
+
+// src/Import/Source/CsvSettings.php, row 54
+"Encoding" => "K\xF3dov\xE1n\xED", // ai 2026-12
+
+// src/Import/Source/CsvSettings.php, row 54
+"A file in UTF-8 is read as UTF-8 whatever is set here; a file in another encoding is read in this one." => "Soubor v UTF-8 se \xE8te jako UTF-8 bez ohledu na toto nastaven\xED; soubor v jin\xE9m k\xF3dov\xE1n\xED se \xE8te v tomto.", // ai 2026-12
+
+// src/Import/Source/CsvfileSource.php, row 44
+"Imports the rows of a CSV file you upload, or of its text pasted in; a file not in UTF-8 is read in the encoding set here." => "Importuje \xF8\xE1dky CSV souboru, kter\xFD nahrajete, nebo jeho vlo\x9Een\xE9ho textu; soubor, kter\xFD nen\xED v UTF-8, se \xE8te v k\xF3dov\xE1n\xED nastaven\xE9m zde.", // ai 2026-12
+
+// src/Import/Source/CsvurlSource.php, row 43
 "CSV file at a URL" => "CSV soubor na URL", // ai 2026-10
 
-// src/Import/Source/CsvurlSource.php, row 55
+// src/Import/Source/CsvurlSource.php, row 48
 "Imports the rows of a CSV file at a public http(s) address; its first row names the columns." => "Importuje \xF8\xE1dky CSV souboru z ve\xF8ejn\xE9 adresy http(s); prvn\xED \xF8\xE1dek souboru obsahuje n\xE1zvy sloupc\xF9.", // ai 2026-12
 
-// src/Import/Source/CsvurlSource.php, row 61
+// src/Import/Source/CsvurlSource.php, row 54
 "http or https only, on a public address, without a user name and password" => "jen http nebo https, na ve\xF8ejn\xE9 adrese, bez u\x9Eivatelsk\xE9ho jm\xE9na a hesla", // ai 2026-10
-
-// src/Import/Source/CsvurlSource.php, row 74
-"One character; write \\t for a tab. The list offers the usual ones." => "Jeden znak; tabul\xE1tor zapi\x9Ate jako \\t. Obvykl\xE9 odd\xEClova\xE8e nab\xEDz\xED seznam.", // ai 2026-12
 
 // src/Import/Source/CtkSource.php, row 27
 "\xC4\x8CTK news (XML file)" => "Zpr\xE1vy \xC8TK (soubor XML)", // ai 2026-12
@@ -12225,59 +12454,80 @@ return [
 // src/Import/Source/CtkSource.php, row 32
 "Imports the news of an XML file exported from \xC4\x8CTK into the holding bin; news already in the slice, outside the trash, are skipped." => "Importuje do Z\xE1sobn\xEDku zpr\xE1vy ze souboru XML exportovan\xE9ho z \xC8TK; zpr\xE1vy, kter\xE9 u\x9E ve web\xEDku jsou (mimo Ko\x9A), p\xF8esko\xE8\xED.", // ai 2026-12
 
-// src/Import/UploadPage.php, row 205
+// src/Import/UploadPage.php, row 222
 "You do not have permissions to import into this slice" => "Nem\xE1te opr\xE1vn\xECn\xED importovat do tohoto web\xEDku", // ai 2026-12
 
-// src/Import/UploadPage.php, row 216
+// src/Import/UploadPage.php, row 234
 "Show the last run" => "Zobrazit posledn\xED b\xECh", // ai 2026-12
 
-// src/Import/UploadPage.php, row 233
+// src/Import/UploadPage.php, row 252
 "The runs, source and mapping of this import" => "B\xEChy, zdroj a mapov\xE1n\xED tohoto importu", // ai 2026-12
 
-// src/Import/UploadPage.php, row 235
+// src/Import/UploadPage.php, row 254
 "Upload a file into a saved import" => "Nahr\xE1t soubor do ulo\x9Een\xE9ho importu", // ai 2026-12
 
-// src/Import/UploadPage.php, row 240
+// src/Import/UploadPage.php, row 259
 "Listed are the imports that read an uploaded file." => "V seznamu jsou importy, kter\xE9 \xE8tou nahran\xFD soubor.", // ai 2026-12
 
-// src/Import/UploadPage.php, row 240
+// src/Import/UploadPage.php, row 259
 "An import that fetches its data itself starts by Run in the table below." => "Import, kter\xFD si data stahuje s\xE1m, spust\xEDte tla\xE8\xEDtkem \x84Spustit\x93 v tabulce n\xED\x9Ee.", // ai 2026-12
 
-// src/Import/UploadPage.php, row 241
+// src/Import/UploadPage.php, row 260
 "the same mapping as last time" => "se stejn\xFDm mapov\xE1n\xEDm jako minule", // ai 2026-12
 
-// src/Import/UploadPage.php, row 245
+// src/Import/UploadPage.php, row 264, 265
+"New CSV import" => "Nov\xFD CSV import", // ai 2026-12
+
+// src/Import/UploadPage.php, row 266
+"a saved import of CSV files: you set its columns and fields once, then upload a file whenever you need" => "ulo\x9Een\xFD import CSV soubor\xF9: sloupce a pol\xED\xE8ka nastav\xEDte jednou, pak nahrajete soubor, kdykoli pot\xF8ebujete", // ai 2026-12
+
+// src/Import/UploadPage.php, row 268
 "Import a CSV file once" => "Jednor\xE1zov\xFD import CSV souboru", // ai 2026-12
 
-// src/Import/UploadPage.php, row 245
+// src/Import/UploadPage.php, row 268
 "The wizard %1 imports one CSV file; its columns and fields are set for that one file." => "Pr\xF9vodce %1 importuje jeden CSV soubor; sloupce a pol\xED\xE8ka se nastavuj\xED jen pro tento soubor.", // ai 2026-12
 
-// src/Import/UploadPage.php, row 248
+// src/Import/UploadPage.php, row 271
 "New saved import" => "Nov\xFD ulo\x9Een\xFD import", // ai 2026-12
 
-// src/Import/UploadPage.php, row 248
+// src/Import/UploadPage.php, row 271
 "Add import" => "P\xF8idat import", // ai 2026-12
 
-// src/Import/UploadPage.php, row 249
+// src/Import/UploadPage.php, row 272
 "for a source you will take data from again and again: by hand, by an upload or on a schedule" => "pro zdroj, ze kter\xE9ho budete br\xE1t data opakovan\xEC: ru\xE8n\xEC, nahr\xE1n\xEDm souboru nebo podle pl\xE1nu", // ai 2026-12
 
-// src/Import/UploadPage.php, row 251
+// src/Import/UploadPage.php, row 274
 "Import data" => "Import dat", // ai 2026-12
 
-// src/Import/UploadPage.php, row 287
+// src/Import/UploadPage.php, row 295
 "Import the file" => "Importovat soubor", // ai 2026-12
 
-// src/Import/UploadPage.php, row 317
-"The page looks again in a few seconds, until the run ends." => "Str\xE1nka se ka\x9Ed\xFDch p\xE1r sekund obnov\xED, dokud b\xECh neskon\xE8\xED.", // ai 2026-12
+// src/Import/UploadPage.php, row 316
+"or paste the content of the file" => "nebo vlo\x9Ete obsah souboru", // ai 2026-12
 
-// src/Import/UploadPage.php, row 321
-"Open the holding bin" => "Otev\xF8\xEDt Z\xE1sobn\xEDk", // ai 2026-12
-
-// src/Import/UploadPage.php, row 322
+// src/Import/UploadPage.php, row 354
 "Import another file" => "Importovat dal\x9A\xED soubor", // ai 2026-12
 
-// src/Import/UploadPage.php, row 325
+// src/Import/UploadPage.php, row 357
 "Import from a file" => "Import ze souboru", // ai 2026-12
+
+// src/Import/UploadPage.php, row 377
+"Open the active items" => "Otev\xF8\xEDt aktu\xE1ln\xED \xE8l\xE1nky", // ai 2026-12
+
+// src/Import/UploadPage.php, row 378
+"Open the pending items" => "Otev\xF8\xEDt p\xF8ipraven\xE9 \xE8l\xE1nky", // ai 2026-12
+
+// src/Import/UploadPage.php, row 379
+"Open the expired items" => "Otev\xF8\xEDt expirovan\xE9 \xE8l\xE1nky", // ai 2026-12
+
+// src/Import/UploadPage.php, row 380
+"Open the holding bin" => "Otev\xF8\xEDt Z\xE1sobn\xEDk", // ai 2026-12
+
+// src/Import/UploadPage.php, row 381
+"Open the trash" => "Otev\xF8\xEDt ko\x9A", // ai 2026-12
+
+// src/Import/UploadPage.php, row 382
+"Open the item manager" => "Otev\xF8\xEDt Spr\xE1vu zpr\xE1v", // ai 2026-12
 
 // src/Isds/Advice.php, row 48
 "The form has expired, or it does not belong to this page. Load the page again." => "Platnost formul\xE1\xF8e vypr\x9Aela, nebo nepat\xF8\xED k t\xE9to str\xE1nce. Na\xE8t\xECte str\xE1nku znovu.", // ai 2026-10
@@ -14326,6 +14576,27 @@ return [
 
 // src/Optimize/CheckImgHostPrefix.php, row 106
 "No template writes an address in front of {img}" => "\x8E\xE1dn\xE1 \x9Aablona nezapisuje adresu p\xF8ed {img}", // ai 2026-11
+
+// src/Optimize/CheckImportFiles.php, row 21
+"Import files" => "Soubory importu", // ai 2026-12
+
+// src/Optimize/CheckImportFiles.php, row 26
+"Lists the slices whose upload directory holds import files older than a week - uploaded files never imported, files of imports deleted or of runs in error." => "Vyp\xED\x9Ae web\xEDky, jejich\x9E adres\xE1\xF8 pro nahran\xE9 soubory obsahuje soubory importu star\x9A\xED ne\x9E t\xFDden - nahran\xE9 a nikdy neimportovan\xE9 soubory, soubory smazan\xFDch import\xF9 nebo b\xECh\xF9 s chybou.", // ai 2026-12
+
+// src/Optimize/CheckImportFiles.php, row 51
+"Import files older than a week lie in the upload directory of a slice" => "V adres\xE1\xF8i pro nahran\xE9 soubory web\xEDku le\x9E\xED soubory importu star\x9A\xED ne\x9E t\xFDden", // ai 2026-12
+
+// src/Optimize/CheckImportFiles.php, row 53
+"Files" => "Soubory", // ai 2026-12
+
+// src/Optimize/CheckImportFiles.php, row 54
+"Repair deletes them; a file still waiting for its import is then uploaded again." => "Tla\xE8\xEDtko \x84Opravit\x93 je sma\x9Ee; soubor, kter\xFD je\x9At\xEC \xE8ek\xE1 na import, je pak t\xF8eba nahr\xE1t znovu.", // ai 2026-12
+
+// src/Optimize/CheckImportFiles.php, row 60
+"No import file is older than a week" => "\x8E\xE1dn\xFD soubor importu nen\xED star\x9A\xED ne\x9E t\xFDden", // ai 2026-12
+
+// src/Optimize/CheckImportFiles.php, row 71
+"Deleted %1 import files older than a week." => "Smaz\xE1no soubor\xF9 importu star\x9A\xEDch ne\x9E t\xFDden: %1.", // ai 2026-12
 
 // src/Optimize/CheckImportStores.php, row 19
 "Import stream states and catalogs" => "Stavy proud\xF9 a katalogy import\xF9", // ai 2026-10
@@ -17744,10 +18015,58 @@ return [
 // src/Util/UiPrefs.php, row 55
 "Gold" => "Zlat\xFD", // ai 2026-06
 
+// src/Widget/BranchingMarkup.php, row 28
+"+ option" => "+ mo\x9Enost", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 29
+"+ else if" => "+ else if", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 30
+"+ if" => "+ if", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 31
+"+ else" => "+ else", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 32
+"Add option below" => "P\xF8idat mo\x9Enost n\xED\x9Ee", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 33
+"Add code at the end" => "P\xF8idat k\xF3d na konec", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 35
+"%1 deleted." => "Smaz\xE1no: %1.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 36
+"Undo" => "Vr\xE1tit zp\xECt", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 39
+"Resulting code" => "V\xFDsledn\xFD k\xF3d", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 40
+"show the original" => "zobrazit p\xF9vodn\xED", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 41
+"show the new" => "zobrazit nov\xFD", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 42
+"Line %1: closing braces without an opening one: %2." => "\xD8\xE1dek %1: zav\xEDrac\xED slo\x9Een\xE9 z\xE1vorky bez otev\xEDrac\xED: %2.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 43
+"Line %1: opening braces that are not closed: %2." => "\xD8\xE1dek %1: neuzav\xF8en\xE9 otev\xEDrac\xED slo\x9Een\xE9 z\xE1vorky: %2.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 44
+"Line %1: this condition would read differently after saving. Check that it stands on its own lines and is not inside another expression." => "\xD8\xE1dek %1: tato podm\xEDnka by se po ulo\x9Een\xED \xE8etla jinak. Zkontrolujte, \x9Ee stoj\xED na samostatn\xFDch \xF8\xE1dc\xEDch a nen\xED uvnit\xF8 jin\xE9ho v\xFDrazu.", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 45
+"Line %1: a parameter of this condition would read differently after saving. Check that it does not end with # and holds no command with unquoted output (_, dequote, mlx_view)." => "\xD8\xE1dek %1: parametr t\xE9to podm\xEDnky by se po ulo\x9Een\xED \xE8etl jinak. Zkontrolujte, \x9Ee nekon\xE8\xED znakem # a neobsahuje p\xF8\xEDkaz s neo\x9Aet\xF8en\xFDm v\xFDstupem (_, dequote, mlx_view).", // ai 2026-12
+
+// src/Widget/BranchingMarkup.php, row 46
+"The conditions editor is not available" => "Editor podm\xEDnek nen\xED k dispozici", // ai 2026-12
+
 // src/Widget/ChbWidget.php, row 80
 "Check Box" => "Za\x9Akrt\xE1vac\xED pol\xED\xE8ko",
 
-// src/Widget/CodWidget.php, row 26
+// src/Widget/CodWidget.php, row 29
 "Code editor" => "Editor k\xF3du",
 
 // src/Widget/EdtWidget.php, row 23

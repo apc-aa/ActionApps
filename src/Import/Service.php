@@ -44,6 +44,12 @@ final class Service
     /** what adopt() may spend on the network - it runs in the request of the page */
     private const ADOPT_SECONDS = 20;
 
+    /** the source of the import addCsvImport() sets up */
+    private const CSV_SOURCE = 'core:csvfile';
+
+    /** names addCsvImport() tries: "Import CSV", "Import CSV 2", ... */
+    private const CSV_NAMES = 100;
+
     /** when (time()) this request last queued a run that someone waits for - see hurryQueue() */
     private static ?int $waits = null;
 
@@ -102,11 +108,95 @@ final class Service
      * Queues a run of the file $file uploaded into the definition $d of the slice $d belongs to - for
      * whoever may upload into the slice (Definition::mayUpload()), even with the definition switched
      * off. The file is stored under a generated name the run carries; a refused start deletes it.
+     * Instead of the file the user may paste its content as $text - one of the two, never both.
      * A run in error or hanging is ended and replaced, as by a planned start. Refusals are not
      * logged - the page shows them.
-     * @param array<mixed> $file an entry of $_FILES
+     * @param array<mixed> $file an entry of $_FILES; [] or one without a file chosen = none
      */
-    public static function startUpload(Definition $d, array $file, string $user): StartResult
+    public static function startUpload(Definition $d, array $file, string $user, string $text = ''): StartResult
+    {
+        $name = self::storeUpload($d, $file, $user, $text);
+        return is_string($name) ? self::startStored($d, $name, $user) : $name;
+    }
+
+    /**
+     * Stores the file $file uploaded into the definition $d - or the pasted $text, as startUpload()
+     * takes them - as the file of $d waiting for its mapping (Definition::stagedFile()); the one that
+     * waited before goes, and so do a check and a dry run of it no step works on. Then the source is
+     * checked on a copy, which the page steps (Run::pageLook()), so the columns and the first rows are
+     * there to map: CHANGED with the check as its run, or with the detail NO_CHECK when a run in the way
+     * kept the check from starting - the file waits all the same.
+     * Refused as startUpload() refuses: FORBIDDEN (also an import of another slice), NOT_UPLOADABLE,
+     * UPLOAD or the code of a failure of the source.
+     * @param array<mixed> $file an entry of $_FILES; [] or one without a file chosen = none
+     */
+    public static function stageUpload(Definition $d, array $file, string $user, string $text = ''): ChangeResult
+    {
+        $name = self::storeUpload($d, $file, $user, $text);
+        if (!is_string($name)) {
+            return new ChangeResult(($name->code === 'unknown') ? 'FORBIDDEN' : $name->reason, $name->detail);
+        }
+        $id     = (string) $d->getId();
+        $slice  = strtolower((string) $d->getOwnerId());
+        $dir    = ImportFile::dirOf($slice);
+        $staged = null;
+        try {
+            $staged = DB_AA::transaction(static function () use ($id, $slice, $name): string|ChangeResult {
+                $def = Definition::fresh($id, true);
+                if (!self::isOf($def, $slice)) {
+                    return new ChangeResult('FORBIDDEN');
+                }
+                // the source may have changed since the first look
+                if (!Definition::sourceUploadable($def->sourceType())) {
+                    return new ChangeResult('NOT_UPLOADABLE');
+                }
+                $old = $def->stagedFile();
+                $def->setProperty('upload', $name);
+                $def->update(['upload']);
+                return $old;
+            });
+        } finally {
+            // also when the commit failed - no definition names the file
+            if (!is_string($staged)) {
+                ImportFile::delete($dir, $name);
+            }
+        }
+        if ($staged instanceof ChangeResult) {
+            return $staged;
+        }
+        // only once nothing names it any more; '' deletes nothing
+        ImportFile::delete($dir, (string) $staged);
+        $copy  = ImportFile::copy($dir, $name);
+        $check = ($copy === null) ? null : self::startStored($d, $copy, $user, 'check');
+        return ($check?->code === 'queued') ? new ChangeResult('CHANGED', runId: $check->runId) : new ChangeResult('CHANGED', 'NO_CHECK');
+    }
+
+    /**
+     * Starts a run of the file waiting in the definition $d (stageUpload()): a dry run reads a copy
+     * and the file goes on waiting; an import takes the file over - it waits no more once the run is
+     * queued, and a refused start (busy, DEFINITION, ...) leaves it waiting. NEEDS_FILE when no file
+     * waits. Both are stepped by the page of whoever started them, so the queue is not hurried to them.
+     */
+    public static function startStaged(Definition $d, bool $dry, string $user): StartResult
+    {
+        $slice = strtolower((string) $d->getOwnerId());
+        $def   = Definition::fresh((string) $d->getId());
+        if (!self::isOf($def, $slice)) {
+            return new StartResult('unknown');
+        }
+        if (!$dry) {
+            return self::startOrRefuse($d, 'run', [], Run::UPLOAD, $user, takeOver: true);
+        }
+        $copy = ($def->stagedFile() === '') ? null : ImportFile::copy(ImportFile::dirOf($slice), $def->stagedFile());
+        return ($copy === null) ? new StartResult('invalid', reason: 'NEEDS_FILE') : self::startStored($d, $copy, $user, 'run', ['dry' => true]);
+    }
+
+    /**
+     * The checks of startUpload() and stageUpload() before the file is stored, and the storing.
+     * @param array<mixed> $file an entry of $_FILES; [] or one without a file chosen = none
+     * @return string|StartResult the name of the stored file, or why not
+     */
+    private static function storeUpload(Definition $d, array $file, string $user, string $text): string|StartResult
     {
         $id    = (string) $d->getId();
         $slice = strtolower((string) $d->getOwnerId());
@@ -120,6 +210,10 @@ final class Service
         if (!Definition::sourceUploadable($def->sourceType())) {
             return new StartResult('invalid', reason: 'NOT_UPLOADABLE');
         }
+        // the run of the file would refuse it - said before the file is stored
+        if (self::passwordsRefused($def->snapshot(), $slice, $user)) {
+            return new StartResult('invalid', reason: 'READER_PASSWORD');
+        }
         try {
             $maxBytes = Registry::create($def->sourceType(), Definition::settingsOf($def->snapshot()))->maxBytes();
         } catch (Throwable $e) {
@@ -130,21 +224,64 @@ final class Service
             // what runs in error or deleted imports left, a week old
             Files::deleteTmpFiles(ImportFile::PREFIX, AA_Slice::getModule($slice));
         }
-        $name = ImportFile::store($file, $dir, $maxBytes);
-        return ($name === null) ? new StartResult('invalid', reason: 'UPLOAD') : self::startStored($d, $name, $user);
+        $hasFile = ($file !== []) && (($file['error'] ?? null) !== UPLOAD_ERR_NO_FILE);
+        $hasText = (trim($text) !== '');
+        if ($hasFile === $hasText) {
+            return new StartResult('invalid', reason: 'UPLOAD', detail: $hasFile ? 'both' : '');
+        }
+        $tooLarge = $hasFile
+            ? (in_array($file['error'] ?? null, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || ((int) ($file['size'] ?? 0) > $maxBytes))
+            : (strlen($text) > $maxBytes);
+        if ($tooLarge) {
+            return new StartResult('invalid', reason: 'UPLOAD', detail: 'max:' . self::limitOf($maxBytes, $hasFile));
+        }
+        $name = $hasFile ? ImportFile::store($file, $dir, $maxBytes) : ImportFile::storeText($text, $dir, $maxBytes);
+        return $name ?? new StartResult('invalid', reason: 'UPLOAD');
+    }
+
+    /** The most an upload into $d may bring, in bytes, named when PHP dropped a body over its limit: what came is
+     *  gone, so the limit of a file, the lower - and that of the source. Without $d (or with a source that cannot
+     *  be created) only PHP's. */
+    public static function uploadLimit(?Definition $d): int
+    {
+        $maxBytes = PHP_INT_MAX;
+        if ($d !== null) {
+            try {
+                $maxBytes = Registry::create($d->sourceType(), Definition::settingsOf($d->snapshot()))->maxBytes();
+            } catch (Throwable) {
+                // the start says why the source fails; the limit stays that of PHP
+            }
+        }
+        return self::limitOf($maxBytes, true);
+    }
+
+    /** $maxBytes, or a smaller limit of PHP on a form body or, for a $file, on an uploaded file (0 = none) */
+    private static function limitOf(int $maxBytes, bool $file): int
+    {
+        $limits = [$maxBytes];
+        foreach ($file ? ['upload_max_filesize', 'post_max_size'] : ['post_max_size'] as $ini) {
+            $bytes = ini_parse_quantity((string) ini_get($ini));
+            if ($bytes > 0) {
+                $limits[] = $bytes;
+            }
+        }
+        return min($limits);
     }
 
     /**
-     * startUpload() once the file lies in the upload directory of the slice as $name
-     * (ImportFile::store()): the run carries the name; a refusal, or a start that throws, deletes
-     * the file. Public for tests only - PHP moves no file a test hands it as uploaded.
+     * A run of the file stored in the upload directory of the slice as $name (ImportFile): of an
+     * uploaded file (startUpload()), or of a copy of the waiting one - its check or dry run. The run
+     * carries the name; a refusal, or a start that throws, deletes the file. Public for tests - PHP
+     * moves no file a test hands it as uploaded.
      * @internal
+     * @param string $mode run | check
+     * @param array{dry?: bool} $opt [] or a dry run
      */
-    public static function startStored(Definition $d, string $name, string $user): StartResult
+    public static function startStored(Definition $d, string $name, string $user, string $mode = 'run', array $opt = []): StartResult
     {
         $r = null;
         try {
-            $r = self::startOrRefuse($d, 'run', [], Run::UPLOAD, $user, $name);
+            $r = self::startOrRefuse($d, $mode, $opt, Run::UPLOAD, $user, $name);
             return $r;
         } finally {
             // also when the start threw - no run carries the name
@@ -156,15 +293,17 @@ final class Service
 
     /**
      * @param array{dry?: bool, streams?: list<string>, limit?: int} $opt
-     * @param string $upload the name of the stored file of a run with the trigger upload
+     * @param string $upload   the name of the stored file of a run with the trigger upload
+     * @param bool   $takeOver the run takes over the file waiting in the definition (startStaged()) in place of $upload
      */
-    private static function startOrRefuse(Definition $d, string $mode, array $opt, string $trigger, string $user, string $upload = ''): StartResult
+    private static function startOrRefuse(Definition $d, string $mode, array $opt, string $trigger, string $user, string $upload = '', bool $takeOver = false): StartResult
     {
         $fromFile = ($trigger === Run::UPLOAD);
-        if (!in_array($mode, self::MODES, true) || (($mode === 'baseline') && ($trigger !== 'manual')) || ($fromFile && ($mode !== 'run'))) {
+        if (!in_array($mode, self::MODES, true) || (($mode === 'baseline') && ($trigger !== 'manual')) || ($fromFile && !in_array($mode, ['run', 'check'], true))) {
             return new StartResult('invalid', reason: 'MODE');
         }
-        $options = ($fromFile && ($opt !== [])) ? null : self::options($mode, $opt);
+        // a file is imported, checked or tried out - nothing else a page could ask for
+        $options = ($fromFile && !in_array($opt, [[], ['dry' => true]], true)) ? null : self::options($mode, $opt);
         if ($options === null) {
             return new StartResult('invalid', reason: 'OPTIONS');
         }
@@ -200,7 +339,7 @@ final class Service
         $kept = array_values(array_unique(array_filter([$import, $dry, $check, $over], is_string(...))));
         Run::cleanup($id, self::KEEP_RUNS, $kept);
 
-        return DB_AA::transaction(static function () use ($id, $slice, $mode, $options, $trigger, $manual, $fromFile, $user, $upload): StartResult {
+        return DB_AA::transaction(static function () use ($id, $slice, $mode, $options, $trigger, $manual, $fromFile, $user, $upload, $takeOver): StartResult {
             $def = Definition::fresh($id, true);
             if (!self::isOf($def, $slice)) {
                 return new StartResult('unknown');
@@ -208,6 +347,13 @@ final class Service
             // the source may have changed since the check above
             if (Definition::sourceUploadable($def->sourceType()) !== $fromFile) {
                 return new StartResult('invalid', reason: $fromFile ? 'NOT_UPLOADABLE' : 'NEEDS_FILE');
+            }
+            // read under the lock: a file uploaded meanwhile replaces the waiting one and deletes it
+            if ($takeOver) {
+                $upload = $def->stagedFile();
+                if (($upload === '') || (ImportFile::path(ImportFile::dirOf($slice), $upload) === null)) {
+                    return new StartResult('invalid', reason: 'NEEDS_FILE');
+                }
             }
             // the switch is for the plan; who uploads a file starts it by hand
             if (!$manual && !$fromFile && !$def->isEnabled()) {
@@ -217,15 +363,22 @@ final class Service
             if ($refused !== null) {
                 return new StartResult('invalid', reason: $refused);
             }
-            $toEnd = [];
-            $busy  = self::busy($id, $trigger, $toEnd);
+            // only stageUpload() checks a file
+            $newFile = $fromFile && ($mode === 'check');
+            $toEnd   = [];
+            $busy    = self::busy($id, $trigger, $toEnd, $newFile);
             if ($busy !== null) {
                 return $busy;
             }
             $snapshot = $def->snapshot();
+            if (self::passwordsRefused($snapshot, $slice, $user)) {
+                return new StartResult('invalid', reason: 'READER_PASSWORD');
+            }
             try {
                 $settings = Definition::settingsOf($snapshot);
-                $problems = Definition::mappingOf($snapshot)->runProblems($slice, Run::stores($mode, $options['dry']));
+                $mapping  = Definition::mappingOf($snapshot);
+                // a check reads the source only: what the mapping lacks does not stop it
+                $problems = in_array($mode, Run::SOURCE_ONLY_MODES, true) ? [] : $mapping->runProblems($slice, Run::stores($mode, $options['dry']), Definition::runsPasswords($mapping, $user, $slice));
                 // a mask the run could not read would fail it at its first step
                 Definition::keyBinsOf($snapshot);
                 $json     = json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
@@ -258,7 +411,7 @@ final class Service
                 $keys = array_values(array_intersect($keys, $options['streams']));
             }
             // the last moment: a start refused above must leave the old run as it was
-            $busy = self::endInTheWay($toEnd, $trigger, $user);
+            $busy = self::endInTheWay($toEnd, $trigger, $user, $newFile);
             if ($busy !== null) {
                 return $busy;
             }
@@ -276,6 +429,11 @@ final class Service
                 'upload'         => $upload,
                 'replaced'       => $toEnd ? json_encode($toEnd, JSON_THROW_ON_ERROR) : '',
             ]);
+            if ($takeOver) {
+                // the run deletes the file at its end - it must not be taken twice
+                $def->setProperty('upload', '');
+                $def->update(['upload']);
+            }
             if ($mode === 'baseline') {
                 // the run is cleaned away with the older ones; the log keeps who recorded versions nobody imported
                 AA_Log::write(Definition::BASELINE_EVENT, 'Import_' . $id, "#$id " . $run->getId() . " $user");
@@ -351,16 +509,78 @@ final class Service
     }
 
     /** A check the page answered itself failed: it is over and said so, there is nothing to go on with -
-     *  ended with the note CHECK_FAILED. Only while it still stands in error: a Continue pressed
-     *  meanwhile keeps its run. */
+     *  ended with the note CHECK_FAILED, and its copy of the file goes. So is a dry run of an uploaded
+     *  file, never an import of it: that may go on. Only while it still stands in error: a Continue
+     *  pressed meanwhile keeps its run. */
     public static function endFailedCheck(string $runId, string $user): void
     {
         DB_AA::transaction(static function () use ($runId, $user): void {
             $run = Run::lockForUpdate($runId);
-            if (($run !== null) && ($run->mode() === 'check') && ($run->state() === Run::ERROR) && $run->mayControl($user)) {
+            if (($run !== null) && (($run->mode() === 'check') || ($run->isUpload() && !$run->storesItems())) && ($run->state() === Run::ERROR) && $run->mayControl($user)) {
                 $run->end($user, 'CHECK_FAILED');
             }
         });
+    }
+
+    /**
+     * A new import of an uploaded CSV file into slice $slice, for whoever may upload into it
+     * (Definition::mayUpload()) - so an editor of the items sets up his own. Named "Import CSV", or the
+     * first of "Import CSV 2", "Import CSV 3"... the slice has not; off for planned tasks, with the
+     * mapping of the source - an empty one, set on the page of the import.
+     * @return ChangeResult CHANGED with the id of the new import as its detail; FORBIDDEN, NO_SOURCE,
+     *                      NO_MAPPING, NAME (with why in the message) or NOT_OF_SLICE (not stored)
+     */
+    public static function addCsvImport(string $slice, string $user): ChangeResult
+    {
+        $slice = strtolower($slice);
+        if (!Definition::mayUpload($user, $slice)) {
+            return new ChangeResult('FORBIDDEN');
+        }
+        if (!isset(Registry::sources()[self::CSV_SOURCE])) {
+            return new ChangeResult('NO_SOURCE');
+        }
+        try {
+            $mapping = Registry::create(self::CSV_SOURCE, [])->defaultMapping();
+        } catch (Throwable) {
+            return new ChangeResult('NO_MAPPING');
+        }
+        $id = new_id();
+        return DB_AA::transaction(static function () use ($slice, $id, $mapping): ChangeResult {
+            // two users adding one at once would both find the same name free: the row of the slice lets
+            // one in at a time (an existing row - FOR UPDATE on a missing one locks a gap and deadlocks)
+            DB_AA::select([], 'SELECT id FROM `module` ' . DB_AA::makeWhere([['id', $slice, 'l']]) . ' FOR UPDATE');
+            [$name, $why] = self::freeCsvName($slice, $id);
+            if ($why !== null) {
+                return new ChangeResult('NAME', '', $why);
+            }
+            $def = new Definition();
+            $def->setNew($id, $slice, $name);
+            $def->setProperty('source', self::CSV_SOURCE)->setProperty('enabled', '');
+            $def->applyMapping($mapping);
+            $saved = $def->save();
+            return is_string($saved) ? new ChangeResult('CHANGED', $saved) : new ChangeResult('NOT_OF_SLICE');
+        });
+    }
+
+    /** @return array{string, ?string} the first of "Import CSV", "Import CSV 2"... that no import of $slice
+     *          but $id has, and why none is free */
+    private static function freeCsvName(string $slice, string $id): array
+    {
+        $base  = _m('Import CSV');
+        $names = [$base, ...array_map(static fn(int $i): string => "$base $i", range(2, self::CSV_NAMES))];
+        $taken = Definition::namesOf($slice);
+        [$name, $why] = [$base, null];
+        foreach ($names as $i => $name) {
+            // a name stored as it is is taken; the one picked is asked as any name is - the collation may still find it taken
+            if (isset($taken[$name]) && ($i < count($names) - 1)) {
+                continue;
+            }
+            $why = Definition::nameRefusal($slice, $id, $name);
+            if ($why === null) {
+                break;
+            }
+        }
+        return [$name, $why];
     }
 
     /**
@@ -428,6 +648,11 @@ final class Service
             if ($refused !== null) {
                 return $refused;
             }
+            // the stored source, and the mapping it ends with: an editor's may hold no expression
+            $refused = self::manageRefusal($def, $user, $source);
+            if ($refused !== null) {
+                return $refused;
+            }
             if (!$kept) {
                 $def->setProperty('mapping_edited', '');
             }
@@ -456,7 +681,8 @@ final class Service
      * with why in the message - asked only of a new name, so an import whose stored name is no longer
      * allowed can still be switched off.
      * @param ?string $name null = as stored: the switch of the planned starts sends no name
-     * @param ?bool $enabled null = as stored: the form of the name has no switch
+     * @param ?bool $enabled null = as stored: the form of the name has no switch. The switch is for the
+     *                      planned tasks, so only whoever imports into the slice sends it - else FORBIDDEN
      * @param ?string $expected basicsHash() of the definition the form was made from; another one = STALE
      */
     public static function changeBasics(Definition $d, ?string $name, ?bool $enabled, string $user, ?string $expected = null): ChangeResult
@@ -471,12 +697,20 @@ final class Service
         if ($refused !== null) {
             return $refused;
         }
+        if (($enabled !== null) && !Definition::mayImportInto($user, $slice)) {
+            return new ChangeResult('FORBIDDEN');
+        }
         $name = ($name === null) ? null : trim($name);
 
-        return DB_AA::transaction(static function () use ($id, $slice, $name, $enabled, $expected): ChangeResult {
+        return DB_AA::transaction(static function () use ($id, $slice, $name, $enabled, $user, $expected): ChangeResult {
             $def = Definition::fresh($id, true);
             if (!self::isOf($def, $slice)) {
                 return new ChangeResult('NOT_OF_SLICE');
+            }
+            // the mapping may have got an expression meanwhile
+            $refused = self::manageRefusal($def, $user);
+            if ($refused !== null) {
+                return $refused;
             }
             // a page left open must not undo what another user saved meanwhile
             if (($expected !== null) && !hash_equals(self::basicsHash($def), $expected)) {
@@ -577,7 +811,7 @@ final class Service
             }
             $stored  = self::mappingProps($def);
             $edited  = $def->isMappingEdited();
-            $refused = self::takeDefaultMapping($def, $source, $slice);
+            $refused = self::takeDefaultMapping($def, $source, $slice) ?? self::manageRefusal($def, $user);
             if ($refused !== null) {
                 return $refused;
             }
@@ -603,7 +837,8 @@ final class Service
      * @param ?int $keyBins AA_BIN_* mask the key looks in, stored with the mapping; null = as the source says
      * @param ?string $expected mappingHash() of the definition the form was made from; another one = STALE
      * @return ChangeResult CHANGED, SAME (the stored mapping already), STALE, MAPPING (with the problems
-     *                      of $m), BUSY, or a refusal of manageRefusal() / NOT_OF_SLICE
+     *                      of $m), BUSY, or a refusal of manageRefusal() - of the stored mapping and of $m,
+     *                      EXPRESSION for an editor's expression - / NOT_OF_SLICE
      */
     public static function changeMapping(Definition $d, Mapping $m, ?int $keyBins, string $user, ?string $expected = null): ChangeResult
     {
@@ -629,12 +864,18 @@ final class Service
             if (($expected !== null) && !hash_equals(self::mappingHash($def), $expected)) {
                 return new ChangeResult('STALE');
             }
-            $misfit = self::misfit($m, $slice);
+            // the user's own rows: a password only of whoever manages the feeding
+            $misfit = self::misfit($m, $slice, Definition::mayImportInto($user, $slice));
             if ($misfit !== null) {
                 return $misfit;
             }
             $stored = self::mappingProps($def);
             $def->applyMapping($m);
+            // an expression of a forged post, too, is refused to whoever may not write them
+            $refused = self::manageRefusal($def, $user);
+            if ($refused !== null) {
+                return $refused;
+            }
             $def->setProperty('key_bins', ($keyBins === null) ? '' : (string) $keyBins);
             // saving the form unchanged must not take the mapping from the source's hands
             if (self::mappingProps($def) === $stored) {
@@ -680,6 +921,10 @@ final class Service
         $id  = (string) $d->getId();
         $def = Definition::fresh($id);
         if (!self::isOf($def, strtolower((string) $d->getOwnerId()))) {
+            return new ChangeResult('FORBIDDEN');
+        }
+        // it runs the source as a start from the network does - never an editor's
+        if (!Definition::mayImportInto($user, strtolower((string) $d->getOwnerId()))) {
             return new ChangeResult('FORBIDDEN');
         }
         $refused = self::manageRefusal($def, $user);
@@ -728,11 +973,18 @@ final class Service
      * start each one does - the user ends it or lets it go on. A planned start, and a new uploaded
      * file, end a run in error or hanging instead, else one outage of the source would stop the
      * planned imports for good - but never one whose step may still be working: both would store
-     * the same items.
+     * the same items. The check of a new file ($newFile) ends a check or a dry run of the file it replaced.
      */
-    private static function blocking(Run $r, string $trigger, int $now): bool
+    private static function blocking(Run $r, string $trigger, int $now, bool $newFile = false): bool
     {
-        if ((!str_starts_with($trigger, 'plan:') && ($trigger !== Run::UPLOAD)) || $r->stepMayStillWork($now)) {
+        if ($r->stepMayStillWork($now)) {
+            return true;
+        }
+        // it reads the file a new one replaced
+        if ($newFile && $r->isUpload() && !$r->storesItems()) {
+            return false;
+        }
+        if (!str_starts_with($trigger, 'plan:') && ($trigger !== Run::UPLOAD)) {
             return true;
         }
         return ($r->state() !== Run::ERROR) && !$r->isStuck($now);
@@ -741,12 +993,13 @@ final class Service
     /**
      * busy when a run is in the way: unfinished, or ended while a step may still store items with its snapshot
      * @param list<string> $toEnd the runs a planned start ends
+     * @param bool $newFile see blocking()
      */
-    private static function busy(string $id, string $trigger, array &$toEnd): ?StartResult
+    private static function busy(string $id, string $trigger, array &$toEnd, bool $newFile = false): ?StartResult
     {
         $now = Run::clock();
         foreach (Run::unfinished($id) as $run) {
-            if (self::blocking($run, $trigger, $now)) {
+            if (self::blocking($run, $trigger, $now, $newFile)) {
                 return new StartResult('busy', (string) $run->getId(), $run->state());
             }
             $toEnd[] = (string) $run->getId();
@@ -758,8 +1011,8 @@ final class Service
     /** Ends the runs busy() let a planned start end. Each is decided again under its lock - a step
      *  or a Continue may have taken it since - and all of them before the first is ended: a refusal
      *  ends none. The answer when one is in the way now, else null.
-     *  @param list<string> $toEnd left with the runs it ended */
-    private static function endInTheWay(array &$toEnd, string $trigger, string $user): ?StartResult
+     *  @param list<string> $toEnd left with the runs it ended  @param bool $newFile see blocking() */
+    private static function endInTheWay(array &$toEnd, string $trigger, string $user, bool $newFile = false): ?StartResult
     {
         $now  = Run::clock();
         $runs = [];
@@ -774,7 +1027,7 @@ final class Service
                 }
                 continue;
             }
-            if (self::blocking($run, $trigger, $now)) {
+            if (self::blocking($run, $trigger, $now, $newFile)) {
                 return new StartResult('busy', $runId, $run->state());
             }
             // whoever set the plan has lost the right to the imports of the slice
@@ -817,14 +1070,28 @@ final class Service
             // only a reset from the source repairs it
             return new ChangeResult('DEFINITION');
         }
-        return self::misfit($mapping, $slice);
+        return self::misfit($mapping, $slice, true);
     }
 
-    /** MAPPING with the problems of $mapping in slice $slice, or null when it fits */
-    private static function misfit(Mapping $mapping, string $slice): ?ChangeResult
+    /** Whether the mapping of $snapshot fills the password of a reader and $user may not run it
+     *  (Definition::runsPasswords()); one that cannot be read the start refuses anyway
+     *  @param array<string, string> $snapshot */
+    private static function passwordsRefused(array $snapshot, string $slice, string $user): bool
     {
-        $problems = $mapping->problems($slice);
-        return $problems ? new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->problemFields($slice))) : null;
+        try {
+            $mapping = Definition::mappingOf($snapshot);
+        } catch (SourceRefused) {
+            return false;
+        }
+        return $mapping->fillsPassword($slice) && !Definition::runsPasswords($mapping, $user, $slice);
+    }
+
+    /** MAPPING with the problems of $mapping in slice $slice, or null when it fits
+     *  @param bool $passwords see Mapping::problems() */
+    private static function misfit(Mapping $mapping, string $slice, bool $passwords): ?ChangeResult
+    {
+        $problems = $mapping->problems($slice, $passwords);
+        return $problems ? new ChangeResult('MAPPING', Mapping::joinProblems($problems, $mapping->problemFields($slice, $passwords))) : null;
     }
 
     /** whether the stored mapping and the bins of its key can be read */
@@ -850,7 +1117,8 @@ final class Service
             self::sourceFailure((string) $def->getId(), $e);
             return new ChangeResult('NO_MAPPING');
         }
-        $misfit = ($source instanceof MappingByHand) ? null : self::misfit($mapping, $slice);
+        // the code of the source, not a user, wrote it
+        $misfit = ($source instanceof MappingByHand) ? null : self::misfit($mapping, $slice, true);
         if ($misfit !== null) {
             return $misfit;
         }

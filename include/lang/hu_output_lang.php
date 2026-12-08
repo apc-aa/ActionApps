@@ -32,7 +32,7 @@ return [
 "page length (number of items)" => "oldalhossz (cikkek sz\xE1ma)", // ai 2026-06
 
 // ./slice.php, row 643
-// include/view.php, row 391
+// include/view.php, row 450
 "No item found" => "Nem tal\xE1lhat\xF3 cikk", // ai 2026-06
 
 // include/discussion.php, row 211
@@ -44,40 +44,40 @@ return [
 // include/discussion.php, row 213
 "Add new" => "\xDAj hozz\xE1ad\xE1sa", // ai 2026-06
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "Alias ehhez: %1", // ai 2026-06
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "Alias a hozz\xE1sz\xF3l\xE1s t\xE1rgy\xE1hoz", // ai 2026-06
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "Alias a hozz\xE1sz\xF3l\xE1s sz\xF6veg\xE9hez", // ai 2026-06
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "Alias a szerz\xF5h\xF6z", // ai 2026-06
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "Alias a szerz\xF5 e-mail c\xEDm\xE9hez", // ai 2026-06
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "Alias a szerz\xF5 webhely\xE9nek URL-c\xEDm\xE9hez", // ai 2026-06
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "Alias a szerz\xF5 webhely\xE9nek le\xEDr\xE1s\xE1hoz", // ai 2026-06
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "Alias a k\xF6zz\xE9t\xE9tel d\xE1tum\xE1hoz", // ai 2026-06
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "Alias a szerz\xF5 sz\xE1m\xEDt\xF3g\xE9p\xE9nek IP-c\xEDm\xE9hez", // ai 2026-06
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "Alias a hozz\xE1sz\xF3l\xE1s kiv\xE1laszt\xE1s\xE1ra szolg\xE1l\xF3 jel\xF6l\xF5n\xE9gyzethez", // ai 2026-06
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "Alias a k\xE9pekhez", // ai 2026-06
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -85,7 +85,7 @@ return [
    ."                             <i>Haszn\xE1lat: </i>az \xFBrlap k\xF3dj\xE1ban<br>\n"
    ."                             <i>P\xE9lda: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">", // ai 2026-06
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -93,7 +93,7 @@ return [
    ."                             <i>Haszn\xE1lat: </i>az \xFBrlap k\xF3dj\xE1ban<br>\n"
    ."                             <i>P\xE9lda: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">", // ai 2026-06
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -101,7 +101,7 @@ return [
    ."                             <i>Haszn\xE1lat: </i>az \xFBrlap k\xF3dj\xE1ban<br>\n"
    ."                             <i>P\xE9lda: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">", // ai 2026-06
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -109,7 +109,7 @@ return [
    ."                             <i>Haszn\xE1lat: </i>a hozz\xE1sz\xF3l\xE1s \xE1ttekint\xF5 n\xE9zet\xE9nek HTML-k\xF3dj\xE1ban<br>\n"
    ."                             <i>P\xE9lda: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>", // ai 2026-06
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -117,7 +117,7 @@ return [
    ."                             <i>Haszn\xE1lat: </i>a hozz\xE1sz\xF3l\xE1s teljes sz\xF6veg\xFB n\xE9zet\xE9nek HTML-k\xF3dj\xE1ban<br>\n"
    ."                             <i>P\xE9lda: </i>&lt;a href=_#URLREPLY&gt;V\xE1lasz&lt;/a&gt;", // ai 2026-06
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -125,64 +125,64 @@ return [
    ."                             <i>Haszn\xE1lat: </i>az \xFBrlap k\xF3dj\xE1ban<br>\n"
    ."                             <i>P\xE9lda: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">", // ai 2026-06
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Alias az \xD6sszes megjelen\xEDt\xE9se, Kijel\xF6ltek megjelen\xEDt\xE9se, \xDAj hozz\xE1ad\xE1sa gombokhoz<br>\n"
    ."                             <i>Haszn\xE1lat: </i> az als\xF3 HTML-k\xF3dban", // ai 2026-06
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "A DiscussionMailList mez\xF5ben kit\xF6lt\xF6tt 3. param\xE9ter", // ai 2026-06
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "A DiscussionMailList mez\xF5ben kit\xF6lt\xF6tt %1. param\xE9ter", // ai 2026-06
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Konstans neve", // ai 2026-06
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "Konstans leford\xEDtott neve", // ai 2026-06
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Konstans \xE9rt\xE9ke", // ai 2026-06
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "Konstans priorit\xE1sa", // ai 2026-06
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "Konstanscsoport azonos\xEDt\xF3ja", // ai 2026-06
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Kateg\xF3riaoszt\xE1ly (csak kateg\xF3ri\xE1khoz)", // ai 2026-06
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "Konstans sorsz\xE1ma", // ai 2026-06
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "Konstans egyedi azonos\xEDt\xF3ja (32 hexadecim\xE1lis karakter)", // ai 2026-06
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "Konstans egyedi r\xF6vid azonos\xEDt\xF3ja (automatikusan n\xF6vekszik '1'-t\xF5l a rendszer minden konstans\xE1n\xE1l)", // ai 2026-06
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "Konstans le\xEDr\xE1sa", // ai 2026-06
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "Konstans szintje (hierarchikus konstansokn\xE1l haszn\xE1latos)", // ai 2026-06
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Hiba: hib\xE1s %1 aliasf\xFCggv\xE9ny ehhez: %2", // ai 2026-06
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "Kijel\xF6lt cikk", // ai 2026-06
 
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "a megtal\xE1lt cikkek sz\xE1ma", // ai 2026-06
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "Nincs kijel\xF6lt hozz\xE1sz\xF3l\xE1s", // ai 2026-06
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "pontos csoportn\xE9v", // ai 2026-06
 
 // include/scroller.php, row 86
@@ -209,16 +209,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Minden kateg\xF3ria", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Hiba: hi\xE1nyzik az olvas\xE1si jelsz\xF3", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Toolkit h\xEDr\xFCzenet", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "Vissza", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "\xDAjra bejelentkez\xE9s", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110

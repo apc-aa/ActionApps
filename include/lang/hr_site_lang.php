@@ -110,7 +110,7 @@ return [
 "You do not have permissions to add slice" => "Nemate dozvolu za dodavanje stranice",
 
 // modules/site/modedit.php, row 121
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Mo\x9Eete kopirati samo modul kojim upravljate.", // ai 2026-12
 
 // modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Nemate dozvolu za ure\xF0ivanje ove stranice",

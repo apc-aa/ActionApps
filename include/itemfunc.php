@@ -1223,7 +1223,9 @@ class AA_Inserter_Now extends AA_Inserter
 
     public function execute(AA_Field_Writer $fieldwriter, $item_id, $value, int $order = 0, int $flag = 0): void
     {
-        parent::execute($fieldwriter, $item_id, time(), $order, $flag);
+        // an import of whoever manages the feeding stores the date of posting its data give; any other "now" gets the time
+        $given = $fieldwriter->keepsGivenPostDate() && ($this->field?->getId() === 'post_date.......') && is_numeric(trim((string) $value)) && ((int) $value > 0);
+        parent::execute($fieldwriter, $item_id, $given ? $value : time(), $order, $flag);
     }
 
     /** Returns true, if the content of this field is always generated (so it is OK to have this field unfilled)
@@ -1885,7 +1887,7 @@ class AA_Field_Writer
      * @param string $slice_id - long slice id - it is optional for backward compatibility, but should be provided
      *                           in order file-upload and uniques works...
      */
-    public function __construct(string $slice_id, string $context = '')
+    public function __construct(string $slice_id, string $context = '', private readonly bool $given_post_date = false)
     {
         $this->slice_id    = $slice_id;
         $this->context     = $context;
@@ -2116,6 +2118,12 @@ class AA_Field_Writer
     public function getContext(): string
     {
         return $this->context;
+    }
+
+    /** post_date of the insert function "now" stores the time it is given - see storeItem() $flags[5] */
+    public function keepsGivenPostDate(): bool
+    {
+        return $this->given_post_date;
     }
 }
 

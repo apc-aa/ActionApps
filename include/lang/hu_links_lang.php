@@ -108,17 +108,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Sz\xFBr\xF5k kezel\xE9se", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Hiba: hi\xE1nyzik az olvas\xE1si jelsz\xF3", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "\xDCzenet a Toolkitb\xF5l", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 // modules/links/check_url.php, row 52
 "Back" => "Vissza", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "\xDAjrabejelentkez\xE9s", // ai 2026-06
 
 // modules/links/actions.php, row 48, 90, 114
@@ -804,7 +804,7 @@ return [
 "No permission to add module" => "Nincs jogosults\xE1ga modul hozz\xE1ad\xE1s\xE1hoz", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Csak olyan modult m\xE1solhat, amelyet \xD6n adminisztr\xE1l.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Nincs jogosults\xE1ga a modul szerkeszt\xE9s\xE9hez", // ai 2026-06

@@ -107,17 +107,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Quản lý bộ lọc", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Lỗi: Thiếu mật khẩu đọc", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Thông báo tin tức Toolkit", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 // modules/links/check_url.php, row 52
 "Back" => "Quay lại", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Đăng nhập lại", // ai 2026-06
 
 // modules/links/actions.php, row 48, 90, 114
@@ -803,7 +803,7 @@ return [
 "No permission to add module" => "Không có quyền thêm mô-đun", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Bạn chỉ có thể sao chép mô-đun do bạn quản trị.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Không có quyền sửa mô-đun", // ai 2026-06

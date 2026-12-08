@@ -111,17 +111,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Szűrők kezelése", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Hiba: hiányzik az olvasási jelszó", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Üzenet a Toolkitből", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 // modules/links/check_url.php, row 52
 "Back" => "Vissza", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Újrabejelentkezés", // ai 2026-06
 
 // modules/links/actions.php, row 48, 90, 114
@@ -807,7 +807,7 @@ return [
 "No permission to add module" => "Nincs jogosultsága modul hozzáadásához", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Csak olyan modult másolhat, amelyet Ön adminisztrál.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Nincs jogosultsága a modul szerkesztéséhez", // ai 2026-06

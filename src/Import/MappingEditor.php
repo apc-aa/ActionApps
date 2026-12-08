@@ -58,10 +58,15 @@ final class MappingEditor
     /** what the form posts besides the rows - the only keys a refused post is kept with; with the
      *  hash of the mapping it was made from, so the form shown again cannot undo a change saved meanwhile,
      *  and STALE once a save was refused so - the form keeps showing what is saved until it saves */
-    private const POSTED = ['m', 'stored', 'store_mode', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add', self::STALE];
+    private const POSTED = ['m', 'stored', 'keyless', 'id_column', 'store_mode', 'update_mode', 'silent', 'key_bins', 'filter', 'validate', 'after_stream', 'add_field', 'add', self::STALE];
 
     /** the input a form shown after a stale save carries */
     public const STALE = 'stale';
+
+    /** the choices of the input "keyless": what tells an item that is already in the slice */
+    private const KEY_FIELDS  = '';
+    private const KEY_ITEM_ID = 'item';
+    private const KEYLESS     = '1';
 
     private const FORM_ID = 'aa-import-mapform';
 
@@ -77,6 +82,9 @@ final class MappingEditor
     /** @var list<string> */
     private readonly array $kinds;
 
+    /** @var array<string, true> the passwords among the offered fields: a row of a column, never the key */
+    private readonly array $passwordIds;
+
     /** @var ?array<string, true> sourceNames(), once known */
     private ?array $names = null;
 
@@ -90,6 +98,7 @@ final class MappingEditor
      * @param bool $pairsCurrent the run ran with the mapping and the settings the definition has now (a check: the settings)
      * @param list<string> $kinds the part of KINDS the form offers and accepts
      * @param bool $columnsCurrent the run read the source with the settings the definition has now: its columns are those of the source
+     * @param bool $passwords the user maps the passwords of readers (Mapping::problems())
      */
     public function __construct(
         private readonly Definition $def,
@@ -98,25 +107,32 @@ final class MappingEditor
         private readonly bool $pairsCurrent,
         array $kinds = self::KINDS,
         private readonly bool $columnsCurrent = true,
+        bool $passwords = false,
     ) {
-        $this->offered = self::offered($slice);
-        $this->kinds   = array_values(array_intersect(self::KINDS, $kinds));
+        $this->offered     = self::offered($slice, $passwords);
+        $this->kinds       = array_values(array_intersect(self::KINDS, $kinds));
+        $this->passwordIds = $passwords ? array_intersect_key(\AA_Field::passwordIds($slice->getFields()), $this->offered) : [];
     }
 
     /**
-     * The fields a row of the form may fill: not a protected one (password, secret), nor one the
-     * Saver sets itself, nor one the system counts.
+     * The fields a row of the form may fill: not a protected one (password, secret) - but the password
+     * of a reader with $passwords (Mapping::problems()) -, nor one the Saver sets itself, nor one the system counts,
+     * nor one the store stamps with its time (the date of the last edit) - the date of posting only is kept as given.
      * @return array<string, \AA_Field> field id => field, in the order of the slice
      */
-    public static function offered(\AA_Slice $slice): array
+    public static function offered(\AA_Slice $slice, bool $passwords = false): array
     {
         $fields    = $slice->getFields();
         $protected = \AA_Field::protectedIds($fields);
+        if ($passwords) {
+            $protected = array_diff_key($protected, \AA_Field::passwordIds($fields));
+        }
         $skip      = array_fill_keys([...Saver::ID_FIELDS, ...self::SYSTEM_FIELDS], true);
         $offered   = [];
         foreach ($fields as $field) {
             $id = (string) $field->getId();
-            if (!isset($protected[$id]) && !isset($skip[$id])) {
+            $stamped = ($id !== 'post_date.......') && (\AA_Inserter::factoryByField($field) instanceof \AA_Inserter_Now);
+            if (!isset($protected[$id]) && !isset($skip[$id]) && !$stamped) {
                 $offered[$id] = $field;
             }
         }
@@ -157,7 +173,9 @@ final class MappingEditor
      *                       offer, a stored row of a field missing from the post, or keep without a stored
      *                       row; NO_COLUMN for a column row that names none; TOO_LONG for rows
      *                       the definition could not read back; NOT_UTF8 or NOT_BMP (checkTexts()) with the
-     *                       input as the message
+     *                       input as the message; NO_KEY for "insert" with no key ticked and neither the
+     *                       item id from a column nor rows without a key chosen - only that choice makes an
+     *                       import add every row
      */
     public function fromPost(array $post, Mapping $stored): array
     {
@@ -188,7 +206,21 @@ final class MappingEditor
                 }
             }
         }
-        $mapping = new Mapping($rows, $this->keysOf($posted, $stored->keyFields), self::storeModeOf($post), self::validateOf($post), self::textOf($post, 'after_stream'), self::textOf($post, 'filter'));
+        $keys    = $this->keysOf($posted, $stored->keyFields);
+        $mode    = self::storeModeOf($post);
+        $key     = $this->keyChoiceOf($post, $stored);
+        if (($key !== self::KEY_FIELDS) && ($keys !== [])) {
+            throw self::bad('another key than the key fields, yet a key field');
+        }
+        if (($key === self::KEY_FIELDS) && ($keys === []) && ($mode === 'insert')) {
+            // the Mapping takes this shape for rows without a key
+            throw new SourceRefused('NO_KEY', 'Mapping form: no key');
+        }
+        $idColumn = ($key === self::KEY_ITEM_ID) ? self::idColumnOf($post) : '';
+        $mode     = ($key === self::KEYLESS) ? 'insert' : $mode;
+        // only new items are stored: none is updated
+        $update   = ($mode === 'insert') ? '' : self::updateModeOf($post);
+        $mapping  = new Mapping($rows, $keys, $mode, self::validateOf($post), self::textOf($post, 'after_stream'), self::textOf($post, 'filter'), $idColumn, $update, self::silentOf($post));
         try {
             // the definition reads its rows back only up to a size - one it cannot read stops the import
             Mapping::fromJson($mapping->toJson());
@@ -269,7 +301,8 @@ final class MappingEditor
             return $stored ?? throw self::bad('keep without a stored row');
         }
         if (!in_array($kind, $this->kinds, true)) {
-            throw self::bad('a kind the form does not offer');
+            // a form without expressions is of a user who may not write them
+            throw ($kind === 'expr') ? new SourceRefused('EXPRESSION', 'Mapping form: an expression') : self::bad('a kind the form does not offer');
         }
         $flag = $in['flag'] ?? 't';
         if (!in_array($flag, ['t', 'h'], true)) {
@@ -277,6 +310,9 @@ final class MappingEditor
         }
         // any kind may give more values (a delimiter is filled in) and HTML
         $delim = $in['delim'] ?? '';
+        if (isset($this->passwordIds[$id]) && (($kind !== 'column') || ($delim !== ''))) {
+            throw self::bad('a password not from a column as it is');
+        }
         [$t, $params] = (($kind === 'expr') && ($delim !== '')) ? self::SPLIT_EXPR : self::ROWS[$kind];
         $p = [];
         foreach ($params as $input => $param) {
@@ -316,6 +352,61 @@ final class MappingEditor
             }
         }
         return $keys;
+    }
+
+    /** what tells an item of the post: KEY_FIELDS, KEY_ITEM_ID or KEYLESS - every row a new item (Mapping::keyless()) */
+    private function keyChoiceOf(array $post, Mapping $stored): string
+    {
+        $choice = $post['keyless'] ?? self::KEY_FIELDS;
+        if (!in_array($choice, [self::KEY_FIELDS, self::KEY_ITEM_ID, self::KEYLESS], true) || (($choice !== self::KEY_FIELDS) && !$this->offersKeyChoice($stored))) {
+            throw self::bad('a choice of the key the form does not offer');
+        }
+        return $choice;
+    }
+
+    /** the column of the item id the post names - one line, as a column row names one */
+    private static function idColumnOf(array $post): string
+    {
+        $column = $post['id_column'] ?? '';
+        if (!is_string($column) || (trim($column) === '') || !mb_check_encoding($column, 'UTF-8') || (strpbrk($column, "\r\n") !== false)) {
+            throw self::bad('the item id is chosen, yet no column of it');
+        }
+        return $column;
+    }
+
+    /** The item id from a column and rows without a key are a choice for a source whose mapping is made on
+     *  this page - a CSV file - and for a mapping that has one already; the source of another one gives
+     *  the key itself. */
+    private function offersKeyChoice(Mapping $mapping): bool
+    {
+        return Definition::sourceMappingByHand($this->def->sourceType()) || $mapping->keyless() || ($mapping->idColumn !== '');
+    }
+
+    /** the stored choice of the key, as the form posts it */
+    private static function keyChoice(Mapping $mapping): string
+    {
+        return match (true) {
+            $mapping->idColumn !== '' => self::KEY_ITEM_ID,
+            $mapping->keyless()       => self::KEYLESS,
+            default                   => self::KEY_FIELDS,
+        };
+    }
+
+    /** how a found item is updated; none posted - a form of before the choice - is "update" */
+    private static function updateModeOf(array $post): string
+    {
+        $mode = $post['update_mode'] ?? 'update';
+        return (is_string($mode) && in_array($mode, Mapping::UPDATE_MODES, true)) ? $mode : throw self::bad('an update mode the form does not offer');
+    }
+
+    /** an unticked checkbox posts nothing - nor does a form of before the switch */
+    private static function silentOf(array $post): bool
+    {
+        return match ($post['silent'] ?? null) {
+            null    => false,
+            '1'     => true,
+            default => throw self::bad('a silent switch the form does not offer'),
+        };
     }
 
     private static function storeModeOf(array $post): string
@@ -470,8 +561,8 @@ final class MappingEditor
         $sample = ($this->pairs === []) ? 0 : max(1, min($sample, count($this->pairs)));
         $pair   = ($sample === 0) ? null : $this->pairs[$sample - 1];
         $this->known = array_map('strval', array_keys($this->sourceNames() + array_fill_keys($mapping->copiedColumns(), true)));
-        // a file comes with its upload: nothing to read for a dry run, so no button that only refuses
-        $dry    = !Definition::sourceUploadable($this->def->sourceType());
+        // a source fed by a file has nothing to read until a file waits for the import: no button that only refuses
+        $dry    = !Definition::sourceUploadable($this->def->sourceType()) || ($this->def->stagedFile() !== '');
         // an empty mapping starts with the columns named as the fields - shown as if typed, saved only by the user
         $suggest = (($posted === []) && ($error === '') && !$stale) ? $this->suggested($mapping) : [];
         // a form shown again with what was typed differs from the saved mapping already; else the script shows the reminder at the first change
@@ -506,8 +597,8 @@ final class MappingEditor
         $busy   = $off['why'] ?? '';
         // a run that goes on leaves Save on: the page does not follow its end here, and a refused save keeps the form
         $goesOn = ($busy !== '') && ($off['goesOn'] ?? false);
-        // a source that gives no mapping has nothing to reset it from
-        $reset  = !Definition::sourceMappingByHand($this->def->sourceType());
+        // a source that gives no mapping has nothing to reset it from; the one it gives may hold expressions
+        $reset  = !Definition::sourceMappingByHand($this->def->sourceType()) && $this->offersExpressions();
         $whys   = array_unique(array_filter([$busy, $dry ? ($off['dry'] ?? '') : '', $dry ? ($off['run'] ?? '') : '', $reset ? ($off['reset'] ?? '') : '']));
         $saveOff = $goesOn ? '' : $busy;
         $url  = DetailPage::urlOf($this->def, ['tab' => 'mapping']);
@@ -531,7 +622,8 @@ final class MappingEditor
             . (($rest === '') ? '' : '<details id="aa-import-unfilled" class="aa-import-more"' . (($body === '') ? ' open' : '') . '><summary>' . _m('Fields the import does not fill (%1)', [$empty]) . '</summary>'
                 . '<div class="aa-import-scroll"><table class="aa-import-mapedit">' . $heads . '<tbody>' . $rest . '</tbody></table></div></details>')
             . $this->keptRowsHtml($mapping)
-            . $this->optionsHtml($mapping, $posted, $stale)
+            // a file exported from the slice starts keyed by the item id it carries, as the rows by the column names
+            . $this->optionsHtml($mapping, $posted, $stale, (($suggest !== []) && $this->offersKeyChoice($mapping)) ? (MappingSuggest::idColumn($this->sampleColumns()) ?? '') : '')
             . $this->addFieldHtml($rows)
             . ($this->columnsTyped() ? $this->columnListHtml() : '')
             // the last value of the form: a post cut by max_input_vars lacks it and is refused
@@ -569,18 +661,26 @@ final class MappingEditor
         if (($mapping->rows !== []) || $this->def->isMappingEdited() || ($this->pairs === []) || !$this->pairsCurrent) {
             return [];
         }
-        // also the columns past the sample's limit: known by name, without values
+        $columns = $this->sampleColumns();
+        $fields = [];
+        // a password is mapped by a choice, never by the name of a column
+        foreach (array_diff_key($this->offered, $this->passwordIds) as $id => $field) {
+            $fields[$id] = ['name' => (string) $field->getName(), 'date' => $field->getType() === 'date'];
+        }
+        return array_map(static fn(array $row): array => $row + ['text' => '', 'delim' => '', 'flag' => 't'], MappingSuggest::rows($fields, $columns, $this->kinds));
+    }
+
+    /** @return array<array-key, list<string>> the columns of the current dry run => their values in its sample; also
+     *          the columns past the sample's limit, known by name, without values */
+    private function sampleColumns(): array
+    {
         $columns = array_fill_keys(array_keys($this->sourceNames()), []);
         foreach ($this->pairs as $pair) {
             foreach ($pair['source'] as $name => $value) {
                 $columns[$name][] = (string) $value;
             }
         }
-        $fields = [];
-        foreach ($this->offered as $id => $field) {
-            $fields[$id] = ['name' => (string) $field->getName(), 'date' => $field->getType() === 'date'];
-        }
-        return array_map(static fn(array $row): array => $row + ['text' => '', 'delim' => '', 'flag' => 't'], MappingSuggest::rows($fields, $columns, $this->kinds));
+        return $columns;
     }
 
     /** @return list<string> the fields that get a row: every offered one of a small slice; of a big one
@@ -624,7 +724,9 @@ final class MappingEditor
         // a stored "u" takes the flag of a source field the item does not have: plain text
         $v['flag'] = ($v['flag'] === 'h') ? 'h' : 't';
         $kinds = [self::NONE => _m('do not import'), 'column' => _m('column of the source'), 'text' => _m('fixed text'), 'expr' => _m('expression')];
-        $kinds = array_intersect_key($kinds, array_flip([self::NONE, ...$this->kinds]));
+        // a password only from a column as it is - no text, expression, split or key
+        $password = isset($this->passwordIds[$id]);
+        $kinds    = array_intersect_key($kinds, array_flip([self::NONE, ...($password ? ['column'] : $this->kinds)]));
         if ($keep) {
             $kinds[self::KEEP] = _m('keep as it is');
         }
@@ -647,21 +749,21 @@ final class MappingEditor
         $label  = static fn(string $text, string $kinds, string $control): string => '<label class="aa-import-in" data-aa-kind="' . $kinds . '"><span>' . $text . '</span> ' . $control . '</label>';
         $value  = ($keep ? '<p class="aa-import-kept">' . self::rowText($stored) . '</p>' : '')
             . $label(_m('Column'), 'column', $this->columnControl($n . '[col]', $v['col']) . $this->columnWarning($v['kind'], $v['col']))
-            . $label(_m('Text'), 'text', self::textarea($n . '[text]', $v['text'], ''))
-            . $label(_m('Expression'), 'expr', self::textarea($n . '[expr]', $v['expr'], 'aa-import-expr'))
+            . ($password ? '' : $label(_m('Text'), 'text', self::textarea($n . '[text]', $v['text'], ''))
+            . ($this->offersExpressions() ? $label(_m('Expression'), 'expr', self::textarea($n . '[expr]', $v['expr'], 'aa-import-expr')) : '')
             // every kind may give more values and HTML: one short line under the value
             . '<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr"><span>' . _m('Split by') . '</span> <input' . htmlattr(['type' => 'text', 'name' => $n . '[delim]', 'value' => $v['delim'], 'size' => '3', 'title' => _m('For a field of more values: what separates them, such as a comma. Empty = one value.')]) . '></label>'
             // not ticked sends nothing: a column then keeps what the source says of its value, the rest is plain text
             . '<label class="aa-import-in aa-import-opt" data-aa-kind="column text expr">'
             . '<input type="checkbox" name="' . safe($n . '[flag]') . '" value="h"' . (($v['flag'] === 'h') ? ' checked' : '')
-            . htmlattr(['aria-label' => _m('HTML: %1', [$name]), 'title' => _m('Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML.')]) . '> <span>' . _m('HTML') . '</span></label>'
+            . htmlattr(['aria-label' => _m('HTML: %1', [$name]), 'title' => _m('Tick to store the value as HTML. Not ticked, it is plain text - only a column the source itself gives as HTML stays HTML.')]) . '> <span>' . _m('HTML') . '</span></label>')
             . ($differs ? self::savedHtml((($stored === null) ? _m('do not import') : self::rowText($stored))
                 . (($isKey !== $savedKey) ? ' · ' . ($savedKey ? _m('the key') : _m('not the key')) : '')
                 . ($gaveWay ? ' ' . _m('What you sent for this row does not fit the saved row, so the form shows the saved one.') : '')) : '');
         return '<tr data-aa-field="' . safe($id) . '"' . ($differs ? ' class="aa-import-differs"' : '') . '><th scope="row">' . safe($name) . '<span class="aa-import-fid">' . safe($id) . '</span></th>'
             . '<td>' . self::select($n . '[kind]', $kinds, $v['kind'], _m('From: %1', [$name])) . '</td>'
             . '<td class="aa-import-mapval">' . $value . '</td>'
-            . '<td><input type="checkbox" name="' . safe($n . '[key]') . '" value="1"' . ($isKey ? ' checked' : '') . ' aria-label="' . safe(_m('Key: %1', [$name])) . '"></td>'
+            . '<td>' . ($password ? '' : '<input type="checkbox" name="' . safe($n . '[key]') . '" value="1"' . ($isKey ? ' checked' : '') . ' aria-label="' . safe(_m('Key: %1', [$name])) . '">') . '</td>'
             . '<td class="aa-import-mapres">' . self::resultHtml($pair, $id) . '</td></tr>';
     }
 
@@ -752,12 +854,21 @@ final class MappingEditor
         return '<code>' . safe($row['t']) . '</code> ' . implode(', ', $params);
     }
 
-    /** store mode, where the key looks, and one click away the filter, validation and the expression after a stream */
-    private function optionsHtml(Mapping $mapping, array $posted, bool $stale = false): string
+    /** store mode, where the key looks, and one click away the filter, validation and the expression after a stream
+     *  @param string $idColumn the column of the item id the form starts with (MappingSuggest::idColumn()); '' = the stored key */
+    private function optionsHtml(Mapping $mapping, array $posted, bool $stale = false, string $idColumn = ''): string
     {
         $text = static fn(string $name, string $stored): string => is_string($posted[$name] ?? null) ? $posted[$name] : (($posted === []) ? $stored : '');
         $mode = $text('store_mode', $mapping->storeMode);
         $modes = ['insert' => _m('Only insert new items; skip the existing ones'), 'update/insert' => _m('Update existing items and insert new ones'), 'update' => _m('Only update existing items')];
+        $update  = $text('update_mode', ($mapping->updateMode === '') ? 'update' : $mapping->updateMode);
+        $updates = [
+            'update'        => _m('Set the fields the import fills'),
+            'update_filled' => _m('Set the fields the import fills, but keep a stored value where the import has none'),
+            'add'           => _m('Add the values to those the item has'),
+            'overwrite'     => _m('Overwrite the whole item'),
+        ];
+        $silent  = ($posted === []) ? $mapping->silent : (($posted['silent'] ?? null) === '1');
         $choices = $this->binsChoices();
         $bins    = $text('key_bins', (string) array_search($this->storedBins(), $choices, true));
         $source  = $this->sourceBins();
@@ -786,23 +897,44 @@ final class MappingEditor
         $code  = static fn(string $text): string => ($text === '') ? '—' : '<code>' . safe($text) . '</code>';
         $saved = static fn(bool $differs, string $html): string => ($stale && $differs) ? self::savedHtml($html) : '';
         $storedBins = (string) array_search($this->storedBins(), $choices, true);
+        $keyed   = [
+            self::KEY_FIELDS  => _m('The fields ticked in "Key" tell an item that is already in the slice'),
+            self::KEY_ITEM_ID => _m('The id of the item in a column tells it, as in a file exported from the slice'),
+            self::KEYLESS     => _m('The rows have no key - every row is added as a new item'),
+        ];
+        $storedKey = self::keyChoice($mapping);
+        $key       = ($idColumn !== '') ? self::KEY_ITEM_ID : $text('keyless', $storedKey);
+        $idColumn  = ($idColumn !== '') ? $idColumn : $text('id_column', $mapping->idColumn);
         $notes = [
+            'keyless'  => $saved(($key !== $storedKey) || (($key === self::KEY_ITEM_ID) && ($idColumn !== $mapping->idColumn)), safe($keyed[$storedKey]) . (($storedKey === self::KEY_ITEM_ID) ? ' ' . $code($mapping->idColumn) : '')),
             'mode'     => $saved($mode !== $mapping->storeMode, safe($modes[$mapping->storeMode] ?? $mapping->storeMode)),
+            'update'   => $saved($update !== (($mapping->updateMode === '') ? 'update' : $mapping->updateMode), safe($updates[$mapping->updateMode ?: 'update'])),
+            'silent'   => $saved($silent !== $mapping->silent, safe($mapping->silent ? _m('Silently') : _m('Not silently'))),
             'bins'     => $saved($bins !== $storedBins, safe($labels[$storedBins] ?? '')),
             'filter'   => $saved(self::lines($filter) !== self::lines($mapping->filter), $code($mapping->filter)),
             'validate' => $saved(self::checks($validate) !== self::checks($mapping->validate), implode(' ', array_map($code, $mapping->validate)) ?: '—'),
             'after'    => $saved(self::lines($after) !== self::lines($mapping->afterStream), $code($mapping->afterStream)),
         ];
         $open = ($filter !== '') || ($after !== '') || ($validate !== []) || ($notes['filter'] . $notes['validate'] . $notes['after'] !== '');
+        // a file at an address is read again by each step: it may change while the import runs
+        $changes = Definition::sourceUploadable($this->def->sourceType()) ? '' : ' ' . _m('If the file changes while the import runs, some rows may be added twice or left out.');
         return '<div class="aa-import-mapopts">'
+            . ($this->offersKeyChoice($mapping) ? '<fieldset><legend>' . _m('Key') . '</legend>' . $radios('keyless', $keyed, $key)
+                . '<label class="aa-import-in"><span>' . _m('The column of the item id') . '</span> ' . $this->columnControl('id_column', $idColumn) . '</label>'
+                . '<small>' . _m('Without a key, every run, a planned one too, adds all the rows again.') . $changes . '</small>' . $notes['keyless'] . '</fieldset>' : '')
             . '<fieldset><legend>' . _m('An item that is already in the slice') . '</legend>' . $radios('store_mode', $modes, $mode) . $notes['mode'] . '</fieldset>'
+            . '<fieldset><legend>' . _m('How an item that is already in the slice is updated') . '</legend>' . $radios('update_mode', $updates, $update)
+                . '<small>' . _m('Overwriting the whole item also clears the fields the import does not fill - not the passwords, and not the bin, dates, counts and author of the item unless the import fills them.') . '</small>' . $notes['update'] . '</fieldset>'
             . '<fieldset><legend>' . _m('Where the import looks for it') . '</legend>' . $radios('key_bins', array_intersect_key($labels, $choices), $bins) . $notes['bins'] . '</fieldset>'
+            . '<fieldset><legend>' . _m('Silently') . '</legend><label><input type="checkbox" name="silent" value="1"' . ($silent ? ' checked' : '') . '> '
+                . _m('Do not feed the items to other slices, send no notifications and run no actions on saving them; the date of the last edit stays') . '</label>'
+                . '<small>' . _m('The computed fields are computed and the pages of the site are renewed all the same.') . '</small>' . $notes['silent'] . '</fieldset>'
             . '</div>'
-            . '<details class="aa-import-more"' . ($open ? ' open' : '') . '><summary>' . _m('Filter, checks and the expression after the import') . '</summary>'
+            . (!$this->offersExpressions() ? '' : '<details class="aa-import-more"' . ($open ? ' open' : '') . '><summary>' . _m('Filter, checks and the expression after the import') . '</summary>'
             . '<label class="aa-import-in"><span>' . _m('Leave out the items of the source for which this expression gives nothing or 0') . '</span> ' . self::textarea('filter', $filter, 'aa-import-expr') . '</label>' . $notes['filter']
             . '<div class="aa-import-in"><span>' . _m('Checks before storing (an expression each; an empty one is dropped)') . '</span> ' . $checks . '</div>' . $notes['validate']
             . '<label class="aa-import-in"><span>' . (Definition::sourceOneStream($this->def->sourceType()) ? _m('Expression after the import is done') : _m('Expression after a stream is imported')) . '</span> ' . self::textarea('after_stream', $after, '') . '</label>' . $notes['after']
-            . '</details>';
+            . '</details>');
     }
 
     /** @param list<string> $checks  @return list<string> those a save keeps, as it stores them */
@@ -820,6 +952,12 @@ final class MappingEditor
             // a page that only reads logs nothing - a run asks the source again
             return null;
         }
+    }
+
+    /** whether the form offers expressions - not to a user who may not write them */
+    private function offersExpressions(): bool
+    {
+        return in_array('expr', $this->kinds, true);
     }
 
     /** a slice with more fields offered than ALL_ROWS_UP_TO */
@@ -890,10 +1028,10 @@ final class MappingEditor
         $file = Definition::sourceUploadable($this->def->sourceType());
         if ($this->pairs === []) {
             $html .= '<p>' . ($file
-                ? _m('This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies.')
+                ? _m('This import reads an uploaded file, so there is no sample of the source here yet - upload the file on the tab Source. The columns below are those the mapping copies.')
                 : _m('The columns of the source are not known yet. A check of the source or a dry run reads them with sample values. The mapping can be written without it, only without the offered columns and the result for the sample.')) . '</p>';
             // without a dry run the known columns are those the stored rows copy
-            return $html . $this->columnTableHtml(array_fill_keys(array_keys($known), ''), $mapping, false) . self::hintHtml() . '</div>';
+            return $html . $this->columnTableHtml(array_fill_keys(array_keys($known), ''), $mapping, false) . $this->hintHtml() . '</div>';
         }
         $pair  = $this->pairs[$sample - 1];
         $links = [];
@@ -909,7 +1047,7 @@ final class MappingEditor
         if (!$this->pairsCurrent) {
             $html .= '<p class="aa-import-warn">' . _m('The mapping or the settings of the source changed since this dry run, so the result shown is that of them then. Run it again to see the result now.') . '</p>';
         }
-        return $html . $this->columnTableHtml($pair['source'], $mapping, true) . self::hintHtml() . '</div>';
+        return $html . $this->columnTableHtml($pair['source'], $mapping, true) . $this->hintHtml() . '</div>';
     }
 
     /** @param array<string, string> $columns name => value of the sample ('' = none)
@@ -919,17 +1057,18 @@ final class MappingEditor
         if (!$columns) {
             return '';
         }
-        $html = '<table class="aa-import-cols"><thead><tr><th scope="col">' . _m('Column (a click inserts it)') . '</th>'
+        $expr = $this->offersExpressions();
+        $html = '<table class="aa-import-cols"><thead><tr><th scope="col">' . ($expr ? _m('Column (a click inserts it)') : _m('Column')) . '</th>'
             . ($values ? '<th scope="col">' . _m('Value in the sample') . '</th>' : '') . '<th scope="col">' . _m('Where the mapping stores it') . '</th></tr></thead><tbody>';
         foreach ($columns as $name => $value) {
             $code  = self::indexOf((string) $name);
             $mark  = self::separatorIn((string) $name);
             $used  = $this->fieldsOf((string) $name, $code, $mapping);
-            $html .= '<tr><td>' . (($code === null)
+            $html .= '<tr><td>' . (!$expr ? '<code>' . safe((string) $name) . '</code>' : (($code === null)
                 ? '<code>' . safe((string) $name) . '</code> <small>' . (($mark === null)
                     ? _m('(a brace in the name: it cannot be written in an expression)')
                     : safe(_m('(the name holds %1, which AA uses inside expressions: it cannot be written in an expression)', [$mark]))) . '</small>'
-                : '<button type="button" class="aa-import-col" data-aa-insert="' . safe($code) . '">' . safe($code) . '</button>') . '</td>'
+                : '<button type="button" class="aa-import-col" data-aa-insert="' . safe($code) . '">' . safe($code) . '</button>')) . '</td>'
                 . ($values ? '<td>' . safe($value) . '</td>' : '')
                 . '<td>' . ($used ? safe(implode(', ', $used)) : '<span class="aa-import-nowhere">' . _m('nowhere') . '</span>') . '</td></tr>';
         }
@@ -969,9 +1108,9 @@ final class MappingEditor
         return null;
     }
 
-    private static function hintHtml(): string
+    private function hintHtml(): string
     {
-        return '<p><small>' . _m('A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}.') . '</small></p>';
+        return !$this->offersExpressions() ? '' : '<p><small>' . _m('A click on a column puts it into the expression the cursor was in last. The value of a column is text: do not pass it to commands that read text as a template again, such as {expand:...} or the parameters of {view...}.') . '</small></p>';
     }
 
     /** what the import would do with the item of the sample shown */
@@ -986,6 +1125,10 @@ final class MappingEditor
             'COMPLETE'  => _m('It would not be stored: it could not be completed for storing.'),
             'NO_KEY'    => _m('It would not be stored: the mapping has no key yet.'),
             'STORE'     => _m('It would not be stored: storing failed, or it is a duplicate that is skipped.'),
+            'BAD_ID'    => _m('It would not be stored: its item id is not an id an item may have.'),
+            'FOREIGN'   => _m('It would not be stored: its item id is of an item of another slice.'),
+            'DUPLICATE_ID' => _m('It would not be stored: its item id is in the source once more, in an earlier row.'),
+            'PASSWORD'  => _m('It would not be stored: its password is not the password itself but the form AA passes one in inside (AA_PASSWD:...).'),
             default     => _m('It would not be stored: %1', [$why]),
         };
     }

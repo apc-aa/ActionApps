@@ -34,6 +34,7 @@ use AA\Security\ViewDirect;
 use AA\Security\ViewSlices;
 use AA\Util\Hitcounter;
 use AA\Util\Langs;
+use AA\View\ListTop;
 
 require_once __DIR__ . "/mgettext.php";
 require_once __DIR__ . "/itemview.php";
@@ -343,6 +344,64 @@ class AA_Showview
             return (int) $page_n <= max(1, (int) $no_of_pages);
         }
         return $idscount > $list_from;
+    }
+
+    /** How many first items the listing shows - the query then reads only them, not the ids of every matching
+     *  item (tenths of a second on a big slice); 0 = the whole list, $why says why.
+     *  @param ?zids $zids the ids the call brought - even none of them is a listing of these ids, not of the slice */
+    protected function topLength(AA_View $view, $zids, ?array $sort, bool $mlx, string &$why = ''): int
+    {
+        $param = $this->_view_param;
+        // the view groups by what itemview gets in its format
+        $group_by = (string) ($param['group_by'] ?? $view->f('group_by1'));
+        $why = match (true) {
+            !in_array($view->f('type'), ['list', 'digest', 'rss', 'urls', 'script'], true) => 'view type ' . $view->f('type'),
+            $zids !== null                                                => 'the ids of the call',
+            // a page "N-M" splits the whole count, the router asks whether the page exists, random picks from all
+            isset($param['page']) || in_array((int) $view->f('scroller'), [1, 2], true) => 'pages',
+            !empty($param['random'])                                      => 'random items',
+            ($group_by !== '') || ((string) $view->f('group_by2') !== '') => 'groups',
+            // a group limit counts the items of each group over the whole result
+            (bool) array_filter((array) $sort, static fn($s): bool => !empty($s['limit'])) => 'group limit',
+            $mlx                                                          => 'MLX slice',
+            // the count is needed anyway
+            (bool) preg_match('/_#ID_COUNT|\{scroller|\{pager/', implode("\n", [$view->f('before'), $view->f('odd'), $view->f('even'), $view->f('after'), $view->f('row_delimiter'), $view->f('noitem_msg'), $param['noitem'] ?? ''])) => 'the count in the texts of the view',
+            default                                                       => '',
+        };
+        if ($why !== '') {
+            return 0;
+        }
+        // with no page and no random it neither depends on the count nor asks the router
+        [$listlen, $list_from] = $this->getListLength($view, 0);
+        if ($listlen < 1) {   // negative = n-th group
+            $why = "listlen $listlen";
+            return 0;
+        }
+        // the query asks for one row more - a bigger number would not be an int
+        if ((int) $listlen >= PHP_INT_MAX - (int) $list_from) {
+            $why = 'listlen too long';
+            return 0;
+        }
+        return (int) $list_from + (int) $listlen;
+    }
+
+    /** Debug: the whole query too - the top must be its first items; items equal in the order, and all items of
+     *  a listing with no or a random order, may come in another order */
+    private function checkTop(ListTop $top, int $n, float $top_time, array $slices, $conds, ?array $sort, int $bin): void
+    {
+        $count = $GLOBALS['QueryIDsCount'] ?? null;
+        $start = microtime(true);
+        $whole = QueryZids($slices, $conds, $sort, $bin)->longids();
+        $GLOBALS['QueryIDsCount'] = $count;   // the listing still counts by its top
+        AA::$dbg->log(sprintf('listing top %.4f s, whole list %.4f s (%d items)', $top_time, microtime(true) - $start, count($whole)));
+
+        $top_ids = $top->zids->longids();
+        $start   = array_slice($whole, 0, $n);
+        if (array_diff($top_ids, $whole) || (count($top_ids) !== count($start))) {
+            AA::$dbg->warn('listing top is not in the whole list', $top_ids, $start);
+        } elseif ($top_ids !== $start) {
+            AA::$dbg->log('listing top differs from the start of the whole list', $top_ids, $start);
+        }
     }
 
     public function getViewOutput(): string
@@ -698,7 +757,18 @@ class AA_Showview
 
                 $bin   = ($zids && $slice->isExpiredContentAllowed()) ? (AA_BIN_ACTIVE | AA_BIN_EXPIRED) : AA_BIN_ACTIVE;
 
-                $zids2 = QueryZids($zids ? false : (is_array($slices) ? $slices : [$slice_id]), $conds, $sort, $bin, 0, ($zids instanceof zids) ? $zids : null);
+                $listed_slices = is_array($slices) ? $slices : [$slice_id];
+                $top = null;
+                $why = '';
+                if ($top_length = $this->topLength($view, $zids, $sort, (bool) $mlxslice, $why)) {
+                    $top_start = (AA::$debug & 64) ? microtime(true) : 0.0;
+                    $top       = QueryZidsTop($listed_slices, $conds, $sort, $bin, $top_length, $why);
+                    $zids2     = $top->zids;
+                    AA::$debug & 64 && ($why === '') && $this->checkTop($top, $top_length, microtime(true) - $top_start, $listed_slices, $conds, $sort, $bin);
+                } else {
+                    $zids2 = QueryZids($zids ? false : $listed_slices, $conds, $sort, $bin, 0, ($zids instanceof zids) ? $zids : null);
+                }
+                AA::$debug & 2 && AA::$dbg->log("view $vid: " . (($why === '') ? "the listing reads its first $top_length items" : "the listing reads the whole list - $why"));
 
                 if ($mlxslice) {
                     $GLOBALS['mlxView']->postQueryZIDs($zids2, $mlxslice, $slice_id);
@@ -718,7 +788,7 @@ class AA_Showview
                 if (isset($this->_view_param['group_by'])) {
                     // items listed by their ids may come from any slice (set[]=sort- can drop the sort that binds them to one)
                     $format['group_by'] = $this->from_request
-                        ? ViewSlices::requestGroupBy("set[$vid]=group_by-", (string) $this->_view_param['group_by'], $zids ? $zids2 : (is_array($slices) ? $slices : [$slice_id]))
+                        ? ViewSlices::requestGroupBy("set[$vid]=group_by-", (string) $this->_view_param['group_by'], $zids ? $zids2 : $listed_slices)
                         : $this->_view_param['group_by'];
                     $format['group_desc'] = false;   // the direction set in the view belongs to its own "Group by"
                 }
@@ -730,7 +800,11 @@ class AA_Showview
                 [$listlen, $list_from] = $this->getListLength($view, $zids2->count());
 
                 $itemview = (new itemview($format, $aliases, $zids2, $list_from, $listlen))->setMultiAliases($multi_aliases)->setContentFunct(($view_info['type'] === 'urls') ? 'GetItemContentMinimal' : '');
+                if ($top && !$top->count->isKnown()) {
+                    $itemview->countLater($top->count);
+                }
 
+                // with a pending count the ids are its first from+listlen, so the test below never counts
                 if ($zids2->count() > (ctype_digit((string) $list_from) ? (int) $list_from : 0)) { // $list_from could be 'random:number.........1' ...
                     $ret = $itemview->get_output(($view_info['type'] === 'calendar') ? 'calendar' : 'view');
                 } else {

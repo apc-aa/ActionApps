@@ -100,7 +100,7 @@ return [
 "You do not have permissions to add slice" => "Nemáte právo pridávať modul",
 
 // modules/site/modedit.php, row 121
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Kopírovať môžete len modul, ktorý spravujete.", // ai 2026-12
 
 // modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Nemáte právo upravovať tento modul",

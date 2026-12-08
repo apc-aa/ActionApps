@@ -104,17 +104,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Spr\xE1va filtrov", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Chyba: ch\xFDba heslo na \xE8\xEDtanie", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Nastavenia",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 // modules/links/check_url.php, row 52
 "Back" => "Sp\xE4t",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Znovu sa prihl\xE1si\x9D", // ai 2026-06
 
 // modules/links/actions.php, row 48, 90, 114
@@ -807,7 +807,7 @@ return [
 "No permission to add module" => "Nem\xE1te pr\xE1vo prida\x9D modul", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Kop\xEDrova\x9D m\xF4\x9Eete len modul, ktor\xFD spravujete.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Nem\xE1te pr\xE1vo upravova\x9D modul", // ai 2026-06

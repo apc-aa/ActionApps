@@ -32,7 +32,7 @@ return [
 "page length (number of items)" => "\xE4\xFA\xEB\xE6\xE8\xED\xE0 \xED\xE0 \xF1\xF2\xF0\xE0\xED\xE8\xF6\xE0\xF2\xE0 (\xE1\xF0\xEE\xE9 \xF1\xF2\xE0\xF2\xE8\xE8)", // ai 2026-06
 
 // ./slice.php, row 643
-// include/view.php, row 391
+// include/view.php, row 450
 "No item found" => "\xCD\xE5 \xE5 \xED\xE0\xEC\xE5\xF0\xE5\xED\xE0 \xF1\xF2\xE0\xF2\xE8\xFF", // ai 2026-06
 
 // include/discussion.php, row 211
@@ -44,40 +44,40 @@ return [
 // include/discussion.php, row 213
 "Add new" => "\xC4\xEE\xE1\xE0\xE2\xE8 \xED\xEE\xE2", // ai 2026-06
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "\xC0\xEB\xE8\xE0\xF1 \xE7\xE0 %1", // ai 2026-06
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "\xC0\xEB\xE8\xE0\xF1 \xE7\xE0 \xF2\xE5\xEC\xE0\xF2\xE0 \xED\xE0 \xE4\xE8\xF1\xEA\xF3\xF1\xE8\xEE\xED\xED\xE8\xFF \xEA\xEE\xEC\xE5\xED\xF2\xE0\xF0", // ai 2026-06
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "\xC0\xEB\xE8\xE0\xF1 \xE7\xE0 \xF2\xE5\xEA\xF1\xF2\xE0 \xED\xE0 \xE4\xE8\xF1\xEA\xF3\xF1\xE8\xEE\xED\xED\xE8\xFF \xEA\xEE\xEC\xE5\xED\xF2\xE0\xF0", // ai 2026-06
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "\xC0\xEB\xE8\xE0\xF1 \xE7\xE0 \xE0\xE2\xF2\xEE\xF0\xE0", // ai 2026-06
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "\xC0\xEB\xE8\xE0\xF1 \xE7\xE0 e-mail \xED\xE0 \xE0\xE2\xF2\xEE\xF0\xE0", // ai 2026-06
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "\xC0\xEB\xE8\xE0\xF1 \xE7\xE0 URL \xE0\xE4\xF0\xE5\xF1\xE0 \xED\xE0 \xF1\xE0\xE9\xF2\xE0 \xED\xE0 \xE0\xE2\xF2\xEE\xF0\xE0", // ai 2026-06
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "\xC0\xEB\xE8\xE0\xF1 \xE7\xE0 \xEE\xEF\xE8\xF1\xE0\xED\xE8\xE5\xF2\xEE \xED\xE0 \xF1\xE0\xE9\xF2\xE0 \xED\xE0 \xE0\xE2\xF2\xEE\xF0\xE0", // ai 2026-06
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "\xC0\xEB\xE8\xE0\xF1 \xE7\xE0 \xE4\xE0\xF2\xE0\xF2\xE0 \xED\xE0 \xEF\xF3\xE1\xEB\xE8\xEA\xF3\xE2\xE0\xED\xE5", // ai 2026-06
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "\xC0\xEB\xE8\xE0\xF1 \xE7\xE0 IP \xE0\xE4\xF0\xE5\xF1\xE0 \xED\xE0 \xEA\xEE\xEC\xEF\xFE\xF2\xFA\xF0\xE0 \xED\xE0 \xE0\xE2\xF2\xEE\xF0\xE0", // ai 2026-06
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "\xC0\xEB\xE8\xE0\xF1 \xE7\xE0 \xEE\xF2\xEC\xE5\xF2\xEA\xE0\xF2\xE0 \xE7\xE0 \xE8\xE7\xE1\xE8\xF0\xE0\xED\xE5 \xED\xE0 \xE4\xE8\xF1\xEA\xF3\xF1\xE8\xEE\xED\xE5\xED \xEA\xEE\xEC\xE5\xED\xF2\xE0\xF0", // ai 2026-06
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "\xC0\xEB\xE8\xE0\xF1 \xE7\xE0 \xE8\xE7\xEE\xE1\xF0\xE0\xE6\xE5\xED\xE8\xFF", // ai 2026-06
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -85,7 +85,7 @@ return [
    ."                             <i>\xD3\xEF\xEE\xF2\xF0\xE5\xE1\xE0: </i>\xE2 \xEA\xEE\xE4\xE0 \xED\xE0 \xF4\xEE\xF0\xEC\xF3\xEB\xFF\xF0\xE0<br>\n"
    ."                             <i>\xCF\xF0\xE8\xEC\xE5\xF0: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">", // ai 2026-06
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -93,7 +93,7 @@ return [
    ."                             <i>\xD3\xEF\xEE\xF2\xF0\xE5\xE1\xE0: </i>\xE2 \xEA\xEE\xE4\xE0 \xED\xE0 \xF4\xEE\xF0\xEC\xF3\xEB\xFF\xF0\xE0<br>\n"
    ."                             <i>\xCF\xF0\xE8\xEC\xE5\xF0: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">", // ai 2026-06
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -101,7 +101,7 @@ return [
    ."                             <i>\xD3\xEF\xEE\xF2\xF0\xE5\xE1\xE0: </i>\xE2 \xEA\xEE\xE4\xE0 \xED\xE0 \xF4\xEE\xF0\xEC\xF3\xEB\xFF\xF0\xE0<br>\n"
    ."                             <i>\xCF\xF0\xE8\xEC\xE5\xF0: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">", // ai 2026-06
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -109,7 +109,7 @@ return [
    ."                             <i>\xD3\xEF\xEE\xF2\xF0\xE5\xE1\xE0: </i>\xE2 HTML \xEA\xEE\xE4\xE0 \xE7\xE0 \xF1\xEF\xE8\xF1\xFA\xF7\xED\xEE\xF2\xEE \xEF\xEE\xEA\xE0\xE7\xE2\xE0\xED\xE5 \xED\xE0 \xEA\xEE\xEC\xE5\xED\xF2\xE0\xF0\xE0<br>\n"
    ."                             <i>\xCF\xF0\xE8\xEC\xE5\xF0: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>", // ai 2026-06
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -117,7 +117,7 @@ return [
    ."                             <i>\xD3\xEF\xEE\xF2\xF0\xE5\xE1\xE0: </i>\xE2 HTML \xEA\xEE\xE4\xE0 \xE7\xE0 \xEF\xFA\xEB\xED\xE8\xFF \xF2\xE5\xEA\xF1\xF2 \xED\xE0 \xEA\xEE\xEC\xE5\xED\xF2\xE0\xF0\xE0<br>\n"
    ."                             <i>\xCF\xF0\xE8\xEC\xE5\xF0: </i>&lt;a href=_#URLREPLY&gt;\xCE\xF2\xE3\xEE\xE2\xEE\xF0&lt;/a&gt;", // ai 2026-06
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -125,64 +125,64 @@ return [
    ."                             <i>\xD3\xEF\xEE\xF2\xF0\xE5\xE1\xE0: </i>\xE2 \xEA\xEE\xE4\xE0 \xED\xE0 \xF4\xEE\xF0\xEC\xF3\xEB\xFF\xF0\xE0<br>\n"
    ."                             <i>\xCF\xF0\xE8\xEC\xE5\xF0: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">", // ai 2026-06
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "\xC0\xEB\xE8\xE0\xF1 \xE7\xE0 \xE1\xF3\xF2\xEE\xED\xE8\xF2\xE5 \xCF\xEE\xEA\xE0\xE6\xE8 \xE2\xF1\xE8\xF7\xEA\xE8, \xCF\xEE\xEA\xE0\xE6\xE8 \xE8\xE7\xE1\xF0\xE0\xED\xE8\xF2\xE5, \xC4\xEE\xE1\xE0\xE2\xE8 \xED\xEE\xE2<br>\n"
    ."                             <i>\xD3\xEF\xEE\xF2\xF0\xE5\xE1\xE0: </i> \xE2 \xE4\xEE\xEB\xED\xE8\xFF HTML \xEA\xEE\xE4", // ai 2026-06
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "3-\xF2\xE8 \xEF\xE0\xF0\xE0\xEC\xE5\xF2\xFA\xF0, \xEF\xEE\xEF\xFA\xEB\xED\xE5\xED \xE2 \xEF\xEE\xEB\xE5\xF2\xEE DiscussionMailList", // ai 2026-06
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "%1-\xF2\xE8 \xEF\xE0\xF0\xE0\xEC\xE5\xF2\xFA\xF0, \xEF\xEE\xEF\xFA\xEB\xED\xE5\xED \xE2 \xEF\xEE\xEB\xE5\xF2\xEE DiscussionMailList", // ai 2026-06
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "\xC8\xEC\xE5 \xED\xE0 \xEA\xEE\xED\xF1\xF2\xE0\xED\xF2\xE0\xF2\xE0", // ai 2026-06
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "\xCF\xF0\xE5\xE2\xE5\xE4\xE5\xED\xEE \xE8\xEC\xE5 \xED\xE0 \xEA\xEE\xED\xF1\xF2\xE0\xED\xF2\xE0\xF2\xE0", // ai 2026-06
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "\xD1\xF2\xEE\xE9\xED\xEE\xF1\xF2 \xED\xE0 \xEA\xEE\xED\xF1\xF2\xE0\xED\xF2\xE0\xF2\xE0", // ai 2026-06
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "\xCF\xF0\xE8\xEE\xF0\xE8\xF2\xE5\xF2 \xED\xE0 \xEA\xEE\xED\xF1\xF2\xE0\xED\xF2\xE0\xF2\xE0", // ai 2026-06
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "ID \xED\xE0 \xE3\xF0\xF3\xEF\xE0\xF2\xE0 \xEA\xEE\xED\xF1\xF2\xE0\xED\xF2\xE8", // ai 2026-06
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "\xCA\xEB\xE0\xF1 \xED\xE0 \xEA\xE0\xF2\xE5\xE3\xEE\xF0\xE8\xFF\xF2\xE0 (\xF1\xE0\xEC\xEE \xE7\xE0 \xEA\xE0\xF2\xE5\xE3\xEE\xF0\xE8\xE8)", // ai 2026-06
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "\xCD\xEE\xEC\xE5\xF0 \xED\xE0 \xEA\xEE\xED\xF1\xF2\xE0\xED\xF2\xE0\xF2\xE0", // ai 2026-06
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "\xD3\xED\xE8\xEA\xE0\xEB\xED\xEE ID \xED\xE0 \xEA\xEE\xED\xF1\xF2\xE0\xED\xF2\xE0\xF2\xE0 (32 \xF8\xE5\xF1\xF2\xED\xE0\xE4\xE5\xF1\xE5\xF2\xE8\xF7\xED\xE8 \xE7\xED\xE0\xEA\xE0)", // ai 2026-06
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "\xD3\xED\xE8\xEA\xE0\xEB\xED\xEE \xEA\xF0\xE0\xF2\xEA\xEE ID \xED\xE0 \xEA\xEE\xED\xF1\xF2\xE0\xED\xF2\xE0\xF2\xE0 (\xE0\xE2\xF2\xEE\xEC\xE0\xF2\xE8\xF7\xED\xEE \xED\xE0\xF0\xE0\xF1\xF2\xE2\xE0 \xEE\xF2 '1' \xE7\xE0 \xE2\xF1\xFF\xEA\xE0 \xEA\xEE\xED\xF1\xF2\xE0\xED\xF2\xE0 \xE2 \xF1\xE8\xF1\xF2\xE5\xEC\xE0\xF2\xE0)", // ai 2026-06
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "\xCE\xEF\xE8\xF1\xE0\xED\xE8\xE5 \xED\xE0 \xEA\xEE\xED\xF1\xF2\xE0\xED\xF2\xE0\xF2\xE0", // ai 2026-06
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "\xCD\xE8\xE2\xEE \xED\xE0 \xEA\xEE\xED\xF1\xF2\xE0\xED\xF2\xE0\xF2\xE0 (\xE8\xE7\xEF\xEE\xEB\xE7\xE2\xE0 \xF1\xE5 \xE7\xE0 \xE9\xE5\xF0\xE0\xF0\xF5\xE8\xF7\xED\xE8 \xEA\xEE\xED\xF1\xF2\xE0\xED\xF2\xE8)", // ai 2026-06
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "\xC3\xF0\xE5\xF8\xEA\xE0: \xE3\xF0\xE5\xF8\xED\xE0 \xF4\xF3\xED\xEA\xF6\xE8\xFF \xE7\xE0 \xE0\xEB\xE8\xE0\xF1 %1 \xE7\xE0 %2", // ai 2026-06
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "\xC8\xE7\xE1\xF0\xE0\xED\xE0 \xF1\xF2\xE0\xF2\xE8\xFF", // ai 2026-06
 
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "\xE1\xF0\xEE\xE9 \xED\xE0\xEC\xE5\xF0\xE5\xED\xE8 \xF1\xF2\xE0\xF2\xE8\xE8", // ai 2026-06
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "\xCD\xE5 \xE5 \xE8\xE7\xE1\xF0\xE0\xED \xEA\xEE\xEC\xE5\xED\xF2\xE0\xF0", // ai 2026-06
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "\xF2\xEE\xF7\xED\xEE \xE8\xEC\xE5 \xED\xE0 \xE3\xF0\xF3\xEF\xE0", // ai 2026-06
 
 // include/scroller.php, row 86
@@ -209,16 +209,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "\xC2\xF1\xE8\xF7\xEA\xE8 \xEA\xE0\xF2\xE5\xE3\xEE\xF0\xE8\xE8", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "\xC3\xF0\xE5\xF8\xEA\xE0: \xCB\xE8\xEF\xF1\xE2\xE0 \xEF\xE0\xF0\xEE\xEB\xE0 \xE7\xE0 \xF7\xE5\xF2\xE5\xED\xE5", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "\xD1\xFA\xEE\xE1\xF9\xE5\xED\xE8\xE5 \xEE\xF2 \xEF\xF0\xE8\xEB\xEE\xE6\xE5\xED\xE8\xE5\xF2\xEE", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "\xCD\xE0\xE7\xE0\xE4", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "\xCF\xEE\xE2\xF2\xEE\xF0\xED\xEE \xE2\xEB\xE8\xE7\xE0\xED\xE5", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110

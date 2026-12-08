@@ -110,17 +110,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Gérer les filtres", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Erreur: mot de passe de lecture manquant",
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "message de Kit d'outils de nouvelles",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 // modules/links/check_url.php, row 52
 "Back" => "Retour",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Se reconnecter", // ai 2026-06
 
 // modules/links/actions.php, row 48, 90, 114
@@ -806,7 +806,7 @@ return [
 "No permission to add module" => "Pas de permission pour ajouter un module", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Vous ne pouvez copier qu'un module que vous administrez.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Pas de permission pour modifier le module", // ai 2026-06

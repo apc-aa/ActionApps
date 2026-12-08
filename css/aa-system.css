@@ -565,6 +565,18 @@ aa-code .cm-editor .cm-tooltip.cm-tooltip-autocomplete > ul { min-width: 0; }
 aa-code .cm-completionDetail { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 aa-code[invalid], aa-richtext[invalid] { outline: 2px solid #c00; outline-offset: 1px; }
 aa-code[disabled] .cm-editor { background: #f2f2f2; opacity: .7; }
+/* switch to the conditions view: on hover and focus, always on touch screens */
+aa-code[branching] { position: relative; }
+.aa-code-switch { position: absolute; top: 5px; right: 5px; padding: 2px 6px; border: 1px solid var(--clr-border, #ccc); border-radius: 0; background: var(--clr-surface-popup, #fbfaf9); color: var(--clr-text-accent, #6a5e22); font-size: 12px; cursor: pointer; opacity: 0; }
+.aa-code-switch:hover { background: var(--clr-basic-dark, #d5c2a4); color: var(--clr-dark, #1f1f1f); }
+.aa-code-switch:focus-visible { border-color: var(--clr-border-hover, #a59850); box-shadow: 0 0 0 3px rgba(184, 162, 70, .2); }
+aa-code:is(:hover, :focus-within) > .aa-code-switch { opacity: 1; }
+@media (hover: none) { .aa-code-switch { opacity: 1; } }
+/* the switch stands over the end of the first line */
+aa-code[branching] > .cm-editor .cm-line:first-child { padding-right: 7.5em; }
+/* CodeMirror sets display on .cm-editor itself */
+aa-code[view=branching] > .cm-editor { display: none !important; }
+aa-code:is([view=branching], [disabled]) > .aa-code-switch { display: none; }
 .aa-invalid-msg { color: #c00; margin: .25em 0; }
 /* file picker of the rich-text editor */
 .aa-filepicker {

@@ -31,11 +31,14 @@ namespace AA\IO;
 use AA;
 use AA\IO\Grabber\AbstractGrabber;
 use AA\Later\BatchBudget;
+use AA\Security\ViewSlices;
 use AA\Util\ReportTrait;
 use AA_Condition;
 use AA_Content;
+use AA_Field;
 use AA_Item;
 use AA_Module;
+use AA_Perm;
 use AA_Set;
 use AA_Slice;
 use AA_Transformation;
@@ -73,7 +76,7 @@ class Saver implements AA\Later\LaterInterface
     /** store-policy - how to store - by_grabber | update | update_silent | update/insert | add | overwrite | insert_as_new | insert_new | insert | insert_if_new */
     protected string $store_mode;
 
-    /** id-policy    - how to construct id - old | new | combined | ["<field_id.......1>",...] */
+    /** id-policy    - how to construct id - old | new | combined | none | row | item | ["<field_id.......1>",...] */
     protected string $id_mode;
 
     /** how to deal with errors LOG | STRICT */
@@ -150,14 +153,67 @@ class Saver implements AA\Later\LaterInterface
     /** @var array<string, list<string>> key field => the source fields its transformation reads */
     private array $key_reads = [];
 
+    /** what the ids of the id mode ID_ROW come from: see setRowSeed() */
+    private ?string $row_seed = null;
+    private int $row_base = 0;
+
+    /** the source field the id mode ID_ITEM reads the id of the item from: see setIdColumn() */
+    private string $id_column = '';
+
+    /** @var array<string, true> the item ids ID_ITEM met so far - in one step of an import, not across its steps */
+    private array $item_ids = [];
+
+    /** how an item the key finds is stored: see setUpdateMode() */
+    private string $update_mode = 'update';
+
+    /** stores without feeding and events: see setSilent() */
+    private bool $silent = false;
+
+    /** the context of ItemContent::storeItem() the log rows of the stores carry: see setStoreMark() */
+    private string $store_mark = '';
+
+    /** a preview shows the password fields: see setPasswords() */
+    private bool $passwords = false;
+
+    /** @var array<string, array<string, true>> slice id => AA_Field::passwordIds() of it */
+    private array $password_ids = [];
+
+    /** @var array<string, list<string>> slice id => its fields kept in the item table: see keepUnfilled() */
+    private array $item_table_ids = [];
+
+    /** the user of an import may set the date of posting: see setGivenPostDate() */
+    private bool $given_post_date = false;
+
+    /** @var array<string, true> source fields a preview masks: see setPasswordColumns() */
+    private array $password_columns = [];
+
     /** id mode of a dry run of an import whose mapping has no key yet: every item is skipped */
     public const ID_NONE = 'none';
+
+    /** id mode of an import without a key: every item is a new one, its id given by its place (setRowSeed()) */
+    public const ID_ROW = 'row';
+
+    /** id mode of an import keyed by the id of the item, in a column of the source (setIdColumn()) */
+    public const ID_ITEM = 'item';
+
+    /** how an item the key finds is stored (setUpdateMode()): as the store mode says, without the empty
+     *  values, with the values added beside the stored ones, or the whole item anew */
+    public const UPDATE_MODES = ['update', 'update_filled', 'add', 'overwrite'];
+
+    /** storeItem() flags of setSilent(): no cache invalidation, feeding or events; the date of the last edit kept */
+    private const SILENT_FLAGS = [false, false, false, false, true];
 
     private const NO_COUNTS = ['new' => 0, 'updated' => 0, 'same' => 0, 'skipped' => 0, 'errors' => 0];
 
     /** a preview shows a source field of such a name, not its value - a mapping may read a token to build
-     *  the key; the name alone is no secret, and the pattern also catches author or session_date */
-    private const SECRET_NAME = '/pass|pwd|heslo|token|secret|auth|cred|cookie|session|jwt|bearer|(api|private|access).?key/i';
+     *  the key; the name alone is no secret, and the pattern also catches session_date - but not the words that
+     *  only begin like one: Author (of an AA export), authority, authentic(ity), credit, secretary */
+    private const SECRET_NAME = '/pass|pwd|heslo|token|secret(?!ar)|auth(?!or(?!i[sz]))(?!entic(?!at))|cred(?!it)|cookie|session|jwt|bearer|(api|private|access).?key/i';
+
+    private const POST_DATE = 'post_date.......';
+
+    /** the author of an item as the item editor fills it - kept by an overwrite, as the posted_by of the item table */
+    private const AUTHOR_FIELDS = ['created_by......', 'e_posted_by.....'];
 
     /** set by setItemID() and setSliceID(), never by the mapping */
     public const ID_FIELDS = ['id..............', 'unpacked_id.....', 'short_id........', 'slice_id........', 'u_slice_id......'];
@@ -184,7 +240,14 @@ class Saver implements AA\Later\LaterInterface
         'VALIDATE'  => 'the item failed the validation',
         'COMPLETE'  => 'the item could not be completed for insert',
         'STORE'     => 'the item was not stored (failed, or a skipped duplicate)',
+        'BAD_ID'    => 'the item id "%s" is not an id an item may have',
+        'FOREIGN'   => 'the item %s belongs to another slice',
+        'DUPLICATE_ID' => 'the item id "%s" is in an earlier row of the source too',
+        'PASSWORD'  => 'the value of the password %s is not a password but the form AA passes one in inside (AA_PASSWD:...)',
     ];
+
+    /** what AA_Inserter_Pwd takes as a password typed in a form or as its hash, not as the password itself */
+    private const PASSWORD_FORMS = ['AA_PASSWD', 'AA_PASSWD_CRYPTED'];
 
     // protected $_messages = [];
 
@@ -229,10 +292,92 @@ class Saver implements AA\Later\LaterInterface
      *  transport failure from the rest; a dry run prints no report, item errors go to errors() only
      *  and samples() keeps examples; new and updated are told apart by the key lookup; an item the
      *  key finds whose mapped fields hold the values stored is not stored again (same); a store
-     *  does not invalidate the page cache of the slice - the import does it once for its step. */
+     *  does not invalidate the page cache of the slice - the import does it once for its step; the date of posting
+     *  the data give is stored only as setGivenPostDate() says. */
     public function setImportMode(bool $on = true): static
     {
         $this->import_mode = $on;
+        return $this;
+    }
+
+    /** An import stores the date of posting its data give (storeItem() $flags[5]) - it backdates items, so only for
+     *  whoever manages the feeding of the slice. Without it, or for a value that is no time, the field is left out:
+     *  an item found keeps its date, a new one gets the time of the store - in a dry run as in the run. */
+    public function setGivenPostDate(bool $on = true): static
+    {
+        $this->given_post_date = $on;
+        return $this;
+    }
+
+    /** The id of the n-th item (from 0) run() takes in the id mode ID_ROW is string2id("$seed:" . ($base + n)).
+     *  The same seed and base give the same ids, so a step run again - over a source that has not changed -
+     *  finds the items it stored before and does not store them twice; $base is the place of the first item
+     *  in the source, so the next step goes on with ids of its own. */
+    public function setRowSeed(string $seed, int $base): static
+    {
+        $this->row_seed = $seed;
+        $this->row_base = $base;
+        return $this;
+    }
+
+    /** The source field (a column of a file) the id mode ID_ITEM reads the id of the item from - not a field
+     *  of the slice, so the mapping does not carry it. */
+    public function setIdColumn(string $column): static
+    {
+        $this->id_column = $column;
+        return $this;
+    }
+
+    /** How an item the key finds is stored - one of UPDATE_MODES; '' = "update": in the store mode, as ever.
+     *  "update_filled" leaves out the empty values, "add" adds the values the item does not have yet,
+     *  "overwrite" clears the fields the item does not get - except the passwords and secrets, and the fields
+     *  of the item table (its bin, dates, counts, author), which stay as they are unless the item gets them.
+     *  The date and the author of the last edit change, as with any store. */
+    public function setUpdateMode(string $mode): static
+    {
+        if (($mode !== '') && !in_array($mode, self::UPDATE_MODES, true)) {
+            throw new \InvalidArgumentException("Unknown update mode: $mode");
+        }
+        $this->update_mode = ($mode === '') ? 'update' : $mode;
+        return $this;
+    }
+
+    /** Stores without feeding the items on and without the events of a stored item (mails to the editors and
+     *  readers, planned tasks, Mailman); the date and the author of the last edit stay. The computed fields
+     *  are computed. For an import: it invalidates the page cache and keeps the readers' logins itself. */
+    public function setSilent(bool $on = true): static
+    {
+        $this->silent = $on;
+        return $this;
+    }
+
+    /** The user may map the passwords of readers (Mapping::forJob()): a preview shows the password fields of the
+     *  slice and a source field named as one - their values masked, as the values of every source field copied
+     *  into a password always are. Without it they are left out. */
+    public function setPasswords(bool $on = true): static
+    {
+        $this->passwords = $on;
+        return $this;
+    }
+
+    /** Source fields a preview shows masked: the columns the mapping copies into a password
+     *  (Mapping::passwordColumns()) - also for a check of the source, which reads it without the mapping.
+     *  @param list<string> $names */
+    public function setPasswordColumns(array $names): static
+    {
+        $this->password_columns = array_fill_keys($names, true);
+        return $this;
+    }
+
+    /** Marks each store with $mark - "kind:<32 hex id>", e.g. the import run - passed to storeItem() as its
+     *  context, which ends in the ITEM_NEW / ITEM_UPD log row of the item; the store itself is the same.
+     *  @throws \InvalidArgumentException another shape - the contexts storeItem() acts on ('feed') have none */
+    public function setStoreMark(string $mark): static
+    {
+        if (preg_match('/^[a-z]+:[0-9a-f]{32}\z/', $mark) !== 1) {
+            throw new \InvalidArgumentException('A store mark is kind:<32 hex id>');
+        }
+        $this->store_mark = $mark;
         return $this;
     }
 
@@ -427,10 +572,21 @@ class Saver implements AA\Later\LaterInterface
                 $mapped[] = (string) $field_id;
             }
 
+            if ($this->import_mode) {
+                $this->dropUngivenPostDate($content4id, $mapped);
+            }
+
             if ($pair_source !== null) {
                 // the slice is set to the item only below; without it a protected field would show
                 $this->pairs[] = ['source' => $pair_source, 'names' => $pair_names, 'result' => $this->sample($content4id, is_string($this->slice_id) ? $this->slice_id : null), 'why' => ''];
                 $this->paired  = true;
+            }
+
+            $refused = $this->import_mode ? $this->checkPasswords($content4id, $mapped) : '';
+            if ($refused !== '') {
+                $err_count++;
+                $this->itemError('PASSWORD', $taken, '', 'AA\IO\Saver->run(): a password in the form AA passes it in inside', $refused);
+                continue;
             }
 
             // now the $content4id should be filled in both cases - directfill and indirect
@@ -468,6 +624,46 @@ class Saver implements AA\Later\LaterInterface
                 case self::ID_NONE:
                     $this->tally('skipped', 'NO_KEY');
                     continue 2;
+
+                case self::ID_ROW:
+                    $new_item_id = $this->rowId($taken);
+                    break;
+
+                    // the id is exact: the item is found in any bin, the bins of the key do not apply - one in
+                    // the Trash is updated and stays there (it could not be inserted again under its id anyway)
+                case self::ID_ITEM:
+                    $new_item_id = $this->itemIdOf($source_content4id);
+                    // lower-cased by itemIdOf(), as AA stores ids
+                    if (!is_long_id($new_item_id)) {
+                        $err_count++;
+                        $this->itemError('BAD_ID', $taken, '', 'AA\IO\Saver->run(): not an item id', $new_item_id);
+                        continue 2;
+                    }
+                    // the second row would overwrite the first, or insert the item twice
+                    if (isset($this->item_ids[$new_item_id])) {
+                        $err_count++;
+                        $this->itemError('DUPLICATE_ID', $taken, '', 'AA\IO\Saver->run(): the item id once more', $new_item_id);
+                        continue 2;
+                    }
+                    $this->item_ids[$new_item_id] = true;
+                    $slice = $this->itemSlice($new_item_id);
+                    if (($slice !== null) && strcasecmp($slice, (string) $this->slice_id)) {
+                        // storing would move the item of another slice here
+                        $err_count++;
+                        $this->itemError('FOREIGN', $taken, '', 'AA\IO\Saver->run(): an item of another slice', $new_item_id);
+                        continue 2;
+                    }
+                    $key_found = ($slice !== null);
+                    if (!str_contains($store_mode, $key_found ? 'update' : 'insert')) {
+                        $this->tally('skipped', 'SKIPPED');
+                        continue 2;
+                    }
+                    if (!$key_found && !is_packable_id($new_item_id)) {
+                        $err_count++;
+                        $this->itemError('BAD_ID', $taken, '', 'AA\IO\Saver->run(): an item id new_id() never gives', $new_item_id);
+                        continue 2;
+                    }
+                    break;
 
                     // ["relation.......1","year............"]
                 default:
@@ -524,6 +720,12 @@ class Saver implements AA\Later\LaterInterface
                     $new_item_id = new_id();
             }
 
+            // an item found is stored as the update mode says; a new one as ever
+            $updating = ($key_found === true) && ($this->update_mode !== 'update');
+            if ($updating) {
+                $store_mode = $this->update_mode;
+            }
+
             $old_item_id = $content4id->getItemID();
 
             // set the item to be received from remote node
@@ -546,10 +748,18 @@ class Saver implements AA\Later\LaterInterface
             }
 
             if ($store_mode === 'overwrite' || str_starts_with($store_mode, 'insert')) {
+                // before complete4Insert() puts the defaults of an insert into the empty ones
+                $filled = $updating ? $this->filledFields($content4id, $mapped) : [];
                 if (!$content4id->complete4Insert($this->error_mode)) {
                     $err_count++;
                     $this->itemError('COMPLETE', $taken, $key_desc, "AA\IO\Saver->run(): complete4Insert failed: " . ItemContent::lastErrMsg());
                     continue;
+                }
+                if ($updating) {
+                    $this->keepUnfilled($content4id, $mapped, $filled);
+                    // storeItem('overwrite') would delete the passwords and rewrite the bin and counts: the
+                    // completed fields are updated, the others stay as stored
+                    $store_mode = 'update';
                 }
             } elseif (!$content4id->validate4Update()) {
                 // @todo do validation for updates
@@ -558,10 +768,14 @@ class Saver implements AA\Later\LaterInterface
                 continue;
             }
 
+            // the password a reader has already is no change - storing it would only hash it anew (overwrite
+            // stores the row as it is). Never in a dry run: its outcome would tell a guess from the password.
+            $kept = $fire && $this->import_mode && $key_found && ($this->update_mode !== 'overwrite') && $this->dropSamePasswords($content4id, $mapped);
+
             // a repeated import reads mostly what is stored; storeItem() would rewrite it all the same.
             // A direct-fill item or one changed in place has no known set of fields - it is stored. An
             // import has neither today (Run refuses direct fill, Mapping offers no recompute): a safeguard.
-            if ($this->import_mode && $key_found && !$directfill && !$in_place && $this->sameAsStored($content4id, $mapped)) {
+            if ($this->import_mode && $key_found && !$directfill && !$in_place && !($updating && ($this->update_mode === 'overwrite')) && (($kept && ($mapped === [])) || $this->unchanged($content4id, $mapped, $store_mode))) {
                 $this->tally('same', 'SAME');
                 continue;
             }
@@ -578,13 +792,25 @@ class Saver implements AA\Later\LaterInterface
             $this->_updated_slices[$content4id->getOwnerId()] = true;
 
             if ($fire) {
+                // stored by a step that died before it could count it: counted now, not stored twice
+                $again = ($id_mode === self::ID_ROW) && $this->isStored($new_item_id);
                 // id_mode - overwrite or insert_if_new
                 // (the $new_item_id should not be changed by storeItem)
-                if (!($new_item_id = $this->store($content4id, $store_mode, $this->import_mode ? [false] : []))) {     // invalidatecache, feed
+                $flags = $this->silent ? self::SILENT_FLAGS : ($this->import_mode ? [false] : []);     // invalidatecache, feed
+                if ($this->import_mode) {
+                    // the date of posting the data give is stored, not the time of the import (dropUngivenPostDate())
+                    $flags = array_replace(array_pad($flags, 5, null), [5 => $this->given_post_date]);
+                }
+                if (!$again && !($new_item_id = $this->store($content4id, $store_mode, $flags, $this->store_mark))) {
                     // AA\IO\Saver->run(): storeItem failed or skiped duplicate:
                     $err_count++;
                     $this->itemError('STORE', $taken, $key_desc, 'AA\IO\Saver->run(): storeItem failed or skipped duplicate: ' . ItemContent::lastErrMsg());
                 } else {
+                    if ($this->silent && !$again) {
+                        // storeItem() without events keeps what the request cached: the next item would read the
+                        // state before this one - in its validation, its mapping and its computed fields
+                        AA::Contentcache()->clear_soft();
+                    }
                     // @todo better check of new ids
                     if ($is_new) {
                         $this->_new_ids[] = $new_item_id;
@@ -595,7 +821,7 @@ class Saver implements AA\Later\LaterInterface
                     $ok_count++;
 
                     // Update relation table to show where came from
-                    if ($old_item_id && $new_item_id != $old_item_id) {
+                    if (!$again && $old_item_id && $new_item_id != $old_item_id) {
                         AddRelationFeed($new_item_id, $old_item_id, REL_FLAG_SOURCE);
                     }
                 }
@@ -709,14 +935,64 @@ class Saver implements AA\Later\LaterInterface
     }
 
     /** the first value of source field $name for a preview: masked and cut, *** for a name like a secret's
-     *  (an empty one stays empty - it may be the cause of an empty key) */
+     *  and for a password (an empty one stays empty - it may be the cause of an empty key) */
     private function shownValue(string $name, AA_Content $source, int $chars): string
     {
         $value = (string) $source->getValue($name);
-        if (preg_match(self::SECRET_NAME, $name) && (trim($value) !== '')) {
+        if ((preg_match(self::SECRET_NAME, $name) || $this->isPasswordSource($name)) && (trim($value) !== '')) {
             return '***';
         }
         return $this->clip($value, $chars);
+    }
+
+    /** a source field copied into a password field of the target slice, or named as one */
+    private function isPasswordSource(string $name): bool
+    {
+        return isset($this->password_columns[$name]) || isset($this->targetPasswordIds()[$name]);
+    }
+
+    /** @return array<string, true> AA_Field::passwordIds() of the slice the items go to */
+    private function targetPasswordIds(): array
+    {
+        return $this->passwordIdsOf(is_string($this->slice_id) ? AA_Slice::getModule($this->slice_id) : null);
+    }
+
+    /** @return array<string, true> AA_Field::passwordIds() of $slice */
+    private function passwordIdsOf(?AA_Module $slice): array
+    {
+        if (!($slice instanceof AA_Slice)) {
+            return [];
+        }
+        return $this->password_ids[(string) $slice->getId()] ??= AA_Field::passwordIds($slice->getFields());
+    }
+
+    /**
+     * The password fields $mapped fills, as AA_Inserter_Pwd::execute() reads them. A value in the form a form
+     * or a login passes a password in inside is the field returned: "AA_PASSWD_CRYPTED:x" would store x as the
+     * hash - the data must give the password itself. That is passed on as the form passes a new one, so the
+     * inserter hashes it whole - a colon in it too - and fills the copy of the password. One without a value
+     * is left out: an empty value would be hashed as the password, the stored one stays.
+     * @param list<string> $mapped the fields the transformations set; a password left out is left out here too
+     * @return string the field refused, '' = none
+     */
+    private function checkPasswords(ItemContent $content, array &$mapped): string
+    {
+        $ids = $this->targetPasswordIds();
+        foreach (array_intersect($mapped, array_keys($ids)) as $field_id) {
+            $values = array_map('strval', $content->getValuesArray($field_id));
+            foreach ($values as $value) {
+                if (in_array(ParamExplode($value)[0], self::PASSWORD_FORMS, true)) {
+                    return $field_id;
+                }
+            }
+            if (trim(implode('', $values)) === '') {
+                unset($content[$field_id]);
+                $mapped = array_values(array_diff($mapped, [$field_id]));
+                continue;
+            }
+            $content->setAaValue($field_id, new AA_Value(array_map(static fn(string $v): string => ParamImplode(['AA_PASSWD', $v]), $values), $content->getAaValue($field_id)->getFlag()));
+        }
+        return '';
     }
 
     /**
@@ -832,8 +1108,12 @@ class Saver implements AA\Later\LaterInterface
             if (!is_array($values) || $this->hidden($field_id, $slice)) {
                 continue;
             }
+            $password = isset($this->passwordIdsOf($slice)[$field_id]);
             $sample[self::shorten($field_id, 32)] = array_map(
-                fn($v): string => $this->clip((string) (is_array($v) ? ($v['value'] ?? '') : $v), self::SAMPLE_CHARS),
+                function ($v) use ($password): string {
+                    $text = (string) (is_array($v) ? ($v['value'] ?? '') : $v);
+                    return $password ? ((trim($text) === '') ? '' : '***') : $this->clip($text, self::SAMPLE_CHARS);
+                },
                 array_slice(array_values($values), 0, self::SAMPLE_VALUES),
             );
             if (count($sample) >= self::SAMPLE_FIELDS) {
@@ -844,9 +1124,13 @@ class Saver implements AA\Later\LaterInterface
     }
 
     /** Packed ids are binary (their unpacked twins are there); protected fields are no preview - the
-     *  list covers a password the slice has no field for. */
+     *  list covers a password the slice has no field for -, but a password field to the user who may map
+     *  one (setPasswords()): shown masked. */
     private function hidden(string $field_id, ?AA_Module $slice): bool
     {
+        if ($this->passwords && isset($this->passwordIdsOf($slice)[$field_id])) {
+            return false;
+        }
         return in_array($field_id, ['id..............', 'slice_id........', 'password........'], true)
             || (($slice instanceof AA_Slice) && ($slice->getField($field_id)?->isProtected() ?? false));
     }
@@ -854,6 +1138,124 @@ class Saver implements AA\Later\LaterInterface
     private function outOfBudget(?BatchBudget $budget, int $limit, int $taken): bool
     {
         return (($limit > 0) && ($taken >= $limit)) || ($budget?->spent() ?? false);
+    }
+
+    /** Whether storing $content in $mode would leave its stored item as it is. "update_filled" compares only
+     *  the fields with a value; "add" leaves out of $content the values the item has already - storeItem()
+     *  would store them twice - and is unchanged when none is left.
+     *  @param list<string> $fields the fields the transformations set */
+    private function unchanged(ItemContent $content, array $fields, string $mode): bool
+    {
+        if ($mode === 'add') {
+            return !$this->onlyNewValues($content, $fields);
+        }
+        if ($mode === 'update_filled') {
+            $filled = $this->filledFields($content, $fields);
+            // nothing to write: storeItem() would only change the date of the edit
+            return ($filled === []) ? ($fields !== []) : $this->sameAsStored($content, $filled);
+        }
+        return $this->sameAsStored($content, $fields);
+    }
+
+    /**
+     * Leaves out of $content and $mapped each password of a reader (AA_Field::passwordIds()) the stored item holds
+     * the hash of - the same password, as a login verifies it. The hash never equals the password itself.
+     * @param list<string> $mapped the fields the transformations set
+     * @return bool one was left out
+     */
+    private function dropSamePasswords(ItemContent $content, array &$mapped): bool
+    {
+        $ids = array_values(array_intersect($mapped, array_keys($this->passwordIdsOf(AA_Slice::getModule($content->getSliceID())))));
+        if ($ids === []) {
+            return false;
+        }
+        $stored  = $this->storedContent($content->getItemID(), $ids);
+        $dropped = false;
+        foreach ($ids as $field_id) {
+            $hash   = (string) ($stored->getValuesArray($field_id)[0] ?? '');
+            $values = $content->getValuesArray($field_id);
+            // checkPasswords() passed it on as a form passes a new password
+            $parts  = (count($values) === 1) ? ParamExplode((string) $values[0]) : [];
+            if (($hash !== '') && (($parts[0] ?? '') === 'AA_PASSWD') && AA_Perm::comparePwds((string) ($parts[1] ?? ''), $hash)) {
+                unset($content[$field_id]);
+                $mapped  = array_values(array_diff($mapped, [$field_id]));
+                $dropped = true;
+            }
+        }
+        return $dropped;
+    }
+
+    /** Leaves in $content only the values of $fields its stored item does not have - an empty one adds nothing; a
+     *  field left with none is removed.
+     *  @param list<string> $fields  @return bool a value is left */
+    private function onlyNewValues(ItemContent $content, array $fields): bool
+    {
+        $fields    = array_values(array_diff($fields, self::ID_FIELDS));
+        $stored    = $fields ? $this->storedContent($content->getItemID(), $fields) : null;
+        $passwords = $this->passwordIdsOf(AA_Slice::getModule($content->getSliceID()));
+        $left      = false;
+        foreach ($fields as $field_id) {
+            $had   = array_map('strval', $stored?->getValuesArray($field_id) ?? []);
+            if (isset($passwords[$field_id]) && ($had !== [])) {
+                // a reader has one password: the stored hash never equals the password, it would be added beside it
+                unset($content[$field_id]);
+                continue;
+            }
+            $value = $content->getAaValue($field_id);
+            $new   = array_values(array_filter($value->getValues(), static fn($v): bool => (trim((string) $v) !== '') && !in_array((string) $v, $had, true)));
+            if ($new === []) {
+                unset($content[$field_id]);
+                continue;
+            }
+            $content->setAaValue($field_id, new AA_Value($new, $value->getFlag()));
+            $left = true;
+        }
+        return $left;
+    }
+
+    /** An item overwritten keeps what the import does not fill and the user would not mean to clear: the
+     *  fields of the item table (bin, dates, counts, author), the author's name and e-mail (AUTHOR_FIELDS) and
+     *  the passwords and secrets, as stored - they are left out of $content, which storeItem('update') then
+     *  writes. A field of the item table or of the author gets only a value the import has: an empty cell
+     *  would publish an item from Holding.
+     *  @param list<string> $mapped the fields the transformations set
+     *  @param list<string> $filled those of them with a value (filledFields()) */
+    private function keepUnfilled(ItemContent $content, array $mapped, array $filled): void
+    {
+        $slice = AA_Slice::getModule($content->getSliceID());
+        if (!($slice instanceof AA_Slice)) {
+            return;
+        }
+        $item_table = $this->item_table_ids[(string) $slice->getId()] ??= array_values(array_map(
+            static fn(AA_Field $f): string => (string) $f->getId(),
+            array_filter(iterator_to_array($slice->getFields()), static fn(AA_Field $f): bool => $f->storageTable() === 'item'),
+        ));
+        $keep = [...array_diff(array_keys($slice->protectedFieldIds()), $mapped), ...array_diff([...$item_table, ...self::AUTHOR_FIELDS], $filled)];
+        foreach (array_diff($keep, self::ID_FIELDS) as $field_id) {
+            unset($content[$field_id]);
+        }
+    }
+
+    /** Leaves the date of posting out of $content and $mapped unless the user may set it and it is a time - a
+     *  positive number, as the field stores it: the item found keeps its date, a new one gets that of the store.
+     *  @param list<string> $mapped the fields the transformations set */
+    private function dropUngivenPostDate(ItemContent $content, array &$mapped): void
+    {
+        if (!in_array(self::POST_DATE, $mapped, true)) {
+            return;
+        }
+        $value = trim((string) $content->getValue(self::POST_DATE));
+        if ($this->given_post_date && is_numeric($value) && ((int) $value > 0)) {
+            return;
+        }
+        unset($content[self::POST_DATE]);
+        $mapped = array_values(array_diff($mapped, [self::POST_DATE]));
+    }
+
+    /** @param list<string> $fields  @return list<string> those of $fields $content has a value in - as removeEmptyFields() tells it */
+    private function filledFields(ItemContent $content, array $fields): array
+    {
+        return array_values(array_filter($fields, static fn(string $f): bool => implode('', array_map(trim(...), array_map('strval', $content->getValuesArray($f)))) !== ''));
     }
 
     /** The mapped fields of $content hold, value by value as text, what its stored item holds, and the
@@ -899,13 +1301,46 @@ class Saver implements AA\Later\LaterInterface
         return $set->query(null, 1);
     }
 
+    /** the id of the $taken-th item of run() (from 1) in the id mode ID_ROW */
+    private function rowId(int $taken): string
+    {
+        if ($this->row_seed === null) {
+            // a random id would store the items of a step run again twice
+            throw new \LogicException('Saver: the id mode row needs setRowSeed()');
+        }
+        return string2id($this->row_seed . ':' . ($this->row_base + $taken - 1));
+    }
+
+    /** the id of the item in the id column of a source item - Excel or a hand may change its case or pad it */
+    private function itemIdOf(AA_Content $source): string
+    {
+        if ($this->id_column === '') {
+            throw new \LogicException('Saver: the id mode item needs setIdColumn()');
+        }
+        return strtolower(trim((string) $source->getValue($this->id_column)));
+    }
+
+    /** the slice of the stored item $id, in any bin; null = there is no such item */
+    protected function itemSlice(string $id): ?string
+    {
+        $slices = ViewSlices::itemSlicesFromDb('l', [$id]);
+        return $slices ? (string) reset($slices) : null;
+    }
+
+    /** whether an item of id $id is stored - in any slice: an id of ID_ROW belongs to its run alone */
+    protected function isStored(string $id): bool
+    {
+        return itemIsDuplicate($id);
+    }
+
     /** Stores the item
      *  @param array $flags passed to ItemContent::storeItem()
+     *  @param string $context passed to ItemContent::storeItem() - setStoreMark()
      *  @return string|false the id of the stored item, false when nothing was stored
      */
-    protected function store(ItemContent $content, string $mode, array $flags = []): string|false
+    protected function store(ItemContent $content, string $mode, array $flags = [], string $context = ''): string|false
     {
-        return $content->storeItem($mode, $flags);
+        return $content->storeItem($mode, $flags, $context);
     }
 
     /** Checks if the item is valid based on custom validate string

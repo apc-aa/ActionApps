@@ -30,6 +30,8 @@ use AA\Security\ViewSlices;
 use AA\Search\QueryExpression;
 use AA\Util\Langs;
 use AA\Util\Url;
+use AA\View\ListCount;
+use AA\View\ListTop;
 
 require_once __DIR__ . "/zids.php";
 
@@ -1856,6 +1858,23 @@ function QueryZids($slices, $conds = "", $sort = "", $type = "ACTIVE", $neverAll
         return new zids(); // restrict_zids defined but empty - no result
     }
 
+    if (!($prepared = QueryZidsPrepare($slices, $conds, $sort, $restrict_zids, $defaultCondsOperator))) {
+        return new zids();
+    }
+    [$query_helper, $slices, $slice] = $prepared;
+
+    $SQL = $query_helper->constructSQL($restrict_zids, $type, $limit, $slices, $slice);
+
+    return ($SQL !== '') ? $query_helper->getZids($SQL, (bool) $neverAllItems) : new zids();
+}
+
+/** The conditions and the order of a QueryZids() call resolved into its QueryZidsHelper
+ *
+ * @return array{0: QueryZidsHelper, 1: array, 2: ?AA_Slice}|null  the helper, the listed slices and the first
+ *         of them (null when neither conds nor sort need it); null when there is no slice for the fields
+ */
+function QueryZidsPrepare(array $slices, $conds, $sort, ?zids $restrict_zids, $defaultCondsOperator): ?array
+{
     AA::$debug & 64 && ProoveFieldNames($slices, $conds);
 
     ParseMultiSelectConds($conds);
@@ -1875,17 +1894,61 @@ function QueryZids($slices, $conds = "", $sort = "", $type = "ACTIVE", $neverAll
             // access the fields through slice - it is better for caching of values
             $fields = $slice->getFields();
         } else {
-            return new zids();
+            return null;
         }
     }
 
     AA::$debug & 2 && AA::$dbg->log("QueryZids: Conds=", $conds, "Sort=", $sort, "Slices=", implode('-', $slices));
 
-    $query_helper = new QueryZidsHelper($fields, $conds, $sort, $restrict_zids, $slices);
+    return [new QueryZidsHelper($fields, $conds, $sort, $restrict_zids, $slices), $slices, $slice];
+}
 
-    $SQL = $query_helper->constructSQL($restrict_zids, $type, $limit, $slices, $slice);
+/** The ids of the listing QueryZids($slices, $conds, $sort, $type) gives, reading only its first $n rows when the
+ *  rest is not needed - ms instead of tenths of a second for a big slice. Items equal in the order may come in
+ *  another order, as SQL leaves it undefined.
+ *
+ *  The whole list, as QueryZids() reads it, when the top does not pay ($why says why, '' = the top was read): a
+ *  join left in the query (a condition through a relation, an order by a field of `content`) keeps DISTINCT, so
+ *  the database reads and sorts all the items before the LIMIT anyway; a group limit is counted over the whole
+ *  result.
+ *
+ *  With at most $n rows the list is whole and its count known ($QueryIDsCount as QueryZids() sets it). Otherwise
+ *  the count is the rows of the whole query, run when first asked; till then $QueryIDsCount holds that ListCount.
+ *  So the count comes from a later moment of the request - an item stored meanwhile may be counted in.
+ */
+function QueryZidsTop(array $slices, $conds, $sort, $type, int $n, string &$why = ''): ListTop
+{
+    if (!($prepared = QueryZidsPrepare($slices, $conds, $sort, null, 'LIKE'))) {
+        $why = 'no slice';
+        return new ListTop(new zids(), ListCount::known(0));   // no query, $QueryIDsCount untouched as in QueryZids()
+    }
+    [$query_helper, $slices, $slice] = $prepared;
 
-    return ($SQL !== '') ? $query_helper->getZids($SQL, (bool) $neverAllItems) : new zids();
+    $why     = ($n < 1) ? "$n rows" : $query_helper->topRefused();
+    $top_sql = ($why === '') ? $query_helper->constructSQL(null, $type, $n + 1, $slices, $slice) : '';
+    if ($top_sql === '') {
+        $why  = $why ?: 'no slice';
+        $SQL  = $query_helper->constructSQL(null, $type, 0, $slices, $slice);
+        $zids = ($SQL !== '') ? $query_helper->getZids($SQL, false) : new zids();
+        return new ListTop($zids, ListCount::known($zids->count()));
+    }
+
+    $zids = GetZidsFromSQL($top_sql, 'p');
+    if ($zids->count() <= $n) {
+        return new ListTop($zids, ListCount::known($zids->count()));
+    }
+    // the same helper - the same bins condition, so both SQLs select the same items
+    $whole_sql = $query_helper->constructSQL(null, $type, 0, $slices, $slice);
+    // the rows of the whole SQL counted by the database: no ids sent over, and the ORDER BY of a derived table
+    // without LIMIT is skipped; the SQL ends with a -- comment, so it stands on its own line
+    $count_sql = "SELECT COUNT(*) AS cnt FROM (\n$whole_sql\n) AS listing";
+    $count     = ListCount::later(static function () use ($count_sql): int {
+        AA::$debug & 2 && AA::$dbg->log("QueryZidsTop: count SQL", $count_sql);
+        // not GetZidsFromSQL() - it would set $QueryIDsCount, which may hold the count of a later listing by now
+        return (int) DB_AA::select1('cnt', $count_sql);
+    });
+    $GLOBALS['QueryIDsCount'] = $count;
+    return new ListTop($zids->slice(0, $n), $count);
 }
 
 class QueryZidsHelper
@@ -1896,6 +1959,8 @@ class QueryZidsHelper
     private array $select_conds = [];
     private array $sortable = [];
     private bool  $ignore_expiry_date = false;
+    /** @var array<int|string, string> bins => the bins part of WHERE */
+    private array $bin_conditions = [];
 
     // for sort
     private string $select_distinct = '';
@@ -2463,15 +2528,7 @@ class QueryZidsHelper
             $slice = AA_Slice::getOwnModule(reset($slices));
         }
 
-        /** @todo deal with no slice id for restrict_zids without conds */
-        $this->ignore_expiry_date  = ($slice && $slice->noCheckExpired($this->ignore_expiry_date));
-        $ignore_publish_date = ($slice && $slice->noCheckPending());
-
-        // not this way - HM 2023:
-        // // $ignore_expiry_date  = $ignore_expiry_date  AND $slice AND $slice->isExpiredContentAllowed();  // expiry date is not so strict (we historically used it before allowing pending items - for archives, old events, ...)
-        // $ignore_publish_date = $ignore_publish_date AND $slice AND $slice->isPendingContentAllowed();
-
-        $SQL .= CreateBinCondition($type, 'item', $this->ignore_expiry_date, $ignore_publish_date);
+        $SQL .= $this->binCondition($type, $slice);
 
         if ($select_conds) {     // conditions -----
             $SQL .= " AND (" . implode(") AND (", $select_conds) . ") ";
@@ -2496,6 +2553,35 @@ class QueryZidsHelper
         //     $SQL = str_replace('LEFT JOIN', 'INNER JOIN', $SQL);
         // }
         return $SQL;
+    }
+
+    /** Why the first rows would cost as much as the whole list, '' when they do not: a join left beside the
+     *  subqueries (semijoined()) keeps DISTINCT, and a group limit needs all the rows. */
+    public function topRefused(): string
+    {
+        return match (true) {
+            (bool) $this->select_limit_field                           => 'a group limit in the query',
+            (bool) array_diff_key($this->select_tabs, $this->semijoins) => 'a join in the query',
+            default                                                    => '',
+        };
+    }
+
+    /** The bins part of WHERE, built once for all the SQLs of the helper: it holds the time rounded up to a step,
+     *  and the slice's nocheck settings may be expressions - two SQLs of one listing must select the same items. */
+    private function binCondition($type, ?AA_Slice $slice): string
+    {
+        if (!isset($this->bin_conditions[$type])) {
+            /** @todo deal with no slice id for restrict_zids without conds */
+            $this->ignore_expiry_date = ($slice && $slice->noCheckExpired($this->ignore_expiry_date));
+            $ignore_publish_date      = ($slice && $slice->noCheckPending());
+
+            // not this way - HM 2023:
+            // // $ignore_expiry_date  = $ignore_expiry_date  AND $slice AND $slice->isExpiredContentAllowed();  // expiry date is not so strict (we historically used it before allowing pending items - for archives, old events, ...)
+            // $ignore_publish_date = $ignore_publish_date AND $slice AND $slice->isPendingContentAllowed();
+
+            $this->bin_conditions[$type] = CreateBinCondition($type, 'item', $this->ignore_expiry_date, $ignore_publish_date);
+        }
+        return $this->bin_conditions[$type];
     }
 
     /** add comment to the SQL command (for debug purposes)

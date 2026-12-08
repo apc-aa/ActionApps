@@ -37,6 +37,7 @@ use AA\Cache\PageCache;
 use AA\Security\ViewSlices;
 use AA\Util\Langs;
 use AA\Util\Txt;
+use AA\View\ListCount;
 
 require_once __DIR__ . "/stringexpand.php";
 
@@ -63,6 +64,7 @@ class itemview
     //  If used with multi-slice, this variable contains an array of aliases for all slices aliases[slice_id0] are aliases for slice 0 etc - Do we still use it HM 2025-01-27
     private AA_Aliases $aa_aliases;   // new aliases AA_Aliases object
     private array $multi_aliases = [];   // array of slice_id => AA_Aliases for multislice itemviews
+    private ?ListCount $list_count = null;   // count of the whole listing, when the ids are only its first rows
 
     public $clean_url;          // url of slice page with session id and encap.. - used mainly in discussion views
     public $group_fld;          // id of field for grouping
@@ -125,11 +127,20 @@ class itemview
             $this->aa_aliases->addAlias(new AA_Alias('_#SELECTED', 'f_e:selected:' . $slice_info['selected_item'], 'id..............', _m('Selected item')));
         }
 
+        $this->parameters = [];
+
         // we fill the ID_COUNT now, because the global $GLOBALS['QueryIDsCount'] variable is
         // most probably filled by the right value. Later the $QueryIDsCount could be damaged
         // mainly if you use nested views, ... {view.php?vid=} which makes new queries
-        $idcount = (string) ($GLOBALS['QueryIDsCount'] ?: ' 0');
-        $this->aa_aliases->addAlias(new AA_Alias('_#ID_COUNT', "f__:$idcount", 'id..............', _m('number of found items')));
+        $count = $GLOBALS['QueryIDsCount'] ?? null;
+        if (($count instanceof ListCount) && !$count->isKnown()) {
+            // counting runs the whole query - only when a template prints the alias; the items get it by their parameters
+            $this->parameters['id_count'] = $count;
+            $idcount_alias = 'f_e:itemcount:listing';
+        } else {
+            $idcount_alias = 'f__:' . ListCount::aliasText($count);
+        }
+        $this->aa_aliases->addAlias(new AA_Alias('_#ID_COUNT', $idcount_alias, 'id..............', _m('number of found items')));
 
         $this->fields            = '';
         $this->zids              = $zids;
@@ -137,7 +148,6 @@ class itemview
         $this->num_records       = $number ?? $zids?->count() ?? '';    // negative number used for displaying n-th group of items only; If null, then all items if provided
         $this->clean_url         = $clean_url;
         $this->disc              = (array) $disc;
-        $this->parameters        = [];
         $this->_content          = [];
         $this->multi_aliases     = [];
         $this->setContentFunct($get_content_funct);
@@ -1120,12 +1130,19 @@ class itemview
     //                            end of calendar view
     // ----------------------------------------------------------------------------
 
-    /** idcount function
-     *
+    /** The ids of the listing are only its first rows - {scroller} and {pager} page by the count of the whole
+     *  listing, counted when they ask.
      */
+    public function countLater(ListCount $count): static
+    {
+        $this->list_count = $count;
+        return $this;
+    }
+
+    /** number of items to page through */
     public function idcount()
     {
-        return $this->zids->count();
+        return $this->list_count?->get() ?? $this->zids->count();
     }
 
 }   //class itemview

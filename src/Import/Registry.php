@@ -178,6 +178,8 @@ final class Registry
                 $classes["core:$type"] = $class;
             }
         }
+        // the classmap order differs between builds; the choice of a source should not
+        ksort($classes);
 
         $failed = [];
         if ($customDir !== null) {

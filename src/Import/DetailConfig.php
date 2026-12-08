@@ -112,6 +112,7 @@ final class DetailConfig
             $code === 'NO_SLICE'                                    => Mapping::problemText('NO_SLICE'),
             ($code === 'MAPPING') && ($detail === 'KEY_BINS')       => _m('Where the key looks is not a choice of the form.'),
             $code === 'NO_COLUMN'                                   => _m('A row takes its value from a column of the source, but names no column.'),
+            $code === 'NO_KEY'                                      => Mapping::problemsText('NO_KEY'),
             $code === 'TOO_LONG'                                    => _m('The mapping is too long to be stored. Shorten its longest texts or expressions.'),
             $code === 'NOT_UTF8'                                    => _m('%1 is not valid UTF-8 text, so nothing was saved. Type it again.', [self::inputText($message)]),
             $code === 'NOT_BMP'                                     => _m('%1 holds a character the database may not store, such as an emoji, so nothing was saved. Remove it.', [self::inputText($message)]),
@@ -375,6 +376,10 @@ final class DetailConfig
         $fact    = '<p class="aa-import-sourceline"><strong>' . safe(Definition::sourceName($current)) . '</strong>' . (($about === '') ? '' : ' &ndash; ' . safe($about)) . '</p>';
         // the current source stays listed even when he could not choose it, as it is what the import has
         $sources = array_keys(Definition::sourcesFor($this->uid) + array_intersect_key(Registry::sources(), [$current => true]));
+        if (!$this->writesExpressions()) {
+            // an editor's import may have only a source he could manage
+            $sources = array_values(array_filter($sources, fn(string $t): bool => ($t === $current) || ($this->def->manageRefusal($this->uid, $t) === null)));
+        }
         if (array_diff($sources, [$current]) === []) {
             return DetailPage::rowHtml(_m('Kind of source'), $fact);
         }
@@ -705,6 +710,10 @@ final class DetailConfig
             $unreadable = true;
             $html       = '<div class="aa-err">' . ($byHand ? _m('The mapping of the import cannot be read. Reset it and set it again.') : _m('The mapping of the import cannot be read. Reset it from the source.')) . '</div>';
         }
+        // the mapping of the source may hold expressions: not reset by an editor
+        if (!$this->writesExpressions()) {
+            return DetailPage::section('mapping', _m('What the import fills the fields of the slice with'), $html . (($manageWhy === '') ? '' : '<p class="aa-import-why aa-import-whybox">' . safe($manageWhy) . '</p>'), false);
+        }
         $form = fn(string $confirm, string $button): string => '<form method="post" action="' . safe(DetailPage::urlOf($this->def, ['tab' => 'mapping'])) . '" class="aa-import-actions" data-aa-confirm="' . safe($confirm) . '">'
             . DetailPage::tokenFields(DetailPage::tokenPurpose($this->id()), 'reset_mapping') . DetailPage::button($button, $resetWhy, []) . DetailPage::whyHtml($resetWhy) . '</form>';
         $html .= match (true) {
@@ -745,7 +754,16 @@ final class DetailConfig
     private function editor(array $pairs = [], bool $current = false, bool $columns = true): ?MappingEditor
     {
         $slice = \AA_Slice::getModule(strtolower((string) $this->def->getOwnerId()));
-        return ($slice instanceof \AA_Slice) ? new MappingEditor($this->def, $slice, $pairs, $current, columnsCurrent: $columns) : null;
+        $admin = $this->writesExpressions();
+        $kinds = $admin ? MappingEditor::KINDS : array_values(array_diff(MappingEditor::KINDS, ['expr']));
+        return ($slice instanceof \AA_Slice) ? new MappingEditor($this->def, $slice, $pairs, $current, $kinds, $columns, $admin) : null;
+    }
+
+    /** Whether the user writes expressions and the passwords of readers into the mapping: whoever imports into
+     *  the slice. An editor of its items gets a form of columns and fixed texts - the run of a file goes in his rights. */
+    private function writesExpressions(): bool
+    {
+        return Definition::mayImportInto($this->uid, strtolower((string) $this->def->getOwnerId()));
     }
 
     /** What the mapping is written from: the pairs of the newest finished dry run of the source and settings
@@ -757,6 +775,7 @@ final class DetailConfig
     private function newestPairs(string $hash): array
     {
         [, , $dryId, $checkId, $overId] = Run::newestIds($this->id());
+        $masked   = $this->def->passwordColumns();
         // the columns of another source would be offered as this one's
         $ofSource = fn(?string $runId): ?Run => (($run = ($runId === null) ? null : Run::get($runId)) && (($run->snapshot()['source'] ?? '') === $this->def->sourceType())) ? $run : null;
         // the run keeps a copy of the mapping and the settings it ran with
@@ -769,12 +788,12 @@ final class DetailConfig
         $newer    = ($check !== null) && ($dry !== null) && ((int) $check->getProperty('started') > (int) $dry->getProperty('started'))
             && (self::columnsOf($check->pairs()) !== self::columnsOf($dry->pairs()));
         if (($dry !== null) && !$newer) {
-            return [$dry->pairs(), hash_equals($hash, Service::mappingHash($dry)), true];
+            return [$dry->pairs($masked), hash_equals($hash, Service::mappingHash($dry)), true];
         }
         if ($check !== null) {
-            return [$check->pairs(), true, true];
+            return [$check->pairs($masked), true, true];
         }
-        return ($old === null) ? [[], false, true] : [$old->pairs(), false, false];
+        return ($old === null) ? [[], false, true] : [$old->pairs($masked), false, false];
     }
 
     /** @param list<array{source: array<string, string>, names?: list<string>, result: ?array<string, list<string>>, why: string}> $pairs
@@ -828,9 +847,15 @@ final class DetailConfig
     {
         $codes = static fn(array $list, string $glue): string => $list ? implode($glue, array_map(static fn(string $x): string => '<code>' . safe($x) . '</code>', $list)) : '--';
         return DetailPage::factsHtml([
-            _m('Key fields')     => $codes($mapping->keyFields, ', '),
+            _m('Key fields')     => match (true) {
+                $mapping->idColumn !== '' => _m('None - the item id in the column %1', ['<code>' . safe($mapping->idColumn) . '</code>']),
+                $mapping->keyless()       => _m('None - every row is added as a new item'),
+                default                   => $codes($mapping->keyFields, ', '),
+            },
             _m('Key looks in')   => self::binsText($keyBins),
             _m('Store mode')     => '<code>' . safe($mapping->storeMode) . '</code>',
+            _m('Update mode')    => '<code>' . safe(($mapping->updateMode === '') ? 'update' : $mapping->updateMode) . '</code>',
+            _m('Silently')       => $mapping->silent ? _m('Yes - no feeding, no notifications, the date of the last edit kept') : _m('No'),
             _m('Validation')     => $codes($mapping->validate, '<br>'),
             _m('After a stream') => $codes(($mapping->afterStream === '') ? [] : [$mapping->afterStream], ''),
             _m('Filter')         => $codes(($mapping->filter === '') ? [] : [$mapping->filter], ''),

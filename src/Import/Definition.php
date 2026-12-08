@@ -8,6 +8,7 @@ use AA;
 use AA\Expand\InternalExpandInterface;
 use AA\IO\DB\DB_AA;
 use AA\IO\Grabber\ObjectForm;
+use AA\IO\ImportFile;
 use AA\IO\SourceFailure;
 use AA\IO\SourceRefused;
 use AA\Later\BatchBudget;
@@ -51,10 +52,10 @@ final class Definition extends AA_Object implements InternalExpandInterface
     public const BASELINE_EVENT = 'IMPORT_BL';
 
     /** what applyMapping() sets, and where the key looks - saved, reset and compared as one */
-    public const MAPPING_PROPS = ['mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins'];
+    public const MAPPING_PROPS = ['mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins', 'id_column', 'update_mode', 'silent'];
 
     /** what a run works with - the same for its whole life, whatever is changed in the meantime */
-    private const SNAPSHOT = ['source', 'settings', 'mapping', 'key_fields', 'store_mode', 'validate', 'after_stream', 'filter', 'key_bins'];
+    private const SNAPSHOT = ['source', 'settings', ...self::MAPPING_PROPS];
 
     /** type of the source: core:<name> | custom:<name> */
     protected $source = '';
@@ -79,6 +80,15 @@ final class Definition extends AA_Object implements InternalExpandInterface
     protected $mapping_edited = '';
     /** AA_BIN_* mask as text: the bins the key looks for a stored item in; '' = as the source says */
     protected $key_bins = '';
+    /** the column of the source holding the id of the item, the key in place of key_fields; '' = none */
+    protected $id_column = '';
+    /** how an item the key finds is updated (Mapping::UPDATE_MODES); '' = update, as every import before it */
+    protected $update_mode = '';
+    /** '1' = the import stores without feeding and events, the date of the last edit kept; '' = as every import before it */
+    protected $silent = '';
+    /** the file uploaded for a source fed by one, waiting for its run (ImportFile::newName()); '' = none.
+     *  No run's snapshot: a check or dry run reads a copy, the import takes it over (Service::startStaged()) */
+    protected $upload = '';
 
     /** set by factoryFromForm() when the source gave no default mapping */
     private bool $noDefaultMapping = false;
@@ -101,6 +111,10 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'enabled'      => new AA_Property('enabled', _m('Enabled'), 'string', false, true, 'text'),
             'mapping_edited' => new AA_Property('mapping_edited', _m('Mapping edited'), 'string', false, true, 'text'),
             'key_bins'     => new AA_Property('key_bins', _m('Key looks in'), 'string', false, true, 'text'),
+            'id_column'    => new AA_Property('id_column', _m('Item id column'), 'text', false, true, 'text'),
+            'update_mode'  => new AA_Property('update_mode', _m('Update mode'), 'string', false, true, 'text'),
+            'silent'       => new AA_Property('silent', _m('Silently'), 'string', false, true, 'text'),
+            'upload'       => new AA_Property('upload', _m('Waiting file'), 'string', false, true, 'text'),
         ];
     }
 
@@ -445,7 +459,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
     /**
      * Only the posted name, source and "enabled" - not through parent::factoryFromForm(), which takes
      * every property from the request. The mapping is the source's default, which only a new
-     * definition stores (save()); the source's code runs only for a user who may manage imports.
+     * definition stores (save()). The source's code runs only for a user who may manage the import
+     * (manageRefusal()), and its default is taken only when he may manage the import with it - an editor
+     * of the items never with an expression or a password.
      */
     public static function factoryFromForm($oowner, $otype = null): self
     {
@@ -460,6 +476,11 @@ final class Definition extends AA_Object implements InternalExpandInterface
         $def->enabled = (($content->getAaValue('enabled')->getValues()[0] ?? '') === '1') ? '1' : '';
         if ($def->mayManage(AuthGetUid())) {
             $def->takeDefaultMapping();
+            if (!$def->mayManage(AuthGetUid())) {
+                // what the source wrote would be stored as the editor's own
+                $def->applyMapping(new Mapping([]));
+                $def->noDefaultMapping = true;
+            }
         }
         return $def;
     }
@@ -479,7 +500,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
     /** formRefusal() as plain text - it names the fields the mapping lacks, translations are data too */
     private function formRefusalText(): ?string
     {
-        $refused = $this->manageRefusal(AuthGetUid());
+        // the form switches "enabled" - the planned tasks' switch, never an editor's
+        $refused = $this->adminRefusal(AuthGetUid());
         if ($refused !== null) {
             return self::refusal($refused);
         }
@@ -507,8 +529,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
             return self::refusal('NO_MAPPING');
         }
         try {
-            $problems = $this->mapping()->problems((string) $this->getOwnerId());
-            $fields   = $problems ? $this->mapping()->problemFields((string) $this->getOwnerId()) : [];
+            // the source's mapping, of a user who imports into the slice (above)
+            $problems = $this->mapping()->problems((string) $this->getOwnerId(), true);
+            $fields   = $problems ? $this->mapping()->problemFields((string) $this->getOwnerId(), true) : [];
         } catch (SourceRefused) {
             return _m('The mapping of the import is not valid.');
         }
@@ -545,7 +568,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
 
     /**
      * Why a definition or a change of it is refused, for the user - plain text.
-     * @param string $code FORBIDDEN, KEYS, RESTRICTED, NOT_OF_SLICE, NO_SOURCE, NO_MAPPING, MAPPING (with the problem
+     * @param string $code FORBIDDEN, KEYS, RESTRICTED, EXPRESSION, READER_PASSWORD, NOT_OF_SLICE, NO_SOURCE, NO_MAPPING, MAPPING (with the problem
      *                     codes in $detail), SETTINGS and SLICE (with the label of the setting in $detail,
      *                     if known), STALE, NAME (with why in $message); any other = the source refused the settings
      * @param string $message the source's own words on refused SETTINGS (ChangeResult::$message)
@@ -559,6 +582,8 @@ final class Definition extends AA_Object implements InternalExpandInterface
             'FORBIDDEN'    => _m('Only a user who manages the feeding of the slice may change its imports.'),
             'KEYS'         => _m('This import uses API keys, so only a superadmin may change or delete it.'),
             'RESTRICTED'   => _m('Only a superadmin may add or change an import from this source.'),
+            'EXPRESSION'   => _m('The mapping has an expression (a validation and a filter are expressions too). Only a user who manages the feeding of the slice may write expressions or change an import whose mapping has them.'),
+            'READER_PASSWORD' => _m('The mapping imports the passwords of readers. Only a user who manages the feeding of the slice may change or run such an import.'),
             'NOT_OF_SLICE' => _m('The import was not saved - it is not an import of this slice.'),
             'NO_SOURCE'    => _m('The import source is not available.'),
             'NO_MAPPING'   => _m('The import source did not give its mapping.'),
@@ -583,14 +608,17 @@ final class Definition extends AA_Object implements InternalExpandInterface
      * The one check of who may create, change or delete a definition - its name, settings, mapping,
      * the definition itself: whoever imports into the slice, and only a superadmin when the source
      * needs keys, before or after a change, as its settings decide where the keys are sent, or when
-     * the source is restricted. Running it stays the slice's.
+     * the source is restricted. Running it stays the slice's. An editor of all its items manages an
+     * import of an uploaded file without expressions too (editorRefusal()) - but neither "enabled",
+     * nor its deletion: the callers ask mayImportInto() for those.
      * @param ?string $source the source the definition is to have; null = its own
-     * @return ?string null = he may; FORBIDDEN, or KEYS / RESTRICTED when only the source stops him
+     * @return ?string null = he may; FORBIDDEN, EXPRESSION / READER_PASSWORD (an editor, its mapping has one), or KEYS /
+     *                 RESTRICTED when only the source stops him
      */
     public function manageRefusal(string $uid, ?string $source = null): ?string
     {
         if (!self::mayImportInto($uid, (string) $this->getOwnerId())) {
-            return 'FORBIDDEN';
+            return $this->editorRefusal($uid, $source);
         }
         if (self::isSuperadmin($uid)) {
             return null;
@@ -601,6 +629,42 @@ final class Definition extends AA_Object implements InternalExpandInterface
         }
         $restricted = self::sourceRestricted($this->sourceType()) || (($source !== null) && self::sourceRestricted($source));
         return $restricted ? 'RESTRICTED' : null;
+    }
+
+    /** manageRefusal() for what only whoever imports into the slice does - "enabled", the delete: an editor
+     *  of its items is refused (FORBIDDEN) even where he may change the import */
+    private function adminRefusal(string $uid): ?string
+    {
+        return self::mayImportInto($uid, (string) $this->getOwnerId()) ? $this->manageRefusal($uid) : 'FORBIDDEN';
+    }
+
+    /**
+     * manageRefusal() of whoever does not import into the slice: one who edits all its items could
+     * write them by hand, so he manages an import that reads an uploaded file - before and after a
+     * change of its source - from a source neither restricted nor with keys. Its mapping must hold no
+     * expression and fill no password of a reader: a run of a file goes in the rights of whoever uploaded
+     * it, and both are the feeding right's. A mapping that cannot be read may hold anything.
+     */
+    private function editorRefusal(string $uid, ?string $source): ?string
+    {
+        if (!self::mayUpload($uid, (string) $this->getOwnerId())) {
+            return 'FORBIDDEN';
+        }
+        foreach ([$this->sourceType(), $source ?? $this->sourceType()] as $type) {
+            if (!self::sourceUploadable($type) || (self::sourceKeys($type) !== []) || self::sourceRestricted($type)) {
+                return 'FORBIDDEN';
+            }
+        }
+        try {
+            $mapping = $this->mapping();
+        } catch (SourceRefused) {
+            return 'FORBIDDEN';
+        }
+        return match (true) {
+            $mapping->hasExpression()                                       => 'EXPRESSION',
+            $mapping->fillsPassword(strtolower((string) $this->getOwnerId())) => 'READER_PASSWORD',
+            default                                                         => null,
+        };
     }
 
     /** Whether only a superadmin may add an import from source $type - SourceInterface::restricted().
@@ -727,6 +791,14 @@ final class Definition extends AA_Object implements InternalExpandInterface
         return self::hasSliceRight($uid, $slice, PS_FEEDING, $fresh);
     }
 
+    /** The $passwords of Mapping::problems() for a run of $uid: the mapping fills the password of a reader
+     *  and $uid manages the feeding of the slice - read fresh, as the right may have gone since the mapping
+     *  was saved. A mapping without a password asks for no right. */
+    public static function runsPasswords(Mapping $mapping, string $uid, string $slice): bool
+    {
+        return $mapping->fillsPassword($slice) && self::mayImportInto($uid, $slice, true);
+    }
+
     /** Whoever edits all items of a slice may upload a file into its imports and see that run -
      *  he could write the items by hand anyway. Read as mayImportInto() reads its right. */
     public static function mayUpload(string $uid, string $slice, bool $fresh = false): bool
@@ -783,36 +855,51 @@ final class Definition extends AA_Object implements InternalExpandInterface
      * steps - left behind, they would lie orphaned with nothing to show or delete them. One transaction
      * under the lock of the definition, which a starting run takes too, so no run starts meanwhile.
      * A step working during the delete may still store items until its lease ends (the step's budget,
-     * a minute at most, plus 60 s); its run is gone, so it writes nothing back. Nothing happens when the definition is
-     * no longer stored.
-     * @throws BatchFailed FORBIDDEN, KEYS or RESTRICTED (manageRefusal()) when $uid may not delete it
+     * a minute at most, plus 60 s); its run is gone, so it writes nothing back. The waiting file and the files
+     * of the runs go after the commit. Nothing happens when the definition is no longer stored.
+     * @throws BatchFailed FORBIDDEN (also whoever does not import into the slice), KEYS or RESTRICTED
+     *                     (manageRefusal()) when $uid may not delete it
      */
     public function deleteWithRuns(string $uid): void
     {
-        $id    = (string) $this->getId();
-        $slice = DB_AA::transaction(static function () use ($id, $uid): ?string {
+        $id   = (string) $this->getId();
+        $done = DB_AA::transaction(static function () use ($id, $uid): ?array {
             $def = self::fresh($id, true);
             if ($def === null) {
                 return null;
             }
-            // decided by the stored slice and source under the lock, not by the page that asks
-            $refused = $def->manageRefusal($uid);
+            // decided by the stored slice and source under the lock, not by the page that asks;
+            // an editor who may change the import may not delete it
+            $refused = $def->adminRefusal($uid);
             if ($refused !== null) {
                 throw new BatchFailed($refused);
             }
-            $runs = self::deleteRecordsOf($id)['runs'];
+            // a run in error keeps its file to go on with - no afterClose() of a deleted run deletes it
+            $files = array_filter([$def->stagedFile(), ...Run::uploadsOf($id)]);
+            $runs  = self::deleteRecordsOf($id)['runs'];
             self::deleteObjects([$id]);
+            return ['slice' => (string) $def->getOwnerId(), 'runs' => $runs, 'files' => $files];
+        });
+        if ($done === null) {
+            return;
+        }
+        // the delete has committed - stale pages or files left are no reason to report it failed
+        try {
             // a run's afterClose() no longer comes - a step that died, or the one working meanwhile, stored items;
             // a definition never run stored nothing
-            return ($runs > 0) ? (string) $def->getOwnerId() : null;
-        });
-        if (is_string($slice)) {
-            // the delete has committed - stale pages are no reason to report it failed
-            try {
-                AA::Pagecache()->invalidateFor([$slice]);
-            } catch (\Throwable $e) {
-                self::logError($id, $e);
+            if ($done['runs'] > 0) {
+                AA::Pagecache()->invalidateFor([$done['slice']]);
             }
+        } catch (\Throwable $e) {
+            self::logError($id, $e);
+        }
+        try {
+            $dir = $done['files'] ? ImportFile::dirOf($done['slice']) : '';
+            foreach ($done['files'] as $name) {
+                ImportFile::delete($dir, $name);
+            }
+        } catch (\Throwable $e) {
+            self::logError($id, $e);
         }
     }
 
@@ -824,6 +911,7 @@ final class Definition extends AA_Object implements InternalExpandInterface
      */
     public static function deleteRecordsOf(string $id): array
     {
+        Run::logDeleted($id);
         $runs    = Run::deleteOfSubject($id);
         $records = (int) StreamState::deleteFor($id) + (int) Catalog::deleteFor($id);
         // the safety row of a finished run's final phase - the core cancels only the steps of unfinished runs
@@ -932,6 +1020,18 @@ final class Definition extends AA_Object implements InternalExpandInterface
         return self::mappingOf($this->snapshot());
     }
 
+    /** The columns the mapping copies into the password of a reader now: a run made before kept their
+     *  values as it read them, and they are shown masked. None of a mapping that cannot be read.
+     *  @return list<string> */
+    public function passwordColumns(): array
+    {
+        try {
+            return $this->mapping()->passwordColumns(strtolower((string) $this->getOwnerId()));
+        } catch (SourceRefused) {
+            return [];
+        }
+    }
+
     /**
      * The mapping of a snapshot(), so a run reads it the same way as the definition.
      * @param array<string, string> $snapshot
@@ -946,6 +1046,9 @@ final class Definition extends AA_Object implements InternalExpandInterface
             self::listOf($snapshot['validate'] ?? '', 'validation'),
             $snapshot['after_stream'] ?? '',
             $snapshot['filter'] ?? '',
+            $snapshot['id_column'] ?? '',
+            $snapshot['update_mode'] ?? '',
+            ($snapshot['silent'] ?? '') === '1',
         );
     }
 
@@ -1019,11 +1122,20 @@ final class Definition extends AA_Object implements InternalExpandInterface
         $this->validate     = json_encode($m->validate, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
         $this->after_stream = $m->afterStream;
         $this->filter       = $m->filter;
+        $this->id_column    = $m->idColumn;
+        $this->update_mode  = $m->updateMode;
+        $this->silent       = $m->silent ? '1' : '';
     }
 
     public function sourceType(): string
     {
         return (string) $this->source;
+    }
+
+    /** the name of the file waiting for a run (ImportFile); '' = none */
+    public function stagedFile(): string
+    {
+        return (string) $this->upload;
     }
 
     public function isEnabled(): bool
@@ -1127,6 +1239,21 @@ final class Definition extends AA_Object implements InternalExpandInterface
         } catch (Throwable) {
             $this->noDefaultMapping = true;
         }
+    }
+
+    /** @return array<string, true> the names of the definitions of slice $sliceId, as stored - named() compares by the collation */
+    public static function namesOf(string $sliceId): array
+    {
+        $ids = array_values(array_unique(array_map('strval', DB_AA::select('object_id', 'SELECT object_id FROM `object_text`', [['property', 'aa_owner'], ['value', strtolower($sliceId)]]))));
+        if (!$ids) {
+            return [];
+        }
+        $records = [];
+        foreach (DB_AA::select([], 'SELECT object_id, property, value FROM `object_text`', [['object_id', $ids], ['property', ['aa_type', 'aa_name']]]) as $row) {
+            $records[(string) $row['object_id']][(string) $row['property']] = (string) $row['value'];
+        }
+        $names = array_column(array_filter($records, static fn(array $r): bool => (($r['aa_type'] ?? '') === self::class) && (($r['aa_name'] ?? '') !== '')), 'aa_name');
+        return array_fill_keys(array_map('strval', $names), true);
     }
 
     /** @return list<string> ids of the definitions of slice $sliceId called $name */

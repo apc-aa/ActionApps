@@ -100,7 +100,7 @@ return [
 "You do not have permissions to add slice" => "スライスを追加する許可がありません",
 
 // modules/site/modedit.php, row 121
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "管理しているモジュールのみコピーできます。", // ai 2026-12
 
 // modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "スライスを編集する許可がありません",

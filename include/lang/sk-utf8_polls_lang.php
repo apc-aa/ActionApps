@@ -157,7 +157,7 @@ return [
 "You do not have permissions to add polls" => "Nemáte právo pridávať ankety", // ai 2026-06
 
 // modules/polls/modedit.php, row 109
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Kopírovať môžete len modul, ktorý spravujete.", // ai 2026-12
 
 // modules/polls/modedit.php, row 113
 "Module not found." => "Modul nebol nájdený.", // ai 2026-06

@@ -38,7 +38,7 @@ https://www.apc.org/
  *  @copyright Ecn Studio, Honza Malik, 2023-07-12
  */
 
-// AA__LEGACY is not a variable: merge_common_js.sh writes true (aa-jslib@1, the build with
+// AA__LEGACY is not a variable: build.sh writes true (aa-jslib@1, the build with
 // Prototype) or false in its place. In aa-jslib@1 a few functions behave as they always did
 // in that version - its pages count on it. The minifier of aa-jslib@2/@3 drops the branches of aa-jslib@1.
 
@@ -1550,12 +1550,38 @@ function AA_GalleryGoto(photo_div, viewid, sitemid, galeryid, thumb_id) {
     }
 }
 
+/** Label of a tag for select2. The text of an option is HTML - the format of the options may
+ *  hold formatting (<br>, <small>, &hellip;) - but it is built from stored texts, also from what
+ *  somebody typed as a new tag. So only formatting elements are kept, with no attribute but class;
+ *  of anything else just its text.
+ */
+function AA__tagLabel(html) {
+    const label = document.createElement('span');
+    (function copy(from, to) {
+        Array.prototype.forEach.call(from.childNodes, node => {
+            if (node.nodeType === Node.TEXT_NODE) {
+                to.appendChild(document.createTextNode(node.nodeValue));
+            } else if (node.nodeType === Node.ELEMENT_NODE && !/^(script|style)$/i.test(node.tagName)) {
+                let el = to;
+                if (/^(ABBR|B|BR|CODE|EM|I|MARK|S|SMALL|SPAN|STRONG|SUB|SUP|U)$/.test(node.tagName)) {
+                    el = to.appendChild(document.createElement(node.tagName));
+                    if (node.className) {
+                        el.className = node.className;
+                    }
+                }
+                copy(node, el);
+            }
+        });
+    })(AA__fragment('' + html).nodes, label);
+    return jQuery(label);
+}
+
 /** select2 over a tags field - select2 is a jQuery plugin, so this one needs jQuery on the page */
 function aa_maketags(id, slice_id, field_id, max_values, item_id ) {
     var responder = AA_GetConf('path') + 'central/responder.php';
     var conf = {
-        templateResult: function (d) { return jQuery("<span>"+d.text+"</span>"); },
-        templateSelection: function (d) { return jQuery("<span>"+d.text+"</span>"); },
+        templateResult: function (d) { return AA__tagLabel(d.text); },
+        templateSelection: function (d) { return AA__tagLabel(d.text); },
         createTag: function (params) { return undefined; },
         language: AA_GetConf('lang'),
         selectOnClose: true,

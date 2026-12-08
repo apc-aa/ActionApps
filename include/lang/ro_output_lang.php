@@ -54,7 +54,7 @@ return [
 "page length (number of items)" => "lungimea paginii (num\xE3r de articole)", // ai 2026-06
 
 // ./slice.php, row 643
-// include/view.php, row 391
+// include/view.php, row 450
 "No item found" => "Nu am g\xE3sit nici un articol",
 
 // include/discussion.php, row 211
@@ -66,40 +66,40 @@ return [
 // include/discussion.php, row 213
 "Add new" => "Adaug\xE3 nou",
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "Alias pentru %1", // ai 2026-06
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "Pseudonim pentru subiectul la comentariu discu\xFEie",
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "Alias pentru textul comentariului la discu\xFEie", // ai 2026-06
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "Alias pentru scris de", // ai 2026-06
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "Pseudonim pentru adresa e-mail al autorului",
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "Pseudonim pentru adresa url al sitului autorului",
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "Pseudonim pentru descrierea sitului autorului",
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "Pseudonim pentru data public\xE3rii",
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "Alias pentru adresa IP a calculatorului autorului", // ai 2026-06
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "Pseudonim pentru c\xE3su\xFEa folosit\xE3 la alegerea comentariului discu\xFEiei",
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "Pseudonim pentru imagini",
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
@@ -107,7 +107,7 @@ return [
    ."                             <i>Utilizare: </i>\xEEn codul formularului<br>\n"
    ."                             <i>Exemplu: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">", // ai 2026-06
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
@@ -115,7 +115,7 @@ return [
    ."                             <i>Utilizare: </i>\xEEn codul formularului<br>\n"
    ."                             <i>Exemplu: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">", // ai 2026-06
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
@@ -123,7 +123,7 @@ return [
    ."                             <i>Utilizare: </i>\xEEn codul formularului<br>\n"
    ."                             <i>Exemplu: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">", // ai 2026-06
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
@@ -131,7 +131,7 @@ return [
    ."                             <i>Utilizare: </i>\xEEn codul HTML pentru vederea sumar al comentariului<br>\n"
    ."                             <i>Exemplu: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>",
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
@@ -139,7 +139,7 @@ return [
    ."                             <i>Utilizare: </i>\xEEn codul HTML pentru vederea de text \xEEntreg al comentariului<br>\n"
    ."                             <i>Exemplu: </i>&lt;a href=_#URLREPLY&gt;R\xE3spuns&lt;/a&gt;",
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
@@ -147,64 +147,64 @@ return [
    ."                             <i>Utilizare: </i>\xEEn codul formularului<br>\n"
    ."                             <i>Exemplu: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">",
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "Pseudonim pentru butoane Afi\xBAeaz\xE3 tot, Afi\xBAeaz\xE3 selectat, Adaug\xE3 nou<br>\n"
    ."                             <i>Utilizare: </i> \xEEn codul HTML de la sf\xEEr\xBAit",
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "parametrul al 3-lea completat \xEEn c\xEEmpul DiscussionMailList",
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "parametrul nr. %1 completat \xEEn c\xEEmpul DiscussionMailList",
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "Nume constant\xE3",
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "Numele tradus al constantei", // ai 2026-06
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "Valoare constant\xE3",
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "Prioritate constant\xE3",
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "grup id al constantei",
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "Clas\xE3 categorie (numai pentru categorii)",
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "Num\xE3r constante",
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "ID unic al constantei (32 de caractere hexazecimale)", // ai 2026-06
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "ID scurt unic al constantei (autoincrementat de la '1' pentru fiecare constant\xE3 din sistem)", // ai 2026-06
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "Descrierea constantei", // ai 2026-06
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "Nivelul constantei (folosit pentru constante ierarhice)", // ai 2026-06
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Eroare: functie de alias %1 gresit\xE3 pentru %2", // ai 2026-06
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "Articol selectat", // ai 2026-06
 
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "num\xE3rul articolelor g\xE3site",
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "Nu a fost selectat nici un comentariu",
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "numele exact al grupului", // ai 2026-06
 
 // include/scroller.php, row 86
@@ -231,16 +231,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Toate categoriile",
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Eroare: Lipseste parola de citire", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Mesaj stiri toolkit",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "\xCEnapoi",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Reautentificare", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110

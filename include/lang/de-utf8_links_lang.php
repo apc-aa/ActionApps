@@ -110,17 +110,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Filter verwalten", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Fehler: Lesepasswort fehlt", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Meldung der Anwendung", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 // modules/links/check_url.php, row 52
 "Back" => "Zurück",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Erneut anmelden", // ai 2026-06
 
 // modules/links/actions.php, row 48, 90, 114
@@ -809,7 +809,7 @@ return [
 "No permission to add module" => "Keine Berechtigung, Modul hinzuzufügen", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Sie dürfen nur ein Modul kopieren, das Sie verwalten.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Keine Berechtigung, Modul zu bearbeiten", // ai 2026-06

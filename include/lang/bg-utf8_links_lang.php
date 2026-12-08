@@ -107,17 +107,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Управление на филтрите", // ai 2026-06
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "Грешка: Липсва парола за четене", // ai 2026-06
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "Съобщение от приложението", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 // modules/links/check_url.php, row 52
 "Back" => "Назад", // ai 2026-06
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "Повторно влизане", // ai 2026-06
 
 // modules/links/actions.php, row 48, 90, 114
@@ -803,7 +803,7 @@ return [
 "No permission to add module" => "Нямате право да добавяте модул", // ai 2026-06
 
 // modules/links/modedit.php, row 116
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Можете да копирате само модул, който администрирате.", // ai 2026-12
 
 // modules/links/modedit.php, row 124
 "No permission to edit module" => "Нямате право да редактирате модул", // ai 2026-06

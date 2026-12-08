@@ -32,7 +32,7 @@ return [
 "page length (number of items)" => "",
 
 // ./slice.php, row 643
-// include/view.php, row 391
+// include/view.php, row 450
 "No item found" => "",
 
 // include/discussion.php, row 211
@@ -44,132 +44,132 @@ return [
 // include/discussion.php, row 213
 "Add new" => "",
 
-// include/item.php, row 113
+// include/item.php, row 114
 "Alias for %1" => "",
 
-// include/item.php, row 376
+// include/item.php, row 377
 "Alias for subject of the discussion comment" => "",
 
-// include/item.php, row 377
+// include/item.php, row 378
 "Alias for text of the discussion comment" => "",
 
-// include/item.php, row 378
+// include/item.php, row 379
 "Alias for written by" => "",
 
-// include/item.php, row 379
+// include/item.php, row 380
 "Alias for author's e-mail" => "",
 
-// include/item.php, row 380
+// include/item.php, row 381
 "Alias for url address of author's www site" => "",
 
-// include/item.php, row 381
+// include/item.php, row 382
 "Alias for description of author's www site" => "",
 
-// include/item.php, row 382
+// include/item.php, row 383
 "Alias for publish date" => "",
 
-// include/item.php, row 383
+// include/item.php, row 384
 "Alias for IP address of author's computer" => "",
 
-// include/item.php, row 384
+// include/item.php, row 385
 "Alias for checkbox used for choosing discussion comment" => "",
 
-// include/item.php, row 385
+// include/item.php, row 386
 "Alias for images" => "",
 
-// include/item.php, row 386
+// include/item.php, row 387
 "Alias for comment ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#DITEM_ID\">"
  => "",
 
-// include/item.php, row 387
+// include/item.php, row 388
 "Alias for comment ID (the same as _#DITEM_ID<br>)\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_item_id value=\"_#ITEM_ID#\">"
  => "",
 
-// include/item.php, row 388
+// include/item.php, row 389
 "Alias for item ID<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=d_parent value=\"_#DISC_ID#\">"
  => "",
 
-// include/item.php, row 389
+// include/item.php, row 390
 "Alias for link to text of the discussion comment<br>\n"
    ."                             <i>Usage: </i>in HTML code for index view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URL_BODY>_#SUBJECT#&lt;/a>"
  => "",
 
-// include/item.php, row 390
+// include/item.php, row 391
 "Alias for link to a form<br>\n"
    ."                             <i>Usage: </i>in HTML code for fulltext view of the comment<br>\n"
    ."                             <i>Example: </i>&lt;a href=_#URLREPLY&gt;Reply&lt;/a&gt;"
  => "",
 
-// include/item.php, row 391
+// include/item.php, row 392
 "Alias for link to discussion<br>\n"
    ."                             <i>Usage: </i>in form code<br>\n"
    ."                             <i>Example: </i>&lt;input type=hidden name=url value=\"_#DISC_URL\">"
  => "",
 
-// include/item.php, row 392
+// include/item.php, row 393
 "Alias for buttons Show all, Show selected, Add new<br>\n"
    ."                             <i>Usage: </i> in the Bottom HTML code"
  => "",
 
-// include/item.php, row 408
+// include/item.php, row 409
 "3rd parameter filled in DiscussionMailList field" => "",
 
-// include/item.php, row 410
+// include/item.php, row 411
 "%1th parameter filled in DiscussionMailList field" => "",
 
-// include/item.php, row 426
+// include/item.php, row 427
 "Constant name" => "",
 
-// include/item.php, row 427
+// include/item.php, row 428
 "Translated constant name" => "",
 
-// include/item.php, row 428
+// include/item.php, row 429
 "Constant value" => "",
 
-// include/item.php, row 429
+// include/item.php, row 430
 "Constant priority" => "",
 
-// include/item.php, row 430
+// include/item.php, row 431
 "Constant group id" => "",
 
-// include/item.php, row 431
+// include/item.php, row 432
 "Category class (for categories only)" => "",
 
-// include/item.php, row 432
+// include/item.php, row 433
 "Constant number" => "",
 
-// include/item.php, row 433
+// include/item.php, row 434
 "Constant unique id (32-hexadecimal characters)" => "",
 
-// include/item.php, row 434
+// include/item.php, row 435
 "Constant unique short id (autoincremented from '1' for each constant in the system)" => "",
 
-// include/item.php, row 435
+// include/item.php, row 436
 "Constant description" => "",
 
-// include/item.php, row 436
+// include/item.php, row 437
 "Constant level (used for hierarchical constants)" => "",
 
-// include/item.php, row 852
+// include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "",
 
-// include/itemview.php, row 125
+// include/itemview.php, row 127
 "Selected item" => "",
 
-// include/itemview.php, row 132
+// include/itemview.php, row 143
 "number of found items" => "",
 
-// include/itemview.php, row 381
+// include/itemview.php, row 391
 "No comment was selected" => "",
 
-// include/itemview.php, row 728, 736
+// include/itemview.php, row 738, 746
 "exact group name" => "",
 
 // include/scroller.php, row 86
@@ -196,16 +196,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "",
 
-// include/util.php, row 1001
+// include/util.php, row 1004
 "Error: Missing Reading Password" => "",
 
-// include/util.php, row 1359
+// include/util.php, row 1362
 "Toolkit news message" => "",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Back" => "",
 
-// include/util.php, row 1373
+// include/util.php, row 1376
 "Relogin" => "",
 
 // misc/proposefieldchange.php, row 110

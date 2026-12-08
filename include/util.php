@@ -401,6 +401,13 @@ function array_merge_append_global($newValues): void
     }
 }
 
+/** An id new_id() and string2id() may give: packed, '00' would end the string, '27' be a quote and
+ *  a trailing '20' a space MySQL drops. A marked id (new_id($mark)) has a '27' on purpose. */
+function is_packable_id(string $id): bool
+{
+    return !str_contains($id, '00') && !str_contains($id, '27') && (substr($id, 30, 2) !== '20');
+}
+
 /** new_id function
  *  returns new unpacked md5 unique id, except these which can  force unexpected end of string
  * @param $mark
@@ -409,9 +416,7 @@ function new_id($mark = 0): string
 {
     do {
         $id = hash('md5', uniqid('', true));
-    } while (str_contains($id, '00') || str_contains($id, '27') || substr($id, 30, 2) === '20');
-    // '00' is end of string, '27' is ' and packed '20' is space,
-    // which is removed by MySQL
+    } while (!is_packable_id($id));
 
     // the condition above is too restrictive, since it do not allow also ids
     // like 30049391... (00 on odd position), which makes no problem in packing
@@ -450,9 +455,7 @@ function string2id($str): string
     do {
         $id  = hash('md5', $str);
         $str .= " ";
-    } while (str_contains($id, '00') || str_contains($id, '27') || substr($id, 30, 2) === '20');
-    // '00' is end of string, '27' is ' and packed '20' is space,
-    // which is removed by MySQL
+    } while (!is_packable_id($id));
     return $id;
 }
 

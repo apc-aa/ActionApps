@@ -38,6 +38,7 @@ use AA\Util\ScriptTag;
 use AA\Util\Txt;
 use AA\Widget\Widget;
 use AA\Widget\RichtextMarkup;
+use AA\Widget\BranchingMarkup;
 
 
 /**
@@ -560,6 +561,7 @@ class AA_Inputfield {
     private $additional;                         // additional code for input (like 'class="chleba")
     private bool $html_rb_show;                  // show HTML/Plaintext radiobutton?
     private string $code_syntax = 'html';        // language of the code editor (<aa-code>): html, javascript, css
+    private bool $branching = false;             // the code editor offers the conditions view - only for a template
 
     private $valid;                              // string validation function used - could be 'number' or 'number:0:9999' - in order og getClassProperties of AA_Validate_Number
     // (this function we added in order we can use this class for AA Admin forms as well)
@@ -1602,7 +1604,7 @@ class AA_Inputfield {
             if ($richtext) {
                 $widg = RichtextMarkup::wrap($widg, $this->html_flag ? 'code' : 'plain', RichtextMarkup::contextAttrs((string) ($this->use_triggers_4_slice ?: AA::$module_id)) + ['switch-name' => $this->varname . 'html', 'switch-html' => 'h', 'editor' => 'editor']);
             } elseif ($codeview) {
-                $widg = '<aa-code syntax="' . safe($this->code_syntax) . '">' . $widg . '</aa-code>';
+                $widg = '<aa-code syntax="' . safe($this->code_syntax) . '"' . ($this->branching ? BranchingMarkup::attrs() : '') . '>' . $widg . '</aa-code>';
             }
         }
         $this->echovar($widg);
@@ -2312,6 +2314,12 @@ class AA_Inputfield {
         $this->code_syntax = $syntax;
     }
 
+    /** the field is a template AA expands, so the code editor also offers the conditions view */
+    public function setBranching(bool $branching): void
+    {
+        $this->branching = $branching;
+    }
+
 }
 
 // ----------------------- Public Form functions ----------
@@ -2523,8 +2531,10 @@ function FrmHidden($name, $val, $safing=true ): void
  * @param bool   $single
  * @param bool   $showrich_href
  * @param int    $maxlength
- * @param bool|string $code - a template: in the code editor (<aa-code>), which also shows AA syntax;
- *                            the language as a string ('javascript'), true = HTML
+ * @param bool|string $code - true = a template AA expands: the code editor (<aa-code>) shows HTML with
+ *                            AA syntax and offers the conditions view; a language ('html', 'javascript',
+ *                            'css') = code in that language which is no template, without the view.
+ *                            HTML fields of items (AA_Inputfield without FrmTextarea) never offer it.
  * @param string $placeholder see AA_Inputfield::textarea()
  * @param string $lead        HTML at the start of the cell, before the field
  */
@@ -2535,6 +2545,8 @@ function FrmTextarea($name, $txt, $val, $rows=4, $cols=60, $needed=false, $hlp="
     $input = new AA_Inputfield($val, $html, 'normal', $name, $txt, $add, $needed, $hlp, $morehlp);
     if (is_string($code)) {
         $input->setCodeSyntax($code);
+    } elseif ($code) {
+        $input->setBranching(true);
     }
     if ($showrich_href) {
         $input->setShowHtmlRadio(true);

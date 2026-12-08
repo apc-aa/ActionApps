@@ -100,7 +100,7 @@ return [
 "You do not have permissions to add slice" => "Нямате право да добавяте рубрика", // ai 2026-06
 
 // modules/site/modedit.php, row 121
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Можете да копирате само модул, който администрирате.", // ai 2026-12
 
 // modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Нямате право да редактирате тази рубрика", // ai 2026-06

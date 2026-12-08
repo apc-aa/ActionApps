@@ -97,7 +97,7 @@ return [
 "You do not have permissions to add slice" => "Nem\xE1te pr\xE1vo prid\xE1va\x9D modul",
 
 // modules/site/modedit.php, row 121
-"You may copy only a module you administer." => "",
+"You may copy only a module you administer." => "Kop\xEDrova\x9D m\xF4\x9Eete len modul, ktor\xFD spravujete.", // ai 2026-12
 
 // modules/site/modedit.php, row 129
 "You do not have permissions to edit this slice" => "Nem\xE1te pr\xE1vo upravova\x9D tento modul",
