@@ -3380,7 +3380,7 @@ class AA_Stringexpand_Polls extends AA_Stringexpand_Nevercache {
  *  <mode> = '' (empty) - the conds are by default url encoded (good for SSI includes with calling /aa/view.php...)
  *                        (%22My%20category%22) so it can be used as parameter to view.
  *         = "1"        - we do not need url encoding for {ids } construct, so for usage with {ids} use the last parameter and set it to 1
- *         = "=="       - the same as "1" but for usage with '==' operator (d-headline........-==-{conds:category.......3:==})
+ *         = "=="       - the same as "1" but for usage with '==' operator (d-headline........-==-{conds:category.......3:==}), d- conditions only
  *     in most cases you want to use mode 1 or ==
  */
 class AA_Stringexpand_Conds extends AA_Stringexpand_Nevercache {
@@ -3423,13 +3423,16 @@ class AA_Stringexpand_Conds extends AA_Stringexpand_Nevercache {
                 continue;
             }
             if ($mode === '==') { //  makes no sense to join multivalues with '==' operator
-                $ret .= $delim.str_replace('-', '--', $val);
+                $ret .= $delim.$val;
             } elseif ($mode) {
                 $ret .= $delim.('"'.str_replace(['-', '"'], ['--', '\"'], $val).'"');
             } else {
                 $ret .= $delim.('%22'.str_replace(['-', ' '], ['--', '%20'], $val).'%22');
             }
             $delim = $mode ? ' OR ' : '%20OR%20';
+        }
+        if ($mode === '==') {
+            $ret = AA_Condition::escapeValue($ret);
         }
         return empty($ret) ? $default : $ret;
     }
