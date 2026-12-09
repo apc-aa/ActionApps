@@ -83,6 +83,9 @@ return [
 // modules/site/menu.php, row 82
 "Aliases" => "\xC0\xEB\xE8\xE0\xF1\xE8", // ai 2026-06
 
+// modules/site/menu.php, row 83
+"Keys of services" => "",
+
 // modules/site/moddelete.php, row 48
 "You don't have permissions to delete a site." => "\xCD\xFF\xEC\xE0\xF2\xE5 \xEF\xF0\xE0\xE2\xE0 \xE4\xE0 \xE8\xE7\xF2\xF0\xE8\xE5\xF2\xE5 \xF1\xE0\xE9\xF2.", // ai 2026-06
 

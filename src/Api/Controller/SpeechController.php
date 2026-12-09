@@ -7,7 +7,8 @@
  *
  * Authentication: same-host gate only (Origin/Referer host must equal
  * HTTP_HOST) — anonymous-allowed public-form dictation, not a logged-in check.
- * Config: AA_APIKEY_OPENAI (required), AA_SPEECH_MAX_SECONDS (default 120).
+ * Config: AA_APIKEY_OPENAI - or, for a field set to audio_mode openai, the key of its slice or
+ * website (admin/se_keys.php); AA_SPEECH_MAX_SECONDS (default 120).
  *
  * @package Api
  */
@@ -16,6 +17,10 @@ namespace AA\Api\Controller;
 
 use AA\Api\JsonResponse;
 use AA\Api\SameHostGate;
+use AA\Credential\Scope;
+use AA\Credential\Secret;
+use AA\Credential\Store;
+use AA\Widget\Widget;
 
 class SpeechController
 {
@@ -28,6 +33,9 @@ class SpeechController
      *  bitrate a browser MediaRecorder will produce, well below OpenAI's 25 MB cap. */
     protected const BYTES_PER_SECOND = 131072;
 
+    /** also when OpenAI refuses the key - its message may quote a part of it */
+    protected const NOT_CONFIGURED = 'Speech transcription not configured';
+
     public function transcribe(): JsonResponse
     {
         // Anonymous-allowed (public-form dictation). Same-host gate only —
@@ -37,8 +45,15 @@ class SpeechController
         if (!$this->sameHostRequest()) {
             return JsonResponse::error(401, 'Unauthorized');
         }
-        if (!$this->getApiKey()) {
-            return JsonResponse::error(503, 'Speech transcription not configured');
+        $slice_id = (string) ($_POST['slice_id'] ?? '');
+        $field_id = (string) ($_POST['field_id'] ?? '');
+        try {
+            $key = $this->key($slice_id, $field_id);
+        } catch (\UnexpectedValueException) {
+            $key = null;   // a key of the slice that does not open - never the server's in its place
+        }
+        if (($key === null) || $key->isEmpty()) {
+            return JsonResponse::error(503, self::NOT_CONFIGURED);
         }
 
         $file = $_FILES['audio'] ?? null;
@@ -63,8 +78,8 @@ class SpeechController
         // OpenAI request below MUST read from $stored_path when storage ran.
         $stored_path = $this->maybeStoreAudio(
             (string) ($file['type'] ?? 'audio/webm'),
-            (string) ($_POST['slice_id'] ?? ''),
-            (string) ($_POST['field_id'] ?? ''),
+            $slice_id,
+            $field_id,
             (string) ($_POST['item_id']  ?? ''),
         );
 
@@ -73,6 +88,7 @@ class SpeechController
             (string) ($file['name'] ?? 'audio.webm'),
             (string) ($file['type'] ?? 'audio/webm'),
             $lang,
+            $key,
         );
         if (!$result['ok']) {
             return JsonResponse::error($result['status'], $result['message']);
@@ -83,10 +99,30 @@ class SpeechController
         ]);
     }
 
-    /** Override point for tests; production reads from the PHP define. */
-    protected function getApiKey(): ?string
+    /**
+     * The key the dictation of this field is paid with: of the field, the slice, its website, the server.
+     * Anyone may name a slice and a field, so the slice pays only for a field it set to dictate through
+     * OpenAI (audio_mode); for any other the server's key answers, as before slices had keys.
+     *
+     * @throws \UnexpectedValueException a key of the slice or its website does not open
+     */
+    protected function key(string $slice_id, string $field_id): ?Secret
     {
-        return (defined('AA_APIKEY_OPENAI') && AA_APIKEY_OPENAI) ? (string) AA_APIKEY_OPENAI : null;
+        $widget = $this->fieldWidget($slice_id, $field_id);
+        if (!$widget?->getProperty('audio_enable', false) || (strtolower((string) $widget->getProperty('audio_mode', '')) !== 'openai')) {
+            return Store::resolve('openai');
+        }
+        return Store::resolveFor(Scope::ofModule($slice_id)->withField($field_id), 'openai');
+    }
+
+    /** the widget of a field of a slice; null - no such slice or field. The flags it holds come from the
+     *  stored field config, not the request. */
+    protected function fieldWidget(string $slice_id, string $field_id): ?Widget
+    {
+        if (($slice_id === '') || ($field_id === '') || !\is_long_id($slice_id)) {
+            return null;
+        }
+        return \AA_Slice::getOwnModule($slice_id)?->getField($field_id)?->getWidget();
     }
 
     /** Persist the uploaded audio to the slice's upload directory if the
@@ -99,23 +135,11 @@ class SpeechController
      *  upload failure). */
     protected function maybeStoreAudio(string $mimeType, string $sliceId, string $fieldId, string $itemId): ?string
     {
-        if ($sliceId === '' || $fieldId === '' || !\is_long_id($sliceId)) {
-            return null;
-        }
-        $slice = \AA_Slice::getModule($sliceId);
-        if (!is_object($slice)) {
-            return null;
-        }
-        $field = $slice->getField($fieldId);
-        if (!is_object($field)) {
-            return null;
-        }
-        $widget = $field->getWidget();
-        if (!is_object($widget) || !$widget->getProperty('audio_store', false)) {
+        if (!$this->fieldWidget($sliceId, $fieldId)?->getProperty('audio_store', false)) {
             return null;
         }
 
-        $dest_dir = \Files::destinationDir($slice);
+        $dest_dir = \Files::destinationDir(\AA_Slice::getOwnModule($sliceId));
         if ($dest_dir === false) {
             error_log('[aa-speech] Files::destinationDir failed: ' . \Files::lastErrMsg());
             return null;
@@ -172,7 +196,7 @@ class SpeechController
      *
      * @return array{ok:true,text:string}|array{ok:false,status:int,message:string}
      */
-    protected function callOpenAi(string $tmpPath, string $filename, string $mimeType, ?string $lang): array
+    protected function callOpenAi(string $tmpPath, string $filename, string $mimeType, ?string $lang, #[\SensitiveParameter] Secret $key): array
     {
         $post = [
             'file'            => new \CURLFile($tmpPath, $mimeType, $filename),
@@ -187,7 +211,7 @@ class SpeechController
         curl_setopt_array($ch, [
             CURLOPT_POST           => true,
             CURLOPT_POSTFIELDS     => $post,
-            CURLOPT_HTTPHEADER     => ['Authorization: Bearer ' . $this->getApiKey()],
+            CURLOPT_HTTPHEADER     => ['Authorization: Bearer ' . $key->reveal()],
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_CONNECTTIMEOUT => 10,
             CURLOPT_TIMEOUT        => 60,
@@ -196,8 +220,21 @@ class SpeechController
         $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $err    = curl_error($ch);
 
+        return $this->answer($status, $body, $err);
+    }
+
+    /**
+     * What the client gets of OpenAI's answer.
+     *
+     * @return array{ok:true,text:string}|array{ok:false,status:int,message:string}
+     */
+    protected function answer(int $status, string|bool $body, string $err): array
+    {
         if ($body === false) {
             return ['ok' => false, 'status' => 502, 'message' => 'OpenAI request failed: ' . $err];
+        }
+        if (($status === 401) || ($status === 403)) {
+            return ['ok' => false, 'status' => 503, 'message' => self::NOT_CONFIGURED];
         }
         $payload = json_decode((string) $body, true);
         if ($status >= 400 || !is_array($payload)) {

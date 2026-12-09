@@ -321,6 +321,7 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Optimize/CheckFormRobotRefusals.php | State Check: aa[...] forms refused as robots (empty slice_id) | CheckFormRobotRefusals | S |
 | Optimize/CheckBlockedRequests.php | State Check: fetches refused because they lead to the local network | CheckBlockedRequests | S |
 | Optimize/CheckCentralCredentials.php | State Check: Central keeps logins only as encrypted tokens | CheckCentralCredentials | S |
+| Optimize/CheckCredentials.php | State Check: keys of services kept in the database open, none expires soon | CheckCredentials::findingsFor() | S |
 | Optimize/CheckPasskeys.php | State Check: passkey logins refused, right passwords of passkey-only accounts | CheckPasskeys::record(), findingsFor() | S |
 | Optimize/CheckCkeditorUse.php | State Check: where CKEditor 4 is still required | CheckCkeditorUse | S |
 | Optimize/CheckCron.php | State Check: cron table rows unreadable, doubled, stale or belonging to the queue | CheckCron | S |
@@ -375,6 +376,8 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Util/Paramwizard.php | Types and their parameters as JSON for `<aa-params>` (javascript/widgets/aa-params.js + aa-params-core.js, css/aa-params.css): parameter form / help on the field and CSV import pages | Paramwizard::definitions(), script() | S |
 | Util/PhpThumbParams.php | What a phpThumb parameter string says about the image: size known without measuring, aoe for zc, output format | PhpThumbParams::knownSize(), pinnedSize(), parse(), setFormat() | S |
 | Util/Preconnect.php | `Link: rel=preconnect` header for a page linking the upload host or Google Fonts (Cacheentry) | Preconnect::header() | S |
+| Util/Seal.php | Encrypts a value kept in the database (a key, a password), bound to its purpose and owner; needs AA_SECRET | Seal::seal(), open() | S |
+| Util/Secret.php | Server-side keys for signing and encrypting, derived from AA_SECRET per purpose | Secret::key(), isSet() | S |
 | Util/ReportTrait.php | Reporting trait | ReportTrait | S |
 | Util/Searchfields.php | Search field management | Searchfields | M |
 | Util/SerializerTrait.php | __unserialize helper stripping legacy property prefixes | SerializerTrait | S |
@@ -429,7 +432,12 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | File | Purpose | Key API | Size |
 |------|---------|---------|------|
 | Credential/Secret.php | Key/password/token wrapped so it cannot leak by accident | Secret::reveal(), hint() | S |
-| Credential/Store.php | Keys from AA_APIKEY_* constants in config.php; one line each, damaged ones refused | Store::resolve(), describe(), damagedIn() | S |
+| Credential/Store.php | The one door to keys: AA_APIKEY_* constants in config.php, or a field's, module's or website's own (Record); checks who may set them | Store::resolve(), resolveFor(), stateFor(), put(), forget() | M |
+| Credential/Level.php | Where a key is set: field, module, website, config.php | Level | S |
+| Credential/Scope.php | Whose keys a caller may use - built from the module of the task or page, never from a request | Scope::ofModule(), ofModuleInSite(), levels() | S |
+| Credential/Record.php | The sealed keys of one service at one place, in the object store | Record::find(), keys(), setKeys() | S |
+| Credential/Service.php | One outside service a module type offers its own keys for (AA_Module::credentialServices()) | Service | S |
+| Credential/KeyPage.php | The page Keys of services of a module: what it shows of the keys (never a key), what it stores of a posted form | KeyPage::handle(), rows() | S |
 
 ### Passkey (WebAuthn login)
 
@@ -507,6 +515,7 @@ Exact host as RP ID; an account with a passkey no longer logs in by password alo
 | Widget/PwdWidget.php | Password widget | PwdWidget | M |
 | Widget/RimWidget.php | Remote image widget | RimWidget | L |
 | Widget/RioWidget.php | Remote input/output widget | RioWidget | M |
+| Widget/SecWidget.php | Input of a secret property of an object (not offered for fields) | SecWidget | S |
 | Widget/SelWidget.php | Select box widget | SelWidget | M |
 | Widget/TagWidget.php | Tag widget | TagWidget | M |
 | Widget/TfaWidget.php | Two-factor authentication widget | TfaWidget | M |
@@ -576,6 +585,7 @@ Exact host as RP ID; an account with a passkey no longer logs in by password alo
 | se_inter_import2.php | Inter-node import mapping | Procedural | M |
 | se_inter_import3.php | Inter-node import storage | Procedural | M |
 | se_javascript.php | JavaScript code editor | Procedural | M |
+| se_keys.php | Keys of outside services of a slice or a Site module (AA\Credential\KeyPage) | Procedural | S |
 | se_mapping.php | Feeding field mapping | Procedural | M |
 | se_mapping2.php | Write field mapping | Procedural | M |
 | se_nodes.php | Remote node administration | Procedural | S |

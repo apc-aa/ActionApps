@@ -564,7 +564,8 @@ final class DetailConfig
         $after   = isset($settings['url']) ? 'url' : array_key_last($settings);
         foreach ($settings as $name => $property) {
             if (!Registry::isEditable($property)) {
-                $html .= DetailPage::rowHtml(safe((string) $property->getName()), isset($stored[$name]) ? '<code>' . safe($stored[$name]) . '</code>' : '--') . (($name === $after) ? $keys : '');
+                $shown = isset($stored[$name]) && !$property->isSecret();   // a secret stored anyway is not shown
+                $html .= DetailPage::rowHtml(safe((string) $property->getName()), $shown ? '<code>' . safe($stored[$name]) . '</code>' : '--') . (($name === $after) ? $keys : '');
                 continue;
             }
             $default   = Service::settingDefault($property);

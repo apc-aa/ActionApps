@@ -29,6 +29,7 @@ namespace Tests\Unit\Legacy {
     use AA_Object;
     use AA_Property;
     use PHPUnit\Framework\TestCase;
+    use Tests\Unit\Central\Package\Fixtures\TableDb;
     use Tests\Unit\Legacy\Fixtures\RecordingDb;
 
     /** An object with a property in each of the three storage tables */
@@ -86,6 +87,7 @@ namespace Tests\Unit\Legacy {
         public static function setUpBeforeClass(): void
         {
             require_once __DIR__ . '/fixtures/store_fixtures.php';
+            require_once __DIR__ . '/../Central/Package/fixtures/TableDb.php';
             if (!class_exists('Tests_Unit_Legacy_LoadedAlias', false)) {
                 class_alias(LoadedObject::class, 'Tests_Unit_Legacy_LoadedAlias');
             }
@@ -376,6 +378,75 @@ namespace Tests\Unit\Legacy {
             self::rows(self::stored(ParentObject::class));
 
             self::assertInstanceOf(ParentObject::class, AA_Object::load(self::id(__FUNCTION__)));
+        }
+
+        /** a test DB that applies what save(), update() and deleteObjects() write - the tests below change
+         *  what is stored and read it again */
+        private static function storingDb(): void
+        {
+            TableDb::reset();
+            TableDb::$answer     = TableDb::objectLoad(...);
+            $GLOBALS['spareDBs'] = [new TableDb(), new TableDb()];
+        }
+
+        /** a new instance, as the next form post or page of the request builds one - not the loaded one */
+        private static function saved(string $id, string $title): LoadedObject
+        {
+            $object = new LoadedObject();
+            $object->setNew($id, 'a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1');
+            $object->title = $title;
+            $object->save();
+            return $object;
+        }
+
+        /** "save a key and try it" in one request must try the new one */
+        public function test_load_afterSave_readsTheNewValues(): void
+        {
+            self::storingDb();
+            self::saved(self::id(__FUNCTION__), 'old');
+            self::assertSame('old', AA_Object::load(self::id(__FUNCTION__), LoadedObject::class)?->title);
+
+            self::saved(self::id(__FUNCTION__), 'new');
+
+            self::assertSame('new', AA_Object::load(self::id(__FUNCTION__), LoadedObject::class)?->title);
+        }
+
+        public function test_load_afterUpdate_readsTheNewValues(): void
+        {
+            self::storingDb();
+            self::saved(self::id(__FUNCTION__), 'old');
+            self::assertSame('old', AA_Object::load(self::id(__FUNCTION__), LoadedObject::class)?->title);
+
+            $object = new LoadedObject();
+            $object->setNew(self::id(__FUNCTION__), 'a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1');
+            $object->title = 'new';
+            $object->update(['title']);
+
+            self::assertSame('new', AA_Object::load(self::id(__FUNCTION__), LoadedObject::class)?->title);
+        }
+
+        /** the memory of the request saves the reads - AA_Plannedtask is loaded for every storeItem() */
+        public function test_load_twice_readsOnce(): void
+        {
+            self::storingDb();
+            self::saved(self::id(__FUNCTION__), 'title');
+            TableDb::$log = [];
+
+            $first = AA_Object::load(self::id(__FUNCTION__), LoadedObject::class);
+
+            self::assertSame($first, AA_Object::load(self::id(__FUNCTION__), LoadedObject::class));
+            self::assertCount(1, TableDb::$log);
+        }
+
+        public function test_load_afterDelete_isNull(): void
+        {
+            self::storingDb();
+            self::saved(self::id(__FUNCTION__), 'old');
+            self::assertNotNull(AA_Object::load(self::id(__FUNCTION__), LoadedObject::class));
+
+            AA_Object::deleteObjects([self::id(__FUNCTION__)]);
+
+            self::assertNull(AA_Object::load(self::id(__FUNCTION__), LoadedObject::class));
         }
     }
 }

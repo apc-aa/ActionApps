@@ -42,7 +42,7 @@ class Searchfields implements \IteratorAggregate, ArrayAccess, Countable
         $searchfields = new self();
 
         foreach ($properties as $prop_id => $property) {
-            if ($property->isObject()) {
+            if ($property->isObject() || $property->isSecret()) {
                 continue;
             }
 

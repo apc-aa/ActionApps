@@ -280,7 +280,7 @@ class AA_Aliases implements IteratorAggregate, ArrayAccess, Countable
     public function addFromProperties(array $properties): static
     {
         foreach ($properties as $prop_id => $property) {
-            if ($property->isObject()) {
+            if ($property->isObject() || $property->isSecret()) {
                 continue;
             }
             // @todo - make alias field type aware

@@ -433,13 +433,13 @@ class Managed_Object extends Managed
         /** @var AA_Object $object */
         $object = call_user_func_array([$this->class, 'factoryFromForm'], [$owner, $this->class]);
         if ($id === '') {
-            $object->setId(new_id());
+            $object->setId(new_id())->forgetStoredSecrets();
         } elseif ((string) $object->getId() !== $id) {
             return $this->refuse($owner, (string) $object->getId());
         } elseif (!self::isOwn($id, $owner, $this->class)) {
             return $this->refuse($owner, $id);
         }
-        if (($refusal = $object->formRefusal()) !== null) {
+        if (($refusal = $object->formRefusal() ?? $object->secretRefusal()) !== null) {
             return $refusal;
         }
         if ($object->save() === false) {

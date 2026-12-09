@@ -30,6 +30,7 @@
  * @link      https://www.apc.org/ APC
 */
 
+use AA\Credential\Secret as SecretValue;
 use AA\IO\DB\DB_AA;
 use AA\IO\Grabber\ObjectForm;
 use AA\Managed;
@@ -38,7 +39,9 @@ use AA\Manageraction\AbstractManageraction;
 use AA\Manageraction\Manageractions;
 use AA\Manageraction\Object_Delete;
 use AA\Util\AbstractAliasgenerator;
+use AA\Util\Seal;
 use AA\Util\Searchfields;
+use AA\Util\Secret;
 
 /** allows to serialize objects
  * @method expand(false|mixed|string $param)
@@ -395,6 +398,9 @@ class AA_Object extends AA_Storable implements AA_iEditable
     /** display Name property on the form by default< */
     public const USES_NAME = true;
 
+    /** the key the secret properties are sealed with (AA\Util\Secret::key()) */
+    public const SECRET_PURPOSE = 'object-secret';
+
     /** We store also following data, but it do not need its own variable
      *   aa_type       - class of the object
      *   aa_version    - version of the object class (if it is not 1)
@@ -475,6 +481,111 @@ class AA_Object extends AA_Storable implements AA_iEditable
         return $this;
     }
 
+    /** A new value of a secret property; it is sealed when the object is saved - the id of a new
+     *  object may change till then. null (or an empty value) clears it.
+     *  @throws \LogicException  no secret property of this class */
+    final public function setSecret(string $property_id, #[\SensitiveParameter] ?SecretValue $value): static
+    {
+        $this->secretProperty($property_id);
+        $this->$property_id = (($value === null) || $value->isEmpty()) ? '' : $value;
+        return $this;
+    }
+
+    /** The value of a secret property; null - none stored.
+     *  @throws \UnexpectedValueException  the stored one does not open: another AA_SECRET, a moved or copied object
+     *  @throws \LogicException            no secret property of this class */
+    final public function secret(string $property_id): ?SecretValue
+    {
+        $this->secretProperty($property_id);
+        $value = $this->$property_id;
+        if ($value instanceof SecretValue) {
+            return $value;      // set, not saved yet
+        }
+        return ((string) $value === '') ? null : Seal::open((string) $value, self::SECRET_PURPOSE, $this->sealBinding($property_id));
+    }
+
+    /** whether a secret property holds a value - without opening it
+     *  @throws \LogicException  no secret property of this class */
+    final public function hasSecret(string $property_id): bool
+    {
+        $this->secretProperty($property_id);
+        return ($this->$property_id instanceof SecretValue) || ((string) $this->$property_id !== '');
+    }
+
+    /** @param AA_Property[] $properties
+     *  @return string[] ids of the secret ones */
+    private static function secretIds(array $properties): array
+    {
+        return array_keys(array_filter($properties, static fn(AA_Property $p): bool => $p->isSecret()));
+    }
+
+    /** @throws \LogicException  $property_id is no secret property of this class */
+    private function secretProperty(string $property_id): void
+    {
+        $property = static::getClassProperties()[$property_id] ?? null;
+        if (!$property || !$property->isSecret() || $property->isMulti()) {
+            throw new \LogicException(static::class . " has no secret property $property_id");
+        }
+    }
+
+    /** What a sealed value belongs to: copied to another object or property, or the object moved to
+     *  another owner, it does not open - a value must not serve where it was not entered. */
+    private function sealBinding(string $property_id): string
+    {
+        return $this->getId() . "\n" . strtolower((string) $this->aa_owner) . "\n" . $property_id;
+    }
+
+    /** Seals the values setSecret() left in the secret properties among $properties - before the write
+     *  deletes anything: a value that can not be sealed must not cost the stored one. For the same
+     *  reason an object held in a property keeps no secret - it is written after the holder's rows are
+     *  deleted, and a serialized one would keep the value as it is.
+     *  @param AA_Property[] $properties
+     *  @throws \RuntimeException  no AA_SECRET - nothing is sealed
+     *  @throws \LogicException    a secret property holds a value in clear, or a held object has a secret */
+    private function sealSecrets(array $properties): void
+    {
+        foreach ($properties as $property_id => $property) {
+            if ($property->isSecret()) {
+                if ($this->$property_id instanceof SecretValue) {
+                    $this->$property_id = Seal::seal($this->$property_id, self::SECRET_PURPOSE, $this->sealBinding($property_id));
+                }
+                $property->storedSecret($this->$property_id);
+            } elseif ($property->isObject()) {
+                foreach (is_array($this->$property_id) ? $this->$property_id : [$this->$property_id] as $held) {
+                    if (($held instanceof AA_Serializable) && self::secretIds($held::getClassProperties())) {
+                        throw new \LogicException(static::class . "::$property_id holds an object with a secret - only an object saved on its own keeps one");
+                    }
+                    if ($held instanceof AA_Object) {
+                        $held->sealSecrets($held::getClassProperties());
+                    }
+                }
+            }
+        }
+    }
+
+    /** Why the secrets set on this object can not be saved - a translated message for a form; null = they can */
+    final public function secretRefusal(): ?string
+    {
+        foreach (self::secretIds(static::getClassProperties()) as $property_id) {
+            if (($this->$property_id instanceof SecretValue) && !Secret::isSet()) {
+                return _m('The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server.');
+            }
+        }
+        return null;
+    }
+
+    /** Clears the secrets taken from the database: an object got from a form as a new one holds what
+     *  is stored under the posted id, sealed for that object. A value set by setSecret() stays. */
+    final public function forgetStoredSecrets(): static
+    {
+        foreach (self::secretIds(static::getClassProperties()) as $property_id) {
+            if (!($this->$property_id instanceof SecretValue)) {
+                $this->$property_id = '';
+            }
+        }
+        return $this;
+    }
+
     /** Why the object posted in a form may not be saved - a translated message; null = it may.
      *  The form shows the message and stores nothing; saving from code is not checked.
      */
@@ -505,11 +616,12 @@ class AA_Object extends AA_Storable implements AA_iEditable
             throw new \RuntimeException('No owner set for property ' . $this->aa_id . ' - ' . $this->aa_name);
         }
         $this->refuseForeign();
+        $props = static::getClassProperties();
+        $this->sealSecrets($props);
 
         $this->delete();
         $object_id = $this->getId();
 
-        $props = static::getClassProperties();
         foreach ($props as $property_id => $property) {
             //$property_id   = $property->getId();
             $property->save($this->$property_id, $object_id, $this->getOwnerId());
@@ -554,6 +666,12 @@ class AA_Object extends AA_Storable implements AA_iEditable
         if (($stored['aa_type'] !== '') && !self::isClass($stored['aa_type'], static::class)) {
             $this->refuse($stored);
         }
+        $props = array_intersect_key(static::getClassProperties(), array_flip($prop_names));
+        // a secret is sealed for the owner of this instance - load() gives the stored one
+        if (self::secretIds($props) && !in_array('aa_owner', $prop_names, true) && (strcasecmp($stored['aa_owner'], (string) $this->aa_owner) !== 0)) {
+            throw new \LogicException('The secret of ' . static::class . ' would be sealed for another owner than the stored one');
+        }
+        $this->sealSecrets($props);
         // @todo DB Transaction start
         static::deleteObjects([$this->getId()], $prop_names);
         $object_id = $this->getId();
@@ -636,6 +754,7 @@ class AA_Object extends AA_Storable implements AA_iEditable
         $subobjects_props = self::loadProperties($object_ids, 'aa_subobjects');
         $object_ids = array_merge($object_ids, ...array_values($subobjects_props));
         if (count($object_ids = array_unique($object_ids))) {
+            self::forgetLoaded($object_ids);
             $cond = [['object_id', $object_ids]];
             if ($properties) {
                 $cond[] = ['property',$properties];
@@ -791,6 +910,19 @@ class AA_Object extends AA_Storable implements AA_iEditable
         return $ret;
     }
 
+    /** Objects load() read in this request: id => class => object. AA_Plannedtask is loaded many times
+     *  for the storeItem() calls of one request (executeForEvent()). */
+    private static array $loaded = [];
+
+    /** After a write the next load() reads the database: "save a key and try it" in one request must
+     *  not get the object as it was. */
+    private static function forgetLoaded(array $ids): void
+    {
+        foreach ($ids as $id) {
+            unset(self::$loaded[$id]);
+        }
+    }
+
     /** Loads object from database: AA_Object::load($set_id, 'AA_Set') or AA_Set::load($set_id)
      * @param $id - aa_id - object id
      * @param $type - object class - like 'AA_Form'; null when the object is not of it (or of the class load() is called on)
@@ -799,21 +931,14 @@ class AA_Object extends AA_Storable implements AA_iEditable
      */
     public static function load($id, $type = null): ?AA_Object
     {
-        static $cache = []; // cache for loaded objects - AA_Plannedtask was loaded multiple times for multiple storeItem() -> executeForEvent()
-
         if (empty($id)) {
             return null; // no id - no object
         }
         // AA::$dbg->log($id, $type);
 
-        if ($type) {
-            $key = "$id|$type";
-            if (isset($cache[$key])) {
-                return $cache[$key];
-            }
+        if ($type && isset(self::$loaded[$id][$type])) {
+            return self::$loaded[$id][$type];
         }
-
-        // AA::$dbg->log("$key - not cached", count($cache)  );
 
         // One round trip for the whole object (T5): the rows of every object_* table the class
         // stores into - or, when the type was not given, of all three, since aa_type is one of
@@ -847,7 +972,6 @@ class AA_Object extends AA_Storable implements AA_iEditable
             }
             $properties = $type::getClassProperties();
         }
-        $key = "$id|$type";
 
         $obj = new $type();
         $obj->setId($id);
@@ -896,9 +1020,7 @@ class AA_Object extends AA_Storable implements AA_iEditable
         $obj->setName($prop_arr['aa_name'][0] ?? null);      // save() writes no aa_name row for a nameless object
         $obj->setOwnerId($prop_arr['aa_owner'][0] ?? null);
 
-        $cache[$key] = $obj;
-        // AA::$dbg->log("$key - now cached", count($cache) );
-        return $cache[$key];
+        return self::$loaded[$id][$type] = $obj;
     }
 
 
@@ -926,7 +1048,10 @@ class AA_Object extends AA_Storable implements AA_iEditable
             return new zids(); // restrict_zids defined but empty - no result
         }
 
+        // a secret is never searched or sorted by - its sealed text would tell whether one is set
         $properties = $type::getClassProperties();
+        $secrets    = self::secretIds($properties);
+        $properties = array_diff_key($properties, array_flip($secrets));
         $properties['aa_name']  = self::getPropertyObject('aa_name');
         $properties['aa_owner'] = self::getPropertyObject('aa_owner');
         $properties['aa_type']  = self::getPropertyObject('aa_type');
@@ -969,7 +1094,7 @@ class AA_Object extends AA_Storable implements AA_iEditable
                     continue;      // it is not field_id parameters - skip it for now
                 }
 
-                $field = $properties[$fid];
+                $field = $properties[$fid] ?? null;
                 if (empty($field) || $v == "") {
                     AA::$debug & 2 && AA::$dbg->log("skipping $fid in conds[]: not known $fid or empty condition");
                     continue;
@@ -989,7 +1114,7 @@ class AA_Object extends AA_Storable implements AA_iEditable
                 // fill arrays to be able to construct select command
                 $tables[$tbl]['cond'] = (new AA_Dbcondition($tbl, "value", $cond['operator'], $cond['value']))->getWhereExp();
                 if (in_array('all_fields', $cond_flds) || in_array('all_fields_numeric', $cond_flds)) {
-                    $tables[$tbl]['join'] = "LEFT JOIN $store as $tbl ON ($tbl.object_id=t0.object_id)";
+                    $tables[$tbl]['join'] = "LEFT JOIN $store as $tbl ON ($tbl.object_id=t0.object_id" . ($secrets ? ' AND NOT (' . Cvarset::sqlin("$tbl.property", $secrets) . ')' : '') . ')';
                 } else {
                     $tables[$tbl]['join'] = "LEFT JOIN $store as $tbl ON ($tbl.object_id=t0.object_id AND " . Cvarset::sqlin("$tbl.property", $cond_flds) . ')'; // OR $tbl.property is NULL))"; - like in content
                 }
@@ -1029,7 +1154,7 @@ class AA_Object extends AA_Storable implements AA_iEditable
                 break;
             }
 
-            $field = $properties[$fid];
+            $field = $properties[$fid] ?? null;
 
             if (empty($field)) {
                 AA::$debug & 2 && AA::$dbg->log("skipping $fid in sort[]: not known $fid");
@@ -1105,7 +1230,8 @@ class AA_Object extends AA_Storable implements AA_iEditable
             }
             foreach ($properties as $prop_id => $property) {
                 // @todo - make alias field type aware
-                $content->setAaValue($prop_id, AA_Value::factory($obj->getProperty($prop_id)));
+                // a secret is never shown - neither in clear nor sealed; the form keeps it on an empty input
+                $content->setAaValue($prop_id, AA_Value::factory($property->isSecret() ? '' : $obj->getProperty($prop_id)));
             }
             $content->setAaValue('aa_name', new AA_Value($obj->getName()));
             $content->setAaValue('aa_id', new AA_Value($obj->getId()));
@@ -1273,11 +1399,34 @@ class AA_Object extends AA_Storable implements AA_iEditable
         // self didn't give us the calling class and we do not have late static bindings in PHP < 5.3
         $props = is_null($otype) ? static::getClassProperties() : $otype::getClassProperties();
 
+        $kept = null;
         foreach ($props as $name => $property) {
-            $object->$name = $property->toValue($content->getAaValue($name));
+            if (!$property->isSecret()) {
+                $object->$name = $property->toValue($content->getAaValue($name));
+                continue;
+            }
+            $posted = $content->getAaValue($name)->getValue();
+            if (is_string($posted) && ($posted !== '')) {
+                $object->setSecret($name, new SecretValue($posted));
+            } else {
+                // the form never shows a secret, so an empty input keeps it - to clear one is up to the class
+                $kept ??= $object->storedSecrets();
+                $object->$name = $kept[$name] ?? '';
+            }
         }
 
         return $object;
+    }
+
+    /** The sealed secrets stored under the id of this object - only when the object stored there is
+     *  of this class and owner: the id comes from the form, and an object of another module gives none.
+     *  @return array<string, string> property => sealed text */
+    private function storedSecrets(): array
+    {
+        $secrets = self::secretIds(static::getClassProperties());
+        $rows    = self::textRows((string) $this->getId(), false, [...$secrets, 'aa_type', 'aa_owner']);
+        $own     = self::isClass($rows['aa_type'] ?? '', static::class) && (strcasecmp($rows['aa_owner'] ?? '', (string) $this->aa_owner) === 0);
+        return $own ? array_intersect_key($rows, array_flip($secrets)) : [];
     }
 
     /** AA_iEditable method - adds Object's editable properties to the $form */

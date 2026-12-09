@@ -356,7 +356,7 @@ return [
 "For a new periodic task prefer %1 - they run from the queue too, with no system cron row to keep." => "Para uma nova tarefa periódica, prefira %1 – também correm a partir da fila, sem linha no cron do sistema para manter.", // ai 2026-10
 
 // admin/aa_cron.php, row 104
-// include/menu.php, row 174
+// include/menu.php, row 175
 // include/menu_util.php, row 80
 "Planned Tasks" => "Tarefas planeadas", // ai 2026-06
 
@@ -424,6 +424,7 @@ return [
 // admin/se_import2.php, row 63
 // admin/se_inter_import.php, row 58
 // admin/se_inter_import3.php, row 63
+// admin/se_keys.php, row 74
 // admin/se_profile.php, row 75
 // admin/se_sets.php, row 82
 // admin/se_users.php, row 161
@@ -618,6 +619,7 @@ return [
 
 // admin/aa_security.php, row 206
 // admin/se_csv_import2.php, row 428
+// admin/se_keys.php, row 85
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
 // src/Import/DetailConfig.php, row 527
@@ -824,7 +826,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1179
+// include/searchlib.php, row 1185
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "Secções", // ai 2026-06
 
@@ -953,9 +955,9 @@ return [
 // admin/slicedit.php, row 263
 // central/installapp.php, row 1358, 1438, 1473
 // include/itemfunc.php, row 197
-// include/logs.php, row 1232, 1270
+// include/logs.php, row 1234, 1272
 // include/menu.php, row 134
-// include/slice.class.php, row 713
+// include/slice.class.php, row 723
 // include/sliceadd.php, row 56, 81
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
@@ -982,6 +984,7 @@ return [
 // central/installapp.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckCkeditorUse.php, row 98
+// src/Optimize/CheckCredentials.php, row 137
 // src/Optimize/CheckObjectFormRefusals.php, row 98
 "Module" => "Módulo", // ai 2026-06
 
@@ -992,7 +995,7 @@ return [
 
 // admin/aafinder.php, row 151
 // include/itemfunc.php, row 306
-// include/logs.php, row 369
+// include/logs.php, row 371
 // src/AA_Plannedtask.php, row 204
 "Log" => "Registo", // ai 2026-06
 
@@ -1006,7 +1009,7 @@ return [
 // admin/aafinder.php, row 453, 505
 // admin/itemhistory.php, row 47
 // include/itemfunc.php, row 82, 83, 286, 408
-// include/menu.php, row 164
+// include/menu.php, row 165
 // include/menu_util.php, row 89
 "History" => "Histórico", // ai 2026-06
 
@@ -1041,7 +1044,7 @@ return [
 
 // admin/aafinder.php, row 485, 498
 // include/itemfunc.php, row 195
-// include/menu.php, row 145
+// include/menu.php, row 146
 "Views" => "Vistas", // ai 2026-06
 
 // admin/aafinder.php, row 487, 500
@@ -1133,7 +1136,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10471, 10550
+// include/stringexpand.php, row 10504, 10583
 "Send" => "Enviar", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1192,10 +1195,11 @@ return [
 // admin/sliceexp_text.php, row 365
 // include/field.class.php, row 1478, 1482
 // include/form.class.php, row 211
-// include/searchlib.php, row 505
+// include/searchlib.php, row 511
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
+// src/Optimize/CheckCredentials.php, row 139
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
@@ -1308,7 +1312,7 @@ return [
 "Author" => "Autor", // ai 2026-06
 
 // admin/discedit.php, row 168
-// include/logs.php, row 912, 1371
+// include/logs.php, row 914, 1373
 "IP Address" => "Endereço IP", // ai 2026-06
 
 // admin/discedit.php, row 169
@@ -1338,7 +1342,7 @@ return [
 // include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
-// include/statestore.php, row 1208
+// include/statestore.php, row 1334
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 155
 // src/Util/Notes.php, row 136
@@ -1384,7 +1388,7 @@ return [
 
 // admin/discedit2.php, row 111, 166
 // admin/write_mail.php, row 137, 285
-// include/logs.php, row 1079
+// include/logs.php, row 1081
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "Assunto", // ai 2026-06
@@ -1438,10 +1442,10 @@ return [
 // admin/se_filters.php, row 188
 // admin/slicedit.php, row 146, 152
 // include/exporter.class.php, row 511
-// include/menu.php, row 192
+// include/menu.php, row 193
 // include/menu_util.php, row 127
 // src/Central/FindingText.php, row 416
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Module/Poll/Menu.php, row 61
 "Active" => "Ativas", // ai 2026-06
 
@@ -1471,7 +1475,7 @@ return [
 
 // admin/fileman.php, row 129
 // include/filedit.php, row 67
-// include/menu.php, row 170
+// include/menu.php, row 171
 "File Manager" => "Gestor de Ficheiros", // ai 2026-06
 
 // admin/fileman.php, row 131
@@ -1552,7 +1556,7 @@ return [
 
 // admin/itemstats.php, row 41
 // include/itemfunc.php, row 87, 492
-// include/menu.php, row 165
+// include/menu.php, row 166
 // include/menu_util.php, row 88
 // src/Mailbulk/Gate.php, row 494
 // src/Util/Adminlink.php, row 137
@@ -1770,7 +1774,7 @@ return [
 // admin/se_profile.php, row 125
 // admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 506
+// include/searchlib.php, row 512
 "Descending" => "Descendente", // ai 2026-06
 
 // admin/se_compact.php, row 244
@@ -1804,7 +1808,7 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1219
+// include/logs.php, row 1221
 // include/se_users.php, row 173
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
@@ -1971,7 +1975,7 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1292
+// include/logs.php, row 1294
 // src/Import/UploadPage.php, row 313
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
@@ -2061,7 +2065,7 @@ return [
 // admin/se_csv_import2.php, row 449
 // admin/search_replace.php, row 207
 // include/metabase.class.php, row 1643
-// include/statestore.php, row 1146, 1483
+// include/statestore.php, row 1272, 1632
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 155, 189
 // src/Import/DetailCatalog.php, row 170
@@ -2158,7 +2162,7 @@ return [
 "No such run of this import." => "Esta importação não tem essa execução.", // ai 2026-10
 
 // admin/se_dataimports.php, row 97
-// include/menu.php, row 157
+// include/menu.php, row 158
 // include/menu_util.php, row 97
 // src/Optimize/CheckImports.php, row 36
 "Imports" => "Importações", // ai 2026-10
@@ -2190,13 +2194,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Pending" => "Pendentes", // ai 2026-06
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Expired" => "Expirados", // ai 2026-06
 
 // admin/se_export.php, row 134
@@ -2205,13 +2209,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Holding" => "Por aprovar", // ai 2026-06
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Reciclagem", // ai 2026-06
 
@@ -2238,7 +2242,7 @@ return [
 // central/installapp.php, row 832, 1272
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 564
+// include/logs.php, row 566
 // include/se_users.php, row 173
 // src/Isds/Registry/Page.php, row 512
 // src/Optimize/ViewListingColumns.php, row 81
@@ -2260,7 +2264,7 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1181
 // src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "Condições", // ai 2026-06
 
@@ -2271,7 +2275,7 @@ return [
 // admin/se_export.php, row 168
 // admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1183
 "Sort" => "Ordenar", // ai 2026-06
 
 // admin/se_export.php, row 168
@@ -2477,7 +2481,7 @@ return [
 // admin/se_history.php, row 143, 165, 166
 // admin/um_uedit.php, row 281
 // admin/usershow.php, row 89
-// include/logs.php, row 1273
+// include/logs.php, row 1275
 // include/perm_sql.php, row 385, 444, 486
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
@@ -2578,7 +2582,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 561
-// include/slice.class.php, row 1621
+// include/slice.class.php, row 1654
 "Show History" => "Mostrar histórico", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2598,8 +2602,8 @@ return [
 "Choose a Constant Group or a Slice." => "Escolha um Grupo de Constantes ou uma Secção.", // ai 2026-06
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
-// include/logs.php, row 644
-// src/Import/DetailConfig.php, row 828
+// include/logs.php, row 646
+// src/Import/DetailConfig.php, row 829
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Parâmetros", // ai 2026-06
 
@@ -2729,9 +2733,10 @@ return [
 "Node" => "Nó", // ai 2026-06
 
 // admin/se_inter_import.php, row 103
+// admin/se_keys.php, row 92
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/DetailPage.php, row 984
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
@@ -2745,7 +2750,7 @@ return [
 "No remote imports into the slice" => "Sem importações remotas para a secção", // ai 2026-06
 
 // admin/se_inter_import.php, row 111
-// include/menu.php, row 154
+// include/menu.php, row 155
 "Inter Node Import" => "Importação entre nós", // ai 2026-06
 
 // admin/se_inter_import.php, row 112
@@ -2797,13 +2802,13 @@ return [
 "You do not have permissions to pair the items of this slice with the register of data boxes" => "Não tem permissão para emparelhar os artigos desta secção com o registo de caixas de dados", // ai 2026-11
 
 // admin/se_isds_registry.php, row 66
-// include/menu.php, row 167
+// include/menu.php, row 168
 // src/Isds/SliceRules.php, row 180
 // src/Optimize/CheckIsdsRegistry.php, row 167
 "Data boxes from the register" => "Caixas de dados do registo", // ai 2026-11
 
 // admin/se_javascript.php, row 68
-// include/menu.php, row 169
+// include/menu.php, row 170
 "Field Triggers" => "Triggers de campo", // ai 2026-06
 
 // admin/se_javascript.php, row 74
@@ -2835,6 +2840,38 @@ return [
 
 // admin/se_javascript.php, row 99
 "Triggers" => "Acionadores", // ai 2026-10
+
+// admin/se_keys.php, row 66
+"You do not have permissions to change the keys of services here" => "",
+
+// admin/se_keys.php, row 82, 86
+// include/menu.php, row 138
+// src/Optimize/CheckCredentials.php, row 25
+"Keys of services" => "",
+
+// admin/se_keys.php, row 87
+"The modules of the website use these keys unless they have their own." => "",
+
+// admin/se_keys.php, row 87
+"Without a key here the key of the website is used, else the key of the server." => "",
+
+// admin/se_keys.php, row 91
+"Used for" => "",
+
+// admin/se_keys.php, row 97
+"Expiry" => "",
+
+// admin/se_keys.php, row 97
+"Only with a new key, if the service says until when it works" => "",
+
+// admin/se_keys.php, row 99
+"Remove" => "",
+
+// admin/se_keys.php, row 99
+"Remove the key set here" => "",
+
+// admin/se_keys.php, row 104
+"The module belongs to more websites, so no key of a website is used for it." => "",
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -3123,7 +3160,7 @@ return [
 // admin/se_profile.php, row 224
 // include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
-// include/widget.class.php, row 664
+// include/widget.class.php, row 693
 // src/Import/MappingEditor.php, row 759
 "HTML" => "",
 
@@ -3224,7 +3261,7 @@ return [
 // admin/se_sets.php, row 152
 // admin/sliceexp_text.php, row 365
 // include/feeding.php, row 471, 528
-// include/statestore.php, row 1146
+// include/statestore.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/AbstractOptimize.php, row 175
 "ID" => "",
@@ -3539,9 +3576,9 @@ return [
 
 // admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2062, 2066, 2068
 // include/stringexpand.php, row 1892
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "No" => "Não", // ai 2026-06
 
 // admin/se_view.php, row 676
@@ -3587,7 +3624,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1827, 1834
-// include/logs.php, row 1274
+// include/logs.php, row 1276
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Nova", // ai 2026-06
@@ -3596,7 +3633,7 @@ return [
 "Are you sure you want to delete selected view?" => "Tem a certeza de que pretende eliminar a vista selecionada?", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2066
 "Views only inside pages" => "Vistas apenas dentro de páginas", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3628,7 +3665,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 833
-// include/slice.class.php, row 800
+// include/slice.class.php, row 817
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Artigos", // ai 2026-06
 
@@ -3812,7 +3849,7 @@ return [
 "Active with antiSPAM tokens" => "Ativos com tokens antiSPAM", // ai 2026-06
 
 // admin/slicedit.php, row 147, 153
-// include/menu.php, row 195
+// include/menu.php, row 196
 // include/menu_util.php, row 128
 // src/Central/FindingText.php, row 416
 // src/Module/Poll/Menu.php, row 64
@@ -4206,7 +4243,7 @@ return [
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
-// include/logs.php, row 929
+// include/logs.php, row 931
 // include/menu_util.php, row 75
 // include/se_users.php, row 142
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -4478,7 +4515,7 @@ return [
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 110
-// src/Import/DetailConfig.php, row 861
+// src/Import/DetailConfig.php, row 862
 "Filter" => "Filtro", // ai 2026-06
 
 // admin/write_mail.php, row 203
@@ -4515,7 +4552,7 @@ return [
 "Send this email to other recipients" => "Enviar este e-mail a outros destinatários", // ai 2026-11
 
 // admin/write_mail.php, row 275
-// include/logs.php, row 1078
+// include/logs.php, row 1080
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "Destinatários", // ai 2026-06
 
@@ -4596,14 +4633,14 @@ return [
 "App" => "Aplicação", // ai 2026-10
 
 // central/appstore.php, row 165
-// include/logs.php, row 1220
+// include/logs.php, row 1222
 "Version" => "Versão", // ai 2026-10
 
 // central/appstore.php, row 165
 // central/installapp.php, row 1358
-// include/menu.php, row 235
+// include/menu.php, row 236
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1711
+// include/slice.class.php, row 1744
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4744,7 +4781,7 @@ return [
 
 // central/installapp.php, row 452
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1221, 1271
+// include/logs.php, row 1223, 1273
 // src/Import/Definition.php, row 103
 // src/Import/DetailConfig.php, row 342, 399
 // src/Import/DetailPage.php, row 657
@@ -4774,7 +4811,7 @@ return [
 "slices and Alerts" => "secções e Alertas", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1358
+// include/slice.class.php, row 1375
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4790,7 +4827,7 @@ return [
 "Hold Ctrl to choose more of them." => "Mantenha Ctrl premido para escolher vários.", // ai 2026-10
 
 // central/installapp.php, row 506
-// include/logs.php, row 804, 1306
+// include/logs.php, row 806, 1308
 "Mode" => "Modo", // ai 2026-06
 
 // central/installapp.php, row 507
@@ -5093,7 +5130,7 @@ return [
 "keep the value of the app" => "manter o valor da aplicação", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2062, 2066, 2068
 // include/stringexpand.php, row 1892
 "Yes" => "Sim", // ai 2026-06
 
@@ -5109,7 +5146,7 @@ return [
 "Values that hold for the whole slice, not for single items. Leave a field empty to keep the value of the app; you can change them later in the slice under Setting." => "Valores que valem para toda a secção, não para artigos individuais. Deixe um campo vazio para manter o valor da aplicação; pode alterá-los mais tarde na secção, em Definições.", // ai 2026-10
 
 // central/installapp.php, row 1185
-// include/menu.php, row 222
+// include/menu.php, row 223
 // src/Optimize/CheckIsdsAccounts.php, row 102, 262, 331
 // src/Optimize/CheckIsdsConf.php, row 115, 122, 217, 237, 306, 307
 // src/Optimize/CheckRequiredSettings.php, row 71
@@ -5185,7 +5222,7 @@ return [
 
 // central/installapp.php, row 1370
 // central/optimize.php, row 400
-// include/logs.php, row 806
+// include/logs.php, row 808
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 216, 219
@@ -5334,7 +5371,7 @@ return [
 "Allow long table locks" => "Permitir bloqueios longos de tabelas", // ai 2026-11
 
 // central/optimize.php, row 258, 319
-// include/logs.php, row 730
+// include/logs.php, row 732
 // include/menu_util.php, row 50
 // src/Manageraction/Central_GetToken.php, row 55
 // src/Optimize/CheckCentralCredentials.php, row 51
@@ -5351,7 +5388,7 @@ return [
 "Last runs" => "Últimas execuções", // ai 2026-11
 
 // central/optimize.php, row 276
-// include/logs.php, row 805
+// include/logs.php, row 807
 // src/Import/DetailPage.php, row 926
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
@@ -5383,7 +5420,7 @@ return [
 "While this page is open, it runs the steps one right after another. Closed, the run goes on in the task queue of this AA." => "Enquanto esta página estiver aberta, executa os passos uns logo a seguir aos outros. Se for fechada, a execução continua na fila de tarefas deste AA.", // ai 2026-11
 
 // central/optimize.php, row 319
-// include/logs.php, row 1103
+// include/logs.php, row 1105
 // src/Import/DetailPage.php, row 1896
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Mensagem", // ai 2026-06
@@ -5553,7 +5590,7 @@ return [
 "%1 synchronization actions planned. See" => "%1 ações de sincronização planeadas. Ver", // ai 2026-06
 
 // central/synchronize3.php, row 110
-// include/menu.php, row 173
+// include/menu.php, row 174
 // include/menu_util.php, row 79
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
@@ -5626,7 +5663,7 @@ return [
 "Short Id" => "ID curto", // ai 2026-06
 
 // include/constants.php, row 456
-// include/logs.php, row 968, 1000
+// include/logs.php, row 970, 1002
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "Classe", // ai 2026-06
 
@@ -5635,7 +5672,7 @@ return [
 "Level" => "Nível", // ai 2026-06
 
 // include/constants.php, row 512
-// include/logs.php, row 1180
+// include/logs.php, row 1182
 "Feed" => "Distribuir conteúdo", // ai 2026-06
 
 // include/constants.php, row 513
@@ -6313,7 +6350,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1356
+// include/logs.php, row 1358
 // src/Manageraction/Item_Move2Slice.php, row 54
 // src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "ID da secção", // ai 2026-06
@@ -6333,7 +6370,7 @@ return [
 "Rows" => "Linhas", // ai 2026-06
 
 // include/form.class.php, row 343
-// include/menu.php, row 148
+// include/menu.php, row 149
 "Forms" => "Formulários", // ai 2026-06
 
 // include/formutil.php, row 210
@@ -6376,7 +6413,7 @@ return [
 
 // include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
-// include/widget.class.php, row 665
+// include/widget.class.php, row 694
 "Plain text" => "Texto simples", // ai 2026-06
 
 // include/formutil.php, row 1321
@@ -6387,7 +6424,7 @@ return [
 "Enter the value" => "Introduza o valor", // ai 2026-06
 
 // include/formutil.php, row 1838
-// include/menu.php, row 141
+// include/menu.php, row 142
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Alterar", // ai 2026-06
@@ -6401,7 +6438,7 @@ return [
 "Offer" => "Disponíveis", // ai 2026-06
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11747, 11770
+// include/stringexpand.php, row 11780, 11803
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -6416,7 +6453,7 @@ return [
 // include/formutil.php, row 2263
 // include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 53
+// src/Credential/Store.php, row 303
 "not set" => "não definido", // ai 2026-06
 
 // include/formutil.php, row 3044
@@ -6426,7 +6463,7 @@ return [
 "Group Name" => "Nome do grupo", // ai 2026-06
 
 // include/formutil.php, row 3353
-// include/logs.php, row 761, 861, 1130
+// include/logs.php, row 763, 863, 1132
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Contagem", // ai 2026-06
@@ -6646,6 +6683,7 @@ return [
 "not used on this site" => "não é usado neste site", // ai 2026-06
 
 // include/itemfunc.php, row 192
+// src/Optimize/CheckCredentials.php, row 141
 "Expires" => "Expira", // ai 2026-06
 
 // include/itemfunc.php, row 193
@@ -6977,13 +7015,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "Se tem a certeza de que introduziu a palavra-passe correta, envie um e-mail para <a href=mailto:%1>%1</a>", // ai 2026-06
 
-// include/logs.php, row 552
+// include/logs.php, row 554
 "Created time" => "Hora de criação", // ai 2026-06
 
-// include/logs.php, row 553
+// include/logs.php, row 555
 "Readers to be emailed" => "Leitores a quem enviar e-mail", // ai 2026-06
 
-// include/logs.php, row 565
+// include/logs.php, row 567
 // src/Optimize/CheckAjaxUnsigned.php, row 80
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
@@ -6992,84 +7030,84 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "Página", // ai 2026-06
 
-// include/logs.php, row 640, 684, 702
+// include/logs.php, row 642, 686, 704
 "Time [s]" => "Tempo [s]", // ai 2026-06
 
-// include/logs.php, row 641, 686
+// include/logs.php, row 643, 688
 "Memory usage [MB]" => "Utilização de memória [MB]", // ai 2026-06
 
-// include/logs.php, row 642
+// include/logs.php, row 644
 "Memory peak [MB]" => "Pico de memória [MB]", // ai 2026-06
 
-// include/logs.php, row 643
+// include/logs.php, row 645
 "Return code" => "Código de retorno", // ai 2026-06
 
-// include/logs.php, row 659
+// include/logs.php, row 661
 "Tasks done" => "Tarefas concluídas", // ai 2026-06
 
-// include/logs.php, row 660
+// include/logs.php, row 662
 "Tasks started" => "Tarefas iniciadas", // ai 2026-06
 
-// include/logs.php, row 661
+// include/logs.php, row 663
 "Duration [s]" => "Duração [s]", // ai 2026-06
 
-// include/logs.php, row 662
+// include/logs.php, row 664
 "Allowed [s]" => "Permitido [s]", // ai 2026-06
 
-// include/logs.php, row 682
+// include/logs.php, row 684
 "Cached" => "Em cache", // ai 2026-06
 
-// include/logs.php, row 683
+// include/logs.php, row 685
 "Not Modified (304)" => "Não modificado (304)", // ai 2026-06
 
-// include/logs.php, row 685
+// include/logs.php, row 687
 "Time + Cached + 304" => "Tempo + Em cache + 304", // ai 2026-06
 
-// include/logs.php, row 687, 703, 913, 1104
+// include/logs.php, row 689, 705, 915, 1106
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "URL", // ai 2026-06
 
-// include/logs.php, row 731
+// include/logs.php, row 733
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 732
+// include/logs.php, row 734
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 733
+// include/logs.php, row 735
 "DB" => "BD", // ai 2026-06
 
-// include/logs.php, row 734
+// include/logs.php, row 736
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "Memória", // ai 2026-06
 
-// include/logs.php, row 735
+// include/logs.php, row 737
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 736
+// include/logs.php, row 738
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "Definições do servidor", // ai 2026-10
 
-// include/logs.php, row 760, 859
+// include/logs.php, row 762, 861
 "Severity" => "Gravidade", // ai 2026-10
 
-// include/logs.php, row 762, 857, 886
+// include/logs.php, row 764, 859, 888
 "Finding" => "Constatação", // ai 2026-10
 
-// include/logs.php, row 780
+// include/logs.php, row 782
 "Problems" => "Problemas", // ai 2026-10
 
-// include/logs.php, row 781
+// include/logs.php, row 783
 "Warnings" => "Avisos", // ai 2026-10
 
-// include/logs.php, row 782
+// include/logs.php, row 784
 "Recommendations" => "Recomendações", // ai 2026-10
 
-// include/logs.php, row 783
+// include/logs.php, row 785
 "Checks" => "Verificações", // ai 2026-10
 
-// include/logs.php, row 803, 834
+// include/logs.php, row 805, 836
 // src/Import/DetailPage.php, row 821, 974, 1491
 // src/Import/MappingEditor.php, row 636
 // src/Manageraction/Import_Run.php, row 29
@@ -7077,150 +7115,150 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 90
 "Run" => "Executar", // ai 2026-10
 
-// include/logs.php, row 807
+// include/logs.php, row 809
 "Last full run" => "Última execução completa", // ai 2026-10
 
-// include/logs.php, row 808
+// include/logs.php, row 810
 "Last full run started" => "Início da última execução completa", // ai 2026-10
 
-// include/logs.php, row 833, 858
+// include/logs.php, row 835, 860
 "Pair" => "Par", // ai 2026-10
 
-// include/logs.php, row 835
+// include/logs.php, row 837
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "Execução", // ai 2026-10
 
-// include/logs.php, row 836, 860
+// include/logs.php, row 838, 862
 "Known issue" => "Problema conhecido", // ai 2026-10
 
-// include/logs.php, row 862
+// include/logs.php, row 864
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "Primeira deteção", // ai 2026-10
 
-// include/logs.php, row 863
+// include/logs.php, row 865
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "Execuções seguidas", // ai 2026-10
 
-// include/logs.php, row 887
+// include/logs.php, row 889
 "Evidence" => "Evidência", // ai 2026-10
 
-// include/logs.php, row 910
+// include/logs.php, row 912
 "Identifier" => "Identificador", // ai 2026-06
 
-// include/logs.php, row 911, 1323, 1338
+// include/logs.php, row 913, 1325, 1340
 // modules/jump/modedit.php, row 191
 // src/Manager.php, row 810
 "Module ID" => "ID do módulo", // ai 2026-06
 
-// include/logs.php, row 928
+// include/logs.php, row 930
 "Template id" => "Id do modelo", // ai 2026-06
 
-// include/logs.php, row 930
+// include/logs.php, row 932
 "Emails sent" => "E-mails enviados", // ai 2026-06
 
-// include/logs.php, row 969
+// include/logs.php, row 971
 "Object id" => "Id do objeto", // ai 2026-10
 
-// include/logs.php, row 1001
+// include/logs.php, row 1003
 "Mail template" => "Modelo de e-mail", // ai 2026-10
 
-// include/logs.php, row 1002
+// include/logs.php, row 1004
 "Reader item" => "Artigo do leitor", // ai 2026-10
 
-// include/logs.php, row 1003
+// include/logs.php, row 1005
 "Origin" => "Origem", // ai 2026-10
 
-// include/logs.php, row 1075
+// include/logs.php, row 1077
 "Transport" => "Transporte", // ai 2026-10
 
-// include/logs.php, row 1076
+// include/logs.php, row 1078
 "Recipients sent" => "Destinatários enviados", // ai 2026-10
 
-// include/logs.php, row 1077
+// include/logs.php, row 1079
 "Server response" => "Resposta do servidor", // ai 2026-10
 
-// include/logs.php, row 1090
+// include/logs.php, row 1092
 "Items selected" => "Artigos selecionados", // ai 2026-06
 
-// include/logs.php, row 1091
+// include/logs.php, row 1093
 "Items updated" => "Artigos atualizados", // ai 2026-06
 
-// include/logs.php, row 1092
+// include/logs.php, row 1094
 "Items planned" => "Artigos planeados", // ai 2026-06
 
-// include/logs.php, row 1105
+// include/logs.php, row 1107
 "Referer" => "Referenciador", // ai 2026-10
 
-// include/logs.php, row 1116
+// include/logs.php, row 1118
 "New name" => "Novo nome", // ai 2026-06
 
-// include/logs.php, row 1117
+// include/logs.php, row 1119
 "Old name" => "Nome antigo", // ai 2026-06
 
-// include/logs.php, row 1128, 1193
+// include/logs.php, row 1130, 1195
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "Fase", // ai 2026-06
 
-// include/logs.php, row 1129
+// include/logs.php, row 1131
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "Coleção", // ai 2026-06
 
-// include/logs.php, row 1131, 1182, 1194, 1372
+// include/logs.php, row 1133, 1184, 1196, 1374
 // src/Import/Definition.php, row 177
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Detalhe", // ai 2026-06
 
-// include/logs.php, row 1181
+// include/logs.php, row 1183
 // src/Import/Definition.php, row 155, 186
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Estado", // ai 2026-06
 
-// include/logs.php, row 1233
+// include/logs.php, row 1235
 "Processed" => "Processados", // ai 2026-06
 
-// include/logs.php, row 1234
+// include/logs.php, row 1236
 "Stored" => "Armazenados", // ai 2026-06
 
-// include/logs.php, row 1235, 1278
+// include/logs.php, row 1237, 1280
 "Errors" => "Erros", // ai 2026-06
 
-// include/logs.php, row 1272
+// include/logs.php, row 1274
 "Started by" => "Iniciado por", // ai 2026-12
 
-// include/logs.php, row 1275
+// include/logs.php, row 1277
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailPage.php, row 926, 1333, 1955
 "Updated" => "Atualizado", // ai 2026-10
 
-// include/logs.php, row 1276
+// include/logs.php, row 1278
 // include/transformation.class.php, row 772
 // src/Import/DetailPage.php, row 926, 1333
 "Unchanged" => "Inalterado", // ai 2026-06
 
-// include/logs.php, row 1277
+// include/logs.php, row 1279
 // src/Import/DetailPage.php, row 926, 1333
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Ignorados", // ai 2026-10
 
-// include/logs.php, row 1291
+// include/logs.php, row 1293
 // src/Import/DetailPage.php, row 926
 "Outcome" => "Resultado", // ai 2026-06
 
-// include/logs.php, row 1307
+// include/logs.php, row 1309
 "Flags" => "Sinalizadores", // ai 2026-06
 
-// include/logs.php, row 1308
+// include/logs.php, row 1310
 "Context" => "Contexto", // ai 2026-10
 
-// include/logs.php, row 1324
+// include/logs.php, row 1326
 "Feed counterpart" => "Contraparte do canal", // ai 2026-06
 
-// include/logs.php, row 1339
+// include/logs.php, row 1341
 "Field ID" => "ID do Campo", // ai 2026-06
 
-// include/logs.php, row 1357
+// include/logs.php, row 1359
 // src/Optimize/CheckAjaxUnsigned.php, row 102
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7237,7 +7275,7 @@ return [
 // include/mail.php, row 749
 // include/modutils.php, row 88, 192
 // include/slicedit.php, row 194
-// include/statestore.php, row 1146
+// include/statestore.php, row 1272
 // src/Optimize/CheckObjectFormRefusals.php, row 102
 "Owner" => "Proprietário", // ai 2026-06
 
@@ -7257,7 +7295,7 @@ return [
 // include/menu.php, row 67
 "View site" => "Ver site", // ai 2026-06
 
-// include/menu.php, row 92, 93, 144
+// include/menu.php, row 92, 93, 145
 "Item Manager" => "Gestão de artigos", // ai 2026-06
 
 // include/menu.php, row 101
@@ -7277,104 +7315,104 @@ return [
 // src/Isds/SliceRules.php, row 178
 "Email Notification" => "Notificação por e-mail", // ai 2026-06
 
-// include/menu.php, row 139
+// include/menu.php, row 140
 // include/menu_util.php, row 74
 // include/um_util.php, row 100, 103
 // src/Optimize/CheckIsdsAccounts.php, row 331
 // src/Optimize/CheckIsdsConf.php, row 342
 "Permissions" => "Permissões", // ai 2026-06
 
-// include/menu.php, row 140
+// include/menu.php, row 141
 "Assign" => "Atribuir", // ai 2026-06
 
-// include/menu.php, row 143
+// include/menu.php, row 144
 "Design" => "Aspeto", // ai 2026-06
 
-// include/menu.php, row 146
+// include/menu.php, row 147
 "Fulltext" => "Texto completo", // ai 2026-06
 
-// include/menu.php, row 147
+// include/menu.php, row 148
 "Index" => "Índice", // ai 2026-06
 
-// include/menu.php, row 149
+// include/menu.php, row 150
 "Sets of Items" => "Conjuntos de artigos", // ai 2026-06
 
-// include/menu.php, row 151
+// include/menu.php, row 152
 "Content Pooling" => "Partilha de conteúdos", // ai 2026-06
 
-// include/menu.php, row 152
+// include/menu.php, row 153
 "Nodes" => "Nós", // ai 2026-06
 
-// include/menu.php, row 153
+// include/menu.php, row 154
 // src/Isds/SliceRules.php, row 177
 "Inner Node Feeding" => "Alimentação de nós internos", // ai 2026-06
 
-// include/menu.php, row 155
+// include/menu.php, row 156
 "Inter Node Export" => "Exportação entre nós", // ai 2026-06
 
-// include/menu.php, row 156
+// include/menu.php, row 157
 "RSS Feeds" => "Canais RSS", // ai 2026-06
 
-// include/menu.php, row 158
+// include/menu.php, row 159
 "Filters" => "Filtros", // ai 2026-06
 
-// include/menu.php, row 159
+// include/menu.php, row 160
 // src/Import/Definition.php, row 105
 "Mapping" => "Correspondência", // ai 2026-06
 
-// include/menu.php, row 160
+// include/menu.php, row 161
 // src/Import/Service.php, row 569
 // src/Import/UploadPage.php, row 268
 "Import CSV" => "Importar CSV", // ai 2026-06
 
-// include/menu.php, row 161
+// include/menu.php, row 162
 // src/Manageraction/Item_Export.php, row 20
 "Export to file" => "Exportar para ficheiro", // ai 2026-06
 
-// include/menu.php, row 163, 221
+// include/menu.php, row 164, 222
 // include/menu_util.php, row 78, 131
 // src/Module/Poll/Menu.php, row 67
 "Misc" => "Vários", // ai 2026-06
 
-// include/menu.php, row 168
+// include/menu.php, row 169
 "Change field IDs" => "Alterar IDs de campos", // ai 2026-06
 
-// include/menu.php, row 171
+// include/menu.php, row 172
 "Anonymous Form Wizard" => "Assistente de formulário anónimo", // ai 2026-06
 
-// include/menu.php, row 172
+// include/menu.php, row 173
 "Email templates" => "Modelos de e-mail", // ai 2026-06
 
-// include/menu.php, row 182
+// include/menu.php, row 183
 "Mailman: create list" => "Mailman: criar lista", // ai 2026-06
 
-// include/menu.php, row 190
+// include/menu.php, row 191
 // include/menu_util.php, row 126
 // src/Module/Poll/Menu.php, row 60
 "Folders" => "Pastas", // ai 2026-06
 
-// include/menu.php, row 193
+// include/menu.php, row 194
 // src/Module/Poll/Menu.php, row 62
 "... pending" => "... pendentes", // ai 2026-06
 
-// include/menu.php, row 194
+// include/menu.php, row 195
 // src/Module/Poll/Menu.php, row 63
 "... expired" => "... expiradas", // ai 2026-06
 
-// include/menu.php, row 196
+// include/menu.php, row 197
 // include/menu_util.php, row 129
 // src/Module/Poll/Menu.php, row 65
 "Trash bin" => "Reciclagem", // ai 2026-06
 
-// include/menu.php, row 212
+// include/menu.php, row 213
 "Bookmarks" => "Marcadores", // ai 2026-06
 
-// include/menu.php, row 223
+// include/menu.php, row 224
 // include/menu_util.php, row 136
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "Esvaziar reciclagem", // ai 2026-06
 
-// include/menu.php, row 224
+// include/menu.php, row 225
 // include/menu_util.php, row 101
 // src/Import/Definition.php, row 155, 184
 // src/Import/DetailPage.php, row 2165
@@ -7383,28 +7421,28 @@ return [
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
 "Import" => "Importação", // ai 2026-11
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug OFF" => "Desligar depuração", // ai 2026-06
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug ON" => "Ligar depuração", // ai 2026-06
 
-// include/menu.php, row 235
+// include/menu.php, row 236
 "List of Alerts modules using this slice as Reader Management." => "Lista de módulos de Alertas que usam esta secção como Gestão de leitores.", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Bulk Emails" => "E-mails em massa", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Send bulk email to selected users or to users in Stored searches" => "Enviar e-mail em massa aos utilizadores selecionados ou aos utilizadores em pesquisas guardadas", // ai 2026-06
 
-// include/menu.php, row 241
+// include/menu.php, row 242
 "Send emails" => "Enviar e-mails", // ai 2026-06
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "Alerts Sent" => "Alertas enviados", // ai 2026-06
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "List of Alerts modules sending items from this slice." => "Lista de módulos de Alertas que enviam artigos desta secção.", // ai 2026-06
 
 // include/menu_util.php, row 51
@@ -7487,7 +7525,7 @@ return [
 "Jump inside control panel" => "Saltar dentro do painel de controlo", // ai 2026-06
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1748
+// include/slice.class.php, row 1781
 // src/Central/FindingText.php, row 311
 "Links" => "Ligações", // ai 2026-06
 
@@ -7523,7 +7561,7 @@ return [
 "Feedback" => "Comentários", // ai 2026-06
 
 // include/menu_util.php, row 768
-// include/slice.class.php, row 801
+// include/slice.class.php, row 818
 "Reader management" => "Gestão de leitores", // ai 2026-06
 
 // include/menu_util.php, row 780
@@ -7753,232 +7791,241 @@ return [
 "not before" => "não antes de", // ai 2026-11
 
 // include/searchlib.php, row 197, 200
-// include/statestore.php, row 1432
+// include/statestore.php, row 1581
 "select ..." => "selecionar...", // ai 2026-06
 
-// include/searchlib.php, row 507
+// include/searchlib.php, row 513
 "Limit" => "Limite", // ai 2026-06
 
-// include/slice.class.php, row 524
+// include/slice.class.php, row 534
 "Error while loading module settings form:" => "Erro ao carregar o formulário de configuração do módulo:", // ai 2026-06
 
-// include/slice.class.php, row 802
+// include/slice.class.php, row 730
+"Dictation into text fields set to transcribe through OpenAI" => "",
+
+// include/slice.class.php, row 730
+"API key" => "",
+
+// include/slice.class.php, row 730
+"Create it at platform.openai.com in API keys" => "",
+
+// include/slice.class.php, row 819
 "Code - Pages" => "Código - Páginas", // ai 2026-06
 
-// include/slice.class.php, row 803
+// include/slice.class.php, row 820
 "Code - Views / Snippets" => "Código - Vistas / Fragmentos", // ai 2026-06
 
-// include/slice.class.php, row 804
+// include/slice.class.php, row 821
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "Constante", // ai 2026-06
 
-// include/slice.class.php, row 805
+// include/slice.class.php, row 822
 // include/transformation.class.php, row 784
 "Translations" => "Traduções", // ai 2026-06
 
-// include/slice.class.php, row 806
+// include/slice.class.php, row 823
 "Field definitions" => "Definições de campos", // ai 2026-06
 
-// include/slice.class.php, row 1090
+// include/slice.class.php, row 1107
 // include/util.php, row 1004
 "Error: Missing Reading Password" => "Erro: Falta a palavra-passe de leitura", // ai 2026-06
 
-// include/slice.class.php, row 1415
+// include/slice.class.php, row 1448
 "Another site of this AA already answers to the address %1." => "Outro sítio deste AA já responde no endereço %1.", // ai 2026-12
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1644
 "Spot ID" => "ID do spot", // ai 2026-06
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1644
 "You can include this spot code in another spot by using {sitespot:%1}" => "Pode incluir o código deste spot noutro spot utilizando {sitespot:%1}", // ai 2026-06
 
-// include/slice.class.php, row 1630
+// include/slice.class.php, row 1663
 "Spot name" => "Nome do spot", // ai 2026-06
 
-// include/slice.class.php, row 1776
+// include/slice.class.php, row 1809
 "Jump inside AA control panel" => "Saltar dentro do painel de controlo das AA", // ai 2026-06
 
-// include/slice.class.php, row 1803
+// include/slice.class.php, row 1836
 "Polls for AA" => "Sondagens para AA", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1959
 "Languages for translation" => "Idiomas para tradução", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1959
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "indique os códigos dos idiomas para os quais pretende traduzir o conteúdo - minúsculas, duas letras - como: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1960
 "Automatic field creation" => "Criação automática de campos", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1960
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Se estiver marcado, a secção permite guardar valores num campo text....*, mesmo que o text....* correspondente não esteja definido na secção. O campo será criado utilizando o campo text............ como modelo.", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1961
 "Fields defined by another slice" => "Campos definidos por outra secção", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1961
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Pode utilizar uma secção especial para a definição de campos adicionais. Aqui pode escrever o ID da secção que define os campos.<br>Pode ser utilizado para uma secção de dados que guarda valores de formulários criados por utilizadores.", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1962
 "Store item history for N days" => "Guardar o histórico dos artigos durante N dias", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1962
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - não eliminar o registo de histórico (predefinição)<br>0 - não guardar o histórico dos artigos (nem os eventos ITEM_UPD/ITEM_NEW no Registo)<br><em>número</em> - dias após os quais o histórico dos artigos será eliminado", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1963
 "No pending items" => "Sem artigos pendentes", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1963
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - desativa completamente a pasta de pendentes nesta secção (o campo publish_date funciona como um normal)<br>{aa-expression} - se for avaliado como 1, desativa a verificação de pendentes (para vista, secção, {ids...}) (utilize aqui expressões {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1964
 "No expired items" => "Sem artigos expirados", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1964
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - desativa completamente a pasta de expirados nesta secção (o campo expiry_date funciona como um normal)<br>{aa-expression} - se for avaliado como 1, desativa a verificação da data de expiração (para vista, secção, {ids...}) (utilize aqui expressões {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1996
+// include/slice.class.php, row 2029
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Um URL alternativo é o endereço de um domínio inteiro, como https://www.example.org – este não é: %1", // ai 2026-12
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2049
 "Slice with translations" => "Secção com traduções", // ai 2026-06
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2049
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "a secção utilizada para as traduções {tr:text...} (a secção só precisa de ter o campo headline........ configurado como 'Allow translation')", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2050
 "Additional aliases" => "Alias adicionais", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2050
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Selecione o sitemodule onde procurar alias {_:...} adicionais", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2051
 "sitemap.xml alias" => "alias para sitemap.xml", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2051
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "O sitemap.xml será gerado a partir de todas as secções (pela ordem acima) onde existir o alias especificado (por exemplo _#SMAP_URL). O alias deve gerar o url completo do artigo em cada secção. Para artigos privados/ocultos deve gerar uma cadeia vazia para que o URL não seja mostrado.", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2052
 "Permission alias" => "Alias de permissão", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2052
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Pode definir o alias que será verificado para todos os {xid} (=páginas) mostrados. Se o valor for a palavra \"Valid\", a página será mostrada. Caso contrário, será mostrado o formulário de início de sessão (ver abaixo). Naturalmente, não precisa de utilizar esta funcionalidade e pode fazê-lo à maneira antiga - diretamente na árvore do sitemodule.", // ai 2026-06
 
-// include/slice.class.php, row 2020
+// include/slice.class.php, row 2053
 "HTML code for \"Login page\"" => "Código HTML para a \"Página de início de sessão\"", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 434
 "User login databases" => "Bases de dados de início de sessão de utilizadores", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "a primeira secção de Gestão de leitores listada em \"Uses slices\"", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "todas as secções de Gestão de leitores listadas em \"Uses slices\"", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + todas as secções de Gestão de leitores na AA (comportamento antigo)", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "A primeira secção de Gestão de leitores é a opção recomendada - apenas as pessoas desta secção podem iniciar sessão nas páginas públicas. Se não for selecionada, é utilizada a opção \"AA + todas as secções de Gestão de leitores\".", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2055
 "Google analytics tracking id" => "ID de seguimento do Google Analytics", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2055
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Se utilizar {generate:HEAD} e {generate:FOOT} no código do seu sitemodule, o código do Google Analytics é gerado com este ID de seguimento. O código gerado pode mudar no futuro caso a Google altere o snippet.<br>Para utilizar a barra de consentimento do utilizador, adicione {eucookies} ou {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} no sítio.", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2056
 "Alternate URL" => "URL alternativo", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2056
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Outro(s) domínio(s) em que o sítio deve estar visível, como https://www.example.org. Um só endereço para cada página é melhor para SEO - ver «Redirecionar para o URL principal».", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2058
 "Redirect to the main URL" => "Redirecionar para o URL principal", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2058
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Marcado - uma visita a um «URL alternativo» é redirecionada permanentemente (301) para a mesma página no URL do sítio, para que cada página tenha um só endereço. O URL do sítio tem de ser preenchido com https:// (ou http://) e tem de ser o endereço a partir do qual o servidor web não redireciona - caso contrário, o redirecionamento não faz nada ou entra em ciclo. Os navegadores memorizam um 301, por isso desmarcar não o anula para os visitantes que já o receberam. Os envios de formulários (POST) não são redirecionados; a forma www. do URL do sítio fica a cargo do servidor web.", // ai 2026-11
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2059
 "Languages on website" => "Idiomas no sítio web", // ai 2026-06
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2059
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Liste todos os idiomas para os quais pretende utilizar o sitemodule - en, es, cz, ..<br>Por favor, <b>faça-o</b>, mesmo que utilize apenas 1 idioma. <br>É bastante necessário se quiser chamar o sitemodule da forma mais recente a partir do Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2060
 "Allowed {xflag} values" => "Valores permitidos de {xflag}", // ai 2026-11
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2060
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Expressão regular a que a parte {xflag} do URL tem de corresponder na totalidade (não são necessários ^ nem \$); caso contrário, a página responde 404. {xflag} são os caracteres logo a seguir ao idioma e ao número de página opcional {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Nunca contém um dígito nem «-» - esses terminam-na.<br>As páginas sem {xflag} também têm de passar - termine o padrão com ? ou acrescente uma alternativa vazia.<br><b>Vazio</b> - qualquer valor sem «=».<br><b>^\$</b> - {xflag} não é usado, apenas páginas sem ele.<br>Exemplos:<br>[a-z]? - uma letra, ou nada<br>[tp]? - «t» ou «p», ou nada<br>(print|pdf)? - uma das palavras indicadas, ou nada", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2061
 "Allowed {xcat} values" => "Valores permitidos de {xcat}", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2061
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Expressão regular a que a parte {xcat} do URL tem de corresponder na totalidade (não são necessários ^ nem \$); caso contrário, a página responde 404. {xcat} é tudo o que vem depois do primeiro «-» no primeiro diretório: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Pode conter tudo exceto «/».<br>As páginas sem {xcat} também têm de passar - termine o padrão com ? ou acrescente uma alternativa vazia.<br><b>Vazio</b> - qualquer valor sem «=».<br><b>^\$</b> - {xcat} não é usado, apenas páginas sem ele.<br>Exemplos:<br>[a-z0-9-]* - letras minúsculas, dígitos e hífenes, ou nada<br>([0-9]+)? - um número, ou nada<br>(bioplyn|kompost)? - uma das palavras indicadas, ou nada", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2062
 "Check the page path" => "Verificar o caminho da página", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2062
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Responder 404 quando alguma parte do caminho ({xseo1}, {xseo2}, ...) não for um artigo publicado, para que /cz/disparate/sobre-nos não mostre a página sobre-nos. Responde 404 também quando «Página não encontrada» estiver definido como «Não tratar».", // ai 2026-11
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Page not Found (404)" => "Página não encontrada (404)", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Do not care" => "Não tratar", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Send standard 404 page, when {xid} is empty" => "Enviar a página 404 padrão quando {xid} estiver vazio", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Send code below" => "Enviar o código abaixo", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Quando a primeira opção \"Não tratar\" está selecionada (comportamento antigo), deve verificar você mesmo o {xid} não preenchido no seu sitemodule", // ai 2026-06
 
-// include/slice.class.php, row 2031
+// include/slice.class.php, row 2064
 "HTML code for \"Page not Found\" (404)" => "Código HTML para \"Página não encontrada\" (404)", // ai 2026-06
 
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2066
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Sim - as vistas de todas as secções que este sítio usa funcionam apenas dentro de páginas e de outros modelos ({view:...}, {view.php?...}); os seus próprios endereços (view.php?vid=..., jsview.php?vid=...) não apresentam nada e respondem 404. Verifique primeiro que nenhuma página carrega uma vista pelo seu endereço (AJAX, carregamento diferido, inclusão numa página .shtml) e que nenhum canal RSS ou outro é uma vista. Uma chamada recusada é listada na Verificação de estado.", // ai 2026-11
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2068
 "Publish in the app store" => "Publicar no catálogo de aplicações", // ai 2026-10
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2068
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Qualquer AA pode então instalar este site com as secções e os Alertas que utiliza - os seus modelos, campos e vistas, nunca os artigos. Os grupos de constantes de outras secções têm também de pertencer a um site publicado.", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2069
 "App description" => "Descrição da aplicação", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2069
 "What the app does, for the list of the app store." => "O que a aplicação faz, para a lista do catálogo de aplicações.", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2070
 "App version" => "Versão da aplicação", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2070
 "Like 1.2.0." => "Por exemplo 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 2039
+// include/slice.class.php, row 2072
 "Published modules" => "Módulos publicados", // ai 2026-10
 
-// include/slice.class.php, row 2048
+// include/slice.class.php, row 2081
 "Page address (URL)" => "Endereço da página (URL)", // ai 2026-11
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2082
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} é um número, {xflag} as letras a seguir, {xcat} tudo depois do primeiro «-» - os três são opcionais. {xlang} pode ser omitido quando «Idiomas no sítio web» estiver definido.<br>Por exemplo, /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 2075
+// include/slice.class.php, row 2108
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "A versão da aplicação tem no máximo 32 letras, algarismos e . + - (por exemplo 1.2.0), a descrição no máximo %1 caracteres.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8055,13 +8102,16 @@ return [
 // include/slicedit.php, row 381
 "Internal error when changing user role." => "Erro interno ao alterar o papel do utilizador.", // ai 2026-06
 
-// include/statestore.php, row 1146
+// include/statestore.php, row 571
+"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "",
+
+// include/statestore.php, row 1272
 "Owner ID" => "ID do proprietário", // ai 2026-06
 
-// include/statestore.php, row 1240
+// include/statestore.php, row 1366
 "No object found" => "Nenhum objeto encontrado", // ai 2026-06
 
-// include/statestore.php, row 1514
+// include/statestore.php, row 1663
 "Manage components" => "Gerir componentes", // ai 2026-06
 
 // include/stringexpand.php, row 98
@@ -8076,111 +8126,111 @@ return [
 // include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Indicador de estado online do Jabber", // ai 2026-06
 
-// include/stringexpand.php, row 5609
+// include/stringexpand.php, row 5642
 "save changes" => "guardar alterações", // ai 2026-06
 
-// include/stringexpand.php, row 5828
+// include/stringexpand.php, row 5861
 "No item ID" => "Falta o ID do artigo", // ai 2026-06
 
-// include/stringexpand.php, row 5835
+// include/stringexpand.php, row 5868
 "No transformations" => "Sem transformações", // ai 2026-06
 
-// include/stringexpand.php, row 5849
+// include/stringexpand.php, row 5882
 "No slice for item" => "O artigo não tem secção", // ai 2026-06
 
-// include/stringexpand.php, row 5850
+// include/stringexpand.php, row 5883
 "No current slice(s)" => "Sem secção(ões) atual(ais)", // ai 2026-06
 
-// include/stringexpand.php, row 5851
+// include/stringexpand.php, row 5884
 "Item slice is not in list of allowed slices" => "A secção do artigo não está na lista de secções permitidas", // ai 2026-06
 
-// include/stringexpand.php, row 5856
+// include/stringexpand.php, row 5889
 "No permit_anonymous_edit permission for the slice" => "A secção não tem a permissão permit_anonymous_edit", // ai 2026-06
 
-// include/stringexpand.php, row 6251
+// include/stringexpand.php, row 6284
 "No dictionaries specified for {dictionary}" => "Não foram especificados dicionários para {dictionary}", // ai 2026-06
 
-// include/stringexpand.php, row 6381
+// include/stringexpand.php, row 6414
 "No module for dictionary slice" => "Sem módulo para a secção de dicionário", // ai 2026-06
 
-// include/stringexpand.php, row 8347
+// include/stringexpand.php, row 8380
 "version" => "versão", // ai 2026-06
 
-// include/stringexpand.php, row 8540
+// include/stringexpand.php, row 8573
 "show" => "mostrar", // ai 2026-06
 
-// include/stringexpand.php, row 8541
+// include/stringexpand.php, row 8574
 "hide" => "ocultar", // ai 2026-06
 
-// include/stringexpand.php, row 8542
+// include/stringexpand.php, row 8575
 "loading" => "a carregar", // ai 2026-06
 
-// include/stringexpand.php, row 9705
+// include/stringexpand.php, row 9738
 "E-mail confirmed." => "E-mail confirmado.", // ai 2026-06
 
-// include/stringexpand.php, row 9715
+// include/stringexpand.php, row 9748
 "E-mail unsubscribed" => "E-mail cancelado", // ai 2026-06
 
-// include/stringexpand.php, row 10466
+// include/stringexpand.php, row 10499
 "Forgot your password? Fill in your email." => "Esqueceu-se da palavra-passe? Preencha o seu e-mail.", // ai 2026-06
 
-// include/stringexpand.php, row 10468
+// include/stringexpand.php, row 10501
 // src/Central/FindingText.php, row 457
 "e-mail" => "Correio-e:", // ai 2026-06
 
-// include/stringexpand.php, row 10486, 10490
+// include/stringexpand.php, row 10519, 10523
 "Unable to find user - please check if it has been misspelled." => "Não foi possível encontrar o utilizador - verifique se está mal escrito.", // ai 2026-06
 
-// include/stringexpand.php, row 10504
+// include/stringexpand.php, row 10537
 "Password link" => "Ligação da palavra-passe", // ai 2026-06
 
-// include/stringexpand.php, row 10505
+// include/stringexpand.php, row 10538
 "Password change url parameter" => "Parâmetro de URL para alteração da palavra-passe", // ai 2026-06
 
-// include/stringexpand.php, row 10517
+// include/stringexpand.php, row 10550
 "Password change" => "Alteração da palavra-passe", // ai 2026-06
 
-// include/stringexpand.php, row 10518
+// include/stringexpand.php, row 10551
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Para alterar a palavra-passe, visite o seguinte endereço:<br>%1<br>A alteração será possível durante duas horas - depois a chave expira e terá de pedir uma nova.", // ai 2026-06
 
-// include/stringexpand.php, row 10527
+// include/stringexpand.php, row 10560
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "Acabou de ser enviado um e-mail com uma chave para alterar a palavra-passe para o endereço: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10538, 10567
+// include/stringexpand.php, row 10571, 10600
 "Bad or expired key." => "Chave incorreta ou expirada.", // ai 2026-06
 
-// include/stringexpand.php, row 10543
+// include/stringexpand.php, row 10576
 "Fill in the new password" => "Preencha a nova palavra-passe", // ai 2026-06
 
-// include/stringexpand.php, row 10545
+// include/stringexpand.php, row 10578
 "New password" => "Nova palavra-passe", // ai 2026-06
 
-// include/stringexpand.php, row 10546
+// include/stringexpand.php, row 10579
 "Retype New Password" => "Repita a nova palavra-passe", // ai 2026-06
 
-// include/stringexpand.php, row 10570
+// include/stringexpand.php, row 10603
 "Passwords do not match - please try again." => "As palavras-passe não coincidem - tente novamente.", // ai 2026-06
 
-// include/stringexpand.php, row 10573
+// include/stringexpand.php, row 10606
 "The password must be at least 6 characters long." => "A palavra-passe deve ter pelo menos 6 caracteres.", // ai 2026-06
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10612
 "Password changed." => "Palavra-passe alterada.", // ai 2026-06
 
-// include/stringexpand.php, row 10581
+// include/stringexpand.php, row 10614
 "An error occurred during password change - please contact: %1." => "Ocorreu um erro ao alterar a palavra-passe - contacte: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11744, 11767
+// include/stringexpand.php, row 11777, 11800
 "Are you sure you want to permanently DELETE this record?" => "Tem a certeza de que pretende ELIMINAR permanentemente este registo?", // ai 2026-06
 
-// include/stringexpand.php, row 11750, 11753, 11773, 11776
+// include/stringexpand.php, row 11783, 11786, 11806, 11809
 // src/Widget/RimWidget.php, row 270
 "edit" => "editar", // ai 2026-06
 
-// include/stringexpand.php, row 11756, 11779
+// include/stringexpand.php, row 11789, 11812
 "back" => "voltar", // ai 2026-06
 
-// include/stringexpand.php, row 11759, 11782
+// include/stringexpand.php, row 11792, 11815
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "largue os ficheiros aqui ou clique para carregar", // ai 2026-06
 
@@ -8415,55 +8465,55 @@ return [
 // include/view.class.php, row 452
 "Jump to view:" => "Ir para a vista:", // ai 2026-06
 
-// include/widget.class.php, row 179
+// include/widget.class.php, row 182
 "id" => "",
 
-// include/widget.class.php, row 180
+// include/widget.class.php, row 183
 // src/Central/FindingText.php, row 474
 // src/Widget/BranchingMarkup.php, row 37
 "name" => "nome", // ai 2026-06
 
-// include/widget.class.php, row 181
+// include/widget.class.php, row 184
 "type" => "tipo", // ai 2026-06
 
-// include/widget.class.php, row 182
+// include/widget.class.php, row 185
 "multi" => "múltiplo", // ai 2026-06
 
-// include/widget.class.php, row 183
+// include/widget.class.php, row 186
 "persistent" => "",
 
-// include/widget.class.php, row 184
+// include/widget.class.php, row 187
 "validator" => "validador", // ai 2026-06
 
-// include/widget.class.php, row 185
+// include/widget.class.php, row 188
 "required" => "obrigatório", // ai 2026-06
 
-// include/widget.class.php, row 186
+// include/widget.class.php, row 189
 "input_help" => "",
 
-// include/widget.class.php, row 187
+// include/widget.class.php, row 190
 "input_morehlp" => "",
 
-// include/widget.class.php, row 188
+// include/widget.class.php, row 191
 "example" => "exemplo", // ai 2026-06
 
-// include/widget.class.php, row 189
+// include/widget.class.php, row 192
 "show_content_type_switch" => "",
 
-// include/widget.class.php, row 190
+// include/widget.class.php, row 193
 "content_type_switch_default" => "",
 
-// include/widget.class.php, row 191
+// include/widget.class.php, row 194
 "perm" => "",
 
-// include/widget.class.php, row 192
+// include/widget.class.php, row 195
 "const_arr" => "",
 
-// include/widget.class.php, row 193
+// include/widget.class.php, row 196
 // src/Optimize/CheckTrustedProxies.php, row 69
 "default" => "predefinição", // ai 2026-06
 
-// include/widget.class.php, row 477
+// include/widget.class.php, row 482
 "Not filled (%1)" => "Não preenchido (%1)", // ai 2026-06
 
 // misc/datovka/datovka.php, row 154
@@ -9864,10 +9914,82 @@ return [
 // src/Central/TransferText.php, row 166
 "item %1" => "artigo %1", // ai 2026-10
 
-// src/Credential/Store.php, row 54
+// src/Credential/KeyPage.php, row 62
+"The key of %1 is removed" => "",
+
+// src/Credential/KeyPage.php, row 81
+"Enter all its keys together" => "",
+
+// src/Credential/KeyPage.php, row 82
+"The date of expiry is not YYYY-MM-DD" => "",
+
+// src/Credential/KeyPage.php, row 86
+"The key of %1 is stored" => "",
+
+// src/Credential/KeyPage.php, row 123
+"The stored key can not be read - enter it again" => "",
+
+// src/Credential/KeyPage.php, row 129
+"Not set here - the key of the website can not be read, so the service fails" => "",
+
+// src/Credential/KeyPage.php, row 130
+"Not set here - the key of the website is used" => "",
+
+// src/Credential/KeyPage.php, row 131
+"Not set here - the key of the server is used" => "",
+
+// src/Credential/KeyPage.php, row 132
+"Not set" => "",
+
+// src/Credential/KeyPage.php, row 136
+"Set here" => "",
+
+// src/Credential/KeyPage.php, row 136
+"Set here: %1" => "",
+
+// src/Credential/KeyPage.php, row 137
+"changed %1 by %2" => "",
+
+// src/Credential/KeyPage.php, row 138
+"expires %1" => "",
+
+// src/Credential/Record.php, row 163
+"Keys of services are set on their own page, not in this form" => "",
+
+// src/Credential/Store.php, row 194
+"Set AA_SECRET in config.php first" => "",
+
+// src/Credential/Store.php, row 199
+"A key is text" => "",
+
+// src/Credential/Store.php, row 205
+"A key is at most %1 bytes long" => "",
+
+// src/Credential/Store.php, row 208
+"A key is one line of text - only a JSON key may span more lines" => "",
+
+// src/Credential/Store.php, row 213
+"No key is given" => "",
+
+// src/Credential/Store.php, row 242
+"No key of this service is set here" => "",
+
+// src/Credential/Store.php, row 280
+"The keys of the server are set in its config.php" => "",
+
+// src/Credential/Store.php, row 281
+"The keys can not be set at this level here" => "",
+
+// src/Credential/Store.php, row 282
+"You may not change the keys here" => "",
+
+// src/Credential/Store.php, row 283
+"No service is named" => "",
+
+// src/Credential/Store.php, row 304
 "damaged (a line break or NUL in %1)" => "danificado (uma quebra de linha ou NUL em %1)", // ai 2026-10
 
-// src/Credential/Store.php, row 55
+// src/Credential/Store.php, row 305
 "set (%1)" => "definido (%1)", // ai 2026-10
 
 // src/Form/ShowConditions.php, row 354
@@ -10112,19 +10234,19 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "Sem permissões - nenhum utilizador está autenticado. Tente iniciar sessão novamente, por favor.", // ai 2026-06
 
 // src/Import/Definition.php, row 106
-// src/Import/DetailConfig.php, row 850
+// src/Import/DetailConfig.php, row 851
 "Key fields" => "Campos-chave", // ai 2026-10
 
 // src/Import/Definition.php, row 107
-// src/Import/DetailConfig.php, row 856
+// src/Import/DetailConfig.php, row 857
 "Store mode" => "Modo de gravação", // ai 2026-10
 
 // src/Import/Definition.php, row 108
-// src/Import/DetailConfig.php, row 859
+// src/Import/DetailConfig.php, row 860
 "Validation" => "Validação", // ai 2026-10
 
 // src/Import/Definition.php, row 109
-// src/Import/DetailConfig.php, row 860
+// src/Import/DetailConfig.php, row 861
 "After a stream" => "Após um fluxo", // ai 2026-10
 
 // src/Import/Definition.php, row 111
@@ -10134,18 +10256,18 @@ return [
 "Mapping edited" => "Correspondência editada manualmente", // ai 2026-12
 
 // src/Import/Definition.php, row 113
-// src/Import/DetailConfig.php, row 855
+// src/Import/DetailConfig.php, row 856
 "Key looks in" => "Chave procura em", // ai 2026-12
 
 // src/Import/Definition.php, row 114
 "Item id column" => "Coluna do ID do artigo", // ai 2026-12
 
 // src/Import/Definition.php, row 115
-// src/Import/DetailConfig.php, row 857
+// src/Import/DetailConfig.php, row 858
 "Update mode" => "Modo de atualização", // ai 2026-12
 
 // src/Import/Definition.php, row 116
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 // src/Import/MappingEditor.php, row 912, 929
 "Silently" => "Silenciosamente", // ai 2026-12
 
@@ -10354,7 +10476,7 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Entradas desta página que não podem ser adicionadas nem atualizadas (%1): %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/MappingEditor.php, row 592, 922
 "Key" => "Chave", // ai 2026-10
 
@@ -10587,97 +10709,97 @@ return [
 // src/Import/DetailConfig.php, row 562
 "The source has no settings." => "A fonte não tem definições.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 605
+// src/Import/DetailConfig.php, row 606
 "Access keys" => "Chaves de API", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 607
+// src/Import/DetailConfig.php, row 608
 "The source did not say which keys it needs." => "A fonte não indicou de que chaves precisa.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Widget/Widget.php, row 871
 "Hint" => "Sugestão", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 620
+// src/Import/DetailConfig.php, row 621
 "Key is set" => "Chave definida", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 621
+// src/Import/DetailConfig.php, row 622
 "Key is damaged" => "Chave danificada", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 622
+// src/Import/DetailConfig.php, row 623
 "Key is missing" => "Chave em falta", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 628
+// src/Import/DetailConfig.php, row 629
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "O administrador do servidor define as chaves em config.php, nunca aqui. Sem a sua chave, a fonte falha quando precisa dela; uma chave danificada contém uma quebra de linha e nunca é enviada.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 650
+// src/Import/DetailConfig.php, row 651
 "define one of %1 in config.php" => "defina uma de %1 em config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping was edited by hand." => "A correspondência foi editada manualmente.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping is as the source gives it." => "A correspondência é tal como a fonte a fornece.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 690
+// src/Import/DetailConfig.php, row 691
 "The mapping was edited by hand, so new settings of the source no longer change it." => "A correspondência foi editada manualmente, pelo que novas definições da fonte já não a alteram.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 691
+// src/Import/DetailConfig.php, row 692
 "The mapping is as the source gives it for the stored settings." => "A correspondência é a fornecida pela fonte para as definições guardadas.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 704
+// src/Import/DetailConfig.php, row 705
 "Columns of the source" => "Colunas da fonte", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 705, 715, 725
+// src/Import/DetailConfig.php, row 706, 716, 726
 "What the import fills the fields of the slice with" => "Com o que a importação preenche os campos da secção", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it and set it again." => "Não é possível ler a correspondência da importação. Reponha-a e defina-a novamente.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it from the source." => "Não é possível ler a correspondência da importação. Reponha-a a partir da fonte.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 720
+// src/Import/DetailConfig.php, row 721
 // src/Import/MappingEditor.php, row 638
 "Reset mapping from the source" => "Repor correspondência da fonte", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "Repor a correspondência? Não é possível lê-la, por isso começa vazia e é definida novamente neste separador.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping" => "Repor a correspondência", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 731
+// src/Import/DetailConfig.php, row 732
 "Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "Repor a correspondência a partir da fonte? Tudo o que está definido neste separador – as linhas, a chave, o que acontece a um artigo que já está na secção, o filtro e as verificações – é substituído pelo que a fonte fornece.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 737
+// src/Import/DetailConfig.php, row 738
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "«Repor correspondência da fonte» substitui tudo o que está definido neste separador – as linhas, a chave, o que acontece a um artigo que já está na secção, o filtro e as verificações – pelo que a fonte fornece para as definições guardadas. Depois de uma nova correspondência, a próxima execução volta a ler toda a fonte. Guardar ou repor é recusado enquanto uma execução estiver aberta, parada por um erro ou ainda a terminar.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 738
+// src/Import/DetailConfig.php, row 739
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "«Repor correspondência da fonte» substitui tudo o que está definido neste separador – as linhas, a chave, o que acontece a um artigo que já está na secção, o filtro e as verificações – pelo que a fonte fornece. Depois de uma nova correspondência, a próxima execução volta a ler toda a fonte. Guardar ou repor é recusado enquanto uma execução estiver aberta, parada por um erro ou ainda a terminar.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 815
+// src/Import/DetailConfig.php, row 816
 "as the source says" => "conforme a fonte indica", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 825
+// src/Import/DetailConfig.php, row 826
 "The mapping has no rows." => "A correspondência não tem linhas.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Target" => "Destino", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Transformation" => "Transformação", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 838
+// src/Import/DetailConfig.php, row 839
 // src/Import/MappingEditor.php, row 840
 "the field the job parameter names" => "o campo indicado pelo parâmetro da tarefa", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 851
+// src/Import/DetailConfig.php, row 852
 "None - the item id in the column %1" => "Nenhuma – o ID do artigo na coluna %1", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 852
+// src/Import/DetailConfig.php, row 853
 "None - every row is added as a new item" => "Nenhuma – cada linha é adicionada como novo artigo", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "Yes - no feeding, no notifications, the date of the last edit kept" => "Sim – sem partilha de conteúdos, sem notificações, mantendo a data da última edição", // ai 2026-12
 
 // src/Import/DetailPage.php, row 491
@@ -12588,6 +12710,7 @@ return [
 "The data box cannot be written to %1, a column of the item table" => "Não é possível escrever a caixa de dados em %1, uma coluna da tabela item", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 86
+// src/Optimize/CheckCredentials.php, row 140
 "Changed" => "Alterada", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 87
@@ -14053,6 +14176,57 @@ return [
 
 // src/Optimize/CheckCookieReads.php, row 61
 "No installation file reads cookies directly" => "Nenhum ficheiro da instalação lê cookies diretamente", // ai 2026-10
+
+// src/Optimize/CheckCredentials.php, row 30
+"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "",
+
+// src/Optimize/CheckCredentials.php, row 78
+"Removed %1 keys of services stored under a former id of their module." => "",
+
+// src/Optimize/CheckCredentials.php, row 78
+"%1 stay till the keys of their module are entered again." => "",
+
+// src/Optimize/CheckCredentials.php, row 89
+"No key of a service is stored in the database" => "",
+
+// src/Optimize/CheckCredentials.php, row 91
+"Enter the keys again on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"Put the AA_SECRET the keys were stored with back into config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"With a new AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"%1 keys of services lie under a former id of their module" => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"The module got another id, so its service fails." => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"Then Repair removes the old records." => "",
+
+// src/Optimize/CheckCredentials.php, row 102
+"%1 keys of services stored in the database do not open" => "",
+
+// src/Optimize/CheckCredentials.php, row 102
+"AA_SECRET in config.php changed." => "",
+
+// src/Optimize/CheckCredentials.php, row 106
+"%1 keys of services expire within %2 days or have expired" => "",
+
+// src/Optimize/CheckCredentials.php, row 106
+"Get new keys from the service and enter them on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 108
+"%1 keys of services are stored in the database, all of them open" => "",
+
+// src/Optimize/CheckCredentials.php, row 138
+"Service" => "",
 
 // src/Optimize/CheckCron.php, row 24
 "Cron table" => "Tabela cron", // ai 2026-10

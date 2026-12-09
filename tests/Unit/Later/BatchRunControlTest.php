@@ -771,7 +771,7 @@ final class BatchRunControlTest extends TestCase
 
         self::locked($id, static fn(ScriptedBatchRun $r) => $r->resume(self::USER, self::SECRET, self::NOW + 7200));
 
-        $this->assertSame(self::SECRET, self::fresh($id)->secret());
+        $this->assertSame(self::SECRET, self::fresh($id)->unsealed());
         $this->assertSame((string) (self::NOW + 7200), self::stored($id)['sealed_until']);
     }
 
@@ -824,10 +824,10 @@ final class BatchRunControlTest extends TestCase
 
         self::locked($id, static fn(ScriptedBatchRun $r) => $r->seal(self::SECRET, self::NOW + 60));
 
-        $this->assertSame(self::SECRET, self::fresh($id)->secret());
+        $this->assertSame(self::SECRET, self::fresh($id)->unsealed());
         $this->assertSame((string) (self::NOW + 60), self::stored($id)['sealed_until']);
         ScriptedBatchRun::$now = self::NOW + 60;
-        $this->assertNull(self::fresh($id)->secret(), 'not past its time');
+        $this->assertNull(self::fresh($id)->unsealed(), 'not past its time');
     }
 
     public function test_seal_secret_never_stored_in_plain(): void
@@ -849,7 +849,7 @@ final class BatchRunControlTest extends TestCase
         self::storedSet($b, 'sealed', self::stored($a)['sealed']);
         self::storedSet($b, 'sealed_until', self::stored($a)['sealed_until']);
 
-        $this->assertNull(self::fresh($b)->secret());
+        $this->assertNull(self::fresh($b)->unsealed());
     }
 
     public function test_unseal_with_its_time_moved_fails(): void
@@ -858,7 +858,7 @@ final class BatchRunControlTest extends TestCase
         self::locked($id, static fn(ScriptedBatchRun $r) => $r->seal(self::SECRET, self::NOW + 60));
         self::storedSet($id, 'sealed_until', (string) (self::NOW + 99999));
 
-        $this->assertNull(self::fresh($id)->secret());
+        $this->assertNull(self::fresh($id)->unsealed());
     }
 
     public function test_seal_outside_lock_throws(): void
@@ -907,7 +907,7 @@ final class BatchRunControlTest extends TestCase
         $sealed[$last - 4] = ($sealed[$last - 4] === 'A') ? 'B' : 'A';
         self::storedSet($id, 'sealed', $sealed);
 
-        $this->assertNull(self::fresh($id)->secret());
+        $this->assertNull(self::fresh($id)->unsealed());
     }
 
     public function test_unseal_with_a_failing_key_is_null(): void
@@ -916,9 +916,9 @@ final class BatchRunControlTest extends TestCase
         self::locked($id, static fn(ScriptedBatchRun $r) => $r->seal(self::SECRET, self::NOW + 60));
 
         ScriptedBatchRun::$hookValues['sealPurpose'] = new \RuntimeException('no key');
-        $this->assertNull(self::fresh($id)->secret(), 'the key cannot be made');
+        $this->assertNull(self::fresh($id)->unsealed(), 'the key cannot be made');
         ScriptedBatchRun::$hookValues['sealPurpose'] = 'another-purpose';
-        $this->assertNull(self::fresh($id)->secret(), 'another key');
+        $this->assertNull(self::fresh($id)->unsealed(), 'another key');
     }
 
     public function test_resume_keeps_the_secret_out_of_the_trace(): void
@@ -979,7 +979,7 @@ final class BatchRunControlTest extends TestCase
         ScriptedBatchRun::cleanup(str_repeat('b', 32), 20);
 
         $this->assertSame(['', ''], [self::stored($old)['sealed'], self::stored($old)['sealed_until']], 'of any subject');
-        $this->assertSame(self::SECRET, self::fresh($live)->secret());
+        $this->assertSame(self::SECRET, self::fresh($live)->unsealed());
         self::assertOneRowEach($old);
     }
 

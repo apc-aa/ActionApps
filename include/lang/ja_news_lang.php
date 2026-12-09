@@ -328,7 +328,6 @@ return [
 // "No permission" => "\xB5\xF6\xB2\xC4\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3",
 // "Admin - User Management" => "\xB4\xC9\xCD\xFD - \xCD\xF8\xCD\xD1\xBC\xD4\xB4\xC9\xCD\xFD",
 // "<p>You can delete only slices which are marked as &quot;<b>deleted</b>&quot; on &quot;<b>Slice</b>&quot; page.</p>" => "<p>You can delete only slices which are marked as &quot;<b>deleted</b>&quot; on &quot;<b>\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9</b>&quot; page.</p>",
-// "Remove" => "\xBA\xEF\xBD\xFC",
 // "User management - Users" => "\xCD\xF8\xCD\xD1\xBC\xD4\xB4\xC9\xCD\xFD - \xCD\xF8\xCD\xD1\xBC\xD4\xB7\xB2",
 // "New User" => "\xBF\xB7\xA4\xB7\xA4\xA4\xCD\xF8\xCD\xD1\xBC\xD4",
 // "All Groups" => "\xC1\xB4\xA4\xC6\xA4\xCE\xA5\xB0\xA5\xEB\xA1\xBC\xA5\xD7",
@@ -366,7 +365,7 @@ return [
 "For a new periodic task prefer %1 - they run from the queue too, with no system cron row to keep." => "\xBF\xB7\xA4\xB7\xA4\xA4\xC4\xEA\xB4\xFC\xA5\xBF\xA5\xB9\xA5\xAF\xA4\xCB\xA4\xCF %1 \xA4\xF2\xA4\xAA\xBB\xC8\xA4\xA4\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3\xA4\xB3\xA4\xEC\xA4\xE9\xA4\xE2\xA5\xAD\xA5\xE5\xA1\xBC\xA4\xAB\xA4\xE9\xBC\xC2\xB9\xD4\xA4\xB5\xA4\xEC\xA1\xA2\xA5\xB7\xA5\xB9\xA5\xC6\xA5\xE0\xA4\xCE cron \xB9\xD4\xA4\xCF\xC9\xD4\xCD\xD7\xA4\xC7\xA4\xB9\xA1\xA3", // ai 2026-10
 
 // admin/aa_cron.php, row 104
-// include/menu.php, row 174
+// include/menu.php, row 175
 // include/menu_util.php, row 80
 "Planned Tasks" => "\xCD\xBD\xC4\xEA\xA4\xB5\xA4\xEC\xA4\xBF\xA5\xBF\xA5\xB9\xA5\xAF", // ai 2026-06
 
@@ -434,6 +433,7 @@ return [
 // admin/se_import2.php, row 63
 // admin/se_inter_import.php, row 58
 // admin/se_inter_import3.php, row 63
+// admin/se_keys.php, row 74
 // admin/se_profile.php, row 75
 // admin/se_sets.php, row 82
 // admin/se_users.php, row 161
@@ -628,6 +628,7 @@ return [
 
 // admin/aa_security.php, row 206
 // admin/se_csv_import2.php, row 428
+// admin/se_keys.php, row 85
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
 // src/Import/DetailConfig.php, row 527
@@ -834,7 +835,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1179
+// include/searchlib.php, row 1185
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9", // ai 2026-06
 
@@ -963,9 +964,9 @@ return [
 // admin/slicedit.php, row 263
 // central/installapp.php, row 1358, 1438, 1473
 // include/itemfunc.php, row 197
-// include/logs.php, row 1232, 1270
+// include/logs.php, row 1234, 1272
 // include/menu.php, row 134
-// include/slice.class.php, row 713
+// include/slice.class.php, row 723
 // include/sliceadd.php, row 56, 81
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
@@ -992,6 +993,7 @@ return [
 // central/installapp.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckCkeditorUse.php, row 98
+// src/Optimize/CheckCredentials.php, row 137
 // src/Optimize/CheckObjectFormRefusals.php, row 98
 "Module" => "\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB", // ai 2026-06
 
@@ -1002,7 +1004,7 @@ return [
 
 // admin/aafinder.php, row 151
 // include/itemfunc.php, row 306
-// include/logs.php, row 369
+// include/logs.php, row 371
 // src/AA_Plannedtask.php, row 204
 "Log" => "\xA5\xED\xA5\xB0", // ai 2026-06
 
@@ -1016,7 +1018,7 @@ return [
 // admin/aafinder.php, row 453, 505
 // admin/itemhistory.php, row 47
 // include/itemfunc.php, row 82, 83, 286, 408
-// include/menu.php, row 164
+// include/menu.php, row 165
 // include/menu_util.php, row 89
 "History" => "\xCD\xFA\xCE\xF2", // ai 2026-06
 
@@ -1051,7 +1053,7 @@ return [
 
 // admin/aafinder.php, row 485, 498
 // include/itemfunc.php, row 195
-// include/menu.php, row 145
+// include/menu.php, row 146
 "Views" => "\xA5\xD3\xA5\xE5\xA1\xBC", // ai 2026-06
 
 // admin/aafinder.php, row 487, 500
@@ -1143,7 +1145,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10471, 10550
+// include/stringexpand.php, row 10504, 10583
 "Send" => "\xC1\xF7\xBF\xAE", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1202,10 +1204,11 @@ return [
 // admin/sliceexp_text.php, row 365
 // include/field.class.php, row 1478, 1482
 // include/form.class.php, row 211
-// include/searchlib.php, row 505
+// include/searchlib.php, row 511
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
+// src/Optimize/CheckCredentials.php, row 139
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
@@ -1318,7 +1321,7 @@ return [
 "Author" => "\xBA\xEE\xBC\xD4",
 
 // admin/discedit.php, row 168
-// include/logs.php, row 912, 1371
+// include/logs.php, row 914, 1373
 "IP Address" => "IP\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9", // ai 2026-06
 
 // admin/discedit.php, row 169
@@ -1348,7 +1351,7 @@ return [
 // include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
-// include/statestore.php, row 1208
+// include/statestore.php, row 1334
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 155
 // src/Util/Notes.php, row 136
@@ -1394,7 +1397,7 @@ return [
 
 // admin/discedit2.php, row 111, 166
 // admin/write_mail.php, row 137, 285
-// include/logs.php, row 1079
+// include/logs.php, row 1081
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "\xB7\xEF\xCC\xBE", // ai 2026-06
@@ -1448,10 +1451,10 @@ return [
 // admin/se_filters.php, row 188
 // admin/slicedit.php, row 146, 152
 // include/exporter.class.php, row 511
-// include/menu.php, row 192
+// include/menu.php, row 193
 // include/menu_util.php, row 127
 // src/Central/FindingText.php, row 416
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Module/Poll/Menu.php, row 61
 "Active" => "\xB3\xE8\xC6\xB0\xC3\xE6",
 
@@ -1481,7 +1484,7 @@ return [
 
 // admin/fileman.php, row 129
 // include/filedit.php, row 67
-// include/menu.php, row 170
+// include/menu.php, row 171
 "File Manager" => "\xA5\xD5\xA5\xA1\xA5\xA4\xA5\xEB\xA5\xDE\xA5\xCD\xA1\xBC\xA5\xB8\xA5\xE3", // ai 2026-06
 
 // admin/fileman.php, row 131
@@ -1562,7 +1565,7 @@ return [
 
 // admin/itemstats.php, row 41
 // include/itemfunc.php, row 87, 492
-// include/menu.php, row 165
+// include/menu.php, row 166
 // include/menu_util.php, row 88
 // src/Mailbulk/Gate.php, row 494
 // src/Util/Adminlink.php, row 137
@@ -1780,7 +1783,7 @@ return [
 // admin/se_profile.php, row 125
 // admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 506
+// include/searchlib.php, row 512
 "Descending" => "\xB9\xDF\xBD\xE7", // ai 2026-06
 
 // admin/se_compact.php, row 244
@@ -1814,7 +1817,7 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1219
+// include/logs.php, row 1221
 // include/se_users.php, row 173
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
@@ -1981,7 +1984,7 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1292
+// include/logs.php, row 1294
 // src/Import/UploadPage.php, row 313
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
@@ -2071,7 +2074,7 @@ return [
 // admin/se_csv_import2.php, row 449
 // admin/search_replace.php, row 207
 // include/metabase.class.php, row 1643
-// include/statestore.php, row 1146, 1483
+// include/statestore.php, row 1272, 1632
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 155, 189
 // src/Import/DetailCatalog.php, row 170
@@ -2168,7 +2171,7 @@ return [
 "No such run of this import." => "\xA4\xB3\xA4\xCE\xA5\xA4\xA5\xF3\xA5\xDD\xA1\xBC\xA5\xC8\xA4\xCB\xA4\xBD\xA4\xCE\xA4\xE8\xA4\xA6\xA4\xCA\xBC\xC2\xB9\xD4\xA4\xCF\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3", // ai 2026-10
 
 // admin/se_dataimports.php, row 97
-// include/menu.php, row 157
+// include/menu.php, row 158
 // include/menu_util.php, row 97
 // src/Optimize/CheckImports.php, row 36
 "Imports" => "\xA5\xA4\xA5\xF3\xA5\xDD\xA1\xBC\xA5\xC8", // ai 2026-10
@@ -2200,13 +2203,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Pending" => "\xC2\xD4\xB5\xA1\xC3\xE6",
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Expired" => "\xB4\xFC\xB8\xC2\xC0\xDA\xA4\xEC", // ai 2026-06
 
 // admin/se_export.php, row 134
@@ -2215,13 +2218,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Holding" => "\xCA\xDD\xCE\xB1\xC8\xA2", // ai 2026-06
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "\xA4\xB4\xA4\xDF\xC8\xA2", // ai 2026-06
 
@@ -2248,7 +2251,7 @@ return [
 // central/installapp.php, row 832, 1272
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 564
+// include/logs.php, row 566
 // include/se_users.php, row 173
 // src/Isds/Registry/Page.php, row 512
 // src/Optimize/ViewListingColumns.php, row 81
@@ -2270,7 +2273,7 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1181
 // src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "\xBE\xF2\xB7\xEF", // ai 2026-06
 
@@ -2281,7 +2284,7 @@ return [
 // admin/se_export.php, row 168
 // admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1183
 "Sort" => "\xCA\xC2\xA4\xD9\xC2\xD8\xA4\xA8", // ai 2026-06
 
 // admin/se_export.php, row 168
@@ -2487,7 +2490,7 @@ return [
 // admin/se_history.php, row 143, 165, 166
 // admin/um_uedit.php, row 281
 // admin/usershow.php, row 89
-// include/logs.php, row 1273
+// include/logs.php, row 1275
 // include/perm_sql.php, row 385, 444, 486
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
@@ -2588,7 +2591,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 561
-// include/slice.class.php, row 1621
+// include/slice.class.php, row 1654
 "Show History" => "\xCD\xFA\xCE\xF2\xA4\xF2\xC9\xBD\xBC\xA8", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2608,8 +2611,8 @@ return [
 "Choose a Constant Group or a Slice." => "\xC4\xEA\xBF\xF4\xA5\xB0\xA5\xEB\xA1\xBC\xA5\xD7\xA4\xDE\xA4\xBF\xA4\xCF\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xF2\xC1\xAA\xC2\xF2\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-06
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
-// include/logs.php, row 644
-// src/Import/DetailConfig.php, row 828
+// include/logs.php, row 646
+// src/Import/DetailConfig.php, row 829
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "\xA5\xD1\xA5\xE9\xA5\xE1\xA1\xBC\xA5\xBF", // ai 2026-06
 
@@ -2739,9 +2742,10 @@ return [
 "Node" => "\xA5\xCE\xA1\xBC\xA5\xC9", // ai 2026-06
 
 // admin/se_inter_import.php, row 103
+// admin/se_keys.php, row 92
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/DetailPage.php, row 984
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
@@ -2755,7 +2759,7 @@ return [
 "No remote imports into the slice" => "\xA4\xB3\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xD8\xA4\xCE\xA5\xEA\xA5\xE2\xA1\xBC\xA5\xC8\xA5\xA4\xA5\xF3\xA5\xDD\xA1\xBC\xA5\xC8\xA4\xCF\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
 // admin/se_inter_import.php, row 111
-// include/menu.php, row 154
+// include/menu.php, row 155
 "Inter Node Import" => "\xA5\xCE\xA1\xBC\xA5\xC9\xB4\xD6\xA5\xA4\xA5\xF3\xA5\xDD\xA1\xBC\xA5\xC8", // ai 2026-06
 
 // admin/se_inter_import.php, row 112
@@ -2807,13 +2811,13 @@ return [
 "You do not have permissions to pair the items of this slice with the register of data boxes" => "\xA4\xB3\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCE\xB9\xE0\xCC\xDC\xA4\xF2\xA5\xC7\xA1\xBC\xA5\xBF\xA5\xDC\xA5\xC3\xA5\xAF\xA5\xB9\xC5\xD0\xCF\xBF\xCA\xED\xA4\xC8\xBE\xC8\xB9\xE7\xA4\xB9\xA4\xEB\xB5\xF6\xB2\xC4\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-11
 
 // admin/se_isds_registry.php, row 66
-// include/menu.php, row 167
+// include/menu.php, row 168
 // src/Isds/SliceRules.php, row 180
 // src/Optimize/CheckIsdsRegistry.php, row 167
 "Data boxes from the register" => "\xC5\xD0\xCF\xBF\xCA\xED\xA4\xCE\xA5\xC7\xA1\xBC\xA5\xBF\xA5\xDC\xA5\xC3\xA5\xAF\xA5\xB9", // ai 2026-11
 
 // admin/se_javascript.php, row 68
-// include/menu.php, row 169
+// include/menu.php, row 170
 "Field Triggers" => "\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA5\xC8\xA5\xEA\xA5\xAC\xA1\xBC", // ai 2026-06
 
 // admin/se_javascript.php, row 74
@@ -2845,6 +2849,38 @@ return [
 
 // admin/se_javascript.php, row 99
 "Triggers" => "\xA5\xC8\xA5\xEA\xA5\xAC\xA1\xBC", // ai 2026-06
+
+// admin/se_keys.php, row 66
+"You do not have permissions to change the keys of services here" => "",
+
+// admin/se_keys.php, row 82, 86
+// include/menu.php, row 138
+// src/Optimize/CheckCredentials.php, row 25
+"Keys of services" => "",
+
+// admin/se_keys.php, row 87
+"The modules of the website use these keys unless they have their own." => "",
+
+// admin/se_keys.php, row 87
+"Without a key here the key of the website is used, else the key of the server." => "",
+
+// admin/se_keys.php, row 91
+"Used for" => "",
+
+// admin/se_keys.php, row 97
+"Expiry" => "",
+
+// admin/se_keys.php, row 97
+"Only with a new key, if the service says until when it works" => "",
+
+// admin/se_keys.php, row 99
+"Remove" => "\xBA\xEF\xBD\xFC",
+
+// admin/se_keys.php, row 99
+"Remove the key set here" => "",
+
+// admin/se_keys.php, row 104
+"The module belongs to more websites, so no key of a website is used for it." => "",
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -3133,7 +3169,7 @@ return [
 // admin/se_profile.php, row 224
 // include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
-// include/widget.class.php, row 664
+// include/widget.class.php, row 693
 // src/Import/MappingEditor.php, row 759
 "HTML" => "",
 
@@ -3234,7 +3270,7 @@ return [
 // admin/se_sets.php, row 152
 // admin/sliceexp_text.php, row 365
 // include/feeding.php, row 471, 528
-// include/statestore.php, row 1146
+// include/statestore.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/AbstractOptimize.php, row 175
 "ID" => "",
@@ -3549,9 +3585,9 @@ return [
 
 // admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2062, 2066, 2068
 // include/stringexpand.php, row 1892
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "No" => "\xA4\xA4\xA4\xA4\xA4\xA8", // ai 2026-06
 
 // admin/se_view.php, row 676
@@ -3597,7 +3633,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1827, 1834
-// include/logs.php, row 1274
+// include/logs.php, row 1276
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "\xBF\xB7\xB5\xAC",
@@ -3606,7 +3642,7 @@ return [
 "Are you sure you want to delete selected view?" => "\xC1\xAA\xC2\xF2\xA4\xB7\xA4\xBF\xA5\xD3\xA5\xE5\xA1\xBC\xA4\xF2\xBA\xEF\xBD\xFC\xA4\xB7\xA4\xC6\xA4\xE2\xA4\xE8\xA4\xED\xA4\xB7\xA4\xA4\xA4\xC7\xA4\xB9\xA4\xAB\xA1\xA9", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2066
 "Views only inside pages" => "\xA5\xDA\xA1\xBC\xA5\xB8\xC6\xE2\xA4\xCE\xA4\xDF\xA4\xCE\xA5\xD3\xA5\xE5\xA1\xBC", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3638,7 +3674,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 833
-// include/slice.class.php, row 800
+// include/slice.class.php, row 817
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "\xB9\xE0\xCC\xDC", // ai 2026-06
 
@@ -3822,7 +3858,7 @@ return [
 "Active with antiSPAM tokens" => "antiSPAM\xA5\xC8\xA1\xBC\xA5\xAF\xA5\xF3\xC9\xD5\xA4\xAD\xA4\xC7\xCD\xAD\xB8\xFA", // ai 2026-06
 
 // admin/slicedit.php, row 147, 153
-// include/menu.php, row 195
+// include/menu.php, row 196
 // include/menu_util.php, row 128
 // src/Central/FindingText.php, row 416
 // src/Module/Poll/Menu.php, row 64
@@ -4216,7 +4252,7 @@ return [
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
-// include/logs.php, row 929
+// include/logs.php, row 931
 // include/menu_util.php, row 75
 // include/se_users.php, row 142
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -4488,7 +4524,7 @@ return [
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 110
-// src/Import/DetailConfig.php, row 861
+// src/Import/DetailConfig.php, row 862
 "Filter" => "\xA5\xD5\xA5\xA3\xA5\xEB\xA5\xBF\xA1\xBC", // ai 2026-06
 
 // admin/write_mail.php, row 203
@@ -4525,7 +4561,7 @@ return [
 "Send this email to other recipients" => "\xA4\xB3\xA4\xCE\xA5\xE1\xA1\xBC\xA5\xEB\xA4\xF2\xC2\xBE\xA4\xCE\xBC\xF5\xBF\xAE\xBC\xD4\xA4\xCB\xC1\xF7\xBF\xAE", // ai 2026-11
 
 // admin/write_mail.php, row 275
-// include/logs.php, row 1078
+// include/logs.php, row 1080
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "\xBC\xF5\xBF\xAE\xBC\xD4", // ai 2026-06
 
@@ -4606,14 +4642,14 @@ return [
 "App" => "\xA5\xA2\xA5\xD7\xA5\xEA", // ai 2026-10
 
 // central/appstore.php, row 165
-// include/logs.php, row 1220
+// include/logs.php, row 1222
 "Version" => "\xA5\xD0\xA1\xBC\xA5\xB8\xA5\xE7\xA5\xF3", // ai 2026-10
 
 // central/appstore.php, row 165
 // central/installapp.php, row 1358
-// include/menu.php, row 235
+// include/menu.php, row 236
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1711
+// include/slice.class.php, row 1744
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4754,7 +4790,7 @@ return [
 
 // central/installapp.php, row 452
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1221, 1271
+// include/logs.php, row 1223, 1273
 // src/Import/Definition.php, row 103
 // src/Import/DetailConfig.php, row 342, 399
 // src/Import/DetailPage.php, row 657
@@ -4784,7 +4820,7 @@ return [
 "slices and Alerts" => "\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xC8\xA5\xA2\xA5\xE9\xA1\xBC\xA5\xC8", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1358
+// include/slice.class.php, row 1375
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4800,7 +4836,7 @@ return [
 "Hold Ctrl to choose more of them." => "\xCA\xA3\xBF\xF4\xC1\xAA\xC2\xF2\xA4\xB9\xA4\xEB\xA4\xCB\xA4\xCF Ctrl \xA5\xAD\xA1\xBC\xA4\xF2\xB2\xA1\xA4\xB7\xA4\xBF\xA4\xDE\xA4\xDE\xC1\xAA\xC2\xF2\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-10
 
 // central/installapp.php, row 506
-// include/logs.php, row 804, 1306
+// include/logs.php, row 806, 1308
 "Mode" => "\xA5\xE2\xA1\xBC\xA5\xC9", // ai 2026-06
 
 // central/installapp.php, row 507
@@ -5103,7 +5139,7 @@ return [
 "keep the value of the app" => "\xA5\xA2\xA5\xD7\xA5\xEA\xA4\xCE\xC3\xCD\xA4\xF2\xCA\xDD\xBB\xFD", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2062, 2066, 2068
 // include/stringexpand.php, row 1892
 "Yes" => "\xA4\xCF\xA4\xA4", // ai 2026-06
 
@@ -5119,7 +5155,7 @@ return [
 "Values that hold for the whole slice, not for single items. Leave a field empty to keep the value of the app; you can change them later in the slice under Setting." => "\xB8\xC4\xA1\xB9\xA4\xCE\xB9\xE0\xCC\xDC\xA4\xC7\xA4\xCF\xA4\xCA\xA4\xAF\xA1\xA2\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xC1\xB4\xC2\xCE\xA4\xCB\xC5\xAC\xCD\xD1\xA4\xB5\xA4\xEC\xA4\xEB\xC3\xCD\xA4\xC7\xA4\xB9\xA1\xA3\xCD\xF3\xA4\xF2\xB6\xF5\xA4\xCB\xA4\xB9\xA4\xEB\xA4\xC8\xA5\xA2\xA5\xD7\xA5\xEA\xA4\xCE\xC3\xCD\xA4\xAC\xCA\xDD\xBB\xFD\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3\xB8\xE5\xA4\xC7\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCE\xA1\xD6\xC0\xDF\xC4\xEA\xA1\xD7\xA4\xC7\xCA\xD1\xB9\xB9\xA4\xC7\xA4\xAD\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-10
 
 // central/installapp.php, row 1185
-// include/menu.php, row 222
+// include/menu.php, row 223
 // src/Optimize/CheckIsdsAccounts.php, row 102, 262, 331
 // src/Optimize/CheckIsdsConf.php, row 115, 122, 217, 237, 306, 307
 // src/Optimize/CheckRequiredSettings.php, row 71
@@ -5195,7 +5231,7 @@ return [
 
 // central/installapp.php, row 1370
 // central/optimize.php, row 400
-// include/logs.php, row 806
+// include/logs.php, row 808
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 216, 219
@@ -5344,7 +5380,7 @@ return [
 "Allow long table locks" => "\xA5\xC6\xA1\xBC\xA5\xD6\xA5\xEB\xA4\xCE\xC4\xB9\xBB\xFE\xB4\xD6\xA5\xED\xA5\xC3\xA5\xAF\xA4\xF2\xB5\xF6\xB2\xC4", // ai 2026-11
 
 // central/optimize.php, row 258, 319
-// include/logs.php, row 730
+// include/logs.php, row 732
 // include/menu_util.php, row 50
 // src/Manageraction/Central_GetToken.php, row 55
 // src/Optimize/CheckCentralCredentials.php, row 51
@@ -5361,7 +5397,7 @@ return [
 "Last runs" => "\xBA\xC7\xB6\xE1\xA4\xCE\xBC\xC2\xB9\xD4", // ai 2026-11
 
 // central/optimize.php, row 276
-// include/logs.php, row 805
+// include/logs.php, row 807
 // src/Import/DetailPage.php, row 926
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
@@ -5393,7 +5429,7 @@ return [
 "While this page is open, it runs the steps one right after another. Closed, the run goes on in the task queue of this AA." => "\xA4\xB3\xA4\xCE\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xAC\xB3\xAB\xA4\xA4\xA4\xC6\xA4\xA4\xA4\xEB\xB4\xD6\xA4\xCF\xA1\xA2\xA5\xB9\xA5\xC6\xA5\xC3\xA5\xD7\xA4\xF2\xBC\xA1\xA1\xB9\xA4\xC8\xBC\xC2\xB9\xD4\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3\xCA\xC4\xA4\xB8\xA4\xBF\xBE\xEC\xB9\xE7\xA1\xA2\xBC\xC2\xB9\xD4\xA4\xCF\xA4\xB3\xA4\xCE AA \xA4\xCE\xA5\xBF\xA5\xB9\xA5\xAF\xA5\xAD\xA5\xE5\xA1\xBC\xA4\xC7\xC2\xB3\xB9\xD4\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-11
 
 // central/optimize.php, row 319
-// include/logs.php, row 1103
+// include/logs.php, row 1105
 // src/Import/DetailPage.php, row 1896
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "\xA5\xE1\xA5\xC3\xA5\xBB\xA1\xBC\xA5\xB8", // ai 2026-06
@@ -5563,7 +5599,7 @@ return [
 "%1 synchronization actions planned. See" => "%1\xB7\xEF\xA4\xCE\xC6\xB1\xB4\xFC\xC1\xE0\xBA\xEE\xA4\xF2\xB7\xD7\xB2\xE8\xA4\xB7\xA4\xDE\xA4\xB7\xA4\xBF\xA1\xA3\xBB\xB2\xBE\xC8:", // ai 2026-06
 
 // central/synchronize3.php, row 110
-// include/menu.php, row 173
+// include/menu.php, row 174
 // include/menu_util.php, row 79
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
@@ -5636,7 +5672,7 @@ return [
 "Short Id" => "\xC3\xBB\xBD\xCC ID", // ai 2026-06
 
 // include/constants.php, row 456
-// include/logs.php, row 968, 1000
+// include/logs.php, row 970, 1002
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "\xA5\xAF\xA5\xE9\xA5\xB9", // ai 2026-06
 
@@ -5645,7 +5681,7 @@ return [
 "Level" => "\xA5\xEC\xA5\xD9\xA5\xEB", // ai 2026-06
 
 // include/constants.php, row 512
-// include/logs.php, row 1180
+// include/logs.php, row 1182
 "Feed" => "\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xC9\xA4\xB9\xA4\xEB", // ai 2026-06
 
 // include/constants.php, row 513
@@ -6323,7 +6359,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1356
+// include/logs.php, row 1358
 // src/Manageraction/Item_Move2Slice.php, row 54
 // src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9 ID", // ai 2026-06
@@ -6343,7 +6379,7 @@ return [
 "Rows" => "\xB9\xD4", // ai 2026-06
 
 // include/form.class.php, row 343
-// include/menu.php, row 148
+// include/menu.php, row 149
 "Forms" => "\xA5\xD5\xA5\xA9\xA1\xBC\xA5\xE0", // ai 2026-06
 
 // include/formutil.php, row 210
@@ -6386,7 +6422,7 @@ return [
 
 // include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
-// include/widget.class.php, row 665
+// include/widget.class.php, row 694
 "Plain text" => "\xA5\xD7\xA5\xEC\xA1\xBC\xA5\xF3\xA5\xC6\xA5\xAD\xA5\xB9\xA5\xC8", // ai 2026-06
 
 // include/formutil.php, row 1321
@@ -6397,7 +6433,7 @@ return [
 "Enter the value" => "\xC3\xCD\xA4\xF2\xC6\xFE\xCE\xCF\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4", // ai 2026-06
 
 // include/formutil.php, row 1838
-// include/menu.php, row 141
+// include/menu.php, row 142
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "\xCA\xD1\xB9\xB9",
@@ -6411,7 +6447,7 @@ return [
 "Offer" => "\xB8\xF5\xCA\xE4", // ai 2026-06
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11747, 11770
+// include/stringexpand.php, row 11780, 11803
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -6426,7 +6462,7 @@ return [
 // include/formutil.php, row 2263
 // include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 53
+// src/Credential/Store.php, row 303
 "not set" => "\xCC\xA4\xC0\xDF\xC4\xEA", // ai 2026-06
 
 // include/formutil.php, row 3044
@@ -6436,7 +6472,7 @@ return [
 "Group Name" => "\xA5\xB0\xA5\xEB\xA1\xBC\xA5\xD7\xCC\xBE", // ai 2026-06
 
 // include/formutil.php, row 3353
-// include/logs.php, row 761, 861, 1130
+// include/logs.php, row 763, 863, 1132
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "\xB7\xEF\xBF\xF4", // ai 2026-06
@@ -6656,6 +6692,7 @@ return [
 "not used on this site" => "\xA4\xB3\xA4\xCE\xA5\xB5\xA5\xA4\xA5\xC8\xA4\xC7\xA4\xCF\xBB\xC8\xCD\xD1\xA4\xB5\xA4\xEC\xA4\xC6\xA4\xA4\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
 // include/itemfunc.php, row 192
+// src/Optimize/CheckCredentials.php, row 141
 "Expires" => "\xCD\xAD\xB8\xFA\xB4\xFC\xB8\xC2", // ai 2026-06
 
 // include/itemfunc.php, row 193
@@ -6987,13 +7024,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xA4\xF2\xC0\xB5\xA4\xB7\xA4\xAF\xC6\xFE\xCE\xCF\xA4\xB7\xA4\xBF\xA4\xC8\xB3\xCE\xBF\xAE\xA4\xB5\xA4\xEC\xA4\xEB\xBE\xEC\xB9\xE7\xA4\xCF\xA1\xA2<a href=mailto:%1>%1</a> \xA4\xDE\xA4\xC7\xA5\xE1\xA1\xBC\xA5\xEB\xA4\xC7\xA4\xB4\xCF\xA2\xCD\xED\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4", // ai 2026-06
 
-// include/logs.php, row 552
+// include/logs.php, row 554
 "Created time" => "\xBA\xEE\xC0\xAE\xC6\xFC\xBB\xFE", // ai 2026-06
 
-// include/logs.php, row 553
+// include/logs.php, row 555
 "Readers to be emailed" => "\xA5\xE1\xA1\xBC\xA5\xEB\xC1\xF7\xBF\xAE\xC2\xD0\xBE\xDD\xA4\xCE\xC6\xC9\xBC\xD4", // ai 2026-06
 
-// include/logs.php, row 565
+// include/logs.php, row 567
 // src/Optimize/CheckAjaxUnsigned.php, row 80
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
@@ -7002,84 +7039,84 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "\xA5\xDA\xA1\xBC\xA5\xB8", // ai 2026-06
 
-// include/logs.php, row 640, 684, 702
+// include/logs.php, row 642, 686, 704
 "Time [s]" => "\xBB\xFE\xB4\xD6 [s]", // ai 2026-06
 
-// include/logs.php, row 641, 686
+// include/logs.php, row 643, 688
 "Memory usage [MB]" => "\xA5\xE1\xA5\xE2\xA5\xEA\xBB\xC8\xCD\xD1\xCE\xCC [MB]", // ai 2026-06
 
-// include/logs.php, row 642
+// include/logs.php, row 644
 "Memory peak [MB]" => "\xBA\xC7\xC2\xE7\xA5\xE1\xA5\xE2\xA5\xEA [MB]", // ai 2026-06
 
-// include/logs.php, row 643
+// include/logs.php, row 645
 "Return code" => "\xCC\xE1\xA4\xEA\xA5\xB3\xA1\xBC\xA5\xC9", // ai 2026-06
 
-// include/logs.php, row 659
+// include/logs.php, row 661
 "Tasks done" => "\xB4\xB0\xCE\xBB\xA4\xB7\xA4\xBF\xA5\xBF\xA5\xB9\xA5\xAF", // ai 2026-06
 
-// include/logs.php, row 660
+// include/logs.php, row 662
 "Tasks started" => "\xB3\xAB\xBB\xCF\xA4\xB7\xA4\xBF\xA5\xBF\xA5\xB9\xA5\xAF", // ai 2026-06
 
-// include/logs.php, row 661
+// include/logs.php, row 663
 "Duration [s]" => "\xBD\xEA\xCD\xD7\xBB\xFE\xB4\xD6 [\xC9\xC3]", // ai 2026-06
 
-// include/logs.php, row 662
+// include/logs.php, row 664
 "Allowed [s]" => "\xB5\xF6\xCD\xC6\xBB\xFE\xB4\xD6 [\xC9\xC3]", // ai 2026-06
 
-// include/logs.php, row 682
+// include/logs.php, row 684
 "Cached" => "\xA5\xAD\xA5\xE3\xA5\xC3\xA5\xB7\xA5\xE5\xBA\xD1\xA4\xDF", // ai 2026-06
 
-// include/logs.php, row 683
+// include/logs.php, row 685
 "Not Modified (304)" => "\xCC\xA4\xCA\xD1\xB9\xB9 (304)", // ai 2026-06
 
-// include/logs.php, row 685
+// include/logs.php, row 687
 "Time + Cached + 304" => "\xBB\xFE\xB4\xD6 + \xA5\xAD\xA5\xE3\xA5\xC3\xA5\xB7\xA5\xE5 + 304", // ai 2026-06
 
-// include/logs.php, row 687, 703, 913, 1104
+// include/logs.php, row 689, 705, 915, 1106
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "URL", // ai 2026-06
 
-// include/logs.php, row 731
+// include/logs.php, row 733
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 732
+// include/logs.php, row 734
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 733
+// include/logs.php, row 735
 "DB" => "",
 
-// include/logs.php, row 734
+// include/logs.php, row 736
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "\xA5\xE1\xA5\xE2\xA5\xEA", // ai 2026-06
 
-// include/logs.php, row 735
+// include/logs.php, row 737
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 736
+// include/logs.php, row 738
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "\xA5\xB5\xA1\xBC\xA5\xD0\xA1\xBC\xC0\xDF\xC4\xEA", // ai 2026-10
 
-// include/logs.php, row 760, 859
+// include/logs.php, row 762, 861
 "Severity" => "\xBD\xC5\xC2\xE7\xC5\xD9", // ai 2026-10
 
-// include/logs.php, row 762, 857, 886
+// include/logs.php, row 764, 859, 888
 "Finding" => "\xB8\xA1\xBD\xD0\xBB\xF6\xB9\xE0", // ai 2026-10
 
-// include/logs.php, row 780
+// include/logs.php, row 782
 "Problems" => "\xCC\xE4\xC2\xEA", // ai 2026-10
 
-// include/logs.php, row 781
+// include/logs.php, row 783
 "Warnings" => "\xB7\xD9\xB9\xF0", // ai 2026-10
 
-// include/logs.php, row 782
+// include/logs.php, row 784
 "Recommendations" => "\xBF\xE4\xBE\xA9", // ai 2026-10
 
-// include/logs.php, row 783
+// include/logs.php, row 785
 "Checks" => "\xA5\xC1\xA5\xA7\xA5\xC3\xA5\xAF", // ai 2026-10
 
-// include/logs.php, row 803, 834
+// include/logs.php, row 805, 836
 // src/Import/DetailPage.php, row 821, 974, 1491
 // src/Import/MappingEditor.php, row 636
 // src/Manageraction/Import_Run.php, row 29
@@ -7087,150 +7124,150 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 90
 "Run" => "\xBC\xC2\xB9\xD4", // ai 2026-10
 
-// include/logs.php, row 807
+// include/logs.php, row 809
 "Last full run" => "\xBA\xC7\xB8\xE5\xA4\xCE\xC1\xB4\xC2\xCE\xBC\xC2\xB9\xD4", // ai 2026-10
 
-// include/logs.php, row 808
+// include/logs.php, row 810
 "Last full run started" => "\xBA\xC7\xB8\xE5\xA4\xCE\xC1\xB4\xC2\xCE\xBC\xC2\xB9\xD4\xA4\xCE\xB3\xAB\xBB\xCF", // ai 2026-10
 
-// include/logs.php, row 833, 858
+// include/logs.php, row 835, 860
 "Pair" => "\xA5\xDA\xA5\xA2", // ai 2026-10
 
-// include/logs.php, row 835
+// include/logs.php, row 837
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "\xBC\xC2\xB9\xD4\xC6\xFC\xBB\xFE", // ai 2026-10
 
-// include/logs.php, row 836, 860
+// include/logs.php, row 838, 862
 "Known issue" => "\xB4\xFB\xC3\xCE\xA4\xCE\xCC\xE4\xC2\xEA", // ai 2026-10
 
-// include/logs.php, row 862
+// include/logs.php, row 864
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "\xBD\xE9\xB2\xF3\xB8\xA1\xBD\xD0", // ai 2026-10
 
-// include/logs.php, row 863
+// include/logs.php, row 865
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "\xCF\xA2\xC2\xB3\xB2\xF3\xBF\xF4", // ai 2026-10
 
-// include/logs.php, row 887
+// include/logs.php, row 889
 "Evidence" => "\xBE\xDA\xB5\xF2", // ai 2026-10
 
-// include/logs.php, row 910
+// include/logs.php, row 912
 "Identifier" => "\xBC\xB1\xCA\xCC\xBB\xD2", // ai 2026-06
 
-// include/logs.php, row 911, 1323, 1338
+// include/logs.php, row 913, 1325, 1340
 // modules/jump/modedit.php, row 191
 // src/Manager.php, row 810
 "Module ID" => "\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEBID", // ai 2026-06
 
-// include/logs.php, row 928
+// include/logs.php, row 930
 "Template id" => "\xA5\xC6\xA5\xF3\xA5\xD7\xA5\xEC\xA1\xBC\xA5\xC8 Id", // ai 2026-06
 
-// include/logs.php, row 930
+// include/logs.php, row 932
 "Emails sent" => "\xC1\xF7\xBF\xAE\xA4\xB7\xA4\xBF\xA5\xE1\xA1\xBC\xA5\xEB", // ai 2026-06
 
-// include/logs.php, row 969
+// include/logs.php, row 971
 "Object id" => "\xA5\xAA\xA5\xD6\xA5\xB8\xA5\xA7\xA5\xAF\xA5\xC8 ID", // ai 2026-10
 
-// include/logs.php, row 1001
+// include/logs.php, row 1003
 "Mail template" => "\xA5\xE1\xA1\xBC\xA5\xEB\xA5\xC6\xA5\xF3\xA5\xD7\xA5\xEC\xA1\xBC\xA5\xC8", // ai 2026-10
 
-// include/logs.php, row 1002
+// include/logs.php, row 1004
 "Reader item" => "\xC6\xC9\xBC\xD4\xA4\xCE\xB9\xE0\xCC\xDC", // ai 2026-10
 
-// include/logs.php, row 1003
+// include/logs.php, row 1005
 "Origin" => "\xC1\xF7\xBF\xAE\xB8\xB5", // ai 2026-10
 
-// include/logs.php, row 1075
+// include/logs.php, row 1077
 "Transport" => "\xC1\xF7\xBF\xAE\xCA\xFD\xBC\xB0", // ai 2026-10
 
-// include/logs.php, row 1076
+// include/logs.php, row 1078
 "Recipients sent" => "\xC1\xF7\xBF\xAE\xA4\xB7\xA4\xBF\xBC\xF5\xBF\xAE\xBC\xD4\xBF\xF4", // ai 2026-10
 
-// include/logs.php, row 1077
+// include/logs.php, row 1079
 "Server response" => "\xA5\xB5\xA1\xBC\xA5\xD0\xA1\xBC\xA4\xCE\xB1\xFE\xC5\xFA", // ai 2026-10
 
-// include/logs.php, row 1090
+// include/logs.php, row 1092
 "Items selected" => "\xC1\xAA\xC2\xF2\xA4\xB5\xA4\xEC\xA4\xBF\xB9\xE0\xCC\xDC", // ai 2026-06
 
-// include/logs.php, row 1091
+// include/logs.php, row 1093
 "Items updated" => "\xB9\xB9\xBF\xB7\xA4\xB5\xA4\xEC\xA4\xBF\xB9\xE0\xCC\xDC", // ai 2026-06
 
-// include/logs.php, row 1092
+// include/logs.php, row 1094
 "Items planned" => "\xCD\xBD\xC4\xEA\xA4\xB5\xA4\xEC\xA4\xBF\xB9\xE0\xCC\xDC", // ai 2026-06
 
-// include/logs.php, row 1105
+// include/logs.php, row 1107
 "Referer" => "\xBB\xB2\xBE\xC8\xB8\xB5", // ai 2026-06
 
-// include/logs.php, row 1116
+// include/logs.php, row 1118
 "New name" => "\xBF\xB7\xA4\xB7\xA4\xA4\xCC\xBE\xC1\xB0", // ai 2026-06
 
-// include/logs.php, row 1117
+// include/logs.php, row 1119
 "Old name" => "\xB8\xC5\xA4\xA4\xCC\xBE\xC1\xB0", // ai 2026-06
 
-// include/logs.php, row 1128, 1193
+// include/logs.php, row 1130, 1195
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "\xC3\xCA\xB3\xAC", // ai 2026-06
 
-// include/logs.php, row 1129
+// include/logs.php, row 1131
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "\xA5\xB3\xA5\xEC\xA5\xAF\xA5\xB7\xA5\xE7\xA5\xF3", // ai 2026-06
 
-// include/logs.php, row 1131, 1182, 1194, 1372
+// include/logs.php, row 1133, 1184, 1196, 1374
 // src/Import/Definition.php, row 177
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "\xBE\xDC\xBA\xD9", // ai 2026-06
 
-// include/logs.php, row 1181
+// include/logs.php, row 1183
 // src/Import/Definition.php, row 155, 186
 // src/Isds/Registry/Page.php, row 514
 "Status" => "\xBE\xF5\xC2\xD6", // ai 2026-06
 
-// include/logs.php, row 1233
+// include/logs.php, row 1235
 "Processed" => "\xBD\xE8\xCD\xFD\xBA\xD1\xA4\xDF", // ai 2026-06
 
-// include/logs.php, row 1234
+// include/logs.php, row 1236
 "Stored" => "\xCA\xDD\xC2\xB8\xBA\xD1\xA4\xDF", // ai 2026-06
 
-// include/logs.php, row 1235, 1278
+// include/logs.php, row 1237, 1280
 "Errors" => "\xA5\xA8\xA5\xE9\xA1\xBC", // ai 2026-06
 
-// include/logs.php, row 1272
+// include/logs.php, row 1274
 "Started by" => "\xB5\xAF\xC6\xB0\xB8\xB5", // ai 2026-12
 
-// include/logs.php, row 1275
+// include/logs.php, row 1277
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailPage.php, row 926, 1333, 1955
 "Updated" => "\xB9\xB9\xBF\xB7", // ai 2026-10
 
-// include/logs.php, row 1276
+// include/logs.php, row 1278
 // include/transformation.class.php, row 772
 // src/Import/DetailPage.php, row 926, 1333
 "Unchanged" => "\xCA\xD1\xB9\xB9\xA4\xCA\xA4\xB7", // ai 2026-06
 
-// include/logs.php, row 1277
+// include/logs.php, row 1279
 // src/Import/DetailPage.php, row 926, 1333
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "\xA5\xB9\xA5\xAD\xA5\xC3\xA5\xD7", // ai 2026-10
 
-// include/logs.php, row 1291
+// include/logs.php, row 1293
 // src/Import/DetailPage.php, row 926
 "Outcome" => "\xB7\xEB\xB2\xCC", // ai 2026-06
 
-// include/logs.php, row 1307
+// include/logs.php, row 1309
 "Flags" => "\xA5\xD5\xA5\xE9\xA5\xB0", // ai 2026-06
 
-// include/logs.php, row 1308
+// include/logs.php, row 1310
 "Context" => "\xA5\xB3\xA5\xF3\xA5\xC6\xA5\xAD\xA5\xB9\xA5\xC8", // ai 2026-06
 
-// include/logs.php, row 1324
+// include/logs.php, row 1326
 "Feed counterpart" => "\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xC9\xA4\xCE\xC2\xD0\xB1\xFE\xC0\xE8", // ai 2026-06
 
-// include/logs.php, row 1339
+// include/logs.php, row 1341
 "Field ID" => "\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9ID", // ai 2026-06
 
-// include/logs.php, row 1357
+// include/logs.php, row 1359
 // src/Optimize/CheckAjaxUnsigned.php, row 102
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7247,7 +7284,7 @@ return [
 // include/mail.php, row 749
 // include/modutils.php, row 88, 192
 // include/slicedit.php, row 194
-// include/statestore.php, row 1146
+// include/statestore.php, row 1272
 // src/Optimize/CheckObjectFormRefusals.php, row 102
 "Owner" => "\xBD\xEA\xCD\xAD\xBC\xD4", // ai 2026-06
 
@@ -7267,7 +7304,7 @@ return [
 // include/menu.php, row 67
 "View site" => "\xA5\xB5\xA5\xA4\xA5\xC8\xA4\xF2\xB8\xAB\xA4\xEB",
 
-// include/menu.php, row 92, 93, 144
+// include/menu.php, row 92, 93, 145
 "Item Manager" => "\xB9\xE0\xCC\xDC\xB4\xC9\xCD\xFD",
 
 // include/menu.php, row 101
@@ -7287,104 +7324,104 @@ return [
 // src/Isds/SliceRules.php, row 178
 "Email Notification" => "\xA5\xE1\xA1\xBC\xA5\xEB\xC4\xCC\xC3\xCE", // ai 2026-06
 
-// include/menu.php, row 139
+// include/menu.php, row 140
 // include/menu_util.php, row 74
 // include/um_util.php, row 100, 103
 // src/Optimize/CheckIsdsAccounts.php, row 331
 // src/Optimize/CheckIsdsConf.php, row 342
 "Permissions" => "\xB5\xF6\xB2\xC4",
 
-// include/menu.php, row 140
+// include/menu.php, row 141
 "Assign" => "\xC2\xE5\xC6\xFE",
 
-// include/menu.php, row 143
+// include/menu.php, row 144
 "Design" => "\xA5\xC7\xA5\xB6\xA5\xA4\xA5\xF3",
 
-// include/menu.php, row 146
+// include/menu.php, row 147
 "Fulltext" => "\xC1\xB4\xCA\xB8",
 
-// include/menu.php, row 147
+// include/menu.php, row 148
 "Index" => "\xB9\xE0\xCC\xDC\xB0\xEC\xCD\xF7", // ai 2026-06
 
-// include/menu.php, row 149
+// include/menu.php, row 150
 "Sets of Items" => "\xB9\xE0\xCC\xDC\xA5\xBB\xA5\xC3\xA5\xC8", // ai 2026-06
 
-// include/menu.php, row 151
+// include/menu.php, row 152
 "Content Pooling" => "\xA5\xB3\xA5\xF3\xA5\xC6\xA5\xF3\xA5\xC4\xB6\xA6\xCD\xAD", // ai 2026-06
 
-// include/menu.php, row 152
+// include/menu.php, row 153
 "Nodes" => "\xA5\xCE\xA1\xBC\xA5\xC9", // ai 2026-06
 
-// include/menu.php, row 153
+// include/menu.php, row 154
 // src/Isds/SliceRules.php, row 177
 "Inner Node Feeding" => "\xA5\xCE\xA1\xBC\xA5\xC9\xC6\xE2\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xC9", // ai 2026-06
 
-// include/menu.php, row 155
+// include/menu.php, row 156
 "Inter Node Export" => "\xA5\xCE\xA1\xBC\xA5\xC9\xB4\xD6\xA5\xA8\xA5\xAF\xA5\xB9\xA5\xDD\xA1\xBC\xA5\xC8", // ai 2026-06
 
-// include/menu.php, row 156
+// include/menu.php, row 157
 "RSS Feeds" => "RSS\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xC9", // ai 2026-06
 
-// include/menu.php, row 158
+// include/menu.php, row 159
 "Filters" => "\xA5\xD5\xA5\xA3\xA5\xEB\xA5\xBF\xA1\xBC", // ai 2026-06
 
-// include/menu.php, row 159
+// include/menu.php, row 160
 // src/Import/Definition.php, row 105
 "Mapping" => "\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0", // ai 2026-06
 
-// include/menu.php, row 160
+// include/menu.php, row 161
 // src/Import/Service.php, row 569
 // src/Import/UploadPage.php, row 268
 "Import CSV" => "CSV\xA5\xA4\xA5\xF3\xA5\xDD\xA1\xBC\xA5\xC8", // ai 2026-06
 
-// include/menu.php, row 161
+// include/menu.php, row 162
 // src/Manageraction/Item_Export.php, row 20
 "Export to file" => "\xA5\xD5\xA5\xA1\xA5\xA4\xA5\xEB\xA4\xD8\xA5\xA8\xA5\xAF\xA5\xB9\xA5\xDD\xA1\xBC\xA5\xC8", // ai 2026-06
 
-// include/menu.php, row 163, 221
+// include/menu.php, row 164, 222
 // include/menu_util.php, row 78, 131
 // src/Module/Poll/Menu.php, row 67
 "Misc" => "\xA4\xBD\xA4\xCE\xC2\xBE", // ai 2026-06
 
-// include/menu.php, row 168
+// include/menu.php, row 169
 "Change field IDs" => "\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9ID\xA4\xCE\xCA\xD1\xB9\xB9", // ai 2026-06
 
-// include/menu.php, row 171
+// include/menu.php, row 172
 "Anonymous Form Wizard" => "\xC6\xBF\xCC\xBE\xA5\xD5\xA5\xA9\xA1\xBC\xA5\xE0\xA5\xA6\xA5\xA3\xA5\xB6\xA1\xBC\xA5\xC9", // ai 2026-06
 
-// include/menu.php, row 172
+// include/menu.php, row 173
 "Email templates" => "\xA5\xE1\xA1\xBC\xA5\xEB\xA5\xC6\xA5\xF3\xA5\xD7\xA5\xEC\xA1\xBC\xA5\xC8", // ai 2026-06
 
-// include/menu.php, row 182
+// include/menu.php, row 183
 "Mailman: create list" => "Mailman: \xA5\xEA\xA5\xB9\xA5\xC8\xBA\xEE\xC0\xAE", // ai 2026-06
 
-// include/menu.php, row 190
+// include/menu.php, row 191
 // include/menu_util.php, row 126
 // src/Module/Poll/Menu.php, row 60
 "Folders" => "\xA5\xD5\xA5\xA9\xA5\xEB\xA5\xC0", // ai 2026-06
 
-// include/menu.php, row 193
+// include/menu.php, row 194
 // src/Module/Poll/Menu.php, row 62
 "... pending" => "\xC2\xD4\xB5\xA1\xC3\xE6",
 
-// include/menu.php, row 194
+// include/menu.php, row 195
 // src/Module/Poll/Menu.php, row 63
 "... expired" => "\xB4\xFC\xB8\xC2\xC0\xDA\xA4\xEC",
 
-// include/menu.php, row 196
+// include/menu.php, row 197
 // include/menu_util.php, row 129
 // src/Module/Poll/Menu.php, row 65
 "Trash bin" => "\xA5\xB4\xA5\xDF\xC8\xA2",
 
-// include/menu.php, row 212
+// include/menu.php, row 213
 "Bookmarks" => "\xA5\xD6\xA5\xC3\xA5\xAF\xA5\xDE\xA1\xBC\xA5\xAF", // ai 2026-06
 
-// include/menu.php, row 223
+// include/menu.php, row 224
 // include/menu_util.php, row 136
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "\xA5\xB4\xA5\xDF\xC8\xA2\xA4\xF2\xB6\xF5\xA4\xCB\xA4\xB9\xA4\xEB",
 
-// include/menu.php, row 224
+// include/menu.php, row 225
 // include/menu_util.php, row 101
 // src/Import/Definition.php, row 155, 184
 // src/Import/DetailPage.php, row 2165
@@ -7393,28 +7430,28 @@ return [
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
 "Import" => "\xA5\xA4\xA5\xF3\xA5\xDD\xA1\xBC\xA5\xC8", // ai 2026-06
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug OFF" => "\xA5\xC7\xA5\xD0\xA5\xC3\xA5\xB0\xA4\xF2\xA5\xAA\xA5\xD5", // ai 2026-06
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug ON" => "\xA5\xC7\xA5\xD0\xA5\xC3\xA5\xB0\xA4\xF2\xA5\xAA\xA5\xF3", // ai 2026-06
 
-// include/menu.php, row 235
+// include/menu.php, row 236
 "List of Alerts modules using this slice as Reader Management." => "\xA4\xB3\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xF2\xC6\xC9\xBC\xD4\xB4\xC9\xCD\xFD\xA4\xC8\xA4\xB7\xA4\xC6\xBB\xC8\xCD\xD1\xA4\xB7\xA4\xC6\xA4\xA4\xA4\xEB\xA5\xA2\xA5\xE9\xA1\xBC\xA5\xC8\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB\xA4\xCE\xB0\xEC\xCD\xF7\xA1\xA3", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Bulk Emails" => "\xB0\xEC\xB3\xE7\xA5\xE1\xA1\xBC\xA5\xEB", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Send bulk email to selected users or to users in Stored searches" => "\xC1\xAA\xC2\xF2\xA4\xB7\xA4\xBF\xCD\xF8\xCD\xD1\xBC\xD4\xA4\xDE\xA4\xBF\xA4\xCF\xCA\xDD\xC2\xB8\xA4\xB5\xA4\xEC\xA4\xBF\xB8\xA1\xBA\xF7\xA4\xCE\xCD\xF8\xCD\xD1\xBC\xD4\xA4\xCB\xB0\xEC\xB3\xE7\xA5\xE1\xA1\xBC\xA5\xEB\xA4\xF2\xC1\xF7\xBF\xAE", // ai 2026-06
 
-// include/menu.php, row 241
+// include/menu.php, row 242
 "Send emails" => "\xA5\xE1\xA1\xBC\xA5\xEB\xC1\xF7\xBF\xAE", // ai 2026-06
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "Alerts Sent" => "\xA5\xA2\xA5\xE9\xA1\xBC\xA5\xC8\xC1\xF7\xBF\xAE", // ai 2026-06
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "List of Alerts modules sending items from this slice." => "\xA4\xB3\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xAB\xA4\xE9\xB9\xE0\xCC\xDC\xA4\xF2\xC1\xF7\xBF\xAE\xA4\xB7\xA4\xC6\xA4\xA4\xA4\xEB\xA5\xA2\xA5\xE9\xA1\xBC\xA5\xC8\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB\xA4\xCE\xB0\xEC\xCD\xF7\xA1\xA3", // ai 2026-06
 
 // include/menu_util.php, row 51
@@ -7497,7 +7534,7 @@ return [
 "Jump inside control panel" => "\xB4\xC9\xCD\xFD\xB2\xE8\xCC\xCC\xC6\xE2\xA4\xCE\xA5\xB8\xA5\xE3\xA5\xF3\xA5\xD7", // ai 2026-06
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1748
+// include/slice.class.php, row 1781
 // src/Central/FindingText.php, row 311
 "Links" => "\xA5\xEA\xA5\xF3\xA5\xAF", // ai 2026-06
 
@@ -7533,7 +7570,7 @@ return [
 "Feedback" => "\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xC9\xA5\xD0\xA5\xC3\xA5\xAF", // ai 2026-06
 
 // include/menu_util.php, row 768
-// include/slice.class.php, row 801
+// include/slice.class.php, row 818
 "Reader management" => "\xC6\xC9\xBC\xD4\xB4\xC9\xCD\xFD", // ai 2026-06
 
 // include/menu_util.php, row 780
@@ -7763,232 +7800,241 @@ return [
 "not before" => "\xB0\xCA\xB9\xDF", // ai 2026-11
 
 // include/searchlib.php, row 197, 200
-// include/statestore.php, row 1432
+// include/statestore.php, row 1581
 "select ..." => "\xC1\xAA\xC2\xF2 ...", // ai 2026-06
 
-// include/searchlib.php, row 507
+// include/searchlib.php, row 513
 "Limit" => "\xB7\xEF\xBF\xF4\xC0\xA9\xB8\xC2", // ai 2026-06
 
-// include/slice.class.php, row 524
+// include/slice.class.php, row 534
 "Error while loading module settings form:" => "\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB\xC0\xDF\xC4\xEA\xA5\xD5\xA5\xA9\xA1\xBC\xA5\xE0\xA4\xCE\xC6\xC9\xA4\xDF\xB9\xFE\xA4\xDF\xC3\xE6\xA4\xCB\xA5\xA8\xA5\xE9\xA1\xBC:", // ai 2026-06
 
-// include/slice.class.php, row 802
+// include/slice.class.php, row 730
+"Dictation into text fields set to transcribe through OpenAI" => "",
+
+// include/slice.class.php, row 730
+"API key" => "",
+
+// include/slice.class.php, row 730
+"Create it at platform.openai.com in API keys" => "",
+
+// include/slice.class.php, row 819
 "Code - Pages" => "\xA5\xB3\xA1\xBC\xA5\xC9 - \xA5\xDA\xA1\xBC\xA5\xB8", // ai 2026-06
 
-// include/slice.class.php, row 803
+// include/slice.class.php, row 820
 "Code - Views / Snippets" => "\xA5\xB3\xA1\xBC\xA5\xC9 - \xA5\xD3\xA5\xE5\xA1\xBC / \xA5\xB9\xA5\xCB\xA5\xDA\xA5\xC3\xA5\xC8", // ai 2026-06
 
-// include/slice.class.php, row 804
+// include/slice.class.php, row 821
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "\xC4\xEA\xBF\xF4", // ai 2026-06
 
-// include/slice.class.php, row 805
+// include/slice.class.php, row 822
 // include/transformation.class.php, row 784
 "Translations" => "\xCB\xDD\xCC\xF5", // ai 2026-06
 
-// include/slice.class.php, row 806
+// include/slice.class.php, row 823
 "Field definitions" => "\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xC4\xEA\xB5\xC1", // ai 2026-06
 
-// include/slice.class.php, row 1090
+// include/slice.class.php, row 1107
 // include/util.php, row 1004
 "Error: Missing Reading Password" => "\xA5\xA8\xA5\xE9\xA1\xBC: \xC6\xC9\xA4\xDF\xBC\xE8\xA4\xEA\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
-// include/slice.class.php, row 1415
+// include/slice.class.php, row 1448
 "Another site of this AA already answers to the address %1." => "\xA4\xB3\xA4\xCE AA \xA4\xCE\xCA\xCC\xA4\xCE\xA5\xB5\xA5\xA4\xA5\xC8\xA4\xAC\xB4\xFB\xA4\xCB\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9 %1 \xA4\xC7\xB1\xFE\xC5\xFA\xA4\xB7\xA4\xC6\xA4\xA4\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-12
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1644
 "Spot ID" => "\xA5\xB9\xA5\xDD\xA5\xC3\xA5\xC8ID", // ai 2026-06
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1644
 "You can include this spot code in another spot by using {sitespot:%1}" => "\xA4\xB3\xA4\xCE\xA5\xB9\xA5\xDD\xA5\xC3\xA5\xC8\xA4\xCE\xA5\xB3\xA1\xBC\xA5\xC9\xA4\xCF {sitespot:%1} \xA4\xF2\xBB\xC8\xA4\xC3\xA4\xC6\xCA\xCC\xA4\xCE\xA5\xB9\xA5\xDD\xA5\xC3\xA5\xC8\xA4\xCB\xC1\xDE\xC6\xFE\xA4\xC7\xA4\xAD\xA4\xDE\xA4\xB9", // ai 2026-06
 
-// include/slice.class.php, row 1630
+// include/slice.class.php, row 1663
 "Spot name" => "\xA5\xB9\xA5\xDD\xA5\xC3\xA5\xC8\xCC\xBE", // ai 2026-06
 
-// include/slice.class.php, row 1776
+// include/slice.class.php, row 1809
 "Jump inside AA control panel" => "AA\xB4\xC9\xCD\xFD\xB2\xE8\xCC\xCC\xC6\xE2\xA4\xD8\xA4\xCE\xA5\xB8\xA5\xE3\xA5\xF3\xA5\xD7", // ai 2026-06
 
-// include/slice.class.php, row 1803
+// include/slice.class.php, row 1836
 "Polls for AA" => "AA\xA4\xCE\xA5\xA2\xA5\xF3\xA5\xB1\xA1\xBC\xA5\xC8", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1959
 "Languages for translation" => "\xCB\xDD\xCC\xF5\xA4\xB9\xA4\xEB\xB8\xC0\xB8\xEC", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1959
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "\xC6\xE2\xCD\xC6\xA4\xF2\xCB\xDD\xCC\xF5\xA4\xB7\xA4\xBF\xA4\xA4\xB8\xC0\xB8\xEC\xA4\xCE\xA5\xB3\xA1\xBC\xA5\xC9\xA4\xF2\xBB\xD8\xC4\xEA\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4 - \xBE\xAE\xCA\xB8\xBB\xFA2\xCA\xB8\xBB\xFA - \xCE\xE3: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1960
 "Automatic field creation" => "\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xCE\xBC\xAB\xC6\xB0\xBA\xEE\xC0\xAE", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1960
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "\xA5\xC1\xA5\xA7\xA5\xC3\xA5\xAF\xA4\xB9\xA4\xEB\xA4\xC8\xA1\xA2\xB3\xBA\xC5\xF6\xA4\xB9\xA4\xEB text....* \xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xAC\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCB\xC4\xEA\xB5\xC1\xA4\xB5\xA4\xEC\xA4\xC6\xA4\xA4\xA4\xCA\xA4\xAF\xA4\xC6\xA4\xE2\xA1\xA2text....* \xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xD8\xC3\xCD\xA4\xF2\xCA\xDD\xC2\xB8\xA4\xC7\xA4\xAD\xA4\xDE\xA4\xB9\xA1\xA3\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xCF text............ \xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xF2\xA5\xC6\xA5\xF3\xA5\xD7\xA5\xEC\xA1\xBC\xA5\xC8\xA4\xC8\xA4\xB7\xA4\xC6\xBA\xEE\xC0\xAE\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1961
 "Fields defined by another slice" => "\xCA\xCC\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xC7\xC4\xEA\xB5\xC1\xA4\xB5\xA4\xEC\xA4\xBF\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1961
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "\xC4\xC9\xB2\xC3\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xCE\xC4\xEA\xB5\xC1\xA4\xCB\xC6\xC3\xCA\xCC\xA4\xCA\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xF2\xBB\xC8\xA4\xA8\xA4\xDE\xA4\xB9\xA1\xA3\xA4\xB3\xA4\xB3\xA4\xCB\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xF2\xC4\xEA\xB5\xC1\xA4\xB9\xA4\xEB\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCE ID \xA4\xF2\xC6\xFE\xCE\xCF\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3<br>\xCD\xF8\xCD\xD1\xBC\xD4\xA4\xAC\xBA\xEE\xC0\xAE\xA4\xB7\xA4\xBF\xA5\xD5\xA5\xA9\xA1\xBC\xA5\xE0\xA4\xCE\xC3\xCD\xA4\xF2\xCA\xDD\xC2\xB8\xA4\xB9\xA4\xEB\xA5\xC7\xA1\xBC\xA5\xBF\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCB\xCD\xF8\xCD\xD1\xA4\xC7\xA4\xAD\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1962
 "Store item history for N days" => "\xB9\xE0\xCC\xDC\xA4\xCE\xCD\xFA\xCE\xF2\xA4\xF2 N \xC6\xFC\xB4\xD6\xCA\xDD\xC2\xB8", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1962
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - \xCD\xFA\xCE\xF2\xA5\xED\xA5\xB0\xA4\xF2\xBA\xEF\xBD\xFC\xA4\xB7\xA4\xCA\xA4\xA4 (\xBE\xCA\xCE\xAC\xC3\xCD)<br>0 - \xB9\xE0\xCC\xDC\xA4\xCE\xCD\xFA\xCE\xF2\xA4\xF2\xCA\xDD\xC2\xB8\xA4\xB7\xA4\xCA\xA4\xA4 (\xA5\xED\xA5\xB0\xA4\xCE ITEM_UPD/ITEM_NEW \xA5\xA4\xA5\xD9\xA5\xF3\xA5\xC8\xA4\xE2\xCA\xDD\xC2\xB8\xA4\xB7\xA4\xCA\xA4\xA4)<br><em>\xBF\xF4\xC3\xCD</em> - \xB9\xE0\xCC\xDC\xA4\xCE\xCD\xFA\xCE\xF2\xA4\xAC\xBA\xEF\xBD\xFC\xA4\xB5\xA4\xEC\xA4\xEB\xA4\xDE\xA4\xC7\xA4\xCE\xC6\xFC\xBF\xF4", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1963
 "No pending items" => "\xC2\xD4\xB5\xA1\xC3\xE6\xA4\xCE\xB9\xE0\xCC\xDC\xA4\xCA\xA4\xB7", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1963
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - \xA4\xB3\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xC7\xC2\xD4\xB5\xA1\xC8\xA2\xA4\xF2\xB4\xB0\xC1\xB4\xA4\xCB\xCC\xB5\xB8\xFA\xB2\xBD (publish_date \xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xCF\xC4\xCC\xBE\xEF\xA4\xCE\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xC8\xA4\xB7\xA4\xC6\xC6\xB0\xBA\xEE)<br>{aa-expression} - 1 \xA4\xC8\xC9\xBE\xB2\xC1\xA4\xB5\xA4\xEC\xA4\xBF\xBE\xEC\xB9\xE7\xA1\xA2\xC2\xD4\xB5\xA1\xA5\xC1\xA5\xA7\xA5\xC3\xA5\xAF\xA4\xF2\xCC\xB5\xB8\xFA\xB2\xBD (\xA5\xD3\xA5\xE5\xA1\xBC\xA1\xA2\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA1\xA2{ids...} \xCD\xD1) (\xA4\xB3\xA4\xB3\xA4\xC7\xA4\xCF {if:{qss:..}, {var:..}, {server:..} \xA4\xCE\xBC\xB0\xA4\xF2\xBB\xC8\xCD\xD1)", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1964
 "No expired items" => "\xB4\xFC\xB8\xC2\xC0\xDA\xA4\xEC\xA4\xCE\xB9\xE0\xCC\xDC\xA4\xCA\xA4\xB7", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1964
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - \xA4\xB3\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xC7\xB4\xFC\xB8\xC2\xC0\xDA\xA4\xEC\xC8\xA2\xA4\xF2\xB4\xB0\xC1\xB4\xA4\xCB\xCC\xB5\xB8\xFA\xB2\xBD (expiry_date \xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xCF\xC4\xCC\xBE\xEF\xA4\xCE\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xC8\xA4\xB7\xA4\xC6\xC6\xB0\xBA\xEE)<br>{aa-expression} - 1 \xA4\xC8\xC9\xBE\xB2\xC1\xA4\xB5\xA4\xEC\xA4\xBF\xBE\xEC\xB9\xE7\xA1\xA2\xB4\xFC\xB8\xC2\xC0\xDA\xA4\xEC\xA5\xC1\xA5\xA7\xA5\xC3\xA5\xAF\xA4\xF2\xCC\xB5\xB8\xFA\xB2\xBD (\xA5\xD3\xA5\xE5\xA1\xBC\xA1\xA2\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA1\xA2{ids...} \xCD\xD1) (\xA4\xB3\xA4\xB3\xA4\xC7\xA4\xCF {if:{qss:..}, {var:..}, {server:..} \xA4\xCE\xBC\xB0\xA4\xF2\xBB\xC8\xCD\xD1)", // ai 2026-06
 
-// include/slice.class.php, row 1996
+// include/slice.class.php, row 2029
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "\xC2\xE5\xC2\xD8URL\xA4\xCF\xA5\xC9\xA5\xE1\xA5\xA4\xA5\xF3\xC1\xB4\xC2\xCE\xA4\xCE\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9\xA4\xC7\xA4\xB9\xA1\xCA\xCE\xE3: https://www.example.org\xA1\xCB\xA1\xA3\xBC\xA1\xA4\xCE\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9\xA4\xCF\xA4\xBD\xA4\xA6\xA4\xC7\xA4\xCF\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA7%1", // ai 2026-12
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2049
 "Slice with translations" => "\xCB\xDD\xCC\xF5\xCD\xD1\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9", // ai 2026-06
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2049
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "{tr:text...} \xA4\xCE\xCB\xDD\xCC\xF5\xA4\xCB\xBB\xC8\xA4\xA6\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9 (\xA4\xB3\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xC7\xA4\xCF headline........ \xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xCE\xA4\xDF\xA4\xF2\xA1\xD6Allow translation\xA1\xD7\xA4\xCB\xC0\xDF\xC4\xEA\xA4\xB9\xA4\xEB\xC9\xAC\xCD\xD7\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xB9)", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2050
 "Additional aliases" => "\xC4\xC9\xB2\xC3\xA4\xCE\xCA\xCC\xCC\xBE", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2050
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "\xC4\xC9\xB2\xC3\xA4\xCE {_:...} \xCA\xCC\xCC\xBE\xA4\xF2\xC3\xB5\xA4\xB9\xA5\xB5\xA5\xA4\xA5\xC8\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB\xA4\xF2\xC1\xAA\xC2\xF2\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2051
 "sitemap.xml alias" => "sitemap.xml \xA4\xCE\xCA\xCC\xCC\xBE", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2051
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "sitemap.xml \xA4\xCF\xA1\xA2\xBB\xD8\xC4\xEA\xA4\xB7\xA4\xBF\xCA\xCC\xCC\xBE (\xCE\xE3: _#SMAP_URL) \xA4\xAC\xC2\xB8\xBA\xDF\xA4\xB9\xA4\xEB\xC1\xB4\xA4\xC6\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9 (\xBE\xE5\xB5\xAD\xA4\xCE\xBD\xE7\xBD\xF8) \xA4\xAB\xA4\xE9\xC0\xB8\xC0\xAE\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3\xA4\xB3\xA4\xCE\xCA\xCC\xCC\xBE\xA4\xCF\xB3\xC6\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xC7\xB9\xE0\xCC\xDC\xA4\xCE\xB4\xB0\xC1\xB4\xA4\xCA URL \xA4\xF2\xC0\xB8\xC0\xAE\xA4\xB9\xA4\xEB\xC9\xAC\xCD\xD7\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xB9\xA1\xA3\xC8\xF3\xB8\xF8\xB3\xAB/\xB1\xA3\xA4\xB7\xB9\xE0\xCC\xDC\xA4\xC7\xA4\xCF\xA1\xA2URL \xA4\xAC\xC9\xBD\xBC\xA8\xA4\xB5\xA4\xEC\xA4\xCA\xA4\xA4\xA4\xE8\xA4\xA6\xB6\xF5\xCA\xB8\xBB\xFA\xCE\xF3\xA4\xF2\xC0\xB8\xC0\xAE\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2052
 "Permission alias" => "\xB5\xF6\xB2\xC4\xA4\xCE\xCA\xCC\xCC\xBE", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2052
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "\xC9\xBD\xBC\xA8\xA4\xB5\xA4\xEC\xA4\xEB\xA4\xB9\xA4\xD9\xA4\xC6\xA4\xCE {xid}\xA1\xCA=\xA5\xDA\xA1\xBC\xA5\xB8\xA1\xCB\xA4\xCB\xC2\xD0\xA4\xB7\xA4\xC6\xC9\xBE\xB2\xC1\xA4\xB5\xA4\xEC\xA4\xEB\xCA\xCC\xCC\xBE\xA4\xF2\xC4\xEA\xB5\xC1\xA4\xC7\xA4\xAD\xA4\xDE\xA4\xB9\xA1\xA3\xC3\xCD\xA4\xAC \"Valid\" \xA4\xC8\xA4\xA4\xA4\xA6\xB8\xEC\xA4\xC7\xA4\xA2\xA4\xEC\xA4\xD0\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xAC\xC9\xBD\xBC\xA8\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3\xA4\xBD\xA4\xA6\xA4\xC7\xA4\xCA\xA4\xB1\xA4\xEC\xA4\xD0\xA5\xED\xA5\xB0\xA5\xA4\xA5\xF3\xA5\xD5\xA5\xA9\xA1\xBC\xA5\xE0\xA1\xCA\xB2\xBC\xB5\xAD\xBB\xB2\xBE\xC8\xA1\xCB\xA4\xAC\xC9\xBD\xBC\xA8\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3\xA4\xE2\xA4\xC1\xA4\xED\xA4\xF3\xA4\xB3\xA4\xCE\xB5\xA1\xC7\xBD\xA4\xF2\xBB\xC8\xA4\xEF\xA4\xBA\xA1\xA2\xBD\xBE\xCD\xE8\xA4\xC9\xA4\xAA\xA4\xEA site \xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB\xA4\xCE\xA5\xC4\xA5\xEA\xA1\xBC\xA4\xC7\xC4\xBE\xC0\xDC\xC0\xDF\xC4\xEA\xA4\xB9\xA4\xEB\xA4\xB3\xA4\xC8\xA4\xE2\xA4\xC7\xA4\xAD\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-06
 
-// include/slice.class.php, row 2020
+// include/slice.class.php, row 2053
 "HTML code for \"Login page\"" => "\xA1\xD6\xA5\xED\xA5\xB0\xA5\xA4\xA5\xF3\xA5\xDA\xA1\xBC\xA5\xB8\xA1\xD7\xA4\xCEHTML\xA5\xB3\xA1\xBC\xA5\xC9", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 434
 "User login databases" => "\xCD\xF8\xCD\xD1\xBC\xD4\xA5\xED\xA5\xB0\xA5\xA4\xA5\xF3\xCD\xD1\xA5\xC7\xA1\xBC\xA5\xBF\xA5\xD9\xA1\xBC\xA5\xB9", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "\xA1\xD6\xBB\xC8\xCD\xD1\xA4\xB9\xA4\xEB\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA1\xD7\xA4\xCE\xBA\xC7\xBD\xE9\xA4\xCE\xC6\xC9\xBC\xD4\xB4\xC9\xCD\xFD\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "\xA1\xD6\xBB\xC8\xCD\xD1\xA4\xB9\xA4\xEB\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA1\xD7\xA4\xCE\xA4\xB9\xA4\xD9\xA4\xC6\xA4\xCE\xC6\xC9\xBC\xD4\xB4\xC9\xCD\xFD\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + AA\xC6\xE2\xA4\xCE\xA4\xB9\xA4\xD9\xA4\xC6\xA4\xCE\xC6\xC9\xBC\xD4\xB4\xC9\xCD\xFD\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA1\xCA\xB5\xEC\xC6\xB0\xBA\xEE\xA1\xCB", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "\xBF\xE4\xBE\xA9\xA4\xCF\xA1\xD6\xBA\xC7\xBD\xE9\xA4\xCE\xC6\xC9\xBC\xD4\xB4\xC9\xCD\xFD\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA1\xD7\xA4\xC7\xA4\xB9\xA1\xA3\xA4\xB3\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCE\xCD\xF8\xCD\xD1\xBC\xD4\xA4\xC0\xA4\xB1\xA4\xAC\xB8\xF8\xB3\xAB\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xCB\xA5\xED\xA5\xB0\xA5\xA4\xA5\xF3\xA4\xC7\xA4\xAD\xA4\xDE\xA4\xB9\xA1\xA3\xC1\xAA\xC2\xF2\xA4\xB7\xA4\xCA\xA4\xA4\xBE\xEC\xB9\xE7\xA4\xCF\xA1\xD6AA + \xA4\xB9\xA4\xD9\xA4\xC6\xA4\xCE\xC6\xC9\xBC\xD4\xB4\xC9\xCD\xFD\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA1\xD7\xA4\xAC\xBB\xC8\xA4\xEF\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2055
 "Google analytics tracking id" => "Google Analytics \xA5\xC8\xA5\xE9\xA5\xC3\xA5\xAD\xA5\xF3\xA5\xB0ID", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2055
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "site \xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB\xA4\xCE\xA5\xB3\xA1\xBC\xA5\xC9\xA4\xC7 {generate:HEAD} \xA4\xC8 {generate:FOOT} \xA4\xF2\xBB\xC8\xA4\xC3\xA4\xC6\xA4\xA4\xA4\xEB\xBE\xEC\xB9\xE7\xA1\xA2\xA4\xB3\xA4\xCE\xA5\xC8\xA5\xE9\xA5\xC3\xA5\xAD\xA5\xF3\xA5\xB0ID\xA4\xC7Google Analytics\xA4\xCE\xA5\xB3\xA1\xBC\xA5\xC9\xA4\xAC\xC0\xB8\xC0\xAE\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3Google\xA4\xAC\xA5\xB9\xA5\xCB\xA5\xDA\xA5\xC3\xA5\xC8\xA4\xF2\xCA\xD1\xB9\xB9\xA4\xB9\xA4\xEB\xA4\xC8\xA1\xA2\xC0\xB8\xC0\xAE\xA4\xB5\xA4\xEC\xA4\xEB\xA5\xB3\xA1\xBC\xA5\xC9\xA4\xE2\xBE\xAD\xCD\xE8\xCA\xD1\xA4\xEF\xA4\xEB\xB2\xC4\xC7\xBD\xC0\xAD\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xB9\xA1\xA3<br>Cookie\xC6\xB1\xB0\xD5\xA5\xD0\xA1\xBC\xA4\xF2\xBB\xC8\xA4\xA6\xA4\xCB\xA4\xCF\xA1\xA2\xA5\xB5\xA5\xA4\xA5\xC8\xA4\xCB {eucookies} \xA4\xDE\xA4\xBF\xA4\xCF {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} \xA4\xF2\xC4\xC9\xB2\xC3\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2056
 "Alternate URL" => "\xC2\xE5\xC2\xD8URL", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2056
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "\xA5\xA6\xA5\xA7\xA5\xD6\xA4\xF2\xC9\xBD\xBC\xA8\xA4\xB9\xA4\xEB\xCA\xCC\xA4\xCE\xA5\xC9\xA5\xE1\xA5\xA4\xA5\xF3\xA1\xCA\xCE\xE3: https://www.example.org\xA1\xCB\xA1\xA3\xB3\xC6\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xCE\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9\xA4\xF2 1 \xA4\xC4\xA4\xCB\xA4\xB9\xA4\xEB\xCA\xFD\xA4\xAC SEO \xA4\xCB\xCD\xAD\xCD\xF8\xA4\xC7\xA4\xB9 - \xA1\xD6\xA5\xE1\xA5\xA4\xA5\xF3 URL \xA4\xD8\xA5\xEA\xA5\xC0\xA5\xA4\xA5\xEC\xA5\xAF\xA5\xC8\xA1\xD7\xA4\xF2\xBB\xB2\xBE\xC8\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2058
 "Redirect to the main URL" => "\xA5\xE1\xA5\xA4\xA5\xF3 URL \xA4\xD8\xA5\xEA\xA5\xC0\xA5\xA4\xA5\xEC\xA5\xAF\xA5\xC8", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2058
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "\xA5\xC1\xA5\xA7\xA5\xC3\xA5\xAF\xA4\xB9\xA4\xEB\xA4\xC8\xA1\xA2\xC2\xE5\xC2\xD8URL \xA4\xD8\xA4\xCE\xA5\xA2\xA5\xAF\xA5\xBB\xA5\xB9\xA4\xCF\xA5\xB5\xA5\xA4\xA5\xC8\xA4\xCE URL \xA4\xCE\xC6\xB1\xA4\xB8\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xD8\xB9\xB1\xB5\xD7\xC5\xAA\xA4\xCB\xA5\xEA\xA5\xC0\xA5\xA4\xA5\xEC\xA5\xAF\xA5\xC8\xA1\xCA301\xA1\xCB\xA4\xB5\xA4\xEC\xA1\xA2\xB3\xC6\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xCE\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9\xA4\xAC 1 \xA4\xC4\xA4\xCB\xA4\xCA\xA4\xEA\xA4\xDE\xA4\xB9\xA1\xA3\xA5\xB5\xA5\xA4\xA5\xC8\xA4\xCE URL \xA4\xCF https://\xA1\xCA\xA4\xDE\xA4\xBF\xA4\xCF http://\xA1\xCB\xC9\xD5\xA4\xAD\xA4\xC7\xC6\xFE\xCE\xCF\xA4\xB7\xA1\xA2\xA5\xA6\xA5\xA7\xA5\xD6\xA5\xB5\xA1\xBC\xA5\xD0\xA1\xBC\xA4\xAC\xCA\xCC\xA4\xCE\xBE\xEC\xBD\xEA\xA4\xD8\xA5\xEA\xA5\xC0\xA5\xA4\xA5\xEC\xA5\xAF\xA5\xC8\xA4\xB7\xA4\xCA\xA4\xA4\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9\xA4\xCB\xA4\xB9\xA4\xEB\xC9\xAC\xCD\xD7\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xB9\xA1\xA3\xA4\xBD\xA4\xA6\xA4\xC7\xA4\xCA\xA4\xA4\xA4\xC8\xA1\xA2\xA5\xEA\xA5\xC0\xA5\xA4\xA5\xEC\xA5\xAF\xA5\xC8\xA4\xAC\xB5\xA1\xC7\xBD\xA4\xB7\xA4\xCA\xA4\xA4\xA4\xAB\xA5\xEB\xA1\xBC\xA5\xD7\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3\xA5\xD6\xA5\xE9\xA5\xA6\xA5\xB6\xA1\xBC\xA4\xCF 301 \xA4\xF2\xB5\xAD\xB2\xB1\xA4\xB9\xA4\xEB\xA4\xBF\xA4\xE1\xA1\xA2\xA5\xC1\xA5\xA7\xA5\xC3\xA5\xAF\xA4\xF2\xB3\xB0\xA4\xB7\xA4\xC6\xA4\xE2\xA1\xA2\xA4\xB9\xA4\xC7\xA4\xCB\xA5\xEA\xA5\xC0\xA5\xA4\xA5\xEC\xA5\xAF\xA5\xC8\xA4\xB5\xA4\xEC\xA4\xBF\xCB\xAC\xCC\xE4\xBC\xD4\xA4\xCB\xA4\xCF\xBC\xE8\xA4\xEA\xBE\xC3\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3\xA5\xD5\xA5\xA9\xA1\xBC\xA5\xE0\xA4\xCE\xC1\xF7\xBF\xAE\xA1\xCAPOST\xA1\xCB\xA4\xCF\xA5\xEA\xA5\xC0\xA5\xA4\xA5\xEC\xA5\xAF\xA5\xC8\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3\xA5\xB5\xA5\xA4\xA5\xC8 URL \xA4\xCE www. \xB7\xC1\xBC\xB0\xA4\xCF\xA5\xA6\xA5\xA7\xA5\xD6\xA5\xB5\xA1\xBC\xA5\xD0\xA1\xBC\xA4\xCB\xC7\xA4\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-11
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2059
 "Languages on website" => "\xA5\xA6\xA5\xA7\xA5\xD6\xA5\xB5\xA5\xA4\xA5\xC8\xA4\xCE\xB8\xC0\xB8\xEC", // ai 2026-06
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2059
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "\xA5\xB5\xA5\xA4\xA5\xC8\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB\xA4\xF2\xBB\xC8\xCD\xD1\xA4\xB9\xA4\xEB\xC1\xB4\xA4\xC6\xA4\xCE\xB8\xC0\xB8\xEC\xA4\xF2\xCE\xF3\xB5\xF3\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4 - en, es, cz, ..<br>1 \xA4\xC4\xA4\xCE\xB8\xC0\xB8\xEC\xA4\xCE\xA4\xDF\xBB\xC8\xCD\xD1\xA4\xB9\xA4\xEB\xBE\xEC\xB9\xE7\xA4\xC7\xA4\xE2<b>\xC9\xAC\xA4\xBA\xB5\xAD\xC6\xFE</b>\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3<br>Apache \xA4\xAB\xA4\xE9\xBF\xB7\xA4\xB7\xA4\xA4\xCA\xFD\xCB\xA1\xA4\xC7\xA5\xB5\xA5\xA4\xA5\xC8\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB\xA4\xF2\xB8\xC6\xA4\xD3\xBD\xD0\xA4\xB9\xBE\xEC\xB9\xE7\xA4\xCB\xC9\xAC\xCD\xD7\xA4\xC7\xA4\xB9:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2060
 "Allowed {xflag} values" => "\xB5\xF6\xB2\xC4\xA4\xB5\xA4\xEC\xA4\xEB {xflag} \xA4\xCE\xC3\xCD", // ai 2026-11
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2060
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "URL \xA4\xCE {xflag} \xA4\xCE\xC9\xF4\xCA\xAC\xA4\xAC\xC1\xB4\xC2\xCE\xA4\xC8\xA4\xB7\xA4\xC6\xB0\xEC\xC3\xD7\xA4\xB7\xA4\xCA\xA4\xB1\xA4\xEC\xA4\xD0\xA4\xCA\xA4\xE9\xA4\xCA\xA4\xA4\xC0\xB5\xB5\xAC\xC9\xBD\xB8\xBD\xA4\xC7\xA4\xB9\xA1\xCA^ \xA4\xE4 \$ \xA4\xCF\xC9\xD4\xCD\xD7\xA1\xCB\xA1\xA3\xB0\xEC\xC3\xD7\xA4\xB7\xA4\xCA\xA4\xA4\xBE\xEC\xB9\xE7\xA1\xA2\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xCF 404 \xA4\xF2\xCA\xD6\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3{xflag} \xA4\xCF\xB8\xC0\xB8\xEC\xA4\xC8\xBE\xCA\xCE\xAC\xB2\xC4\xC7\xBD\xA4\xCA\xA5\xDA\xA1\xBC\xA5\xB8\xC8\xD6\xB9\xE6 {xpage} \xA4\xCE\xC4\xBE\xB8\xE5\xA4\xCE\xCA\xB8\xBB\xFA\xA4\xC7\xA4\xB9: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... \xBF\xF4\xBB\xFA\xA4\xE4\xA1\xD6-\xA1\xD7\xA4\xCF\xB4\xDE\xA4\xDF\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xCA\xA4\xBD\xA4\xB3\xA4\xC7\xBD\xAA\xA4\xEF\xA4\xEA\xA4\xDE\xA4\xB9\xA1\xCB\xA1\xA3<br>{xflag} \xA4\xCE\xA4\xCA\xA4\xA4\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xE2\xC4\xCC\xB2\xE1\xA4\xB9\xA4\xEB\xC9\xAC\xCD\xD7\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xB9\xA1\xA3\xA5\xD1\xA5\xBF\xA1\xBC\xA5\xF3\xA4\xCE\xCB\xF6\xC8\xF8\xA4\xCB ? \xA4\xF2\xC9\xD5\xA4\xB1\xA4\xEB\xA4\xAB\xA1\xA2\xB6\xF5\xA4\xCE\xC1\xAA\xC2\xF2\xBB\xE8\xA4\xF2\xC4\xC9\xB2\xC3\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3<br><b>\xB6\xF5</b> - \xA1\xD6=\xA1\xD7\xA4\xF2\xB4\xDE\xA4\xDE\xA4\xCA\xA4\xA4\xC7\xA4\xB0\xD5\xA4\xCE\xC3\xCD\xA1\xA3<br><b>^\$</b> - {xflag} \xA4\xF2\xBB\xC8\xA4\xEF\xA4\xBA\xA1\xA2\xA4\xBD\xA4\xEC\xA4\xCE\xA4\xCA\xA4\xA4\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xCE\xA4\xDF\xA1\xA3<br>\xCE\xE3:<br>[a-z]? - 1\xCA\xB8\xBB\xFA\xA1\xA2\xA4\xDE\xA4\xBF\xA4\xCF\xA4\xCA\xA4\xB7<br>[tp]? - \xA1\xD6t\xA1\xD7\xA4\xAB\xA1\xD6p\xA1\xD7\xA1\xA2\xA4\xDE\xA4\xBF\xA4\xCF\xA4\xCA\xA4\xB7<br>(print|pdf)? - \xCE\xF3\xB5\xF3\xA4\xB7\xA4\xBF\xC3\xB1\xB8\xEC\xA4\xCE\xA4\xA4\xA4\xBA\xA4\xEC\xA4\xAB\xA1\xA2\xA4\xDE\xA4\xBF\xA4\xCF\xA4\xCA\xA4\xB7", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2061
 "Allowed {xcat} values" => "\xB5\xF6\xB2\xC4\xA4\xB5\xA4\xEC\xA4\xEB {xcat} \xA4\xCE\xC3\xCD", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2061
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "URL \xA4\xCE {xcat} \xA4\xCE\xC9\xF4\xCA\xAC\xA4\xAC\xC1\xB4\xC2\xCE\xA4\xC8\xA4\xB7\xA4\xC6\xB0\xEC\xC3\xD7\xA4\xB7\xA4\xCA\xA4\xB1\xA4\xEC\xA4\xD0\xA4\xCA\xA4\xE9\xA4\xCA\xA4\xA4\xC0\xB5\xB5\xAC\xC9\xBD\xB8\xBD\xA4\xC7\xA4\xB9\xA1\xCA^ \xA4\xE4 \$ \xA4\xCF\xC9\xD4\xCD\xD7\xA1\xCB\xA1\xA3\xB0\xEC\xC3\xD7\xA4\xB7\xA4\xCA\xA4\xA4\xBE\xEC\xB9\xE7\xA1\xA2\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xCF 404 \xA4\xF2\xCA\xD6\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3{xcat} \xA4\xCF\xBA\xC7\xBD\xE9\xA4\xCE\xA5\xC7\xA5\xA3\xA5\xEC\xA5\xAF\xA5\xC8\xA5\xEA\xA4\xC7\xBA\xC7\xBD\xE9\xA4\xCE\xA1\xD6-\xA1\xD7\xA4\xE8\xA4\xEA\xB8\xE5\xA4\xED\xA4\xCE\xA4\xB9\xA4\xD9\xA4\xC6\xA4\xC7\xA4\xB9: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... \xA1\xD6/\xA1\xD7\xB0\xCA\xB3\xB0\xA4\xCF\xB2\xBF\xA4\xC7\xA4\xE2\xB4\xDE\xA4\xE1\xA4\xE9\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3<br>{xcat} \xA4\xCE\xA4\xCA\xA4\xA4\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xE2\xC4\xCC\xB2\xE1\xA4\xB9\xA4\xEB\xC9\xAC\xCD\xD7\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xB9\xA1\xA3\xA5\xD1\xA5\xBF\xA1\xBC\xA5\xF3\xA4\xCE\xCB\xF6\xC8\xF8\xA4\xCB ? \xA4\xF2\xC9\xD5\xA4\xB1\xA4\xEB\xA4\xAB\xA1\xA2\xB6\xF5\xA4\xCE\xC1\xAA\xC2\xF2\xBB\xE8\xA4\xF2\xC4\xC9\xB2\xC3\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3<br><b>\xB6\xF5</b> - \xA1\xD6=\xA1\xD7\xA4\xF2\xB4\xDE\xA4\xDE\xA4\xCA\xA4\xA4\xC7\xA4\xB0\xD5\xA4\xCE\xC3\xCD\xA1\xA3<br><b>^\$</b> - {xcat} \xA4\xF2\xBB\xC8\xA4\xEF\xA4\xBA\xA1\xA2\xA4\xBD\xA4\xEC\xA4\xCE\xA4\xCA\xA4\xA4\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xCE\xA4\xDF\xA1\xA3<br>\xCE\xE3:<br>[a-z0-9-]* - \xBE\xAE\xCA\xB8\xBB\xFA\xA1\xA2\xBF\xF4\xBB\xFA\xA1\xA2\xA5\xC0\xA5\xC3\xA5\xB7\xA5\xE5\xA1\xA2\xA4\xDE\xA4\xBF\xA4\xCF\xA4\xCA\xA4\xB7<br>([0-9]+)? - \xBF\xF4\xC3\xCD\xA1\xA2\xA4\xDE\xA4\xBF\xA4\xCF\xA4\xCA\xA4\xB7<br>(bioplyn|kompost)? - \xCE\xF3\xB5\xF3\xA4\xB7\xA4\xBF\xC3\xB1\xB8\xEC\xA4\xCE\xA4\xA4\xA4\xBA\xA4\xEC\xA4\xAB\xA1\xA2\xA4\xDE\xA4\xBF\xA4\xCF\xA4\xCA\xA4\xB7", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2062
 "Check the page path" => "\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xCE\xA5\xD1\xA5\xB9\xA4\xF2\xB3\xCE\xC7\xA7", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2062
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "\xA5\xD1\xA5\xB9\xA4\xCE\xA4\xA4\xA4\xBA\xA4\xEC\xA4\xAB\xA4\xCE\xC9\xF4\xCA\xAC\xA1\xCA{xseo1}, {xseo2}, ...\xA1\xCB\xA4\xAC\xB8\xF8\xB3\xAB\xBA\xD1\xA4\xDF\xA4\xCE\xB9\xE0\xCC\xDC\xA4\xC7\xA4\xCA\xA4\xA4\xBE\xEC\xB9\xE7\xA4\xCB 404 \xA4\xF2\xCA\xD6\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3\xA4\xB3\xA4\xEC\xA4\xCB\xA4\xE8\xA4\xEA /cz/nonsense/about-us \xA4\xC7 about-us \xA5\xDA\xA1\xBC\xA5\xB8\xA4\xAC\xC9\xBD\xBC\xA8\xA4\xB5\xA4\xEC\xA4\xEB\xA4\xB3\xA4\xC8\xA4\xCF\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3\xA1\xD6\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xAC\xB8\xAB\xA4\xC4\xA4\xAB\xA4\xE9\xA4\xCA\xA4\xA4\xBE\xEC\xB9\xE7\xA1\xD7\xA4\xAC\xA1\xD6\xB2\xBF\xA4\xE2\xA4\xB7\xA4\xCA\xA4\xA4\xA1\xD7\xA4\xCB\xC0\xDF\xC4\xEA\xA4\xB5\xA4\xEC\xA4\xC6\xA4\xA4\xA4\xC6\xA4\xE2 404 \xA4\xF2\xCA\xD6\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-11
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Page not Found (404)" => "\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xAC\xB8\xAB\xA4\xC4\xA4\xAB\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3 (404)", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Do not care" => "\xB2\xBF\xA4\xE2\xA4\xB7\xA4\xCA\xA4\xA4", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Send standard 404 page, when {xid} is empty" => "{xid} \xA4\xAC\xB6\xF5\xA4\xCE\xA4\xC8\xA4\xAD\xC9\xB8\xBD\xE0\xA4\xCE404\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xF2\xC1\xF7\xBF\xAE", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Send code below" => "\xB2\xBC\xB5\xAD\xA4\xCE\xA5\xB3\xA1\xBC\xA5\xC9\xA4\xF2\xC1\xF7\xBF\xAE", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "\xBA\xC7\xBD\xE9\xA4\xCE\xC1\xAA\xC2\xF2\xBB\xE8\xA1\xD6\xB2\xBF\xA4\xE2\xA4\xB7\xA4\xCA\xA4\xA4\xA1\xD7\xA4\xF2\xC1\xAA\xA4\xF3\xA4\xC0\xBE\xEC\xB9\xE7 (\xBD\xBE\xCD\xE8\xA4\xCE\xC6\xB0\xBA\xEE)\xA1\xA2\xCC\xA4\xC0\xDF\xC4\xEA\xA4\xCE {xid} \xA4\xCF\xA5\xB5\xA5\xA4\xA5\xC8\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB\xC6\xE2\xA4\xC7\xBC\xAB\xCA\xAC\xA4\xC7\xA5\xC6\xA5\xB9\xA5\xC8\xA4\xB9\xA4\xEB\xC9\xAC\xCD\xD7\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xB9", // ai 2026-06
 
-// include/slice.class.php, row 2031
+// include/slice.class.php, row 2064
 "HTML code for \"Page not Found\" (404)" => "\xA1\xD6\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xAC\xB8\xAB\xA4\xC4\xA4\xAB\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xD7(404) \xCD\xD1\xA4\xCEHTML\xA5\xB3\xA1\xBC\xA5\xC9", // ai 2026-06
 
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2066
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "\xA4\xCF\xA4\xA4 - \xA4\xB3\xA4\xCE\xA5\xB5\xA5\xA4\xA5\xC8\xA4\xAC\xBB\xC8\xCD\xD1\xA4\xB9\xA4\xEB\xA4\xB9\xA4\xD9\xA4\xC6\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCE\xA5\xD3\xA5\xE5\xA1\xBC\xA4\xCF\xA1\xA2\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xAA\xA4\xE8\xA4\xD3\xC2\xBE\xA4\xCE\xA5\xC6\xA5\xF3\xA5\xD7\xA5\xEC\xA1\xBC\xA5\xC8\xA1\xCA{view:...}\xA1\xA2{view.php?...}\xA1\xCB\xC6\xE2\xA4\xC7\xA4\xCE\xA4\xDF\xC6\xB0\xBA\xEE\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3\xC6\xC8\xBC\xAB\xA4\xCE\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9\xA1\xCAview.php?vid=...\xA1\xA2jsview.php?vid=...\xA1\xCB\xA4\xC7\xA4\xCF\xB2\xBF\xA4\xE2\xC9\xBD\xBC\xA8\xA4\xB5\xA4\xEC\xA4\xBA\xA1\xA2404 \xA4\xF2\xCA\xD6\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3\xA4\xDE\xA4\xBA\xA1\xA2\xA5\xD3\xA5\xE5\xA1\xBC\xA4\xF2\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9\xA4\xC7\xC6\xC9\xA4\xDF\xB9\xFE\xA4\xE0\xA5\xDA\xA1\xBC\xA5\xB8\xA1\xCAAJAX\xA1\xA2\xC3\xD9\xB1\xE4\xC6\xC9\xA4\xDF\xB9\xFE\xA4\xDF\xA1\xA2.shtml \xA5\xDA\xA1\xBC\xA5\xB8\xA4\xCE\xA5\xA4\xA5\xF3\xA5\xAF\xA5\xEB\xA1\xBC\xA5\xC9\xA1\xCB\xA4\xAC\xA4\xCA\xA4\xA4\xA4\xB3\xA4\xC8\xA1\xA2\xA4\xDE\xA4\xBF RSS \xA4\xCA\xA4\xC9\xA4\xCE\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xC9\xA4\xAC\xA5\xD3\xA5\xE5\xA1\xBC\xA4\xC7\xA4\xCA\xA4\xA4\xA4\xB3\xA4\xC8\xA4\xF2\xB3\xCE\xC7\xA7\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3\xB5\xF1\xC8\xDD\xA4\xB5\xA4\xEC\xA4\xBF\xB8\xC6\xA4\xD3\xBD\xD0\xA4\xB7\xA4\xCF\xA1\xD6\xBE\xF5\xC2\xD6\xA5\xC1\xA5\xA7\xA5\xC3\xA5\xAF\xA1\xD7\xA4\xCB\xC9\xBD\xBC\xA8\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-11
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2068
 "Publish in the app store" => "\xA5\xA2\xA5\xD7\xA5\xEA\xA5\xB9\xA5\xC8\xA5\xA2\xA4\xC7\xB8\xF8\xB3\xAB", // ai 2026-10
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2068
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "\xA4\xB3\xA4\xEC\xA4\xCB\xA4\xE8\xA4\xEA\xA1\xA2\xA4\xC9\xA4\xCE AA \xA4\xC7\xA4\xE2\xA4\xB3\xA4\xCE\xA5\xB5\xA5\xA4\xA5\xC8\xA4\xF2\xA1\xA2\xBB\xC8\xCD\xD1\xA4\xB7\xA4\xC6\xA4\xA4\xA4\xEB\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xC8\xA5\xA2\xA5\xE9\xA1\xBC\xA5\xC8\xA1\xCA\xA4\xBD\xA4\xCE\xA5\xC6\xA5\xF3\xA5\xD7\xA5\xEC\xA1\xBC\xA5\xC8\xA1\xA2\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA1\xA2\xA5\xD3\xA5\xE5\xA1\xBC\xA1\xA3\xB9\xE0\xCC\xDC\xA4\xCF\xB4\xDE\xA4\xDF\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xCB\xA4\xC8\xA4\xC8\xA4\xE2\xA4\xCB\xA5\xA4\xA5\xF3\xA5\xB9\xA5\xC8\xA1\xBC\xA5\xEB\xA4\xC7\xA4\xAD\xA4\xDE\xA4\xB9\xA1\xA3\xC2\xBE\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCE\xC4\xEA\xBF\xF4\xA5\xB0\xA5\xEB\xA1\xBC\xA5\xD7\xA4\xE2\xB8\xF8\xB3\xAB\xBA\xD1\xA4\xDF\xA4\xCE\xA5\xB5\xA5\xA4\xA5\xC8\xA4\xCB\xC2\xB0\xA4\xB7\xA4\xC6\xA4\xA4\xA4\xEB\xC9\xAC\xCD\xD7\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2069
 "App description" => "\xA5\xA2\xA5\xD7\xA5\xEA\xA4\xCE\xC0\xE2\xCC\xC0", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2069
 "What the app does, for the list of the app store." => "\xA5\xA2\xA5\xD7\xA5\xEA\xA4\xCE\xB5\xA1\xC7\xBD\xA1\xCA\xA5\xA2\xA5\xD7\xA5\xEA\xA5\xB9\xA5\xC8\xA5\xA2\xA4\xCE\xB0\xEC\xCD\xF7\xCD\xD1\xA1\xCB\xA1\xA3", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2070
 "App version" => "\xA5\xA2\xA5\xD7\xA5\xEA\xA4\xCE\xA5\xD0\xA1\xBC\xA5\xB8\xA5\xE7\xA5\xF3", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2070
 "Like 1.2.0." => "\xCE\xE3: 1.2.0", // ai 2026-10
 
-// include/slice.class.php, row 2039
+// include/slice.class.php, row 2072
 "Published modules" => "\xB8\xF8\xB3\xAB\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB", // ai 2026-10
 
-// include/slice.class.php, row 2048
+// include/slice.class.php, row 2081
 "Page address (URL)" => "\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xCE\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9 (URL)", // ai 2026-11
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2082
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} \xA4\xCF\xBF\xF4\xC3\xCD\xA1\xA2{xflag} \xA4\xCF\xA4\xBD\xA4\xCE\xB8\xE5\xA4\xED\xA4\xCE\xCA\xB8\xBB\xFA\xA1\xA2{xcat} \xA4\xCF\xBA\xC7\xBD\xE9\xA4\xCE\xA1\xD6-\xA1\xD7\xA4\xE8\xA4\xEA\xB8\xE5\xA4\xED\xA4\xCE\xA4\xB9\xA4\xD9\xA4\xC6\xA4\xC7\xA4\xB9\xA1\xA33\xA4\xC4\xA4\xC8\xA4\xE2\xBE\xCA\xCE\xAC\xB2\xC4\xC7\xBD\xA4\xC7\xA4\xB9\xA1\xA3\xA1\xD6\xA5\xA6\xA5\xA7\xA5\xD6\xA5\xB5\xA5\xA4\xA5\xC8\xA4\xCE\xB8\xC0\xB8\xEC\xA1\xD7\xA4\xAC\xC0\xDF\xC4\xEA\xA4\xB5\xA4\xEC\xA4\xC6\xA4\xA4\xA4\xEC\xA4\xD0 {xlang} \xA4\xCF\xBE\xCA\xCE\xAC\xA4\xC7\xA4\xAD\xA4\xDE\xA4\xB9\xA1\xA3<br>\xCE\xE3\xA4\xA8\xA4\xD0 /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 2075
+// include/slice.class.php, row 2108
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "\xA5\xA2\xA5\xD7\xA5\xEA\xA4\xCE\xA5\xD0\xA1\xBC\xA5\xB8\xA5\xE7\xA5\xF3\xA4\xCF\xB1\xD1\xBB\xFA\xA1\xA6\xBF\xF4\xBB\xFA\xA4\xC8 . + - \xA4\xC7 32 \xCA\xB8\xBB\xFA\xB0\xCA\xC6\xE2\xA1\xCA\xCE\xE3: 1.2.0\xA1\xCB\xA1\xA2\xC0\xE2\xCC\xC0\xA4\xCF %1 \xCA\xB8\xBB\xFA\xB0\xCA\xC6\xE2\xA4\xC7\xA4\xB9\xA1\xA3", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8065,13 +8111,16 @@ return [
 // include/slicedit.php, row 381
 "Internal error when changing user role." => "\xCD\xF8\xCD\xD1\xBC\xD4\xA4\xCE\xCC\xF2\xB3\xE4\xCA\xD1\xB9\xB9\xC3\xE6\xA4\xCB\xC6\xE2\xC9\xF4\xA5\xA8\xA5\xE9\xA1\xBC\xA4\xAC\xC8\xAF\xC0\xB8\xA4\xB7\xA4\xDE\xA4\xB7\xA4\xBF\xA1\xA3", // ai 2026-06
 
-// include/statestore.php, row 1146
+// include/statestore.php, row 571
+"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "",
+
+// include/statestore.php, row 1272
 "Owner ID" => "\xBD\xEA\xCD\xAD\xBC\xD4ID", // ai 2026-06
 
-// include/statestore.php, row 1240
+// include/statestore.php, row 1366
 "No object found" => "\xA5\xAA\xA5\xD6\xA5\xB8\xA5\xA7\xA5\xAF\xA5\xC8\xA4\xAC\xB8\xAB\xC9\xD5\xA4\xAB\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
-// include/statestore.php, row 1514
+// include/statestore.php, row 1663
 "Manage components" => "\xA5\xB3\xA5\xF3\xA5\xDD\xA1\xBC\xA5\xCD\xA5\xF3\xA5\xC8\xA4\xCE\xB4\xC9\xCD\xFD", // ai 2026-06
 
 // include/stringexpand.php, row 98
@@ -8086,111 +8135,111 @@ return [
 // include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Jabber \xA5\xAA\xA5\xF3\xA5\xE9\xA5\xA4\xA5\xF3\xBE\xF5\xC2\xD6\xA5\xA4\xA5\xF3\xA5\xB8\xA5\xB1\xA1\xBC\xA5\xBF", // ai 2026-06
 
-// include/stringexpand.php, row 5609
+// include/stringexpand.php, row 5642
 "save changes" => "\xCA\xD1\xB9\xB9\xA4\xF2\xCA\xDD\xC2\xB8", // ai 2026-06
 
-// include/stringexpand.php, row 5828
+// include/stringexpand.php, row 5861
 "No item ID" => "\xB9\xE0\xCC\xDCID\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
-// include/stringexpand.php, row 5835
+// include/stringexpand.php, row 5868
 "No transformations" => "\xCA\xD1\xB4\xB9\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
-// include/stringexpand.php, row 5849
+// include/stringexpand.php, row 5882
 "No slice for item" => "\xB9\xE0\xCC\xDC\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
-// include/stringexpand.php, row 5850
+// include/stringexpand.php, row 5883
 "No current slice(s)" => "\xB8\xBD\xBA\xDF\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
-// include/stringexpand.php, row 5851
+// include/stringexpand.php, row 5884
 "Item slice is not in list of allowed slices" => "\xB9\xE0\xCC\xDC\xA4\xCE\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xAC\xB5\xF6\xB2\xC4\xA4\xB5\xA4\xEC\xA4\xBF\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCE\xB0\xEC\xCD\xF7\xA4\xCB\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
-// include/stringexpand.php, row 5856
+// include/stringexpand.php, row 5889
 "No permit_anonymous_edit permission for the slice" => "\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCB permit_anonymous_edit \xB5\xF6\xB2\xC4\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
-// include/stringexpand.php, row 6251
+// include/stringexpand.php, row 6284
 "No dictionaries specified for {dictionary}" => "{dictionary} \xA4\xCB\xBC\xAD\xBD\xF1\xA4\xAC\xBB\xD8\xC4\xEA\xA4\xB5\xA4\xEC\xA4\xC6\xA4\xA4\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
-// include/stringexpand.php, row 6381
+// include/stringexpand.php, row 6414
 "No module for dictionary slice" => "\xBC\xAD\xBD\xF1\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCE\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
-// include/stringexpand.php, row 8347
+// include/stringexpand.php, row 8380
 "version" => "\xA5\xD0\xA1\xBC\xA5\xB8\xA5\xE7\xA5\xF3", // ai 2026-06
 
-// include/stringexpand.php, row 8540
+// include/stringexpand.php, row 8573
 "show" => "\xC9\xBD\xBC\xA8", // ai 2026-06
 
-// include/stringexpand.php, row 8541
+// include/stringexpand.php, row 8574
 "hide" => "\xB1\xA3\xA4\xB9", // ai 2026-06
 
-// include/stringexpand.php, row 8542
+// include/stringexpand.php, row 8575
 "loading" => "\xC6\xC9\xA4\xDF\xB9\xFE\xA4\xDF\xC3\xE6", // ai 2026-06
 
-// include/stringexpand.php, row 9705
+// include/stringexpand.php, row 9738
 "E-mail confirmed." => "E-\xA5\xE1\xA1\xBC\xA5\xEB\xA4\xAC\xB3\xCE\xC7\xA7\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xB7\xA4\xBF\xA1\xA3", // ai 2026-06
 
-// include/stringexpand.php, row 9715
+// include/stringexpand.php, row 9748
 "E-mail unsubscribed" => "E-\xA5\xE1\xA1\xBC\xA5\xEB\xA4\xCE\xB9\xD8\xC6\xC9\xA4\xF2\xB2\xF2\xBD\xFC\xA4\xB7\xA4\xDE\xA4\xB7\xA4\xBF", // ai 2026-06
 
-// include/stringexpand.php, row 10466
+// include/stringexpand.php, row 10499
 "Forgot your password? Fill in your email." => "\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xA4\xF2\xA4\xAA\xCB\xBA\xA4\xEC\xA4\xC7\xA4\xB9\xA4\xAB\xA1\xA9E-\xA5\xE1\xA1\xBC\xA5\xEB\xA4\xF2\xC6\xFE\xCE\xCF\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-06
 
-// include/stringexpand.php, row 10468
+// include/stringexpand.php, row 10501
 // src/Central/FindingText.php, row 457
 "e-mail" => "E-\xA5\xE1\xA1\xBC\xA5\xEB", // ai 2026-06
 
-// include/stringexpand.php, row 10486, 10490
+// include/stringexpand.php, row 10519, 10523
 "Unable to find user - please check if it has been misspelled." => "\xCD\xF8\xCD\xD1\xBC\xD4\xA4\xAC\xB8\xAB\xC9\xD5\xA4\xAB\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3\xC4\xD6\xA4\xEA\xA4\xCB\xB4\xD6\xB0\xE3\xA4\xA4\xA4\xAC\xA4\xCA\xA4\xA4\xA4\xAB\xB3\xCE\xC7\xA7\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-06
 
-// include/stringexpand.php, row 10504
+// include/stringexpand.php, row 10537
 "Password link" => "\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xA5\xEA\xA5\xF3\xA5\xAF", // ai 2026-06
 
-// include/stringexpand.php, row 10505
+// include/stringexpand.php, row 10538
 "Password change url parameter" => "\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xCA\xD1\xB9\xB9\xA4\xCEURL\xA5\xD1\xA5\xE9\xA5\xE1\xA1\xBC\xA5\xBF", // ai 2026-06
 
-// include/stringexpand.php, row 10517
+// include/stringexpand.php, row 10550
 "Password change" => "\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xCA\xD1\xB9\xB9", // ai 2026-06
 
-// include/stringexpand.php, row 10518
+// include/stringexpand.php, row 10551
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xA4\xF2\xCA\xD1\xB9\xB9\xA4\xB9\xA4\xEB\xA4\xCB\xA4\xCF\xA1\xA2\xBC\xA1\xA4\xCE\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9\xA4\xCB\xA5\xA2\xA5\xAF\xA5\xBB\xA5\xB9\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4:<br>%1<br>\xCA\xD1\xB9\xB9\xA4\xCF2\xBB\xFE\xB4\xD6\xA4\xCE\xA4\xDF\xB2\xC4\xC7\xBD\xA4\xC7\xA4\xB9\xA1\xA3\xA4\xBD\xA4\xCE\xB8\xE5\xA4\xCF\xA5\xAD\xA1\xBC\xA4\xCE\xCD\xAD\xB8\xFA\xB4\xFC\xB8\xC2\xA4\xAC\xC0\xDA\xA4\xEC\xA4\xEB\xA4\xBF\xA4\xE1\xA1\xA2\xBF\xB7\xA4\xB7\xA4\xA4\xA5\xAD\xA1\xBC\xA4\xF2\xC0\xC1\xB5\xE1\xA4\xB9\xA4\xEB\xC9\xAC\xCD\xD7\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-06
 
-// include/stringexpand.php, row 10527
+// include/stringexpand.php, row 10560
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xCA\xD1\xB9\xB9\xCD\xD1\xA4\xCE\xA5\xAD\xA1\xBC\xA4\xF2\xB5\xAD\xBA\xDC\xA4\xB7\xA4\xBFE-\xA5\xE1\xA1\xBC\xA5\xEB\xA4\xF2\xBC\xA1\xA4\xCE\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9\xA4\xCB\xC1\xF7\xBF\xAE\xA4\xB7\xA4\xDE\xA4\xB7\xA4\xBF: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10538, 10567
+// include/stringexpand.php, row 10571, 10600
 "Bad or expired key." => "\xA5\xAD\xA1\xBC\xA4\xAC\xC9\xD4\xC0\xB5\xA4\xAB\xB4\xFC\xB8\xC2\xC0\xDA\xA4\xEC\xA4\xC7\xA4\xB9\xA1\xA3", // ai 2026-06
 
-// include/stringexpand.php, row 10543
+// include/stringexpand.php, row 10576
 "Fill in the new password" => "\xBF\xB7\xA4\xB7\xA4\xA4\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xA4\xF2\xC6\xFE\xCE\xCF\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4", // ai 2026-06
 
-// include/stringexpand.php, row 10545
+// include/stringexpand.php, row 10578
 "New password" => "\xBF\xB7\xA4\xB7\xA4\xA4\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9", // ai 2026-06
 
-// include/stringexpand.php, row 10546
+// include/stringexpand.php, row 10579
 "Retype New Password" => "\xBF\xB7\xA4\xB7\xA4\xA4\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xA4\xF2\xB7\xAB\xA4\xEA\xCA\xD6\xA4\xB9", // ai 2026-06
 
-// include/stringexpand.php, row 10570
+// include/stringexpand.php, row 10603
 "Passwords do not match - please try again." => "\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xA4\xAC\xB0\xEC\xC3\xD7\xA4\xB7\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3\xA4\xE2\xA4\xA6\xB0\xEC\xC5\xD9\xA4\xAA\xBB\xEE\xA4\xB7\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-06
 
-// include/stringexpand.php, row 10573
+// include/stringexpand.php, row 10606
 "The password must be at least 6 characters long." => "\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xA4\xCF6\xCA\xB8\xBB\xFA\xB0\xCA\xBE\xE5\xA4\xCB\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-06
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10612
 "Password changed." => "\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xA4\xF2\xCA\xD1\xB9\xB9\xA4\xB7\xA4\xDE\xA4\xB7\xA4\xBF\xA1\xA3", // ai 2026-06
 
-// include/stringexpand.php, row 10581
+// include/stringexpand.php, row 10614
 "An error occurred during password change - please contact: %1." => "\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xCA\xD1\xB9\xB9\xC3\xE6\xA4\xCB\xA5\xA8\xA5\xE9\xA1\xBC\xA4\xAC\xC8\xAF\xC0\xB8\xA4\xB7\xA4\xDE\xA4\xB7\xA4\xBF\xA1\xA3%1 \xA4\xDE\xA4\xC7\xA4\xB4\xCF\xA2\xCD\xED\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-06
 
-// include/stringexpand.php, row 11744, 11767
+// include/stringexpand.php, row 11777, 11800
 "Are you sure you want to permanently DELETE this record?" => "\xA4\xB3\xA4\xCE\xA5\xEC\xA5\xB3\xA1\xBC\xA5\xC9\xA4\xF2\xB4\xB0\xC1\xB4\xA4\xCB\xBA\xEF\xBD\xFC\xA4\xB7\xA4\xC6\xA4\xE2\xA4\xE8\xA4\xED\xA4\xB7\xA4\xA4\xA4\xC7\xA4\xB9\xA4\xAB\xA1\xA9", // ai 2026-06
 
-// include/stringexpand.php, row 11750, 11753, 11773, 11776
+// include/stringexpand.php, row 11783, 11786, 11806, 11809
 // src/Widget/RimWidget.php, row 270
 "edit" => "\xCA\xD4\xBD\xB8", // ai 2026-06
 
-// include/stringexpand.php, row 11756, 11779
+// include/stringexpand.php, row 11789, 11812
 "back" => "\xCC\xE1\xA4\xEB", // ai 2026-06
 
-// include/stringexpand.php, row 11759, 11782
+// include/stringexpand.php, row 11792, 11815
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "\xA4\xB3\xA4\xB3\xA4\xCB\xA5\xD5\xA5\xA1\xA5\xA4\xA5\xEB\xA4\xF2\xA5\xC9\xA5\xED\xA5\xC3\xA5\xD7\xA4\xB9\xA4\xEB\xA4\xAB\xA1\xA2\xA5\xAF\xA5\xEA\xA5\xC3\xA5\xAF\xA4\xB7\xA4\xC6\xA5\xA2\xA5\xC3\xA5\xD7\xA5\xED\xA1\xBC\xA5\xC9", // ai 2026-06
 
@@ -8425,55 +8474,55 @@ return [
 // include/view.class.php, row 452
 "Jump to view:" => "\xA5\xD3\xA5\xE5\xA1\xBC\xA4\xD8\xB0\xDC\xC6\xB0:", // ai 2026-06
 
-// include/widget.class.php, row 179
+// include/widget.class.php, row 182
 "id" => "",
 
-// include/widget.class.php, row 180
+// include/widget.class.php, row 183
 // src/Central/FindingText.php, row 474
 // src/Widget/BranchingMarkup.php, row 37
 "name" => "\xCC\xBE\xC1\xB0", // ai 2026-06
 
-// include/widget.class.php, row 181
+// include/widget.class.php, row 184
 "type" => "\xB7\xBF", // ai 2026-06
 
-// include/widget.class.php, row 182
+// include/widget.class.php, row 185
 "multi" => "\xCA\xA3\xBF\xF4\xC3\xCD", // ai 2026-06
 
-// include/widget.class.php, row 183
+// include/widget.class.php, row 186
 "persistent" => "",
 
-// include/widget.class.php, row 184
+// include/widget.class.php, row 187
 "validator" => "\xA5\xD0\xA5\xEA\xA5\xC7\xA1\xBC\xA5\xBF", // ai 2026-06
 
-// include/widget.class.php, row 185
+// include/widget.class.php, row 188
 "required" => "\xC9\xAC\xCD\xD7", // ai 2026-06
 
-// include/widget.class.php, row 186
+// include/widget.class.php, row 189
 "input_help" => "",
 
-// include/widget.class.php, row 187
+// include/widget.class.php, row 190
 "input_morehlp" => "",
 
-// include/widget.class.php, row 188
+// include/widget.class.php, row 191
 "example" => "\xCE\xE3", // ai 2026-06
 
-// include/widget.class.php, row 189
+// include/widget.class.php, row 192
 "show_content_type_switch" => "",
 
-// include/widget.class.php, row 190
+// include/widget.class.php, row 193
 "content_type_switch_default" => "",
 
-// include/widget.class.php, row 191
+// include/widget.class.php, row 194
 "perm" => "",
 
-// include/widget.class.php, row 192
+// include/widget.class.php, row 195
 "const_arr" => "",
 
-// include/widget.class.php, row 193
+// include/widget.class.php, row 196
 // src/Optimize/CheckTrustedProxies.php, row 69
 "default" => "\xBE\xCA\xCE\xAC\xC3\xCD", // ai 2026-06
 
-// include/widget.class.php, row 477
+// include/widget.class.php, row 482
 "Not filled (%1)" => "\xCC\xA4\xC6\xFE\xCE\xCF (%1)", // ai 2026-06
 
 // misc/datovka/datovka.php, row 154
@@ -9874,10 +9923,82 @@ return [
 // src/Central/TransferText.php, row 166
 "item %1" => "\xB9\xE0\xCC\xDC %1", // ai 2026-10
 
-// src/Credential/Store.php, row 54
+// src/Credential/KeyPage.php, row 62
+"The key of %1 is removed" => "",
+
+// src/Credential/KeyPage.php, row 81
+"Enter all its keys together" => "",
+
+// src/Credential/KeyPage.php, row 82
+"The date of expiry is not YYYY-MM-DD" => "",
+
+// src/Credential/KeyPage.php, row 86
+"The key of %1 is stored" => "",
+
+// src/Credential/KeyPage.php, row 123
+"The stored key can not be read - enter it again" => "",
+
+// src/Credential/KeyPage.php, row 129
+"Not set here - the key of the website can not be read, so the service fails" => "",
+
+// src/Credential/KeyPage.php, row 130
+"Not set here - the key of the website is used" => "",
+
+// src/Credential/KeyPage.php, row 131
+"Not set here - the key of the server is used" => "",
+
+// src/Credential/KeyPage.php, row 132
+"Not set" => "",
+
+// src/Credential/KeyPage.php, row 136
+"Set here" => "",
+
+// src/Credential/KeyPage.php, row 136
+"Set here: %1" => "",
+
+// src/Credential/KeyPage.php, row 137
+"changed %1 by %2" => "",
+
+// src/Credential/KeyPage.php, row 138
+"expires %1" => "",
+
+// src/Credential/Record.php, row 163
+"Keys of services are set on their own page, not in this form" => "",
+
+// src/Credential/Store.php, row 194
+"Set AA_SECRET in config.php first" => "",
+
+// src/Credential/Store.php, row 199
+"A key is text" => "",
+
+// src/Credential/Store.php, row 205
+"A key is at most %1 bytes long" => "",
+
+// src/Credential/Store.php, row 208
+"A key is one line of text - only a JSON key may span more lines" => "",
+
+// src/Credential/Store.php, row 213
+"No key is given" => "",
+
+// src/Credential/Store.php, row 242
+"No key of this service is set here" => "",
+
+// src/Credential/Store.php, row 280
+"The keys of the server are set in its config.php" => "",
+
+// src/Credential/Store.php, row 281
+"The keys can not be set at this level here" => "",
+
+// src/Credential/Store.php, row 282
+"You may not change the keys here" => "",
+
+// src/Credential/Store.php, row 283
+"No service is named" => "",
+
+// src/Credential/Store.php, row 304
 "damaged (a line break or NUL in %1)" => "\xC7\xCB\xC2\xBB\xA1\xCA%1 \xA4\xCB\xB2\xFE\xB9\xD4\xA4\xDE\xA4\xBF\xA4\xCFNUL\xA1\xCB", // ai 2026-10
 
-// src/Credential/Store.php, row 55
+// src/Credential/Store.php, row 305
 "set (%1)" => "\xC0\xDF\xC4\xEA\xBA\xD1\xA4\xDF\xA1\xCA%1\xA1\xCB", // ai 2026-10
 
 // src/Form/ShowConditions.php, row 354
@@ -10122,19 +10243,19 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "\xB5\xF6\xB2\xC4\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3 - \xC7\xA7\xBE\xDA\xA4\xB5\xA4\xEC\xA4\xBF\xCD\xF8\xCD\xD1\xBC\xD4\xA4\xAC\xA4\xA4\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3\xBA\xC6\xA5\xED\xA5\xB0\xA5\xA4\xA5\xF3\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-06
 
 // src/Import/Definition.php, row 106
-// src/Import/DetailConfig.php, row 850
+// src/Import/DetailConfig.php, row 851
 "Key fields" => "\xA5\xAD\xA1\xBC\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9", // ai 2026-10
 
 // src/Import/Definition.php, row 107
-// src/Import/DetailConfig.php, row 856
+// src/Import/DetailConfig.php, row 857
 "Store mode" => "\xCA\xDD\xC2\xB8\xCA\xFD\xCB\xA1", // ai 2026-10
 
 // src/Import/Definition.php, row 108
-// src/Import/DetailConfig.php, row 859
+// src/Import/DetailConfig.php, row 860
 "Validation" => "\xB8\xA1\xBE\xDA", // ai 2026-10
 
 // src/Import/Definition.php, row 109
-// src/Import/DetailConfig.php, row 860
+// src/Import/DetailConfig.php, row 861
 "After a stream" => "\xA5\xB9\xA5\xC8\xA5\xEA\xA1\xBC\xA5\xE0\xBD\xAA\xCE\xBB\xB8\xE5", // ai 2026-10
 
 // src/Import/Definition.php, row 111
@@ -10144,18 +10265,18 @@ return [
 "Mapping edited" => "\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xCE\xBC\xEA\xC6\xB0\xCA\xD4\xBD\xB8", // ai 2026-12
 
 // src/Import/Definition.php, row 113
-// src/Import/DetailConfig.php, row 855
+// src/Import/DetailConfig.php, row 856
 "Key looks in" => "\xA5\xAD\xA1\xBC\xA4\xCE\xB8\xA1\xBA\xF7\xC0\xE8", // ai 2026-12
 
 // src/Import/Definition.php, row 114
 "Item id column" => "\xB9\xE0\xCC\xDC ID \xA4\xCE\xCE\xF3", // ai 2026-12
 
 // src/Import/Definition.php, row 115
-// src/Import/DetailConfig.php, row 857
+// src/Import/DetailConfig.php, row 858
 "Update mode" => "\xB9\xB9\xBF\xB7\xCA\xFD\xCB\xA1", // ai 2026-12
 
 // src/Import/Definition.php, row 116
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 // src/Import/MappingEditor.php, row 912, 929
 "Silently" => "\xA5\xB5\xA5\xA4\xA5\xEC\xA5\xF3\xA5\xC8", // ai 2026-12
 
@@ -10364,7 +10485,7 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "\xA4\xB3\xA4\xCE\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xCE %1 \xB7\xEF\xA4\xCF\xC4\xC9\xB2\xC3\xA4\xE2\xB9\xB9\xBF\xB7\xA4\xE2\xA4\xC7\xA4\xAD\xA4\xDE\xA4\xBB\xA4\xF3: %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/MappingEditor.php, row 592, 922
 "Key" => "\xA5\xAD\xA1\xBC", // ai 2026-10
 
@@ -10597,97 +10718,97 @@ return [
 // src/Import/DetailConfig.php, row 562
 "The source has no settings." => "\xA4\xB3\xA4\xCE\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xCB\xA4\xCF\xC0\xDF\xC4\xEA\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 605
+// src/Import/DetailConfig.php, row 606
 "Access keys" => "API\xA5\xAD\xA1\xBC", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 607
+// src/Import/DetailConfig.php, row 608
 "The source did not say which keys it needs." => "\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xCF\xC9\xAC\xCD\xD7\xA4\xCA\xA5\xAD\xA1\xBC\xA4\xF2\xBC\xA8\xA4\xB7\xA4\xDE\xA4\xBB\xA4\xF3\xA4\xC7\xA4\xB7\xA4\xBF\xA1\xA3", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Widget/Widget.php, row 871
 "Hint" => "\xA5\xD2\xA5\xF3\xA5\xC8", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 620
+// src/Import/DetailConfig.php, row 621
 "Key is set" => "\xA5\xAD\xA1\xBC\xC0\xDF\xC4\xEA\xBA\xD1\xA4\xDF", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 621
+// src/Import/DetailConfig.php, row 622
 "Key is damaged" => "\xA5\xAD\xA1\xBC\xA4\xAC\xC7\xCB\xC2\xBB", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 622
+// src/Import/DetailConfig.php, row 623
 "Key is missing" => "\xA5\xAD\xA1\xBC\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 628
+// src/Import/DetailConfig.php, row 629
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "\xA5\xAD\xA1\xBC\xA4\xCF\xA5\xB5\xA1\xBC\xA5\xD0\xA1\xBC\xB4\xC9\xCD\xFD\xBC\xD4\xA4\xAC config.php \xA4\xC7\xC0\xDF\xC4\xEA\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3\xA4\xB3\xA4\xB3\xA4\xC7\xA4\xCF\xC0\xDF\xC4\xEA\xA4\xB7\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3\xA5\xAD\xA1\xBC\xA4\xAC\xA4\xCA\xA4\xA4\xA4\xC8\xA1\xA2\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xCF\xA5\xAD\xA1\xBC\xA4\xAC\xC9\xAC\xCD\xD7\xA4\xCA\xBB\xFE\xC5\xC0\xA4\xC7\xBC\xBA\xC7\xD4\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3\xC7\xCB\xC2\xBB\xA4\xB7\xA4\xBF\xA5\xAD\xA1\xBC\xA4\xCF\xB2\xFE\xB9\xD4\xA4\xF2\xB4\xDE\xA4\xF3\xA4\xC7\xA4\xAA\xA4\xEA\xA1\xA2\xC1\xF7\xBF\xAE\xA4\xB5\xA4\xEC\xA4\xEB\xA4\xB3\xA4\xC8\xA4\xCF\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 650
+// src/Import/DetailConfig.php, row 651
 "define one of %1 in config.php" => "config.php \xA4\xC7 %1 \xA4\xCE\xA4\xA4\xA4\xBA\xA4\xEC\xA4\xAB\xA4\xF2\xC4\xEA\xB5\xC1\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping was edited by hand." => "\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xCF\xBC\xEA\xC6\xB0\xA4\xC7\xCA\xD4\xBD\xB8\xA4\xB5\xA4\xEC\xA4\xC6\xA4\xA4\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping is as the source gives it." => "\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xCF\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xCE\xC4\xF3\xB6\xA1\xA4\xB9\xA4\xEB\xA4\xC8\xA4\xAA\xA4\xEA\xA4\xC7\xA4\xB9\xA1\xA3", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 690
+// src/Import/DetailConfig.php, row 691
 "The mapping was edited by hand, so new settings of the source no longer change it." => "\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xCF\xBC\xEA\xC6\xB0\xA4\xC7\xCA\xD4\xBD\xB8\xA4\xB5\xA4\xEC\xA4\xBF\xA4\xBF\xA4\xE1\xA1\xA2\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xCE\xBF\xB7\xA4\xB7\xA4\xA4\xC0\xDF\xC4\xEA\xA4\xCB\xA4\xE8\xA4\xC3\xA4\xC6\xA4\xCF\xA4\xE2\xA4\xA6\xCA\xD1\xB9\xB9\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 691
+// src/Import/DetailConfig.php, row 692
 "The mapping is as the source gives it for the stored settings." => "\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xCF\xA1\xA2\xCA\xDD\xC2\xB8\xBA\xD1\xA4\xDF\xA4\xCE\xC0\xDF\xC4\xEA\xA4\xCB\xC2\xD0\xA4\xB7\xA4\xC6\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xAC\xC4\xF3\xB6\xA1\xA4\xB9\xA4\xEB\xA4\xC8\xA4\xAA\xA4\xEA\xA4\xC7\xA4\xB9\xA1\xA3", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 704
+// src/Import/DetailConfig.php, row 705
 "Columns of the source" => "\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xCE\xCE\xF3", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 705, 715, 725
+// src/Import/DetailConfig.php, row 706, 716, 726
 "What the import fills the fields of the slice with" => "\xA5\xA4\xA5\xF3\xA5\xDD\xA1\xBC\xA5\xC8\xA4\xAC\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCE\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9\xA4\xF2\xB2\xBF\xA4\xC7\xCB\xE4\xA4\xE1\xA4\xEB\xA4\xAB", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it and set it again." => "\xA5\xA4\xA5\xF3\xA5\xDD\xA1\xBC\xA5\xC8\xA4\xCE\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xF2\xC6\xC9\xA4\xDF\xBC\xE8\xA4\xEC\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3\xA5\xEA\xA5\xBB\xA5\xC3\xA5\xC8\xA4\xB7\xA4\xC6\xA1\xA2\xA4\xE2\xA4\xA6\xB0\xEC\xC5\xD9\xC0\xDF\xC4\xEA\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it from the source." => "\xA5\xA4\xA5\xF3\xA5\xDD\xA1\xBC\xA5\xC8\xA4\xCE\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xF2\xC6\xC9\xA4\xDF\xBC\xE8\xA4\xEC\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xAB\xA4\xE9\xA5\xEA\xA5\xBB\xA5\xC3\xA5\xC8\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 720
+// src/Import/DetailConfig.php, row 721
 // src/Import/MappingEditor.php, row 638
 "Reset mapping from the source" => "\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xF2\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xAB\xA4\xE9\xA5\xEA\xA5\xBB\xA5\xC3\xA5\xC8", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xF2\xA5\xEA\xA5\xBB\xA5\xC3\xA5\xC8\xA4\xB7\xA4\xDE\xA4\xB9\xA4\xAB\xA1\xA9\xC6\xC9\xA4\xDF\xBC\xE8\xA4\xEC\xA4\xCA\xA4\xA4\xA4\xBF\xA4\xE1\xB6\xF5\xA4\xCE\xBE\xF5\xC2\xD6\xA4\xAB\xA4\xE9\xBB\xCF\xA4\xDE\xA4\xEA\xA1\xA2\xA4\xB3\xA4\xCE\xA5\xBF\xA5\xD6\xA4\xC7\xBA\xC6\xC5\xD9\xC0\xDF\xC4\xEA\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping" => "\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xF2\xA5\xEA\xA5\xBB\xA5\xC3\xA5\xC8", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 731
+// src/Import/DetailConfig.php, row 732
 "Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xAB\xA4\xE9\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xF2\xA5\xEA\xA5\xBB\xA5\xC3\xA5\xC8\xA4\xB7\xA4\xDE\xA4\xB9\xA4\xAB\xA1\xA9\xA4\xB3\xA4\xCE\xA5\xBF\xA5\xD6\xA4\xC7\xC0\xDF\xC4\xEA\xA4\xB7\xA4\xBF\xA4\xB9\xA4\xD9\xA4\xC6\xA1\xCA\xB9\xD4\xA1\xA2\xA5\xAD\xA1\xBC\xA1\xA2\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCB\xB4\xFB\xA4\xCB\xA4\xA2\xA4\xEB\xB9\xE0\xCC\xDC\xA4\xCE\xB0\xB7\xA4\xA4\xA1\xA2\xA5\xD5\xA5\xA3\xA5\xEB\xA5\xBF\xA1\xBC\xA1\xA2\xA5\xC1\xA5\xA7\xA5\xC3\xA5\xAF\xA1\xCB\xA4\xAC\xA1\xA2\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xCE\xC4\xF3\xB6\xA1\xA4\xB9\xA4\xEB\xC6\xE2\xCD\xC6\xA4\xC7\xC3\xD6\xA4\xAD\xB4\xB9\xA4\xA8\xA4\xE9\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 737
+// src/Import/DetailConfig.php, row 738
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "\xA1\xD6\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xAB\xA4\xE9\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xF2\xA5\xEA\xA5\xBB\xA5\xC3\xA5\xC8\xA1\xD7\xA4\xCF\xA1\xA2\xA4\xB3\xA4\xCE\xA5\xBF\xA5\xD6\xA4\xC7\xC0\xDF\xC4\xEA\xA4\xB7\xA4\xBF\xA4\xB9\xA4\xD9\xA4\xC6\xA1\xCA\xB9\xD4\xA1\xA2\xA5\xAD\xA1\xBC\xA1\xA2\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCB\xB4\xFB\xA4\xCB\xA4\xA2\xA4\xEB\xB9\xE0\xCC\xDC\xA4\xCE\xB0\xB7\xA4\xA4\xA1\xA2\xA5\xD5\xA5\xA3\xA5\xEB\xA5\xBF\xA1\xBC\xA1\xA2\xA5\xC1\xA5\xA7\xA5\xC3\xA5\xAF\xA1\xCB\xA4\xF2\xA1\xA2\xCA\xDD\xC2\xB8\xBA\xD1\xA4\xDF\xA4\xCE\xC0\xDF\xC4\xEA\xA4\xCB\xC2\xD0\xA4\xB7\xA4\xC6\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xAC\xC4\xF3\xB6\xA1\xA4\xB9\xA4\xEB\xC6\xE2\xCD\xC6\xA4\xC7\xC3\xD6\xA4\xAD\xB4\xB9\xA4\xA8\xA4\xDE\xA4\xB9\xA1\xA3\xBF\xB7\xA4\xB7\xA4\xA4\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xCE\xB8\xE5\xA1\xA2\xBC\xA1\xB2\xF3\xA4\xCE\xBC\xC2\xB9\xD4\xA4\xC7\xA4\xCF\xA5\xBD\xA1\xBC\xA5\xB9\xC1\xB4\xC2\xCE\xA4\xF2\xBA\xC6\xC5\xD9\xC6\xC9\xA4\xDF\xB9\xFE\xA4\xDF\xA4\xDE\xA4\xB9\xA1\xA3\xBC\xC2\xB9\xD4\xA4\xAC\xB3\xAB\xA4\xA4\xA4\xC6\xA4\xA4\xA4\xEB\xB4\xD6\xA1\xA2\xA5\xA8\xA5\xE9\xA1\xBC\xA4\xC7\xC4\xE4\xBB\xDF\xA4\xB7\xA4\xC6\xA4\xA4\xA4\xEB\xB4\xD6\xA1\xA2\xA4\xDE\xA4\xBF\xA4\xCF\xBD\xAA\xCE\xBB\xBD\xE8\xCD\xFD\xC3\xE6\xA4\xCF\xA1\xA2\xCA\xDD\xC2\xB8\xA4\xE2\xA5\xEA\xA5\xBB\xA5\xC3\xA5\xC8\xA4\xE2\xA4\xC7\xA4\xAD\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 738
+// src/Import/DetailConfig.php, row 739
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "\xA1\xD6\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xAB\xA4\xE9\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xF2\xA5\xEA\xA5\xBB\xA5\xC3\xA5\xC8\xA1\xD7\xA4\xCF\xA1\xA2\xA4\xB3\xA4\xCE\xA5\xBF\xA5\xD6\xA4\xC7\xC0\xDF\xC4\xEA\xA4\xB7\xA4\xBF\xA4\xB9\xA4\xD9\xA4\xC6\xA1\xCA\xB9\xD4\xA1\xA2\xA5\xAD\xA1\xBC\xA1\xA2\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xCB\xB4\xFB\xA4\xCB\xA4\xA2\xA4\xEB\xB9\xE0\xCC\xDC\xA4\xCE\xB0\xB7\xA4\xA4\xA1\xA2\xA5\xD5\xA5\xA3\xA5\xEB\xA5\xBF\xA1\xBC\xA1\xA2\xA5\xC1\xA5\xA7\xA5\xC3\xA5\xAF\xA1\xCB\xA4\xF2\xA1\xA2\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xAC\xC4\xF3\xB6\xA1\xA4\xB9\xA4\xEB\xC6\xE2\xCD\xC6\xA4\xC7\xC3\xD6\xA4\xAD\xB4\xB9\xA4\xA8\xA4\xDE\xA4\xB9\xA1\xA3\xBF\xB7\xA4\xB7\xA4\xA4\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xCE\xB8\xE5\xA1\xA2\xBC\xA1\xB2\xF3\xA4\xCE\xBC\xC2\xB9\xD4\xA4\xC7\xA4\xCF\xA5\xBD\xA1\xBC\xA5\xB9\xC1\xB4\xC2\xCE\xA4\xF2\xBA\xC6\xC5\xD9\xC6\xC9\xA4\xDF\xB9\xFE\xA4\xDF\xA4\xDE\xA4\xB9\xA1\xA3\xBC\xC2\xB9\xD4\xA4\xAC\xB3\xAB\xA4\xA4\xA4\xC6\xA4\xA4\xA4\xEB\xB4\xD6\xA1\xA2\xA5\xA8\xA5\xE9\xA1\xBC\xA4\xC7\xC4\xE4\xBB\xDF\xA4\xB7\xA4\xC6\xA4\xA4\xA4\xEB\xB4\xD6\xA1\xA2\xA4\xDE\xA4\xBF\xA4\xCF\xBD\xAA\xCE\xBB\xBD\xE8\xCD\xFD\xC3\xE6\xA4\xCF\xA1\xA2\xCA\xDD\xC2\xB8\xA4\xE2\xA5\xEA\xA5\xBB\xA5\xC3\xA5\xC8\xA4\xE2\xA4\xC7\xA4\xAD\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 815
+// src/Import/DetailConfig.php, row 816
 "as the source says" => "\xA5\xBD\xA1\xBC\xA5\xB9\xA4\xCE\xBB\xD8\xC4\xEA\xA4\xC9\xA4\xAA\xA4\xEA", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 825
+// src/Import/DetailConfig.php, row 826
 "The mapping has no rows." => "\xA5\xDE\xA5\xC3\xA5\xD4\xA5\xF3\xA5\xB0\xA4\xCB\xB9\xD4\xA4\xAC\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3\xA1\xA3", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Target" => "\xC2\xD0\xBE\xDD", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Transformation" => "\xCA\xD1\xB4\xB9", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 838
+// src/Import/DetailConfig.php, row 839
 // src/Import/MappingEditor.php, row 840
 "the field the job parameter names" => "\xA5\xB8\xA5\xE7\xA5\xD6\xA4\xCE\xA5\xD1\xA5\xE9\xA5\xE1\xA1\xBC\xA5\xBF\xA1\xBC\xA4\xAC\xBB\xD8\xC4\xEA\xA4\xB9\xA4\xEB\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 851
+// src/Import/DetailConfig.php, row 852
 "None - the item id in the column %1" => "\xA4\xCA\xA4\xB7 - \xCE\xF3 %1 \xA4\xCE\xB9\xE0\xCC\xDC ID", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 852
+// src/Import/DetailConfig.php, row 853
 "None - every row is added as a new item" => "\xA4\xCA\xA4\xB7 - \xA4\xB9\xA4\xD9\xA4\xC6\xA4\xCE\xB9\xD4\xA4\xF2\xBF\xB7\xA4\xB7\xA4\xA4\xB9\xE0\xCC\xDC\xA4\xC8\xA4\xB7\xA4\xC6\xC4\xC9\xB2\xC3", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "Yes - no feeding, no notifications, the date of the last edit kept" => "\xA4\xCF\xA4\xA4 - \xA5\xD5\xA5\xA3\xA1\xBC\xA5\xC9\xA4\xCA\xA4\xB7\xA1\xA2\xC4\xCC\xC3\xCE\xA4\xCA\xA4\xB7\xA1\xA2\xBA\xC7\xBD\xAA\xCA\xD4\xBD\xB8\xC6\xFC\xA4\xF2\xB0\xDD\xBB\xFD", // ai 2026-12
 
 // src/Import/DetailPage.php, row 491
@@ -12598,6 +12719,7 @@ return [
 "The data box cannot be written to %1, a column of the item table" => "\xA5\xC7\xA1\xBC\xA5\xBF\xA5\xDC\xA5\xC3\xA5\xAF\xA5\xB9\xA4\xF2 item \xA5\xC6\xA1\xBC\xA5\xD6\xA5\xEB\xA4\xCE\xCE\xF3 %1 \xA4\xCB\xA4\xCF\xBD\xF1\xA4\xAD\xB9\xFE\xA4\xE1\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 86
+// src/Optimize/CheckCredentials.php, row 140
 "Changed" => "\xCA\xD1\xB9\xB9\xA4\xA2\xA4\xEA", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 87
@@ -14063,6 +14185,57 @@ return [
 
 // src/Optimize/CheckCookieReads.php, row 61
 "No installation file reads cookies directly" => "Cookie \xA4\xF2\xC4\xBE\xC0\xDC\xC6\xC9\xA4\xDF\xBC\xE8\xA4\xEB\xA5\xA4\xA5\xF3\xA5\xB9\xA5\xC8\xA1\xBC\xA5\xEB\xB8\xC7\xCD\xAD\xA4\xCE\xA5\xD5\xA5\xA1\xA5\xA4\xA5\xEB\xA4\xCF\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-10
+
+// src/Optimize/CheckCredentials.php, row 30
+"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "",
+
+// src/Optimize/CheckCredentials.php, row 78
+"Removed %1 keys of services stored under a former id of their module." => "",
+
+// src/Optimize/CheckCredentials.php, row 78
+"%1 stay till the keys of their module are entered again." => "",
+
+// src/Optimize/CheckCredentials.php, row 89
+"No key of a service is stored in the database" => "",
+
+// src/Optimize/CheckCredentials.php, row 91
+"Enter the keys again on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"Put the AA_SECRET the keys were stored with back into config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"With a new AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"%1 keys of services lie under a former id of their module" => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"The module got another id, so its service fails." => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"Then Repair removes the old records." => "",
+
+// src/Optimize/CheckCredentials.php, row 102
+"%1 keys of services stored in the database do not open" => "",
+
+// src/Optimize/CheckCredentials.php, row 102
+"AA_SECRET in config.php changed." => "",
+
+// src/Optimize/CheckCredentials.php, row 106
+"%1 keys of services expire within %2 days or have expired" => "",
+
+// src/Optimize/CheckCredentials.php, row 106
+"Get new keys from the service and enter them on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 108
+"%1 keys of services are stored in the database, all of them open" => "",
+
+// src/Optimize/CheckCredentials.php, row 138
+"Service" => "",
 
 // src/Optimize/CheckCron.php, row 24
 "Cron table" => "cron \xA5\xC6\xA1\xBC\xA5\xD6\xA5\xEB", // ai 2026-10

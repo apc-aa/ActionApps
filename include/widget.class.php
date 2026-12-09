@@ -26,6 +26,7 @@
  *
 */
 
+use AA\Util\Seal;
 use AA\Widget\ChbWidget;
 use AA\Widget\CodWidget;
 use AA\Widget\FldWidget;
@@ -34,6 +35,7 @@ use AA\Widget\InfWidget;
 use AA\Widget\MchWidget;
 use AA\Widget\MflWidget;
 use AA\Widget\MseWidget;
+use AA\Widget\SecWidget;
 use AA\Widget\SelWidget;
 use AA\Widget\Widget;
 
@@ -59,8 +61,9 @@ class AA_Property extends AA_Storable
     /** Property name - like: _m('Mark as') */
     public string $name = '';
 
-    /** Property type - text | int | bool | float | readonly | <class_name>
+    /** Property type - text | int | bool | float | readonly | secret | <class_name>
      *  If the type is <class_name>, then it should support getAaValue() method.
+     *  secret - kept sealed, see AA_Object::setSecret()
      */
     public string $type = '';
 
@@ -415,6 +418,8 @@ class AA_Property extends AA_Storable
             $widget = new InfWidget();
         } elseif ($this->type === 'hidden') {
             $widget = new HidWidget();
+        } elseif ($this->isSecret()) {
+            $widget = new SecWidget();
         } elseif ($this->isMulti()) {
             if (empty($values)) {
                 if ($this->type === 'text') {
@@ -511,7 +516,30 @@ class AA_Property extends AA_Storable
     /** isObject function */
     public function isObject(): bool
     {
-        return !in_array($this->type, ['text', 'string', 'int', 'bool', 'float', 'readonly', 'hidden']);
+        return !in_array($this->type, ['text', 'string', 'int', 'bool', 'float', 'readonly', 'hidden', 'secret']);
+    }
+
+    /** a value kept sealed - AA_Object::setSecret(), secret() */
+    public function isSecret(): bool
+    {
+        return $this->type === 'secret';
+    }
+
+    /** The value of a secret property as it may be stored: none, or sealed - AA_Object seals it on save
+     *  @throws \LogicException  more values, a required secret (an empty input keeps the stored one, so
+     *                           no form could require it), or a value in clear: it must never reach the database */
+    public function storedSecret(mixed $value): string
+    {
+        if ($this->isMulti() || $this->required) {
+            throw new \LogicException("The secret property $this->id holds one value and is not required");
+        }
+        if (($value === null) || ($value === '')) {
+            return '';
+        }
+        if (!is_string($value) || !Seal::isSealed($value)) {
+            throw new \LogicException("The secret property $this->id holds no sealed value - set it by AA_Object::setSecret()");
+        }
+        return $value;
     }
 
     /** @return string - table, where the property would be stored */
@@ -519,6 +547,7 @@ class AA_Property extends AA_Storable
     {
         switch ($type) {
             case 'string':
+            case 'secret':
             case 'text':   return 'object_text';
             case 'int':
             case 'bool':   return 'object_integer';
@@ -591,7 +620,7 @@ class AA_Property extends AA_Storable
 
         // Property type - text | int | bool | float | <class_name>
         if (!$this->isObject()) {
-            self::_saveRow($this->id, $value, $this->type, $object_id, $priority);
+            self::_saveRow($this->id, $this->isSecret() ? $this->storedSecret($value) : $value, $this->type, $object_id, $priority);
             return true;
         }
 

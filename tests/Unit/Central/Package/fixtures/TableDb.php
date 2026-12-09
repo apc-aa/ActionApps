@@ -87,6 +87,30 @@ final class TableDb extends DB_PDO
         return self::$tables[$table] ?? [];
     }
 
+    /** Rows of AA_Object::load()'s one statement - a UNION ALL of a SELECT per object_* table, which the
+     *  parser here does not take - read from the tables; null for any other statement. For $answer:
+     *  TableDb::$answer = TableDb::objectLoad(...);
+     *  @return ?list<array{tbl: string, property: mixed, value: mixed, priority: mixed}> */
+    public static function objectLoad(string $sql): ?array
+    {
+        if (!str_contains($sql, ' AS tbl,') || !preg_match("/object_id[`\"]?\\s*=\\s*'([0-9a-f]{32})'/", $sql, $m)) {
+            return null;
+        }
+        $out = [];
+        foreach (['object_text', 'object_integer', 'object_float'] as $table) {
+            if (!str_contains($sql, "'$table' AS tbl")) {
+                continue;
+            }
+            foreach (self::rows($table) as $row) {
+                if ($row['object_id'] === $m[1]) {
+                    $out[] = ['tbl' => $table, 'property' => $row['property'], 'value' => $row['value'], 'priority' => $row['priority']];
+                }
+            }
+        }
+        usort($out, static fn(array $a, array $b): int => [$a['property'], $a['priority']] <=> [$b['property'], $b['priority']]);
+        return $out;
+    }
+
     /** statements that are no SELECT, BEGIN, COMMIT or ROLLBACK */
     public static function writes(): array
     {
@@ -313,6 +337,14 @@ final class TableDb extends DB_PDO
     {
         $this->Record = $this->rows[$this->pos++] ?? [];
         return (bool) $this->Record;
+    }
+
+    /** the first column of the remaining rows, as DB_PDO::fetch_first_column() returns it */
+    public function fetch_first_column(): array
+    {
+        $column    = array_map(static fn(array $row) => reset($row), array_slice($this->rows, $this->pos));
+        $this->pos = count($this->rows);
+        return $column;
     }
 
     public function num_rows(): int

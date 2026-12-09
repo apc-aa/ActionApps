@@ -511,7 +511,6 @@ return [
 // "ALIASES used in views to print field content" => "Sinonimi korišteni u pregledu",
 // "preset \"Search\" in Itme Manager" => "Originalna postavka\"Pretražite",
 // "preset \"Order\" in Itme Manager" => "Originalna postavka\\Redoslijed",
-// "Remove" => "Makni",
 // "you should use a-z, A-Z and 0-9 characters" => "Možete koristiti a-z, A-Z i 0-9 znakove",
 // "it must by 5 - 32 characters long" => "Mora biti dugačka 5-32 znaka",
 // "only 0-9 A-Z a-z . _ and - are allowed" => "Dozvoljeni su samo 0-9 A-Z a-z . _ i - ",
@@ -652,7 +651,7 @@ return [
 "For a new periodic task prefer %1 - they run from the queue too, with no system cron row to keep." => "Za novi periodični zadatak radije koristite %1 – i oni se izvode iz reda, bez retka u sistemskom cronu koji treba održavati.", // ai 2026-10
 
 // admin/aa_cron.php, row 104
-// include/menu.php, row 174
+// include/menu.php, row 175
 // include/menu_util.php, row 80
 "Planned Tasks" => "Planirani zadaci", // ai 2026-06
 
@@ -720,6 +719,7 @@ return [
 // admin/se_import2.php, row 63
 // admin/se_inter_import.php, row 58
 // admin/se_inter_import3.php, row 63
+// admin/se_keys.php, row 74
 // admin/se_profile.php, row 75
 // admin/se_sets.php, row 82
 // admin/se_users.php, row 161
@@ -914,6 +914,7 @@ return [
 
 // admin/aa_security.php, row 206
 // admin/se_csv_import2.php, row 428
+// admin/se_keys.php, row 85
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
 // src/Import/DetailConfig.php, row 527
@@ -1120,7 +1121,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1179
+// include/searchlib.php, row 1185
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "Stranice", // ai 2026-06
 
@@ -1249,9 +1250,9 @@ return [
 // admin/slicedit.php, row 263
 // central/installapp.php, row 1358, 1438, 1473
 // include/itemfunc.php, row 197
-// include/logs.php, row 1232, 1270
+// include/logs.php, row 1234, 1272
 // include/menu.php, row 134
-// include/slice.class.php, row 713
+// include/slice.class.php, row 723
 // include/sliceadd.php, row 56, 81
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
@@ -1278,6 +1279,7 @@ return [
 // central/installapp.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckCkeditorUse.php, row 98
+// src/Optimize/CheckCredentials.php, row 137
 // src/Optimize/CheckObjectFormRefusals.php, row 98
 "Module" => "Modul",
 
@@ -1288,7 +1290,7 @@ return [
 
 // admin/aafinder.php, row 151
 // include/itemfunc.php, row 306
-// include/logs.php, row 369
+// include/logs.php, row 371
 // src/AA_Plannedtask.php, row 204
 "Log" => "Zapisnik", // ai 2026-06
 
@@ -1302,7 +1304,7 @@ return [
 // admin/aafinder.php, row 453, 505
 // admin/itemhistory.php, row 47
 // include/itemfunc.php, row 82, 83, 286, 408
-// include/menu.php, row 164
+// include/menu.php, row 165
 // include/menu_util.php, row 89
 "History" => "Povijest", // ai 2026-06
 
@@ -1337,7 +1339,7 @@ return [
 
 // admin/aafinder.php, row 485, 498
 // include/itemfunc.php, row 195
-// include/menu.php, row 145
+// include/menu.php, row 146
 "Views" => "Pogledi",
 
 // admin/aafinder.php, row 487, 500
@@ -1429,7 +1431,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10471, 10550
+// include/stringexpand.php, row 10504, 10583
 "Send" => "Pošaljite",
 
 // admin/anonym_wizard.php, row 151
@@ -1488,10 +1490,11 @@ return [
 // admin/sliceexp_text.php, row 365
 // include/field.class.php, row 1478, 1482
 // include/form.class.php, row 211
-// include/searchlib.php, row 505
+// include/searchlib.php, row 511
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
+// src/Optimize/CheckCredentials.php, row 139
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
@@ -1603,7 +1606,7 @@ return [
 "Author" => "Autor - autorica",
 
 // admin/discedit.php, row 168
-// include/logs.php, row 912, 1371
+// include/logs.php, row 914, 1373
 "IP Address" => "IP adresa", // ai 2026-06
 
 // admin/discedit.php, row 169
@@ -1633,7 +1636,7 @@ return [
 // include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
-// include/statestore.php, row 1208
+// include/statestore.php, row 1334
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 155
 // src/Util/Notes.php, row 136
@@ -1679,7 +1682,7 @@ return [
 
 // admin/discedit2.php, row 111, 166
 // admin/write_mail.php, row 137, 285
-// include/logs.php, row 1079
+// include/logs.php, row 1081
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "Subjekt",
@@ -1733,10 +1736,10 @@ return [
 // admin/se_filters.php, row 188
 // admin/slicedit.php, row 146, 152
 // include/exporter.class.php, row 511
-// include/menu.php, row 192
+// include/menu.php, row 193
 // include/menu_util.php, row 127
 // src/Central/FindingText.php, row 416
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Module/Poll/Menu.php, row 61
 "Active" => "Aktivan",
 
@@ -1766,7 +1769,7 @@ return [
 
 // admin/fileman.php, row 129
 // include/filedit.php, row 67
-// include/menu.php, row 170
+// include/menu.php, row 171
 "File Manager" => "Upravitelj datoteka", // ai 2026-06
 
 // admin/fileman.php, row 131
@@ -1847,7 +1850,7 @@ return [
 
 // admin/itemstats.php, row 41
 // include/itemfunc.php, row 87, 492
-// include/menu.php, row 165
+// include/menu.php, row 166
 // include/menu_util.php, row 88
 // src/Mailbulk/Gate.php, row 494
 // src/Util/Adminlink.php, row 137
@@ -2062,7 +2065,7 @@ return [
 // admin/se_profile.php, row 125
 // admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 506
+// include/searchlib.php, row 512
 "Descending" => "silazno",
 
 // admin/se_compact.php, row 244
@@ -2096,7 +2099,7 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1219
+// include/logs.php, row 1221
 // include/se_users.php, row 173
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
@@ -2263,7 +2266,7 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1292
+// include/logs.php, row 1294
 // src/Import/UploadPage.php, row 313
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
@@ -2353,7 +2356,7 @@ return [
 // admin/se_csv_import2.php, row 449
 // admin/search_replace.php, row 207
 // include/metabase.class.php, row 1643
-// include/statestore.php, row 1146, 1483
+// include/statestore.php, row 1272, 1632
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 155, 189
 // src/Import/DetailCatalog.php, row 170
@@ -2450,7 +2453,7 @@ return [
 "No such run of this import." => "Takvo izvođenje ovog uvoza ne postoji.", // ai 2026-12
 
 // admin/se_dataimports.php, row 97
-// include/menu.php, row 157
+// include/menu.php, row 158
 // include/menu_util.php, row 97
 // src/Optimize/CheckImports.php, row 36
 "Imports" => "Uvozi", // ai 2026-10
@@ -2482,13 +2485,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Pending" => "Na čekanju",
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Expired" => "Isteklo",
 
 // admin/se_export.php, row 134
@@ -2497,13 +2500,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Holding" => "Na čekanju", // ai 2026-06
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Smeće",
 
@@ -2530,7 +2533,7 @@ return [
 // central/installapp.php, row 832, 1272
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 564
+// include/logs.php, row 566
 // include/se_users.php, row 173
 // src/Isds/Registry/Page.php, row 512
 // src/Optimize/ViewListingColumns.php, row 81
@@ -2552,7 +2555,7 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1181
 // src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "Uvjeti", // ai 2026-06
 
@@ -2563,7 +2566,7 @@ return [
 // admin/se_export.php, row 168
 // admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1183
 "Sort" => "Sortiranje", // ai 2026-06
 
 // admin/se_export.php, row 168
@@ -2766,7 +2769,7 @@ return [
 // admin/se_history.php, row 143, 165, 166
 // admin/um_uedit.php, row 281
 // admin/usershow.php, row 89
-// include/logs.php, row 1273
+// include/logs.php, row 1275
 // include/perm_sql.php, row 385, 444, 486
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
@@ -2867,7 +2870,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 561
-// include/slice.class.php, row 1621
+// include/slice.class.php, row 1654
 "Show History" => "Prikaži povijest", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2887,8 +2890,8 @@ return [
 "Choose a Constant Group or a Slice." => "Izaberite konstantnu grupu ili stranicu",
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
-// include/logs.php, row 644
-// src/Import/DetailConfig.php, row 828
+// include/logs.php, row 646
+// src/Import/DetailConfig.php, row 829
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Postavke",
 
@@ -3018,9 +3021,10 @@ return [
 "Node" => "Čvor", // ai 2026-06
 
 // admin/se_inter_import.php, row 103
+// admin/se_keys.php, row 92
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/DetailPage.php, row 984
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
@@ -3034,7 +3038,7 @@ return [
 "No remote imports into the slice" => "Nema udaljenih uvoza u stranicu", // ai 2026-06
 
 // admin/se_inter_import.php, row 111
-// include/menu.php, row 154
+// include/menu.php, row 155
 "Inter Node Import" => "Uvoz između čvorova", // ai 2026-06
 
 // admin/se_inter_import.php, row 112
@@ -3086,13 +3090,13 @@ return [
 "You do not have permissions to pair the items of this slice with the register of data boxes" => "Nemate dozvolu za uparivanje stavki ove stranice s registrom podatkovnih pretinaca", // ai 2026-11
 
 // admin/se_isds_registry.php, row 66
-// include/menu.php, row 167
+// include/menu.php, row 168
 // src/Isds/SliceRules.php, row 180
 // src/Optimize/CheckIsdsRegistry.php, row 167
 "Data boxes from the register" => "Podatkovni pretinci iz registra", // ai 2026-11
 
 // admin/se_javascript.php, row 68
-// include/menu.php, row 169
+// include/menu.php, row 170
 "Field Triggers" => "Okidači polja",
 
 // admin/se_javascript.php, row 74
@@ -3124,6 +3128,38 @@ return [
 
 // admin/se_javascript.php, row 99
 "Triggers" => "Okidači",
+
+// admin/se_keys.php, row 66
+"You do not have permissions to change the keys of services here" => "",
+
+// admin/se_keys.php, row 82, 86
+// include/menu.php, row 138
+// src/Optimize/CheckCredentials.php, row 25
+"Keys of services" => "",
+
+// admin/se_keys.php, row 87
+"The modules of the website use these keys unless they have their own." => "",
+
+// admin/se_keys.php, row 87
+"Without a key here the key of the website is used, else the key of the server." => "",
+
+// admin/se_keys.php, row 91
+"Used for" => "",
+
+// admin/se_keys.php, row 97
+"Expiry" => "",
+
+// admin/se_keys.php, row 97
+"Only with a new key, if the service says until when it works" => "",
+
+// admin/se_keys.php, row 99
+"Remove" => "Makni",
+
+// admin/se_keys.php, row 99
+"Remove the key set here" => "",
+
+// admin/se_keys.php, row 104
+"The module belongs to more websites, so no key of a website is used for it." => "",
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -3412,7 +3448,7 @@ return [
 // admin/se_profile.php, row 224
 // include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
-// include/widget.class.php, row 664
+// include/widget.class.php, row 693
 // src/Import/MappingEditor.php, row 759
 "HTML" => "",
 
@@ -3513,7 +3549,7 @@ return [
 // admin/se_sets.php, row 152
 // admin/sliceexp_text.php, row 365
 // include/feeding.php, row 471, 528
-// include/statestore.php, row 1146
+// include/statestore.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/AbstractOptimize.php, row 175
 "ID" => "Oznaka",
@@ -3828,9 +3864,9 @@ return [
 
 // admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2062, 2066, 2068
 // include/stringexpand.php, row 1892
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "No" => "Ne",
 
 // admin/se_view.php, row 676
@@ -3876,7 +3912,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1827, 1834
-// include/logs.php, row 1274
+// include/logs.php, row 1276
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Novi",
@@ -3885,7 +3921,7 @@ return [
 "Are you sure you want to delete selected view?" => "Jeste li sigurni da želite obrisati odabrani pogled?", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2066
 "Views only inside pages" => "Pogledi samo unutar web-stranica", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3917,7 +3953,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 833
-// include/slice.class.php, row 800
+// include/slice.class.php, row 817
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Stavke", // ai 2026-06
 
@@ -4101,7 +4137,7 @@ return [
 "Active with antiSPAM tokens" => "Aktivno s antiSPAM tokenima", // ai 2026-06
 
 // admin/slicedit.php, row 147, 153
-// include/menu.php, row 195
+// include/menu.php, row 196
 // include/menu_util.php, row 128
 // src/Central/FindingText.php, row 416
 // src/Module/Poll/Menu.php, row 64
@@ -4494,7 +4530,7 @@ return [
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
-// include/logs.php, row 929
+// include/logs.php, row 931
 // include/menu_util.php, row 75
 // include/se_users.php, row 142
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -4766,7 +4802,7 @@ return [
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 110
-// src/Import/DetailConfig.php, row 861
+// src/Import/DetailConfig.php, row 862
 "Filter" => "Filtar", // ai 2026-06
 
 // admin/write_mail.php, row 203
@@ -4803,7 +4839,7 @@ return [
 "Send this email to other recipients" => "Pošaljite ovu e-poruku drugim primateljima", // ai 2026-11
 
 // admin/write_mail.php, row 275
-// include/logs.php, row 1078
+// include/logs.php, row 1080
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "Primatelji", // ai 2026-06
 
@@ -4884,14 +4920,14 @@ return [
 "App" => "Aplikacija", // ai 2026-10
 
 // central/appstore.php, row 165
-// include/logs.php, row 1220
+// include/logs.php, row 1222
 "Version" => "Verzija", // ai 2026-10
 
 // central/appstore.php, row 165
 // central/installapp.php, row 1358
-// include/menu.php, row 235
+// include/menu.php, row 236
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1711
+// include/slice.class.php, row 1744
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -5032,7 +5068,7 @@ return [
 
 // central/installapp.php, row 452
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1221, 1271
+// include/logs.php, row 1223, 1273
 // src/Import/Definition.php, row 103
 // src/Import/DetailConfig.php, row 342, 399
 // src/Import/DetailPage.php, row 657
@@ -5062,7 +5098,7 @@ return [
 "slices and Alerts" => "stranice i Upozorenja", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1358
+// include/slice.class.php, row 1375
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -5078,7 +5114,7 @@ return [
 "Hold Ctrl to choose more of them." => "Za odabir više njih držite Ctrl.", // ai 2026-10
 
 // central/installapp.php, row 506
-// include/logs.php, row 804, 1306
+// include/logs.php, row 806, 1308
 "Mode" => "Način", // ai 2026-06
 
 // central/installapp.php, row 507
@@ -5381,7 +5417,7 @@ return [
 "keep the value of the app" => "zadržite vrijednost aplikacije", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2062, 2066, 2068
 // include/stringexpand.php, row 1892
 "Yes" => "Da",
 
@@ -5397,7 +5433,7 @@ return [
 "Values that hold for the whole slice, not for single items. Leave a field empty to keep the value of the app; you can change them later in the slice under Setting." => "Vrijednosti koje vrijede za cijelu stranicu, a ne za pojedine stavke. Ostavite polje prazno da zadržite vrijednost aplikacije; kasnije ih možete promijeniti na stranici pod Postavke.", // ai 2026-10
 
 // central/installapp.php, row 1185
-// include/menu.php, row 222
+// include/menu.php, row 223
 // src/Optimize/CheckIsdsAccounts.php, row 102, 262, 331
 // src/Optimize/CheckIsdsConf.php, row 115, 122, 217, 237, 306, 307
 // src/Optimize/CheckRequiredSettings.php, row 71
@@ -5473,7 +5509,7 @@ return [
 
 // central/installapp.php, row 1370
 // central/optimize.php, row 400
-// include/logs.php, row 806
+// include/logs.php, row 808
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 216, 219
@@ -5622,7 +5658,7 @@ return [
 "Allow long table locks" => "Dopustite duga zaključavanja tablica", // ai 2026-11
 
 // central/optimize.php, row 258, 319
-// include/logs.php, row 730
+// include/logs.php, row 732
 // include/menu_util.php, row 50
 // src/Manageraction/Central_GetToken.php, row 55
 // src/Optimize/CheckCentralCredentials.php, row 51
@@ -5639,7 +5675,7 @@ return [
 "Last runs" => "Posljednja izvođenja", // ai 2026-11
 
 // central/optimize.php, row 276
-// include/logs.php, row 805
+// include/logs.php, row 807
 // src/Import/DetailPage.php, row 926
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
@@ -5671,7 +5707,7 @@ return [
 "While this page is open, it runs the steps one right after another. Closed, the run goes on in the task queue of this AA." => "Dok je ovaj zaslon otvoren, izvodi korake jedan za drugim. Kad se zatvori, izvođenje se nastavlja u redu zadataka ovog AA.", // ai 2026-11
 
 // central/optimize.php, row 319
-// include/logs.php, row 1103
+// include/logs.php, row 1105
 // src/Import/DetailPage.php, row 1896
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Poruka", // ai 2026-06
@@ -5841,7 +5877,7 @@ return [
 "%1 synchronization actions planned. See" => "Planirano je %1 akcija sinkronizacije. Pogledajte", // ai 2026-06
 
 // central/synchronize3.php, row 110
-// include/menu.php, row 173
+// include/menu.php, row 174
 // include/menu_util.php, row 79
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
@@ -5914,7 +5950,7 @@ return [
 "Short Id" => "Kratki ID",
 
 // include/constants.php, row 456
-// include/logs.php, row 968, 1000
+// include/logs.php, row 970, 1002
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "klasa",
 
@@ -5923,7 +5959,7 @@ return [
 "Level" => "Nivo",
 
 // include/constants.php, row 512
-// include/logs.php, row 1180
+// include/logs.php, row 1182
 "Feed" => "Kopirati sadržaj", // ai 2026-06
 
 // include/constants.php, row 513
@@ -6600,7 +6636,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1356
+// include/logs.php, row 1358
 // src/Manageraction/Item_Move2Slice.php, row 54
 // src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "ID stranice", // ai 2026-06
@@ -6620,7 +6656,7 @@ return [
 "Rows" => "Retci", // ai 2026-06
 
 // include/form.class.php, row 343
-// include/menu.php, row 148
+// include/menu.php, row 149
 "Forms" => "Forme", // ai 2026-06
 
 // include/formutil.php, row 210
@@ -6663,7 +6699,7 @@ return [
 
 // include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
-// include/widget.class.php, row 665
+// include/widget.class.php, row 694
 "Plain text" => "Običan tekst",
 
 // include/formutil.php, row 1321
@@ -6674,7 +6710,7 @@ return [
 "Enter the value" => "Unesite vrijednost", // ai 2026-06
 
 // include/formutil.php, row 1838
-// include/menu.php, row 141
+// include/menu.php, row 142
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Promijenite",
@@ -6688,7 +6724,7 @@ return [
 "Offer" => "Ponuđeno",
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11747, 11770
+// include/stringexpand.php, row 11780, 11803
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -6703,7 +6739,7 @@ return [
 // include/formutil.php, row 2263
 // include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 53
+// src/Credential/Store.php, row 303
 "not set" => "Nije podešeno",
 
 // include/formutil.php, row 3044
@@ -6713,7 +6749,7 @@ return [
 "Group Name" => "Naziv grupe", // ai 2026-06
 
 // include/formutil.php, row 3353
-// include/logs.php, row 761, 861, 1130
+// include/logs.php, row 763, 863, 1132
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Broj", // ai 2026-06
@@ -6924,6 +6960,7 @@ return [
 "not used on this site" => "ne koristi se na ovom webu", // ai 2026-06
 
 // include/itemfunc.php, row 192
+// src/Optimize/CheckCredentials.php, row 141
 "Expires" => "Istječe", // ai 2026-06
 
 // include/itemfunc.php, row 193
@@ -7255,13 +7292,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "Ako ste sigurni da ste upisali ispravnu lozinku, molimo pošaljite e-mail na <a href=mailto:%1>%1</a>", // ai 2026-06
 
-// include/logs.php, row 552
+// include/logs.php, row 554
 "Created time" => "Vrijeme stvaranja", // ai 2026-06
 
-// include/logs.php, row 553
+// include/logs.php, row 555
 "Readers to be emailed" => "Čitatelji kojima se šalje e-mail", // ai 2026-06
 
-// include/logs.php, row 565
+// include/logs.php, row 567
 // src/Optimize/CheckAjaxUnsigned.php, row 80
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
@@ -7270,84 +7307,84 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "Stranica", // ai 2026-06
 
-// include/logs.php, row 640, 684, 702
+// include/logs.php, row 642, 686, 704
 "Time [s]" => "Vrijeme [s]", // ai 2026-06
 
-// include/logs.php, row 641, 686
+// include/logs.php, row 643, 688
 "Memory usage [MB]" => "Korištena memorija [MB]", // ai 2026-06
 
-// include/logs.php, row 642
+// include/logs.php, row 644
 "Memory peak [MB]" => "Vršna memorija [MB]", // ai 2026-06
 
-// include/logs.php, row 643
+// include/logs.php, row 645
 "Return code" => "Povratni kod", // ai 2026-06
 
-// include/logs.php, row 659
+// include/logs.php, row 661
 "Tasks done" => "Završeni zadaci", // ai 2026-06
 
-// include/logs.php, row 660
+// include/logs.php, row 662
 "Tasks started" => "Pokrenuti zadaci", // ai 2026-06
 
-// include/logs.php, row 661
+// include/logs.php, row 663
 "Duration [s]" => "Trajanje [s]", // ai 2026-06
 
-// include/logs.php, row 662
+// include/logs.php, row 664
 "Allowed [s]" => "Dopušteno [s]", // ai 2026-06
 
-// include/logs.php, row 682
+// include/logs.php, row 684
 "Cached" => "Iz predmemorije", // ai 2026-06
 
-// include/logs.php, row 683
+// include/logs.php, row 685
 "Not Modified (304)" => "Nepromijenjeno (304)", // ai 2026-06
 
-// include/logs.php, row 685
+// include/logs.php, row 687
 "Time + Cached + 304" => "Vrijeme + predmemorija + 304", // ai 2026-06
 
-// include/logs.php, row 687, 703, 913, 1104
+// include/logs.php, row 689, 705, 915, 1106
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "Web adresa",
 
-// include/logs.php, row 731
+// include/logs.php, row 733
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 732
+// include/logs.php, row 734
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 733
+// include/logs.php, row 735
 "DB" => "",
 
-// include/logs.php, row 734
+// include/logs.php, row 736
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "Memorija", // ai 2026-06
 
-// include/logs.php, row 735
+// include/logs.php, row 737
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 736
+// include/logs.php, row 738
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "Postavke poslužitelja", // ai 2026-10
 
-// include/logs.php, row 760, 859
+// include/logs.php, row 762, 861
 "Severity" => "Ozbiljnost", // ai 2026-10
 
-// include/logs.php, row 762, 857, 886
+// include/logs.php, row 764, 859, 888
 "Finding" => "Nalaz", // ai 2026-10
 
-// include/logs.php, row 780
+// include/logs.php, row 782
 "Problems" => "Problemi", // ai 2026-10
 
-// include/logs.php, row 781
+// include/logs.php, row 783
 "Warnings" => "Upozorenja", // ai 2026-10
 
-// include/logs.php, row 782
+// include/logs.php, row 784
 "Recommendations" => "Preporuke", // ai 2026-10
 
-// include/logs.php, row 783
+// include/logs.php, row 785
 "Checks" => "Provjere", // ai 2026-10
 
-// include/logs.php, row 803, 834
+// include/logs.php, row 805, 836
 // src/Import/DetailPage.php, row 821, 974, 1491
 // src/Import/MappingEditor.php, row 636
 // src/Manageraction/Import_Run.php, row 29
@@ -7355,150 +7392,150 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 90
 "Run" => "Pokrenite", // ai 2026-10
 
-// include/logs.php, row 807
+// include/logs.php, row 809
 "Last full run" => "Posljednje potpuno izvođenje", // ai 2026-10
 
-// include/logs.php, row 808
+// include/logs.php, row 810
 "Last full run started" => "Početak posljednjeg potpunog izvođenja", // ai 2026-10
 
-// include/logs.php, row 833, 858
+// include/logs.php, row 835, 860
 "Pair" => "Par", // ai 2026-10
 
-// include/logs.php, row 835
+// include/logs.php, row 837
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "Izvedeno", // ai 2026-10
 
-// include/logs.php, row 836, 860
+// include/logs.php, row 838, 862
 "Known issue" => "Poznati problem", // ai 2026-10
 
-// include/logs.php, row 862
+// include/logs.php, row 864
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "Prvi put uočeno", // ai 2026-10
 
-// include/logs.php, row 863
+// include/logs.php, row 865
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "Izvođenja zaredom", // ai 2026-10
 
-// include/logs.php, row 887
+// include/logs.php, row 889
 "Evidence" => "Dokaz", // ai 2026-10
 
-// include/logs.php, row 910
+// include/logs.php, row 912
 "Identifier" => "Identifikator", // ai 2026-06
 
-// include/logs.php, row 911, 1323, 1338
+// include/logs.php, row 913, 1325, 1340
 // modules/jump/modedit.php, row 191
 // src/Manager.php, row 810
 "Module ID" => "ID modula", // ai 2026-06
 
-// include/logs.php, row 928
+// include/logs.php, row 930
 "Template id" => "ID predloška", // ai 2026-06
 
-// include/logs.php, row 930
+// include/logs.php, row 932
 "Emails sent" => "Poslane e-poruke", // ai 2026-06
 
-// include/logs.php, row 969
+// include/logs.php, row 971
 "Object id" => "ID objekta", // ai 2026-10
 
-// include/logs.php, row 1001
+// include/logs.php, row 1003
 "Mail template" => "Predložak e-pošte", // ai 2026-10
 
-// include/logs.php, row 1002
+// include/logs.php, row 1004
 "Reader item" => "Stavka čitatelja", // ai 2026-10
 
-// include/logs.php, row 1003
+// include/logs.php, row 1005
 "Origin" => "Podrijetlo", // ai 2026-10
 
-// include/logs.php, row 1075
+// include/logs.php, row 1077
 "Transport" => "Način slanja", // ai 2026-10
 
-// include/logs.php, row 1076
+// include/logs.php, row 1078
 "Recipients sent" => "Poslano primateljima", // ai 2026-10
 
-// include/logs.php, row 1077
+// include/logs.php, row 1079
 "Server response" => "Odgovor poslužitelja", // ai 2026-10
 
-// include/logs.php, row 1090
+// include/logs.php, row 1092
 "Items selected" => "Odabrane stavke", // ai 2026-06
 
-// include/logs.php, row 1091
+// include/logs.php, row 1093
 "Items updated" => "Ažurirane stavke", // ai 2026-06
 
-// include/logs.php, row 1092
+// include/logs.php, row 1094
 "Items planned" => "Planirane stavke", // ai 2026-06
 
-// include/logs.php, row 1105
+// include/logs.php, row 1107
 "Referer" => "Referer", // ai 2026-10
 
-// include/logs.php, row 1116
+// include/logs.php, row 1118
 "New name" => "Novi naziv", // ai 2026-06
 
-// include/logs.php, row 1117
+// include/logs.php, row 1119
 "Old name" => "Stari naziv", // ai 2026-06
 
-// include/logs.php, row 1128, 1193
+// include/logs.php, row 1130, 1195
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "Faza", // ai 2026-06
 
-// include/logs.php, row 1129
+// include/logs.php, row 1131
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "Zbirka", // ai 2026-06
 
-// include/logs.php, row 1131, 1182, 1194, 1372
+// include/logs.php, row 1133, 1184, 1196, 1374
 // src/Import/Definition.php, row 177
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Detalj", // ai 2026-06
 
-// include/logs.php, row 1181
+// include/logs.php, row 1183
 // src/Import/Definition.php, row 155, 186
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Status", // ai 2026-10
 
-// include/logs.php, row 1233
+// include/logs.php, row 1235
 "Processed" => "Obrađeno", // ai 2026-06
 
-// include/logs.php, row 1234
+// include/logs.php, row 1236
 "Stored" => "Pohranjeno", // ai 2026-06
 
-// include/logs.php, row 1235, 1278
+// include/logs.php, row 1237, 1280
 "Errors" => "Greške", // ai 2026-06
 
-// include/logs.php, row 1272
+// include/logs.php, row 1274
 "Started by" => "Pokrenuo", // ai 2026-12
 
-// include/logs.php, row 1275
+// include/logs.php, row 1277
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailPage.php, row 926, 1333, 1955
 "Updated" => "Ažurirano", // ai 2026-10
 
-// include/logs.php, row 1276
+// include/logs.php, row 1278
 // include/transformation.class.php, row 772
 // src/Import/DetailPage.php, row 926, 1333
 "Unchanged" => "Nepromijenjeno", // ai 2026-06
 
-// include/logs.php, row 1277
+// include/logs.php, row 1279
 // src/Import/DetailPage.php, row 926, 1333
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Preskočeno", // ai 2026-10
 
-// include/logs.php, row 1291
+// include/logs.php, row 1293
 // src/Import/DetailPage.php, row 926
 "Outcome" => "Ishod", // ai 2026-06
 
-// include/logs.php, row 1307
+// include/logs.php, row 1309
 "Flags" => "Zastavice", // ai 2026-06
 
-// include/logs.php, row 1308
+// include/logs.php, row 1310
 "Context" => "Kontekst", // ai 2026-06
 
-// include/logs.php, row 1324
+// include/logs.php, row 1326
 "Feed counterpart" => "Parnjak izvora", // ai 2026-06
 
-// include/logs.php, row 1339
+// include/logs.php, row 1341
 "Field ID" => "ID polja",
 
-// include/logs.php, row 1357
+// include/logs.php, row 1359
 // src/Optimize/CheckAjaxUnsigned.php, row 102
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7515,7 +7552,7 @@ return [
 // include/mail.php, row 749
 // include/modutils.php, row 88, 192
 // include/slicedit.php, row 194
-// include/statestore.php, row 1146
+// include/statestore.php, row 1272
 // src/Optimize/CheckObjectFormRefusals.php, row 102
 "Owner" => "Vlasnik - ica",
 
@@ -7535,7 +7572,7 @@ return [
 // include/menu.php, row 67
 "View site" => "Pogledajte site",
 
-// include/menu.php, row 92, 93, 144
+// include/menu.php, row 92, 93, 145
 "Item Manager" => "Uređivanje stavki",
 
 // include/menu.php, row 101
@@ -7555,104 +7592,104 @@ return [
 // src/Isds/SliceRules.php, row 178
 "Email Notification" => "e-mail obavijest",
 
-// include/menu.php, row 139
+// include/menu.php, row 140
 // include/menu_util.php, row 74
 // include/um_util.php, row 100, 103
 // src/Optimize/CheckIsdsAccounts.php, row 331
 // src/Optimize/CheckIsdsConf.php, row 342
 "Permissions" => "Dozvole",
 
-// include/menu.php, row 140
+// include/menu.php, row 141
 "Assign" => "Doznačite",
 
-// include/menu.php, row 143
+// include/menu.php, row 144
 "Design" => "Duzajn",
 
-// include/menu.php, row 146
+// include/menu.php, row 147
 "Fulltext" => "Puni tekst",
 
-// include/menu.php, row 147
+// include/menu.php, row 148
 "Index" => "Indeks",
 
-// include/menu.php, row 149
+// include/menu.php, row 150
 "Sets of Items" => "Skupovi stavki", // ai 2026-06
 
-// include/menu.php, row 151
+// include/menu.php, row 152
 "Content Pooling" => "Sadržaj",
 
-// include/menu.php, row 152
+// include/menu.php, row 153
 "Nodes" => "Čvorovi", // ai 2026-06
 
-// include/menu.php, row 153
+// include/menu.php, row 154
 // src/Isds/SliceRules.php, row 177
 "Inner Node Feeding" => "Punjenje sadržaja",
 
-// include/menu.php, row 155
+// include/menu.php, row 156
 "Inter Node Export" => "Izvoz među čvorovima", // ai 2026-06
 
-// include/menu.php, row 156
+// include/menu.php, row 157
 "RSS Feeds" => "Rss punjenje",
 
-// include/menu.php, row 158
+// include/menu.php, row 159
 "Filters" => "Filteri",
 
-// include/menu.php, row 159
+// include/menu.php, row 160
 // src/Import/Definition.php, row 105
 "Mapping" => "Mapiranje",
 
-// include/menu.php, row 160
+// include/menu.php, row 161
 // src/Import/Service.php, row 569
 // src/Import/UploadPage.php, row 268
 "Import CSV" => "Uvoz CSV-a",
 
-// include/menu.php, row 161
+// include/menu.php, row 162
 // src/Manageraction/Item_Export.php, row 20
 "Export to file" => "Izvoz u datoteku", // ai 2026-06
 
-// include/menu.php, row 163, 221
+// include/menu.php, row 164, 222
 // include/menu_util.php, row 78, 131
 // src/Module/Poll/Menu.php, row 67
 "Misc" => "Razno",
 
-// include/menu.php, row 168
+// include/menu.php, row 169
 "Change field IDs" => "Promijenite ID polja",
 
-// include/menu.php, row 171
+// include/menu.php, row 172
 "Anonymous Form Wizard" => "Čarobnjak za anonimna polja",
 
-// include/menu.php, row 172
+// include/menu.php, row 173
 "Email templates" => "e-mail predlošci",
 
-// include/menu.php, row 182
+// include/menu.php, row 183
 "Mailman: create list" => "Mailman: napravite novu listu",
 
-// include/menu.php, row 190
+// include/menu.php, row 191
 // include/menu_util.php, row 126
 // src/Module/Poll/Menu.php, row 60
 "Folders" => "Direktoriji",
 
-// include/menu.php, row 193
+// include/menu.php, row 194
 // src/Module/Poll/Menu.php, row 62
 "... pending" => "Na čekanju",
 
-// include/menu.php, row 194
+// include/menu.php, row 195
 // src/Module/Poll/Menu.php, row 63
 "... expired" => "Isteklo",
 
-// include/menu.php, row 196
+// include/menu.php, row 197
 // include/menu_util.php, row 129
 // src/Module/Poll/Menu.php, row 65
 "Trash bin" => "Smeće",
 
-// include/menu.php, row 212
+// include/menu.php, row 213
 "Bookmarks" => "Spisak veza",
 
-// include/menu.php, row 223
+// include/menu.php, row 224
 // include/menu_util.php, row 136
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "Ispraznite smeće",
 
-// include/menu.php, row 224
+// include/menu.php, row 225
 // include/menu_util.php, row 101
 // src/Import/Definition.php, row 155, 184
 // src/Import/DetailPage.php, row 2165
@@ -7661,28 +7698,28 @@ return [
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
 "Import" => "Uvoz", // ai 2026-11
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug OFF" => "Isključite debug", // ai 2026-06
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug ON" => "Uključite debug", // ai 2026-06
 
-// include/menu.php, row 235
+// include/menu.php, row 236
 "List of Alerts modules using this slice as Reader Management." => "Lista modula upozorenja koristeći ove stranice kao organizator",
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Bulk Emails" => "Masovni e-mailovi", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Send bulk email to selected users or to users in Stored searches" => "Pošaljite masovni e-mail odabranim korisnicima ili korisnicima iz spremljenih pretraga", // ai 2026-06
 
-// include/menu.php, row 241
+// include/menu.php, row 242
 "Send emails" => "Pošaljite e-mailove",
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "Alerts Sent" => "Upozorenja poslana",
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "List of Alerts modules sending items from this slice." => "Lista modula upozorenja šaljući stavke sa ove stranice",
 
 // include/menu_util.php, row 51
@@ -7765,7 +7802,7 @@ return [
 "Jump inside control panel" => "Prebacite se u Kontrol panel",
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1748
+// include/slice.class.php, row 1781
 // src/Central/FindingText.php, row 311
 "Links" => "Veze",
 
@@ -7801,7 +7838,7 @@ return [
 "Feedback" => "Povratne informacije", // ai 2026-06
 
 // include/menu_util.php, row 768
-// include/slice.class.php, row 801
+// include/slice.class.php, row 818
 "Reader management" => "Podaci o alatu za čitanje",
 
 // include/menu_util.php, row 780
@@ -8031,232 +8068,241 @@ return [
 "not before" => "najranije", // ai 2026-11
 
 // include/searchlib.php, row 197, 200
-// include/statestore.php, row 1432
+// include/statestore.php, row 1581
 "select ..." => "odaberite ...", // ai 2026-06
 
-// include/searchlib.php, row 507
+// include/searchlib.php, row 513
 "Limit" => "Ograničenje", // ai 2026-06
 
-// include/slice.class.php, row 524
+// include/slice.class.php, row 534
 "Error while loading module settings form:" => "Greška pri učitavanju forme postavki modula:", // ai 2026-06
 
-// include/slice.class.php, row 802
+// include/slice.class.php, row 730
+"Dictation into text fields set to transcribe through OpenAI" => "",
+
+// include/slice.class.php, row 730
+"API key" => "",
+
+// include/slice.class.php, row 730
+"Create it at platform.openai.com in API keys" => "",
+
+// include/slice.class.php, row 819
 "Code - Pages" => "Kod - Stranice", // ai 2026-06
 
-// include/slice.class.php, row 803
+// include/slice.class.php, row 820
 "Code - Views / Snippets" => "Kod - Pogledi / Snippeti", // ai 2026-06
 
-// include/slice.class.php, row 804
+// include/slice.class.php, row 821
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "Konstanta", // ai 2026-06
 
-// include/slice.class.php, row 805
+// include/slice.class.php, row 822
 // include/transformation.class.php, row 784
 "Translations" => "Prijevodi", // ai 2026-06
 
-// include/slice.class.php, row 806
+// include/slice.class.php, row 823
 "Field definitions" => "Definicije polja", // ai 2026-06
 
-// include/slice.class.php, row 1090
+// include/slice.class.php, row 1107
 // include/util.php, row 1004
 "Error: Missing Reading Password" => "GREŠKA: Nema lozinke za čitanje",
 
-// include/slice.class.php, row 1415
+// include/slice.class.php, row 1448
 "Another site of this AA already answers to the address %1." => "Na adresu %1 već odgovara drugi web ovog AA.", // ai 2026-12
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1644
 "Spot ID" => "ID spota", // ai 2026-06
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1644
 "You can include this spot code in another spot by using {sitespot:%1}" => "Kod ovog spota možete uključiti u drugi spot pomoću {sitespot:%1}", // ai 2026-06
 
-// include/slice.class.php, row 1630
+// include/slice.class.php, row 1663
 "Spot name" => "Ime točke",
 
-// include/slice.class.php, row 1776
+// include/slice.class.php, row 1809
 "Jump inside AA control panel" => "Prebacite se u AA postavke",
 
-// include/slice.class.php, row 1803
+// include/slice.class.php, row 1836
 "Polls for AA" => "Ankete u AA", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1959
 "Languages for translation" => "Jezici za prijevod", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1959
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "navedite kodove jezika na koje želite prevoditi sadržaj - malim slovima, dva slova - npr.: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1960
 "Automatic field creation" => "Automatsko stvaranje polja", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1960
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Ako je označeno, stranica dopušta spremanje vrijednosti u polje text....*, čak i ako odgovarajuće polje text....* nije definirano u stranici. Polje će biti stvoreno prema polju text............ kao predlošku.", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1961
 "Fields defined by another slice" => "Polja definirana drugom stranicom", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1961
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Za definiranje dodatnih polja možete koristiti posebnu stranicu. Tu upišite ID stranice koja definira polja.<br>Može se koristiti za podatkovnu stranicu koja sprema vrijednosti formi koje su izradili korisnici.", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1962
 "Store item history for N days" => "Čuvaj povijest stavki N dana", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1962
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - ne briši zapis povijesti (zadano)<br>0 - ne čuvaj povijest stavki (ni ITEM_UPD/ITEM_NEW događaje u Logu)<br><em>broj</em> - broj dana nakon kojih se povijest stavki briše", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1963
 "No pending items" => "Bez stavki na čekanju", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1963
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - potpuno onemogućuje koš 'Na čekanju' u ovoj stranici (polje publish_date ponaša se kao obično)<br>{aa-expression} - ako se izračuna kao 1, onemogućuje provjeru čekanja (za pogled, stranicu, {ids...}) (ovdje koristite izraz {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1964
 "No expired items" => "Bez isteklih stavki", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1964
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - potpuno onemogućuje koš 'Isteklo' u ovoj stranici (polje expiry_date ponaša se kao obično)<br>{aa-expression} - ako se izračuna kao 1, onemogućuje provjeru datuma isteka (za pogled, stranicu, {ids...}) (ovdje koristite izraz {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1996
+// include/slice.class.php, row 2029
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Alternativni URL je adresa cijele domene, npr. https://www.example.org – ova to nije: %1", // ai 2026-12
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2049
 "Slice with translations" => "Stranica s prijevodima", // ai 2026-06
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2049
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "stranica koja se koristi za {tr:text...} prijevode (stranica treba imati samo polje headline........ postavljeno kao 'Allow translation')", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2050
 "Additional aliases" => "Dodatni sinonimi", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2050
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Odaberite site modul u kojem treba tražiti dodatne {_:...} sinonime", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2051
 "sitemap.xml alias" => "Sinonim za sitemap.xml", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2051
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Datoteka sitemap.xml generirat će se iz svih stranica (redoslijedom gore) u kojima postoji navedeni sinonim (npr. _#SMAP_URL). Sinonim treba generirati puni URL stavke u svakoj stranici. Za privatne/skrivene stavke treba generirati prazan niz kako se URL ne bi prikazao.", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2052
 "Permission alias" => "Sinonim za dozvolu", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2052
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Možete definirati sinonim koji će se provjeravati za sve prikazane {xid} (=stranice). Ako vrijednost bude riječ \"Valid\", stranica će se prikazati. Inače će se prikazati forma za prijavu (vidi dolje). Naravno, ovu mogućnost ne morate koristiti i možete to riješiti na stariji način - izravno u stablu site modula.", // ai 2026-06
 
-// include/slice.class.php, row 2020
+// include/slice.class.php, row 2053
 "HTML code for \"Login page\"" => "HTML kod za \"Stranicu za prijavu\"", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 434
 "User login databases" => "Baze podataka za prijavu korisnika", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "prva stranica za upravljanje čitateljima navedena u Koristi stranice", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "sve stranice za upravljanje čitateljima navedene u Koristi stranice", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + sve stranice za upravljanje čitateljima u AA (staro ponašanje)", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Preporučena opcija je prva stranica za upravljanje čitateljima - samo se osobe s te stranice mogu prijaviti na javne stranice. Ako nije odabrano, koristi se opcija \"AA + sve stranice za upravljanje čitateljima\".", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2055
 "Google analytics tracking id" => "Google Analytics ID za praćenje", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2055
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Ako u kodu svog site modula koristite {generate:HEAD} i {generate:FOOT}, kod za Google Analytics generira se s ovim ID-om za praćenje. Generirani kod može se u budućnosti promijeniti kada Google promijeni isječak.<br>Za traku privole korisnika dodajte {eucookies} ili {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} na stranice.", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2056
 "Alternate URL" => "Alternativni URL", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2056
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Druge domene na kojima web treba biti vidljiv, npr. https://www.example.org. Jedna adresa svake web-stranice bolja je za SEO – pogledajte „Preusmjeravanje na glavnu web adresu“.", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2058
 "Redirect to the main URL" => "Preusmjeravanje na glavnu web adresu", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2058
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Označeno – posjet adresi iz „Alternativni URL“ trajno se preusmjerava (301) na istu web-stranicu na web adresi weba, pa svaka web-stranica ima jednu adresu. Web adresa weba mora biti upisana s https:// (ili http://) i mora biti adresa s koje web poslužitelj ne preusmjerava dalje – inače preusmjeravanje ne čini ništa ili se vrti u krug. Preglednici pamte preusmjeravanje 301, pa ga uklanjanje oznake ne poništava za posjetitelje koji su ga već dobili. Slanja obrazaca (POST) ne preusmjeravaju se; oblik web adrese s www. prepušta se web poslužitelju.", // ai 2026-11
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2059
 "Languages on website" => "Jezici na webu", // ai 2026-06
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2059
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Navedite sve jezike za koje želite koristiti site modul - en, es, cz, ..<br>Molimo <b>učinite to</b>, čak i ako koristite samo 1 jezik. <br>To je nužno ako želite pozivati site modul na noviji način iz Apachea:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2060
 "Allowed {xflag} values" => "Dopuštene vrijednosti {xflag}", // ai 2026-11
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2060
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Regularni izraz kojem dio web adrese {xflag} mora u cijelosti odgovarati (^ ni \$ nisu potrebni), inače web-stranica odgovara 404. {xflag} su znakovi odmah iza jezika i neobaveznog broja stranice {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Nikad ne sadrži znamenku ni „-“ – oni ga završavaju.<br>Moraju proći i web-stranice bez {xflag} – završite uzorak znakom ? ili dodajte praznu alternativu.<br><b>Prazno</b> – bilo koja vrijednost bez „=“.<br><b>^\$</b> – {xflag} se ne koristi, samo web-stranice bez njega.<br>Primjeri:<br>[a-z]? – jedno slovo ili ništa<br>[tp]? – „t“ ili „p“ ili ništa<br>(print|pdf)? – jedna od navedenih riječi ili ništa", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2061
 "Allowed {xcat} values" => "Dopuštene vrijednosti {xcat}", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2061
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Regularni izraz kojem dio web adrese {xcat} mora u cijelosti odgovarati (^ ni \$ nisu potrebni), inače web-stranica odgovara 404. {xcat} je sve iza prvog „-“ u prvom direktoriju: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Može sadržavati sve osim „/“.<br>Moraju proći i web-stranice bez {xcat} – završite uzorak znakom ? ili dodajte praznu alternativu.<br><b>Prazno</b> – bilo koja vrijednost bez „=“.<br><b>^\$</b> – {xcat} se ne koristi, samo web-stranice bez njega.<br>Primjeri:<br>[a-z0-9-]* – mala slova, znamenke i crtice ili ništa<br>([0-9]+)? – broj ili ništa<br>(bioplyn|kompost)? – jedna od navedenih riječi ili ništa", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2062
 "Check the page path" => "Provjerite putanju web-stranice", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2062
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Odgovara 404 kad bilo koji dio putanje ({xseo1}, {xseo2}, ...) nije objavljena stavka, pa /cz/besmislica/o-nama ne prikaže web-stranicu o-nama. Odgovara 404 i kad je „Page not Found“ postavljeno na „Zanemari“.", // ai 2026-11
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Page not Found (404)" => "Stranica nije pronađena (404)", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Do not care" => "Zanemari", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Send standard 404 page, when {xid} is empty" => "Pošalji standardnu 404 stranicu kada je {xid} prazan", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Send code below" => "Pošalji kod ispod", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Kada je odabrana prva opcija \"Zanemari\" (staro ponašanje), neispunjeni {xid} trebate sami provjeriti u svom site modulu", // ai 2026-06
 
-// include/slice.class.php, row 2031
+// include/slice.class.php, row 2064
 "HTML code for \"Page not Found\" (404)" => "HTML kod za \"Stranica nije pronađena\" (404)", // ai 2026-06
 
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2066
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Da – pogledi svih stranica koje ovaj web koristi rade samo unutar web-stranica i drugih predložaka ({view:...}, {view.php?...}); njihove vlastite adrese (view.php?vid=..., jsview.php?vid=...) ne prikazuju ništa i vraćaju 404. Najprije provjerite da nijedna web-stranica ne učitava pogled preko adrese (AJAX, odgođeno učitavanje, uključivanje u .shtml web-stranicu) i da nijedan RSS ili drugi kanal nije pogled. Odbijeni poziv navodi se u Provjeri stanja.", // ai 2026-11
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2068
 "Publish in the app store" => "Objavite u katalogu aplikacija", // ai 2026-10
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2068
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Svaki AA tada može instalirati ovaj web zajedno sa stranicama i upozorenjima koje koristi – njihove predloške, polja i poglede, nikada stavke. Grupe konstanti drugih stranica također moraju pripadati objavljenom webu.", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2069
 "App description" => "Opis aplikacije", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2069
 "What the app does, for the list of the app store." => "Što aplikacija radi, za popis u katalogu aplikacija.", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2070
 "App version" => "Verzija aplikacije", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2070
 "Like 1.2.0." => "Na primjer 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 2039
+// include/slice.class.php, row 2072
 "Published modules" => "Objavljeni moduli", // ai 2026-10
 
-// include/slice.class.php, row 2048
+// include/slice.class.php, row 2081
 "Page address (URL)" => "Adresa web-stranice (URL)", // ai 2026-11
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2082
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} je broj, {xflag} slova iza njega, {xcat} sve iza prvog „-“ – sva su tri neobavezna. {xlang} se može izostaviti kad su postavljeni „Jezici na webu“.<br>Primjerice /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 2075
+// include/slice.class.php, row 2108
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Verzija aplikacije ima najviše 32 slova, znamenke i znakove . + - (npr. 1.2.0), opis najviše %1 znakova.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8330,13 +8376,16 @@ return [
 // include/slicedit.php, row 381
 "Internal error when changing user role." => "Interna greška u promjeni uloge korisnika/ice",
 
-// include/statestore.php, row 1146
+// include/statestore.php, row 571
+"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "",
+
+// include/statestore.php, row 1272
 "Owner ID" => "ID vlasnika", // ai 2026-06
 
-// include/statestore.php, row 1240
+// include/statestore.php, row 1366
 "No object found" => "Nijedan objekt nije pronađen", // ai 2026-06
 
-// include/statestore.php, row 1514
+// include/statestore.php, row 1663
 "Manage components" => "Upravljanje komponentama", // ai 2026-06
 
 // include/stringexpand.php, row 98
@@ -8351,111 +8400,111 @@ return [
 // include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Indikator online statusa za Jabber", // ai 2026-06
 
-// include/stringexpand.php, row 5609
+// include/stringexpand.php, row 5642
 "save changes" => "spremi promjene", // ai 2026-06
 
-// include/stringexpand.php, row 5828
+// include/stringexpand.php, row 5861
 "No item ID" => "Nema ID-a stavke", // ai 2026-06
 
-// include/stringexpand.php, row 5835
+// include/stringexpand.php, row 5868
 "No transformations" => "Nema transformacija", // ai 2026-06
 
-// include/stringexpand.php, row 5849
+// include/stringexpand.php, row 5882
 "No slice for item" => "Nema stranice za stavku", // ai 2026-06
 
-// include/stringexpand.php, row 5850
+// include/stringexpand.php, row 5883
 "No current slice(s)" => "Nema trenutne stranice (stranica)", // ai 2026-06
 
-// include/stringexpand.php, row 5851
+// include/stringexpand.php, row 5884
 "Item slice is not in list of allowed slices" => "Stranica stavke nije na popisu dozvoljenih stranica", // ai 2026-06
 
-// include/stringexpand.php, row 5856
+// include/stringexpand.php, row 5889
 "No permit_anonymous_edit permission for the slice" => "Nema dozvole permit_anonymous_edit za stranicu", // ai 2026-06
 
-// include/stringexpand.php, row 6251
+// include/stringexpand.php, row 6284
 "No dictionaries specified for {dictionary}" => "Nema navedenih rječnika za {dictionary}", // ai 2026-06
 
-// include/stringexpand.php, row 6381
+// include/stringexpand.php, row 6414
 "No module for dictionary slice" => "Nema modula za stranicu rječnika", // ai 2026-06
 
-// include/stringexpand.php, row 8347
+// include/stringexpand.php, row 8380
 "version" => "verzija", // ai 2026-06
 
-// include/stringexpand.php, row 8540
+// include/stringexpand.php, row 8573
 "show" => "prikaži", // ai 2026-06
 
-// include/stringexpand.php, row 8541
+// include/stringexpand.php, row 8574
 "hide" => "sakrij", // ai 2026-06
 
-// include/stringexpand.php, row 8542
+// include/stringexpand.php, row 8575
 "loading" => "učitavanje", // ai 2026-06
 
-// include/stringexpand.php, row 9705
+// include/stringexpand.php, row 9738
 "E-mail confirmed." => "E-mail potvrđen.", // ai 2026-06
 
-// include/stringexpand.php, row 9715
+// include/stringexpand.php, row 9748
 "E-mail unsubscribed" => "E-mail odjavljen", // ai 2026-06
 
-// include/stringexpand.php, row 10466
+// include/stringexpand.php, row 10499
 "Forgot your password? Fill in your email." => "Zaboravili ste lozinku? Upišite svoju e-mail adresu.", // ai 2026-06
 
-// include/stringexpand.php, row 10468
+// include/stringexpand.php, row 10501
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-pošta", // ai 2026-06
 
-// include/stringexpand.php, row 10486, 10490
+// include/stringexpand.php, row 10519, 10523
 "Unable to find user - please check if it has been misspelled." => "Korisnik nije pronađen - provjerite je li ispravno napisan.", // ai 2026-06
 
-// include/stringexpand.php, row 10504
+// include/stringexpand.php, row 10537
 "Password link" => "Poveznica za lozinku", // ai 2026-06
 
-// include/stringexpand.php, row 10505
+// include/stringexpand.php, row 10538
 "Password change url parameter" => "URL parametar za promjenu lozinke", // ai 2026-06
 
-// include/stringexpand.php, row 10517
+// include/stringexpand.php, row 10550
 "Password change" => "Promjena lozinke", // ai 2026-06
 
-// include/stringexpand.php, row 10518
+// include/stringexpand.php, row 10551
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Za promjenu lozinke posjetite sljedeću adresu:<br>%1<br>Promjena će biti moguća dva sata - nakon toga ključ istječe i morat ćete zatražiti novi.", // ai 2026-06
 
-// include/stringexpand.php, row 10527
+// include/stringexpand.php, row 10560
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "E-mail s ključem za promjenu lozinke upravo je poslan na adresu: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10538, 10567
+// include/stringexpand.php, row 10571, 10600
 "Bad or expired key." => "Neispravan ili istekao ključ.", // ai 2026-06
 
-// include/stringexpand.php, row 10543
+// include/stringexpand.php, row 10576
 "Fill in the new password" => "Upišite novu lozinku", // ai 2026-06
 
-// include/stringexpand.php, row 10545
+// include/stringexpand.php, row 10578
 "New password" => "Nova lozinka", // ai 2026-06
 
-// include/stringexpand.php, row 10546
+// include/stringexpand.php, row 10579
 "Retype New Password" => "Utipkajte ponovo novu lozinku",
 
-// include/stringexpand.php, row 10570
+// include/stringexpand.php, row 10603
 "Passwords do not match - please try again." => "Lozinke se ne podudaraju - pokušajte ponovno.", // ai 2026-06
 
-// include/stringexpand.php, row 10573
+// include/stringexpand.php, row 10606
 "The password must be at least 6 characters long." => "Lozinka mora imati najmanje 6 znakova.", // ai 2026-06
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10612
 "Password changed." => "Lozinka promijenjena.", // ai 2026-06
 
-// include/stringexpand.php, row 10581
+// include/stringexpand.php, row 10614
 "An error occurred during password change - please contact: %1." => "Došlo je do greške pri promjeni lozinke - kontaktirajte: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11744, 11767
+// include/stringexpand.php, row 11777, 11800
 "Are you sure you want to permanently DELETE this record?" => "Jeste li sigurni da želite ZAUVIJEK obrisati označene zapis",
 
-// include/stringexpand.php, row 11750, 11753, 11773, 11776
+// include/stringexpand.php, row 11783, 11786, 11806, 11809
 // src/Widget/RimWidget.php, row 270
 "edit" => "Uredite",
 
-// include/stringexpand.php, row 11756, 11779
+// include/stringexpand.php, row 11789, 11812
 "back" => "natrag", // ai 2026-06
 
-// include/stringexpand.php, row 11759, 11782
+// include/stringexpand.php, row 11792, 11815
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "povucite datoteke ovdje ili kliknite za prijenos", // ai 2026-06
 
@@ -8690,55 +8739,55 @@ return [
 // include/view.class.php, row 452
 "Jump to view:" => "Skoči na pogled:", // ai 2026-06
 
-// include/widget.class.php, row 179
+// include/widget.class.php, row 182
 "id" => "ID",
 
-// include/widget.class.php, row 180
+// include/widget.class.php, row 183
 // src/Central/FindingText.php, row 474
 // src/Widget/BranchingMarkup.php, row 37
 "name" => "ime",
 
-// include/widget.class.php, row 181
+// include/widget.class.php, row 184
 "type" => "Tip",
 
-// include/widget.class.php, row 182
+// include/widget.class.php, row 185
 "multi" => "više", // ai 2026-06
 
-// include/widget.class.php, row 183
+// include/widget.class.php, row 186
 "persistent" => "",
 
-// include/widget.class.php, row 184
+// include/widget.class.php, row 187
 "validator" => "validator", // ai 2026-10
 
-// include/widget.class.php, row 185
+// include/widget.class.php, row 188
 "required" => "obavezno", // ai 2026-06
 
-// include/widget.class.php, row 186
+// include/widget.class.php, row 189
 "input_help" => "",
 
-// include/widget.class.php, row 187
+// include/widget.class.php, row 190
 "input_morehlp" => "",
 
-// include/widget.class.php, row 188
+// include/widget.class.php, row 191
 "example" => "primjer",
 
-// include/widget.class.php, row 189
+// include/widget.class.php, row 192
 "show_content_type_switch" => "",
 
-// include/widget.class.php, row 190
+// include/widget.class.php, row 193
 "content_type_switch_default" => "",
 
-// include/widget.class.php, row 191
+// include/widget.class.php, row 194
 "perm" => "",
 
-// include/widget.class.php, row 192
+// include/widget.class.php, row 195
 "const_arr" => "",
 
-// include/widget.class.php, row 193
+// include/widget.class.php, row 196
 // src/Optimize/CheckTrustedProxies.php, row 69
 "default" => "pretpostavljeno",
 
-// include/widget.class.php, row 477
+// include/widget.class.php, row 482
 "Not filled (%1)" => "Nije ispunjeno (%1)", // ai 2026-06
 
 // misc/datovka/datovka.php, row 154
@@ -10139,10 +10188,82 @@ return [
 // src/Central/TransferText.php, row 166
 "item %1" => "stavka %1", // ai 2026-10
 
-// src/Credential/Store.php, row 54
+// src/Credential/KeyPage.php, row 62
+"The key of %1 is removed" => "",
+
+// src/Credential/KeyPage.php, row 81
+"Enter all its keys together" => "",
+
+// src/Credential/KeyPage.php, row 82
+"The date of expiry is not YYYY-MM-DD" => "",
+
+// src/Credential/KeyPage.php, row 86
+"The key of %1 is stored" => "",
+
+// src/Credential/KeyPage.php, row 123
+"The stored key can not be read - enter it again" => "",
+
+// src/Credential/KeyPage.php, row 129
+"Not set here - the key of the website can not be read, so the service fails" => "",
+
+// src/Credential/KeyPage.php, row 130
+"Not set here - the key of the website is used" => "",
+
+// src/Credential/KeyPage.php, row 131
+"Not set here - the key of the server is used" => "",
+
+// src/Credential/KeyPage.php, row 132
+"Not set" => "",
+
+// src/Credential/KeyPage.php, row 136
+"Set here" => "",
+
+// src/Credential/KeyPage.php, row 136
+"Set here: %1" => "",
+
+// src/Credential/KeyPage.php, row 137
+"changed %1 by %2" => "",
+
+// src/Credential/KeyPage.php, row 138
+"expires %1" => "",
+
+// src/Credential/Record.php, row 163
+"Keys of services are set on their own page, not in this form" => "",
+
+// src/Credential/Store.php, row 194
+"Set AA_SECRET in config.php first" => "",
+
+// src/Credential/Store.php, row 199
+"A key is text" => "",
+
+// src/Credential/Store.php, row 205
+"A key is at most %1 bytes long" => "",
+
+// src/Credential/Store.php, row 208
+"A key is one line of text - only a JSON key may span more lines" => "",
+
+// src/Credential/Store.php, row 213
+"No key is given" => "",
+
+// src/Credential/Store.php, row 242
+"No key of this service is set here" => "",
+
+// src/Credential/Store.php, row 280
+"The keys of the server are set in its config.php" => "",
+
+// src/Credential/Store.php, row 281
+"The keys can not be set at this level here" => "",
+
+// src/Credential/Store.php, row 282
+"You may not change the keys here" => "",
+
+// src/Credential/Store.php, row 283
+"No service is named" => "",
+
+// src/Credential/Store.php, row 304
 "damaged (a line break or NUL in %1)" => "oštećeno (prijelom retka ili NUL u %1)", // ai 2026-10
 
-// src/Credential/Store.php, row 55
+// src/Credential/Store.php, row 305
 "set (%1)" => "postavljeno (%1)", // ai 2026-10
 
 // src/Form/ShowConditions.php, row 354
@@ -10387,19 +10508,19 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "Nema dozvole - nijedan korisnik nije prijavljen. Pokušajte se ponovno prijaviti.", // ai 2026-06
 
 // src/Import/Definition.php, row 106
-// src/Import/DetailConfig.php, row 850
+// src/Import/DetailConfig.php, row 851
 "Key fields" => "Ključna polja", // ai 2026-10
 
 // src/Import/Definition.php, row 107
-// src/Import/DetailConfig.php, row 856
+// src/Import/DetailConfig.php, row 857
 "Store mode" => "Način spremanja", // ai 2026-10
 
 // src/Import/Definition.php, row 108
-// src/Import/DetailConfig.php, row 859
+// src/Import/DetailConfig.php, row 860
 "Validation" => "Validacija", // ai 2026-10
 
 // src/Import/Definition.php, row 109
-// src/Import/DetailConfig.php, row 860
+// src/Import/DetailConfig.php, row 861
 "After a stream" => "Nakon toka", // ai 2026-10
 
 // src/Import/Definition.php, row 111
@@ -10409,18 +10530,18 @@ return [
 "Mapping edited" => "Mapiranje uređeno ručno", // ai 2026-12
 
 // src/Import/Definition.php, row 113
-// src/Import/DetailConfig.php, row 855
+// src/Import/DetailConfig.php, row 856
 "Key looks in" => "Ključ traži u", // ai 2026-12
 
 // src/Import/Definition.php, row 114
 "Item id column" => "Stupac s ID-om stavke", // ai 2026-12
 
 // src/Import/Definition.php, row 115
-// src/Import/DetailConfig.php, row 857
+// src/Import/DetailConfig.php, row 858
 "Update mode" => "Način ažuriranja", // ai 2026-12
 
 // src/Import/Definition.php, row 116
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 // src/Import/MappingEditor.php, row 912, 929
 "Silently" => "Tiho", // ai 2026-12
 
@@ -10629,7 +10750,7 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Zapisa na ovoj stranici popisa koji se ne mogu dodati ni ažurirati: %1; razlog: %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/MappingEditor.php, row 592, 922
 "Key" => "Ključ", // ai 2026-10
 
@@ -10862,97 +10983,97 @@ return [
 // src/Import/DetailConfig.php, row 562
 "The source has no settings." => "Izvor nema postavki.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 605
+// src/Import/DetailConfig.php, row 606
 "Access keys" => "API ključevi", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 607
+// src/Import/DetailConfig.php, row 608
 "The source did not say which keys it needs." => "Izvor nije naveo koje ključeve treba.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Widget/Widget.php, row 871
 "Hint" => "Savjet",
 
-// src/Import/DetailConfig.php, row 620
+// src/Import/DetailConfig.php, row 621
 "Key is set" => "Ključ je postavljen", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 621
+// src/Import/DetailConfig.php, row 622
 "Key is damaged" => "Ključ je oštećen", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 622
+// src/Import/DetailConfig.php, row 623
 "Key is missing" => "Ključ nedostaje", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 628
+// src/Import/DetailConfig.php, row 629
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "Ključeve postavlja administrator poslužitelja u config.php, nikada ovdje. Bez ključa izvor ne uspijeva kada ga treba; oštećeni ključ sadrži prijelom retka i nikada se ne šalje.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 650
+// src/Import/DetailConfig.php, row 651
 "define one of %1 in config.php" => "definirajte jedno od %1 u config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping was edited by hand." => "Mapiranje je ručno uređeno.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping is as the source gives it." => "Mapiranje je onakvo kakvo ga daje izvor.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 690
+// src/Import/DetailConfig.php, row 691
 "The mapping was edited by hand, so new settings of the source no longer change it." => "Mapiranje je uređeno ručno, pa ga nove postavke izvora više ne mijenjaju.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 691
+// src/Import/DetailConfig.php, row 692
 "The mapping is as the source gives it for the stored settings." => "Mapiranje je onakvo kakvo ga izvor daje za spremljene postavke.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 704
+// src/Import/DetailConfig.php, row 705
 "Columns of the source" => "Stupci izvora", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 705, 715, 725
+// src/Import/DetailConfig.php, row 706, 716, 726
 "What the import fills the fields of the slice with" => "Čime uvoz popunjava polja stranice", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it and set it again." => "Mapiranje uvoza ne može se pročitati. Ponovno ga postavite i iznova podesite.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it from the source." => "Mapiranje uvoza ne može se pročitati. Ponovno ga postavite iz izvora.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 720
+// src/Import/DetailConfig.php, row 721
 // src/Import/MappingEditor.php, row 638
 "Reset mapping from the source" => "Ponovno postavite mapiranje iz izvora", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "Ponovno postaviti mapiranje? Ne može se pročitati, pa će početi prazno i iznova ćete ga podesiti na ovoj kartici.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping" => "Ponovno postavite mapiranje", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 731
+// src/Import/DetailConfig.php, row 732
 "Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "Ponovno postaviti mapiranje iz izvora? Sve što je postavljeno na ovoj kartici – retci, ključ, što se događa sa stavkom koja je već na stranici, filtar i provjere – zamijenit će se onim što daje izvor.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 737
+// src/Import/DetailConfig.php, row 738
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Gumb „Ponovno postavite mapiranje iz izvora“ zamjenjuje sve što je postavljeno na ovoj kartici – retke, ključ, što se događa sa stavkom koja je već na stranici, filtar i provjere – onim što izvor daje za spremljene postavke. Nakon novog mapiranja sljedeće izvođenje ponovno čita cijeli izvor. Spremanje i ponovno postavljanje odbijaju se dok je izvođenje otvoreno, zaustavljeno pogreškom ili se još dovršava.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 738
+// src/Import/DetailConfig.php, row 739
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Gumb „Ponovno postavite mapiranje iz izvora“ zamjenjuje sve što je postavljeno na ovoj kartici – retke, ključ, što se događa sa stavkom koja je već na stranici, filtar i provjere – onim što daje izvor. Nakon novog mapiranja sljedeće izvođenje ponovno čita cijeli izvor. Spremanje i ponovno postavljanje odbijaju se dok je izvođenje otvoreno, zaustavljeno pogreškom ili se još dovršava.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 815
+// src/Import/DetailConfig.php, row 816
 "as the source says" => "prema izvoru", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 825
+// src/Import/DetailConfig.php, row 826
 "The mapping has no rows." => "Mapiranje nema redaka.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Target" => "Cilj", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Transformation" => "Transformacija", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 838
+// src/Import/DetailConfig.php, row 839
 // src/Import/MappingEditor.php, row 840
 "the field the job parameter names" => "polje koje navodi parametar zadatka", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 851
+// src/Import/DetailConfig.php, row 852
 "None - the item id in the column %1" => "Nijedan – ID stavke u stupcu %1", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 852
+// src/Import/DetailConfig.php, row 853
 "None - every row is added as a new item" => "Nijedan – svaki se redak dodaje kao nova stavka", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "Yes - no feeding, no notifications, the date of the last edit kept" => "Da – bez razmjene sadržaja, bez obavijesti, datum posljednje izmjene ostaje", // ai 2026-12
 
 // src/Import/DetailPage.php, row 491
@@ -12863,6 +12984,7 @@ return [
 "The data box cannot be written to %1, a column of the item table" => "Podatkovni pretinac ne može se upisati u %1, stupac tablice item", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 86
+// src/Optimize/CheckCredentials.php, row 140
 "Changed" => "Promijenjeno", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 87
@@ -14328,6 +14450,57 @@ return [
 
 // src/Optimize/CheckCookieReads.php, row 61
 "No installation file reads cookies directly" => "Nijedna datoteka instalacije ne čita kolačiće izravno", // ai 2026-10
+
+// src/Optimize/CheckCredentials.php, row 30
+"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "",
+
+// src/Optimize/CheckCredentials.php, row 78
+"Removed %1 keys of services stored under a former id of their module." => "",
+
+// src/Optimize/CheckCredentials.php, row 78
+"%1 stay till the keys of their module are entered again." => "",
+
+// src/Optimize/CheckCredentials.php, row 89
+"No key of a service is stored in the database" => "",
+
+// src/Optimize/CheckCredentials.php, row 91
+"Enter the keys again on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"Put the AA_SECRET the keys were stored with back into config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"With a new AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"%1 keys of services lie under a former id of their module" => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"The module got another id, so its service fails." => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"Then Repair removes the old records." => "",
+
+// src/Optimize/CheckCredentials.php, row 102
+"%1 keys of services stored in the database do not open" => "",
+
+// src/Optimize/CheckCredentials.php, row 102
+"AA_SECRET in config.php changed." => "",
+
+// src/Optimize/CheckCredentials.php, row 106
+"%1 keys of services expire within %2 days or have expired" => "",
+
+// src/Optimize/CheckCredentials.php, row 106
+"Get new keys from the service and enter them on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 108
+"%1 keys of services are stored in the database, all of them open" => "",
+
+// src/Optimize/CheckCredentials.php, row 138
+"Service" => "",
 
 // src/Optimize/CheckCron.php, row 24
 "Cron table" => "Tablica crona", // ai 2026-10

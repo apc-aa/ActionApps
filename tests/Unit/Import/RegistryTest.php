@@ -57,6 +57,13 @@ namespace Tests\Unit\Import {
             self::root(null);   // last, so a broken Registry does not leave the directories behind
         }
 
+        /** settings are stored as they are - a key goes through AA\Credential, never through a setting */
+        public function test_isEditable_aSecretIsNot(): void
+        {
+            self::assertTrue(Registry::isEditable(new \AA_Property('territory', 'Territory', 'string')));
+            self::assertFalse(Registry::isEditable(new \AA_Property('key', 'Key', 'secret')));
+        }
+
         public function test_sources_missingDirAddsNoCustom(): void
         {
             $dir = $this->tmpDir() . '/no-such-dir';

@@ -372,7 +372,6 @@ return [
 // "preset \"Search\" in Itme Manager" => "prednastavenie \"Hladanie\" v administrácii",
 // "preset \"Order\" in Itme Manager" => "prednastavenie \"Zoradit\" v administrácii",
 // "<p>You can delete only slices which are marked as &quot;<b>deleted</b>&quot; on &quot;<b>Slice</b>&quot; page.</p>" => "<p>Je možné vymazať len moduly, ktoré boli označené pre vymazanie na stránke &quot;<b>Modul</b>&quot;</p>",
-// "Remove" => "Odstrániť",
 // "you should use a-z, A-Z and 0-9 characters" => "použite znaky a-z, A-Z a 0-9",
 // "it must by 5 - 32 characters long" => "musí byť dlhé 5 - 32 znakov",
 // "Switch to:" => "Modul:",
@@ -441,7 +440,7 @@ return [
 "For a new periodic task prefer %1 - they run from the queue too, with no system cron row to keep." => "Pre novú pravidelnú úlohu radšej použite %1 – aj tie bežia z fronty a nepotrebujú riadok v systémovom crone.", // ai 2026-10
 
 // admin/aa_cron.php, row 104
-// include/menu.php, row 174
+// include/menu.php, row 175
 // include/menu_util.php, row 80
 "Planned Tasks" => "Plánované úlohy", // ai 2026-06
 
@@ -509,6 +508,7 @@ return [
 // admin/se_import2.php, row 63
 // admin/se_inter_import.php, row 58
 // admin/se_inter_import3.php, row 63
+// admin/se_keys.php, row 74
 // admin/se_profile.php, row 75
 // admin/se_sets.php, row 82
 // admin/se_users.php, row 161
@@ -703,6 +703,7 @@ return [
 
 // admin/aa_security.php, row 206
 // admin/se_csv_import2.php, row 428
+// admin/se_keys.php, row 85
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
 // src/Import/DetailConfig.php, row 527
@@ -909,7 +910,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1179
+// include/searchlib.php, row 1185
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "Moduly", // ai 2026-06
 
@@ -1038,9 +1039,9 @@ return [
 // admin/slicedit.php, row 263
 // central/installapp.php, row 1358, 1438, 1473
 // include/itemfunc.php, row 197
-// include/logs.php, row 1232, 1270
+// include/logs.php, row 1234, 1272
 // include/menu.php, row 134
-// include/slice.class.php, row 713
+// include/slice.class.php, row 723
 // include/sliceadd.php, row 56, 81
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
@@ -1067,6 +1068,7 @@ return [
 // central/installapp.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckCkeditorUse.php, row 98
+// src/Optimize/CheckCredentials.php, row 137
 // src/Optimize/CheckObjectFormRefusals.php, row 98
 "Module" => "Modul", // ai 2026-06
 
@@ -1077,7 +1079,7 @@ return [
 
 // admin/aafinder.php, row 151
 // include/itemfunc.php, row 306
-// include/logs.php, row 369
+// include/logs.php, row 371
 // src/AA_Plannedtask.php, row 204
 "Log" => "Log", // ai 2026-10
 
@@ -1091,7 +1093,7 @@ return [
 // admin/aafinder.php, row 453, 505
 // admin/itemhistory.php, row 47
 // include/itemfunc.php, row 82, 83, 286, 408
-// include/menu.php, row 164
+// include/menu.php, row 165
 // include/menu_util.php, row 89
 "History" => "História", // ai 2026-06
 
@@ -1126,7 +1128,7 @@ return [
 
 // admin/aafinder.php, row 485, 498
 // include/itemfunc.php, row 195
-// include/menu.php, row 145
+// include/menu.php, row 146
 "Views" => "Pohľady",
 
 // admin/aafinder.php, row 487, 500
@@ -1218,7 +1220,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10471, 10550
+// include/stringexpand.php, row 10504, 10583
 "Send" => "Odoslať", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1277,10 +1279,11 @@ return [
 // admin/sliceexp_text.php, row 365
 // include/field.class.php, row 1478, 1482
 // include/form.class.php, row 211
-// include/searchlib.php, row 505
+// include/searchlib.php, row 511
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
+// src/Optimize/CheckCredentials.php, row 139
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
@@ -1393,7 +1396,7 @@ return [
 "Author" => "Autor",
 
 // admin/discedit.php, row 168
-// include/logs.php, row 912, 1371
+// include/logs.php, row 914, 1373
 "IP Address" => "IP adresa", // ai 2026-06
 
 // admin/discedit.php, row 169
@@ -1423,7 +1426,7 @@ return [
 // include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
-// include/statestore.php, row 1208
+// include/statestore.php, row 1334
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 155
 // src/Util/Notes.php, row 136
@@ -1469,7 +1472,7 @@ return [
 
 // admin/discedit2.php, row 111, 166
 // admin/write_mail.php, row 137, 285
-// include/logs.php, row 1079
+// include/logs.php, row 1081
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "Predmet",
@@ -1523,10 +1526,10 @@ return [
 // admin/se_filters.php, row 188
 // admin/slicedit.php, row 146, 152
 // include/exporter.class.php, row 511
-// include/menu.php, row 192
+// include/menu.php, row 193
 // include/menu_util.php, row 127
 // src/Central/FindingText.php, row 416
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Module/Poll/Menu.php, row 61
 "Active" => "Aktuálne",
 
@@ -1556,7 +1559,7 @@ return [
 
 // admin/fileman.php, row 129
 // include/filedit.php, row 67
-// include/menu.php, row 170
+// include/menu.php, row 171
 "File Manager" => "Správca súborov", // ai 2026-06
 
 // admin/fileman.php, row 131
@@ -1637,7 +1640,7 @@ return [
 
 // admin/itemstats.php, row 41
 // include/itemfunc.php, row 87, 492
-// include/menu.php, row 165
+// include/menu.php, row 166
 // include/menu_util.php, row 88
 // src/Mailbulk/Gate.php, row 494
 // src/Util/Adminlink.php, row 137
@@ -1854,7 +1857,7 @@ return [
 // admin/se_profile.php, row 125
 // admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 506
+// include/searchlib.php, row 512
 "Descending" => "Zostupne",
 
 // admin/se_compact.php, row 244
@@ -1888,7 +1891,7 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1219
+// include/logs.php, row 1221
 // include/se_users.php, row 173
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
@@ -2055,7 +2058,7 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1292
+// include/logs.php, row 1294
 // src/Import/UploadPage.php, row 313
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
@@ -2145,7 +2148,7 @@ return [
 // admin/se_csv_import2.php, row 449
 // admin/search_replace.php, row 207
 // include/metabase.class.php, row 1643
-// include/statestore.php, row 1146, 1483
+// include/statestore.php, row 1272, 1632
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 155, 189
 // src/Import/DetailCatalog.php, row 170
@@ -2242,7 +2245,7 @@ return [
 "No such run of this import." => "Taký beh tohto importu neexistuje.", // ai 2026-10
 
 // admin/se_dataimports.php, row 97
-// include/menu.php, row 157
+// include/menu.php, row 158
 // include/menu_util.php, row 97
 // src/Optimize/CheckImports.php, row 36
 "Imports" => "Importy", // ai 2026-10
@@ -2274,13 +2277,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Pending" => "Aktuálne - Pripravené",
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Expired" => "Expirované",
 
 // admin/se_export.php, row 134
@@ -2289,13 +2292,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Holding" => "Zásobník", // ai 2026-06
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Kôš", // ai 2026-06
 
@@ -2322,7 +2325,7 @@ return [
 // central/installapp.php, row 832, 1272
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 564
+// include/logs.php, row 566
 // include/se_users.php, row 173
 // src/Isds/Registry/Page.php, row 512
 // src/Optimize/ViewListingColumns.php, row 81
@@ -2344,7 +2347,7 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1181
 // src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "Podmienky", // ai 2026-06
 
@@ -2355,7 +2358,7 @@ return [
 // admin/se_export.php, row 168
 // admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1183
 "Sort" => "Zoradenie", // ai 2026-06
 
 // admin/se_export.php, row 168
@@ -2561,7 +2564,7 @@ return [
 // admin/se_history.php, row 143, 165, 166
 // admin/um_uedit.php, row 281
 // admin/usershow.php, row 89
-// include/logs.php, row 1273
+// include/logs.php, row 1275
 // include/perm_sql.php, row 385, 444, 486
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
@@ -2662,7 +2665,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 561
-// include/slice.class.php, row 1621
+// include/slice.class.php, row 1654
 "Show History" => "Zobraziť históriu", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2682,8 +2685,8 @@ return [
 "Choose a Constant Group or a Slice." => "Vyberte Skupinu Konštánt alebo Modul.",
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
-// include/logs.php, row 644
-// src/Import/DetailConfig.php, row 828
+// include/logs.php, row 646
+// src/Import/DetailConfig.php, row 829
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Parametre",
 
@@ -2813,9 +2816,10 @@ return [
 "Node" => "Uzol", // ai 2026-06
 
 // admin/se_inter_import.php, row 103
+// admin/se_keys.php, row 92
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/DetailPage.php, row 984
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
@@ -2829,7 +2833,7 @@ return [
 "No remote imports into the slice" => "Žiadne vzdialené importy do modulu", // ai 2026-06
 
 // admin/se_inter_import.php, row 111
-// include/menu.php, row 154
+// include/menu.php, row 155
 "Inter Node Import" => "Príjem z uzlov",
 
 // admin/se_inter_import.php, row 112
@@ -2881,13 +2885,13 @@ return [
 "You do not have permissions to pair the items of this slice with the register of data boxes" => "Nemáte právo párovať správy tohto modulu s registrom dátových schránok", // ai 2026-11
 
 // admin/se_isds_registry.php, row 66
-// include/menu.php, row 167
+// include/menu.php, row 168
 // src/Isds/SliceRules.php, row 180
 // src/Optimize/CheckIsdsRegistry.php, row 167
 "Data boxes from the register" => "Dátové schránky z registra", // ai 2026-11
 
 // admin/se_javascript.php, row 68
-// include/menu.php, row 169
+// include/menu.php, row 170
 "Field Triggers" => "Triggery položiek", // ai 2026-06
 
 // admin/se_javascript.php, row 74
@@ -2919,6 +2923,38 @@ return [
 
 // admin/se_javascript.php, row 99
 "Triggers" => "Triggery", // ai 2026-06
+
+// admin/se_keys.php, row 66
+"You do not have permissions to change the keys of services here" => "",
+
+// admin/se_keys.php, row 82, 86
+// include/menu.php, row 138
+// src/Optimize/CheckCredentials.php, row 25
+"Keys of services" => "",
+
+// admin/se_keys.php, row 87
+"The modules of the website use these keys unless they have their own." => "",
+
+// admin/se_keys.php, row 87
+"Without a key here the key of the website is used, else the key of the server." => "",
+
+// admin/se_keys.php, row 91
+"Used for" => "",
+
+// admin/se_keys.php, row 97
+"Expiry" => "",
+
+// admin/se_keys.php, row 97
+"Only with a new key, if the service says until when it works" => "",
+
+// admin/se_keys.php, row 99
+"Remove" => "Odstrániť",
+
+// admin/se_keys.php, row 99
+"Remove the key set here" => "",
+
+// admin/se_keys.php, row 104
+"The module belongs to more websites, so no key of a website is used for it." => "",
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -3207,7 +3243,7 @@ return [
 // admin/se_profile.php, row 224
 // include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
-// include/widget.class.php, row 664
+// include/widget.class.php, row 693
 // src/Import/MappingEditor.php, row 759
 "HTML" => "",
 
@@ -3308,7 +3344,7 @@ return [
 // admin/se_sets.php, row 152
 // admin/sliceexp_text.php, row 365
 // include/feeding.php, row 471, 528
-// include/statestore.php, row 1146
+// include/statestore.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/AbstractOptimize.php, row 175
 "ID" => "",
@@ -3623,9 +3659,9 @@ return [
 
 // admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2062, 2066, 2068
 // include/stringexpand.php, row 1892
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "No" => "Nie", // ai 2026-06
 
 // admin/se_view.php, row 676
@@ -3671,7 +3707,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1827, 1834
-// include/logs.php, row 1274
+// include/logs.php, row 1276
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Nový",
@@ -3680,7 +3716,7 @@ return [
 "Are you sure you want to delete selected view?" => "Naozaj chcete vymazať vybraný pohľad?", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2066
 "Views only inside pages" => "Pohľady len v rámci stránok", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3712,7 +3748,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 833
-// include/slice.class.php, row 800
+// include/slice.class.php, row 817
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Správy", // ai 2026-06
 
@@ -3896,7 +3932,7 @@ return [
 "Active with antiSPAM tokens" => "Aktívne s antiSPAM tokenmi", // ai 2026-06
 
 // admin/slicedit.php, row 147, 153
-// include/menu.php, row 195
+// include/menu.php, row 196
 // include/menu_util.php, row 128
 // src/Central/FindingText.php, row 416
 // src/Module/Poll/Menu.php, row 64
@@ -4290,7 +4326,7 @@ return [
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
-// include/logs.php, row 929
+// include/logs.php, row 931
 // include/menu_util.php, row 75
 // include/se_users.php, row 142
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -4562,7 +4598,7 @@ return [
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 110
-// src/Import/DetailConfig.php, row 861
+// src/Import/DetailConfig.php, row 862
 "Filter" => "Filter", // ai 2026-10
 
 // admin/write_mail.php, row 203
@@ -4599,7 +4635,7 @@ return [
 "Send this email to other recipients" => "Odoslať tento e-mail ďalším príjemcom", // ai 2026-11
 
 // admin/write_mail.php, row 275
-// include/logs.php, row 1078
+// include/logs.php, row 1080
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "Príjemcovia", // ai 2026-06
 
@@ -4680,14 +4716,14 @@ return [
 "App" => "Aplikácia", // ai 2026-10
 
 // central/appstore.php, row 165
-// include/logs.php, row 1220
+// include/logs.php, row 1222
 "Version" => "Verzia", // ai 2026-10
 
 // central/appstore.php, row 165
 // central/installapp.php, row 1358
-// include/menu.php, row 235
+// include/menu.php, row 236
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1711
+// include/slice.class.php, row 1744
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4828,7 +4864,7 @@ return [
 
 // central/installapp.php, row 452
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1221, 1271
+// include/logs.php, row 1223, 1273
 // src/Import/Definition.php, row 103
 // src/Import/DetailConfig.php, row 342, 399
 // src/Import/DetailPage.php, row 657
@@ -4858,7 +4894,7 @@ return [
 "slices and Alerts" => "moduly a Zasielanie", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1358
+// include/slice.class.php, row 1375
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4874,7 +4910,7 @@ return [
 "Hold Ctrl to choose more of them." => "Na výber viacerých podržte Ctrl.", // ai 2026-10
 
 // central/installapp.php, row 506
-// include/logs.php, row 804, 1306
+// include/logs.php, row 806, 1308
 "Mode" => "Režim", // ai 2026-06
 
 // central/installapp.php, row 507
@@ -5177,7 +5213,7 @@ return [
 "keep the value of the app" => "ponechať hodnotu aplikácie", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2062, 2066, 2068
 // include/stringexpand.php, row 1892
 "Yes" => "Áno", // ai 2026-06
 
@@ -5193,7 +5229,7 @@ return [
 "Values that hold for the whole slice, not for single items. Leave a field empty to keep the value of the app; you can change them later in the slice under Setting." => "Hodnoty platné pre celý modul, nie pre jednotlivé správy. Ak pole necháte prázdne, zostane hodnota aplikácie; neskôr ich môžete zmeniť v module v časti Nastavenie.", // ai 2026-10
 
 // central/installapp.php, row 1185
-// include/menu.php, row 222
+// include/menu.php, row 223
 // src/Optimize/CheckIsdsAccounts.php, row 102, 262, 331
 // src/Optimize/CheckIsdsConf.php, row 115, 122, 217, 237, 306, 307
 // src/Optimize/CheckRequiredSettings.php, row 71
@@ -5269,7 +5305,7 @@ return [
 
 // central/installapp.php, row 1370
 // central/optimize.php, row 400
-// include/logs.php, row 806
+// include/logs.php, row 808
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 216, 219
@@ -5418,7 +5454,7 @@ return [
 "Allow long table locks" => "Povoliť dlhé zamknutie tabuliek", // ai 2026-11
 
 // central/optimize.php, row 258, 319
-// include/logs.php, row 730
+// include/logs.php, row 732
 // include/menu_util.php, row 50
 // src/Manageraction/Central_GetToken.php, row 55
 // src/Optimize/CheckCentralCredentials.php, row 51
@@ -5435,7 +5471,7 @@ return [
 "Last runs" => "Posledné behy", // ai 2026-11
 
 // central/optimize.php, row 276
-// include/logs.php, row 805
+// include/logs.php, row 807
 // src/Import/DetailPage.php, row 926
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
@@ -5467,7 +5503,7 @@ return [
 "While this page is open, it runs the steps one right after another. Closed, the run goes on in the task queue of this AA." => "Kým je táto stránka otvorená, vykonáva kroky jeden za druhým. Po jej zatvorení beh pokračuje vo fronte úloh tohto AA.", // ai 2026-11
 
 // central/optimize.php, row 319
-// include/logs.php, row 1103
+// include/logs.php, row 1105
 // src/Import/DetailPage.php, row 1896
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Správa", // ai 2026-06
@@ -5637,7 +5673,7 @@ return [
 "%1 synchronization actions planned. See" => "Naplánovaných synchronizačných akcií: %1. Pozri", // ai 2026-06
 
 // central/synchronize3.php, row 110
-// include/menu.php, row 173
+// include/menu.php, row 174
 // include/menu_util.php, row 79
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
@@ -5710,7 +5746,7 @@ return [
 "Short Id" => "ID (krátke)", // ai 2026-06
 
 // include/constants.php, row 456
-// include/logs.php, row 968, 1000
+// include/logs.php, row 970, 1002
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "Trieda", // ai 2026-06
 
@@ -5719,7 +5755,7 @@ return [
 "Level" => "Úroveň", // ai 2026-06
 
 // include/constants.php, row 512
-// include/logs.php, row 1180
+// include/logs.php, row 1182
 "Feed" => "Kopírovať obsah",
 
 // include/constants.php, row 513
@@ -6397,7 +6433,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1356
+// include/logs.php, row 1358
 // src/Manageraction/Item_Move2Slice.php, row 54
 // src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "ID modulu", // ai 2026-06
@@ -6417,7 +6453,7 @@ return [
 "Rows" => "Riadky", // ai 2026-06
 
 // include/form.class.php, row 343
-// include/menu.php, row 148
+// include/menu.php, row 149
 "Forms" => "Formuláre", // ai 2026-06
 
 // include/formutil.php, row 210
@@ -6460,7 +6496,7 @@ return [
 
 // include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
-// include/widget.class.php, row 665
+// include/widget.class.php, row 694
 "Plain text" => "Obyčajný text",
 
 // include/formutil.php, row 1321
@@ -6471,7 +6507,7 @@ return [
 "Enter the value" => "Zadajte hodnotu", // ai 2026-06
 
 // include/formutil.php, row 1838
-// include/menu.php, row 141
+// include/menu.php, row 142
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Zmena súčasných práv",
@@ -6485,7 +6521,7 @@ return [
 "Offer" => "Ponuka", // ai 2026-06
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11747, 11770
+// include/stringexpand.php, row 11780, 11803
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -6500,7 +6536,7 @@ return [
 // include/formutil.php, row 2263
 // include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 53
+// src/Credential/Store.php, row 303
 "not set" => "nenastavené", // ai 2026-06
 
 // include/formutil.php, row 3044
@@ -6510,7 +6546,7 @@ return [
 "Group Name" => "Názov skupiny", // ai 2026-06
 
 // include/formutil.php, row 3353
-// include/logs.php, row 761, 861, 1130
+// include/logs.php, row 763, 863, 1132
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Počet", // ai 2026-06
@@ -6730,6 +6766,7 @@ return [
 "not used on this site" => "na tomto webe sa nepoužíva", // ai 2026-06
 
 // include/itemfunc.php, row 192
+// src/Optimize/CheckCredentials.php, row 141
 "Expires" => "Expiruje", // ai 2026-06
 
 // include/itemfunc.php, row 193
@@ -7061,13 +7098,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "Ak ste si istí, že ste zadali správne heslo, napíšte prosím e-mail na <a href=mailto:%1>%1</a>", // ai 2026-06
 
-// include/logs.php, row 552
+// include/logs.php, row 554
 "Created time" => "Čas vytvorenia", // ai 2026-06
 
-// include/logs.php, row 553
+// include/logs.php, row 555
 "Readers to be emailed" => "Čitatelia, ktorým sa má poslať e-mail", // ai 2026-06
 
-// include/logs.php, row 565
+// include/logs.php, row 567
 // src/Optimize/CheckAjaxUnsigned.php, row 80
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
@@ -7076,84 +7113,84 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "Stránka", // ai 2026-06
 
-// include/logs.php, row 640, 684, 702
+// include/logs.php, row 642, 686, 704
 "Time [s]" => "Čas [s]", // ai 2026-06
 
-// include/logs.php, row 641, 686
+// include/logs.php, row 643, 688
 "Memory usage [MB]" => "Použitá pamäť [MB]", // ai 2026-06
 
-// include/logs.php, row 642
+// include/logs.php, row 644
 "Memory peak [MB]" => "Maximum pamäte [MB]", // ai 2026-06
 
-// include/logs.php, row 643
+// include/logs.php, row 645
 "Return code" => "Návratový kód", // ai 2026-06
 
-// include/logs.php, row 659
+// include/logs.php, row 661
 "Tasks done" => "Dokončené úlohy", // ai 2026-06
 
-// include/logs.php, row 660
+// include/logs.php, row 662
 "Tasks started" => "Spustené úlohy", // ai 2026-06
 
-// include/logs.php, row 661
+// include/logs.php, row 663
 "Duration [s]" => "Trvanie [s]", // ai 2026-06
 
-// include/logs.php, row 662
+// include/logs.php, row 664
 "Allowed [s]" => "Povolené [s]", // ai 2026-06
 
-// include/logs.php, row 682
+// include/logs.php, row 684
 "Cached" => "Z cache", // ai 2026-06
 
-// include/logs.php, row 683
+// include/logs.php, row 685
 "Not Modified (304)" => "Nezmenené (304)", // ai 2026-06
 
-// include/logs.php, row 685
+// include/logs.php, row 687
 "Time + Cached + 304" => "Čas + cache + 304", // ai 2026-06
 
-// include/logs.php, row 687, 703, 913, 1104
+// include/logs.php, row 689, 705, 915, 1106
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "URL", // ai 2026-06
 
-// include/logs.php, row 731
+// include/logs.php, row 733
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 732
+// include/logs.php, row 734
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 733
+// include/logs.php, row 735
 "DB" => "",
 
-// include/logs.php, row 734
+// include/logs.php, row 736
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "Pamäť", // ai 2026-06
 
-// include/logs.php, row 735
+// include/logs.php, row 737
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 736
+// include/logs.php, row 738
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "Nastavenia servera", // ai 2026-10
 
-// include/logs.php, row 760, 859
+// include/logs.php, row 762, 861
 "Severity" => "Závažnosť", // ai 2026-10
 
-// include/logs.php, row 762, 857, 886
+// include/logs.php, row 764, 859, 888
 "Finding" => "Zistenie", // ai 2026-10
 
-// include/logs.php, row 780
+// include/logs.php, row 782
 "Problems" => "Problémy", // ai 2026-10
 
-// include/logs.php, row 781
+// include/logs.php, row 783
 "Warnings" => "Varovania", // ai 2026-10
 
-// include/logs.php, row 782
+// include/logs.php, row 784
 "Recommendations" => "Odporúčania", // ai 2026-10
 
-// include/logs.php, row 783
+// include/logs.php, row 785
 "Checks" => "Kontroly", // ai 2026-10
 
-// include/logs.php, row 803, 834
+// include/logs.php, row 805, 836
 // src/Import/DetailPage.php, row 821, 974, 1491
 // src/Import/MappingEditor.php, row 636
 // src/Manageraction/Import_Run.php, row 29
@@ -7161,150 +7198,150 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 90
 "Run" => "Spustiť", // ai 2026-10
 
-// include/logs.php, row 807
+// include/logs.php, row 809
 "Last full run" => "Posledný úplný beh", // ai 2026-10
 
-// include/logs.php, row 808
+// include/logs.php, row 810
 "Last full run started" => "Začiatok posledného úplného behu", // ai 2026-10
 
-// include/logs.php, row 833, 858
+// include/logs.php, row 835, 860
 "Pair" => "Pár", // ai 2026-10
 
-// include/logs.php, row 835
+// include/logs.php, row 837
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "Spustené", // ai 2026-10
 
-// include/logs.php, row 836, 860
+// include/logs.php, row 838, 862
 "Known issue" => "Známy problém", // ai 2026-10
 
-// include/logs.php, row 862
+// include/logs.php, row 864
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "Prvý výskyt", // ai 2026-10
 
-// include/logs.php, row 863
+// include/logs.php, row 865
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "Behov po sebe", // ai 2026-10
 
-// include/logs.php, row 887
+// include/logs.php, row 889
 "Evidence" => "Dôkaz", // ai 2026-10
 
-// include/logs.php, row 910
+// include/logs.php, row 912
 "Identifier" => "Identifikátor", // ai 2026-06
 
-// include/logs.php, row 911, 1323, 1338
+// include/logs.php, row 913, 1325, 1340
 // modules/jump/modedit.php, row 191
 // src/Manager.php, row 810
 "Module ID" => "ID modulu", // ai 2026-06
 
-// include/logs.php, row 928
+// include/logs.php, row 930
 "Template id" => "Id šablóny", // ai 2026-06
 
-// include/logs.php, row 930
+// include/logs.php, row 932
 "Emails sent" => "Odoslané e-maily", // ai 2026-06
 
-// include/logs.php, row 969
+// include/logs.php, row 971
 "Object id" => "Id objektu", // ai 2026-10
 
-// include/logs.php, row 1001
+// include/logs.php, row 1003
 "Mail template" => "Šablóna e-mailu", // ai 2026-10
 
-// include/logs.php, row 1002
+// include/logs.php, row 1004
 "Reader item" => "Správa čitateľa", // ai 2026-10
 
-// include/logs.php, row 1003
+// include/logs.php, row 1005
 "Origin" => "Pôvod", // ai 2026-10
 
-// include/logs.php, row 1075
+// include/logs.php, row 1077
 "Transport" => "Spôsob odoslania", // ai 2026-10
 
-// include/logs.php, row 1076
+// include/logs.php, row 1078
 "Recipients sent" => "Odoslané príjemcom", // ai 2026-10
 
-// include/logs.php, row 1077
+// include/logs.php, row 1079
 "Server response" => "Odpoveď servera", // ai 2026-10
 
-// include/logs.php, row 1090
+// include/logs.php, row 1092
 "Items selected" => "Vybrané správy", // ai 2026-06
 
-// include/logs.php, row 1091
+// include/logs.php, row 1093
 "Items updated" => "Aktualizované správy", // ai 2026-06
 
-// include/logs.php, row 1092
+// include/logs.php, row 1094
 "Items planned" => "Plánované správy", // ai 2026-06
 
-// include/logs.php, row 1105
+// include/logs.php, row 1107
 "Referer" => "Odkazujúca stránka", // ai 2026-10
 
-// include/logs.php, row 1116
+// include/logs.php, row 1118
 "New name" => "Nový názov", // ai 2026-06
 
-// include/logs.php, row 1117
+// include/logs.php, row 1119
 "Old name" => "Starý názov", // ai 2026-06
 
-// include/logs.php, row 1128, 1193
+// include/logs.php, row 1130, 1195
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "Fáza", // ai 2026-06
 
-// include/logs.php, row 1129
+// include/logs.php, row 1131
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "Kolekcia", // ai 2026-06
 
-// include/logs.php, row 1131, 1182, 1194, 1372
+// include/logs.php, row 1133, 1184, 1196, 1374
 // src/Import/Definition.php, row 177
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Detail", // ai 2026-10
 
-// include/logs.php, row 1181
+// include/logs.php, row 1183
 // src/Import/Definition.php, row 155, 186
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Stav", // ai 2026-06
 
-// include/logs.php, row 1233
+// include/logs.php, row 1235
 "Processed" => "Spracované", // ai 2026-06
 
-// include/logs.php, row 1234
+// include/logs.php, row 1236
 "Stored" => "Uložené", // ai 2026-06
 
-// include/logs.php, row 1235, 1278
+// include/logs.php, row 1237, 1280
 "Errors" => "Chyby", // ai 2026-06
 
-// include/logs.php, row 1272
+// include/logs.php, row 1274
 "Started by" => "Spustil", // ai 2026-12
 
-// include/logs.php, row 1275
+// include/logs.php, row 1277
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailPage.php, row 926, 1333, 1955
 "Updated" => "Aktualizované", // ai 2026-10
 
-// include/logs.php, row 1276
+// include/logs.php, row 1278
 // include/transformation.class.php, row 772
 // src/Import/DetailPage.php, row 926, 1333
 "Unchanged" => "Nezmenené", // ai 2026-06
 
-// include/logs.php, row 1277
+// include/logs.php, row 1279
 // src/Import/DetailPage.php, row 926, 1333
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Preskočené", // ai 2026-10
 
-// include/logs.php, row 1291
+// include/logs.php, row 1293
 // src/Import/DetailPage.php, row 926
 "Outcome" => "Výsledok", // ai 2026-06
 
-// include/logs.php, row 1307
+// include/logs.php, row 1309
 "Flags" => "Príznaky", // ai 2026-06
 
-// include/logs.php, row 1308
+// include/logs.php, row 1310
 "Context" => "Kontext", // ai 2026-06
 
-// include/logs.php, row 1324
+// include/logs.php, row 1326
 "Feed counterpart" => "Náprotivok výmeny", // ai 2026-06
 
-// include/logs.php, row 1339
+// include/logs.php, row 1341
 "Field ID" => "ID položky", // ai 2026-06
 
-// include/logs.php, row 1357
+// include/logs.php, row 1359
 // src/Optimize/CheckAjaxUnsigned.php, row 102
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7321,7 +7358,7 @@ return [
 // include/mail.php, row 749
 // include/modutils.php, row 88, 192
 // include/slicedit.php, row 194
-// include/statestore.php, row 1146
+// include/statestore.php, row 1272
 // src/Optimize/CheckObjectFormRefusals.php, row 102
 "Owner" => "Vlastník",
 
@@ -7341,7 +7378,7 @@ return [
 // include/menu.php, row 67
 "View site" => "Zobraz modul",
 
-// include/menu.php, row 92, 93, 144
+// include/menu.php, row 92, 93, 145
 "Item Manager" => "Administrácia",
 
 // include/menu.php, row 101
@@ -7361,104 +7398,104 @@ return [
 // src/Isds/SliceRules.php, row 178
 "Email Notification" => "Upozornenie e-mailom",
 
-// include/menu.php, row 139
+// include/menu.php, row 140
 // include/menu_util.php, row 74
 // include/um_util.php, row 100, 103
 // src/Optimize/CheckIsdsAccounts.php, row 331
 // src/Optimize/CheckIsdsConf.php, row 342
 "Permissions" => "Nastavenia práv",
 
-// include/menu.php, row 140
+// include/menu.php, row 141
 "Assign" => "Pridelenie nových práv",
 
-// include/menu.php, row 143
+// include/menu.php, row 144
 "Design" => "Vzhľad",
 
-// include/menu.php, row 146
+// include/menu.php, row 147
 "Fulltext" => "Celá správa",
 
-// include/menu.php, row 147
+// include/menu.php, row 148
 "Index" => "Prehľad správ",
 
-// include/menu.php, row 149
+// include/menu.php, row 150
 "Sets of Items" => "Sady správ", // ai 2026-06
 
-// include/menu.php, row 151
+// include/menu.php, row 152
 "Content Pooling" => "Výmena správ",
 
-// include/menu.php, row 152
+// include/menu.php, row 153
 "Nodes" => "Uzly",
 
-// include/menu.php, row 153
+// include/menu.php, row 154
 // src/Isds/SliceRules.php, row 177
 "Inner Node Feeding" => "Lokálna výmena",
 
-// include/menu.php, row 155
+// include/menu.php, row 156
 "Inter Node Export" => "Zasielanie do uzlov",
 
-// include/menu.php, row 156
+// include/menu.php, row 157
 "RSS Feeds" => "RSS kanály", // ai 2026-06
 
-// include/menu.php, row 158
+// include/menu.php, row 159
 "Filters" => "Filtre",
 
-// include/menu.php, row 159
+// include/menu.php, row 160
 // src/Import/Definition.php, row 105
 "Mapping" => "Mapovanie",
 
-// include/menu.php, row 160
+// include/menu.php, row 161
 // src/Import/Service.php, row 569
 // src/Import/UploadPage.php, row 268
 "Import CSV" => "Importovať CSV", // ai 2026-06
 
-// include/menu.php, row 161
+// include/menu.php, row 162
 // src/Manageraction/Item_Export.php, row 20
 "Export to file" => "Export do súboru", // ai 2026-06
 
-// include/menu.php, row 163, 221
+// include/menu.php, row 164, 222
 // include/menu_util.php, row 78, 131
 // src/Module/Poll/Menu.php, row 67
 "Misc" => "Príkazy",
 
-// include/menu.php, row 168
+// include/menu.php, row 169
 "Change field IDs" => "Zmeniť ID položiek", // ai 2026-06
 
-// include/menu.php, row 171
+// include/menu.php, row 172
 "Anonymous Form Wizard" => "Sprievodca anonymným formulárom", // ai 2026-06
 
-// include/menu.php, row 172
+// include/menu.php, row 173
 "Email templates" => "Šablóny e-mailov", // ai 2026-06
 
-// include/menu.php, row 182
+// include/menu.php, row 183
 "Mailman: create list" => "Mailman: vytvoriť zoznam", // ai 2026-06
 
-// include/menu.php, row 190
+// include/menu.php, row 191
 // include/menu_util.php, row 126
 // src/Module/Poll/Menu.php, row 60
 "Folders" => "Ostatné správy",
 
-// include/menu.php, row 193
+// include/menu.php, row 194
 // src/Module/Poll/Menu.php, row 62
 "... pending" => "... pripravené",
 
-// include/menu.php, row 194
+// include/menu.php, row 195
 // src/Module/Poll/Menu.php, row 63
 "... expired" => "... expirované",
 
-// include/menu.php, row 196
+// include/menu.php, row 197
 // include/menu_util.php, row 129
 // src/Module/Poll/Menu.php, row 65
 "Trash bin" => "Kôš",
 
-// include/menu.php, row 212
+// include/menu.php, row 213
 "Bookmarks" => "Záložky", // ai 2026-06
 
-// include/menu.php, row 223
+// include/menu.php, row 224
 // include/menu_util.php, row 136
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "Vysypať kôš",
 
-// include/menu.php, row 224
+// include/menu.php, row 225
 // include/menu_util.php, row 101
 // src/Import/Definition.php, row 155, 184
 // src/Import/DetailPage.php, row 2165
@@ -7467,28 +7504,28 @@ return [
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
 "Import" => "Import", // ai 2026-11
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug OFF" => "Vypnúť ladenie (Debug OFF)", // ai 2026-06
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug ON" => "Zapnúť ladenie (Debug ON)", // ai 2026-06
 
-// include/menu.php, row 235
+// include/menu.php, row 236
 "List of Alerts modules using this slice as Reader Management." => "Zoznam modulov Zasielanie (Alerts), ktoré používajú tento modul ako Správu čitateľov.", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Bulk Emails" => "Hromadné e-maily", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Send bulk email to selected users or to users in Stored searches" => "Poslať hromadný e-mail vybraným užívateľom alebo užívateľom z uložených vyhľadávaní", // ai 2026-06
 
-// include/menu.php, row 241
+// include/menu.php, row 242
 "Send emails" => "Poslať e-maily", // ai 2026-06
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "Alerts Sent" => "Zasielané cez", // ai 2026-06
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "List of Alerts modules sending items from this slice." => "Zoznam modulov Zasielanie (Alerts), ktoré posielajú správy z tohto modulu.", // ai 2026-06
 
 // include/menu_util.php, row 51
@@ -7571,7 +7608,7 @@ return [
 "Jump inside control panel" => "Skok v rámci administrácie", // ai 2026-06
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1748
+// include/slice.class.php, row 1781
 // src/Central/FindingText.php, row 311
 "Links" => "Odkazy", // ai 2026-06
 
@@ -7607,7 +7644,7 @@ return [
 "Feedback" => "Spätná väzba", // ai 2026-06
 
 // include/menu_util.php, row 768
-// include/slice.class.php, row 801
+// include/slice.class.php, row 818
 "Reader management" => "Správa čitateľov", // ai 2026-06
 
 // include/menu_util.php, row 780
@@ -7837,232 +7874,241 @@ return [
 "not before" => "nie skôr ako", // ai 2026-11
 
 // include/searchlib.php, row 197, 200
-// include/statestore.php, row 1432
+// include/statestore.php, row 1581
 "select ..." => "vyberte ...", // ai 2026-06
 
-// include/searchlib.php, row 507
+// include/searchlib.php, row 513
 "Limit" => "Limit", // ai 2026-10
 
-// include/slice.class.php, row 524
+// include/slice.class.php, row 534
 "Error while loading module settings form:" => "Chyba pri načítaní formulára nastavení modulu:", // ai 2026-06
 
-// include/slice.class.php, row 802
+// include/slice.class.php, row 730
+"Dictation into text fields set to transcribe through OpenAI" => "",
+
+// include/slice.class.php, row 730
+"API key" => "",
+
+// include/slice.class.php, row 730
+"Create it at platform.openai.com in API keys" => "",
+
+// include/slice.class.php, row 819
 "Code - Pages" => "Kód - Stránky", // ai 2026-06
 
-// include/slice.class.php, row 803
+// include/slice.class.php, row 820
 "Code - Views / Snippets" => "Kód - Pohľady / Snippety", // ai 2026-06
 
-// include/slice.class.php, row 804
+// include/slice.class.php, row 821
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "Hodnoty", // ai 2026-06
 
-// include/slice.class.php, row 805
+// include/slice.class.php, row 822
 // include/transformation.class.php, row 784
 "Translations" => "Preklady", // ai 2026-06
 
-// include/slice.class.php, row 806
+// include/slice.class.php, row 823
 "Field definitions" => "Definície položiek", // ai 2026-06
 
-// include/slice.class.php, row 1090
+// include/slice.class.php, row 1107
 // include/util.php, row 1004
 "Error: Missing Reading Password" => "Chyba: chýba heslo na čítanie", // ai 2026-06
 
-// include/slice.class.php, row 1415
+// include/slice.class.php, row 1448
 "Another site of this AA already answers to the address %1." => "Na adresu %1 už odpovedá iný web tohto AA.", // ai 2026-12
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1644
 "Spot ID" => "ID spotu", // ai 2026-06
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1644
 "You can include this spot code in another spot by using {sitespot:%1}" => "Kód tohto spotu môžete vložiť do iného spotu pomocou {sitespot:%1}", // ai 2026-06
 
-// include/slice.class.php, row 1630
+// include/slice.class.php, row 1663
 "Spot name" => "Názov spotu", // ai 2026-06
 
-// include/slice.class.php, row 1776
+// include/slice.class.php, row 1809
 "Jump inside AA control panel" => "Skok vnútri administrácie AA", // ai 2026-06
 
-// include/slice.class.php, row 1803
+// include/slice.class.php, row 1836
 "Polls for AA" => "Ankety v AA", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1959
 "Languages for translation" => "Jazyky pre preklad", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1959
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "zadajte kódy jazykov, do ktorých chcete prekladať obsah - malé písmená, dva znaky - napríklad: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1960
 "Automatic field creation" => "Automatické vytváranie položiek", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1960
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Ak je zapnuté, modul umožní ukladať hodnoty do položky text....*, aj keď príslušná položka text....* nie je v module definovaná. Položka bude vytvorená s použitím položky text............ ako šablóny.", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1961
 "Fields defined by another slice" => "Položky definované iným modulom", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1961
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Pre definíciu ďalších položiek môžete použiť špeciálny modul. Sem napíšte ID modulu, ktorý položky definuje.<br>Dá sa využiť pre dátový modul, ktorý ukladá hodnoty užívateľsky vytvorených formulárov.", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1962
 "Store item history for N days" => "Uchovávať históriu správ N dní", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1962
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - nemazať log histórie (predvolené)<br>0 - neukladať históriu správ (ani udalosti ITEM_UPD/ITEM_NEW v Logu)<br><em>číslo</em> - počet dní, po ktorých bude história správ vymazaná", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1963
 "No pending items" => "Bez pripravovaných správ", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1963
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - úplne vypne pripravované v tomto module (položka publish_date funguje ako bežná)<br>{aa-expression} - ak sa vyhodnotí ako 1, vypne kontrolu pripravovaných (pre pohľad, modul, {ids...}) (použite tu výrazy {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1964
 "No expired items" => "Bez expirovaných správ", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1964
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - úplne vypne expirované v tomto module (položka expiry_date funguje ako bežná)<br>{aa-expression} - ak sa vyhodnotí ako 1, vypne kontrolu dátumu expirácie (pre pohľad, modul, {ids...}) (použite tu výrazy {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1996
+// include/slice.class.php, row 2029
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Alternatívna URL je adresa celej domény, napr. https://www.example.org – táto URL taká nie je: %1", // ai 2026-12
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2049
 "Slice with translations" => "Modul s prekladmi", // ai 2026-06
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2049
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "modul používaný pre preklady {tr:text...} (modul musí mať nastavené 'Allow translation' iba pri položke headline........)", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2050
 "Additional aliases" => "Ďalšie aliasy", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2050
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Vyberte sitemodul, v ktorom sa majú hľadať ďalšie aliasy {_:...}", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2051
 "sitemap.xml alias" => "Alias pre sitemap.xml", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2051
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Súbor sitemap.xml sa vygeneruje zo všetkých modulov (v poradí vyššie), v ktorých existuje zadaný alias (napr. _#SMAP_URL). Alias by mal generovať plnú URL správy v každom module. Pre súkromné/skryté správy by mal generovať prázdny reťazec, aby sa ich URL nezobrazila.", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2052
 "Permission alias" => "Alias pre práva", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2052
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Môžete definovať alias, ktorý sa vyhodnotí pre všetky zobrazované {xid} (=stránky). Ak bude hodnotou slovo \"Valid\", stránka sa zobrazí. Inak sa zobrazí prihlasovací formulár (pozri nižšie). Túto funkciu samozrejme nemusíte používať a môžete všetko riešiť postaru - priamo v strome sitemodulu.", // ai 2026-06
 
-// include/slice.class.php, row 2020
+// include/slice.class.php, row 2053
 "HTML code for \"Login page\"" => "HTML kód pre \"Prihlasovaciu stránku\"", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 434
 "User login databases" => "Databázy pre prihlasovanie užívateľov", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "prvý modul pre správu čitateľov uvedený v Používa moduly", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "všetky moduly pre správu čitateľov uvedené v Používa moduly", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + všetky moduly pre správu čitateľov v AA (staré správanie)", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2054
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Odporúčanou voľbou je prvý modul Správy čitateľov - na verejné stránky sa môžu prihlásiť iba užívatelia z tohto modulu. Ak nie je vybraný, použije sa voľba \"AA + všetky moduly Správy čitateľov\".", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2055
 "Google analytics tracking id" => "Sledovacie ID Google Analytics", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2055
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Ak v kóde svojho modulu site používate {generate:HEAD} a {generate:FOOT}, kód Google Analytics sa vygeneruje s týmto sledovacím ID. Vygenerovaný kód sa môže v budúcnosti zmeniť, keď Google zmení daný snippet.<br>Ak chcete použiť lištu súhlasu užívateľa, pridajte na stránku {eucookies} alebo {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top}.", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2056
 "Alternate URL" => "Alternatívna URL", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2056
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Ďalšie domény, na ktorých má byť web viditeľný, napr. https://www.example.org. Jedna adresa každej stránky je lepšia pre SEO - pozrite „Presmerovať na hlavnú URL“.", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2058
 "Redirect to the main URL" => "Presmerovať na hlavnú URL", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2058
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Zaškrtnuté - návšteva adresy z „Alternatívna URL“ sa trvalo presmeruje (301) na tú istú stránku na URL webu, takže každá stránka má jednu adresu. URL webu musí začínať https:// (alebo http://) a musí to byť adresa, z ktorej webový server nepresmerúva inam - inak presmerovanie nič nerobí alebo sa zacyklí. Prehliadače si presmerovanie 301 pamätajú, takže po zrušení zaškrtnutia zostáva u návštevníkov, ktorí ho už dostali. Odoslané formuláre (POST) sa nepresmerovávajú; tvar URL webu s www. je ponechaný na webovom serveri.", // ai 2026-11
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2059
 "Languages on website" => "Jazyky na webe", // ai 2026-06
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2059
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Vymenujte všetky jazyky, pre ktoré chcete sitemodul používať - en, es, cz, ..<br>Prosíme, <b>vyplňte</b> aj v prípade, že používate len 1 jazyk. <br>Je to nutné, ak chcete sitemodul volať novším spôsobom z Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2060
 "Allowed {xflag} values" => "Povolené hodnoty {xflag}", // ai 2026-11
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2060
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Regulárny výraz, ktorému musí časť URL {xflag} zodpovedať celá (^ ani \$ netreba), inak stránka odpovie 404. {xflag} sú znaky hneď za jazykom a nepovinným číslom stránky {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Nikdy neobsahuje číslicu ani „-“ – tie ho ukončujú.<br>Prejsť musia aj stránky bez {xflag} – ukončite vzor znakom ? alebo pridajte prázdnu alternatívu.<br><b>Prázdne</b> – akákoľvek hodnota bez „=“.<br><b>^\$</b> – {xflag} sa nepoužíva, len stránky bez neho.<br>Príklady:<br>[a-z]? – jedno písmeno, alebo nič<br>[tp]? – „t“ alebo „p“, alebo nič<br>(print|pdf)? – jedno z uvedených slov, alebo nič", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2061
 "Allowed {xcat} values" => "Povolené hodnoty {xcat}", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2061
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Regulárny výraz, ktorému musí časť URL {xcat} zodpovedať celá (^ ani \$ netreba), inak stránka odpovie 404. {xcat} je všetko za prvým „-“ v prvom adresári: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Môže obsahovať čokoľvek okrem „/“.<br>Prejsť musia aj stránky bez {xcat} – ukončite vzor znakom ? alebo pridajte prázdnu alternatívu.<br><b>Prázdne</b> – akákoľvek hodnota bez „=“.<br><b>^\$</b> – {xcat} sa nepoužíva, len stránky bez neho.<br>Príklady:<br>[a-z0-9-]* – malé písmená, číslice a pomlčky, alebo nič<br>([0-9]+)? – číslo, alebo nič<br>(bioplyn|kompost)? – jedno z uvedených slov, alebo nič", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2062
 "Check the page path" => "Kontrolovať cestu stránky", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2062
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Odpovedať 404, keď niektorá časť cesty ({xseo1}, {xseo2}, ...) nie je zverejnená správa, takže /cz/nezmysel/o-nas nezobrazí stránku o-nas. Odpovie 404 aj vtedy, keď je „Stránka nenájdená“ nastavené na „Neriešiť“.", // ai 2026-11
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Page not Found (404)" => "Stránka nenájdená (404)", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Do not care" => "Neriešiť", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Send standard 404 page, when {xid} is empty" => "Poslať štandardnú stránku 404, ak je {xid} prázdne", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "Send code below" => "Poslať nižšie uvedený kód", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2063
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Ak je vybraná prvá voľba \"Neriešiť\" (staré správanie), musíte nevyplnené {xid} testovať vo svojom sitemodule sami", // ai 2026-06
 
-// include/slice.class.php, row 2031
+// include/slice.class.php, row 2064
 "HTML code for \"Page not Found\" (404)" => "HTML kód pre \"Stránka nenájdená\" (404)", // ai 2026-06
 
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2066
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Áno - pohľady všetkých modulov, ktoré tento web používa, fungujú len v rámci stránok a iných šablón ({view:...}, {view.php?...}); ich vlastné adresy (view.php?vid=..., jsview.php?vid=...) nezobrazia nič a odpovedia 404. Najprv skontrolujte, že žiadna stránka nenačítava pohľad cez jeho adresu (AJAX, lazy loading, include v .shtml stránke) a že žiadny RSS ani iný kanál nie je pohľadom. Odmietnuté volanie uvidíte v časti „Kontrola stavu“.", // ai 2026-11
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2068
 "Publish in the app store" => "Zverejniť v katalógu aplikácií", // ai 2026-10
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2068
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Akékoľvek AA potom môže tento web nainštalovať aj s modulmi a Zasielaním, ktoré používa – ich šablóny, položky a pohľady, nikdy správy. Skupiny hodnôt iných modulov musia tiež patriť k zverejnenému webu.", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2069
 "App description" => "Popis aplikácie", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2069
 "What the app does, for the list of the app store." => "Čo aplikácia robí, pre zoznam v katalógu aplikácií.", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2070
 "App version" => "Verzia aplikácie", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2070
 "Like 1.2.0." => "Napríklad 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 2039
+// include/slice.class.php, row 2072
 "Published modules" => "Zverejnené moduly", // ai 2026-10
 
-// include/slice.class.php, row 2048
+// include/slice.class.php, row 2081
 "Page address (URL)" => "Adresa stránky (URL)", // ai 2026-11
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2082
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} je číslo, {xflag} písmená za ním, {xcat} všetko za prvým „-“ – všetky tri sú nepovinné. {xlang} je možné vynechať, ak sú nastavené „Jazyky na webe“.<br>Napríklad /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 2075
+// include/slice.class.php, row 2108
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Verzia aplikácie má najviac 32 písmen, číslic a znakov . + - (napr. 1.2.0), popis najviac %1 znakov.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8136,13 +8182,16 @@ return [
 // include/slicedit.php, row 381
 "Internal error when changing user role." => "Interná chyba pri zmene role užívateľa.", // ai 2026-06
 
-// include/statestore.php, row 1146
+// include/statestore.php, row 571
+"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "",
+
+// include/statestore.php, row 1272
 "Owner ID" => "ID vlastníka", // ai 2026-06
 
-// include/statestore.php, row 1240
+// include/statestore.php, row 1366
 "No object found" => "Nenájdený žiadny objekt", // ai 2026-06
 
-// include/statestore.php, row 1514
+// include/statestore.php, row 1663
 "Manage components" => "Správa komponentov", // ai 2026-06
 
 // include/stringexpand.php, row 98
@@ -8157,111 +8206,111 @@ return [
 // include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Indikátor online stavu Jabber", // ai 2026-06
 
-// include/stringexpand.php, row 5609
+// include/stringexpand.php, row 5642
 "save changes" => "uložiť zmeny", // ai 2026-06
 
-// include/stringexpand.php, row 5828
+// include/stringexpand.php, row 5861
 "No item ID" => "Chýba ID správy", // ai 2026-06
 
-// include/stringexpand.php, row 5835
+// include/stringexpand.php, row 5868
 "No transformations" => "Žiadne transformácie", // ai 2026-06
 
-// include/stringexpand.php, row 5849
+// include/stringexpand.php, row 5882
 "No slice for item" => "Žiadny modul pre správu", // ai 2026-06
 
-// include/stringexpand.php, row 5850
+// include/stringexpand.php, row 5883
 "No current slice(s)" => "Žiadny aktuálny modul (moduly)", // ai 2026-06
 
-// include/stringexpand.php, row 5851
+// include/stringexpand.php, row 5884
 "Item slice is not in list of allowed slices" => "Modul správy nie je v zozname povolených modulov", // ai 2026-06
 
-// include/stringexpand.php, row 5856
+// include/stringexpand.php, row 5889
 "No permit_anonymous_edit permission for the slice" => "Modul nemá právo permit_anonymous_edit", // ai 2026-06
 
-// include/stringexpand.php, row 6251
+// include/stringexpand.php, row 6284
 "No dictionaries specified for {dictionary}" => "Pre {dictionary} nie sú zadané žiadne slovníky", // ai 2026-06
 
-// include/stringexpand.php, row 6381
+// include/stringexpand.php, row 6414
 "No module for dictionary slice" => "Nenájdený slovníkový modul", // ai 2026-06
 
-// include/stringexpand.php, row 8347
+// include/stringexpand.php, row 8380
 "version" => "verzia", // ai 2026-06
 
-// include/stringexpand.php, row 8540
+// include/stringexpand.php, row 8573
 "show" => "zobraziť", // ai 2026-06
 
-// include/stringexpand.php, row 8541
+// include/stringexpand.php, row 8574
 "hide" => "skryť", // ai 2026-06
 
-// include/stringexpand.php, row 8542
+// include/stringexpand.php, row 8575
 "loading" => "načítavam", // ai 2026-06
 
-// include/stringexpand.php, row 9705
+// include/stringexpand.php, row 9738
 "E-mail confirmed." => "E-mail potvrdený.", // ai 2026-06
 
-// include/stringexpand.php, row 9715
+// include/stringexpand.php, row 9748
 "E-mail unsubscribed" => "E-mail odhlásený", // ai 2026-06
 
-// include/stringexpand.php, row 10466
+// include/stringexpand.php, row 10499
 "Forgot your password? Fill in your email." => "Zabudli ste heslo? Vyplňte svoj e-mail.", // ai 2026-06
 
-// include/stringexpand.php, row 10468
+// include/stringexpand.php, row 10501
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10486, 10490
+// include/stringexpand.php, row 10519, 10523
 "Unable to find user - please check if it has been misspelled." => "Užívateľa sa nepodarilo nájsť - skontrolujte prosím, či nie je meno napísané chybne.", // ai 2026-06
 
-// include/stringexpand.php, row 10504
+// include/stringexpand.php, row 10537
 "Password link" => "Odkaz pre heslo", // ai 2026-06
 
-// include/stringexpand.php, row 10505
+// include/stringexpand.php, row 10538
 "Password change url parameter" => "URL parameter pre zmenu hesla", // ai 2026-06
 
-// include/stringexpand.php, row 10517
+// include/stringexpand.php, row 10550
 "Password change" => "Zmena hesla", // ai 2026-06
 
-// include/stringexpand.php, row 10518
+// include/stringexpand.php, row 10551
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Pre zmenu hesla navštívte prosím nasledujúcu adresu:<br>%1<br>Zmena bude možná počas dvoch hodín - potom platnosť kľúča vyprší a budete musieť požiadať o nový.", // ai 2026-06
 
-// include/stringexpand.php, row 10527
+// include/stringexpand.php, row 10560
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "E-mail s kľúčom pre zmenu hesla bol práve odoslaný na e-mailovú adresu: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10538, 10567
+// include/stringexpand.php, row 10571, 10600
 "Bad or expired key." => "Chybný alebo expirovaný kľúč.", // ai 2026-06
 
-// include/stringexpand.php, row 10543
+// include/stringexpand.php, row 10576
 "Fill in the new password" => "Zadajte nové heslo", // ai 2026-06
 
-// include/stringexpand.php, row 10545
+// include/stringexpand.php, row 10578
 "New password" => "Nové heslo", // ai 2026-06
 
-// include/stringexpand.php, row 10546
+// include/stringexpand.php, row 10579
 "Retype New Password" => "Zopakujte nové heslo", // ai 2026-06
 
-// include/stringexpand.php, row 10570
+// include/stringexpand.php, row 10603
 "Passwords do not match - please try again." => "Heslá sa nezhodujú - skúste to prosím znova.", // ai 2026-06
 
-// include/stringexpand.php, row 10573
+// include/stringexpand.php, row 10606
 "The password must be at least 6 characters long." => "Heslo musí mať aspoň 6 znakov.", // ai 2026-06
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10612
 "Password changed." => "Heslo bolo zmenené.", // ai 2026-06
 
-// include/stringexpand.php, row 10581
+// include/stringexpand.php, row 10614
 "An error occurred during password change - please contact: %1." => "Pri zmene hesla došlo k chybe - kontaktujte prosím: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11744, 11767
+// include/stringexpand.php, row 11777, 11800
 "Are you sure you want to permanently DELETE this record?" => "Naozaj chcete natrvalo VYMAZAŤ tento záznam?", // ai 2026-06
 
-// include/stringexpand.php, row 11750, 11753, 11773, 11776
+// include/stringexpand.php, row 11783, 11786, 11806, 11809
 // src/Widget/RimWidget.php, row 270
 "edit" => "upraviť", // ai 2026-06
 
-// include/stringexpand.php, row 11756, 11779
+// include/stringexpand.php, row 11789, 11812
 "back" => "späť", // ai 2026-06
 
-// include/stringexpand.php, row 11759, 11782
+// include/stringexpand.php, row 11792, 11815
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "pretiahnite súbory sem alebo kliknite pre nahranie", // ai 2026-06
 
@@ -8496,55 +8545,55 @@ return [
 // include/view.class.php, row 452
 "Jump to view:" => "Prejsť na pohľad:", // ai 2026-06
 
-// include/widget.class.php, row 179
+// include/widget.class.php, row 182
 "id" => "",
 
-// include/widget.class.php, row 180
+// include/widget.class.php, row 183
 // src/Central/FindingText.php, row 474
 // src/Widget/BranchingMarkup.php, row 37
 "name" => "názov", // ai 2026-06
 
-// include/widget.class.php, row 181
+// include/widget.class.php, row 184
 "type" => "typ", // ai 2026-06
 
-// include/widget.class.php, row 182
+// include/widget.class.php, row 185
 "multi" => "viachodnotové", // ai 2026-10
 
-// include/widget.class.php, row 183
+// include/widget.class.php, row 186
 "persistent" => "",
 
-// include/widget.class.php, row 184
+// include/widget.class.php, row 187
 "validator" => "validátor", // ai 2026-06
 
-// include/widget.class.php, row 185
+// include/widget.class.php, row 188
 "required" => "povinné", // ai 2026-06
 
-// include/widget.class.php, row 186
+// include/widget.class.php, row 189
 "input_help" => "",
 
-// include/widget.class.php, row 187
+// include/widget.class.php, row 190
 "input_morehlp" => "",
 
-// include/widget.class.php, row 188
+// include/widget.class.php, row 191
 "example" => "príklad", // ai 2026-06
 
-// include/widget.class.php, row 189
+// include/widget.class.php, row 192
 "show_content_type_switch" => "",
 
-// include/widget.class.php, row 190
+// include/widget.class.php, row 193
 "content_type_switch_default" => "",
 
-// include/widget.class.php, row 191
+// include/widget.class.php, row 194
 "perm" => "",
 
-// include/widget.class.php, row 192
+// include/widget.class.php, row 195
 "const_arr" => "",
 
-// include/widget.class.php, row 193
+// include/widget.class.php, row 196
 // src/Optimize/CheckTrustedProxies.php, row 69
 "default" => "predvolená hodnota", // ai 2026-06
 
-// include/widget.class.php, row 477
+// include/widget.class.php, row 482
 "Not filled (%1)" => "Nevyplnené (%1)", // ai 2026-06
 
 // misc/datovka/datovka.php, row 154
@@ -9945,10 +9994,82 @@ return [
 // src/Central/TransferText.php, row 166
 "item %1" => "správa %1", // ai 2026-10
 
-// src/Credential/Store.php, row 54
+// src/Credential/KeyPage.php, row 62
+"The key of %1 is removed" => "",
+
+// src/Credential/KeyPage.php, row 81
+"Enter all its keys together" => "",
+
+// src/Credential/KeyPage.php, row 82
+"The date of expiry is not YYYY-MM-DD" => "",
+
+// src/Credential/KeyPage.php, row 86
+"The key of %1 is stored" => "",
+
+// src/Credential/KeyPage.php, row 123
+"The stored key can not be read - enter it again" => "",
+
+// src/Credential/KeyPage.php, row 129
+"Not set here - the key of the website can not be read, so the service fails" => "",
+
+// src/Credential/KeyPage.php, row 130
+"Not set here - the key of the website is used" => "",
+
+// src/Credential/KeyPage.php, row 131
+"Not set here - the key of the server is used" => "",
+
+// src/Credential/KeyPage.php, row 132
+"Not set" => "",
+
+// src/Credential/KeyPage.php, row 136
+"Set here" => "",
+
+// src/Credential/KeyPage.php, row 136
+"Set here: %1" => "",
+
+// src/Credential/KeyPage.php, row 137
+"changed %1 by %2" => "",
+
+// src/Credential/KeyPage.php, row 138
+"expires %1" => "",
+
+// src/Credential/Record.php, row 163
+"Keys of services are set on their own page, not in this form" => "",
+
+// src/Credential/Store.php, row 194
+"Set AA_SECRET in config.php first" => "",
+
+// src/Credential/Store.php, row 199
+"A key is text" => "",
+
+// src/Credential/Store.php, row 205
+"A key is at most %1 bytes long" => "",
+
+// src/Credential/Store.php, row 208
+"A key is one line of text - only a JSON key may span more lines" => "",
+
+// src/Credential/Store.php, row 213
+"No key is given" => "",
+
+// src/Credential/Store.php, row 242
+"No key of this service is set here" => "",
+
+// src/Credential/Store.php, row 280
+"The keys of the server are set in its config.php" => "",
+
+// src/Credential/Store.php, row 281
+"The keys can not be set at this level here" => "",
+
+// src/Credential/Store.php, row 282
+"You may not change the keys here" => "",
+
+// src/Credential/Store.php, row 283
+"No service is named" => "",
+
+// src/Credential/Store.php, row 304
 "damaged (a line break or NUL in %1)" => "poškodené (zalomenie riadku alebo NUL v %1)", // ai 2026-10
 
-// src/Credential/Store.php, row 55
+// src/Credential/Store.php, row 305
 "set (%1)" => "nastavené (%1)", // ai 2026-10
 
 // src/Form/ShowConditions.php, row 354
@@ -10193,19 +10314,19 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "Chýba právo - nie je prihlásený žiadny užívateľ. Skúste sa, prosím, znovu prihlásiť.", // ai 2026-06
 
 // src/Import/Definition.php, row 106
-// src/Import/DetailConfig.php, row 850
+// src/Import/DetailConfig.php, row 851
 "Key fields" => "Kľúčové položky", // ai 2026-10
 
 // src/Import/Definition.php, row 107
-// src/Import/DetailConfig.php, row 856
+// src/Import/DetailConfig.php, row 857
 "Store mode" => "Spôsob uloženia", // ai 2026-10
 
 // src/Import/Definition.php, row 108
-// src/Import/DetailConfig.php, row 859
+// src/Import/DetailConfig.php, row 860
 "Validation" => "Validácia", // ai 2026-10
 
 // src/Import/Definition.php, row 109
-// src/Import/DetailConfig.php, row 860
+// src/Import/DetailConfig.php, row 861
 "After a stream" => "Po skončení prúdu", // ai 2026-10
 
 // src/Import/Definition.php, row 111
@@ -10215,18 +10336,18 @@ return [
 "Mapping edited" => "Mapovanie upravené ručne", // ai 2026-12
 
 // src/Import/Definition.php, row 113
-// src/Import/DetailConfig.php, row 855
+// src/Import/DetailConfig.php, row 856
 "Key looks in" => "Kľúč hľadá v", // ai 2026-12
 
 // src/Import/Definition.php, row 114
 "Item id column" => "Stĺpec s id správy", // ai 2026-12
 
 // src/Import/Definition.php, row 115
-// src/Import/DetailConfig.php, row 857
+// src/Import/DetailConfig.php, row 858
 "Update mode" => "Spôsob aktualizácie", // ai 2026-12
 
 // src/Import/Definition.php, row 116
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 // src/Import/MappingEditor.php, row 912, 929
 "Silently" => "Potichu", // ai 2026-12
 
@@ -10435,7 +10556,7 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Záznamy na tejto stránke, ktoré nemožno pridať ani aktualizovať (%1): %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/MappingEditor.php, row 592, 922
 "Key" => "Kľúč", // ai 2026-10
 
@@ -10668,97 +10789,97 @@ return [
 // src/Import/DetailConfig.php, row 562
 "The source has no settings." => "Zdroj nemá žiadne nastavenia.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 605
+// src/Import/DetailConfig.php, row 606
 "Access keys" => "API kľúče", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 607
+// src/Import/DetailConfig.php, row 608
 "The source did not say which keys it needs." => "Zdroj neuviedol, ktoré kľúče potrebuje.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Widget/Widget.php, row 871
 "Hint" => "Nápoveda", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 620
+// src/Import/DetailConfig.php, row 621
 "Key is set" => "Kľúč je nastavený", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 621
+// src/Import/DetailConfig.php, row 622
 "Key is damaged" => "Kľúč je poškodený", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 622
+// src/Import/DetailConfig.php, row 623
 "Key is missing" => "Kľúč chýba", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 628
+// src/Import/DetailConfig.php, row 629
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "Kľúče nastavuje správca servera v config.php, nikdy tu. Bez kľúča zdroj zlyhá, keď ho potrebuje; poškodený kľúč obsahuje zalomenie riadku a nikdy sa neodošle.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 650
+// src/Import/DetailConfig.php, row 651
 "define one of %1 in config.php" => "definujte jednu z %1 v config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping was edited by hand." => "Mapovanie bolo upravené ručne.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping is as the source gives it." => "Mapovanie je také, aké ho dáva zdroj.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 690
+// src/Import/DetailConfig.php, row 691
 "The mapping was edited by hand, so new settings of the source no longer change it." => "Mapovanie bolo upravené ručne, preto ho nové nastavenia zdroja už nemenia.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 691
+// src/Import/DetailConfig.php, row 692
 "The mapping is as the source gives it for the stored settings." => "Mapovanie je také, ako ho dáva zdroj pre uložené nastavenia.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 704
+// src/Import/DetailConfig.php, row 705
 "Columns of the source" => "Stĺpce zdroja", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 705, 715, 725
+// src/Import/DetailConfig.php, row 706, 716, 726
 "What the import fills the fields of the slice with" => "Čím import plní položky modulu", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it and set it again." => "Mapovanie importu nemožno prečítať. Obnovte ho a nastavte znova.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it from the source." => "Mapovanie importu nie je možné prečítať. Obnovte ho zo zdroja.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 720
+// src/Import/DetailConfig.php, row 721
 // src/Import/MappingEditor.php, row 638
 "Reset mapping from the source" => "Obnoviť mapovanie zo zdroja", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "Obnoviť mapovanie? Nemožno ho prečítať, preto začne prázdne a nastavíte ho znova na tejto záložke.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping" => "Obnoviť mapovanie", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 731
+// src/Import/DetailConfig.php, row 732
 "Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "Obnoviť mapovanie zo zdroja? Všetko, čo je nastavené na tejto záložke – riadky, kľúč, čo sa stane so správou, ktorá už v module je, filter a kontroly – sa nahradí tým, čo dáva zdroj.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 737
+// src/Import/DetailConfig.php, row 738
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Tlačidlo „Obnoviť mapovanie zo zdroja“ nahradí všetko, čo je nastavené na tejto záložke – riadky, kľúč, čo sa stane so správou, ktorá už v module je, filter a kontroly – tým, čo zdroj dáva pre uložené nastavenia. Po novom mapovaní prečíta ďalší beh celý zdroj znova. Uloženie aj obnovenie sa odmietne, kým je beh otvorený, zastavil sa na chybe alebo sa ešte dokončuje.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 738
+// src/Import/DetailConfig.php, row 739
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Tlačidlo „Obnoviť mapovanie zo zdroja“ nahradí všetko, čo je nastavené na tejto záložke – riadky, kľúč, čo sa stane so správou, ktorá už v module je, filter a kontroly – tým, čo dáva zdroj. Po novom mapovaní prečíta ďalší beh celý zdroj znova. Uloženie aj obnovenie sa odmietne, kým je beh otvorený, zastavil sa na chybe alebo sa ešte dokončuje.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 815
+// src/Import/DetailConfig.php, row 816
 "as the source says" => "podľa zdroja", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 825
+// src/Import/DetailConfig.php, row 826
 "The mapping has no rows." => "Mapovanie nemá žiadne riadky.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Target" => "Cieľ", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Transformation" => "Transformácia", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 838
+// src/Import/DetailConfig.php, row 839
 // src/Import/MappingEditor.php, row 840
 "the field the job parameter names" => "položka určená parametrom úlohy", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 851
+// src/Import/DetailConfig.php, row 852
 "None - the item id in the column %1" => "Žiadny – id správy v stĺpci %1", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 852
+// src/Import/DetailConfig.php, row 853
 "None - every row is added as a new item" => "Žiadny – každý riadok sa pridá ako nová správa", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "Yes - no feeding, no notifications, the date of the last edit kept" => "Áno – bez výmeny správ, bez upozornení, dátum poslednej úpravy zostáva", // ai 2026-12
 
 // src/Import/DetailPage.php, row 491
@@ -12669,6 +12790,7 @@ return [
 "The data box cannot be written to %1, a column of the item table" => "Dátovú schránku nie je možné zapísať do %1, stĺpca tabuľky item", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 86
+// src/Optimize/CheckCredentials.php, row 140
 "Changed" => "Zmenené", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 87
@@ -14134,6 +14256,57 @@ return [
 
 // src/Optimize/CheckCookieReads.php, row 61
 "No installation file reads cookies directly" => "Žiadny súbor inštalácie nečíta cookies priamo", // ai 2026-10
+
+// src/Optimize/CheckCredentials.php, row 30
+"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "",
+
+// src/Optimize/CheckCredentials.php, row 78
+"Removed %1 keys of services stored under a former id of their module." => "",
+
+// src/Optimize/CheckCredentials.php, row 78
+"%1 stay till the keys of their module are entered again." => "",
+
+// src/Optimize/CheckCredentials.php, row 89
+"No key of a service is stored in the database" => "",
+
+// src/Optimize/CheckCredentials.php, row 91
+"Enter the keys again on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"Put the AA_SECRET the keys were stored with back into config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 93
+"With a new AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"%1 keys of services lie under a former id of their module" => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"The module got another id, so its service fails." => "",
+
+// src/Optimize/CheckCredentials.php, row 98
+"Then Repair removes the old records." => "",
+
+// src/Optimize/CheckCredentials.php, row 102
+"%1 keys of services stored in the database do not open" => "",
+
+// src/Optimize/CheckCredentials.php, row 102
+"AA_SECRET in config.php changed." => "",
+
+// src/Optimize/CheckCredentials.php, row 106
+"%1 keys of services expire within %2 days or have expired" => "",
+
+// src/Optimize/CheckCredentials.php, row 106
+"Get new keys from the service and enter them on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 108
+"%1 keys of services are stored in the database, all of them open" => "",
+
+// src/Optimize/CheckCredentials.php, row 138
+"Service" => "",
 
 // src/Optimize/CheckCron.php, row 24
 "Cron table" => "Tabuľka cronu", // ai 2026-10

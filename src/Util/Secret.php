@@ -19,13 +19,18 @@ final class Secret
         return hash_hkdf('sha256', self::master(), 32, 'aa:' . $purpose);
     }
 
+    /** AA_SECRET is set and long enough - keys are not derived from the database password */
+    public static function isSet(): bool
+    {
+        return strlen(defined('AA_SECRET') ? (string) constant('AA_SECRET') : '') >= self::MIN_LENGTH;
+    }
+
     /** AA_SECRET from config.php; without it a value only the server knows, so an install
      *  keeps working after the update with no config change (State Check warns) */
     private static function master(): string
     {
-        $secret = defined('AA_SECRET') ? (string) constant('AA_SECRET') : '';
-        if (strlen($secret) >= self::MIN_LENGTH) {
-            return $secret;
+        if (self::isSet()) {
+            return (string) constant('AA_SECRET');
         }
         return hash_hkdf('sha256', constant('DB_PASSWORD') . "\0" . constant('AA_ID') . "\0" . constant('DB_NAME'), 32, 'aa:master');
     }
