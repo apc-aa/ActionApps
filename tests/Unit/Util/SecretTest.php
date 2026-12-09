@@ -52,6 +52,29 @@ final class SecretTest extends TestCase
         $this->assertSame(hash_hkdf('sha256', $master, 32, 'aa:jwt'), Secret::key('jwt'));
     }
 
+    /** the AA_SECRET of before a change of it: a key of its own, never mixed into the current ones */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function test_formerKey_comesFromAaSecretOld(): void
+    {
+        self::config(self::SECRET);
+        define('AA_SECRET_OLD', 'the-secret-of-before-the-change-0123456789');
+        $this->assertSame(hash_hkdf('sha256', 'the-secret-of-before-the-change-0123456789', 32, 'aa:object-secret'), Secret::formerKey('object-secret'));
+        $this->assertSame(hash_hkdf('sha256', self::SECRET, 32, 'aa:object-secret'), Secret::key('object-secret'));
+    }
+
+    #[DataProvider('unusableSecrets')]
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function test_formerKey_withoutAUsableAaSecretOld_isNull(?string $former): void
+    {
+        self::config(self::SECRET);
+        if ($former !== null) {
+            define('AA_SECRET_OLD', $former);
+        }
+        $this->assertNull(Secret::formerKey('object-secret'));
+    }
+
     #[DataProvider('unusableSecrets')]
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]

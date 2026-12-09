@@ -964,7 +964,7 @@ return [
 // admin/slicedit.php, row 263
 // central/installapp.php, row 1358, 1438, 1473
 // include/itemfunc.php, row 197
-// include/logs.php, row 1234, 1272
+// include/logs.php, row 1235, 1273
 // include/menu.php, row 134
 // include/slice.class.php, row 723
 // include/sliceadd.php, row 56, 81
@@ -993,7 +993,7 @@ return [
 // central/installapp.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckCkeditorUse.php, row 98
-// src/Optimize/CheckCredentials.php, row 137
+// src/Optimize/CheckCredentials.php, row 184
 // src/Optimize/CheckObjectFormRefusals.php, row 98
 "Module" => "\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEB", // ai 2026-06
 
@@ -1004,7 +1004,7 @@ return [
 
 // admin/aafinder.php, row 151
 // include/itemfunc.php, row 306
-// include/logs.php, row 371
+// include/logs.php, row 372
 // src/AA_Plannedtask.php, row 204
 "Log" => "\xA5\xED\xA5\xB0", // ai 2026-06
 
@@ -1208,7 +1208,7 @@ return [
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
-// src/Optimize/CheckCredentials.php, row 139
+// src/Optimize/CheckCredentials.php, row 186
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
@@ -1321,7 +1321,7 @@ return [
 "Author" => "\xBA\xEE\xBC\xD4",
 
 // admin/discedit.php, row 168
-// include/logs.php, row 914, 1373
+// include/logs.php, row 915, 1374
 "IP Address" => "IP\xA5\xA2\xA5\xC9\xA5\xEC\xA5\xB9", // ai 2026-06
 
 // admin/discedit.php, row 169
@@ -1351,7 +1351,7 @@ return [
 // include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
-// include/statestore.php, row 1334
+// include/statestore.php, row 1344
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 155
 // src/Util/Notes.php, row 136
@@ -1397,7 +1397,7 @@ return [
 
 // admin/discedit2.php, row 111, 166
 // admin/write_mail.php, row 137, 285
-// include/logs.php, row 1081
+// include/logs.php, row 1082
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "\xB7\xEF\xCC\xBE", // ai 2026-06
@@ -1817,7 +1817,7 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1221
+// include/logs.php, row 1222
 // include/se_users.php, row 173
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
@@ -1984,7 +1984,7 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1294
+// include/logs.php, row 1295
 // src/Import/UploadPage.php, row 313
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
@@ -2074,7 +2074,7 @@ return [
 // admin/se_csv_import2.php, row 449
 // admin/search_replace.php, row 207
 // include/metabase.class.php, row 1643
-// include/statestore.php, row 1272, 1632
+// include/statestore.php, row 1282, 1642
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 155, 189
 // src/Import/DetailCatalog.php, row 170
@@ -2251,7 +2251,7 @@ return [
 // central/installapp.php, row 832, 1272
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 566
+// include/logs.php, row 567
 // include/se_users.php, row 173
 // src/Isds/Registry/Page.php, row 512
 // src/Optimize/ViewListingColumns.php, row 81
@@ -2490,7 +2490,7 @@ return [
 // admin/se_history.php, row 143, 165, 166
 // admin/um_uedit.php, row 281
 // admin/usershow.php, row 89
-// include/logs.php, row 1275
+// include/logs.php, row 1276
 // include/perm_sql.php, row 385, 444, 486
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
@@ -2611,7 +2611,7 @@ return [
 "Choose a Constant Group or a Slice." => "\xC4\xEA\xBF\xF4\xA5\xB0\xA5\xEB\xA1\xBC\xA5\xD7\xA4\xDE\xA4\xBF\xA4\xCF\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9\xA4\xF2\xC1\xAA\xC2\xF2\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-06
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
-// include/logs.php, row 646
+// include/logs.php, row 647
 // src/Import/DetailConfig.php, row 829
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "\xA5\xD1\xA5\xE9\xA5\xE1\xA1\xBC\xA5\xBF", // ai 2026-06
@@ -2855,7 +2855,7 @@ return [
 
 // admin/se_keys.php, row 82, 86
 // include/menu.php, row 138
-// src/Optimize/CheckCredentials.php, row 25
+// src/Optimize/CheckCredentials.php, row 29
 "Keys of services" => "",
 
 // admin/se_keys.php, row 87
@@ -3270,7 +3270,7 @@ return [
 // admin/se_sets.php, row 152
 // admin/sliceexp_text.php, row 365
 // include/feeding.php, row 471, 528
-// include/statestore.php, row 1272
+// include/statestore.php, row 1282
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/AbstractOptimize.php, row 175
 "ID" => "",
@@ -3633,7 +3633,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1827, 1834
-// include/logs.php, row 1276
+// include/logs.php, row 1277
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "\xBF\xB7\xB5\xAC",
@@ -4252,7 +4252,7 @@ return [
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
-// include/logs.php, row 931
+// include/logs.php, row 932
 // include/menu_util.php, row 75
 // include/se_users.php, row 142
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -4561,7 +4561,7 @@ return [
 "Send this email to other recipients" => "\xA4\xB3\xA4\xCE\xA5\xE1\xA1\xBC\xA5\xEB\xA4\xF2\xC2\xBE\xA4\xCE\xBC\xF5\xBF\xAE\xBC\xD4\xA4\xCB\xC1\xF7\xBF\xAE", // ai 2026-11
 
 // admin/write_mail.php, row 275
-// include/logs.php, row 1080
+// include/logs.php, row 1081
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "\xBC\xF5\xBF\xAE\xBC\xD4", // ai 2026-06
 
@@ -4642,7 +4642,7 @@ return [
 "App" => "\xA5\xA2\xA5\xD7\xA5\xEA", // ai 2026-10
 
 // central/appstore.php, row 165
-// include/logs.php, row 1222
+// include/logs.php, row 1223
 "Version" => "\xA5\xD0\xA1\xBC\xA5\xB8\xA5\xE7\xA5\xF3", // ai 2026-10
 
 // central/appstore.php, row 165
@@ -4790,7 +4790,7 @@ return [
 
 // central/installapp.php, row 452
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1223, 1273
+// include/logs.php, row 1224, 1274
 // src/Import/Definition.php, row 103
 // src/Import/DetailConfig.php, row 342, 399
 // src/Import/DetailPage.php, row 657
@@ -4836,7 +4836,7 @@ return [
 "Hold Ctrl to choose more of them." => "\xCA\xA3\xBF\xF4\xC1\xAA\xC2\xF2\xA4\xB9\xA4\xEB\xA4\xCB\xA4\xCF Ctrl \xA5\xAD\xA1\xBC\xA4\xF2\xB2\xA1\xA4\xB7\xA4\xBF\xA4\xDE\xA4\xDE\xC1\xAA\xC2\xF2\xA4\xB7\xA4\xC6\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4\xA1\xA3", // ai 2026-10
 
 // central/installapp.php, row 506
-// include/logs.php, row 806, 1308
+// include/logs.php, row 807, 1309
 "Mode" => "\xA5\xE2\xA1\xBC\xA5\xC9", // ai 2026-06
 
 // central/installapp.php, row 507
@@ -5231,7 +5231,7 @@ return [
 
 // central/installapp.php, row 1370
 // central/optimize.php, row 400
-// include/logs.php, row 808
+// include/logs.php, row 809
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 216, 219
@@ -5380,7 +5380,7 @@ return [
 "Allow long table locks" => "\xA5\xC6\xA1\xBC\xA5\xD6\xA5\xEB\xA4\xCE\xC4\xB9\xBB\xFE\xB4\xD6\xA5\xED\xA5\xC3\xA5\xAF\xA4\xF2\xB5\xF6\xB2\xC4", // ai 2026-11
 
 // central/optimize.php, row 258, 319
-// include/logs.php, row 732
+// include/logs.php, row 733
 // include/menu_util.php, row 50
 // src/Manageraction/Central_GetToken.php, row 55
 // src/Optimize/CheckCentralCredentials.php, row 51
@@ -5397,7 +5397,7 @@ return [
 "Last runs" => "\xBA\xC7\xB6\xE1\xA4\xCE\xBC\xC2\xB9\xD4", // ai 2026-11
 
 // central/optimize.php, row 276
-// include/logs.php, row 807
+// include/logs.php, row 808
 // src/Import/DetailPage.php, row 926
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
@@ -5429,7 +5429,7 @@ return [
 "While this page is open, it runs the steps one right after another. Closed, the run goes on in the task queue of this AA." => "\xA4\xB3\xA4\xCE\xA5\xDA\xA1\xBC\xA5\xB8\xA4\xAC\xB3\xAB\xA4\xA4\xA4\xC6\xA4\xA4\xA4\xEB\xB4\xD6\xA4\xCF\xA1\xA2\xA5\xB9\xA5\xC6\xA5\xC3\xA5\xD7\xA4\xF2\xBC\xA1\xA1\xB9\xA4\xC8\xBC\xC2\xB9\xD4\xA4\xB7\xA4\xDE\xA4\xB9\xA1\xA3\xCA\xC4\xA4\xB8\xA4\xBF\xBE\xEC\xB9\xE7\xA1\xA2\xBC\xC2\xB9\xD4\xA4\xCF\xA4\xB3\xA4\xCE AA \xA4\xCE\xA5\xBF\xA5\xB9\xA5\xAF\xA5\xAD\xA5\xE5\xA1\xBC\xA4\xC7\xC2\xB3\xB9\xD4\xA4\xB5\xA4\xEC\xA4\xDE\xA4\xB9\xA1\xA3", // ai 2026-11
 
 // central/optimize.php, row 319
-// include/logs.php, row 1105
+// include/logs.php, row 1106
 // src/Import/DetailPage.php, row 1896
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "\xA5\xE1\xA5\xC3\xA5\xBB\xA1\xBC\xA5\xB8", // ai 2026-06
@@ -5672,7 +5672,7 @@ return [
 "Short Id" => "\xC3\xBB\xBD\xCC ID", // ai 2026-06
 
 // include/constants.php, row 456
-// include/logs.php, row 970, 1002
+// include/logs.php, row 971, 1003
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "\xA5\xAF\xA5\xE9\xA5\xB9", // ai 2026-06
 
@@ -5681,7 +5681,7 @@ return [
 "Level" => "\xA5\xEC\xA5\xD9\xA5\xEB", // ai 2026-06
 
 // include/constants.php, row 512
-// include/logs.php, row 1182
+// include/logs.php, row 1183
 "Feed" => "\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xC9\xA4\xB9\xA4\xEB", // ai 2026-06
 
 // include/constants.php, row 513
@@ -6359,7 +6359,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1358
+// include/logs.php, row 1359
 // src/Manageraction/Item_Move2Slice.php, row 54
 // src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "\xA5\xB9\xA5\xE9\xA5\xA4\xA5\xB9 ID", // ai 2026-06
@@ -6462,7 +6462,7 @@ return [
 // include/formutil.php, row 2263
 // include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 317
+// src/Credential/Store.php, row 319
 "not set" => "\xCC\xA4\xC0\xDF\xC4\xEA", // ai 2026-06
 
 // include/formutil.php, row 3044
@@ -6472,7 +6472,7 @@ return [
 "Group Name" => "\xA5\xB0\xA5\xEB\xA1\xBC\xA5\xD7\xCC\xBE", // ai 2026-06
 
 // include/formutil.php, row 3353
-// include/logs.php, row 763, 863, 1132
+// include/logs.php, row 764, 864, 1133
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "\xB7\xEF\xBF\xF4", // ai 2026-06
@@ -6692,7 +6692,7 @@ return [
 "not used on this site" => "\xA4\xB3\xA4\xCE\xA5\xB5\xA5\xA4\xA5\xC8\xA4\xC7\xA4\xCF\xBB\xC8\xCD\xD1\xA4\xB5\xA4\xEC\xA4\xC6\xA4\xA4\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
 // include/itemfunc.php, row 192
-// src/Optimize/CheckCredentials.php, row 141
+// src/Optimize/CheckCredentials.php, row 188
 "Expires" => "\xCD\xAD\xB8\xFA\xB4\xFC\xB8\xC2", // ai 2026-06
 
 // include/itemfunc.php, row 193
@@ -7024,13 +7024,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "\xA5\xD1\xA5\xB9\xA5\xEF\xA1\xBC\xA5\xC9\xA4\xF2\xC0\xB5\xA4\xB7\xA4\xAF\xC6\xFE\xCE\xCF\xA4\xB7\xA4\xBF\xA4\xC8\xB3\xCE\xBF\xAE\xA4\xB5\xA4\xEC\xA4\xEB\xBE\xEC\xB9\xE7\xA4\xCF\xA1\xA2<a href=mailto:%1>%1</a> \xA4\xDE\xA4\xC7\xA5\xE1\xA1\xBC\xA5\xEB\xA4\xC7\xA4\xB4\xCF\xA2\xCD\xED\xA4\xAF\xA4\xC0\xA4\xB5\xA4\xA4", // ai 2026-06
 
-// include/logs.php, row 554
+// include/logs.php, row 555
 "Created time" => "\xBA\xEE\xC0\xAE\xC6\xFC\xBB\xFE", // ai 2026-06
 
-// include/logs.php, row 555
+// include/logs.php, row 556
 "Readers to be emailed" => "\xA5\xE1\xA1\xBC\xA5\xEB\xC1\xF7\xBF\xAE\xC2\xD0\xBE\xDD\xA4\xCE\xC6\xC9\xBC\xD4", // ai 2026-06
 
-// include/logs.php, row 567
+// include/logs.php, row 568
 // src/Optimize/CheckAjaxUnsigned.php, row 80
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
@@ -7039,84 +7039,84 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "\xA5\xDA\xA1\xBC\xA5\xB8", // ai 2026-06
 
-// include/logs.php, row 642, 686, 704
+// include/logs.php, row 643, 687, 705
 "Time [s]" => "\xBB\xFE\xB4\xD6 [s]", // ai 2026-06
 
-// include/logs.php, row 643, 688
+// include/logs.php, row 644, 689
 "Memory usage [MB]" => "\xA5\xE1\xA5\xE2\xA5\xEA\xBB\xC8\xCD\xD1\xCE\xCC [MB]", // ai 2026-06
 
-// include/logs.php, row 644
+// include/logs.php, row 645
 "Memory peak [MB]" => "\xBA\xC7\xC2\xE7\xA5\xE1\xA5\xE2\xA5\xEA [MB]", // ai 2026-06
 
-// include/logs.php, row 645
+// include/logs.php, row 646
 "Return code" => "\xCC\xE1\xA4\xEA\xA5\xB3\xA1\xBC\xA5\xC9", // ai 2026-06
 
-// include/logs.php, row 661
+// include/logs.php, row 662
 "Tasks done" => "\xB4\xB0\xCE\xBB\xA4\xB7\xA4\xBF\xA5\xBF\xA5\xB9\xA5\xAF", // ai 2026-06
 
-// include/logs.php, row 662
+// include/logs.php, row 663
 "Tasks started" => "\xB3\xAB\xBB\xCF\xA4\xB7\xA4\xBF\xA5\xBF\xA5\xB9\xA5\xAF", // ai 2026-06
 
-// include/logs.php, row 663
+// include/logs.php, row 664
 "Duration [s]" => "\xBD\xEA\xCD\xD7\xBB\xFE\xB4\xD6 [\xC9\xC3]", // ai 2026-06
 
-// include/logs.php, row 664
+// include/logs.php, row 665
 "Allowed [s]" => "\xB5\xF6\xCD\xC6\xBB\xFE\xB4\xD6 [\xC9\xC3]", // ai 2026-06
 
-// include/logs.php, row 684
+// include/logs.php, row 685
 "Cached" => "\xA5\xAD\xA5\xE3\xA5\xC3\xA5\xB7\xA5\xE5\xBA\xD1\xA4\xDF", // ai 2026-06
 
-// include/logs.php, row 685
+// include/logs.php, row 686
 "Not Modified (304)" => "\xCC\xA4\xCA\xD1\xB9\xB9 (304)", // ai 2026-06
 
-// include/logs.php, row 687
+// include/logs.php, row 688
 "Time + Cached + 304" => "\xBB\xFE\xB4\xD6 + \xA5\xAD\xA5\xE3\xA5\xC3\xA5\xB7\xA5\xE5 + 304", // ai 2026-06
 
-// include/logs.php, row 689, 705, 915, 1106
+// include/logs.php, row 690, 706, 916, 1107
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "URL", // ai 2026-06
 
-// include/logs.php, row 733
+// include/logs.php, row 734
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 734
+// include/logs.php, row 735
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 735
+// include/logs.php, row 736
 "DB" => "",
 
-// include/logs.php, row 736
+// include/logs.php, row 737
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "\xA5\xE1\xA5\xE2\xA5\xEA", // ai 2026-06
 
-// include/logs.php, row 737
+// include/logs.php, row 738
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 738
+// include/logs.php, row 739
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "\xA5\xB5\xA1\xBC\xA5\xD0\xA1\xBC\xC0\xDF\xC4\xEA", // ai 2026-10
 
-// include/logs.php, row 762, 861
+// include/logs.php, row 763, 862
 "Severity" => "\xBD\xC5\xC2\xE7\xC5\xD9", // ai 2026-10
 
-// include/logs.php, row 764, 859, 888
+// include/logs.php, row 765, 860, 889
 "Finding" => "\xB8\xA1\xBD\xD0\xBB\xF6\xB9\xE0", // ai 2026-10
 
-// include/logs.php, row 782
+// include/logs.php, row 783
 "Problems" => "\xCC\xE4\xC2\xEA", // ai 2026-10
 
-// include/logs.php, row 783
+// include/logs.php, row 784
 "Warnings" => "\xB7\xD9\xB9\xF0", // ai 2026-10
 
-// include/logs.php, row 784
+// include/logs.php, row 785
 "Recommendations" => "\xBF\xE4\xBE\xA9", // ai 2026-10
 
-// include/logs.php, row 785
+// include/logs.php, row 786
 "Checks" => "\xA5\xC1\xA5\xA7\xA5\xC3\xA5\xAF", // ai 2026-10
 
-// include/logs.php, row 805, 836
+// include/logs.php, row 806, 837
 // src/Import/DetailPage.php, row 821, 974, 1491
 // src/Import/MappingEditor.php, row 636
 // src/Manageraction/Import_Run.php, row 29
@@ -7124,150 +7124,150 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 90
 "Run" => "\xBC\xC2\xB9\xD4", // ai 2026-10
 
-// include/logs.php, row 809
+// include/logs.php, row 810
 "Last full run" => "\xBA\xC7\xB8\xE5\xA4\xCE\xC1\xB4\xC2\xCE\xBC\xC2\xB9\xD4", // ai 2026-10
 
-// include/logs.php, row 810
+// include/logs.php, row 811
 "Last full run started" => "\xBA\xC7\xB8\xE5\xA4\xCE\xC1\xB4\xC2\xCE\xBC\xC2\xB9\xD4\xA4\xCE\xB3\xAB\xBB\xCF", // ai 2026-10
 
-// include/logs.php, row 835, 860
+// include/logs.php, row 836, 861
 "Pair" => "\xA5\xDA\xA5\xA2", // ai 2026-10
 
-// include/logs.php, row 837
+// include/logs.php, row 838
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "\xBC\xC2\xB9\xD4\xC6\xFC\xBB\xFE", // ai 2026-10
 
-// include/logs.php, row 838, 862
+// include/logs.php, row 839, 863
 "Known issue" => "\xB4\xFB\xC3\xCE\xA4\xCE\xCC\xE4\xC2\xEA", // ai 2026-10
 
-// include/logs.php, row 864
+// include/logs.php, row 865
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "\xBD\xE9\xB2\xF3\xB8\xA1\xBD\xD0", // ai 2026-10
 
-// include/logs.php, row 865
+// include/logs.php, row 866
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "\xCF\xA2\xC2\xB3\xB2\xF3\xBF\xF4", // ai 2026-10
 
-// include/logs.php, row 889
+// include/logs.php, row 890
 "Evidence" => "\xBE\xDA\xB5\xF2", // ai 2026-10
 
-// include/logs.php, row 912
+// include/logs.php, row 913
 "Identifier" => "\xBC\xB1\xCA\xCC\xBB\xD2", // ai 2026-06
 
-// include/logs.php, row 913, 1325, 1340
+// include/logs.php, row 914, 1326, 1341
 // modules/jump/modedit.php, row 191
 // src/Manager.php, row 810
 "Module ID" => "\xA5\xE2\xA5\xB8\xA5\xE5\xA1\xBC\xA5\xEBID", // ai 2026-06
 
-// include/logs.php, row 930
+// include/logs.php, row 931
 "Template id" => "\xA5\xC6\xA5\xF3\xA5\xD7\xA5\xEC\xA1\xBC\xA5\xC8 Id", // ai 2026-06
 
-// include/logs.php, row 932
+// include/logs.php, row 933
 "Emails sent" => "\xC1\xF7\xBF\xAE\xA4\xB7\xA4\xBF\xA5\xE1\xA1\xBC\xA5\xEB", // ai 2026-06
 
-// include/logs.php, row 971
+// include/logs.php, row 972
 "Object id" => "\xA5\xAA\xA5\xD6\xA5\xB8\xA5\xA7\xA5\xAF\xA5\xC8 ID", // ai 2026-10
 
-// include/logs.php, row 1003
+// include/logs.php, row 1004
 "Mail template" => "\xA5\xE1\xA1\xBC\xA5\xEB\xA5\xC6\xA5\xF3\xA5\xD7\xA5\xEC\xA1\xBC\xA5\xC8", // ai 2026-10
 
-// include/logs.php, row 1004
+// include/logs.php, row 1005
 "Reader item" => "\xC6\xC9\xBC\xD4\xA4\xCE\xB9\xE0\xCC\xDC", // ai 2026-10
 
-// include/logs.php, row 1005
+// include/logs.php, row 1006
 "Origin" => "\xC1\xF7\xBF\xAE\xB8\xB5", // ai 2026-10
 
-// include/logs.php, row 1077
+// include/logs.php, row 1078
 "Transport" => "\xC1\xF7\xBF\xAE\xCA\xFD\xBC\xB0", // ai 2026-10
 
-// include/logs.php, row 1078
+// include/logs.php, row 1079
 "Recipients sent" => "\xC1\xF7\xBF\xAE\xA4\xB7\xA4\xBF\xBC\xF5\xBF\xAE\xBC\xD4\xBF\xF4", // ai 2026-10
 
-// include/logs.php, row 1079
+// include/logs.php, row 1080
 "Server response" => "\xA5\xB5\xA1\xBC\xA5\xD0\xA1\xBC\xA4\xCE\xB1\xFE\xC5\xFA", // ai 2026-10
 
-// include/logs.php, row 1092
+// include/logs.php, row 1093
 "Items selected" => "\xC1\xAA\xC2\xF2\xA4\xB5\xA4\xEC\xA4\xBF\xB9\xE0\xCC\xDC", // ai 2026-06
 
-// include/logs.php, row 1093
+// include/logs.php, row 1094
 "Items updated" => "\xB9\xB9\xBF\xB7\xA4\xB5\xA4\xEC\xA4\xBF\xB9\xE0\xCC\xDC", // ai 2026-06
 
-// include/logs.php, row 1094
+// include/logs.php, row 1095
 "Items planned" => "\xCD\xBD\xC4\xEA\xA4\xB5\xA4\xEC\xA4\xBF\xB9\xE0\xCC\xDC", // ai 2026-06
 
-// include/logs.php, row 1107
+// include/logs.php, row 1108
 "Referer" => "\xBB\xB2\xBE\xC8\xB8\xB5", // ai 2026-06
 
-// include/logs.php, row 1118
+// include/logs.php, row 1119
 "New name" => "\xBF\xB7\xA4\xB7\xA4\xA4\xCC\xBE\xC1\xB0", // ai 2026-06
 
-// include/logs.php, row 1119
+// include/logs.php, row 1120
 "Old name" => "\xB8\xC5\xA4\xA4\xCC\xBE\xC1\xB0", // ai 2026-06
 
-// include/logs.php, row 1130, 1195
+// include/logs.php, row 1131, 1196
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "\xC3\xCA\xB3\xAC", // ai 2026-06
 
-// include/logs.php, row 1131
+// include/logs.php, row 1132
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "\xA5\xB3\xA5\xEC\xA5\xAF\xA5\xB7\xA5\xE7\xA5\xF3", // ai 2026-06
 
-// include/logs.php, row 1133, 1184, 1196, 1374
+// include/logs.php, row 1134, 1185, 1197, 1375
 // src/Import/Definition.php, row 177
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "\xBE\xDC\xBA\xD9", // ai 2026-06
 
-// include/logs.php, row 1183
+// include/logs.php, row 1184
 // src/Import/Definition.php, row 155, 186
 // src/Isds/Registry/Page.php, row 514
 "Status" => "\xBE\xF5\xC2\xD6", // ai 2026-06
 
-// include/logs.php, row 1235
+// include/logs.php, row 1236
 "Processed" => "\xBD\xE8\xCD\xFD\xBA\xD1\xA4\xDF", // ai 2026-06
 
-// include/logs.php, row 1236
+// include/logs.php, row 1237
 "Stored" => "\xCA\xDD\xC2\xB8\xBA\xD1\xA4\xDF", // ai 2026-06
 
-// include/logs.php, row 1237, 1280
+// include/logs.php, row 1238, 1281
 "Errors" => "\xA5\xA8\xA5\xE9\xA1\xBC", // ai 2026-06
 
-// include/logs.php, row 1274
+// include/logs.php, row 1275
 "Started by" => "\xB5\xAF\xC6\xB0\xB8\xB5", // ai 2026-12
 
-// include/logs.php, row 1277
+// include/logs.php, row 1278
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailPage.php, row 926, 1333, 1955
 "Updated" => "\xB9\xB9\xBF\xB7", // ai 2026-10
 
-// include/logs.php, row 1278
+// include/logs.php, row 1279
 // include/transformation.class.php, row 772
 // src/Import/DetailPage.php, row 926, 1333
 "Unchanged" => "\xCA\xD1\xB9\xB9\xA4\xCA\xA4\xB7", // ai 2026-06
 
-// include/logs.php, row 1279
+// include/logs.php, row 1280
 // src/Import/DetailPage.php, row 926, 1333
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "\xA5\xB9\xA5\xAD\xA5\xC3\xA5\xD7", // ai 2026-10
 
-// include/logs.php, row 1293
+// include/logs.php, row 1294
 // src/Import/DetailPage.php, row 926
 "Outcome" => "\xB7\xEB\xB2\xCC", // ai 2026-06
 
-// include/logs.php, row 1309
+// include/logs.php, row 1310
 "Flags" => "\xA5\xD5\xA5\xE9\xA5\xB0", // ai 2026-06
 
-// include/logs.php, row 1310
+// include/logs.php, row 1311
 "Context" => "\xA5\xB3\xA5\xF3\xA5\xC6\xA5\xAD\xA5\xB9\xA5\xC8", // ai 2026-06
 
-// include/logs.php, row 1326
+// include/logs.php, row 1327
 "Feed counterpart" => "\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xC9\xA4\xCE\xC2\xD0\xB1\xFE\xC0\xE8", // ai 2026-06
 
-// include/logs.php, row 1341
+// include/logs.php, row 1342
 "Field ID" => "\xA5\xD5\xA5\xA3\xA1\xBC\xA5\xEB\xA5\xC9ID", // ai 2026-06
 
-// include/logs.php, row 1359
+// include/logs.php, row 1360
 // src/Optimize/CheckAjaxUnsigned.php, row 102
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7284,7 +7284,7 @@ return [
 // include/mail.php, row 749
 // include/modutils.php, row 88, 192
 // include/slicedit.php, row 194
-// include/statestore.php, row 1272
+// include/statestore.php, row 1282
 // src/Optimize/CheckObjectFormRefusals.php, row 102
 "Owner" => "\xBD\xEA\xCD\xAD\xBC\xD4", // ai 2026-06
 
@@ -7800,7 +7800,7 @@ return [
 "not before" => "\xB0\xCA\xB9\xDF", // ai 2026-11
 
 // include/searchlib.php, row 197, 200
-// include/statestore.php, row 1581
+// include/statestore.php, row 1591
 "select ..." => "\xC1\xAA\xC2\xF2 ...", // ai 2026-06
 
 // include/searchlib.php, row 513
@@ -8111,16 +8111,16 @@ return [
 // include/slicedit.php, row 381
 "Internal error when changing user role." => "\xCD\xF8\xCD\xD1\xBC\xD4\xA4\xCE\xCC\xF2\xB3\xE4\xCA\xD1\xB9\xB9\xC3\xE6\xA4\xCB\xC6\xE2\xC9\xF4\xA5\xA8\xA5\xE9\xA1\xBC\xA4\xAC\xC8\xAF\xC0\xB8\xA4\xB7\xA4\xDE\xA4\xB7\xA4\xBF\xA1\xA3", // ai 2026-06
 
-// include/statestore.php, row 571
+// include/statestore.php, row 581
 "The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "",
 
-// include/statestore.php, row 1272
+// include/statestore.php, row 1282
 "Owner ID" => "\xBD\xEA\xCD\xAD\xBC\xD4ID", // ai 2026-06
 
-// include/statestore.php, row 1366
+// include/statestore.php, row 1376
 "No object found" => "\xA5\xAA\xA5\xD6\xA5\xB8\xA5\xA7\xA5\xAF\xA5\xC8\xA4\xAC\xB8\xAB\xC9\xD5\xA4\xAB\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-06
 
-// include/statestore.php, row 1663
+// include/statestore.php, row 1673
 "Manage components" => "\xA5\xB3\xA5\xF3\xA5\xDD\xA1\xBC\xA5\xCD\xA5\xF3\xA5\xC8\xA4\xCE\xB4\xC9\xCD\xFD", // ai 2026-06
 
 // include/stringexpand.php, row 98
@@ -9962,43 +9962,43 @@ return [
 // src/Credential/KeyPage.php, row 143
 "expires %1" => "",
 
-// src/Credential/Record.php, row 163
+// src/Credential/Record.php, row 177
 "Keys of services are set on their own page, not in this form" => "",
 
-// src/Credential/Store.php, row 208
+// src/Credential/Store.php, row 210
 "Set AA_SECRET in config.php first" => "",
 
-// src/Credential/Store.php, row 213
+// src/Credential/Store.php, row 215
 "A key is text" => "",
 
-// src/Credential/Store.php, row 219
+// src/Credential/Store.php, row 221
 "A key is at most %1 bytes long" => "",
 
-// src/Credential/Store.php, row 222
+// src/Credential/Store.php, row 224
 "A key is one line of text - only a JSON key may span more lines" => "",
 
-// src/Credential/Store.php, row 227
+// src/Credential/Store.php, row 229
 "No key is given" => "",
 
-// src/Credential/Store.php, row 256
+// src/Credential/Store.php, row 258
 "No key of this service is set here" => "",
 
-// src/Credential/Store.php, row 294
+// src/Credential/Store.php, row 296
 "The keys of the server are set in its config.php" => "",
 
-// src/Credential/Store.php, row 295
+// src/Credential/Store.php, row 297
 "The keys can not be set at this level here" => "",
 
-// src/Credential/Store.php, row 296
+// src/Credential/Store.php, row 298
 "You may not change the keys here" => "",
 
-// src/Credential/Store.php, row 297
+// src/Credential/Store.php, row 299
 "No service is named" => "",
 
-// src/Credential/Store.php, row 318
+// src/Credential/Store.php, row 320
 "damaged (a line break or NUL in %1)" => "\xC7\xCB\xC2\xBB\xA1\xCA%1 \xA4\xCB\xB2\xFE\xB9\xD4\xA4\xDE\xA4\xBF\xA4\xCFNUL\xA1\xCB", // ai 2026-10
 
-// src/Credential/Store.php, row 319
+// src/Credential/Store.php, row 321
 "set (%1)" => "\xC0\xDF\xC4\xEA\xBA\xD1\xA4\xDF\xA1\xCA%1\xA1\xCB", // ai 2026-10
 
 // src/Form/ShowConditions.php, row 354
@@ -12719,7 +12719,7 @@ return [
 "The data box cannot be written to %1, a column of the item table" => "\xA5\xC7\xA1\xBC\xA5\xBF\xA5\xDC\xA5\xC3\xA5\xAF\xA5\xB9\xA4\xF2 item \xA5\xC6\xA1\xBC\xA5\xD6\xA5\xEB\xA4\xCE\xCE\xF3 %1 \xA4\xCB\xA4\xCF\xBD\xF1\xA4\xAD\xB9\xFE\xA4\xE1\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 86
-// src/Optimize/CheckCredentials.php, row 140
+// src/Optimize/CheckCredentials.php, row 187
 "Changed" => "\xCA\xD1\xB9\xB9\xA4\xA2\xA4\xEA", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 87
@@ -14186,55 +14186,82 @@ return [
 // src/Optimize/CheckCookieReads.php, row 61
 "No installation file reads cookies directly" => "Cookie \xA4\xF2\xC4\xBE\xC0\xDC\xC6\xC9\xA4\xDF\xBC\xE8\xA4\xEB\xA5\xA4\xA5\xF3\xA5\xB9\xA5\xC8\xA1\xBC\xA5\xEB\xB8\xC7\xCD\xAD\xA4\xCE\xA5\xD5\xA5\xA1\xA5\xA4\xA5\xEB\xA4\xCF\xA4\xA2\xA4\xEA\xA4\xDE\xA4\xBB\xA4\xF3", // ai 2026-10
 
-// src/Optimize/CheckCredentials.php, row 30
+// src/Optimize/CheckCredentials.php, row 34
 "Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "",
 
-// src/Optimize/CheckCredentials.php, row 78
+// src/Optimize/CheckCredentials.php, row 100
+"Sealed %1 keys of services of the former AA_SECRET with the current one." => "",
+
+// src/Optimize/CheckCredentials.php, row 100
 "Removed %1 keys of services stored under a former id of their module." => "",
 
-// src/Optimize/CheckCredentials.php, row 78
+// src/Optimize/CheckCredentials.php, row 100
 "%1 stay till the keys of their module are entered again." => "",
 
-// src/Optimize/CheckCredentials.php, row 89
-"No key of a service is stored in the database" => "",
+// src/Optimize/CheckCredentials.php, row 115
+"AA_SECRET_OLD is shorter than %1 bytes, so it is ignored" => "",
 
-// src/Optimize/CheckCredentials.php, row 91
-"Enter the keys again on the page Keys of services of the module." => "",
+// src/Optimize/CheckCredentials.php, row 115
+"AA_SECRET_OLD has to be the whole former AA_SECRET. Remove it from config.php when no key needs it." => "",
 
-// src/Optimize/CheckCredentials.php, row 93
-"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "",
+// src/Optimize/CheckCredentials.php, row 118
+"No key of a service needs AA_SECRET_OLD any more" => "",
 
-// src/Optimize/CheckCredentials.php, row 93
-"Put the AA_SECRET the keys were stored with back into config.php." => "",
+// src/Optimize/CheckCredentials.php, row 118
+"Remove AA_SECRET_OLD from config.php." => "",
 
-// src/Optimize/CheckCredentials.php, row 93
-"With a new AA_SECRET:" => "",
-
-// src/Optimize/CheckCredentials.php, row 98
-"%1 keys of services lie under a former id of their module" => "",
-
-// src/Optimize/CheckCredentials.php, row 98
-"The module got another id, so its service fails." => "",
-
-// src/Optimize/CheckCredentials.php, row 98
-"Then Repair removes the old records." => "",
-
-// src/Optimize/CheckCredentials.php, row 102
-"%1 keys of services stored in the database do not open" => "",
-
-// src/Optimize/CheckCredentials.php, row 102
-"AA_SECRET in config.php changed." => "",
-
-// src/Optimize/CheckCredentials.php, row 106
-"%1 keys of services expire within %2 days or have expired" => "",
-
-// src/Optimize/CheckCredentials.php, row 106
-"Get new keys from the service and enter them on the page Keys of services of the module." => "",
-
-// src/Optimize/CheckCredentials.php, row 108
+// src/Optimize/CheckCredentials.php, row 121
 "%1 keys of services are stored in the database, all of them open" => "",
 
-// src/Optimize/CheckCredentials.php, row 138
+// src/Optimize/CheckCredentials.php, row 122
+"No key of a service is stored in the database" => "",
+
+// src/Optimize/CheckCredentials.php, row 134
+"Enter the keys again on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 136
+"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "",
+
+// src/Optimize/CheckCredentials.php, row 136
+"Put the AA_SECRET the keys were stored with back into config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 136
+"With a new AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 141
+"%1 keys of services lie under a former id of their module" => "",
+
+// src/Optimize/CheckCredentials.php, row 141
+"The module got another id, so its service fails." => "",
+
+// src/Optimize/CheckCredentials.php, row 141
+"Then Repair removes the old records." => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"%1 keys of services stored in the database do not open" => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"AA_SECRET in config.php changed." => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"Put the former AA_SECRET into config.php as AA_SECRET_OLD: the keys open again and Repair seals them with the current one." => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"Without the former AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 149
+"%1 keys of services are sealed with the former AA_SECRET (AA_SECRET_OLD)" => "",
+
+// src/Optimize/CheckCredentials.php, row 149
+"Repair seals them with the current AA_SECRET. Then AA_SECRET_OLD can be removed from config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 153
+"%1 keys of services expire within %2 days or have expired" => "",
+
+// src/Optimize/CheckCredentials.php, row 153
+"Get new keys from the service and enter them on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 185
 "Service" => "",
 
 // src/Optimize/CheckCron.php, row 24

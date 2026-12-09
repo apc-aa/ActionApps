@@ -13,6 +13,9 @@ use AA\Credential\Secret as SecretValue;
  *
  * Only with AA_SECRET: the key Secret derives from the database password without it is good for
  * tokens that live a day, not for values kept for years in that very database.
+ *
+ * A change of AA_SECRET: with the former one kept in config.php as AA_SECRET_OLD the values sealed
+ * before still open, and whoever keeps them seals them anew (needsFormer() tells which).
  */
 final class Seal
 {
@@ -52,14 +55,33 @@ final class Seal
         if (!Secret::isSet()) {
             throw new \UnexpectedValueException('A sealed value does not open without AA_SECRET in config.php');
         }
-        try {
-            $value = Crypt::decryptAesGcm(substr($sealed, strlen(self::PREFIX)), Secret::key($purpose), $binding);
-        } catch (\Throwable) {
-            $value = false;     // dropped like in seal()
-        }
-        if (!is_string($value)) {
+        $value = self::decrypt($sealed, Secret::key($purpose), $binding) ?? self::decrypt($sealed, Secret::formerKey($purpose), $binding);
+        if ($value === null) {
             throw new \UnexpectedValueException('The sealed value does not open - another AA_SECRET, or it was sealed for another place');
         }
         return new SecretValue($value);
+    }
+
+    /** The sealed text opens only with the former secret (AA_SECRET_OLD): it is to be sealed anew before
+     *  that one leaves config.php. False also for a text that opens with neither. */
+    public static function needsFormer(string $sealed, string $purpose, string $binding): bool
+    {
+        return self::isSealed($sealed) && Secret::isSet()
+            && (self::decrypt($sealed, Secret::key($purpose), $binding) === null)
+            && (self::decrypt($sealed, Secret::formerKey($purpose), $binding) !== null);
+    }
+
+    /** @return ?string null - no key, or the text does not open with it */
+    private static function decrypt(string $sealed, #[\SensitiveParameter] ?string $key, string $binding): ?string
+    {
+        if ($key === null) {
+            return null;
+        }
+        try {
+            $value = Crypt::decryptAesGcm(substr($sealed, strlen(self::PREFIX)), $key, $binding);
+        } catch (\Throwable) {
+            $value = false;     // dropped like in seal()
+        }
+        return is_string($value) ? $value : null;
     }
 }

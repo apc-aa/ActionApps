@@ -132,6 +132,20 @@ final class Record extends AA_Object
         }
     }
 
+    /** its keys open only with the former AA_SECRET (AA_SECRET_OLD) - State Check asks */
+    public function sealedWithFormer(): bool
+    {
+        return $this->ownsItsId() && $this->secretNeedsFormer('sealed');
+    }
+
+    /** The keys as they are, sealed with the current AA_SECRET by the next save(). Nobody entered them
+     *  anew, so who changed them and when stays.
+     *  @throws \UnexpectedValueException the keys do not open */
+    public function reseal(): void
+    {
+        $this->setSecret('sealed', $this->secret('sealed'));
+    }
+
     public function vendor(): string
     {
         return (string) $this->vendor;

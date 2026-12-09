@@ -94,9 +94,14 @@ define("AA_ID", "990111222333444555666777888999A9");
  *  again and the tracked links in mails already sent stop working.
  *  Keys of outside services a website, a module or a field sets for itself are kept in
  *  the database sealed with AA_SECRET, so without it none can be set. After a change of
- *  AA_SECRET they do not open and have to be entered again - State Check lists them.
+ *  AA_SECRET they do not open and have to be entered again - unless the former AA_SECRET
+ *  stays here as AA_SECRET_OLD: then they open, Repair of State Check (Keys of services)
+ *  seals them with the new one and State Check tells when AA_SECRET_OLD can be removed.
+ *  AA_SECRET_OLD opens only these keys - tokens and links of the former AA_SECRET stay
+ *  invalid.
  */
-// define('AA_SECRET', '');  // any long random string, e.g. bin2hex(random_bytes(32))
+// define('AA_SECRET', '');      // any long random string, e.g. bin2hex(random_bytes(32))
+// define('AA_SECRET_OLD', '');  // the former AA_SECRET, only till State Check says to remove it
 
 /** Reverse proxies in front of AA - addresses or CIDR ranges. Only from them AA takes
  *  the visitor's address, the domain and https from X-Forwarded-For/-Host/-Server/-Proto;

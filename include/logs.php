@@ -88,6 +88,7 @@ HTTP_BLOCK      purpose:client IP               host                           /
 SECURITY        protection                      on|off                         // a security protection switched on or off on admin/aa_security.php; the user column says who (AA\Security\Settings)
 KEY_SET         module_id                       vendor:field_id:level:contexts:uid  // keys of an outside service set for a module, a field of a slice or a website (level field|module|site); contexts: the keys given, '' the key of the service; uid: for whom - the user column is the logged-in user; never a value (AA\Credential\Store::put())
 KEY_DEL         module_id                       vendor:field_id:level:uid      // keys of an outside service removed there (AA\Credential\Store::forget())
+KEY_SEAL                                        records                        // keys of outside services sealed with the former AA_SECRET (AA_SECRET_OLD) got the current one (AA\Optimize\CheckCredentials::repair())
 EXPR_SIGN       refused|allowed:parameter:page                                 // a form sent an unsigned AA expression in ret_code/ok_url, once a day (AA\Security\SignedExpression, LogOnce)
 IMPORT_ERR      Import_{definition_id}          #id Class file:line            // an import failure outside a queue step; never the message - it may carry a secret (AA\Import\Definition::logError())
 IMPORT_BL       Import_{definition_id}          #id run_id user                // a baseline of an import started: versions recorded without importing (AA\Import\Service::start())

@@ -35,6 +35,8 @@ final class Store
      *  user column names the logged-in user, the one put() acted for may be another */
     public const EVENT_SET = 'KEY_SET';
     public const EVENT_DEL = 'KEY_DEL';
+    /** logged when State Check seals the keys of a former AA_SECRET with the current one: how many records */
+    public const EVENT_SEAL = 'KEY_SEAL';
 
     /**
      * The key for one vendor, or null when the installation has not got it.

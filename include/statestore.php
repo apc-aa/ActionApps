@@ -504,6 +504,16 @@ class AA_Object extends AA_Storable implements AA_iEditable
         return ((string) $value === '') ? null : Seal::open((string) $value, self::SECRET_PURPOSE, $this->sealBinding($property_id));
     }
 
+    /** Whether the stored value of a secret property opens only with the former AA_SECRET (AA_SECRET_OLD).
+     *  setSecret() of what secret() gives and a save seal it with the current one.
+     *  @throws \LogicException  no secret property of this class */
+    final public function secretNeedsFormer(string $property_id): bool
+    {
+        $this->secretProperty($property_id);
+        $value = $this->$property_id;
+        return is_string($value) && Seal::needsFormer($value, self::SECRET_PURPOSE, $this->sealBinding($property_id));
+    }
+
     /** whether a secret property holds a value - without opening it
      *  @throws \LogicException  no secret property of this class */
     final public function hasSecret(string $property_id): bool

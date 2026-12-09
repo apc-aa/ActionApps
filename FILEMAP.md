@@ -376,8 +376,8 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Util/Paramwizard.php | Types and their parameters as JSON for `<aa-params>` (javascript/widgets/aa-params.js + aa-params-core.js, css/aa-params.css): parameter form / help on the field and CSV import pages | Paramwizard::definitions(), script() | S |
 | Util/PhpThumbParams.php | What a phpThumb parameter string says about the image: size known without measuring, aoe for zc, output format | PhpThumbParams::knownSize(), pinnedSize(), parse(), setFormat() | S |
 | Util/Preconnect.php | `Link: rel=preconnect` header for a page linking the upload host or Google Fonts (Cacheentry) | Preconnect::header() | S |
-| Util/Seal.php | Encrypts a value kept in the database (a key, a password), bound to its purpose and owner; needs AA_SECRET | Seal::seal(), open() | S |
-| Util/Secret.php | Server-side keys for signing and encrypting, derived from AA_SECRET per purpose | Secret::key(), isSet() | S |
+| Util/Seal.php | Encrypts a value kept in the database (a key, a password), bound to its purpose and owner; needs AA_SECRET, opens also with the former one (AA_SECRET_OLD) | Seal::seal(), open(), needsFormer() | S |
+| Util/Secret.php | Server-side keys for signing and encrypting, derived from AA_SECRET per purpose | Secret::key(), isSet(), formerKey() | S |
 | Util/ReportTrait.php | Reporting trait | ReportTrait | S |
 | Util/Searchfields.php | Search field management | Searchfields | M |
 | Util/SerializerTrait.php | __unserialize helper stripping legacy property prefixes | SerializerTrait | S |

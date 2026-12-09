@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Util;
 
 use AA\Credential\Secret as SecretValue;
+use AA\Util\Crypt;
 use AA\Util\Seal;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
@@ -20,6 +21,7 @@ use PHPUnit\Framework\TestCase;
 final class SealTest extends TestCase
 {
     private const SERVER_SECRET = 'a-long-random-string-of-at-least-32-bytes';
+    private const FORMER_SECRET = 'the-secret-of-before-the-change-0123456789';
     private const VALUE         = 'sk-example-api-key-0123456789';
     private const PURPOSE       = 'seal-test';
     private const BINDING       = "1234567890abcdef1234567890abcdef\nowner\ntoken";
@@ -34,6 +36,52 @@ final class SealTest extends TestCase
     private static function sealed(): string
     {
         return Seal::seal(new SecretValue(self::VALUE), self::PURPOSE, self::BINDING);
+    }
+
+    /** as seal() left it while $secret was the AA_SECRET of the server */
+    private static function sealedWith(string $secret): string
+    {
+        return Seal::PREFIX . Crypt::encryptAesGcm(self::VALUE, hash_hkdf('sha256', $secret, 32, 'aa:' . self::PURPOSE), self::BINDING);
+    }
+
+    /** AA_SECRET was changed and the former one kept as AA_SECRET_OLD: what was sealed before still opens */
+    public function test_open_sealedWithTheFormerSecret_opensWithAaSecretOld(): void
+    {
+        self::serverSecret();
+        define('AA_SECRET_OLD', self::FORMER_SECRET);
+        $old = self::sealedWith(self::FORMER_SECRET);
+
+        $this->assertSame(self::VALUE, Seal::open($old, self::PURPOSE, self::BINDING)->reveal());
+        $this->assertTrue(Seal::needsFormer($old, self::PURPOSE, self::BINDING));
+        $this->assertFalse(Seal::needsFormer(self::sealed(), self::PURPOSE, self::BINDING), 'sealed with the current one');
+        $this->assertFalse(Seal::needsFormer(self::sealedWith('a-third-secret-nobody-has-any-more-0123'), self::PURPOSE, self::BINDING), 'opens with neither');
+        $this->assertFalse(Seal::needsFormer($old, self::PURPOSE, 'another binding'), 'the former secret opens it only at its place');
+        $this->assertFalse(Seal::needsFormer('plain text', self::PURPOSE, self::BINDING));
+    }
+
+    /** a new value is never sealed with the former secret */
+    public function test_seal_withAaSecretOld_usesTheCurrentSecret(): void
+    {
+        self::serverSecret();
+        define('AA_SECRET_OLD', self::FORMER_SECRET);
+        $this->assertFalse(Seal::needsFormer(self::sealed(), self::PURPOSE, self::BINDING));
+    }
+
+    public function test_open_sealedWithTheFormerSecret_withoutAaSecretOld_fails(): void
+    {
+        self::serverSecret();
+        $old = self::sealedWith(self::FORMER_SECRET);
+        $this->assertFalse(Seal::needsFormer($old, self::PURPOSE, self::BINDING));
+        $this->expectException(\UnexpectedValueException::class);
+        Seal::open($old, self::PURPOSE, self::BINDING);
+    }
+
+    /** the former secret opens nothing by itself - a config that lost AA_SECRET must not look fine */
+    public function test_open_withAaSecretOldOnly_fails(): void
+    {
+        define('AA_SECRET_OLD', self::FORMER_SECRET);
+        $this->expectException(\UnexpectedValueException::class);
+        Seal::open(self::sealedWith(self::FORMER_SECRET), self::PURPOSE, self::BINDING);
     }
 
     public function test_seal_open_roundTrip(): void
