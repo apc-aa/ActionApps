@@ -50,6 +50,7 @@ namespace Tests\Unit\Credential {
     {
         private const MODULE = '1234567890abcdef1234567890abcdef';
         private const SITE   = 'abcdef0123456789abcdef0123456789';
+        private const SITE_2 = 'fedcba9876543210fedcba9876543210';
         private const FIELD  = 'text...........1';
         private const MOVED  = '99999999999999999999999999999999';   // the id the module got
         private const VENDOR = 'SCOPETEST';
@@ -82,7 +83,7 @@ namespace Tests\Unit\Credential {
 
         private static function scope(): Scope
         {
-            return Scope::ofModuleInSite(self::MODULE, self::SITE)->withField(self::FIELD);
+            return Scope::ofModule(self::MODULE, static fn(): array => [self::SITE])->withField(self::FIELD);
         }
 
         /** @param array<string, string> $keys */
@@ -109,6 +110,12 @@ namespace Tests\Unit\Credential {
             return Store::resolveFor(self::scope(), 'scopetest', $context)?->reveal();
         }
 
+        /** a module of two websites, SITE the older one */
+        private static function twoSites(): Scope
+        {
+            return Scope::ofModule(self::MODULE, static fn(): array => [self::SITE, self::SITE_2]);
+        }
+
         public function test_fieldBeatsModuleBeatsSiteBeatsConfig(): void
         {
             self::assertSame('server-key-of-scopetest-0001', self::key());
@@ -121,7 +128,7 @@ namespace Tests\Unit\Credential {
 
             self::record(self::MODULE, self::FIELD, ['' => 'field-key-0001']);
             self::assertSame('field-key-0001', self::key());
-            self::assertSame('module-key-0001', Store::resolveFor(Scope::ofModuleInSite(self::MODULE, self::SITE), 'scopetest')?->reveal(), 'a scope without the field');
+            self::assertSame('module-key-0001', Store::resolveFor(Scope::ofModule(self::MODULE, static fn(): array => [self::SITE]), 'scopetest')?->reveal(), 'a scope without the field');
         }
 
         /** a level that has one service has no say in another */
@@ -201,7 +208,7 @@ namespace Tests\Unit\Credential {
         {
             self::record(self::MODULE, '', ['' => 'module-key-0001']);
             self::changeModuleId(self::MODULE, self::MOVED);
-            $scope = Scope::ofModuleInSite(self::MOVED, self::SITE)->withField(self::FIELD);
+            $scope = Scope::ofModule(self::MOVED, static fn(): array => [self::SITE])->withField(self::FIELD);
 
             self::assertSame(Level::Module, Store::levelFor($scope, 'scopetest'), 'it answers - and fails');
             $state = Store::stateFor($scope, Level::Module, 'scopetest');
@@ -223,7 +230,7 @@ namespace Tests\Unit\Credential {
             self::changeModuleId(self::MODULE, self::MOVED);
 
             $this->expectException(\UnexpectedValueException::class);
-            Store::resolveFor(Scope::ofModuleInSite(self::MOVED, self::SITE), 'scopetest');
+            Store::resolveFor(Scope::ofModule(self::MOVED, static fn(): array => [self::SITE]), 'scopetest');
         }
 
         /** keys entered again after the change of the id answer, the old record is no hindrance */
@@ -233,7 +240,88 @@ namespace Tests\Unit\Credential {
             self::changeModuleId(self::MODULE, self::MOVED);
             self::record(self::MOVED, '', ['' => 'module-key-0002']);
 
-            self::assertSame('module-key-0002', Store::resolveFor(Scope::ofModuleInSite(self::MOVED, self::SITE), 'scopetest')?->reveal());
+            self::assertSame('module-key-0002', Store::resolveFor(Scope::ofModule(self::MOVED, static fn(): array => [self::SITE]), 'scopetest')?->reveal());
+        }
+
+        public function test_moreWebsites_theFirstThatHasTheServiceAnswers(): void
+        {
+            self::assertSame('server-key-of-scopetest-0001', Store::resolveFor(self::twoSites(), 'scopetest')?->reveal());
+            self::assertSame([Level::Install, '', false], Store::answerFor(self::twoSites(), 'scopetest'));
+
+            self::record(self::SITE_2, '', ['' => 'site2-key-0001']);
+            self::assertSame('site2-key-0001', Store::resolveFor(self::twoSites(), 'scopetest')?->reveal());
+            self::assertSame([Level::Site, self::SITE_2, false], Store::answerFor(self::twoSites(), 'scopetest'));
+
+            self::record(self::SITE, '', ['' => 'site1-key-0001']);
+            self::assertSame('site1-key-0001', Store::resolveFor(self::twoSites(), 'scopetest')?->reveal());
+            self::assertSame([Level::Site, self::SITE, false], Store::answerFor(self::twoSites(), 'scopetest'));
+            self::assertSame(Level::Site, Store::levelFor(self::twoSites(), 'scopetest'));
+
+            self::record(self::MODULE, '', ['' => 'module-key-0001']);
+            self::assertSame([Level::Module, self::MODULE, false], Store::answerFor(self::twoSites(), 'scopetest'));
+        }
+
+        /** a record of an earlier website that does not open stops the service - the next website's key
+         *  must not quietly pay instead */
+        public function test_moreWebsites_damagedRecordOfTheFirst_throws_notTheKeyOfTheSecond(): void
+        {
+            self::record(self::SITE, '', ['' => 'site1-key-0001']);
+            self::record(self::SITE_2, '', ['' => 'site2-key-0001']);
+            self::damage(self::SITE, '');
+
+            self::assertSame([Level::Site, self::SITE, true], Store::answerFor(self::twoSites(), 'scopetest'));
+            try {
+                Store::resolveFor(self::twoSites(), 'scopetest');
+                self::fail('the key of the second website must not take the place of the first one\'s');
+            } catch (\UnexpectedValueException $e) {
+                self::assertStringContainsString(self::SITE, $e->getMessage());
+                self::assertStringNotContainsString(self::SITE_2, $e->getMessage());
+                self::assertStringNotContainsString('key-0001', $e->getMessage());
+            }
+        }
+
+        /** the first website got another id: its record lies where no lookup finds it, and it still stops the service */
+        public function test_moreWebsites_firstWebsiteWithAnotherId_throws_namingIt(): void
+        {
+            self::record(self::SITE, '', ['' => 'site1-key-0001']);
+            self::record(self::SITE_2, '', ['' => 'site2-key-0001']);
+            self::changeModuleId(self::SITE, self::MOVED);
+            $scope = Scope::ofModule(self::MODULE, static fn(): array => [self::SITE_2, self::MOVED, self::SITE]);
+
+            self::assertSame('site2-key-0001', Store::resolveFor(Scope::ofModule(self::MODULE, static fn(): array => [self::SITE_2]), 'scopetest')?->reveal());
+            $moved_first = Scope::ofModule(self::MODULE, static fn(): array => [self::MOVED, self::SITE_2]);
+            self::assertSame([Level::Site, self::MOVED, true], Store::answerFor($moved_first, 'scopetest'));
+            try {
+                Store::resolveFor($moved_first, 'scopetest');
+                self::fail('the key of the second website must not take the place of the first one\'s');
+            } catch (\UnexpectedValueException $e) {
+                self::assertStringContainsString(self::MOVED, $e->getMessage());
+                self::assertStringNotContainsString(self::SITE_2, $e->getMessage());
+            }
+            self::assertSame('site2-key-0001', Store::resolveFor($scope, 'scopetest')?->reveal(), 'a website after the one that answers is not asked');
+        }
+
+        /** with more websites it is not said which one's keys the level means */
+        public function test_moreWebsites_siteLevelTellsNothingAndTakesNoWrite(): void
+        {
+            self::record(self::SITE, '', ['' => 'site1-key-abcdefgh-1111']);
+
+            $state = Store::stateFor(self::twoSites(), Level::Site, 'scopetest');
+            self::assertFalse($state['here']);
+            self::assertSame([], $state['hints']);
+            self::assertSame(Level::Site, $state['answers']);
+            self::assertFalse(Store::mayManage(self::twoSites(), Level::Site, 'uid-1', static fn(): bool => true));
+            self::assertNotNull(Store::forget(self::twoSites(), Level::Site, 'scopetest', 'uid-1'));
+            self::assertSame('site1-key-abcdefgh-1111', Store::resolveFor(self::twoSites(), 'scopetest')?->reveal());
+        }
+
+        public function test_answerFor_noneAndUnnamedService(): void
+        {
+            self::assertNull(Store::answerFor(self::scope(), 'scopenosuch'));
+            self::assertNull(Store::answerFor(self::scope(), ' _ '));
+            self::record(self::MODULE, '', ['' => 'module-key-0001']);
+            self::damage(self::MODULE, '');
+            self::assertSame([Level::Module, self::MODULE, true], Store::answerFor(self::scope(), 'scopetest'));
         }
 
         public function test_recordOfAnotherField_isNotOfThisOne(): void

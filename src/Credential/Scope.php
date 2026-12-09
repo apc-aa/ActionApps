@@ -7,10 +7,11 @@ namespace AA\Credential;
 use AA;
 use AA_Field;
 use AA_Module;
+use AA_Module_Site;
 
 /**
- * Whose keys a caller may use: those of its module, of one field of it, of the Site module of its
- * website - and the installation's.
+ * Whose keys a caller may use: those of its module, of one field of it, of the Site modules of its
+ * websites - and the installation's. Of more websites the first that has the service answers.
  *
  * Build it only in code, from the module of the task or of the page - never from an id in an
  * address, a form or a template: whoever names the module chooses whose key is used.
@@ -19,40 +20,50 @@ final class Scope
 {
     public readonly string $module_id;   // lower case
     public readonly string $field_id;    // '' - no field
-    public readonly string $site_id;     // '' - no Site module level
+    /** @var list<string> the Site modules asked in this order; [] - no Site module level */
+    public readonly array $site_ids;
 
-    /** @throws \InvalidArgumentException a module id is not a long id */
-    private function __construct(string $module_id, string $field_id, string $site_id)
+    /**
+     * @param array<string> $site_ids
+     * @throws \InvalidArgumentException a module id is not a long id
+     */
+    private function __construct(string $module_id, string $field_id, array $site_ids)
     {
         $this->module_id = self::longId($module_id);
         $this->field_id  = $field_id;
-        $site_id         = ($site_id === '') ? '' : self::longId($site_id);
         // the keys of a Site module are its module level - the same record must not count twice
-        $this->site_id   = ($site_id === $this->module_id) ? '' : $site_id;
+        $this->site_ids  = array_values(array_diff(array_unique(array_map(self::longId(...), $site_ids)), [$this->module_id]));
     }
 
     /**
-     * The Site module is the single one the module belongs to; none when it belongs to no or
-     * several - it is not known which website's key to use.
+     * For a task that knows no website (a save, cron, an import): every Site module the module
+     * belongs to, the oldest first.
      *
-     * @param ?callable(string): array<string> $sites_of the Site modules a module belongs to - for tests without a database
+     * @param ?callable(string): array<string> $sites_of the Site modules a module belongs to, the oldest first - for tests without a database
      * @throws \InvalidArgumentException
      */
     public static function ofModule(string $module_id, ?callable $sites_of = null): self
     {
         $module_id = self::longId($module_id);
-        $sites     = ($sites_of ?? self::sitesOf(...))($module_id);
-        return new self($module_id, '', (count($sites) === 1) ? (string) reset($sites) : '');
+        return new self($module_id, '', ($sites_of ?? self::sitesOf(...))($module_id));
     }
 
     /**
-     * The caller vouches the module may use the keys of that Site module.
+     * For a caller that knows the website of the page (none does yet): its keys first, then those of
+     * the module's other websites the website names in its "Additional aliases". The caller vouches
+     * the module may use the keys of that Site module.
      *
+     * @param ?callable(string): array<string> $sites_of as ofModule()
+     * @param ?callable(string): array<mixed>  $named_by the Site modules a website names - for tests without a database
      * @throws \InvalidArgumentException
      */
-    public static function ofModuleInSite(string $module_id, string $site_id): self
+    public static function ofModuleInSite(string $module_id, string $site_id, ?callable $sites_of = null, ?callable $named_by = null): self
     {
-        return new self($module_id, '', $site_id);
+        [$module_id, $site_id] = [self::longId($module_id), self::longId($site_id)];
+        $named = array_map(strtolower(...), array_filter(($named_by ?? self::namedBy(...))($site_id), is_string(...)));
+        // the module must belong to a named website as well: its admin added the module, so both sides agreed
+        $others = array_filter(($sites_of ?? self::sitesOf(...))($module_id), static fn(string $id): bool => in_array(strtolower($id), $named, true));
+        return new self($module_id, '', [$site_id, ...$others]);
     }
 
     /** @throws \InvalidArgumentException not a field id of AA */
@@ -61,7 +72,7 @@ final class Scope
         if (!AA_Field::isValidFieldId($field_id)) {
             throw new \InvalidArgumentException('A scope takes a field id of AA');
         }
-        return new self($this->module_id, $field_id, $this->site_id);
+        return new self($this->module_id, $field_id, $this->site_ids);
     }
 
     /** @return list<array{0: Level, 1: string, 2: string}> level, owning module, field; most specific first, never Install */
@@ -72,21 +83,18 @@ final class Scope
             $levels[] = [Level::Field, $this->module_id, $this->field_id];
         }
         $levels[] = [Level::Module, $this->module_id, ''];
-        if ($this->site_id !== '') {
-            $levels[] = [Level::Site, $this->site_id, ''];
+        foreach ($this->site_ids as $site_id) {
+            $levels[] = [Level::Site, $site_id, ''];
         }
         return $levels;
     }
 
-    /** the module a key of $level is stored for; null - the scope has no such level (Install never: config.php holds those keys) */
+    /** the module a key of $level is stored for; null - the scope has no such level (Install never: config.php
+     *  holds those keys), or more websites - which one's keys the level means is not said */
     public function owner(Level $level): ?string
     {
-        foreach ($this->levels() as [$each, $owner]) {
-            if ($each === $level) {
-                return $owner;
-            }
-        }
-        return null;
+        $owners = array_column(array_filter($this->levels(), static fn(array $each): bool => $each[0] === $level), 1);
+        return (count($owners) === 1) ? $owners[0] : null;
     }
 
     /** @throws \InvalidArgumentException */
@@ -105,6 +113,13 @@ final class Scope
         if (AA_Module::getModuleType($module_id) === 'W') {
             return [];
         }
-        return AA::Contentcache()->get_result(['AA_Module', 'belongsToSites'], [$module_id]);
+        // the oldest Site module first - an order that does not depend on when the module joined which
+        return array_reverse(AA::Contentcache()->get_result(['AA_Module', 'belongsToSites'], [$module_id]));
+    }
+
+    /** @return array<mixed> */
+    private static function namedBy(string $site_id): array
+    {
+        return (array) AA_Module_Site::getOwnModule($site_id)?->getProperty('add_aliases');
     }
 }

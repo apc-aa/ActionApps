@@ -25,6 +25,9 @@ return [
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "The module belongs to more websites, so no key of a website is used for it." => "Modul pat\xF8\xED k v\xEDce web\xF9m, proto se pro n\xECj kl\xED\xE8 webu nepou\x9Eije.", // ai 2026-11
+// "Not set here - the key of the website can not be read, so the service fails" => "Tady nenastaven \x96 kl\xED\xE8 webu nejde p\xF8e\xE8\xEDst, slu\x9Eba proto sel\x9Ee", // ai 2026-11
+// "Not set here - the key of the website is used" => "Tady nenastaven \x96 pou\x9Eije se kl\xED\xE8 webu", // ai 2026-11
 // "With a new key, if the service says so" => "S nov\xFDm kl\xED\xE8em, pokud ho slu\x9Eba uv\xE1d\xED", // ai 2026-11
 // "Dictation into text fields" => "Diktov\xE1n\xED do textov\xFDch pol\xED\xE8ek", // ai 2026-11
 // "The stored key can not be opened - enter it again" => "Ulo\x9Een\xFD kl\xED\xE8 nejde otev\xF8\xEDt \x96 zadejte ho znovu", // ai 2026-11
@@ -3180,7 +3183,7 @@ return [
 "Remove the key set here" => "Odstranit kl\xED\xE8 nastaven\xFD tady", // ai 2026-11
 
 // admin/se_keys.php, row 104
-"The module belongs to more websites, so no key of a website is used for it." => "Modul pat\xF8\xED k v\xEDce web\xF9m, proto se pro n\xECj kl\xED\xE8 webu nepou\x9Eije.", // ai 2026-11
+"The module belongs to more websites. The key of the first of them that has one is used, in this order: %1" => "Modul pat\xF8\xED k v\xEDce web\xF9m. Pou\x9Eije se kl\xED\xE8 prvn\xEDho z nich, kter\xFD ho m\xE1, v tomto po\xF8ad\xED: %1", // ai 2026-12
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -6761,7 +6764,7 @@ return [
 // include/formutil.php, row 2263
 // include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 303
+// src/Credential/Store.php, row 317
 "not set" => "nenastaveno",
 
 // include/formutil.php, row 3044
@@ -10219,82 +10222,82 @@ return [
 // src/Central/TransferText.php, row 166
 "item %1" => "\xE8l\xE1nek %1", // ai 2026-10
 
-// src/Credential/KeyPage.php, row 62
+// src/Credential/KeyPage.php, row 67
 "The key of %1 is removed" => "Kl\xED\xE8 slu\x9Eby %1 je odstran\xECn", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 81
+// src/Credential/KeyPage.php, row 86
 "Enter all its keys together" => "Zadejte v\x9Aechny jej\xED kl\xED\xE8e najednou", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 82
+// src/Credential/KeyPage.php, row 87
 "The date of expiry is not YYYY-MM-DD" => "Datum konce platnosti nen\xED ve tvaru RRRR-MM-DD", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 86
+// src/Credential/KeyPage.php, row 91
 "The key of %1 is stored" => "Kl\xED\xE8 slu\x9Eby %1 je ulo\x9Een", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 123
+// src/Credential/KeyPage.php, row 128
 "The stored key can not be read - enter it again" => "Ulo\x9Een\xFD kl\xED\xE8 nejde p\xF8e\xE8\xEDst \x96 zadejte ho znovu", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 129
-"Not set here - the key of the website can not be read, so the service fails" => "Tady nenastaven \x96 kl\xED\xE8 webu nejde p\xF8e\xE8\xEDst, slu\x9Eba proto sel\x9Ee", // ai 2026-11
+// src/Credential/KeyPage.php, row 134
+"Not set here - the key of the website %1 can not be read, so the service fails" => "Tady nenastaven \x96 kl\xED\xE8 webu %1 nejde p\xF8e\xE8\xEDst, slu\x9Eba proto sel\x9Ee", // ai 2026-12
 
-// src/Credential/KeyPage.php, row 130
-"Not set here - the key of the website is used" => "Tady nenastaven \x96 pou\x9Eije se kl\xED\xE8 webu", // ai 2026-11
+// src/Credential/KeyPage.php, row 135
+"Not set here - the key of the website %1 is used" => "Tady nenastaven \x96 pou\x9Eije se kl\xED\xE8 webu %1", // ai 2026-12
 
-// src/Credential/KeyPage.php, row 131
+// src/Credential/KeyPage.php, row 136
 "Not set here - the key of the server is used" => "Tady nenastaven \x96 pou\x9Eije se kl\xED\xE8 serveru", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 132
+// src/Credential/KeyPage.php, row 137
 "Not set" => "Nenastaven", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 136
+// src/Credential/KeyPage.php, row 141
 "Set here" => "Nastaven tady", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 136
+// src/Credential/KeyPage.php, row 141
 "Set here: %1" => "Nastaven tady: %1", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 137
+// src/Credential/KeyPage.php, row 142
 "changed %1 by %2" => "zm\xECna %1, %2", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 138
+// src/Credential/KeyPage.php, row 143
 "expires %1" => "platnost do %1", // ai 2026-11
 
 // src/Credential/Record.php, row 163
 "Keys of services are set on their own page, not in this form" => "Kl\xED\xE8e slu\x9Eeb se nastavuj\xED na vlastn\xED str\xE1nce, ne v tomto formul\xE1\xF8i", // ai 2026-11
 
-// src/Credential/Store.php, row 194
+// src/Credential/Store.php, row 208
 "Set AA_SECRET in config.php first" => "Nejd\xF8\xEDv nastavte AA_SECRET v config.php", // ai 2026-11
 
-// src/Credential/Store.php, row 199
+// src/Credential/Store.php, row 213
 "A key is text" => "Kl\xED\xE8 mus\xED b\xFDt text", // ai 2026-11
 
-// src/Credential/Store.php, row 205
+// src/Credential/Store.php, row 219
 "A key is at most %1 bytes long" => "Kl\xED\xE8 sm\xED m\xEDt nejv\xFD\x9A %1 bajt\xF9", // ai 2026-11
 
-// src/Credential/Store.php, row 208
+// src/Credential/Store.php, row 222
 "A key is one line of text - only a JSON key may span more lines" => "Kl\xED\xE8 je jeden \xF8\xE1dek textu \x96 na v\xEDc \xF8\xE1dk\xF9 sm\xED b\xFDt jen kl\xED\xE8 ve form\xE1tu JSON", // ai 2026-11
 
-// src/Credential/Store.php, row 213
+// src/Credential/Store.php, row 227
 "No key is given" => "Nen\xED zad\xE1n \x9E\xE1dn\xFD kl\xED\xE8", // ai 2026-11
 
-// src/Credential/Store.php, row 242
+// src/Credential/Store.php, row 256
 "No key of this service is set here" => "Kl\xED\xE8 t\xE9to slu\x9Eby tu nen\xED nastaven", // ai 2026-11
 
-// src/Credential/Store.php, row 280
+// src/Credential/Store.php, row 294
 "The keys of the server are set in its config.php" => "Kl\xED\xE8e serveru se nastavuj\xED v jeho config.php", // ai 2026-11
 
-// src/Credential/Store.php, row 281
+// src/Credential/Store.php, row 295
 "The keys can not be set at this level here" => "Na t\xE9to \xFArovni tu kl\xED\xE8e nastavit nejde", // ai 2026-11
 
-// src/Credential/Store.php, row 282
+// src/Credential/Store.php, row 296
 "You may not change the keys here" => "Kl\xED\xE8e tu m\xECnit nesm\xEDte", // ai 2026-11
 
-// src/Credential/Store.php, row 283
+// src/Credential/Store.php, row 297
 "No service is named" => "Nen\xED uvedena \x9E\xE1dn\xE1 slu\x9Eba", // ai 2026-11
 
-// src/Credential/Store.php, row 304
+// src/Credential/Store.php, row 318
 "damaged (a line break or NUL in %1)" => "po\x9Akozeno (zalomen\xED \xF8\xE1dku nebo NUL v %1)", // ai 2026-10
 
-// src/Credential/Store.php, row 305
+// src/Credential/Store.php, row 319
 "set (%1)" => "nastaveno (%1)", // ai 2026-10
 
 // src/Form/ShowConditions.php, row 354

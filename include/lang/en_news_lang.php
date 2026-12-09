@@ -2547,7 +2547,7 @@ return [
 "Remove the key set here" => "",
 
 // admin/se_keys.php, row 104
-"The module belongs to more websites, so no key of a website is used for it." => "",
+"The module belongs to more websites. The key of the first of them that has one is used, in this order: %1" => "",
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -6124,7 +6124,7 @@ return [
 // include/formutil.php, row 2263
 // include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 303
+// src/Credential/Store.php, row 317
 "not set" => "",
 
 // include/formutil.php, row 3044
@@ -9569,82 +9569,82 @@ return [
 // src/Central/TransferText.php, row 166
 "item %1" => "",
 
-// src/Credential/KeyPage.php, row 62
+// src/Credential/KeyPage.php, row 67
 "The key of %1 is removed" => "",
 
-// src/Credential/KeyPage.php, row 81
+// src/Credential/KeyPage.php, row 86
 "Enter all its keys together" => "",
 
-// src/Credential/KeyPage.php, row 82
+// src/Credential/KeyPage.php, row 87
 "The date of expiry is not YYYY-MM-DD" => "",
 
-// src/Credential/KeyPage.php, row 86
+// src/Credential/KeyPage.php, row 91
 "The key of %1 is stored" => "",
 
-// src/Credential/KeyPage.php, row 123
+// src/Credential/KeyPage.php, row 128
 "The stored key can not be read - enter it again" => "",
 
-// src/Credential/KeyPage.php, row 129
-"Not set here - the key of the website can not be read, so the service fails" => "",
+// src/Credential/KeyPage.php, row 134
+"Not set here - the key of the website %1 can not be read, so the service fails" => "",
 
-// src/Credential/KeyPage.php, row 130
-"Not set here - the key of the website is used" => "",
+// src/Credential/KeyPage.php, row 135
+"Not set here - the key of the website %1 is used" => "",
 
-// src/Credential/KeyPage.php, row 131
+// src/Credential/KeyPage.php, row 136
 "Not set here - the key of the server is used" => "",
 
-// src/Credential/KeyPage.php, row 132
+// src/Credential/KeyPage.php, row 137
 "Not set" => "",
 
-// src/Credential/KeyPage.php, row 136
+// src/Credential/KeyPage.php, row 141
 "Set here" => "",
 
-// src/Credential/KeyPage.php, row 136
+// src/Credential/KeyPage.php, row 141
 "Set here: %1" => "",
 
-// src/Credential/KeyPage.php, row 137
+// src/Credential/KeyPage.php, row 142
 "changed %1 by %2" => "",
 
-// src/Credential/KeyPage.php, row 138
+// src/Credential/KeyPage.php, row 143
 "expires %1" => "",
 
 // src/Credential/Record.php, row 163
 "Keys of services are set on their own page, not in this form" => "",
 
-// src/Credential/Store.php, row 194
+// src/Credential/Store.php, row 208
 "Set AA_SECRET in config.php first" => "",
 
-// src/Credential/Store.php, row 199
+// src/Credential/Store.php, row 213
 "A key is text" => "",
 
-// src/Credential/Store.php, row 205
+// src/Credential/Store.php, row 219
 "A key is at most %1 bytes long" => "",
 
-// src/Credential/Store.php, row 208
+// src/Credential/Store.php, row 222
 "A key is one line of text - only a JSON key may span more lines" => "",
 
-// src/Credential/Store.php, row 213
+// src/Credential/Store.php, row 227
 "No key is given" => "",
 
-// src/Credential/Store.php, row 242
+// src/Credential/Store.php, row 256
 "No key of this service is set here" => "",
 
-// src/Credential/Store.php, row 280
+// src/Credential/Store.php, row 294
 "The keys of the server are set in its config.php" => "",
 
-// src/Credential/Store.php, row 281
+// src/Credential/Store.php, row 295
 "The keys can not be set at this level here" => "",
 
-// src/Credential/Store.php, row 282
+// src/Credential/Store.php, row 296
 "You may not change the keys here" => "",
 
-// src/Credential/Store.php, row 283
+// src/Credential/Store.php, row 297
 "No service is named" => "",
 
-// src/Credential/Store.php, row 304
+// src/Credential/Store.php, row 318
 "damaged (a line break or NUL in %1)" => "",
 
-// src/Credential/Store.php, row 305
+// src/Credential/Store.php, row 319
 "set (%1)" => "",
 
 // src/Form/ShowConditions.php, row 354

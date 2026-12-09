@@ -99,9 +99,9 @@ foreach ($page->rows() as $row) {
         FrmStaticText(_m('Remove'), '<label><input' . htmlattr(['type' => 'checkbox', 'name' => "forget[$service->vendor]", 'value' => '1']) . '> ' . _m('Remove the key set here') . '</label>', '', '', false);
     }
 }
-if (!$is_site && (count(AA_Module::belongsToSites($module_id)) > 1)) {
+if (count($scope->site_ids) > 1) {
     FrmTabSeparator('');
-    FrmStaticText('', _m('The module belongs to more websites, so no key of a website is used for it.'));
+    FrmStaticText('', _m('The module belongs to more websites. The key of the first of them that has one is used, in this order: %1', [implode(', ', array_map(AA_Module::getModuleName(...), $scope->site_ids))]));
 }
 echo FormToken::field(KeyPage::TOKEN);
 FrmTabEnd($buttons);

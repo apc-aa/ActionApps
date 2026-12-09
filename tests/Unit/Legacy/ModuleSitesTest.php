@@ -47,7 +47,7 @@ final class ModuleSitesTest extends TestCase
 
         self::assertSame([self::NEWER, self::OLDER], AA_Module::belongsToSites(self::SLICE));
         self::assertCount(1, RecordingDb::$log, 'one query - no list of all the modules');
-        self::assertMatchesRegularExpression('/destination_id\W+= 0x' . self::SLICE . '\b.*module\W+deleted\W+= 0\b.*ORDER BY module\.created_at DESC/s', RecordingDb::$log[0]);
+        self::assertMatchesRegularExpression('/destination_id\W+= 0x' . self::SLICE . '\b.*module\W+deleted\W+= 0\b.*ORDER BY module\.created_at DESC,module\.id DESC/s', RecordingDb::$log[0], 'sites made in the same second keep their order');
     }
 
     public function test_belongsToSites_moduleOfNoSite(): void

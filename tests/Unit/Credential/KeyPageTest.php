@@ -53,6 +53,8 @@ namespace Tests\Unit\Credential {
         private const UID    = '42';
         private const MODULE = '1234567890abcdef1234567890abcdef';
         private const SITE   = 'abcdef0123456789abcdef0123456789';
+        private const SITE_2 = 'fedcba9876543210fedcba9876543210';
+        private const SITE_NAMES = [self::SITE => 'First web', self::SITE_2 => 'Second web'];
         private const KEY    = 'sk-example-page-key-0123456789';
 
         public static function setUpBeforeClass(): void
@@ -93,12 +95,13 @@ namespace Tests\Unit\Credential {
             unset($GLOBALS['auth'], $GLOBALS['permission_uid'], $GLOBALS['permission_to'], $GLOBALS['r_superuser']);
         }
 
-        private static function page(): KeyPage
+        /** @param list<string> $sites the websites of the module, the oldest first */
+        private static function page(array $sites = [self::SITE]): KeyPage
         {
-            return new KeyPage(Scope::ofModuleInSite(self::MODULE, self::SITE), [
+            return new KeyPage(Scope::ofModule(self::MODULE, static fn(): array => $sites), [
                 new Service('pagetest', 'Example AI', 'Dictation', ['' => 'API key']),
                 new Service('pagepair', 'Example stats', 'Visits', ['url' => 'Address', 'token' => 'Token']),
-            ], self::UID, static fn(string $uid): string => "user $uid");
+            ], self::UID, static fn(string $uid): string => "user $uid", static fn(string $module_id): string => self::SITE_NAMES[$module_id] ?? '');
         }
 
         /** @param array<string, mixed> $post @return array{0: list<string>, 1: list<string>} */
@@ -107,10 +110,10 @@ namespace Tests\Unit\Credential {
             return self::page()->handle($post);
         }
 
-        /** @return array<string, mixed> the row of the service */
-        private static function row(string $vendor): array
+        /** @param list<string> $sites @return array<string, mixed> the row of the service */
+        private static function row(string $vendor, array $sites = [self::SITE]): array
         {
-            foreach (self::page()->rows() as $row) {
+            foreach (self::page($sites)->rows() as $row) {
                 if ($row['service']->vendor === $vendor) {
                     return $row;
                 }
@@ -120,7 +123,7 @@ namespace Tests\Unit\Credential {
 
         private static function key(string $vendor, string $context = ''): ?string
         {
-            return Store::resolveFor(Scope::ofModuleInSite(self::MODULE, self::SITE), $vendor, $context)?->reveal();
+            return Store::resolveFor(Scope::ofModule(self::MODULE, static fn(): array => [self::SITE]), $vendor, $context)?->reveal();
         }
 
         public function test_handle_storesAPostedKey(): void
@@ -246,8 +249,44 @@ namespace Tests\Unit\Credential {
             $row = self::row('pagetest');
 
             self::assertFalse($row['here']);
-            self::assertStringContainsString('website', $row['text']);
+            self::assertStringContainsString('website First web is used', $row['text']);
             self::assertStringNotContainsString('6789', $row['text']);
+        }
+
+        /** a module of more websites: the page names the one whose key is used */
+        public function test_rows_moreWebsites_nameTheOneThatAnswers(): void
+        {
+            $record = Record::make(self::SITE_2, '', 'PAGETEST');
+            $record->setKeys(['' => 'site-key-0123456789'], self::UID, 1_700_000_000, 0);
+            $record->save();
+
+            $row = self::row('pagetest', [self::SITE, self::SITE_2]);
+
+            self::assertFalse($row['here']);
+            self::assertStringContainsString('website Second web is used', $row['text']);
+            self::assertStringNotContainsString('First web', $row['text']);
+        }
+
+        /** the first website's key does not open: the service fails, also when the second has a good one */
+        public function test_rows_moreWebsites_keyOfTheFirstThatDoesNotOpen(): void
+        {
+            foreach ([self::SITE, self::SITE_2] as $site) {
+                $record = Record::make($site, '', 'PAGETEST');
+                $record->setKeys(['' => 'site-key-0123456789'], self::UID, 1_700_000_000, 0);
+                $record->save();
+            }
+            $id = Record::idFor(self::SITE, '', 'PAGETEST');
+            foreach (TableDb::$tables['object_text'] as $i => $row) {
+                if (($row['object_id'] === $id) && ($row['property'] === 'sealed')) {
+                    TableDb::$tables['object_text'][$i]['value'] = Seal::PREFIX . 'c29tZXRoaW5nIGVsc2U';
+                }
+            }
+
+            $row = self::row('pagetest', [self::SITE, self::SITE_2]);
+
+            self::assertStringContainsString('fails', $row['text']);
+            self::assertStringContainsString('First web', $row['text']);
+            self::assertStringNotContainsString('Second web', $row['text']);
         }
 
         /** the dictation fails on it - the page must not say the website pays */
@@ -267,6 +306,7 @@ namespace Tests\Unit\Credential {
 
             self::assertFalse($row['here']);
             self::assertStringContainsString('fails', $row['text']);
+            self::assertStringContainsString('First web', $row['text']);
         }
 
         public function test_rows_keyOfTheServerInUse(): void

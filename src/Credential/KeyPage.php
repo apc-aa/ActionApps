@@ -22,20 +22,25 @@ final class KeyPage
 
     /** @var \Closure(string): string */
     private readonly \Closure $user_name;
+    /** @var \Closure(string): string */
+    private readonly \Closure $module_name;
 
     /**
      * @param Scope                     $scope     of the module the page stands on - never from the request
      * @param list<Service>             $services  what the module offers (AA_Module::credentialServices())
      * @param string                    $uid       the logged-in user (AuthGetUid()) - never from the request
      * @param ?callable(string): string $user_name uid => name for people; perm_username() unless a test gives its own
+     * @param ?callable(string): string $module_name module id => its name; AA_Module::getModuleName() unless a test gives its own
      */
     public function __construct(
         private readonly Scope $scope,
         private readonly array $services,
         private readonly string $uid,
         ?callable $user_name = null,
+        ?callable $module_name = null,
     ) {
-        $this->user_name = ($user_name === null) ? static fn(string $uid): string => \perm_username($uid) : $user_name(...);
+        $this->user_name   = ($user_name === null) ? static fn(string $uid): string => \perm_username($uid) : $user_name(...);
+        $this->module_name = ($module_name === null) ? static fn(string $module_id): string => \AA_Module::getModuleName($module_id) : $module_name(...);
     }
 
     /** the name of the input of a key */
@@ -123,13 +128,13 @@ final class KeyPage
             return _m('The stored key can not be read - enter it again');
         }
         if (!$state['here']) {
+            [$level, $owner, $fails] = Store::answerFor($this->scope, $service->vendor, array_keys($service->keys)) ?? [null, '', false];
             return match (true) {
-                // resolveFor() fails on it rather than take the server's key
-                ($state['answers'] === Level::Site) && Store::stateFor($this->scope, Level::Site, $service->vendor, array_keys($service->keys))['damaged']
-                                                     => _m('Not set here - the key of the website can not be read, so the service fails'),
-                $state['answers'] === Level::Site    => _m('Not set here - the key of the website is used'),
-                $state['answers'] === Level::Install => _m('Not set here - the key of the server is used'),
-                default                              => _m('Not set'),
+                // resolveFor() fails on it rather than take the key of another website or the server's
+                ($level === Level::Site) && $fails => _m('Not set here - the key of the website %1 can not be read, so the service fails', [($this->module_name)($owner)]),
+                $level === Level::Site             => _m('Not set here - the key of the website %1 is used', [($this->module_name)($owner)]),
+                $level === Level::Install          => _m('Not set here - the key of the server is used'),
+                default                            => _m('Not set'),
             };
         }
         $shown = implode(', ', array_map(static fn(string $context, string $hint): string => $service->keys[$context] . ' ' . $hint, array_keys($hints), $hints));

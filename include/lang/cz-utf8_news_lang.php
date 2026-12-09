@@ -26,6 +26,9 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "The module belongs to more websites, so no key of a website is used for it." => "Modul patří k více webům, proto se pro něj klíč webu nepoužije.", // ai 2026-11
+// "Not set here - the key of the website can not be read, so the service fails" => "Tady nenastaven – klíč webu nejde přečíst, služba proto selže", // ai 2026-11
+// "Not set here - the key of the website is used" => "Tady nenastaven – použije se klíč webu", // ai 2026-11
 // "With a new key, if the service says so" => "S novým klíčem, pokud ho služba uvádí", // ai 2026-11
 // "Dictation into text fields" => "Diktování do textových políček", // ai 2026-11
 // "The stored key can not be opened - enter it again" => "Uložený klíč nejde otevřít – zadejte ho znovu", // ai 2026-11
@@ -3181,7 +3184,7 @@ return [
 "Remove the key set here" => "Odstranit klíč nastavený tady", // ai 2026-11
 
 // admin/se_keys.php, row 104
-"The module belongs to more websites, so no key of a website is used for it." => "Modul patří k více webům, proto se pro něj klíč webu nepoužije.", // ai 2026-11
+"The module belongs to more websites. The key of the first of them that has one is used, in this order: %1" => "Modul patří k více webům. Použije se klíč prvního z nich, který ho má, v tomto pořadí: %1", // ai 2026-12
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -6762,7 +6765,7 @@ return [
 // include/formutil.php, row 2263
 // include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 303
+// src/Credential/Store.php, row 317
 "not set" => "nenastaveno",
 
 // include/formutil.php, row 3044
@@ -10220,82 +10223,82 @@ return [
 // src/Central/TransferText.php, row 166
 "item %1" => "článek %1", // ai 2026-10
 
-// src/Credential/KeyPage.php, row 62
+// src/Credential/KeyPage.php, row 67
 "The key of %1 is removed" => "Klíč služby %1 je odstraněn", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 81
+// src/Credential/KeyPage.php, row 86
 "Enter all its keys together" => "Zadejte všechny její klíče najednou", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 82
+// src/Credential/KeyPage.php, row 87
 "The date of expiry is not YYYY-MM-DD" => "Datum konce platnosti není ve tvaru RRRR-MM-DD", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 86
+// src/Credential/KeyPage.php, row 91
 "The key of %1 is stored" => "Klíč služby %1 je uložen", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 123
+// src/Credential/KeyPage.php, row 128
 "The stored key can not be read - enter it again" => "Uložený klíč nejde přečíst – zadejte ho znovu", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 129
-"Not set here - the key of the website can not be read, so the service fails" => "Tady nenastaven – klíč webu nejde přečíst, služba proto selže", // ai 2026-11
+// src/Credential/KeyPage.php, row 134
+"Not set here - the key of the website %1 can not be read, so the service fails" => "Tady nenastaven – klíč webu %1 nejde přečíst, služba proto selže", // ai 2026-12
 
-// src/Credential/KeyPage.php, row 130
-"Not set here - the key of the website is used" => "Tady nenastaven – použije se klíč webu", // ai 2026-11
+// src/Credential/KeyPage.php, row 135
+"Not set here - the key of the website %1 is used" => "Tady nenastaven – použije se klíč webu %1", // ai 2026-12
 
-// src/Credential/KeyPage.php, row 131
+// src/Credential/KeyPage.php, row 136
 "Not set here - the key of the server is used" => "Tady nenastaven – použije se klíč serveru", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 132
+// src/Credential/KeyPage.php, row 137
 "Not set" => "Nenastaven", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 136
+// src/Credential/KeyPage.php, row 141
 "Set here" => "Nastaven tady", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 136
+// src/Credential/KeyPage.php, row 141
 "Set here: %1" => "Nastaven tady: %1", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 137
+// src/Credential/KeyPage.php, row 142
 "changed %1 by %2" => "změna %1, %2", // ai 2026-11
 
-// src/Credential/KeyPage.php, row 138
+// src/Credential/KeyPage.php, row 143
 "expires %1" => "platnost do %1", // ai 2026-11
 
 // src/Credential/Record.php, row 163
 "Keys of services are set on their own page, not in this form" => "Klíče služeb se nastavují na vlastní stránce, ne v tomto formuláři", // ai 2026-11
 
-// src/Credential/Store.php, row 194
+// src/Credential/Store.php, row 208
 "Set AA_SECRET in config.php first" => "Nejdřív nastavte AA_SECRET v config.php", // ai 2026-11
 
-// src/Credential/Store.php, row 199
+// src/Credential/Store.php, row 213
 "A key is text" => "Klíč musí být text", // ai 2026-11
 
-// src/Credential/Store.php, row 205
+// src/Credential/Store.php, row 219
 "A key is at most %1 bytes long" => "Klíč smí mít nejvýš %1 bajtů", // ai 2026-11
 
-// src/Credential/Store.php, row 208
+// src/Credential/Store.php, row 222
 "A key is one line of text - only a JSON key may span more lines" => "Klíč je jeden řádek textu – na víc řádků smí být jen klíč ve formátu JSON", // ai 2026-11
 
-// src/Credential/Store.php, row 213
+// src/Credential/Store.php, row 227
 "No key is given" => "Není zadán žádný klíč", // ai 2026-11
 
-// src/Credential/Store.php, row 242
+// src/Credential/Store.php, row 256
 "No key of this service is set here" => "Klíč této služby tu není nastaven", // ai 2026-11
 
-// src/Credential/Store.php, row 280
+// src/Credential/Store.php, row 294
 "The keys of the server are set in its config.php" => "Klíče serveru se nastavují v jeho config.php", // ai 2026-11
 
-// src/Credential/Store.php, row 281
+// src/Credential/Store.php, row 295
 "The keys can not be set at this level here" => "Na této úrovni tu klíče nastavit nejde", // ai 2026-11
 
-// src/Credential/Store.php, row 282
+// src/Credential/Store.php, row 296
 "You may not change the keys here" => "Klíče tu měnit nesmíte", // ai 2026-11
 
-// src/Credential/Store.php, row 283
+// src/Credential/Store.php, row 297
 "No service is named" => "Není uvedena žádná služba", // ai 2026-11
 
-// src/Credential/Store.php, row 304
+// src/Credential/Store.php, row 318
 "damaged (a line break or NUL in %1)" => "poškozeno (zalomení řádku nebo NUL v %1)", // ai 2026-10
 
-// src/Credential/Store.php, row 305
+// src/Credential/Store.php, row 319
 "set (%1)" => "nastaveno (%1)", // ai 2026-10
 
 // src/Form/ShowConditions.php, row 354

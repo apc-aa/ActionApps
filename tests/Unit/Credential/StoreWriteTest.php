@@ -108,7 +108,7 @@ namespace Tests\Unit\Credential {
 
         private static function scope(string $site = self::SITE): Scope
         {
-            return Scope::ofModuleInSite(self::MODULE, $site)->withField(self::FIELD);
+            return Scope::ofModule(self::MODULE, static fn(): array => [$site])->withField(self::FIELD);
         }
 
         /** @param array<string, string> $keys */
@@ -144,8 +144,8 @@ namespace Tests\Unit\Credential {
 
         public function test_put_levelTheScopeLacks_isRefused(): void
         {
-            $this->assertNothingWritten(Store::put(Scope::ofModuleInSite(self::MODULE, ''), Level::Site, 'writetest', ['' => self::KEY], self::UID), 'level');
-            $this->assertNothingWritten(Store::put(Scope::ofModuleInSite(self::MODULE, self::SITE), Level::Field, 'writetest', ['' => self::KEY], self::UID), 'level');
+            $this->assertNothingWritten(Store::put(Scope::ofModule(self::MODULE, static fn(): array => []), Level::Site, 'writetest', ['' => self::KEY], self::UID), 'level');
+            $this->assertNothingWritten(Store::put(Scope::ofModule(self::MODULE, static fn(): array => [self::SITE]), Level::Field, 'writetest', ['' => self::KEY], self::UID), 'level');
         }
 
         public function test_put_installLevel_isRefused(): void
@@ -309,7 +309,7 @@ namespace Tests\Unit\Credential {
                     TableDb::$tables['object_text'][$i]['value'] = self::MODULE;
                 }
             }
-            $page = Scope::ofModuleInSite(self::MODULE, self::SITE);   // as the page of the module: no field
+            $page = Scope::ofModule(self::MODULE, static fn(): array => [self::SITE]);   // as the page of the module: no field
             self::assertTrue(Store::stateFor($page, Level::Module, 'writetest')['damaged']);
 
             self::assertNull(Store::forget($page, Level::Module, 'writetest', self::UID));

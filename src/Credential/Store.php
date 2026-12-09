@@ -22,7 +22,7 @@ use AA\Util\Secret as ServerSecret;
  * A missing key is a normal answer (null): a website that has not connected a service yet is a
  * normal state.
  *
- * A field, a module or the website's Site module may have keys of its own (Record, sealed in the
+ * A field, a module or the Site module of a website may have keys of its own (Record, sealed in the
  * database); resolveFor() asks them before config.php.
  */
 final class Store
@@ -90,6 +90,18 @@ final class Store
      */
     public static function levelFor(Scope $scope, string $vendor, array $contexts = ['']): ?Level
     {
+        return self::answerFor($scope, $vendor, $contexts)[0] ?? null;
+    }
+
+    /**
+     * As levelFor(), with the module whose keys answer - of more websites of a module only one does - and
+     * whether its record can not be read, so resolveFor() fails.
+     *
+     * @param list<string> $contexts as levelFor()
+     * @return ?array{0: Level, 1: string, 2: bool} level, its module ('' - config.php), the record does not open
+     */
+    public static function answerFor(Scope $scope, string $vendor, array $contexts = ['']): ?array
+    {
         $vendor = self::part($vendor);
         if ($vendor === '') {
             return null;
@@ -97,19 +109,21 @@ final class Store
         $levels = $scope->levels();
         foreach ($levels as $i => [$level, $owner, $field]) {
             try {
-                if (Record::find($owner, $field, $vendor)) {
-                    return self::strayLevel(array_slice($levels, 0, $i), $vendor) ?? $level;
-                }
+                $record = Record::find($owner, $field, $vendor);
             } catch (\UnexpectedValueException) {
-                return $level;
+                return [$level, $owner, true];
+            }
+            if ($record) {
+                $stray = self::stray(array_slice($levels, 0, $i), $vendor);
+                return $stray ? [$stray[0], $stray[1], true] : [$level, $owner, !$record->opens()];
             }
         }
-        if (($stray = self::strayLevel($levels, $vendor)) !== null) {
-            return $stray;
+        if ($stray = self::stray($levels, $vendor)) {
+            return [$stray[0], $stray[1], true];
         }
         foreach ($contexts as $context) {
             if (self::has($vendor, $context)) {
-                return Level::Install;
+                return [Level::Install, '', false];
             }
         }
         return null;
@@ -393,12 +407,8 @@ final class Store
      */
     private static function refuseStray(array $levels, string $vendor): void
     {
-        if (($level = self::strayLevel($levels, $vendor)) !== null) {
-            foreach ($levels as [$each, $owner]) {
-                if ($each === $level) {
-                    throw new \UnexpectedValueException("The keys of $vendor for module $owner were stored under a former id of the module - enter them again");
-                }
-            }
+        if ($stray = self::stray($levels, $vendor)) {
+            throw new \UnexpectedValueException("The keys of $vendor for module $stray[1] were stored under a former id of the module - enter them again");
         }
     }
 
@@ -407,16 +417,17 @@ final class Store
      * level. Asked only for levels with no record at their id, so any record of the level counts.
      *
      * @param list<array{0: Level, 1: string, 2: string}> $levels as Scope::levels()
+     * @return ?array{0: Level, 1: string, 2: string} the one of $levels
      */
-    private static function strayLevel(array $levels, string $vendor): ?Level
+    private static function stray(array $levels, string $vendor): ?array
     {
         if (!$levels) {
             return null;
         }
         $rows = self::recordsOf(array_values(array_unique(array_column($levels, 1))), $vendor);
-        foreach ($levels as [$level, $owner, $field]) {
-            if (self::recordIds($rows, $owner, $field)) {
-                return $level;
+        foreach ($levels as $each) {
+            if (self::recordIds($rows, $each[1], $each[2])) {
+                return $each;
             }
         }
         return null;

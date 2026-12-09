@@ -17,6 +17,7 @@ final class ScopeTest extends TestCase
     private const MODULE     = '1234567890abcdef1234567890abcdef';
     private const SITE       = 'abcdef0123456789abcdef0123456789';
     private const OTHER_SITE = 'fedcba9876543210fedcba9876543210';
+    private const THIRD_SITE = '0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f';
     private const FIELD      = 'text...........1';
 
     public static function setUpBeforeClass(): void
@@ -40,19 +41,37 @@ final class ScopeTest extends TestCase
         ], $scope->levels());
     }
 
-    /** which of the websites would pay is not known - the caller has to name it */
-    public function test_ofModule_twoSites_hasNoSiteLevel(): void
+    /** no website is known to the task: every website of the module, as the lookup gives them - the oldest first */
+    public function test_ofModule_twoSites_hasALevelOfEach(): void
     {
-        $scope = Scope::ofModule(self::MODULE, self::sitesOf([self::SITE, self::OTHER_SITE]));
-        $this->assertSame('', $scope->site_id);
-        $this->assertSame([[Level::Module, self::MODULE, '']], $scope->levels());
+        $scope = Scope::ofModule(self::MODULE, self::sitesOf([self::SITE, strtoupper(self::OTHER_SITE), self::SITE]))->withField(self::FIELD);
+        $this->assertSame([self::SITE, self::OTHER_SITE], $scope->site_ids, 'each once, ids in lower case');
+        $this->assertSame([
+            [Level::Field, self::MODULE, self::FIELD],
+            [Level::Module, self::MODULE, ''],
+            [Level::Site, self::SITE, ''],
+            [Level::Site, self::OTHER_SITE, ''],
+        ], $scope->levels());
     }
 
     public function test_ofModule_noSite_hasNoSiteLevel(): void
     {
         $scope = Scope::ofModule(self::MODULE, self::sitesOf([]));
-        $this->assertSame('', $scope->site_id);
+        $this->assertSame([], $scope->site_ids);
         $this->assertSame([[Level::Module, self::MODULE, '']], $scope->levels());
+    }
+
+    /** the page of a website: its key first, then of the module's other websites the website names */
+    public function test_ofModuleInSite_addsOnlyTheNamedWebsitesOfTheModule(): void
+    {
+        $sites  = self::sitesOf([self::THIRD_SITE, self::OTHER_SITE, self::SITE]);
+        $named  = static fn(array $ids): \Closure => static fn(string $site_id): array => ($site_id === self::SITE) ? $ids : [];
+
+        $this->assertSame([self::SITE], Scope::ofModuleInSite(self::MODULE, self::SITE, $sites, $named([]))->site_ids, 'the website names none');
+        $this->assertSame([self::SITE, self::OTHER_SITE], Scope::ofModuleInSite(self::MODULE, self::SITE, $sites, $named([strtoupper(self::OTHER_SITE), '', 'no id']))->site_ids);
+        $this->assertSame([self::SITE, self::THIRD_SITE, self::OTHER_SITE], Scope::ofModuleInSite(self::MODULE, self::SITE, $sites, $named([self::OTHER_SITE, self::THIRD_SITE]))->site_ids, 'in the order of the module\'s websites');
+        $this->assertSame([self::SITE], Scope::ofModuleInSite(self::MODULE, self::SITE, self::sitesOf([self::SITE]), $named([self::OTHER_SITE]))->site_ids, 'a named website the module does not belong to');
+        $this->assertSame([self::OTHER_SITE], Scope::ofModuleInSite(self::MODULE, self::OTHER_SITE, $sites, $named([self::THIRD_SITE]))->site_ids, 'what another website names does not count');
     }
 
     /** the keys of a Site module are its module level - the same record, not a second level */
@@ -81,13 +100,13 @@ final class ScopeTest extends TestCase
 
     public function test_ofModuleInSite_sameIds_hasNoSiteLevel(): void
     {
-        $scope = Scope::ofModuleInSite(strtoupper(self::SITE), self::SITE);
+        $scope = Scope::ofModuleInSite(strtoupper(self::SITE), self::SITE, self::sitesOf([]), self::sitesOf([]));
         $this->assertSame([[Level::Module, self::SITE, '']], $scope->levels());
     }
 
     public function test_levels_order(): void
     {
-        $scope = Scope::ofModuleInSite(strtoupper(self::MODULE), strtoupper(self::SITE))->withField(self::FIELD);
+        $scope = Scope::ofModuleInSite(strtoupper(self::MODULE), strtoupper(self::SITE), self::sitesOf([]), self::sitesOf([]))->withField(self::FIELD);
         $this->assertSame([Level::Field, Level::Module, Level::Site], array_column($scope->levels(), 0));
         $this->assertSame([self::MODULE, self::MODULE, self::SITE], array_column($scope->levels(), 1), 'ids in lower case');
         $this->assertSame(self::MODULE, $scope->owner(Level::Field));
@@ -104,14 +123,23 @@ final class ScopeTest extends TestCase
         $this->assertSame(self::MODULE, $scope->owner(Level::Module));
     }
 
+    /** more websites: any of them may answer, but which one a key would be stored for is not said */
+    public function test_owner_ofTheSiteLevel_withMoreWebsites_isNull(): void
+    {
+        $scope = Scope::ofModule(self::MODULE, self::sitesOf([self::SITE, self::OTHER_SITE]));
+        $this->assertNull($scope->owner(Level::Site));
+        $this->assertSame(self::MODULE, $scope->owner(Level::Module));
+    }
+
     /** @return array<string, array{0: \Closure(): Scope}> */
     public static function badIds(): array
     {
         return [
-            'short module id'         => [static fn(): Scope => Scope::ofModuleInSite('1234567890abcdef', self::SITE)],
-            'module id not hex'       => [static fn(): Scope => Scope::ofModuleInSite('1234567890abcdef1234567890abcdeg', self::SITE)],
+            'short module id'         => [static fn(): Scope => Scope::ofModuleInSite('1234567890abcdef', self::SITE, self::sitesOf([]), self::sitesOf([]))],
+            'module id not hex'       => [static fn(): Scope => Scope::ofModuleInSite('1234567890abcdef1234567890abcdeg', self::SITE, self::sitesOf([]), self::sitesOf([]))],
             'empty module id'         => [static fn(): Scope => Scope::ofModule('', self::sitesOf([]))],
-            'site id not an id'       => [static fn(): Scope => Scope::ofModuleInSite(self::MODULE, 'site')],
+            'site id not an id'       => [static fn(): Scope => Scope::ofModuleInSite(self::MODULE, 'site', self::sitesOf([]), self::sitesOf([]))],
+            'no site id'              => [static fn(): Scope => Scope::ofModuleInSite(self::MODULE, '', self::sitesOf([]), self::sitesOf([]))],
             'site id from the lookup' => [static fn(): Scope => Scope::ofModule(self::MODULE, self::sitesOf(['site']))],
             'field id of a bad shape' => [static fn(): Scope => Scope::ofModule(self::MODULE, self::sitesOf([]))->withField('text.1')],
             'empty field id'          => [static fn(): Scope => Scope::ofModule(self::MODULE, self::sitesOf([]))->withField('')],

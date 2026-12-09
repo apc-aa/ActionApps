@@ -432,9 +432,9 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | File | Purpose | Key API | Size |
 |------|---------|---------|------|
 | Credential/Secret.php | Key/password/token wrapped so it cannot leak by accident | Secret::reveal(), hint() | S |
-| Credential/Store.php | The one door to keys: AA_APIKEY_* constants in config.php, or a field's, module's or website's own (Record); checks who may set them | Store::resolve(), resolveFor(), stateFor(), put(), forget() | M |
+| Credential/Store.php | The one door to keys: AA_APIKEY_* constants in config.php, or a field's, module's or website's own (Record); checks who may set them | Store::resolve(), resolveFor(), answerFor(), stateFor(), put(), forget() | M |
 | Credential/Level.php | Where a key is set: field, module, website, config.php | Level | S |
-| Credential/Scope.php | Whose keys a caller may use - built from the module of the task or page, never from a request | Scope::ofModule(), ofModuleInSite(), levels() | S |
+| Credential/Scope.php | Whose keys a caller may use (module, field, its websites in order) - built from the module of the task or page, never from a request | Scope::ofModule(), ofModuleInSite(), levels() | S |
 | Credential/Record.php | The sealed keys of one service at one place, in the object store | Record::find(), keys(), setKeys() | S |
 | Credential/Service.php | One outside service a module type offers its own keys for (AA_Module::credentialServices()) | Service | S |
 | Credential/KeyPage.php | The page Keys of services of a module: what it shows of the keys (never a key), what it stores of a posted form | KeyPage::handle(), rows() | S |

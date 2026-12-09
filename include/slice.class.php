@@ -641,10 +641,10 @@ abstract class AA_Module
      */
     public static function belongsToSites(string $module_id): array
     {
-        // the sites not deleted, the newest first
+        // the sites not deleted, the newest first (the id settles those made in the same second: the order decides whose key is used)
         return array_values(array_unique(DB_AA::select('', 'SELECT LOWER(HEX(relation.source_id)) AS unpackid FROM relation, module', [
             ['relation.destination_id', $module_id, 'l'], ['relation.flag', REL_FLAG_MODULE_DEPEND, 'i'], ['module.id', 'relation.source_id', 'j'], ['module.deleted', 0, 'i'],
-        ], ['module.created_at-'])));
+        ], ['module.created_at-', 'module.id-'])));
     }
 }
 
