@@ -10748,7 +10748,7 @@ class AA_Stringexpand_Xpath extends AA_Stringexpand {
         $doc = new DOMDocument();
         if (!$doc->loadXML($string, LIBXML_PARSEHUGE)) {
             warn('loadXML() failed - trying to use loadHTML()'. var_export(libxml_get_last_error(),true));
-            if (!$doc->loadHTML($string)) {   // I tried to contentcached this load to save time on parsing document, but it had absolutely no effect - PHP 7.0 - Honza 2017-01-25
+            if (!$doc->loadHTML(self::htmlCharsAsEntities($string))) {   // I tried to contentcached this load to save time on parsing document, but it had absolutely no effect - PHP 7.0 - Honza 2017-01-25
                 warn('Not possible to parse XML - loadXML() and loadHTML failed.'. var_export(libxml_get_last_error(),true));
                 return 'Error XML parsing: '. var_export(libxml_get_last_error(),true);
             }
@@ -10771,6 +10771,27 @@ class AA_Stringexpand_Xpath extends AA_Stringexpand {
             $ret .= $delimiter;
         }
         return $ret;
+    }
+
+    /** libxml reads HTML without a charset declaration of its own as Latin-1, and editor HTML from a field has
+     *  none - numeric entities carry its characters whatever libxml assumes. A BOM or a declaration in the
+     *  first 1024 bytes (where it must stand) is left to libxml, which honours it.
+     */
+    public static function htmlCharsAsEntities(string $html): string
+    {
+        if (str_starts_with($html, "\xEF\xBB\xBF") || !preg_match('/[\x80-\xFF]/', $html) || preg_match('~<\?xml\b[^>]*?encoding|<meta\b[^>]*?charset~i', substr($html, 0, 1024))) {
+            return $html;
+        }
+        if (!mb_check_encoding($html, 'UTF-8')) {
+            // not UTF-8, so in the charset of the page, unless the page is UTF-8 - then nobody knows;
+            // iconv warns and gives false on a byte the charset lacks - then libxml gets it as before
+            $utf8 = Langs::isUTF($charset = AA::$encoding ?: Langs::getCharset()) ? false : @ConvertEncoding($html, $charset);
+            if ($utf8 === false) {
+                return $html;
+            }
+            $html = $utf8;
+        }
+        return mb_encode_numericentity($html, [0x80, 0x10FFFF, 0, 0x1FFFFF], 'UTF-8');
     }
 }
 
