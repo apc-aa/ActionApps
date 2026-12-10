@@ -5,27 +5,30 @@ declare(strict_types=1);
 namespace AA\Audio;
 
 use AA\Util\Langs;
+use AA\Util\ScriptTag;
 
 /** Chapters of the <aa-audio> player: the article, a jingle, an appeal - parameters of {audio} in, HTML out.
  *
  *  A chapter is an array with the keys
  *    src    - address of the sound: http(s):// or a path from the root of the web (else the chapter is left out)
- *    title  - name of the chapter
  *    main   - true for the content; the player shows progress for it, and without it nothing is played
+ *    title  - name of the chapter
  *    href   - link of the chapter button (an appeal: "Give"), same addresses as src; button - its text
  *    pick   - group name: the browser plays one random chapter of the group (the page is cached for everyone)
  *    label  - line under the title ("Read by a synthetic voice")
  *  or ['ad' => true] - an advert, played only where the page registers an ad source.
+ *  Values come from aliases, which print HTML: texts are taken as plain text, addresses with entities decoded.
  *
  *  The player reads <script type="application/json">{"chapters":[…],"texts":{…}}</script> inside the element;
  *  texts has the keys player, play, pause, skip, speed, position. The <audio> beside it plays the main
  *  chapter where the script is missing. */
 final class Chapters
 {
-    private const KEYS = ['src', 'title', 'main', 'href', 'button', 'pick', 'label'];
+    private const TEXTS = ['title', 'button', 'pick', 'label'];
 
-    /** http(s) with a host, or a path from the root - not "//host" nor "/\host", which browsers take for another host */
-    private const ADDRESS = '~^(?:https?://[^\s/\\\\]|/(?![/\\\\]))[^\x00-\x1F\x7F]*$~iD';
+    /** a full address or a path from the root - not "//host" nor "/\host", which browsers take for another host;
+     *  which schemes may be used decides IsNavigableUrl() */
+    private const ADDRESS = '~^(?:[a-z][a-z0-9+.-]*://[^\s/\\\\]|/(?![/\\\\]))[^\x00-\x1F\x7F]*$~iD';
 
     /** @param array<mixed> $params parameters of {audio}, in UTF-8
      *  @return list<array<string, string|bool>> */
@@ -61,7 +64,7 @@ final class Chapters
     {
         $main = null;
         foreach ($chapters as $chapter) {
-            if (($chapter['main'] ?? false) && (($chapter['src'] ?? '') !== '')) {
+            if ($chapter['main'] ?? false) {
                 $main = (string) $chapter['src'];
                 break;
             }
@@ -81,12 +84,8 @@ final class Chapters
         if (!Langs::isUTF()) {
             $texts = ConvertEncodingDeep($texts, Langs::getCharset());
         }
-        // \uXXXX escapes keep the JSON in ASCII, so it reads the same on a page in any charset;
-        // HEX_TAG and HEX_AMP: a title can close neither the script nor start an HTML comment
-        $json = json_encode(
-            ['chapters' => $chapters, 'texts' => $texts],
-            JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE,
-        );
+        // \uXXXX escapes keep the JSON in ASCII, so it reads the same on a page in any charset
+        $json = json_encode(['chapters' => $chapters, 'texts' => $texts], ScriptTag::JS_JSON | JSON_INVALID_UTF8_SUBSTITUTE);
         if ($json === false) {
             return '';
         }
@@ -97,12 +96,15 @@ final class Chapters
             . '<audio controls preload="none" src="' . safe($src) . '"></audio></aa-audio>';
     }
 
-    /** One object or more objects separated by commas (output of a view); null for anything else
+    /** One object, more objects separated by commas (output of a view) or a JSON array of them; null for anything else
      *  @return list<array<mixed>>|null */
     private static function decode(string $param): ?array
     {
         // a row format of a view usually ends each row with the comma
         $list = json_decode('[' . rtrim($param, ", \t\r\n") . ']', true);
+        if (is_array($list) && (count($list) === 1) && is_array($list[0]) && $list[0] && array_is_list($list[0])) {
+            $list = $list[0];
+        }
         if (!is_array($list) || !$list) {
             return null;
         }
@@ -118,24 +120,50 @@ final class Chapters
      *  @return array<string, string|bool> empty when the chapter has no usable sound */
     private static function chapter(array $raw): array
     {
-        $src = $raw['src'] ?? '';
-        if (!is_string($src) || !preg_match(self::ADDRESS, $src)) {
+        $src = self::address($raw['src'] ?? null);
+        if ($src === null) {
             return [];
         }
-        $chapter = [];
-        foreach (self::KEYS as $key) {
-            $value = $raw[$key] ?? null;
-            if ($key === 'main') {
-                if (is_scalar($value) && $value) {   // "0" is false too
-                    $chapter['main'] = true;
-                }
-            } elseif (is_scalar($value) && !is_bool($value) && ((string) $value !== '')) {
-                $chapter[$key] = (string) $value;
+        $chapter = ['src' => $src];
+        $main    = $raw['main'] ?? null;
+        if (is_scalar($main) && $main) {   // "0" is false too
+            $chapter['main'] = true;
+        }
+        foreach (self::TEXTS as $key) {
+            if (($text = self::text($raw[$key] ?? null)) !== '') {
+                $chapter[$key] = $text;
             }
         }
-        if (isset($chapter['href']) && !preg_match(self::ADDRESS, $chapter['href'])) {
-            unset($chapter['href'], $chapter['button']);
+        if (($raw['href'] ?? '') !== '') {
+            $href = self::address($raw['href']);
+            if ($href === null) {   // a refused link takes its button, not the chapter
+                unset($chapter['button']);
+            } else {
+                $chapter['href'] = $href;
+            }
         }
         return $chapter;
+    }
+
+    /** the address with entities decoded and spaces around trimmed, or null when it may not be played or followed */
+    private static function address(mixed $value): ?string
+    {
+        if (!is_string($value)) {
+            return null;
+        }
+        $url = trim(html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        return (preg_match(self::ADDRESS, $url) && IsNavigableUrl($url)) ? $url : null;
+    }
+
+    /** plain text of an alias output: "Bees &amp; honey<br>" is "Bees & honey" */
+    private static function text(mixed $value): string
+    {
+        if (!is_scalar($value) || is_bool($value)) {
+            return '';
+        }
+        // a tag which breaks the line stands for a space; '<' which starts no tag is text ("I <3 bees")
+        $text = preg_replace(['~<(?=/?(?:br|p|div|li)\b)~i', '~<(?![a-z/!?])~i'], [' <', '&lt;'], (string) $value) ?? '';
+        $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return trim(preg_replace('/[ \t\r\n]+/', ' ', $text) ?? '');
     }
 }

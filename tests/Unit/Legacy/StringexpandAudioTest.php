@@ -101,7 +101,7 @@ final class StringexpandAudioTest extends TestCase
         $html = AA::Un("{audio:\n  {jsonasoc:src:https#://example.org/jingle.mp3:title:Intro#: a jingle}:\n  ad:\n  {jsonasoc:src:" . str_replace(':', '#:', self::ARTICLE) . ":title:Bees:main:1}\n}");
 
         self::assertSame(
-            [['src' => 'https://example.org/jingle.mp3', 'title' => 'Intro: a jingle'], ['ad' => true], ['src' => self::ARTICLE, 'title' => 'Bees', 'main' => true]],
+            [['src' => 'https://example.org/jingle.mp3', 'title' => 'Intro: a jingle'], ['ad' => true], ['src' => self::ARTICLE, 'main' => true, 'title' => 'Bees']],
             self::data($html)['chapters'],
         );
         self::assertStringContainsString('<audio controls preload="none" src="' . self::ARTICLE . '"></audio>', $html);

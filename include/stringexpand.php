@@ -9096,9 +9096,9 @@ class AA_Stringexpand_Hitcounter extends AA_Stringexpand {
  *
  *  {audio:<chapter>:<chapter>:...}
  *  A chapter is {jsonasoc:src:<address>:title:<name>}, the word ad (an advert) or the output of a view
- *  with more chapters separated by commas. Keys of a chapter: src, title, main (1 = the content; without
- *  its sound there is no player), href + button, pick (one random chapter of the group), label;
- *  see AA\Audio\Chapters.
+ *  with more chapters separated by commas or in a JSON array. Keys of a chapter: src, title, main (1 = the
+ *  content; without its sound there is no player), href + button, pick (one random chapter of the group),
+ *  label; texts are shown as plain text (HTML of an alias is stripped); see AA\Audio\Chapters.
  *  The script of the player gets on the page only where the output passes AA_Stringexpander::postprocess()
  *  - site module pages with {generate:HEAD} and {generate:FOOT}. view.php adds no script: there the
  *  built-in <audio> plays the main chapter only.

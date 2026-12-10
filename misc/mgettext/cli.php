@@ -107,6 +107,7 @@ $LANG_GROUPS = [
         'include/itemview.php',
         'misc/proposefieldchange.php',
         'modules/site/site.php',    // site dispatcher - the only domain it binds (site.php:305)
+        'src/Audio/',               // texts of the {audio} player on public pages
     ],
     // _param_wizard_lang.php — types and parameters described in include/constants_param_wizard.php
     'param_wizard' => [

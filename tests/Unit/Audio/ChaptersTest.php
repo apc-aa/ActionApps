@@ -41,7 +41,7 @@ final class ChaptersTest extends TestCase
     {
         $param = self::json(['src' => self::ARTICLE, 'title' => 'Bees are back', 'main' => '1', 'label' => 'Read by a synthetic voice']);
         self::assertSame(
-            [['src' => self::ARTICLE, 'title' => 'Bees are back', 'main' => true, 'label' => 'Read by a synthetic voice']],
+            [['src' => self::ARTICLE, 'main' => true, 'title' => 'Bees are back', 'label' => 'Read by a synthetic voice']],
             Chapters::parse([$param]),
         );
     }
@@ -58,11 +58,18 @@ final class ChaptersTest extends TestCase
             . ",\n" . self::json(['src' => '/b.mp3', 'title' => 'Join', 'pick' => 'appeal']) . ',';   // a row format usually ends each row with the comma
         self::assertSame(
             [
-                ['src' => '/a.mp3', 'title' => 'Give', 'href' => '/give', 'button' => 'Give now', 'pick' => 'appeal'],
+                ['src' => '/a.mp3', 'title' => 'Give', 'button' => 'Give now', 'pick' => 'appeal', 'href' => '/give'],
                 ['src' => '/b.mp3', 'title' => 'Join', 'pick' => 'appeal'],
             ],
             Chapters::parse([$view]),
         );
+    }
+
+    public function test_parse_jsonArrayOfChapters(): void
+    {
+        $array = json_encode([['src' => '/a.mp3', 'title' => 'Give'], ['src' => '/b.mp3', 'main' => 1]]);
+        self::assertSame([['src' => '/a.mp3', 'title' => 'Give'], ['src' => '/b.mp3', 'main' => true]], Chapters::parse([$array]));
+        self::assertSame([], Chapters::parse(['[]']), 'an empty array is no chapter');
     }
 
     public function test_parse_whitespaceAndNewlinesAround(): void
@@ -85,7 +92,7 @@ final class ChaptersTest extends TestCase
         $chapter = self::json(['src' => self::JINGLE]);
         self::assertSame(
             [['src' => self::JINGLE], ['src' => self::JINGLE]],
-            Chapters::parse(['advert', $chapter, '{"src":', '"/x.mp3"', '[1,2]', '42', 'null', $chapter]),
+            Chapters::parse(['advert', $chapter, '{"src":', '"/x.mp3"', '[1,2]', '[[' . $chapter . ']]', '42', 'null', $chapter]),
         );
     }
 
@@ -97,14 +104,16 @@ final class ChaptersTest extends TestCase
             'javascript any case'  => ['JaVaScRiPt:alert(1)'],
             'data'                 => ['data:audio/mpeg;base64,AAAA'],
             'leading space'        => [' javascript:alert(1)'],
-            'leading tab'          => ["\thttps://example.org/a.mp3"],
+            'entity colon'         => ['javascript&#58;alert(1)'],
+            'entity space'         => ['&#32;javascript:alert(1)'],
+            'entity slashes'       => ['&#47;&#47;evil.example/a.mp3'],
             'relative'             => ['a.mp3'],
             'protocol relative'    => ['//evil.example/a.mp3'],
             'backslash'            => ['/\evil.example/a.mp3'],
             'ftp'                  => ['ftp://example.org/a.mp3'],
             'scheme only'          => ['https://'],
             'control character'    => ["/a.mp3\n/b"],
-            'trailing newline'     => ["/a.mp3\n"],
+            'space in the host'    => ['https:// evil.example/a.mp3'],
         ];
     }
 
@@ -119,11 +128,44 @@ final class ChaptersTest extends TestCase
         );
     }
 
-    public function test_parse_acceptedAddresses(): void
+    /** @return array<string, array{string, string}> */
+    public static function acceptedAddresses(): array
     {
-        foreach (['https://example.org/a.mp3', 'HTTP://example.org/a.mp3?x=1&y=2', '/img_upload/a b.mp3', '/a.mp3'] as $address) {
-            self::assertSame([['src' => $address]], Chapters::parse([self::json(['src' => $address])]), $address);
-        }
+        return [
+            'https'            => ['https://example.org/a.mp3', 'https://example.org/a.mp3'],
+            'query'            => ['HTTP://example.org/a.mp3?x=1&y=2', 'HTTP://example.org/a.mp3?x=1&y=2'],
+            'root path'        => ['/a.mp3', '/a.mp3'],
+            'space in path'    => ['/img_upload/a b.mp3', '/img_upload/a b.mp3'],
+            'leading tab'      => ["\thttps://example.org/a.mp3", 'https://example.org/a.mp3'],
+            'own line'         => ["\n  /a.mp3\n", '/a.mp3'],
+            'alias with &amp;' => ['https://example.org/a.mp3?x=1&amp;y=2', 'https://example.org/a.mp3?x=1&y=2'],
+        ];
+    }
+
+    #[DataProvider('acceptedAddresses')]
+    public function test_parse_acceptedAddresses(string $address, string $stored): void
+    {
+        self::assertSame([['src' => $stored]], Chapters::parse([self::json(['src' => $address])]));
+        self::assertSame(
+            [['src' => self::JINGLE, 'button' => 'Give', 'href' => $stored]],
+            Chapters::parse([self::json(['src' => self::JINGLE, 'href' => $address, 'button' => 'Give'])]),
+        );
+    }
+
+    public function test_parse_textsArePlain(): void
+    {
+        // what f_h and other aliases print
+        $param = self::json([
+            'src'    => self::JINGLE,
+            'title'  => "Bees &amp; &quot;honey&quot;<br />\nare <b>back</b>",
+            'label'  => '<p>Read</p><p>by a voice</p>',
+            'button' => 'I <3 bees',
+            'pick'   => '&#97;ppeal',
+        ]);
+        self::assertSame(
+            [['src' => self::JINGLE, 'title' => 'Bees & "honey" are back', 'button' => 'I <3 bees', 'pick' => 'appeal', 'label' => 'Read by a voice']],
+            Chapters::parse([$param]),
+        );
     }
 
     public function test_parse_unknownKeys_areDropped(): void
@@ -150,7 +192,8 @@ final class ChaptersTest extends TestCase
 
     public function test_html_titleCanNotCloseTheScript(): void
     {
-        $title = '</script><script>alert(1)</script><!-- \' " & ' . "\u{2028}";
+        // an escaped title is decoded to the plain text, which then must not close the script
+        $title = '&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;!-- \' " &amp; ' . "\u{2028}";
         $html  = Chapters::html(Chapters::parse([self::json(['src' => self::ARTICLE, 'title' => $title, 'main' => '1'])]));
 
         self::assertSame(1, preg_match('~<script type="application/json">(.*?)</script>~s', $html, $m));
@@ -158,7 +201,7 @@ final class ChaptersTest extends TestCase
         self::assertStringNotContainsString('>', $m[1]);
         self::assertSame(1, substr_count($html, '<script'), 'only the JSON block');
         self::assertSame(1, substr_count($html, '</script>'), 'only the JSON block');
-        self::assertSame($title, self::data($html)['chapters'][0]['title']);
+        self::assertSame('</script><script>alert(1)</script><!-- \' " & ' . "\u{2028}", self::data($html)['chapters'][0]['title']);
     }
 
     public function test_html_fallbackAudioIsTheMainChapter(): void
