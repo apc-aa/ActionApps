@@ -1,7 +1,9 @@
 // <aa-audio>: which chapters play and in what order, what the player does at the end of one, the time it shows.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clock, nearEnd, playlist, resolve, SKIP, spoken, start, step } from '../../javascript/aa-audio/aa-audio.js';
+import {
+    clock, clockAs, cueAt, cues, nearEnd, partAt, partsOf, playlist, resolve, segments, SKIP, spoken, start, step,
+} from '../../javascript/aa-audio/aa-audio.js';
 
 const jingle = { src: '/a/jingle.mp3', title: 'Jingle' };
 const article = { src: '/a/article.mp3', title: 'Article', main: true };
@@ -119,11 +121,13 @@ test('complete fires once, after main', () => {
 });
 
 test('a seek to the end is not listening to the end', () => {
-    // paused: the next chapter waits for the play button
-    let s = step(start([article, appeal(1)]), 'ended');
-    assert.equal(s.index, 1);
+    // paused: the player stays at the end of the chapter - Firefox sends ended for a paused seek, Chromium does not
+    let s = step(step(step(start([article, appeal(1)]), 'play'), 'pause'), 'ended');
+    assert.equal(s.index, 0);
     assert.equal(s.playing, false);
+    assert.equal(s.done, false);
     assert.deepEqual(names(s), [], 'nobody listened to the end');
+    assert.equal(step(step(start([jingle, article]), 'main'), 'sought').index, 1, 'before Play too');
 
     // playing: the rest is skipped, the next chapter plays, the article is not complete
     s = step(step(start([jingle, article, appeal(1)], true), 'play'), 'sought');
@@ -239,4 +243,70 @@ test('spoken: a duration in words of the language, zero parts left out', () => {
 
 test('skips: back 15, forward 30 seconds', () => {
     assert.deepEqual(SKIP, { back: 15, forward: 30 });
+});
+
+test('clockAs: the elapsed time as wide as the total', () => {
+    assert.equal(clockAs(21, 200), '0:21');
+    assert.equal(clockAs(21, 1140), '00:21');
+    assert.equal(clockAs(610, 1140), '10:10');
+    assert.equal(clockAs(21, 3725), '0:00:21');
+    assert.equal(clockAs(754, 3725), '0:12:34');
+    assert.equal(clockAs(21, 36000), '00:00:21');
+    assert.equal(clockAs(0, 0), '0:00');
+});
+
+// the notes of a weekly digest as the player reads them from <ol class="aa-audio-cues">
+const digest = cues([
+    { at: 0, title: 'Water' },
+    { at: 12 },
+    { at: 95, title: 'Trees' },
+    { at: 135 },
+    { at: 165, title: 'Lynx', end: 200 },
+    { at: NaN },
+    { at: -3 },
+    { at: 345, title: 'Coal' },
+]);
+
+test('cues: only usable starts, in time order', () => {
+    assert.deepEqual(digest.map((c) => c.at), [0, 12, 95, 135, 165, 345]);
+    assert.deepEqual(cues([{ at: 50 }, { at: 10 }]).map((c) => c.at), [10, 50]);
+});
+
+test('cueAt: a note lasts to its end, else to the next one', () => {
+    assert.equal(cueAt(digest, 0), 0);
+    assert.equal(cueAt(digest, 11.9), 0);
+    assert.equal(cueAt(digest, 12), 1);
+    assert.equal(cueAt(digest, 134), 2);
+    assert.equal(cueAt(digest, 199), 4);
+    assert.equal(cueAt(digest, 200), -1, 'data-end leaves a stretch without a note');
+    assert.equal(cueAt(digest, 9999), 5, 'the last one lasts to the end');
+    assert.equal(cueAt(cues([{ at: 65, end: 110 }]), 30), -1);
+    assert.equal(cueAt([], 10), -1);
+});
+
+test('partsOf: lengths are the differences of starts, the last one up to the duration', () => {
+    assert.deepEqual(partsOf(digest, 530).map((p) => [p.title, p.at, p.length]), [['Water', 0, 95], ['Trees', 95, 70], ['Lynx', 165, 180], ['Coal', 345, 185]]);
+    assert.equal(partsOf(digest, 0).at(-1).length, 0, 'unknown until the duration is');
+    assert.deepEqual(partsOf(cues([{ at: 65, end: 110 }]), 200), [], 'notes without a title: no parts');
+});
+
+test('partAt: the part playing; the first one also before its start', () => {
+    const parts = partsOf(cues([{ at: 10, title: 'A' }, { at: 95, title: 'B' }]), 200);
+    assert.equal(partAt(parts, 0), 0);
+    assert.equal(partAt(parts, 94.9), 0);
+    assert.equal(partAt(parts, 95), 1);
+    assert.equal(partAt(parts, 1000), 1);
+});
+
+test('segments: the line split to scale, one piece without a duration or parts', () => {
+    const parts = partsOf(digest, 530);
+    const s = segments(parts, 530);
+    assert.equal(s.length, 4);
+    assert.deepEqual(s[0], [0, 95 / 530]);
+    assert.deepEqual(s[3], [345 / 530, 185 / 530]);
+    assert.ok(Math.abs(s.reduce((sum, [, w]) => sum + w, 0) - 1) < 1e-9, 'the pieces fill the line');
+    assert.deepEqual(segments(parts, 0), [[0, 1]]);
+    assert.deepEqual(segments(partsOf(cues([{ at: 0, title: 'Only' }]), 200), 200), [[0, 1]]);
+    // a start past the duration does not draw outside the line
+    assert.deepEqual(segments(partsOf(cues([{ at: 0, title: 'A' }, { at: 300, title: 'B' }]), 200), 200), [[0, 1], [1, 0]]);
 });

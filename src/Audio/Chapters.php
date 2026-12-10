@@ -23,10 +23,18 @@ use AA\Util\ScriptTag;
  *
  *  The player reads <script type="application/json">{"chapters":[…],"texts":{…}}</script> inside the element;
  *  texts has the keys player, play, pause, skip, speed, position, back, forward, again, loading, error,
- *  ended, now, of. The <audio> beside it plays the main chapter where the script is missing. */
+ *  ended, now, of, paused, part, parts. The <audio> beside it plays the main chapter where the script is missing.
+ *
+ *  Timed notes and parts of the main chapter come as HTML of the page, see isCues():
+ *    <ol class="aa-audio-cues"><li data-at="95" [data-end="135"]><b data-part>Part title</b> any HTML</li>…</ol>
+ *  The list is written into the element as it is; the player shows the item of the current second and
+ *  splits its line at the items with <b data-part>. Without the script it stays a list under the <audio>. */
 final class Chapters
 {
     private const TEXTS = ['title', 'button', 'pick', 'label'];
+
+    /** start of the list of notes: <ol> with the class aa-audio-cues, other attributes and classes allowed */
+    private const CUES = '~^<ol\b[^>]*?\sclass\s*=\s*(["\']?)(?:[^"\'>]*\s)?aa-audio-cues(?=[\s"\'>])~i';
 
     /** seconds of the skip buttons; aa-audio.js skips by the same */
     private const BACK    = 15;
@@ -44,6 +52,9 @@ final class Chapters
         foreach (array_values($params) as $i => $param) {
             $param = trim((string) $param);
             if ($param === '') {   // a view without rows
+                continue;
+            }
+            if (self::isCues($param)) {   // its place is html()
                 continue;
             }
             if ($param === 'ad') {
@@ -64,9 +75,17 @@ final class Chapters
         return $chapters;
     }
 
+    /** Is the parameter the list of notes and parts? It is output of the site's template, written as it is.
+     *  Only ASCII is tested, so it works on the bytes of a page in any charset. */
+    public static function isCues(mixed $param): bool
+    {
+        return is_string($param) && preg_match(self::CUES, ltrim($param)) === 1;
+    }
+
     /** <aa-audio> element, or '' when no main chapter has a sound - no player and no advert without content
-     *  @param list<array<string, string|bool|float>> $chapters from parse() */
-    public static function html(array $chapters): string
+     *  @param list<array<string, string|bool|float>> $chapters from parse()
+     *  @param string $cues the list of notes (isCues()) in the charset of the page, or '' */
+    public static function html(array $chapters, string $cues = ''): string
     {
         $main = null;
         foreach ($chapters as $chapter) {
@@ -95,6 +114,10 @@ final class Chapters
             'now'      => _m('Now playing'),
             // the position of the slider in words: "20 seconds of 3 minutes"
             'of'       => _m('%1 of %2'),
+            'paused'   => _m('Paused'),
+            // a part of a longer audio, e.g. one story of a weekly digest: "Part 2 of 6"
+            'part'     => _m('Part %1 of %2'),
+            'parts'    => _m('Parts: %1'),
         ];
         if (!Langs::isUTF()) {
             $texts = ConvertEncodingDeep($texts, Langs::getCharset());
@@ -108,7 +131,7 @@ final class Chapters
         $src = preg_replace_callback('/[\x80-\xFF]/', static fn(array $m): string => rawurlencode($m[0]), $main) ?? '';
 
         return '<aa-audio><script type="application/json">' . $json . '</script>'
-            . '<audio controls preload="none" src="' . safe($src) . '"></audio></aa-audio>';
+            . '<audio controls preload="none" src="' . safe($src) . '"></audio>' . (self::isCues($cues) ? trim($cues) : '') . '</aa-audio>';
     }
 
     /** One object, more objects separated by commas (output of a view) or a JSON array of them; null for anything else

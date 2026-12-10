@@ -1,14 +1,10 @@
 /**
- * <aa-audio> - chapters (jingle, article, appeal) on one <audio>; markup and keys: AA\Audio\Chapters ({audio}).
- *   <aa-audio><script type="application/json">{"chapters":[…],"texts":{…}}</script>
- *   <audio controls preload="none" src="<main chapter>"></audio></aa-audio>
- * Without the script the native <audio> plays the main chapter.
+ * <aa-audio> - chapters (jingle, article, appeal) on one <audio>, with timed notes; markup: AA\Audio\Chapters.
  * Events (bubbling, detail {title, index}): aa-audio:play (first start), aa-audio:ad, aa-audio:complete.
- * State attributes: ready, playing, loading, extra (not the main chapter), ended, failed; look: aa-audio.css.
- * Pure functions are exported for node --test.
+ * State attributes: ready, playing, loading, extra, ended, failed, parts. Pure functions are exported for tests.
  */
 
-/** Chapters to play: one of each pick group (chosen once per page view), adverts only with an ad source */
+/** One chapter of each pick group, adverts only with an ad source */
 export const playlist = (chapters, random, hasAds) => {
     const chosen = new Map();
     for (const chapter of chapters) {
@@ -24,12 +20,10 @@ const mainIndex = (list) => Math.max(0, list.findIndex((c) => c.main));
 
 const note = (name, list, index) => ({ name, title: list[index]?.title ?? '', index });
 
-/** The first state; at the main chapter when the fallback <audio> already plays */
 export const start = (list, mainPlaying = false) => ({
     list, index: mainPlaying ? mainIndex(list) : 0, playing: false, started: false, completed: false, done: false, adAt: -1, emit: [],
 });
 
-/** The next chapter; after the last one the player stops at the main one */
 const advance = (s) => {
     if (s.index + 1 < s.list.length) {
         const index = s.index + 1;
@@ -42,8 +36,7 @@ const advance = (s) => {
     return { ...s, index: mainIndex(s.list), playing: false, done: true, adAt: -1 };
 };
 
-/** The state after an event: play, pause, ended, sought (ended by a seek to the end), skip, main (a seek before
- *  Play goes to the main chapter); state.emit lists the events to send. */
+/** events: play, pause, ended, sought (a seek to the end), skip, main; emit = events to send */
 export const step = (state, event) => {
     const s = { ...state, emit: [] };
     const chapter = s.list[s.index] ?? {};
@@ -52,7 +45,7 @@ export const step = (state, event) => {
             if (!s.started) {
                 s.emit.push(note('play', s.list, s.index));
             }
-            // an advert reached while paused starts with Play; a resumed one is the same advert
+            // a resumed advert is the same advert
             if (chapter.ad && s.adAt !== s.index) {
                 s.emit.push(note('ad', s.list, s.index));
                 s.adAt = s.index;
@@ -61,12 +54,15 @@ export const step = (state, event) => {
         case 'pause':
             return { ...s, playing: false };
         case 'ended':
-            if (chapter.main && s.playing && !s.completed) {
+        case 'sought':
+            // paused at the end it stays there: Firefox sends ended for a paused seek, Chromium does not
+            if (!s.playing) {
+                return s;
+            }
+            if (event === 'ended' && chapter.main && !s.completed) {
                 s.emit.push(note('complete', s.list, s.index));
                 s.completed = true;
             }
-            return advance(s);
-        case 'sought':
             return advance(s);
         case 'skip':
             return chapter.main ? s : advance(s);
@@ -77,7 +73,6 @@ export const step = (state, event) => {
     }
 };
 
-/** Absolute UTF-8 encoded address, or null for one the browser can not parse */
 export const resolve = (src, base) => {
     if (typeof src !== 'string' || src === '') {
         return null;
@@ -91,7 +86,6 @@ export const resolve = (src, base) => {
 
 const whole = (seconds) => (Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0);
 
-/** m:ss, or h:mm:ss from an hour; 0:00 for a duration not known yet */
 export const clock = (seconds) => {
     const all = whole(seconds);
     const h = Math.floor(all / 3600);
@@ -100,7 +94,12 @@ export const clock = (seconds) => {
     return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
 };
 
-/** "3 minutes, 20 seconds" in the given language; clock() for an invalid language tag */
+export const clockAs = (seconds, total) => {
+    const shown = clock(seconds);
+    const width = clock(total).length;
+    return shown.length < width ? '00:00:00'.slice(-width).slice(0, width - shown.length) + shown : shown;
+};
+
 export const spoken = (seconds, lang) => {
     const all = whole(seconds);
     try {
@@ -113,43 +112,80 @@ export const spoken = (seconds, lang) => {
     }
 };
 
+export const cues = (items) => items.filter((c) => Number.isFinite(c.at) && c.at >= 0).sort((a, b) => a.at - b.at);
+
+export const cueAt = (list, t) => {
+    let found = -1;
+    list.forEach((c, i) => {
+        const end = Number.isFinite(c.end) ? c.end : (list[i + 1]?.at ?? Infinity);
+        if (t >= c.at && t < end) {
+            found = i;
+        }
+    });
+    return found;
+};
+
+export const partsOf = (list, duration) => {
+    const parts = list.filter((c) => c.title);
+    return parts.map((p, k) => ({ ...p, length: Math.max(0, (parts[k + 1]?.at ?? duration) - p.at) }));
+};
+
+export const partAt = (parts, t) => Math.max(0, parts.findLastIndex((p) => t >= p.at));
+
+export const segments = (parts, duration) => (duration > 0 && parts.length > 1
+    ? parts.map((p, k) => {
+        const from = k ? Math.min(p.at, duration) : 0;
+        return [from / duration, Math.max(0, Math.min(parts[k + 1]?.at ?? duration, duration) - from) / duration];
+    })
+    : [[0, 1]]);
+
 const RATES = [1, 1.25, 1.5, 2];
 
 // as Chapters::BACK and FORWARD, which name the buttons
 export const SKIP = { back: 15, forward: 30 };
 
-// texts come from {audio}; hand-written markup without them shows the keys
 const TEXTS = {
-    ...Object.fromEntries(['player', 'play', 'pause', 'skip', 'speed', 'position', 'back', 'forward', 'again', 'loading', 'error', 'ended', 'now']
+    ...Object.fromEntries(['player', 'play', 'pause', 'skip', 'speed', 'position', 'back', 'forward', 'again', 'loading', 'error', 'ended', 'now', 'paused']
         .map((key) => [key, key])),
-    of: '%1 / %2',
+    of: '%1 / %2', part: '%1/%2', parts: '%1',
 };
 
-// a seek this close to the end (s) skips the rest; it is not listening to the end
+const fill = (text, ...values) => values.reduce((out, v, i) => out.replace(`%${i + 1}`, v), text);
+
+// a seek this close to the end skips the rest, it is not listening to the end
 const END = 0.5;
 
 export const nearEnd = (position, duration) => duration > 0 && position >= duration - END;
 
-// the player the lock screen shows - a page may have more
 let sessionOwner = null;
+let ids = 0;
 
-// the sign is cut out of the disc (shaped by CSS): the page shows through, so it contrasts on any page
-const disc = (cls, sign) => `<svg class="aa-audio-icon-${cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">`
-    + `<path class="aa-audio-disc" fill-rule="evenodd" d="M0 0h48v48H0Z${sign}"/><path class="aa-audio-sign" d="${sign}"/></svg>`;
-const PLAY = disc('play', 'M19 14v20l15-10Z') + disc('pause', 'M16 14h6v20h-6ZM26 14h6v20h-6Z');
-const turn = (mirror) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path${mirror ? ' transform="matrix(-1 0 0 1 24 0)"' : ''}`
-    + ' fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"'
-    + ' d="M12 3a9 9 0 1 1-9 9M14.5.5 11.5 3l3 2.5"/></svg>';
+const svg = (cls, box, body) => `<svg class="${cls}" viewBox="0 0 ${box} ${box}" aria-hidden="true" focusable="false">${body}</svg>`;
+const LINE = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+// currentColor: a site's colours for buttons apply to the icons too
+const PLAY = svg('aa-audio-icon-play', 24, '<path fill="currentColor" d="M8 5.5v13l11-6.5z"/>')
+    + svg('aa-audio-icon-pause', 24, '<path fill="currentColor" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>')
+    + svg('aa-audio-icon-again', 24, `<path ${LINE} stroke-width="2.2" d="M12 5a7 7 0 1 1-6.6 4.7M4.2 4.5v5.6h5.6"/>`);
+const turn = (seconds, mirror) => svg('aa-audio-turn', 32, `<g${mirror ? ' transform="matrix(-1 0 0 1 32 0)"' : ''}>`
+    + `<path ${LINE} d="M9.5 9.2A10 10 0 1 1 6 16.5M9.8 4.2v5.4H4.4"/></g>`
+    + `<text x="${mirror ? 15.5 : 16.5}" y="20.4" text-anchor="middle">${seconds}</text>`);
+const CHEVRON = svg('aa-audio-chevron', 24, `<path ${LINE} d="M6.5 9.5 12 15l5.5-5.5"/>`);
+const ALERT = svg('aa-audio-alert', 24, `<circle cx="12" cy="12" r="9.5" ${LINE}/><path ${LINE} d="M12 7v6.2"/><circle cx="12" cy="16.8" r="1.3" fill="currentColor"/>`);
 
-const create = (parent, tag, className, attrs = {}) => {
+const create = (parent, tag, className = '', attrs = {}, text = '') => {
     const el = document.createElement(tag);
     el.className = className;
     for (const [name, value] of Object.entries(attrs)) {
         el.setAttribute(name, value);
     }
-    parent.append(el);
+    if (text) {
+        el.textContent = text;
+    }
+    parent?.append(el);
     return el;
 };
+
+const transparent = (color) => !color || color === 'transparent' || /^rgba\(.*,\s*0\)$/.test(color);
 
 if (globalThis.customElements && !customElements.get('aa-audio')) {
     customElements.define('aa-audio', class extends HTMLElement {
@@ -162,9 +198,9 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             try {
                 data = JSON.parse(this.querySelector('script[type="application/json"]')?.textContent ?? '');
             } catch {
-                return;   // the native <audio> stays
+                return;
             }
-            // no ad player yet, so adverts are left out; so is a sound without a usable address
+            // no ad player yet
             const list = playlist(Array.isArray(data?.chapters) ? data.chapters : [], Math.random, false).flatMap((c) => {
                 if (c.ad) {
                     return [c];
@@ -172,7 +208,6 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
                 const url = resolve(c.src, document.baseURI);
                 return url ? [{ ...c, url }] : [];
             });
-            // {audio} writes no player without the main sound, hand-written markup may
             if (!audio || !list.some((c) => c.main)) {
                 return;
             }
@@ -180,9 +215,19 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             this.texts = { ...TEXTS, ...data.texts };
             this.state = start(list, !audio.paused || audio.currentTime > 0);
             this.main = list[mainIndex(list)];
-            // preload="none" loads no metadata: the page tells the length
+            // preload="none" loads no metadata
             this.mainDuration = Number(this.main.duration) > 0 ? Number(this.main.duration) : 0;
-            this.lang = document.documentElement.lang || undefined;
+            this.locale = document.documentElement.lang || undefined;
+            // the player shows copies of the site's nodes, never a string as HTML
+            this.notes = cues([...this.querySelectorAll(':scope > ol.aa-audio-cues > li')].map((li) => ({
+                at: parseFloat(li.dataset.at),
+                end: parseFloat(li.dataset.end),
+                title: li.querySelector('[data-part]')?.textContent.replace(/\s+/g, ' ').trim(),
+                li,
+            })));
+            this.notes.forEach((n, i) => {
+                n.shows = this.content(i).length > 0;
+            });
             this.build();
             this.load();
             audio.removeAttribute('controls');
@@ -198,76 +243,122 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             return this.state.list[this.state.index];
         }
 
-        /** the bar (skips, slider, time) shows the main chapter, before the first Play too */
-        get bar() {
-            return !!this.chapter.main || !this.state.started;
+        get after() {
+            return this.state.done || this.state.index > mainIndex(this.state.list);
         }
 
-        /** position in the main chapter */
         get played() {
-            return this.chapter.main ? this.audio.currentTime : 0;
+            return this.chapter.main && !this.state.done ? this.audio.currentTime : this.after ? this.duration : 0;
+        }
+
+        get parts() {
+            return partsOf(this.notes, this.duration);
         }
 
         build() {
-            const { texts } = this;
+            const { texts, state } = this;
             const box = create(this, 'div', 'aa-audio-box', { role: 'group', 'aria-label': texts.player });
             const ui = this.ui = {};
-            ui.head = create(box, 'div', 'aa-audio-head');
-            ui.title = create(ui.head, 'span', 'aa-audio-title');
-            ui.label = create(ui.head, 'span', 'aa-audio-label');
-            ui.play = create(box, 'button', 'aa-audio-play', { type: 'button' });
-            ui.play.innerHTML = PLAY;
-            ui.note = create(box, 'div', 'aa-audio-note');
-            ui.now = create(ui.note, 'span', 'aa-audio-now');
-            create(ui.now, 'span', 'aa-audio-now-label').textContent = texts.now;
-            ui.chapter = create(ui.now, 'span', 'aa-audio-chapter');
-            ui.message = create(ui.note, 'span', 'aa-audio-message');
-            ui.link = create(ui.note, 'a', 'aa-audio-link');
-            ui.skip = create(box, 'button', 'aa-audio-skip', { type: 'button' });
-            ui.skip.textContent = texts.skip;
-            for (const way of ['back', 'forward']) {
-                const button = ui[way] = create(box, 'button', `aa-audio-${way}`, { type: 'button', 'aria-label': texts[way] });
-                button.innerHTML = turn(way === 'forward');
-                create(button, 'span', 'aa-audio-seconds').textContent = String(SKIP[way]);
-            }
-            ui.range = create(box, 'input', 'aa-audio-range', {
+            ui.title = create(box, 'div', 'aa-audio-title', { title: this.main.title ?? '' }, this.main.title);
+            ui.title.hidden = !this.main.title;
+            const id = `aa-audio-${++ids}`;
+            const count = this.parts.length;
+            ui.parts = create(box, 'button', 'aa-audio-parts', { type: 'button', 'aria-expanded': 'false', 'aria-controls': id });
+            create(ui.parts, 'span', 'aa-audio-count');
+            create(ui.parts, 'span', 'aa-audio-part');
+            ui.parts.insertAdjacentHTML('beforeend', CHEVRON);
+            ui.list = create(box, 'ol', 'aa-audio-list', { id, 'aria-label': fill(texts.parts, count) });
+            ui.list.hidden = true;
+            this.toggleAttribute('parts', count > 1);
+            ui.parts.hidden = count < 2;
+            const line = create(box, 'div', 'aa-audio-line');
+            const main = mainIndex(state.list);
+            ui.before = create(line, 'span', 'aa-audio-mark', { 'aria-hidden': 'true' });
+            ui.before.hidden = !main;
+            ui.rail = create(line, 'div', 'aa-audio-rail');
+            ui.segments = (count > 1 ? this.parts : [0]).map(() => create(ui.rail, 'span', 'aa-audio-segment'));
+            ui.range = create(ui.rail, 'input', 'aa-audio-range', {
                 type: 'range', min: '0', max: '0', step: '1', value: '0', 'aria-label': texts.position,
             });
-            ui.time = create(box, 'span', 'aa-audio-time');
-            ui.speed = create(box, 'button', 'aa-audio-speed', { type: 'button' });
-            // the one live region: loading, chapter, error, end - never the running time
+            ui.after = create(line, 'span', 'aa-audio-mark', { 'aria-hidden': 'true' });
+            ui.after.hidden = main === state.list.length - 1;
+            const deck = create(box, 'div', 'aa-audio-deck');
+            const controls = create(deck, 'div', 'aa-audio-controls');
+            ui.play = create(controls, 'button', 'aa-audio-play', { type: 'button' });
+            ui.play.innerHTML = PLAY;
+            ui.time = create(controls, 'span', 'aa-audio-time');
+            for (const way of ['back', 'forward']) {
+                ui[way] = create(controls, 'button', `aa-audio-${way}`, { type: 'button', 'aria-label': texts[way] });
+                ui[way].innerHTML = turn(SKIP[way], way === 'forward');
+            }
+            ui.speed = create(controls, 'button', 'aa-audio-speed', { type: 'button' });
+            ui.info = create(deck, 'div', 'aa-audio-info');
+            // never the running time
             ui.status = create(box, 'span', 'aa-audio-status', { role: 'status' });
             try {
-                this.number = new Intl.NumberFormat(this.lang);
+                this.number = new Intl.NumberFormat(this.locale);
             } catch {
-                this.number = new Intl.NumberFormat();   // the lang attribute is not a valid language tag
+                this.number = new Intl.NumberFormat();
             }
+            this.partIndex = -1;
+            this.draw();
         }
 
         listen() {
             const { audio, ui } = this;
-            // play() right in the click: iOS lets play only an element started by a tap
+            // iOS lets play only in the tap
             ui.play.addEventListener('click', () => {
-                // first: Firefox leaves an element with an error not paused
+                // Firefox leaves an element with an error not paused
                 if (this.failed) {
                     this.failed = false;
                     this.announce('');
-                    audio.load();   // an element with an error plays again only after a new load
+                    audio.load();
                 } else if (!audio.paused) {
                     audio.pause();
+                    return;
+                } else if (this.sought && this.chapter.main) {
+                    // paused at the end after a seek: on with the next chapter, in every browser
+                    this.sought = false;
+                    this.apply(step(step(this.state, 'play'), 'sought'));
                     return;
                 }
                 this.play();
             });
-            ui.skip.addEventListener('click', () => this.apply(step(this.state, 'skip')));
-            ui.back.addEventListener('click', () => this.seek(this.played - SKIP.back));
-            ui.forward.addEventListener('click', () => this.seek(this.played + SKIP.forward));
-            // a new src keeps the default rate, so the speed applies to every chapter
+            // before Play both go to the article; +30 skips a jingle, -15 returns from an appeal
+            ui.back.addEventListener('click', () => {
+                if (this.chapter.main || this.after || !this.state.started) {
+                    this.seek(this.played - SKIP.back);
+                }
+            });
+            ui.forward.addEventListener('click', () => {
+                if ((this.chapter.main || !this.state.started) && !this.state.done) {
+                    this.seek(this.played + SKIP.forward);
+                } else if (!this.after) {
+                    this.apply(step(this.state, 'skip'));
+                }
+            });
+            // a new src keeps the default rate
             ui.speed.addEventListener('click', () => {
                 audio.playbackRate = audio.defaultPlaybackRate = RATES[(RATES.indexOf(audio.defaultPlaybackRate) + 1) % RATES.length];
                 this.render();
             });
-            // a drag moves the shown time; the sound seeks once, when the range is let go
+            ui.parts.addEventListener('click', () => this.open(ui.list.hidden));
+            ui.list.addEventListener('click', (e) => {
+                const item = e.target.closest('button');
+                if (item) {
+                    this.seek(this.parts[item.value].at);
+                    if (audio.paused) {
+                        this.play();
+                    }
+                }
+            });
+            this.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !ui.list.hidden) {
+                    this.open(false);
+                    ui.parts.focus();
+                }
+            });
+            this.guard();
             ui.range.addEventListener('input', () => {
                 this.dragging = true;
                 this.time();
@@ -278,24 +369,31 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
                     this.seek(Number(ui.range.value));
                 }
             };
-            // no change comes for a cancelled drag or a release outside the page
+            // no change for a cancelled drag or a release outside the page
             for (const event of ['pointerup', 'pointercancel', 'blur']) {
                 ui.range.addEventListener(event, release);
             }
-            // VoiceOver on iOS may set the value with a change and no input
+            // VoiceOver on iOS: a change and no input
             ui.range.addEventListener('change', () => {
                 this.dragging ||= Number(ui.range.value) !== Math.floor(this.played);
                 release();
             });
             audio.addEventListener('play', () => this.onPlay());
-            // the browser pauses at the end of a chapter; the player plays on with the next one
-            audio.addEventListener('pause', () => audio.ended || this.apply(step(this.state, 'pause')));
+            audio.addEventListener('pause', () => {
+                if (!audio.ended && this.state.playing) {
+                    this.apply(step(this.state, 'pause'));
+                    this.announce(this.failed ? this.texts.error : this.texts.paused);
+                }
+            });
             audio.addEventListener('ended', () => {
+                if (!this.state.playing) {
+                    return;   // Firefox: a paused seek to the end
+                }
                 const event = this.sought ? 'sought' : 'ended';
                 this.sought = false;
                 this.apply(step(this.state, event));
             });
-            // a broken jingle or appeal must not stop the article; a broken article waits for Play to retry
+            // a broken jingle must not stop the article; a broken article waits for Play
             audio.addEventListener('error', () => {
                 if (!this.chapter.main) {
                     this.apply(step(this.state, 'skip'));
@@ -306,13 +404,12 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
                 this.announce(this.texts.error);
                 this.apply(step(this.state, 'pause'));
             });
-            // a short wait for data is not worth a word
             audio.addEventListener('waiting', () => this.busy(true));
             for (const event of ['playing', 'pause', 'emptied']) {
                 audio.addEventListener(event, () => this.busy(false));
             }
             audio.addEventListener('timeupdate', () => {
-                // a paused seek to the end may fire no ended; a play then starts over and its end is a real one
+                // Chromium: a paused seek to the end fires no ended
                 this.sought &&= audio.seeking || nearEnd(audio.currentTime, this.duration);
                 this.time();
             });
@@ -327,6 +424,30 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             }
         }
 
+        /** the info line does not change under a finger or the keyboard focus, and ignores a tap on what just came */
+        guard() {
+            const { info } = this.ui;
+            const hold = (key, on) => {
+                this[key] = on;
+                setTimeout(() => this.info(), 250);
+            };
+            info.addEventListener('pointerdown', () => hold('pressed', true));
+            for (const event of ['pointerup', 'pointercancel', 'pointerleave']) {
+                info.addEventListener(event, () => hold('pressed', false));
+            }
+            // a clicked link keeps the focus, but only a keyboard user reads the line there
+            info.addEventListener('focusin', (e) => hold('focused', e.target.matches(':focus-visible')));
+            info.addEventListener('focusout', (e) => info.contains(e.relatedTarget) || hold('focused', false));
+            info.addEventListener('click', (e) => {
+                if (performance.now() - this.shownAt < 450 && e.target.closest('a, button')) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                }
+            }, true);
+            // what does not fit is hidden, not left focusable out of sight
+            new ResizeObserver(() => this.fit()).observe(info);
+        }
+
         onPlay() {
             this.apply(step(this.state, 'play'));
             if (sessionOwner !== this || this.sessionIndex !== this.state.index) {
@@ -335,7 +456,6 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             this.position();
         }
 
-        /** loading: shown and said only when the wait is noticeable */
         busy(on) {
             clearTimeout(this.timer);
             if (on) {
@@ -357,10 +477,14 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             this.ui.status.textContent = text;
         }
 
-        /** a seek to the end skips the rest, it does not complete the chapter */
+        open(on) {
+            this.ui.list.hidden = !on;
+            this.ui.parts.setAttribute('aria-expanded', String(on));
+        }
+
         seek(seconds) {
-            if (!this.chapter.main) {
-                this.apply(step(this.state, 'main'));
+            if (!this.chapter.main || this.state.done) {
+                this.apply({ ...step(this.state, 'main'), done: false });
             }
             const at = Math.max(0, this.duration ? Math.min(seconds, this.duration) : seconds);
             this.sought = nearEnd(at, this.duration);
@@ -369,7 +493,10 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
         }
 
         play() {
-            // a broken file: the error event
+            // a first load fires no waiting
+            if (this.audio.readyState < 3) {
+                this.busy(true);
+            }
             this.audio.play().catch(() => this.busy(false));
         }
 
@@ -393,8 +520,13 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             this.toggleAttribute('playing', next.playing);
             if (next.done !== previous.done) {
                 this.announce(next.done ? this.texts.ended : '');
-            } else if (changed && next.started) {
-                this.announce(`${this.texts.now}: ${this.chapter.title ?? ''}`);
+            } else if ((changed || !previous.started) && next.started) {
+                this.announce(this.chapter.main ? '' : `${this.texts.now}: ${this.chapter.title ?? ''}`);
+            } else if (next.playing && !previous.playing && this.ui.status.textContent === this.texts.paused) {
+                this.announce('');
+            }
+            if (changed) {
+                this.partIndex = -1;
             }
             for (const { name, title, index } of next.emit) {
                 this.dispatchEvent(new CustomEvent(`aa-audio:${name}`, { bubbles: true, detail: { title, index } }));
@@ -403,76 +535,96 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
         }
 
         render() {
-            const { ui, texts, chapter, state, main } = this;
+            const { ui, texts, state } = this;
             const focused = this.contains(document.activeElement) ? document.activeElement : null;
-            const extra = !this.bar;
-            this.toggleAttribute('extra', extra);
+            this.toggleAttribute('extra', state.started && !this.chapter.main);
             this.toggleAttribute('ended', state.done);
             this.toggleAttribute('failed', !!this.failed);
             this.toggleAttribute('loading', !!this.loading);
-            // the article's title and label stay while other chapters play
-            ui.title.textContent = main.title ?? '';
-            ui.label.textContent = main.label ?? '';
-            ui.label.hidden = !main.label;
+            this.paint();
             let name = texts.play;
             if (state.playing) {
                 name = texts.pause;
             } else if (state.done) {
                 name = texts.again;
             } else if (!state.started && this.duration) {
-                name = `${texts.play}, ${spoken(this.duration, this.lang)}`;
+                name = `${texts.play}, ${spoken(this.duration, this.locale)}`;
             }
             ui.play.setAttribute('aria-label', name);
-            // texts from the page go in as text, never as HTML
-            ui.chapter.textContent = chapter.title ?? '';
-            ui.now.hidden = !extra;
-            ui.skip.hidden = !extra;
-            ui.message.textContent = (this.failed && texts.error) || (state.done && texts.ended) || (extra && this.loading && texts.loading) || '';
-            ui.message.hidden = !ui.message.textContent;
-            // the appeal's link stays after the end
-            const linked = extra ? chapter : state.done ? state.list.findLast((c) => c.href && c.button) : null;
-            ui.link.hidden = !(linked?.href && linked.button);
-            if (!ui.link.hidden) {
-                ui.link.href = linked.href;
-                ui.link.textContent = linked.button;
-            }
-            ui.note.hidden = ui.now.hidden && ui.message.hidden && ui.link.hidden;
-            for (const el of [ui.back, ui.forward, ui.range, ui.time]) {
-                el.hidden = extra;
-            }
-            // the keyboard focus must not stay on a hidden control
-            if (focused?.closest('[hidden]')) {
-                ui.play.focus();
-            }
             const rate = `${this.number.format(this.audio.defaultPlaybackRate)}×`;
             ui.speed.textContent = rate;
             ui.speed.setAttribute('aria-label', `${texts.speed}: ${rate}`);
             this.length();
             this.shown = null;
             this.time();
+            if (focused && !focused.isConnected) {
+                ui.play.focus();
+            }
         }
 
-        /** the main chapter's length - kept, as the end reloads it without metadata */
+        /** Play in the colours of the page: its text and the background behind the player */
+        paint() {
+            let el = this;
+            let paper;
+            while (el && transparent(paper = getComputedStyle(el).backgroundColor)) {
+                el = el.parentElement;
+            }
+            this.style.setProperty('--_aa-audio-ink', getComputedStyle(this).color);
+            this.style.setProperty('--_aa-audio-paper', el ? paper : 'Canvas');
+        }
+
         get duration() {
             const { duration } = this.audio;
             return this.chapter.main && Number.isFinite(duration) && duration > 0 ? duration : this.mainDuration;
         }
 
         length() {
+            const known = this.mainDuration;
             if (this.chapter.main) {
                 this.mainDuration = this.duration;
             }
-            this.ui.range.max = String(Math.ceil(this.duration));
+            this.ui.range.max = String(Math.floor(this.duration));
+            if (known !== this.mainDuration) {
+                this.draw();
+            }
         }
 
-        /** written only when the shown text changes */
-        time() {
-            const { ui, duration, texts } = this;
-            if (!this.bar) {
-                return;
+        draw() {
+            const { ui, parts, duration } = this;
+            const drawn = segments(parts, duration);
+            ui.segments.forEach((el, k) => {
+                const [from, width] = drawn[k] ?? [1, 0];
+                el.style.setProperty('--aa-audio-from', String(from));
+                el.style.setProperty('--aa-audio-width', String(width));
+            });
+            if (parts.length > 1) {
+                ui.list.replaceChildren(...parts.map((p, k) => {
+                    const li = create(null, 'li', '');
+                    const item = create(li, 'button', 'aa-audio-item', { type: 'button', value: String(k) });
+                    create(item, 'span', 'aa-audio-number', {}, String(k + 1));
+                    create(item, 'span', 'aa-audio-name', {}, p.title);
+                    create(item, 'span', 'aa-audio-length', {}, p.length ? clock(p.length) : '');
+                    return li;
+                }));
+                this.current();
             }
+        }
+
+        current() {
+            [...this.ui.list.querySelectorAll('button')].forEach((b, k) => (k === this.partIndex ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+        }
+
+        time() {
+            const { ui, duration, texts, state } = this;
             const position = this.dragging ? Number(ui.range.value) : this.played;
-            const text = this.loading && !this.dragging ? texts.loading : duration ? `${clock(position)} / ${clock(duration)}` : clock(position);
+            const progress = duration ? Math.min(1, position / duration) : 0;
+            ui.rail.style.setProperty('--aa-audio-progress', String(progress));
+            const extra = this.chapter.main || state.done || !this.audio.duration ? 0 : Math.min(1, this.audio.currentTime / this.audio.duration);
+            ui.before.style.setProperty('--aa-audio-progress', String(this.after || this.chapter.main ? 1 : extra));
+            ui.after.style.setProperty('--aa-audio-progress', String(state.done ? 1 : this.after ? extra : 0));
+            this.parted(position);
+            this.info();
+            const text = `${clockAs(position, duration)} / ${duration ? clock(duration) : '-:--'}`;
             if (text === this.shown) {
                 return;
             }
@@ -480,14 +632,126 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             if (!this.dragging) {
                 ui.range.value = String(Math.floor(position));
             }
-            // a state for the fill, which WebKit has no pseudo-element for
-            ui.range.style.setProperty('--aa-audio-progress', String(duration ? Math.min(1, position / duration) : 0));
             ui.time.textContent = text;
-            const at = spoken(position, this.lang);
-            ui.range.setAttribute('aria-valuetext', duration ? texts.of.replace('%1', at).replace('%2', spoken(duration, this.lang)) : at);
+            const at = spoken(position, this.locale);
+            ui.range.setAttribute('aria-valuetext', (duration ? fill(texts.of, at, spoken(duration, this.locale)) : at) + (this.partName ?? ''));
         }
 
-        /** the lock screen position; the browser moves it on between the calls */
+        parted(position) {
+            const { parts, ui, texts } = this;
+            if (parts.length < 2) {
+                return;
+            }
+            const index = partAt(parts, position);
+            if (index === this.partIndex) {
+                return;
+            }
+            const name = `${fill(texts.part, index + 1, parts.length)}: ${parts[index].title}`;
+            if (this.chapter.main && !this.state.done && this.state.playing && !this.dragging) {
+                this.announce(name);
+            }
+            this.partIndex = index;
+            this.partName = `, ${name}`;
+            const [count, title] = ui.parts.children;
+            count.textContent = `${index + 1}/${parts.length}`;
+            title.textContent = parts[index].title;
+            ui.parts.setAttribute('aria-label', name);
+            this.current();
+        }
+
+        info() {
+            const { texts, state, chapter } = this;
+            const cue = cueAt(this.notes, this.played);
+            let key = 'label';
+            if (this.failed) {
+                key = 'error';
+            } else if (state.done) {
+                key = 'ended';
+            } else if (this.loading) {
+                key = 'loading';
+            } else if (!state.started) {
+                key = 'label';
+            } else if (!chapter.main) {
+                key = `chapter${state.index}`;
+            } else if (this.notes[cue]?.shows) {
+                key = `cue${cue}`;
+            }
+            if (key === this.infoKey || this.pressed || this.focused) {
+                return;
+            }
+            this.infoKey = key;
+            const nodes = [];
+            // a state is said by the status already: shown once in the accessibility tree
+            const line = (cls, text, attrs) => {
+                const el = create(null, 'span', cls, attrs);
+                create(el, 'span', '', {}, text);
+                nodes.push(el);
+            };
+            const message = (text, opt) => line(`aa-audio-message${opt ? ' aa-audio-opt' : ''}`, text, { 'aria-hidden': 'true' });
+            const link = (c) => c?.href && c.button && nodes.push(create(null, 'a', 'aa-audio-link', { href: c.href }, c.button));
+            if (key === 'error') {
+                message(texts.error);
+                nodes[0].insertAdjacentHTML('afterbegin', ALERT);
+            } else if (key === 'ended') {
+                link(state.list.findLast((c) => c.href && c.button));
+                message(texts.ended, true);
+            } else if (key === 'loading') {
+                message(texts.loading);
+            } else if (key.startsWith('chapter')) {
+                if (this.after) {
+                    link(chapter);
+                } else {
+                    nodes.push(create(null, 'button', 'aa-audio-skip', { type: 'button' }, texts.skip));
+                    nodes[0].addEventListener('click', () => {
+                        this.focused = false;
+                        this.ui.play.focus();
+                        this.apply(step(this.state, 'skip'));
+                    });
+                }
+                line('aa-audio-message aa-audio-opt', chapter.title ?? '');
+            } else if (key !== 'label') {
+                nodes.push(...this.content(cue));
+            } else if (this.main.label) {
+                line('aa-audio-label', this.main.label);
+            }
+            const focused = this.ui.info.contains(document.activeElement);
+            this.ui.info.replaceChildren(...nodes);
+            if (focused) {
+                this.ui.play.focus();
+            }
+            this.shownAt = performance.now();
+            this.fit();
+        }
+
+        content(index) {
+            const li = this.notes[index].li.cloneNode(true);
+            li.querySelectorAll('[data-part]').forEach((b) => b.remove());
+            const nodes = [...li.childNodes].filter((n) => n.nodeType === 1 || n.textContent.trim());
+            if (nodes.some((n) => n.nodeType !== 1 || !n.matches('a, button'))) {
+                const text = create(null, 'span', 'aa-audio-text');
+                create(text, 'span').append(...li.childNodes);
+                return [text];
+            }
+            return nodes;
+        }
+
+        fit() {
+            const items = [...this.ui.info.children];
+            items.forEach((item) => {
+                item.hidden = false;
+            });
+            const top = items[0]?.offsetTop;
+            const wrapped = () => items.filter((item) => !item.hidden && item.offsetTop > top + 4);
+            if (wrapped().length) {
+                items.filter((item) => item.matches('.aa-audio-opt')).forEach((item) => {
+                    item.hidden = true;
+                });
+            }
+            wrapped().forEach((item) => {
+                item.hidden = true;
+            });
+        }
+
         position() {
             const { audio, duration } = this;
             if (!this.chapter.main || !duration || !navigator.mediaSession?.setPositionState) {
@@ -502,7 +766,7 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             }
         }
 
-        /** the lock screen controls the player that plays now; Media Session is not Baseline */
+        /** Media Session is not Baseline */
         session() {
             const session = navigator.mediaSession;
             if (!session) {

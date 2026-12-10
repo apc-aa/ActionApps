@@ -275,13 +275,63 @@ final class ChaptersTest extends TestCase
     {
         $texts = self::data(Chapters::html([['src' => self::ARTICLE, 'main' => true]]))['texts'];
         self::assertSame(
-            ['player', 'play', 'pause', 'skip', 'speed', 'position', 'back', 'forward', 'again', 'loading', 'error', 'ended', 'now', 'of'],
+            ['player', 'play', 'pause', 'skip', 'speed', 'position', 'back', 'forward', 'again', 'loading', 'error', 'ended', 'now', 'of', 'paused', 'part', 'parts'],
             array_keys($texts),
         );
+        self::assertSame('Part %1 of %2', $texts['part'], 'no plural forms: the player fills in the numbers');
+        self::assertSame('Parts: %1', $texts['parts']);
         self::assertSame('Play', $texts['play']);
         self::assertSame('Back 15 seconds', $texts['back']);
         self::assertSame('Forward 30 seconds', $texts['forward']);
         self::assertSame('%1 of %2', $texts['of'], 'the player fills in the positions');
+    }
+
+    /** @return array<string, array{string, bool}> */
+    public static function cueLists(): array
+    {
+        return [
+            'plain'               => ['<ol class="aa-audio-cues"><li data-at="1">x</li></ol>', true],
+            'spaces and newline'  => ["\n  <ol class=\"aa-audio-cues\">\n<li data-at=\"1\">x</li></ol>", true],
+            'more classes'        => ['<ol id="n" class="notes aa-audio-cues big">', true],
+            'single quotes'       => ["<ol class='aa-audio-cues'>", true],
+            'no quotes'           => ['<OL CLASS=aa-audio-cues>', true],
+            'other class'         => ['<ol class="aa-audio-cuesx">', false],
+            'data-class'          => ['<ol data-class="aa-audio-cues">', false],
+            'ul'                  => ['<ul class="aa-audio-cues">', false],
+            'text first'          => ['Notes <ol class="aa-audio-cues">', false],
+            'a chapter'           => ['{"src":"/a.mp3","title":"<ol class=\"aa-audio-cues\">"}', false],
+        ];
+    }
+
+    #[DataProvider('cueLists')]
+    public function test_isCues_recognisesTheList(string $param, bool $is): void
+    {
+        self::assertSame($is, Chapters::isCues($param));
+    }
+
+    public function test_parse_cueList_isNoChapter(): void
+    {
+        self::assertSame(
+            [['src' => self::ARTICLE, 'main' => true]],
+            Chapters::parse([self::json(['src' => self::ARTICLE, 'main' => '1']), '<ol class="aa-audio-cues"><li data-at="5">Note</li></ol>']),
+        );
+    }
+
+    /** the site's HTML goes in unchanged, after the <audio>, so without the script it is a list under the player */
+    public function test_html_writesTheCueListAsItIs(): void
+    {
+        $cues = '<ol class="aa-audio-cues"><li data-at="0"><b data-part>Bees &amp; honey</b> <a href="https://example.org/a?x=1&amp;y=2">Read</a></li>'
+            . '<li data-at="95" data-end="135">Planted <strong>312 000</strong> of a million</li></ol>';
+        $html = Chapters::html([['src' => self::ARTICLE, 'main' => true]], "\n" . $cues . "\n");
+
+        self::assertStringEndsWith('<audio controls preload="none" src="' . self::ARTICLE . '"></audio>' . $cues . '</aa-audio>', $html);
+    }
+
+    public function test_html_somethingElseThanTheList_isNotWritten(): void
+    {
+        $html = Chapters::html([['src' => self::ARTICLE, 'main' => true]], '<script>alert(1)</script>');
+
+        self::assertStringNotContainsString('alert', $html);
     }
 
     public function test_html_isTheSameOnEveryCall(): void

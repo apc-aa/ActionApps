@@ -95,6 +95,33 @@ final class StringexpandAudioTest extends TestCase
         self::assertSame('Příliš žluťoučký', self::data($html)['chapters'][0]['title']);
     }
 
+    /** the notes are the output of a nested command (a view in practice): its colons, quotes, entities and
+     *  non-ASCII letters reach the page byte for byte, and they do not split the parameters of {audio} */
+    public function test_unalias_cueListFromANestedCommand(): void
+    {
+        $cues = '<ol class="aa-audio-cues"><li data-at="0"><b data-part>Včely &amp; med: přehled</b> '
+            . '<a href="https://example.org/a?x=1&amp;y=2">Číst článek</a></li><li data-at="95" data-end="135">Zasazeno <strong>312 000</strong></li></ol>';
+        $html = AA::Un('{audio:{jsonasoc:src:' . str_replace(':', '#:', self::ARTICLE) . ':main:1:duration:530}:{trim:' . str_replace(':', '#:', $cues) . '}}');
+
+        self::assertSame([['src' => self::ARTICLE, 'main' => true, 'duration' => 530]], self::data($html)['chapters']);
+        self::assertStringEndsWith('</audio>' . $cues . '</aa-audio>', $html);
+    }
+
+    /** on a page in another charset the list stays in its bytes - only the JSON is converted */
+    public function test_expand_otherCharsetPage_cueListUnchanged(): void
+    {
+        $cues = "<ol class=\"aa-audio-cues\"><li data-at=\"3\"><b data-part>P\xF8\xEDli\x9A</b></li></ol>";
+        $encoding = AA::$encoding;
+        AA::$encoding = 'windows-1250';
+        try {
+            $html = (new AA_Stringexpand_Audio([]))->expand($cues, "{\"src\":\"" . self::ARTICLE . "\",\"title\":\"\x9Elu\x9Dou\xE8k\xFD\",\"main\":\"1\"}");
+        } finally {
+            AA::$encoding = $encoding;
+        }
+        self::assertStringEndsWith('</audio>' . $cues . '</aa-audio>', $html);
+        self::assertSame('žluťoučký', self::data($html)['chapters'][0]['title']);
+    }
+
     /** the form of the template: chapters by {jsonasoc}, addresses with colons, on separate lines */
     public function test_unalias_templateForm(): void
     {

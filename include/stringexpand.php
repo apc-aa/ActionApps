@@ -9262,11 +9262,17 @@ class AA_Stringexpand_Hitcounter extends AA_Stringexpand {
 
 /** Audio player which plays chapters one after another - a jingle, the article, an appeal.
  *
- *  {audio:<chapter>:<chapter>:...}
+ *  {audio:<chapter>:<chapter>:...[:<notes>]}
  *  A chapter is {jsonasoc:src:<address>:title:<name>}, the word ad (an advert) or the output of a view
  *  with more chapters separated by commas or in a JSON array. Keys of a chapter: src, title, main (1 = the
  *  content; without its sound there is no player), href + button, pick (one random chapter of the group),
- *  label; texts are shown as plain text (HTML of an alias is stripped); see AA\Audio\Chapters.
+ *  label, duration (seconds, shown before the sound loads); texts are shown as plain text (HTML of an alias
+ *  is stripped); see AA\Audio\Chapters.
+ *  Notes are a list <ol class="aa-audio-cues"> of timed items of the main chapter, usually a view's output:
+ *  <li data-at="<second>" [data-end="<second>"]>any HTML</li> is shown under the controls from data-at
+ *  to data-end (else to the next item); an item with <b data-part>Title</b> starts a part of that title, and
+ *  the player then splits its line into the parts and lists them (a weekly digest). The list is written into
+ *  the page as it is, so the output of a view keeps its colons; typed in the template, a colon is #:.
  *  The script of the player gets on the page only where the output passes AA_Stringexpander::postprocess()
  *  - site module pages with {generate:HEAD} and {generate:FOOT}. view.php adds no script: there the
  *  built-in <audio> plays the main chapter only.
@@ -9275,19 +9281,28 @@ class AA_Stringexpand_Hitcounter extends AA_Stringexpand {
  *       {jsonasoc:src:{item:<jingle id>:_#AUDIOURL}:title:Intro}:
  *       ad:
  *       {jsonasoc:src:{_#AUDIOURL}:title:{_#HEADLINE}:main:1}:
- *       {view.php?vid=<appeals>}
+ *       {view.php?vid=<appeals>}:
+ *       {view.php?vid=<notes of the article>}
  *    }
  */
 class AA_Stringexpand_Audio extends AA_Stringexpand_Nevercache {
     // never cached: a cached output would not ask for the script of the player
-    public const PARAMS = [['chapter']];
+    public const PARAMS = [['chapter'], 'notes'];
 
     function expand(...$chapters): string
     {
+        // the notes are page HTML: they stay in the charset of the page, only the JSON is built in UTF-8
+        $cues = '';
+        foreach ($chapters as $i => $param) {
+            if (\AA\Audio\Chapters::isCues($param)) {
+                $cues = $cues === '' ? $param : $cues;   // one list; a second one is left out
+                unset($chapters[$i]);
+            }
+        }
         if (AA::$encoding && AA::$encoding !== 'utf-8') {
             $chapters = ConvertEncodingDeep($chapters, AA::$encoding, 'utf-8');
         }
-        $html = \AA\Audio\Chapters::html(\AA\Audio\Chapters::parse($chapters));
+        $html = \AA\Audio\Chapters::html(\AA\Audio\Chapters::parse($chapters), $cues);
         if ($html !== '') {
             AA::Stringexpander()->addRequire('aa-audio@1');
         }
