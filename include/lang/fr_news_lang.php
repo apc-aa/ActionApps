@@ -535,7 +535,7 @@ return [
 "never" => "jamais", // ai 2026-06
 
 // admin/aa_cron.php, row 100
-// include/field.class.php, row 795
+// include/field.class.php, row 797
 // src/Util/Adminlink.php, row 31
 "disabled" => "d\xE9sactiv\xE9", // ai 2026-06
 
@@ -774,6 +774,7 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 73
 // src/Optimize/CheckSessionidUse.php, row 105
 // src/Optimize/CheckTrustedProxies.php, row 109
+// src/Optimize/CheckTtsRuns.php, row 108, 119, 166
 // src/Optimize/CheckUploadRefusals.php, row 106
 // src/Optimize/CheckUserAliasFunctionLog.php, row 75
 // src/Optimize/CheckViewDirectRefusals.php, row 102
@@ -1140,6 +1141,7 @@ return [
 // src/Isds/Registry/Page.php, row 510
 // src/Optimize/CheckAlertitemRefusals.php, row 89, 100
 // src/Optimize/CheckMailbulkRuns.php, row 91
+// src/Optimize/CheckTtsRuns.php, row 154, 195
 "Item" => "Item", // ai 2026-10
 
 // admin/aafinder.php, row 136
@@ -1166,6 +1168,7 @@ return [
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 87
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 82
 // src/Optimize/CheckRelatedSlices.php, row 76
+// src/Optimize/CheckTtsFields.php, row 120
 // src/Optimize/CheckUploadRefusals.php, row 91
 // src/Optimize/CheckUserAliasFunctionLog.php, row 85
 // src/Optimize/CheckUserAliasFunctions.php, row 87
@@ -1386,7 +1389,7 @@ return [
 // admin/se_showif.php, row 124
 // admin/search_replace.php, row 198
 // admin/sliceexp_text.php, row 365
-// include/field.class.php, row 1478, 1482
+// include/field.class.php, row 1480, 1484
 // include/form.class.php, row 211
 // include/searchlib.php, row 511
 // src/Import/DetailPage.php, row 2086
@@ -1397,6 +1400,8 @@ return [
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
 // src/Optimize/CheckRequiredSettings.php, row 69
+// src/Optimize/CheckTtsFields.php, row 121
+// src/Optimize/CheckTtsRuns.php, row 155, 196
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
@@ -1530,7 +1535,7 @@ return [
 // admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
 // admin/um_uedit.php, row 284
-// include/field.class.php, row 777
+// include/field.class.php, row 779
 // include/filedit.php, row 113
 // include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
@@ -1554,7 +1559,7 @@ return [
 // admin/um_passkeys.php, row 158
 // admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
-// include/field.class.php, row 781
+// include/field.class.php, row 783
 // include/formutil.php, row 1841, 1978
 // include/menu_util.php, row 66
 // include/profile.php, row 70
@@ -1710,7 +1715,7 @@ return [
 
 // admin/itemedit.php, row 326
 // include/date.php, row 189
-// include/field.class.php, row 1478
+// include/field.class.php, row 1480
 // include/validate.php, row 54, 58
 "Error in" => "Erreur dans",
 
@@ -2043,7 +2048,7 @@ return [
 // admin/se_fields.php, row 382
 // include/constants.php, row 454
 // include/constedit.php, row 82
-// include/field.class.php, row 1482
+// include/field.class.php, row 1484
 // src/Optimize/AbstractOptimize.php, row 180
 "Priority" => "Priorit\xE9", // ai 2026-10
 
@@ -2186,7 +2191,7 @@ return [
 
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
-// include/itemfunc.php, row 668, 777, 806
+// include/itemfunc.php, row 668, 777, 806, 1494
 // include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
@@ -2687,6 +2692,7 @@ return [
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckImports.php, row 300
 // src/Optimize/CheckQueue.php, row 88, 98
+// src/Optimize/CheckTtsRuns.php, row 152
 "Time" => "Heure", // ai 2026-06
 
 // admin/se_history.php, row 160
@@ -2758,7 +2764,7 @@ return [
 "Function" => "Founction",
 
 // admin/se_inputform.php, row 258
-// include/field.class.php, row 1514
+// include/field.class.php, row 1516
 "You can relate only to a slice where you may edit all items" => "Vous ne pouvez cr\xE9er une relation qu'avec une section dans laquelle vous pouvez modifier tous les items", // ai 2026-11
 
 // admin/se_inputform.php, row 307
@@ -2776,7 +2782,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 561
-// include/slice.class.php, row 1654
+// include/slice.class.php, row 1657
 "Show History" => "Montrer l'historique", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -3518,7 +3524,7 @@ return [
 "Values, one per line" => "Valeurs, une par ligne", // ai 2026-11
 
 // admin/se_showif.php, row 156
-// include/field.class.php, row 825
+// include/field.class.php, row 827
 "Display condition" => "Condition d'affichage", // ai 2026-11
 
 // admin/se_showif.php, row 168
@@ -3760,6 +3766,7 @@ return [
 "Settings" => "Configuration",
 
 // admin/se_view.php, row 595
+// include/itemfunc.php, row 1496
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Condition", // ai 2026-10
@@ -3770,7 +3777,7 @@ return [
 
 // admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2062, 2066, 2068
+// include/slice.class.php, row 2065, 2069, 2071
 // include/stringexpand.php, row 1892
 // src/Import/DetailConfig.php, row 859
 "No" => "Non", // ai 2026-06
@@ -3827,7 +3834,7 @@ return [
 "Are you sure you want to delete selected view?" => "\xCAtes-vous s\xFBr de vouloir supprimer la vue s\xE9lectionn\xE9e ?", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2069
 "Views only inside pages" => "Vues uniquement dans les pages", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3859,7 +3866,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 833
-// include/slice.class.php, row 817
+// include/slice.class.php, row 820
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Items", // ai 2026-10
 
@@ -4646,6 +4653,7 @@ return [
 
 // admin/um_uedit.php, row 342
 // src/Isds/Registry/Page.php, row 555, 653
+// src/Optimize/CheckTtsRuns.php, row 215
 // src/Optimize/MissCacheRouting.php, row 98, 129
 "none" => "aucune", // ai 2026-10
 
@@ -4833,7 +4841,7 @@ return [
 // central/installapp.php, row 1358
 // include/menu.php, row 236
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1744
+// include/slice.class.php, row 1747
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -5004,7 +5012,7 @@ return [
 "slices and Alerts" => "des sections et des modules Alerte", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1375
+// include/slice.class.php, row 1378
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -5323,7 +5331,7 @@ return [
 "keep the value of the app" => "garder la valeur de l'application", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2062, 2066, 2068
+// include/slice.class.php, row 2065, 2069, 2071
 // include/stringexpand.php, row 1892
 "Yes" => "Oui", // ai 2026-06
 
@@ -5788,6 +5796,7 @@ return [
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
 // src/Optimize/CheckQueuedClassMissing.php, row 72
+// src/Optimize/CheckTtsRuns.php, row 207
 "Task Manager" => "Gestionnaire de t\xE2ches", // ai 2026-06
 
 // central/synchronize3.php, row 114
@@ -6305,93 +6314,93 @@ return [
 // include/feeding.php, row 525
 "Remote node" => "Noeud distant", // ai 2026-06
 
-// include/field.class.php, row 232
+// include/field.class.php, row 234
 "unique value - it is checked before it is trimmed, so a duplicate could slip through" => "valeur unique - elle est v\xE9rifi\xE9e avant la suppression des espaces, un doublon pourrait donc passer", // ai 2026-10
 
-// include/field.class.php, row 237
+// include/field.class.php, row 239
 "code - its indentation and the last new line are kept on purpose" => "code - son indentation et le dernier saut de ligne sont conserv\xE9s \xE0 dessein", // ai 2026-10
 
-// include/field.class.php, row 241
+// include/field.class.php, row 243
 "multi-line text - its new lines at the start or end may be relied on" => "texte multiligne - les mod\xE8les peuvent d\xE9pendre de ses sauts de ligne en d\xE9but ou en fin", // ai 2026-11
 
-// include/field.class.php, row 248
+// include/field.class.php, row 250
 "stores the text of the selected items" => "enregistre le texte des items s\xE9lectionn\xE9s", // ai 2026-10
 
-// include/field.class.php, row 254
+// include/field.class.php, row 256
 "constants of a group" => "constantes d'un groupe", // ai 2026-10
 
-// include/field.class.php, row 261
+// include/field.class.php, row 263
 "the constant \"%1\" has spaces or new lines around - trim the constants first" => "la constante \xAB %1 \xBB est entour\xE9e d'espaces ou de sauts de ligne - nettoyez d'abord les constantes", // ai 2026-10
 
-// include/field.class.php, row 790
+// include/field.class.php, row 792
 "Move to another field" => "D\xE9placer vers un autre champ", // ai 2026-06
 
-// include/field.class.php, row 817
+// include/field.class.php, row 819
 "always" => "toujours", // ai 2026-11
 
-// include/field.class.php, row 822
+// include/field.class.php, row 824
 "(missing condition)" => "(condition manquante)", // ai 2026-11
 
-// include/field.class.php, row 826
+// include/field.class.php, row 828
 "Edit the condition" => "Modifier la condition", // ai 2026-11
 
-// include/field.class.php, row 1229
+// include/field.class.php, row 1231
 // include/itemview.php, row 143
 "number of found items" => "Nombre d'items trouv\xE9s", // ai 2026-10
 
-// include/field.class.php, row 1230
+// include/field.class.php, row 1232
 "index of item within whole listing (begins with 0)" => "index de l'item dans la liste compl\xE8te (commence \xE0 0)", // ai 2026-06
 
-// include/field.class.php, row 1231
+// include/field.class.php, row 1233
 "index of item within a page (it begins from 0 on each page listed by pagescroller)" => "index de l'item dans une page (commence \xE0 0 sur chaque page affich\xE9e par le pagescroller)", // ai 2026-06
 
-// include/field.class.php, row 1232
+// include/field.class.php, row 1234
 "index of a group on page (it begins from 0 on each page)" => "index d'un groupe sur la page (commence \xE0 0 sur chaque page)", // ai 2026-06
 
-// include/field.class.php, row 1233
+// include/field.class.php, row 1235
 "index of item within a group on page (it begins from 0 on each group)" => "index de l'item dans un groupe sur la page (commence \xE0 0 dans chaque groupe)", // ai 2026-06
 
-// include/field.class.php, row 1234
+// include/field.class.php, row 1236
 "alias for Item ID" => "alia pour l'identit\xE9 des items", // ai 2026-10
 
-// include/field.class.php, row 1235
+// include/field.class.php, row 1237
 "alias for Short Item ID" => "alais pour les courtes identit\xE9 des items", // ai 2026-10
 
-// include/field.class.php, row 1243, 1244
+// include/field.class.php, row 1245, 1246
 "alias used on admin page index.php for itemedit url" => "Alias utilis\xE9 sur la page administrative index.php pour itemedit url", // ai 2026-10
 
-// include/field.class.php, row 1245
+// include/field.class.php, row 1247
 "Alias used on admin page index.php for edit discussion url" => "Alias utilis\xE9 sur la page administrative index.php pour modifier l'URL de la discussion", // ai 2026-10
 
-// include/field.class.php, row 1246
+// include/field.class.php, row 1248
 "Title of Slice for RSS" => "Titre de la section pour RSS", // ai 2026-10
 
-// include/field.class.php, row 1247
+// include/field.class.php, row 1249
 "Link to the Slice for RSS" => "lien vers la section pour RSS", // ai 2026-10
 
-// include/field.class.php, row 1248
+// include/field.class.php, row 1250
 "Short description (owner and name) of slice for RSS" => "Courte description (ma\xEEtre et nom) de la section pour RSS", // ai 2026-10
 
-// include/field.class.php, row 1249
+// include/field.class.php, row 1251
 "Date RSS information is generated, in RSS date format" => "Date de g\xE9n\xE9ration de l'information RSS, au format de date RSS", // ai 2026-10
 
-// include/field.class.php, row 1250
+// include/field.class.php, row 1252
 "Slice name" => "Nom de la section",
 
-// include/field.class.php, row 1252
+// include/field.class.php, row 1254
 "Current MLX language" => "Langue MLX actuelle", // ai 2026-06
 
-// include/field.class.php, row 1253
+// include/field.class.php, row 1255
 "HTML markup direction tag (e.g. DIR=RTL)" => "Balise HTML de direction du texte (ex. DIR=RTL)", // ai 2026-06
 
-// include/field.class.php, row 1336, 1633
+// include/field.class.php, row 1338, 1635
 // src/Util/Searchfields.php, row 199
 "-- any text field --" => "-- n'importe quel champ texte --", // ai 2026-06
 
-// include/field.class.php, row 1445
+// include/field.class.php, row 1447
 " (this)" => " (celui-ci)", // ai 2026-06
 
-// include/field.class.php, row 1508, 1527, 1541
+// include/field.class.php, row 1510, 1529, 1543
 "Can't copy field" => "Impossible de copier le champ", // ai 2026-10
 
 // include/filedit.php, row 82
@@ -6631,7 +6640,7 @@ return [
 "Offer" => "Offrir",
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11780, 11803
+// include/stringexpand.php, row 11801, 11824
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -7115,79 +7124,116 @@ return [
 // include/itemfunc.php, row 1365
 "A new item gets the highest number of this field in the slice + 1 (1 for the first item). Items in all bins count, trash included, so a number is never given twice. Any value the new item brings (a copy of another item, an import, a restored slice backup) is replaced. An existing item keeps its number when the field comes empty and when a feed updates it. Needs InnoDB tables - with MyISAM two inserts at the same moment may get the same number." => "Un nouvel item re\xE7oit le plus grand num\xE9ro de ce champ dans la section + 1 (1 pour le premier item). Les items de tous les casiers comptent, Corbeille comprise, si bien qu'un num\xE9ro n'est jamais attribu\xE9 deux fois. Toute valeur apport\xE9e par le nouvel item (copie d'un autre item, import, sauvegarde de section restaur\xE9e) est remplac\xE9e. Un item existant garde son num\xE9ro lorsque le champ arrive vide et lorsqu'une alimentation le met \xE0 jour. N\xE9cessite des tables InnoDB - avec MyISAM, deux insertions simultan\xE9es peuvent recevoir le m\xEAme num\xE9ro.", // ai 2026-10
 
-// include/itemfunc.php, row 1491
-"File = uploaded file" => "Fichier = fichier t\xE9l\xE9vers\xE9", // ai 2026-06
+// include/itemfunc.php, row 1481
+"Text to speech" => "Synth\xE8se vocale", // ai 2026-12
+
+// include/itemfunc.php, row 1485
+"A synthetic voice reads the item aloud: a few minutes after the item is saved, the field gets the address of an MP3 file made by Google Text-to-Speech. Do not show the field in the item edit form - the empty value the form sends would delete the address. The key of the service is entered in Keys of services of the slice, or set for the website or the server." => "Une voix de synth\xE8se lit l'item \xE0 voix haute : quelques minutes apr\xE8s l'enregistrement de l'item, le champ re\xE7oit l'adresse d'un fichier MP3 produit par Google Text-to-Speech. Ne montrez pas le champ dans le formulaire de modification de l'item : la valeur vide envoy\xE9e par le formulaire effacerait l'adresse. La cl\xE9 du service se saisit dans \xABCl\xE9s\xBB de la section, ou se d\xE9finit pour le site web ou le serveur.", // ai 2026-12
+
+// include/itemfunc.php, row 1494
+"Expression over the item giving the text to read. An introductory sentence (like \"Read by a synthetic voice.\") and replacements for better pronunciation are written here too. HTML tags and addresses of links are left out of the reading." => "Expression sur l'item donnant le texte \xE0 lire. Une phrase d'introduction (comme \xABLu par une voix de synth\xE8se.\xBB) et des remplacements pour une meilleure prononciation s'\xE9crivent aussi ici. Les balises HTML et les adresses des liens ne sont pas lues.", // ai 2026-12
 
 // include/itemfunc.php, row 1495
+// src/Optimize/CheckTtsRuns.php, row 117
+"Voice" => "Voix", // ai 2026-12
+
+// include/itemfunc.php, row 1495
+"Name of the Google Text-to-Speech voice. The name gives the language too." => "Nom de la voix Google Text-to-Speech. Le nom indique aussi la langue.", // ai 2026-12
+
+// include/itemfunc.php, row 1496
+"Expression over the item: an empty result or 0 means the item is not read aloud (paid or agency articles, for example). Empty = every item is read. It is evaluated when the conversion runs, not when the item is saved." => "Expression sur l'item : un r\xE9sultat vide ou 0 signifie que l'item n'est pas lu \xE0 voix haute (articles payants ou d'agence, par exemple). Vide = tous les items sont lus. Elle est \xE9valu\xE9e au moment de la conversion, pas \xE0 l'enregistrement de l'item.", // ai 2026-12
+
+// include/itemfunc.php, row 1497
+"Delay" => "D\xE9lai", // ai 2026-12
+
+// include/itemfunc.php, row 1497
+"Seconds from saving the item to the conversion, so that a few edits in a row are converted once. Default 600, at most 86400." => "Secondes entre l'enregistrement de l'item et la conversion, pour que plusieurs modifications successives ne soient converties qu'une fois. Par d\xE9faut 600, au plus 86400.", // ai 2026-12
+
+// include/itemfunc.php, row 1498
+"Monthly limit of characters" => "Limite mensuelle de caract\xE8res", // ai 2026-12
+
+// include/itemfunc.php, row 1498
+"The voice above reads while the key has read fewer characters in this calendar month. All characters read with the key in this AA database count - by any voice and any field that uses the key; the key of the server (config.php) is counted in each database apart. Over the limit the fallback voice reads; without it the conversion waits for the next month. Default 1000000." => "La voix ci-dessus lit tant que la cl\xE9 a lu moins de caract\xE8res pendant le mois civil en cours. Tous les caract\xE8res lus avec la cl\xE9 dans cette base de donn\xE9es AA comptent, quels que soient la voix et le champ qui utilisent la cl\xE9 ; la cl\xE9 du serveur (config.php) est compt\xE9e s\xE9par\xE9ment dans chaque base. Au-del\xE0 de la limite, c'est la voix de secours qui lit ; sans elle, la conversion attend le mois suivant. Par d\xE9faut 1000000.", // ai 2026-12
+
+// include/itemfunc.php, row 1499
+"Fallback voice" => "Voix de secours", // ai 2026-12
+
+// include/itemfunc.php, row 1499
+"Voice used over the monthly limit, usually a cheaper one. Empty = no conversion over the limit." => "Voix utilis\xE9e au-del\xE0 de la limite mensuelle, en g\xE9n\xE9ral moins ch\xE8re. Vide = aucune conversion au-del\xE0 de la limite.", // ai 2026-12
+
+// include/itemfunc.php, row 1533
+"File = uploaded file" => "Fichier = fichier t\xE9l\xE9vers\xE9", // ai 2026-06
+
+// include/itemfunc.php, row 1537
 "Stores the uploaded file and a link to it, parameters only apply if type is image/something." => "Enregistre le fichier t\xE9l\xE9vers\xE9 et un lien vers celui-ci ; les param\xE8tres ne s'appliquent que si le type est image/quelque chose.", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1546
 "Mime types accepted" => "Types MIME accept\xE9s", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1546
 "Only files of matching mime types will be accepted" => "Seuls les fichiers dont le type MIME correspond seront accept\xE9s", // ai 2026-06
 
-// include/itemfunc.php, row 1505
+// include/itemfunc.php, row 1547
 "Maximum image width" => "Largeur maximale de l'image", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1548
 "Maximum image height" => "Hauteur maximale de l'image", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1548
 "The image will be resampled to be within these limits, while retaining aspect ratio." => "L'image sera r\xE9\xE9chantillonn\xE9e pour respecter ces limites, tout en conservant ses proportions.", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1549
 "Other fields" => "Autres champs", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1549
 "List of other fields to receive this image, separated by ##. Does not work well for multi uploads." => "Liste des autres champs devant recevoir cette image, s\xE9par\xE9s par ##. Fonctionne mal avec les t\xE9l\xE9versements multiples.", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1550
 "Upload policy" => "Politique de t\xE9l\xE9versement", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1550
 "new | overwrite | backup<br>This parameter controls what to do if uploaded file alredy exists:<br>new - AA creates new filename (by adding _x postfix) and store it with this new name (default)<br>overwrite - the old file of the same name is overwritten<br>backup - the old file is copied to new (non-existing) file and current file is stored with current name.<br>In all cases the filename is escaped, so any non-word characters will be replaced by an underscore." => "new | overwrite | backup<br>Ce param\xE8tre d\xE9termine ce qui se passe si le fichier t\xE9l\xE9vers\xE9 existe d\xE9j\xE0 :<br>new - AA cr\xE9e un nouveau nom de fichier (en ajoutant le suffixe _x) et l'enregistre sous ce nouveau nom (par d\xE9faut)<br>overwrite - l'ancien fichier du m\xEAme nom est \xE9cras\xE9<br>backup - l'ancien fichier est copi\xE9 vers un nouveau fichier (inexistant) et le fichier actuel est enregistr\xE9 sous son nom actuel.<br>Dans tous les cas, le nom de fichier est \xE9chapp\xE9 : tout caract\xE8re non alphanum\xE9rique sera remplac\xE9 par un tiret bas.", // ai 2026-06
 
-// include/itemfunc.php, row 1509
+// include/itemfunc.php, row 1551
 "Exact dimensions" => "Dimensions exactes", // ai 2026-06
 
-// include/itemfunc.php, row 1509
+// include/itemfunc.php, row 1551
 "If set to 1 the image will be downsized exactly to the specified dimensions (and cropped if needed). Default is 0 or empty: Maintain aspect ratio while resizing the image." => "Si la valeur est 1, l'image sera r\xE9duite exactement aux dimensions sp\xE9cifi\xE9es (et recadr\xE9e si n\xE9cessaire). Par d\xE9faut 0 ou vide : les proportions de l'image sont conserv\xE9es lors du redimensionnement.", // ai 2026-06
 
-// include/itemfunc.php, row 1510
+// include/itemfunc.php, row 1552
 "Filename template" => "Mod\xE8le de nom de fichier", // ai 2026-06
 
-// include/itemfunc.php, row 1510
+// include/itemfunc.php, row 1552
 "Renames file according to template. You can use AA expressions as well as special alias _#name and _#ext or _#full (file name, extension and fullname). The item aliases in AA expressions do not work on INSERT (item does not exist at time of file write). They will work on UPDATE." => "Renomme le fichier selon le mod\xE8le. Vous pouvez utiliser des expressions AA ainsi que les alias sp\xE9ciaux _#name et _#ext ou _#full (nom du fichier, extension et nom complet). Les alias d'item dans les expressions AA ne fonctionnent pas lors d'un INSERT (l'item n'existe pas encore au moment de l'\xE9criture du fichier). Ils fonctionneront lors d'un UPDATE.", // ai 2026-06
 
-// include/itemfunc.php, row 1671
+// include/itemfunc.php, row 1713
 "Password and Change Password" => "Mot de passe et changement de mot de passe", // ai 2026-06
 
-// include/itemfunc.php, row 1675
+// include/itemfunc.php, row 1717
 "Stores value from a \"Password and Change Password\" field type. First proves the new password matches the retyped new password, and if so, encrypts the new password and stores it." => "Enregistre la valeur d'un champ de type \"Mot de passe et changement de mot de passe\". V\xE9rifie d'abord que le nouveau mot de passe correspond au nouveau mot de passe ressaisi et, si c'est le cas, chiffre le nouveau mot de passe et l'enregistre.", // ai 2026-06
 
-// include/itemfunc.php, row 1684
+// include/itemfunc.php, row 1726
 "Copy of password" => "Copie du mot de passe", // ai 2026-06
 
-// include/itemfunc.php, row 1684
+// include/itemfunc.php, row 1726
 "Field_id, where you want to store the copy of the password. Sometimes useful if you want to allow people to get his/her old password. It is strongly recommended to not store it in plaintext and encrypt it. See second parameter." => "Field_id o\xF9 stocker la copie du mot de passe. Parfois utile si vous voulez permettre aux utilisateurs de r\xE9cup\xE9rer leur ancien mot de passe. Il est fortement recommand\xE9 de ne pas le stocker en clair mais de le chiffrer. Voir le second param\xE8tre.", // ai 2026-06
 
-// include/itemfunc.php, row 1685, 1738
+// include/itemfunc.php, row 1727, 1780
 "Encrypt phrase" => "Phrase de chiffrement", // ai 2026-06
 
-// include/itemfunc.php, row 1685
+// include/itemfunc.php, row 1727
 "If you specify the \"Copy of password\" field, it is recommended to encrypt the password in the database. Fill there any string. If you then need the password, you can decrypt it from the field by using the same phrase - {decrypt:{password.......1}:Some Phrase}" => "Si vous sp\xE9cifiez le champ \xAB Copie du mot de passe \xBB, il est recommand\xE9 de chiffrer le mot de passe dans la base de donn\xE9es. Saisissez ici une cha\xEEne quelconque. Si vous avez ensuite besoin du mot de passe, vous pouvez le d\xE9chiffrer depuis le champ en utilisant la m\xEAme phrase - {decrypt:{password.......1}:Some Phrase}", // ai 2026-06
 
-// include/itemfunc.php, row 1725
+// include/itemfunc.php, row 1767
 "2FA Secret" => "Secret 2FA", // ai 2026-06
 
-// include/itemfunc.php, row 1729
+// include/itemfunc.php, row 1771
 "Generates and stores secret for Two-factor authentication, possibly encrypted by password" => "G\xE9n\xE8re et stocke le secret pour l'authentification \xE0 deux facteurs, \xE9ventuellement chiffr\xE9 par mot de passe", // ai 2026-06
 
-// include/itemfunc.php, row 1738
+// include/itemfunc.php, row 1780
 "Password to be applied for encrypting this field value. Could contain AA expressions or aliases (for user item in Reader Management slice)" => "Mot de passe utilis\xE9 pour chiffrer la valeur de ce champ. Peut contenir des expressions ou alias AA (pour l'item utilisateur dans la section Gestion des lecteurs)", // ai 2026-06
 
-// include/itemfunc.php, row 1799
+// include/itemfunc.php, row 1841
 "Wrong password or code" => "Mot de passe ou code incorrect", // ai 2026-11
 
 // include/itemview.php, row 127
@@ -7718,7 +7764,7 @@ return [
 "Jump inside control panel" => "Aller au panneau de contr\xF4le", // ai 2026-10
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1781
+// include/slice.class.php, row 1784
 // src/Central/FindingText.php, row 311
 "Links" => "Liens",
 
@@ -7754,7 +7800,7 @@ return [
 "Feedback" => "Retour d'information", // ai 2026-06
 
 // include/menu_util.php, row 768
-// include/slice.class.php, row 818
+// include/slice.class.php, row 821
 "Reader management" => "gestion des lecteurs",
 
 // include/menu_util.php, row 780
@@ -7993,232 +8039,238 @@ return [
 // include/slice.class.php, row 534
 "Error while loading module settings form:" => "Erreur lors du chargement du formulaire de configuration du module :", // ai 2026-06
 
-// include/slice.class.php, row 730
+// include/slice.class.php, row 731
 "Dictation into text fields set to transcribe through OpenAI" => "",
 
-// include/slice.class.php, row 730
+// include/slice.class.php, row 731, 732
 "API key" => "",
 
-// include/slice.class.php, row 730
+// include/slice.class.php, row 731
 "Create it at platform.openai.com in API keys" => "",
 
-// include/slice.class.php, row 819
+// include/slice.class.php, row 732
+"Reading items aloud into audio files in fields with the Save function Text to speech" => "Lecture \xE0 voix haute des items en fichiers audio dans les champs ayant la fonction d'insertion \xABSynth\xE8se vocale\xBB", // ai 2026-12
+
+// include/slice.class.php, row 732
+"Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Cr\xE9ez-la dans la console Google Cloud : activez l'API Cloud Text-to-Speech pour un projet avec facturation, puis dans APIs & Services - Credentials cr\xE9ez une cl\xE9 API et limitez-la \xE0 cette API", // ai 2026-12
+
+// include/slice.class.php, row 822
 "Code - Pages" => "Code - Pages", // ai 2026-10
 
-// include/slice.class.php, row 820
+// include/slice.class.php, row 823
 "Code - Views / Snippets" => "Code - Vues / Snippets", // ai 2026-06
 
-// include/slice.class.php, row 821
+// include/slice.class.php, row 824
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "Constante", // ai 2026-06
 
-// include/slice.class.php, row 822
+// include/slice.class.php, row 825
 // include/transformation.class.php, row 784
 "Translations" => "Traductions", // ai 2026-06
 
-// include/slice.class.php, row 823
+// include/slice.class.php, row 826
 "Field definitions" => "D\xE9finitions des champs", // ai 2026-06
 
-// include/slice.class.php, row 1107
+// include/slice.class.php, row 1110
 // include/util.php, row 1004
 "Error: Missing Reading Password" => "Erreur: mot de passe de lecture manquant",
 
-// include/slice.class.php, row 1448
+// include/slice.class.php, row 1451
 "Another site of this AA already answers to the address %1." => "Un autre site de cette installation d'AA r\xE9pond d\xE9j\xE0 \xE0 l'adresse %1.", // ai 2026-12
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1647
 "Spot ID" => "ID du spot", // ai 2026-06
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1647
 "You can include this spot code in another spot by using {sitespot:%1}" => "Vous pouvez inclure le code de ce spot dans un autre spot en utilisant {sitespot:%1}", // ai 2026-06
 
-// include/slice.class.php, row 1663
+// include/slice.class.php, row 1666
 "Spot name" => "Nom du spot", // ai 2026-06
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1812
 "Jump inside AA control panel" => "Aller au panneau de contr\xF4le AA", // ai 2026-10
 
-// include/slice.class.php, row 1836
+// include/slice.class.php, row 1839
 "Polls for AA" => "MIse en commun de AA",
 
-// include/slice.class.php, row 1959
+// include/slice.class.php, row 1962
 "Languages for translation" => "Langues de traduction", // ai 2026-06
 
-// include/slice.class.php, row 1959
+// include/slice.class.php, row 1962
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "indiquez les codes des langues dans lesquelles vous voulez traduire le contenu - en minuscules, deux lettres - comme : en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1960
+// include/slice.class.php, row 1963
 "Automatic field creation" => "Cr\xE9ation automatique de champs", // ai 2026-06
 
-// include/slice.class.php, row 1960
+// include/slice.class.php, row 1963
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Si coch\xE9, la section permet d'enregistrer des valeurs dans un champ text....*, m\xEAme si le champ text....* correspondant n'est pas d\xE9fini dans la section. Le champ sera cr\xE9\xE9 en utilisant le champ text............ comme mod\xE8le.", // ai 2026-06
 
-// include/slice.class.php, row 1961
+// include/slice.class.php, row 1964
 "Fields defined by another slice" => "Champs d\xE9finis par une autre section", // ai 2026-06
 
-// include/slice.class.php, row 1961
+// include/slice.class.php, row 1964
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Vous pouvez utiliser une section sp\xE9ciale pour la d\xE9finition de champs suppl\xE9mentaires. Indiquez ici l'ID de la section qui d\xE9finit les champs.<br>Utile pour une section de donn\xE9es qui stocke les valeurs de formulaires cr\xE9\xE9s par les utilisateurs.", // ai 2026-06
 
-// include/slice.class.php, row 1962
+// include/slice.class.php, row 1965
 "Store item history for N days" => "Conserver l'historique des items pendant N jours", // ai 2026-06
 
-// include/slice.class.php, row 1962
+// include/slice.class.php, row 1965
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - ne pas supprimer l'historique (par d\xE9faut)<br>0 - ne pas conserver l'historique des items (ni les \xE9v\xE9nements ITEM_UPD/ITEM_NEW dans le Journal)<br><em>nombre</em> - nombre de jours apr\xE8s lesquels l'historique des items sera supprim\xE9", // ai 2026-06
 
-// include/slice.class.php, row 1963
+// include/slice.class.php, row 1966
 "No pending items" => "Pas d'items en attente", // ai 2026-06
 
-// include/slice.class.php, row 1963
+// include/slice.class.php, row 1966
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - d\xE9sactive compl\xE8tement le dossier \xAB En attente \xBB dans cette section (le champ publish_date se comporte comme un champ normal)<br>{aa-expression} - si \xE9valu\xE9e \xE0 1, d\xE9sactive le contr\xF4le \xAB en attente \xBB (pour view, slice, {ids...}) (utilisez ici une expression {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1964
+// include/slice.class.php, row 1967
 "No expired items" => "Pas d'items expir\xE9s", // ai 2026-06
 
-// include/slice.class.php, row 1964
+// include/slice.class.php, row 1967
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - d\xE9sactive compl\xE8tement le dossier \xAB Expir\xE9s \xBB dans cette section (le champ expiry_date se comporte comme un champ normal)<br>{aa-expression} - si \xE9valu\xE9e \xE0 1, d\xE9sactive le contr\xF4le de la date d'expiration (pour view, slice, {ids...}) (utilisez ici une expression {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2032
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Une URL alternative est l'adresse d'un domaine entier, comme https://www.example.org - celle-ci ne l'est pas : %1", // ai 2026-12
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2052
 "Slice with translations" => "Section avec traductions", // ai 2026-06
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2052
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "la section utilis\xE9e pour les traductions {tr:text...} (la section doit avoir uniquement le champ headline........ marqu\xE9 \xAB Autoriser la traduction \xBB)", // ai 2026-06
 
-// include/slice.class.php, row 2050
+// include/slice.class.php, row 2053
 "Additional aliases" => "Alias suppl\xE9mentaires", // ai 2026-06
 
-// include/slice.class.php, row 2050
+// include/slice.class.php, row 2053
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "S\xE9lectionnez le module site o\xF9 chercher les alias {_:...} suppl\xE9mentaires", // ai 2026-06
 
-// include/slice.class.php, row 2051
+// include/slice.class.php, row 2054
 "sitemap.xml alias" => "Alias pour sitemap.xml", // ai 2026-06
 
-// include/slice.class.php, row 2051
+// include/slice.class.php, row 2054
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Le sitemap.xml sera g\xE9n\xE9r\xE9 \xE0 partir de toutes les sections (dans l'ordre ci-dessus) o\xF9 l'alias indiqu\xE9 (par ex. _#SMAP_URL) existe. L'alias doit g\xE9n\xE9rer l'URL compl\xE8te de l'item dans chaque section. Pour les items priv\xE9s/cach\xE9s, il doit g\xE9n\xE9rer une cha\xEEne vide afin que l'URL ne soit pas affich\xE9e.", // ai 2026-06
 
-// include/slice.class.php, row 2052
+// include/slice.class.php, row 2055
 "Permission alias" => "Alias de permission", // ai 2026-06
 
-// include/slice.class.php, row 2052
+// include/slice.class.php, row 2055
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Vous pouvez d\xE9finir l'alias qui sera v\xE9rifi\xE9 pour tous les {xid} (=pages) affich\xE9s. Si la valeur est le mot \"Valid\", la page sera affich\xE9e. Sinon, le formulaire de connexion (voir ci-dessous) sera affich\xE9. Bien s\xFBr, vous n'\xEAtes pas oblig\xE9 d'utiliser cette fonctionnalit\xE9 et pouvez proc\xE9der \xE0 l'ancienne mani\xE8re - directement dans l'arborescence du sitemodule.", // ai 2026-06
 
-// include/slice.class.php, row 2053
+// include/slice.class.php, row 2056
 "HTML code for \"Login page\"" => "Code HTML pour \"Page de connexion\"", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 434
 "User login databases" => "Bases de donn\xE9es de connexion des utilisateurs", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "premi\xE8re section de Gestion des lecteurs list\xE9e dans \"Uses slices\"", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "toutes les sections de Gestion des lecteurs list\xE9es dans \"Uses slices\"", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + toutes les sections de Gestion des lecteurs dans AA (ancien comportement)", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "L'option recommand\xE9e est la premi\xE8re section de Gestion des lecteurs - seules les personnes de cette section peuvent se connecter aux pages publiques. Si rien n'est s\xE9lectionn\xE9, l'option \"AA + toutes les sections de Gestion des lecteurs\" est utilis\xE9e.", // ai 2026-06
 
-// include/slice.class.php, row 2055
+// include/slice.class.php, row 2058
 "Google analytics tracking id" => "ID de suivi Google Analytics", // ai 2026-06
 
-// include/slice.class.php, row 2055
+// include/slice.class.php, row 2058
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Si vous utilisez {generate:HEAD} et {generate:FOOT} dans le code de votre sitemodule, le code Google Analytics est g\xE9n\xE9r\xE9 avec cet ID de suivi. Le code g\xE9n\xE9r\xE9 pourra changer \xE0 l'avenir si Google modifie son extrait.<br>Pour utiliser la barre de consentement, ajoutez {eucookies} ou {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} dans le site.", // ai 2026-06
 
-// include/slice.class.php, row 2056
+// include/slice.class.php, row 2059
 "Alternate URL" => "URL alternative", // ai 2026-06
 
-// include/slice.class.php, row 2056
+// include/slice.class.php, row 2059
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Autre(s) domaine(s) sur le(s)quel(s) le web doit \xEAtre visible, par exemple https://www.example.org. Une seule adresse par page est meilleure pour le SEO - voir \xAB Rediriger vers l'URL principale \xBB.", // ai 2026-11
 
-// include/slice.class.php, row 2058
+// include/slice.class.php, row 2061
 "Redirect to the main URL" => "Rediriger vers l'URL principale", // ai 2026-11
 
-// include/slice.class.php, row 2058
+// include/slice.class.php, row 2061
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Coch\xE9 - une visite sur une \xAB URL alternative \xBB est redirig\xE9e de fa\xE7on permanente (301) vers la m\xEAme page \xE0 l'URL du site ; chaque page a ainsi une seule adresse. L'URL du site doit \xEAtre saisie avec https:// (ou http://) et doit \xEAtre une adresse que le serveur web ne redirige pas ailleurs - sinon la redirection est sans effet ou tourne en boucle. Les navigateurs m\xE9morisent une redirection 301 : d\xE9cocher ne l'annule donc pas pour les visiteurs qui l'ont d\xE9j\xE0 re\xE7ue. Les envois de formulaires (POST) ne sont pas redirig\xE9s ; la forme www. de l'URL du site est laiss\xE9e au serveur web.", // ai 2026-11
 
-// include/slice.class.php, row 2059
+// include/slice.class.php, row 2062
 "Languages on website" => "Langues du site web", // ai 2026-06
 
-// include/slice.class.php, row 2059
+// include/slice.class.php, row 2062
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Listez toutes les langues pour lesquelles vous voulez utiliser le module site - en, es, cz, ..<br>Veuillez <b>le faire</b>, m\xEAme si vous n'utilisez qu'une seule langue. <br>C'est indispensable si vous voulez appeler le module site de la mani\xE8re la plus r\xE9cente depuis Apache :<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 2060
+// include/slice.class.php, row 2063
 "Allowed {xflag} values" => "Valeurs {xflag} autoris\xE9es", // ai 2026-11
 
-// include/slice.class.php, row 2060
+// include/slice.class.php, row 2063
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Expression r\xE9guli\xE8re \xE0 laquelle la partie {xflag} de l'URL doit correspondre enti\xE8rement (^ et \$ inutiles), sinon la page r\xE9pond 404. {xflag} d\xE9signe les caract\xE8res situ\xE9s juste apr\xE8s la langue et le num\xE9ro de page facultatif {xpage} : /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Elle ne contient jamais de chiffre ni de \xAB - \xBB - ceux-ci la terminent.<br>Les pages sans {xflag} doivent aussi passer - terminez le motif par ? ou ajoutez une alternative vide.<br><b>Vide</b> - toute valeur sans \xAB = \xBB.<br><b>^\$</b> - {xflag} n'est pas utilis\xE9, uniquement les pages sans lui.<br>Exemples :<br>[a-z]? - une lettre, ou rien<br>[tp]? - \xAB t \xBB ou \xAB p \xBB, ou rien<br>(print|pdf)? - l'un des mots indiqu\xE9s, ou rien", // ai 2026-11
 
-// include/slice.class.php, row 2061
+// include/slice.class.php, row 2064
 "Allowed {xcat} values" => "Valeurs {xcat} autoris\xE9es", // ai 2026-11
 
-// include/slice.class.php, row 2061
+// include/slice.class.php, row 2064
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Expression r\xE9guli\xE8re \xE0 laquelle la partie {xcat} de l'URL doit correspondre enti\xE8rement (^ et \$ inutiles), sinon la page r\xE9pond 404. {xcat} d\xE9signe tout ce qui suit le premier \xAB - \xBB dans le premier r\xE9pertoire : /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Elle peut contenir n'importe quoi sauf \xAB / \xBB.<br>Les pages sans {xcat} doivent aussi passer - terminez le motif par ? ou ajoutez une alternative vide.<br><b>Vide</b> - toute valeur sans \xAB = \xBB.<br><b>^\$</b> - {xcat} n'est pas utilis\xE9, uniquement les pages sans lui.<br>Exemples :<br>[a-z0-9-]* - lettres minuscules, chiffres et tirets, ou rien<br>([0-9]+)? - un nombre, ou rien<br>(bioplyn|kompost)? - l'un des mots indiqu\xE9s, ou rien", // ai 2026-11
 
-// include/slice.class.php, row 2062
+// include/slice.class.php, row 2065
 "Check the page path" => "V\xE9rifier le chemin de la page", // ai 2026-11
 
-// include/slice.class.php, row 2062
+// include/slice.class.php, row 2065
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "R\xE9pondre 404 lorsqu'une partie du chemin ({xseo1}, {xseo2}, ...) n'est pas un item publi\xE9 ; ainsi /cz/nonsense/about-us n'affiche pas la page about-us. La r\xE9ponse est 404 m\xEAme si \xAB Page non trouv\xE9e \xBB est r\xE9gl\xE9 sur \xAB Sans importance \xBB.", // ai 2026-11
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "Page not Found (404)" => "Page non trouv\xE9e (404)", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "Do not care" => "Sans importance", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "Send standard 404 page, when {xid} is empty" => "Envoyer la page 404 standard quand {xid} est vide", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "Send code below" => "Envoyer le code ci-dessous", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Si la premi\xE8re option \"Peu importe\" est s\xE9lectionn\xE9e (ancien comportement), vous devez tester vous-m\xEAme les {xid} non remplis dans votre sitemodule", // ai 2026-06
 
-// include/slice.class.php, row 2064
+// include/slice.class.php, row 2067
 "HTML code for \"Page not Found\" (404)" => "Code HTML pour \"Page non trouv\xE9e\" (404)", // ai 2026-06
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2069
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Oui - les vues de toutes les sections utilis\xE9es par ce site ne fonctionnent qu'\xE0 l'int\xE9rieur des pages et d'autres mod\xE8les ({view:...}, {view.php?...}) ; leurs propres adresses (view.php?vid=..., jsview.php?vid=...) n'affichent rien et r\xE9pondent 404. V\xE9rifiez d'abord qu'aucune page ne charge une vue par son adresse (AJAX, chargement diff\xE9r\xE9, inclusion dans une page .shtml) et qu'aucun flux RSS ou autre n'est une vue. Un appel refus\xE9 est list\xE9 dans \xAB V\xE9rification de l'\xE9tat \xBB.", // ai 2026-11
 
-// include/slice.class.php, row 2068
+// include/slice.class.php, row 2071
 "Publish in the app store" => "Publier dans le catalogue d'applications", // ai 2026-10
 
-// include/slice.class.php, row 2068
+// include/slice.class.php, row 2071
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Tout AA pourra alors installer ce site avec les sections et les Alertes qu'il utilise - leurs mod\xE8les, champs et vues, jamais les items. Les groupes de constantes d'autres sections doivent aussi appartenir \xE0 un site publi\xE9.", // ai 2026-10
 
-// include/slice.class.php, row 2069
+// include/slice.class.php, row 2072
 "App description" => "Description de l'application", // ai 2026-10
 
-// include/slice.class.php, row 2069
+// include/slice.class.php, row 2072
 "What the app does, for the list of the app store." => "Ce que fait l'application, pour la liste du catalogue d'applications.", // ai 2026-10
 
-// include/slice.class.php, row 2070
+// include/slice.class.php, row 2073
 "App version" => "Version de l'application", // ai 2026-10
 
-// include/slice.class.php, row 2070
+// include/slice.class.php, row 2073
 "Like 1.2.0." => "Par exemple 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 2072
+// include/slice.class.php, row 2075
 "Published modules" => "Modules publi\xE9s", // ai 2026-10
 
-// include/slice.class.php, row 2081
+// include/slice.class.php, row 2084
 "Page address (URL)" => "Adresse de la page (URL)", // ai 2026-11
 
-// include/slice.class.php, row 2082
+// include/slice.class.php, row 2085
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} est un nombre, {xflag} les lettres qui le suivent, {xcat} tout ce qui suit le premier \xAB - \xBB - tous trois sont facultatifs. {xlang} peut \xEAtre omis si \xAB Langues du site web \xBB est r\xE9gl\xE9.<br>Par exemple /cz2t-bioplyn/zpravy/bioplynka : {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 2108
+// include/slice.class.php, row 2111
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "La version de l'application compte au plus 32 lettres, chiffres et . + - (par ex. 1.2.0), la description au plus %1 caract\xE8res.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8413,17 +8465,17 @@ return [
 // include/stringexpand.php, row 10614
 "An error occurred during password change - please contact: %1." => "Une erreur s'est produite lors du changement de mot de passe - veuillez contacter : %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11777, 11800
+// include/stringexpand.php, row 11798, 11821
 "Are you sure you want to permanently DELETE this record?" => "Souhaitez-vous vraiment supprimer de fa\xE7on permanente cet enregistrement", // ai 2026-10
 
-// include/stringexpand.php, row 11783, 11786, 11806, 11809
+// include/stringexpand.php, row 11804, 11807, 11827, 11830
 // src/Widget/RimWidget.php, row 270
 "edit" => "Modifier",
 
-// include/stringexpand.php, row 11789, 11812
+// include/stringexpand.php, row 11810, 11833
 "back" => "retour", // ai 2026-06
 
-// include/stringexpand.php, row 11792, 11815
+// include/stringexpand.php, row 11813, 11836
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "d\xE9posez les fichiers ici ou cliquez pour t\xE9l\xE9verser", // ai 2026-06
 
@@ -10671,6 +10723,7 @@ return [
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailConfig.php, row 615
 // src/Import/MappingEditor.php, row 592, 922
+// src/Optimize/CheckTtsRuns.php, row 106, 117, 153
 "Key" => "Cl\xE9", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -11514,6 +11567,7 @@ return [
 // src/Import/DetailPage.php, row 1650
 // src/Import/MappingEditor.php, row 751, 1061
 // src/Optimize/CentralTokenColumn.php, row 67
+// src/Optimize/CheckTtsFields.php, row 105
 // src/Optimize/ViewListingColumns.php, row 81
 "Column" => "Colonne", // ai 2026-11
 
@@ -13226,13 +13280,13 @@ return [
 // src/Later/ComputedfieldsUpdater.php, row 118
 "Planned %1 chunks with %2 items" => "%1 lots planifi\xE9s avec %2 items", // ai 2026-06
 
-// src/Later/Toexecute.php, row 368
+// src/Later/Toexecute.php, row 374
 "task is no longer in the queue" => "la t\xE2che n'est plus dans la file", // ai 2026-10
 
-// src/Later/Toexecute.php, row 372
+// src/Later/Toexecute.php, row 378
 "skipped - the task changed meanwhile (reload the list)" => "ignor\xE9e - la t\xE2che a chang\xE9 entre-temps (rechargez la liste)", // ai 2026-10
 
-// src/Later/Toexecute.php, row 497
+// src/Later/Toexecute.php, row 503
 "the task failed with %1" => "la t\xE2che a \xE9chou\xE9 avec %1", // ai 2026-10
 
 // src/Mailbulk/Gate.php, row 91
@@ -14024,6 +14078,7 @@ return [
 "The column %1 holds %2 bytes, the template %3" => "La colonne %1 contient %2 octets, le mod\xE8le %3", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 55
+// src/Optimize/FieldInsertFuncColumn.php, row 49
 "OK - the column %1 is long enough" => "OK - la colonne %1 est assez longue", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 62
@@ -15408,6 +15463,8 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 55
 // src/Optimize/CheckMailbulkStats.php, row 88
 // src/Optimize/CheckNightly.php, row 87
+// src/Optimize/CheckTtsFields.php, row 98
+// src/Optimize/CheckTtsRuns.php, row 126
 "%1: nothing found" => "%1 : rien trouv\xE9", // ai 2026-10
 
 // src/Optimize/CheckIsdsRuns.php, row 51
@@ -16392,6 +16449,105 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 135
 "No proxy outside AA_TRUSTED_PROXIES sent requests in the last 30 days" => "Aucun proxy hors AA_TRUSTED_PROXIES n'a envoy\xE9 de requ\xEAtes au cours des 30 derniers jours", // ai 2026-10
 
+// src/Optimize/CheckTtsFields.php, row 27
+"Fields read aloud" => "Champs lus \xE0 voix haute", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 32
+"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Liste les champs ayant la fonction d'insertion \xABSynth\xE8se vocale\xBB qui ne peuvent pas fonctionner : sans cl\xE9 du service, avec un r\xE9pertoire de t\xE9l\xE9versement non accessible en \xE9criture, montr\xE9s dans le formulaire de modification, ou avec des param\xE8tres que la base de donn\xE9es coupe \xE0 255 caract\xE8res.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 104
+"The parameters of the Save function of a field are cut at 255 characters" => "Les param\xE8tres de la fonction d'insertion d'un champ sont coup\xE9s \xE0 255 caract\xE8res", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 106
+"A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "Une expression de texte plus longue serait coup\xE9e et la version raccourcie serait utilis\xE9e. Lancez \xABR\xE9parer\xBB de \xAB%1\xBB sur la page \xABOptimiser\xBB, ou la mise \xE0 jour de la base de donn\xE9es, avant que les champs ne re\xE7oivent des param\xE8tres plus longs.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 111
+"%1 fields read aloud have no key of the text to speech service" => "Champs lus \xE0 voix haute sans cl\xE9 du service de synth\xE8se vocale : %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 111
+"Nothing is read aloud. Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website, or ask the administrator of the server for one." => "Rien n'est lu \xE0 voix haute. Saisissez la cl\xE9 de Google Text-to-Speech sur la page \xABCl\xE9s\xBB de la section ou de son site web, ou demandez-en une \xE0 l'administrateur du serveur.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 112
+"%1 fields read aloud have a stored key that does not open" => "Champs lus \xE0 voix haute dont la cl\xE9 enregistr\xE9e ne s'ouvre pas : %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 112
+"Nothing is read aloud. Enter the key again on the page Keys of services; State Check of the keys of services says more." => "Rien n'est lu \xE0 voix haute. Saisissez de nouveau la cl\xE9 sur la page \xABCl\xE9s\xBB ; la V\xE9rification de l'\xE9tat des cl\xE9s des services en dit plus.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 113
+"%1 fields read aloud can not store the audio in the upload directory of their slice" => "Champs lus \xE0 voix haute qui ne peuvent pas enregistrer l'audio dans le r\xE9pertoire de t\xE9l\xE9versement de leur section : %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 113
+"Let the web server write to the upload directory of the slice, or ask the administrator of the server." => "Autorisez le serveur web \xE0 \xE9crire dans le r\xE9pertoire de t\xE9l\xE9versement de la section, ou adressez-vous \xE0 l'administrateur du serveur.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 114
+"%1 fields read aloud are shown in the edit form" => "Champs lus \xE0 voix haute montr\xE9s dans le formulaire de modification : %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 114
+"Saving the item from the form sends the field empty, so the address of the audio is lost till the next conversion. Hide the field in the edit form (Fields of the slice, column Show)." => "L'enregistrement de l'item depuis le formulaire envoie le champ vide : l'adresse de l'audio est perdue jusqu'\xE0 la conversion suivante. Masquez le champ dans le formulaire de modification (\xABChamps\xBB de la section, colonne \xABMontrer\xBB).", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 128
+"%1 fields read aloud, all of them can work" => "Champs lus \xE0 voix haute : %1, tous peuvent fonctionner", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 25
+"Reading aloud" => "Lecture \xE0 voix haute", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 30
+"Warns about items whose text was not turned into audio in the last day, keys of the text to speech service over their monthly limit of characters and conversions the task queue has not run for over a day." => "Signale les items dont le texte n'a pas \xE9t\xE9 converti en audio au cours du dernier jour, les cl\xE9s du service de synth\xE8se vocale ayant d\xE9pass\xE9 leur limite mensuelle de caract\xE8res et les conversions que la file des t\xE2ches n'a pas ex\xE9cut\xE9es depuis plus d'un jour.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 104
+"The key %1 has reached its monthly limit of characters: items wait for the next month" => "La cl\xE9 %1 a atteint sa limite mensuelle de caract\xE8res : les items attendent le mois suivant", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 106, 117
+"Characters this month" => "Caract\xE8res ce mois", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 107
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Les items des champs sans voix de secours re\xE7oivent leur audio le mois suivant. Pour l'avoir plus t\xF4t, donnez au champ une voix de secours ou une limite plus \xE9lev\xE9e dans les param\xE8tres de sa fonction d'insertion, ou une cl\xE9 propre.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 115
+"The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "La cl\xE9 %1 a atteint sa limite mensuelle de caract\xE8res : les items sont lus par la voix de secours", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 118
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "L'audio est produit par la voix de secours jusqu'\xE0 la fin du mois. Si ce n'est pas souhait\xE9, augmentez la limite dans les param\xE8tres de la fonction d'insertion du champ.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 161
+"%1 times in the last day an item was not read aloud: %2" => "Items non lus \xE0 voix haute au cours du dernier jour (%1 fois) : %2", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 178
+"no key of the service" => "pas de cl\xE9 du service", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 178
+"Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website. State Check of the fields read aloud names the fields without one. The items get their audio when they are saved again." => "Saisissez la cl\xE9 de Google Text-to-Speech sur la page \xABCl\xE9s\xBB de la section ou de son site web. La V\xE9rification de l'\xE9tat des champs lus \xE0 voix haute nomme les champs qui n'en ont pas. Les items re\xE7oivent leur audio lorsqu'ils sont de nouveau enregistr\xE9s.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 179
+"the service did not read the text" => "le service n'a pas lu le texte", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 179
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Un service occup\xE9 est sollicit\xE9 de nouveau dans les heures qui suivent ; une cl\xE9 refus\xE9e ou une voix inconnue du service ne l'est pas. V\xE9rifiez la voix dans les param\xE8tres de la fonction d'insertion du champ et la cl\xE9 sur la page \xABCl\xE9s\xBB ; le journal de la file des t\xE2ches indique ce que le service a r\xE9pondu. Les items re\xE7oivent leur audio lorsqu'ils sont de nouveau enregistr\xE9s.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 180
+"the audio file can not be stored" => "le fichier audio ne peut pas \xEAtre enregistr\xE9", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 180
+"Let the web server write to the upload directory of the slice, and check that the disk is not full. The items get their audio when they are saved again." => "Autorisez le serveur web \xE0 \xE9crire dans le r\xE9pertoire de t\xE9l\xE9versement de la section et v\xE9rifiez que le disque n'est pas plein. Les items re\xE7oivent leur audio lorsqu'ils sont de nouveau enregistr\xE9s.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 181
+"the address of the audio can not be stored in the field" => "l'adresse de l'audio ne peut pas \xEAtre enregistr\xE9e dans le champ", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 181
+"The task queue log says more. Check that the field still exists and the item can be stored." => "Le journal de la file des t\xE2ches en dit plus. V\xE9rifiez que le champ existe toujours et que l'item peut \xEAtre enregistr\xE9.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 182
+"The task queue log says more." => "Le journal de la file des t\xE2ches en dit plus.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 197
+"Due" => "Pr\xE9vu", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 202
+"%1 items wait for reading aloud for over a day" => "Items en attente de lecture \xE0 voix haute depuis plus d'un jour : %1", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 206
+"The task queue does not run them. Check that cron runs the task queue and that the queue does not stop on another task." => "La file des t\xE2ches ne les ex\xE9cute pas. V\xE9rifiez que cron lance la file des t\xE2ches et que la file ne s'arr\xEAte pas sur une autre t\xE2che.", // ai 2026-12
+
 // src/Optimize/CheckUniversalAnalytics.php, row 23
 "Old Google Analytics (Universal Analytics)" => "Ancien Google Analytics (Universal Analytics)", // ai 2026-10
 
@@ -16935,6 +17091,15 @@ return [
 
 // src/Optimize/FieldDuplicates.php, row 85
 "Field %2 in slice %1 fixed" => "Champ %2 de la section %1 corrig\xE9", // ai 2026-06
+
+// src/Optimize/FieldInsertFuncColumn.php, row 19
+"Column for the Save function of fields" => "Colonne de la fonction d'insertion des champs", // ai 2026-12
+
+// src/Optimize/FieldInsertFuncColumn.php, row 24
+"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "Change la colonne field.input_insert_func en colonne de texte, afin que les param\xE8tres de la fonction d'insertion d'un champ ne soient pas coup\xE9s \xE0 255 caract\xE8res. Rien d'autre ne change.", // ai 2026-12
+
+// src/Optimize/FieldInsertFuncColumn.php, row 46
+"The column %1 is %2, the template %3" => "La colonne %1 est de type %2, le mod\xE8le : %3", // ai 2026-12
 
 // src/Optimize/FixContentColumn.php, row 23
 "Set right content column for field" => "D\xE9finir la bonne colonne de contenu pour le champ", // ai 2026-06

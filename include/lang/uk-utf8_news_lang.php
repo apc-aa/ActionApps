@@ -342,7 +342,7 @@ return [
 "never" => "ніколи", // ai 2026-06
 
 // admin/aa_cron.php, row 100
-// include/field.class.php, row 795
+// include/field.class.php, row 797
 // src/Util/Adminlink.php, row 31
 "disabled" => "вимкнено", // ai 2026-06
 
@@ -581,6 +581,7 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 73
 // src/Optimize/CheckSessionidUse.php, row 105
 // src/Optimize/CheckTrustedProxies.php, row 109
+// src/Optimize/CheckTtsRuns.php, row 108, 119, 166
 // src/Optimize/CheckUploadRefusals.php, row 106
 // src/Optimize/CheckUserAliasFunctionLog.php, row 75
 // src/Optimize/CheckViewDirectRefusals.php, row 102
@@ -947,6 +948,7 @@ return [
 // src/Isds/Registry/Page.php, row 510
 // src/Optimize/CheckAlertitemRefusals.php, row 89, 100
 // src/Optimize/CheckMailbulkRuns.php, row 91
+// src/Optimize/CheckTtsRuns.php, row 154, 195
 "Item" => "Стаття", // ai 2026-06
 
 // admin/aafinder.php, row 136
@@ -973,6 +975,7 @@ return [
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 87
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 82
 // src/Optimize/CheckRelatedSlices.php, row 76
+// src/Optimize/CheckTtsFields.php, row 120
 // src/Optimize/CheckUploadRefusals.php, row 91
 // src/Optimize/CheckUserAliasFunctionLog.php, row 85
 // src/Optimize/CheckUserAliasFunctions.php, row 87
@@ -1193,7 +1196,7 @@ return [
 // admin/se_showif.php, row 124
 // admin/search_replace.php, row 198
 // admin/sliceexp_text.php, row 365
-// include/field.class.php, row 1478, 1482
+// include/field.class.php, row 1480, 1484
 // include/form.class.php, row 211
 // include/searchlib.php, row 511
 // src/Import/DetailPage.php, row 2086
@@ -1204,6 +1207,8 @@ return [
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
 // src/Optimize/CheckRequiredSettings.php, row 69
+// src/Optimize/CheckTtsFields.php, row 121
+// src/Optimize/CheckTtsRuns.php, row 155, 196
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
@@ -1337,7 +1342,7 @@ return [
 // admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
 // admin/um_uedit.php, row 284
-// include/field.class.php, row 777
+// include/field.class.php, row 779
 // include/filedit.php, row 113
 // include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
@@ -1361,7 +1366,7 @@ return [
 // admin/um_passkeys.php, row 158
 // admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
-// include/field.class.php, row 781
+// include/field.class.php, row 783
 // include/formutil.php, row 1841, 1978
 // include/menu_util.php, row 66
 // include/profile.php, row 70
@@ -1517,7 +1522,7 @@ return [
 
 // admin/itemedit.php, row 326
 // include/date.php, row 189
-// include/field.class.php, row 1478
+// include/field.class.php, row 1480
 // include/validate.php, row 54, 58
 "Error in" => "Помилка в", // ai 2026-06
 
@@ -1849,7 +1854,7 @@ return [
 // admin/se_fields.php, row 382
 // include/constants.php, row 454
 // include/constedit.php, row 82
-// include/field.class.php, row 1482
+// include/field.class.php, row 1484
 // src/Optimize/AbstractOptimize.php, row 180
 "Priority" => "Пріоритет", // ai 2026-06
 
@@ -1992,7 +1997,7 @@ return [
 
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
-// include/itemfunc.php, row 668, 777, 806
+// include/itemfunc.php, row 668, 777, 806, 1494
 // include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
@@ -2493,6 +2498,7 @@ return [
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckImports.php, row 300
 // src/Optimize/CheckQueue.php, row 88, 98
+// src/Optimize/CheckTtsRuns.php, row 152
 "Time" => "Час", // ai 2026-06
 
 // admin/se_history.php, row 160
@@ -2564,7 +2570,7 @@ return [
 "Function" => "Функція", // ai 2026-06
 
 // admin/se_inputform.php, row 258
-// include/field.class.php, row 1514
+// include/field.class.php, row 1516
 "You can relate only to a slice where you may edit all items" => "Зв’язок можна встановити лише з рубрикою, у якій Ви можете редагувати всі статті", // ai 2026-11
 
 // admin/se_inputform.php, row 307
@@ -2582,7 +2588,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 561
-// include/slice.class.php, row 1654
+// include/slice.class.php, row 1657
 "Show History" => "Показати історію", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -3324,7 +3330,7 @@ return [
 "Values, one per line" => "Значення, по одному на рядок", // ai 2026-11
 
 // admin/se_showif.php, row 156
-// include/field.class.php, row 825
+// include/field.class.php, row 827
 "Display condition" => "Умова відображення", // ai 2026-11
 
 // admin/se_showif.php, row 168
@@ -3566,6 +3572,7 @@ return [
 "Settings" => "Налаштування", // ai 2026-06
 
 // admin/se_view.php, row 595
+// include/itemfunc.php, row 1496
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Умова", // ai 2026-06
@@ -3576,7 +3583,7 @@ return [
 
 // admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2062, 2066, 2068
+// include/slice.class.php, row 2065, 2069, 2071
 // include/stringexpand.php, row 1892
 // src/Import/DetailConfig.php, row 859
 "No" => "Ні", // ai 2026-06
@@ -3633,7 +3640,7 @@ return [
 "Are you sure you want to delete selected view?" => "Ви впевнені, що хочете видалити вибраний вигляд?", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2069
 "Views only inside pages" => "Вигляди лише всередині сторінок", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3665,7 +3672,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 833
-// include/slice.class.php, row 817
+// include/slice.class.php, row 820
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Статті", // ai 2026-06
 
@@ -4453,6 +4460,7 @@ return [
 
 // admin/um_uedit.php, row 342
 // src/Isds/Registry/Page.php, row 555, 653
+// src/Optimize/CheckTtsRuns.php, row 215
 // src/Optimize/MissCacheRouting.php, row 98, 129
 "none" => "немає", // ai 2026-10
 
@@ -4640,7 +4648,7 @@ return [
 // central/installapp.php, row 1358
 // include/menu.php, row 236
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1744
+// include/slice.class.php, row 1747
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4811,7 +4819,7 @@ return [
 "slices and Alerts" => "рубрики та сповіщення", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1375
+// include/slice.class.php, row 1378
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -5130,7 +5138,7 @@ return [
 "keep the value of the app" => "залишити значення застосунку", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2062, 2066, 2068
+// include/slice.class.php, row 2065, 2069, 2071
 // include/stringexpand.php, row 1892
 "Yes" => "Так", // ai 2026-06
 
@@ -5595,6 +5603,7 @@ return [
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
 // src/Optimize/CheckQueuedClassMissing.php, row 72
+// src/Optimize/CheckTtsRuns.php, row 207
 "Task Manager" => "Менеджер завдань", // ai 2026-06
 
 // central/synchronize3.php, row 114
@@ -6112,93 +6121,93 @@ return [
 // include/feeding.php, row 525
 "Remote node" => "Віддалений вузол", // ai 2026-06
 
-// include/field.class.php, row 232
+// include/field.class.php, row 234
 "unique value - it is checked before it is trimmed, so a duplicate could slip through" => "унікальне значення – перевіряється до обрізання пробілів, тож дублікат може проскочити", // ai 2026-10
 
-// include/field.class.php, row 237
+// include/field.class.php, row 239
 "code - its indentation and the last new line are kept on purpose" => "код – його відступи й останній перехід на новий рядок зберігаються навмисно", // ai 2026-10
 
-// include/field.class.php, row 241
+// include/field.class.php, row 243
 "multi-line text - its new lines at the start or end may be relied on" => "багаторядковий текст — шаблони можуть покладатися на його нові рядки на початку чи в кінці", // ai 2026-11
 
-// include/field.class.php, row 248
+// include/field.class.php, row 250
 "stores the text of the selected items" => "зберігає текст вибраних пунктів", // ai 2026-10
 
-// include/field.class.php, row 254
+// include/field.class.php, row 256
 "constants of a group" => "константи групи", // ai 2026-10
 
-// include/field.class.php, row 261
+// include/field.class.php, row 263
 "the constant \"%1\" has spaces or new lines around - trim the constants first" => "константа «%1» має довкола пробіли або переходи на новий рядок – спершу обріжте константи", // ai 2026-10
 
-// include/field.class.php, row 790
+// include/field.class.php, row 792
 "Move to another field" => "Перемістити в інше поле", // ai 2026-06
 
-// include/field.class.php, row 817
+// include/field.class.php, row 819
 "always" => "завжди", // ai 2026-11
 
-// include/field.class.php, row 822
+// include/field.class.php, row 824
 "(missing condition)" => "(умова відсутня)", // ai 2026-11
 
-// include/field.class.php, row 826
+// include/field.class.php, row 828
 "Edit the condition" => "Редагувати умову", // ai 2026-11
 
-// include/field.class.php, row 1229
+// include/field.class.php, row 1231
 // include/itemview.php, row 143
 "number of found items" => "кількість знайдених статей", // ai 2026-06
 
-// include/field.class.php, row 1230
+// include/field.class.php, row 1232
 "index of item within whole listing (begins with 0)" => "порядок статті в усьому списку (нумерація з 0)", // ai 2026-06
 
-// include/field.class.php, row 1231
+// include/field.class.php, row 1233
 "index of item within a page (it begins from 0 on each page listed by pagescroller)" => "порядок статті на сторінці (на кожній сторінці, виведеній pagescroller-ом, починається з 0)", // ai 2026-06
 
-// include/field.class.php, row 1232
+// include/field.class.php, row 1234
 "index of a group on page (it begins from 0 on each page)" => "індекс групи на сторінці (на кожній сторінці починається з 0)", // ai 2026-06
 
-// include/field.class.php, row 1233
+// include/field.class.php, row 1235
 "index of item within a group on page (it begins from 0 on each group)" => "індекс статті в групі на сторінці (у кожній групі починається з 0)", // ai 2026-06
 
-// include/field.class.php, row 1234
+// include/field.class.php, row 1236
 "alias for Item ID" => "аліас для ID статті", // ai 2026-06
 
-// include/field.class.php, row 1235
+// include/field.class.php, row 1237
 "alias for Short Item ID" => "аліас для скороченого ID статті", // ai 2026-06
 
-// include/field.class.php, row 1243, 1244
+// include/field.class.php, row 1245, 1246
 "alias used on admin page index.php for itemedit url" => "аліас, що використовується на адмін-сторінці index.php для URL itemedit", // ai 2026-06
 
-// include/field.class.php, row 1245
+// include/field.class.php, row 1247
 "Alias used on admin page index.php for edit discussion url" => "Аліас, що використовується на адмін-сторінці index.php для URL редагування обговорення", // ai 2026-06
 
-// include/field.class.php, row 1246
+// include/field.class.php, row 1248
 "Title of Slice for RSS" => "Назва рубрики для RSS", // ai 2026-06
 
-// include/field.class.php, row 1247
+// include/field.class.php, row 1249
 "Link to the Slice for RSS" => "Посилання на рубрику для RSS", // ai 2026-06
 
-// include/field.class.php, row 1248
+// include/field.class.php, row 1250
 "Short description (owner and name) of slice for RSS" => "Короткий опис (власник і назва) рубрики для RSS", // ai 2026-06
 
-// include/field.class.php, row 1249
+// include/field.class.php, row 1251
 "Date RSS information is generated, in RSS date format" => "Дата генерації RSS-інформації у форматі дати RSS", // ai 2026-06
 
-// include/field.class.php, row 1250
+// include/field.class.php, row 1252
 "Slice name" => "Назва рубрики", // ai 2026-06
 
-// include/field.class.php, row 1252
+// include/field.class.php, row 1254
 "Current MLX language" => "Поточна мова MLX", // ai 2026-06
 
-// include/field.class.php, row 1253
+// include/field.class.php, row 1255
 "HTML markup direction tag (e.g. DIR=RTL)" => "HTML-тег напрямку розмітки (напр. DIR=RTL)", // ai 2026-06
 
-// include/field.class.php, row 1336, 1633
+// include/field.class.php, row 1338, 1635
 // src/Util/Searchfields.php, row 199
 "-- any text field --" => "-- будь-яке текстове поле --", // ai 2026-06
 
-// include/field.class.php, row 1445
+// include/field.class.php, row 1447
 " (this)" => " (це)", // ai 2026-06
 
-// include/field.class.php, row 1508, 1527, 1541
+// include/field.class.php, row 1510, 1529, 1543
 "Can't copy field" => "Не вдалося скопіювати поле", // ai 2026-10
 
 // include/filedit.php, row 82
@@ -6438,7 +6447,7 @@ return [
 "Offer" => "Пропоновані", // ai 2026-06
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11780, 11803
+// include/stringexpand.php, row 11801, 11824
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -6922,79 +6931,116 @@ return [
 // include/itemfunc.php, row 1365
 "A new item gets the highest number of this field in the slice + 1 (1 for the first item). Items in all bins count, trash included, so a number is never given twice. Any value the new item brings (a copy of another item, an import, a restored slice backup) is replaced. An existing item keeps its number when the field comes empty and when a feed updates it. Needs InnoDB tables - with MyISAM two inserts at the same moment may get the same number." => "Нова стаття отримує найбільший номер цього поля в рубриці + 1 (1 для першої статті). Враховуються статті в усіх розділах, включно з Кошиком, тож жоден номер не видається двічі. Будь-яке значення, яке нова стаття приносить (копія іншої статті, імпорт, відновлена резервна копія рубрики), замінюється. Наявна стаття зберігає свій номер, коли поле надходить порожнім і коли її оновлює передавання. Потрібні таблиці InnoDB – з MyISAM дві вставки в той самий момент можуть отримати однаковий номер.", // ai 2026-10
 
-// include/itemfunc.php, row 1491
-"File = uploaded file" => "Файл = завантажений файл", // ai 2026-06
+// include/itemfunc.php, row 1481
+"Text to speech" => "Перетворення тексту на мовлення", // ai 2026-12
+
+// include/itemfunc.php, row 1485
+"A synthetic voice reads the item aloud: a few minutes after the item is saved, the field gets the address of an MP3 file made by Google Text-to-Speech. Do not show the field in the item edit form - the empty value the form sends would delete the address. The key of the service is entered in Keys of services of the slice, or set for the website or the server." => "Синтетичний голос читає статтю вголос: за кілька хвилин після збереження статті поле отримає адресу файлу MP3, створеного Google Text-to-Speech. Не показуйте поле у формі редагування статті — порожнє значення, яке надсилає форма, видалило б адресу. Ключ сервісу вводиться на сторінці «Ключі сервісів» рубрики або задається для сайту чи сервера.", // ai 2026-12
+
+// include/itemfunc.php, row 1494
+"Expression over the item giving the text to read. An introductory sentence (like \"Read by a synthetic voice.\") and replacements for better pronunciation are written here too. HTML tags and addresses of links are left out of the reading." => "Вираз над статтею, що дає текст для читання. Сюди ж пишуть вступне речення (наприклад, «Читає синтетичний голос.») і заміни для кращої вимови. HTML-теги та адреси посилань не читаються.", // ai 2026-12
 
 // include/itemfunc.php, row 1495
+// src/Optimize/CheckTtsRuns.php, row 117
+"Voice" => "Голос", // ai 2026-12
+
+// include/itemfunc.php, row 1495
+"Name of the Google Text-to-Speech voice. The name gives the language too." => "Назва голосу Google Text-to-Speech. Назва визначає й мову.", // ai 2026-12
+
+// include/itemfunc.php, row 1496
+"Expression over the item: an empty result or 0 means the item is not read aloud (paid or agency articles, for example). Empty = every item is read. It is evaluated when the conversion runs, not when the item is saved." => "Вираз над статтею: порожній результат або 0 означає, що стаття вголос не читається (наприклад, платні чи агентські статті). Порожньо = читається кожна стаття. Обчислюється під час перетворення, а не під час збереження статті.", // ai 2026-12
+
+// include/itemfunc.php, row 1497
+"Delay" => "Затримка", // ai 2026-12
+
+// include/itemfunc.php, row 1497
+"Seconds from saving the item to the conversion, so that a few edits in a row are converted once. Default 600, at most 86400." => "Секунди від збереження статті до перетворення, щоб кілька змін поспіль було перетворено один раз. Типово 600, щонайбільше 86400.", // ai 2026-12
+
+// include/itemfunc.php, row 1498
+"Monthly limit of characters" => "Місячний ліміт символів", // ai 2026-12
+
+// include/itemfunc.php, row 1498
+"The voice above reads while the key has read fewer characters in this calendar month. All characters read with the key in this AA database count - by any voice and any field that uses the key; the key of the server (config.php) is counted in each database apart. Over the limit the fallback voice reads; without it the conversion waits for the next month. Default 1000000." => "Голос, указаний вище, читає, доки ключ цього календарного місяця прочитав менше символів. Враховуються всі символи, прочитані з цим ключем у цій базі даних AA, — будь-яким голосом і будь-яким полем, що використовує ключ; ключ сервера (config.php) рахується в кожній базі даних окремо. Понад ліміт читає запасний голос; без нього перетворення чекає наступного місяця. Типово 1000000.", // ai 2026-12
+
+// include/itemfunc.php, row 1499
+"Fallback voice" => "Запасний голос", // ai 2026-12
+
+// include/itemfunc.php, row 1499
+"Voice used over the monthly limit, usually a cheaper one. Empty = no conversion over the limit." => "Голос, що використовується понад місячний ліміт, зазвичай дешевший. Порожньо = понад ліміт перетворення не виконується.", // ai 2026-12
+
+// include/itemfunc.php, row 1533
+"File = uploaded file" => "Файл = завантажений файл", // ai 2026-06
+
+// include/itemfunc.php, row 1537
 "Stores the uploaded file and a link to it, parameters only apply if type is image/something." => "Зберігає завантажений файл і посилання на нього; параметри застосовуються, лише якщо тип image/something.", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1546
 "Mime types accepted" => "Дозволені mime типи", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1546
 "Only files of matching mime types will be accepted" => "Прийматимуться лише файли відповідних mime типів", // ai 2026-06
 
-// include/itemfunc.php, row 1505
+// include/itemfunc.php, row 1547
 "Maximum image width" => "Максимальна ширина зображення", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1548
 "Maximum image height" => "Максимальна висота зображення", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1548
 "The image will be resampled to be within these limits, while retaining aspect ratio." => "Зображення буде передискретизовано так, щоб вкластися в ці межі, зі збереженням співвідношення сторін.", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1549
 "Other fields" => "Інші поля", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1549
 "List of other fields to receive this image, separated by ##. Does not work well for multi uploads." => "Список інших полів, які отримають це зображення, розділених ##. Погано працює для множинних завантажень.", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1550
 "Upload policy" => "Спосіб завантаження", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1550
 "new | overwrite | backup<br>This parameter controls what to do if uploaded file alredy exists:<br>new - AA creates new filename (by adding _x postfix) and store it with this new name (default)<br>overwrite - the old file of the same name is overwritten<br>backup - the old file is copied to new (non-existing) file and current file is stored with current name.<br>In all cases the filename is escaped, so any non-word characters will be replaced by an underscore." => "new | overwrite | backup<br>Цей параметр визначає, що робити, якщо завантажуваний файл уже існує:<br>new - AA створює нову назву файлу (додаючи суфікс _x) і зберігає його під цією новою назвою (за замовчуванням)<br>overwrite - старий файл з тією самою назвою перезаписується<br>backup - старий файл копіюється в новий (неіснуючий) файл, а поточний файл зберігається під поточною назвою.<br>У всіх випадках назва файлу екранується, тож усі несловесні символи буде замінено на підкреслення.", // ai 2026-06
 
-// include/itemfunc.php, row 1509
+// include/itemfunc.php, row 1551
 "Exact dimensions" => "Точні розміри", // ai 2026-06
 
-// include/itemfunc.php, row 1509
+// include/itemfunc.php, row 1551
 "If set to 1 the image will be downsized exactly to the specified dimensions (and cropped if needed). Default is 0 or empty: Maintain aspect ratio while resizing the image." => "Якщо встановлено 1, зображення буде зменшено точно до вказаних розмірів (і за потреби обрізано). За замовчуванням 0 або порожнє: зберігати співвідношення сторін під час зміни розміру зображення.", // ai 2026-06
 
-// include/itemfunc.php, row 1510
+// include/itemfunc.php, row 1552
 "Filename template" => "Шаблон назви файлу", // ai 2026-06
 
-// include/itemfunc.php, row 1510
+// include/itemfunc.php, row 1552
 "Renames file according to template. You can use AA expressions as well as special alias _#name and _#ext or _#full (file name, extension and fullname). The item aliases in AA expressions do not work on INSERT (item does not exist at time of file write). They will work on UPDATE." => "Перейменовує файл згідно з шаблоном. Можна використовувати вирази AA, а також спеціальні аліаси _#name і _#ext або _#full (назва файлу, розширення та повна назва). Аліаси статті у виразах AA не працюють при INSERT (статті ще не існує в момент запису файлу). При UPDATE працюватимуть.", // ai 2026-06
 
-// include/itemfunc.php, row 1671
+// include/itemfunc.php, row 1713
 "Password and Change Password" => "Пароль і зміна пароля", // ai 2026-06
 
-// include/itemfunc.php, row 1675
+// include/itemfunc.php, row 1717
 "Stores value from a \"Password and Change Password\" field type. First proves the new password matches the retyped new password, and if so, encrypts the new password and stores it." => "Зберігає значення з поля типу \"Пароль і зміна пароля\". Спочатку перевіряє, чи новий пароль збігається з повторно введеним новим паролем, і якщо так, шифрує новий пароль і зберігає його.", // ai 2026-06
 
-// include/itemfunc.php, row 1684
+// include/itemfunc.php, row 1726
 "Copy of password" => "Копія пароля", // ai 2026-06
 
-// include/itemfunc.php, row 1684
+// include/itemfunc.php, row 1726
 "Field_id, where you want to store the copy of the password. Sometimes useful if you want to allow people to get his/her old password. It is strongly recommended to not store it in plaintext and encrypt it. See second parameter." => "Field_id, куди ви хочете зберегти копію пароля. Іноді корисно, якщо ви хочете дозволити людям отримати їхній старий пароль. Наполегливо рекомендуємо не зберігати його у відкритому вигляді, а зашифрувати. Див. другий параметр.", // ai 2026-06
 
-// include/itemfunc.php, row 1685, 1738
+// include/itemfunc.php, row 1727, 1780
 "Encrypt phrase" => "Фраза для шифрування", // ai 2026-06
 
-// include/itemfunc.php, row 1685
+// include/itemfunc.php, row 1727
 "If you specify the \"Copy of password\" field, it is recommended to encrypt the password in the database. Fill there any string. If you then need the password, you can decrypt it from the field by using the same phrase - {decrypt:{password.......1}:Some Phrase}" => "Якщо ви вказуєте поле \"Копія пароля\", рекомендуємо зашифрувати пароль у базі даних. Впишіть сюди будь-який рядок. Якщо потім вам знадобиться пароль, ви зможете розшифрувати його з поля за допомогою тієї самої фрази - {decrypt:{password.......1}:Some Phrase}", // ai 2026-06
 
-// include/itemfunc.php, row 1725
+// include/itemfunc.php, row 1767
 "2FA Secret" => "Секрет 2FA", // ai 2026-06
 
-// include/itemfunc.php, row 1729
+// include/itemfunc.php, row 1771
 "Generates and stores secret for Two-factor authentication, possibly encrypted by password" => "Генерує та зберігає секрет для двофакторної автентифікації, можливо зашифрований паролем", // ai 2026-06
 
-// include/itemfunc.php, row 1738
+// include/itemfunc.php, row 1780
 "Password to be applied for encrypting this field value. Could contain AA expressions or aliases (for user item in Reader Management slice)" => "Пароль, який буде застосовано для шифрування значення цього поля. Може містити вирази AA або аліаси (для статті користувача в рубриці Управління читачами)", // ai 2026-06
 
-// include/itemfunc.php, row 1799
+// include/itemfunc.php, row 1841
 "Wrong password or code" => "Неправильний пароль або код", // ai 2026-11
 
 // include/itemview.php, row 127
@@ -7525,7 +7571,7 @@ return [
 "Jump inside control panel" => "Перехід у панелі керування", // ai 2026-06
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1781
+// include/slice.class.php, row 1784
 // src/Central/FindingText.php, row 311
 "Links" => "Посилання", // ai 2026-06
 
@@ -7561,7 +7607,7 @@ return [
 "Feedback" => "Відгук", // ai 2026-06
 
 // include/menu_util.php, row 768
-// include/slice.class.php, row 818
+// include/slice.class.php, row 821
 "Reader management" => "Керування читачами", // ai 2026-06
 
 // include/menu_util.php, row 780
@@ -7800,232 +7846,238 @@ return [
 // include/slice.class.php, row 534
 "Error while loading module settings form:" => "Помилка під час завантаження форми налаштувань модуля:", // ai 2026-06
 
-// include/slice.class.php, row 730
+// include/slice.class.php, row 731
 "Dictation into text fields set to transcribe through OpenAI" => "",
 
-// include/slice.class.php, row 730
+// include/slice.class.php, row 731, 732
 "API key" => "",
 
-// include/slice.class.php, row 730
+// include/slice.class.php, row 731
 "Create it at platform.openai.com in API keys" => "",
 
-// include/slice.class.php, row 819
+// include/slice.class.php, row 732
+"Reading items aloud into audio files in fields with the Save function Text to speech" => "Читання статей уголос в аудіофайли в полях із функцією вставлення «Перетворення тексту на мовлення»", // ai 2026-12
+
+// include/slice.class.php, row 732
+"Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Створіть його в консолі Google Cloud: увімкніть Cloud Text-to-Speech API для проєкту з налаштованою оплатою, потім в APIs & Services - Credentials створіть ключ API та обмежте його цим API", // ai 2026-12
+
+// include/slice.class.php, row 822
 "Code - Pages" => "Код - Сторінки", // ai 2026-06
 
-// include/slice.class.php, row 820
+// include/slice.class.php, row 823
 "Code - Views / Snippets" => "Код - Вигляди / Сніпети", // ai 2026-06
 
-// include/slice.class.php, row 821
+// include/slice.class.php, row 824
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "Константа", // ai 2026-06
 
-// include/slice.class.php, row 822
+// include/slice.class.php, row 825
 // include/transformation.class.php, row 784
 "Translations" => "Переклади", // ai 2026-06
 
-// include/slice.class.php, row 823
+// include/slice.class.php, row 826
 "Field definitions" => "Визначення полів", // ai 2026-06
 
-// include/slice.class.php, row 1107
+// include/slice.class.php, row 1110
 // include/util.php, row 1004
 "Error: Missing Reading Password" => "Помилка: відсутній пароль для читання", // ai 2026-06
 
-// include/slice.class.php, row 1448
+// include/slice.class.php, row 1451
 "Another site of this AA already answers to the address %1." => "За адресою %1 уже відповідає інший сайт цієї AA.", // ai 2026-12
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1647
 "Spot ID" => "ID споту", // ai 2026-06
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1647
 "You can include this spot code in another spot by using {sitespot:%1}" => "Код цього споту можна вставити в інший спот за допомогою {sitespot:%1}", // ai 2026-06
 
-// include/slice.class.php, row 1663
+// include/slice.class.php, row 1666
 "Spot name" => "Назва споту", // ai 2026-06
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1812
 "Jump inside AA control panel" => "Перехід усередині панелі керування AA", // ai 2026-06
 
-// include/slice.class.php, row 1836
+// include/slice.class.php, row 1839
 "Polls for AA" => "Опитування для AA", // ai 2026-06
 
-// include/slice.class.php, row 1959
+// include/slice.class.php, row 1962
 "Languages for translation" => "Мови для перекладу", // ai 2026-06
 
-// include/slice.class.php, row 1959
+// include/slice.class.php, row 1962
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "вкажіть коди мов, якими ви хочете перекладати вміст - малими літерами, дві літери - наприклад: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1960
+// include/slice.class.php, row 1963
 "Automatic field creation" => "Автоматичне створення полів", // ai 2026-06
 
-// include/slice.class.php, row 1960
+// include/slice.class.php, row 1963
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Якщо позначено, рубрика дозволяє зберігати значення в поле text....*, навіть якщо відповідне text....* не визначене в рубриці. Поле буде створене з використанням поля text............ як шаблону.", // ai 2026-06
 
-// include/slice.class.php, row 1961
+// include/slice.class.php, row 1964
 "Fields defined by another slice" => "Поля, визначені іншою рубрикою", // ai 2026-06
 
-// include/slice.class.php, row 1961
+// include/slice.class.php, row 1964
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Для визначення додаткових полів можна використати спеціальну рубрику. Сюди впишіть ID рубрики, яка визначає поля.<br>Можна використати для рубрики даних, яка зберігає значення створених користувачами форм.", // ai 2026-06
 
-// include/slice.class.php, row 1962
+// include/slice.class.php, row 1965
 "Store item history for N days" => "Зберігати історію статей N днів", // ai 2026-06
 
-// include/slice.class.php, row 1962
+// include/slice.class.php, row 1965
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - не видаляти журнал історії (за замовчуванням)<br>0 - не зберігати історію статей (ані подій ITEM_UPD/ITEM_NEW у Журналі)<br><em>число</em> - кількість днів, після яких історію статей буде видалено", // ai 2026-06
 
-// include/slice.class.php, row 1963
+// include/slice.class.php, row 1966
 "No pending items" => "Без підготовлюваних статей", // ai 2026-06
 
-// include/slice.class.php, row 1963
+// include/slice.class.php, row 1966
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - повністю вимкнути резерв підготовлюваних у цій рубриці (поле publish_date працює як звичайне)<br>{aa-expression} - якщо обчислюється як 1, вимикає перевірку підготовлюваних (для вигляду, рубрики, {ids...}) (використайте тут вирази {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1964
+// include/slice.class.php, row 1967
 "No expired items" => "Без застарілих статей", // ai 2026-06
 
-// include/slice.class.php, row 1964
+// include/slice.class.php, row 1967
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - повністю вимкнути резерв застарілих у цій рубриці (поле expiry_date працює як звичайне)<br>{aa-expression} - якщо обчислюється як 1, вимикає перевірку дати застарівання (для вигляду, рубрики, {ids...}) (використайте тут вирази {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2032
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Альтернативний URL — це адреса цілого домену, наприклад https://www.example.org; ця адреса такою не є: %1", // ai 2026-12
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2052
 "Slice with translations" => "Рубрика з перекладами", // ai 2026-06
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2052
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "рубрика, що використовується для перекладів {tr:text...} (рубрика повинна мати лише поле headline........ з налаштуванням 'Allow translation')", // ai 2026-06
 
-// include/slice.class.php, row 2050
+// include/slice.class.php, row 2053
 "Additional aliases" => "Додаткові аліаси", // ai 2026-06
 
-// include/slice.class.php, row 2050
+// include/slice.class.php, row 2053
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Виберіть sitemodule, у якому треба шукати додаткові аліаси {_:...}", // ai 2026-06
 
-// include/slice.class.php, row 2051
+// include/slice.class.php, row 2054
 "sitemap.xml alias" => "Аліас для sitemap.xml", // ai 2026-06
 
-// include/slice.class.php, row 2051
+// include/slice.class.php, row 2054
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Файл sitemap.xml буде згенеровано з усіх рубрик (у порядку вище), у яких існує вказаний аліас (наприклад _#SMAP_URL). Аліас має генерувати повний URL статті в кожній рубриці. Для приватних/прихованих статей він має генерувати порожній рядок, щоб URL не показувався.", // ai 2026-06
 
-// include/slice.class.php, row 2052
+// include/slice.class.php, row 2055
 "Permission alias" => "Аліас для прав", // ai 2026-06
 
-// include/slice.class.php, row 2052
+// include/slice.class.php, row 2055
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Ви можете визначити аліас, який буде перевірятися для всіх показуваних {xid} (=сторінок). Якщо значенням буде слово \"Valid\", сторінка буде показана. Інакше буде показано форму входу (див. нижче). Звичайно, ви не зобов'язані використовувати цю функцію і можете зробити це старим способом - прямо в дереві sitemodule.", // ai 2026-06
 
-// include/slice.class.php, row 2053
+// include/slice.class.php, row 2056
 "HTML code for \"Login page\"" => "HTML код для \"Сторінки входу\"", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 434
 "User login databases" => "Бази даних для входу користувачів", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "перша рубрика Керування читачами, наведена в Використовує рубрики", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "усі рубрики Керування читачами, наведені в Використовує рубрики", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + усі рубрики Керування читачами в AA (стара поведінка)", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Рекомендованою опцією є перша рубрика Керування читачами - тоді на публічні сторінки можуть входити лише люди з цієї рубрики. Якщо не вибрано, використовується опція \"AA + усі рубрики Керування читачами\".", // ai 2026-06
 
-// include/slice.class.php, row 2055
+// include/slice.class.php, row 2058
 "Google analytics tracking id" => "Ідентифікатор відстеження Google Analytics", // ai 2026-06
 
-// include/slice.class.php, row 2055
+// include/slice.class.php, row 2058
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Якщо у коді sitemodule ви використовуєте {generate:HEAD} і {generate:FOOT}, то код Google Analytics генерується з цим ідентифікатором відстеження. Згенерований код може в майбутньому змінитися, коли Google змінить свій сніпет.<br>Щоб використати панель згоди користувача, додайте на сторінку {eucookies} або {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top}.", // ai 2026-06
 
-// include/slice.class.php, row 2056
+// include/slice.class.php, row 2059
 "Alternate URL" => "Альтернативний URL", // ai 2026-06
 
-// include/slice.class.php, row 2056
+// include/slice.class.php, row 2059
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Інші домени, на яких має бути видно сайт, напр. https://www.example.org. Одна адреса кожної сторінки краща для SEO — див. «Переспрямовувати на основний URL».", // ai 2026-11
 
-// include/slice.class.php, row 2058
+// include/slice.class.php, row 2061
 "Redirect to the main URL" => "Переспрямовувати на основний URL", // ai 2026-11
 
-// include/slice.class.php, row 2058
+// include/slice.class.php, row 2061
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Позначено — відвідування адреси, указаної в «Альтернативний URL», постійно переспрямовується (301) на ту саму сторінку за URL сайту, тож кожна сторінка має одну адресу. URL сайту треба вказати з https:// (або http://), і це має бути адреса, з якої вебсервер нікуди не переспрямовує, — інакше переспрямування нічого не робить або зациклюється. Браузери запам’ятовують 301, тож зняття позначки не скасовує його для відвідувачів, які його вже отримали. Надсилання форм (POST) не переспрямовується; форму URL сайту з www. залишено на розсуд вебсервера.", // ai 2026-11
 
-// include/slice.class.php, row 2059
+// include/slice.class.php, row 2062
 "Languages on website" => "Мови на вебсайті", // ai 2026-06
 
-// include/slice.class.php, row 2059
+// include/slice.class.php, row 2062
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Перелічіть усі мови, для яких ви хочете використовувати sitemodule - en, es, cz, ..<br>Будь ласка, <b>зробіть це</b>, навіть якщо ви використовуєте 1 мову. <br>Це конче потрібно, якщо ви хочете викликати sitemodule новішим способом з Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 2060
+// include/slice.class.php, row 2063
 "Allowed {xflag} values" => "Дозволені значення {xflag}", // ai 2026-11
 
-// include/slice.class.php, row 2060
+// include/slice.class.php, row 2063
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Регулярний вираз, якому має повністю відповідати частина URL {xflag} (^ чи \$ не потрібні), інакше сторінка відповість 404. {xflag} — це символи одразу після мови та необов’язкового номера сторінки {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Вона ніколи не містить цифри чи «-» — вони її завершують.<br>Пройти мають і сторінки без {xflag} — завершіть шаблон знаком ? або додайте порожню альтернативу.<br><b>Порожньо</b> — будь-яке значення без «=».<br><b>^\$</b> — {xflag} не використовується, лише сторінки без неї.<br>Приклади:<br>[a-z]? — одна літера або нічого<br>[tp]? — «t» або «p», або нічого<br>(print|pdf)? — одне з перелічених слів або нічого", // ai 2026-11
 
-// include/slice.class.php, row 2061
+// include/slice.class.php, row 2064
 "Allowed {xcat} values" => "Дозволені значення {xcat}", // ai 2026-11
 
-// include/slice.class.php, row 2061
+// include/slice.class.php, row 2064
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Регулярний вираз, якому має повністю відповідати частина URL {xcat} (^ чи \$ не потрібні), інакше сторінка відповість 404. {xcat} — це все після першого «-» у першому каталозі: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Може містити будь-що, крім «/».<br>Пройти мають і сторінки без {xcat} — завершіть шаблон знаком ? або додайте порожню альтернативу.<br><b>Порожньо</b> — будь-яке значення без «=».<br><b>^\$</b> — {xcat} не використовується, лише сторінки без неї.<br>Приклади:<br>[a-z0-9-]* — малі літери, цифри й дефіси або нічого<br>([0-9]+)? — число або нічого<br>(bioplyn|kompost)? — одне з перелічених слів або нічого", // ai 2026-11
 
-// include/slice.class.php, row 2062
+// include/slice.class.php, row 2065
 "Check the page path" => "Перевіряти шлях сторінки", // ai 2026-11
 
-// include/slice.class.php, row 2062
+// include/slice.class.php, row 2065
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Відповідати 404, якщо якась частина шляху ({xseo1}, {xseo2}, ...) не є опублікованою статтею, тож /cz/nonsense/about-us не покаже сторінку about-us. Відповідає 404 і тоді, коли для «Page not Found» встановлено «Не зважати».", // ai 2026-11
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "Page not Found (404)" => "Сторінку не знайдено (404)", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "Do not care" => "Не зважати", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "Send standard 404 page, when {xid} is empty" => "Надсилати стандартну сторінку 404, коли {xid} порожній", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "Send code below" => "Надсилати код нижче", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Якщо вибрано першу опцію \"Не зважати\" (стара поведінка), ви маєте самостійно перевіряти незаповнений {xid} у своєму sitemodule", // ai 2026-06
 
-// include/slice.class.php, row 2064
+// include/slice.class.php, row 2067
 "HTML code for \"Page not Found\" (404)" => "HTML код для \"Сторінку не знайдено\" (404)", // ai 2026-06
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2069
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Так — вигляди всіх рубрик, які використовує цей сайт, працюють лише всередині сторінок та інших шаблонів ({view:...}, {view.php?...}); їхні власні адреси (view.php?vid=..., jsview.php?vid=...) нічого не показують і відповідають 404. Спершу перевірте, що жодна сторінка не завантажує вигляд за його адресою (AJAX, ліниве завантаження, включення в сторінку .shtml) і що жоден RSS чи інший канал не є виглядом. Відхилений виклик наведено на сторінці «Перевірка стану».", // ai 2026-11
 
-// include/slice.class.php, row 2068
+// include/slice.class.php, row 2071
 "Publish in the app store" => "Опублікувати в каталозі застосунків", // ai 2026-10
 
-// include/slice.class.php, row 2068
+// include/slice.class.php, row 2071
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Будь-яке AA зможе тоді встановити цей сайт разом з рубриками та Сповіщеннями, які він використовує, – їхні шаблони, поля й вигляди, ніколи статті. Групи констант інших рубрик також мають належати до опублікованого сайту.", // ai 2026-10
 
-// include/slice.class.php, row 2069
+// include/slice.class.php, row 2072
 "App description" => "Опис застосунку", // ai 2026-10
 
-// include/slice.class.php, row 2069
+// include/slice.class.php, row 2072
 "What the app does, for the list of the app store." => "Що застосунок робить – для переліку в каталозі застосунків.", // ai 2026-10
 
-// include/slice.class.php, row 2070
+// include/slice.class.php, row 2073
 "App version" => "Версія застосунку", // ai 2026-10
 
-// include/slice.class.php, row 2070
+// include/slice.class.php, row 2073
 "Like 1.2.0." => "Наприклад 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 2072
+// include/slice.class.php, row 2075
 "Published modules" => "Опубліковані модулі", // ai 2026-10
 
-// include/slice.class.php, row 2081
+// include/slice.class.php, row 2084
 "Page address (URL)" => "Адреса сторінки (URL)", // ai 2026-11
 
-// include/slice.class.php, row 2082
+// include/slice.class.php, row 2085
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} — число, {xflag} — літери після нього, {xcat} — усе після першого «-»; усі три необов’язкові. {xlang} можна пропустити, якщо задано «Мови на вебсайті».<br>Наприклад, /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 2108
+// include/slice.class.php, row 2111
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Версія застосунку – щонайбільше 32 літери, цифри та знаки . + - (наприклад 1.2.0), опис – щонайбільше %1 символів.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8220,17 +8272,17 @@ return [
 // include/stringexpand.php, row 10614
 "An error occurred during password change - please contact: %1." => "Під час зміни пароля сталася помилка — зверніться до: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11777, 11800
+// include/stringexpand.php, row 11798, 11821
 "Are you sure you want to permanently DELETE this record?" => "Ви справді хочете назавжди ВИДАЛИТИ цей запис?", // ai 2026-06
 
-// include/stringexpand.php, row 11783, 11786, 11806, 11809
+// include/stringexpand.php, row 11804, 11807, 11827, 11830
 // src/Widget/RimWidget.php, row 270
 "edit" => "редагувати", // ai 2026-06
 
-// include/stringexpand.php, row 11789, 11812
+// include/stringexpand.php, row 11810, 11833
 "back" => "назад", // ai 2026-06
 
-// include/stringexpand.php, row 11792, 11815
+// include/stringexpand.php, row 11813, 11836
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "перетягніть файли сюди або клацніть, щоб завантажити", // ai 2026-06
 
@@ -10478,6 +10530,7 @@ return [
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailConfig.php, row 615
 // src/Import/MappingEditor.php, row 592, 922
+// src/Optimize/CheckTtsRuns.php, row 106, 117, 153
 "Key" => "Ключ", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -11321,6 +11374,7 @@ return [
 // src/Import/DetailPage.php, row 1650
 // src/Import/MappingEditor.php, row 751, 1061
 // src/Optimize/CentralTokenColumn.php, row 67
+// src/Optimize/CheckTtsFields.php, row 105
 // src/Optimize/ViewListingColumns.php, row 81
 "Column" => "Стовпець", // ai 2026-11
 
@@ -13033,13 +13087,13 @@ return [
 // src/Later/ComputedfieldsUpdater.php, row 118
 "Planned %1 chunks with %2 items" => "Заплановано %1 партій з %2 статтями", // ai 2026-06
 
-// src/Later/Toexecute.php, row 368
+// src/Later/Toexecute.php, row 374
 "task is no longer in the queue" => "завдання вже немає в черзі", // ai 2026-10
 
-// src/Later/Toexecute.php, row 372
+// src/Later/Toexecute.php, row 378
 "skipped - the task changed meanwhile (reload the list)" => "пропущено - завдання тим часом змінилося (оновіть список)", // ai 2026-10
 
-// src/Later/Toexecute.php, row 497
+// src/Later/Toexecute.php, row 503
 "the task failed with %1" => "завдання не вдалося, виняток %1", // ai 2026-10
 
 // src/Mailbulk/Gate.php, row 91
@@ -13831,6 +13885,7 @@ return [
 "The column %1 holds %2 bytes, the template %3" => "Стовпець %1 має байтів: %2, шаблон: %3", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 55
+// src/Optimize/FieldInsertFuncColumn.php, row 49
 "OK - the column %1 is long enough" => "OK – стовпець %1 достатньо довгий", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 62
@@ -15215,6 +15270,8 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 55
 // src/Optimize/CheckMailbulkStats.php, row 88
 // src/Optimize/CheckNightly.php, row 87
+// src/Optimize/CheckTtsFields.php, row 98
+// src/Optimize/CheckTtsRuns.php, row 126
 "%1: nothing found" => "%1: нічого не знайдено", // ai 2026-10
 
 // src/Optimize/CheckIsdsRuns.php, row 51
@@ -16199,6 +16256,105 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 135
 "No proxy outside AA_TRUSTED_PROXIES sent requests in the last 30 days" => "За останні 30 днів жоден проксі поза AA_TRUSTED_PROXIES не надсилав запитів", // ai 2026-10
 
+// src/Optimize/CheckTtsFields.php, row 27
+"Fields read aloud" => "Поля, що читаються вголос", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 32
+"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Перелічує поля з функцією вставлення «Перетворення тексту на мовлення», які не можуть працювати: без ключа сервісу, з каталогом завантажених файлів, до якого не можна записувати, показані у формі редагування або з параметрами, які база даних обрізає до 255 символів.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 104
+"The parameters of the Save function of a field are cut at 255 characters" => "Параметри функції вставлення поля обрізаються до 255 символів", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 106
+"A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "Довший текстовий вираз було б обрізано й використано скорочений. Запустіть «Виправити» для «%1» на сторінці «Оптимізувати» або оновлення бази даних, перш ніж поля отримають довші параметри.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 111
+"%1 fields read aloud have no key of the text to speech service" => "Полів, що читаються вголос, без ключа сервісу синтезу мовлення: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 111
+"Nothing is read aloud. Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website, or ask the administrator of the server for one." => "Нічого не читається вголос. Введіть ключ Google Text-to-Speech на сторінці «Ключі сервісів» рубрики чи її сайту або попросіть ключ в адміністратора сервера.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 112
+"%1 fields read aloud have a stored key that does not open" => "Полів, що читаються вголос, зі збереженим ключем, який не відкривається: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 112
+"Nothing is read aloud. Enter the key again on the page Keys of services; State Check of the keys of services says more." => "Нічого не читається вголос. Введіть ключ знову на сторінці «Ключі сервісів»; більше покаже «Перевірка стану» ключів сервісів.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 113
+"%1 fields read aloud can not store the audio in the upload directory of their slice" => "Полів, що читаються вголос і не можуть зберегти аудіо в каталог завантажених файлів своєї рубрики: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 113
+"Let the web server write to the upload directory of the slice, or ask the administrator of the server." => "Дозвольте вебсерверу записувати до каталогу завантажених файлів рубрики або зверніться до адміністратора сервера.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 114
+"%1 fields read aloud are shown in the edit form" => "Полів, що читаються вголос і показані у формі редагування: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 114
+"Saving the item from the form sends the field empty, so the address of the audio is lost till the next conversion. Hide the field in the edit form (Fields of the slice, column Show)." => "Збереження статті з форми надсилає поле порожнім, тож адреса аудіо втрачається до наступного перетворення. Приховайте поле у формі редагування (Поля рубрики, стовпець «Показати»).", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 128
+"%1 fields read aloud, all of them can work" => "Полів, що читаються вголос: %1, усі можуть працювати", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 25
+"Reading aloud" => "Читання вголос", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 30
+"Warns about items whose text was not turned into audio in the last day, keys of the text to speech service over their monthly limit of characters and conversions the task queue has not run for over a day." => "Попереджає про статті, текст яких за останню добу не перетворено на аудіо, про ключі сервісу синтезу мовлення понад їхній місячний ліміт символів і про перетворення, які черга завдань не виконала понад добу.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 104
+"The key %1 has reached its monthly limit of characters: items wait for the next month" => "Ключ %1 досяг місячного ліміту символів: статті чекають наступного місяця", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 106, 117
+"Characters this month" => "Символів цього місяця", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 107
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Статті полів без запасного голосу отримають аудіо наступного місяця. Щоб раніше, задайте полю запасний голос або вищий ліміт у параметрах його функції вставлення чи власний ключ.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 115
+"The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "Ключ %1 досяг місячного ліміту символів: статті читає запасний голос", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 118
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "До кінця місяця аудіо створює запасний голос. Якщо це небажано, підвищте ліміт у параметрах функції вставлення поля.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 161
+"%1 times in the last day an item was not read aloud: %2" => "Статтю не прочитано вголос за останню добу (разів: %1): %2", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 178
+"no key of the service" => "немає ключа сервісу", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 178
+"Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website. State Check of the fields read aloud names the fields without one. The items get their audio when they are saved again." => "Введіть ключ Google Text-to-Speech на сторінці «Ключі сервісів» рубрики чи її сайту. Перевірка стану полів, що читаються вголос, назве поля без ключа. Статті отримають аудіо, коли їх буде збережено знову.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 179
+"the service did not read the text" => "сервіс не прочитав текст", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 179
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "До зайнятого сервісу звертаються знову протягом кількох годин; при відхиленому ключі чи голосі, якого сервіс не знає, — ні. Перевірте голос у параметрах функції вставлення поля та ключ на сторінці «Ключі сервісів»; журнал черги завдань покаже, що відповів сервіс. Статті отримають аудіо, коли їх буде збережено знову.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 180
+"the audio file can not be stored" => "аудіофайл не вдається зберегти", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 180
+"Let the web server write to the upload directory of the slice, and check that the disk is not full. The items get their audio when they are saved again." => "Дозвольте вебсерверу записувати до каталогу завантажених файлів рубрики та перевірте, чи не заповнений диск. Статті отримають аудіо, коли їх буде збережено знову.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 181
+"the address of the audio can not be stored in the field" => "адресу аудіо не вдається зберегти в полі", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 181
+"The task queue log says more. Check that the field still exists and the item can be stored." => "Більше покаже журнал черги завдань. Перевірте, чи поле ще існує і чи статтю можна зберегти.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 182
+"The task queue log says more." => "Більше покаже журнал черги завдань.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 197
+"Due" => "Заплановано", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 202
+"%1 items wait for reading aloud for over a day" => "Статей, що понад добу чекають на читання вголос: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 206
+"The task queue does not run them. Check that cron runs the task queue and that the queue does not stop on another task." => "Черга завдань їх не виконує. Перевірте, чи cron запускає чергу завдань і чи черга не зупиняється на іншому завданні.", // ai 2026-12
+
 // src/Optimize/CheckUniversalAnalytics.php, row 23
 "Old Google Analytics (Universal Analytics)" => "Старий Google Analytics (Universal Analytics)", // ai 2026-10
 
@@ -16742,6 +16898,15 @@ return [
 
 // src/Optimize/FieldDuplicates.php, row 85
 "Field %2 in slice %1 fixed" => "Поле %2 в рубриці %1 виправлено", // ai 2026-06
+
+// src/Optimize/FieldInsertFuncColumn.php, row 19
+"Column for the Save function of fields" => "Стовпець для функції вставлення полів", // ai 2026-12
+
+// src/Optimize/FieldInsertFuncColumn.php, row 24
+"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "Змінює стовпець field.input_insert_func на текстовий, щоб параметри функції вставлення поля не обрізалися до 255 символів. Більше нічого не змінюється.", // ai 2026-12
+
+// src/Optimize/FieldInsertFuncColumn.php, row 46
+"The column %1 is %2, the template %3" => "Стовпець %1 має тип %2, шаблон — %3", // ai 2026-12
 
 // src/Optimize/FixContentColumn.php, row 23
 "Set right content column for field" => "Встановити правильний стовпець вмісту для поля", // ai 2026-06

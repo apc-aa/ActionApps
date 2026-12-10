@@ -423,7 +423,7 @@ return [
 "never" => "nikdy", // ai 2026-06
 
 // admin/aa_cron.php, row 100
-// include/field.class.php, row 795
+// include/field.class.php, row 797
 // src/Util/Adminlink.php, row 31
 "disabled" => "vypnut\xE9", // ai 2026-06
 
@@ -662,6 +662,7 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 73
 // src/Optimize/CheckSessionidUse.php, row 105
 // src/Optimize/CheckTrustedProxies.php, row 109
+// src/Optimize/CheckTtsRuns.php, row 108, 119, 166
 // src/Optimize/CheckUploadRefusals.php, row 106
 // src/Optimize/CheckUserAliasFunctionLog.php, row 75
 // src/Optimize/CheckViewDirectRefusals.php, row 102
@@ -1028,6 +1029,7 @@ return [
 // src/Isds/Registry/Page.php, row 510
 // src/Optimize/CheckAlertitemRefusals.php, row 89, 100
 // src/Optimize/CheckMailbulkRuns.php, row 91
+// src/Optimize/CheckTtsRuns.php, row 154, 195
 "Item" => "Cl\xE1nok", // ai 2026-06
 
 // admin/aafinder.php, row 136
@@ -1054,6 +1056,7 @@ return [
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 87
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 82
 // src/Optimize/CheckRelatedSlices.php, row 76
+// src/Optimize/CheckTtsFields.php, row 120
 // src/Optimize/CheckUploadRefusals.php, row 91
 // src/Optimize/CheckUserAliasFunctionLog.php, row 85
 // src/Optimize/CheckUserAliasFunctions.php, row 87
@@ -1274,7 +1277,7 @@ return [
 // admin/se_showif.php, row 124
 // admin/search_replace.php, row 198
 // admin/sliceexp_text.php, row 365
-// include/field.class.php, row 1478, 1482
+// include/field.class.php, row 1480, 1484
 // include/form.class.php, row 211
 // include/searchlib.php, row 511
 // src/Import/DetailPage.php, row 2086
@@ -1285,6 +1288,8 @@ return [
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
 // src/Optimize/CheckRequiredSettings.php, row 69
+// src/Optimize/CheckTtsFields.php, row 121
+// src/Optimize/CheckTtsRuns.php, row 155, 196
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
@@ -1418,7 +1423,7 @@ return [
 // admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
 // admin/um_uedit.php, row 284
-// include/field.class.php, row 777
+// include/field.class.php, row 779
 // include/filedit.php, row 113
 // include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
@@ -1442,7 +1447,7 @@ return [
 // admin/um_passkeys.php, row 158
 // admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
-// include/field.class.php, row 781
+// include/field.class.php, row 783
 // include/formutil.php, row 1841, 1978
 // include/menu_util.php, row 66
 // include/profile.php, row 70
@@ -1598,7 +1603,7 @@ return [
 
 // admin/itemedit.php, row 326
 // include/date.php, row 189
-// include/field.class.php, row 1478
+// include/field.class.php, row 1480
 // include/validate.php, row 54, 58
 "Error in" => "Chyba v",
 
@@ -1929,7 +1934,7 @@ return [
 // admin/se_fields.php, row 382
 // include/constants.php, row 454
 // include/constedit.php, row 82
-// include/field.class.php, row 1482
+// include/field.class.php, row 1484
 // src/Optimize/AbstractOptimize.php, row 180
 "Priority" => "Priorita",
 
@@ -2072,7 +2077,7 @@ return [
 
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
-// include/itemfunc.php, row 668, 777, 806
+// include/itemfunc.php, row 668, 777, 806, 1494
 // include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
@@ -2573,6 +2578,7 @@ return [
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckImports.php, row 300
 // src/Optimize/CheckQueue.php, row 88, 98
+// src/Optimize/CheckTtsRuns.php, row 152
 "Time" => "\xC8as", // ai 2026-06
 
 // admin/se_history.php, row 160
@@ -2644,7 +2650,7 @@ return [
 "Function" => "Funkcia",
 
 // admin/se_inputform.php, row 258
-// include/field.class.php, row 1514
+// include/field.class.php, row 1516
 "You can relate only to a slice where you may edit all items" => "V\xE4zbu je mo\x9En\xE9 nastavi\x9D len na modul, v ktorom smiete upravova\x9D v\x9Aetky spr\xE1vy", // ai 2026-11
 
 // admin/se_inputform.php, row 307
@@ -2662,7 +2668,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 561
-// include/slice.class.php, row 1654
+// include/slice.class.php, row 1657
 "Show History" => "Zobrazi\x9D hist\xF3riu", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -3404,7 +3410,7 @@ return [
 "Values, one per line" => "Hodnoty, ka\x9Ed\xE1 na samostatnom riadku", // ai 2026-11
 
 // admin/se_showif.php, row 156
-// include/field.class.php, row 825
+// include/field.class.php, row 827
 "Display condition" => "Podmienka zobrazenia", // ai 2026-11
 
 // admin/se_showif.php, row 168
@@ -3646,6 +3652,7 @@ return [
 "Settings" => "Nastavenia", // ai 2026-06
 
 // admin/se_view.php, row 595
+// include/itemfunc.php, row 1496
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Podmienka", // ai 2026-06
@@ -3656,7 +3663,7 @@ return [
 
 // admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2062, 2066, 2068
+// include/slice.class.php, row 2065, 2069, 2071
 // include/stringexpand.php, row 1892
 // src/Import/DetailConfig.php, row 859
 "No" => "Nie", // ai 2026-06
@@ -3713,7 +3720,7 @@ return [
 "Are you sure you want to delete selected view?" => "Naozaj chcete vymaza\x9D vybran\xFD poh\xBEad?", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2069
 "Views only inside pages" => "Poh\xBEady len v r\xE1mci str\xE1nok", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3745,7 +3752,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 833
-// include/slice.class.php, row 817
+// include/slice.class.php, row 820
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Spr\xE1vy", // ai 2026-06
 
@@ -4533,6 +4540,7 @@ return [
 
 // admin/um_uedit.php, row 342
 // src/Isds/Registry/Page.php, row 555, 653
+// src/Optimize/CheckTtsRuns.php, row 215
 // src/Optimize/MissCacheRouting.php, row 98, 129
 "none" => "\x9Eiadna", // ai 2026-10
 
@@ -4720,7 +4728,7 @@ return [
 // central/installapp.php, row 1358
 // include/menu.php, row 236
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1744
+// include/slice.class.php, row 1747
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4891,7 +4899,7 @@ return [
 "slices and Alerts" => "moduly a Zasielanie", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1375
+// include/slice.class.php, row 1378
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -5210,7 +5218,7 @@ return [
 "keep the value of the app" => "ponecha\x9D hodnotu aplik\xE1cie", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2062, 2066, 2068
+// include/slice.class.php, row 2065, 2069, 2071
 // include/stringexpand.php, row 1892
 "Yes" => "\xC1no", // ai 2026-06
 
@@ -5675,6 +5683,7 @@ return [
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
 // src/Optimize/CheckQueuedClassMissing.php, row 72
+// src/Optimize/CheckTtsRuns.php, row 207
 "Task Manager" => "Spr\xE1vca \xFAloh", // ai 2026-06
 
 // central/synchronize3.php, row 114
@@ -6192,93 +6201,93 @@ return [
 // include/feeding.php, row 525
 "Remote node" => "Vzdialen\xFD uzol", // ai 2026-06
 
-// include/field.class.php, row 232
+// include/field.class.php, row 234
 "unique value - it is checked before it is trimmed, so a duplicate could slip through" => "jedine\xE8n\xE1 hodnota \x96 kontroluje sa pred orezan\xEDm medzier, tak\x9Ee duplicita m\xF4\x9Ee prek\xE5znu\x9D", // ai 2026-10
 
-// include/field.class.php, row 237
+// include/field.class.php, row 239
 "code - its indentation and the last new line are kept on purpose" => "k\xF3d \x96 jeho odsadenie a posledn\xFD nov\xFD riadok sa zachov\xE1vaj\xFA z\xE1merne", // ai 2026-10
 
-// include/field.class.php, row 241
+// include/field.class.php, row 243
 "multi-line text - its new lines at the start or end may be relied on" => "viacriadkov\xFD text - \x9Aabl\xF3ny sa m\xF4\x9Eu spolieha\x9D na nov\xE9 riadky na jeho za\xE8iatku alebo konci", // ai 2026-11
 
-// include/field.class.php, row 248
+// include/field.class.php, row 250
 "stores the text of the selected items" => "uklad\xE1 text vybran\xFDch hodn\xF4t", // ai 2026-10
 
-// include/field.class.php, row 254
+// include/field.class.php, row 256
 "constants of a group" => "hodnoty skupiny", // ai 2026-10
 
-// include/field.class.php, row 261
+// include/field.class.php, row 263
 "the constant \"%1\" has spaces or new lines around - trim the constants first" => "hodnota \x84%1\x93 m\xE1 okolo seba medzery alebo nov\xE9 riadky \x96 najprv hodnoty ore\x9Ete", // ai 2026-10
 
-// include/field.class.php, row 790
+// include/field.class.php, row 792
 "Move to another field" => "Presun\xFA\x9D do inej polo\x9Eky", // ai 2026-06
 
-// include/field.class.php, row 817
+// include/field.class.php, row 819
 "always" => "v\x9Edy", // ai 2026-11
 
-// include/field.class.php, row 822
+// include/field.class.php, row 824
 "(missing condition)" => "(ch\xFDbaj\xFAca podmienka)", // ai 2026-11
 
-// include/field.class.php, row 826
+// include/field.class.php, row 828
 "Edit the condition" => "Upravi\x9D podmienku", // ai 2026-11
 
-// include/field.class.php, row 1229
+// include/field.class.php, row 1231
 // include/itemview.php, row 143
 "number of found items" => "po\xE8et nalezen\xFDch \xE8l\xE1nk\xF9",
 
-// include/field.class.php, row 1230
+// include/field.class.php, row 1232
 "index of item within whole listing (begins with 0)" => "index spr\xE1vy v celom v\xFDpise (za\xE8\xEDna od 0)", // ai 2026-06
 
-// include/field.class.php, row 1231
+// include/field.class.php, row 1233
 "index of item within a page (it begins from 0 on each page listed by pagescroller)" => "index spr\xE1vy na str\xE1nke (na ka\x9Edej str\xE1nke vyp\xEDsanej pagescrollerom za\xE8\xEDna od 0)", // ai 2026-06
 
-// include/field.class.php, row 1232
+// include/field.class.php, row 1234
 "index of a group on page (it begins from 0 on each page)" => "index skupiny na str\xE1nke (na ka\x9Edej str\xE1nke za\xE8\xEDna od 0)", // ai 2026-06
 
-// include/field.class.php, row 1233
+// include/field.class.php, row 1235
 "index of item within a group on page (it begins from 0 on each group)" => "index spr\xE1vy v skupine na str\xE1nke (v ka\x9Edej skupine za\xE8\xEDna od 0)", // ai 2026-06
 
-// include/field.class.php, row 1234
+// include/field.class.php, row 1236
 "alias for Item ID" => "alias pre \xE8\xEDslo \xE8l\xE1nku",
 
-// include/field.class.php, row 1235
+// include/field.class.php, row 1237
 "alias for Short Item ID" => "alias pre skr\xE1ten\xE9 c\xEDslo cl\xE1nku",
 
-// include/field.class.php, row 1243, 1244
+// include/field.class.php, row 1245, 1246
 "alias used on admin page index.php for itemedit url" => "alias pou\x9E\xEDvan\xFD v administrat\xEDvnych str\xE1nk\xE1ch index.php pre URL itemedit.php",
 
-// include/field.class.php, row 1245
+// include/field.class.php, row 1247
 "Alias used on admin page index.php for edit discussion url" => "Alias pou\x9E\xEDvan\xFD v administrat\xEDvnych str\xE1nk\xE1ch index.php pre URL discedit.php",
 
-// include/field.class.php, row 1246
+// include/field.class.php, row 1248
 "Title of Slice for RSS" => "Meno modulu pre RSS",
 
-// include/field.class.php, row 1247
+// include/field.class.php, row 1249
 "Link to the Slice for RSS" => "Odkaz na modul pre RSS",
 
-// include/field.class.php, row 1248
+// include/field.class.php, row 1250
 "Short description (owner and name) of slice for RSS" => "Kr\xE1tk\xFD popis (vlastn\xEDk a meno) modulu pre RSS",
 
-// include/field.class.php, row 1249
+// include/field.class.php, row 1251
 "Date RSS information is generated, in RSS date format" => "D\xE1tum v RSS prehlade je generovan\xFD vo form\xE1te RSS",
 
-// include/field.class.php, row 1250
+// include/field.class.php, row 1252
 "Slice name" => "N\xE1zov modulu", // ai 2026-06
 
-// include/field.class.php, row 1252
+// include/field.class.php, row 1254
 "Current MLX language" => "Aktu\xE1lny jazyk MLX", // ai 2026-06
 
-// include/field.class.php, row 1253
+// include/field.class.php, row 1255
 "HTML markup direction tag (e.g. DIR=RTL)" => "HTML zna\xE8ka smeru textu (napr. DIR=RTL)", // ai 2026-06
 
-// include/field.class.php, row 1336, 1633
+// include/field.class.php, row 1338, 1635
 // src/Util/Searchfields.php, row 199
 "-- any text field --" => "-- \xBEubovo\xBEn\xE1 textov\xE1 polo\x9Eka --", // ai 2026-06
 
-// include/field.class.php, row 1445
+// include/field.class.php, row 1447
 " (this)" => " (tento)", // ai 2026-06
 
-// include/field.class.php, row 1508, 1527, 1541
+// include/field.class.php, row 1510, 1529, 1543
 "Can't copy field" => "Polo\x9Eku nemo\x9Eno skop\xEDrova\x9D", // ai 2026-10
 
 // include/filedit.php, row 82
@@ -6518,7 +6527,7 @@ return [
 "Offer" => "Ponuka", // ai 2026-06
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11780, 11803
+// include/stringexpand.php, row 11801, 11824
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -7002,79 +7011,116 @@ return [
 // include/itemfunc.php, row 1365
 "A new item gets the highest number of this field in the slice + 1 (1 for the first item). Items in all bins count, trash included, so a number is never given twice. Any value the new item brings (a copy of another item, an import, a restored slice backup) is replaced. An existing item keeps its number when the field comes empty and when a feed updates it. Needs InnoDB tables - with MyISAM two inserts at the same moment may get the same number." => "Nov\xE1 spr\xE1va dostane najvy\x9A\x9Aie \xE8\xEDslo tejto polo\x9Eky v module + 1 (1 pre prv\xFA spr\xE1vu). Po\xE8\xEDtaj\xFA sa spr\xE1vy vo v\x9Aetk\xFDch schr\xE1nkach vr\xE1tane ko\x9Aa, tak\x9Ee \x9Eiadne \xE8\xEDslo sa nepridel\xED dvakr\xE1t. Ak\xE1ko\xBEvek hodnota, ktor\xFA nov\xE1 spr\xE1va prinesie (k\xF3pia inej spr\xE1vy, import, obnoven\xE1 z\xE1loha modulu), sa nahrad\xED. Existuj\xFAca spr\xE1va si \xE8\xEDslo ponech\xE1, ke\xEF polo\x9Eka pr\xEDde pr\xE1zdna aj ke\xEF ju aktualizuje v\xFDmena spr\xE1v. Vy\x9Eaduje tabu\xBEky InnoDB \x96 pri MyISAM m\xF4\x9Eu dve vlo\x9Eenia v rovnakom okamihu dosta\x9D rovnak\xE9 \xE8\xEDslo.", // ai 2026-10
 
-// include/itemfunc.php, row 1491
-"File = uploaded file" => "S\xFAbor = nahran\xFD s\xFAbor", // ai 2026-06
+// include/itemfunc.php, row 1481
+"Text to speech" => "Prevod textu na re\xE8", // ai 2026-12
+
+// include/itemfunc.php, row 1485
+"A synthetic voice reads the item aloud: a few minutes after the item is saved, the field gets the address of an MP3 file made by Google Text-to-Speech. Do not show the field in the item edit form - the empty value the form sends would delete the address. The key of the service is entered in Keys of services of the slice, or set for the website or the server." => "Spr\xE1vu nahlas pre\xE8\xEDta syntetick\xFD hlas: nieko\xBEko min\xFAt po ulo\x9Een\xED spr\xE1vy dostane polo\x9Eka adresu s\xFAboru MP3, ktor\xFD vytvor\xED Google Text-to-Speech. Polo\x9Eku nezobrazujte vo formul\xE1ri na \xFApravu spr\xE1vy \x96 pr\xE1zdna hodnota, ktor\xFA formul\xE1r odo\x9Ale, by adresu zmazala. K\xBE\xFA\xE8 slu\x9Eby sa zad\xE1va na str\xE1nke \x84K\xBE\xFA\xE8e slu\x9Eieb\x93 modulu, alebo sa nastav\xED pre web \xE8i server.", // ai 2026-12
+
+// include/itemfunc.php, row 1494
+"Expression over the item giving the text to read. An introductory sentence (like \"Read by a synthetic voice.\") and replacements for better pronunciation are written here too. HTML tags and addresses of links are left out of the reading." => "V\xFDraz nad spr\xE1vou, ktor\xFD d\xE1va text na \xE8\xEDtanie. P\xED\x9Ae sa sem aj \xFAvodn\xE1 veta (napr. \x84\xC8\xEDta syntetick\xFD hlas.\x93) a n\xE1hrady pre lep\x9Aiu v\xFDslovnos\x9D. HTML zna\xE8ky a adresy odkazov sa ne\xE8\xEDtaj\xFA.", // ai 2026-12
 
 // include/itemfunc.php, row 1495
+// src/Optimize/CheckTtsRuns.php, row 117
+"Voice" => "Hlas", // ai 2026-12
+
+// include/itemfunc.php, row 1495
+"Name of the Google Text-to-Speech voice. The name gives the language too." => "N\xE1zov hlasu Google Text-to-Speech. N\xE1zov ur\xE8uje aj jazyk.", // ai 2026-12
+
+// include/itemfunc.php, row 1496
+"Expression over the item: an empty result or 0 means the item is not read aloud (paid or agency articles, for example). Empty = every item is read. It is evaluated when the conversion runs, not when the item is saved." => "V\xFDraz nad spr\xE1vou: pr\xE1zdny v\xFDsledok alebo 0 znamen\xE1, \x9Ee sa spr\xE1va nahlas ne\xE8\xEDta (napr. platen\xE9 alebo agent\xFArne \xE8l\xE1nky). Pr\xE1zdne = \xE8\xEDta sa ka\x9Ed\xE1 spr\xE1va. Vyhodnocuje sa pri prevode, nie pri ulo\x9Een\xED spr\xE1vy.", // ai 2026-12
+
+// include/itemfunc.php, row 1497
+"Delay" => "Oneskorenie", // ai 2026-12
+
+// include/itemfunc.php, row 1497
+"Seconds from saving the item to the conversion, so that a few edits in a row are converted once. Default 600, at most 86400." => "Sekundy od ulo\x9Eenia spr\xE1vy do prevodu, aby sa nieko\xBEko \xFAprav po sebe previedlo len raz. Predvolen\xE9 600, najviac 86400.", // ai 2026-12
+
+// include/itemfunc.php, row 1498
+"Monthly limit of characters" => "Mesa\xE8n\xFD limit znakov", // ai 2026-12
+
+// include/itemfunc.php, row 1498
+"The voice above reads while the key has read fewer characters in this calendar month. All characters read with the key in this AA database count - by any voice and any field that uses the key; the key of the server (config.php) is counted in each database apart. Over the limit the fallback voice reads; without it the conversion waits for the next month. Default 1000000." => "Hlas uveden\xFD vy\x9A\x9Aie \xE8\xEDta, k\xFDm k\xBE\xFA\xE8 v tomto kalend\xE1rnom mesiaci pre\xE8\xEDtal menej znakov. Po\xE8\xEDtaj\xFA sa v\x9Aetky znaky pre\xE8\xEDtan\xE9 s k\xBE\xFA\xE8om v tejto datab\xE1ze AA \x96 ktor\xFDmko\xBEvek hlasom a v ktorejko\xBEvek polo\x9Eke, ktor\xE1 k\xBE\xFA\xE8 pou\x9E\xEDva; k\xBE\xFA\xE8 servera (config.php) sa po\xE8\xEDta v ka\x9Edej datab\xE1ze zvl\xE1\x9A\x9D. Nad limitom \xE8\xEDta z\xE1lo\x9En\xFD hlas; bez neho prevod \xE8ak\xE1 na \xEFal\x9A\xED mesiac. Predvolen\xE9 1000000.", // ai 2026-12
+
+// include/itemfunc.php, row 1499
+"Fallback voice" => "Z\xE1lo\x9En\xFD hlas", // ai 2026-12
+
+// include/itemfunc.php, row 1499
+"Voice used over the monthly limit, usually a cheaper one. Empty = no conversion over the limit." => "Hlas pou\x9Eit\xFD nad mesa\xE8n\xFDm limitom, zvy\xE8ajne lacnej\x9A\xED. Pr\xE1zdne = nad limitom sa neprev\xE1dza.", // ai 2026-12
+
+// include/itemfunc.php, row 1533
+"File = uploaded file" => "S\xFAbor = nahran\xFD s\xFAbor", // ai 2026-06
+
+// include/itemfunc.php, row 1537
 "Stores the uploaded file and a link to it, parameters only apply if type is image/something." => "Ulo\x9E\xED nahran\xFD s\xFAbor a odkaz na\xF2, parametre sa pou\x9Eij\xFA, len ak je typ image/something.", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1546
 "Mime types accepted" => "Akceptovan\xE9 MIME typy", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1546
 "Only files of matching mime types will be accepted" => "Akceptovan\xE9 bud\xFA len s\xFAbory zodpovedaj\xFAcich mime typov", // ai 2026-06
 
-// include/itemfunc.php, row 1505
+// include/itemfunc.php, row 1547
 "Maximum image width" => "Maxim\xE1lna \x9A\xEDrka obr\xE1zka", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1548
 "Maximum image height" => "Maxim\xE1lna v\xFD\x9Aka obr\xE1zka", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1548
 "The image will be resampled to be within these limits, while retaining aspect ratio." => "Obr\xE1zok bude prevzorkovan\xFD tak, aby sa zmestil do t\xFDchto limitov, pri zachovan\xED pomeru str\xE1n.", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1549
 "Other fields" => "\xCFal\x9Aie polo\x9Eky", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1549
 "List of other fields to receive this image, separated by ##. Does not work well for multi uploads." => "Zoznam \xEFal\x9A\xEDch polo\x9Eiek, do ktor\xFDch sa m\xE1 ulo\x9Ei\x9D tento obr\xE1zok, oddelen\xFD ##. Nefunguje dobre pri viacn\xE1sobnom nahr\xE1van\xED s\xFAborov.", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1550
 "Upload policy" => "Sp\xF4sob nahr\xE1vania", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1550
 "new | overwrite | backup<br>This parameter controls what to do if uploaded file alredy exists:<br>new - AA creates new filename (by adding _x postfix) and store it with this new name (default)<br>overwrite - the old file of the same name is overwritten<br>backup - the old file is copied to new (non-existing) file and current file is stored with current name.<br>In all cases the filename is escaped, so any non-word characters will be replaced by an underscore." => "new | overwrite | backup<br>Tento parameter ur\xE8uje, \xE8o sa stane, ak nahr\xE1van\xFD s\xFAbor u\x9E existuje:<br>new - AA vytvor\xED nov\xFD n\xE1zov s\xFAboru (pridan\xEDm _x na koniec) a ulo\x9E\xED ho pod t\xFDmto nov\xFDm n\xE1zvom (predvolen\xE9)<br>overwrite - star\xFD s\xFAbor s rovnak\xFDm n\xE1zvom sa prep\xED\x9Ae<br>backup - star\xFD s\xFAbor sa skop\xEDruje do nov\xE9ho (neexistuj\xFAceho) s\xFAboru a aktu\xE1lny s\xFAbor sa ulo\x9E\xED pod p\xF4vodn\xFDm n\xE1zvom.<br>Vo v\x9Aetk\xFDch pr\xEDpadoch sa n\xE1zov s\xFAboru o\x9Aetr\xED, tak\x9Ee v\x9Aetky neslovn\xE9 znaky bud\xFA nahraden\xE9 pod\xE8iarkovn\xEDkom.", // ai 2026-06
 
-// include/itemfunc.php, row 1509
+// include/itemfunc.php, row 1551
 "Exact dimensions" => "Presn\xE9 rozmery", // ai 2026-06
 
-// include/itemfunc.php, row 1509
+// include/itemfunc.php, row 1551
 "If set to 1 the image will be downsized exactly to the specified dimensions (and cropped if needed). Default is 0 or empty: Maintain aspect ratio while resizing the image." => "Ak je nastaven\xE9 na 1, obr\xE1zok sa zmen\x9A\xED presne na zadan\xE9 rozmery (a v pr\xEDpade potreby sa ore\x9Ee). Predvolen\xE9 je 0 alebo pr\xE1zdne: pri zmene ve\xBEkosti obr\xE1zka sa zachov\xE1 pomer str\xE1n.", // ai 2026-06
 
-// include/itemfunc.php, row 1510
+// include/itemfunc.php, row 1552
 "Filename template" => "\x8Aabl\xF3na n\xE1zvu s\xFAboru", // ai 2026-06
 
-// include/itemfunc.php, row 1510
+// include/itemfunc.php, row 1552
 "Renames file according to template. You can use AA expressions as well as special alias _#name and _#ext or _#full (file name, extension and fullname). The item aliases in AA expressions do not work on INSERT (item does not exist at time of file write). They will work on UPDATE." => "Premenuje s\xFAbor pod\xBEa \x9Aabl\xF3ny. M\xF4\x9Eete pou\x9Ei\x9D AA v\xFDrazy aj \x9Apeci\xE1lne aliasy _#name a _#ext alebo _#full (n\xE1zov s\xFAboru, pr\xEDpona a cel\xFD n\xE1zov). Aliasy spr\xE1vy v AA v\xFDrazoch nefunguj\xFA pri INSERT (spr\xE1va v \xE8ase z\xE1pisu s\xFAboru e\x9Ate neexistuje). Pri UPDATE fungova\x9D bud\xFA.", // ai 2026-06
 
-// include/itemfunc.php, row 1671
+// include/itemfunc.php, row 1713
 "Password and Change Password" => "Heslo a Zmena hesla", // ai 2026-06
 
-// include/itemfunc.php, row 1675
+// include/itemfunc.php, row 1717
 "Stores value from a \"Password and Change Password\" field type. First proves the new password matches the retyped new password, and if so, encrypts the new password and stores it." => "Ulo\x9E\xED hodnotu z typu polo\x9Eky \"Heslo a zmena hesla\". Najprv over\xED, \xE8i sa nov\xE9 heslo zhoduje so znovu zadan\xFDm nov\xFDm heslom, a ak \xE1no, nov\xE9 heslo za\x9Aifruje a ulo\x9E\xED.", // ai 2026-06
 
-// include/itemfunc.php, row 1684
+// include/itemfunc.php, row 1726
 "Copy of password" => "K\xF3pia hesla", // ai 2026-06
 
-// include/itemfunc.php, row 1684
+// include/itemfunc.php, row 1726
 "Field_id, where you want to store the copy of the password. Sometimes useful if you want to allow people to get his/her old password. It is strongly recommended to not store it in plaintext and encrypt it. See second parameter." => "Field_id (id polo\x9Eky), do ktorej chcete ulo\x9Ei\x9D k\xF3piu hesla. Niekedy u\x9Eito\xE8n\xE9, ak chcete umo\x9Eni\x9D \xBEu\xEFom z\xEDska\x9D ich star\xE9 heslo. D\xF4razne odpor\xFA\xE8ame neuklada\x9D ho ako \xE8ist\xFD text, ale za\x9Aifrova\x9D ho. Pozrite druh\xFD parameter.", // ai 2026-06
 
-// include/itemfunc.php, row 1685, 1738
+// include/itemfunc.php, row 1727, 1780
 "Encrypt phrase" => "\x8Aifrovacia fr\xE1za", // ai 2026-06
 
-// include/itemfunc.php, row 1685
+// include/itemfunc.php, row 1727
 "If you specify the \"Copy of password\" field, it is recommended to encrypt the password in the database. Fill there any string. If you then need the password, you can decrypt it from the field by using the same phrase - {decrypt:{password.......1}:Some Phrase}" => "Ak zad\xE1te polo\x9Eku \"K\xF3pia hesla\", odpor\xFA\xE8ame heslo v datab\xE1ze za\x9Aifrova\x9D. Vypl\xF2te sem \xBEubovo\xBEn\xFD re\x9Dazec. Ak potom heslo potrebujete, m\xF4\x9Eete ho z polo\x9Eky de\x9Aifrova\x9D pomocou rovnakej fr\xE1zy - {decrypt:{password.......1}:Some Phrase}", // ai 2026-06
 
-// include/itemfunc.php, row 1725
+// include/itemfunc.php, row 1767
 "2FA Secret" => "Tajn\xFD k\xBE\xFA\xE8 2FA", // ai 2026-06
 
-// include/itemfunc.php, row 1729
+// include/itemfunc.php, row 1771
 "Generates and stores secret for Two-factor authentication, possibly encrypted by password" => "Vygeneruje a ulo\x9E\xED tajn\xFD k\xBE\xFA\xE8 pre dvojfaktorov\xFA autentifik\xE1ciu, pr\xEDpadne za\x9Aifrovan\xFD heslom", // ai 2026-06
 
-// include/itemfunc.php, row 1738
+// include/itemfunc.php, row 1780
 "Password to be applied for encrypting this field value. Could contain AA expressions or aliases (for user item in Reader Management slice)" => "Heslo, ktor\xE9 sa pou\x9Eije na za\x9Aifrovanie hodnoty tejto polo\x9Eky. M\xF4\x9Ee obsahova\x9D AA v\xFDrazy alebo aliasy (pre spr\xE1vu u\x9E\xEDvate\xBEa v module Spr\xE1va \xE8itate\xBEov)", // ai 2026-06
 
-// include/itemfunc.php, row 1799
+// include/itemfunc.php, row 1841
 "Wrong password or code" => "Nespr\xE1vne heslo alebo k\xF3d", // ai 2026-11
 
 // include/itemview.php, row 127
@@ -7605,7 +7651,7 @@ return [
 "Jump inside control panel" => "Skok v r\xE1mci administr\xE1cie", // ai 2026-06
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1781
+// include/slice.class.php, row 1784
 // src/Central/FindingText.php, row 311
 "Links" => "Odkazy", // ai 2026-06
 
@@ -7641,7 +7687,7 @@ return [
 "Feedback" => "Sp\xE4tn\xE1 v\xE4zba", // ai 2026-06
 
 // include/menu_util.php, row 768
-// include/slice.class.php, row 818
+// include/slice.class.php, row 821
 "Reader management" => "Spr\xE1va \xE8itate\xBEov", // ai 2026-06
 
 // include/menu_util.php, row 780
@@ -7880,232 +7926,238 @@ return [
 // include/slice.class.php, row 534
 "Error while loading module settings form:" => "Chyba pri na\xE8\xEDtan\xED formul\xE1ra nastaven\xED modulu:", // ai 2026-06
 
-// include/slice.class.php, row 730
+// include/slice.class.php, row 731
 "Dictation into text fields set to transcribe through OpenAI" => "",
 
-// include/slice.class.php, row 730
+// include/slice.class.php, row 731, 732
 "API key" => "",
 
-// include/slice.class.php, row 730
+// include/slice.class.php, row 731
 "Create it at platform.openai.com in API keys" => "",
 
-// include/slice.class.php, row 819
+// include/slice.class.php, row 732
+"Reading items aloud into audio files in fields with the Save function Text to speech" => "\xC8\xEDtanie spr\xE1v nahlas do zvukov\xFDch s\xFAborov v polo\x9Ek\xE1ch s vkladacou funkciou \x84Prevod textu na re\xE8\x93", // ai 2026-12
+
+// include/slice.class.php, row 732
+"Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Vytvorte ho v konzole Google Cloud: pre projekt s faktur\xE1ciou zapnite Cloud Text-to-Speech API, potom v APIs & Services - Credentials vytvorte API k\xBE\xFA\xE8 a obmedzte ho na toto API", // ai 2026-12
+
+// include/slice.class.php, row 822
 "Code - Pages" => "K\xF3d - Str\xE1nky", // ai 2026-06
 
-// include/slice.class.php, row 820
+// include/slice.class.php, row 823
 "Code - Views / Snippets" => "K\xF3d - Poh\xBEady / Snippety", // ai 2026-06
 
-// include/slice.class.php, row 821
+// include/slice.class.php, row 824
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "Hodnoty", // ai 2026-06
 
-// include/slice.class.php, row 822
+// include/slice.class.php, row 825
 // include/transformation.class.php, row 784
 "Translations" => "Preklady", // ai 2026-06
 
-// include/slice.class.php, row 823
+// include/slice.class.php, row 826
 "Field definitions" => "Defin\xEDcie polo\x9Eiek", // ai 2026-06
 
-// include/slice.class.php, row 1107
+// include/slice.class.php, row 1110
 // include/util.php, row 1004
 "Error: Missing Reading Password" => "Chyba: ch\xFDba heslo na \xE8\xEDtanie", // ai 2026-06
 
-// include/slice.class.php, row 1448
+// include/slice.class.php, row 1451
 "Another site of this AA already answers to the address %1." => "Na adresu %1 u\x9E odpoved\xE1 in\xFD web tohto AA.", // ai 2026-12
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1647
 "Spot ID" => "ID spotu", // ai 2026-06
 
-// include/slice.class.php, row 1644
+// include/slice.class.php, row 1647
 "You can include this spot code in another spot by using {sitespot:%1}" => "K\xF3d tohto spotu m\xF4\x9Eete vlo\x9Ei\x9D do in\xE9ho spotu pomocou {sitespot:%1}", // ai 2026-06
 
-// include/slice.class.php, row 1663
+// include/slice.class.php, row 1666
 "Spot name" => "N\xE1zov spotu", // ai 2026-06
 
-// include/slice.class.php, row 1809
+// include/slice.class.php, row 1812
 "Jump inside AA control panel" => "Skok vn\xFAtri administr\xE1cie AA", // ai 2026-06
 
-// include/slice.class.php, row 1836
+// include/slice.class.php, row 1839
 "Polls for AA" => "Ankety v AA", // ai 2026-06
 
-// include/slice.class.php, row 1959
+// include/slice.class.php, row 1962
 "Languages for translation" => "Jazyky pre preklad", // ai 2026-06
 
-// include/slice.class.php, row 1959
+// include/slice.class.php, row 1962
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "zadajte k\xF3dy jazykov, do ktor\xFDch chcete preklada\x9D obsah - mal\xE9 p\xEDsmen\xE1, dva znaky - napr\xEDklad: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1960
+// include/slice.class.php, row 1963
 "Automatic field creation" => "Automatick\xE9 vytv\xE1ranie polo\x9Eiek", // ai 2026-06
 
-// include/slice.class.php, row 1960
+// include/slice.class.php, row 1963
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Ak je zapnut\xE9, modul umo\x9En\xED uklada\x9D hodnoty do polo\x9Eky text....*, aj ke\xEF pr\xEDslu\x9An\xE1 polo\x9Eka text....* nie je v module definovan\xE1. Polo\x9Eka bude vytvoren\xE1 s pou\x9Eit\xEDm polo\x9Eky text............ ako \x9Aabl\xF3ny.", // ai 2026-06
 
-// include/slice.class.php, row 1961
+// include/slice.class.php, row 1964
 "Fields defined by another slice" => "Polo\x9Eky definovan\xE9 in\xFDm modulom", // ai 2026-06
 
-// include/slice.class.php, row 1961
+// include/slice.class.php, row 1964
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Pre defin\xEDciu \xEFal\x9A\xEDch polo\x9Eiek m\xF4\x9Eete pou\x9Ei\x9D \x9Apeci\xE1lny modul. Sem nap\xED\x9Ate ID modulu, ktor\xFD polo\x9Eky definuje.<br>D\xE1 sa vyu\x9Ei\x9D pre d\xE1tov\xFD modul, ktor\xFD uklad\xE1 hodnoty u\x9E\xEDvate\xBEsky vytvoren\xFDch formul\xE1rov.", // ai 2026-06
 
-// include/slice.class.php, row 1962
+// include/slice.class.php, row 1965
 "Store item history for N days" => "Uchov\xE1va\x9D hist\xF3riu spr\xE1v N dn\xED", // ai 2026-06
 
-// include/slice.class.php, row 1962
+// include/slice.class.php, row 1965
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - nemaza\x9D log hist\xF3rie (predvolen\xE9)<br>0 - neuklada\x9D hist\xF3riu spr\xE1v (ani udalosti ITEM_UPD/ITEM_NEW v Logu)<br><em>\xE8\xEDslo</em> - po\xE8et dn\xED, po ktor\xFDch bude hist\xF3ria spr\xE1v vymazan\xE1", // ai 2026-06
 
-// include/slice.class.php, row 1963
+// include/slice.class.php, row 1966
 "No pending items" => "Bez pripravovan\xFDch spr\xE1v", // ai 2026-06
 
-// include/slice.class.php, row 1963
+// include/slice.class.php, row 1966
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - \xFAplne vypne pripravovan\xE9 v tomto module (polo\x9Eka publish_date funguje ako be\x9En\xE1)<br>{aa-expression} - ak sa vyhodnot\xED ako 1, vypne kontrolu pripravovan\xFDch (pre poh\xBEad, modul, {ids...}) (pou\x9Eite tu v\xFDrazy {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1964
+// include/slice.class.php, row 1967
 "No expired items" => "Bez expirovan\xFDch spr\xE1v", // ai 2026-06
 
-// include/slice.class.php, row 1964
+// include/slice.class.php, row 1967
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - \xFAplne vypne expirovan\xE9 v tomto module (polo\x9Eka expiry_date funguje ako be\x9En\xE1)<br>{aa-expression} - ak sa vyhodnot\xED ako 1, vypne kontrolu d\xE1tumu expir\xE1cie (pre poh\xBEad, modul, {ids...}) (pou\x9Eite tu v\xFDrazy {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2032
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Alternat\xEDvna URL je adresa celej dom\xE9ny, napr. https://www.example.org \x96 t\xE1to URL tak\xE1 nie je: %1", // ai 2026-12
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2052
 "Slice with translations" => "Modul s prekladmi", // ai 2026-06
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2052
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "modul pou\x9E\xEDvan\xFD pre preklady {tr:text...} (modul mus\xED ma\x9D nastaven\xE9 'Allow translation' iba pri polo\x9Eke headline........)", // ai 2026-06
 
-// include/slice.class.php, row 2050
+// include/slice.class.php, row 2053
 "Additional aliases" => "\xCFal\x9Aie aliasy", // ai 2026-06
 
-// include/slice.class.php, row 2050
+// include/slice.class.php, row 2053
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Vyberte sitemodul, v ktorom sa maj\xFA h\xBEada\x9D \xEFal\x9Aie aliasy {_:...}", // ai 2026-06
 
-// include/slice.class.php, row 2051
+// include/slice.class.php, row 2054
 "sitemap.xml alias" => "Alias pre sitemap.xml", // ai 2026-06
 
-// include/slice.class.php, row 2051
+// include/slice.class.php, row 2054
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "S\xFAbor sitemap.xml sa vygeneruje zo v\x9Aetk\xFDch modulov (v porad\xED vy\x9A\x9Aie), v ktor\xFDch existuje zadan\xFD alias (napr. _#SMAP_URL). Alias by mal generova\x9D pln\xFA URL spr\xE1vy v ka\x9Edom module. Pre s\xFAkromn\xE9/skryt\xE9 spr\xE1vy by mal generova\x9D pr\xE1zdny re\x9Dazec, aby sa ich URL nezobrazila.", // ai 2026-06
 
-// include/slice.class.php, row 2052
+// include/slice.class.php, row 2055
 "Permission alias" => "Alias pre pr\xE1va", // ai 2026-06
 
-// include/slice.class.php, row 2052
+// include/slice.class.php, row 2055
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "M\xF4\x9Eete definova\x9D alias, ktor\xFD sa vyhodnot\xED pre v\x9Aetky zobrazovan\xE9 {xid} (=str\xE1nky). Ak bude hodnotou slovo \"Valid\", str\xE1nka sa zobraz\xED. Inak sa zobraz\xED prihlasovac\xED formul\xE1r (pozri ni\x9E\x9Aie). T\xFAto funkciu samozrejme nemus\xEDte pou\x9E\xEDva\x9D a m\xF4\x9Eete v\x9Aetko rie\x9Ai\x9D postaru - priamo v strome sitemodulu.", // ai 2026-06
 
-// include/slice.class.php, row 2053
+// include/slice.class.php, row 2056
 "HTML code for \"Login page\"" => "HTML k\xF3d pre \"Prihlasovaciu str\xE1nku\"", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 434
 "User login databases" => "Datab\xE1zy pre prihlasovanie u\x9E\xEDvate\xBEov", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "prv\xFD modul pre spr\xE1vu \xE8itate\xBEov uveden\xFD v Pou\x9E\xEDva moduly", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "v\x9Aetky moduly pre spr\xE1vu \xE8itate\xBEov uveden\xE9 v Pou\x9E\xEDva moduly", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + v\x9Aetky moduly pre spr\xE1vu \xE8itate\xBEov v AA (star\xE9 spr\xE1vanie)", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2057
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Odpor\xFA\xE8anou vo\xBEbou je prv\xFD modul Spr\xE1vy \xE8itate\xBEov - na verejn\xE9 str\xE1nky sa m\xF4\x9Eu prihl\xE1si\x9D iba u\x9E\xEDvatelia z tohto modulu. Ak nie je vybran\xFD, pou\x9Eije sa vo\xBEba \"AA + v\x9Aetky moduly Spr\xE1vy \xE8itate\xBEov\".", // ai 2026-06
 
-// include/slice.class.php, row 2055
+// include/slice.class.php, row 2058
 "Google analytics tracking id" => "Sledovacie ID Google Analytics", // ai 2026-06
 
-// include/slice.class.php, row 2055
+// include/slice.class.php, row 2058
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Ak v k\xF3de svojho modulu site pou\x9E\xEDvate {generate:HEAD} a {generate:FOOT}, k\xF3d Google Analytics sa vygeneruje s t\xFDmto sledovac\xEDm ID. Vygenerovan\xFD k\xF3d sa m\xF4\x9Ee v bud\xFAcnosti zmeni\x9D, ke\xEF Google zmen\xED dan\xFD snippet.<br>Ak chcete pou\x9Ei\x9D li\x9Atu s\xFAhlasu u\x9E\xEDvate\xBEa, pridajte na str\xE1nku {eucookies} alebo {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top}.", // ai 2026-06
 
-// include/slice.class.php, row 2056
+// include/slice.class.php, row 2059
 "Alternate URL" => "Alternat\xEDvna URL", // ai 2026-06
 
-// include/slice.class.php, row 2056
+// include/slice.class.php, row 2059
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "\xCFal\x9Aie dom\xE9ny, na ktor\xFDch m\xE1 by\x9D web vidite\xBEn\xFD, napr. https://www.example.org. Jedna adresa ka\x9Edej str\xE1nky je lep\x9Aia pre SEO - pozrite \x84Presmerova\x9D na hlavn\xFA URL\x93.", // ai 2026-11
 
-// include/slice.class.php, row 2058
+// include/slice.class.php, row 2061
 "Redirect to the main URL" => "Presmerova\x9D na hlavn\xFA URL", // ai 2026-11
 
-// include/slice.class.php, row 2058
+// include/slice.class.php, row 2061
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Za\x9Akrtnut\xE9 - n\xE1v\x9Ateva adresy z \x84Alternat\xEDvna URL\x93 sa trvalo presmeruje (301) na t\xFA ist\xFA str\xE1nku na URL webu, tak\x9Ee ka\x9Ed\xE1 str\xE1nka m\xE1 jednu adresu. URL webu mus\xED za\xE8\xEDna\x9D https:// (alebo http://) a mus\xED to by\x9D adresa, z ktorej webov\xFD server nepresmer\xFAva inam - inak presmerovanie ni\xE8 nerob\xED alebo sa zacykl\xED. Prehliada\xE8e si presmerovanie 301 pam\xE4taj\xFA, tak\x9Ee po zru\x9Aen\xED za\x9Akrtnutia zost\xE1va u n\xE1v\x9Atevn\xEDkov, ktor\xED ho u\x9E dostali. Odoslan\xE9 formul\xE1re (POST) sa nepresmerov\xE1vaj\xFA; tvar URL webu s www. je ponechan\xFD na webovom serveri.", // ai 2026-11
 
-// include/slice.class.php, row 2059
+// include/slice.class.php, row 2062
 "Languages on website" => "Jazyky na webe", // ai 2026-06
 
-// include/slice.class.php, row 2059
+// include/slice.class.php, row 2062
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Vymenujte v\x9Aetky jazyky, pre ktor\xE9 chcete sitemodul pou\x9E\xEDva\x9D - en, es, cz, ..<br>Pros\xEDme, <b>vypl\xF2te</b> aj v pr\xEDpade, \x9Ee pou\x9E\xEDvate len 1 jazyk. <br>Je to nutn\xE9, ak chcete sitemodul vola\x9D nov\x9A\xEDm sp\xF4sobom z Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 2060
+// include/slice.class.php, row 2063
 "Allowed {xflag} values" => "Povolen\xE9 hodnoty {xflag}", // ai 2026-11
 
-// include/slice.class.php, row 2060
+// include/slice.class.php, row 2063
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Regul\xE1rny v\xFDraz, ktor\xE9mu mus\xED \xE8as\x9D URL {xflag} zodpoveda\x9D cel\xE1 (^ ani \$ netreba), inak str\xE1nka odpovie 404. {xflag} s\xFA znaky hne\xEF za jazykom a nepovinn\xFDm \xE8\xEDslom str\xE1nky {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Nikdy neobsahuje \xE8\xEDslicu ani \x84-\x93 \x96 tie ho ukon\xE8uj\xFA.<br>Prejs\x9D musia aj str\xE1nky bez {xflag} \x96 ukon\xE8ite vzor znakom ? alebo pridajte pr\xE1zdnu alternat\xEDvu.<br><b>Pr\xE1zdne</b> \x96 ak\xE1ko\xBEvek hodnota bez \x84=\x93.<br><b>^\$</b> \x96 {xflag} sa nepou\x9E\xEDva, len str\xE1nky bez neho.<br>Pr\xEDklady:<br>[a-z]? \x96 jedno p\xEDsmeno, alebo ni\xE8<br>[tp]? \x96 \x84t\x93 alebo \x84p\x93, alebo ni\xE8<br>(print|pdf)? \x96 jedno z uveden\xFDch slov, alebo ni\xE8", // ai 2026-11
 
-// include/slice.class.php, row 2061
+// include/slice.class.php, row 2064
 "Allowed {xcat} values" => "Povolen\xE9 hodnoty {xcat}", // ai 2026-11
 
-// include/slice.class.php, row 2061
+// include/slice.class.php, row 2064
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Regul\xE1rny v\xFDraz, ktor\xE9mu mus\xED \xE8as\x9D URL {xcat} zodpoveda\x9D cel\xE1 (^ ani \$ netreba), inak str\xE1nka odpovie 404. {xcat} je v\x9Aetko za prv\xFDm \x84-\x93 v prvom adres\xE1ri: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... M\xF4\x9Ee obsahova\x9D \xE8oko\xBEvek okrem \x84/\x93.<br>Prejs\x9D musia aj str\xE1nky bez {xcat} \x96 ukon\xE8ite vzor znakom ? alebo pridajte pr\xE1zdnu alternat\xEDvu.<br><b>Pr\xE1zdne</b> \x96 ak\xE1ko\xBEvek hodnota bez \x84=\x93.<br><b>^\$</b> \x96 {xcat} sa nepou\x9E\xEDva, len str\xE1nky bez neho.<br>Pr\xEDklady:<br>[a-z0-9-]* \x96 mal\xE9 p\xEDsmen\xE1, \xE8\xEDslice a poml\xE8ky, alebo ni\xE8<br>([0-9]+)? \x96 \xE8\xEDslo, alebo ni\xE8<br>(bioplyn|kompost)? \x96 jedno z uveden\xFDch slov, alebo ni\xE8", // ai 2026-11
 
-// include/slice.class.php, row 2062
+// include/slice.class.php, row 2065
 "Check the page path" => "Kontrolova\x9D cestu str\xE1nky", // ai 2026-11
 
-// include/slice.class.php, row 2062
+// include/slice.class.php, row 2065
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Odpoveda\x9D 404, ke\xEF niektor\xE1 \xE8as\x9D cesty ({xseo1}, {xseo2}, ...) nie je zverejnen\xE1 spr\xE1va, tak\x9Ee /cz/nezmysel/o-nas nezobraz\xED str\xE1nku o-nas. Odpovie 404 aj vtedy, ke\xEF je \x84Str\xE1nka nen\xE1jden\xE1\x93 nastaven\xE9 na \x84Nerie\x9Ai\x9D\x93.", // ai 2026-11
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "Page not Found (404)" => "Str\xE1nka nen\xE1jden\xE1 (404)", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "Do not care" => "Nerie\x9Ai\x9D", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "Send standard 404 page, when {xid} is empty" => "Posla\x9D \x9Atandardn\xFA str\xE1nku 404, ak je {xid} pr\xE1zdne", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "Send code below" => "Posla\x9D ni\x9E\x9Aie uveden\xFD k\xF3d", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2066
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Ak je vybran\xE1 prv\xE1 vo\xBEba \"Nerie\x9Ai\x9D\" (star\xE9 spr\xE1vanie), mus\xEDte nevyplnen\xE9 {xid} testova\x9D vo svojom sitemodule sami", // ai 2026-06
 
-// include/slice.class.php, row 2064
+// include/slice.class.php, row 2067
 "HTML code for \"Page not Found\" (404)" => "HTML k\xF3d pre \"Str\xE1nka nen\xE1jden\xE1\" (404)", // ai 2026-06
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2069
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "\xC1no - poh\xBEady v\x9Aetk\xFDch modulov, ktor\xE9 tento web pou\x9E\xEDva, funguj\xFA len v r\xE1mci str\xE1nok a in\xFDch \x9Aabl\xF3n ({view:...}, {view.php?...}); ich vlastn\xE9 adresy (view.php?vid=..., jsview.php?vid=...) nezobrazia ni\xE8 a odpovedia 404. Najprv skontrolujte, \x9Ee \x9Eiadna str\xE1nka nena\xE8\xEDtava poh\xBEad cez jeho adresu (AJAX, lazy loading, include v .shtml str\xE1nke) a \x9Ee \x9Eiadny RSS ani in\xFD kan\xE1l nie je poh\xBEadom. Odmietnut\xE9 volanie uvid\xEDte v \xE8asti \x84Kontrola stavu\x93.", // ai 2026-11
 
-// include/slice.class.php, row 2068
+// include/slice.class.php, row 2071
 "Publish in the app store" => "Zverejni\x9D v katal\xF3gu aplik\xE1ci\xED", // ai 2026-10
 
-// include/slice.class.php, row 2068
+// include/slice.class.php, row 2071
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Ak\xE9ko\xBEvek AA potom m\xF4\x9Ee tento web nain\x9Atalova\x9D aj s modulmi a Zasielan\xEDm, ktor\xE9 pou\x9E\xEDva \x96 ich \x9Aabl\xF3ny, polo\x9Eky a poh\xBEady, nikdy spr\xE1vy. Skupiny hodn\xF4t in\xFDch modulov musia tie\x9E patri\x9D k zverejnen\xE9mu webu.", // ai 2026-10
 
-// include/slice.class.php, row 2069
+// include/slice.class.php, row 2072
 "App description" => "Popis aplik\xE1cie", // ai 2026-10
 
-// include/slice.class.php, row 2069
+// include/slice.class.php, row 2072
 "What the app does, for the list of the app store." => "\xC8o aplik\xE1cia rob\xED, pre zoznam v katal\xF3gu aplik\xE1ci\xED.", // ai 2026-10
 
-// include/slice.class.php, row 2070
+// include/slice.class.php, row 2073
 "App version" => "Verzia aplik\xE1cie", // ai 2026-10
 
-// include/slice.class.php, row 2070
+// include/slice.class.php, row 2073
 "Like 1.2.0." => "Napr\xEDklad 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 2072
+// include/slice.class.php, row 2075
 "Published modules" => "Zverejnen\xE9 moduly", // ai 2026-10
 
-// include/slice.class.php, row 2081
+// include/slice.class.php, row 2084
 "Page address (URL)" => "Adresa str\xE1nky (URL)", // ai 2026-11
 
-// include/slice.class.php, row 2082
+// include/slice.class.php, row 2085
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} je \xE8\xEDslo, {xflag} p\xEDsmen\xE1 za n\xEDm, {xcat} v\x9Aetko za prv\xFDm \x84-\x93 \x96 v\x9Aetky tri s\xFA nepovinn\xE9. {xlang} je mo\x9En\xE9 vynecha\x9D, ak s\xFA nastaven\xE9 \x84Jazyky na webe\x93.<br>Napr\xEDklad /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 2108
+// include/slice.class.php, row 2111
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Verzia aplik\xE1cie m\xE1 najviac 32 p\xEDsmen, \xE8\xEDslic a znakov . + - (napr. 1.2.0), popis najviac %1 znakov.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8297,17 +8349,17 @@ return [
 // include/stringexpand.php, row 10614
 "An error occurred during password change - please contact: %1." => "Pri zmene hesla do\x9Alo k chybe - kontaktujte pros\xEDm: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11777, 11800
+// include/stringexpand.php, row 11798, 11821
 "Are you sure you want to permanently DELETE this record?" => "Naozaj chcete natrvalo VYMAZA\x8D tento z\xE1znam?", // ai 2026-06
 
-// include/stringexpand.php, row 11783, 11786, 11806, 11809
+// include/stringexpand.php, row 11804, 11807, 11827, 11830
 // src/Widget/RimWidget.php, row 270
 "edit" => "upravi\x9D", // ai 2026-06
 
-// include/stringexpand.php, row 11789, 11812
+// include/stringexpand.php, row 11810, 11833
 "back" => "sp\xE4\x9D", // ai 2026-06
 
-// include/stringexpand.php, row 11792, 11815
+// include/stringexpand.php, row 11813, 11836
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "pretiahnite s\xFAbory sem alebo kliknite pre nahranie", // ai 2026-06
 
@@ -10555,6 +10607,7 @@ return [
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailConfig.php, row 615
 // src/Import/MappingEditor.php, row 592, 922
+// src/Optimize/CheckTtsRuns.php, row 106, 117, 153
 "Key" => "K\xBE\xFA\xE8", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -11398,6 +11451,7 @@ return [
 // src/Import/DetailPage.php, row 1650
 // src/Import/MappingEditor.php, row 751, 1061
 // src/Optimize/CentralTokenColumn.php, row 67
+// src/Optimize/CheckTtsFields.php, row 105
 // src/Optimize/ViewListingColumns.php, row 81
 "Column" => "St\xE5pec", // ai 2026-11
 
@@ -13110,13 +13164,13 @@ return [
 // src/Later/ComputedfieldsUpdater.php, row 118
 "Planned %1 chunks with %2 items" => "Napl\xE1novan\xFDch %1 d\xE1vok s %2 spr\xE1vami", // ai 2026-06
 
-// src/Later/Toexecute.php, row 368
+// src/Later/Toexecute.php, row 374
 "task is no longer in the queue" => "\xFAloha u\x9E nie je vo fronte", // ai 2026-10
 
-// src/Later/Toexecute.php, row 372
+// src/Later/Toexecute.php, row 378
 "skipped - the task changed meanwhile (reload the list)" => "presko\xE8en\xE9 - \xFAloha sa medzit\xFDm zmenila (obnovte zoznam)", // ai 2026-10
 
-// src/Later/Toexecute.php, row 497
+// src/Later/Toexecute.php, row 503
 "the task failed with %1" => "\xFAloha zlyhala s v\xFDnimkou %1", // ai 2026-10
 
 // src/Mailbulk/Gate.php, row 91
@@ -13908,6 +13962,7 @@ return [
 "The column %1 holds %2 bytes, the template %3" => "St\xE5pec %1 m\xE1 d\xE5\x9Eku %2 B, \x9Aabl\xF3na %3 B", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 55
+// src/Optimize/FieldInsertFuncColumn.php, row 49
 "OK - the column %1 is long enough" => "OK - st\xE5pec %1 je dostato\xE8ne dlh\xFD", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 62
@@ -15292,6 +15347,8 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 55
 // src/Optimize/CheckMailbulkStats.php, row 88
 // src/Optimize/CheckNightly.php, row 87
+// src/Optimize/CheckTtsFields.php, row 98
+// src/Optimize/CheckTtsRuns.php, row 126
 "%1: nothing found" => "%1: ni\xE8 nen\xE1jden\xE9", // ai 2026-10
 
 // src/Optimize/CheckIsdsRuns.php, row 51
@@ -16276,6 +16333,105 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 135
 "No proxy outside AA_TRUSTED_PROXIES sent requests in the last 30 days" => "Za posledn\xFDch 30 dn\xED neposlal po\x9Eiadavky \x9Eiadny proxy server mimo AA_TRUSTED_PROXIES", // ai 2026-10
 
+// src/Optimize/CheckTtsFields.php, row 27
+"Fields read aloud" => "Polo\x9Eky \xE8\xEDtan\xE9 nahlas", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 32
+"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Vyp\xED\x9Ae polo\x9Eky s vkladacou funkciou \x84Prevod textu na re\xE8\x93, ktor\xE9 nem\xF4\x9Eu fungova\x9D: bez k\xBE\xFA\xE8a slu\x9Eby, s adres\xE1rom pre nahran\xE9 s\xFAbory, do ktor\xE9ho nemo\x9Eno zapisova\x9D, zobrazen\xE9 vo formul\xE1ri na \xFApravu alebo s parametrami, ktor\xE9 datab\xE1za ore\x9Ee na 255 znakov.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 104
+"The parameters of the Save function of a field are cut at 255 characters" => "Parametre vkladacej funkcie polo\x9Eky sa ore\x9E\xFA na 255 znakov", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 106
+"A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "Dlh\x9A\xED textov\xFD v\xFDraz by sa orezal a pou\x9Eil by sa skr\xE1ten\xFD. Sk\xF4r ne\x9E polo\x9Eky dostan\xFA dlh\x9Aie parametre, spustite \x84Opravi\x9D\x93 pri \x84%1\x93 na str\xE1nke \x84Optimalizova\x9D\x93 alebo aktualiz\xE1ciu datab\xE1zy.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 111
+"%1 fields read aloud have no key of the text to speech service" => "Polo\x9Eky \xE8\xEDtan\xE9 nahlas bez k\xBE\xFA\xE8a slu\x9Eby prevodu textu na re\xE8: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 111
+"Nothing is read aloud. Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website, or ask the administrator of the server for one." => "Ni\xE8 sa ne\xE8\xEDta nahlas. Zadajte k\xBE\xFA\xE8 Google Text-to-Speech na str\xE1nke \x84K\xBE\xFA\xE8e slu\x9Eieb\x93 modulu alebo jeho webu, alebo o\xF2 po\x9Eiadajte spr\xE1vcu servera.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 112
+"%1 fields read aloud have a stored key that does not open" => "Polo\x9Eky \xE8\xEDtan\xE9 nahlas s ulo\x9Een\xFDm k\xBE\xFA\xE8om, ktor\xFD sa ned\xE1 otvori\x9D: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 112
+"Nothing is read aloud. Enter the key again on the page Keys of services; State Check of the keys of services says more." => "Ni\xE8 sa ne\xE8\xEDta nahlas. Zadajte k\xBE\xFA\xE8 znova na str\xE1nke \x84K\xBE\xFA\xE8e slu\x9Eieb\x93; viac povie Kontrola stavu k\xBE\xFA\xE8ov slu\x9Eieb.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 113
+"%1 fields read aloud can not store the audio in the upload directory of their slice" => "Polo\x9Eky \xE8\xEDtan\xE9 nahlas, ktor\xE9 nem\xF4\x9Eu ulo\x9Ei\x9D zvuk do adres\xE1ra pre nahran\xE9 s\xFAbory svojho modulu: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 113
+"Let the web server write to the upload directory of the slice, or ask the administrator of the server." => "Povo\xBEte webov\xE9mu serveru z\xE1pis do adres\xE1ra pre nahran\xE9 s\xFAbory modulu, alebo po\x9Eiadajte spr\xE1vcu servera.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 114
+"%1 fields read aloud are shown in the edit form" => "Polo\x9Eky \xE8\xEDtan\xE9 nahlas zobrazen\xE9 vo formul\xE1ri na \xFApravu: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 114
+"Saving the item from the form sends the field empty, so the address of the audio is lost till the next conversion. Hide the field in the edit form (Fields of the slice, column Show)." => "Ulo\x9Eenie spr\xE1vy z formul\xE1ra po\x9Ale polo\x9Eku pr\xE1zdnu, tak\x9Ee adresa zvuku sa strat\xED a\x9E do \xEFal\x9Aieho prevodu. Skryte polo\x9Eku vo formul\xE1ri na \xFApravu (Polo\x9Eky modulu, st\xE5pec \x84Zobrazi\x9D\x93).", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 128
+"%1 fields read aloud, all of them can work" => "Polo\x9Eky \xE8\xEDtan\xE9 nahlas: %1, v\x9Aetky m\xF4\x9Eu fungova\x9D", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 25
+"Reading aloud" => "\xC8\xEDtanie nahlas", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 30
+"Warns about items whose text was not turned into audio in the last day, keys of the text to speech service over their monthly limit of characters and conversions the task queue has not run for over a day." => "Upozorn\xED na spr\xE1vy, ktor\xFDch text sa za posledn\xFD de\xF2 nepreviedol na zvuk, na k\xBE\xFA\xE8e slu\x9Eby prevodu textu na re\xE8 nad mesa\xE8n\xFDm limitom znakov a na prevody, ktor\xE9 fronta \xFAloh nespustila viac ne\x9E de\xF2.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 104
+"The key %1 has reached its monthly limit of characters: items wait for the next month" => "K\xBE\xFA\xE8 %1 dosiahol mesa\xE8n\xFD limit znakov: spr\xE1vy \xE8akaj\xFA na \xEFal\x9A\xED mesiac", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 106, 117
+"Characters this month" => "Znakov tento mesiac", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 107
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Spr\xE1vy polo\x9Eiek bez z\xE1lo\x9En\xE9ho hlasu dostan\xFA zvuk v \xEFal\x9Aom mesiaci. Ak ich chcete sk\xF4r, nastavte polo\x9Eke z\xE1lo\x9En\xFD hlas alebo vy\x9A\x9A\xED limit v parametroch jej vkladacej funkcie, alebo jej dajte vlastn\xFD k\xBE\xFA\xE8.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 115
+"The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "K\xBE\xFA\xE8 %1 dosiahol mesa\xE8n\xFD limit znakov: spr\xE1vy \xE8\xEDta z\xE1lo\x9En\xFD hlas", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 118
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "Zvuk do konca mesiaca vytv\xE1ra z\xE1lo\x9En\xFD hlas. Ak to nie je \x9Eiaduce, zv\xFD\x9Ate limit v parametroch vkladacej funkcie polo\x9Eky.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 161
+"%1 times in the last day an item was not read aloud: %2" => "Spr\xE1va sa za posledn\xFD de\xF2 nepre\xE8\xEDtala nahlas (%1\xD7): %2", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 178
+"no key of the service" => "ch\xFDba k\xBE\xFA\xE8 slu\x9Eby", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 178
+"Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website. State Check of the fields read aloud names the fields without one. The items get their audio when they are saved again." => "Zadajte k\xBE\xFA\xE8 Google Text-to-Speech na str\xE1nke \x84K\xBE\xFA\xE8e slu\x9Eieb\x93 modulu alebo jeho webu. Polo\x9Eky bez k\xBE\xFA\xE8a vyp\xED\x9Ae Kontrola stavu \x84Polo\x9Eky \xE8\xEDtan\xE9 nahlas\x93. Spr\xE1vy dostan\xFA zvuk, ke\xEF sa znova ulo\x9Eia.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 179
+"the service did not read the text" => "slu\x9Eba text nepre\xE8\xEDtala", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 179
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Zanepr\xE1zdnen\xFA slu\x9Ebu sa AA op\xFDta znova do nieko\xBEk\xFDch hod\xEDn; pri odmietnutom k\xBE\xFA\xE8i alebo hlase, ktor\xFD slu\x9Eba nepozn\xE1, nie. Skontrolujte hlas v parametroch vkladacej funkcie polo\x9Eky a k\xBE\xFA\xE8 na str\xE1nke \x84K\xBE\xFA\xE8e slu\x9Eieb\x93; \xE8o slu\x9Eba odpovedala, uv\xE1dza log fronty \xFAloh. Spr\xE1vy dostan\xFA zvuk, ke\xEF sa znova ulo\x9Eia.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 180
+"the audio file can not be stored" => "zvukov\xFD s\xFAbor nemo\x9Eno ulo\x9Ei\x9D", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 180
+"Let the web server write to the upload directory of the slice, and check that the disk is not full. The items get their audio when they are saved again." => "Povo\xBEte webov\xE9mu serveru z\xE1pis do adres\xE1ra pre nahran\xE9 s\xFAbory modulu a skontrolujte, \xE8i nie je pln\xFD disk. Spr\xE1vy dostan\xFA zvuk, ke\xEF sa znova ulo\x9Eia.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 181
+"the address of the audio can not be stored in the field" => "adresu zvuku nemo\x9Eno ulo\x9Ei\x9D do polo\x9Eky", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 181
+"The task queue log says more. Check that the field still exists and the item can be stored." => "Viac uv\xE1dza log fronty \xFAloh. Skontrolujte, \xE8i polo\x9Eka e\x9Ate existuje a \xE8i sa spr\xE1va d\xE1 ulo\x9Ei\x9D.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 182
+"The task queue log says more." => "Viac uv\xE1dza log fronty \xFAloh.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 197
+"Due" => "Term\xEDn", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 202
+"%1 items wait for reading aloud for over a day" => "Spr\xE1vy \xE8akaj\xFAce na \xE8\xEDtanie nahlas viac ne\x9E de\xF2: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 206
+"The task queue does not run them. Check that cron runs the task queue and that the queue does not stop on another task." => "Fronta \xFAloh ich nesp\xFA\x9A\x9Da. Skontrolujte, \xE8i cron sp\xFA\x9A\x9Da frontu \xFAloh a \xE8i sa fronta nezastavuje na inej \xFAlohe.", // ai 2026-12
+
 // src/Optimize/CheckUniversalAnalytics.php, row 23
 "Old Google Analytics (Universal Analytics)" => "Star\xFD Google Analytics (Universal Analytics)", // ai 2026-10
 
@@ -16819,6 +16975,15 @@ return [
 
 // src/Optimize/FieldDuplicates.php, row 85
 "Field %2 in slice %1 fixed" => "Polo\x9Eka %2 v module %1 opraven\xE1", // ai 2026-06
+
+// src/Optimize/FieldInsertFuncColumn.php, row 19
+"Column for the Save function of fields" => "St\xE5pec pre vkladaciu funkciu polo\x9Eiek", // ai 2026-12
+
+// src/Optimize/FieldInsertFuncColumn.php, row 24
+"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "Zmen\xED st\xE5pec field.input_insert_func na textov\xFD, aby sa parametre vkladacej funkcie polo\x9Eky neorez\xE1vali na 255 znakov. Ni\xE8 in\xE9 sa nemen\xED.", // ai 2026-12
+
+// src/Optimize/FieldInsertFuncColumn.php, row 46
+"The column %1 is %2, the template %3" => "St\xE5pec %1 m\xE1 typ %2, v \x9Aabl\xF3ne %3", // ai 2026-12
 
 // src/Optimize/FixContentColumn.php, row 23
 "Set right content column for field" => "Nastavi\x9D spr\xE1vny st\xE5pec obsahu pre polo\x9Eku", // ai 2026-06
