@@ -1464,6 +1464,48 @@ class AA_Inserter_Seq extends AA_Inserter
     }
 }
 
+/** AA_Inserter_Tts - the field holds the address of an MP3 in which a synthetic voice reads the item.
+ *  A queue task fills it after the item is stored (AA\Tts\Setting reads the parameters); execute()
+ *  stores whatever value comes in, so an import or a feed keeps working as with any field. */
+class AA_Inserter_Tts extends AA_Inserter
+{
+    protected $text;                   // see getClassProperties
+    protected $voice;                  // see getClassProperties
+    protected $condition;              // see getClassProperties
+    protected $delay;                  // see getClassProperties
+    protected $cap;                    // see getClassProperties
+    protected $fallback_voice;         // see getClassProperties
+
+    public static function name(): string
+    {
+        return _m('Text to speech');
+    }             // see NamedInterface
+    public static function description(): string
+    {
+        return _m('A synthetic voice reads the item aloud: a few minutes after the item is saved, the field gets the address of an MP3 file made by Google Text-to-Speech. Do not show the field in the item edit form - the empty value the form sends would delete the address. The key of the service is entered in Keys of services of the slice, or set for the website or the server.');
+    }      // see NamedInterface
+
+    /** getClassProperties function of AA_Serializable
+     * @return array
+     */
+    public static function getClassProperties(): array
+    {
+        return [             //           id         name                       type      multi  persist validator, required, help, morehelp, example
+            'text'           => new AA_Property('text', _m('Text'), 'text', false, true, 'text', false, _m('Expression over the item giving the text to read. An introductory sentence (like "Read by a synthetic voice.") and replacements for better pronunciation are written here too. HTML tags and addresses of links are left out of the reading.'), '', '{_#HEADLINE}. {_#ABSTRACT} {_#FULLTEXT}'),
+            'voice'          => new AA_Property('voice', _m('Voice'), 'string', false, true, 'text', false, _m('Name of the Google Text-to-Speech voice. The name gives the language too.'), '', 'cs-CZ-Wavenet-B'),
+            'condition'      => new AA_Property('condition', _m('Condition'), 'text', false, true, 'text', false, _m('Expression over the item: an empty result or 0 means the item is not read aloud (paid or agency articles, for example). Empty = every item is read. It is evaluated when the conversion runs, not when the item is saved.'), '', '{ifeq:{_#CATEGORY}:Agency:0:1}'),
+            'delay'          => new AA_Property('delay', _m('Delay'), 'int', false, true, 'int', false, _m('Seconds from saving the item to the conversion, so that a few edits in a row are converted once. Default 600, at most 86400.'), '', '600'),
+            'cap'            => new AA_Property('cap', _m('Monthly limit of characters'), 'int', false, true, 'int', false, _m('How many characters the key may convert with the voice above in a calendar month. Over the limit the fallback voice reads; without it the conversion waits for the next month. Default 1000000.'), '', '1000000'),
+            'fallback_voice' => new AA_Property('fallback_voice', _m('Fallback voice'), 'string', false, true, 'text', false, _m('Voice used over the monthly limit, usually a cheaper one. Empty = no conversion over the limit.'), '', 'cs-CZ-Standard-B'),
+        ];
+    }
+
+    public function isContentSelfGenerated(): bool
+    {
+        return true;
+    }
+}
+
 /** AA_Inserter_Fil  - File = uploaded file
  */
 // There are three cases here
