@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": 400,
+    "message": "Voice 'cs-CZ-Wavenet-Z' does not exist. Is it misspelled?",
+    "status": "INVALID_ARGUMENT"
+  }
+}

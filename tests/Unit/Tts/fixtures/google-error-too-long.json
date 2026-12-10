@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": 400,
+    "message": "Either `input.text` or `input.ssml` is longer than the limit of 5000 bytes. This limit is different from quotas. To fix, reduce the byte length of the characters in this request, or consider using the Long Audio API: https://cloud.google.com/text-to-speech/docs/create-audio-text-long-audio-synthesis.",
+    "status": "INVALID_ARGUMENT"
+  }
+}
