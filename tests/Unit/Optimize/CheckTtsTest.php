@@ -26,18 +26,18 @@ final class CheckTtsTest extends TestCase
     public static function setUpBeforeClass(): void
     {
         require_once __DIR__ . '/../fixtures/util_shims.php';   // _m(), safe(), get_admin_url()
+        require_once __DIR__ . '/../../../include/zids.php';     // ParamExplode()
     }
 
     /**
      * @param list<array{time: int, selector: string, params: string}> $failures
      * @param list<array{time: int, selector: string, params: string}> $reads
      * @param list<array{selector: string, execute_after: int}>        $tasks
-     * @param array<string, array{0: string, 1: string}>               $voices item => [voice, fallback voice]
      * @return Finding[]
      */
-    private static function runs(array $failures = [], array $reads = [], array $tasks = [], array $voices = []): array
+    private static function runs(array $failures = [], array $reads = [], array $tasks = []): array
     {
-        return CheckTtsRuns::findingsFor($failures, $reads, $tasks, static fn(string $item, string $field): ?array => $voices[$item] ?? null, self::NOW);
+        return CheckTtsRuns::findingsFor($failures, $reads, $tasks, self::NOW);
     }
 
     /** @param Finding[] $findings */
@@ -100,6 +100,10 @@ final class CheckTtsTest extends TestCase
         $this->assertNotNull($key);
         $this->assertSame(Finding::ERROR, $key->severity);
         $this->assertSame(_m('none'), $key->evidence[0][_m('Key')], 'a failure without a key names no key');
+        // the task is not retried: nothing else brings the audio
+        foreach ([$provider, $key] as $finding) {
+            $this->assertStringContainsString('saved again', $finding->advice);
+        }
 
         $this->assertNull(self::byKey($findings, 'failed:cap'), 'the limit has its own finding');
         $this->assertNull(self::byKey($findings, 'failed:file'), 'older than a day');
@@ -108,7 +112,7 @@ final class CheckTtsTest extends TestCase
     public function test_capRow_keyWaitsForTheNextMonth(): void
     {
         $failures = [['time' => self::NOW - 5 * 86400, 'selector' => self::KEY2, 'params' => 'cap:' . self::ITEM . ':' . self::FIELD]];
-        $reads    = [['time' => self::NOW - 6 * 86400, 'selector' => self::KEY2, 'params' => '4000:cs-CZ-Standard-A:' . self::ITEM2 . ':' . self::FIELD]];
+        $reads    = [['time' => self::NOW - 6 * 86400, 'selector' => self::KEY2, 'params' => '4000:cs-CZ-Standard-A:' . self::ITEM2 . ':' . self::FIELD . ':0']];
 
         $finding = self::byKey(self::runs($failures, $reads), 'cap:' . self::KEY2);
 
@@ -122,13 +126,12 @@ final class CheckTtsTest extends TestCase
     public function test_fallbackVoice_keyReachedItsLimit(): void
     {
         $reads = [
-            ['time' => self::NOW - 3600, 'selector' => self::KEY, 'params' => '3000:cs-CZ-Standard-B:' . self::ITEM . ':' . self::FIELD],
-            ['time' => self::NOW - 7200, 'selector' => self::KEY, 'params' => '2000:cs-CZ-Standard-B:' . self::ITEM2 . ':' . self::FIELD],
-            ['time' => self::NOW - 9000, 'selector' => self::KEY, 'params' => '1000:cs-CZ-Chirp3-HD-Achernar:' . self::ITEM2 . ':' . self::FIELD],
+            ['time' => self::NOW - 3600, 'selector' => self::KEY, 'params' => '3000:cs-CZ-Standard-B:' . self::ITEM . ':' . self::FIELD . ':1'],
+            ['time' => self::NOW - 7200, 'selector' => self::KEY, 'params' => '2000:cs-CZ-Standard-B:' . self::ITEM2 . ':' . self::FIELD . ':1'],
+            ['time' => self::NOW - 9000, 'selector' => self::KEY, 'params' => '1000:cs-CZ-Chirp3-HD-Achernar:' . self::ITEM2 . ':' . self::FIELD . ':0'],
         ];
-        $voices = [self::ITEM => ['cs-CZ-Chirp3-HD-Achernar', 'cs-CZ-Standard-B'], self::ITEM2 => ['cs-CZ-Chirp3-HD-Achernar', 'cs-CZ-Standard-B']];
 
-        $findings = self::runs([], $reads, [], $voices);
+        $findings = self::runs([], $reads);
 
         $finding = self::byKey($findings, 'fallback:' . self::KEY);
         $this->assertNotNull($finding);
@@ -138,37 +141,27 @@ final class CheckTtsTest extends TestCase
         $this->assertSame(self::NOW - 7200, $finding->since);
     }
 
-    public function test_fallbackVoice_oneItemAnswersForItsGroup_aGoneOneDoesNot_nameAsLogged(): void
+    public function test_readsOfTheSetVoice_areNoFinding_anOldRowWithoutTheFlagToo(): void
     {
         $reads = [
-            ['time' => self::NOW - 3600, 'selector' => self::KEY, 'params' => '3000:cs-CZ-Standard-B:' . self::ITEM . ':' . self::FIELD],
-            ['time' => self::NOW - 7200, 'selector' => self::KEY, 'params' => '2000:cs-CZ-Standard-B:' . self::ITEM2 . ':' . self::FIELD],
-            ['time' => self::NOW - 9000, 'selector' => self::KEY, 'params' => '1000:cs-CZ-Standard-B:' . self::ITEM2 . ':' . self::FIELD],
+            ['time' => self::NOW - 3600, 'selector' => self::KEY, 'params' => '3000:cs-CZ-Standard-B:' . self::ITEM . ':' . self::FIELD . ':0'],
+            ['time' => self::NOW - 7200, 'selector' => self::KEY, 'params' => '3000:cs-CZ-Standard-B:' . self::ITEM . ':' . self::FIELD],
         ];
-        $asked  = [];
-        $voices = static function (string $item, string $field) use (&$asked): ?array {
-            $asked[] = $item;
-            // the first item is deleted; the log keeps the fallback name without the space
-            return ($item === self::ITEM) ? null : ['cs-CZ-Chirp3-HD-Achernar', 'cs-CZ-Standard-B '];
-        };
 
-        $findings = CheckTtsRuns::findingsFor([], $reads, [], $voices, self::NOW);
-
-        $this->assertSame([self::ITEM, self::ITEM2], $asked, 'a gone item does not tell, the next one does - and answers for the rest');
-        $finding = self::byKey($findings, 'fallback:' . self::KEY);
-        $this->assertNotNull($finding);
-        $this->assertSame(self::NOW - 9000, $finding->since);
-    }
-
-    public function test_readsOfTheSetVoice_areNoFinding(): void
-    {
-        $reads  = [['time' => self::NOW - 3600, 'selector' => self::KEY, 'params' => '3000:cs-CZ-Chirp3-HD-Achernar:' . self::ITEM . ':' . self::FIELD]];
-        $voices = [self::ITEM => ['cs-CZ-Chirp3-HD-Achernar', 'cs-CZ-Chirp3-HD-Achernar']];
-
-        $findings = self::runs([], $reads, [], $voices);
+        $findings = self::runs([], $reads);
 
         $this->assertCount(1, $findings);
-        $this->assertSame(Finding::OK, $findings[0]->severity, 'a fallback equal to the voice is no fallback');
+        $this->assertSame(Finding::OK, $findings[0]->severity);
+    }
+
+    public function test_fallbackVoice_withColonInItsName_isNamedWhole(): void
+    {
+        $reads = [['time' => self::NOW - 3600, 'selector' => self::KEY, 'params' => '3000:odd#:voice:' . self::ITEM . ':' . self::FIELD . ':1']];
+
+        $finding = self::byKey(self::runs([], $reads), 'fallback:' . self::KEY);
+
+        $this->assertNotNull($finding);
+        $this->assertSame('odd:voice', $finding->evidence[0][_m('Voice')]);
     }
 
     public function test_tasks_waitingOverADay_areReported(): void

@@ -53,9 +53,10 @@ final class BudgetTest extends TestCase
         return array_values(array_column($rows, 'params'));
     }
 
-    private function write(string $event, string $selector, string $params): void
+    /** @param list<string> $params joined as AA_Log::write() joins them */
+    private function write(string $event, string $selector, array $params): void
     {
-        $this->log[] = ['type' => $event, 'selector' => $selector, 'time' => time(), 'params' => $params];
+        $this->log[] = ['type' => $event, 'selector' => $selector, 'time' => time(), 'params' => ParamImplode($params)];
     }
 
     private static function setting(int $cap, string $fallback): Setting
@@ -102,23 +103,35 @@ final class BudgetTest extends TestCase
         $this->assertNull(Budget::voice(self::setting(1000, ''), 1000, 1));
     }
 
-    public function test_record_writesCharsVoiceItemAndField(): void
+    public function test_record_writesCharsVoiceItemFieldAndFallback(): void
     {
         $budget = $this->budget();
-        $budget->record(self::KEY, 4321, 'cs-CZ-Wavenet-B', self::ITEM, self::FIELD);
+        $budget->record(self::KEY, 4321, 'cs-CZ-Wavenet-B', self::ITEM, self::FIELD, false);
+        $budget->record(self::KEY, 10, 'cs-CZ-Standard-A', self::ITEM, self::FIELD, true);
         $budget->failure(self::KEY, self::ITEM, self::FIELD, Budget::FAILED_CAP);
 
         $this->assertSame('TTS', $this->log[0]['type']);
         $this->assertSame(self::KEY, $this->log[0]['selector']);
-        $this->assertSame('4321:cs-CZ-Wavenet-B:' . self::ITEM . ':' . self::FIELD, $this->log[0]['params']);
-        $this->assertSame(['type' => 'TTS_ERR', 'selector' => self::KEY, 'params' => 'cap:' . self::ITEM . ':' . self::FIELD], array_diff_key($this->log[1], ['time' => 1]));
-        $this->assertSame(4321, $budget->used(self::KEY, time()));
+        $this->assertSame('4321:cs-CZ-Wavenet-B:' . self::ITEM . ':' . self::FIELD . ':0', $this->log[0]['params']);
+        $this->assertSame('10:cs-CZ-Standard-A:' . self::ITEM . ':' . self::FIELD . ':1', $this->log[1]['params']);
+        $this->assertSame(['type' => 'TTS_ERR', 'selector' => self::KEY, 'params' => 'cap:' . self::ITEM . ':' . self::FIELD], array_diff_key($this->log[2], ['time' => 1]));
+        $this->assertSame(4331, $budget->used(self::KEY, time()));
+    }
 
-        // the params column holds 128 bytes and nothing cuts them on the way - the count stays whole
-        $budget->record(self::KEY, 5, str_repeat('x', 200) . ':y', self::ITEM, self::FIELD);
-        $this->assertLessThanOrEqual(128, strlen($this->log[2]['params']));
-        $this->assertStringStartsWith('5:xxx', $this->log[2]['params']);
-        $this->assertStringEndsWith(':' . self::ITEM . ':' . self::FIELD, $this->log[2]['params']);
+    public function test_record_longVoiceWithColons_isShortenedToTheColumn_countAndColumnsStayWhole(): void
+    {
+        require_once __DIR__ . '/../../../include/zids.php';   // ParamExplode()
+        $budget = $this->budget();
+
+        // the params column holds 128 bytes and nothing cuts them on the way
+        $budget->record(self::KEY, 5, str_repeat('x:', 100), self::ITEM, self::FIELD, true);
+
+        $params = $this->log[0]['params'];
+        $this->assertLessThanOrEqual(128, strlen($params));
+        [$chars, $voice, $item, $field, $fallback] = ParamExplode($params);
+        $this->assertSame(['5', self::ITEM, self::FIELD, '1'], [$chars, $item, $field, $fallback]);
+        $this->assertStringStartsWith('x:x:', $voice);
+        $this->assertSame(5, $budget->used(self::KEY, time()));
     }
 
     public function test_failure_unknownKind_isRefused(): void

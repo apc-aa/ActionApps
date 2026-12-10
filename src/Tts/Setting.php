@@ -24,7 +24,8 @@ final class Setting
         public readonly string $condition,
         /** seconds from storing the item to the conversion */
         public readonly int $delay,
-        /** characters per calendar month the key may convert with $voice */
+        /** $voice reads while the key has read fewer characters this calendar month - counted over all voices
+         *  and fields of the key in this AA database (the server's key in each database apart) */
         public readonly int $cap,
         /** voice over the cap, '' = wait for the next month */
         public readonly string $fallbackVoice,

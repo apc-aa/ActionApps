@@ -148,9 +148,10 @@ trait ConverterHarness
         return array_values(array_column($rows, 'params'));
     }
 
-    private function writeLog(string $event, string $selector, string $params): void
+    /** @param list<string> $params joined as AA_Log::write() joins them */
+    private function writeLog(string $event, string $selector, array $params): void
     {
-        $this->log[] = ['type' => $event, 'selector' => $selector, 'time' => (int) $this->now, 'params' => $params];
+        $this->log[] = ['type' => $event, 'selector' => $selector, 'time' => (int) $this->now, 'params' => ParamImplode($params)];
     }
 
     /** @return list<string> "selector params" of the log rows of $event */

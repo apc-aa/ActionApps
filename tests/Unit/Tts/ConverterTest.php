@@ -146,7 +146,7 @@ final class ConverterTest extends TestCase
         $this->assertSame(ScriptedProvider::mp3(self::TEXT, self::VOICE), file_get_contents($this->dir . '/' . $this->nameOf(self::TEXT)));
         $this->assertSame([[self::ITEM, self::FIELD, $this->urlOf(self::TEXT)]], $this->writes());
         // characters, not bytes - the service counts characters
-        $this->assertSame([self::KEY_ID . ' 32:' . self::VOICE . ':' . self::ITEM . ':' . self::FIELD], $this->logOf('TTS'));
+        $this->assertSame([self::KEY_ID . ' 32:' . self::VOICE . ':' . self::ITEM . ':' . self::FIELD . ':0'], $this->logOf('TTS'));
         $this->assertSame([], $this->logOf('TTS_ERR'));
     }
 

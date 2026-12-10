@@ -166,7 +166,7 @@ final class Converter
                 }
                 ++$calls;
                 // at once: a part paid before a failure counts too, and parallel tasks see it sooner
-                $this->budget->record($key->id, self::chars($part), $voice, $subject->item_id, $subject->field_id);
+                $this->budget->record($key->id, self::chars($part), $voice, $subject->item_id, $subject->field_id, $voice !== $set);
                 if (!$files->storePart($part_key, $mp3)) {
                     return $this->failed($key->id, $subject, Budget::FAILED_FILE, "A part of the audio file $name can not be stored");
                 }

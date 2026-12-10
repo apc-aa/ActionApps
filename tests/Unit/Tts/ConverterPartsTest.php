@@ -242,7 +242,7 @@ final class ConverterPartsTest extends TestCase
 
         $this->assertSame(self::calls(self::FALLBACK, self::SHORT), $this->provider->calls);
         $this->assertSame([[self::ITEM, self::FIELD, $this->urlOf(self::SHORT, self::VOICE)]], $this->writes());
-        $this->assertSame([self::KEY_ID . ' 32:' . self::FALLBACK . ':' . self::ITEM . ':' . self::FIELD], $this->logOf('TTS'));
+        $this->assertSame([self::KEY_ID . ' 32:' . self::FALLBACK . ':' . self::ITEM . ':' . self::FIELD . ':1'], $this->logOf('TTS'), 'the fallback voice read it');
 
         // the audio of the fallback voice is the audio of the field: nothing is read again
         $this->provider->calls = [];

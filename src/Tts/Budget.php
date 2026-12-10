@@ -9,7 +9,8 @@ use AA_Log;
 
 /**
  * What a key has read aloud this calendar month, counted in the log: one row per paid call. The log
- * is kept 40 days, enough for a month.
+ * is kept 40 days, enough for a month. A key is counted in this AA database as a whole - all its voices
+ * and all fields that share it; the server's key (config.php) is counted in each database apart.
  */
 final class Budget
 {
@@ -31,12 +32,12 @@ final class Budget
 
     /** @var callable(list<array<mixed>>): list<string> */
     private $select;
-    /** @var callable(string, string, string): mixed */
+    /** @var callable(string, string, list<string>): mixed */
     private $write;
 
     /**
-     * @param ?callable(list<array<mixed>>): list<string> $select the params of the log rows the DB_AA conditions match - for tests without a database
-     * @param ?callable(string, string, string): mixed    $write  as AA_Log::write(): event, selector, params
+     * @param ?callable(list<array<mixed>>): list<string>       $select the params of the log rows the DB_AA conditions match - for tests without a database
+     * @param ?callable(string, string, list<string>): mixed    $write  as AA_Log::write(): event, selector, params joined by ParamImplode()
      */
     public function __construct(?callable $select = null, ?callable $write = null)
     {
@@ -44,7 +45,7 @@ final class Budget
         $this->write  = $write ?? AA_Log::write(...);
     }
 
-    /** characters the key has read since the start of the calendar month of $now */
+    /** characters the key has read since the start of the calendar month of $now, by any voice and field */
     public function used(string $key_id, int $now): int
     {
         // the index type_selector_time
@@ -64,13 +65,15 @@ final class Budget
         return ($setting->fallbackVoice === '') ? null : $setting->fallbackVoice;
     }
 
-    /** one paid call of the service */
-    public function record(string $key_id, int $chars, string $voice, string $item_id, string $field_id): void
+    /** One paid call of the service; $fallback - read by the fallback voice over the cap, State Check tells it. */
+    public function record(string $key_id, int $chars, string $voice, string $item_id, string $field_id, bool $fallback): void
     {
-        $tail = ":$item_id:$field_id";
-        // the count is summed and must stay whole; a voice name has no colon - one would shift the columns
-        $voice = substr(self::loggedVoice($voice), 0, max(0, self::PARAMS_MAX - strlen("$chars::$tail")));
-        ($this->write)(self::EVENT, $key_id, substr("$chars:$voice$tail", 0, self::PARAMS_MAX));
+        $params = [(string) $chars, $voice, $item_id, $field_id, $fallback ? '1' : '0'];
+        // the count is summed and must stay whole - the voice is shortened, before the escaping, so no "#:" is cut
+        while ((strlen(ParamImplode($params)) > self::PARAMS_MAX) && ($params[1] !== '')) {
+            $params[1] = substr($params[1], 0, -1);
+        }
+        ($this->write)(self::EVENT, $key_id, $params);
     }
 
     /**
@@ -82,13 +85,7 @@ final class Budget
         if (!in_array($kind, self::KINDS, true)) {
             throw new \InvalidArgumentException("Unknown kind of a text to speech failure: $kind");
         }
-        ($this->write)(self::EVENT_FAILED, $key_id, substr("$kind:$item_id:$field_id", 0, self::PARAMS_MAX));
-    }
-
-    /** the voice name as the log keeps it - without characters that would shift its columns */
-    public static function loggedVoice(string $voice): string
-    {
-        return (string) preg_replace('/[^A-Za-z0-9._-]/', '', $voice);
+        ($this->write)(self::EVENT_FAILED, $key_id, [$kind, $item_id, $field_id]);
     }
 
     /** the first second of the calendar month of $now */

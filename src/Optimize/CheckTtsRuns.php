@@ -5,15 +5,13 @@ declare(strict_types=1);
 namespace AA\Optimize;
 
 use AA\IO\DB\DB_AA;
-use AA\Tts\AaItemAccess;
 use AA\Tts\Budget;
 use AA_Log;
 
 /**
  * Items are read aloud in the task queue, long after they were stored: a failed conversion, a key over its
  * monthly limit or a queue that does not run leaves an item without its audio and nobody sees why.
- * Read are the log rows of the month (index type_time), the queue rows of the task (index selector) and one item
- * per key, field and voice - its field tells whether the voice is the fallback one.
+ * Read are the log rows of the month (index type_time) and the queue rows of the task (index selector).
  */
 class CheckTtsRuns extends AbstractOptimize
 {
@@ -21,8 +19,6 @@ class CheckTtsRuns extends AbstractOptimize
     /** a provider outage writes up to ten rows per item */
     private const ROWS = 5000;
     private const EVIDENCE = 10;
-    /** items of one key, field and voice asked before giving up - a deleted item does not tell */
-    private const TRIES = 3;
 
     public static function name(): string
     {
@@ -54,15 +50,10 @@ class CheckTtsRuns extends AbstractOptimize
     {
         $now   = time();
         $month = Budget::monthStart($now);
-        $items = new AaItemAccess();
         return self::findingsFor(
             self::logRows(Budget::EVENT_FAILED, min($month, $now - self::DAY)),
             self::logRows(Budget::EVENT, $month),
             DB_AA::select([], 'SELECT `selector`, `execute_after` FROM `toexecute`', self::waitingWhere($now), ['execute_after'], null, self::ROWS),
-            static function (string $item_id, string $field_id) use ($items): ?array {
-                $setting = $items->load($item_id, $field_id)?->setting;
-                return ($setting === null) ? null : [$setting->voice, $setting->fallbackVoice];
-            },
             $now,
         );
     }
@@ -78,18 +69,17 @@ class CheckTtsRuns extends AbstractOptimize
 
     /**
      * @param list<array<string, mixed>> $failures Budget::EVENT_FAILED log rows (time, selector, params "kind:item:field") of this month and the last day
-     * @param list<array<string, mixed>> $reads    Budget::EVENT log rows (time, selector, params "chars:voice:item:field") of this month
+     * @param list<array<string, mixed>> $reads    Budget::EVENT log rows (time, selector, params "chars:voice:item:field:fallback") of this month
      * @param list<array<string, mixed>> $tasks    queue rows (selector "tts-<field>-<item>", execute_after) due over a day ago
-     * @param \Closure(string, string): ?array{0: string, 1: string} $voices item, field => the voice and the fallback voice of the field; null - gone
      * @return Finding[]
      */
-    public static function findingsFor(array $failures, array $reads, array $tasks, \Closure $voices, int $now): array
+    public static function findingsFor(array $failures, array $reads, array $tasks, int $now): array
     {
         $month    = Budget::monthStart($now);
         $findings = self::failed($failures, $now - self::DAY);
         $capped   = [];   // key => time of the first cap row
         foreach ($failures as $row) {
-            [$kind] = explode(':', (string) $row['params'], 2);
+            $kind = ParamExplode((string) $row['params'])[0];
             if (($kind === Budget::FAILED_CAP) && ((int) $row['time'] >= $month)) {
                 $key          = (string) $row['selector'];
                 $capped[$key] = min($capped[$key] ?? PHP_INT_MAX, (int) $row['time']);
@@ -97,20 +87,14 @@ class CheckTtsRuns extends AbstractOptimize
         }
         $used     = [];   // key => characters this month
         $fallback = [];   // key => [voice => first time]
-        $asked    = [];   // key, field, voice => is a fallback - one item tells for the others
-        $tries    = [];   // key, field, voice => items asked
         foreach ($reads as $row) {
             if ((int) $row['time'] < $month) {
                 continue;
             }
             $key = (string) $row['selector'];
-            [$chars, $voice, $item, $field] = explode(':', (string) $row['params'], 4) + ['', '', '', ''];
+            [$chars, $voice, , , $is_fallback] = array_pad(ParamExplode((string) $row['params']), 5, '');
             $used[$key] = ($used[$key] ?? 0) + (int) $chars;
-            $group = "$key:$field:$voice";
-            if (!isset($asked[$group]) && (($tries[$group] = ($tries[$group] ?? 0) + 1) <= self::TRIES)) {
-                $asked[$group] = self::isFallback($voices($item, $field), $voice);
-            }
-            if ($asked[$group] ?? false) {
+            if ($is_fallback === '1') {
                 $fallback[$key][$voice] = min($fallback[$key][$voice] ?? PHP_INT_MAX, (int) $row['time']);
             }
         }
@@ -151,7 +135,7 @@ class CheckTtsRuns extends AbstractOptimize
     {
         $kinds = [];
         foreach ($failures as $row) {
-            [$kind] = explode(':', (string) $row['params'], 2);
+            $kind = ParamExplode((string) $row['params'])[0];
             if (((int) $row['time'] >= $since) && ($kind !== Budget::FAILED_CAP)) {
                 $kinds[$kind][] = $row;
             }
@@ -163,7 +147,7 @@ class CheckTtsRuns extends AbstractOptimize
             usort($rows, static fn(array $a, array $b): int => (int) $b['time'] <=> (int) $a['time']);
             $evidence = [];
             foreach (array_slice($rows, 0, self::EVIDENCE) as $row) {
-                [, $item, $field] = explode(':', (string) $row['params'], 3) + ['', '', ''];
+                [, $item, $field] = array_pad(ParamExplode((string) $row['params']), 3, '');
                 $evidence[] = [
                     _m('Time')  => date('Y-m-d H:i', (int) $row['time']),
                     _m('Key')   => safe(self::keyName((string) $row['selector'])),
@@ -191,9 +175,9 @@ class CheckTtsRuns extends AbstractOptimize
     private static function kind(string $kind): array
     {
         return match ($kind) {
-            Budget::FAILED_KEY      => [Finding::ERROR, _m('no key of the service'), _m('Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website. State Check of the fields read aloud names the fields without one.')],
-            Budget::FAILED_PROVIDER => [Finding::WARNING, _m('the service did not read the text'), _m('A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered.')],
-            Budget::FAILED_FILE     => [Finding::ERROR, _m('the audio file can not be stored'), _m('Let the web server write to the upload directory of the slice, and check that the disk is not full.')],
+            Budget::FAILED_KEY      => [Finding::ERROR, _m('no key of the service'), _m('Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website. State Check of the fields read aloud names the fields without one. The items get their audio when they are saved again.')],
+            Budget::FAILED_PROVIDER => [Finding::WARNING, _m('the service did not read the text'), _m('A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again.')],
+            Budget::FAILED_FILE     => [Finding::ERROR, _m('the audio file can not be stored'), _m('Let the web server write to the upload directory of the slice, and check that the disk is not full. The items get their audio when they are saved again.')],
             Budget::FAILED_STORE    => [Finding::ERROR, _m('the address of the audio can not be stored in the field'), _m('The task queue log says more. Check that the field still exists and the item can be stored.')],
             default                 => [Finding::WARNING, $kind, _m('The task queue log says more.')],
         };
@@ -223,16 +207,6 @@ class CheckTtsRuns extends AbstractOptimize
             links: [_m('Task Manager') => get_admin_url('aa_toexecute.php')],
             key: 'waiting',
         );
-    }
-
-    /** @param ?array{0: string, 1: string} $set the voice and the fallback voice of the field; null - the item is gone, so it does not tell */
-    private static function isFallback(?array $set, string $voice): ?bool
-    {
-        if ($set === null) {
-            return null;
-        }
-        [$own, $fallback] = [Budget::loggedVoice($set[0]), Budget::loggedVoice($set[1])];
-        return ($fallback !== '') && ($voice === $fallback) && ($voice !== $own);
     }
 
     /** a failure without a key is logged as none:<slice> */
