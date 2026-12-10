@@ -48,12 +48,18 @@ final class Job implements LaterInterface
         return ($convert ?? self::convert(...))($item_id, $field_id, $attempt, $requeue);
     }
 
+    /** the service reading with the key */
+    public static function provider(#[\SensitiveParameter] Secret $secret): Provider
+    {
+        return GoogleProvider::withKey($secret);
+    }
+
     /** @param callable(int, int): void $requeue */
     private static function convert(string $item_id, string $field_id, int $attempt, callable $requeue): string
     {
         $converter = new Converter(
             new AaItemAccess(),
-            static fn(Secret $secret): ?Provider => null,
+            self::provider(...),
             new Budget(),
             static function (string $slice_id): ?AudioFiles {
                 $slice = AA_Slice::getModule($slice_id);

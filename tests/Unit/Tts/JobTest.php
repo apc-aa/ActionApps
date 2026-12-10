@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Tts;
 
+use AA\Credential\Secret;
+use AA\Tts\GoogleProvider;
 use AA\Tts\Job;
 use PHPUnit\Framework\TestCase;
 
@@ -60,5 +62,10 @@ final class JobTest extends TestCase
         $this->assertSame(Job::selector(self::FIELD, self::ITEM), $selector);
         $this->assertSame(Job::PRIORITY, $priority);
         $this->assertSame(1_800_000_000, $time);
+    }
+
+    public function test_job_buildsTheGoogleProvider(): void
+    {
+        $this->assertInstanceOf(GoogleProvider::class, Job::provider(new Secret('a key')));
     }
 }
