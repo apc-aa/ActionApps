@@ -16,22 +16,28 @@ use AA\Util\ScriptTag;
  *    href   - link of the chapter button (an appeal: "Give"), same addresses as src; button - its text
  *    pick   - group name: the browser plays one random chapter of the group (the page is cached for everyone)
  *    label  - line under the title ("Read by a synthetic voice")
+ *    duration - length in seconds, a positive number; shown before the sound is loaded (preload="none")
+ *    image  - picture of the chapter for the lock screen, same addresses as src
  *  or ['ad' => true] - an advert, played only where the page registers an ad source.
  *  Values come from aliases, which print HTML: texts are taken as plain text, addresses with entities decoded.
  *
  *  The player reads <script type="application/json">{"chapters":[…],"texts":{…}}</script> inside the element;
- *  texts has the keys player, play, pause, skip, speed, position. The <audio> beside it plays the main
- *  chapter where the script is missing. */
+ *  texts has the keys player, play, pause, skip, speed, position, back, forward, again, loading, error,
+ *  ended, now, of. The <audio> beside it plays the main chapter where the script is missing. */
 final class Chapters
 {
     private const TEXTS = ['title', 'button', 'pick', 'label'];
+
+    /** seconds of the skip buttons; aa-audio.js skips by the same */
+    private const BACK    = 15;
+    private const FORWARD = 30;
 
     /** a full address or a path from the root - not "//host" nor "/\host", which browsers take for another host;
      *  which schemes may be used decides IsNavigableUrl() */
     private const ADDRESS = '~^(?:[a-z][a-z0-9+.-]*://[^\s/\\\\]|/(?![/\\\\]))[^\x00-\x1F\x7F]*$~iD';
 
     /** @param array<mixed> $params parameters of {audio}, in UTF-8
-     *  @return list<array<string, string|bool>> */
+     *  @return list<array<string, string|bool|float>> */
     public static function parse(array $params): array
     {
         $chapters = [];
@@ -59,7 +65,7 @@ final class Chapters
     }
 
     /** <aa-audio> element, or '' when no main chapter has a sound - no player and no advert without content
-     *  @param list<array<string, string|bool>> $chapters from parse() */
+     *  @param list<array<string, string|bool|float>> $chapters from parse() */
     public static function html(array $chapters): string
     {
         $main = null;
@@ -80,6 +86,15 @@ final class Chapters
             'skip'     => _m('Skip'),
             'speed'    => _m('Playback speed'),
             'position' => _m('Position'),
+            'back'     => _m('Back %1 seconds', [self::BACK]),
+            'forward'  => _m('Forward %1 seconds', [self::FORWARD]),
+            'again'    => _m('Play again'),
+            'loading'  => _m('Loading...'),
+            'error'    => _m('The audio could not be loaded'),
+            'ended'    => _m('Finished'),
+            'now'      => _m('Now playing'),
+            // the position of the slider in words: "20 seconds of 3 minutes"
+            'of'       => _m('%1 of %2'),
         ];
         if (!Langs::isUTF()) {
             $texts = ConvertEncodingDeep($texts, Langs::getCharset());
@@ -117,7 +132,7 @@ final class Chapters
     }
 
     /** @param array<mixed> $raw
-     *  @return array<string, string|bool> empty when the chapter has no usable sound */
+     *  @return array<string, string|bool|float> empty when the chapter has no usable sound */
     private static function chapter(array $raw): array
     {
         $src = self::address($raw['src'] ?? null);
@@ -133,6 +148,12 @@ final class Chapters
             if (($text = self::text($raw[$key] ?? null)) !== '') {
                 $chapter[$key] = $text;
             }
+        }
+        if (($duration = self::seconds($raw['duration'] ?? null)) !== null) {
+            $chapter['duration'] = $duration;
+        }
+        if (($image = self::address($raw['image'] ?? null)) !== null) {
+            $chapter['image'] = $image;
         }
         if (($raw['href'] ?? '') !== '') {
             $href = self::address($raw['href']);
@@ -153,6 +174,19 @@ final class Chapters
         }
         $url = trim(html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         return (preg_match(self::ADDRESS, $url) && IsNavigableUrl($url)) ? $url : null;
+    }
+
+    /** a positive number of seconds - an alias prints it as text */
+    private static function seconds(mixed $value): ?float
+    {
+        if (is_string($value)) {
+            $value = trim($value);
+        }
+        if (!is_int($value) && !is_float($value) && !(is_string($value) && is_numeric($value))) {
+            return null;
+        }
+        $seconds = (float) $value;
+        return (is_finite($seconds) && ($seconds > 0)) ? $seconds : null;
     }
 
     /** plain text of an alias output: "Bees &amp; honey<br>" is "Bees & honey" */

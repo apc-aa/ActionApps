@@ -1,7 +1,7 @@
 // <aa-audio>: which chapters play and in what order, what the player does at the end of one, the time it shows.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clock, nearEnd, playlist, resolve, start, step } from '../../javascript/aa-audio/aa-audio.js';
+import { clock, nearEnd, playlist, resolve, SKIP, spoken, start, step } from '../../javascript/aa-audio/aa-audio.js';
 
 const jingle = { src: '/a/jingle.mp3', title: 'Jingle' };
 const article = { src: '/a/article.mp3', title: 'Article', main: true };
@@ -191,4 +191,52 @@ test('clock formats minutes and hours', () => {
     assert.equal(clock(NaN), '0:00', 'no duration before the metadata come');
     assert.equal(clock(Infinity), '0:00');
     assert.equal(clock(-5), '0:00');
+});
+
+test('done after the last chapter, until the next play', () => {
+    let s = step(start([jingle, article, appeal(1)]), 'play');
+    assert.equal(s.done, false);
+    s = step(step(s, 'ended'), 'ended');
+    assert.equal(s.done, false, 'the appeal still plays');
+    s = step(s, 'ended');
+    assert.equal(s.done, true);
+    assert.equal(s.index, 1, 'ready at the article: Play again');
+    assert.equal(step(s, 'pause').done, true);
+    assert.equal(step(s, 'play').done, false);
+
+    // a skipped appeal ends the list too
+    assert.equal(step(step(step(start([article, appeal(1)]), 'play'), 'ended'), 'skip').done, true);
+});
+
+test('main: a seek before Play goes to the main chapter', () => {
+    let s = step(start([jingle, appeal(1), article, appeal(2)]), 'main');
+    assert.equal(s.index, 2);
+    assert.equal(s.playing, false);
+    assert.equal(s.started, false);
+    assert.deepEqual(names(s), []);
+
+    // at the main chapter it changes nothing
+    assert.equal(step(s, 'main').index, 2);
+
+    // the first Play then starts the main chapter and says so once
+    s = step(s, 'play');
+    assert.deepEqual(s.emit, [{ name: 'play', title: 'Article', index: 2 }]);
+    s = step(s, 'ended');
+    assert.deepEqual(names(s), ['complete']);
+    assert.equal(s.index, 3);
+});
+
+test('spoken: a duration in words of the language, zero parts left out', () => {
+    assert.equal(spoken(200, 'en'), '3 minutes, 20 seconds');
+    assert.equal(spoken(200, 'cs').replace(/\s/g, ' '), '3 minuty a 20 sekund', 'ICU may join with a no-break space');
+    assert.equal(spoken(180, 'en'), '3 minutes');
+    assert.equal(spoken(3605, 'en'), '1 hour, 5 seconds');
+    assert.equal(spoken(59.9, 'en'), '59 seconds', 'whole seconds, as clock()');
+    assert.equal(spoken(0, 'en'), '0 seconds');
+    assert.equal(spoken(NaN, 'en'), '0 seconds');
+    assert.equal(spoken(61, 'x_invalid'), '1:01', 'an invalid language tag falls back to the clock');
+});
+
+test('skips: back 15, forward 30 seconds', () => {
+    assert.deepEqual(SKIP, { back: 15, forward: 30 });
 });

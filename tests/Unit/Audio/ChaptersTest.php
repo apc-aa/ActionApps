@@ -183,6 +183,47 @@ final class ChaptersTest extends TestCase
         self::assertSame([], Chapters::parse(['{"src":123,"main":1}']), 'no address is a number');
     }
 
+    /** @return array<string, array{mixed, float|null}> */
+    public static function durations(): array
+    {
+        return [
+            'integer'          => [200, 200.0],
+            'fraction'         => [3.5, 3.5],
+            'text of an alias' => [" 200\n", 200.0],
+            'text fraction'    => ['199.94', 199.94],
+            'zero'             => [0, null],
+            'negative'         => ['-5', null],
+            'not a number'     => ['3 min', null],
+            'empty'            => ['', null],
+            'infinite'         => ['1e999', null],
+            'boolean'          => [true, null],
+            'array'            => [[200], null],
+        ];
+    }
+
+    #[DataProvider('durations')]
+    public function test_parse_duration_isAPositiveNumber(mixed $duration, ?float $stored): void
+    {
+        $chapter = Chapters::parse([self::json(['src' => self::ARTICLE, 'main' => '1', 'duration' => $duration])])[0];
+        self::assertSame($stored, $chapter['duration'] ?? null);
+    }
+
+    public function test_html_durationIsANumberInTheJson(): void
+    {
+        $html = Chapters::html(Chapters::parse([self::json(['src' => self::ARTICLE, 'main' => '1', 'duration' => '200'])]));
+        self::assertStringContainsString('"duration":200', $html);
+        self::assertSame(200, self::data($html)['chapters'][0]['duration']);
+    }
+
+    public function test_parse_image_isAnAddress(): void
+    {
+        self::assertSame(
+            [['src' => self::ARTICLE, 'image' => '/img/bees.jpg']],
+            Chapters::parse([self::json(['src' => self::ARTICLE, 'image' => '/img/bees.jpg'])]),
+        );
+        self::assertSame([['src' => self::ARTICLE]], Chapters::parse([self::json(['src' => self::ARTICLE, 'image' => 'javascript:alert(1)'])]));
+    }
+
     public function test_html_noMainWithSound_isEmpty(): void
     {
         self::assertSame('', Chapters::html([]));
@@ -233,8 +274,14 @@ final class ChaptersTest extends TestCase
     public function test_html_carriesTheControlTexts(): void
     {
         $texts = self::data(Chapters::html([['src' => self::ARTICLE, 'main' => true]]))['texts'];
-        self::assertSame(['player', 'play', 'pause', 'skip', 'speed', 'position'], array_keys($texts));
+        self::assertSame(
+            ['player', 'play', 'pause', 'skip', 'speed', 'position', 'back', 'forward', 'again', 'loading', 'error', 'ended', 'now', 'of'],
+            array_keys($texts),
+        );
         self::assertSame('Play', $texts['play']);
+        self::assertSame('Back 15 seconds', $texts['back']);
+        self::assertSame('Forward 30 seconds', $texts['forward']);
+        self::assertSame('%1 of %2', $texts['of'], 'the player fills in the positions');
     }
 
     public function test_html_isTheSameOnEveryCall(): void
