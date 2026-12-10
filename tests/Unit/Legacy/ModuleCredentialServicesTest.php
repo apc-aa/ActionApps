@@ -26,6 +26,7 @@ namespace {
 namespace Tests\Unit\Legacy {
 
     use AA\Credential\Service;
+    use AA\Tts\Key;
     use AA_Module_Polls;
     use AA_Module_Site;
     use AA_Slice;
@@ -41,17 +42,28 @@ namespace Tests\Unit\Legacy {
             return array_map(static fn(Service $s): string => $s->vendor, $services);
         }
 
-        public function test_slice_offersOpenAi(): void
+        public function test_slice_offersOpenAiAndGoogleTts(): void
         {
             $services = AA_Slice::credentialServices();
 
-            self::assertSame(['openai'], self::vendors($services));
-            self::assertSame([''], array_keys($services[0]->keys), 'one key, no login');
+            self::assertSame(['openai', 'google_tts'], self::vendors($services));
+            foreach ($services as $service) {
+                self::assertSame([''], array_keys($service->keys), "$service->vendor: one key, no login");
+                self::assertNotSame('', $service->help, "$service->vendor: where to get the key");
+            }
+        }
+
+        public function test_slice_googleTts_isTheServiceTheFieldKeyIsLookedUpUnder(): void
+        {
+            self::assertContains(Key::SERVICE, self::vendors(AA_Slice::credentialServices()));
         }
 
         public function test_site_offersWhatASliceOffers(): void
         {
-            self::assertContains('openai', self::vendors(AA_Module_Site::credentialServices()));
+            $vendors = self::vendors(AA_Module_Site::credentialServices());
+
+            self::assertContains('openai', $vendors);
+            self::assertContains('google_tts', $vendors);
         }
 
         /** another module type offering the same service - declared before the registry is built */
