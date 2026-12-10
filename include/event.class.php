@@ -379,6 +379,7 @@ function Event_ItemNewComment($type, $item_id, $slice_type, $disc_id, $foo, $foo
 function Event_ItemAfterInsert($type, $slice_id, $slice_type, $itemContent, $foo, $foo2): bool
 {
     $item_id = $itemContent->getItemID();
+    \AA\Tts\Trigger::itemStored($slice_id, $item_id);
     AA_Mysqlauth::updateReaders([pack_id($item_id)], $slice_id);  // maybe not necessary - AA_Mysqlauth_Maintain probably solves it HM 2024-01-16
     (new AA_Mysqlauth_Maintain())->schedule();  // plan or replan the maintenance to be run earlier
     AlertsSendWelcome($slice_id, $itemContent);
@@ -411,6 +412,7 @@ function Event_ItemAfterUpdate($type, $slice_id, $slice_type, $itemContent, $old
 {
 
     $item_id = $itemContent->getItemID();
+    \AA\Tts\Trigger::itemStored($slice_id, $item_id);
 
     // AA_Mysqlauth::updateReaders( [pack_id( $item_id )], $slice_id ); AA_Mysqlauth_Maintain probably solves it HM 2024-01-16 (there were multiple DELETEs in Event_ItemBeforeUpdate and Event_ItemAfterUpdate on each readers update)
     (new AA_Mysqlauth_Maintain())->schedule();  // plan or replan the maintenance to be run earlier
