@@ -7514,7 +7514,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "",
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "",
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "",
@@ -15915,10 +15915,10 @@ return [
 "Fields read aloud" => "",
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "",
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "",
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "",
+"The parameters of the Insert function of a field are cut at 255 characters" => "",
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "",
@@ -15963,13 +15963,13 @@ return [
 "Characters this month" => "",
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "",
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "",
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "",
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "",
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "",
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "",
@@ -15984,7 +15984,7 @@ return [
 "the service did not read the text" => "",
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "",
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "",
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "",
@@ -16555,10 +16555,10 @@ return [
 "Field %2 in slice %1 fixed" => "",
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "",
+"Column for the Insert function of fields" => "",
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "",
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "",
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "",

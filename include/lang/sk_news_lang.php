@@ -7936,7 +7936,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "\xC8\xEDtanie spr\xE1v nahlas do zvukov\xFDch s\xFAborov v polo\x9Ek\xE1ch s vkladacou funkciou \x84Prevod textu na re\xE8\x93", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "\xC8\xEDtanie spr\xE1v nahlas do zvukov\xFDch s\xFAborov v polo\x9Ek\xE1ch s vkladacou funkciou \x84Prevod textu na re\xE8\x93", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Vytvorte ho v konzole Google Cloud: pre projekt s faktur\xE1ciou zapnite Cloud Text-to-Speech API, potom v APIs & Services - Credentials vytvorte API k\xBE\xFA\xE8 a obmedzte ho na toto API", // ai 2026-12
@@ -16337,10 +16337,10 @@ return [
 "Fields read aloud" => "Polo\x9Eky \xE8\xEDtan\xE9 nahlas", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Vyp\xED\x9Ae polo\x9Eky s vkladacou funkciou \x84Prevod textu na re\xE8\x93, ktor\xE9 nem\xF4\x9Eu fungova\x9D: bez k\xBE\xFA\xE8a slu\x9Eby, s adres\xE1rom pre nahran\xE9 s\xFAbory, do ktor\xE9ho nemo\x9Eno zapisova\x9D, zobrazen\xE9 vo formul\xE1ri na \xFApravu alebo s parametrami, ktor\xE9 datab\xE1za ore\x9Ee na 255 znakov.", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Vyp\xED\x9Ae polo\x9Eky s vkladacou funkciou \x84Prevod textu na re\xE8\x93, ktor\xE9 nem\xF4\x9Eu fungova\x9D: bez k\xBE\xFA\xE8a slu\x9Eby, s adres\xE1rom pre nahran\xE9 s\xFAbory, do ktor\xE9ho nemo\x9Eno zapisova\x9D, zobrazen\xE9 vo formul\xE1ri na \xFApravu alebo s parametrami, ktor\xE9 datab\xE1za ore\x9Ee na 255 znakov.", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "Parametre vkladacej funkcie polo\x9Eky sa ore\x9E\xFA na 255 znakov", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "Parametre vkladacej funkcie polo\x9Eky sa ore\x9E\xFA na 255 znakov", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "Dlh\x9A\xED textov\xFD v\xFDraz by sa orezal a pou\x9Eil by sa skr\xE1ten\xFD. Sk\xF4r ne\x9E polo\x9Eky dostan\xFA dlh\x9Aie parametre, spustite \x84Opravi\x9D\x93 pri \x84%1\x93 na str\xE1nke \x84Optimalizova\x9D\x93 alebo aktualiz\xE1ciu datab\xE1zy.", // ai 2026-12
@@ -16385,13 +16385,13 @@ return [
 "Characters this month" => "Znakov tento mesiac", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Spr\xE1vy polo\x9Eiek bez z\xE1lo\x9En\xE9ho hlasu dostan\xFA zvuk v \xEFal\x9Aom mesiaci. Ak ich chcete sk\xF4r, nastavte polo\x9Eke z\xE1lo\x9En\xFD hlas alebo vy\x9A\x9A\xED limit v parametroch jej vkladacej funkcie, alebo jej dajte vlastn\xFD k\xBE\xFA\xE8.", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "Spr\xE1vy polo\x9Eiek bez z\xE1lo\x9En\xE9ho hlasu dostan\xFA zvuk v \xEFal\x9Aom mesiaci. Ak ich chcete sk\xF4r, nastavte polo\x9Eke z\xE1lo\x9En\xFD hlas alebo vy\x9A\x9A\xED limit v parametroch jej vkladacej funkcie, alebo jej dajte vlastn\xFD k\xBE\xFA\xE8.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "K\xBE\xFA\xE8 %1 dosiahol mesa\xE8n\xFD limit znakov: spr\xE1vy \xE8\xEDta z\xE1lo\x9En\xFD hlas", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "Zvuk do konca mesiaca vytv\xE1ra z\xE1lo\x9En\xFD hlas. Ak to nie je \x9Eiaduce, zv\xFD\x9Ate limit v parametroch vkladacej funkcie polo\x9Eky.", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "Zvuk do konca mesiaca vytv\xE1ra z\xE1lo\x9En\xFD hlas. Ak to nie je \x9Eiaduce, zv\xFD\x9Ate limit v parametroch vkladacej funkcie polo\x9Eky.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "Spr\xE1va sa za posledn\xFD de\xF2 nepre\xE8\xEDtala nahlas (%1\xD7): %2", // ai 2026-12
@@ -16406,7 +16406,7 @@ return [
 "the service did not read the text" => "slu\x9Eba text nepre\xE8\xEDtala", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Zanepr\xE1zdnen\xFA slu\x9Ebu sa AA op\xFDta znova do nieko\xBEk\xFDch hod\xEDn; pri odmietnutom k\xBE\xFA\xE8i alebo hlase, ktor\xFD slu\x9Eba nepozn\xE1, nie. Skontrolujte hlas v parametroch vkladacej funkcie polo\x9Eky a k\xBE\xFA\xE8 na str\xE1nke \x84K\xBE\xFA\xE8e slu\x9Eieb\x93; \xE8o slu\x9Eba odpovedala, uv\xE1dza log fronty \xFAloh. Spr\xE1vy dostan\xFA zvuk, ke\xEF sa znova ulo\x9Eia.", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Zanepr\xE1zdnen\xFA slu\x9Ebu sa AA op\xFDta znova do nieko\xBEk\xFDch hod\xEDn; pri odmietnutom k\xBE\xFA\xE8i alebo hlase, ktor\xFD slu\x9Eba nepozn\xE1, nie. Skontrolujte hlas v parametroch vkladacej funkcie polo\x9Eky a k\xBE\xFA\xE8 na str\xE1nke \x84K\xBE\xFA\xE8e slu\x9Eieb\x93; \xE8o slu\x9Eba odpovedala, uv\xE1dza log fronty \xFAloh. Spr\xE1vy dostan\xFA zvuk, ke\xEF sa znova ulo\x9Eia.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "zvukov\xFD s\xFAbor nemo\x9Eno ulo\x9Ei\x9D", // ai 2026-12
@@ -16977,10 +16977,10 @@ return [
 "Field %2 in slice %1 fixed" => "Polo\x9Eka %2 v module %1 opraven\xE1", // ai 2026-06
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "St\xE5pec pre vkladaciu funkciu polo\x9Eiek", // ai 2026-12
+"Column for the Insert function of fields" => "St\xE5pec pre vkladaciu funkciu polo\x9Eiek", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "Zmen\xED st\xE5pec field.input_insert_func na textov\xFD, aby sa parametre vkladacej funkcie polo\x9Eky neorez\xE1vali na 255 znakov. Ni\xE8 in\xE9 sa nemen\xED.", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "Zmen\xED st\xE5pec field.input_insert_func na textov\xFD, aby sa parametre vkladacej funkcie polo\x9Eky neorez\xE1vali na 255 znakov. Ni\xE8 in\xE9 sa nemen\xED.", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "St\xE5pec %1 m\xE1 typ %2, v \x9Aabl\xF3ne %3", // ai 2026-12

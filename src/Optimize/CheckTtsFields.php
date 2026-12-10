@@ -12,7 +12,7 @@ use AA\Util\Adminlink;
 use AA_Slice;
 
 /**
- * Fields read aloud (Save function "Text to speech") that can not work: no key to pay the service with,
+ * Fields read aloud (Insert function "Text to speech") that can not work: no key to pay the service with,
  * a directory the audio can not be stored in, shown in the edit form (saving the form empties the field),
  * or parameters cut by a narrow column. A LIKE scan over all field definitions, hence extended.
  */
@@ -29,7 +29,7 @@ class CheckTtsFields extends AbstractOptimize
 
     public static function description(): string
     {
-        return _m('Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters.');
+        return _m('Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters.');
     }
 
     public static function types(): array
@@ -101,7 +101,7 @@ class CheckTtsFields extends AbstractOptimize
         if ($narrow !== null) {
             $findings[] = new Finding(
                 Finding::WARNING,
-                _m('The parameters of the Save function of a field are cut at 255 characters'),
+                _m('The parameters of the Insert function of a field are cut at 255 characters'),
                 evidence: [[_m('Column') => safe("field.input_insert_func $narrow")]],
                 advice: _m('A longer text expression would be cut and the shortened one used. Run Repair of "%1" on the page Optimize, or the database update, before the fields get longer parameters.', [FieldInsertFuncColumn::name()]),
                 key: 'column',

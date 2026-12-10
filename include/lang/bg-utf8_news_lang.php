@@ -7856,7 +7856,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "Четене на статии на глас в аудиофайлове в полета с функция за вмъкване „Текст в реч“", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Четене на статии на глас в аудиофайлове в полета с функция за вмъкване „Текст в реч“", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Създайте го в конзолата Google Cloud: включете Cloud Text-to-Speech API за проект с активирано плащане, след това в APIs & Services - Credentials създайте API ключ и го ограничете до този API", // ai 2026-12
@@ -16260,10 +16260,10 @@ return [
 "Fields read aloud" => "Полета за четене на глас", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Изброява полетата с функция за вмъкване „Текст в реч“, които не могат да работят: без ключ на услугата, с директория за качване, в която не може да се записва, показани във формуляра за редактиране или с параметри, които базата данни отрязва на 255 знака.", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Изброява полетата с функция за вмъкване „Текст в реч“, които не могат да работят: без ключ на услугата, с директория за качване, в която не може да се записва, показани във формуляра за редактиране или с параметри, които базата данни отрязва на 255 знака.", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "Параметрите на функцията за вмъкване на поле се отрязват на 255 знака", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "Параметрите на функцията за вмъкване на поле се отрязват на 255 знака", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "По-дълъг израз за текста би бил отрязан и би се използвал съкратеният. Изпълнете „Поправи“ на „%1“ на страницата „Оптимизиране“ или обновяването на базата данни, преди полетата да получат по-дълги параметри.", // ai 2026-12
@@ -16308,13 +16308,13 @@ return [
 "Characters this month" => "Знаци този месец", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Статиите на полета без резервен глас получават аудиото си през следващия месец. За да го получат по-рано, задайте на полето резервен глас или по-висок лимит в параметрите на неговата функция за вмъкване или собствен ключ.", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "Статиите на полета без резервен глас получават аудиото си през следващия месец. За да го получат по-рано, задайте на полето резервен глас или по-висок лимит в параметрите на неговата функция за вмъкване или собствен ключ.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "Ключът %1 достигна месечния си лимит на знаците: статиите се четат от резервния глас", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "Аудиото се създава от резервния глас до края на месеца. Ако това не е желано, увеличете лимита в параметрите на функцията за вмъкване на полето.", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "Аудиото се създава от резервния глас до края на месеца. Ако това не е желано, увеличете лимита в параметрите на функцията за вмъкване на полето.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "Случаи през последния ден, когато статия не беше прочетена на глас: %1 – %2", // ai 2026-12
@@ -16329,7 +16329,7 @@ return [
 "the service did not read the text" => "услугата не прочете текста", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Към заета услуга се прави нов опит в рамките на часове; при отказан ключ или глас, който услугата не познава – не. Проверете гласа в параметрите на функцията за вмъкване на полето и ключа на страницата „Ключове на услуги“; дневникът на опашката със задачи показва какво е отговорила услугата. Статиите получават аудиото си, когато бъдат записани отново.", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Към заета услуга се прави нов опит в рамките на часове; при отказан ключ или глас, който услугата не познава – не. Проверете гласа в параметрите на функцията за вмъкване на полето и ключа на страницата „Ключове на услуги“; дневникът на опашката със задачи показва какво е отговорила услугата. Статиите получават аудиото си, когато бъдат записани отново.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "аудиофайлът не може да бъде записан", // ai 2026-12
@@ -16900,10 +16900,10 @@ return [
 "Field %2 in slice %1 fixed" => "Поле %2 в рубрика %1 е поправено", // ai 2026-06
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "Колона за функцията за вмъкване на полетата", // ai 2026-12
+"Column for the Insert function of fields" => "Колона за функцията за вмъкване на полетата", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "Променя колоната field.input_insert_func на текстова колона, така че параметрите на функцията за вмъкване на поле да не се отрязват на 255 знака. Нищо друго не се променя.", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "Променя колоната field.input_insert_func на текстова колона, така че параметрите на функцията за вмъкване на поле да не се отрязват на 255 знака. Нищо друго не се променя.", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "Колоната %1 е %2, в шаблона %3", // ai 2026-12

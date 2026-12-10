@@ -37,7 +37,7 @@ final class TriggerTest extends TestCase
         @unlink($this->log_file);
     }
 
-    /** @param array<string, string> $inserts field id => Save function */
+    /** @param array<string, string> $inserts field id => Insert function */
     private static function fields(array $inserts): AA_Fields
     {
         $list = [];

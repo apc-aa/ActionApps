@@ -7856,7 +7856,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "Leitura em voz alta dos artigos para ficheiros de áudio em campos com a função de inserção «Texto para voz»", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Leitura em voz alta dos artigos para ficheiros de áudio em campos com a função de inserção «Texto para voz»", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Crie-a na consola Google Cloud: ative a Cloud Text-to-Speech API num projeto com faturação e, depois, em APIs & Services - Credentials, crie uma chave de API e restrinja-a a essa API", // ai 2026-12
@@ -16260,10 +16260,10 @@ return [
 "Fields read aloud" => "Campos lidos em voz alta", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Lista os campos com a função de inserção «Texto para voz» que não podem funcionar: sem chave do serviço, com um diretório de carregamentos onde não é possível escrever, mostrados no formulário de edição ou com parâmetros que a base de dados corta aos 255 carateres.", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Lista os campos com a função de inserção «Texto para voz» que não podem funcionar: sem chave do serviço, com um diretório de carregamentos onde não é possível escrever, mostrados no formulário de edição ou com parâmetros que a base de dados corta aos 255 carateres.", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "Os parâmetros da função de inserção de um campo são cortados aos 255 carateres", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "Os parâmetros da função de inserção de um campo são cortados aos 255 carateres", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "Uma expressão de texto mais longa seria cortada e seria usada a versão encurtada. Execute «Reparar» de «%1» na página «Otimizar», ou a atualização da base de dados, antes de os campos terem parâmetros mais longos.", // ai 2026-12
@@ -16308,13 +16308,13 @@ return [
 "Characters this month" => "Carateres este mês", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Os artigos de campos sem voz alternativa recebem o áudio no mês seguinte. Para os ter mais cedo, dê ao campo uma voz alternativa ou um limite mais alto nos parâmetros da sua função de inserção, ou uma chave própria.", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "Os artigos de campos sem voz alternativa recebem o áudio no mês seguinte. Para os ter mais cedo, dê ao campo uma voz alternativa ou um limite mais alto nos parâmetros da sua função de inserção, ou uma chave própria.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "A chave %1 atingiu o seu limite mensal de carateres: os artigos são lidos pela voz alternativa", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "O áudio é criado pela voz alternativa até ao fim do mês. Se não for isso que pretende, aumente o limite nos parâmetros da função de inserção do campo.", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "O áudio é criado pela voz alternativa até ao fim do mês. Se não for isso que pretende, aumente o limite nos parâmetros da função de inserção do campo.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "No último dia, um artigo não foi lido em voz alta (ocorrências: %1): %2", // ai 2026-12
@@ -16329,7 +16329,7 @@ return [
 "the service did not read the text" => "o serviço não leu o texto", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Um serviço ocupado é contactado de novo dentro de algumas horas; uma chave recusada ou uma voz que o serviço não conhece, não. Verifique a voz nos parâmetros da função de inserção do campo e a chave na página «Chaves de serviços»; o registo da fila de tarefas indica o que o serviço respondeu. Os artigos recebem o áudio quando forem guardados de novo.", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Um serviço ocupado é contactado de novo dentro de algumas horas; uma chave recusada ou uma voz que o serviço não conhece, não. Verifique a voz nos parâmetros da função de inserção do campo e a chave na página «Chaves de serviços»; o registo da fila de tarefas indica o que o serviço respondeu. Os artigos recebem o áudio quando forem guardados de novo.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "não é possível guardar o ficheiro de áudio", // ai 2026-12
@@ -16900,10 +16900,10 @@ return [
 "Field %2 in slice %1 fixed" => "Campo %2 na secção %1 corrigido", // ai 2026-06
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "Coluna da função de inserção dos campos", // ai 2026-12
+"Column for the Insert function of fields" => "Coluna da função de inserção dos campos", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "Muda a coluna field.input_insert_func para uma coluna de texto, para que os parâmetros da função de inserção de um campo não sejam cortados aos 255 carateres. Nada mais é alterado.", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "Muda a coluna field.input_insert_func para uma coluna de texto, para que os parâmetros da função de inserção de um campo não sejam cortados aos 255 carateres. Nada mais é alterado.", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "A coluna %1 é %2; no modelo, %3", // ai 2026-12

@@ -7868,7 +7868,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "挿入関数「音声読み上げ」のフィールドで、項目を読み上げて音声ファイルにします", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "挿入関数「音声読み上げ」のフィールドで、項目を読み上げて音声ファイルにします", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Google Cloud コンソールで作成します。課金が有効なプロジェクトで Cloud Text-to-Speech API を有効にし、APIs & Services - Credentials で API キーを作成して、その API に制限してください", // ai 2026-12
@@ -16272,10 +16272,10 @@ return [
 "Fields read aloud" => "読み上げフィールド", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "挿入関数「音声読み上げ」のフィールドのうち、動作できないものを一覧表示します：サービスのキーがない、アップロードディレクトリに書き込めない、編集フォームに表示されている、またはパラメーターがデータベースで 255 文字に切り詰められるもの。", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "挿入関数「音声読み上げ」のフィールドのうち、動作できないものを一覧表示します：サービスのキーがない、アップロードディレクトリに書き込めない、編集フォームに表示されている、またはパラメーターがデータベースで 255 文字に切り詰められるもの。", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "フィールドの挿入関数のパラメーターが 255 文字で切り詰められます", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "フィールドの挿入関数のパラメーターが 255 文字で切り詰められます", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "長いテキスト式は切り詰められ、短くなったものが使われます。フィールドのパラメーターが長くなる前に、「最適化」ページで「%1」の「修復」を実行するか、データベースを更新してください。", // ai 2026-12
@@ -16320,13 +16320,13 @@ return [
 "Characters this month" => "今月の文字数", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "代替音声のないフィールドの項目は、翌月に音声が作成されます。早めるには、フィールドの挿入関数のパラメーターで代替音声を指定するか上限を引き上げる、またはフィールド専用のキーを設定してください。", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "代替音声のないフィールドの項目は、翌月に音声が作成されます。早めるには、フィールドの挿入関数のパラメーターで代替音声を指定するか上限を引き上げる、またはフィールド専用のキーを設定してください。", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "キー %1 が月間の文字数上限に達しました：項目は代替音声で読み上げられます", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "月末まで音声は代替音声で作成されます。望ましくない場合は、フィールドの挿入関数のパラメーターで上限を引き上げてください。", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "月末まで音声は代替音声で作成されます。望ましくない場合は、フィールドの挿入関数のパラメーターで上限を引き上げてください。", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "過去 1 日に項目の読み上げが %1 回失敗しました：%2", // ai 2026-12
@@ -16341,7 +16341,7 @@ return [
 "the service did not read the text" => "サービスがテキストを読み上げなかった", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "サービスが混雑している場合は数時間以内に再試行しますが、キーが拒否された場合やサービスが知らない音声の場合は再試行しません。フィールドの挿入関数のパラメーターで音声を、「サービスのキー」ページでキーを確認してください。サービスの応答はタスクキューのログにあります。項目は再保存されると音声が作成されます。", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "サービスが混雑している場合は数時間以内に再試行しますが、キーが拒否された場合やサービスが知らない音声の場合は再試行しません。フィールドの挿入関数のパラメーターで音声を、「サービスのキー」ページでキーを確認してください。サービスの応答はタスクキューのログにあります。項目は再保存されると音声が作成されます。", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "音声ファイルを保存できない", // ai 2026-12
@@ -16912,10 +16912,10 @@ return [
 "Field %2 in slice %1 fixed" => "スライス %1 のフィールド %2 を修正しました", // ai 2026-06
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "フィールドの挿入関数の列", // ai 2026-12
+"Column for the Insert function of fields" => "フィールドの挿入関数の列", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "列 field.input_insert_func をテキスト型の列に変更し、フィールドの挿入関数のパラメーターが 255 文字で切り詰められないようにします。それ以外は変更しません。", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "列 field.input_insert_func をテキスト型の列に変更し、フィールドの挿入関数のパラメーターが 255 文字で切り詰められないようにします。それ以外は変更しません。", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "列 %1 は %2、テンプレートでは %3 です", // ai 2026-12

@@ -10,7 +10,7 @@ use AA_Inserter_Tts;
 use AA_Property;
 use PHPUnit\Framework\TestCase;
 
-/** The Save function "Text to speech" is offered in the field settings and describes its parameters. */
+/** The Insert function "Text to speech" is offered in the field settings and describes its parameters. */
 final class InserterTtsTest extends TestCase
 {
     public static function setUpBeforeClass(): void

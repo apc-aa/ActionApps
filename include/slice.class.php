@@ -729,7 +729,7 @@ class AA_Slice extends AA_Module
     {
         return [
             new Service('openai', 'OpenAI', _m('Dictation into text fields set to transcribe through OpenAI'), ['' => _m('API key')], _m('Create it at platform.openai.com in API keys')),
-            new Service(AA\Tts\Key::SERVICE, 'Google Text-to-Speech', _m('Reading items aloud into audio files in fields with the Save function Text to speech'), ['' => _m('API key')], _m('Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API')),
+            new Service(AA\Tts\Key::SERVICE, 'Google Text-to-Speech', _m('Reading items aloud into audio files in fields with the Insert function Text to speech'), ['' => _m('API key')], _m('Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API')),
         ];
     }
 

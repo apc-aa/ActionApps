@@ -8168,7 +8168,7 @@ return [
 "Create it at platform.openai.com in API keys" => "Vytvoříte ho na platform.openai.com v části API keys", // ai 2026-11
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "Předčítání článků do zvukových souborů v políčkách s vkládací funkcí „Převod textu na řeč“", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Předčítání článků do zvukových souborů v políčkách s vkládací funkcí „Převod textu na řeč“", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Vytvořte ho v konzoli Google Cloud: pro projekt s nastavenou fakturací povolte Cloud Text-to-Speech API, pak v APIs & Services - Credentials vytvořte klíč API a omezte ho na toto API", // ai 2026-12
@@ -16569,10 +16569,10 @@ return [
 "Fields read aloud" => "Předčítaná políčka", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Vypíše políčka s vkládací funkcí „Převod textu na řeč“, která nemohou fungovat: bez klíče služby, s adresářem pro nahrané soubory, do něhož nelze zapisovat, zobrazená ve formuláři pro úpravu, nebo s parametry, které databáze ořízne na 255 znaků.", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Vypíše políčka s vkládací funkcí „Převod textu na řeč“, která nemohou fungovat: bez klíče služby, s adresářem pro nahrané soubory, do něhož nelze zapisovat, zobrazená ve formuláři pro úpravu, nebo s parametry, které databáze ořízne na 255 znaků.", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "Parametry vkládací funkce políčka se ořezávají na 255 znaků", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "Parametry vkládací funkce políčka se ořezávají na 255 znaků", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "Delší textový výraz by se ořízl a použil by se zkrácený. Než políčka dostanou delší parametry, spusťte „Opravit“ u „%1“ na stránce „Optimalizovat“, nebo aktualizaci databáze.", // ai 2026-12
@@ -16617,13 +16617,13 @@ return [
 "Characters this month" => "Znaků tento měsíc", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Články, jejichž políčko nemá záložní hlas, dostanou zvuk až příští měsíc. Chcete-li ho dřív, nastavte políčku v parametrech jeho vkládací funkce záložní hlas nebo vyšší limit, případně mu dejte vlastní klíč.", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "Články, jejichž políčko nemá záložní hlas, dostanou zvuk až příští měsíc. Chcete-li ho dřív, nastavte políčku v parametrech jeho vkládací funkce záložní hlas nebo vyšší limit, případně mu dejte vlastní klíč.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "Klíč %1 dosáhl měsíčního limitu znaků: články čte záložní hlas", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "Zvuk vytváří do konce měsíce záložní hlas. Pokud to není žádoucí, zvyšte limit v parametrech vkládací funkce políčka.", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "Zvuk vytváří do konce měsíce záložní hlas. Pokud to není žádoucí, zvyšte limit v parametrech vkládací funkce políčka.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "Článek se za poslední den nepředčetl %1×: %2", // ai 2026-12
@@ -16638,7 +16638,7 @@ return [
 "the service did not read the text" => "služba text nepřečetla", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Zaneprázdněnou službu AA požádá znovu během několika hodin; při odmítnutém klíči nebo hlasu, který služba nezná, už ne. Zkontrolujte hlas v parametrech vkládací funkce políčka a klíč na stránce „Klíče služeb“; co služba odpověděla, řekne log fronty úloh. Články dostanou zvuk, až se znovu uloží.", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Zaneprázdněnou službu AA požádá znovu během několika hodin; při odmítnutém klíči nebo hlasu, který služba nezná, už ne. Zkontrolujte hlas v parametrech vkládací funkce políčka a klíč na stránce „Klíče služeb“; co služba odpověděla, řekne log fronty úloh. Články dostanou zvuk, až se znovu uloží.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "zvukový soubor nelze uložit", // ai 2026-12
@@ -17209,10 +17209,10 @@ return [
 "Field %2 in slice %1 fixed" => "Políčko %2 ve webíku %1 opraveno",
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "Sloupec pro vkládací funkci políček", // ai 2026-12
+"Column for the Insert function of fields" => "Sloupec pro vkládací funkci políček", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "Změní sloupec field.input_insert_func na textový, aby se parametry vkládací funkce políčka neořezávaly na 255 znaků. Nic jiného se nemění.", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "Změní sloupec field.input_insert_func na textový, aby se parametry vkládací funkce políčka neořezávaly na 255 znaků. Nic jiného se nemění.", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "Sloupec %1 je typu %2, v šabloně %3", // ai 2026-12

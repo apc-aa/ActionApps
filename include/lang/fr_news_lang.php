@@ -8049,7 +8049,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "Lecture \xE0 voix haute des items en fichiers audio dans les champs ayant la fonction d'insertion \xABSynth\xE8se vocale\xBB", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Lecture \xE0 voix haute des items en fichiers audio dans les champs ayant la fonction d'insertion \xABSynth\xE8se vocale\xBB", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Cr\xE9ez-la dans la console Google Cloud : activez l'API Cloud Text-to-Speech pour un projet avec facturation, puis dans APIs & Services - Credentials cr\xE9ez une cl\xE9 API et limitez-la \xE0 cette API", // ai 2026-12
@@ -16453,10 +16453,10 @@ return [
 "Fields read aloud" => "Champs lus \xE0 voix haute", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Liste les champs ayant la fonction d'insertion \xABSynth\xE8se vocale\xBB qui ne peuvent pas fonctionner : sans cl\xE9 du service, avec un r\xE9pertoire de t\xE9l\xE9versement non accessible en \xE9criture, montr\xE9s dans le formulaire de modification, ou avec des param\xE8tres que la base de donn\xE9es coupe \xE0 255 caract\xE8res.", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Liste les champs ayant la fonction d'insertion \xABSynth\xE8se vocale\xBB qui ne peuvent pas fonctionner : sans cl\xE9 du service, avec un r\xE9pertoire de t\xE9l\xE9versement non accessible en \xE9criture, montr\xE9s dans le formulaire de modification, ou avec des param\xE8tres que la base de donn\xE9es coupe \xE0 255 caract\xE8res.", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "Les param\xE8tres de la fonction d'insertion d'un champ sont coup\xE9s \xE0 255 caract\xE8res", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "Les param\xE8tres de la fonction d'insertion d'un champ sont coup\xE9s \xE0 255 caract\xE8res", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "Une expression de texte plus longue serait coup\xE9e et la version raccourcie serait utilis\xE9e. Lancez \xABR\xE9parer\xBB de \xAB%1\xBB sur la page \xABOptimiser\xBB, ou la mise \xE0 jour de la base de donn\xE9es, avant que les champs ne re\xE7oivent des param\xE8tres plus longs.", // ai 2026-12
@@ -16501,13 +16501,13 @@ return [
 "Characters this month" => "Caract\xE8res ce mois", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Les items des champs sans voix de secours re\xE7oivent leur audio le mois suivant. Pour l'avoir plus t\xF4t, donnez au champ une voix de secours ou une limite plus \xE9lev\xE9e dans les param\xE8tres de sa fonction d'insertion, ou une cl\xE9 propre.", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "Les items des champs sans voix de secours re\xE7oivent leur audio le mois suivant. Pour l'avoir plus t\xF4t, donnez au champ une voix de secours ou une limite plus \xE9lev\xE9e dans les param\xE8tres de sa fonction d'insertion, ou une cl\xE9 propre.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "La cl\xE9 %1 a atteint sa limite mensuelle de caract\xE8res : les items sont lus par la voix de secours", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "L'audio est produit par la voix de secours jusqu'\xE0 la fin du mois. Si ce n'est pas souhait\xE9, augmentez la limite dans les param\xE8tres de la fonction d'insertion du champ.", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "L'audio est produit par la voix de secours jusqu'\xE0 la fin du mois. Si ce n'est pas souhait\xE9, augmentez la limite dans les param\xE8tres de la fonction d'insertion du champ.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "Items non lus \xE0 voix haute au cours du dernier jour (%1 fois) : %2", // ai 2026-12
@@ -16522,7 +16522,7 @@ return [
 "the service did not read the text" => "le service n'a pas lu le texte", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Un service occup\xE9 est sollicit\xE9 de nouveau dans les heures qui suivent ; une cl\xE9 refus\xE9e ou une voix inconnue du service ne l'est pas. V\xE9rifiez la voix dans les param\xE8tres de la fonction d'insertion du champ et la cl\xE9 sur la page \xABCl\xE9s\xBB ; le journal de la file des t\xE2ches indique ce que le service a r\xE9pondu. Les items re\xE7oivent leur audio lorsqu'ils sont de nouveau enregistr\xE9s.", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Un service occup\xE9 est sollicit\xE9 de nouveau dans les heures qui suivent ; une cl\xE9 refus\xE9e ou une voix inconnue du service ne l'est pas. V\xE9rifiez la voix dans les param\xE8tres de la fonction d'insertion du champ et la cl\xE9 sur la page \xABCl\xE9s\xBB ; le journal de la file des t\xE2ches indique ce que le service a r\xE9pondu. Les items re\xE7oivent leur audio lorsqu'ils sont de nouveau enregistr\xE9s.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "le fichier audio ne peut pas \xEAtre enregistr\xE9", // ai 2026-12
@@ -17093,10 +17093,10 @@ return [
 "Field %2 in slice %1 fixed" => "Champ %2 de la section %1 corrig\xE9", // ai 2026-06
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "Colonne de la fonction d'insertion des champs", // ai 2026-12
+"Column for the Insert function of fields" => "Colonne de la fonction d'insertion des champs", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "Change la colonne field.input_insert_func en colonne de texte, afin que les param\xE8tres de la fonction d'insertion d'un champ ne soient pas coup\xE9s \xE0 255 caract\xE8res. Rien d'autre ne change.", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "Change la colonne field.input_insert_func en colonne de texte, afin que les param\xE8tres de la fonction d'insertion d'un champ ne soient pas coup\xE9s \xE0 255 caract\xE8res. Rien d'autre ne change.", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "La colonne %1 est de type %2, le mod\xE8le : %3", // ai 2026-12

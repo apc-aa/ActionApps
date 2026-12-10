@@ -7853,7 +7853,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "Cikkek felolvas\xE1sa hangf\xE1jlokba a ,,Sz\xF6vegfelolvas\xE1s\" besz\xFAr\xF3 f\xFCggv\xE9nyt haszn\xE1l\xF3 mez\xF5kben", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Cikkek felolvas\xE1sa hangf\xE1jlokba a ,,Sz\xF6vegfelolvas\xE1s\" besz\xFAr\xF3 f\xFCggv\xE9nyt haszn\xE1l\xF3 mez\xF5kben", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Hozza l\xE9tre a Google Cloud konzolban: egy sz\xE1ml\xE1z\xE1ssal rendelkez\xF5 projektben enged\xE9lyezze a Cloud Text-to-Speech API-t, majd az APIs & Services - Credentials alatt hozzon l\xE9tre egy API-kulcsot, \xE9s korl\xE1tozza erre az API-ra", // ai 2026-12
@@ -16257,10 +16257,10 @@ return [
 "Fields read aloud" => "Felolvasott mez\xF5k", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Felsorolja a ,,Sz\xF6vegfelolvas\xE1s\" besz\xFAr\xF3 f\xFCggv\xE9nyt haszn\xE1l\xF3 mez\xF5ket, amelyek nem m\xFBk\xF6dhetnek: nincs szolg\xE1ltat\xE1skulcsuk, a felt\xF6lt\xE9si k\xF6nyvt\xE1r nem \xEDrhat\xF3, megjelennek a szerkeszt\xF5\xFBrlapon, vagy a param\xE9tereiket az adatb\xE1zis 255 karaktern\xE9l lev\xE1gja.", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Felsorolja a ,,Sz\xF6vegfelolvas\xE1s\" besz\xFAr\xF3 f\xFCggv\xE9nyt haszn\xE1l\xF3 mez\xF5ket, amelyek nem m\xFBk\xF6dhetnek: nincs szolg\xE1ltat\xE1skulcsuk, a felt\xF6lt\xE9si k\xF6nyvt\xE1r nem \xEDrhat\xF3, megjelennek a szerkeszt\xF5\xFBrlapon, vagy a param\xE9tereiket az adatb\xE1zis 255 karaktern\xE9l lev\xE1gja.", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "A mez\xF5k besz\xFAr\xF3 f\xFCggv\xE9ny\xE9nek param\xE9terei 255 karaktern\xE9l lev\xE1g\xF3dnak", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "A mez\xF5k besz\xFAr\xF3 f\xFCggv\xE9ny\xE9nek param\xE9terei 255 karaktern\xE9l lev\xE1g\xF3dnak", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "A hosszabb sz\xF6vegkifejez\xE9s lev\xE1g\xF3dna, \xE9s a r\xF6vid\xEDtett v\xE1ltozat lenne haszn\xE1lva. Miel\xF5tt a mez\xF5k hosszabb param\xE9tereket kapnak, futtassa a(z) ,,%1\" ,,Jav\xEDt\xE1s\" m\xFBvelet\xE9t az ,,Optimaliz\xE1l\xE1s\" oldalon, vagy az adatb\xE1zis-friss\xEDt\xE9st.", // ai 2026-12
@@ -16305,13 +16305,13 @@ return [
 "Characters this month" => "Karakterek e h\xF3napban", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "A tartal\xE9khang n\xE9lk\xFCli mez\xF5k cikkei a k\xF6vetkez\xF5 h\xF3napban kapj\xE1k meg a hanganyagot. Ha kor\xE1bban kell, adjon a mez\xF5nek tartal\xE9khangot vagy magasabb korl\xE1tot a besz\xFAr\xF3 f\xFCggv\xE9nye param\xE9tereiben, vagy saj\xE1t kulcsot.", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "A tartal\xE9khang n\xE9lk\xFCli mez\xF5k cikkei a k\xF6vetkez\xF5 h\xF3napban kapj\xE1k meg a hanganyagot. Ha kor\xE1bban kell, adjon a mez\xF5nek tartal\xE9khangot vagy magasabb korl\xE1tot a besz\xFAr\xF3 f\xFCggv\xE9nye param\xE9tereiben, vagy saj\xE1t kulcsot.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "A(z) %1 kulcs el\xE9rte a havi karakterkorl\xE1tj\xE1t: a cikkeket a tartal\xE9khang olvassa fel", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "A hanganyagot a h\xF3nap v\xE9g\xE9ig a tartal\xE9khang k\xE9sz\xEDti. Ha ez nem k\xEDv\xE1natos, emelje meg a korl\xE1tot a mez\xF5 besz\xFAr\xF3 f\xFCggv\xE9ny\xE9nek param\xE9tereiben.", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "A hanganyagot a h\xF3nap v\xE9g\xE9ig a tartal\xE9khang k\xE9sz\xEDti. Ha ez nem k\xEDv\xE1natos, emelje meg a korl\xE1tot a mez\xF5 besz\xFAr\xF3 f\xFCggv\xE9ny\xE9nek param\xE9tereiben.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "Az elm\xFAlt napban %1 alkalommal nem ker\xFClt felolvas\xE1sra cikk: %2", // ai 2026-12
@@ -16326,7 +16326,7 @@ return [
 "the service did not read the text" => "a szolg\xE1ltat\xE1s nem olvasta fel a sz\xF6veget", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "A foglalt szolg\xE1ltat\xE1st a rendszer n\xE9h\xE1ny \xF3r\xE1n bel\xFCl \xFAjra megkeresi; elutas\xEDtott kulcs vagy a szolg\xE1ltat\xE1s \xE1ltal nem ismert hang eset\xE9n nem. Ellen\xF5rizze a hangot a mez\xF5 besz\xFAr\xF3 f\xFCggv\xE9ny\xE9nek param\xE9tereiben \xE9s a kulcsot a ,,Szolg\xE1ltat\xE1skulcsok\" oldalon; a feladatsor napl\xF3ja megmutatja, mit v\xE1laszolt a szolg\xE1ltat\xE1s. A cikkek az \xFAjb\xF3li ment\xE9s\xFCkkor kapj\xE1k meg a hanganyagot.", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "A foglalt szolg\xE1ltat\xE1st a rendszer n\xE9h\xE1ny \xF3r\xE1n bel\xFCl \xFAjra megkeresi; elutas\xEDtott kulcs vagy a szolg\xE1ltat\xE1s \xE1ltal nem ismert hang eset\xE9n nem. Ellen\xF5rizze a hangot a mez\xF5 besz\xFAr\xF3 f\xFCggv\xE9ny\xE9nek param\xE9tereiben \xE9s a kulcsot a ,,Szolg\xE1ltat\xE1skulcsok\" oldalon; a feladatsor napl\xF3ja megmutatja, mit v\xE1laszolt a szolg\xE1ltat\xE1s. A cikkek az \xFAjb\xF3li ment\xE9s\xFCkkor kapj\xE1k meg a hanganyagot.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "a hangf\xE1jl nem t\xE1rolhat\xF3", // ai 2026-12
@@ -16897,10 +16897,10 @@ return [
 "Field %2 in slice %1 fixed" => "A(z) %2 mez\xF5 jav\xEDtva a(z) %1 rovatban", // ai 2026-06
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "A mez\xF5k besz\xFAr\xF3 f\xFCggv\xE9ny\xE9nek oszlopa", // ai 2026-12
+"Column for the Insert function of fields" => "A mez\xF5k besz\xFAr\xF3 f\xFCggv\xE9ny\xE9nek oszlopa", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "A field.input_insert_func oszlopot sz\xF6veges oszlopra m\xF3dos\xEDtja, hogy a mez\xF5k besz\xFAr\xF3 f\xFCggv\xE9ny\xE9nek param\xE9terei ne v\xE1g\xF3djanak le 255 karaktern\xE9l. M\xE1s nem v\xE1ltozik.", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "A field.input_insert_func oszlopot sz\xF6veges oszlopra m\xF3dos\xEDtja, hogy a mez\xF5k besz\xFAr\xF3 f\xFCggv\xE9ny\xE9nek param\xE9terei ne v\xE1g\xF3djanak le 255 karaktern\xE9l. M\xE1s nem v\xE1ltozik.", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "A(z) %1 oszlop t\xEDpusa %2, a sablonban %3", // ai 2026-12

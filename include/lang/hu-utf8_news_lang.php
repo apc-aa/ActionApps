@@ -7856,7 +7856,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "Cikkek felolvasása hangfájlokba a „Szövegfelolvasás” beszúró függvényt használó mezőkben", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Cikkek felolvasása hangfájlokba a „Szövegfelolvasás” beszúró függvényt használó mezőkben", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Hozza létre a Google Cloud konzolban: egy számlázással rendelkező projektben engedélyezze a Cloud Text-to-Speech API-t, majd az APIs & Services - Credentials alatt hozzon létre egy API-kulcsot, és korlátozza erre az API-ra", // ai 2026-12
@@ -16260,10 +16260,10 @@ return [
 "Fields read aloud" => "Felolvasott mezők", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Felsorolja a „Szövegfelolvasás” beszúró függvényt használó mezőket, amelyek nem működhetnek: nincs szolgáltatáskulcsuk, a feltöltési könyvtár nem írható, megjelennek a szerkesztőűrlapon, vagy a paramétereiket az adatbázis 255 karakternél levágja.", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Felsorolja a „Szövegfelolvasás” beszúró függvényt használó mezőket, amelyek nem működhetnek: nincs szolgáltatáskulcsuk, a feltöltési könyvtár nem írható, megjelennek a szerkesztőűrlapon, vagy a paramétereiket az adatbázis 255 karakternél levágja.", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "A mezők beszúró függvényének paraméterei 255 karakternél levágódnak", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "A mezők beszúró függvényének paraméterei 255 karakternél levágódnak", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "A hosszabb szövegkifejezés levágódna, és a rövidített változat lenne használva. Mielőtt a mezők hosszabb paramétereket kapnak, futtassa a(z) „%1” „Javítás” műveletét az „Optimalizálás” oldalon, vagy az adatbázis-frissítést.", // ai 2026-12
@@ -16308,13 +16308,13 @@ return [
 "Characters this month" => "Karakterek e hónapban", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "A tartalékhang nélküli mezők cikkei a következő hónapban kapják meg a hanganyagot. Ha korábban kell, adjon a mezőnek tartalékhangot vagy magasabb korlátot a beszúró függvénye paramétereiben, vagy saját kulcsot.", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "A tartalékhang nélküli mezők cikkei a következő hónapban kapják meg a hanganyagot. Ha korábban kell, adjon a mezőnek tartalékhangot vagy magasabb korlátot a beszúró függvénye paramétereiben, vagy saját kulcsot.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "A(z) %1 kulcs elérte a havi karakterkorlátját: a cikkeket a tartalékhang olvassa fel", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "A hanganyagot a hónap végéig a tartalékhang készíti. Ha ez nem kívánatos, emelje meg a korlátot a mező beszúró függvényének paramétereiben.", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "A hanganyagot a hónap végéig a tartalékhang készíti. Ha ez nem kívánatos, emelje meg a korlátot a mező beszúró függvényének paramétereiben.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "Az elmúlt napban %1 alkalommal nem került felolvasásra cikk: %2", // ai 2026-12
@@ -16329,7 +16329,7 @@ return [
 "the service did not read the text" => "a szolgáltatás nem olvasta fel a szöveget", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "A foglalt szolgáltatást a rendszer néhány órán belül újra megkeresi; elutasított kulcs vagy a szolgáltatás által nem ismert hang esetén nem. Ellenőrizze a hangot a mező beszúró függvényének paramétereiben és a kulcsot a „Szolgáltatáskulcsok” oldalon; a feladatsor naplója megmutatja, mit válaszolt a szolgáltatás. A cikkek az újbóli mentésükkor kapják meg a hanganyagot.", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "A foglalt szolgáltatást a rendszer néhány órán belül újra megkeresi; elutasított kulcs vagy a szolgáltatás által nem ismert hang esetén nem. Ellenőrizze a hangot a mező beszúró függvényének paramétereiben és a kulcsot a „Szolgáltatáskulcsok” oldalon; a feladatsor naplója megmutatja, mit válaszolt a szolgáltatás. A cikkek az újbóli mentésükkor kapják meg a hanganyagot.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "a hangfájl nem tárolható", // ai 2026-12
@@ -16900,10 +16900,10 @@ return [
 "Field %2 in slice %1 fixed" => "A(z) %2 mező javítva a(z) %1 rovatban", // ai 2026-06
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "A mezők beszúró függvényének oszlopa", // ai 2026-12
+"Column for the Insert function of fields" => "A mezők beszúró függvényének oszlopa", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "A field.input_insert_func oszlopot szöveges oszlopra módosítja, hogy a mezők beszúró függvényének paraméterei ne vágódjanak le 255 karakternél. Más nem változik.", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "A field.input_insert_func oszlopot szöveges oszlopra módosítja, hogy a mezők beszúró függvényének paraméterei ne vágódjanak le 255 karakternél. Más nem változik.", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "A(z) %1 oszlop típusa %2, a sablonban %3", // ai 2026-12

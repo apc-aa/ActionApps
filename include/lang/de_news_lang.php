@@ -7928,7 +7928,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "Artikel als Audiodateien vorlesen - in Feldern mit der Einf\xFCgefunktion ,,Sprachausgabe\"", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Artikel als Audiodateien vorlesen - in Feldern mit der Einf\xFCgefunktion ,,Sprachausgabe\"", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Erstellen Sie ihn in der Google Cloud Console: Aktivieren Sie die Cloud Text-to-Speech API f\xFCr ein Projekt mit Abrechnung, legen Sie dann unter APIs & Services - Credentials einen API-Schl\xFCssel an und beschr\xE4nken Sie ihn auf diese API", // ai 2026-12
@@ -16329,10 +16329,10 @@ return [
 "Fields read aloud" => "Vorgelesene Felder", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Listet die Felder mit der Einf\xFCgefunktion ,,Sprachausgabe\" auf, die nicht funktionieren k\xF6nnen: ohne Schl\xFCssel des Dienstes, mit einem nicht beschreibbaren Upload-Verzeichnis, im Bearbeitungsformular angezeigt oder mit Parametern, die die Datenbank bei 255 Zeichen abschneidet.", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Listet die Felder mit der Einf\xFCgefunktion ,,Sprachausgabe\" auf, die nicht funktionieren k\xF6nnen: ohne Schl\xFCssel des Dienstes, mit einem nicht beschreibbaren Upload-Verzeichnis, im Bearbeitungsformular angezeigt oder mit Parametern, die die Datenbank bei 255 Zeichen abschneidet.", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "Die Parameter der Einf\xFCgefunktion eines Feldes werden bei 255 Zeichen abgeschnitten", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "Die Parameter der Einf\xFCgefunktion eines Feldes werden bei 255 Zeichen abgeschnitten", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "Ein l\xE4ngerer Textausdruck w\xFCrde abgeschnitten und gek\xFCrzt verwendet. F\xFChren Sie ,,Reparieren\" von ,,%1\" auf der Seite ,,Optimieren\" oder die Datenbankaktualisierung aus, bevor die Felder l\xE4ngere Parameter erhalten.", // ai 2026-12
@@ -16377,13 +16377,13 @@ return [
 "Characters this month" => "Zeichen in diesem Monat", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Artikel aus Feldern ohne Ersatzstimme erhalten ihr Audio im n\xE4chsten Monat. Damit es fr\xFCher geht, geben Sie dem Feld in den Parametern seiner Einf\xFCgefunktion eine Ersatzstimme oder ein h\xF6heres Limit, oder geben Sie ihm einen eigenen Schl\xFCssel.", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "Artikel aus Feldern ohne Ersatzstimme erhalten ihr Audio im n\xE4chsten Monat. Damit es fr\xFCher geht, geben Sie dem Feld in den Parametern seiner Einf\xFCgefunktion eine Ersatzstimme oder ein h\xF6heres Limit, oder geben Sie ihm einen eigenen Schl\xFCssel.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "Der Schl\xFCssel %1 hat sein monatliches Zeichenlimit erreicht: Artikel werden von der Ersatzstimme gelesen", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "Das Audio erzeugt bis zum Monatsende die Ersatzstimme. Ist das nicht gew\xFCnscht, erh\xF6hen Sie das Limit in den Parametern der Einf\xFCgefunktion des Feldes.", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "Das Audio erzeugt bis zum Monatsende die Ersatzstimme. Ist das nicht gew\xFCnscht, erh\xF6hen Sie das Limit in den Parametern der Einf\xFCgefunktion des Feldes.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "In den letzten 24 Stunden wurde ein Artikel nicht vorgelesen (%1-mal): %2", // ai 2026-12
@@ -16398,7 +16398,7 @@ return [
 "the service did not read the text" => "der Dienst hat den Text nicht vorgelesen", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Ein ausgelasteter Dienst wird innerhalb einiger Stunden erneut angefragt, ein abgelehnter Schl\xFCssel oder eine dem Dienst unbekannte Stimme nicht. Pr\xFCfen Sie die Stimme in den Parametern der Einf\xFCgefunktion des Feldes und den Schl\xFCssel auf der Seite ,,Dienstschl\xFCssel\"; das Protokoll der Aufgabenwarteschlange zeigt, was der Dienst geantwortet hat. Die Artikel erhalten ihr Audio, wenn sie erneut gespeichert werden.", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Ein ausgelasteter Dienst wird innerhalb einiger Stunden erneut angefragt, ein abgelehnter Schl\xFCssel oder eine dem Dienst unbekannte Stimme nicht. Pr\xFCfen Sie die Stimme in den Parametern der Einf\xFCgefunktion des Feldes und den Schl\xFCssel auf der Seite ,,Dienstschl\xFCssel\"; das Protokoll der Aufgabenwarteschlange zeigt, was der Dienst geantwortet hat. Die Artikel erhalten ihr Audio, wenn sie erneut gespeichert werden.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "die Audiodatei kann nicht gespeichert werden", // ai 2026-12
@@ -16969,10 +16969,10 @@ return [
 "Field %2 in slice %1 fixed" => "Feld %2 in Rubrik %1 repariert", // ai 2026-06
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "Spalte f\xFCr die Einf\xFCgefunktion von Feldern", // ai 2026-12
+"Column for the Insert function of fields" => "Spalte f\xFCr die Einf\xFCgefunktion von Feldern", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "\xC4ndert die Spalte field.input_insert_func in eine Textspalte, damit die Parameter der Einf\xFCgefunktion eines Feldes nicht bei 255 Zeichen abgeschnitten werden. Sonst \xE4ndert sich nichts.", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "\xC4ndert die Spalte field.input_insert_func in eine Textspalte, damit die Parameter der Einf\xFCgefunktion eines Feldes nicht bei 255 Zeichen abgeschnitten werden. Sonst \xE4ndert sich nichts.", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "Die Spalte %1 ist %2, die Vorlage %3", // ai 2026-12

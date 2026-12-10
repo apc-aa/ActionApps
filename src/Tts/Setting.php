@@ -8,7 +8,7 @@ use AA_Field;
 use AA_Inserter;
 use AA_Inserter_Tts;
 
-/** How one field reads its item aloud - the parameters of the field's Save function "Text to speech". */
+/** How one field reads its item aloud - the parameters of the field's Insert function "Text to speech". */
 final class Setting
 {
     public const DEFAULT_DELAY = 600;
@@ -30,7 +30,7 @@ final class Setting
         public readonly string $fallbackVoice,
     ) {}
 
-    /** null when the field's Save function is not "Text to speech" */
+    /** null when the field's Insert function is not "Text to speech" */
     public static function ofField(AA_Field $field): ?self
     {
         $definition = (string) $field->getProperty('input_insert_func');

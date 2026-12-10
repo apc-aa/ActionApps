@@ -112,7 +112,7 @@ class AA_Field implements ArrayAccess, Countable, IteratorAggregate
             $this->data['input_validate'] = 'packedid';
             $this->data['search_pri'] = 100;  // standard value (redefining 0 from DB)
         }
-        // a nullable column - a field row inserted without it reads as no Save function
+        // a nullable column - a field row inserted without it reads as no Insert function
         $this->data['input_insert_func'] ??= '';
     }
 

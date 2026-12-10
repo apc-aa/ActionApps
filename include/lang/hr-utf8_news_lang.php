@@ -8133,7 +8133,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "Čitanje stavki naglas u zvučne datoteke u poljima s funkcijom umetanja „Tekst u govor“", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Čitanje stavki naglas u zvučne datoteke u poljima s funkcijom umetanja „Tekst u govor“", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Izradite ga u konzoli Google Cloud: omogućite Cloud Text-to-Speech API za projekt s naplatom, zatim u APIs & Services - Credentials izradite API ključ i ograničite ga na taj API", // ai 2026-12
@@ -16534,10 +16534,10 @@ return [
 "Fields read aloud" => "Polja koja se čitaju naglas", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Navodi polja s funkcijom umetanja „Tekst u govor“ koja ne mogu raditi: bez ključa usluge, s mapom za učitavanje u koju se ne može pisati, prikazana u obrascu za uređivanje ili s parametrima koje baza podataka skraćuje na 255 znakova.", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Navodi polja s funkcijom umetanja „Tekst u govor“ koja ne mogu raditi: bez ključa usluge, s mapom za učitavanje u koju se ne može pisati, prikazana u obrascu za uređivanje ili s parametrima koje baza podataka skraćuje na 255 znakova.", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "Parametri funkcije umetanja polja skraćuju se na 255 znakova", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "Parametri funkcije umetanja polja skraćuju se na 255 znakova", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "Dulji izraz teksta bio bi skraćen i koristio bi se skraćeni. Prije nego polja dobiju dulje parametre, pokrenite „Popravite“ za „%1“ na zaslonu „Optimizirajte“ ili ažuriranje baze podataka.", // ai 2026-12
@@ -16582,13 +16582,13 @@ return [
 "Characters this month" => "Znakova ovog mjeseca", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Stavke polja bez zamjenskog glasa dobit će zvučni zapis sljedeći mjesec. Želite li ih ranije, dajte polju zamjenski glas ili veće ograničenje u parametrima njegove funkcije umetanja ili vlastiti ključ.", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "Stavke polja bez zamjenskog glasa dobit će zvučni zapis sljedeći mjesec. Želite li ih ranije, dajte polju zamjenski glas ili veće ograničenje u parametrima njegove funkcije umetanja ili vlastiti ključ.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "Ključ %1 dosegao je mjesečno ograničenje znakova: stavke čita zamjenski glas", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "Do kraja mjeseca zvučni zapis izrađuje zamjenski glas. Ako to ne želite, povećajte ograničenje u parametrima funkcije umetanja polja.", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "Do kraja mjeseca zvučni zapis izrađuje zamjenski glas. Ako to ne želite, povećajte ograničenje u parametrima funkcije umetanja polja.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "Stavka nije pročitana naglas u posljednjem danu (puta: %1): %2", // ai 2026-12
@@ -16603,7 +16603,7 @@ return [
 "the service did not read the text" => "usluga nije pročitala tekst", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Zauzetu uslugu sustav ponovno pita u roku od nekoliko sati; odbijeni ključ ili glas koji usluga ne poznaje ne. Provjerite glas u parametrima funkcije umetanja polja i ključ na zaslonu „Ključevi usluga“; zapisnik reda zadataka kaže što je usluga odgovorila. Stavke dobivaju zvučni zapis kad se ponovno spreme.", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Zauzetu uslugu sustav ponovno pita u roku od nekoliko sati; odbijeni ključ ili glas koji usluga ne poznaje ne. Provjerite glas u parametrima funkcije umetanja polja i ključ na zaslonu „Ključevi usluga“; zapisnik reda zadataka kaže što je usluga odgovorila. Stavke dobivaju zvučni zapis kad se ponovno spreme.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "zvučnu datoteku nije moguće spremiti", // ai 2026-12
@@ -17174,10 +17174,10 @@ return [
 "Field %2 in slice %1 fixed" => "Polje %2 u stranici %1 popravljeno", // ai 2026-06
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "Stupac za funkciju umetanja polja", // ai 2026-12
+"Column for the Insert function of fields" => "Stupac za funkciju umetanja polja", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "Mijenja stupac field.input_insert_func u tekstni stupac, kako se parametri funkcije umetanja polja ne bi skraćivali na 255 znakova. Ništa se drugo ne mijenja.", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "Mijenja stupac field.input_insert_func u tekstni stupac, kako se parametri funkcije umetanja polja ne bi skraćivali na 255 znakova. Ništa se drugo ne mijenja.", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "Stupac %1 je %2, u predlošku %3", // ai 2026-12

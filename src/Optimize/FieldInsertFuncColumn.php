@@ -8,7 +8,7 @@ use AA;
 use AA\IO\DB\DB_AA;
 
 /** Turns field.input_insert_func into a text column. Old databases have it varchar(255) and AA writes in
- *  a non-strict SQL mode: longer parameters of a Save function are cut without an error. */
+ *  a non-strict SQL mode: longer parameters of a Insert function are cut without an error. */
 class FieldInsertFuncColumn extends AbstractOptimize
 {
     private const TABLE  = 'field';
@@ -16,12 +16,12 @@ class FieldInsertFuncColumn extends AbstractOptimize
 
     public static function name(): string
     {
-        return _m('Column for the Save function of fields');
+        return _m('Column for the Insert function of fields');
     }
 
     public static function description(): string
     {
-        return _m('Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes.');
+        return _m('Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes.');
     }
 
     public static function types(): array

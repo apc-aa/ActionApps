@@ -7855,7 +7855,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "Đọc bài viết thành tiếng và lưu vào tệp âm thanh trong các trường có hàm chèn “Chuyển văn bản thành giọng nói”", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Đọc bài viết thành tiếng và lưu vào tệp âm thanh trong các trường có hàm chèn “Chuyển văn bản thành giọng nói”", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Tạo khóa trong Google Cloud console: bật Cloud Text-to-Speech API cho một dự án đã bật thanh toán, sau đó trong APIs & Services - Credentials tạo một khóa API và giới hạn nó cho API đó", // ai 2026-12
@@ -16259,10 +16259,10 @@ return [
 "Fields read aloud" => "Trường đọc thành tiếng", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Liệt kê các trường có hàm chèn “Chuyển văn bản thành giọng nói” không thể hoạt động: thiếu khóa dịch vụ, thư mục tải lên không ghi được, được hiển thị trong biểu mẫu chỉnh sửa, hoặc có tham số bị cơ sở dữ liệu cắt ở 255 ký tự.", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Liệt kê các trường có hàm chèn “Chuyển văn bản thành giọng nói” không thể hoạt động: thiếu khóa dịch vụ, thư mục tải lên không ghi được, được hiển thị trong biểu mẫu chỉnh sửa, hoặc có tham số bị cơ sở dữ liệu cắt ở 255 ký tự.", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "Tham số hàm chèn của trường bị cắt ở 255 ký tự", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "Tham số hàm chèn của trường bị cắt ở 255 ký tự", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "Biểu thức văn bản dài hơn sẽ bị cắt và bản rút gọn được dùng. Hãy chạy “Sửa chữa” của “%1” trên trang “Tối ưu hóa”, hoặc cập nhật cơ sở dữ liệu, trước khi các trường có tham số dài hơn.", // ai 2026-12
@@ -16307,13 +16307,13 @@ return [
 "Characters this month" => "Ký tự tháng này", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Bài viết của các trường không có giọng dự phòng sẽ có âm thanh vào tháng sau. Để có sớm hơn, hãy đặt cho trường một giọng dự phòng hoặc giới hạn cao hơn trong tham số hàm chèn của trường, hoặc một khóa riêng.", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "Bài viết của các trường không có giọng dự phòng sẽ có âm thanh vào tháng sau. Để có sớm hơn, hãy đặt cho trường một giọng dự phòng hoặc giới hạn cao hơn trong tham số hàm chèn của trường, hoặc một khóa riêng.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "Khóa %1 đã đạt giới hạn ký tự hằng tháng: bài viết được đọc bằng giọng dự phòng", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "Âm thanh được tạo bằng giọng dự phòng cho đến cuối tháng. Nếu không muốn vậy, hãy nâng giới hạn trong tham số hàm chèn của trường.", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "Âm thanh được tạo bằng giọng dự phòng cho đến cuối tháng. Nếu không muốn vậy, hãy nâng giới hạn trong tham số hàm chèn của trường.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "%1 lần trong ngày qua một bài viết không được đọc thành tiếng: %2", // ai 2026-12
@@ -16328,7 +16328,7 @@ return [
 "the service did not read the text" => "dịch vụ không đọc được văn bản", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Dịch vụ đang bận sẽ được hỏi lại trong vòng vài giờ; khóa bị từ chối hoặc giọng đọc mà dịch vụ không biết thì không. Hãy kiểm tra giọng đọc trong tham số hàm chèn của trường và khóa trên trang “Khóa dịch vụ”; nhật ký hàng đợi tác vụ cho biết dịch vụ đã trả lời gì. Bài viết sẽ có âm thanh khi được lưu lại.", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Dịch vụ đang bận sẽ được hỏi lại trong vòng vài giờ; khóa bị từ chối hoặc giọng đọc mà dịch vụ không biết thì không. Hãy kiểm tra giọng đọc trong tham số hàm chèn của trường và khóa trên trang “Khóa dịch vụ”; nhật ký hàng đợi tác vụ cho biết dịch vụ đã trả lời gì. Bài viết sẽ có âm thanh khi được lưu lại.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "không thể lưu tệp âm thanh", // ai 2026-12
@@ -16899,10 +16899,10 @@ return [
 "Field %2 in slice %1 fixed" => "Đã sửa trường %2 trong chuyên mục %1", // ai 2026-06
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "Cột cho hàm chèn của trường", // ai 2026-12
+"Column for the Insert function of fields" => "Cột cho hàm chèn của trường", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "Đổi cột field.input_insert_func thành cột kiểu text, để tham số hàm chèn của trường không bị cắt ở 255 ký tự. Không thay đổi gì khác.", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "Đổi cột field.input_insert_func thành cột kiểu text, để tham số hàm chèn của trường không bị cắt ở 255 ký tự. Không thay đổi gì khác.", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "Cột %1 là %2, theo mẫu là %3", // ai 2026-12

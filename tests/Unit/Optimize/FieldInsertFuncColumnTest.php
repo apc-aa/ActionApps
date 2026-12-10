@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * FieldInsertFuncColumn turns field.input_insert_func from varchar(255) into a text column, so the parameters
- * of a Save function are not cut; a NULL there reads as an empty setting.
+ * of a Insert function are not cut; a NULL there reads as an empty setting.
  */
 
 namespace {

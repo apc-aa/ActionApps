@@ -7987,7 +7987,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "Citirea articolelor cu voce tare în fișiere audio, în câmpurile cu funcția de inserare „Text în vorbire”", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Citirea articolelor cu voce tare în fișiere audio, în câmpurile cu funcția de inserare „Text în vorbire”", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Creați-o în consola Google Cloud: activați Cloud Text-to-Speech API pentru un proiect cu facturare, apoi în APIs & Services - Credentials creați o cheie API și restricționați-o la acel API", // ai 2026-12
@@ -16391,10 +16391,10 @@ return [
 "Fields read aloud" => "Câmpuri citite cu voce tare", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Listează câmpurile cu funcția de inserare „Text în vorbire” care nu pot funcționa: fără cheia serviciului, cu un director de încărcare în care nu se poate scrie, afișate în formularul de editare sau cu parametri pe care baza de date îi taie la 255 de caractere.", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Listează câmpurile cu funcția de inserare „Text în vorbire” care nu pot funcționa: fără cheia serviciului, cu un director de încărcare în care nu se poate scrie, afișate în formularul de editare sau cu parametri pe care baza de date îi taie la 255 de caractere.", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "Parametrii funcției de inserare a unui câmp sunt tăiați la 255 de caractere", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "Parametrii funcției de inserare a unui câmp sunt tăiați la 255 de caractere", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "O expresie de text mai lungă ar fi tăiată și s-ar folosi cea scurtată. Rulați „Repară” pentru „%1” pe pagina „Optimizare” sau actualizarea bazei de date înainte ca acele câmpuri să primească parametri mai lungi.", // ai 2026-12
@@ -16439,13 +16439,13 @@ return [
 "Characters this month" => "Caractere luna aceasta", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Articolele câmpurilor fără voce de rezervă primesc fișierul audio luna următoare. Pentru a-l avea mai devreme, dați câmpului o voce de rezervă sau o limită mai mare în parametrii funcției sale de inserare ori o cheie proprie.", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "Articolele câmpurilor fără voce de rezervă primesc fișierul audio luna următoare. Pentru a-l avea mai devreme, dați câmpului o voce de rezervă sau o limită mai mare în parametrii funcției sale de inserare ori o cheie proprie.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "Cheia %1 a atins limita lunară de caractere: articolele sunt citite de vocea de rezervă", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "Fișierele audio sunt create de vocea de rezervă până la sfârșitul lunii. Dacă nu doriți acest lucru, măriți limita în parametrii funcției de inserare a câmpului.", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "Fișierele audio sunt create de vocea de rezervă până la sfârșitul lunii. Dacă nu doriți acest lucru, măriți limita în parametrii funcției de inserare a câmpului.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "Citiri cu voce tare eșuate în ultima zi (%1): %2", // ai 2026-12
@@ -16460,7 +16460,7 @@ return [
 "the service did not read the text" => "serviciul nu a citit textul", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Un serviciu ocupat este interogat din nou în câteva ore; la o cheie refuzată sau la o voce pe care serviciul nu o cunoaște, nu. Verificați vocea în parametrii funcției de inserare a câmpului și cheia pe pagina „Cheile serviciilor”; jurnalul cozii de sarcini arată ce a răspuns serviciul. Articolele primesc fișierul audio când sunt salvate din nou.", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Un serviciu ocupat este interogat din nou în câteva ore; la o cheie refuzată sau la o voce pe care serviciul nu o cunoaște, nu. Verificați vocea în parametrii funcției de inserare a câmpului și cheia pe pagina „Cheile serviciilor”; jurnalul cozii de sarcini arată ce a răspuns serviciul. Articolele primesc fișierul audio când sunt salvate din nou.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "fișierul audio nu poate fi stocat", // ai 2026-12
@@ -17031,10 +17031,10 @@ return [
 "Field %2 in slice %1 fixed" => "Câmpul %2 din secțiunea %1 a fost reparat", // ai 2026-06
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "Coloana pentru funcția de inserare a câmpurilor", // ai 2026-12
+"Column for the Insert function of fields" => "Coloana pentru funcția de inserare a câmpurilor", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "Schimbă coloana field.input_insert_func într-o coloană de tip text, astfel încât parametrii funcției de inserare a unui câmp să nu fie tăiați la 255 de caractere. Nimic altceva nu se schimbă.", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "Schimbă coloana field.input_insert_func într-o coloană de tip text, astfel încât parametrii funcției de inserare a unui câmp să nu fie tăiați la 255 de caractere. Nimic altceva nu se schimbă.", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "Coloana %1 este %2, în șablon %3", // ai 2026-12

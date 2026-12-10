@@ -8,7 +8,7 @@ use AA\Tts\Setting;
 use AA_Field;
 use PHPUnit\Framework\TestCase;
 
-/** The settings of reading an item aloud come from the field's Save function "Text to speech". */
+/** The settings of reading an item aloud come from the field's Insert function "Text to speech". */
 final class SettingTest extends TestCase
 {
     public static function setUpBeforeClass(): void
@@ -21,7 +21,7 @@ final class SettingTest extends TestCase
         return new AA_Field(['id' => $id, 'input_insert_func' => $insert, 'in_item_tbl' => '', 'text_stored' => 1]);
     }
 
-    /** the Save function string as the field form stores it: a colon inside a value is written as #: */
+    /** the Insert function string as the field form stores it: a colon inside a value is written as #: */
     private static function stored(string ...$values): string
     {
         return 'tts:' . implode(':', array_map(static fn(string $v): string => str_replace(':', '#:', $v), $values));

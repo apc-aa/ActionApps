@@ -7984,7 +7984,7 @@ return [
 "Create it at platform.openai.com in API keys" => "",
 
 // include/slice.class.php, row 732
-"Reading items aloud into audio files in fields with the Save function Text to speech" => "Citirea articolelor cu voce tare \xEEn fisiere audio, \xEEn c\xE2mpurile cu functia de inserare ,,Text \xEEn vorbire\"", // ai 2026-12
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Citirea articolelor cu voce tare \xEEn fisiere audio, \xEEn c\xE2mpurile cu functia de inserare ,,Text \xEEn vorbire\"", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Creati-o \xEEn consola Google Cloud: activati Cloud Text-to-Speech API pentru un proiect cu facturare, apoi \xEEn APIs & Services - Credentials creati o cheie API si restrictionati-o la acel API", // ai 2026-12
@@ -16388,10 +16388,10 @@ return [
 "Fields read aloud" => "C\xE2mpuri citite cu voce tare", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 32
-"Lists the fields with the Save function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Listeaz\xE3 c\xE2mpurile cu functia de inserare ,,Text \xEEn vorbire\" care nu pot functiona: f\xE3r\xE3 cheia serviciului, cu un director de \xEEnc\xE3rcare \xEEn care nu se poate scrie, afisate \xEEn formularul de editare sau cu parametri pe care baza de date \xEEi taie la 255 de caractere.", // ai 2026-12
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Listeaz\xE3 c\xE2mpurile cu functia de inserare ,,Text \xEEn vorbire\" care nu pot functiona: f\xE3r\xE3 cheia serviciului, cu un director de \xEEnc\xE3rcare \xEEn care nu se poate scrie, afisate \xEEn formularul de editare sau cu parametri pe care baza de date \xEEi taie la 255 de caractere.", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 104
-"The parameters of the Save function of a field are cut at 255 characters" => "Parametrii functiei de inserare a unui c\xE2mp sunt t\xE3iati la 255 de caractere", // ai 2026-12
+"The parameters of the Insert function of a field are cut at 255 characters" => "Parametrii functiei de inserare a unui c\xE2mp sunt t\xE3iati la 255 de caractere", // ai 2026-12
 
 // src/Optimize/CheckTtsFields.php, row 106
 "A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "O expresie de text mai lung\xE3 ar fi t\xE3iat\xE3 si s-ar folosi cea scurtat\xE3. Rulati ,,Repar\xE3\" pentru ,,%1\" pe pagina ,,Optimizare\" sau actualizarea bazei de date \xEEnainte ca acele c\xE2mpuri s\xE3 primeasc\xE3 parametri mai lungi.", // ai 2026-12
@@ -16436,13 +16436,13 @@ return [
 "Characters this month" => "Caractere luna aceasta", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 107
-"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own." => "Articolele c\xE2mpurilor f\xE3r\xE3 voce de rezerv\xE3 primesc fisierul audio luna urm\xE3toare. Pentru a-l avea mai devreme, dati c\xE2mpului o voce de rezerv\xE3 sau o limit\xE3 mai mare \xEEn parametrii functiei sale de inserare ori o cheie proprie.", // ai 2026-12
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "Articolele c\xE2mpurilor f\xE3r\xE3 voce de rezerv\xE3 primesc fisierul audio luna urm\xE3toare. Pentru a-l avea mai devreme, dati c\xE2mpului o voce de rezerv\xE3 sau o limit\xE3 mai mare \xEEn parametrii functiei sale de inserare ori o cheie proprie.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 115
 "The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "Cheia %1 a atins limita lunar\xE3 de caractere: articolele sunt citite de vocea de rezerv\xE3", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 118
-"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field." => "Fisierele audio sunt create de vocea de rezerv\xE3 p\xE2n\xE3 la sf\xE2rsitul lunii. Dac\xE3 nu doriti acest lucru, m\xE3riti limita \xEEn parametrii functiei de inserare a c\xE2mpului.", // ai 2026-12
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "Fisierele audio sunt create de vocea de rezerv\xE3 p\xE2n\xE3 la sf\xE2rsitul lunii. Dac\xE3 nu doriti acest lucru, m\xE3riti limita \xEEn parametrii functiei de inserare a c\xE2mpului.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 161
 "%1 times in the last day an item was not read aloud: %2" => "Citiri cu voce tare esuate \xEEn ultima zi (%1): %2", // ai 2026-12
@@ -16457,7 +16457,7 @@ return [
 "the service did not read the text" => "serviciul nu a citit textul", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 179
-"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Un serviciu ocupat este interogat din nou \xEEn c\xE2teva ore; la o cheie refuzat\xE3 sau la o voce pe care serviciul nu o cunoaste, nu. Verificati vocea \xEEn parametrii functiei de inserare a c\xE2mpului si cheia pe pagina ,,Cheile serviciilor\"; jurnalul cozii de sarcini arat\xE3 ce a r\xE3spuns serviciul. Articolele primesc fisierul audio c\xE2nd sunt salvate din nou.", // ai 2026-12
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Un serviciu ocupat este interogat din nou \xEEn c\xE2teva ore; la o cheie refuzat\xE3 sau la o voce pe care serviciul nu o cunoaste, nu. Verificati vocea \xEEn parametrii functiei de inserare a c\xE2mpului si cheia pe pagina ,,Cheile serviciilor\"; jurnalul cozii de sarcini arat\xE3 ce a r\xE3spuns serviciul. Articolele primesc fisierul audio c\xE2nd sunt salvate din nou.", // ai 2026-12
 
 // src/Optimize/CheckTtsRuns.php, row 180
 "the audio file can not be stored" => "fisierul audio nu poate fi stocat", // ai 2026-12
@@ -17028,10 +17028,10 @@ return [
 "Field %2 in slice %1 fixed" => "C\xE2mpul %2 din sectiunea %1 a fost reparat", // ai 2026-06
 
 // src/Optimize/FieldInsertFuncColumn.php, row 19
-"Column for the Save function of fields" => "Coloana pentru functia de inserare a c\xE2mpurilor", // ai 2026-12
+"Column for the Insert function of fields" => "Coloana pentru functia de inserare a c\xE2mpurilor", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 24
-"Changes the column field.input_insert_func to a text column, so the parameters of a Save function of a field are not cut at 255 characters. Nothing else changes." => "Schimb\xE3 coloana field.input_insert_func \xEEntr-o coloan\xE3 de tip text, astfel \xEEnc\xE2t parametrii functiei de inserare a unui c\xE2mp s\xE3 nu fie t\xE3iati la 255 de caractere. Nimic altceva nu se schimb\xE3.", // ai 2026-12
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "Schimb\xE3 coloana field.input_insert_func \xEEntr-o coloan\xE3 de tip text, astfel \xEEnc\xE2t parametrii functiei de inserare a unui c\xE2mp s\xE3 nu fie t\xE3iati la 255 de caractere. Nimic altceva nu se schimb\xE3.", // ai 2026-12
 
 // src/Optimize/FieldInsertFuncColumn.php, row 46
 "The column %1 is %2, the template %3" => "Coloana %1 este %2, \xEEn sablon %3", // ai 2026-12

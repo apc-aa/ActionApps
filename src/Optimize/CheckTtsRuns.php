@@ -104,7 +104,7 @@ class CheckTtsRuns extends AbstractOptimize
                 _m('The key %1 has reached its monthly limit of characters: items wait for the next month', [self::keyName($key)]),
                 since: $since,
                 evidence: [[_m('Key') => safe(self::keyName($key)), _m('Characters this month') => (string) ($used[$key] ?? 0)]],
-                advice: _m('Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Save function, or a key of its own.'),
+                advice: _m('Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own.'),
                 links: [_m('Log rows') => AA_Log::getAdminUrl(Budget::EVENT_FAILED, $key)],
                 key: "cap:$key",
             );
@@ -115,7 +115,7 @@ class CheckTtsRuns extends AbstractOptimize
                 _m('The key %1 has reached its monthly limit of characters: items are read by the fallback voice', [self::keyName($key)]),
                 since: min($voices_used),
                 evidence: [[_m('Key') => safe(self::keyName($key)), _m('Characters this month') => (string) ($used[$key] ?? 0), _m('Voice') => safe(implode(', ', array_keys($voices_used)))]],
-                advice: _m('The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Save function of the field.'),
+                advice: _m('The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field.'),
                 links: [_m('Log rows') => AA_Log::getAdminUrl(Budget::EVENT, $key)],
                 key: "fallback:$key",
             );
@@ -176,7 +176,7 @@ class CheckTtsRuns extends AbstractOptimize
     {
         return match ($kind) {
             Budget::FAILED_KEY      => [Finding::ERROR, _m('no key of the service'), _m('Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website. State Check of the fields read aloud names the fields without one. The items get their audio when they are saved again.')],
-            Budget::FAILED_PROVIDER => [Finding::WARNING, _m('the service did not read the text'), _m('A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Save function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again.')],
+            Budget::FAILED_PROVIDER => [Finding::WARNING, _m('the service did not read the text'), _m('A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again.')],
             Budget::FAILED_FILE     => [Finding::ERROR, _m('the audio file can not be stored'), _m('Let the web server write to the upload directory of the slice, and check that the disk is not full. The items get their audio when they are saved again.')],
             Budget::FAILED_STORE    => [Finding::ERROR, _m('the address of the audio can not be stored in the field'), _m('The task queue log says more. Check that the field still exists and the item can be stored.')],
             default                 => [Finding::WARNING, $kind, _m('The task queue log says more.')],
