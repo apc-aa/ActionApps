@@ -21,6 +21,7 @@
 
 :where(aa-audio :is(button, .aa-audio-link)) {
     display: inline-flex;
+    box-sizing: border-box;
     align-items: center;
     justify-content: center;
     min-height: 2.75em;
@@ -93,6 +94,8 @@
     flex: 1;
     min-width: 0;
     margin: 0;
+    /* the browser's grey would make a faint focus ring */
+    color: inherit;
 }
 
 :where(aa-audio .aa-audio-time) {

@@ -114,6 +114,9 @@ const TEXTS = Object.fromEntries(['player', 'play', 'pause', 'skip', 'speed', 'p
 // a seek closer to the end than this (in seconds) skips the rest, it is not listening to the end
 const END = 0.5;
 
+/** the position is in the last END seconds of a known duration */
+export const nearEnd = (position, duration) => duration > 0 && position >= duration - END;
+
 // the player whose chapter the lock screen shows - a page may have more of them
 let sessionOwner = null;
 
@@ -233,7 +236,11 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             });
             // a broken jingle or appeal must not stop the article; a broken article is not retried
             audio.addEventListener('error', () => this.apply(step(this.state, this.chapter.main ? 'pause' : 'skip')));
-            audio.addEventListener('timeupdate', () => this.time());
+            audio.addEventListener('timeupdate', () => {
+                // a paused seek to the end may fire no ended; a play then starts over and its end is a real one
+                this.sought &&= audio.seeking || nearEnd(audio.currentTime, this.duration);
+                this.time();
+            });
             for (const event of ['durationchange', 'loadedmetadata']) {
                 audio.addEventListener(event, () => {
                     this.length();
@@ -256,7 +263,7 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
         /** a seek to the end (the range, the lock screen) skips the rest, it does not complete the chapter */
         seek(seconds) {
             const { audio } = this;
-            this.sought = Boolean(this.duration) && seconds >= this.duration - END;
+            this.sought = nearEnd(seconds, this.duration);
             audio.currentTime = seconds;
         }
 
@@ -314,13 +321,20 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             this.time();
         }
 
+        /** the article reloaded after the last chapter has no metadata (preload none), so its known length is kept */
         get duration() {
-            return Number.isFinite(this.audio.duration) ? this.audio.duration : 0;
+            if (Number.isFinite(this.audio.duration)) {
+                return this.audio.duration;
+            }
+            return this.chapter.main ? this.mainDuration ?? 0 : 0;
         }
 
         /** length of the range - for the main chapter only */
         length() {
             if (this.chapter.main) {
+                if (Number.isFinite(this.audio.duration)) {
+                    this.mainDuration = this.audio.duration;
+                }
                 this.ui.range.max = String(Math.ceil(this.duration));
             }
         }

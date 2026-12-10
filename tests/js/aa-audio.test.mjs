@@ -1,7 +1,7 @@
 // <aa-audio>: which chapters play and in what order, what the player does at the end of one, the time it shows.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clock, playlist, resolve, start, step } from '../../javascript/aa-audio/aa-audio.js';
+import { clock, nearEnd, playlist, resolve, start, step } from '../../javascript/aa-audio/aa-audio.js';
 
 const jingle = { src: '/a/jingle.mp3', title: 'Jingle' };
 const article = { src: '/a/article.mp3', title: 'Article', main: true };
@@ -137,6 +137,14 @@ test('a seek to the end is not listening to the end', () => {
     assert.equal(s.index, 1);
     s = step(step(s, 'play'), 'ended');
     assert.deepEqual(names(s), ['complete']);
+});
+
+test('nearEnd: only the last half second of a known duration', () => {
+    assert.equal(nearEnd(120, 120), true);
+    assert.equal(nearEnd(119.5, 120), true);
+    assert.equal(nearEnd(119.4, 120), false);
+    assert.equal(nearEnd(0, 120), false, 'a play after a paused seek to the end starts over');
+    assert.equal(nearEnd(0, 0), false, 'no duration before the metadata come');
 });
 
 test('resolve: an address the browser can not parse is left out', () => {
