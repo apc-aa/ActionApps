@@ -651,6 +651,39 @@ namespace Tests\Unit\Later {
             $this->assertCount(2, $GLOBALS['spareDBs'], 'both handles are back in the pool');
         }
 
+        public function test_laterOnce_earlier_moves_a_waiting_row_never_a_claimed_or_user_one(): void
+        {
+            $this->lockable();
+            $now     = time();
+            $later   = $this->seed(new RecordingTask('later'), 'test-move', 100, $now + 86400);
+            $claimed = $this->seed(new RecordingTask('claimed'), 'test-move', 99, $now + Toexecute::CLAIM_LEASE);
+            $user    = $this->seed(new RecordingTask('user'), 'test-move', 100, Toexecute::TOEXECUTE_USER_TASK_TIME);
+            $sooner  = $this->seed(new RecordingTask('sooner'), 'test-sooner', 100, $now + 60);
+            $other   = $this->seed(new RecordingTask('other'), 'test-other', 100, $now + 86400);
+
+            (new Toexecute())->laterOnce(new RecordingTask('x'), [], 'test-move', 100, $now + 600, earlier: true);
+            (new Toexecute())->laterOnce(new RecordingTask('x'), [], 'test-sooner', 100, $now + 600, earlier: true);
+
+            $queue = $this->queue();
+            $this->assertCount(5, $queue, 'nothing is added');
+            $this->assertSame($now + 600, $queue[$later]['execute_after']);
+            $this->assertSame($now + Toexecute::CLAIM_LEASE, $queue[$claimed]['execute_after'], 'a running task is never due again');
+            $this->assertSame(Toexecute::TOEXECUTE_USER_TASK_TIME, $queue[$user]['execute_after']);
+            $this->assertSame($now + 60, $queue[$sooner]['execute_after'], 'a sooner row is not moved later');
+            $this->assertSame($now + 86400, $queue[$other]['execute_after']);
+        }
+
+        public function test_laterOnce_without_earlier_keeps_the_waiting_row(): void
+        {
+            $this->lockable();
+            $now   = time();
+            $later = $this->seed(new RecordingTask('later'), 'test-move', 100, $now + 86400);
+
+            (new Toexecute())->laterOnce(new RecordingTask('x'), [], 'test-move', 100, $now + 600);
+
+            $this->assertSame([$later => ['execute_after' => $now + 86400, 'priority' => 100]], $this->queue());
+        }
+
         public function test_laterOnce_inside_a_transaction_runs_on_its_one_handle(): void
         {
             // an item stored inside DB_AA::transaction() schedules a task from its event handler

@@ -51,6 +51,24 @@ final class ConverterTest extends TestCase
         $this->assertSame([], $this->provider->calls);
     }
 
+    public function test_run_notConvertible_deletesEveryOwnFileAndPart_evenWithTheFieldEmpty(): void
+    {
+        // an import or an editor emptied the field earlier; older audio and parts of a cut run are still public
+        $own     = [$this->nameOf('older text'), $this->nameOf(self::TEXT), $this->nameOf(self::TEXT, self::FALLBACK)];
+        $part    = $this->nameOf('a part');
+        $foreign = $this->nameOf(self::TEXT, self::VOICE, self::OTHER);
+        foreach ([...$own, $foreign] as $name) {
+            $this->files->store($name, 'mp3');
+        }
+        $this->files->storePart($part, 'part');
+        $this->put(self::TEXT, '', convertible: false);
+
+        $this->converter()->run(self::ITEM, self::FIELD);
+
+        $this->assertSame([], $this->writes(), 'an empty field is not written');
+        $this->assertSame([$foreign], $this->filesOnDisk());
+    }
+
     public function test_run_conditionFails_emptiesField_noProviderCall(): void
     {
         $own = $this->nameOf(self::TEXT);
@@ -82,6 +100,7 @@ final class ConverterTest extends TestCase
 
     public function test_run_addressIsCurrent_doesNothing(): void
     {
+        $this->files->store($this->nameOf(self::TEXT), 'mp3');
         $this->put(self::TEXT, $this->urlOf(self::TEXT));
 
         $this->converter()->run(self::ITEM, self::FIELD);
@@ -89,6 +108,18 @@ final class ConverterTest extends TestCase
         $this->assertSame([], $this->writes());
         $this->assertSame([], $this->provider->calls);
         $this->assertSame([], $this->log);
+    }
+
+    public function test_run_addressIsCurrentButTheFileIsGone_convertsAgain_keepsTheNewFile(): void
+    {
+        // a copy of the item from another AA, or a file deleted by hand
+        $this->put(self::TEXT, $this->urlOf(self::TEXT));
+
+        $this->converter()->run(self::ITEM, self::FIELD);
+
+        $this->assertSame([[self::TEXT, self::VOICE]], $this->provider->calls);
+        $this->assertSame([$this->nameOf(self::TEXT)], $this->filesOnDisk());
+        $this->assertSame([], $this->writes(), 'the field holds the address already');
     }
 
     public function test_run_fileOnDiskFieldEmpty_writesAddressWithoutProvider(): void

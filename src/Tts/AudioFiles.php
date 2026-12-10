@@ -104,15 +104,13 @@ final class AudioFiles
     /** Removes the parts of the item's field and temporary files left by a broken write; the .mp3 files stay. */
     public function dropParts(string $item_id, string $field_id): void
     {
-        if (!preg_match('/\A[0-9a-f]{32}\z/', $item_id) || $field_id === '') {
-            return;
-        }
-        $prefix = 'tts-' . $item_id . '-' . bin2hex($field_id) . '-';
-        foreach (scandir($this->dir) ?: [] as $entry) {
-            if (str_starts_with($entry, $prefix) && !str_ends_with($entry, '.mp3') && is_file($this->dir . '/' . $entry)) {
-                unlink($this->dir . '/' . $entry);
-            }
-        }
+        $this->removeOwn($item_id, $field_id, static fn(string $tail): bool => !str_ends_with($tail, '.mp3'));
+    }
+
+    /** Removes every file of the item's field - the audio of any text and voice, and the parts. */
+    public function deleteAll(string $item_id, string $field_id): void
+    {
+        $this->removeOwn($item_id, $field_id, static fn(string $tail): bool => (bool) preg_match('/\A[0-9a-f]{16}\.mp3(?:' . preg_quote(self::PART, '/') . ')?\z/', $tail));
     }
 
     /** Parts in their order. Google's MP3 has no ID3 or Xing header and a constant bitrate,
@@ -133,6 +131,21 @@ final class AudioFiles
         $name = substr($address, strlen($base));
         $own = '/\Atts-' . preg_quote($item_id, '/') . '-' . bin2hex($field_id) . '-[0-9a-f]{16}\.mp3\z/';
         return preg_match($own, $name) && preg_match(self::NAME, $name) ? $name : null;
+    }
+
+    /** files named for the item and field whose rest of the name $which accepts
+     *  @param \Closure(string): bool $which */
+    private function removeOwn(string $item_id, string $field_id, \Closure $which): void
+    {
+        if (!preg_match('/\A[0-9a-f]{32}\z/', $item_id) || $field_id === '') {
+            return;
+        }
+        $prefix = 'tts-' . $item_id . '-' . bin2hex($field_id) . '-';
+        foreach (scandir($this->dir) ?: [] as $entry) {
+            if (str_starts_with($entry, $prefix) && $which(substr($entry, strlen($prefix))) && is_file($this->dir . '/' . $entry)) {
+                unlink($this->dir . '/' . $entry);
+            }
+        }
     }
 
     /** the only way from a name to a path: names of any other shape get none */

@@ -15,8 +15,9 @@ use AA_Slice;
  */
 final class Job implements LaterInterface
 {
-    /** the attempts are counted in the params - the queue lowers the priority only of a task that throws */
-    public const PRIORITY = 100;
+    /** Below mail (90 to 105) and the tasks an editor waits for: a round of long articles must not hold them back.
+     *  The attempts are counted in the params - the queue lowers the priority only of a task that throws. */
+    public const PRIORITY = 50;
 
     /** one task per field and item: storing the item again while it waits adds none */
     public static function selector(string $field_id, string $item_id): string

@@ -167,6 +167,73 @@ final class ConverterPartsTest extends TestCase
         $this->assertSame([[(int) $this->now + 300, 0]], $this->requeued);
     }
 
+    public function test_run_textChangesByItself_noStore_isNotQueuedAgain(): void
+    {
+        // a text expression with {now} or {random} differs on every load - only a store queues the task
+        $this->put(self::SHORT, setting: self::setting(delay: 300));
+        $this->provider->onCall = function (): void {
+            $this->items->change(self::ITEM, self::FIELD, ['text' => 'Jiný text v ' . $this->now], stored: false);
+        };
+
+        $this->converter()->run(self::ITEM, self::FIELD);
+
+        $this->assertSame([[self::ITEM, self::FIELD, $this->urlOf(self::SHORT)]], $this->writes());
+        $this->assertSame([], $this->requeued);
+    }
+
+    public function test_run_storedDuringRunWithTheSameText_isNotQueuedAgain(): void
+    {
+        $this->put(self::SHORT, setting: self::setting(delay: 300));
+        $this->provider->onCall = function (): void {
+            $this->items->change(self::ITEM, self::FIELD, []);
+        };
+
+        $this->converter()->run(self::ITEM, self::FIELD);
+
+        $this->assertSame([], $this->requeued);
+    }
+
+    public function test_run_permanentFailure_storedDuringRun_requeuesAfterDelay(): void
+    {
+        $this->put(self::SHORT, setting: self::setting(delay: 300));
+        $this->provider->answers = [ScriptedProvider::failure(true)];
+        $this->provider->onCall  = function (): void {
+            $this->items->change(self::ITEM, self::FIELD, ['text' => 'Opravený text.']);
+        };
+
+        $this->converter()->run(self::ITEM, self::FIELD, 4);
+
+        $this->assertSame([[(int) $this->now + 300, 0]], $this->requeued);
+    }
+
+    public function test_run_fileFailure_storedDuringRun_requeuesAfterDelay(): void
+    {
+        $this->put(self::SHORT, setting: self::setting(delay: 300));
+        $this->provider->answers = [''];   // AudioFiles refuses to store an empty file
+        $this->provider->onCall  = function (): void {
+            $this->items->change(self::ITEM, self::FIELD, ['text' => 'Opravený text.']);
+        };
+
+        $this->converter()->run(self::ITEM, self::FIELD);
+
+        $this->assertSame([self::KEY_ID . ' file:' . self::ITEM . ':' . self::FIELD], $this->logOf('TTS_ERR'));
+        $this->assertSame([[(int) $this->now + 300, 0]], $this->requeued);
+    }
+
+    public function test_run_transientFailure_storedDuringRun_requeuesOnce(): void
+    {
+        $this->put(self::SHORT, setting: self::setting(delay: 300));
+        $this->provider->answers = [ScriptedProvider::failure(false)];
+        $this->provider->onCall  = function (): void {
+            $this->items->change(self::ITEM, self::FIELD, ['text' => 'Opravený text.']);
+        };
+
+        $this->converter()->run(self::ITEM, self::FIELD);
+
+        // the retry reads the item as it is then - a second row would run, and pay, twice
+        $this->assertSame([[(int) $this->now + 1800, 1]], $this->requeued);
+    }
+
     public function test_run_overCap_readsWithFallback_fingerprintOfTheSetVoice(): void
     {
         $this->put(self::SHORT, setting: self::setting(fallback: self::FALLBACK, cap: 10));

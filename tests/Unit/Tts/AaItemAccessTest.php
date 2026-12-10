@@ -102,6 +102,7 @@ final class AaItemAccessTest extends TestCase
         $content->setValue('publish_date....', time() + $publish);
         $content->setValue('expiry_date.....', time() + $expiry);
         $content->setValue(self::FIELD, $address);
+        $content->setValue('last_edit.......', 1_765_000_000);
         $this->db[self::ITEM] = $content;
     }
 
@@ -112,9 +113,10 @@ final class AaItemAccessTest extends TestCase
         $access = $this->access();
 
         $this->assertSame('https://example.org/a.mp3', $access->load(self::ITEM, self::FIELD)?->address);
+        $this->assertSame(1_765_000_000, $access->load(self::ITEM, self::FIELD)?->last_edit);
         $this->item(address: 'https://example.org/b.mp3');   // stored meanwhile
         $this->assertSame('https://example.org/b.mp3', $access->load(self::ITEM, self::FIELD)?->address);
-        $this->assertSame(2, $this->reads);
+        $this->assertSame(3, $this->reads);
     }
 
     public function test_load_itemGoneOrFieldNotReadAloud_isNull(): void

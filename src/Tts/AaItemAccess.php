@@ -57,7 +57,7 @@ final class AaItemAccess implements ItemAccess
         // a reading password guards the text; the audio file would be public
         $public      = ((string) $slice->getProperty('reading_password')) === '';
         $convertible = $public && $content->isActive(AA_BIN_ACT_PEND);
-        $subject     = new Subject($slice_id, $item_id, $field_id, $setting, $convertible, (string) $content->getValue($field_id));
+        $subject     = new Subject($slice_id, $item_id, $field_id, $setting, $convertible, (string) $content->getValue($field_id), (int) $content->getValue('last_edit.......'));
         $this->loaded[$subject] = ['content' => $content, 'field' => $field, 'charset' => $slice->getCharset()];
         return $subject;
     }

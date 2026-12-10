@@ -64,6 +64,13 @@ final class JobTest extends TestCase
         $this->assertSame(1_800_000_000, $time);
     }
 
+    public function test_priority_belowMail_aboveZero(): void
+    {
+        // the queue runs the higher priority first; 0 retires a task; mail is queued at 90 to 105
+        $this->assertGreaterThan(0, Job::PRIORITY);
+        $this->assertLessThan(90, Job::PRIORITY);
+    }
+
     public function test_job_buildsTheGoogleProvider(): void
     {
         $this->assertInstanceOf(GoogleProvider::class, Job::provider(new Secret('a key')));

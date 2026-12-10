@@ -212,6 +212,35 @@ final class AudioFilesTest extends TestCase
         $this->assertSame('whole', file_get_contents($this->dir . '/' . $final));
     }
 
+    public function test_deleteAll_removesEveryOwnFileAndPart_onlyOwn(): void
+    {
+        $own   = [$this->files->name(self::ITEM, self::FIELD, self::FP), $this->files->name(self::ITEM, self::FIELD, '1111111111111111')];
+        $part  = $this->files->name(self::ITEM, self::FIELD, '2222222222222222');
+        $other = [
+            $this->files->name(self::OTHER, self::FIELD, self::FP),
+            $this->files->name(self::ITEM, 'text...........1', self::FP),
+            $this->files->name(self::ITEM, 'text', self::FP),
+        ];
+        foreach ([...$own, ...$other] as $name) {
+            $this->assertTrue($this->files->store($name, 'mp3'));
+        }
+        $this->assertTrue($this->files->storePart($part, 'part'));
+        mkdir($this->dir . '/sub');
+        file_put_contents($this->dir . '/sub/' . $own[0], 'keep');
+        file_put_contents($this->root . '/up/' . $own[0], 'keep');
+
+        $this->files->deleteAll(self::ITEM, self::FIELD);
+        $this->files->deleteAll('../' . substr(self::ITEM, 3), self::FIELD);
+
+        $expected = [...$other, 'sub'];
+        sort($expected);
+        $listed = $this->listDir();
+        sort($listed);
+        $this->assertSame($expected, $listed);
+        $this->assertFileExists($this->dir . '/sub/' . $own[0]);
+        $this->assertFileExists($this->root . '/up/' . $own[0]);
+    }
+
     public function test_join_keepsOrder(): void
     {
         $this->assertSame("AAA\x00BB\xFFC", AudioFiles::join(["AAA\x00", "BB\xFF", 'C']));

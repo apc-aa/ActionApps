@@ -16,5 +16,7 @@ final class Subject
         public readonly bool $convertible,
         /** what the field holds now - untrusted, an import or a copy may write anything there */
         public readonly string $address,
+        /** unix time of the item's last store by an editor or an import - the task's own write keeps it */
+        public readonly int $last_edit,
     ) {}
 }

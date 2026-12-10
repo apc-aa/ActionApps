@@ -32,6 +32,8 @@ final class Converter
     private $timeLeft;
     /** @var callable(int, int): void */
     private $requeue;
+    /** this run has queued the task again already */
+    private bool $requeued = false;
 
     /**
      * @param callable(Secret): ?Provider     $providers the service reading with the key; null - no service
@@ -66,29 +68,43 @@ final class Converter
         if ($subject === null) {
             return 'Nothing to do: the item or its field is gone, or the field is not read aloud any more';
         }
+        $this->requeued = false;
+        $message = $this->decide($subject, $attempt);
+        if (!$this->requeued) {
+            $this->requeueWhenStored($subject);
+        }
+        return $message;
+    }
+
+    /** @phpstan-impure it may queue the task again */
+    private function decide(Subject $subject, int $attempt): string
+    {
+        [$item_id, $field_id] = [$subject->item_id, $subject->field_id];
         $files = ($this->files)($subject->slice_id);
         if (!$subject->convertible) {
-            // nobody else may hear an item hidden from the web: its file goes too
-            return $this->empty($subject, $files, true, 'the item is not public');
+            // nobody else may hear an item hidden from the web: every file of its field goes, whatever the field holds
+            $files?->deleteAll($item_id, $field_id);
+            return $this->empty($subject, 'the item is not public');
         }
         if (!$this->items->passes($subject)) {
             // the file stays: when the condition holds again, the audio is there without paying
-            return $this->empty($subject, $files, false, 'the condition of the field is not met');
+            return $this->empty($subject, 'the condition of the field is not met');
         }
         $text = $this->items->text($subject);
         if ($text === '') {
-            return $this->empty($subject, $files, false, 'the text is empty');
+            return $this->empty($subject, 'the text is empty');
         }
         if ($files === null) {
             return $this->failed($this->noKey($subject), $subject, Budget::FAILED_FILE, 'The upload directory of the slice can not be created');
         }
         // the fingerprint of the voice set, not of the one used - the fallback voice would convert it again and again
-        $name = $files->name($item_id, $field_id, Text::fingerprint($text, $subject->setting->voice));
-        $url  = $files->url($name);
-        if ($subject->address === $url) {
+        $name   = $files->name($item_id, $field_id, Text::fingerprint($text, $subject->setting->voice));
+        $url    = $files->url($name);
+        $exists = $files->exists($name);
+        if ($exists && ($subject->address === $url)) {
             return 'The audio is up to date';
         }
-        if ($files->exists($name)) {
+        if ($exists) {
             // the address was overwritten (an import), the audio is paid already
             return $this->publish($subject, $files, $url, 'existing', '');
         }
@@ -125,7 +141,7 @@ final class Converter
         }
         $voice = ($missing === 0) ? $set : Budget::voice($subject->setting, $this->budget->used($key->id, (int) $start), $missing);
         if ($voice === null) {
-            ($this->requeue)(Budget::nextMonth((int) $start), 0);
+            $this->queueAgain(Budget::nextMonth((int) $start), 0);
             return $this->failed($key->id, $subject, Budget::FAILED_CAP, 'The monthly limit of characters of the key is reached and the field has no fallback voice - waits for the next month');
         }
 
@@ -137,7 +153,7 @@ final class Converter
             if ($mp3 === null) {
                 // the first call always: a task given only the rest of a full round would never move on
                 if (($calls > 0) && ($this->secondsLeft($start) < self::PART_SECONDS)) {
-                    ($this->requeue)((int) ($this->clock)(), $attempt);
+                    $this->queueAgain((int) ($this->clock)(), $attempt);
                     return sprintf('Out of time after %d of %d parts - goes on in the next round', $i, count($parts));
                 }
                 try {
@@ -161,28 +177,34 @@ final class Converter
             return $this->failed($key->id, $subject, Budget::FAILED_FILE, "The audio file $name can not be stored");
         }
         $files->dropParts($subject->item_id, $subject->field_id);
-        $message = $this->publish($subject, $files, $url, 'new', $key->id);
-        $this->requeueWhenChanged($subject, $files, $url);
-        return $message;
+        return $this->publish($subject, $files, $url, 'new', $key->id);
     }
 
-    /** A store during the run queued nothing (the queue still held this task), so the task looks itself. */
-    private function requeueWhenChanged(Subject $subject, AudioFiles $files, string $url): void
+    /** A store during the run queued nothing (the queue still held this task), so the task looks itself.
+     *  Only a store counts: an expression whose result changes by itself ({now}) would queue it for ever. */
+    private function requeueWhenStored(Subject $subject): void
     {
         $now = $this->items->load($subject->item_id, $subject->field_id);
-        if (($now === null) || ($this->wanted($now, $files) === $url)) {
+        if (($now === null) || ($now->last_edit === $subject->last_edit) || ($this->wanted($now) === $now->address)) {
             return;
         }
-        ($this->requeue)((int) ($this->clock)() + $now->setting->delay, 0);
+        $this->queueAgain((int) ($this->clock)() + $now->setting->delay, 0);
     }
 
-    /** the address the field should hold, '' - empty */
-    private function wanted(Subject $subject, AudioFiles $files): string
+    /** the address the field should hold, '' - empty, null - an audio whose address is unknown (no upload directory) */
+    private function wanted(Subject $subject): ?string
     {
         if (!$subject->convertible || !$this->items->passes($subject) || (($text = $this->items->text($subject)) === '')) {
             return '';
         }
-        return $files->url($files->name($subject->item_id, $subject->field_id, Text::fingerprint($text, $subject->setting->voice)));
+        $files = ($this->files)($subject->slice_id);
+        return ($files === null) ? null : $files->url($files->name($subject->item_id, $subject->field_id, Text::fingerprint($text, $subject->setting->voice)));
+    }
+
+    private function queueAgain(int $time, int $attempt): void
+    {
+        $this->requeued = true;
+        ($this->requeue)($time, $attempt);
     }
 
     /** a permanent failure is never asked again, a passing one at most ATTEMPTS times; the parts done stay */
@@ -191,7 +213,7 @@ final class Converter
         if ($permanent || ($attempt + 1 >= self::ATTEMPTS)) {
             return $this->failed($key->id, $subject, Budget::FAILED_PROVIDER, "The service did not read the text: $why");
         }
-        ($this->requeue)((int) ($this->clock)() + self::RETRY_SECONDS, $attempt + 1);
+        $this->queueAgain((int) ($this->clock)() + self::RETRY_SECONDS, $attempt + 1);
         return sprintf('The service did not read the text: %s - attempt %d of %d, again in %d minutes', $why, $attempt + 1, self::ATTEMPTS, self::RETRY_SECONDS / 60);
     }
 
@@ -225,7 +247,7 @@ final class Converter
         return $message;
     }
 
-    private function empty(Subject $subject, ?AudioFiles $files, bool $delete, string $why): string
+    private function empty(Subject $subject, string $why): string
     {
         if ($subject->address === '') {
             // a write would invalidate the cache of the slice for nothing
@@ -234,15 +256,16 @@ final class Converter
         if (!$this->items->write($subject, '')) {
             return $this->failed($this->noKey($subject), $subject, Budget::FAILED_STORE, "The field can not be emptied ($why)");
         }
-        if ($delete) {
-            $files?->delete($subject->address, $subject->item_id, $subject->field_id);
-        }
         return "The field is emptied: $why";
     }
 
     /** writes the address, then deletes the previous file of the field - delete() leaves a foreign one alone */
     private function publish(Subject $subject, AudioFiles $files, string $url, string $which, string $key_id): string
     {
+        if ($subject->address === $url) {
+            // the file was gone; deleting the "previous" one would delete the new one
+            return "The $which audio is stored for the address the field holds";
+        }
         if (!$this->items->write($subject, $url)) {
             return $this->failed($key_id ?: $this->noKey($subject), $subject, Budget::FAILED_STORE, 'The address of the audio can not be stored in the field');
         }

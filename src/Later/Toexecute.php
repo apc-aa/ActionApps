@@ -169,8 +169,9 @@ class Toexecute
      * @param int      $priority
      * @param int|null $time
      * @param bool     $just_once - this task (based on selector) is (re)planed only once in script execution (AA_Mysqlauth_Maintain we want to schedule once - not on every deleted item))
+     * @param bool     $earlier   - a waiting task of the selector due later than $time is moved to $time
      */
-    public function laterOnce(object $object, array $params, string $selector, int $priority = 100, ?int $time = null, bool $just_once = false): void
+    public function laterOnce(object $object, array $params, string $selector, int $priority = 100, ?int $time = null, bool $just_once = false, bool $earlier = false): void
     {
         static $scheduled = [];  // selector => true for tasks where $just_once is true
 
@@ -195,10 +196,15 @@ class Toexecute
             $task = self::scheduledTask($selector);
             if (!$task['id']) {
                 $this->later($object, $params, $selector, $priority, $time);
-            } elseif ($task['time'] > $time) {
-                // Never fires: scheduledTask() returns 'execute_after', so $task['time'] is null.
-                // Making it live needs a guard first - it would pull a claimed (leased) row back to due.
-                DB_AA::update('toexecute', [['execute_after' => $time]], [['id', $task['id'], 'i']]);
+            } elseif ($earlier) {
+                // Not by the id found: a task that queued itself again has two rows meanwhile. A claimed row has
+                // its priority one lower and the lease as its time - pulled back, it would run twice at once.
+                DB_AA::update('toexecute', [['execute_after', $time, 'i']], [
+                    ['selector', $selector],
+                    ['priority', $priority, 'i'],
+                    ['execute_after', $time, '>'],
+                    ['execute_after', self::TOEXECUTE_USER_TASK_TIME, '<'],
+                ]);
             }
         } finally {
             if ($locked) {

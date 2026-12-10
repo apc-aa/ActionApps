@@ -27,8 +27,9 @@ final class Trigger
                 }
                 $fields = $slice->getFields();
             }
+            // earlier: a task waiting for the next month (the cap) or a retry must not hold back the new text
             $schedule ??= static function (Job $job, array $params, string $selector, int $priority, int $time): void {
-                (new Toexecute())->laterOnce($job, $params, $selector, $priority, $time);
+                (new Toexecute())->laterOnce($job, $params, $selector, $priority, $time, earlier: true);
             };
             foreach (Setting::fieldIds($fields) as $field_id) {
                 $field   = $fields->getField($field_id);
