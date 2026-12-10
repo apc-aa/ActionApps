@@ -1,7 +1,7 @@
 // <aa-audio>: which chapters play and in what order, what the player does at the end of one, the time it shows.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clock, playlist, start, step } from '../../javascript/aa-audio/aa-audio.js';
+import { clock, playlist, resolve, start, step } from '../../javascript/aa-audio/aa-audio.js';
 
 const jingle = { src: '/a/jingle.mp3', title: 'Jingle' };
 const article = { src: '/a/article.mp3', title: 'Article', main: true };
@@ -56,16 +56,17 @@ test('the next chapter follows the end', () => {
     assert.deepEqual(names(s), ['play']);
     assert.deepEqual(s.emit[0], { name: 'play', title: 'Jingle', index: 0 });
 
-    s = step(step(s, 'pause'), 'ended');   // the browser pauses before it says ended
+    // the pause the browser sends before ended does not reach step()
+    s = step(s, 'ended');
     assert.equal(s.index, 1);
     assert.equal(s.playing, true);
 
-    s = step(step(s, 'pause'), 'ended');
+    s = step(s, 'ended');
     assert.equal(s.index, 2);
     assert.equal(s.playing, true);
 
     // after the last one the player stops at the article, ready to play it again
-    s = step(step(s, 'pause'), 'ended');
+    s = step(s, 'ended');
     assert.equal(s.index, 1);
     assert.equal(s.playing, false);
     assert.deepEqual(names(s), []);
@@ -115,6 +116,37 @@ test('complete fires once, after main', () => {
 
     // skip does not complete the article - it can not skip it at all
     assert.deepEqual(names(step(step(start([article]), 'play'), 'skip')), []);
+});
+
+test('a seek to the end is not listening to the end', () => {
+    // paused: the next chapter waits for the play button
+    let s = step(start([article, appeal(1)]), 'ended');
+    assert.equal(s.index, 1);
+    assert.equal(s.playing, false);
+    assert.deepEqual(names(s), [], 'nobody listened to the end');
+
+    // playing: the rest is skipped, the next chapter plays, the article is not complete
+    s = step(step(start([jingle, article, appeal(1)], true), 'play'), 'sought');
+    assert.equal(s.index, 2);
+    assert.equal(s.playing, true);
+    assert.deepEqual(names(s), []);
+    assert.equal(s.completed, false);
+
+    // the article played to its end later still completes
+    s = step(s, 'ended');   // the appeal, the last one
+    assert.equal(s.index, 1);
+    s = step(step(s, 'play'), 'ended');
+    assert.deepEqual(names(s), ['complete']);
+});
+
+test('resolve: an address the browser can not parse is left out', () => {
+    const base = 'https://example.org/cz/article/x';
+    assert.equal(resolve('/a/b.mp3', base), 'https://example.org/a/b.mp3');
+    assert.equal(resolve('https://example.org/a.mp3?q=příliš', base), 'https://example.org/a.mp3?q=p%C5%99%C3%ADli%C5%A1');
+    assert.equal(resolve('https://exa mple.org/a.mp3', base), null);
+    assert.equal(resolve('https://example.org:99999/a.mp3', base), null);
+    assert.equal(resolve('', base), null);
+    assert.equal(resolve(undefined, base), null, 'hand-written chapter without src');
 });
 
 test('an ad says it starts', () => {
