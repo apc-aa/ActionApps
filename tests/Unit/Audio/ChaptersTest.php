@@ -1,0 +1,202 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Audio;
+
+use AA\Audio\Chapters;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RunClassInSeparateProcess;
+use PHPUnit\Framework\TestCase;
+
+/** Parameters of {audio} become chapters, the chapters one <aa-audio> - the same for every visitor of a cached page. */
+#[RunClassInSeparateProcess]
+final class ChaptersTest extends TestCase
+{
+    private const ARTICLE = 'https://example.org/upload/tts/article.mp3';
+    private const JINGLE  = '/upload/jingle.mp3';
+
+    public static function setUpBeforeClass(): void
+    {
+        require_once __DIR__ . '/../fixtures/util_shims.php';
+        if (!defined('DEFAULT_LANG_INCLUDE')) {   // the texts of a page which sets no charset are in the one of its language
+            define('DEFAULT_LANG_INCLUDE', 'en-utf8_news_lang.php');
+        }
+    }
+
+    /** @param array<string, mixed> $chapter */
+    private static function json(array $chapter): string
+    {
+        return (string) json_encode($chapter);
+    }
+
+    /** @return array<string, mixed> the JSON the player reads */
+    private static function data(string $html): array
+    {
+        self::assertSame(1, preg_match('~<script type="application/json">(.*?)</script>~s', $html, $m), $html);
+        return json_decode($m[1], true, flags: JSON_THROW_ON_ERROR);
+    }
+
+    public function test_parse_oneChapter(): void
+    {
+        $param = self::json(['src' => self::ARTICLE, 'title' => 'Bees are back', 'main' => '1', 'label' => 'Read by a synthetic voice']);
+        self::assertSame(
+            [['src' => self::ARTICLE, 'title' => 'Bees are back', 'main' => true, 'label' => 'Read by a synthetic voice']],
+            Chapters::parse([$param]),
+        );
+    }
+
+    public function test_parse_adWord(): void
+    {
+        self::assertSame([['ad' => true]], Chapters::parse(['ad']));
+        self::assertSame([['ad' => true]], Chapters::parse([" ad\n"]));
+    }
+
+    public function test_parse_viewOutput_moreChaptersInOneParam(): void
+    {
+        $view = self::json(['src' => '/a.mp3', 'title' => 'Give', 'pick' => 'appeal', 'href' => '/give', 'button' => 'Give now'])
+            . ",\n" . self::json(['src' => '/b.mp3', 'title' => 'Join', 'pick' => 'appeal']) . ',';   // a row format usually ends each row with the comma
+        self::assertSame(
+            [
+                ['src' => '/a.mp3', 'title' => 'Give', 'href' => '/give', 'button' => 'Give now', 'pick' => 'appeal'],
+                ['src' => '/b.mp3', 'title' => 'Join', 'pick' => 'appeal'],
+            ],
+            Chapters::parse([$view]),
+        );
+    }
+
+    public function test_parse_whitespaceAndNewlinesAround(): void
+    {
+        $chapters = Chapters::parse([
+            "\n    " . self::json(['src' => self::JINGLE, 'title' => 'Intro']) . "\n    ",
+            "\n    ad\n    ",
+            "\n    " . self::json(['src' => self::ARTICLE, 'main' => '1']) . "\n",
+        ]);
+        self::assertSame([['src' => self::JINGLE, 'title' => 'Intro'], ['ad' => true], ['src' => self::ARTICLE, 'main' => true]], $chapters);
+    }
+
+    public function test_parse_emptySrc_isLeftOut(): void
+    {
+        self::assertSame([], Chapters::parse([self::json(['src' => '', 'title' => 'Intro']), self::json(['title' => 'No sound']), '', '  ']));
+    }
+
+    public function test_parse_notAChapter_isLeftOut(): void
+    {
+        $chapter = self::json(['src' => self::JINGLE]);
+        self::assertSame(
+            [['src' => self::JINGLE], ['src' => self::JINGLE]],
+            Chapters::parse(['advert', $chapter, '{"src":', '"/x.mp3"', '[1,2]', '42', 'null', $chapter]),
+        );
+    }
+
+    /** @return array<string, array{string}> */
+    public static function refusedAddresses(): array
+    {
+        return [
+            'javascript'           => ['javascript:alert(1)'],
+            'javascript any case'  => ['JaVaScRiPt:alert(1)'],
+            'data'                 => ['data:audio/mpeg;base64,AAAA'],
+            'leading space'        => [' javascript:alert(1)'],
+            'leading tab'          => ["\thttps://example.org/a.mp3"],
+            'relative'             => ['a.mp3'],
+            'protocol relative'    => ['//evil.example/a.mp3'],
+            'backslash'            => ['/\evil.example/a.mp3'],
+            'ftp'                  => ['ftp://example.org/a.mp3'],
+            'scheme only'          => ['https://'],
+            'control character'    => ["/a.mp3\n/b"],
+            'trailing newline'     => ["/a.mp3\n"],
+        ];
+    }
+
+    #[DataProvider('refusedAddresses')]
+    public function test_parse_javascriptAndDataAddresses_areRefused(string $address): void
+    {
+        self::assertSame([], Chapters::parse([self::json(['src' => $address, 'main' => '1'])]));
+        self::assertSame(
+            [['src' => self::JINGLE, 'title' => 'Give']],
+            Chapters::parse([self::json(['src' => self::JINGLE, 'title' => 'Give', 'href' => $address, 'button' => 'Give now'])]),
+            'a refused link takes its button, not the chapter',
+        );
+    }
+
+    public function test_parse_acceptedAddresses(): void
+    {
+        foreach (['https://example.org/a.mp3', 'HTTP://example.org/a.mp3?x=1&y=2', '/img_upload/a b.mp3', '/a.mp3'] as $address) {
+            self::assertSame([['src' => $address]], Chapters::parse([self::json(['src' => $address])]), $address);
+        }
+    }
+
+    public function test_parse_unknownKeys_areDropped(): void
+    {
+        $param = self::json(['src' => self::JINGLE, 'onclick' => 'alert(1)', 'style' => 'x', 'ad' => '1', 'title' => 'Intro']);
+        self::assertSame([['src' => self::JINGLE, 'title' => 'Intro']], Chapters::parse([$param]));
+    }
+
+    public function test_parse_valuesOtherThanText(): void
+    {
+        self::assertSame(
+            [['src' => self::JINGLE, 'button' => '12']],
+            Chapters::parse(['{"src":"' . self::JINGLE . '","title":["x"],"label":{"a":1},"button":12,"main":"0","pick":null}']),
+        );
+        self::assertSame([], Chapters::parse(['{"src":123,"main":1}']), 'no address is a number');
+    }
+
+    public function test_html_noMainWithSound_isEmpty(): void
+    {
+        self::assertSame('', Chapters::html([]));
+        self::assertSame('', Chapters::html([['src' => self::JINGLE, 'title' => 'Intro']]));
+        self::assertSame('', Chapters::html(Chapters::parse([self::json(['src' => '', 'main' => '1']), self::json(['src' => self::JINGLE])])));
+    }
+
+    public function test_html_titleCanNotCloseTheScript(): void
+    {
+        $title = '</script><script>alert(1)</script><!-- \' " & ' . "\u{2028}";
+        $html  = Chapters::html(Chapters::parse([self::json(['src' => self::ARTICLE, 'title' => $title, 'main' => '1'])]));
+
+        self::assertSame(1, preg_match('~<script type="application/json">(.*?)</script>~s', $html, $m));
+        self::assertStringNotContainsString('<', $m[1]);
+        self::assertStringNotContainsString('>', $m[1]);
+        self::assertSame(1, substr_count($html, '<script'), 'only the JSON block');
+        self::assertSame(1, substr_count($html, '</script>'), 'only the JSON block');
+        self::assertSame($title, self::data($html)['chapters'][0]['title']);
+    }
+
+    public function test_html_fallbackAudioIsTheMainChapter(): void
+    {
+        $html = Chapters::html(Chapters::parse([
+            self::json(['src' => self::JINGLE, 'title' => 'Intro']),
+            self::json(['src' => 'https://example.org/a.mp3?x=1&y="2"', 'title' => 'Article', 'main' => '1']),
+        ]));
+
+        self::assertStringStartsWith('<aa-audio>', $html);
+        self::assertStringEndsWith('</aa-audio>', $html);
+        self::assertStringContainsString('<audio controls preload="none" src="https://example.org/a.mp3?x=1&amp;y=&quot;2&quot;"></audio>', $html);
+    }
+
+    public function test_html_fallbackAudio_nonAsciiAddressIsPercentEncoded(): void
+    {
+        $html = Chapters::html([['src' => '/zvuk/příliš.mp3', 'main' => true]]);
+        self::assertStringContainsString('src="/zvuk/p%C5%99%C3%ADli%C5%A1.mp3"', $html);
+    }
+
+    public function test_html_adKeptOnlyWithMain(): void
+    {
+        self::assertSame('', Chapters::html([['ad' => true]]));
+
+        $data = self::data(Chapters::html([['ad' => true], ['src' => self::ARTICLE, 'main' => true]]));
+        self::assertSame([['ad' => true], ['src' => self::ARTICLE, 'main' => true]], $data['chapters']);
+    }
+
+    public function test_html_carriesTheControlTexts(): void
+    {
+        $texts = self::data(Chapters::html([['src' => self::ARTICLE, 'main' => true]]))['texts'];
+        self::assertSame(['player', 'play', 'pause', 'skip', 'speed', 'position'], array_keys($texts));
+        self::assertSame('Play', $texts['play']);
+    }
+
+    public function test_html_isTheSameOnEveryCall(): void
+    {
+        $chapters = [['src' => self::ARTICLE, 'main' => true]];
+        self::assertSame(Chapters::html($chapters), Chapters::html($chapters));
+    }
+}

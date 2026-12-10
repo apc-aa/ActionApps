@@ -8344,6 +8344,8 @@ class AA_Requires {
             'aa-editable@1'               => new AA_Req_Lib(get_aa_url('javascript/widgets/aa-editable.js', ['v'=>AA_JS_VERSION],false).' module'),
             'aa-speech@1'                 => new AA_Req_Lib(get_aa_url('javascript/aa-speech/aa-speech.js', ['v'=>AA_JS_VERSION],false), '', ['_css-aa-speech@1']),
             '_css-aa-speech@1'            => new AA_Req_Css(get_aa_url('javascript/aa-speech/aa-speech.css', ['v'=>AA_JS_VERSION],false)),
+            'aa-audio@1'                  => new AA_Req_Lib(get_aa_url('javascript/aa-audio/aa-audio.js', ['v'=>AA_JS_VERSION],false).' module', '', ['_css-aa-audio@1']),
+            '_css-aa-audio@1'             => new AA_Req_Css(get_aa_url('javascript/aa-audio/aa-audio.css', ['v'=>AA_JS_VERSION],false)),
             'aa-jslib@3'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-jquery.min.js', ['v'=>AA_JS_VERSION],false), '', ['jquery@3|jquery@4']),
             'aa-jslib@2'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-jquery.php', ['v'=>AA_JS_VERSION],false), '', ['jquery@3|jquery@4']),
             'aa-jslib@1'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-legacy.min.js', ['v'=>AA_JS_VERSION],false)),
@@ -9086,6 +9088,42 @@ class AA_Stringexpand_Hitcounter extends AA_Stringexpand {
             return '';
         }
         return \AA\Util\HitcounterDisplay::renderTable(new zids(explode_ids($ids)), $type, (int)$from);
+    }
+}
+
+
+/** Audio player which plays chapters one after another - a jingle, the article, an appeal.
+ *
+ *  {audio:<chapter>:<chapter>:...}
+ *  A chapter is {jsonasoc:src:<address>:title:<name>}, the word ad (an advert) or the output of a view
+ *  with more chapters separated by commas. Keys of a chapter: src, title, main (1 = the content; without
+ *  its sound there is no player), href + button, pick (one random chapter of the group), label;
+ *  see AA\Audio\Chapters.
+ *  The script of the player gets on the page only where the output passes AA_Stringexpander::postprocess()
+ *  - site module pages with {generate:HEAD} and {generate:FOOT}. view.php adds no script: there the
+ *  built-in <audio> plays the main chapter only.
+ *  Example:
+ *    {audio:
+ *       {jsonasoc:src:{item:<jingle id>:_#AUDIOURL}:title:Intro}:
+ *       ad:
+ *       {jsonasoc:src:{_#AUDIOURL}:title:{_#HEADLINE}:main:1}:
+ *       {view.php?vid=<appeals>}
+ *    }
+ */
+class AA_Stringexpand_Audio extends AA_Stringexpand_Nevercache {
+    // never cached: a cached output would not ask for the script of the player
+    public const PARAMS = [['chapter']];
+
+    function expand(...$chapters): string
+    {
+        if (AA::$encoding && AA::$encoding !== 'utf-8') {
+            $chapters = ConvertEncodingDeep($chapters, AA::$encoding, 'utf-8');
+        }
+        $html = \AA\Audio\Chapters::html(\AA\Audio\Chapters::parse($chapters));
+        if ($html !== '') {
+            AA::Stringexpander()->addRequire('aa-audio@1');
+        }
+        return $html;
     }
 }
 
