@@ -232,4 +232,22 @@ return [
 
 // modules/site/site.php, row 311
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Trang web bị cấu hình sai: %1 không tồn tại hoặc không đọc được. Hãy thêm tệp đó hoặc sửa thiết lập \"Tệp trạng thái\" của mô-đun trang web này.", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Trình phát âm thanh", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Phát", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Tạm dừng", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Bỏ qua", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Tốc độ phát", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Vị trí", // ai 2026-12
 ];

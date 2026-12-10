@@ -270,4 +270,22 @@ return [
 
 // modules/site/site.php, row 311
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Web je chybn\xEC nastaven: %1 neexistuje nebo jej nelze \xE8\xEDst. P\xF8idejte tento soubor, nebo opravte nastaven\xED \x84Stavov\xFD soubor\x93 tohoto webu.", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "P\xF8ehr\xE1va\xE8 zvuku", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "P\xF8ehr\xE1t", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Pozastavit", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "P\xF8esko\xE8it", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Rychlost p\xF8ehr\xE1v\xE1n\xED", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Pozice", // ai 2026-12
 ];

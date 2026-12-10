@@ -17,6 +17,8 @@ return [
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "ActionApps - Reader Manager" => "ActionApps - Administrare cititori", // ai 2026-06
+// "ActionApps - Item Manager" => "ActionApps - Administrare articole", // ai 2026-06
 // "The file did not arrive whole, is empty or is too large." => "Fisierul nu a sosit \xEEntreg, este gol sau este prea mare.", // ai 2026-12
 // "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Acest import citeste un fisier \xEEnc\xE3rcat, asa c\xE3 aici nu exist\xE3 \xEEnc\xE3 un esantion al sursei. Coloanele de mai jos sunt cele pe care le copiaz\xE3 maparea.", // ai 2026-12
 // "Check the address of the source in its settings, then Continue or End the run." => "Verificati adresa sursei \xEEn set\xE3rile ei, apoi alegeti pentru rulare ,,Continu\xE3\" sau ,,\xCEncheie\".", // ai 2026-10
@@ -590,7 +592,7 @@ return [
 
 // admin/aa_optimize.php, row 129
 // admin/aa_statecheck.php, row 139
-// central/index.php, row 175
+// central/index.php, row 176
 "Repair" => "Repar\xE3", // ai 2026-06
 
 // admin/aa_optimize.php, row 145
@@ -1267,7 +1269,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10504, 10583
+// include/stringexpand.php, row 10542, 10621
 "Send" => "Trimite", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1508,7 +1510,7 @@ return [
 "Delete" => "\xAAterge",
 
 // admin/discedit.php, row 207
-// include/adminpage.class.php, row 398
+// include/adminpage.class.php, row 407
 // include/se_users.php, row 134
 // include/util.php, row 1376
 "Back" => "\xCEnapoi",
@@ -1640,10 +1642,13 @@ return [
 "You do not have permission to edit items in the slice:" => "Nu aveti dreptul s\xE3 editati articole \xEEn sectiunea:", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Reader Manager" => "ActionApps - Administrare cititori", // ai 2026-06
+// include/menu_util.php, row 768
+// include/slice.class.php, row 821
+"Reader management" => "Administrare cititori", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Item Manager" => "ActionApps - Administrare articole", // ai 2026-06
+// include/menu.php, row 92, 93, 145
+"Item Manager" => "Admin articole",
 
 // admin/itemedit.php, row 237, 334
 "Error: You have no rights to edit item." => "Eroare: Nu aveti dreptul s\xE3 editati articolul.", // ai 2026-06
@@ -5793,7 +5798,7 @@ return [
 // filler.php, row 495
 "Some error in store item." => "Eroare la salvarea articolului.", // ai 2026-06
 
-// include/adminpage.class.php, row 67
+// include/adminpage.class.php, row 68
 "Error in page parameter: %1" => "Eroare \xEEn parametrul de pagin\xE3: %1", // ai 2026-06
 
 // include/constants.php, row 451
@@ -6575,7 +6580,7 @@ return [
 "Offer" => "Ofer\xE3",
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11801, 11824
+// include/stringexpand.php, row 11839, 11862
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -7469,9 +7474,6 @@ return [
 // include/menu.php, row 67
 "View site" => "Vizualizare sit",
 
-// include/menu.php, row 92, 93, 145
-"Item Manager" => "Admin articole",
-
 // include/menu.php, row 101
 "Slice Admin" => "Admin sec\xFEiune",
 
@@ -7733,10 +7735,6 @@ return [
 
 // include/menu_util.php, row 642
 "Feedback" => "Feedback", // ai 2026-10
-
-// include/menu_util.php, row 768
-// include/slice.class.php, row 821
-"Reader management" => "Administrare cititori", // ai 2026-06
 
 // include/menu_util.php, row 780
 "logout" => "deconectare", // ai 2026-06
@@ -8333,84 +8331,84 @@ return [
 // include/stringexpand.php, row 6414
 "No module for dictionary slice" => "Niciun modul pentru sectiunea de dictionar", // ai 2026-06
 
-// include/stringexpand.php, row 8380
+// include/stringexpand.php, row 8382
 "version" => "versiune", // ai 2026-06
 
-// include/stringexpand.php, row 8573
+// include/stringexpand.php, row 8575
 "show" => "arat\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 8574
+// include/stringexpand.php, row 8576
 "hide" => "ascunde", // ai 2026-06
 
-// include/stringexpand.php, row 8575
+// include/stringexpand.php, row 8577
 "loading" => "se \xEEncarc\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 9738
+// include/stringexpand.php, row 9776
 "E-mail confirmed." => "E-mail confirmat.", // ai 2026-06
 
-// include/stringexpand.php, row 9748
+// include/stringexpand.php, row 9786
 "E-mail unsubscribed" => "E-mail dezabonat", // ai 2026-06
 
-// include/stringexpand.php, row 10499
+// include/stringexpand.php, row 10537
 "Forgot your password? Fill in your email." => "Ati uitat parola? Introduceti adresa de e-mail.", // ai 2026-06
 
-// include/stringexpand.php, row 10501
+// include/stringexpand.php, row 10539
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10519, 10523
+// include/stringexpand.php, row 10557, 10561
 "Unable to find user - please check if it has been misspelled." => "Utilizatorul nu a fost g\xE3sit - verificati dac\xE3 nu a fost scris gresit.", // ai 2026-06
 
-// include/stringexpand.php, row 10537
+// include/stringexpand.php, row 10575
 "Password link" => "Link pentru parol\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 10538
+// include/stringexpand.php, row 10576
 "Password change url parameter" => "Parametru URL pentru schimbarea parolei", // ai 2026-06
 
-// include/stringexpand.php, row 10550
+// include/stringexpand.php, row 10588
 "Password change" => "Schimbarea parolei", // ai 2026-06
 
-// include/stringexpand.php, row 10551
+// include/stringexpand.php, row 10589
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Pentru a schimba parola, accesati urm\xE3toarea adres\xE3:<br>%1<br>Schimbarea va fi posibil\xE3 timp de dou\xE3 ore - dup\xE3 aceea cheia va expira si va trebui s\xE3 solicitati una nou\xE3.", // ai 2026-06
 
-// include/stringexpand.php, row 10560
+// include/stringexpand.php, row 10598
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "Un e-mail cu cheia pentru schimbarea parolei tocmai a fost trimis la adresa de e-mail: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10571, 10600
+// include/stringexpand.php, row 10609, 10638
 "Bad or expired key." => "Cheie gresit\xE3 sau expirat\xE3.", // ai 2026-06
 
-// include/stringexpand.php, row 10576
+// include/stringexpand.php, row 10614
 "Fill in the new password" => "Introduceti parola nou\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 10578
+// include/stringexpand.php, row 10616
 "New password" => "Parol\xE3 nou\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10617
 "Retype New Password" => "Reintroduceti parola nou\xE3", // ai 2026-06
 
-// include/stringexpand.php, row 10603
+// include/stringexpand.php, row 10641
 "Passwords do not match - please try again." => "Parolele nu se potrivesc - v\xE3 rug\xE3m s\xE3 \xEEncercati din nou.", // ai 2026-06
 
-// include/stringexpand.php, row 10606
+// include/stringexpand.php, row 10644
 "The password must be at least 6 characters long." => "Parola trebuie s\xE3 aib\xE3 cel putin 6 caractere.", // ai 2026-06
 
-// include/stringexpand.php, row 10612
+// include/stringexpand.php, row 10650
 "Password changed." => "Parola a fost schimbat\xE3.", // ai 2026-06
 
-// include/stringexpand.php, row 10614
+// include/stringexpand.php, row 10652
 "An error occurred during password change - please contact: %1." => "A ap\xE3rut o eroare la schimbarea parolei - v\xE3 rug\xE3m s\xE3 contactati: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11798, 11821
+// include/stringexpand.php, row 11836, 11859
 "Are you sure you want to permanently DELETE this record?" => "Sunte\xFEi sigur c\xE3 vre\xFEi s\xE3 \xAATERGE\xDEI irevocabil aceast\xE3 \xEEnregistrare?",
 
-// include/stringexpand.php, row 11804, 11807, 11827, 11830
+// include/stringexpand.php, row 11842, 11845, 11865, 11868
 // src/Widget/RimWidget.php, row 270
 "edit" => "editare",
 
-// include/stringexpand.php, row 11810, 11833
+// include/stringexpand.php, row 11848, 11871
 "back" => "\xEEnapoi", // ai 2026-06
 
-// include/stringexpand.php, row 11813, 11836
+// include/stringexpand.php, row 11851, 11874
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "trageti fisierele aici sau dati clic pentru a \xEEnc\xE3rca", // ai 2026-06
 
@@ -8936,6 +8934,24 @@ return [
 
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "Doar editorii sectiunii \xEEi pot r\xE3sfoi fisierele", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Player audio", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Red\xE3", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "\xCEntrerupe", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Omite", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Vitez\xE3 de redare", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Pozitie", // ai 2026-12
 
 // src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "Acest PHP nu are AES-GCM (sodium) - tokenul de autentificare nu poate fi stocat criptat", // ai 2026-10

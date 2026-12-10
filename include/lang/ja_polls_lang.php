@@ -97,6 +97,10 @@ return [
 // modules/polls/polledit.php, row 228, 235
 "Question" => "\xBC\xC1\xCC\xE4", // ai 2026-06
 
+// modules/polls/index.php, row 153
+// modules/polls/menu.php, row 75, 76
+"Polls manager" => "\xA5\xA2\xA5\xF3\xA5\xB1\xA1\xBC\xA5\xC8\xB4\xC9\xCD\xFD", // ai 2026-06
+
 // modules/polls/menu.php, row 59
 "View poll" => "\xA5\xA2\xA5\xF3\xA5\xB1\xA1\xBC\xA5\xC8\xA4\xF2\xC9\xBD\xBC\xA8", // ai 2026-06
 
@@ -110,9 +114,6 @@ return [
 
 // modules/polls/menu.php, row 68
 "Add new poll" => "\xBF\xB7\xB5\xAC\xA5\xA2\xA5\xF3\xA5\xB1\xA1\xBC\xA5\xC8\xA4\xF2\xC4\xC9\xB2\xC3", // ai 2026-06
-
-// modules/polls/menu.php, row 75, 76
-"Polls manager" => "\xA5\xA2\xA5\xF3\xA5\xB1\xA1\xBC\xA5\xC8\xB4\xC9\xCD\xFD", // ai 2026-06
 
 // modules/polls/menu.php, row 83, 84
 "Polls admin" => "\xA5\xA2\xA5\xF3\xA5\xB1\xA1\xBC\xA5\xC8\xC0\xDF\xC4\xEA", // ai 2026-06

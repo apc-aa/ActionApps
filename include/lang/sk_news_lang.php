@@ -15,6 +15,8 @@ return [
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "ActionApps - Reader Manager" => "ActionApps - \xC8itatelia", // ai 2026-06
+// "ActionApps - Item Manager" => "ActionApps - Spr\xE1vy", // ai 2026-06
 // "The file did not arrive whole, is empty or is too large." => "S\xFAbor nepri\x9Aiel cel\xFD, je pr\xE1zdny alebo je pr\xEDli\x9A ve\xBEk\xFD.", // ai 2026-12
 // "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Tento import \xE8\xEDta nahran\xFD s\xFAbor, preto tu zatia\xBE nie je vzorka zdroja. Ni\x9E\x9Aie s\xFA st\xE5pce, ktor\xE9 mapovanie kop\xEDruje.", // ai 2026-12
 // "Check the address of the source in its settings, then Continue or End the run." => "Skontrolujte adresu zdroja v jeho nastaveniach a potom pri behu zvo\xBEte \x84Pokra\xE8ova\x9D\x93 alebo \x84Ukon\xE8i\x9D\x93.", // ai 2026-10
@@ -543,7 +545,7 @@ return [
 
 // admin/aa_optimize.php, row 129
 // admin/aa_statecheck.php, row 139
-// central/index.php, row 175
+// central/index.php, row 176
 "Repair" => "Opravi\x9D", // ai 2026-06
 
 // admin/aa_optimize.php, row 145
@@ -1220,7 +1222,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10504, 10583
+// include/stringexpand.php, row 10542, 10621
 "Send" => "Odosla\x9D", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1461,7 +1463,7 @@ return [
 "Delete" => "Vymaza\x9D",
 
 // admin/discedit.php, row 207
-// include/adminpage.class.php, row 398
+// include/adminpage.class.php, row 407
 // include/se_users.php, row 134
 // include/util.php, row 1376
 "Back" => "Sp\xE4t",
@@ -1593,10 +1595,13 @@ return [
 "You do not have permission to edit items in the slice:" => "Nem\xE1te pr\xE1vo upravova\x9D spr\xE1vy v module:", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Reader Manager" => "ActionApps - \xC8itatelia", // ai 2026-06
+// include/menu_util.php, row 768
+// include/slice.class.php, row 821
+"Reader management" => "Spr\xE1va \xE8itate\xBEov", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Item Manager" => "ActionApps - Spr\xE1vy", // ai 2026-06
+// include/menu.php, row 92, 93, 145
+"Item Manager" => "Administr\xE1cia",
 
 // admin/itemedit.php, row 237, 334
 "Error: You have no rights to edit item." => "Chyba: Nem\xE1te pr\xE1vo upravova\x9D spr\xE1vu.", // ai 2026-06
@@ -5745,7 +5750,7 @@ return [
 // filler.php, row 495
 "Some error in store item." => "Pri ukladan\xED spr\xE1vy do\x9Alo k chybe.", // ai 2026-06
 
-// include/adminpage.class.php, row 67
+// include/adminpage.class.php, row 68
 "Error in page parameter: %1" => "Chyba v parametri str\xE1nky: %1", // ai 2026-06
 
 // include/constants.php, row 451
@@ -6527,7 +6532,7 @@ return [
 "Offer" => "Ponuka", // ai 2026-06
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11801, 11824
+// include/stringexpand.php, row 11839, 11862
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -7421,9 +7426,6 @@ return [
 // include/menu.php, row 67
 "View site" => "Zobraz modul",
 
-// include/menu.php, row 92, 93, 145
-"Item Manager" => "Administr\xE1cia",
-
 // include/menu.php, row 101
 "Slice Admin" => "Nastavenia modulu", // ai 2026-06
 
@@ -7685,10 +7687,6 @@ return [
 
 // include/menu_util.php, row 642
 "Feedback" => "Sp\xE4tn\xE1 v\xE4zba", // ai 2026-06
-
-// include/menu_util.php, row 768
-// include/slice.class.php, row 821
-"Reader management" => "Spr\xE1va \xE8itate\xBEov", // ai 2026-06
 
 // include/menu_util.php, row 780
 "logout" => "odhl\xE1si\x9D", // ai 2026-06
@@ -8282,84 +8280,84 @@ return [
 // include/stringexpand.php, row 6414
 "No module for dictionary slice" => "Nen\xE1jden\xFD slovn\xEDkov\xFD modul", // ai 2026-06
 
-// include/stringexpand.php, row 8380
+// include/stringexpand.php, row 8382
 "version" => "verzia", // ai 2026-06
 
-// include/stringexpand.php, row 8573
+// include/stringexpand.php, row 8575
 "show" => "zobrazi\x9D", // ai 2026-06
 
-// include/stringexpand.php, row 8574
+// include/stringexpand.php, row 8576
 "hide" => "skry\x9D", // ai 2026-06
 
-// include/stringexpand.php, row 8575
+// include/stringexpand.php, row 8577
 "loading" => "na\xE8\xEDtavam", // ai 2026-06
 
-// include/stringexpand.php, row 9738
+// include/stringexpand.php, row 9776
 "E-mail confirmed." => "E-mail potvrden\xFD.", // ai 2026-06
 
-// include/stringexpand.php, row 9748
+// include/stringexpand.php, row 9786
 "E-mail unsubscribed" => "E-mail odhl\xE1sen\xFD", // ai 2026-06
 
-// include/stringexpand.php, row 10499
+// include/stringexpand.php, row 10537
 "Forgot your password? Fill in your email." => "Zabudli ste heslo? Vypl\xF2te svoj e-mail.", // ai 2026-06
 
-// include/stringexpand.php, row 10501
+// include/stringexpand.php, row 10539
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10519, 10523
+// include/stringexpand.php, row 10557, 10561
 "Unable to find user - please check if it has been misspelled." => "U\x9E\xEDvate\xBEa sa nepodarilo n\xE1js\x9D - skontrolujte pros\xEDm, \xE8i nie je meno nap\xEDsan\xE9 chybne.", // ai 2026-06
 
-// include/stringexpand.php, row 10537
+// include/stringexpand.php, row 10575
 "Password link" => "Odkaz pre heslo", // ai 2026-06
 
-// include/stringexpand.php, row 10538
+// include/stringexpand.php, row 10576
 "Password change url parameter" => "URL parameter pre zmenu hesla", // ai 2026-06
 
-// include/stringexpand.php, row 10550
+// include/stringexpand.php, row 10588
 "Password change" => "Zmena hesla", // ai 2026-06
 
-// include/stringexpand.php, row 10551
+// include/stringexpand.php, row 10589
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Pre zmenu hesla nav\x9At\xEDvte pros\xEDm nasleduj\xFAcu adresu:<br>%1<br>Zmena bude mo\x9En\xE1 po\xE8as dvoch hod\xEDn - potom platnos\x9D k\xBE\xFA\xE8a vypr\x9A\xED a budete musie\x9D po\x9Eiada\x9D o nov\xFD.", // ai 2026-06
 
-// include/stringexpand.php, row 10560
+// include/stringexpand.php, row 10598
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "E-mail s k\xBE\xFA\xE8om pre zmenu hesla bol pr\xE1ve odoslan\xFD na e-mailov\xFA adresu: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10571, 10600
+// include/stringexpand.php, row 10609, 10638
 "Bad or expired key." => "Chybn\xFD alebo expirovan\xFD k\xBE\xFA\xE8.", // ai 2026-06
 
-// include/stringexpand.php, row 10576
+// include/stringexpand.php, row 10614
 "Fill in the new password" => "Zadajte nov\xE9 heslo", // ai 2026-06
 
-// include/stringexpand.php, row 10578
+// include/stringexpand.php, row 10616
 "New password" => "Nov\xE9 heslo", // ai 2026-06
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10617
 "Retype New Password" => "Zopakujte nov\xE9 heslo", // ai 2026-06
 
-// include/stringexpand.php, row 10603
+// include/stringexpand.php, row 10641
 "Passwords do not match - please try again." => "Hesl\xE1 sa nezhoduj\xFA - sk\xFAste to pros\xEDm znova.", // ai 2026-06
 
-// include/stringexpand.php, row 10606
+// include/stringexpand.php, row 10644
 "The password must be at least 6 characters long." => "Heslo mus\xED ma\x9D aspo\xF2 6 znakov.", // ai 2026-06
 
-// include/stringexpand.php, row 10612
+// include/stringexpand.php, row 10650
 "Password changed." => "Heslo bolo zmenen\xE9.", // ai 2026-06
 
-// include/stringexpand.php, row 10614
+// include/stringexpand.php, row 10652
 "An error occurred during password change - please contact: %1." => "Pri zmene hesla do\x9Alo k chybe - kontaktujte pros\xEDm: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11798, 11821
+// include/stringexpand.php, row 11836, 11859
 "Are you sure you want to permanently DELETE this record?" => "Naozaj chcete natrvalo VYMAZA\x8D tento z\xE1znam?", // ai 2026-06
 
-// include/stringexpand.php, row 11804, 11807, 11827, 11830
+// include/stringexpand.php, row 11842, 11845, 11865, 11868
 // src/Widget/RimWidget.php, row 270
 "edit" => "upravi\x9D", // ai 2026-06
 
-// include/stringexpand.php, row 11810, 11833
+// include/stringexpand.php, row 11848, 11871
 "back" => "sp\xE4\x9D", // ai 2026-06
 
-// include/stringexpand.php, row 11813, 11836
+// include/stringexpand.php, row 11851, 11874
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "pretiahnite s\xFAbory sem alebo kliknite pre nahranie", // ai 2026-06
 
@@ -8885,6 +8883,24 @@ return [
 
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "Prech\xE1dza\x9D s\xFAbory modulu m\xF4\x9Eu iba jeho editori", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Zvukov\xFD prehr\xE1va\xE8", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Prehra\x9D", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Pozastavi\x9D", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Presko\xE8i\x9D", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "R\xFDchlos\x9D prehr\xE1vania", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Poz\xEDcia", // ai 2026-12
 
 // src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "Toto PHP nem\xE1 AES-GCM (sodium) \x96 prihlasovac\xED token nemo\x9Eno ulo\x9Ei\x9D \x9Aifrovane", // ai 2026-10

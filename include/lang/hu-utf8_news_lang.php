@@ -19,6 +19,8 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "ActionApps - Reader Manager" => "ActionApps - Olvasók kezelése", // ai 2026-06
+// "ActionApps - Item Manager" => "ActionApps - Cikkek kezelése", // ai 2026-06
 // "The file did not arrive whole, is empty or is too large." => "A fájl nem érkezett meg teljesen, üres vagy túl nagy.", // ai 2026-12
 // "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Ez az importálás feltöltött fájlt olvas, ezért itt még nincs minta a forrásból. Az alábbi oszlopok azok, amelyeket a megfeleltetés átmásol.", // ai 2026-12
 // "Check the address of the source in its settings, then Continue or End the run." => "Ellenőrizze a forrás címét a beállításaiban, majd válassza a futtatásnál a „Folytatás” vagy a „Lezárás” lehetőséget.", // ai 2026-10
@@ -462,7 +464,7 @@ return [
 
 // admin/aa_optimize.php, row 129
 // admin/aa_statecheck.php, row 139
-// central/index.php, row 175
+// central/index.php, row 176
 "Repair" => "Javítás", // ai 2026-06
 
 // admin/aa_optimize.php, row 145
@@ -1139,7 +1141,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10504, 10583
+// include/stringexpand.php, row 10542, 10621
 "Send" => "Küldés", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1380,7 +1382,7 @@ return [
 "Delete" => "Törlés", // ai 2026-06
 
 // admin/discedit.php, row 207
-// include/adminpage.class.php, row 398
+// include/adminpage.class.php, row 407
 // include/se_users.php, row 134
 // include/util.php, row 1376
 "Back" => "Vissza", // ai 2026-06
@@ -1512,10 +1514,13 @@ return [
 "You do not have permission to edit items in the slice:" => "Nincs jogosultsága cikkek szerkesztésére a rovatban:", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Reader Manager" => "ActionApps - Olvasók kezelése", // ai 2026-06
+// include/menu_util.php, row 768
+// include/slice.class.php, row 821
+"Reader management" => "Olvasókezelés", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Item Manager" => "ActionApps - Cikkek kezelése", // ai 2026-06
+// include/menu.php, row 92, 93, 145
+"Item Manager" => "Cikk-kezelő", // ai 2026-06
 
 // admin/itemedit.php, row 237, 334
 "Error: You have no rights to edit item." => "Hiba: Nincs jogosultsága a cikk szerkesztéséhez.", // ai 2026-06
@@ -5665,7 +5670,7 @@ return [
 // filler.php, row 495
 "Some error in store item." => "Hiba történt a cikk mentésekor.", // ai 2026-06
 
-// include/adminpage.class.php, row 67
+// include/adminpage.class.php, row 68
 "Error in page parameter: %1" => "Hiba az oldalparaméterben: %1", // ai 2026-06
 
 // include/constants.php, row 451
@@ -6447,7 +6452,7 @@ return [
 "Offer" => "Kínálat", // ai 2026-06
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11801, 11824
+// include/stringexpand.php, row 11839, 11862
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -7341,9 +7346,6 @@ return [
 // include/menu.php, row 67
 "View site" => "Webhely megtekintése", // ai 2026-06
 
-// include/menu.php, row 92, 93, 145
-"Item Manager" => "Cikk-kezelő", // ai 2026-06
-
 // include/menu.php, row 101
 "Slice Admin" => "Rovat-admin", // ai 2026-06
 
@@ -7605,10 +7607,6 @@ return [
 
 // include/menu_util.php, row 642
 "Feedback" => "Visszajelzés", // ai 2026-06
-
-// include/menu_util.php, row 768
-// include/slice.class.php, row 821
-"Reader management" => "Olvasókezelés", // ai 2026-06
 
 // include/menu_util.php, row 780
 "logout" => "kijelentkezés", // ai 2026-06
@@ -8205,84 +8203,84 @@ return [
 // include/stringexpand.php, row 6414
 "No module for dictionary slice" => "Nincs modul a szótárrovathoz", // ai 2026-06
 
-// include/stringexpand.php, row 8380
+// include/stringexpand.php, row 8382
 "version" => "verzió", // ai 2026-06
 
-// include/stringexpand.php, row 8573
+// include/stringexpand.php, row 8575
 "show" => "megjelenítés", // ai 2026-06
 
-// include/stringexpand.php, row 8574
+// include/stringexpand.php, row 8576
 "hide" => "elrejtés", // ai 2026-06
 
-// include/stringexpand.php, row 8575
+// include/stringexpand.php, row 8577
 "loading" => "betöltés", // ai 2026-06
 
-// include/stringexpand.php, row 9738
+// include/stringexpand.php, row 9776
 "E-mail confirmed." => "E-mail megerősítve.", // ai 2026-06
 
-// include/stringexpand.php, row 9748
+// include/stringexpand.php, row 9786
 "E-mail unsubscribed" => "E-mail leiratkoztatva", // ai 2026-06
 
-// include/stringexpand.php, row 10499
+// include/stringexpand.php, row 10537
 "Forgot your password? Fill in your email." => "Elfelejtette jelszavát? Adja meg e-mail-címét.", // ai 2026-06
 
-// include/stringexpand.php, row 10501
+// include/stringexpand.php, row 10539
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10519, 10523
+// include/stringexpand.php, row 10557, 10561
 "Unable to find user - please check if it has been misspelled." => "A felhasználó nem található – ellenőrizze, nem írta-e el.", // ai 2026-06
 
-// include/stringexpand.php, row 10537
+// include/stringexpand.php, row 10575
 "Password link" => "Jelszó-hivatkozás", // ai 2026-06
 
-// include/stringexpand.php, row 10538
+// include/stringexpand.php, row 10576
 "Password change url parameter" => "Jelszóváltoztatási URL-paraméter", // ai 2026-06
 
-// include/stringexpand.php, row 10550
+// include/stringexpand.php, row 10588
 "Password change" => "Jelszóváltoztatás", // ai 2026-06
 
-// include/stringexpand.php, row 10551
+// include/stringexpand.php, row 10589
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "A jelszó megváltoztatásához keresse fel a következő címet:<br>%1<br>A változtatás két órán belül lehetséges – utána a kulcs lejár, és újat kell kérnie.", // ai 2026-06
 
-// include/stringexpand.php, row 10560
+// include/stringexpand.php, row 10598
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "A jelszóváltoztatáshoz szükséges kulcsot tartalmazó e-mailt elküldtük a következő címre: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10571, 10600
+// include/stringexpand.php, row 10609, 10638
 "Bad or expired key." => "Hibás vagy lejárt kulcs.", // ai 2026-06
 
-// include/stringexpand.php, row 10576
+// include/stringexpand.php, row 10614
 "Fill in the new password" => "Adja meg az új jelszót", // ai 2026-06
 
-// include/stringexpand.php, row 10578
+// include/stringexpand.php, row 10616
 "New password" => "Új jelszó", // ai 2026-06
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10617
 "Retype New Password" => "Új jelszó még egyszer", // ai 2026-06
 
-// include/stringexpand.php, row 10603
+// include/stringexpand.php, row 10641
 "Passwords do not match - please try again." => "A jelszavak nem egyeznek – próbálja újra.", // ai 2026-06
 
-// include/stringexpand.php, row 10606
+// include/stringexpand.php, row 10644
 "The password must be at least 6 characters long." => "A jelszónak legalább 6 karakter hosszúnak kell lennie.", // ai 2026-06
 
-// include/stringexpand.php, row 10612
+// include/stringexpand.php, row 10650
 "Password changed." => "A jelszó megváltozott.", // ai 2026-06
 
-// include/stringexpand.php, row 10614
+// include/stringexpand.php, row 10652
 "An error occurred during password change - please contact: %1." => "Hiba történt a jelszóváltoztatás során – kérjük, forduljon a következőhöz: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11798, 11821
+// include/stringexpand.php, row 11836, 11859
 "Are you sure you want to permanently DELETE this record?" => "Biztosan VÉGLEGESEN törli ezt a rekordot?", // ai 2026-06
 
-// include/stringexpand.php, row 11804, 11807, 11827, 11830
+// include/stringexpand.php, row 11842, 11845, 11865, 11868
 // src/Widget/RimWidget.php, row 270
 "edit" => "szerkesztés", // ai 2026-06
 
-// include/stringexpand.php, row 11810, 11833
+// include/stringexpand.php, row 11848, 11871
 "back" => "vissza", // ai 2026-06
 
-// include/stringexpand.php, row 11813, 11836
+// include/stringexpand.php, row 11851, 11874
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "húzza ide a fájlokat, vagy kattintson a feltöltéshez", // ai 2026-06
 
@@ -8808,6 +8806,24 @@ return [
 
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "A rovat fájljait csak a rovat szerkesztői böngészhetik", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Hanglejátszó", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Lejátszás", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Szünet", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Átugrás", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Lejátszási sebesség", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Pozíció", // ai 2026-12
 
 // src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "Ebben a PHP-ban nincs AES-GCM (sodium) – a bejelentkezési token nem tárolható titkosítva", // ai 2026-10

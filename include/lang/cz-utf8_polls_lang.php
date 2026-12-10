@@ -106,6 +106,10 @@ return [
 // modules/polls/polledit.php, row 228, 235
 "Question" => "Otázka",
 
+// modules/polls/index.php, row 153
+// modules/polls/menu.php, row 75, 76
+"Polls manager" => "Správce anket",
+
 // modules/polls/menu.php, row 59
 "View poll" => "Zobrazit anketu",
 
@@ -119,9 +123,6 @@ return [
 
 // modules/polls/menu.php, row 68
 "Add new poll" => "Přidat novou anketu",
-
-// modules/polls/menu.php, row 75, 76
-"Polls manager" => "Správce anket",
 
 // modules/polls/menu.php, row 83, 84
 "Polls admin" => "Administrace anket",

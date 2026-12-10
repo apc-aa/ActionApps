@@ -232,4 +232,22 @@ return [
 
 // modules/site/site.php, row 311
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Сайтът е настроен неправилно: %1 не съществува или не може да бъде прочетен. Добавете този файл или поправете настройката „State file“ на този модул за сайт.", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Аудиоплейър", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Възпроизвеждане", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Пауза", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Пропускане", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Скорост на възпроизвеждане", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Позиция", // ai 2026-12
 ];

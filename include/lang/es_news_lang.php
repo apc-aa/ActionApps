@@ -26,6 +26,8 @@ return [
 // End of runtime-translated messages
 
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "ActionApps - Reader Manager" => "Gestor de Lectura - AAs",
+// "ActionApps - Item Manager" => "Gestor de Items - AAs",
 // "The file did not arrive whole, is empty or is too large." => "El archivo no lleg\xF3 completo, est\xE1 vac\xEDo o es demasiado grande.", // ai 2026-12
 // "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Esta importaci\xF3n lee un archivo subido, as\xED que aqu\xED a\xFAn no hay ninguna muestra de la fuente. Las columnas de abajo son las que copia el mapeo.", // ai 2026-12
 // "Check the address of the source in its settings, then Continue or End the run." => "Compruebe la direcci\xF3n de la fuente en su configuraci\xF3n y luego elija \xABContinuar\xBB o \xABTerminar\xBB en la ejecuci\xF3n.", // ai 2026-10
@@ -787,7 +789,7 @@ return [
 
 // admin/aa_optimize.php, row 129
 // admin/aa_statecheck.php, row 139
-// central/index.php, row 175
+// central/index.php, row 176
 "Repair" => "Reparar",
 
 // admin/aa_optimize.php, row 145
@@ -1464,7 +1466,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10504, 10583
+// include/stringexpand.php, row 10542, 10621
 "Send" => "Enviar",
 
 // admin/anonym_wizard.php, row 151
@@ -1704,7 +1706,7 @@ return [
 "Delete" => "Borrar",
 
 // admin/discedit.php, row 207
-// include/adminpage.class.php, row 398
+// include/adminpage.class.php, row 407
 // include/se_users.php, row 134
 // include/util.php, row 1376
 "Back" => "Atr\xE1s",
@@ -1836,10 +1838,13 @@ return [
 "You do not have permission to edit items in the slice:" => "Usted no tiene permisos para editar \xEDtems en el canal:",
 
 // admin/index.php, row 182
-"ActionApps - Reader Manager" => "Gestor de Lectura - AAs",
+// include/menu_util.php, row 768
+// include/slice.class.php, row 821
+"Reader management" => "Administraci\xF3n Suscriptores",
 
 // admin/index.php, row 182
-"ActionApps - Item Manager" => "Gestor de Items - AAs",
+// include/menu.php, row 92, 93, 145
+"Item Manager" => "Administrador de \xEDtems",
 
 // admin/itemedit.php, row 237, 334
 "Error: You have no rights to edit item." => "Error: No tiene derechos para editar el \xEDtem.",
@@ -5985,7 +5990,7 @@ return [
 // filler.php, row 495
 "Some error in store item." => "Ocurri\xF3 un error al guardar el item.",
 
-// include/adminpage.class.php, row 67
+// include/adminpage.class.php, row 68
 "Error in page parameter: %1" => "Error en el par\xE1metro de p\xE1gina: %1",
 
 // include/constants.php, row 451
@@ -6766,7 +6771,7 @@ return [
 "Offer" => "Ofrecer",
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11801, 11824
+// include/stringexpand.php, row 11839, 11862
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -7659,9 +7664,6 @@ return [
 // include/menu.php, row 67
 "View site" => "Ver Canal",
 
-// include/menu.php, row 92, 93, 145
-"Item Manager" => "Administrador de \xEDtems",
-
 // include/menu.php, row 101
 "Slice Admin" => "Administraci\xF3n Canal",
 
@@ -7923,10 +7925,6 @@ return [
 
 // include/menu_util.php, row 642
 "Feedback" => "Comentarios", // ai 2026-06
-
-// include/menu_util.php, row 768
-// include/slice.class.php, row 821
-"Reader management" => "Administraci\xF3n Suscriptores",
 
 // include/menu_util.php, row 780
 "logout" => "Salir",
@@ -8522,84 +8520,84 @@ return [
 // include/stringexpand.php, row 6414
 "No module for dictionary slice" => "No hay m\xF3dulo para el canal de diccionario",
 
-// include/stringexpand.php, row 8380
+// include/stringexpand.php, row 8382
 "version" => "versi\xF3n",
 
-// include/stringexpand.php, row 8573
+// include/stringexpand.php, row 8575
 "show" => "mostrar",
 
-// include/stringexpand.php, row 8574
+// include/stringexpand.php, row 8576
 "hide" => "ocultar",
 
-// include/stringexpand.php, row 8575
+// include/stringexpand.php, row 8577
 "loading" => "cargando",
 
-// include/stringexpand.php, row 9738
+// include/stringexpand.php, row 9776
 "E-mail confirmed." => "E-mail confirmado.",
 
-// include/stringexpand.php, row 9748
+// include/stringexpand.php, row 9786
 "E-mail unsubscribed" => "E-mail dado de baja",
 
-// include/stringexpand.php, row 10499
+// include/stringexpand.php, row 10537
 "Forgot your password? Fill in your email." => "\xBFOlvid\xF3 su contrase\xF1a? Escriba su email.",
 
-// include/stringexpand.php, row 10501
+// include/stringexpand.php, row 10539
 // src/Central/FindingText.php, row 457
 "e-mail" => "Correo-e:",
 
-// include/stringexpand.php, row 10519, 10523
+// include/stringexpand.php, row 10557, 10561
 "Unable to find user - please check if it has been misspelled." => "No se pudo encontrar al usuario - compruebe si est\xE1 mal escrito.",
 
-// include/stringexpand.php, row 10537
+// include/stringexpand.php, row 10575
 "Password link" => "Enlace de contrase\xF1a",
 
-// include/stringexpand.php, row 10538
+// include/stringexpand.php, row 10576
 "Password change url parameter" => "Par\xE1metro url de cambio de contrase\xF1a",
 
-// include/stringexpand.php, row 10550
+// include/stringexpand.php, row 10588
 "Password change" => "Cambio de contrase\xF1a",
 
-// include/stringexpand.php, row 10551
+// include/stringexpand.php, row 10589
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Para cambiar la contrase\xF1a, visite la siguiente direcci\xF3n:<br>%1<br>El cambio ser\xE1 posible durante dos horas - despu\xE9s la clave expirar\xE1 y deber\xE1 solicitar una nueva.",
 
-// include/stringexpand.php, row 10560
+// include/stringexpand.php, row 10598
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "Se acaba de enviar un correo electr\xF3nico con una clave para cambiar la contrase\xF1a a la direcci\xF3n: %1",
 
-// include/stringexpand.php, row 10571, 10600
+// include/stringexpand.php, row 10609, 10638
 "Bad or expired key." => "Clave incorrecta o caducada.",
 
-// include/stringexpand.php, row 10576
+// include/stringexpand.php, row 10614
 "Fill in the new password" => "Introduzca la nueva contrase\xF1a",
 
-// include/stringexpand.php, row 10578
+// include/stringexpand.php, row 10616
 "New password" => "Nueva contrase\xF1a",
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10617
 "Retype New Password" => "Reescriba nueva clave",
 
-// include/stringexpand.php, row 10603
+// include/stringexpand.php, row 10641
 "Passwords do not match - please try again." => "Las contrase\xF1as no coinciden - int\xE9ntelo de nuevo.",
 
-// include/stringexpand.php, row 10606
+// include/stringexpand.php, row 10644
 "The password must be at least 6 characters long." => "La contrase\xF1a debe tener al menos 6 caracteres.",
 
-// include/stringexpand.php, row 10612
+// include/stringexpand.php, row 10650
 "Password changed." => "Contrase\xF1a cambiada.",
 
-// include/stringexpand.php, row 10614
+// include/stringexpand.php, row 10652
 "An error occurred during password change - please contact: %1." => "Se produjo un error al cambiar la contrase\xF1a - por favor contacte con: %1.",
 
-// include/stringexpand.php, row 11798, 11821
+// include/stringexpand.php, row 11836, 11859
 "Are you sure you want to permanently DELETE this record?" => "\xBFEst\xE1 seguro/a que quiere borrar PERMANENTEMENTE este registro?",
 
-// include/stringexpand.php, row 11804, 11807, 11827, 11830
+// include/stringexpand.php, row 11842, 11845, 11865, 11868
 // src/Widget/RimWidget.php, row 270
 "edit" => "editar",
 
-// include/stringexpand.php, row 11810, 11833
+// include/stringexpand.php, row 11848, 11871
 "back" => "volver",
 
-// include/stringexpand.php, row 11813, 11836
+// include/stringexpand.php, row 11851, 11874
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "suelte los archivos aqu\xED o haga clic para subirlos",
 
@@ -9125,6 +9123,24 @@ return [
 
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "Solo los editores del canal pueden explorar sus archivos", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Reproductor de audio", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Reproducir", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Pausar", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Saltar", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Velocidad de reproducci\xF3n", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Posici\xF3n", // ai 2026-12
 
 // src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "Este PHP no tiene AES-GCM (sodium) - el token de inicio de sesi\xF3n no se puede guardar cifrado", // ai 2026-10

@@ -19,6 +19,8 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "ActionApps - Reader Manager" => "ActionApps - Trình quản lý độc giả", // ai 2026-06
+// "ActionApps - Item Manager" => "ActionApps - Trình quản lý bài viết", // ai 2026-06
 // "The file did not arrive whole, is empty or is too large." => "Tệp không đến đầy đủ, bị trống hoặc quá lớn.", // ai 2026-12
 // "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Tác vụ nhập này đọc một tệp đã tải lên nên ở đây chưa có mẫu của nguồn. Các cột bên dưới là những cột mà đối chiếu sao chép.", // ai 2026-12
 // "Check the address of the source in its settings, then Continue or End the run." => "Hãy kiểm tra địa chỉ của nguồn trong thiết lập của nó, rồi chọn “Tiếp tục” hoặc “Kết thúc” cho lần chạy.", // ai 2026-10
@@ -462,7 +464,7 @@ return [
 
 // admin/aa_optimize.php, row 129
 // admin/aa_statecheck.php, row 139
-// central/index.php, row 175
+// central/index.php, row 176
 "Repair" => "Sửa chữa", // ai 2026-06
 
 // admin/aa_optimize.php, row 145
@@ -1139,7 +1141,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10504, 10583
+// include/stringexpand.php, row 10542, 10621
 "Send" => "Gửi", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1380,7 +1382,7 @@ return [
 "Delete" => "Xóa", // ai 2026-06
 
 // admin/discedit.php, row 207
-// include/adminpage.class.php, row 398
+// include/adminpage.class.php, row 407
 // include/se_users.php, row 134
 // include/util.php, row 1376
 "Back" => "Quay lại", // ai 2026-06
@@ -1512,10 +1514,13 @@ return [
 "You do not have permission to edit items in the slice:" => "Bạn không có quyền chỉnh sửa bài viết trong chuyên mục:", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Reader Manager" => "ActionApps - Trình quản lý độc giả", // ai 2026-06
+// include/menu_util.php, row 768
+// include/slice.class.php, row 821
+"Reader management" => "Quản lý người đọc", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Item Manager" => "ActionApps - Trình quản lý bài viết", // ai 2026-06
+// include/menu.php, row 92, 93, 145
+"Item Manager" => "Trình quản lý bài viết", // ai 2026-06
 
 // admin/itemedit.php, row 237, 334
 "Error: You have no rights to edit item." => "Lỗi: Bạn không có quyền chỉnh sửa bài viết.", // ai 2026-06
@@ -5665,7 +5670,7 @@ return [
 // filler.php, row 495
 "Some error in store item." => "Có lỗi khi lưu bài viết.", // ai 2026-06
 
-// include/adminpage.class.php, row 67
+// include/adminpage.class.php, row 68
 "Error in page parameter: %1" => "Lỗi trong tham số trang: %1", // ai 2026-06
 
 // include/constants.php, row 451
@@ -6446,7 +6451,7 @@ return [
 "Offer" => "Có sẵn", // ai 2026-06
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11801, 11824
+// include/stringexpand.php, row 11839, 11862
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -7340,9 +7345,6 @@ return [
 // include/menu.php, row 67
 "View site" => "Xem trang", // ai 2026-06
 
-// include/menu.php, row 92, 93, 145
-"Item Manager" => "Trình quản lý bài viết", // ai 2026-06
-
 // include/menu.php, row 101
 "Slice Admin" => "Quản trị chuyên mục", // ai 2026-06
 
@@ -7604,10 +7606,6 @@ return [
 
 // include/menu_util.php, row 642
 "Feedback" => "Phản hồi", // ai 2026-06
-
-// include/menu_util.php, row 768
-// include/slice.class.php, row 821
-"Reader management" => "Quản lý người đọc", // ai 2026-06
 
 // include/menu_util.php, row 780
 "logout" => "đăng xuất", // ai 2026-06
@@ -8204,84 +8202,84 @@ return [
 // include/stringexpand.php, row 6414
 "No module for dictionary slice" => "Không có mô-đun cho chuyên mục từ điển", // ai 2026-06
 
-// include/stringexpand.php, row 8380
+// include/stringexpand.php, row 8382
 "version" => "phiên bản", // ai 2026-06
 
-// include/stringexpand.php, row 8573
+// include/stringexpand.php, row 8575
 "show" => "hiển thị", // ai 2026-06
 
-// include/stringexpand.php, row 8574
+// include/stringexpand.php, row 8576
 "hide" => "ẩn", // ai 2026-06
 
-// include/stringexpand.php, row 8575
+// include/stringexpand.php, row 8577
 "loading" => "đang tải", // ai 2026-06
 
-// include/stringexpand.php, row 9738
+// include/stringexpand.php, row 9776
 "E-mail confirmed." => "Đã xác nhận e-mail.", // ai 2026-06
 
-// include/stringexpand.php, row 9748
+// include/stringexpand.php, row 9786
 "E-mail unsubscribed" => "Đã hủy đăng ký e-mail", // ai 2026-06
 
-// include/stringexpand.php, row 10499
+// include/stringexpand.php, row 10537
 "Forgot your password? Fill in your email." => "Quên mật khẩu? Hãy điền e-mail của bạn.", // ai 2026-06
 
-// include/stringexpand.php, row 10501
+// include/stringexpand.php, row 10539
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10519, 10523
+// include/stringexpand.php, row 10557, 10561
 "Unable to find user - please check if it has been misspelled." => "Không thể tìm thấy người dùng - vui lòng kiểm tra xem có viết sai chính tả không.", // ai 2026-06
 
-// include/stringexpand.php, row 10537
+// include/stringexpand.php, row 10575
 "Password link" => "Liên kết mật khẩu", // ai 2026-06
 
-// include/stringexpand.php, row 10538
+// include/stringexpand.php, row 10576
 "Password change url parameter" => "Tham số url thay đổi mật khẩu", // ai 2026-06
 
-// include/stringexpand.php, row 10550
+// include/stringexpand.php, row 10588
 "Password change" => "Thay đổi mật khẩu", // ai 2026-06
 
-// include/stringexpand.php, row 10551
+// include/stringexpand.php, row 10589
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Để thay đổi mật khẩu, vui lòng truy cập địa chỉ sau:<br>%1<br>Việc thay đổi có thể thực hiện trong hai giờ - sau đó khóa sẽ hết hạn và bạn cần yêu cầu khóa mới.", // ai 2026-06
 
-// include/stringexpand.php, row 10560
+// include/stringexpand.php, row 10598
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "E-mail kèm khóa để thay đổi mật khẩu vừa được gửi đến địa chỉ e-mail: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10571, 10600
+// include/stringexpand.php, row 10609, 10638
 "Bad or expired key." => "Khóa sai hoặc đã hết hạn.", // ai 2026-06
 
-// include/stringexpand.php, row 10576
+// include/stringexpand.php, row 10614
 "Fill in the new password" => "Điền mật khẩu mới", // ai 2026-06
 
-// include/stringexpand.php, row 10578
+// include/stringexpand.php, row 10616
 "New password" => "Mật khẩu mới", // ai 2026-06
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10617
 "Retype New Password" => "Nhập lại mật khẩu mới", // ai 2026-06
 
-// include/stringexpand.php, row 10603
+// include/stringexpand.php, row 10641
 "Passwords do not match - please try again." => "Mật khẩu không khớp - vui lòng thử lại.", // ai 2026-06
 
-// include/stringexpand.php, row 10606
+// include/stringexpand.php, row 10644
 "The password must be at least 6 characters long." => "Mật khẩu phải dài ít nhất 6 ký tự.", // ai 2026-06
 
-// include/stringexpand.php, row 10612
+// include/stringexpand.php, row 10650
 "Password changed." => "Đã thay đổi mật khẩu.", // ai 2026-06
 
-// include/stringexpand.php, row 10614
+// include/stringexpand.php, row 10652
 "An error occurred during password change - please contact: %1." => "Đã xảy ra lỗi khi thay đổi mật khẩu - vui lòng liên hệ: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11798, 11821
+// include/stringexpand.php, row 11836, 11859
 "Are you sure you want to permanently DELETE this record?" => "Bạn có chắc chắn muốn XÓA vĩnh viễn bản ghi này không?", // ai 2026-06
 
-// include/stringexpand.php, row 11804, 11807, 11827, 11830
+// include/stringexpand.php, row 11842, 11845, 11865, 11868
 // src/Widget/RimWidget.php, row 270
 "edit" => "sửa", // ai 2026-06
 
-// include/stringexpand.php, row 11810, 11833
+// include/stringexpand.php, row 11848, 11871
 "back" => "quay lại", // ai 2026-06
 
-// include/stringexpand.php, row 11813, 11836
+// include/stringexpand.php, row 11851, 11874
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "kéo tệp vào đây hoặc nhấp để tải lên", // ai 2026-06
 
@@ -8807,6 +8805,24 @@ return [
 
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "Chỉ biên tập viên của chuyên mục mới được duyệt các tệp của nó", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Trình phát âm thanh", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Phát", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Tạm dừng", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Bỏ qua", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Tốc độ phát", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Vị trí", // ai 2026-12
 
 // src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "PHP này không có AES-GCM (sodium) - không thể lưu token đăng nhập ở dạng mã hóa", // ai 2026-10

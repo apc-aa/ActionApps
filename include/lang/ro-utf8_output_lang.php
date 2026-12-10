@@ -254,4 +254,22 @@ return [
 
 // modules/site/site.php, row 311
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Site-ul este configurat greșit: %1 nu există sau nu poate fi citit. Adăugați acest fișier sau corectați setarea „State file” a acestui modul Site.", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Player audio", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Redă", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Întrerupe", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Omite", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Viteză de redare", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Poziție", // ai 2026-12
 ];

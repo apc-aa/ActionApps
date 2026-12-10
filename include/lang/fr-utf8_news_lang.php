@@ -27,6 +27,8 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "ActionApps - Reader Manager" => "APC Action Apps - Gestionnaire des visiteurs",
+// "ActionApps - Item Manager" => "ActionApps - Gestionnaire des items",
 // "The file did not arrive whole, is empty or is too large." => "Le fichier n'est pas arrivé entier, est vide ou est trop volumineux.", // ai 2026-12
 // "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Cet import lit un fichier téléversé, il n'y a donc pas encore d'échantillon de la source ici. Les colonnes ci-dessous sont celles que le mappage copie.", // ai 2026-12
 // "Check the address of the source in its settings, then Continue or End the run." => "Vérifiez l'adresse de la source dans ses paramètres, puis choisissez « Continuer » ou « Terminer ».", // ai 2026-10
@@ -658,7 +660,7 @@ return [
 
 // admin/aa_optimize.php, row 129
 // admin/aa_statecheck.php, row 139
-// central/index.php, row 175
+// central/index.php, row 176
 "Repair" => "Réparer", // ai 2026-06
 
 // admin/aa_optimize.php, row 145
@@ -1335,7 +1337,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10504, 10583
+// include/stringexpand.php, row 10542, 10621
 "Send" => "Envoyer",
 
 // admin/anonym_wizard.php, row 151
@@ -1576,7 +1578,7 @@ return [
 "Delete" => "Supprimer",
 
 // admin/discedit.php, row 207
-// include/adminpage.class.php, row 398
+// include/adminpage.class.php, row 407
 // include/se_users.php, row 134
 // include/util.php, row 1376
 "Back" => "Retour",
@@ -1708,10 +1710,13 @@ return [
 "You do not have permission to edit items in the slice:" => "Vous n'avez pas la permission de mettre à jour les items dans cette section", // ai 2026-10
 
 // admin/index.php, row 182
-"ActionApps - Reader Manager" => "APC Action Apps - Gestionnaire des visiteurs",
+// include/menu_util.php, row 768
+// include/slice.class.php, row 821
+"Reader management" => "gestion des lecteurs",
 
 // admin/index.php, row 182
-"ActionApps - Item Manager" => "ActionApps - Gestionnaire des items",
+// include/menu.php, row 92, 93, 145
+"Item Manager" => "Gestionnaire d'Item",
 
 // admin/itemedit.php, row 237, 334
 "Error: You have no rights to edit item." => "Erreur : vous n'avez pas le droit de modifier l'item.", // ai 2026-06
@@ -5861,7 +5866,7 @@ return [
 // filler.php, row 495
 "Some error in store item." => "Erreur lors de l'enregistrement de l'item", // ai 2026-10
 
-// include/adminpage.class.php, row 67
+// include/adminpage.class.php, row 68
 "Error in page parameter: %1" => "Erreur dans le paramètre de page : %1", // ai 2026-06
 
 // include/constants.php, row 451
@@ -6643,7 +6648,7 @@ return [
 "Offer" => "Offrir",
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11801, 11824
+// include/stringexpand.php, row 11839, 11862
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -7537,9 +7542,6 @@ return [
 // include/menu.php, row 67
 "View site" => "Voir le site",
 
-// include/menu.php, row 92, 93, 145
-"Item Manager" => "Gestionnaire d'Item",
-
 // include/menu.php, row 101
 "Slice Admin" => "Administration de section",
 
@@ -7801,10 +7803,6 @@ return [
 
 // include/menu_util.php, row 642
 "Feedback" => "Retour d'information", // ai 2026-06
-
-// include/menu_util.php, row 768
-// include/slice.class.php, row 821
-"Reader management" => "gestion des lecteurs",
 
 // include/menu_util.php, row 780
 "logout" => "déconnexion", // ai 2026-06
@@ -8401,84 +8399,84 @@ return [
 // include/stringexpand.php, row 6414
 "No module for dictionary slice" => "Aucun module pour la section de dictionnaire", // ai 2026-06
 
-// include/stringexpand.php, row 8380
+// include/stringexpand.php, row 8382
 "version" => "version", // ai 2026-10
 
-// include/stringexpand.php, row 8573
+// include/stringexpand.php, row 8575
 "show" => "montrer", // ai 2026-06
 
-// include/stringexpand.php, row 8574
+// include/stringexpand.php, row 8576
 "hide" => "masquer", // ai 2026-06
 
-// include/stringexpand.php, row 8575
+// include/stringexpand.php, row 8577
 "loading" => "chargement", // ai 2026-06
 
-// include/stringexpand.php, row 9738
+// include/stringexpand.php, row 9776
 "E-mail confirmed." => "Courriel confirmé.", // ai 2026-06
 
-// include/stringexpand.php, row 9748
+// include/stringexpand.php, row 9786
 "E-mail unsubscribed" => "Courriel désabonné", // ai 2026-06
 
-// include/stringexpand.php, row 10499
+// include/stringexpand.php, row 10537
 "Forgot your password? Fill in your email." => "Mot de passe oublié ? Saisissez votre courriel.", // ai 2026-06
 
-// include/stringexpand.php, row 10501
+// include/stringexpand.php, row 10539
 // src/Central/FindingText.php, row 457
 "e-mail" => "courriel", // ai 2026-06
 
-// include/stringexpand.php, row 10519, 10523
+// include/stringexpand.php, row 10557, 10561
 "Unable to find user - please check if it has been misspelled." => "Utilisateur introuvable - veuillez vérifier l'orthographe.", // ai 2026-06
 
-// include/stringexpand.php, row 10537
+// include/stringexpand.php, row 10575
 "Password link" => "Lien de mot de passe", // ai 2026-06
 
-// include/stringexpand.php, row 10538
+// include/stringexpand.php, row 10576
 "Password change url parameter" => "Paramètre d'URL de changement de mot de passe", // ai 2026-06
 
-// include/stringexpand.php, row 10550
+// include/stringexpand.php, row 10588
 "Password change" => "Changement de mot de passe", // ai 2026-06
 
-// include/stringexpand.php, row 10551
+// include/stringexpand.php, row 10589
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Pour changer le mot de passe, veuillez visiter l'adresse suivante :<br>%1<br>Le changement sera possible pendant deux heures - ensuite la clé expirera et vous devrez en demander une nouvelle.", // ai 2026-06
 
-// include/stringexpand.php, row 10560
+// include/stringexpand.php, row 10598
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "Un courriel avec une clé pour changer le mot de passe vient d'être envoyé à l'adresse : %1", // ai 2026-06
 
-// include/stringexpand.php, row 10571, 10600
+// include/stringexpand.php, row 10609, 10638
 "Bad or expired key." => "Clé invalide ou expirée.", // ai 2026-06
 
-// include/stringexpand.php, row 10576
+// include/stringexpand.php, row 10614
 "Fill in the new password" => "Saisissez le nouveau mot de passe", // ai 2026-06
 
-// include/stringexpand.php, row 10578
+// include/stringexpand.php, row 10616
 "New password" => "Nouveau mot de passe", // ai 2026-06
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10617
 "Retype New Password" => "Ré-écrivez le nouveau mot de passe", // ai 2026-10
 
-// include/stringexpand.php, row 10603
+// include/stringexpand.php, row 10641
 "Passwords do not match - please try again." => "Les mots de passe ne correspondent pas - veuillez réessayer.", // ai 2026-06
 
-// include/stringexpand.php, row 10606
+// include/stringexpand.php, row 10644
 "The password must be at least 6 characters long." => "Le mot de passe doit comporter au moins 6 caractères.", // ai 2026-06
 
-// include/stringexpand.php, row 10612
+// include/stringexpand.php, row 10650
 "Password changed." => "Mot de passe changé.", // ai 2026-06
 
-// include/stringexpand.php, row 10614
+// include/stringexpand.php, row 10652
 "An error occurred during password change - please contact: %1." => "Une erreur s'est produite lors du changement de mot de passe - veuillez contacter : %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11798, 11821
+// include/stringexpand.php, row 11836, 11859
 "Are you sure you want to permanently DELETE this record?" => "Souhaitez-vous vraiment supprimer de façon permanente cet enregistrement", // ai 2026-10
 
-// include/stringexpand.php, row 11804, 11807, 11827, 11830
+// include/stringexpand.php, row 11842, 11845, 11865, 11868
 // src/Widget/RimWidget.php, row 270
 "edit" => "Modifier",
 
-// include/stringexpand.php, row 11810, 11833
+// include/stringexpand.php, row 11848, 11871
 "back" => "retour", // ai 2026-06
 
-// include/stringexpand.php, row 11813, 11836
+// include/stringexpand.php, row 11851, 11874
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "déposez les fichiers ici ou cliquez pour téléverser", // ai 2026-06
 
@@ -9004,6 +9002,24 @@ return [
 
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "Seuls les éditeurs de la section peuvent parcourir ses fichiers", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Lecteur audio", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Lecture", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "",
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Passer", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Vitesse de lecture", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "",
 
 // src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "Ce PHP ne dispose pas d'AES-GCM (sodium) – le jeton de connexion ne peut pas être stocké chiffré", // ai 2026-10

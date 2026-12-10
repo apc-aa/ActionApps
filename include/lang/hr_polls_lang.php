@@ -97,6 +97,10 @@ return [
 // modules/polls/polledit.php, row 228, 235
 "Question" => "Pitanje", // ai 2026-06
 
+// modules/polls/index.php, row 153
+// modules/polls/menu.php, row 75, 76
+"Polls manager" => "Upravljanje anketama", // ai 2026-06
+
 // modules/polls/menu.php, row 59
 "View poll" => "Pogledajte anketu", // ai 2026-06
 
@@ -110,9 +114,6 @@ return [
 
 // modules/polls/menu.php, row 68
 "Add new poll" => "Dodajte novu anketu", // ai 2026-06
-
-// modules/polls/menu.php, row 75, 76
-"Polls manager" => "Upravljanje anketama", // ai 2026-06
 
 // modules/polls/menu.php, row 83, 84
 "Polls admin" => "Administracija anketa", // ai 2026-06

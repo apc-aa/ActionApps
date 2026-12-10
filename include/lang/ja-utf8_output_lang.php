@@ -232,4 +232,22 @@ return [
 
 // modules/site/site.php, row 311
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "サイトの設定に誤りがあります: %1 が存在しないか、読み取れません。このファイルを追加するか、このサイトモジュールの「State file」設定を修正してください。", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "オーディオプレーヤー", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "再生", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "一時停止", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "スキップ", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "再生速度", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "再生位置", // ai 2026-12
 ];

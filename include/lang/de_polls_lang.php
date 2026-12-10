@@ -97,6 +97,10 @@ return [
 // modules/polls/polledit.php, row 228, 235
 "Question" => "Frage", // ai 2026-06
 
+// modules/polls/index.php, row 153
+// modules/polls/menu.php, row 75, 76
+"Polls manager" => "Umfragen-Verwaltung", // ai 2026-06
+
 // modules/polls/menu.php, row 59
 "View poll" => "Umfrage anzeigen", // ai 2026-06
 
@@ -110,9 +114,6 @@ return [
 
 // modules/polls/menu.php, row 68
 "Add new poll" => "Neue Umfrage hinzuf\xFCgen", // ai 2026-06
-
-// modules/polls/menu.php, row 75, 76
-"Polls manager" => "Umfragen-Verwaltung", // ai 2026-06
 
 // modules/polls/menu.php, row 83, 84
 "Polls admin" => "Umfragen-Administration", // ai 2026-06

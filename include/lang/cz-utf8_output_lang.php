@@ -271,4 +271,22 @@ return [
 
 // modules/site/site.php, row 311
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Web je chybně nastaven: %1 neexistuje nebo jej nelze číst. Přidejte tento soubor, nebo opravte nastavení „Stavový soubor“ tohoto webu.", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Přehrávač zvuku", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Přehrát", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Pozastavit", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Přeskočit", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Rychlost přehrávání", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Pozice", // ai 2026-12
 ];
