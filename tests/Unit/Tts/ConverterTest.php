@@ -159,6 +159,7 @@ final class ConverterTest extends TestCase
         $this->assertSame($previous, $this->items->address(self::ITEM, self::FIELD));
         $this->assertSame([self::NO_KEY . ' key:' . self::ITEM . ':' . self::FIELD], $this->logOf('TTS_ERR'));
         $this->assertSame([], $this->provider->calls);
+        $this->assertSame([], $this->requeued);   // the next store of the item queues it again
     }
 
     public function test_run_damagedKey_recordsFailure_noRetry(): void
@@ -171,6 +172,7 @@ final class ConverterTest extends TestCase
         $this->assertSame([self::NO_KEY . ' key:' . self::ITEM . ':' . self::FIELD], $this->logOf('TTS_ERR'));
         $this->assertSame([], $this->provider->calls);
         $this->assertSame([], $this->writes());
+        $this->assertSame([], $this->requeued);
         $this->assertStringNotContainsString('test-key', $message);
     }
 

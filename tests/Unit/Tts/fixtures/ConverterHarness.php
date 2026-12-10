@@ -42,6 +42,12 @@ trait ConverterHarness
     private array $log = [];
     /** the clock of the run - noon of 10 December 2026 */
     private float $now = 0.0;
+    /** seconds every call of the service takes */
+    private float $callSeconds = 0.0;
+    /** when the queue round ends, null - the run is outside a round */
+    private ?float $roundEnd = null;
+    /** @var list<array{0: int, 1: int}> when and with which attempt the task queued itself again */
+    private array $requeued = [];
 
     private function startHarness(): void
     {
@@ -53,6 +59,9 @@ trait ConverterHarness
         $this->items    = new MemoryItems();
         $this->provider = new ScriptedProvider();
         $this->now      = (float) mktime(12, 0, 0, 12, 10, 2026);
+        $this->provider->onCall = function (): void {
+            $this->now += $this->callSeconds;
+        };
     }
 
     private function converter(): Converter
@@ -63,6 +72,11 @@ trait ConverterHarness
             $this->budget(),
             fn(string $slice_id): ?AudioFiles => ($this->noFiles || $slice_id !== self::SLICE) ? null : $this->files,
             fn(string $slice_id, string $field_id): ?Key => $this->key(),
+            fn(): float => $this->now,
+            fn(): ?float => ($this->roundEnd === null) ? null : max(0.0, $this->roundEnd - $this->now),
+            function (int $time, int $attempt): void {
+                $this->requeued[] = [$time, $attempt];
+            },
         );
     }
 
@@ -80,8 +94,9 @@ trait ConverterHarness
 
     private static function setting(string $fallback = '', int $cap = 1000000, int $delay = 600): Setting
     {
-        $setting = Setting::ofField(new AA_Field(['id' => self::FIELD, 'input_insert_func' => 'tts:{_#FULLTEXT}:' . self::VOICE . ":#:$delay:$cap:$fallback", 'in_item_tbl' => '', 'text_stored' => 1]));
+        $setting = Setting::ofField(new AA_Field(['id' => self::FIELD, 'input_insert_func' => 'tts:{_#FULLTEXT}:' . self::VOICE . "::$delay:$cap:$fallback", 'in_item_tbl' => '', 'text_stored' => 1]));
         self::assertNotNull($setting);
+        self::assertSame([self::VOICE, '', $delay, $cap, $fallback], [$setting->voice, $setting->condition, $setting->delay, $setting->cap, $setting->fallbackVoice]);
         return $setting;
     }
 
