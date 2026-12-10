@@ -6,9 +6,7 @@ namespace Tests\Unit\Tts;
 
 use AA\Tts\Setting;
 use AA_Field;
-use AA_Fields;
 use PHPUnit\Framework\TestCase;
-use ReflectionProperty;
 
 /** The settings of reading an item aloud come from the field's Save function "Text to speech". */
 final class SettingTest extends TestCase
@@ -83,21 +81,5 @@ final class SettingTest extends TestCase
         $this->assertNull(Setting::ofField(self::field('co2:{_#HEADLINE}:{_#HEADLINE}::')));
         $this->assertNull(Setting::ofField(self::field('qte')));
         $this->assertNull(Setting::ofField(self::field('')));
-    }
-
-    public function test_fieldIds_listsOnlyTtsFields(): void
-    {
-        $list = [
-            'text...........1' => self::field(self::stored('{_#HEADLINE}', 'cs-CZ-Wavenet-B'), 'text...........1'),
-            'headline........' => self::field('qte', 'headline........'),
-            'number.........1' => self::field('seq', 'number.........1'),
-            'text...........2' => self::field('TTS:{_#FULLTEXT}', 'text...........2'),
-            'text...........3' => self::field('co2:tts:', 'text...........3'),
-        ];
-        $fields = new AA_Fields(str_repeat('a1', 16));
-        (new ReflectionProperty(AA_Fields::class, 'fields'))->setValue($fields, $list);
-        (new ReflectionProperty(AA_Fields::class, 'loaded_all'))->setValue($fields, true);
-
-        $this->assertSame(['text...........1', 'text...........2'], Setting::fieldIds($fields));
     }
 }

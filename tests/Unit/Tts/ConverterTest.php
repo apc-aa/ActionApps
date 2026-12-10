@@ -41,7 +41,7 @@ final class ConverterTest extends TestCase
     public function test_run_notConvertible_emptiesFieldAndDeletesOwnFile(): void
     {
         $own = $this->nameOf('older text');
-        $this->files->store($own, 'mp3');
+        $this->putAudio($own);
         $this->put(self::TEXT, $this->files->url($own), convertible: false);
 
         $this->converter()->run(self::ITEM, self::FIELD);
@@ -58,7 +58,7 @@ final class ConverterTest extends TestCase
         $part    = $this->nameOf('a part');
         $foreign = $this->nameOf(self::TEXT, self::VOICE, self::OTHER);
         foreach ([...$own, $foreign] as $name) {
-            $this->files->store($name, 'mp3');
+            $this->putAudio($name);
         }
         $this->files->storePart($part, 'part');
         $this->put(self::TEXT, '', convertible: false);
@@ -72,7 +72,7 @@ final class ConverterTest extends TestCase
     public function test_run_conditionFails_emptiesField_noProviderCall(): void
     {
         $own = $this->nameOf(self::TEXT);
-        $this->files->store($own, 'mp3');
+        $this->putAudio($own);
         $this->put(self::TEXT, $this->files->url($own), passes: false);
 
         $this->converter()->run(self::ITEM, self::FIELD);
@@ -100,7 +100,7 @@ final class ConverterTest extends TestCase
 
     public function test_run_addressIsCurrent_doesNothing(): void
     {
-        $this->files->store($this->nameOf(self::TEXT), 'mp3');
+        $this->putAudio($this->nameOf(self::TEXT));
         $this->put(self::TEXT, $this->urlOf(self::TEXT));
 
         $this->converter()->run(self::ITEM, self::FIELD);
@@ -124,7 +124,7 @@ final class ConverterTest extends TestCase
 
     public function test_run_fileOnDiskFieldEmpty_writesAddressWithoutProvider(): void
     {
-        $this->files->store($this->nameOf(self::TEXT), 'mp3');
+        $this->putAudio($this->nameOf(self::TEXT));
         $this->put(self::TEXT);
         $this->keyState = 'none';   // nothing is paid, so no key is needed
 
@@ -153,7 +153,7 @@ final class ConverterTest extends TestCase
     public function test_run_newAddress_deletesThePreviousOwnFile(): void
     {
         $previous = $this->nameOf('older text');
-        $this->files->store($previous, 'mp3');
+        $this->putAudio($previous);
         $this->put(self::TEXT, $this->files->url($previous));
 
         $this->converter()->run(self::ITEM, self::FIELD);
@@ -166,7 +166,7 @@ final class ConverterTest extends TestCase
     {
         // a copy of another item (duplicate, feeding) carries that item's address
         $foreign = $this->nameOf(self::TEXT, self::VOICE, self::OTHER);
-        $this->files->store($foreign, 'mp3');
+        $this->putAudio($foreign);
         $this->put(self::TEXT, $this->files->url($foreign));
 
         $this->converter()->run(self::ITEM, self::FIELD);

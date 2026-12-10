@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace AA\Tts;
 
 use AA_Field;
-use AA_Fields;
 use AA_Inserter;
 use AA_Inserter_Tts;
 
@@ -35,7 +34,7 @@ final class Setting
     public static function ofField(AA_Field $field): ?self
     {
         $definition = (string) $field->getProperty('input_insert_func');
-        // fieldIds() runs on every item store - parse only the fields that are read aloud
+        // asked for every field on every item store - parse only the fields that are read aloud
         if (strtolower(explode(':', $definition, 2)[0]) !== 'tts') {
             return null;
         }
@@ -53,18 +52,6 @@ final class Setting
             max(0, self::number((string) ($params['cap'] ?? ''), self::DEFAULT_CAP)),
             (string) ($params['fallback_voice'] ?? ''),
         );
-    }
-
-    /** @return list<string> ids of the fields of the slice that are read aloud */
-    public static function fieldIds(AA_Fields $fields): array
-    {
-        $ids = [];
-        foreach ($fields as $fid => $field) {
-            if (self::ofField($field) !== null) {
-                $ids[] = (string) $fid;
-            }
-        }
-        return $ids;
     }
 
     /** an integer as typed in the field settings - "4 000 000" too; anything else is the default */

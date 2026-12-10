@@ -78,6 +78,25 @@ final class TriggerTest extends TestCase
         }
     }
 
+    public function test_trigger_onlyFieldsReadAloud_anyCaseOfTheName(): void
+    {
+        $fields = self::fields([
+            'text...........1' => 'tts:{_#HEADLINE}:cs-CZ-Wavenet-B',
+            'headline........' => 'qte',
+            'number.........1' => 'seq',
+            'text...........2' => 'TTS:{_#FULLTEXT}',
+            'text...........3' => 'co2:tts:',
+        ]);
+        $queued   = [];
+        $schedule = static function (object $job, array $params) use (&$queued): void {
+            $queued[] = $params[1];
+        };
+
+        Trigger::itemStored(self::SLICE, self::ITEM, $schedule, $fields);
+
+        $this->assertSame(['text...........1', 'text...........2'], $queued);
+    }
+
     public function test_trigger_sliceWithoutTts_schedulesNothing(): void
     {
         $fields   = self::fields(['headline........' => 'qte', 'number.........1' => 'seq']);

@@ -4,10 +4,7 @@ declare(strict_types=1);
 
 namespace AA\Tts;
 
-use AA_Aliases;
-use AA_Aliasgenerator_Slice;
 use AA_Field;
-use AA_Item;
 use AA_Slice;
 use AA_Value;
 use ItemContent;
@@ -38,7 +35,8 @@ final class AaItemAccess implements ItemAccess
         $this->loaded = new \WeakMap();
         $this->read   = $read ?? self::readFromDb(...);
         $this->store  = $store ?? static fn(ItemContent $content, string $mode, array $flags): bool => $content->storeItem($mode, $flags) !== false;
-        $this->expand = $expand ?? self::expandOver(...);
+        // the slice aliases over the stored content, as a computed field has them; no logged-in user needed
+        $this->expand = $expand ?? static fn(ItemContent $content, string $expression): string => (string) GetItemFromContent($content)?->unalias($expression);
     }
 
     public function load(string $item_id, string $field_id): ?Subject
@@ -49,9 +47,12 @@ final class AaItemAccess implements ItemAccess
         }
         $slice_id = $content->getSliceID();
         $slice    = AA_Slice::getModule($slice_id);
-        $field    = ($slice instanceof AA_Slice) ? $slice->getField($field_id) : null;
-        $setting  = ($field === null) ? null : Setting::ofField($field);
-        if (($slice === null) || ($field === null) || ($setting === null)) {
+        if (!$slice instanceof AA_Slice) {
+            return null;
+        }
+        $field   = $slice->getField($field_id);
+        $setting = ($field === null) ? null : Setting::ofField($field);
+        if (($field === null) || ($setting === null)) {
             return null;
         }
         // a reading password guards the text; the audio file would be public
@@ -107,12 +108,5 @@ final class AaItemAccess implements ItemAccess
         $content = new ItemContent();
         $content->setByItemID($item_id, true);
         return $content;
-    }
-
-    /** as a computed field: the slice aliases over the stored content, no logged-in user needed */
-    private static function expandOver(ItemContent $content, string $expression): string
-    {
-        $item = new AA_Item($content->getContent(), new AA_Aliases(new AA_Aliasgenerator_Slice($content->getSliceID())));
-        return $item->unalias($expression);
     }
 }

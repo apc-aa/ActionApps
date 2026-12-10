@@ -160,6 +160,12 @@ trait ConverterHarness
         return array_values(array_map(static fn(array $row): string => $row['selector'] . ' ' . $row['params'], array_filter($this->log, static fn(array $row): bool => $row['type'] === $event)));
     }
 
+    /** an audio file made earlier */
+    private function putAudio(string $name): void
+    {
+        file_put_contents($this->dir . '/' . $name, 'mp3');
+    }
+
     /** @return list<string> */
     private function filesOnDisk(): array
     {

@@ -135,7 +135,7 @@ final class Converter
         // halfway and the paid parts would be lost
         $missing = 0;
         foreach ($parts as $part) {
-            if ($files->part($this->partKey($files, $subject, $part, $set)) === null) {
+            if (!$files->hasPart($this->partKey($files, $subject, $part, $set))) {
                 $missing += self::chars($part);
             }
         }
@@ -145,12 +145,11 @@ final class Converter
             return $this->failed($key->id, $subject, Budget::FAILED_CAP, 'The monthly limit of characters of the key is reached and the field has no fallback voice - waits for the next month');
         }
 
-        $mp3s  = [];
+        $keys  = [];
         $calls = 0;
         foreach ($parts as $i => $part) {
             $part_key = $this->partKey($files, $subject, $part, $voice);
-            $mp3      = $files->part($part_key);
-            if ($mp3 === null) {
+            if (!$files->hasPart($part_key)) {
                 // the first call always: a task given only the rest of a full round would never move on
                 if (($calls > 0) && ($this->secondsLeft($start) < self::PART_SECONDS)) {
                     $this->queueAgain((int) ($this->clock)(), $attempt);
@@ -171,9 +170,9 @@ final class Converter
                     return $this->failed($key->id, $subject, Budget::FAILED_FILE, "A part of the audio file $name can not be stored");
                 }
             }
-            $mp3s[] = $mp3;
+            $keys[] = $part_key;
         }
-        if (!$files->store($name, AudioFiles::join($mp3s))) {
+        if (!$files->store($name, $keys)) {
             return $this->failed($key->id, $subject, Budget::FAILED_FILE, "The audio file $name can not be stored");
         }
         $files->dropParts($subject->item_id, $subject->field_id);

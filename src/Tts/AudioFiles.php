@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace AA\Tts;
 
+use AA\Util\SafeFile;
+
 /** Audio files of one slice in its upload directory.
  *  The address stored in an item is untrusted (import, feeding or a copy may write anything there), so a file
  *  is touched only by a name of the exact pattern of its item and field; a path never comes from the address. */
@@ -11,6 +13,8 @@ final class AudioFiles
 {
     /** extension of a converted part waiting to be joined; anything but .mp3, so no page ever links it */
     private const PART = '.part';
+    /** a part of 4 500 bytes of text is a few minutes of speech, about a megabyte */
+    private const PART_BYTES = 32 << 20;
 
     private const NAME = '/\Atts-[0-9a-f]{32}-(?:[0-9a-f]{2})+-[0-9a-f]{16}\.mp3\z/';
 
@@ -45,13 +49,6 @@ final class AudioFiles
         return $this->url . '/' . $name;
     }
 
-    /** $address is a file of this item and field (any fingerprint) directly under the slice URL.
-     *  Exact string match - no URL parsing, so '../', another host, a query or %-encoding never pass. */
-    public function owns(string $address, string $item_id, string $field_id): bool
-    {
-        return $this->ownedName($address, $item_id, $field_id) !== null;
-    }
-
     /** whether files can be stored in the directory at all */
     public function writable(): bool
     {
@@ -64,14 +61,28 @@ final class AudioFiles
         return $path !== null && is_file($path);
     }
 
-    /** written under a temporary name and renamed, so a page never gets half a file */
-    public function store(string $name, string $mp3): bool
+    /** The audio of the parts in their order, put in place whole, so a page never gets half a file.
+     *  Google's MP3 has no ID3 or Xing header and a constant bitrate, so plain concatenation plays and seeks right.
+     *  @param list<string> $keys the parts, as given to storePart() */
+    public function store(string $name, array $keys): bool
     {
-        $path = $this->path($name);
-        return $path !== null && $mp3 !== '' && $this->write($path, $mp3);
+        $path  = $this->path($name);
+        $parts = array_map($this->path(...), $keys);
+        if (($path === null) || !$parts || in_array(null, $parts, true)) {
+            return false;
+        }
+        return self::replace($path, static function () use ($parts): string {
+            $mp3 = '';
+            foreach ($parts as $part) {
+                $mp3 .= SafeFile::read($part . self::PART, self::PART_BYTES);
+            }
+            return $mp3;
+        });
     }
 
-    /** Deletes the file $address points to, if owns() it. True when such a file is not there any more. */
+    /** Deletes the file $address points to, if it is a file of this item and field (any fingerprint) directly under
+     *  the slice URL. Exact string match - no URL parsing, so '../', another host, a query or %-encoding never pass.
+     *  True when such a file is not there any more. */
     public function delete(string $address, string $item_id, string $field_id): bool
     {
         $name = $this->ownedName($address, $item_id, $field_id);
@@ -82,43 +93,31 @@ final class AudioFiles
         return !is_file($path) || unlink($path);
     }
 
-    /** A converted part of an article, kept between queue runs. $key is a name() whose fingerprint is that
-     *  of the part, so dropParts() finds the parts of an item and field. */
-    public function part(string $key): ?string
+    /** Whether a converted part of an article is kept from an earlier run. $key is a name() whose fingerprint
+     *  is that of the part, so dropParts() finds the parts of an item and field. */
+    public function hasPart(string $key): bool
     {
         $path = $this->path($key);
-        if ($path === null || !is_file($path . self::PART)) {
-            return null;
-        }
-        $mp3 = file_get_contents($path . self::PART);
-        return $mp3 === false ? null : $mp3;
+        return $path !== null && is_file($path . self::PART);
     }
 
-    /** renamed into place as well - two runs (from two AA trees) may write the same part */
+    /** put in place whole as well - two runs (from two AA trees) may write the same part */
     public function storePart(string $key, string $mp3): bool
     {
         $path = $this->path($key);
-        return $path !== null && $mp3 !== '' && $this->write($path . self::PART, $mp3);
+        return ($path !== null) && ($mp3 !== '') && self::replace($path . self::PART, static fn(): string => $mp3);
     }
 
-    /** Removes the parts of the item's field and temporary files left by a broken write; the .mp3 files stay. */
+    /** Removes the parts of the item's field; the audio stays. */
     public function dropParts(string $item_id, string $field_id): void
     {
-        $this->removeOwn($item_id, $field_id, static fn(string $tail): bool => !str_ends_with($tail, '.mp3'));
+        $this->removeOwn($item_id, $field_id, false);
     }
 
     /** Removes every file of the item's field - the audio of any text and voice, and the parts. */
     public function deleteAll(string $item_id, string $field_id): void
     {
-        $this->removeOwn($item_id, $field_id, static fn(string $tail): bool => (bool) preg_match('/\A[0-9a-f]{16}\.mp3(?:' . preg_quote(self::PART, '/') . ')?\z/', $tail));
-    }
-
-    /** Parts in their order. Google's MP3 has no ID3 or Xing header and a constant bitrate,
-     *  so plain concatenation plays and seeks right.
-     *  @param list<string> $mp3 */
-    public static function join(array $mp3): string
-    {
-        return implode('', $mp3);
+        $this->removeOwn($item_id, $field_id, true);
     }
 
     /** the name in $address when it is a file of this item and field directly under the slice URL */
@@ -133,16 +132,15 @@ final class AudioFiles
         return preg_match($own, $name) && preg_match(self::NAME, $name) ? $name : null;
     }
 
-    /** files named for the item and field whose rest of the name $which accepts
-     *  @param \Closure(string): bool $which */
-    private function removeOwn(string $item_id, string $field_id, \Closure $which): void
+    /** files named for the item and field: the parts, and with $audio the audio of any fingerprint too */
+    private function removeOwn(string $item_id, string $field_id, bool $audio): void
     {
         if (!preg_match('/\A[0-9a-f]{32}\z/', $item_id) || $field_id === '') {
             return;
         }
-        $prefix = 'tts-' . $item_id . '-' . bin2hex($field_id) . '-';
+        $own = '/\Atts-' . $item_id . '-' . bin2hex($field_id) . '-[0-9a-f]{16}\.mp3' . ($audio ? '(?:\.part)?' : '\.part') . '\z/';
         foreach (scandir($this->dir) ?: [] as $entry) {
-            if (str_starts_with($entry, $prefix) && $which(substr($entry, strlen($prefix))) && is_file($this->dir . '/' . $entry)) {
+            if (preg_match($own, $entry) && is_file($this->dir . '/' . $entry)) {
                 unlink($this->dir . '/' . $entry);
             }
         }
@@ -154,15 +152,15 @@ final class AudioFiles
         return preg_match(self::NAME, $name) ? $this->dir . '/' . $name : null;
     }
 
-    private function write(string $path, string $data): bool
+    /** SafeFile also removes a temporary file a died run left, at the next write of the same name
+     *  @param \Closure(): string $content */
+    private static function replace(string $path, \Closure $content): bool
     {
-        $tmp = $path . '.' . bin2hex(random_bytes(6)) . '.tmp';
-        if (file_put_contents($tmp, $data) === strlen($data) && rename($tmp, $path)) {
+        try {
+            SafeFile::replace($path, $content);
             return true;
+        } catch (\RuntimeException) {
+            return false;
         }
-        if (is_file($tmp)) {
-            unlink($tmp);
-        }
-        return false;
     }
 }

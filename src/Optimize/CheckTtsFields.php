@@ -57,9 +57,12 @@ class CheckTtsFields extends AbstractOptimize
                 continue;
             }
             $slice = AA_Slice::getModule($sid);
-            $field = ($slice instanceof AA_Slice) ? $slice->getField((string) $row['id']) : null;
+            if (!$slice instanceof AA_Slice) {
+                continue;
+            }
+            $field = $slice->getField((string) $row['id']);
             // the prefix matches "ttsx" too - only the field the converter reads counts
-            if (($slice === null) || ($field === null) || (Setting::ofField($field) === null)) {
+            if (($field === null) || (Setting::ofField($field) === null)) {
                 continue;
             }
             $fields[] = [

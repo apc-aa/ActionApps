@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace AA\Tts;
 
-use AA\Credential\Secret;
 use AA\Later\LaterInterface;
 use AA\Later\Toexecute;
 use AA_Slice;
@@ -42,17 +41,11 @@ final class Job implements LaterInterface
         $field_id = (string) ($params[1] ?? '');
         $attempt  = (int) ($params[2] ?? 0);
         // later(), not laterOnce(): that one sees the row of this very task and would add nothing
-        $schedule ??= static fn(Job $job, array $params, string $selector, int $priority, int $time): mixed => (new Toexecute())->later($job, $params, $selector, $priority, $time);
+        $schedule ??= (new Toexecute())->later(...);
         $requeue  = static function (int $time, int $attempt) use ($schedule, $item_id, $field_id): void {
             $schedule(new self(), [$item_id, $field_id, $attempt], self::selector($field_id, $item_id), self::PRIORITY, $time);
         };
         return ($convert ?? self::convert(...))($item_id, $field_id, $attempt, $requeue);
-    }
-
-    /** the service reading with the key */
-    public static function provider(#[\SensitiveParameter] Secret $secret): Provider
-    {
-        return GoogleProvider::withKey($secret);
     }
 
     /** @param callable(int, int): void $requeue */
@@ -60,7 +53,7 @@ final class Job implements LaterInterface
     {
         $converter = new Converter(
             new AaItemAccess(),
-            self::provider(...),
+            GoogleProvider::withKey(...),
             new Budget(),
             static function (string $slice_id): ?AudioFiles {
                 $slice = AA_Slice::getModule($slice_id);

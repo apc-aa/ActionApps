@@ -31,10 +31,9 @@ final class Trigger
             $schedule ??= static function (Job $job, array $params, string $selector, int $priority, int $time): void {
                 (new Toexecute())->laterOnce($job, $params, $selector, $priority, $time, earlier: true);
             };
-            foreach (Setting::fieldIds($fields) as $field_id) {
-                $field   = $fields->getField($field_id);
-                $setting = ($field === null) ? null : Setting::ofField($field);
-                if ($setting !== null) {
+            foreach ($fields as $field_id => $field) {
+                if ($setting = Setting::ofField($field)) {
+                    $field_id = (string) $field_id;
                     $schedule(new Job(), [$item_id, $field_id, 0], Job::selector($field_id, $item_id), Job::PRIORITY, time() + $setting->delay);
                 }
             }
