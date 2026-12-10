@@ -36,11 +36,15 @@
     font-variant-numeric: tabular-nums lining-nums;
 }
 
-:where(aa-audio .aa-audio-title) {
+:where(aa-audio :is(.aa-audio-title, .aa-audio-part)) {
     overflow: hidden;
     font-weight: bold;
     white-space: nowrap;
     text-overflow: ellipsis;
+}
+
+:where(aa-audio .aa-audio-part) {
+    font-weight: 600;
 }
 
 :where(aa-audio :is(button, .aa-audio-link)) {
@@ -101,17 +105,6 @@
 
 :where(aa-audio :is(.aa-audio-count, .aa-audio-number, .aa-audio-length, .aa-audio-time, .aa-audio-label, .aa-audio-message)) {
     color: var(--_aa-audio-muted);
-}
-
-:where(aa-audio .aa-audio-count) {
-    flex: none;
-}
-
-:where(aa-audio .aa-audio-part) {
-    overflow: hidden;
-    font-weight: 600;
-    white-space: nowrap;
-    text-overflow: ellipsis;
 }
 
 :where(aa-audio .aa-audio-chevron) {
@@ -206,7 +199,6 @@
     color: inherit;
     font-size: inherit;
     cursor: pointer;
-    -webkit-appearance: none;
     appearance: none;
 }
 
@@ -229,7 +221,6 @@
     border-radius: 50%;
     background: var(--aa-audio-thumb, var(--_aa-audio-fill));
     box-shadow: 0 0 0 3px var(--aa-audio-background, var(--_aa-audio-paper, Canvas));
-    -webkit-appearance: none;
     appearance: none;
 }
 
@@ -302,7 +293,6 @@
 }
 
 :where(aa-audio .aa-audio-time) {
-    flex: none;
     padding-inline: .45em .25em;
     font-size: .85em;
     white-space: nowrap;
@@ -328,29 +318,35 @@
 :where(aa-audio .aa-audio-info) {
     display: flex;
     flex-wrap: wrap;
-    align-content: center;
     align-items: center;
     column-gap: 1em;
     min-width: 0;
-    height: var(--_aa-audio-info);
     /* grows only with a reader's larger line spacing */
     height: max(var(--_aa-audio-info), 2lh);
-    overflow: hidden;
+    overflow-x: clip;
     font-size: .9em;
     line-height: 1.1;
 }
 
 :where(aa-audio .aa-audio-info > *) {
     display: inline-flex;
-    flex: 0 1 auto;
     align-items: center;
     min-width: 0;
     min-height: var(--_aa-audio-info);
 }
 
 :where(aa-audio .aa-audio-info > :is(a, button)) {
+    position: relative;
     flex: none;
     white-space: nowrap;
+}
+
+/* 44 px to touch, not into the buttons above */
+:where(aa-audio .aa-audio-info > :is(a, button))::after {
+    --_aa-audio-up: max(0px, (var(--_aa-audio-play) - var(--_aa-audio-size)) / 2);
+    content: "";
+    position: absolute;
+    inset: calc(50% - 18px - var(--_aa-audio-up)) 0 calc(50% - 26px + var(--_aa-audio-up));
 }
 
 :where(aa-audio .aa-audio-info > span > span) {
@@ -371,17 +367,18 @@
 }
 
 :where(aa-audio .aa-audio-info > :is(.aa-audio-skip, .aa-audio-link)) {
-    position: relative;
-    min-height: 0;
-    height: var(--_aa-audio-info);
     padding: 0 .85em;
+}
+
+:where(aa-audio :is(.aa-audio-speed, .aa-audio-skip, .aa-audio-link)) {
+    position: relative;
     background: none;
 }
 
-:where(aa-audio .aa-audio-info > :is(.aa-audio-skip, .aa-audio-link))::before {
+:where(aa-audio :is(.aa-audio-speed, .aa-audio-skip, .aa-audio-link))::before {
     content: "";
     position: absolute;
-    inset: calc((100% - 30px) / 2) 0;
+    inset: calc(50% - 15px) 0;
     border: var(--aa-audio-button-border, 1px solid color-mix(in srgb, currentColor 45%, transparent));
     border-radius: var(--aa-audio-button-radius, .5em);
     pointer-events: none;
@@ -396,7 +393,7 @@
     border: 2px solid;
 }
 
-:where(aa-audio .aa-audio-info > :is(.aa-audio-skip, .aa-audio-link):hover)::before {
+:where(aa-audio :is(.aa-audio-speed, .aa-audio-skip, .aa-audio-link):hover)::before {
     background: var(--aa-audio-hover, color-mix(in srgb, currentColor 8%, transparent));
 }
 
@@ -446,7 +443,7 @@
 }
 
 @media (forced-colors: active) {
-    :where(aa-audio :is(button, .aa-audio-link)) {
+    :where(aa-audio button:not(.aa-audio-speed, .aa-audio-skip)) {
         border: 1px solid ButtonText;
     }
 
@@ -464,7 +461,7 @@
         color: CanvasText;
     }
 
-    :where(aa-audio :is(.aa-audio-count, .aa-audio-number, .aa-audio-length, .aa-audio-time, .aa-audio-label, .aa-audio-message)) {
-        color: CanvasText;
+    :where(aa-audio .aa-audio-box) {
+        --_aa-audio-muted: CanvasText;
     }
 }

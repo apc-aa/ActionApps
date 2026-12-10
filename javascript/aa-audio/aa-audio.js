@@ -73,16 +73,16 @@ export const step = (state, event) => {
     }
 };
 
-export const resolve = (src, base) => {
-    if (typeof src !== 'string' || src === '') {
-        return null;
-    }
+/** undefined for what the browser refuses */
+const attempt = (fn) => {
     try {
-        return new URL(src, base).href;
+        return fn();
     } catch {
-        return null;
+        return undefined;
     }
 };
+
+export const resolve = (src, base) => (typeof src === 'string' && src !== '' && attempt(() => new URL(src, base).href)) || null;
 
 const whole = (seconds) => (Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0);
 
@@ -102,14 +102,11 @@ export const clockAs = (seconds, total) => {
 
 export const spoken = (seconds, lang) => {
     const all = whole(seconds);
-    try {
-        const parts = [['hour', Math.floor(all / 3600)], ['minute', Math.floor(all / 60) % 60], ['second', all % 60]]
+    return attempt(() => new Intl.ListFormat(lang, { type: 'unit', style: 'long' }).format(
+        [['hour', Math.floor(all / 3600)], ['minute', Math.floor(all / 60) % 60], ['second', all % 60]]
             .filter(([unit, n]) => n || (!all && unit === 'second'))
-            .map(([unit, n]) => new Intl.NumberFormat(lang, { style: 'unit', unit, unitDisplay: 'long' }).format(n));
-        return new Intl.ListFormat(lang, { type: 'unit', style: 'long' }).format(parts);
-    } catch {
-        return clock(all);
-    }
+            .map(([unit, n]) => new Intl.NumberFormat(lang, { style: 'unit', unit, unitDisplay: 'long' }).format(n)),
+    )) ?? clock(all);
 };
 
 export const cues = (items) => items.filter((c) => Number.isFinite(c.at) && c.at >= 0).sort((a, b) => a.at - b.at);
@@ -139,14 +136,19 @@ export const segments = (parts, duration) => (duration > 0 && parts.length > 1
     })
     : [[0, 1]]);
 
+/** previous / next part; within the first 3 s of a part previous is the one before */
+export const jump = (parts, t, way) => {
+    const k = partAt(parts, t);
+    return way > 0 ? parts[k + 1]?.at ?? Infinity : parts[Math.max(0, t - parts[k].at < 3 ? k - 1 : k)].at;
+};
+
 const RATES = [1, 1.25, 1.5, 2];
 
 // as Chapters::BACK and FORWARD, which name the buttons
 export const SKIP = { back: 15, forward: 30 };
 
 const TEXTS = {
-    ...Object.fromEntries(['player', 'play', 'pause', 'skip', 'speed', 'position', 'back', 'forward', 'again', 'loading', 'error', 'ended', 'now', 'paused']
-        .map((key) => [key, key])),
+    ...Object.fromEntries('player play pause skip speed position back forward again loading error ended now paused'.split(' ').map((key) => [key, key])),
     of: '%1 / %2', part: '%1/%2', parts: '%1',
 };
 
@@ -157,10 +159,9 @@ const END = 0.5;
 
 export const nearEnd = (position, duration) => duration > 0 && position >= duration - END;
 
-let sessionOwner = null;
 let ids = 0;
 
-const svg = (cls, box, body) => `<svg class="${cls}" viewBox="0 0 ${box} ${box}" aria-hidden="true" focusable="false">${body}</svg>`;
+const svg = (cls, box, body) => `<svg class="${cls}" viewBox="0 0 ${box} ${box}" aria-hidden="true">${body}</svg>`;
 const LINE = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 // currentColor: a site's colours for buttons apply to the icons too
 const PLAY = svg('aa-audio-icon-play', 24, '<path fill="currentColor" d="M8 5.5v13l11-6.5z"/>')
@@ -178,14 +179,10 @@ const create = (parent, tag, className = '', attrs = {}, text = '') => {
     for (const [name, value] of Object.entries(attrs)) {
         el.setAttribute(name, value);
     }
-    if (text) {
-        el.textContent = text;
-    }
+    el.textContent = text;
     parent?.append(el);
     return el;
 };
-
-const transparent = (color) => !color || color === 'transparent' || /^rgba\(.*,\s*0\)$/.test(color);
 
 if (globalThis.customElements && !customElements.get('aa-audio')) {
     customElements.define('aa-audio', class extends HTMLElement {
@@ -194,12 +191,7 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
                 return;
             }
             const audio = this.querySelector('audio');
-            let data;
-            try {
-                data = JSON.parse(this.querySelector('script[type="application/json"]')?.textContent ?? '');
-            } catch {
-                return;
-            }
+            const data = attempt(() => JSON.parse(this.querySelector('script[type="application/json"]').textContent));
             // no ad player yet
             const list = playlist(Array.isArray(data?.chapters) ? data.chapters : [], Math.random, false).flatMap((c) => {
                 if (c.ad) {
@@ -216,18 +208,16 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             this.state = start(list, !audio.paused || audio.currentTime > 0);
             this.main = list[mainIndex(list)];
             // preload="none" loads no metadata
-            this.mainDuration = Number(this.main.duration) > 0 ? Number(this.main.duration) : 0;
+            this.mainDuration = Math.max(Number(this.main.duration) || 0, 0);
             this.locale = document.documentElement.lang || undefined;
             // the player shows copies of the site's nodes, never a string as HTML
             this.notes = cues([...this.querySelectorAll(':scope > ol.aa-audio-cues > li')].map((li) => ({
                 at: parseFloat(li.dataset.at),
                 end: parseFloat(li.dataset.end),
                 title: li.querySelector('[data-part]')?.textContent.replace(/\s+/g, ' ').trim(),
+                shows: this.content(li).length > 0,
                 li,
             })));
-            this.notes.forEach((n, i) => {
-                n.shows = this.content(i).length > 0;
-            });
             this.build();
             this.load();
             audio.removeAttribute('controls');
@@ -256,19 +246,26 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
         }
 
         build() {
-            const { texts, state } = this;
+            const { texts, state, parts } = this;
             const box = create(this, 'div', 'aa-audio-box', { role: 'group', 'aria-label': texts.player });
             const ui = this.ui = {};
             ui.title = create(box, 'div', 'aa-audio-title', { title: this.main.title ?? '' }, this.main.title);
             ui.title.hidden = !this.main.title;
             const id = `aa-audio-${++ids}`;
-            const count = this.parts.length;
+            const count = parts.length;
             ui.parts = create(box, 'button', 'aa-audio-parts', { type: 'button', 'aria-expanded': 'false', 'aria-controls': id });
             create(ui.parts, 'span', 'aa-audio-count');
             create(ui.parts, 'span', 'aa-audio-part');
             ui.parts.insertAdjacentHTML('beforeend', CHEVRON);
             ui.list = create(box, 'ol', 'aa-audio-list', { id, 'aria-label': fill(texts.parts, count) });
             ui.list.hidden = true;
+            // built once: a list item that holds the focus must stay
+            for (const [k, p] of parts.entries()) {
+                const item = create(create(ui.list, 'li'), 'button', 'aa-audio-item', { type: 'button', value: k });
+                create(item, 'span', 'aa-audio-number', {}, k + 1);
+                create(item, 'span', 'aa-audio-name', {}, p.title);
+                create(item, 'span', 'aa-audio-length');
+            }
             this.toggleAttribute('parts', count > 1);
             ui.parts.hidden = count < 2;
             const line = create(box, 'div', 'aa-audio-line');
@@ -276,9 +273,9 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             ui.before = create(line, 'span', 'aa-audio-mark', { 'aria-hidden': 'true' });
             ui.before.hidden = !main;
             ui.rail = create(line, 'div', 'aa-audio-rail');
-            ui.segments = (count > 1 ? this.parts : [0]).map(() => create(ui.rail, 'span', 'aa-audio-segment'));
+            ui.segments = (count > 1 ? parts : [0]).map(() => create(ui.rail, 'span', 'aa-audio-segment'));
             ui.range = create(ui.rail, 'input', 'aa-audio-range', {
-                type: 'range', min: '0', max: '0', step: '1', value: '0', 'aria-label': texts.position,
+                type: 'range', min: 0, max: 0, step: 1, value: 0, 'aria-label': texts.position,
             });
             ui.after = create(line, 'span', 'aa-audio-mark', { 'aria-hidden': 'true' });
             ui.after.hidden = main === state.list.length - 1;
@@ -293,25 +290,25 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             }
             ui.speed = create(controls, 'button', 'aa-audio-speed', { type: 'button' });
             ui.info = create(deck, 'div', 'aa-audio-info');
-            // never the running time
             ui.status = create(box, 'span', 'aa-audio-status', { role: 'status' });
-            try {
-                this.number = new Intl.NumberFormat(this.locale);
-            } catch {
-                this.number = new Intl.NumberFormat();
-            }
-            this.partIndex = -1;
+            this.number = attempt(() => new Intl.NumberFormat(this.locale)) ?? new Intl.NumberFormat();
             this.draw();
         }
 
         listen() {
             const { audio, ui } = this;
+            // an action says its result, not the states it passes through
+            const act = (fn, text) => {
+                this.quiet = true;
+                fn();
+                this.quiet = false;
+                this.tell(text());
+            };
             // iOS lets play only in the tap
             ui.play.addEventListener('click', () => {
                 // Firefox leaves an element with an error not paused
                 if (this.failed) {
                     this.failed = false;
-                    this.announce('');
                     audio.load();
                 } else if (!audio.paused) {
                     audio.pause();
@@ -322,34 +319,39 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
                     this.apply(step(step(this.state, 'play'), 'sought'));
                     return;
                 }
-                this.play();
+                this.play(true);
             });
             // before Play both go to the article; +30 skips a jingle, -15 returns from an appeal
-            ui.back.addEventListener('click', () => {
+            const where = () => ui.range.getAttribute('aria-valuetext');
+            ui.back.addEventListener('click', () => act(() => {
                 if (this.chapter.main || this.after || !this.state.started) {
                     this.seek(this.played - SKIP.back);
                 }
-            });
-            ui.forward.addEventListener('click', () => {
+            }, where));
+            ui.forward.addEventListener('click', () => act(() => {
                 if ((this.chapter.main || !this.state.started) && !this.state.done) {
                     this.seek(this.played + SKIP.forward);
                 } else if (!this.after) {
                     this.apply(step(this.state, 'skip'));
                 }
-            });
+            }, where));
             // a new src keeps the default rate
-            ui.speed.addEventListener('click', () => {
+            ui.speed.addEventListener('click', () => act(() => {
                 audio.playbackRate = audio.defaultPlaybackRate = RATES[(RATES.indexOf(audio.defaultPlaybackRate) + 1) % RATES.length];
                 this.render();
-            });
+            }, () => ui.speed.getAttribute('aria-label')));
             ui.parts.addEventListener('click', () => this.open(ui.list.hidden));
+            // the row names the chosen part, and Escape returns there too
             ui.list.addEventListener('click', (e) => {
                 const item = e.target.closest('button');
                 if (item) {
-                    this.seek(this.parts[item.value].at);
-                    if (audio.paused) {
-                        this.play();
-                    }
+                    act(() => {
+                        this.seek(this.parts[item.value].at);
+                        if (audio.paused) {
+                            this.play(true);
+                        }
+                    }, () => (this.loading ? this.texts.loading : this.partName));
+                    ui.parts.focus();
                 }
             });
             this.addEventListener('keydown', (e) => {
@@ -358,7 +360,30 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
                     ui.parts.focus();
                 }
             });
-            this.guard();
+            // the info line does not change under a finger or the keyboard focus, and ignores a tap on what just came
+            const { info } = ui;
+            const hold = (key, on) => {
+                this[key] = on;
+                setTimeout(() => this.info(), 250);
+            };
+            info.addEventListener('pointerdown', () => {
+                this.pressedAt = performance.now();
+                hold('pressed', true);
+            });
+            for (const event of ['pointerup', 'pointercancel', 'pointerleave']) {
+                info.addEventListener(event, () => hold('pressed', false));
+            }
+            // focus that a click or tap brings does not hold the line; a touch focuses only after the finger is up
+            info.addEventListener('focusin', () => hold('focused', !(performance.now() - this.pressedAt < 1000)));
+            info.addEventListener('focusout', (e) => info.contains(e.relatedTarget) || hold('focused', false));
+            info.addEventListener('click', (e) => {
+                if (performance.now() - this.shownAt < 450 && e.target.closest('a, button')) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                }
+            }, true);
+            // what does not fit is hidden, not left focusable out of sight
+            new ResizeObserver(() => this.fit()).observe(info);
             ui.range.addEventListener('input', () => {
                 this.dragging = true;
                 this.time();
@@ -380,9 +405,9 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             });
             audio.addEventListener('play', () => this.onPlay());
             audio.addEventListener('pause', () => {
+                this.busy(false);
                 if (!audio.ended && this.state.playing) {
                     this.apply(step(this.state, 'pause'));
-                    this.announce(this.failed ? this.texts.error : this.texts.paused);
                 }
             });
             audio.addEventListener('ended', () => {
@@ -401,13 +426,10 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
                 }
                 this.failed = true;
                 this.busy(false);
-                this.announce(this.texts.error);
                 this.apply(step(this.state, 'pause'));
             });
             audio.addEventListener('waiting', () => this.busy(true));
-            for (const event of ['playing', 'pause', 'emptied']) {
-                audio.addEventListener(event, () => this.busy(false));
-            }
+            audio.addEventListener('playing', () => this.busy(false));
             audio.addEventListener('timeupdate', () => {
                 // Chromium: a paused seek to the end fires no ended
                 this.sought &&= audio.seeking || nearEnd(audio.currentTime, this.duration);
@@ -424,62 +446,45 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             }
         }
 
-        /** the info line does not change under a finger or the keyboard focus, and ignores a tap on what just came */
-        guard() {
-            const { info } = this.ui;
-            const hold = (key, on) => {
-                this[key] = on;
-                setTimeout(() => this.info(), 250);
-            };
-            info.addEventListener('pointerdown', () => hold('pressed', true));
-            for (const event of ['pointerup', 'pointercancel', 'pointerleave']) {
-                info.addEventListener(event, () => hold('pressed', false));
-            }
-            // a clicked link keeps the focus, but only a keyboard user reads the line there
-            info.addEventListener('focusin', (e) => hold('focused', e.target.matches(':focus-visible')));
-            info.addEventListener('focusout', (e) => info.contains(e.relatedTarget) || hold('focused', false));
-            info.addEventListener('click', (e) => {
-                if (performance.now() - this.shownAt < 450 && e.target.closest('a, button')) {
-                    e.preventDefault();
-                    e.stopImmediatePropagation();
-                }
-            }, true);
-            // what does not fit is hidden, not left focusable out of sight
-            new ResizeObserver(() => this.fit()).observe(info);
-        }
-
         onPlay() {
-            this.apply(step(this.state, 'play'));
-            if (sessionOwner !== this || this.sessionIndex !== this.state.index) {
-                this.session();
+            // a double click: paused before this event came
+            if (this.audio.paused) {
+                return;
             }
+            this.apply(step(this.state, 'play'));
+            this.session();
             this.position();
         }
 
-        busy(on) {
+        /** a click waits for the sound with Loading at once; a stall while playing only after 0.4 s */
+        busy(on, now) {
             clearTimeout(this.timer);
-            if (on) {
-                this.timer = setTimeout(() => {
-                    this.loading = true;
-                    this.announce(this.texts.loading);
-                    this.render();
-                }, 400);
-            } else if (this.loading) {
-                this.loading = false;
-                if (this.ui.status.textContent === this.texts.loading) {
-                    this.announce('');
-                }
+            if (on && !now) {
+                this.timer = setTimeout(() => this.busy(true, true), 400);
+            } else if (on !== !!this.loading) {
+                this.loading = on;
                 this.render();
             }
         }
 
-        announce(text) {
-            this.ui.status.textContent = text;
+        /** the status says a state once, or an action's result, which says the state it leads to too */
+        tell(result) {
+            const { texts, state } = this;
+            const text = this.failed ? texts.error : this.loading ? texts.loading : state.done ? texts.ended
+                : !state.started ? '' : !state.playing ? texts.paused
+                    : this.chapter.main ? this.partName ?? '' : `${texts.now}: ${this.chapter.title ?? ''}`;
+            if (result || (text !== this.said && !this.dragging && !this.quiet)) {
+                if (result || !this.result?.includes(text)) {
+                    this.ui.status.textContent = result || text;
+                }
+                this.result = result;
+                this.said = text;
+            }
         }
 
         open(on) {
             this.ui.list.hidden = !on;
-            this.ui.parts.setAttribute('aria-expanded', String(on));
+            this.ui.parts.setAttribute('aria-expanded', on);
         }
 
         seek(seconds) {
@@ -492,10 +497,10 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             this.time();
         }
 
-        play() {
+        play(now) {
             // a first load fires no waiting
             if (this.audio.readyState < 3) {
-                this.busy(true);
+                this.busy(true, now);
             }
             this.audio.play().catch(() => this.busy(false));
         }
@@ -508,25 +513,13 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
         }
 
         apply(next) {
-            const previous = this.state;
+            const changed = next.index !== this.state.index;
             this.state = next;
-            const changed = next.index !== previous.index;
             if (changed) {
                 this.load();
             }
             if (next.playing && (changed || this.audio.paused)) {
                 this.play();
-            }
-            this.toggleAttribute('playing', next.playing);
-            if (next.done !== previous.done) {
-                this.announce(next.done ? this.texts.ended : '');
-            } else if ((changed || !previous.started) && next.started) {
-                this.announce(this.chapter.main ? '' : `${this.texts.now}: ${this.chapter.title ?? ''}`);
-            } else if (next.playing && !previous.playing && this.ui.status.textContent === this.texts.paused) {
-                this.announce('');
-            }
-            if (changed) {
-                this.partIndex = -1;
             }
             for (const { name, title, index } of next.emit) {
                 this.dispatchEvent(new CustomEvent(`aa-audio:${name}`, { bubbles: true, detail: { title, index } }));
@@ -536,37 +529,28 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
 
         render() {
             const { ui, texts, state } = this;
-            const focused = this.contains(document.activeElement) ? document.activeElement : null;
+            this.toggleAttribute('playing', state.playing);
             this.toggleAttribute('extra', state.started && !this.chapter.main);
             this.toggleAttribute('ended', state.done);
             this.toggleAttribute('failed', !!this.failed);
             this.toggleAttribute('loading', !!this.loading);
             this.paint();
-            let name = texts.play;
-            if (state.playing) {
-                name = texts.pause;
-            } else if (state.done) {
-                name = texts.again;
-            } else if (!state.started && this.duration) {
-                name = `${texts.play}, ${spoken(this.duration, this.locale)}`;
-            }
-            ui.play.setAttribute('aria-label', name);
+            ui.play.setAttribute('aria-label', state.playing ? texts.pause : state.done ? texts.again
+                : !state.started && this.duration ? `${texts.play}, ${spoken(this.duration, this.locale)}` : texts.play);
             const rate = `${this.number.format(this.audio.defaultPlaybackRate)}×`;
             ui.speed.textContent = rate;
             ui.speed.setAttribute('aria-label', `${texts.speed}: ${rate}`);
             this.length();
             this.shown = null;
             this.time();
-            if (focused && !focused.isConnected) {
-                ui.play.focus();
-            }
+            this.tell();
         }
 
-        /** Play in the colours of the page: its text and the background behind the player */
+        /** Play in the page's text colour and the background behind the player */
         paint() {
             let el = this;
             let paper;
-            while (el && transparent(paper = getComputedStyle(el).backgroundColor)) {
+            while (el && /^(transparent|rgba\(.*,\s*0\))$/.test(paper = getComputedStyle(el).backgroundColor)) {
                 el = el.parentElement;
             }
             this.style.setProperty('--_aa-audio-ink', getComputedStyle(this).color);
@@ -583,7 +567,7 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             if (this.chapter.main) {
                 this.mainDuration = this.duration;
             }
-            this.ui.range.max = String(Math.floor(this.duration));
+            this.ui.range.max = Math.floor(this.duration);
             if (known !== this.mainDuration) {
                 this.draw();
             }
@@ -594,34 +578,21 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             const drawn = segments(parts, duration);
             ui.segments.forEach((el, k) => {
                 const [from, width] = drawn[k] ?? [1, 0];
-                el.style.setProperty('--aa-audio-from', String(from));
-                el.style.setProperty('--aa-audio-width', String(width));
+                el.style.setProperty('--aa-audio-from', from);
+                el.style.setProperty('--aa-audio-width', width);
             });
-            if (parts.length > 1) {
-                ui.list.replaceChildren(...parts.map((p, k) => {
-                    const li = create(null, 'li', '');
-                    const item = create(li, 'button', 'aa-audio-item', { type: 'button', value: String(k) });
-                    create(item, 'span', 'aa-audio-number', {}, String(k + 1));
-                    create(item, 'span', 'aa-audio-name', {}, p.title);
-                    create(item, 'span', 'aa-audio-length', {}, p.length ? clock(p.length) : '');
-                    return li;
-                }));
-                this.current();
-            }
-        }
-
-        current() {
-            [...this.ui.list.querySelectorAll('button')].forEach((b, k) => (k === this.partIndex ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+            ui.list.querySelectorAll('.aa-audio-length').forEach((el, k) => {
+                el.textContent = parts[k].length ? clock(parts[k].length) : '';
+            });
         }
 
         time() {
             const { ui, duration, texts, state } = this;
             const position = this.dragging ? Number(ui.range.value) : this.played;
-            const progress = duration ? Math.min(1, position / duration) : 0;
-            ui.rail.style.setProperty('--aa-audio-progress', String(progress));
+            ui.rail.style.setProperty('--aa-audio-progress', duration ? Math.min(1, position / duration) : 0);
             const extra = this.chapter.main || state.done || !this.audio.duration ? 0 : Math.min(1, this.audio.currentTime / this.audio.duration);
-            ui.before.style.setProperty('--aa-audio-progress', String(this.after || this.chapter.main ? 1 : extra));
-            ui.after.style.setProperty('--aa-audio-progress', String(state.done ? 1 : this.after ? extra : 0));
+            ui.before.style.setProperty('--aa-audio-progress', this.after || this.chapter.main ? 1 : extra);
+            ui.after.style.setProperty('--aa-audio-progress', state.done ? 1 : this.after ? extra : 0);
             this.parted(position);
             this.info();
             const text = `${clockAs(position, duration)} / ${duration ? clock(duration) : '-:--'}`;
@@ -630,52 +601,35 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             }
             this.shown = text;
             if (!this.dragging) {
-                ui.range.value = String(Math.floor(position));
+                ui.range.value = Math.floor(position);
             }
             ui.time.textContent = text;
             const at = spoken(position, this.locale);
-            ui.range.setAttribute('aria-valuetext', (duration ? fill(texts.of, at, spoken(duration, this.locale)) : at) + (this.partName ?? ''));
+            ui.range.setAttribute('aria-valuetext', (duration ? fill(texts.of, at, spoken(duration, this.locale)) : at)
+                + (this.partName ? `, ${this.partName}` : ''));
         }
 
         parted(position) {
-            const { parts, ui, texts } = this;
-            if (parts.length < 2) {
-                return;
-            }
+            const { parts, ui } = this;
             const index = partAt(parts, position);
-            if (index === this.partIndex) {
+            if (parts.length < 2 || index === this.partIndex) {
                 return;
-            }
-            const name = `${fill(texts.part, index + 1, parts.length)}: ${parts[index].title}`;
-            if (this.chapter.main && !this.state.done && this.state.playing && !this.dragging) {
-                this.announce(name);
             }
             this.partIndex = index;
-            this.partName = `, ${name}`;
+            this.partName = `${fill(this.texts.part, index + 1, parts.length)}: ${parts[index].title}`;
             const [count, title] = ui.parts.children;
             count.textContent = `${index + 1}/${parts.length}`;
             title.textContent = parts[index].title;
-            ui.parts.setAttribute('aria-label', name);
-            this.current();
+            ui.parts.setAttribute('aria-label', this.partName);
+            ui.list.querySelectorAll('button').forEach((b, k) => (k === index ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+            this.tell();
         }
 
         info() {
-            const { texts, state, chapter } = this;
+            const { texts, state, chapter, ui } = this;
             const cue = cueAt(this.notes, this.played);
-            let key = 'label';
-            if (this.failed) {
-                key = 'error';
-            } else if (state.done) {
-                key = 'ended';
-            } else if (this.loading) {
-                key = 'loading';
-            } else if (!state.started) {
-                key = 'label';
-            } else if (!chapter.main) {
-                key = `chapter${state.index}`;
-            } else if (this.notes[cue]?.shows) {
-                key = `cue${cue}`;
-            }
+            const key = this.failed ? 'error' : state.done ? 'ended' : this.loading ? 'loading' : !state.started ? 'label'
+                : !chapter.main ? `chapter${state.index}` : this.notes[cue]?.shows ? `cue${cue}` : 'label';
             if (key === this.infoKey || this.pressed || this.focused) {
                 return;
             }
@@ -704,32 +658,32 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
                     nodes.push(create(null, 'button', 'aa-audio-skip', { type: 'button' }, texts.skip));
                     nodes[0].addEventListener('click', () => {
                         this.focused = false;
-                        this.ui.play.focus();
+                        ui.play.focus();
                         this.apply(step(this.state, 'skip'));
                     });
                 }
                 line('aa-audio-message aa-audio-opt', chapter.title ?? '');
             } else if (key !== 'label') {
-                nodes.push(...this.content(cue));
+                nodes.push(...this.content(this.notes[cue].li));
             } else if (this.main.label) {
                 line('aa-audio-label', this.main.label);
             }
-            const focused = this.ui.info.contains(document.activeElement);
-            this.ui.info.replaceChildren(...nodes);
+            const focused = ui.info.contains(document.activeElement);
+            ui.info.replaceChildren(...nodes);
             if (focused) {
-                this.ui.play.focus();
+                ui.play.focus();
             }
             this.shownAt = performance.now();
             this.fit();
         }
 
-        content(index) {
-            const li = this.notes[index].li.cloneNode(true);
-            li.querySelectorAll('[data-part]').forEach((b) => b.remove());
-            const nodes = [...li.childNodes].filter((n) => n.nodeType === 1 || n.textContent.trim());
+        content(li) {
+            const copy = li.cloneNode(true);
+            copy.querySelectorAll('[data-part]').forEach((b) => b.remove());
+            const nodes = [...copy.childNodes].filter((n) => n.nodeType === 1 || n.textContent.trim());
             if (nodes.some((n) => n.nodeType !== 1 || !n.matches('a, button'))) {
                 const text = create(null, 'span', 'aa-audio-text');
-                create(text, 'span').append(...li.childNodes);
+                create(text, 'span').append(...copy.childNodes);
                 return [text];
             }
             return nodes;
@@ -737,32 +691,23 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
 
         fit() {
             const items = [...this.ui.info.children];
-            items.forEach((item) => {
-                item.hidden = false;
+            const hide = (which) => items.forEach((item) => {
+                item.hidden = which(item);
             });
-            const top = items[0]?.offsetTop;
-            const wrapped = () => items.filter((item) => !item.hidden && item.offsetTop > top + 4);
-            if (wrapped().length) {
-                items.filter((item) => item.matches('.aa-audio-opt')).forEach((item) => {
-                    item.hidden = true;
-                });
+            const wrapped = (item) => item.offsetTop > items[0].offsetTop + 4;
+            hide(() => false);
+            if (items.some(wrapped)) {
+                hide((item) => item.matches('.aa-audio-opt'));
             }
-            wrapped().forEach((item) => {
-                item.hidden = true;
-            });
+            hide((item) => item.hidden || wrapped(item));
         }
 
         position() {
             const { audio, duration } = this;
-            if (!this.chapter.main || !duration || !navigator.mediaSession?.setPositionState) {
-                return;
-            }
-            try {
-                navigator.mediaSession.setPositionState({
+            if (this.chapter.main && duration) {
+                attempt(() => navigator.mediaSession.setPositionState({
                     duration, playbackRate: audio.playbackRate, position: Math.min(audio.currentTime, duration),
-                });
-            } catch {
-                // refused: no position shown
+                }));
             }
         }
 
@@ -773,34 +718,25 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
                 return;
             }
             const { chapter, main } = this;
-            sessionOwner = this;
-            this.sessionIndex = this.state.index;
             if (globalThis.MediaMetadata) {
                 const image = resolve(main.image, document.baseURI);
                 session.metadata = new MediaMetadata({
                     title: chapter.title ?? '', artist: chapter.label ?? '', album: document.title, artwork: image ? [{ src: image }] : [],
                 });
             }
-            const handle = (action, handler) => {
-                try {
-                    session.setActionHandler(action, handler);
-                } catch {
-                    // an action unknown to the browser
-                }
-            };
+            const handle = (action, handler) => attempt(() => session.setActionHandler(action, handler));
             const seeks = (handler) => (chapter.main ? handler : null);
+            // the parts are the tracks; a jingle is skipped as a whole
+            const tracks = (way) => seeks(this.parts.length > 1 ? () => this.seek(jump(this.parts, this.played, way)) : null);
             handle('play', () => this.play());
             handle('pause', () => this.audio.pause());
             handle('seekto', seeks((d) => this.seek(d.seekTime)));
             handle('seekbackward', seeks((d) => this.seek(this.played - (d.seekOffset || SKIP.back))));
             handle('seekforward', seeks((d) => this.seek(this.played + (d.seekOffset || SKIP.forward))));
-            handle('nexttrack', chapter.main ? null : () => this.apply(step(this.state, 'skip')));
+            handle('previoustrack', tracks(-1));
+            handle('nexttrack', chapter.main ? tracks(1) : () => this.apply(step(this.state, 'skip')));
             if (!chapter.main) {
-                try {
-                    session.setPositionState();   // not the main chapter's length
-                } catch {
-                    // no position state
-                }
+                attempt(() => session.setPositionState());   // not the main chapter's length
             }
         }
     });

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-    clock, clockAs, cueAt, cues, nearEnd, partAt, partsOf, playlist, resolve, segments, SKIP, spoken, start, step,
+    clock, clockAs, cueAt, cues, jump, nearEnd, partAt, partsOf, playlist, resolve, segments, SKIP, spoken, start, step,
 } from '../../javascript/aa-audio/aa-audio.js';
 
 const jingle = { src: '/a/jingle.mp3', title: 'Jingle' };
@@ -309,4 +309,14 @@ test('segments: the line split to scale, one piece without a duration or parts',
     assert.deepEqual(segments(partsOf(cues([{ at: 0, title: 'Only' }]), 200), 200), [[0, 1]]);
     // a start past the duration does not draw outside the line
     assert.deepEqual(segments(partsOf(cues([{ at: 0, title: 'A' }, { at: 300, title: 'B' }]), 200), 200), [[0, 1], [1, 0]]);
+});
+
+test('jump: previous and next track among parts', () => {
+    const parts = partsOf(cues([{ at: 0, title: 'A' }, { at: 95, title: 'B' }, { at: 165, title: 'C' }]), 530);
+    assert.equal(jump(parts, 100, 1), 165);
+    assert.equal(jump(parts, 100, -1), 95, 'back to the start of the part playing');
+    assert.equal(jump(parts, 97.9, -1), 0, 'within its first 3 s: the part before');
+    assert.equal(jump(parts, 98, -1), 95);
+    assert.equal(jump(parts, 1, -1), 0, 'nothing before the first part');
+    assert.equal(jump(parts, 200, 1), Infinity, 'after the last part: the end');
 });
