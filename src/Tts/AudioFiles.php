@@ -52,6 +52,12 @@ final class AudioFiles
         return $this->ownedName($address, $item_id, $field_id) !== null;
     }
 
+    /** whether files can be stored in the directory at all */
+    public function writable(): bool
+    {
+        return is_dir($this->dir) && is_writable($this->dir);
+    }
+
     public function exists(string $name): bool
     {
         $path = $this->path($name);

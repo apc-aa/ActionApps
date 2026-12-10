@@ -52,6 +52,12 @@ final class AudioFilesTest extends TestCase
         return array_values(array_diff(scandir($this->dir) ?: [], ['.', '..']));
     }
 
+    public function test_writable_directoryOrMissing(): void
+    {
+        $this->assertTrue($this->files->writable());
+        $this->assertFalse((new AudioFiles($this->root . '/missing', self::URL))->writable());
+    }
+
     public function test_name_isUniquePerItemAndField_andSafe(): void
     {
         $name = $this->files->name(self::ITEM, self::FIELD, self::FP);

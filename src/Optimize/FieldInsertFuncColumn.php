@@ -67,7 +67,7 @@ class FieldInsertFuncColumn extends AbstractOptimize
 
     /** the type of the live column when it cannot hold every value of the template's; null when it can, or
      *  without the table or the column - a new install creates them whole */
-    private static function narrow(): ?string
+    public static function narrow(): ?string
     {
         $type = DB_AA::select1('COLUMN_TYPE', 'SELECT COLUMN_TYPE FROM information_schema.COLUMNS', [['table_schema', (string) constant('DB_NAME')], ['table_name', self::TABLE], ['column_name', self::COLUMN]]);
         if ($type === false) {

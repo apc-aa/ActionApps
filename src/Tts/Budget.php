@@ -47,9 +47,8 @@ final class Budget
     /** characters the key has read since the start of the calendar month of $now */
     public function used(string $key_id, int $now): int
     {
-        $from = mktime(0, 0, 0, (int) date('n', $now), 1, (int) date('Y', $now));
         // the index type_selector_time
-        $rows = ($this->select)([['type', self::EVENT], ['selector', $key_id], ['time', $from, '>=']]);
+        $rows = ($this->select)([['type', self::EVENT], ['selector', $key_id], ['time', self::monthStart($now), '>=']]);
         return array_sum(array_map(static fn($params): int => (int) explode(':', (string) $params, 2)[0], $rows));
     }
 
@@ -70,7 +69,7 @@ final class Budget
     {
         $tail = ":$item_id:$field_id";
         // the count is summed and must stay whole; a voice name has no colon - one would shift the columns
-        $voice = substr((string) preg_replace('/[^A-Za-z0-9._-]/', '', $voice), 0, max(0, self::PARAMS_MAX - strlen("$chars::$tail")));
+        $voice = substr(self::loggedVoice($voice), 0, max(0, self::PARAMS_MAX - strlen("$chars::$tail")));
         ($this->write)(self::EVENT, $key_id, substr("$chars:$voice$tail", 0, self::PARAMS_MAX));
     }
 
@@ -84,6 +83,18 @@ final class Budget
             throw new \InvalidArgumentException("Unknown kind of a text to speech failure: $kind");
         }
         ($this->write)(self::EVENT_FAILED, $key_id, substr("$kind:$item_id:$field_id", 0, self::PARAMS_MAX));
+    }
+
+    /** the voice name as the log keeps it - without characters that would shift its columns */
+    public static function loggedVoice(string $voice): string
+    {
+        return (string) preg_replace('/[^A-Za-z0-9._-]/', '', $voice);
+    }
+
+    /** the first second of the calendar month of $now */
+    public static function monthStart(int $now): int
+    {
+        return mktime(0, 0, 0, (int) date('n', $now), 1, (int) date('Y', $now));
     }
 
     /** the first second of the next calendar month - when a field over its cap may read again */
