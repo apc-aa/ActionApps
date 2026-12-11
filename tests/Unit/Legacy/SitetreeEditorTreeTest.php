@@ -176,6 +176,26 @@ namespace Tests\Unit\Legacy {
             $this->assertSame([1, 2, 5, 7, 4], self::shown($tree, ['x' => 'clanek']));
         }
 
+        /** folding a branch is a view of the editor - the site prints the same spots */
+        public function test_the_site_ignores_collapsed_branches(): void
+        {
+            foreach ([[], [5], [3], [3, 5]] as $disabled) {
+                $open   = self::site();
+                $folded = self::site();
+                foreach ($disabled as $id) {
+                    $open->setFlag($id, AA_Module_Site::FLAG_DISABLE);
+                    $folded->setFlag($id, AA_Module_Site::FLAG_DISABLE);
+                }
+                foreach ([1, 3, 5, 6] as $id) {
+                    $folded->setFlag($id, AA_Module_Site::FLAG_COLLAPSE);
+                }
+
+                foreach (['clanek', 'rubrika', 'jine'] as $x) {
+                    $this->assertSame(self::shown($open, ['x' => $x]), self::shown($folded, ['x' => $x]), 'disabled ' . implode(',', $disabled) . ", x=$x");
+                }
+            }
+        }
+
         public function test_a_disabled_spot_greys_only_itself(): void
         {
             $tree = self::site();
