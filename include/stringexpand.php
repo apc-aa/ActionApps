@@ -41,6 +41,7 @@ use AA\IO\DB\DB_AA;
 use AA\Later\LaterInterface;
 use AA\Optimize\AddDurationLog;
 use AA\Optimize\CheckCkeditorUse;
+use AA\Security\HttpUser;
 use AA\Security\LoginThrottle;
 use AA\Util\ChangesMonitor;
 use AA\Util\Langs;
@@ -347,8 +348,13 @@ class AA_Stringexpand_User extends AA_Stringexpand {
         AA::Pagecache()->switchCacheNostore();
         // an anonymous visitor has no name ("nobody" is only the {user:id})
         $auth_user     = get_if($_SERVER['PHP_AUTH_USER'] ?? '', AuthGetUname(), $_SERVER['REMOTE_USER'] ?? '');
+        $unconfirmed   = HttpUser::unconfirmedName();   // when not empty (as get_if() takes it), it is the name used below
         switch ($field) {
-            case '':         return $auth_user;
+            case '':
+                if ($unconfirmed) {
+                    HttpUser::noteUnconfirmed();
+                }
+                return $auth_user;
             case 'password': return $_SERVER['PHP_AUTH_PW'] ?? '';
             case 'role' : // returns users permission to slice
             case 'permission' :
@@ -368,6 +374,9 @@ class AA_Stringexpand_User extends AA_Stringexpand {
             default:
                 $http_user = get_if($_SERVER['PHP_AUTH_USER'] ?? '', $_SERVER['REMOTE_USER'] ?? '');
                 $user_id   = $http_user ? (string) AA_Reader::name2Id($http_user) : AuthGetUid();   // '' when no reader has that name
+                if ($unconfirmed) {
+                    HttpUser::noteUnconfirmed($user_id !== '');
+                }
                 if ($field === 'id') {
                     return $user_id;
                 }

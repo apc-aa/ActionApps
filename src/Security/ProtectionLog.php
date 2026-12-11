@@ -20,10 +20,18 @@ final class ProtectionLog
 
     public static function write(Protection $protection, bool $allowed, string $param, string $page): void
     {
-        static $full = [];
         $event = $protection->event();
+        if (!is_null($event)) {
+            self::writeEvent($event, $allowed, $param, $page);
+        }
+    }
+
+    /** a row of the log type $event once a day per outcome, parameter and page, DAILY_MAX a day at most */
+    public static function writeEvent(string $event, bool $allowed, string $param, string $page): void
+    {
+        static $full = [];
         try {
-            if (is_null($event) || ($full[$event] ??= (DB_AA::count('log', [['type', $event], ['time', (int) strtotime('today'), '>=']]) >= self::DAILY_MAX))) {
+            if ($full[$event] ??= (DB_AA::count('log', [['type', $event], ['time', (int) strtotime('today'), '>=']]) >= self::DAILY_MAX)) {
                 return;
             }
         } catch (Throwable) {
