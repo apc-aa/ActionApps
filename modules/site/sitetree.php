@@ -1153,19 +1153,29 @@ class sitetree
     /** The eye of a spot: shows whether the site prints it, a click switches it with everything under it */
     private function eyeLink($spot_id, bool $hidden): string
     {
-        return $hidden
-            ? a_href(self::siteAdminPageUrl($spot_id, ['akce' => 'e']), GetAAImage('ico-disabled.svg', safe(_m('Hidden on the site with everything under it. Click to show it.')), 16, 16), ['class' => 'eye'])
-            : a_href($this->hideUrl($spot_id), GetAAImage('ico-oko.svg', safe(_m('Shown on the site. Click to hide it with everything under it.')), 16, 16), ['class' => 'eye']);
+        if ($hidden) {
+            return a_href(self::siteAdminPageUrl($spot_id, ['akce' => 'e']), GetAAImage('ico-disabled.svg', safe(_m('Hidden on the site with everything under it. Click to show it.')), 16, 16), ['class' => 'eye']);
+        }
+        return self::actionLink($spot_id, 'h', GetAAImage('ico-oko.svg', safe(_m('Shown on the site. Click to hide it with everything under it.')), 16, 16), 'eye', $this->hideQuestion($spot_id));
     }
 
-    /** The address that hides the spot - asks first when other spots leave the site with it */
-    public function hideUrl($spot_id): string
+    /** What to ask before the spot is hidden: null when no other spot leaves the site with it */
+    public function hideQuestion($spot_id): ?string
     {
-        $url = self::siteAdminPageUrl($spot_id, ['akce' => 'h']);
-        if (!($under = $this->countUnder($spot_id))) {
-            return $url;
+        $under = $this->countUnder($spot_id);
+        return $under ? _m('Hide this spot on the site with everything under it (spots: %1)?', [$under]) : null;
+    }
+
+    /** A link that runs $action on the spot, after the user confirms $confirm when given. The address
+     *  to confirm is no href: a link opened in a new tab runs no onclick, and a javascript: address would
+     *  be decoded once more by the browser before it runs (the address holds PHP_SELF). */
+    private static function actionLink($spot_id, string $action, string $label, string $class, ?string $confirm = null): string
+    {
+        $url = self::siteAdminPageUrl($spot_id, ['akce' => $action]);
+        if ($confirm === null) {
+            return a_href($url, $label, ['class' => $class]);
         }
-        return "javascript:GoIfConfirmed('" . escape4js($url) . "', '" . escape4js(_m('Hide this spot on the site with everything under it (spots: %1)?', [$under])) . "')";
+        return a_href('#', $label, ['class' => $class, 'data-url' => $url, 'onclick' => "if (confirm('" . escape4js($confirm) . "')) { location.href = this.dataset.url; } return false;"]);
     }
 
     public function getCurrentSpotId(): string
@@ -1178,11 +1188,11 @@ class sitetree
         return get_url($_SERVER['PHP_SELF'], ['spot_id' => $spot_id] + $add, true);
     }
 
-    public static function siteActionLink($spot_id, $action, $text, $img, $link = null, $add = []): string
+    /** A button of the tree toolbar; $confirm = the question to ask before the action runs */
+    public static function siteActionLink($spot_id, $action, $text, $img, ?string $confirm = null): string
     {
-        $link ??= self::siteAdminPageUrl($spot_id, ['akce' => $action]);
         // the icons of the eye are shared with the rest of the admin, the others are the module's own
         $image  = $img ? (str_ends_with($img, '.svg') ? GetAAImage($img, '', 16, 16) : GetModuleImage('site', $img, '', 16, 16)) . ' ' : '';
-        return a_href($link, "$image$text", $add + ['class' => 'aa-button']);
+        return self::actionLink($spot_id, $action, "$image$text", 'aa-button', $confirm);
     }
 }

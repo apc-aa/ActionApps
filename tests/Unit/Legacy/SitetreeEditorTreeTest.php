@@ -357,11 +357,18 @@ namespace Tests\Unit\Legacy {
             $tree = self::site();
 
             $this->assertSame([0, 0, 3, 0, 1, 0, 0], array_map($tree->countUnder(...), [1, 2, 3, 4, 5, 6, 7]));
-            $this->assertStringStartsWith('javascript:GoIfConfirmed(', $tree->hideUrl(3));
-            $this->assertStringContainsString('(spots: 3)', $tree->hideUrl(3));
-            $this->assertStringContainsString('(spots: 1)', $tree->hideUrl(5));
-            $this->assertStringStartsNotWith('javascript:', $tree->hideUrl(2));
-            $this->assertStringContainsString('akce=h', $tree->hideUrl(2));
+            $this->assertSame('Hide this spot on the site with everything under it (spots: 3)?', $tree->hideQuestion(3));
+            $this->assertStringContainsString('(spots: 1)', $tree->hideQuestion(5));
+            $this->assertNull($tree->hideQuestion(2));
+
+            // an action that asks has no address to open: a new tab would skip the question, a
+            // javascript: address would run what the browser decodes from it
+            $html = self::render($tree);
+            $this->assertStringNotContainsString('javascript:', $html);
+            $this->assertMatchesRegularExpression('~title="spot ID: 3"><a href="#" [^>]*class="eye" [^>]*data-url="/[^"]*akce=h[^"]*" [^>]*onclick="if \(confirm\(&apos;Hide this spot[^"]*\)\) \{ location\.href = this\.dataset\.url; \} return false;"~', $html);
+            $this->assertMatchesRegularExpression('~title="spot ID: 2"><a href="/[^"]*akce=h[^"]*" +class="eye">~', $html);
+            $this->assertStringContainsString('href="#"', sitetree::siteActionLink(3, 'r', 'Delete', '', 'Sure?'));
+            $this->assertStringNotContainsString('href="#"', sitetree::siteActionLink(3, 'u', 'Up', ''));
         }
     }
 }

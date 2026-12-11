@@ -193,18 +193,19 @@ echo '<div class="aa-site-codemanager">
           <td>' . sitetree::siteActionLink($current_spot_id, 'a', _m("Move&nbsp;right"), 'right.gif') . '</td>
         </tr>
         <tr>
-          <td>' . sitetree::siteActionLink($current_spot_id, 'r', _m("Delete"), 'delete.gif', 'javascript:GoIfConfirmed(\'' . escape4js(sitetree::siteAdminPageUrl($current_spot_id, ['akce' => 'r'])) . '\', \'' . escape4js(_m("Are you sure you want to delete the spot?")) . '\')') . '</td>
+          <td>' . sitetree::siteActionLink($current_spot_id, 'r', _m("Delete"), 'delete.gif', _m("Are you sure you want to delete the spot?")) . '</td>
           <td>'
           . ($tree->isHidden($current_spot_id)
               ? sitetree::siteActionLink($current_spot_id, 'e', _m("Show"), 'ico-oko.svg')
-              : sitetree::siteActionLink($current_spot_id, 'h', _m("Hide"), 'ico-disabled.svg', $tree->hideUrl($current_spot_id)))
+              : sitetree::siteActionLink($current_spot_id, 'h', _m("Hide"), 'ico-disabled.svg', $tree->hideQuestion($current_spot_id)))
               . '</td>
         </tr>
       </table>
       ';
 
 // the spots with some code - the tree marks the others: they print nothing themselves
-$with_code = DB_AA::select(['spot_id' => 1], 'SELECT `spot_id` FROM `site_spot`', [['site_id', $module_id, 'l'], ['content', '', 'FILLED']]);
+// (not FILLED: code that begins with a new line sorts below '' and would count as empty)
+$with_code = DB_AA::select(['spot_id' => 1], 'SELECT `spot_id` FROM `site_spot`', [['site_id', $module_id, 'l'], ['content', '[^[:space:]]', 'REGEXP']]);
 
 // callback functions
 $functions = [
