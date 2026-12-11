@@ -968,6 +968,9 @@ class sitetree
         // last choice in the list is special
         $last  = ($choices_index == $choices_count - 1);    // just shortcut variable
         $class = $last ? 'lastchoice' : 'choice';
+        if ($this->isFlag($spot_id, AA_Module_Site::FLAG_DISABLE)) {
+            $class .= ' aa-spot-off';   // walkTree() skips a disabled option with its whole branch - all of it inside this <div>
+        }
 
         if ($this->isLeaf($spot_id)) {
             $colaps = GetModuleImage('site', $last ? 'l.gif' : 't.gif', '', 21, 13);
@@ -1050,8 +1053,9 @@ class sitetree
 
     public function printSpotHtml($spot_id, $spot_name, $selected, $disabled): void
     {
-        // get class for this spot div
-        $class = ($selected) ? ' class="selected"' : '';
+        // a disabled spot greys only itself - its options follow in <div>s of their own and the site shows them
+        $classes = trim(($selected ? 'selected' : '') . ($disabled ? ' aa-spot-off' : ''));
+        $class   = $classes ? " class=\"$classes\"" : '';
 
         // get actions (eye for disable/enable, at this moment
         $action = $disabled

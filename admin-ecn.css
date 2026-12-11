@@ -1388,6 +1388,13 @@ h1:has(+.aa-site-codemanager) {
     padding: 2px 0 8px 28px;
     color: #584011;
 }
+/* not shown on the site */
+#sitetree.aa-spot-off, #sitetree .aa-spot-off {
+    opacity: .45;
+}
+#sitetree.aa-spot-off .aa-spot-off, #sitetree .aa-spot-off .aa-spot-off {
+    opacity: 1;
+}
 #sitetree a.spot:hover {
     background-color: #ffffff;
     color: #007ed7;

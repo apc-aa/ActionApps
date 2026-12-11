@@ -163,11 +163,17 @@ $apage->addRequire('aa-code@1');
 $apage->addRequire('aa-jslib');   // {htmltoggle in helpbox}
 $apage->addRequire(get_aa_url('javascript/js_lib.min.js', ['v' => AA_JS_VERSION], false));
 
+// site.php shows nothing of a deleted site, so its whole tree is greyed
+$site_off = (bool) $module->deleted();
+if ($site_off) {
+    $Msg .= MsgErr(_m('This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings.'));
+}
+
 $apage->setForm();
 $apage->printHead($err, $Msg);
 
 echo '<div class="aa-site-codemanager">
-        <div id="sitetree" class="aa-site-tree">
+        <div id="sitetree" class="aa-site-tree' . ($site_off ? ' aa-spot-off' : '') . '">
       <table class="aa-w-full">
         <tr>
           <td>' . sitetree::siteActionLink($current_spot_id, 's', _m("Add&nbsp;spot"), 'add_spot.gif') . '</td>
