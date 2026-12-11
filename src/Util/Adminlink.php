@@ -87,7 +87,7 @@ class Adminlink
         // a slice id is not a site, and has no tree
         $spot_safe = safe($spot_id);   // the label keeps its <s>/<b> markup, so the value is escaped instead
         if (($module = AA_Module_Site::getOwnModule($module_id)) && ($tree = $module->getTree())) {
-            $spot_code = ($tree->get('flag', $spot_id) & AA_Module_Site::FLAG_DISABLE) ? "<s>$spot_safe</s>" : "<b>$spot_safe</b>";
+            $spot_code = ($tree->isHidden($spot_id) || $tree->isTextOff($spot_id)) ? "<s>$spot_safe</s>" : "<b>$spot_safe</b>";
         } else {
             $spot_code = "??? $spot_safe";
         }

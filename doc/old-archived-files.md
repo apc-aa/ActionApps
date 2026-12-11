@@ -1,5 +1,9 @@
 ### List of removed, no longer maintained files in ActionApps
 
+/modules/site/images/**enabled.gif**, /modules/site/images/**disabled.gif**  
+The open and the crossed eye of the spot tree of the site editor (modules/site/index.php).  
+_Replaced by images/ico-oko.svg and images/ico-disabled.svg, which the tree and its Hide/Show button use now. Removed 2026-12-11 - honzam_
+
 /tests/Unit/Legacy/**SliceSettingsFormTest.php** - with AA_Slice::saveViewNodirect() and ViewDirect::sliceForbids()  
 "Views only inside pages" of a slice: stored with the slice settings, switched by a button on the list of views, kept out of the form of the slice settings.  
 _The setting is per view (a switch in each row of the list of views, or for marked views at once) and per site (settings of the site); a slice setting stored before is not read. That the slice settings form does not store it is in tests/Unit/Legacy/ObjectFormOwnerTest.php. Removed 2026-11-27 - honzam_

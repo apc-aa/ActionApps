@@ -1390,10 +1390,37 @@ h1:has(+.aa-site-codemanager) {
 }
 /* not shown on the site */
 #sitetree.aa-spot-off, #sitetree .aa-spot-off {
-    opacity: .45;
+    opacity: .6;
 }
 #sitetree.aa-spot-off .aa-spot-off, #sitetree .aa-spot-off .aa-spot-off {
     opacity: 1;
+}
+/* prints nothing itself */
+#sitetree a.spot.aa-spot-silent {
+    border: 1px dashed var(--clr-text-accent);
+}
+#sitetree div.selected a.spot.aa-spot-silent {
+    border-color: #fff;
+}
+#sitetree .aa-site-legend {
+    margin: 12px 0 0;
+    font-size: var(--sz-xs);
+    color: var(--clr-text-accent);
+}
+#sitetree .aa-site-legend img {
+    vertical-align: middle;
+}
+#sitetree .aa-site-legend span {
+    display: inline-block;
+    width: 2em;
+    height: .9em;
+    margin-right: .5em;
+    border: 1px dashed var(--clr-text-accent);
+    vertical-align: middle;
+}
+.aa-site-code form:has(input[name="text_off"]:checked) aa-code :is(.cm-editor, textarea) {
+    border: 1px dashed var(--clr-text-accent);
+    background: #f1efe8;
 }
 #sitetree a.spot:hover {
     background-color: #ffffff;
@@ -1415,6 +1442,14 @@ h1:has(+.aa-site-codemanager) {
     padding: 0;
     float: right;
     border: none;
+}
+#sitetree a.eye img {
+    float: none;
+    margin: 0;
+    display: block;
+}
+#sitetree div.conditions a.eye {
+    margin: 0 -5px 0 6px;
 }
 .aa-site-code {
     flex: 1;

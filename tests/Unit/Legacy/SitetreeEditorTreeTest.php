@@ -3,8 +3,9 @@
 declare(strict_types=1);
 
 /**
- * The spot tree of the site editor (modules/site/index.php): walkTree() in 'collapsed' mode with the
- * print callbacks of sitetree - what the tree shows of the spots the site itself skips.
+ * The two switches of a spot - hidden with everything under it (the eye), its own code not printed (the
+ * check box) - on the site (walkTree() 'cond') and in the spot tree of the site editor
+ * (modules/site/index.php: walkTree() 'collapsed' with the print callbacks of sitetree).
  */
 
 namespace {
@@ -83,13 +84,15 @@ namespace Tests\Unit\Legacy {
             return $tree;
         }
 
-        /** the tree as modules/site/index.php prints it */
-        private static function render(sitetree $tree): string
+        /** the tree as modules/site/index.php prints it; $no_code = the spots without any code */
+        private static function render(sitetree $tree, array $no_code = []): string
         {
             $state = [];
             ob_start();
             $tree->walkTree($state, 1, [
-                'spot'          => [$tree, 'printSpotName_Start'],
+                'spot'          => function ($spot_id, $depth, $option) use ($tree, $no_code): void {
+                    $tree->printSpotName_Start($spot_id, $depth, $option, in_array((int) $spot_id, $no_code, true));
+                },
                 'before_choice' => [$tree, 'printChoice_Start'],
                 'after_choice'  => [$tree, 'printChoice_End'],
             ], 'collapsed');
@@ -179,36 +182,186 @@ namespace Tests\Unit\Legacy {
         /** folding a branch is a view of the editor - the site prints the same spots */
         public function test_the_site_ignores_collapsed_branches(): void
         {
-            foreach ([[], [5], [3], [3, 5]] as $disabled) {
+            $off = AA_Module_Site::FLAG_DISABLE;
+            foreach ([[], [5 => $off], [3 => $off], [3 => $off, 5 => $off], [3 => AA_Module_Site::FLAG_HIDE], [5 => AA_Module_Site::FLAG_NO_TEXT]] as $flags) {
                 $open   = self::site();
                 $folded = self::site();
-                foreach ($disabled as $id) {
-                    $open->setFlag($id, AA_Module_Site::FLAG_DISABLE);
-                    $folded->setFlag($id, AA_Module_Site::FLAG_DISABLE);
+                foreach ($flags as $id => $flag) {
+                    $open->setFlag($id, $flag);
+                    $folded->setFlag($id, $flag);
                 }
                 foreach ([1, 3, 5, 6] as $id) {
                     $folded->setFlag($id, AA_Module_Site::FLAG_COLLAPSE);
                 }
 
                 foreach (['clanek', 'rubrika', 'jine'] as $x) {
-                    $this->assertSame(self::shown($open, ['x' => $x]), self::shown($folded, ['x' => $x]), 'disabled ' . implode(',', $disabled) . ", x=$x");
+                    $this->assertSame(self::shown($open, ['x' => $x]), self::shown($folded, ['x' => $x]), json_encode($flags) . ", x=$x");
                 }
             }
         }
 
-        public function test_a_disabled_spot_greys_only_itself(): void
+        /** a spot which only does not print its code is not greyed - the site shows what is under it */
+        public function test_a_spot_with_its_code_off_gets_a_dashed_frame_and_no_grey(): void
         {
             $tree = self::site();
             $tree->setFlag(3, AA_Module_Site::FLAG_DISABLE);
-            $tree->setFlag(4, AA_Module_Site::FLAG_DISABLE);
-            $tree->setCurrentId(4);
 
             $html = self::render($tree);
 
-            $this->assertSame('<div class="aa-spot-off" title="spot ID: 3">', self::spotDiv($html, 3));
-            $this->assertSame('<div class="selected aa-spot-off" title="spot ID: 4">', self::spotDiv($html, 4));
-            $this->assertStringStartsWith("\n<div class=\"choice\">", self::optionBlock($html, 5));
-            $this->assertStringStartsWith("\n<div class=\"lastchoice\">", self::optionBlock($html, 6));
+            $this->assertStringNotContainsString('aa-spot-off', $html);
+            $this->assertSame(1, substr_count($html, 'aa-spot-silent'));
+            $this->assertMatchesRegularExpression('~title="spot ID: 3">.*?<a [^>]*class="spot aa-spot-silent">content</a>~', $html);
+        }
+
+        public function test_a_spot_without_code_gets_the_dashed_frame_too(): void
+        {
+            $html = self::render(self::site(), [1, 5]);
+
+            $this->assertSame(2, substr_count($html, 'aa-spot-silent'));
+            $this->assertMatchesRegularExpression('~<a [^>]*class="spot aa-spot-silent">start</a>~', $html);
+            $this->assertMatchesRegularExpression('~<a [^>]*class="spot aa-spot-silent">article</a>~', $html);
+        }
+
+        public function test_the_site_skips_a_hidden_spot_with_its_options(): void
+        {
+            $tree = self::site();
+            $tree->setHidden(3, true);
+
+            $this->assertSame([1, 2, 4], self::shown($tree, ['x' => 'clanek']));
+            $this->assertSame([1, 2, 4], self::shown($tree, ['x' => 'rubrika']));
+
+            $tree->setHidden(3, false);
+            $this->assertSame([1, 2, 3, 5, 7, 4], self::shown($tree, ['x' => 'clanek']));
+        }
+
+        /** the start is a spot as any other: the next spots of its sequence stay */
+        public function test_a_hidden_start_takes_its_options_not_the_spots_next_to_it(): void
+        {
+            $tree = self::site();
+            $tree->setHidden(1, true);
+            $this->assertSame([2, 3, 5, 7, 4], self::shown($tree, ['x' => 'clanek']));
+
+            // a site of the start and its options only prints nothing
+            $pages = unserialize(self::TEMPLATE, ['allowed_classes' => ['sitetree', 'spot']]);
+            $pages->addVariable(1, 'x');
+            $pages->addChoice(1, 'page');
+            $pages->set('conditions', 2, null);
+            $pages->addInSequence(2, 'page footer');
+            $this->assertSame([1, 2, 3], self::shown($pages, ['x' => 'a']));
+            $pages->setHidden(1, true);
+            $this->assertSame([], self::shown($pages, ['x' => 'a']));
+        }
+
+        /** the code of the option itself is off, the rest of its sequence prints */
+        public function test_the_site_skips_only_the_code_of_an_option_with_its_code_off(): void
+        {
+            $tree = self::site();
+            $tree->setTextOff(5, true);
+
+            $this->assertSame([1, 2, 3, 7, 4], self::shown($tree, ['x' => 'clanek']));
+            $this->assertSame([1, 2, 3, 6, 4], self::shown($tree, ['x' => 'rubrika']));
+        }
+
+        /** stored trees are read as before: the one old flag hides an option and switches the code of
+         *  any other spot off; the other state of each has a flag of its own */
+        public function test_each_switch_uses_the_flag_of_the_kind_of_spot(): void
+        {
+            $tree = self::site();
+            $tree->setFlag(5, AA_Module_Site::FLAG_DISABLE);
+            $tree->setFlag(4, AA_Module_Site::FLAG_DISABLE);
+            $this->assertSame([true, false], [$tree->isHidden(5), $tree->isTextOff(5)]);
+            $this->assertSame([false, true], [$tree->isHidden(4), $tree->isTextOff(4)]);
+
+            $tree = self::site();
+            $tree->setHidden(5, true);
+            $tree->setTextOff(4, true);
+            $tree->setHidden(3, true);
+            $tree->setTextOff(6, true);
+            $this->assertSame(AA_Module_Site::FLAG_DISABLE, $tree->get('flag', 5));
+            $this->assertSame(AA_Module_Site::FLAG_DISABLE, $tree->get('flag', 4));
+            $this->assertSame(AA_Module_Site::FLAG_HIDE, $tree->get('flag', 3));
+            $this->assertSame(AA_Module_Site::FLAG_NO_TEXT, $tree->get('flag', 6));
+
+            $tree->setTextOff(3, true);                     // both switches of one spot
+            $this->assertSame([true, true], [$tree->isHidden(3), $tree->isTextOff(3)]);
+            $tree->setHidden(3, false);
+            $this->assertSame([false, true], [$tree->isHidden(3), $tree->isTextOff(3)]);
+        }
+
+        public function test_a_flag_of_the_other_kind_of_spot_does_nothing(): void
+        {
+            $tree = self::site();
+            $tree->setFlag(3, AA_Module_Site::FLAG_NO_TEXT);
+            $tree->setFlag(5, AA_Module_Site::FLAG_HIDE);
+
+            $this->assertSame([1, 2, 3, 5, 7, 4], self::shown($tree, ['x' => 'clanek']));
+            $this->assertSame([false, false, false, false], [$tree->isHidden(3), $tree->isTextOff(3), $tree->isHidden(5), $tree->isTextOff(5)]);
+            $this->assertStringNotContainsString('aa-spot-', self::render($tree));
+        }
+
+        /** the lists of choices say what is an option - the site walks by them; the stored parent may be stale */
+        public function test_an_option_is_known_by_the_choices_not_by_its_parent(): void
+        {
+            $tree = self::site();
+            $tree->set('parent', 5, 1);
+            $tree->setFlag(5, AA_Module_Site::FLAG_DISABLE);
+
+            $this->assertTrue($tree->inChoices(5));
+            $this->assertFalse($tree->inChoices(7));
+            $this->assertFalse($tree->inChoices(1));
+            $this->assertTrue($tree->isHidden(5));
+            $this->assertFalse($tree->isTextOff(5));
+            $this->assertSame([1, 2, 3, 4], self::shown($tree, ['x' => 'clanek']));
+        }
+
+        public function test_a_hidden_spot_greys_itself_and_its_options(): void
+        {
+            $tree = self::site();
+            $tree->setHidden(3, true);
+            $tree->setCurrentId(3);
+
+            $html = self::render($tree);
+
+            $this->assertSame('<div class="selected aa-spot-off" title="spot ID: 3">', self::spotDiv($html, 3));
+            $this->assertStringStartsWith("\n<div class=\"choice aa-spot-off\">", self::optionBlock($html, 5));
+            $this->assertStringStartsWith("\n<div class=\"lastchoice aa-spot-off\">", self::optionBlock($html, 6));
+            $this->assertSame('<div title="spot ID: 2">', self::spotDiv($html, 2));
+            $this->assertSame('<div title="spot ID: 4">', self::spotDiv($html, 4));
+            $this->assertStringNotContainsString('aa-spot-silent', $html);
+        }
+
+        /** the row of an option is the option itself - one eye, on its bar of conditions, for the whole of it */
+        public function test_the_eye_of_an_option_is_on_its_conditions_every_other_spot_has_it_in_its_row(): void
+        {
+            $tree = self::site();
+            $tree->setHidden(6, true);
+
+            $html = self::render($tree);
+
+            foreach ([1, 2, 3, 4, 7] as $id) {
+                $this->assertMatchesRegularExpression('~title="spot ID: ' . $id . '"><a [^>]*class="eye"~', $html, "spot $id");
+            }
+            foreach ([5, 6] as $id) {
+                $this->assertMatchesRegularExpression('~title="spot ID: ' . $id . '"><a [^>]*class="spot"~', $html, "option $id");
+                $this->assertMatchesRegularExpression('~^\n<div class="[^"]*">.*?\n  <div class="conditions"><a [^>]*class="eye"~s', self::optionBlock($html, $id), "option $id");
+            }
+            $this->assertSame(7, substr_count($html, 'class="eye"'));
+            // the shown ones offer to hide, the hidden one to show
+            $this->assertSame(6, substr_count($html, 'ico-oko.svg'));
+            $this->assertSame(1, substr_count($html, 'ico-disabled.svg'));
+            $this->assertMatchesRegularExpression('~<a href="[^"]*spot_id=6[^"]*akce=e[^"]*" [^>]*class="eye"><img [^>]*ico-disabled\.svg~', $html);
+        }
+
+        public function test_hiding_asks_first_when_other_spots_go_with_it(): void
+        {
+            $tree = self::site();
+
+            $this->assertSame([0, 0, 3, 0, 1, 0, 0], array_map($tree->countUnder(...), [1, 2, 3, 4, 5, 6, 7]));
+            $this->assertStringStartsWith('javascript:GoIfConfirmed(', $tree->hideUrl(3));
+            $this->assertStringContainsString('(spots: 3)', $tree->hideUrl(3));
+            $this->assertStringContainsString('(spots: 1)', $tree->hideUrl(5));
+            $this->assertStringStartsNotWith('javascript:', $tree->hideUrl(2));
+            $this->assertStringContainsString('akce=h', $tree->hideUrl(2));
         }
     }
 }

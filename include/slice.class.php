@@ -1341,10 +1341,15 @@ class AA_Module_Site extends AA_Module
     protected const SETTING_CLASS = 'AA_Modulesettings_Site';
     protected const SETTING_TABLE = 'site';
 
-    public const FLAG_DISABLE    = 1;   // deactivated spot
+    /** The one switch a spot had before it got two: an option is hidden with its whole branch, any other
+     *  spot only does not print its code. Stored trees keep that meaning; the other state of each kind of
+     *  spot has a flag of its own (FLAG_HIDE, FLAG_NO_TEXT). Read them through sitetree::isHidden()/isTextOff(). */
+    public const FLAG_DISABLE    = 1;
     private const FLAG_JUST_TEXT = 2;   // not used - planed for site speedup
     // (= flag means "don't stringexpand text)"
     public const FLAG_COLLAPSE = 4;   // (visualy) Collapsed spot
+    public const FLAG_HIDE     = 8;   // a spot which is not an option: hidden with the options under it
+    public const FLAG_NO_TEXT  = 16;  // an option: its own code is not printed
 
     /** token of the spot form of the editor (modules/site/index.php) */
     public const SPOT_TOKEN = 'aa-site-spot';
@@ -1662,8 +1667,10 @@ class AA_Module_Site extends AA_Module
         echo "<br><form method='post' name=fs action=\"" . safe($_SERVER['PHP_SELF']) . "\">";
         echo $tree->getCurrentSpotId();
         echo FormToken::field(self::SPOT_TOKEN);
+        echo '<input type="hidden" name="text_off" value="0">';   // an unchecked box sends nothing - this says "not checked"
         FrmTabCaption('Edit spot', $form_buttons, true);   // buttons also on top, sticky (itemedit pattern)
         FrmInputText('name', _m("Spot name"), $tree->get('name', $spot_id), 50, 50, true, false, false);
+        FrmInputChBox('text_off', _m('Do&nbsp;not&nbsp;print this&nbsp;code'), $tree->isTextOff($spot_id), false, 'value="1"', 1, false, _m('Hides this text on the site. Inserting it by {sitespot:%1} still works.', [$spot_id]));
         FrmTextarea('content', '', $spot_data['content'], 50, 80, false, AA_View::getViewJumpLinks($spot_data['content']), "", true, code: true);
         FrmTabEnd($form_buttons);
         echo "</form>";
