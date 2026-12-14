@@ -1168,7 +1168,7 @@ class AA_Fields implements IteratorAggregate, Countable
         }
         $this->stored_protected = [];
         if (is_long_id($fields_slice = AA_Slice::getModuleProperty($this->master_id, 'fieldslice'))) {
-            $record = AA::Pagecache()->cacheDb(['AA_Fields', 'fieldSliceRecord'], [$fields_slice, $this->master_id], new CacheStr2find($fields_slice));
+            $record = AA::Pagecache()->cacheDb(['AA_Fields', 'fieldSliceRecord'], [$fields_slice, $this->master_id, aa_version('build')], new CacheStr2find($fields_slice));
             // left as stored: of thousands of fields a page asks for a few
             $this->fields           = array_merge($this->fields, $record['fields']);
             $this->stored_protected = $record['protected'];
@@ -1212,11 +1212,13 @@ class AA_Fields implements IteratorAggregate, Countable
     /**
      * What load() keeps in the page cache of the fields a field slice defines: each as AA_Field_Slicedef::stored()
      * and their protected ids, counted here once - a search asks them before every condition.
-     * Its name is in the key of that cache: rename it when the record changes its form - while a server is
-     * being updated, the old code and the new run side by side and would read each other's record.
+     * @param string $build only a part of the cache key: a build of AA reads just the records it stored - the
+     *                      protected ids are then by its own rules, and while a server is being updated, the old
+     *                      code and the new do not read each other's. A source checkout has no build: there a
+     *                      change of the record's form renames the function, whose name is in the key too.
      * @return array{fields: array<string, array>, protected: array<string, true>}
      */
-    public static function fieldSliceRecord($fields_slice, $actual_slice): array
+    public static function fieldSliceRecord($fields_slice, $actual_slice, string $build = ''): array
     {
         $fields = [];
         $set = new AA_Set($fields_slice);

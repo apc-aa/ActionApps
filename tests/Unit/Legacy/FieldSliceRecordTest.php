@@ -25,7 +25,7 @@ namespace {
         'DB_USER'         => 'aa',
         'DB_PASSWORD'     => '',
         'CACHE_TTL'       => 600,
-        'DEFAULT_LANG_INCLUDE' => 'en_news_lang.php',   // a field asked why it is not trimmed answers in a language
+        'DEFAULT_LANG_INCLUDE' => 'en-utf8_news_lang.php',   // a field asked why it is not trimmed answers in a language
     ] as $k => $v) {
         if (!defined($k)) {
             define($k, $v);
