@@ -105,7 +105,7 @@ function AA_PostForm(url, fields) {
 if (!window.AA_ManagerRowActionsOn) {
     window.AA_ManagerRowActionsOn = true;
     document.addEventListener('click', e => {
-        const btn = e.target.closest('button[data-aa-akce]');
+        const btn = e.target.closest('button[data-aa-akce], button[data-aa-switch]');
         if (!btn || e.defaultPrevented) {
             return;
         }
@@ -113,7 +113,9 @@ if (!window.AA_ManagerRowActionsOn) {
         if (d.aaConfirm && !confirm(d.aaConfirm)) {
             return;
         }
-        AA_PostForm(d.aaUrl, {akce: d.aaAkce, [`chb[x${d.aaChb ?? ''}]`]: '', token: d.aaToken ?? ''});
+        // a switch works on the whole listing (Manager::performActions()), an action on the row
+        const what = d.aaSwitch ? {[d.aaSwitch]: 1} : {akce: d.aaAkce, [`chb[x${d.aaChb ?? ''}]`]: ''};
+        AA_PostForm(d.aaUrl, {...what, token: d.aaToken ?? ''});
     });
     /* A switch of a row (a checkbox with data-aa-akce-on/-off) runs the action of its new state at once.
      * The page comes back scrolled where it was, as after a submit (addScrollKeeper()), with the focus

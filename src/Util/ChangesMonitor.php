@@ -132,16 +132,35 @@ class ChangesMonitor
         return true;
     }
 
-    // array of unpacked ids
-    public static function deleteChanges($resources_long_ids): bool
+    /** resources of one read and changes of one DELETE - a longer id list makes the statement slow to parse */
+    private const DELETE_CHUNK = 500;
+
+    /** Deletes the changes of the resources with the values they recorded, in chunks: an item may have
+     *  hundreds of changes and a slice a million items.
+     * @param string[] $resources_long_ids
+     * @param string[] $types  'h' history, 'p' proposals
+     * @param int|null $before unixtime - only the changes made before it; null - all of them
+     * @return int changes deleted
+     */
+    public static function deleteChanges(array $resources_long_ids, array $types = ['h', 'p'], ?int $before = null): int
     {
-        // it is quicker to split it into two deletes because of index type_resource_time
-        $changes_ids = DB_AA::select('id', 'SELECT id FROM `change`', [['type', 'h'], ['resource_id', $resources_long_ids]]);
-        $changes_ids = array_merge($changes_ids, DB_AA::select('id', 'SELECT id FROM `change`', [['type', 'p'], ['resource_id', $resources_long_ids]]));
-        DB_AA::delete_low_priority('change_record', [['change_id', $changes_ids]]);
-        DB_AA::delete_low_priority('change', [['type', 'h'], ['resource_id', $resources_long_ids]]);
-        DB_AA::delete_low_priority('change', [['type', 'p'], ['resource_id', $resources_long_ids]]);
-        return true;
+        $deleted = 0;
+        foreach (array_chunk($resources_long_ids, self::DELETE_CHUNK) as $resources) {
+            foreach ($types as $type) {   // a type at a time: the index is type, resource_id, time
+                $changes = DB_AA::select(['id' => 'time'], 'SELECT `id`, `time` FROM `change`', [['type', $type], ['resource_id', $resources]]);
+                if ($before !== null) {
+                    // in PHP: the column holds seconds in old rows and nanoseconds in new ones
+                    $changes = array_filter($changes, static fn($time): bool => self::toTimestamp((int) $time) < $before);
+                }
+                foreach (array_chunk(array_map('strval', array_keys($changes)), self::DELETE_CHUNK) as $ids) {
+                    // the values first: a delete that dies in between leaves changes the next one finds again
+                    DB_AA::delete_low_priority('change_record', [['change_id', $ids]]);
+                    DB_AA::delete_low_priority('change', [['id', $ids]]);
+                    $deleted += count($ids);
+                }
+            }
+        }
+        return $deleted;
     }
 
     /** deleteProposal
