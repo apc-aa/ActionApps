@@ -24,11 +24,13 @@ namespace {
 
 namespace Tests\Unit\Later {
 
+    use AA\Later\BatchBudget;
     use AA\Later\HistoryPrune;
     use AA\Util\ChangesMonitor;
     use PHPUnit\Framework\Attributes\DataProvider;
     use PHPUnit\Framework\TestCase;
     use Tests\Unit\Central\Package\Fixtures\TableDb;
+    use Tests\Unit\Later\Fixtures\HistoryTables;
     use Tests\Unit\Legacy\Fixtures\FakeSlice;
 
     /**
@@ -39,8 +41,9 @@ namespace Tests\Unit\Later {
     {
         private const SLICE = '5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a';
         private const OTHER = '6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b6b';
-        /** 2026-01-01 */
-        private const NOW   = 1_767_225_600;
+        private const DAY   = 86400;
+
+        private FakeSlice $slice;
 
         public static function setUpBeforeClass(): void
         {
@@ -48,44 +51,55 @@ namespace Tests\Unit\Later {
             require_once __DIR__ . '/../../../include/util.php';
             require_once __DIR__ . '/../Legacy/fixtures/store_fixtures.php';
             require_once __DIR__ . '/../Central/Package/fixtures/TableDb.php';
+            require_once __DIR__ . '/fixtures/HistoryTables.php';
         }
 
         protected function setUp(): void
         {
             TableDb::reset();
+            HistoryTables::answer();
             $GLOBALS['spareDBs'] = [new TableDb(), new TableDb(), new TableDb()];
+            $this->slice         = new FakeSlice(self::SLICE);
+        }
+
+        protected function tearDown(): void
+        {
+            $GLOBALS['spareDBs'] = [];
         }
 
         // ---------------------------------------------------------------- the setting
 
-        /** @return array<string, array{mixed, ?int}> */
+        /** @return array<string, array{string, ?int}> */
         public static function settings(): array
         {
             return [
-                'days'           => ['30', 30],
-                'days as number' => [7, 7],
-                'spaces around'  => [' 10 ', 10],
-                'all'            => ['ALL', null],
-                'empty = all'    => ['', null],
-                'not set'        => [null, null],
-                'stores none'    => ['0', null],
-                'negative'       => ['-5', null],
-                'not a number'   => ['10 days', null],
+                'days'          => ['30', 30],
+                'spaces around' => [' 10 ', 10],
+                'stores none'   => ['0', 0],
+                'all'           => ['ALL', null],
+                'empty = all'   => ['', null],
+                // a slip must not switch the history off, nor delete it
+                'two zeros'     => ['00', null],
+                'negative'      => ['-5', null],
+                'not a number'  => ['10 days', null],
+                // would not fit a date
+                'centuries'     => ['999999999999999', null],
             ];
         }
 
         #[DataProvider('settings')]
-        public function test_days_onlyAPositiveNumberDeletesByAge(mixed $setting, ?int $days): void
+        public function test_historyDays_readsTheSliceSetting(string $setting, ?int $days): void
         {
-            $this->assertSame($days, HistoryPrune::days($setting));
+            $this->slice->historylog = $setting;
+
+            $this->assertSame($days, $this->slice->historyDays());
         }
 
         public function test_keptDays_asksTheSliceOfEachNumericRow(): void
         {
-            $kept          = new FakeSlice(self::SLICE);
-            $kept->historylog = '30';
-            $off           = new FakeSlice(self::OTHER);
-            $off->historylog  = '0';
+            $this->slice->historylog = '30';
+            $off                     = new FakeSlice(self::OTHER);
+            $off->historylog         = '0';
             TableDb::$tables['object_text'] = [
                 self::property('o1', 'historylog', '30'),
                 self::property('o1', 'aa_owner', self::SLICE),
@@ -94,6 +108,9 @@ namespace Tests\Unit\Later {
                 self::property('o2', 'aa_owner', self::OTHER),
                 self::property('o3', 'historylog', 'ALL'),
                 self::property('o3', 'aa_owner', '7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c'),
+                // of a slice that is gone
+                self::property('o4', 'historylog', '20'),
+                self::property('o4', 'aa_owner', '8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d'),
             ];
 
             $this->assertSame([self::SLICE => 30], HistoryPrune::keptDays());
@@ -103,17 +120,18 @@ namespace Tests\Unit\Later {
 
         public function test_run_deletesOnlyTheOldHistoryOfTheSlicesItems(): void
         {
-            $day = 86400;
-            self::items(self::SLICE, ['a1', 'a2']);
-            self::items(self::OTHER, ['b1']);
-            self::change('old-sec', self::id('a1'), self::NOW - 40 * $day);
-            self::change('old-nano', self::id('a2'), (self::NOW - 31 * $day) * 1_000_000_000);
-            self::change('new-sec', self::id('a1'), self::NOW - 29 * $day);
-            self::change('new-nano', self::id('a2'), (self::NOW - 1 * $day) * 1_000_000_000);
-            self::change('proposal', self::id('a1'), self::NOW - 40 * $day, 'p');
-            self::change('other-slice', self::id('b1'), self::NOW - 40 * $day);
+            $this->slice->historylog = '30';
+            $now                     = time();
+            HistoryTables::items(self::SLICE, ['a1', 'a2']);
+            HistoryTables::items(self::OTHER, ['b1']);
+            HistoryTables::change('old-sec', HistoryTables::id('a1'), $now - 40 * self::DAY);
+            HistoryTables::change('old-nano', HistoryTables::id('a2'), ($now - 31 * self::DAY) * 1_000_000_000);
+            HistoryTables::change('new-sec', HistoryTables::id('a1'), $now - 29 * self::DAY);
+            HistoryTables::change('new-nano', HistoryTables::id('a2'), ($now - 1 * self::DAY) * 1_000_000_000);
+            HistoryTables::change('proposal', HistoryTables::id('a1'), $now - 40 * self::DAY, 'p');
+            HistoryTables::change('other-slice', HistoryTables::id('b1'), $now - 40 * self::DAY);
 
-            $msg = (new HistoryPrune(self::SLICE, self::NOW - 30 * $day))->toexecutelater();
+            $msg = (new HistoryPrune(self::SLICE))->toexecutelater();
 
             $this->assertStringStartsWith('2 changes of 2 items deleted', $msg);
             $this->assertSame(['new-sec', 'new-nano', 'proposal', 'other-slice'], array_column(TableDb::rows('change'), 'id'));
@@ -121,34 +139,75 @@ namespace Tests\Unit\Later {
             $this->assertSame([], TableDb::rows('toexecute'), 'done in one run - no follow-up');
         }
 
-        public function test_run_withoutADate_deletesAllTheHistory(): void
+        public function test_run_askedForAll_deletesAllTheHistory(): void
         {
-            self::items(self::SLICE, ['a1']);
-            self::change('old', self::id('a1'), 1_500_000_000);
-            self::change('today', self::id('a1'), self::NOW * 1_000_000_000);
-            self::change('proposal', self::id('a1'), self::NOW, 'p');
+            $this->slice->historylog = '0';
+            HistoryTables::items(self::SLICE, ['a1']);
+            HistoryTables::change('old', HistoryTables::id('a1'), 1_500_000_000);
+            HistoryTables::change('today', HistoryTables::id('a1'), time() * 1_000_000_000);
+            HistoryTables::change('proposal', HistoryTables::id('a1'), time(), 'p');
 
-            (new HistoryPrune(self::SLICE))->toexecutelater();
+            (new HistoryPrune(self::SLICE, true))->toexecutelater();
 
             $this->assertSame(['proposal'], array_column(TableDb::rows('change'), 'id'), 'a proposal is no history');
         }
 
+        /** @return array<string, array{bool, string}> what was asked for, and the setting when the task runs */
+        public static function settingsChangedMeanwhile(): array
+        {
+            return [
+                'all, and the slice stores history again' => [true, 'ALL'],
+                'all, and the slice keeps days'           => [true, '30'],
+                'old, and the slice keeps all now'        => [false, 'ALL'],
+                'old, and the slice stores none'          => [false, '0'],
+            ];
+        }
+
+        /** the task waits in the queue, and a big history takes hours: the setting of the moment decides */
+        #[DataProvider('settingsChangedMeanwhile')]
+        public function test_run_afterTheSettingChanged_deletesNothing(bool $all, string $setting): void
+        {
+            $this->slice->historylog = $setting;
+            HistoryTables::items(self::SLICE, ['a1']);
+            HistoryTables::change('old', HistoryTables::id('a1'), 1_500_000_000);
+
+            $msg = (new HistoryPrune(self::SLICE, $all))->toexecutelater();
+
+            $this->assertStringStartsWith('nothing deleted', $msg);
+            $this->assertCount(1, TableDb::rows('change'));
+            $this->assertSame([], TableDb::rows('toexecute'));
+        }
+
+        public function test_run_ofASliceThatIsGone_deletesNothing(): void
+        {
+            $gone = '8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d';
+            HistoryTables::items($gone, ['b1']);
+            HistoryTables::change('old', HistoryTables::id('b1'), 1_500_000_000);
+
+            $this->assertStringStartsWith('nothing deleted', (new HistoryPrune($gone, true))->toexecutelater());
+            $this->assertCount(1, TableDb::rows('change'));
+        }
+
         public function test_run_outOfTime_queuesTheRestFromTheLastItemDone(): void
         {
-            $names = array_map(static fn(int $i): string => sprintf('%03x', $i), range(1, 450));
-            self::items(self::SLICE, $names);
+            $this->slice->historylog = '0';
+            $names                   = array_map(static fn(int $i): string => sprintf('%03x', $i), range(1, 2 * HistoryPrune::ITEMS + 200));
+            HistoryTables::items(self::SLICE, $names);
             foreach ($names as $name) {
-                self::change("c$name", self::id($name), 1_500_000_000);
+                HistoryTables::change("c$name", HistoryTables::id($name), 1_500_000_000);
             }
+            $done = array_slice(HistoryTables::byId($names), 0, HistoryPrune::ITEMS);
 
-            $first = (new HistoryPrune(self::SLICE))->prune(static fn(): bool => true);
+            $first = (new HistoryPrune(self::SLICE, true))->prune(new BatchBudget(0.0), null);
 
-            $this->assertStringContainsString('200 changes of 200 items deleted', $first);
-            $this->assertStringContainsString('250 items left', $first);
-            $this->assertCount(250, TableDb::rows('change'));
+            $this->assertStringStartsWith(sprintf('%1$d changes of %1$d items deleted', HistoryPrune::ITEMS), $first);
+            $this->assertStringEndsWith('goes on after the item ' . HistoryTables::id((string) end($done)), $first);
+            $this->assertSame([], array_intersect(array_map(static fn(string $name): string => "c$name", $done), array_column(TableDb::rows('change'), 'id')), 'the first items by id are done');
+            $this->assertCount(HistoryPrune::ITEMS + 200, TableDb::rows('change'));
             $queued = TableDb::rows('toexecute');
             $this->assertCount(1, $queued);
-            $this->assertSame('HistoryPrune_' . self::SLICE . ':rest', $queued[0]['selector']);
+            $this->assertSame('HistoryPrune_' . self::SLICE . ':all', $queued[0]['selector']);
+            $this->assertTrue(HistoryPrune::isPlanned(self::SLICE));
 
             // the follow-up as the queue would run it
             $rest = unserialize($queued[0]['object']);
@@ -156,43 +215,87 @@ namespace Tests\Unit\Later {
             TableDb::$tables['toexecute'] = [];
             $second = $rest->toexecutelater();
 
-            $this->assertStringStartsWith('250 changes of 250 items deleted', $second);
+            $this->assertStringStartsWith(sprintf('%1$d changes of %1$d items deleted', HistoryPrune::ITEMS + 200), $second);
             $this->assertSame([], TableDb::rows('change'));
+            $this->assertSame([], TableDb::rows('toexecute'));
+            $this->assertFalse(HistoryPrune::isPlanned(self::SLICE));
+        }
+
+        /** the last step took exactly the items left: one more run finds none and ends */
+        public function test_run_withAFullLastStep_endsByARunThatFindsNothing(): void
+        {
+            $this->slice->historylog = '0';
+            HistoryTables::items(self::SLICE, array_map(static fn(int $i): string => "i$i", range(1, HistoryPrune::ITEMS)));
+
+            (new HistoryPrune(self::SLICE, true))->prune(new BatchBudget(0.0), null);
+            $queued = TableDb::rows('toexecute');
+            $this->assertCount(1, $queued);
+            TableDb::$tables['toexecute'] = [];
+
+            $this->assertStringStartsWith('0 changes of 0 items deleted', unserialize($queued[0]['object'])->toexecutelater());
             $this->assertSame([], TableDb::rows('toexecute'));
         }
 
-        public function test_run_whileAFollowUpWaits_doesNothing(): void
+        /** the next run could not ask for the items after such an id - it would start from the first one, for ever */
+        public function test_run_endingAStepAtAnIdThatIsNone_stops(): void
         {
-            self::items(self::SLICE, ['a1']);
-            self::change('old', self::id('a1'), 1_500_000_000);
-            TableDb::$tables['toexecute'] = [['id' => 1, 'selector' => 'HistoryPrune_' . self::SLICE . ':rest', 'priority' => 10, 'execute_after' => self::NOW, 'object' => '', 'params' => '', 'created' => self::NOW, 'aa_user' => '']];
+            $this->slice->historylog = '0';
+            HistoryTables::items(self::SLICE, array_map(static fn(int $i): string => "i$i", range(1, HistoryPrune::ITEMS - 1)));
+            // 15 bytes, as an old id whose last zero byte was cut; sorted after all the others
+            TableDb::$tables['item'][] = ['id' => str_repeat("\xff", 15), 'slice_id' => self::SLICE, 'status_code' => 1];
 
-            $msg = (new HistoryPrune(self::SLICE))->toexecutelater();
+            $msg = (new HistoryPrune(self::SLICE, true))->prune(new BatchBudget(0.0), null);
 
-            $this->assertSame('the previous run is not finished yet', $msg);
-            $this->assertCount(1, TableDb::rows('change'));
+            $this->assertStringContainsString('stopped at the item', $msg);
+            $this->assertSame([], TableDb::rows('toexecute'));
+        }
+
+        public function test_plan_whileSuchARunWaits_addsNothing(): void
+        {
+            HistoryPrune::plan(self::SLICE, true);
+            HistoryPrune::plan(self::SLICE, true);
+
+            $this->assertCount(1, TableDb::rows('toexecute'));
             $this->assertTrue(HistoryPrune::isPlanned(self::SLICE));
+            $this->assertFalse(HistoryPrune::isPlanned(self::OTHER));
+        }
+
+        /** the slice was switched from days to none while its nightly run waited: that run will delete nothing */
+        public function test_plan_ofAll_whileARunByAgeWaits_isQueuedBesideIt(): void
+        {
+            HistoryPrune::plan(self::SLICE);
+            $this->assertFalse(HistoryPrune::isPlanned(self::SLICE), 'no run deleting all waits');
+
+            HistoryPrune::plan(self::SLICE, true);
+
+            $this->assertSame(['HistoryPrune_' . self::SLICE, 'HistoryPrune_' . self::SLICE . ':all'], array_column(TableDb::rows('toexecute'), 'selector'));
+            $this->assertTrue(HistoryPrune::isPlanned(self::SLICE));
+        }
+
+        public function test_nightlyRun_plansTheSlicesKeepingDays(): void
+        {
+            $this->slice->historylog = '30';
+            TableDb::$tables['object_text'] = [
+                self::property('o1', 'historylog', '30'),
+                self::property('o1', 'aa_owner', self::SLICE),
+            ];
+
+            $msg = (new HistoryPrune())->toexecutelater();
+
+            $this->assertSame('history is deleted by age in 1 slices', $msg);
+            $this->assertSame(['HistoryPrune_' . self::SLICE], array_column(TableDb::rows('toexecute'), 'selector'));
         }
 
         // ---------------------------------------------------------------- the estimate
 
-        public function test_sample_spreadsOverTheWholeList(): void
-        {
-            $ids = array_map('strval', range(0, 999));
-
-            $this->assertSame(['0', '250', '500', '750'], HistoryPrune::sample($ids, 4));
-            $this->assertSame(['0', '1', '2'], HistoryPrune::sample(['0', '1', '2'], 4), 'a short list is taken whole');
-            $this->assertSame([], HistoryPrune::sample([], 4));
-        }
-
         public function test_estimate_ofASmallSlice_isTheExactCount(): void
         {
-            self::items(self::SLICE, ['a1', 'a2']);
-            self::items(self::OTHER, ['b1']);
-            self::change('c1', self::id('a1'), 1_500_000_000);
-            self::change('c2', self::id('a1'), 1_600_000_000);
-            self::change('c3', self::id('a2'), 1_600_000_000, 'p');
-            self::change('c4', self::id('b1'), 1_600_000_000);
+            HistoryTables::items(self::SLICE, ['a1', 'a2']);
+            HistoryTables::items(self::OTHER, ['b1']);
+            HistoryTables::change('c1', HistoryTables::id('a1'), 1_500_000_000);
+            HistoryTables::change('c2', HistoryTables::id('a1'), 1_600_000_000);
+            HistoryTables::change('c3', HistoryTables::id('a2'), 1_600_000_000, 'p');
+            HistoryTables::change('c4', HistoryTables::id('b1'), 1_600_000_000);
 
             $this->assertSame([2, false], HistoryPrune::estimate(self::SLICE));
             $this->assertSame([0, false], HistoryPrune::estimate('7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c'));
@@ -200,24 +303,38 @@ namespace Tests\Unit\Later {
 
         public function test_estimate_ofABigSlice_countsASampleOfItsItems(): void
         {
-            $names = array_map(static fn(int $i): string => sprintf('%03x', $i), range(1, 800));
-            self::items(self::SLICE, $names);
+            $names = array_map(static fn(int $i): string => sprintf('%03x', $i), range(1, 4 * HistoryPrune::SAMPLE));
+            HistoryTables::items(self::SLICE, $names);
             foreach ($names as $name) {   // 3 changes an item
                 foreach ([1, 2, 3] as $n) {
-                    self::change("c$name-$n", self::id($name), 1_500_000_000 + $n);
+                    HistoryTables::change("c$name-$n", HistoryTables::id($name), 1_500_000_000 + $n);
                 }
             }
 
-            $this->assertSame([2400, true], HistoryPrune::estimate(self::SLICE));
+            $this->assertSame([12 * HistoryPrune::SAMPLE, true], HistoryPrune::estimate(self::SLICE));
+        }
+
+        /** a few items with a history among many without: the sample meets none of them */
+        public function test_estimate_whenTheSampleMeetsNoHistory_asksWhetherThereIsAny(): void
+        {
+            $names = array_map(static fn(int $i): string => sprintf('%03x', $i), range(1, 2 * HistoryPrune::SAMPLE));
+            HistoryTables::items(self::SLICE, $names);
+
+            $this->assertSame([0, false], HistoryPrune::estimate(self::SLICE), 'none at all');
+
+            $last = HistoryTables::byId($names)[2 * HistoryPrune::SAMPLE - 1];
+            HistoryTables::change('c1', HistoryTables::id($last), 1_500_000_000);
+
+            $this->assertSame([null, true], HistoryPrune::estimate(self::SLICE), 'some, their number unknown');
         }
 
         // ---------------------------------------------------------------- ChangesMonitor::deleteChanges()
 
         public function test_deleteChanges_byDefault_takesHistoryAndProposalsOfTheResources(): void
         {
-            self::change('h1', 'res-1', 1_500_000_000);
-            self::change('p1', 'res-1', 1_500_000_000, 'p');
-            self::change('h2', 'res-2', 1_500_000_000);
+            HistoryTables::change('h1', 'res-1', 1_500_000_000);
+            HistoryTables::change('p1', 'res-1', 1_500_000_000, 'p');
+            HistoryTables::change('h2', 'res-2', 1_500_000_000);
 
             $this->assertSame(2, ChangesMonitor::deleteChanges(['res-1']));
 
@@ -229,7 +346,7 @@ namespace Tests\Unit\Later {
         public function test_deleteChanges_ofManyChanges_deletesInChunks(): void
         {
             for ($i = 0; $i < 1200; ++$i) {
-                self::change("c$i", 'res-1', 1_500_000_000 + $i);
+                HistoryTables::change("c$i", 'res-1', 1_500_000_000 + $i);
             }
             TableDb::$log = [];
 
@@ -242,27 +359,6 @@ namespace Tests\Unit\Later {
         }
 
         // ---------------------------------------------------------------- helpers
-
-        /** an id as AA makes them - not every 32 hex digits can be packed */
-        private static function id(string $name): string
-        {
-            return string2id($name);
-        }
-
-        /** The id packed, as MySQL returns the column; TableDb compares the slice_id as hex.
-         *  @param string[] $names */
-        private static function items(string $slice_id, array $names): void
-        {
-            foreach ($names as $name) {
-                TableDb::$tables['item'][] = ['id' => pack_id(self::id($name)), 'slice_id' => $slice_id, 'status_code' => 1];
-            }
-        }
-
-        private static function change(string $id, string $resource_id, int $time, string $type = 'h'): void
-        {
-            TableDb::$tables['change'][]        = ['id' => $id, 'time' => $time, 'user' => 'u', 'type' => $type, 'resource_id' => $resource_id];
-            TableDb::$tables['change_record'][] = ['id' => count(TableDb::$tables['change_record'] ?? []) + 1, 'change_id' => $id, 'selector' => 'headline........', 'priority' => 0, 'type' => 'string', 'value' => 'x'];
-        }
 
         /** @return array<string, int|string> */
         private static function property(string $object_id, string $property, string $value): array

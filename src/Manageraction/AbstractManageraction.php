@@ -119,20 +119,26 @@ abstract class AbstractManageraction extends AA_Storable
         if (!$b) {
             return [];
         }
-        $attr = $b['attr'] ?? [];
-        $attr['class'] = ($attr['class'] ?? '') ?: 'aa-button';
-        $attr = array_merge(['type' => 'button'], $attr, [
-            'data-aa-akce'    => $this->id,
-            'data-aa-url'     => get_url($manager_url, ["module_id=$module_alias"], true),
-            'data-aa-chb'     => $id_alias,
-            'data-aa-confirm' => $b['confirm'] ?? '',
-            'data-aa-token'   => FormToken::get(Manager::FORM_TOKEN),
-        ]);
-        $code = htmltag('button', $b['label'], $attr);
+        $code = $this->button($b, get_url($manager_url, ["module_id=$module_alias"], true), ['data-aa-akce' => $this->id, 'data-aa-chb' => $id_alias]);
         if (array_key_exists('cond', $b)) {
             $code = "{if1:{$b['cond']}:{$code}}";
         }
         return [$this->id => $code];
+    }
+
+    /** A button javascript/manager.js POSTs to the Manager page $url, with the token: of a row (getButton())
+     *  or of the page, for an action used as a switch (data-aa-switch => id of the switch).
+     *  @param array $b    as getButtonDef() gives it
+     *  @param array $what the attributes telling what to POST */
+    final protected function button(array $b, string $url, array $what): string
+    {
+        $attr = $b['attr'] ?? [];
+        $attr['class'] = ($attr['class'] ?? '') ?: 'aa-button';
+        return htmltag('button', $b['label'], array_merge(['type' => 'button'], $attr, $what, [
+            'data-aa-url'     => $url,
+            'data-aa-confirm' => $b['confirm'] ?? '',
+            'data-aa-token'   => FormToken::get(Manager::FORM_TOKEN),
+        ]));
     }
 
     /**

@@ -174,8 +174,9 @@ class AA_Aliasgenerator_History extends AbstractAliasgenerator
 $actions   = new Manageractions();
 $actions->addAction(new Manageraction_History_Apply('ApplyHistory'));
 
+$purge     = new History_Purge('PurgeHistory');
 $switches  = new Manageractions();
-$switches->addAction(new History_Purge('PurgeHistory'));
+$switches->addAction($purge);
 
 $manager_settings = [
     'module_id' => AA::$module_id,
@@ -223,5 +224,7 @@ $managed = (new Managed())->setSettings($manager_settings)->setTitle(_m('ActionA
 $manager = new Manager('history' . AA::$module_id, $managed);
 // not printWithManager(): the note above the listing tells the state after the switch has run
 $manager->performActions();
-$managed->setAbout(History_Purge::about(AA::$module_id, 'PurgeHistory', get_admin_url('se_history.php')));
-$apage->printAllPage($manager->getDisplayPage(), [], '');
+$managed->setAbout($purge->about($manager, get_admin_url('se_history.php')));
+$apage->setForm();
+// millions of changes a slice left behind would not load - and the button to delete them with the page
+$apage->printAllPage($manager->getDisplayPage($purge->isListed(AA::$module_id) ? null : new zids([], 'l')), [], '');

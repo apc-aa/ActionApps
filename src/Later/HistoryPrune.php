@@ -8,7 +8,6 @@ use AA\IO\DB\DB_AA;
 use AA\Util\ChangesMonitor;
 use AA_Object;
 use AA_Slice;
-use zids;
 
 /** Deletes the stored history of the items of a slice, as a queue task.
  *
@@ -27,88 +26,85 @@ class HistoryPrune implements LaterInterface
     public const BUDGET = 20;
 
     /** items whose history one step deletes */
-    private const ITEMS = 200;
+    public const ITEMS = 500;
 
     /** items the estimate counts the history of */
-    private const SAMPLE = 200;
+    public const SAMPLE = 200;
 
     /**
-     * @param string   $slice_id '' = the nightly run, which plans a task for each slice keeping its history N days
-     * @param int|null $before   unixtime - the history older than it is deleted; null - all of it
-     * @param string   $after    id of the last item done by the runs before
+     * @param string $slice_id '' = the nightly run, which plans a task for each slice keeping its history N days
+     * @param bool   $all      asked for on the History page of a slice which stores none: all of it goes, not only the old
+     * @param string $after    id of the last item done by the runs before
      */
-    public function __construct(private string $slice_id = '', private ?int $before = null, private string $after = '') {}
+    public function __construct(private string $slice_id = '', private bool $all = false, private string $after = '') {}
 
     /** @see \AA\Later\LaterInterface */
     public function toexecutelater($params = []): string
     {
         if ($this->slice_id === '') {
             $kept = self::keptDays();
-            foreach ($kept as $slice_id => $days) {
-                self::plan($slice_id, time() - $days * 86400);
+            foreach (array_keys($kept) as $slice_id) {
+                self::plan($slice_id);
             }
             return sprintf('history is deleted by age in %d slices', count($kept));
         }
-        // a follow-up of the run before may still wait - two runs would do the same items
-        if (($this->after === '') && Toexecute::scheduledTask(self::selector($this->slice_id, true))['id']) {
-            return 'the previous run is not finished yet';
+        // asked by every run: the setting may change while the task waits, and what the slice keeps now must stay
+        $days = AA_Slice::getOwnModule($this->slice_id)?->historyDays();
+        if ($this->all ? ($days !== 0) : (($days ?? 0) === 0)) {
+            return 'nothing deleted - the slice keeps its history another way now';
         }
-        $start  = microtime(true);
         $budget = min(self::BUDGET, (Toexecute::timeLeft() ?? self::BUDGET) / 2);
-        return $this->prune(static fn(): bool => (microtime(true) - $start) >= $budget);
+        return $this->prune(new BatchBudget(microtime(true) + $budget), $this->all ? null : time() - (int) $days * 86400);
     }
 
-    /** Deletes step by step till $spent() says the time is over (asked after each step, so a run always
-     *  moves on); the items left go to a follow-up task.
-     *  @param callable(): bool $spent */
-    public function prune(callable $spent): string
+    /** Deletes step by step till the budget is spent (asked after each step, so a run always moves on);
+     *  the items left go to a follow-up task.
+     *  @param ?int $before unixtime - only the history older than it is deleted; null - all of it */
+    public function prune(BatchBudget $budget, ?int $before): string
     {
-        $ids     = self::itemIds($this->slice_id, $this->after);
         $start   = microtime(true);
         $deleted = $items = 0;
         $after   = $this->after;
-        while ($ids) {
-            $step     = array_splice($ids, 0, self::ITEMS);
-            $deleted += ChangesMonitor::deleteChanges($step, ['h'], $this->before);
-            $items   += count($step);
-            $after    = (string) end($step);
-            if ($spent()) {
-                break;
-            }
-        }
+        do {
+            $ids      = self::itemIds($this->slice_id, $after, self::ITEMS);
+            $deleted += ChangesMonitor::deleteChanges($ids, ['h'], $before);
+            $items   += count($ids);
+            $after    = $ids ? (string) end($ids) : $after;
+            $more     = count($ids) === self::ITEMS;
+        } while ($more && !$budget->spent());
         $ret = sprintf('%d changes of %d items deleted in %.1f s', $deleted, $items, microtime(true) - $start);
-        if ($ids) {
-            (new Toexecute())->later(new self($this->slice_id, $this->before, $after), [], self::selector($this->slice_id, true), 10);
-            $ret .= sprintf('; %d items left', count($ids));
+        if ($more && !is_long_id($after)) {
+            // no id to go on from: the next run would start from the first item again, and so for ever
+            return "$ret; stopped at the item '$after', whose id is not one";
+        }
+        if ($more) {
+            // at the round's end, not now: the queue would take it again at once and leave the tasks behind it waiting.
+            // later(), not laterOnce(): that one would see the row of this very task and add nothing
+            $left = Toexecute::timeLeft();
+            (new Toexecute())->later(new self($this->slice_id, $this->all, $after), [], self::selector($this->slice_id, $this->all), 10, ($left === null) ? null : time() + (int) ceil($left) + 1);
+            $ret .= "; goes on after the item $after";
         }
         return $ret;
     }
 
-    /** Queues the deleting of the history of the slice's items older than $before (null - all of it). */
-    public static function plan(string $slice_id, ?int $before): void
+    /** Queues the deleting of the slice's history: all of it ($all, for a slice storing none), or what is
+     *  older than its days. Nothing is added while such a run for the slice waits or works. */
+    public static function plan(string $slice_id, bool $all = false): void
     {
-        (new Toexecute())->laterOnce(new self($slice_id, $before), [], self::selector($slice_id), 10);
+        (new Toexecute())->laterOnce(new self($slice_id, $all), [], self::selector($slice_id, $all), 10);
     }
 
-    /** a run for the slice waits in the queue or works */
+    /** a run deleting all the history of the slice waits in the queue or works */
     public static function isPlanned(string $slice_id): bool
     {
-        return Toexecute::scheduledTask(self::selector($slice_id))['id'] || Toexecute::scheduledTask(self::selector($slice_id, true))['id'];
+        return (bool) Toexecute::scheduledTask(self::selector($slice_id, true))['id'];
     }
 
-    /** The follow-up has a selector of its own: laterOnce() on the selector of the task being executed
-     *  would see the row of that very task and add nothing. */
-    private static function selector(string $slice_id, bool $follow_up = false): string
+    /** The two kinds wait apart: a run by age still queued when the slice is switched to store none ends
+     *  without deleting, and must not stand in the way of the one asked for then. */
+    private static function selector(string $slice_id, bool $all): string
     {
-        return "HistoryPrune_$slice_id" . ($follow_up ? ':rest' : '');
-    }
-
-    /** Days of the slice setting "Store item history for N days"; null - nothing is deleted by age
-     *  (ALL or empty keeps the history for good, 0 stores none). */
-    public static function days(mixed $historylog): ?int
-    {
-        $value = trim((string) $historylog);
-        return (ctype_digit($value) && ((int) $value > 0)) ? (int) $value : null;
+        return "HistoryPrune_$slice_id" . ($all ? ':all' : '');
     }
 
     /** The slices which keep their history a number of days.
@@ -118,16 +114,16 @@ class HistoryPrune implements LaterInterface
     {
         $objects = [];
         foreach (DB_AA::select(['object_id' => 'value'], 'SELECT `object_id`, `value` FROM `object_text`', [['property', 'historylog']]) as $object_id => $value) {
-            if (self::days($value) !== null) {
+            if ((int) trim((string) $value) > 0) {
                 $objects[] = (string) $object_id;
             }
         }
         $ret = [];
         foreach ($objects ? AA_Object::loadProperties($objects, 'aa_owner') : [] as $owners) {
             $slice_id = (string) reset($owners);
-            // asked the slice again: the row may be of a deleted slice, or of another kind of settings
-            $days     = self::days(AA_Slice::getOwnModule($slice_id)?->getProperty('historylog'));
-            if ($days !== null) {
+            // the slice says it: the row may be of settings of another kind, or of a slice that is gone
+            $days     = AA_Slice::getOwnModule($slice_id)?->historyDays();
+            if ($days) {
                 $ret[$slice_id] = $days;
             }
         }
@@ -135,45 +131,32 @@ class HistoryPrune implements LaterInterface
     }
 
     /** How many changes the history of the slice's items holds. Counting them all reads the history of
-     *  every item, so above SAMPLE items the number is counted on SAMPLE of them spread over the whole slice.
-     * @return array{int, bool} the count, and whether it is an estimate
+     *  every item, so in a slice of more than SAMPLE items they are counted on SAMPLE of them - the first
+     *  by id: the ids are hashes, which makes them a sample as good as any other.
+     * @return array{?int, bool} the count, and whether it is an estimate; null - some, their number unknown
      */
     public static function estimate(string $slice_id): array
     {
-        $ids    = self::itemIds($slice_id);
-        $sample = self::sample($ids, self::SAMPLE);
-        if (!$sample) {
-            return [0, false];
+        $sample  = self::itemIds($slice_id, '', self::SAMPLE);
+        $changes = $sample ? DB_AA::count('change', [['type', 'h'], ['resource_id', $sample]]) : 0;
+        $items   = (count($sample) < self::SAMPLE) ? count($sample) : DB_AA::count('item', [['slice_id', $slice_id, 'l']]);
+        if ($items <= count($sample)) {
+            return [$changes, false];
         }
-        $changes = DB_AA::count('change', [['type', 'h'], ['resource_id', $sample]]);
-        return (count($sample) === count($ids)) ? [$changes, false] : [(int) round($changes * count($ids) / count($sample)), true];
+        if ($changes) {
+            return [(int) round($changes * $items / count($sample)), true];
+        }
+        // none in the sample is not none in the slice; without any, this asks about every item of the slice
+        $some = DB_AA::test(['item', 'change'], [['item.slice_id', $slice_id, 'l'], ['change.type', 'h'], ['change.resource_id', 'LOWER(HEX(`item`.`id`))', 'j']]);
+        return $some ? [null, true] : [0, false];
     }
 
-    /** at most $size of $ids, spread evenly over the whole list
-     * @param list<string> $ids
+    /** Ids of the slice's items in all bins, in the order of the ids: the first $limit after $after.
      * @return list<string>
      */
-    public static function sample(array $ids, int $size): array
+    private static function itemIds(string $slice_id, string $after, int $limit): array
     {
-        if (count($ids) <= $size) {
-            return $ids;
-        }
-        $ret  = [];
-        $step = count($ids) / $size;
-        for ($i = 0; $i < $size; ++$i) {
-            $ret[] = $ids[(int) floor($i * $step)];
-        }
-        return $ret;
-    }
-
-    /** Ids of the slice's items in all bins, in the order of the ids, only those after $after. All at once:
-     *  no index gives the items of a slice in this order, and a million ids is some 100 MB.
-     * @return list<string>
-     */
-    private static function itemIds(string $slice_id, string $after = ''): array
-    {
-        $ids = (new zids(DB_AA::select('id', 'SELECT `id` FROM `item`', [['slice_id', $slice_id, 'l']]), 'p'))->longids();
-        sort($ids, SORT_STRING);
-        return ($after === '') ? $ids : array_values(array_filter($ids, static fn(string $id): bool => strcmp($id, $after) > 0));
+        $where = [['slice_id', $slice_id, 'l'], ...(($after === '') ? [] : [['id', $after, 'l>']])];
+        return DB_AA::select('unpackid', 'SELECT LOWER(HEX(`id`)) AS unpackid FROM `item`', $where, ['`id`'], null, $limit);
     }
 }

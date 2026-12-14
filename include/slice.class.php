@@ -781,6 +781,21 @@ class AA_Slice extends AA_Module
         return $ret;
     }
 
+    /** The setting "Store item history for N days" as a number: 0 - no history is stored, N - what is
+     *  older than N days is deleted, null - the history is kept for good (ALL, empty, anything else).
+     */
+    public function historyDays(): ?int
+    {
+        $value = trim((string) $this->getProperty('historylog'));
+        // '00' or '0 days' is no zero: a slip in the setting must not switch the history off.
+        // Six digits of days are centuries - for good, and more of them would not fit a date.
+        return match (true) {
+            $value === '0'                                                     => 0,
+            ctype_digit($value) && (strlen($value) < 6) && ((int) $value > 0) => (int) $value,
+            default                                                            => null,
+        };
+    }
+
     /** Gets the slice_ID for the item_ID or '' */
     public static function getSliceIdFromItemId(string $item_id): string
     {
