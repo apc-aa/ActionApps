@@ -484,7 +484,7 @@ return [
             'html_show' => ['html_show', 'smallint(5)', true, '', null, '', ''],
             'in_item_tbl' => ['in_item_tbl', 'varchar(16)', true, '', null, '', ''],
             'input_validate' => ['input_validate', 'varchar(255)', false, '', '', '', ''],
-            'input_insert_func' => ['input_insert_func', 'varchar(255)', false, '', '', '', ''],
+            'input_insert_func' => ['input_insert_func', 'mediumtext', true, '', null, '', ''],
             'input_show' => ['input_show', 'smallint(5)', true, '', null, '', ''],
             'text_stored' => ['text_stored', 'smallint(5)', true, '', '1', '', ''],
         ],

@@ -250,7 +250,10 @@ class AA_Poll
     public static function generateSet($pid, $conds = null, $sort = null): AA_Set
     {
         $set = new AA_Set();
-        $set->addCondition(new AA_Condition('module_id', '==', xpack_id($pid)));
+        // module_id is binary and == quotes its value, so the packed id; a wrong id gets a value no id has -
+        // an empty one would drop the condition (ParseEasyConds()) and list the polls of every module
+        $module_id = (is_string($pid) && is_long_id($pid)) ? pack_id($pid) : '-';
+        $set->addCondition(new AA_Condition('module_id', '==', $module_id));
         // there is also one poll which acts as template - managed from Polls Admin
         // (and not from the Polls Manager page) - it has status_code=0,
         // so it is filtered out automatically

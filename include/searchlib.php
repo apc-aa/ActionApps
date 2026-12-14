@@ -298,11 +298,17 @@ class AA_Condition extends AA_Object
      */
     public function getAsString($condition_number = 0): string
     {
-        $val = str_replace('-', '--', $this->value);
-        if (str_starts_with($val, '-')) {  // we do not want triple --- like in: expiry_date.....-m:<- --432000
-            $val = " $val";
-        }
-        return implode(',', $this->fields) . '-' . $this->operator . '-' . $val; // StrExp('conds', [$this->value, '1']);  - does not work for B OR C, ...
+        return implode(',', $this->fields) . '-' . $this->operator . '-' . self::escapeValue((string) $this->value); // StrExp('conds', [$this->value, '1']);  - does not work for B OR C, ...
+    }
+
+    /** The value as it goes into a d- condition string, read back by AA_Set::addFromCommand()
+     *  Dashes are doubled; a leading dash gets a space before it, since "-==---x" would split into the operator "==-"
+     *  (the reader removes the space).
+     */
+    public static function escapeValue(string $value): string
+    {
+        $val = str_replace('-', '--', $value);
+        return str_starts_with($val, '-') ? " $val" : $val;
     }
 
     /** getAsLongString function

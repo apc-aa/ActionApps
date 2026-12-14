@@ -20,6 +20,8 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "ActionApps - Reader Manager" => "ActionApps - Administrare cititori", // ai 2026-06
+// "ActionApps - Item Manager" => "ActionApps - Administrare articole", // ai 2026-06
 // "The file did not arrive whole, is empty or is too large." => "Fișierul nu a sosit întreg, este gol sau este prea mare.", // ai 2026-12
 // "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Acest import citește un fișier încărcat, așa că aici nu există încă un eșantion al sursei. Coloanele de mai jos sunt cele pe care le copiază maparea.", // ai 2026-12
 // "Check the address of the source in its settings, then Continue or End the run." => "Verificați adresa sursei în setările ei, apoi alegeți pentru rulare „Continuă” sau „Încheie”.", // ai 2026-10
@@ -383,7 +385,6 @@ return [
 // "preset \"Search\" in Itme Manager" => "presetare \"Căutare\" în Administrator articole",
 // "preset \"Order\" in Itme Manager" => "presetare \"Ordine\" în Administrator articole",
 // "<p>You can delete only slices which are marked as &quot;<b>deleted</b>&quot; on &quot;<b>Slice</b>&quot; page.</p>" => "<p>Puteţi şterge numai secţiuni care sunt marcate ca &quot;<b>şters</b>&quot; în pagina &quot;<b>Secţiune</b>.</p>",
-// "Remove" => "Şterge",
 // "you should use a-z, A-Z and 0-9 characters" => "folosiţi caracterele a-z, A-Z şi 0-9",
 // "it must by 5 - 32 characters long" => "trebuie să fie de lungimea 5 - 32 caractere",
 // "only 0-9 A-Z a-z . _ and - are allowed" => "numai 0-9 A-Z a-z . _ şi - sunt permise",
@@ -474,7 +475,7 @@ return [
 "never" => "niciodată", // ai 2026-06
 
 // admin/aa_cron.php, row 100
-// include/field.class.php, row 795
+// include/field.class.php, row 797
 // src/Util/Adminlink.php, row 31
 "disabled" => "dezactivat", // ai 2026-06
 
@@ -488,7 +489,7 @@ return [
 "For a new periodic task prefer %1 - they run from the queue too, with no system cron row to keep." => "Pentru o sarcină periodică nouă folosiți de preferință %1 – rulează tot din coadă, fără un rând în cron-ul de sistem.", // ai 2026-10
 
 // admin/aa_cron.php, row 104
-// include/menu.php, row 174
+// include/menu.php, row 175
 // include/menu_util.php, row 80
 "Planned Tasks" => "Sarcini planificate", // ai 2026-06
 
@@ -556,6 +557,7 @@ return [
 // admin/se_import2.php, row 63
 // admin/se_inter_import.php, row 58
 // admin/se_inter_import3.php, row 63
+// admin/se_keys.php, row 74
 // admin/se_profile.php, row 75
 // admin/se_sets.php, row 82
 // admin/se_users.php, row 161
@@ -593,7 +595,7 @@ return [
 
 // admin/aa_optimize.php, row 129
 // admin/aa_statecheck.php, row 139
-// central/index.php, row 175
+// central/index.php, row 176
 "Repair" => "Repară", // ai 2026-06
 
 // admin/aa_optimize.php, row 145
@@ -712,6 +714,7 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 73
 // src/Optimize/CheckSessionidUse.php, row 105
 // src/Optimize/CheckTrustedProxies.php, row 109
+// src/Optimize/CheckTtsRuns.php, row 108, 119, 166
 // src/Optimize/CheckUploadRefusals.php, row 106
 // src/Optimize/CheckUserAliasFunctionLog.php, row 75
 // src/Optimize/CheckViewDirectRefusals.php, row 102
@@ -750,6 +753,7 @@ return [
 
 // admin/aa_security.php, row 206
 // admin/se_csv_import2.php, row 428
+// admin/se_keys.php, row 85
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
 // src/Import/DetailConfig.php, row 527
@@ -956,7 +960,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1179
+// include/searchlib.php, row 1185
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "Secțiuni", // ai 2026-06
 
@@ -1077,6 +1081,7 @@ return [
 // src/Isds/Registry/Page.php, row 510
 // src/Optimize/CheckAlertitemRefusals.php, row 89, 100
 // src/Optimize/CheckMailbulkRuns.php, row 91
+// src/Optimize/CheckTtsRuns.php, row 154, 195
 "Item" => "Articol", // ai 2026-06
 
 // admin/aafinder.php, row 136
@@ -1085,9 +1090,9 @@ return [
 // admin/slicedit.php, row 263
 // central/installapp.php, row 1358, 1438, 1473
 // include/itemfunc.php, row 197
-// include/logs.php, row 1232, 1270
+// include/logs.php, row 1235, 1273
 // include/menu.php, row 134
-// include/slice.class.php, row 713
+// include/slice.class.php, row 723
 // include/sliceadd.php, row 56, 81
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
@@ -1103,6 +1108,7 @@ return [
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 87
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 82
 // src/Optimize/CheckRelatedSlices.php, row 76
+// src/Optimize/CheckTtsFields.php, row 120
 // src/Optimize/CheckUploadRefusals.php, row 91
 // src/Optimize/CheckUserAliasFunctionLog.php, row 85
 // src/Optimize/CheckUserAliasFunctions.php, row 87
@@ -1114,6 +1120,7 @@ return [
 // central/installapp.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckCkeditorUse.php, row 98
+// src/Optimize/CheckCredentials.php, row 184
 // src/Optimize/CheckObjectFormRefusals.php, row 98
 "Module" => "Modul",
 
@@ -1124,7 +1131,7 @@ return [
 
 // admin/aafinder.php, row 151
 // include/itemfunc.php, row 306
-// include/logs.php, row 369
+// include/logs.php, row 372
 // src/AA_Plannedtask.php, row 204
 "Log" => "Jurnal", // ai 2026-06
 
@@ -1138,7 +1145,7 @@ return [
 // admin/aafinder.php, row 453, 505
 // admin/itemhistory.php, row 47
 // include/itemfunc.php, row 82, 83, 286, 408
-// include/menu.php, row 164
+// include/menu.php, row 165
 // include/menu_util.php, row 89
 "History" => "Istoric", // ai 2026-06
 
@@ -1173,7 +1180,7 @@ return [
 
 // admin/aafinder.php, row 485, 498
 // include/itemfunc.php, row 195
-// include/menu.php, row 145
+// include/menu.php, row 146
 "Views" => "Vederi",
 
 // admin/aafinder.php, row 487, 500
@@ -1265,7 +1272,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10471, 10550
+// include/stringexpand.php, row 10542, 10621
 "Send" => "Trimite", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1322,16 +1329,19 @@ return [
 // admin/se_showif.php, row 124
 // admin/search_replace.php, row 198
 // admin/sliceexp_text.php, row 365
-// include/field.class.php, row 1478, 1482
+// include/field.class.php, row 1480, 1484
 // include/form.class.php, row 211
-// include/searchlib.php, row 505
+// include/searchlib.php, row 511
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
+// src/Optimize/CheckCredentials.php, row 186
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
 // src/Optimize/CheckRequiredSettings.php, row 69
+// src/Optimize/CheckTtsFields.php, row 121
+// src/Optimize/CheckTtsRuns.php, row 155, 196
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
@@ -1440,7 +1450,7 @@ return [
 "Author" => "Autor",
 
 // admin/discedit.php, row 168
-// include/logs.php, row 912, 1371
+// include/logs.php, row 915, 1374
 "IP Address" => "Adresă IP", // ai 2026-06
 
 // admin/discedit.php, row 169
@@ -1465,12 +1475,12 @@ return [
 // admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
 // admin/um_uedit.php, row 284
-// include/field.class.php, row 777
+// include/field.class.php, row 779
 // include/filedit.php, row 113
 // include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
-// include/statestore.php, row 1208
+// include/statestore.php, row 1344
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 155
 // src/Util/Notes.php, row 136
@@ -1489,7 +1499,7 @@ return [
 // admin/um_passkeys.php, row 158
 // admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
-// include/field.class.php, row 781
+// include/field.class.php, row 783
 // include/formutil.php, row 1841, 1978
 // include/menu_util.php, row 66
 // include/profile.php, row 70
@@ -1503,7 +1513,7 @@ return [
 "Delete" => "Şterge",
 
 // admin/discedit.php, row 207
-// include/adminpage.class.php, row 398
+// include/adminpage.class.php, row 407
 // include/se_users.php, row 134
 // include/util.php, row 1376
 "Back" => "Înapoi",
@@ -1516,7 +1526,7 @@ return [
 
 // admin/discedit2.php, row 111, 166
 // admin/write_mail.php, row 137, 285
-// include/logs.php, row 1079
+// include/logs.php, row 1082
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "Subiect",
@@ -1570,10 +1580,10 @@ return [
 // admin/se_filters.php, row 188
 // admin/slicedit.php, row 146, 152
 // include/exporter.class.php, row 511
-// include/menu.php, row 192
+// include/menu.php, row 193
 // include/menu_util.php, row 127
 // src/Central/FindingText.php, row 416
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Module/Poll/Menu.php, row 61
 "Active" => "Activ",
 
@@ -1603,7 +1613,7 @@ return [
 
 // admin/fileman.php, row 129
 // include/filedit.php, row 67
-// include/menu.php, row 170
+// include/menu.php, row 171
 "File Manager" => "Administrator fişiere",
 
 // admin/fileman.php, row 131
@@ -1635,17 +1645,20 @@ return [
 "You do not have permission to edit items in the slice:" => "Nu aveți dreptul să editați articole în secțiunea:", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Reader Manager" => "ActionApps - Administrare cititori", // ai 2026-06
+// include/menu_util.php, row 768
+// include/slice.class.php, row 821
+"Reader management" => "Administrare cititori", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Item Manager" => "ActionApps - Administrare articole", // ai 2026-06
+// include/menu.php, row 92, 93, 145
+"Item Manager" => "Admin articole",
 
 // admin/itemedit.php, row 237, 334
 "Error: You have no rights to edit item." => "Eroare: Nu aveți dreptul să editați articolul.", // ai 2026-06
 
 // admin/itemedit.php, row 326
 // include/date.php, row 189
-// include/field.class.php, row 1478
+// include/field.class.php, row 1480
 // include/validate.php, row 54, 58
 "Error in" => "Eroare introducere",
 
@@ -1684,7 +1697,7 @@ return [
 
 // admin/itemstats.php, row 41
 // include/itemfunc.php, row 87, 492
-// include/menu.php, row 165
+// include/menu.php, row 166
 // include/menu_util.php, row 88
 // src/Mailbulk/Gate.php, row 494
 // src/Util/Adminlink.php, row 137
@@ -1902,7 +1915,7 @@ return [
 // admin/se_profile.php, row 125
 // admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 506
+// include/searchlib.php, row 512
 "Descending" => "Descrescător",
 
 // admin/se_compact.php, row 244
@@ -1936,7 +1949,7 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1219
+// include/logs.php, row 1222
 // include/se_users.php, row 173
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
@@ -1977,7 +1990,7 @@ return [
 // admin/se_fields.php, row 382
 // include/constants.php, row 454
 // include/constedit.php, row 82
-// include/field.class.php, row 1482
+// include/field.class.php, row 1484
 // src/Optimize/AbstractOptimize.php, row 180
 "Priority" => "Prioritate",
 
@@ -2103,7 +2116,7 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1292
+// include/logs.php, row 1295
 // src/Import/UploadPage.php, row 313
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
@@ -2120,7 +2133,7 @@ return [
 
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
-// include/itemfunc.php, row 668, 777, 806
+// include/itemfunc.php, row 668, 777, 806, 1494
 // include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
@@ -2193,7 +2206,7 @@ return [
 // admin/se_csv_import2.php, row 449
 // admin/search_replace.php, row 207
 // include/metabase.class.php, row 1643
-// include/statestore.php, row 1146, 1483
+// include/statestore.php, row 1282, 1642
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 155, 189
 // src/Import/DetailCatalog.php, row 170
@@ -2290,7 +2303,7 @@ return [
 "No such run of this import." => "Nu există o astfel de rulare a acestui import.", // ai 2026-10
 
 // admin/se_dataimports.php, row 97
-// include/menu.php, row 157
+// include/menu.php, row 158
 // include/menu_util.php, row 97
 // src/Optimize/CheckImports.php, row 36
 "Imports" => "Importuri", // ai 2026-10
@@ -2322,13 +2335,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Pending" => "De rezolvat",
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Expired" => "Expirat",
 
 // admin/se_export.php, row 134
@@ -2337,13 +2350,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Holding" => "În așteptare", // ai 2026-06
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Coș de gunoi", // ai 2026-06
 
@@ -2370,7 +2383,7 @@ return [
 // central/installapp.php, row 832, 1272
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 564
+// include/logs.php, row 567
 // include/se_users.php, row 173
 // src/Isds/Registry/Page.php, row 512
 // src/Optimize/ViewListingColumns.php, row 81
@@ -2392,7 +2405,7 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1181
 // src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "Condiții", // ai 2026-06
 
@@ -2403,7 +2416,7 @@ return [
 // admin/se_export.php, row 168
 // admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1183
 "Sort" => "Sortare", // ai 2026-06
 
 // admin/se_export.php, row 168
@@ -2609,7 +2622,7 @@ return [
 // admin/se_history.php, row 143, 165, 166
 // admin/um_uedit.php, row 281
 // admin/usershow.php, row 89
-// include/logs.php, row 1273
+// include/logs.php, row 1276
 // include/perm_sql.php, row 385, 444, 486
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
@@ -2621,6 +2634,7 @@ return [
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckImports.php, row 300
 // src/Optimize/CheckQueue.php, row 88, 98
+// src/Optimize/CheckTtsRuns.php, row 152
 "Time" => "Timp", // ai 2026-06
 
 // admin/se_history.php, row 160
@@ -2692,7 +2706,7 @@ return [
 "Function" => "Funcţie",
 
 // admin/se_inputform.php, row 258
-// include/field.class.php, row 1514
+// include/field.class.php, row 1516
 "You can relate only to a slice where you may edit all items" => "Puteți crea o relație doar cu o secțiune în care aveți dreptul să editați toate articolele", // ai 2026-11
 
 // admin/se_inputform.php, row 307
@@ -2710,7 +2724,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 561
-// include/slice.class.php, row 1621
+// include/slice.class.php, row 1657
 "Show History" => "Arată istoricul", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2730,8 +2744,8 @@ return [
 "Choose a Constant Group or a Slice." => "Alegeţi un Grup de Constante sau o Secţiune.",
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
-// include/logs.php, row 644
-// src/Import/DetailConfig.php, row 828
+// include/logs.php, row 647
+// src/Import/DetailConfig.php, row 829
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Parametrii",
 
@@ -2861,9 +2875,10 @@ return [
 "Node" => "Nod", // ai 2026-06
 
 // admin/se_inter_import.php, row 103
+// admin/se_keys.php, row 92
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/DetailPage.php, row 984
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
@@ -2877,7 +2892,7 @@ return [
 "No remote imports into the slice" => "Niciun import distant în secțiune", // ai 2026-06
 
 // admin/se_inter_import.php, row 111
-// include/menu.php, row 154
+// include/menu.php, row 155
 "Inter Node Import" => "Import între noduri",
 
 // admin/se_inter_import.php, row 112
@@ -2929,13 +2944,13 @@ return [
 "You do not have permissions to pair the items of this slice with the register of data boxes" => "Nu aveți dreptul să asociați articolele acestei secțiuni cu registrul căsuțelor de date", // ai 2026-11
 
 // admin/se_isds_registry.php, row 66
-// include/menu.php, row 167
+// include/menu.php, row 168
 // src/Isds/SliceRules.php, row 180
 // src/Optimize/CheckIsdsRegistry.php, row 167
 "Data boxes from the register" => "Căsuțe de date din registru", // ai 2026-11
 
 // admin/se_javascript.php, row 68
-// include/menu.php, row 169
+// include/menu.php, row 170
 "Field Triggers" => "Trigger cîmp",
 
 // admin/se_javascript.php, row 74
@@ -2967,6 +2982,38 @@ return [
 
 // admin/se_javascript.php, row 99
 "Triggers" => "Triggere",
+
+// admin/se_keys.php, row 66
+"You do not have permissions to change the keys of services here" => "",
+
+// admin/se_keys.php, row 82, 86
+// include/menu.php, row 138
+// src/Optimize/CheckCredentials.php, row 29
+"Keys of services" => "",
+
+// admin/se_keys.php, row 87
+"The modules of the website use these keys unless they have their own." => "",
+
+// admin/se_keys.php, row 87
+"Without a key here the key of the website is used, else the key of the server." => "",
+
+// admin/se_keys.php, row 91
+"Used for" => "",
+
+// admin/se_keys.php, row 97
+"Expiry" => "",
+
+// admin/se_keys.php, row 97
+"Only with a new key, if the service says until when it works" => "",
+
+// admin/se_keys.php, row 99
+"Remove" => "Şterge",
+
+// admin/se_keys.php, row 99
+"Remove the key set here" => "",
+
+// admin/se_keys.php, row 104
+"The module belongs to more websites. The key of the first of them that has one is used, in this order: %1" => "",
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -3255,7 +3302,7 @@ return [
 // admin/se_profile.php, row 224
 // include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
-// include/widget.class.php, row 664
+// include/widget.class.php, row 693
 // src/Import/MappingEditor.php, row 759
 "HTML" => "",
 
@@ -3356,7 +3403,7 @@ return [
 // admin/se_sets.php, row 152
 // admin/sliceexp_text.php, row 365
 // include/feeding.php, row 471, 528
-// include/statestore.php, row 1146
+// include/statestore.php, row 1282
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/AbstractOptimize.php, row 175
 "ID" => "",
@@ -3419,7 +3466,7 @@ return [
 "Values, one per line" => "Valori, câte una pe rând", // ai 2026-11
 
 // admin/se_showif.php, row 156
-// include/field.class.php, row 825
+// include/field.class.php, row 827
 "Display condition" => "Condiție de afișare", // ai 2026-11
 
 // admin/se_showif.php, row 168
@@ -3661,6 +3708,7 @@ return [
 "Settings" => "Setări", // ai 2026-06
 
 // admin/se_view.php, row 595
+// include/itemfunc.php, row 1496
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Condiție", // ai 2026-06
@@ -3671,9 +3719,9 @@ return [
 
 // admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2065, 2069, 2071
 // include/stringexpand.php, row 1892
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "No" => "Nu", // ai 2026-06
 
 // admin/se_view.php, row 676
@@ -3719,7 +3767,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1827, 1834
-// include/logs.php, row 1274
+// include/logs.php, row 1277
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Nou",
@@ -3728,7 +3776,7 @@ return [
 "Are you sure you want to delete selected view?" => "Sigur doriți să ștergeți vederea selectată?", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2069
 "Views only inside pages" => "Vederi doar în interiorul paginilor", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3760,7 +3808,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 833
-// include/slice.class.php, row 800
+// include/slice.class.php, row 820
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Articole", // ai 2026-06
 
@@ -3944,7 +3992,7 @@ return [
 "Active with antiSPAM tokens" => "Activ cu tokenuri antiSPAM", // ai 2026-06
 
 // admin/slicedit.php, row 147, 153
-// include/menu.php, row 195
+// include/menu.php, row 196
 // include/menu_util.php, row 128
 // src/Central/FindingText.php, row 416
 // src/Module/Poll/Menu.php, row 64
@@ -4338,7 +4386,7 @@ return [
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
-// include/logs.php, row 929
+// include/logs.php, row 932
 // include/menu_util.php, row 75
 // include/se_users.php, row 142
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -4548,6 +4596,7 @@ return [
 
 // admin/um_uedit.php, row 342
 // src/Isds/Registry/Page.php, row 555, 653
+// src/Optimize/CheckTtsRuns.php, row 215
 // src/Optimize/MissCacheRouting.php, row 98, 129
 "none" => "niciunul", // ai 2026-10
 
@@ -4610,7 +4659,7 @@ return [
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 110
-// src/Import/DetailConfig.php, row 861
+// src/Import/DetailConfig.php, row 862
 "Filter" => "Filtru",
 
 // admin/write_mail.php, row 203
@@ -4647,7 +4696,7 @@ return [
 "Send this email to other recipients" => "Trimiteți acest e-mail altor destinatari", // ai 2026-11
 
 // admin/write_mail.php, row 275
-// include/logs.php, row 1078
+// include/logs.php, row 1081
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "Destinatari", // ai 2026-06
 
@@ -4728,14 +4777,14 @@ return [
 "App" => "Aplicație", // ai 2026-10
 
 // central/appstore.php, row 165
-// include/logs.php, row 1220
+// include/logs.php, row 1223
 "Version" => "Versiune", // ai 2026-10
 
 // central/appstore.php, row 165
 // central/installapp.php, row 1358
-// include/menu.php, row 235
+// include/menu.php, row 236
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1711
+// include/slice.class.php, row 1747
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4876,7 +4925,7 @@ return [
 
 // central/installapp.php, row 452
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1221, 1271
+// include/logs.php, row 1224, 1274
 // src/Import/Definition.php, row 103
 // src/Import/DetailConfig.php, row 342, 399
 // src/Import/DetailPage.php, row 657
@@ -4906,7 +4955,7 @@ return [
 "slices and Alerts" => "secțiuni și Alerte", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1358
+// include/slice.class.php, row 1378
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4922,7 +4971,7 @@ return [
 "Hold Ctrl to choose more of them." => "Țineți apăsat Ctrl pentru a alege mai multe.", // ai 2026-10
 
 // central/installapp.php, row 506
-// include/logs.php, row 804, 1306
+// include/logs.php, row 807, 1309
 "Mode" => "Mod", // ai 2026-06
 
 // central/installapp.php, row 507
@@ -5225,7 +5274,7 @@ return [
 "keep the value of the app" => "păstrează valoarea aplicației", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2065, 2069, 2071
 // include/stringexpand.php, row 1892
 "Yes" => "Da", // ai 2026-06
 
@@ -5241,7 +5290,7 @@ return [
 "Values that hold for the whole slice, not for single items. Leave a field empty to keep the value of the app; you can change them later in the slice under Setting." => "Valori valabile pentru întreaga secțiune, nu pentru articole individuale. Lăsați un câmp gol pentru a păstra valoarea aplicației; le puteți modifica ulterior în secțiune, la Setări.", // ai 2026-10
 
 // central/installapp.php, row 1185
-// include/menu.php, row 222
+// include/menu.php, row 223
 // src/Optimize/CheckIsdsAccounts.php, row 102, 262, 331
 // src/Optimize/CheckIsdsConf.php, row 115, 122, 217, 237, 306, 307
 // src/Optimize/CheckRequiredSettings.php, row 71
@@ -5317,7 +5366,7 @@ return [
 
 // central/installapp.php, row 1370
 // central/optimize.php, row 400
-// include/logs.php, row 806
+// include/logs.php, row 809
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 216, 219
@@ -5466,7 +5515,7 @@ return [
 "Allow long table locks" => "Permite blocări lungi ale tabelelor", // ai 2026-11
 
 // central/optimize.php, row 258, 319
-// include/logs.php, row 730
+// include/logs.php, row 733
 // include/menu_util.php, row 50
 // src/Manageraction/Central_GetToken.php, row 55
 // src/Optimize/CheckCentralCredentials.php, row 51
@@ -5483,7 +5532,7 @@ return [
 "Last runs" => "Ultimele rulări", // ai 2026-11
 
 // central/optimize.php, row 276
-// include/logs.php, row 805
+// include/logs.php, row 808
 // src/Import/DetailPage.php, row 926
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
@@ -5515,7 +5564,7 @@ return [
 "While this page is open, it runs the steps one right after another. Closed, the run goes on in the task queue of this AA." => "Cât timp această pagină este deschisă, execută pașii unul după altul. Dacă o închideți, rularea continuă în coada de sarcini a acestui AA.", // ai 2026-11
 
 // central/optimize.php, row 319
-// include/logs.php, row 1103
+// include/logs.php, row 1106
 // src/Import/DetailPage.php, row 1896
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Mesaj", // ai 2026-06
@@ -5685,11 +5734,12 @@ return [
 "%1 synchronization actions planned. See" => "%1 acțiuni de sincronizare planificate. Vezi", // ai 2026-06
 
 // central/synchronize3.php, row 110
-// include/menu.php, row 173
+// include/menu.php, row 174
 // include/menu_util.php, row 79
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
 // src/Optimize/CheckQueuedClassMissing.php, row 72
+// src/Optimize/CheckTtsRuns.php, row 207
 "Task Manager" => "Administrator sarcini", // ai 2026-06
 
 // central/synchronize3.php, row 114
@@ -5751,14 +5801,14 @@ return [
 // filler.php, row 495
 "Some error in store item." => "Eroare la salvarea articolului.", // ai 2026-06
 
-// include/adminpage.class.php, row 67
+// include/adminpage.class.php, row 68
 "Error in page parameter: %1" => "Eroare în parametrul de pagină: %1", // ai 2026-06
 
 // include/constants.php, row 451
 "Short Id" => "ID scurt", // ai 2026-06
 
 // include/constants.php, row 456
-// include/logs.php, row 968, 1000
+// include/logs.php, row 971, 1003
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "Clasă", // ai 2026-06
 
@@ -5767,7 +5817,7 @@ return [
 "Level" => "Nivel",
 
 // include/constants.php, row 512
-// include/logs.php, row 1180
+// include/logs.php, row 1183
 "Feed" => "Alimentează",
 
 // include/constants.php, row 513
@@ -6207,93 +6257,93 @@ return [
 // include/feeding.php, row 525
 "Remote node" => "Nod distant", // ai 2026-06
 
-// include/field.class.php, row 232
+// include/field.class.php, row 234
 "unique value - it is checked before it is trimmed, so a duplicate could slip through" => "valoare unică - este verificată înainte de eliminarea spațiilor, așa că un duplicat poate trece", // ai 2026-10
 
-// include/field.class.php, row 237
+// include/field.class.php, row 239
 "code - its indentation and the last new line are kept on purpose" => "cod - indentarea și ultimul rând nou sunt păstrate intenționat", // ai 2026-10
 
-// include/field.class.php, row 241
+// include/field.class.php, row 243
 "multi-line text - its new lines at the start or end may be relied on" => "text pe mai multe rânduri - șabloanele se pot baza pe rândurile noi de la început sau de la sfârșit", // ai 2026-11
 
-// include/field.class.php, row 248
+// include/field.class.php, row 250
 "stores the text of the selected items" => "stochează textul articolelor selectate", // ai 2026-10
 
-// include/field.class.php, row 254
+// include/field.class.php, row 256
 "constants of a group" => "constante ale unui grup", // ai 2026-10
 
-// include/field.class.php, row 261
+// include/field.class.php, row 263
 "the constant \"%1\" has spaces or new lines around - trim the constants first" => "constanta „%1” are spații sau rânduri noi în jur - eliminați mai întâi spațiile din constante", // ai 2026-10
 
-// include/field.class.php, row 790
+// include/field.class.php, row 792
 "Move to another field" => "Mută în alt câmp", // ai 2026-06
 
-// include/field.class.php, row 817
+// include/field.class.php, row 819
 "always" => "întotdeauna", // ai 2026-11
 
-// include/field.class.php, row 822
+// include/field.class.php, row 824
 "(missing condition)" => "(condiție lipsă)", // ai 2026-11
 
-// include/field.class.php, row 826
+// include/field.class.php, row 828
 "Edit the condition" => "Editează condiția", // ai 2026-11
 
-// include/field.class.php, row 1229
+// include/field.class.php, row 1231
 // include/itemview.php, row 143
 "number of found items" => "numărul articolelor găsite",
 
-// include/field.class.php, row 1230
+// include/field.class.php, row 1232
 "index of item within whole listing (begins with 0)" => "indexul articolului în întreaga listă (începe cu 0)", // ai 2026-06
 
-// include/field.class.php, row 1231
+// include/field.class.php, row 1233
 "index of item within a page (it begins from 0 on each page listed by pagescroller)" => "indexul articolului în cadrul unei pagini (începe de la 0 pe fiecare pagină listată de pagescroller)", // ai 2026-06
 
-// include/field.class.php, row 1232
+// include/field.class.php, row 1234
 "index of a group on page (it begins from 0 on each page)" => "indexul unui grup pe pagină (începe de la 0 pe fiecare pagină)", // ai 2026-06
 
-// include/field.class.php, row 1233
+// include/field.class.php, row 1235
 "index of item within a group on page (it begins from 0 on each group)" => "indexul articolului în cadrul unui grup pe pagină (începe de la 0 în fiecare grup)", // ai 2026-06
 
-// include/field.class.php, row 1234
+// include/field.class.php, row 1236
 "alias for Item ID" => "denumire pentru ID articol",
 
-// include/field.class.php, row 1235
+// include/field.class.php, row 1237
 "alias for Short Item ID" => "alias pentru ID scurt de articol",
 
-// include/field.class.php, row 1243, 1244
+// include/field.class.php, row 1245, 1246
 "alias used on admin page index.php for itemedit url" => "alias folosit pe pagina de administrare index.php pentru URL-ul itemedit", // ai 2026-06
 
-// include/field.class.php, row 1245
+// include/field.class.php, row 1247
 "Alias used on admin page index.php for edit discussion url" => "Alias folosit pe pagina de administrare index.php pentru URL-ul de editare discuție", // ai 2026-06
 
-// include/field.class.php, row 1246
+// include/field.class.php, row 1248
 "Title of Slice for RSS" => "Titlul secţiunii pentru RSS",
 
-// include/field.class.php, row 1247
+// include/field.class.php, row 1249
 "Link to the Slice for RSS" => "Link la secţiunea pentru RSS",
 
-// include/field.class.php, row 1248
+// include/field.class.php, row 1250
 "Short description (owner and name) of slice for RSS" => "Descriere scurtă (proprietar şi nume) a secţiunii pentru RSS",
 
-// include/field.class.php, row 1249
+// include/field.class.php, row 1251
 "Date RSS information is generated, in RSS date format" => "Informaţia dată RSS este generat, în format dată RSS",
 
-// include/field.class.php, row 1250
+// include/field.class.php, row 1252
 "Slice name" => "Denumire secţiune",
 
-// include/field.class.php, row 1252
+// include/field.class.php, row 1254
 "Current MLX language" => "Limba MLX curentă", // ai 2026-06
 
-// include/field.class.php, row 1253
+// include/field.class.php, row 1255
 "HTML markup direction tag (e.g. DIR=RTL)" => "Tag HTML pentru direcția textului (de ex. DIR=RTL)", // ai 2026-06
 
-// include/field.class.php, row 1336, 1633
+// include/field.class.php, row 1338, 1635
 // src/Util/Searchfields.php, row 199
 "-- any text field --" => "-- orice câmp text --", // ai 2026-06
 
-// include/field.class.php, row 1445
+// include/field.class.php, row 1447
 " (this)" => " (aceasta)", // ai 2026-06
 
-// include/field.class.php, row 1508, 1527, 1541
+// include/field.class.php, row 1510, 1529, 1543
 "Can't copy field" => "Câmpul nu poate fi copiat", // ai 2026-10
 
 // include/filedit.php, row 82
@@ -6445,7 +6495,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1356
+// include/logs.php, row 1359
 // src/Manageraction/Item_Move2Slice.php, row 54
 // src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "ID secțiune", // ai 2026-06
@@ -6465,7 +6515,7 @@ return [
 "Rows" => "Rânduri", // ai 2026-06
 
 // include/form.class.php, row 343
-// include/menu.php, row 148
+// include/menu.php, row 149
 "Forms" => "Formulare", // ai 2026-06
 
 // include/formutil.php, row 210
@@ -6508,7 +6558,7 @@ return [
 
 // include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
-// include/widget.class.php, row 665
+// include/widget.class.php, row 694
 "Plain text" => "Text simplu",
 
 // include/formutil.php, row 1321
@@ -6519,7 +6569,7 @@ return [
 "Enter the value" => "Introduceți valoarea", // ai 2026-06
 
 // include/formutil.php, row 1838
-// include/menu.php, row 141
+// include/menu.php, row 142
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Schimbă",
@@ -6533,7 +6583,7 @@ return [
 "Offer" => "Oferă",
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11747, 11770
+// include/stringexpand.php, row 11839, 11862
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -6548,7 +6598,7 @@ return [
 // include/formutil.php, row 2263
 // include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 53
+// src/Credential/Store.php, row 319
 "not set" => "nesetat", // ai 2026-06
 
 // include/formutil.php, row 3044
@@ -6558,7 +6608,7 @@ return [
 "Group Name" => "Nume grup", // ai 2026-06
 
 // include/formutil.php, row 3353
-// include/logs.php, row 761, 861, 1130
+// include/logs.php, row 764, 864, 1133
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Număr", // ai 2026-06
@@ -6778,6 +6828,7 @@ return [
 "not used on this site" => "nu este folosit pe acest site", // ai 2026-06
 
 // include/itemfunc.php, row 192
+// src/Optimize/CheckCredentials.php, row 188
 "Expires" => "Expiră", // ai 2026-06
 
 // include/itemfunc.php, row 193
@@ -7016,79 +7067,116 @@ return [
 // include/itemfunc.php, row 1365
 "A new item gets the highest number of this field in the slice + 1 (1 for the first item). Items in all bins count, trash included, so a number is never given twice. Any value the new item brings (a copy of another item, an import, a restored slice backup) is replaced. An existing item keeps its number when the field comes empty and when a feed updates it. Needs InnoDB tables - with MyISAM two inserts at the same moment may get the same number." => "Un articol nou primește cel mai mare număr din acest câmp în secțiune + 1 (1 pentru primul articol). Se numără articolele din toate stările, inclusiv coșul de gunoi, așa că un număr nu este dat niciodată de două ori. Orice valoare adusă de articolul nou (o copie a altui articol, un import, o copie de rezervă restaurată a secțiunii) este înlocuită. Un articol existent își păstrează numărul când câmpul vine gol și când o alimentare îl actualizează. Necesită tabele InnoDB - cu MyISAM, două inserări în același moment pot primi același număr.", // ai 2026-10
 
-// include/itemfunc.php, row 1491
-"File = uploaded file" => "Fișier = fișier încărcat", // ai 2026-06
+// include/itemfunc.php, row 1481
+"Text to speech" => "Text în vorbire", // ai 2026-12
+
+// include/itemfunc.php, row 1485
+"A synthetic voice reads the item aloud: a few minutes after the item is saved, the field gets the address of an MP3 file made by Google Text-to-Speech. Do not show the field in the item edit form - the empty value the form sends would delete the address. The key of the service is entered in Keys of services of the slice, or set for the website or the server." => "O voce sintetică citește articolul cu voce tare: la câteva minute după salvarea articolului, câmpul primește adresa unui fișier MP3 creat de Google Text-to-Speech. Nu afișați câmpul în formularul de editare a articolului - valoarea goală trimisă de formular ar șterge adresa. Cheia serviciului se introduce în „Cheile serviciilor” ale secțiunii sau se setează pentru site ori pentru server.", // ai 2026-12
+
+// include/itemfunc.php, row 1494
+"Expression over the item giving the text to read. An introductory sentence (like \"Read by a synthetic voice.\") and replacements for better pronunciation are written here too. HTML tags and addresses of links are left out of the reading." => "Expresie evaluată pentru articol, care dă textul de citit. Tot aici se scriu o propoziție introductivă (de ex. „Citit de o voce sintetică.”) și înlocuirile pentru o pronunție mai bună. Etichetele HTML și adresele linkurilor sunt omise la citire.", // ai 2026-12
 
 // include/itemfunc.php, row 1495
+// src/Optimize/CheckTtsRuns.php, row 117
+"Voice" => "Voce", // ai 2026-12
+
+// include/itemfunc.php, row 1495
+"Name of the Google Text-to-Speech voice. The name gives the language too." => "Numele vocii Google Text-to-Speech. Numele indică și limba.", // ai 2026-12
+
+// include/itemfunc.php, row 1496
+"Expression over the item: an empty result or 0 means the item is not read aloud (paid or agency articles, for example). Empty = every item is read. It is evaluated when the conversion runs, not when the item is saved." => "Expresie evaluată pentru articol: un rezultat gol sau 0 înseamnă că articolul nu este citit cu voce tare (de exemplu articolele plătite sau de agenție). Gol = se citește fiecare articol. Se evaluează la rularea conversiei, nu la salvarea articolului.", // ai 2026-12
+
+// include/itemfunc.php, row 1497
+"Delay" => "Întârziere", // ai 2026-12
+
+// include/itemfunc.php, row 1497
+"Seconds from saving the item to the conversion, so that a few edits in a row are converted once. Default 600, at most 86400." => "Secunde de la salvarea articolului până la conversie, astfel încât mai multe editări succesive să fie convertite o singură dată. Implicit 600, cel mult 86400.", // ai 2026-12
+
+// include/itemfunc.php, row 1498
+"Monthly limit of characters" => "Limită lunară de caractere", // ai 2026-12
+
+// include/itemfunc.php, row 1498
+"The voice above reads while the key has read fewer characters in this calendar month. All characters read with the key in this AA database count - by any voice and any field that uses the key; the key of the server (config.php) is counted in each database apart. Over the limit the fallback voice reads; without it the conversion waits for the next month. Default 1000000." => "Vocea de mai sus citește cât timp cheia a citit mai puține caractere în luna calendaristică curentă. Se numără toate caracterele citite cu cheia în această bază de date AA - de orice voce și de orice câmp care folosește cheia; cheia serverului (config.php) se numără separat în fiecare bază de date. Peste limită citește vocea de rezervă; fără ea, conversia așteaptă luna următoare. Implicit 1000000.", // ai 2026-12
+
+// include/itemfunc.php, row 1499
+"Fallback voice" => "Voce de rezervă", // ai 2026-12
+
+// include/itemfunc.php, row 1499
+"Voice used over the monthly limit, usually a cheaper one. Empty = no conversion over the limit." => "Vocea folosită peste limita lunară, de obicei una mai ieftină. Gol = nicio conversie peste limită.", // ai 2026-12
+
+// include/itemfunc.php, row 1533
+"File = uploaded file" => "Fișier = fișier încărcat", // ai 2026-06
+
+// include/itemfunc.php, row 1537
 "Stores the uploaded file and a link to it, parameters only apply if type is image/something." => "Stochează fișierul încărcat și un link către acesta; parametrii se aplică doar dacă tipul este image/ceva.", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1546
 "Mime types accepted" => "Tipuri MIME acceptate", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1546
 "Only files of matching mime types will be accepted" => "Vor fi acceptate doar fișierele cu tipuri MIME corespunzătoare", // ai 2026-06
 
-// include/itemfunc.php, row 1505
+// include/itemfunc.php, row 1547
 "Maximum image width" => "Lățime maximă imagine", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1548
 "Maximum image height" => "Înălțime maximă imagine", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1548
 "The image will be resampled to be within these limits, while retaining aspect ratio." => "Imaginea va fi redimensionată pentru a se încadra în aceste limite, păstrând raportul de aspect.", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1549
 "Other fields" => "Alte câmpuri", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1549
 "List of other fields to receive this image, separated by ##. Does not work well for multi uploads." => "Lista altor câmpuri care vor primi această imagine, separate prin ##. Nu funcționează bine la încărcări multiple.", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1550
 "Upload policy" => "Politica de încărcare", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1550
 "new | overwrite | backup<br>This parameter controls what to do if uploaded file alredy exists:<br>new - AA creates new filename (by adding _x postfix) and store it with this new name (default)<br>overwrite - the old file of the same name is overwritten<br>backup - the old file is copied to new (non-existing) file and current file is stored with current name.<br>In all cases the filename is escaped, so any non-word characters will be replaced by an underscore." => "new | overwrite | backup<br>Acest parametru controlează ce se întâmplă dacă fișierul încărcat există deja:<br>new - AA creează un nume de fișier nou (adăugând sufixul _x) și îl stochează cu acest nume nou (implicit)<br>overwrite - fișierul vechi cu același nume este suprascris<br>backup - fișierul vechi este copiat într-un fișier nou (inexistent), iar fișierul curent este stocat cu numele curent.<br>În toate cazurile numele fișierului este escapat, astfel orice caracter care nu este literă sau cifră va fi înlocuit cu o liniuță de subliniere.", // ai 2026-06
 
-// include/itemfunc.php, row 1509
+// include/itemfunc.php, row 1551
 "Exact dimensions" => "Dimensiuni exacte", // ai 2026-06
 
-// include/itemfunc.php, row 1509
+// include/itemfunc.php, row 1551
 "If set to 1 the image will be downsized exactly to the specified dimensions (and cropped if needed). Default is 0 or empty: Maintain aspect ratio while resizing the image." => "Dacă este setat la 1, imaginea va fi micșorată exact la dimensiunile specificate (și decupată dacă este necesar). Implicit este 0 sau gol: raportul de aspect este păstrat la redimensionarea imaginii.", // ai 2026-06
 
-// include/itemfunc.php, row 1510
+// include/itemfunc.php, row 1552
 "Filename template" => "Șablon nume fișier", // ai 2026-06
 
-// include/itemfunc.php, row 1510
+// include/itemfunc.php, row 1552
 "Renames file according to template. You can use AA expressions as well as special alias _#name and _#ext or _#full (file name, extension and fullname). The item aliases in AA expressions do not work on INSERT (item does not exist at time of file write). They will work on UPDATE." => "Redenumește fișierul conform șablonului. Puteți folosi expresii AA, precum și aliasurile speciale _#name și _#ext sau _#full (numele fișierului, extensia și numele complet). Aliasurile articolului din expresiile AA nu funcționează la INSERT (articolul nu există în momentul scrierii fișierului). Vor funcționa la UPDATE.", // ai 2026-06
 
-// include/itemfunc.php, row 1671
+// include/itemfunc.php, row 1713
 "Password and Change Password" => "Parolă și schimbare parolă", // ai 2026-06
 
-// include/itemfunc.php, row 1675
+// include/itemfunc.php, row 1717
 "Stores value from a \"Password and Change Password\" field type. First proves the new password matches the retyped new password, and if so, encrypts the new password and stores it." => "Stochează valoarea dintr-un câmp de tip \"Parolă și schimbare parolă\". Mai întâi verifică dacă parola nouă corespunde cu parola nouă retastată și, dacă da, criptează parola nouă și o stochează.", // ai 2026-06
 
-// include/itemfunc.php, row 1684
+// include/itemfunc.php, row 1726
 "Copy of password" => "Copie a parolei", // ai 2026-06
 
-// include/itemfunc.php, row 1684
+// include/itemfunc.php, row 1726
 "Field_id, where you want to store the copy of the password. Sometimes useful if you want to allow people to get his/her old password. It is strongly recommended to not store it in plaintext and encrypt it. See second parameter." => "Field_id în care doriți să stocați copia parolei. Uneori util dacă vreți să permiteți utilizatorilor să-și recupereze parola veche. Se recomandă insistent să nu o stocați în text simplu, ci criptată. Vedeți al doilea parametru.", // ai 2026-06
 
-// include/itemfunc.php, row 1685, 1738
+// include/itemfunc.php, row 1727, 1780
 "Encrypt phrase" => "Frază de criptare", // ai 2026-06
 
-// include/itemfunc.php, row 1685
+// include/itemfunc.php, row 1727
 "If you specify the \"Copy of password\" field, it is recommended to encrypt the password in the database. Fill there any string. If you then need the password, you can decrypt it from the field by using the same phrase - {decrypt:{password.......1}:Some Phrase}" => "Dacă specificați câmpul \"Copie a parolei\", se recomandă criptarea parolei în baza de date. Introduceți aici orice șir. Dacă apoi aveți nevoie de parolă, o puteți decripta din câmp folosind aceeași frază - {decrypt:{password.......1}:Some Phrase}", // ai 2026-06
 
-// include/itemfunc.php, row 1725
+// include/itemfunc.php, row 1767
 "2FA Secret" => "Secret 2FA", // ai 2026-06
 
-// include/itemfunc.php, row 1729
+// include/itemfunc.php, row 1771
 "Generates and stores secret for Two-factor authentication, possibly encrypted by password" => "Generează și stochează secretul pentru autentificarea cu doi factori, eventual criptat cu parolă", // ai 2026-06
 
-// include/itemfunc.php, row 1738
+// include/itemfunc.php, row 1780
 "Password to be applied for encrypting this field value. Could contain AA expressions or aliases (for user item in Reader Management slice)" => "Parola folosită pentru criptarea valorii acestui câmp. Poate conține expresii AA sau aliasuri (pentru articolul utilizatorului din secțiunea Administrare cititori)", // ai 2026-06
 
-// include/itemfunc.php, row 1799
+// include/itemfunc.php, row 1841
 "Wrong password or code" => "Parolă sau cod greșit", // ai 2026-11
 
 // include/itemview.php, row 127
@@ -7109,13 +7197,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "Dacă sunteți sigur că ați tastat parola corectă, vă rugăm să trimiteți un e-mail la <a href=mailto:%1>%1</a>", // ai 2026-06
 
-// include/logs.php, row 552
+// include/logs.php, row 555
 "Created time" => "Data creării", // ai 2026-06
 
-// include/logs.php, row 553
+// include/logs.php, row 556
 "Readers to be emailed" => "Cititorii cărora li se trimite e-mail", // ai 2026-06
 
-// include/logs.php, row 565
+// include/logs.php, row 568
 // src/Optimize/CheckAjaxUnsigned.php, row 80
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
@@ -7124,84 +7212,84 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "Pagină", // ai 2026-06
 
-// include/logs.php, row 640, 684, 702
+// include/logs.php, row 643, 687, 705
 "Time [s]" => "Timp [s]", // ai 2026-06
 
-// include/logs.php, row 641, 686
+// include/logs.php, row 644, 689
 "Memory usage [MB]" => "Memorie utilizată [MB]", // ai 2026-06
 
-// include/logs.php, row 642
+// include/logs.php, row 645
 "Memory peak [MB]" => "Vârf memorie [MB]", // ai 2026-06
 
-// include/logs.php, row 643
+// include/logs.php, row 646
 "Return code" => "Cod returnat", // ai 2026-06
 
-// include/logs.php, row 659
+// include/logs.php, row 662
 "Tasks done" => "Sarcini finalizate", // ai 2026-06
 
-// include/logs.php, row 660
+// include/logs.php, row 663
 "Tasks started" => "Sarcini începute", // ai 2026-06
 
-// include/logs.php, row 661
+// include/logs.php, row 664
 "Duration [s]" => "Durată [s]", // ai 2026-06
 
-// include/logs.php, row 662
+// include/logs.php, row 665
 "Allowed [s]" => "Permis [s]", // ai 2026-06
 
-// include/logs.php, row 682
+// include/logs.php, row 685
 "Cached" => "Din cache", // ai 2026-06
 
-// include/logs.php, row 683
+// include/logs.php, row 686
 "Not Modified (304)" => "Nemodificat (304)", // ai 2026-06
 
-// include/logs.php, row 685
+// include/logs.php, row 688
 "Time + Cached + 304" => "Timp + cache + 304", // ai 2026-06
 
-// include/logs.php, row 687, 703, 913, 1104
+// include/logs.php, row 690, 706, 916, 1107
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "URL", // ai 2026-06
 
-// include/logs.php, row 731
+// include/logs.php, row 734
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 732
+// include/logs.php, row 735
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 733
+// include/logs.php, row 736
 "DB" => "BD", // ai 2026-06
 
-// include/logs.php, row 734
+// include/logs.php, row 737
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "Memorie", // ai 2026-06
 
-// include/logs.php, row 735
+// include/logs.php, row 738
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 736
+// include/logs.php, row 739
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "Setări server", // ai 2026-10
 
-// include/logs.php, row 760, 859
+// include/logs.php, row 763, 862
 "Severity" => "Gravitate", // ai 2026-10
 
-// include/logs.php, row 762, 857, 886
+// include/logs.php, row 765, 860, 889
 "Finding" => "Constatare", // ai 2026-10
 
-// include/logs.php, row 780
+// include/logs.php, row 783
 "Problems" => "Probleme", // ai 2026-10
 
-// include/logs.php, row 781
+// include/logs.php, row 784
 "Warnings" => "Avertismente", // ai 2026-10
 
-// include/logs.php, row 782
+// include/logs.php, row 785
 "Recommendations" => "Recomandări", // ai 2026-10
 
-// include/logs.php, row 783
+// include/logs.php, row 786
 "Checks" => "Verificări", // ai 2026-10
 
-// include/logs.php, row 803, 834
+// include/logs.php, row 806, 837
 // src/Import/DetailPage.php, row 821, 974, 1491
 // src/Import/MappingEditor.php, row 636
 // src/Manageraction/Import_Run.php, row 29
@@ -7209,150 +7297,150 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 90
 "Run" => "Rulează", // ai 2026-10
 
-// include/logs.php, row 807
+// include/logs.php, row 810
 "Last full run" => "Ultima rulare completă", // ai 2026-10
 
-// include/logs.php, row 808
+// include/logs.php, row 811
 "Last full run started" => "Începutul ultimei rulări complete", // ai 2026-10
 
-// include/logs.php, row 833, 858
+// include/logs.php, row 836, 861
 "Pair" => "Pereche", // ai 2026-10
 
-// include/logs.php, row 835
+// include/logs.php, row 838
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "Rulat", // ai 2026-10
 
-// include/logs.php, row 836, 860
+// include/logs.php, row 839, 863
 "Known issue" => "Problemă cunoscută", // ai 2026-10
 
-// include/logs.php, row 862
+// include/logs.php, row 865
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "Prima apariție", // ai 2026-10
 
-// include/logs.php, row 863
+// include/logs.php, row 866
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "Rulări consecutive", // ai 2026-10
 
-// include/logs.php, row 887
+// include/logs.php, row 890
 "Evidence" => "Dovezi", // ai 2026-10
 
-// include/logs.php, row 910
+// include/logs.php, row 913
 "Identifier" => "Identificator", // ai 2026-06
 
-// include/logs.php, row 911, 1323, 1338
+// include/logs.php, row 914, 1326, 1341
 // modules/jump/modedit.php, row 191
 // src/Manager.php, row 810
 "Module ID" => "ID modul", // ai 2026-06
 
-// include/logs.php, row 928
+// include/logs.php, row 931
 "Template id" => "ID şablon", // ai 2026-06
 
-// include/logs.php, row 930
+// include/logs.php, row 933
 "Emails sent" => "E-mailuri trimise", // ai 2026-06
 
-// include/logs.php, row 969
+// include/logs.php, row 972
 "Object id" => "Id obiect", // ai 2026-10
 
-// include/logs.php, row 1001
+// include/logs.php, row 1004
 "Mail template" => "Șablon e-mail", // ai 2026-10
 
-// include/logs.php, row 1002
+// include/logs.php, row 1005
 "Reader item" => "Articol cititor", // ai 2026-10
 
-// include/logs.php, row 1003
+// include/logs.php, row 1006
 "Origin" => "Origine", // ai 2026-10
 
-// include/logs.php, row 1075
+// include/logs.php, row 1078
 "Transport" => "Transport", // ai 2026-10
 
-// include/logs.php, row 1076
+// include/logs.php, row 1079
 "Recipients sent" => "Destinatari trimiși", // ai 2026-10
 
-// include/logs.php, row 1077
+// include/logs.php, row 1080
 "Server response" => "Răspuns server", // ai 2026-10
 
-// include/logs.php, row 1090
+// include/logs.php, row 1093
 "Items selected" => "Articole selectate", // ai 2026-06
 
-// include/logs.php, row 1091
+// include/logs.php, row 1094
 "Items updated" => "Articole actualizate", // ai 2026-06
 
-// include/logs.php, row 1092
+// include/logs.php, row 1095
 "Items planned" => "Articole planificate", // ai 2026-06
 
-// include/logs.php, row 1105
+// include/logs.php, row 1108
 "Referer" => "Referent", // ai 2026-06
 
-// include/logs.php, row 1116
+// include/logs.php, row 1119
 "New name" => "Nume nou", // ai 2026-06
 
-// include/logs.php, row 1117
+// include/logs.php, row 1120
 "Old name" => "Nume vechi", // ai 2026-06
 
-// include/logs.php, row 1128, 1193
+// include/logs.php, row 1131, 1196
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "Fază", // ai 2026-06
 
-// include/logs.php, row 1129
+// include/logs.php, row 1132
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "Colecţie", // ai 2026-06
 
-// include/logs.php, row 1131, 1182, 1194, 1372
+// include/logs.php, row 1134, 1185, 1197, 1375
 // src/Import/Definition.php, row 177
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Detaliu", // ai 2026-06
 
-// include/logs.php, row 1181
+// include/logs.php, row 1184
 // src/Import/Definition.php, row 155, 186
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Stare", // ai 2026-06
 
-// include/logs.php, row 1233
+// include/logs.php, row 1236
 "Processed" => "Procesate", // ai 2026-06
 
-// include/logs.php, row 1234
+// include/logs.php, row 1237
 "Stored" => "Stocate", // ai 2026-06
 
-// include/logs.php, row 1235, 1278
+// include/logs.php, row 1238, 1281
 "Errors" => "Erori", // ai 2026-06
 
-// include/logs.php, row 1272
+// include/logs.php, row 1275
 "Started by" => "Pornit de", // ai 2026-12
 
-// include/logs.php, row 1275
+// include/logs.php, row 1278
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailPage.php, row 926, 1333, 1955
 "Updated" => "Actualizat", // ai 2026-10
 
-// include/logs.php, row 1276
+// include/logs.php, row 1279
 // include/transformation.class.php, row 772
 // src/Import/DetailPage.php, row 926, 1333
 "Unchanged" => "Neschimbat", // ai 2026-06
 
-// include/logs.php, row 1277
+// include/logs.php, row 1280
 // src/Import/DetailPage.php, row 926, 1333
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Omise", // ai 2026-10
 
-// include/logs.php, row 1291
+// include/logs.php, row 1294
 // src/Import/DetailPage.php, row 926
 "Outcome" => "Rezultat", // ai 2026-06
 
-// include/logs.php, row 1307
+// include/logs.php, row 1310
 "Flags" => "Indicatori", // ai 2026-06
 
-// include/logs.php, row 1308
+// include/logs.php, row 1311
 "Context" => "Context", // ai 2026-10
 
-// include/logs.php, row 1324
+// include/logs.php, row 1327
 "Feed counterpart" => "Corespondent alimentare", // ai 2026-06
 
-// include/logs.php, row 1339
+// include/logs.php, row 1342
 "Field ID" => "ID câmp", // ai 2026-06
 
-// include/logs.php, row 1357
+// include/logs.php, row 1360
 // src/Optimize/CheckAjaxUnsigned.php, row 102
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7369,7 +7457,7 @@ return [
 // include/mail.php, row 749
 // include/modutils.php, row 88, 192
 // include/slicedit.php, row 194
-// include/statestore.php, row 1146
+// include/statestore.php, row 1282
 // src/Optimize/CheckObjectFormRefusals.php, row 102
 "Owner" => "Proprietar",
 
@@ -7389,9 +7477,6 @@ return [
 // include/menu.php, row 67
 "View site" => "Vizualizare sit",
 
-// include/menu.php, row 92, 93, 144
-"Item Manager" => "Admin articole",
-
 // include/menu.php, row 101
 "Slice Admin" => "Admin secţiune",
 
@@ -7409,104 +7494,104 @@ return [
 // src/Isds/SliceRules.php, row 178
 "Email Notification" => "Notificare e-mail",
 
-// include/menu.php, row 139
+// include/menu.php, row 140
 // include/menu_util.php, row 74
 // include/um_util.php, row 100, 103
 // src/Optimize/CheckIsdsAccounts.php, row 331
 // src/Optimize/CheckIsdsConf.php, row 342
 "Permissions" => "Drepturi",
 
-// include/menu.php, row 140
+// include/menu.php, row 141
 "Assign" => "Asignează",
 
-// include/menu.php, row 143
+// include/menu.php, row 144
 "Design" => "Aspect", // ai 2026-06
 
-// include/menu.php, row 146
+// include/menu.php, row 147
 "Fulltext" => "Text întreg",
 
-// include/menu.php, row 147
+// include/menu.php, row 148
 "Index" => "Index", // ai 2026-10
 
-// include/menu.php, row 149
+// include/menu.php, row 150
 "Sets of Items" => "Seturi de articole", // ai 2026-06
 
-// include/menu.php, row 151
+// include/menu.php, row 152
 "Content Pooling" => "Transfer conţinut",
 
-// include/menu.php, row 152
+// include/menu.php, row 153
 "Nodes" => "Noduri",
 
-// include/menu.php, row 153
+// include/menu.php, row 154
 // src/Isds/SliceRules.php, row 177
 "Inner Node Feeding" => "Alimentare în nod",
 
-// include/menu.php, row 155
+// include/menu.php, row 156
 "Inter Node Export" => "Export între noduri",
 
-// include/menu.php, row 156
+// include/menu.php, row 157
 "RSS Feeds" => "Alimentare RSS",
 
-// include/menu.php, row 158
+// include/menu.php, row 159
 "Filters" => "Filtre",
 
-// include/menu.php, row 159
+// include/menu.php, row 160
 // src/Import/Definition.php, row 105
 "Mapping" => "Mapare",
 
-// include/menu.php, row 160
+// include/menu.php, row 161
 // src/Import/Service.php, row 569
 // src/Import/UploadPage.php, row 268
 "Import CSV" => "Importă CSV", // ai 2026-06
 
-// include/menu.php, row 161
+// include/menu.php, row 162
 // src/Manageraction/Item_Export.php, row 20
 "Export to file" => "Export în fișier", // ai 2026-06
 
-// include/menu.php, row 163, 221
+// include/menu.php, row 164, 222
 // include/menu_util.php, row 78, 131
 // src/Module/Poll/Menu.php, row 67
 "Misc" => "Altele",
 
-// include/menu.php, row 168
+// include/menu.php, row 169
 "Change field IDs" => "Schimbare ID cîmpuri",
 
-// include/menu.php, row 171
+// include/menu.php, row 172
 "Anonymous Form Wizard" => "Asistent formular anonim", // ai 2026-06
 
-// include/menu.php, row 172
+// include/menu.php, row 173
 "Email templates" => "Șabloane email", // ai 2026-06
 
-// include/menu.php, row 182
+// include/menu.php, row 183
 "Mailman: create list" => "Mailman: creare listă", // ai 2026-06
 
-// include/menu.php, row 190
+// include/menu.php, row 191
 // include/menu_util.php, row 126
 // src/Module/Poll/Menu.php, row 60
 "Folders" => "Dosare",
 
-// include/menu.php, row 193
+// include/menu.php, row 194
 // src/Module/Poll/Menu.php, row 62
 "... pending" => "De rezolvat",
 
-// include/menu.php, row 194
+// include/menu.php, row 195
 // src/Module/Poll/Menu.php, row 63
 "... expired" => "Expirat",
 
-// include/menu.php, row 196
+// include/menu.php, row 197
 // include/menu_util.php, row 129
 // src/Module/Poll/Menu.php, row 65
 "Trash bin" => "Coş",
 
-// include/menu.php, row 212
+// include/menu.php, row 213
 "Bookmarks" => "Marcaje", // ai 2026-06
 
-// include/menu.php, row 223
+// include/menu.php, row 224
 // include/menu_util.php, row 136
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "Goleşte coş",
 
-// include/menu.php, row 224
+// include/menu.php, row 225
 // include/menu_util.php, row 101
 // src/Import/Definition.php, row 155, 184
 // src/Import/DetailPage.php, row 2165
@@ -7515,28 +7600,28 @@ return [
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
 "Import" => "Import", // ai 2026-11
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug OFF" => "Dezactivează Debug", // ai 2026-06
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug ON" => "Activează Debug", // ai 2026-06
 
-// include/menu.php, row 235
+// include/menu.php, row 236
 "List of Alerts modules using this slice as Reader Management." => "Lista modulelor Alerte care folosesc această secțiune pentru gestionarea cititorilor.", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Bulk Emails" => "Emailuri în masă", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Send bulk email to selected users or to users in Stored searches" => "Trimite email în masă utilizatorilor selectați sau utilizatorilor din căutările salvate", // ai 2026-06
 
-// include/menu.php, row 241
+// include/menu.php, row 242
 "Send emails" => "Trimite emailuri", // ai 2026-06
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "Alerts Sent" => "Alerte trimise", // ai 2026-06
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "List of Alerts modules sending items from this slice." => "Lista modulelor de alerte care trimit articole din această secțiune.", // ai 2026-06
 
 // include/menu_util.php, row 51
@@ -7619,7 +7704,7 @@ return [
 "Jump inside control panel" => "Salt în panoul de control", // ai 2026-06
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1748
+// include/slice.class.php, row 1784
 // src/Central/FindingText.php, row 311
 "Links" => "Legături", // ai 2026-06
 
@@ -7653,10 +7738,6 @@ return [
 
 // include/menu_util.php, row 642
 "Feedback" => "Feedback", // ai 2026-10
-
-// include/menu_util.php, row 768
-// include/slice.class.php, row 801
-"Reader management" => "Administrare cititori", // ai 2026-06
 
 // include/menu_util.php, row 780
 "logout" => "deconectare", // ai 2026-06
@@ -7885,232 +7966,247 @@ return [
 "not before" => "nu înainte de", // ai 2026-11
 
 // include/searchlib.php, row 197, 200
-// include/statestore.php, row 1432
+// include/statestore.php, row 1591
 "select ..." => "selectați ...", // ai 2026-06
 
-// include/searchlib.php, row 507
+// include/searchlib.php, row 513
 "Limit" => "Limită", // ai 2026-06
 
-// include/slice.class.php, row 524
+// include/slice.class.php, row 534
 "Error while loading module settings form:" => "Eroare la încărcarea formularului de setări ale modulului:", // ai 2026-06
 
-// include/slice.class.php, row 802
+// include/slice.class.php, row 731
+"Dictation into text fields set to transcribe through OpenAI" => "",
+
+// include/slice.class.php, row 731, 732
+"API key" => "",
+
+// include/slice.class.php, row 731
+"Create it at platform.openai.com in API keys" => "",
+
+// include/slice.class.php, row 732
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Citirea articolelor cu voce tare în fișiere audio, în câmpurile cu funcția de inserare „Text în vorbire”", // ai 2026-12
+
+// include/slice.class.php, row 732
+"Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Creați-o în consola Google Cloud: activați Cloud Text-to-Speech API pentru un proiect cu facturare, apoi în APIs & Services - Credentials creați o cheie API și restricționați-o la acel API", // ai 2026-12
+
+// include/slice.class.php, row 822
 "Code - Pages" => "Cod - Pagini", // ai 2026-06
 
-// include/slice.class.php, row 803
+// include/slice.class.php, row 823
 "Code - Views / Snippets" => "Cod - Vederi / Fragmente", // ai 2026-06
 
-// include/slice.class.php, row 804
+// include/slice.class.php, row 824
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "Constantă", // ai 2026-06
 
-// include/slice.class.php, row 805
+// include/slice.class.php, row 825
 // include/transformation.class.php, row 784
 "Translations" => "Traduceri", // ai 2026-06
 
-// include/slice.class.php, row 806
+// include/slice.class.php, row 826
 "Field definitions" => "Definiții de câmpuri", // ai 2026-06
 
-// include/slice.class.php, row 1090
+// include/slice.class.php, row 1110
 // include/util.php, row 1004
 "Error: Missing Reading Password" => "Eroare: Lipsește parola de citire", // ai 2026-06
 
-// include/slice.class.php, row 1415
+// include/slice.class.php, row 1451
 "Another site of this AA already answers to the address %1." => "Un alt site al acestui AA răspunde deja la adresa %1.", // ai 2026-12
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1647
 "Spot ID" => "ID spot", // ai 2026-06
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1647
 "You can include this spot code in another spot by using {sitespot:%1}" => "Puteți include codul acestui spot în alt spot folosind {sitespot:%1}", // ai 2026-06
 
-// include/slice.class.php, row 1630
+// include/slice.class.php, row 1666
 "Spot name" => "Nume spot", // ai 2026-06
 
-// include/slice.class.php, row 1776
+// include/slice.class.php, row 1812
 "Jump inside AA control panel" => "Salt în panoul de control AA", // ai 2026-06
 
-// include/slice.class.php, row 1803
+// include/slice.class.php, row 1839
 "Polls for AA" => "Sondaje pentru AA", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1962
 "Languages for translation" => "Limbi pentru traducere", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1962
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "specificați codurile de limbă în care doriți să traduceți conținutul - litere mici, două litere - de ex.: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1963
 "Automatic field creation" => "Creare automată de câmpuri", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1963
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Dacă este bifat, secțiunea permite stocarea valorilor în câmpul text....*, chiar dacă respectivul câmp text....* nu este definit în secțiune. Câmpul va fi creat folosind câmpul text............ ca șablon.", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1964
 "Fields defined by another slice" => "Câmpuri definite de altă secțiune", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1964
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Puteți folosi o secțiune specială pentru definirea câmpurilor suplimentare. Aici puteți scrie ID-ul secțiunii care definește câmpurile.<br>Poate fi folosit pentru o secțiune de date, care stochează valorile formularelor create de utilizatori.", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1965
 "Store item history for N days" => "Păstrează istoricul articolelor N zile", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1965
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - nu șterge jurnalul de istoric (implicit)<br>0 - nu păstra istoricul articolelor (nici evenimentele ITEM_UPD/ITEM_NEW în jurnal)<br><em>număr</em> - numărul de zile după care istoricul articolelor va fi șters", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1966
 "No pending items" => "Fără articole pregătite", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1966
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - dezactivează complet coșul „Pregătite” în această secțiune (câmpul publish_date funcționează ca un câmp normal)<br>{aa-expression} - dacă este evaluată ca 1, dezactivează verificarea articolelor pregătite (pentru vedere, secțiune, {ids...}) (folosiți aici expresia {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1967
 "No expired items" => "Fără articole expirate", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1967
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - dezactivează complet coșul „Expirate” în această secțiune (câmpul expiry_date funcționează ca un câmp normal)<br>{aa-expression} - dacă este evaluată ca 1, dezactivează verificarea datei de expirare (pentru vedere, secțiune, {ids...}) (folosiți aici expresia {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1996
+// include/slice.class.php, row 2032
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Un URL alternativ este adresa unui domeniu întreg, de ex. https://www.example.org – aceasta nu este: %1", // ai 2026-12
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2052
 "Slice with translations" => "Secțiune cu traduceri", // ai 2026-06
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2052
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "secțiunea folosită pentru traducerile {tr:text...} (secțiunea trebuie să aibă doar câmpul headline........ setat ca „Permite traducerea”)", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2053
 "Additional aliases" => "Aliasuri suplimentare", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2053
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Selectați modulul site în care se vor căuta aliasurile {_:...} suplimentare", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2054
 "sitemap.xml alias" => "Alias sitemap.xml", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2054
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Sitemap.xml va fi generat din toate secțiunile (în ordinea de mai sus) în care există aliasul specificat (de ex. _#SMAP_URL). Aliasul trebuie să genereze URL-ul complet al articolului din fiecare secțiune. Pentru articolele private/ascunse trebuie să genereze un șir gol, astfel încât URL-ul să nu fie afișat.", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2055
 "Permission alias" => "Alias de permisiune", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2055
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Puteți defini aliasul care va fi verificat pentru toate {xid}-urile afișate (=paginile). Dacă valoarea este cuvântul „Valid”, pagina va fi afișată. Altfel se va afișa formularul de autentificare (vezi mai jos). Desigur, nu sunteți obligat să folosiți această funcție - puteți proceda în modul vechi, direct în arborele modulului site.", // ai 2026-06
 
-// include/slice.class.php, row 2020
+// include/slice.class.php, row 2056
 "HTML code for \"Login page\"" => "Cod HTML pentru „Pagina de autentificare”", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 434
 "User login databases" => "Baze de date pentru autentificarea utilizatorilor", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "prima secțiune de gestionare a cititorilor din lista „Folosește secțiunile”", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "toate secțiunile de gestionare a cititorilor din lista „Folosește secțiunile”", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + toate secțiunile de gestionare a cititorilor din AA (comportamentul vechi)", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Opțiunea recomandată este prima secțiune de gestionare a cititorilor - doar persoanele din această secțiune se pot autentifica pe paginile publice. Dacă nu este selectată, se folosește opțiunea „AA + toate secțiunile de gestionare a cititorilor”.", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2058
 "Google analytics tracking id" => "ID de urmărire Google Analytics", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2058
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Dacă folosiți {generate:HEAD} și {generate:FOOT} în codul modulului de site, codul Google Analytics este generat cu acest ID de urmărire. Codul generat se poate schimba în viitor, când Google modifică fragmentul de cod.<br>Pentru a folosi bara de consimțământ pentru cookie-uri, adăugați {eucookies} sau {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} în site.", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2059
 "Alternate URL" => "URL alternativ", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2059
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Alt(e) domeniu(i) pe care trebuie să fie vizibil site-ul, de ex. https://www.example.org. O singură adresă pentru fiecare pagină este mai favorabilă SEO - vedeți „Redirecționează la URL-ul principal”.", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2061
 "Redirect to the main URL" => "Redirecționează la URL-ul principal", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2061
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Bifat - o vizită pe un „URL alternativ” este redirecționată permanent (301) la aceeași pagină pe URL-ul site-ului, astfel încât fiecare pagină are o singură adresă. URL-ul site-ului trebuie completat cu https:// (sau http://) și trebuie să fie adresa de pe care serverul web nu redirecționează în altă parte - altfel redirecționarea nu are niciun efect sau intră în buclă. Browserele rețin un 301, așa că debifarea nu îl anulează pentru vizitatorii care l-au primit deja. Trimiterile de formulare (POST) nu sunt redirecționate; forma cu www. a URL-ului site-ului este lăsată în seama serverului web.", // ai 2026-11
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2062
 "Languages on website" => "Limbi pe site", // ai 2026-06
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2062
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Enumerați toate limbile pentru care doriți să folosiți modulul site - en, es, cz, ..<br>Vă rugăm <b>să o faceți</b>, chiar dacă folosiți o singură limbă. <br>Este necesar dacă doriți să apelați modulul site în modul nou, din Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2063
 "Allowed {xflag} values" => "Valori permise pentru {xflag}", // ai 2026-11
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2063
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Expresie regulată căreia trebuie să-i corespundă în întregime partea {xflag} a URL-ului (fără ^ sau \$), altfel pagina răspunde cu 404. {xflag} sunt caracterele imediat după limbă și numărul opțional al paginii {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Nu conține niciodată o cifră sau „-” - acestea îl încheie.<br>Trebuie să treacă și paginile fără {xflag} - încheiați modelul cu ? sau adăugați o alternativă goală.<br><b>Gol</b> - orice valoare fără „=”.<br><b>^\$</b> - {xflag} nu se folosește, doar pagini fără el.<br>Exemple:<br>[a-z]? - o literă sau nimic<br>[tp]? - „t” sau „p” sau nimic<br>(print|pdf)? - unul dintre cuvintele enumerate sau nimic", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2064
 "Allowed {xcat} values" => "Valori permise pentru {xcat}", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2064
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Expresie regulată căreia trebuie să-i corespundă în întregime partea {xcat} a URL-ului (fără ^ sau \$), altfel pagina răspunde cu 404. {xcat} este tot ce urmează după primul „-” din primul director: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Poate conține orice în afară de „/”.<br>Trebuie să treacă și paginile fără {xcat} - încheiați modelul cu ? sau adăugați o alternativă goală.<br><b>Gol</b> - orice valoare fără „=”.<br><b>^\$</b> - {xcat} nu se folosește, doar pagini fără el.<br>Exemple:<br>[a-z0-9-]* - litere mici, cifre și cratime sau nimic<br>([0-9]+)? - un număr sau nimic<br>(bioplyn|kompost)? - unul dintre cuvintele enumerate sau nimic", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2065
 "Check the page path" => "Verifică calea paginii", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2065
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Răspunde cu 404 când o parte a căii ({xseo1}, {xseo2}, ...) nu este un articol publicat, astfel încât /cz/nonsense/about-us nu afișează pagina about-us. Răspunde cu 404 și când „Pagină negăsită” este setat la „Ignoră”.", // ai 2026-11
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "Page not Found (404)" => "Pagină negăsită (404)", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "Do not care" => "Ignoră", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "Send standard 404 page, when {xid} is empty" => "Trimite pagina 404 standard când {xid} este gol", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "Send code below" => "Trimite codul de mai jos", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Când este selectată prima opțiune „Ignoră” (comportamentul vechi), trebuie să verificați singur {xid} necompletat în modulul site", // ai 2026-06
 
-// include/slice.class.php, row 2031
+// include/slice.class.php, row 2067
 "HTML code for \"Page not Found\" (404)" => "Cod HTML pentru „Pagină negăsită” (404)", // ai 2026-06
 
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2069
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Da - vederile tuturor secțiunilor pe care le folosește acest site funcționează doar în interiorul paginilor și al altor șabloane ({view:...}, {view.php?...}); adresele lor proprii (view.php?vid=..., jsview.php?vid=...) nu afișează nimic și răspund cu 404. Verificați mai întâi că nicio pagină nu încarcă o vedere prin adresa ei (AJAX, încărcare întârziată, includere într-o pagină .shtml) și că niciun flux RSS sau alt flux nu este o vedere. Un apel refuzat este afișat în Verificare stare.", // ai 2026-11
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2071
 "Publish in the app store" => "Publicare în magazinul de aplicații", // ai 2026-10
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2071
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Orice AA poate apoi instala acest site cu secțiunile și Alertele pe care le folosește - șabloanele, câmpurile și vederile lor, niciodată articolele. Grupurile de constante ale altor secțiuni trebuie să aparțină, de asemenea, unui site publicat.", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2072
 "App description" => "Descriere aplicație", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2072
 "What the app does, for the list of the app store." => "Ce face aplicația, pentru lista din magazinul de aplicații.", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2073
 "App version" => "Versiune aplicație", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2073
 "Like 1.2.0." => "De exemplu 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 2039
+// include/slice.class.php, row 2075
 "Published modules" => "Module publicate", // ai 2026-10
 
-// include/slice.class.php, row 2048
+// include/slice.class.php, row 2084
 "Page address (URL)" => "Adresa paginii (URL)", // ai 2026-11
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2085
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} este un număr, {xflag} literele de după el, {xcat} tot ce urmează după primul „-” - toate trei sunt opționale. {xlang} poate lipsi când sunt setate „Limbi pe site”.<br>De exemplu /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 2075
+// include/slice.class.php, row 2111
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Versiunea aplicației are cel mult 32 de litere, cifre și caractere . + - (de exemplu 1.2.0), descrierea cel mult %1 caractere.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8187,13 +8283,16 @@ return [
 // include/slicedit.php, row 381
 "Internal error when changing user role." => "Eroare internă la schimbare rol utilizator",
 
-// include/statestore.php, row 1146
+// include/statestore.php, row 581
+"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "",
+
+// include/statestore.php, row 1282
 "Owner ID" => "ID proprietar", // ai 2026-06
 
-// include/statestore.php, row 1240
+// include/statestore.php, row 1376
 "No object found" => "Nu s-a găsit niciun obiect", // ai 2026-06
 
-// include/statestore.php, row 1514
+// include/statestore.php, row 1673
 "Manage components" => "Gestionare componente", // ai 2026-06
 
 // include/stringexpand.php, row 98
@@ -8208,111 +8307,111 @@ return [
 // include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Indicator de stare online Jabber", // ai 2026-06
 
-// include/stringexpand.php, row 5609
+// include/stringexpand.php, row 5642
 "save changes" => "salvează modificările", // ai 2026-06
 
-// include/stringexpand.php, row 5828
+// include/stringexpand.php, row 5861
 "No item ID" => "Lipsește ID-ul articolului", // ai 2026-06
 
-// include/stringexpand.php, row 5835
+// include/stringexpand.php, row 5868
 "No transformations" => "Fără transformări", // ai 2026-06
 
-// include/stringexpand.php, row 5849
+// include/stringexpand.php, row 5882
 "No slice for item" => "Nicio secțiune pentru articol", // ai 2026-06
 
-// include/stringexpand.php, row 5850
+// include/stringexpand.php, row 5883
 "No current slice(s)" => "Nicio secțiune curentă", // ai 2026-06
 
-// include/stringexpand.php, row 5851
+// include/stringexpand.php, row 5884
 "Item slice is not in list of allowed slices" => "Secțiunea articolului nu este în lista secțiunilor permise", // ai 2026-06
 
-// include/stringexpand.php, row 5856
+// include/stringexpand.php, row 5889
 "No permit_anonymous_edit permission for the slice" => "Lipsește permisiunea permit_anonymous_edit pentru secțiune", // ai 2026-06
 
-// include/stringexpand.php, row 6251
+// include/stringexpand.php, row 6284
 "No dictionaries specified for {dictionary}" => "Niciun dicționar specificat pentru {dictionary}", // ai 2026-06
 
-// include/stringexpand.php, row 6381
+// include/stringexpand.php, row 6414
 "No module for dictionary slice" => "Niciun modul pentru secțiunea de dicționar", // ai 2026-06
 
-// include/stringexpand.php, row 8347
+// include/stringexpand.php, row 8382
 "version" => "versiune", // ai 2026-06
 
-// include/stringexpand.php, row 8540
+// include/stringexpand.php, row 8575
 "show" => "arată", // ai 2026-06
 
-// include/stringexpand.php, row 8541
+// include/stringexpand.php, row 8576
 "hide" => "ascunde", // ai 2026-06
 
-// include/stringexpand.php, row 8542
+// include/stringexpand.php, row 8577
 "loading" => "se încarcă", // ai 2026-06
 
-// include/stringexpand.php, row 9705
+// include/stringexpand.php, row 9776
 "E-mail confirmed." => "E-mail confirmat.", // ai 2026-06
 
-// include/stringexpand.php, row 9715
+// include/stringexpand.php, row 9786
 "E-mail unsubscribed" => "E-mail dezabonat", // ai 2026-06
 
-// include/stringexpand.php, row 10466
+// include/stringexpand.php, row 10537
 "Forgot your password? Fill in your email." => "Ați uitat parola? Introduceți adresa de e-mail.", // ai 2026-06
 
-// include/stringexpand.php, row 10468
+// include/stringexpand.php, row 10539
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10486, 10490
+// include/stringexpand.php, row 10557, 10561
 "Unable to find user - please check if it has been misspelled." => "Utilizatorul nu a fost găsit - verificați dacă nu a fost scris greșit.", // ai 2026-06
 
-// include/stringexpand.php, row 10504
+// include/stringexpand.php, row 10575
 "Password link" => "Link pentru parolă", // ai 2026-06
 
-// include/stringexpand.php, row 10505
+// include/stringexpand.php, row 10576
 "Password change url parameter" => "Parametru URL pentru schimbarea parolei", // ai 2026-06
 
-// include/stringexpand.php, row 10517
+// include/stringexpand.php, row 10588
 "Password change" => "Schimbarea parolei", // ai 2026-06
 
-// include/stringexpand.php, row 10518
+// include/stringexpand.php, row 10589
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Pentru a schimba parola, accesați următoarea adresă:<br>%1<br>Schimbarea va fi posibilă timp de două ore - după aceea cheia va expira și va trebui să solicitați una nouă.", // ai 2026-06
 
-// include/stringexpand.php, row 10527
+// include/stringexpand.php, row 10598
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "Un e-mail cu cheia pentru schimbarea parolei tocmai a fost trimis la adresa de e-mail: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10538, 10567
+// include/stringexpand.php, row 10609, 10638
 "Bad or expired key." => "Cheie greșită sau expirată.", // ai 2026-06
 
-// include/stringexpand.php, row 10543
+// include/stringexpand.php, row 10614
 "Fill in the new password" => "Introduceți parola nouă", // ai 2026-06
 
-// include/stringexpand.php, row 10545
+// include/stringexpand.php, row 10616
 "New password" => "Parolă nouă", // ai 2026-06
 
-// include/stringexpand.php, row 10546
+// include/stringexpand.php, row 10617
 "Retype New Password" => "Reintroduceți parola nouă", // ai 2026-06
 
-// include/stringexpand.php, row 10570
+// include/stringexpand.php, row 10641
 "Passwords do not match - please try again." => "Parolele nu se potrivesc - vă rugăm să încercați din nou.", // ai 2026-06
 
-// include/stringexpand.php, row 10573
+// include/stringexpand.php, row 10644
 "The password must be at least 6 characters long." => "Parola trebuie să aibă cel puțin 6 caractere.", // ai 2026-06
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10650
 "Password changed." => "Parola a fost schimbată.", // ai 2026-06
 
-// include/stringexpand.php, row 10581
+// include/stringexpand.php, row 10652
 "An error occurred during password change - please contact: %1." => "A apărut o eroare la schimbarea parolei - vă rugăm să contactați: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11744, 11767
+// include/stringexpand.php, row 11836, 11859
 "Are you sure you want to permanently DELETE this record?" => "Sunteţi sigur că vreţi să ŞTERGEŢI irevocabil această înregistrare?",
 
-// include/stringexpand.php, row 11750, 11753, 11773, 11776
+// include/stringexpand.php, row 11842, 11845, 11865, 11868
 // src/Widget/RimWidget.php, row 270
 "edit" => "editare",
 
-// include/stringexpand.php, row 11756, 11779
+// include/stringexpand.php, row 11848, 11871
 "back" => "înapoi", // ai 2026-06
 
-// include/stringexpand.php, row 11759, 11782
+// include/stringexpand.php, row 11851, 11874
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "trageți fișierele aici sau dați clic pentru a încărca", // ai 2026-06
 
@@ -8547,55 +8646,55 @@ return [
 // include/view.class.php, row 452
 "Jump to view:" => "Salt la vederea:", // ai 2026-06
 
-// include/widget.class.php, row 179
+// include/widget.class.php, row 182
 "id" => "",
 
-// include/widget.class.php, row 180
+// include/widget.class.php, row 183
 // src/Central/FindingText.php, row 474
 // src/Widget/BranchingMarkup.php, row 37
 "name" => "nume", // ai 2026-06
 
-// include/widget.class.php, row 181
+// include/widget.class.php, row 184
 "type" => "tip", // ai 2026-06
 
-// include/widget.class.php, row 182
+// include/widget.class.php, row 185
 "multi" => "multiplu", // ai 2026-10
 
-// include/widget.class.php, row 183
+// include/widget.class.php, row 186
 "persistent" => "",
 
-// include/widget.class.php, row 184
+// include/widget.class.php, row 187
 "validator" => "validator", // ai 2026-10
 
-// include/widget.class.php, row 185
+// include/widget.class.php, row 188
 "required" => "obligatoriu", // ai 2026-06
 
-// include/widget.class.php, row 186
+// include/widget.class.php, row 189
 "input_help" => "",
 
-// include/widget.class.php, row 187
+// include/widget.class.php, row 190
 "input_morehlp" => "",
 
-// include/widget.class.php, row 188
+// include/widget.class.php, row 191
 "example" => "exemplu", // ai 2026-06
 
-// include/widget.class.php, row 189
+// include/widget.class.php, row 192
 "show_content_type_switch" => "",
 
-// include/widget.class.php, row 190
+// include/widget.class.php, row 193
 "content_type_switch_default" => "",
 
-// include/widget.class.php, row 191
+// include/widget.class.php, row 194
 "perm" => "",
 
-// include/widget.class.php, row 192
+// include/widget.class.php, row 195
 "const_arr" => "",
 
-// include/widget.class.php, row 193
+// include/widget.class.php, row 196
 // src/Optimize/CheckTrustedProxies.php, row 69
 "default" => "implicit", // ai 2026-06
 
-// include/widget.class.php, row 477
+// include/widget.class.php, row 482
 "Not filled (%1)" => "Necompletat (%1)", // ai 2026-06
 
 // misc/datovka/datovka.php, row 154
@@ -8838,6 +8937,24 @@ return [
 
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "Doar editorii secțiunii îi pot răsfoi fișierele", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Player audio", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Redă", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Întrerupe", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Omite", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Viteză de redare", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Poziție", // ai 2026-12
 
 // src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "Acest PHP nu are AES-GCM (sodium) - tokenul de autentificare nu poate fi stocat criptat", // ai 2026-10
@@ -9996,10 +10113,82 @@ return [
 // src/Central/TransferText.php, row 166
 "item %1" => "articol %1", // ai 2026-10
 
-// src/Credential/Store.php, row 54
+// src/Credential/KeyPage.php, row 67
+"The key of %1 is removed" => "",
+
+// src/Credential/KeyPage.php, row 86
+"Enter all its keys together" => "",
+
+// src/Credential/KeyPage.php, row 87
+"The date of expiry is not YYYY-MM-DD" => "",
+
+// src/Credential/KeyPage.php, row 91
+"The key of %1 is stored" => "",
+
+// src/Credential/KeyPage.php, row 128
+"The stored key can not be read - enter it again" => "",
+
+// src/Credential/KeyPage.php, row 134
+"Not set here - the key of the website %1 can not be read, so the service fails" => "",
+
+// src/Credential/KeyPage.php, row 135
+"Not set here - the key of the website %1 is used" => "",
+
+// src/Credential/KeyPage.php, row 136
+"Not set here - the key of the server is used" => "",
+
+// src/Credential/KeyPage.php, row 137
+"Not set" => "",
+
+// src/Credential/KeyPage.php, row 141
+"Set here" => "",
+
+// src/Credential/KeyPage.php, row 141
+"Set here: %1" => "",
+
+// src/Credential/KeyPage.php, row 142
+"changed %1 by %2" => "",
+
+// src/Credential/KeyPage.php, row 143
+"expires %1" => "",
+
+// src/Credential/Record.php, row 177
+"Keys of services are set on their own page, not in this form" => "",
+
+// src/Credential/Store.php, row 210
+"Set AA_SECRET in config.php first" => "",
+
+// src/Credential/Store.php, row 215
+"A key is text" => "",
+
+// src/Credential/Store.php, row 221
+"A key is at most %1 bytes long" => "",
+
+// src/Credential/Store.php, row 224
+"A key is one line of text - only a JSON key may span more lines" => "",
+
+// src/Credential/Store.php, row 229
+"No key is given" => "",
+
+// src/Credential/Store.php, row 258
+"No key of this service is set here" => "",
+
+// src/Credential/Store.php, row 296
+"The keys of the server are set in its config.php" => "",
+
+// src/Credential/Store.php, row 297
+"The keys can not be set at this level here" => "",
+
+// src/Credential/Store.php, row 298
+"You may not change the keys here" => "",
+
+// src/Credential/Store.php, row 299
+"No service is named" => "",
+
+// src/Credential/Store.php, row 320
 "damaged (a line break or NUL in %1)" => "deteriorat (un sfârșit de rând sau NUL în %1)", // ai 2026-10
 
-// src/Credential/Store.php, row 55
+// src/Credential/Store.php, row 321
 "set (%1)" => "setat (%1)", // ai 2026-10
 
 // src/Form/ShowConditions.php, row 354
@@ -10244,19 +10433,19 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "Fără drepturi - niciun utilizator nu este autentificat. Vă rugăm să vă reconectați.", // ai 2026-06
 
 // src/Import/Definition.php, row 106
-// src/Import/DetailConfig.php, row 850
+// src/Import/DetailConfig.php, row 851
 "Key fields" => "Câmpuri cheie", // ai 2026-10
 
 // src/Import/Definition.php, row 107
-// src/Import/DetailConfig.php, row 856
+// src/Import/DetailConfig.php, row 857
 "Store mode" => "Mod de stocare", // ai 2026-10
 
 // src/Import/Definition.php, row 108
-// src/Import/DetailConfig.php, row 859
+// src/Import/DetailConfig.php, row 860
 "Validation" => "Validare", // ai 2026-10
 
 // src/Import/Definition.php, row 109
-// src/Import/DetailConfig.php, row 860
+// src/Import/DetailConfig.php, row 861
 "After a stream" => "După un flux", // ai 2026-10
 
 // src/Import/Definition.php, row 111
@@ -10266,18 +10455,18 @@ return [
 "Mapping edited" => "Mapare editată manual", // ai 2026-12
 
 // src/Import/Definition.php, row 113
-// src/Import/DetailConfig.php, row 855
+// src/Import/DetailConfig.php, row 856
 "Key looks in" => "Cheia caută în", // ai 2026-12
 
 // src/Import/Definition.php, row 114
 "Item id column" => "Coloana cu id-ul articolului", // ai 2026-12
 
 // src/Import/Definition.php, row 115
-// src/Import/DetailConfig.php, row 857
+// src/Import/DetailConfig.php, row 858
 "Update mode" => "Mod de actualizare", // ai 2026-12
 
 // src/Import/Definition.php, row 116
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 // src/Import/MappingEditor.php, row 912, 929
 "Silently" => "Silențios", // ai 2026-12
 
@@ -10486,8 +10675,9 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Intrări de pe această pagină care nu pot fi adăugate sau actualizate: %1. Motiv: %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/MappingEditor.php, row 592, 922
+// src/Optimize/CheckTtsRuns.php, row 106, 117, 153
 "Key" => "Cheie", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -10719,97 +10909,97 @@ return [
 // src/Import/DetailConfig.php, row 562
 "The source has no settings." => "Sursa nu are setări.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 605
+// src/Import/DetailConfig.php, row 606
 "Access keys" => "Chei API", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 607
+// src/Import/DetailConfig.php, row 608
 "The source did not say which keys it needs." => "Sursa nu a precizat de ce chei are nevoie.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Widget/Widget.php, row 871
 "Hint" => "Sugestie", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 620
+// src/Import/DetailConfig.php, row 621
 "Key is set" => "Cheia este setată", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 621
+// src/Import/DetailConfig.php, row 622
 "Key is damaged" => "Cheia este deteriorată", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 622
+// src/Import/DetailConfig.php, row 623
 "Key is missing" => "Cheia lipsește", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 628
+// src/Import/DetailConfig.php, row 629
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "Cheile le setează administratorul serverului în config.php, niciodată aici. Fără cheie, sursa eșuează când are nevoie de ea; o cheie deteriorată conține un salt de linie și nu este trimisă niciodată.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 650
+// src/Import/DetailConfig.php, row 651
 "define one of %1 in config.php" => "definiți una dintre %1 în config.php", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping was edited by hand." => "Maparea a fost editată manual.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping is as the source gives it." => "Maparea este așa cum o dă sursa.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 690
+// src/Import/DetailConfig.php, row 691
 "The mapping was edited by hand, so new settings of the source no longer change it." => "Maparea a fost editată manual, așa că noile setări ale sursei nu o mai schimbă.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 691
+// src/Import/DetailConfig.php, row 692
 "The mapping is as the source gives it for the stored settings." => "Maparea este cea dată de sursă pentru setările salvate.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 704
+// src/Import/DetailConfig.php, row 705
 "Columns of the source" => "Coloanele sursei", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 705, 715, 725
+// src/Import/DetailConfig.php, row 706, 716, 726
 "What the import fills the fields of the slice with" => "Cu ce completează importul câmpurile secțiunii", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it and set it again." => "Maparea importului nu poate fi citită. Resetați-o și setați-o din nou.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it from the source." => "Maparea importului nu poate fi citită. Resetați-o din sursă.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 720
+// src/Import/DetailConfig.php, row 721
 // src/Import/MappingEditor.php, row 638
 "Reset mapping from the source" => "Resetează maparea din sursă", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "Resetați maparea? Nu poate fi citită, așa că pornește goală și se setează din nou pe această filă.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping" => "Resetează maparea", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 731
+// src/Import/DetailConfig.php, row 732
 "Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "Resetați maparea din sursă? Tot ce este setat pe această filă – rândurile, cheia, ce se întâmplă cu un articol aflat deja în secțiune, filtrul și verificările – se înlocuiește cu ceea ce oferă sursa.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 737
+// src/Import/DetailConfig.php, row 738
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Butonul „Resetează maparea din sursă” înlocuiește tot ce este setat pe această filă – rândurile, cheia, ce se întâmplă cu un articol aflat deja în secțiune, filtrul și verificările – cu ceea ce oferă sursa pentru setările salvate. După o mapare nouă, următoarea rulare citește din nou întreaga sursă. Salvarea sau resetarea este refuzată cât timp o rulare este deschisă, oprită de o eroare sau încă se finalizează.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 738
+// src/Import/DetailConfig.php, row 739
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "Butonul „Resetează maparea din sursă” înlocuiește tot ce este setat pe această filă – rândurile, cheia, ce se întâmplă cu un articol aflat deja în secțiune, filtrul și verificările – cu ceea ce oferă sursa. După o mapare nouă, următoarea rulare citește din nou întreaga sursă. Salvarea sau resetarea este refuzată cât timp o rulare este deschisă, oprită de o eroare sau încă se finalizează.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 815
+// src/Import/DetailConfig.php, row 816
 "as the source says" => "conform sursei", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 825
+// src/Import/DetailConfig.php, row 826
 "The mapping has no rows." => "Maparea nu are rânduri.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Target" => "Țintă", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Transformation" => "Transformare", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 838
+// src/Import/DetailConfig.php, row 839
 // src/Import/MappingEditor.php, row 840
 "the field the job parameter names" => "câmpul indicat de parametrul lucrării", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 851
+// src/Import/DetailConfig.php, row 852
 "None - the item id in the column %1" => "Niciuna – id-ul articolului în coloana %1", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 852
+// src/Import/DetailConfig.php, row 853
 "None - every row is added as a new item" => "Niciuna – fiecare rând se adaugă ca articol nou", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "Yes - no feeding, no notifications, the date of the last edit kept" => "Da – fără alimentare, fără notificări, data ultimei editări se păstrează", // ai 2026-12
 
 // src/Import/DetailPage.php, row 491
@@ -11331,6 +11521,7 @@ return [
 // src/Import/DetailPage.php, row 1650
 // src/Import/MappingEditor.php, row 751, 1061
 // src/Optimize/CentralTokenColumn.php, row 67
+// src/Optimize/CheckTtsFields.php, row 105
 // src/Optimize/ViewListingColumns.php, row 81
 "Column" => "Coloană", // ai 2026-11
 
@@ -12720,6 +12911,7 @@ return [
 "The data box cannot be written to %1, a column of the item table" => "Căsuța de date nu poate fi scrisă în %1, o coloană a tabelului item", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 86
+// src/Optimize/CheckCredentials.php, row 187
 "Changed" => "Modificată", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 87
@@ -13042,13 +13234,13 @@ return [
 // src/Later/ComputedfieldsUpdater.php, row 118
 "Planned %1 chunks with %2 items" => "S-au planificat %1 loturi cu %2 articole", // ai 2026-06
 
-// src/Later/Toexecute.php, row 368
+// src/Later/Toexecute.php, row 374
 "task is no longer in the queue" => "sarcina nu mai este în coadă", // ai 2026-10
 
-// src/Later/Toexecute.php, row 372
+// src/Later/Toexecute.php, row 378
 "skipped - the task changed meanwhile (reload the list)" => "omisă - sarcina s-a schimbat între timp (reîncărcați lista)", // ai 2026-10
 
-// src/Later/Toexecute.php, row 497
+// src/Later/Toexecute.php, row 503
 "the task failed with %1" => "sarcina a eșuat cu %1", // ai 2026-10
 
 // src/Mailbulk/Gate.php, row 91
@@ -13840,6 +14032,7 @@ return [
 "The column %1 holds %2 bytes, the template %3" => "Coloana %1: %2 octeți, în șablon: %3", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 55
+// src/Optimize/FieldInsertFuncColumn.php, row 49
 "OK - the column %1 is long enough" => "OK - coloana %1 este suficient de lungă", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 62
@@ -14185,6 +14378,84 @@ return [
 
 // src/Optimize/CheckCookieReads.php, row 61
 "No installation file reads cookies directly" => "Niciun fișier al instalației nu citește cookie-uri direct", // ai 2026-10
+
+// src/Optimize/CheckCredentials.php, row 34
+"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "",
+
+// src/Optimize/CheckCredentials.php, row 100
+"Sealed %1 keys of services of the former AA_SECRET with the current one." => "",
+
+// src/Optimize/CheckCredentials.php, row 100
+"Removed %1 keys of services stored under a former id of their module." => "",
+
+// src/Optimize/CheckCredentials.php, row 100
+"%1 stay till the keys of their module are entered again." => "",
+
+// src/Optimize/CheckCredentials.php, row 115
+"AA_SECRET_OLD is shorter than %1 bytes, so it is ignored" => "",
+
+// src/Optimize/CheckCredentials.php, row 115
+"AA_SECRET_OLD has to be the whole former AA_SECRET. Remove it from config.php when no key needs it." => "",
+
+// src/Optimize/CheckCredentials.php, row 118
+"No key of a service needs AA_SECRET_OLD any more" => "",
+
+// src/Optimize/CheckCredentials.php, row 118
+"Remove AA_SECRET_OLD from config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 121
+"%1 keys of services are stored in the database, all of them open" => "",
+
+// src/Optimize/CheckCredentials.php, row 122
+"No key of a service is stored in the database" => "",
+
+// src/Optimize/CheckCredentials.php, row 134
+"Enter the keys again on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 136
+"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "",
+
+// src/Optimize/CheckCredentials.php, row 136
+"Put the AA_SECRET the keys were stored with back into config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 136
+"With a new AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 141
+"%1 keys of services lie under a former id of their module" => "",
+
+// src/Optimize/CheckCredentials.php, row 141
+"The module got another id, so its service fails." => "",
+
+// src/Optimize/CheckCredentials.php, row 141
+"Then Repair removes the old records." => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"%1 keys of services stored in the database do not open" => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"AA_SECRET in config.php changed." => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"Put the former AA_SECRET into config.php as AA_SECRET_OLD: the keys open again and Repair seals them with the current one." => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"Without the former AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 149
+"%1 keys of services are sealed with the former AA_SECRET (AA_SECRET_OLD)" => "",
+
+// src/Optimize/CheckCredentials.php, row 149
+"Repair seals them with the current AA_SECRET. Then AA_SECRET_OLD can be removed from config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 153
+"%1 keys of services expire within %2 days or have expired" => "",
+
+// src/Optimize/CheckCredentials.php, row 153
+"Get new keys from the service and enter them on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 185
+"Service" => "",
 
 // src/Optimize/CheckCron.php, row 24
 "Cron table" => "Tabela cron", // ai 2026-10
@@ -15146,6 +15417,8 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 55
 // src/Optimize/CheckMailbulkStats.php, row 88
 // src/Optimize/CheckNightly.php, row 87
+// src/Optimize/CheckTtsFields.php, row 98
+// src/Optimize/CheckTtsRuns.php, row 126
 "%1: nothing found" => "%1: nu s-a găsit nimic", // ai 2026-10
 
 // src/Optimize/CheckIsdsRuns.php, row 51
@@ -16130,6 +16403,105 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 135
 "No proxy outside AA_TRUSTED_PROXIES sent requests in the last 30 days" => "Niciun proxy din afara AA_TRUSTED_PROXIES nu a trimis cereri în ultimele 30 de zile", // ai 2026-10
 
+// src/Optimize/CheckTtsFields.php, row 27
+"Fields read aloud" => "Câmpuri citite cu voce tare", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 32
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Listează câmpurile cu funcția de inserare „Text în vorbire” care nu pot funcționa: fără cheia serviciului, cu un director de încărcare în care nu se poate scrie, afișate în formularul de editare sau cu parametri pe care baza de date îi taie la 255 de caractere.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 104
+"The parameters of the Insert function of a field are cut at 255 characters" => "Parametrii funcției de inserare a unui câmp sunt tăiați la 255 de caractere", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 106
+"A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "O expresie de text mai lungă ar fi tăiată și s-ar folosi cea scurtată. Rulați „Repară” pentru „%1” pe pagina „Optimizare” sau actualizarea bazei de date înainte ca acele câmpuri să primească parametri mai lungi.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 111
+"%1 fields read aloud have no key of the text to speech service" => "Câmpuri citite cu voce tare fără cheia serviciului de text în vorbire: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 111
+"Nothing is read aloud. Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website, or ask the administrator of the server for one." => "Nu se citește nimic. Introduceți cheia Google Text-to-Speech pe pagina „Cheile serviciilor” a secțiunii sau a site-ului ei ori cereți una administratorului serverului.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 112
+"%1 fields read aloud have a stored key that does not open" => "Câmpuri citite cu voce tare a căror cheie stocată nu se deschide: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 112
+"Nothing is read aloud. Enter the key again on the page Keys of services; State Check of the keys of services says more." => "Nu se citește nimic. Introduceți din nou cheia pe pagina „Cheile serviciilor”; verificarea cheilor serviciilor din „Verificare stare” oferă mai multe detalii.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 113
+"%1 fields read aloud can not store the audio in the upload directory of their slice" => "Câmpuri citite cu voce tare care nu pot stoca fișierul audio în directorul de încărcare al secțiunii lor: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 113
+"Let the web server write to the upload directory of the slice, or ask the administrator of the server." => "Permiteți serverului web să scrie în directorul de încărcare al secțiunii sau adresați-vă administratorului serverului.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 114
+"%1 fields read aloud are shown in the edit form" => "Câmpuri citite cu voce tare afișate în formularul de editare: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 114
+"Saving the item from the form sends the field empty, so the address of the audio is lost till the next conversion. Hide the field in the edit form (Fields of the slice, column Show)." => "Salvarea articolului din formular trimite câmpul gol, astfel încât adresa fișierului audio se pierde până la următoarea conversie. Ascundeți câmpul în formularul de editare (câmpurile secțiunii, coloana „Arată”).", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 128
+"%1 fields read aloud, all of them can work" => "Câmpuri citite cu voce tare: %1, toate pot funcționa", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 25
+"Reading aloud" => "Citire cu voce tare", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 30
+"Warns about items whose text was not turned into audio in the last day, keys of the text to speech service over their monthly limit of characters and conversions the task queue has not run for over a day." => "Avertizează despre articolele al căror text nu a fost transformat în audio în ultima zi, despre cheile serviciului de text în vorbire care au depășit limita lunară de caractere și despre conversiile pe care coada de sarcini nu le-a rulat de peste o zi.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 104
+"The key %1 has reached its monthly limit of characters: items wait for the next month" => "Cheia %1 a atins limita lunară de caractere: articolele așteaptă luna următoare", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 106, 117
+"Characters this month" => "Caractere luna aceasta", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 107
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "Articolele câmpurilor fără voce de rezervă primesc fișierul audio luna următoare. Pentru a-l avea mai devreme, dați câmpului o voce de rezervă sau o limită mai mare în parametrii funcției sale de inserare ori o cheie proprie.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 115
+"The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "Cheia %1 a atins limita lunară de caractere: articolele sunt citite de vocea de rezervă", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 118
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "Fișierele audio sunt create de vocea de rezervă până la sfârșitul lunii. Dacă nu doriți acest lucru, măriți limita în parametrii funcției de inserare a câmpului.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 161
+"%1 times in the last day an item was not read aloud: %2" => "Citiri cu voce tare eșuate în ultima zi (%1): %2", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 178
+"no key of the service" => "lipsește cheia serviciului", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 178
+"Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website. State Check of the fields read aloud names the fields without one. The items get their audio when they are saved again." => "Introduceți cheia Google Text-to-Speech pe pagina „Cheile serviciilor” a secțiunii sau a site-ului ei. Verificarea „Câmpuri citite cu voce tare” din „Verificare stare” numește câmpurile fără cheie. Articolele primesc fișierul audio când sunt salvate din nou.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 179
+"the service did not read the text" => "serviciul nu a citit textul", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 179
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "Un serviciu ocupat este interogat din nou în câteva ore; la o cheie refuzată sau la o voce pe care serviciul nu o cunoaște, nu. Verificați vocea în parametrii funcției de inserare a câmpului și cheia pe pagina „Cheile serviciilor”; jurnalul cozii de sarcini arată ce a răspuns serviciul. Articolele primesc fișierul audio când sunt salvate din nou.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 180
+"the audio file can not be stored" => "fișierul audio nu poate fi stocat", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 180
+"Let the web server write to the upload directory of the slice, and check that the disk is not full. The items get their audio when they are saved again." => "Permiteți serverului web să scrie în directorul de încărcare al secțiunii și verificați că discul nu este plin. Articolele primesc fișierul audio când sunt salvate din nou.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 181
+"the address of the audio can not be stored in the field" => "adresa fișierului audio nu poate fi stocată în câmp", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 181
+"The task queue log says more. Check that the field still exists and the item can be stored." => "Jurnalul cozii de sarcini oferă mai multe detalii. Verificați că acel câmp încă există și că articolul poate fi stocat.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 182
+"The task queue log says more." => "Jurnalul cozii de sarcini oferă mai multe detalii.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 197
+"Due" => "Programat", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 202
+"%1 items wait for reading aloud for over a day" => "Articole care așteaptă citirea cu voce tare de peste o zi: %1", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 206
+"The task queue does not run them. Check that cron runs the task queue and that the queue does not stop on another task." => "Coada de sarcini nu le rulează. Verificați că cron rulează coada de sarcini și că aceasta nu se oprește la o altă sarcină.", // ai 2026-12
+
 // src/Optimize/CheckUniversalAnalytics.php, row 23
 "Old Google Analytics (Universal Analytics)" => "Google Analytics vechi (Universal Analytics)", // ai 2026-10
 
@@ -16673,6 +17045,15 @@ return [
 
 // src/Optimize/FieldDuplicates.php, row 85
 "Field %2 in slice %1 fixed" => "Câmpul %2 din secțiunea %1 a fost reparat", // ai 2026-06
+
+// src/Optimize/FieldInsertFuncColumn.php, row 19
+"Column for the Insert function of fields" => "Coloana pentru funcția de inserare a câmpurilor", // ai 2026-12
+
+// src/Optimize/FieldInsertFuncColumn.php, row 24
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "Schimbă coloana field.input_insert_func într-o coloană de tip text, astfel încât parametrii funcției de inserare a unui câmp să nu fie tăiați la 255 de caractere. Nimic altceva nu se schimbă.", // ai 2026-12
+
+// src/Optimize/FieldInsertFuncColumn.php, row 46
+"The column %1 is %2, the template %3" => "Coloana %1 este %2, în șablon %3", // ai 2026-12
 
 // src/Optimize/FixContentColumn.php, row 23
 "Set right content column for field" => "Setează coloana de conținut corectă pentru câmp", // ai 2026-06

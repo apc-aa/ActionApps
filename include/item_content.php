@@ -1517,7 +1517,7 @@ class ItemContent extends AA_Content
         $itemContent = new ItemContent();
         $itemContent->setByItemID($id, true);     // ignore reading password
 
-        $historylog = $slice->getProperty('historylog');
+        $history = $slice->historyDays() !== 0;
         try {
             // look for computed fields and update it (based on the stored item)
             if (!$silent && $itemContent->updateComputedFields($fields, $mode)) {
@@ -1526,7 +1526,7 @@ class ItemContent extends AA_Content
                 // ignore reading password
             }
             // ignore last_edit change (there was quite a lot of such changes, where the only change was in this field (in import....))
-            if ($mode !== 'insert' && $historylog !== '0' && count($diff = $itemContent->diff($oldItemContent, ['last_edit.......']))) {
+            if ($mode !== 'insert' && $history && count($diff = $itemContent->diff($oldItemContent, ['last_edit.......']))) {
                 ChangesMonitor::singleton()->addHistory($diff);
             }
         } finally {
@@ -1557,7 +1557,7 @@ class ItemContent extends AA_Content
         }
 
         // slice setting historylog applied to history as well as to log for item new/update
-        if ($historylog !== '0') {
+        if ($history) {
             AA_Log::write(($mode === 'insert') ? 'ITEM_NEW' : 'ITEM_UPD', AA_Log::context($id), new AA_Logentry_Iu($function_params));
         }
         // events are after ChangeMonitor - sometimes we use {changed:} in the events

@@ -241,4 +241,22 @@ return [
 
 // modules/site/site.php, row 311
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Web je pogrešno postavljen: %1 ne postoji ili se ne može pročitati. Dodajte tu datoteku ili ispravite postavku „State file“ ovog modula weba.", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Audioreproduktor", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Reproduciraj", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Pauziraj", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Preskoči", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Brzina reprodukcije", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Položaj", // ai 2026-12
 ];

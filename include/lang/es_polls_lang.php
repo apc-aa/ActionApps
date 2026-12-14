@@ -105,6 +105,10 @@ return [
 // modules/polls/polledit.php, row 228, 235
 "Question" => "Pregunta",
 
+// modules/polls/index.php, row 153
+// modules/polls/menu.php, row 75, 76
+"Polls manager" => "Administrador de encuestas",
+
 // modules/polls/menu.php, row 59
 "View poll" => "Ver encuesta",
 
@@ -118,9 +122,6 @@ return [
 
 // modules/polls/menu.php, row 68
 "Add new poll" => "A\xF1adir nueva encuesta",
-
-// modules/polls/menu.php, row 75, 76
-"Polls manager" => "Administrador de encuestas",
 
 // modules/polls/menu.php, row 83, 84
 "Polls admin" => "Administraci\xF3n de encuestas",

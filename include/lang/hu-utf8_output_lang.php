@@ -232,4 +232,22 @@ return [
 
 // modules/site/site.php, row 311
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "A webhely hibásan van beállítva: a(z) %1 nem létezik vagy nem olvasható. Hozza létre ezt a fájlt, vagy javítsa ki a webhelymodul „Állapotfájl” beállítását.", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Hanglejátszó", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Lejátszás", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Szünet", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Átugrás", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Lejátszási sebesség", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Pozíció", // ai 2026-12
 ];

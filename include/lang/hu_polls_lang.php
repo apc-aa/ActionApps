@@ -97,6 +97,10 @@ return [
 // modules/polls/polledit.php, row 228, 235
 "Question" => "K\xE9rd\xE9s", // ai 2026-06
 
+// modules/polls/index.php, row 153
+// modules/polls/menu.php, row 75, 76
+"Polls manager" => "Szavaz\xE1skezel\xF5", // ai 2026-06
+
 // modules/polls/menu.php, row 59
 "View poll" => "Szavaz\xE1s megtekint\xE9se", // ai 2026-06
 
@@ -110,9 +114,6 @@ return [
 
 // modules/polls/menu.php, row 68
 "Add new poll" => "\xDAj szavaz\xE1s hozz\xE1ad\xE1sa", // ai 2026-06
-
-// modules/polls/menu.php, row 75, 76
-"Polls manager" => "Szavaz\xE1skezel\xF5", // ai 2026-06
 
 // modules/polls/menu.php, row 83, 84
 "Polls admin" => "Szavaz\xE1sok adminisztr\xE1ci\xF3ja", // ai 2026-06

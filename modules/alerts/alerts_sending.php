@@ -195,7 +195,7 @@ class AA_Collection
      *  measuring keeps no address of a reader only when the statistics slice keeps no history. */
     public static function statSliceKeepsHistory(string $slice_id): bool
     {
-        return (string) AA_Slice::getModule($slice_id)?->getProperty('historylog') !== '0';
+        return AA_Slice::getModule($slice_id)?->historyDays() !== 0;
     }
 
     /** What to fix on a statistics slice that still measures (HTML-free); '' when nothing. */

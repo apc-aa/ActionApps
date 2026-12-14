@@ -48,6 +48,8 @@ try {
     $delcond = InputVars::stringGET('delcond');
     $content = InputVars::stringPOST('content');
     $name = InputVars::stringPOST('name');
+    // the spot form always sends it; a POST without it (a script that saves code) leaves the switch as it is
+    $text_off = isset($_POST['text_off']) ? InputVars::boolPOST('text_off') : null;
     $cancel = InputVars::boolPOST('cancel');
     $token = InputVars::stringPOST('token');
 
@@ -110,10 +112,10 @@ switch ($akce) {
     case 'a': $tree->moveLeftRight($current_spot_id, 'moveRight');
         break;  // Right
 
-    case 'h': $tree->setFlag($current_spot_id, AA_Module_Site::FLAG_DISABLE);
+    case 'h': $tree->setHidden($current_spot_id, true);
         break;  // Hide
-    case 'e': $tree->clearFlag($current_spot_id, AA_Module_Site::FLAG_DISABLE);
-        break;  // Disable
+    case 'e': $tree->setHidden($current_spot_id, false);
+        break;  // Show
 
     case 'p': $tree->setFlag($current_spot_id, AA_Module_Site::FLAG_COLLAPSE);
         break;  // Collapse
@@ -148,6 +150,9 @@ if ($addcond) {
     if ($name) {  // do not change to empty
         $tree->set('name', $current_spot_id, $name);
     }
+    if ($text_off !== null) {
+        $tree->setTextOff($current_spot_id, $text_off);
+    }
 
 }
 
@@ -163,11 +168,17 @@ $apage->addRequire('aa-code@1');
 $apage->addRequire('aa-jslib');   // {htmltoggle in helpbox}
 $apage->addRequire(get_aa_url('javascript/js_lib.min.js', ['v' => AA_JS_VERSION], false));
 
+// site.php shows nothing of a deleted site, so its whole tree is greyed
+$site_off = (bool) $module->deleted();
+if ($site_off) {
+    $Msg .= MsgErr(_m('This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings.'));
+}
+
 $apage->setForm();
 $apage->printHead($err, $Msg);
 
 echo '<div class="aa-site-codemanager">
-        <div id="sitetree" class="aa-site-tree">
+        <div id="sitetree" class="aa-site-tree' . ($site_off ? ' aa-spot-off' : '') . '">
       <table class="aa-w-full">
         <tr>
           <td>' . sitetree::siteActionLink($current_spot_id, 's', _m("Add&nbsp;spot"), 'add_spot.gif') . '</td>
@@ -182,24 +193,33 @@ echo '<div class="aa-site-codemanager">
           <td>' . sitetree::siteActionLink($current_spot_id, 'a', _m("Move&nbsp;right"), 'right.gif') . '</td>
         </tr>
         <tr>
-          <td>' . sitetree::siteActionLink($current_spot_id, 'r', _m("Delete"), 'delete.gif', 'javascript:GoIfConfirmed(\'' . escape4js(sitetree::siteAdminPageUrl($current_spot_id, ['akce' => 'r'])) . '\', \'' . escape4js(_m("Are you sure you want to delete the spot?")) . '\')') . '</td>
+          <td>' . sitetree::siteActionLink($current_spot_id, 'r', _m("Delete"), 'delete.gif', _m("Are you sure you want to delete the spot?")) . '</td>
           <td>'
-          . (($tree->get('flag', $current_spot_id) & AA_Module_Site::FLAG_DISABLE)
-              ? sitetree::siteActionLink($current_spot_id, 'e', _m("Enable"), 'enabled.gif')
-              : sitetree::siteActionLink($current_spot_id, 'h', _m("Disable"), 'disabled.gif'))
+          . ($tree->isHidden($current_spot_id)
+              ? sitetree::siteActionLink($current_spot_id, 'e', _m("Show"), 'ico-oko.svg')
+              : sitetree::siteActionLink($current_spot_id, 'h', _m("Hide"), 'ico-disabled.svg', $tree->hideQuestion($current_spot_id)))
               . '</td>
         </tr>
       </table>
       ';
 
+// the spots with some code - the tree marks the others: they print nothing themselves
+// (not FILLED: code that begins with a new line sorts below '' and would count as empty)
+$with_code = DB_AA::select(['spot_id' => 1], 'SELECT `spot_id` FROM `site_spot`', [['site_id', $module_id, 'l'], ['content', '[^[:space:]]', 'REGEXP']]);
+
 // callback functions
 $functions = [
-    'spot'          => [$tree,'printSpotName_Start'],
+    'spot'          => function ($spot_id, $depth, $option) use ($tree, $with_code): void {
+        $tree->printSpotName_Start($spot_id, $depth, $option, !isset($with_code[$spot_id]));
+    },
     'before_choice' => [$tree,'printChoice_Start'],
     'after_choice'  => [$tree,'printChoice_End'],
 ];
 
 $tree->walkTree($apc_state, 1, $functions, 'collapsed');
+
+echo '<p class="aa-site-legend">' . GetAAImage('ico-oko.svg', '', 16, 16) . ' / ' . GetAAImage('ico-disabled.svg', '', 16, 16) . ' ' . _m('shown / hidden on the site')
+    . '<br><span></span>' . _m('the spot prints nothing itself') . '</p>';
 
 echo '</div><div class="aa-site-code">';
 

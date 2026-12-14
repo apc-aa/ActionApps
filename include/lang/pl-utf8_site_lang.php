@@ -86,6 +86,9 @@ return [
 // modules/site/menu.php, row 82
 "Aliases" => "Aliasy", // ai 2026-06
 
+// modules/site/menu.php, row 83
+"Keys of services" => "",
+
 // modules/site/moddelete.php, row 48
 "You don't have permissions to delete a site." => "Nie masz uprawnień do usunięcia witryny.", // ai 2026-06
 

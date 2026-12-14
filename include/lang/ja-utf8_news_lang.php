@@ -19,6 +19,8 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "ActionApps - Reader Manager" => "ActionApps - 読者管理", // ai 2026-06
+// "ActionApps - Item Manager" => "ActionApps - 項目管理", // ai 2026-06
 // "The file did not arrive whole, is empty or is too large." => "ファイルが完全に届かなかったか、空か、大きすぎます。", // ai 2026-12
 // "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "このインポートはアップロードされたファイルを読み込むため、ここにはまだソースのサンプルがありません。以下の列はマッピングがコピーする列です。", // ai 2026-12
 // "Check the address of the source in its settings, then Continue or End the run." => "ソースの設定でアドレスを確認してから、実行を「続行」または「終了」してください。", // ai 2026-10
@@ -331,7 +333,6 @@ return [
 // "No permission" => "許可がありません",
 // "Admin - User Management" => "管理 - 利用者管理",
 // "<p>You can delete only slices which are marked as &quot;<b>deleted</b>&quot; on &quot;<b>Slice</b>&quot; page.</p>" => "<p>You can delete only slices which are marked as &quot;<b>deleted</b>&quot; on &quot;<b>スライス</b>&quot; page.</p>",
-// "Remove" => "削除",
 // "User management - Users" => "利用者管理 - 利用者群",
 // "New User" => "新しい利用者",
 // "All Groups" => "全てのグループ",
@@ -355,7 +356,7 @@ return [
 "never" => "未実行", // ai 2026-06
 
 // admin/aa_cron.php, row 100
-// include/field.class.php, row 795
+// include/field.class.php, row 797
 // src/Util/Adminlink.php, row 31
 "disabled" => "無効", // ai 2026-06
 
@@ -369,7 +370,7 @@ return [
 "For a new periodic task prefer %1 - they run from the queue too, with no system cron row to keep." => "新しい定期タスクには %1 をお使いください。これらもキューから実行され、システムの cron 行は不要です。", // ai 2026-10
 
 // admin/aa_cron.php, row 104
-// include/menu.php, row 174
+// include/menu.php, row 175
 // include/menu_util.php, row 80
 "Planned Tasks" => "予定されたタスク", // ai 2026-06
 
@@ -437,6 +438,7 @@ return [
 // admin/se_import2.php, row 63
 // admin/se_inter_import.php, row 58
 // admin/se_inter_import3.php, row 63
+// admin/se_keys.php, row 74
 // admin/se_profile.php, row 75
 // admin/se_sets.php, row 82
 // admin/se_users.php, row 161
@@ -474,7 +476,7 @@ return [
 
 // admin/aa_optimize.php, row 129
 // admin/aa_statecheck.php, row 139
-// central/index.php, row 175
+// central/index.php, row 176
 "Repair" => "修復", // ai 2026-06
 
 // admin/aa_optimize.php, row 145
@@ -593,6 +595,7 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 73
 // src/Optimize/CheckSessionidUse.php, row 105
 // src/Optimize/CheckTrustedProxies.php, row 109
+// src/Optimize/CheckTtsRuns.php, row 108, 119, 166
 // src/Optimize/CheckUploadRefusals.php, row 106
 // src/Optimize/CheckUserAliasFunctionLog.php, row 75
 // src/Optimize/CheckViewDirectRefusals.php, row 102
@@ -631,6 +634,7 @@ return [
 
 // admin/aa_security.php, row 206
 // admin/se_csv_import2.php, row 428
+// admin/se_keys.php, row 85
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
 // src/Import/DetailConfig.php, row 527
@@ -837,7 +841,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1179
+// include/searchlib.php, row 1185
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "スライス", // ai 2026-06
 
@@ -958,6 +962,7 @@ return [
 // src/Isds/Registry/Page.php, row 510
 // src/Optimize/CheckAlertitemRefusals.php, row 89, 100
 // src/Optimize/CheckMailbulkRuns.php, row 91
+// src/Optimize/CheckTtsRuns.php, row 154, 195
 "Item" => "項目", // ai 2026-06
 
 // admin/aafinder.php, row 136
@@ -966,9 +971,9 @@ return [
 // admin/slicedit.php, row 263
 // central/installapp.php, row 1358, 1438, 1473
 // include/itemfunc.php, row 197
-// include/logs.php, row 1232, 1270
+// include/logs.php, row 1235, 1273
 // include/menu.php, row 134
-// include/slice.class.php, row 713
+// include/slice.class.php, row 723
 // include/sliceadd.php, row 56, 81
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
@@ -984,6 +989,7 @@ return [
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 87
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 82
 // src/Optimize/CheckRelatedSlices.php, row 76
+// src/Optimize/CheckTtsFields.php, row 120
 // src/Optimize/CheckUploadRefusals.php, row 91
 // src/Optimize/CheckUserAliasFunctionLog.php, row 85
 // src/Optimize/CheckUserAliasFunctions.php, row 87
@@ -995,6 +1001,7 @@ return [
 // central/installapp.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckCkeditorUse.php, row 98
+// src/Optimize/CheckCredentials.php, row 184
 // src/Optimize/CheckObjectFormRefusals.php, row 98
 "Module" => "モジュール", // ai 2026-06
 
@@ -1005,7 +1012,7 @@ return [
 
 // admin/aafinder.php, row 151
 // include/itemfunc.php, row 306
-// include/logs.php, row 369
+// include/logs.php, row 372
 // src/AA_Plannedtask.php, row 204
 "Log" => "ログ", // ai 2026-06
 
@@ -1019,7 +1026,7 @@ return [
 // admin/aafinder.php, row 453, 505
 // admin/itemhistory.php, row 47
 // include/itemfunc.php, row 82, 83, 286, 408
-// include/menu.php, row 164
+// include/menu.php, row 165
 // include/menu_util.php, row 89
 "History" => "履歴", // ai 2026-06
 
@@ -1054,7 +1061,7 @@ return [
 
 // admin/aafinder.php, row 485, 498
 // include/itemfunc.php, row 195
-// include/menu.php, row 145
+// include/menu.php, row 146
 "Views" => "ビュー", // ai 2026-06
 
 // admin/aafinder.php, row 487, 500
@@ -1146,7 +1153,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10471, 10550
+// include/stringexpand.php, row 10542, 10621
 "Send" => "送信", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1203,16 +1210,19 @@ return [
 // admin/se_showif.php, row 124
 // admin/search_replace.php, row 198
 // admin/sliceexp_text.php, row 365
-// include/field.class.php, row 1478, 1482
+// include/field.class.php, row 1480, 1484
 // include/form.class.php, row 211
-// include/searchlib.php, row 505
+// include/searchlib.php, row 511
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
+// src/Optimize/CheckCredentials.php, row 186
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
 // src/Optimize/CheckRequiredSettings.php, row 69
+// src/Optimize/CheckTtsFields.php, row 121
+// src/Optimize/CheckTtsRuns.php, row 155, 196
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
@@ -1321,7 +1331,7 @@ return [
 "Author" => "作者",
 
 // admin/discedit.php, row 168
-// include/logs.php, row 912, 1371
+// include/logs.php, row 915, 1374
 "IP Address" => "IPアドレス", // ai 2026-06
 
 // admin/discedit.php, row 169
@@ -1346,12 +1356,12 @@ return [
 // admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
 // admin/um_uedit.php, row 284
-// include/field.class.php, row 777
+// include/field.class.php, row 779
 // include/filedit.php, row 113
 // include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
-// include/statestore.php, row 1208
+// include/statestore.php, row 1344
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 155
 // src/Util/Notes.php, row 136
@@ -1370,7 +1380,7 @@ return [
 // admin/um_passkeys.php, row 158
 // admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
-// include/field.class.php, row 781
+// include/field.class.php, row 783
 // include/formutil.php, row 1841, 1978
 // include/menu_util.php, row 66
 // include/profile.php, row 70
@@ -1384,7 +1394,7 @@ return [
 "Delete" => "削除", // ai 2026-06
 
 // admin/discedit.php, row 207
-// include/adminpage.class.php, row 398
+// include/adminpage.class.php, row 407
 // include/se_users.php, row 134
 // include/util.php, row 1376
 "Back" => "戻る", // ai 2026-06
@@ -1397,7 +1407,7 @@ return [
 
 // admin/discedit2.php, row 111, 166
 // admin/write_mail.php, row 137, 285
-// include/logs.php, row 1079
+// include/logs.php, row 1082
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "件名", // ai 2026-06
@@ -1451,10 +1461,10 @@ return [
 // admin/se_filters.php, row 188
 // admin/slicedit.php, row 146, 152
 // include/exporter.class.php, row 511
-// include/menu.php, row 192
+// include/menu.php, row 193
 // include/menu_util.php, row 127
 // src/Central/FindingText.php, row 416
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Module/Poll/Menu.php, row 61
 "Active" => "活動中",
 
@@ -1484,7 +1494,7 @@ return [
 
 // admin/fileman.php, row 129
 // include/filedit.php, row 67
-// include/menu.php, row 170
+// include/menu.php, row 171
 "File Manager" => "ファイルマネージャ", // ai 2026-06
 
 // admin/fileman.php, row 131
@@ -1516,17 +1526,20 @@ return [
 "You do not have permission to edit items in the slice:" => "次のスライスで項目を編集する許可がありません:", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Reader Manager" => "ActionApps - 読者管理", // ai 2026-06
+// include/menu_util.php, row 768
+// include/slice.class.php, row 821
+"Reader management" => "読者管理", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Item Manager" => "ActionApps - 項目管理", // ai 2026-06
+// include/menu.php, row 92, 93, 145
+"Item Manager" => "項目管理",
 
 // admin/itemedit.php, row 237, 334
 "Error: You have no rights to edit item." => "エラー: 項目を編集する許可がありません。", // ai 2026-06
 
 // admin/itemedit.php, row 326
 // include/date.php, row 189
-// include/field.class.php, row 1478
+// include/field.class.php, row 1480
 // include/validate.php, row 54, 58
 "Error in" => "エラー:", // ai 2026-06
 
@@ -1565,7 +1578,7 @@ return [
 
 // admin/itemstats.php, row 41
 // include/itemfunc.php, row 87, 492
-// include/menu.php, row 165
+// include/menu.php, row 166
 // include/menu_util.php, row 88
 // src/Mailbulk/Gate.php, row 494
 // src/Util/Adminlink.php, row 137
@@ -1783,7 +1796,7 @@ return [
 // admin/se_profile.php, row 125
 // admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 506
+// include/searchlib.php, row 512
 "Descending" => "降順", // ai 2026-06
 
 // admin/se_compact.php, row 244
@@ -1817,7 +1830,7 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1219
+// include/logs.php, row 1222
 // include/se_users.php, row 173
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
@@ -1858,7 +1871,7 @@ return [
 // admin/se_fields.php, row 382
 // include/constants.php, row 454
 // include/constedit.php, row 82
-// include/field.class.php, row 1482
+// include/field.class.php, row 1484
 // src/Optimize/AbstractOptimize.php, row 180
 "Priority" => "優先度", // ai 2026-06
 
@@ -1984,7 +1997,7 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1292
+// include/logs.php, row 1295
 // src/Import/UploadPage.php, row 313
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
@@ -2001,7 +2014,7 @@ return [
 
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
-// include/itemfunc.php, row 668, 777, 806
+// include/itemfunc.php, row 668, 777, 806, 1494
 // include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
@@ -2074,7 +2087,7 @@ return [
 // admin/se_csv_import2.php, row 449
 // admin/search_replace.php, row 207
 // include/metabase.class.php, row 1643
-// include/statestore.php, row 1146, 1483
+// include/statestore.php, row 1282, 1642
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 155, 189
 // src/Import/DetailCatalog.php, row 170
@@ -2171,7 +2184,7 @@ return [
 "No such run of this import." => "このインポートにそのような実行はありません。", // ai 2026-10
 
 // admin/se_dataimports.php, row 97
-// include/menu.php, row 157
+// include/menu.php, row 158
 // include/menu_util.php, row 97
 // src/Optimize/CheckImports.php, row 36
 "Imports" => "インポート", // ai 2026-10
@@ -2203,13 +2216,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Pending" => "待機中",
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Expired" => "期限切れ", // ai 2026-06
 
 // admin/se_export.php, row 134
@@ -2218,13 +2231,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Holding" => "保留箱", // ai 2026-06
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "ごみ箱", // ai 2026-06
 
@@ -2251,7 +2264,7 @@ return [
 // central/installapp.php, row 832, 1272
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 564
+// include/logs.php, row 567
 // include/se_users.php, row 173
 // src/Isds/Registry/Page.php, row 512
 // src/Optimize/ViewListingColumns.php, row 81
@@ -2273,7 +2286,7 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1181
 // src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "条件", // ai 2026-06
 
@@ -2284,7 +2297,7 @@ return [
 // admin/se_export.php, row 168
 // admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1183
 "Sort" => "並べ替え", // ai 2026-06
 
 // admin/se_export.php, row 168
@@ -2490,7 +2503,7 @@ return [
 // admin/se_history.php, row 143, 165, 166
 // admin/um_uedit.php, row 281
 // admin/usershow.php, row 89
-// include/logs.php, row 1273
+// include/logs.php, row 1276
 // include/perm_sql.php, row 385, 444, 486
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
@@ -2502,6 +2515,7 @@ return [
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckImports.php, row 300
 // src/Optimize/CheckQueue.php, row 88, 98
+// src/Optimize/CheckTtsRuns.php, row 152
 "Time" => "時刻", // ai 2026-06
 
 // admin/se_history.php, row 160
@@ -2573,7 +2587,7 @@ return [
 "Function" => "関数", // ai 2026-06
 
 // admin/se_inputform.php, row 258
-// include/field.class.php, row 1514
+// include/field.class.php, row 1516
 "You can relate only to a slice where you may edit all items" => "関連付けできるのは、すべての項目を編集できるスライスだけです", // ai 2026-11
 
 // admin/se_inputform.php, row 307
@@ -2591,7 +2605,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 561
-// include/slice.class.php, row 1621
+// include/slice.class.php, row 1657
 "Show History" => "履歴を表示", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2611,8 +2625,8 @@ return [
 "Choose a Constant Group or a Slice." => "定数グループまたはスライスを選択してください。", // ai 2026-06
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
-// include/logs.php, row 644
-// src/Import/DetailConfig.php, row 828
+// include/logs.php, row 647
+// src/Import/DetailConfig.php, row 829
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "パラメータ", // ai 2026-06
 
@@ -2742,9 +2756,10 @@ return [
 "Node" => "ノード", // ai 2026-06
 
 // admin/se_inter_import.php, row 103
+// admin/se_keys.php, row 92
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/DetailPage.php, row 984
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
@@ -2758,7 +2773,7 @@ return [
 "No remote imports into the slice" => "このスライスへのリモートインポートはありません", // ai 2026-06
 
 // admin/se_inter_import.php, row 111
-// include/menu.php, row 154
+// include/menu.php, row 155
 "Inter Node Import" => "ノード間インポート", // ai 2026-06
 
 // admin/se_inter_import.php, row 112
@@ -2810,13 +2825,13 @@ return [
 "You do not have permissions to pair the items of this slice with the register of data boxes" => "このスライスの項目をデータボックス登録簿と照合する許可がありません", // ai 2026-11
 
 // admin/se_isds_registry.php, row 66
-// include/menu.php, row 167
+// include/menu.php, row 168
 // src/Isds/SliceRules.php, row 180
 // src/Optimize/CheckIsdsRegistry.php, row 167
 "Data boxes from the register" => "登録簿のデータボックス", // ai 2026-11
 
 // admin/se_javascript.php, row 68
-// include/menu.php, row 169
+// include/menu.php, row 170
 "Field Triggers" => "フィールドトリガー", // ai 2026-06
 
 // admin/se_javascript.php, row 74
@@ -2848,6 +2863,38 @@ return [
 
 // admin/se_javascript.php, row 99
 "Triggers" => "トリガー", // ai 2026-06
+
+// admin/se_keys.php, row 66
+"You do not have permissions to change the keys of services here" => "",
+
+// admin/se_keys.php, row 82, 86
+// include/menu.php, row 138
+// src/Optimize/CheckCredentials.php, row 29
+"Keys of services" => "",
+
+// admin/se_keys.php, row 87
+"The modules of the website use these keys unless they have their own." => "",
+
+// admin/se_keys.php, row 87
+"Without a key here the key of the website is used, else the key of the server." => "",
+
+// admin/se_keys.php, row 91
+"Used for" => "",
+
+// admin/se_keys.php, row 97
+"Expiry" => "",
+
+// admin/se_keys.php, row 97
+"Only with a new key, if the service says until when it works" => "",
+
+// admin/se_keys.php, row 99
+"Remove" => "削除",
+
+// admin/se_keys.php, row 99
+"Remove the key set here" => "",
+
+// admin/se_keys.php, row 104
+"The module belongs to more websites. The key of the first of them that has one is used, in this order: %1" => "",
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -3136,7 +3183,7 @@ return [
 // admin/se_profile.php, row 224
 // include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
-// include/widget.class.php, row 664
+// include/widget.class.php, row 693
 // src/Import/MappingEditor.php, row 759
 "HTML" => "",
 
@@ -3237,7 +3284,7 @@ return [
 // admin/se_sets.php, row 152
 // admin/sliceexp_text.php, row 365
 // include/feeding.php, row 471, 528
-// include/statestore.php, row 1146
+// include/statestore.php, row 1282
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/AbstractOptimize.php, row 175
 "ID" => "",
@@ -3300,7 +3347,7 @@ return [
 "Values, one per line" => "値（1行に1つ）", // ai 2026-11
 
 // admin/se_showif.php, row 156
-// include/field.class.php, row 825
+// include/field.class.php, row 827
 "Display condition" => "表示条件", // ai 2026-11
 
 // admin/se_showif.php, row 168
@@ -3542,6 +3589,7 @@ return [
 "Settings" => "設定", // ai 2026-06
 
 // admin/se_view.php, row 595
+// include/itemfunc.php, row 1496
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "条件", // ai 2026-06
@@ -3552,9 +3600,9 @@ return [
 
 // admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2065, 2069, 2071
 // include/stringexpand.php, row 1892
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "No" => "いいえ", // ai 2026-06
 
 // admin/se_view.php, row 676
@@ -3600,7 +3648,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1827, 1834
-// include/logs.php, row 1274
+// include/logs.php, row 1277
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "新規",
@@ -3609,7 +3657,7 @@ return [
 "Are you sure you want to delete selected view?" => "選択したビューを削除してもよろしいですか？", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2069
 "Views only inside pages" => "ページ内のみのビュー", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3641,7 +3689,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 833
-// include/slice.class.php, row 800
+// include/slice.class.php, row 820
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "項目", // ai 2026-06
 
@@ -3825,7 +3873,7 @@ return [
 "Active with antiSPAM tokens" => "antiSPAMトークン付きで有効", // ai 2026-06
 
 // admin/slicedit.php, row 147, 153
-// include/menu.php, row 195
+// include/menu.php, row 196
 // include/menu_util.php, row 128
 // src/Central/FindingText.php, row 416
 // src/Module/Poll/Menu.php, row 64
@@ -4219,7 +4267,7 @@ return [
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
-// include/logs.php, row 929
+// include/logs.php, row 932
 // include/menu_util.php, row 75
 // include/se_users.php, row 142
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -4429,6 +4477,7 @@ return [
 
 // admin/um_uedit.php, row 342
 // src/Isds/Registry/Page.php, row 555, 653
+// src/Optimize/CheckTtsRuns.php, row 215
 // src/Optimize/MissCacheRouting.php, row 98, 129
 "none" => "なし", // ai 2026-10
 
@@ -4491,7 +4540,7 @@ return [
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 110
-// src/Import/DetailConfig.php, row 861
+// src/Import/DetailConfig.php, row 862
 "Filter" => "フィルター", // ai 2026-06
 
 // admin/write_mail.php, row 203
@@ -4528,7 +4577,7 @@ return [
 "Send this email to other recipients" => "このメールを他の受信者に送信", // ai 2026-11
 
 // admin/write_mail.php, row 275
-// include/logs.php, row 1078
+// include/logs.php, row 1081
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "受信者", // ai 2026-06
 
@@ -4609,14 +4658,14 @@ return [
 "App" => "アプリ", // ai 2026-10
 
 // central/appstore.php, row 165
-// include/logs.php, row 1220
+// include/logs.php, row 1223
 "Version" => "バージョン", // ai 2026-10
 
 // central/appstore.php, row 165
 // central/installapp.php, row 1358
-// include/menu.php, row 235
+// include/menu.php, row 236
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1711
+// include/slice.class.php, row 1747
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4757,7 +4806,7 @@ return [
 
 // central/installapp.php, row 452
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1221, 1271
+// include/logs.php, row 1224, 1274
 // src/Import/Definition.php, row 103
 // src/Import/DetailConfig.php, row 342, 399
 // src/Import/DetailPage.php, row 657
@@ -4787,7 +4836,7 @@ return [
 "slices and Alerts" => "スライスとアラート", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1358
+// include/slice.class.php, row 1378
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4803,7 +4852,7 @@ return [
 "Hold Ctrl to choose more of them." => "複数選択するには Ctrl キーを押したまま選択してください。", // ai 2026-10
 
 // central/installapp.php, row 506
-// include/logs.php, row 804, 1306
+// include/logs.php, row 807, 1309
 "Mode" => "モード", // ai 2026-06
 
 // central/installapp.php, row 507
@@ -5106,7 +5155,7 @@ return [
 "keep the value of the app" => "アプリの値を保持", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2065, 2069, 2071
 // include/stringexpand.php, row 1892
 "Yes" => "はい", // ai 2026-06
 
@@ -5122,7 +5171,7 @@ return [
 "Values that hold for the whole slice, not for single items. Leave a field empty to keep the value of the app; you can change them later in the slice under Setting." => "個々の項目ではなく、スライス全体に適用される値です。欄を空にするとアプリの値が保持されます。後でスライスの「設定」で変更できます。", // ai 2026-10
 
 // central/installapp.php, row 1185
-// include/menu.php, row 222
+// include/menu.php, row 223
 // src/Optimize/CheckIsdsAccounts.php, row 102, 262, 331
 // src/Optimize/CheckIsdsConf.php, row 115, 122, 217, 237, 306, 307
 // src/Optimize/CheckRequiredSettings.php, row 71
@@ -5198,7 +5247,7 @@ return [
 
 // central/installapp.php, row 1370
 // central/optimize.php, row 400
-// include/logs.php, row 806
+// include/logs.php, row 809
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 216, 219
@@ -5347,7 +5396,7 @@ return [
 "Allow long table locks" => "テーブルの長時間ロックを許可", // ai 2026-11
 
 // central/optimize.php, row 258, 319
-// include/logs.php, row 730
+// include/logs.php, row 733
 // include/menu_util.php, row 50
 // src/Manageraction/Central_GetToken.php, row 55
 // src/Optimize/CheckCentralCredentials.php, row 51
@@ -5364,7 +5413,7 @@ return [
 "Last runs" => "最近の実行", // ai 2026-11
 
 // central/optimize.php, row 276
-// include/logs.php, row 805
+// include/logs.php, row 808
 // src/Import/DetailPage.php, row 926
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
@@ -5396,7 +5445,7 @@ return [
 "While this page is open, it runs the steps one right after another. Closed, the run goes on in the task queue of this AA." => "このページが開いている間は、ステップを次々と実行します。閉じた場合、実行はこの AA のタスクキューで続行されます。", // ai 2026-11
 
 // central/optimize.php, row 319
-// include/logs.php, row 1103
+// include/logs.php, row 1106
 // src/Import/DetailPage.php, row 1896
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "メッセージ", // ai 2026-06
@@ -5566,11 +5615,12 @@ return [
 "%1 synchronization actions planned. See" => "%1件の同期操作を計画しました。参照:", // ai 2026-06
 
 // central/synchronize3.php, row 110
-// include/menu.php, row 173
+// include/menu.php, row 174
 // include/menu_util.php, row 79
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
 // src/Optimize/CheckQueuedClassMissing.php, row 72
+// src/Optimize/CheckTtsRuns.php, row 207
 "Task Manager" => "タスクマネージャー", // ai 2026-06
 
 // central/synchronize3.php, row 114
@@ -5632,14 +5682,14 @@ return [
 // filler.php, row 495
 "Some error in store item." => "項目の保存中にエラーが発生しました。", // ai 2026-06
 
-// include/adminpage.class.php, row 67
+// include/adminpage.class.php, row 68
 "Error in page parameter: %1" => "ページパラメータのエラー: %1", // ai 2026-06
 
 // include/constants.php, row 451
 "Short Id" => "短縮 ID", // ai 2026-06
 
 // include/constants.php, row 456
-// include/logs.php, row 968, 1000
+// include/logs.php, row 971, 1003
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "クラス", // ai 2026-06
 
@@ -5648,7 +5698,7 @@ return [
 "Level" => "レベル", // ai 2026-06
 
 // include/constants.php, row 512
-// include/logs.php, row 1180
+// include/logs.php, row 1183
 "Feed" => "フィードする", // ai 2026-06
 
 // include/constants.php, row 513
@@ -6088,93 +6138,93 @@ return [
 // include/feeding.php, row 525
 "Remote node" => "リモートノード", // ai 2026-06
 
-// include/field.class.php, row 232
+// include/field.class.php, row 234
 "unique value - it is checked before it is trimmed, so a duplicate could slip through" => "一意の値 - トリム前にチェックされるため、重複が通ってしまう可能性があります", // ai 2026-10
 
-// include/field.class.php, row 237
+// include/field.class.php, row 239
 "code - its indentation and the last new line are kept on purpose" => "コード - インデントと最後の改行は意図的に保持されます", // ai 2026-10
 
-// include/field.class.php, row 241
+// include/field.class.php, row 243
 "multi-line text - its new lines at the start or end may be relied on" => "複数行テキスト - 先頭や末尾の改行が利用されている可能性があります", // ai 2026-11
 
-// include/field.class.php, row 248
+// include/field.class.php, row 250
 "stores the text of the selected items" => "選択した項目のテキストを保存します", // ai 2026-10
 
-// include/field.class.php, row 254
+// include/field.class.php, row 256
 "constants of a group" => "グループの定数", // ai 2026-10
 
-// include/field.class.php, row 261
+// include/field.class.php, row 263
 "the constant \"%1\" has spaces or new lines around - trim the constants first" => "定数「%1」の前後に空白または改行があります - 先に定数をトリムしてください", // ai 2026-10
 
-// include/field.class.php, row 790
+// include/field.class.php, row 792
 "Move to another field" => "別のフィールドへ移動", // ai 2026-06
 
-// include/field.class.php, row 817
+// include/field.class.php, row 819
 "always" => "常に", // ai 2026-11
 
-// include/field.class.php, row 822
+// include/field.class.php, row 824
 "(missing condition)" => "（存在しない条件）", // ai 2026-11
 
-// include/field.class.php, row 826
+// include/field.class.php, row 828
 "Edit the condition" => "条件を編集", // ai 2026-11
 
-// include/field.class.php, row 1229
+// include/field.class.php, row 1231
 // include/itemview.php, row 143
 "number of found items" => "見付かった項目数", // ai 2026-06
 
-// include/field.class.php, row 1230
+// include/field.class.php, row 1232
 "index of item within whole listing (begins with 0)" => "一覧全体での項目の順番（0から始まる）", // ai 2026-06
 
-// include/field.class.php, row 1231
+// include/field.class.php, row 1233
 "index of item within a page (it begins from 0 on each page listed by pagescroller)" => "ページ内での項目の順番（pagescrollerで表示される各ページごとに0から始まる）", // ai 2026-06
 
-// include/field.class.php, row 1232
+// include/field.class.php, row 1234
 "index of a group on page (it begins from 0 on each page)" => "ページ内のグループの順番（各ページで0から始まる）", // ai 2026-06
 
-// include/field.class.php, row 1233
+// include/field.class.php, row 1235
 "index of item within a group on page (it begins from 0 on each group)" => "ページ内のグループ内での項目の順番（各グループで0から始まる）", // ai 2026-06
 
-// include/field.class.php, row 1234
+// include/field.class.php, row 1236
 "alias for Item ID" => "項目 IDの 別名",
 
-// include/field.class.php, row 1235
+// include/field.class.php, row 1237
 "alias for Short Item ID" => "短縮項目IDの別名", // ai 2026-06
 
-// include/field.class.php, row 1243, 1244
+// include/field.class.php, row 1245, 1246
 "alias used on admin page index.php for itemedit url" => "管理ページ index.php で itemedit のURLに使う別名", // ai 2026-06
 
-// include/field.class.php, row 1245
+// include/field.class.php, row 1247
 "Alias used on admin page index.php for edit discussion url" => "管理ページ index.php でディスカッション編集のURLに使う別名", // ai 2026-06
 
-// include/field.class.php, row 1246
+// include/field.class.php, row 1248
 "Title of Slice for RSS" => "RSS用のスライスの題名", // ai 2026-06
 
-// include/field.class.php, row 1247
+// include/field.class.php, row 1249
 "Link to the Slice for RSS" => "RSS用のスライスへのリンク", // ai 2026-06
 
-// include/field.class.php, row 1248
+// include/field.class.php, row 1250
 "Short description (owner and name) of slice for RSS" => "RSS用のスライスの短い記述（所有者と名前）", // ai 2026-06
 
-// include/field.class.php, row 1249
+// include/field.class.php, row 1251
 "Date RSS information is generated, in RSS date format" => "RSS情報の生成日時（RSS日付形式）", // ai 2026-06
 
-// include/field.class.php, row 1250
+// include/field.class.php, row 1252
 "Slice name" => "スライス名", // ai 2026-06
 
-// include/field.class.php, row 1252
+// include/field.class.php, row 1254
 "Current MLX language" => "現在のMLX言語", // ai 2026-06
 
-// include/field.class.php, row 1253
+// include/field.class.php, row 1255
 "HTML markup direction tag (e.g. DIR=RTL)" => "HTMLの文字方向タグ（例: DIR=RTL）", // ai 2026-06
 
-// include/field.class.php, row 1336, 1633
+// include/field.class.php, row 1338, 1635
 // src/Util/Searchfields.php, row 199
 "-- any text field --" => "-- 任意のテキストフィールド --", // ai 2026-06
 
-// include/field.class.php, row 1445
+// include/field.class.php, row 1447
 " (this)" => " (このスライス)", // ai 2026-06
 
-// include/field.class.php, row 1508, 1527, 1541
+// include/field.class.php, row 1510, 1529, 1543
 "Can't copy field" => "フィールドをコピーできません", // ai 2026-10
 
 // include/filedit.php, row 82
@@ -6326,7 +6376,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1356
+// include/logs.php, row 1359
 // src/Manageraction/Item_Move2Slice.php, row 54
 // src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "スライス ID", // ai 2026-06
@@ -6346,7 +6396,7 @@ return [
 "Rows" => "行", // ai 2026-06
 
 // include/form.class.php, row 343
-// include/menu.php, row 148
+// include/menu.php, row 149
 "Forms" => "フォーム", // ai 2026-06
 
 // include/formutil.php, row 210
@@ -6389,7 +6439,7 @@ return [
 
 // include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
-// include/widget.class.php, row 665
+// include/widget.class.php, row 694
 "Plain text" => "プレーンテキスト", // ai 2026-06
 
 // include/formutil.php, row 1321
@@ -6400,7 +6450,7 @@ return [
 "Enter the value" => "値を入力してください", // ai 2026-06
 
 // include/formutil.php, row 1838
-// include/menu.php, row 141
+// include/menu.php, row 142
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "変更",
@@ -6414,7 +6464,7 @@ return [
 "Offer" => "候補", // ai 2026-06
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11747, 11770
+// include/stringexpand.php, row 11839, 11862
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -6429,7 +6479,7 @@ return [
 // include/formutil.php, row 2263
 // include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 53
+// src/Credential/Store.php, row 319
 "not set" => "未設定", // ai 2026-06
 
 // include/formutil.php, row 3044
@@ -6439,7 +6489,7 @@ return [
 "Group Name" => "グループ名", // ai 2026-06
 
 // include/formutil.php, row 3353
-// include/logs.php, row 761, 861, 1130
+// include/logs.php, row 764, 864, 1133
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "件数", // ai 2026-06
@@ -6659,6 +6709,7 @@ return [
 "not used on this site" => "このサイトでは使用されていません", // ai 2026-06
 
 // include/itemfunc.php, row 192
+// src/Optimize/CheckCredentials.php, row 188
 "Expires" => "有効期限", // ai 2026-06
 
 // include/itemfunc.php, row 193
@@ -6897,79 +6948,116 @@ return [
 // include/itemfunc.php, row 1365
 "A new item gets the highest number of this field in the slice + 1 (1 for the first item). Items in all bins count, trash included, so a number is never given twice. Any value the new item brings (a copy of another item, an import, a restored slice backup) is replaced. An existing item keeps its number when the field comes empty and when a feed updates it. Needs InnoDB tables - with MyISAM two inserts at the same moment may get the same number." => "新しい項目には、スライス内のこのフィールドの最大値 + 1（最初の項目は 1）が付きます。ごみ箱を含むすべての箱の項目が数えられるため、同じ番号が二度付くことはありません。新しい項目が持ち込む値（他の項目のコピー、インポート、復元したスライスのバックアップ）は置き換えられます。既存の項目は、フィールドが空で送られた場合やフィードで更新された場合も番号を保持します。InnoDB テーブルが必要です - MyISAM では同時に行われた 2 つの挿入が同じ番号になることがあります。", // ai 2026-10
 
-// include/itemfunc.php, row 1491
-"File = uploaded file" => "ファイル = アップロードされたファイル", // ai 2026-06
+// include/itemfunc.php, row 1481
+"Text to speech" => "音声読み上げ", // ai 2026-12
+
+// include/itemfunc.php, row 1485
+"A synthetic voice reads the item aloud: a few minutes after the item is saved, the field gets the address of an MP3 file made by Google Text-to-Speech. Do not show the field in the item edit form - the empty value the form sends would delete the address. The key of the service is entered in Keys of services of the slice, or set for the website or the server." => "合成音声が項目を読み上げます。項目の保存から数分後、Google Text-to-Speech が作成した MP3 ファイルのアドレスがフィールドに入ります。このフィールドは項目編集フォームに表示しないでください。フォームが送る空の値でアドレスが削除されてしまいます。サービスのキーはスライスの「サービスのキー」で入力するか、ウェブサイトまたはサーバーに設定します。", // ai 2026-12
+
+// include/itemfunc.php, row 1494
+"Expression over the item giving the text to read. An introductory sentence (like \"Read by a synthetic voice.\") and replacements for better pronunciation are written here too. HTML tags and addresses of links are left out of the reading." => "読み上げるテキストを返す、項目に対する式です。導入の一文（「合成音声で読み上げます。」など）や、発音をよくするための置き換えもここに書きます。HTML タグとリンクのアドレスは読み上げから除かれます。", // ai 2026-12
 
 // include/itemfunc.php, row 1495
+// src/Optimize/CheckTtsRuns.php, row 117
+"Voice" => "音声", // ai 2026-12
+
+// include/itemfunc.php, row 1495
+"Name of the Google Text-to-Speech voice. The name gives the language too." => "Google Text-to-Speech の音声名です。名前で言語も決まります。", // ai 2026-12
+
+// include/itemfunc.php, row 1496
+"Expression over the item: an empty result or 0 means the item is not read aloud (paid or agency articles, for example). Empty = every item is read. It is evaluated when the conversion runs, not when the item is saved." => "項目に対する式です。結果が空または 0 ならその項目は読み上げません（有料記事や通信社の記事など）。空 = すべての項目を読み上げます。項目の保存時ではなく、変換の実行時に評価されます。", // ai 2026-12
+
+// include/itemfunc.php, row 1497
+"Delay" => "遅延", // ai 2026-12
+
+// include/itemfunc.php, row 1497
+"Seconds from saving the item to the conversion, so that a few edits in a row are converted once. Default 600, at most 86400." => "項目の保存から変換までの秒数です。続けて何度か編集しても変換は一度で済みます。省略値 600、最大 86400。", // ai 2026-12
+
+// include/itemfunc.php, row 1498
+"Monthly limit of characters" => "月間の文字数上限", // ai 2026-12
+
+// include/itemfunc.php, row 1498
+"The voice above reads while the key has read fewer characters in this calendar month. All characters read with the key in this AA database count - by any voice and any field that uses the key; the key of the server (config.php) is counted in each database apart. Over the limit the fallback voice reads; without it the conversion waits for the next month. Default 1000000." => "キーで読み上げた文字数が今月（暦月）この上限未満の間は、上の音声が読み上げます。この AA データベースでそのキーにより読み上げたすべての文字が数えられます（キーを使うどの音声・どのフィールドでも）。サーバーのキー（config.php）はデータベースごとに別々に数えます。上限を超えると代替音声が読み上げ、代替音声がなければ変換は翌月まで待ちます。省略値 1000000。", // ai 2026-12
+
+// include/itemfunc.php, row 1499
+"Fallback voice" => "代替音声", // ai 2026-12
+
+// include/itemfunc.php, row 1499
+"Voice used over the monthly limit, usually a cheaper one. Empty = no conversion over the limit." => "月間上限を超えたときに使う音声で、通常はより安価なものです。空 = 上限を超えたら変換しません。", // ai 2026-12
+
+// include/itemfunc.php, row 1533
+"File = uploaded file" => "ファイル = アップロードされたファイル", // ai 2026-06
+
+// include/itemfunc.php, row 1537
 "Stores the uploaded file and a link to it, parameters only apply if type is image/something." => "アップロードされたファイルとそのリンクを保存します。パラメータはタイプが image/something の場合のみ適用されます。", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1546
 "Mime types accepted" => "受け付けるMIMEタイプ", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1546
 "Only files of matching mime types will be accepted" => "一致するMIMEタイプのファイルのみが受け付けられます", // ai 2026-06
 
-// include/itemfunc.php, row 1505
+// include/itemfunc.php, row 1547
 "Maximum image width" => "画像の最大幅", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1548
 "Maximum image height" => "画像の最大高さ", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1548
 "The image will be resampled to be within these limits, while retaining aspect ratio." => "画像は縦横比を保ったまま、これらの制限内に収まるようリサンプルされます。", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1549
 "Other fields" => "他のフィールド", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1549
 "List of other fields to receive this image, separated by ##. Does not work well for multi uploads." => "この画像を受け取る他のフィールドのリスト(## 区切り)。複数アップロードではうまく動作しません。", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1550
 "Upload policy" => "アップロードポリシー", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1550
 "new | overwrite | backup<br>This parameter controls what to do if uploaded file alredy exists:<br>new - AA creates new filename (by adding _x postfix) and store it with this new name (default)<br>overwrite - the old file of the same name is overwritten<br>backup - the old file is copied to new (non-existing) file and current file is stored with current name.<br>In all cases the filename is escaped, so any non-word characters will be replaced by an underscore." => "new | overwrite | backup<br>このパラメータは、アップロードしたファイルが既に存在する場合の動作を指定します:<br>new - AAは(_x を末尾に付けて)新しいファイル名を作成し、その新しい名前で保存します(省略値)<br>overwrite - 同じ名前の古いファイルは上書きされます<br>backup - 古いファイルは新しい(存在しない)ファイルにコピーされ、現在のファイルは現在の名前で保存されます。<br>いずれの場合もファイル名はエスケープされ、単語以外の文字はアンダースコアに置き換えられます。", // ai 2026-06
 
-// include/itemfunc.php, row 1509
+// include/itemfunc.php, row 1551
 "Exact dimensions" => "正確な寸法", // ai 2026-06
 
-// include/itemfunc.php, row 1509
+// include/itemfunc.php, row 1551
 "If set to 1 the image will be downsized exactly to the specified dimensions (and cropped if needed). Default is 0 or empty: Maintain aspect ratio while resizing the image." => "1に設定すると、画像は指定された寸法ちょうどに縮小されます(必要に応じて切り抜かれます)。省略値は0または空: 画像のリサイズ時に縦横比を保ちます。", // ai 2026-06
 
-// include/itemfunc.php, row 1510
+// include/itemfunc.php, row 1552
 "Filename template" => "ファイル名テンプレート", // ai 2026-06
 
-// include/itemfunc.php, row 1510
+// include/itemfunc.php, row 1552
 "Renames file according to template. You can use AA expressions as well as special alias _#name and _#ext or _#full (file name, extension and fullname). The item aliases in AA expressions do not work on INSERT (item does not exist at time of file write). They will work on UPDATE." => "テンプレートに従ってファイル名を変更します。AA式のほか、特別な別名 _#name、_#ext、_#full(ファイル名、拡張子、完全な名前)も使えます。AA式内の項目の別名はINSERTでは機能しません(ファイル書き込み時点では項目が存在しないため)。UPDATEでは機能します。", // ai 2026-06
 
-// include/itemfunc.php, row 1671
+// include/itemfunc.php, row 1713
 "Password and Change Password" => "パスワードとパスワード変更", // ai 2026-06
 
-// include/itemfunc.php, row 1675
+// include/itemfunc.php, row 1717
 "Stores value from a \"Password and Change Password\" field type. First proves the new password matches the retyped new password, and if so, encrypts the new password and stores it." => "「パスワードとパスワード変更」フィールドタイプの値を保存します。まず新しいパスワードが再入力されたものと一致することを確認し、一致すれば新しいパスワードを暗号化して保存します。", // ai 2026-06
 
-// include/itemfunc.php, row 1684
+// include/itemfunc.php, row 1726
 "Copy of password" => "パスワードのコピー", // ai 2026-06
 
-// include/itemfunc.php, row 1684
+// include/itemfunc.php, row 1726
 "Field_id, where you want to store the copy of the password. Sometimes useful if you want to allow people to get his/her old password. It is strongly recommended to not store it in plaintext and encrypt it. See second parameter." => "パスワードのコピーを保存したいField_id。利用者が自分の古いパスワードを取得できるようにしたい場合に役立つことがあります。平文で保存せず暗号化することを強くお勧めします。第2パラメータを参照してください。", // ai 2026-06
 
-// include/itemfunc.php, row 1685, 1738
+// include/itemfunc.php, row 1727, 1780
 "Encrypt phrase" => "暗号化フレーズ", // ai 2026-06
 
-// include/itemfunc.php, row 1685
+// include/itemfunc.php, row 1727
 "If you specify the \"Copy of password\" field, it is recommended to encrypt the password in the database. Fill there any string. If you then need the password, you can decrypt it from the field by using the same phrase - {decrypt:{password.......1}:Some Phrase}" => "「パスワードのコピー」フィールドを指定する場合は、データベース内のパスワードを暗号化することをお勧めします。任意の文字列を入力してください。後でパスワードが必要になったら、同じフレーズを使ってフィールドから復号できます - {decrypt:{password.......1}:Some Phrase}", // ai 2026-06
 
-// include/itemfunc.php, row 1725
+// include/itemfunc.php, row 1767
 "2FA Secret" => "2FAシークレット", // ai 2026-06
 
-// include/itemfunc.php, row 1729
+// include/itemfunc.php, row 1771
 "Generates and stores secret for Two-factor authentication, possibly encrypted by password" => "二要素認証用のシークレットを生成して保存します。パスワードで暗号化することもできます", // ai 2026-06
 
-// include/itemfunc.php, row 1738
+// include/itemfunc.php, row 1780
 "Password to be applied for encrypting this field value. Could contain AA expressions or aliases (for user item in Reader Management slice)" => "このフィールドの値の暗号化に適用されるパスワード。AA式や別名を含められます(読者管理スライスの利用者項目用)", // ai 2026-06
 
-// include/itemfunc.php, row 1799
+// include/itemfunc.php, row 1841
 "Wrong password or code" => "パスワードまたはコードが正しくありません", // ai 2026-11
 
 // include/itemview.php, row 127
@@ -6990,13 +7078,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "パスワードを正しく入力したと確信される場合は、<a href=mailto:%1>%1</a> までメールでご連絡ください", // ai 2026-06
 
-// include/logs.php, row 552
+// include/logs.php, row 555
 "Created time" => "作成日時", // ai 2026-06
 
-// include/logs.php, row 553
+// include/logs.php, row 556
 "Readers to be emailed" => "メール送信対象の読者", // ai 2026-06
 
-// include/logs.php, row 565
+// include/logs.php, row 568
 // src/Optimize/CheckAjaxUnsigned.php, row 80
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
@@ -7005,84 +7093,84 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "ページ", // ai 2026-06
 
-// include/logs.php, row 640, 684, 702
+// include/logs.php, row 643, 687, 705
 "Time [s]" => "時間 [s]", // ai 2026-06
 
-// include/logs.php, row 641, 686
+// include/logs.php, row 644, 689
 "Memory usage [MB]" => "メモリ使用量 [MB]", // ai 2026-06
 
-// include/logs.php, row 642
+// include/logs.php, row 645
 "Memory peak [MB]" => "最大メモリ [MB]", // ai 2026-06
 
-// include/logs.php, row 643
+// include/logs.php, row 646
 "Return code" => "戻りコード", // ai 2026-06
 
-// include/logs.php, row 659
+// include/logs.php, row 662
 "Tasks done" => "完了したタスク", // ai 2026-06
 
-// include/logs.php, row 660
+// include/logs.php, row 663
 "Tasks started" => "開始したタスク", // ai 2026-06
 
-// include/logs.php, row 661
+// include/logs.php, row 664
 "Duration [s]" => "所要時間 [秒]", // ai 2026-06
 
-// include/logs.php, row 662
+// include/logs.php, row 665
 "Allowed [s]" => "許容時間 [秒]", // ai 2026-06
 
-// include/logs.php, row 682
+// include/logs.php, row 685
 "Cached" => "キャッシュ済み", // ai 2026-06
 
-// include/logs.php, row 683
+// include/logs.php, row 686
 "Not Modified (304)" => "未変更 (304)", // ai 2026-06
 
-// include/logs.php, row 685
+// include/logs.php, row 688
 "Time + Cached + 304" => "時間 + キャッシュ + 304", // ai 2026-06
 
-// include/logs.php, row 687, 703, 913, 1104
+// include/logs.php, row 690, 706, 916, 1107
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "URL", // ai 2026-06
 
-// include/logs.php, row 731
+// include/logs.php, row 734
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 732
+// include/logs.php, row 735
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 733
+// include/logs.php, row 736
 "DB" => "",
 
-// include/logs.php, row 734
+// include/logs.php, row 737
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "メモリ", // ai 2026-06
 
-// include/logs.php, row 735
+// include/logs.php, row 738
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 736
+// include/logs.php, row 739
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "サーバー設定", // ai 2026-10
 
-// include/logs.php, row 760, 859
+// include/logs.php, row 763, 862
 "Severity" => "重大度", // ai 2026-10
 
-// include/logs.php, row 762, 857, 886
+// include/logs.php, row 765, 860, 889
 "Finding" => "検出事項", // ai 2026-10
 
-// include/logs.php, row 780
+// include/logs.php, row 783
 "Problems" => "問題", // ai 2026-10
 
-// include/logs.php, row 781
+// include/logs.php, row 784
 "Warnings" => "警告", // ai 2026-10
 
-// include/logs.php, row 782
+// include/logs.php, row 785
 "Recommendations" => "推奨", // ai 2026-10
 
-// include/logs.php, row 783
+// include/logs.php, row 786
 "Checks" => "チェック", // ai 2026-10
 
-// include/logs.php, row 803, 834
+// include/logs.php, row 806, 837
 // src/Import/DetailPage.php, row 821, 974, 1491
 // src/Import/MappingEditor.php, row 636
 // src/Manageraction/Import_Run.php, row 29
@@ -7090,150 +7178,150 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 90
 "Run" => "実行", // ai 2026-10
 
-// include/logs.php, row 807
+// include/logs.php, row 810
 "Last full run" => "最後の全体実行", // ai 2026-10
 
-// include/logs.php, row 808
+// include/logs.php, row 811
 "Last full run started" => "最後の全体実行の開始", // ai 2026-10
 
-// include/logs.php, row 833, 858
+// include/logs.php, row 836, 861
 "Pair" => "ペア", // ai 2026-10
 
-// include/logs.php, row 835
+// include/logs.php, row 838
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "実行日時", // ai 2026-10
 
-// include/logs.php, row 836, 860
+// include/logs.php, row 839, 863
 "Known issue" => "既知の問題", // ai 2026-10
 
-// include/logs.php, row 862
+// include/logs.php, row 865
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "初回検出", // ai 2026-10
 
-// include/logs.php, row 863
+// include/logs.php, row 866
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "連続回数", // ai 2026-10
 
-// include/logs.php, row 887
+// include/logs.php, row 890
 "Evidence" => "証拠", // ai 2026-10
 
-// include/logs.php, row 910
+// include/logs.php, row 913
 "Identifier" => "識別子", // ai 2026-06
 
-// include/logs.php, row 911, 1323, 1338
+// include/logs.php, row 914, 1326, 1341
 // modules/jump/modedit.php, row 191
 // src/Manager.php, row 810
 "Module ID" => "モジュールID", // ai 2026-06
 
-// include/logs.php, row 928
+// include/logs.php, row 931
 "Template id" => "テンプレート Id", // ai 2026-06
 
-// include/logs.php, row 930
+// include/logs.php, row 933
 "Emails sent" => "送信したメール", // ai 2026-06
 
-// include/logs.php, row 969
+// include/logs.php, row 972
 "Object id" => "オブジェクト ID", // ai 2026-10
 
-// include/logs.php, row 1001
+// include/logs.php, row 1004
 "Mail template" => "メールテンプレート", // ai 2026-10
 
-// include/logs.php, row 1002
+// include/logs.php, row 1005
 "Reader item" => "読者の項目", // ai 2026-10
 
-// include/logs.php, row 1003
+// include/logs.php, row 1006
 "Origin" => "送信元", // ai 2026-10
 
-// include/logs.php, row 1075
+// include/logs.php, row 1078
 "Transport" => "送信方式", // ai 2026-10
 
-// include/logs.php, row 1076
+// include/logs.php, row 1079
 "Recipients sent" => "送信した受信者数", // ai 2026-10
 
-// include/logs.php, row 1077
+// include/logs.php, row 1080
 "Server response" => "サーバーの応答", // ai 2026-10
 
-// include/logs.php, row 1090
+// include/logs.php, row 1093
 "Items selected" => "選択された項目", // ai 2026-06
 
-// include/logs.php, row 1091
+// include/logs.php, row 1094
 "Items updated" => "更新された項目", // ai 2026-06
 
-// include/logs.php, row 1092
+// include/logs.php, row 1095
 "Items planned" => "予定された項目", // ai 2026-06
 
-// include/logs.php, row 1105
+// include/logs.php, row 1108
 "Referer" => "参照元", // ai 2026-06
 
-// include/logs.php, row 1116
+// include/logs.php, row 1119
 "New name" => "新しい名前", // ai 2026-06
 
-// include/logs.php, row 1117
+// include/logs.php, row 1120
 "Old name" => "古い名前", // ai 2026-06
 
-// include/logs.php, row 1128, 1193
+// include/logs.php, row 1131, 1196
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "段階", // ai 2026-06
 
-// include/logs.php, row 1129
+// include/logs.php, row 1132
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "コレクション", // ai 2026-06
 
-// include/logs.php, row 1131, 1182, 1194, 1372
+// include/logs.php, row 1134, 1185, 1197, 1375
 // src/Import/Definition.php, row 177
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "詳細", // ai 2026-06
 
-// include/logs.php, row 1181
+// include/logs.php, row 1184
 // src/Import/Definition.php, row 155, 186
 // src/Isds/Registry/Page.php, row 514
 "Status" => "状態", // ai 2026-06
 
-// include/logs.php, row 1233
+// include/logs.php, row 1236
 "Processed" => "処理済み", // ai 2026-06
 
-// include/logs.php, row 1234
+// include/logs.php, row 1237
 "Stored" => "保存済み", // ai 2026-06
 
-// include/logs.php, row 1235, 1278
+// include/logs.php, row 1238, 1281
 "Errors" => "エラー", // ai 2026-06
 
-// include/logs.php, row 1272
+// include/logs.php, row 1275
 "Started by" => "起動元", // ai 2026-12
 
-// include/logs.php, row 1275
+// include/logs.php, row 1278
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailPage.php, row 926, 1333, 1955
 "Updated" => "更新", // ai 2026-10
 
-// include/logs.php, row 1276
+// include/logs.php, row 1279
 // include/transformation.class.php, row 772
 // src/Import/DetailPage.php, row 926, 1333
 "Unchanged" => "変更なし", // ai 2026-06
 
-// include/logs.php, row 1277
+// include/logs.php, row 1280
 // src/Import/DetailPage.php, row 926, 1333
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "スキップ", // ai 2026-10
 
-// include/logs.php, row 1291
+// include/logs.php, row 1294
 // src/Import/DetailPage.php, row 926
 "Outcome" => "結果", // ai 2026-06
 
-// include/logs.php, row 1307
+// include/logs.php, row 1310
 "Flags" => "フラグ", // ai 2026-06
 
-// include/logs.php, row 1308
+// include/logs.php, row 1311
 "Context" => "コンテキスト", // ai 2026-06
 
-// include/logs.php, row 1324
+// include/logs.php, row 1327
 "Feed counterpart" => "フィードの対応先", // ai 2026-06
 
-// include/logs.php, row 1339
+// include/logs.php, row 1342
 "Field ID" => "フィールドID", // ai 2026-06
 
-// include/logs.php, row 1357
+// include/logs.php, row 1360
 // src/Optimize/CheckAjaxUnsigned.php, row 102
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7250,7 +7338,7 @@ return [
 // include/mail.php, row 749
 // include/modutils.php, row 88, 192
 // include/slicedit.php, row 194
-// include/statestore.php, row 1146
+// include/statestore.php, row 1282
 // src/Optimize/CheckObjectFormRefusals.php, row 102
 "Owner" => "所有者", // ai 2026-06
 
@@ -7270,9 +7358,6 @@ return [
 // include/menu.php, row 67
 "View site" => "サイトを見る",
 
-// include/menu.php, row 92, 93, 144
-"Item Manager" => "項目管理",
-
 // include/menu.php, row 101
 "Slice Admin" => "スライス管理", // ai 2026-06
 
@@ -7290,104 +7375,104 @@ return [
 // src/Isds/SliceRules.php, row 178
 "Email Notification" => "メール通知", // ai 2026-06
 
-// include/menu.php, row 139
+// include/menu.php, row 140
 // include/menu_util.php, row 74
 // include/um_util.php, row 100, 103
 // src/Optimize/CheckIsdsAccounts.php, row 331
 // src/Optimize/CheckIsdsConf.php, row 342
 "Permissions" => "許可",
 
-// include/menu.php, row 140
+// include/menu.php, row 141
 "Assign" => "代入",
 
-// include/menu.php, row 143
+// include/menu.php, row 144
 "Design" => "デザイン",
 
-// include/menu.php, row 146
+// include/menu.php, row 147
 "Fulltext" => "全文",
 
-// include/menu.php, row 147
+// include/menu.php, row 148
 "Index" => "項目一覧", // ai 2026-06
 
-// include/menu.php, row 149
+// include/menu.php, row 150
 "Sets of Items" => "項目セット", // ai 2026-06
 
-// include/menu.php, row 151
+// include/menu.php, row 152
 "Content Pooling" => "コンテンツ共有", // ai 2026-06
 
-// include/menu.php, row 152
+// include/menu.php, row 153
 "Nodes" => "ノード", // ai 2026-06
 
-// include/menu.php, row 153
+// include/menu.php, row 154
 // src/Isds/SliceRules.php, row 177
 "Inner Node Feeding" => "ノード内フィード", // ai 2026-06
 
-// include/menu.php, row 155
+// include/menu.php, row 156
 "Inter Node Export" => "ノード間エクスポート", // ai 2026-06
 
-// include/menu.php, row 156
+// include/menu.php, row 157
 "RSS Feeds" => "RSSフィード", // ai 2026-06
 
-// include/menu.php, row 158
+// include/menu.php, row 159
 "Filters" => "フィルター", // ai 2026-06
 
-// include/menu.php, row 159
+// include/menu.php, row 160
 // src/Import/Definition.php, row 105
 "Mapping" => "マッピング", // ai 2026-06
 
-// include/menu.php, row 160
+// include/menu.php, row 161
 // src/Import/Service.php, row 569
 // src/Import/UploadPage.php, row 268
 "Import CSV" => "CSVインポート", // ai 2026-06
 
-// include/menu.php, row 161
+// include/menu.php, row 162
 // src/Manageraction/Item_Export.php, row 20
 "Export to file" => "ファイルへエクスポート", // ai 2026-06
 
-// include/menu.php, row 163, 221
+// include/menu.php, row 164, 222
 // include/menu_util.php, row 78, 131
 // src/Module/Poll/Menu.php, row 67
 "Misc" => "その他", // ai 2026-06
 
-// include/menu.php, row 168
+// include/menu.php, row 169
 "Change field IDs" => "フィールドIDの変更", // ai 2026-06
 
-// include/menu.php, row 171
+// include/menu.php, row 172
 "Anonymous Form Wizard" => "匿名フォームウィザード", // ai 2026-06
 
-// include/menu.php, row 172
+// include/menu.php, row 173
 "Email templates" => "メールテンプレート", // ai 2026-06
 
-// include/menu.php, row 182
+// include/menu.php, row 183
 "Mailman: create list" => "Mailman: リスト作成", // ai 2026-06
 
-// include/menu.php, row 190
+// include/menu.php, row 191
 // include/menu_util.php, row 126
 // src/Module/Poll/Menu.php, row 60
 "Folders" => "フォルダ", // ai 2026-06
 
-// include/menu.php, row 193
+// include/menu.php, row 194
 // src/Module/Poll/Menu.php, row 62
 "... pending" => "待機中",
 
-// include/menu.php, row 194
+// include/menu.php, row 195
 // src/Module/Poll/Menu.php, row 63
 "... expired" => "期限切れ",
 
-// include/menu.php, row 196
+// include/menu.php, row 197
 // include/menu_util.php, row 129
 // src/Module/Poll/Menu.php, row 65
 "Trash bin" => "ゴミ箱",
 
-// include/menu.php, row 212
+// include/menu.php, row 213
 "Bookmarks" => "ブックマーク", // ai 2026-06
 
-// include/menu.php, row 223
+// include/menu.php, row 224
 // include/menu_util.php, row 136
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "ゴミ箱を空にする",
 
-// include/menu.php, row 224
+// include/menu.php, row 225
 // include/menu_util.php, row 101
 // src/Import/Definition.php, row 155, 184
 // src/Import/DetailPage.php, row 2165
@@ -7396,28 +7481,28 @@ return [
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
 "Import" => "インポート", // ai 2026-06
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug OFF" => "デバッグをオフ", // ai 2026-06
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug ON" => "デバッグをオン", // ai 2026-06
 
-// include/menu.php, row 235
+// include/menu.php, row 236
 "List of Alerts modules using this slice as Reader Management." => "このスライスを読者管理として使用しているアラートモジュールの一覧。", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Bulk Emails" => "一括メール", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Send bulk email to selected users or to users in Stored searches" => "選択した利用者または保存された検索の利用者に一括メールを送信", // ai 2026-06
 
-// include/menu.php, row 241
+// include/menu.php, row 242
 "Send emails" => "メール送信", // ai 2026-06
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "Alerts Sent" => "アラート送信", // ai 2026-06
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "List of Alerts modules sending items from this slice." => "このスライスから項目を送信しているアラートモジュールの一覧。", // ai 2026-06
 
 // include/menu_util.php, row 51
@@ -7500,7 +7585,7 @@ return [
 "Jump inside control panel" => "管理画面内のジャンプ", // ai 2026-06
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1748
+// include/slice.class.php, row 1784
 // src/Central/FindingText.php, row 311
 "Links" => "リンク", // ai 2026-06
 
@@ -7534,10 +7619,6 @@ return [
 
 // include/menu_util.php, row 642
 "Feedback" => "フィードバック", // ai 2026-06
-
-// include/menu_util.php, row 768
-// include/slice.class.php, row 801
-"Reader management" => "読者管理", // ai 2026-06
 
 // include/menu_util.php, row 780
 "logout" => "ログアウト", // ai 2026-06
@@ -7766,232 +7847,247 @@ return [
 "not before" => "以降", // ai 2026-11
 
 // include/searchlib.php, row 197, 200
-// include/statestore.php, row 1432
+// include/statestore.php, row 1591
 "select ..." => "選択 ...", // ai 2026-06
 
-// include/searchlib.php, row 507
+// include/searchlib.php, row 513
 "Limit" => "件数制限", // ai 2026-06
 
-// include/slice.class.php, row 524
+// include/slice.class.php, row 534
 "Error while loading module settings form:" => "モジュール設定フォームの読み込み中にエラー:", // ai 2026-06
 
-// include/slice.class.php, row 802
+// include/slice.class.php, row 731
+"Dictation into text fields set to transcribe through OpenAI" => "",
+
+// include/slice.class.php, row 731, 732
+"API key" => "",
+
+// include/slice.class.php, row 731
+"Create it at platform.openai.com in API keys" => "",
+
+// include/slice.class.php, row 732
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "挿入関数「音声読み上げ」のフィールドで、項目を読み上げて音声ファイルにします", // ai 2026-12
+
+// include/slice.class.php, row 732
+"Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Google Cloud コンソールで作成します。課金が有効なプロジェクトで Cloud Text-to-Speech API を有効にし、APIs & Services - Credentials で API キーを作成して、その API に制限してください", // ai 2026-12
+
+// include/slice.class.php, row 822
 "Code - Pages" => "コード - ページ", // ai 2026-06
 
-// include/slice.class.php, row 803
+// include/slice.class.php, row 823
 "Code - Views / Snippets" => "コード - ビュー / スニペット", // ai 2026-06
 
-// include/slice.class.php, row 804
+// include/slice.class.php, row 824
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "定数", // ai 2026-06
 
-// include/slice.class.php, row 805
+// include/slice.class.php, row 825
 // include/transformation.class.php, row 784
 "Translations" => "翻訳", // ai 2026-06
 
-// include/slice.class.php, row 806
+// include/slice.class.php, row 826
 "Field definitions" => "フィールド定義", // ai 2026-06
 
-// include/slice.class.php, row 1090
+// include/slice.class.php, row 1110
 // include/util.php, row 1004
 "Error: Missing Reading Password" => "エラー: 読み取りパスワードがありません", // ai 2026-06
 
-// include/slice.class.php, row 1415
+// include/slice.class.php, row 1451
 "Another site of this AA already answers to the address %1." => "この AA の別のサイトが既にアドレス %1 で応答しています。", // ai 2026-12
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1647
 "Spot ID" => "スポットID", // ai 2026-06
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1647
 "You can include this spot code in another spot by using {sitespot:%1}" => "このスポットのコードは {sitespot:%1} を使って別のスポットに挿入できます", // ai 2026-06
 
-// include/slice.class.php, row 1630
+// include/slice.class.php, row 1666
 "Spot name" => "スポット名", // ai 2026-06
 
-// include/slice.class.php, row 1776
+// include/slice.class.php, row 1812
 "Jump inside AA control panel" => "AA管理画面内へのジャンプ", // ai 2026-06
 
-// include/slice.class.php, row 1803
+// include/slice.class.php, row 1839
 "Polls for AA" => "AAのアンケート", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1962
 "Languages for translation" => "翻訳する言語", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1962
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "内容を翻訳したい言語のコードを指定してください - 小文字2文字 - 例: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1963
 "Automatic field creation" => "フィールドの自動作成", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1963
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "チェックすると、該当する text....* フィールドがスライスに定義されていなくても、text....* フィールドへ値を保存できます。フィールドは text............ フィールドをテンプレートとして作成されます。", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1964
 "Fields defined by another slice" => "別のスライスで定義されたフィールド", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1964
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "追加フィールドの定義に特別なスライスを使えます。ここにフィールドを定義するスライスの ID を入力します。<br>利用者が作成したフォームの値を保存するデータスライスに利用できます。", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1965
 "Store item history for N days" => "項目の履歴を N 日間保存", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1965
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - 履歴ログを削除しない (省略値)<br>0 - 項目の履歴を保存しない (ログの ITEM_UPD/ITEM_NEW イベントも保存しない)<br><em>数値</em> - 項目の履歴が削除されるまでの日数", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1966
 "No pending items" => "待機中の項目なし", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1966
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - このスライスで待機箱を完全に無効化 (publish_date フィールドは通常のフィールドとして動作)<br>{aa-expression} - 1 と評価された場合、待機チェックを無効化 (ビュー、スライス、{ids...} 用) (ここでは {if:{qss:..}, {var:..}, {server:..} の式を使用)", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1967
 "No expired items" => "期限切れの項目なし", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1967
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - このスライスで期限切れ箱を完全に無効化 (expiry_date フィールドは通常のフィールドとして動作)<br>{aa-expression} - 1 と評価された場合、期限切れチェックを無効化 (ビュー、スライス、{ids...} 用) (ここでは {if:{qss:..}, {var:..}, {server:..} の式を使用)", // ai 2026-06
 
-// include/slice.class.php, row 1996
+// include/slice.class.php, row 2032
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "代替URLはドメイン全体のアドレスです（例: https://www.example.org）。次のアドレスはそうではありません：%1", // ai 2026-12
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2052
 "Slice with translations" => "翻訳用スライス", // ai 2026-06
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2052
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "{tr:text...} の翻訳に使うスライス (このスライスでは headline........ フィールドのみを「Allow translation」に設定する必要があります)", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2053
 "Additional aliases" => "追加の別名", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2053
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "追加の {_:...} 別名を探すサイトモジュールを選択してください", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2054
 "sitemap.xml alias" => "sitemap.xml の別名", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2054
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "sitemap.xml は、指定した別名 (例: _#SMAP_URL) が存在する全てのスライス (上記の順序) から生成されます。この別名は各スライスで項目の完全な URL を生成する必要があります。非公開/隠し項目では、URL が表示されないよう空文字列を生成してください。", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2055
 "Permission alias" => "許可の別名", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2055
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "表示されるすべての {xid}（=ページ）に対して評価される別名を定義できます。値が \"Valid\" という語であればページが表示されます。そうでなければログインフォーム（下記参照）が表示されます。もちろんこの機能を使わず、従来どおり site モジュールのツリーで直接設定することもできます。", // ai 2026-06
 
-// include/slice.class.php, row 2020
+// include/slice.class.php, row 2056
 "HTML code for \"Login page\"" => "「ログインページ」のHTMLコード", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 434
 "User login databases" => "利用者ログイン用データベース", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "「使用するスライス」の最初の読者管理スライス", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "「使用するスライス」のすべての読者管理スライス", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + AA内のすべての読者管理スライス（旧動作）", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "推奨は「最初の読者管理スライス」です。このスライスの利用者だけが公開ページにログインできます。選択しない場合は「AA + すべての読者管理スライス」が使われます。", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2058
 "Google analytics tracking id" => "Google Analytics トラッキングID", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2058
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "site モジュールのコードで {generate:HEAD} と {generate:FOOT} を使っている場合、このトラッキングIDでGoogle Analyticsのコードが生成されます。Googleがスニペットを変更すると、生成されるコードも将来変わる可能性があります。<br>Cookie同意バーを使うには、サイトに {eucookies} または {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} を追加してください。", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2059
 "Alternate URL" => "代替URL", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2059
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "ウェブを表示する別のドメイン（例: https://www.example.org）。各ページのアドレスを 1 つにする方が SEO に有利です - 「メイン URL へリダイレクト」を参照してください。", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2061
 "Redirect to the main URL" => "メイン URL へリダイレクト", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2061
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "チェックすると、代替URL へのアクセスはサイトの URL の同じページへ恒久的にリダイレクト（301）され、各ページのアドレスが 1 つになります。サイトの URL は https://（または http://）付きで入力し、ウェブサーバーが別の場所へリダイレクトしないアドレスにする必要があります。そうでないと、リダイレクトが機能しないかループします。ブラウザーは 301 を記憶するため、チェックを外しても、すでにリダイレクトされた訪問者には取り消されません。フォームの送信（POST）はリダイレクトされません。サイト URL の www. 形式はウェブサーバーに任されます。", // ai 2026-11
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2062
 "Languages on website" => "ウェブサイトの言語", // ai 2026-06
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2062
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "サイトモジュールを使用する全ての言語を列挙してください - en, es, cz, ..<br>1 つの言語のみ使用する場合でも<b>必ず記入</b>してください。<br>Apache から新しい方法でサイトモジュールを呼び出す場合に必要です:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2063
 "Allowed {xflag} values" => "許可される {xflag} の値", // ai 2026-11
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2063
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "URL の {xflag} の部分が全体として一致しなければならない正規表現です（^ や \$ は不要）。一致しない場合、ページは 404 を返します。{xflag} は言語と省略可能なページ番号 {xpage} の直後の文字です: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... 数字や「-」は含みません（そこで終わります）。<br>{xflag} のないページも通過する必要があります。パターンの末尾に ? を付けるか、空の選択肢を追加してください。<br><b>空</b> - 「=」を含まない任意の値。<br><b>^\$</b> - {xflag} を使わず、それのないページのみ。<br>例:<br>[a-z]? - 1文字、またはなし<br>[tp]? - 「t」か「p」、またはなし<br>(print|pdf)? - 列挙した単語のいずれか、またはなし", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2064
 "Allowed {xcat} values" => "許可される {xcat} の値", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2064
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "URL の {xcat} の部分が全体として一致しなければならない正規表現です（^ や \$ は不要）。一致しない場合、ページは 404 を返します。{xcat} は最初のディレクトリで最初の「-」より後ろのすべてです: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... 「/」以外は何でも含められます。<br>{xcat} のないページも通過する必要があります。パターンの末尾に ? を付けるか、空の選択肢を追加してください。<br><b>空</b> - 「=」を含まない任意の値。<br><b>^\$</b> - {xcat} を使わず、それのないページのみ。<br>例:<br>[a-z0-9-]* - 小文字、数字、ダッシュ、またはなし<br>([0-9]+)? - 数値、またはなし<br>(bioplyn|kompost)? - 列挙した単語のいずれか、またはなし", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2065
 "Check the page path" => "ページのパスを確認", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2065
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "パスのいずれかの部分（{xseo1}, {xseo2}, ...）が公開済みの項目でない場合に 404 を返します。これにより /cz/nonsense/about-us で about-us ページが表示されることはありません。「ページが見つからない場合」が「何もしない」に設定されていても 404 を返します。", // ai 2026-11
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "Page not Found (404)" => "ページが見つかりません (404)", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "Do not care" => "何もしない", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "Send standard 404 page, when {xid} is empty" => "{xid} が空のとき標準の404ページを送信", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "Send code below" => "下記のコードを送信", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "最初の選択肢「何もしない」を選んだ場合 (従来の動作)、未設定の {xid} はサイトモジュール内で自分でテストする必要があります", // ai 2026-06
 
-// include/slice.class.php, row 2031
+// include/slice.class.php, row 2067
 "HTML code for \"Page not Found\" (404)" => "「ページが見つかりません」(404) 用のHTMLコード", // ai 2026-06
 
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2069
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "はい - このサイトが使用するすべてのスライスのビューは、ページおよび他のテンプレート（{view:...}、{view.php?...}）内でのみ動作します。独自のアドレス（view.php?vid=...、jsview.php?vid=...）では何も表示されず、404 を返します。まず、ビューをアドレスで読み込むページ（AJAX、遅延読み込み、.shtml ページのインクルード）がないこと、また RSS などのフィードがビューでないことを確認してください。拒否された呼び出しは「状態チェック」に表示されます。", // ai 2026-11
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2071
 "Publish in the app store" => "アプリストアで公開", // ai 2026-10
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2071
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "これにより、どの AA でもこのサイトを、使用しているスライスとアラート（そのテンプレート、フィールド、ビュー。項目は含みません）とともにインストールできます。他のスライスの定数グループも公開済みのサイトに属している必要があります。", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2072
 "App description" => "アプリの説明", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2072
 "What the app does, for the list of the app store." => "アプリの機能（アプリストアの一覧用）。", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2073
 "App version" => "アプリのバージョン", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2073
 "Like 1.2.0." => "例: 1.2.0", // ai 2026-10
 
-// include/slice.class.php, row 2039
+// include/slice.class.php, row 2075
 "Published modules" => "公開モジュール", // ai 2026-10
 
-// include/slice.class.php, row 2048
+// include/slice.class.php, row 2084
 "Page address (URL)" => "ページのアドレス (URL)", // ai 2026-11
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2085
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} は数値、{xflag} はその後ろの文字、{xcat} は最初の「-」より後ろのすべてです。3つとも省略可能です。「ウェブサイトの言語」が設定されていれば {xlang} は省略できます。<br>例えば /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 2075
+// include/slice.class.php, row 2111
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "アプリのバージョンは英字・数字と . + - で 32 文字以内（例: 1.2.0）、説明は %1 文字以内です。", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8068,13 +8164,16 @@ return [
 // include/slicedit.php, row 381
 "Internal error when changing user role." => "利用者の役割変更中に内部エラーが発生しました。", // ai 2026-06
 
-// include/statestore.php, row 1146
+// include/statestore.php, row 581
+"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "",
+
+// include/statestore.php, row 1282
 "Owner ID" => "所有者ID", // ai 2026-06
 
-// include/statestore.php, row 1240
+// include/statestore.php, row 1376
 "No object found" => "オブジェクトが見付かりません", // ai 2026-06
 
-// include/statestore.php, row 1514
+// include/statestore.php, row 1673
 "Manage components" => "コンポーネントの管理", // ai 2026-06
 
 // include/stringexpand.php, row 98
@@ -8089,111 +8188,111 @@ return [
 // include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Jabber オンライン状態インジケータ", // ai 2026-06
 
-// include/stringexpand.php, row 5609
+// include/stringexpand.php, row 5642
 "save changes" => "変更を保存", // ai 2026-06
 
-// include/stringexpand.php, row 5828
+// include/stringexpand.php, row 5861
 "No item ID" => "項目IDがありません", // ai 2026-06
 
-// include/stringexpand.php, row 5835
+// include/stringexpand.php, row 5868
 "No transformations" => "変換がありません", // ai 2026-06
 
-// include/stringexpand.php, row 5849
+// include/stringexpand.php, row 5882
 "No slice for item" => "項目のスライスがありません", // ai 2026-06
 
-// include/stringexpand.php, row 5850
+// include/stringexpand.php, row 5883
 "No current slice(s)" => "現在のスライスがありません", // ai 2026-06
 
-// include/stringexpand.php, row 5851
+// include/stringexpand.php, row 5884
 "Item slice is not in list of allowed slices" => "項目のスライスが許可されたスライスの一覧にありません", // ai 2026-06
 
-// include/stringexpand.php, row 5856
+// include/stringexpand.php, row 5889
 "No permit_anonymous_edit permission for the slice" => "スライスに permit_anonymous_edit 許可がありません", // ai 2026-06
 
-// include/stringexpand.php, row 6251
+// include/stringexpand.php, row 6284
 "No dictionaries specified for {dictionary}" => "{dictionary} に辞書が指定されていません", // ai 2026-06
 
-// include/stringexpand.php, row 6381
+// include/stringexpand.php, row 6414
 "No module for dictionary slice" => "辞書スライスのモジュールがありません", // ai 2026-06
 
-// include/stringexpand.php, row 8347
+// include/stringexpand.php, row 8382
 "version" => "バージョン", // ai 2026-06
 
-// include/stringexpand.php, row 8540
+// include/stringexpand.php, row 8575
 "show" => "表示", // ai 2026-06
 
-// include/stringexpand.php, row 8541
+// include/stringexpand.php, row 8576
 "hide" => "隠す", // ai 2026-06
 
-// include/stringexpand.php, row 8542
+// include/stringexpand.php, row 8577
 "loading" => "読み込み中", // ai 2026-06
 
-// include/stringexpand.php, row 9705
+// include/stringexpand.php, row 9776
 "E-mail confirmed." => "E-メールが確認されました。", // ai 2026-06
 
-// include/stringexpand.php, row 9715
+// include/stringexpand.php, row 9786
 "E-mail unsubscribed" => "E-メールの購読を解除しました", // ai 2026-06
 
-// include/stringexpand.php, row 10466
+// include/stringexpand.php, row 10537
 "Forgot your password? Fill in your email." => "パスワードをお忘れですか？E-メールを入力してください。", // ai 2026-06
 
-// include/stringexpand.php, row 10468
+// include/stringexpand.php, row 10539
 // src/Central/FindingText.php, row 457
 "e-mail" => "E-メール", // ai 2026-06
 
-// include/stringexpand.php, row 10486, 10490
+// include/stringexpand.php, row 10557, 10561
 "Unable to find user - please check if it has been misspelled." => "利用者が見付かりません。綴りに間違いがないか確認してください。", // ai 2026-06
 
-// include/stringexpand.php, row 10504
+// include/stringexpand.php, row 10575
 "Password link" => "パスワードリンク", // ai 2026-06
 
-// include/stringexpand.php, row 10505
+// include/stringexpand.php, row 10576
 "Password change url parameter" => "パスワード変更のURLパラメータ", // ai 2026-06
 
-// include/stringexpand.php, row 10517
+// include/stringexpand.php, row 10588
 "Password change" => "パスワード変更", // ai 2026-06
 
-// include/stringexpand.php, row 10518
+// include/stringexpand.php, row 10589
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "パスワードを変更するには、次のアドレスにアクセスしてください:<br>%1<br>変更は2時間のみ可能です。その後はキーの有効期限が切れるため、新しいキーを請求する必要があります。", // ai 2026-06
 
-// include/stringexpand.php, row 10527
+// include/stringexpand.php, row 10598
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "パスワード変更用のキーを記載したE-メールを次のアドレスに送信しました: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10538, 10567
+// include/stringexpand.php, row 10609, 10638
 "Bad or expired key." => "キーが不正か期限切れです。", // ai 2026-06
 
-// include/stringexpand.php, row 10543
+// include/stringexpand.php, row 10614
 "Fill in the new password" => "新しいパスワードを入力してください", // ai 2026-06
 
-// include/stringexpand.php, row 10545
+// include/stringexpand.php, row 10616
 "New password" => "新しいパスワード", // ai 2026-06
 
-// include/stringexpand.php, row 10546
+// include/stringexpand.php, row 10617
 "Retype New Password" => "新しいパスワードを繰り返す", // ai 2026-06
 
-// include/stringexpand.php, row 10570
+// include/stringexpand.php, row 10641
 "Passwords do not match - please try again." => "パスワードが一致しません。もう一度お試しください。", // ai 2026-06
 
-// include/stringexpand.php, row 10573
+// include/stringexpand.php, row 10644
 "The password must be at least 6 characters long." => "パスワードは6文字以上にしてください。", // ai 2026-06
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10650
 "Password changed." => "パスワードを変更しました。", // ai 2026-06
 
-// include/stringexpand.php, row 10581
+// include/stringexpand.php, row 10652
 "An error occurred during password change - please contact: %1." => "パスワード変更中にエラーが発生しました。%1 までご連絡ください。", // ai 2026-06
 
-// include/stringexpand.php, row 11744, 11767
+// include/stringexpand.php, row 11836, 11859
 "Are you sure you want to permanently DELETE this record?" => "このレコードを完全に削除してもよろしいですか？", // ai 2026-06
 
-// include/stringexpand.php, row 11750, 11753, 11773, 11776
+// include/stringexpand.php, row 11842, 11845, 11865, 11868
 // src/Widget/RimWidget.php, row 270
 "edit" => "編集", // ai 2026-06
 
-// include/stringexpand.php, row 11756, 11779
+// include/stringexpand.php, row 11848, 11871
 "back" => "戻る", // ai 2026-06
 
-// include/stringexpand.php, row 11759, 11782
+// include/stringexpand.php, row 11851, 11874
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "ここにファイルをドロップするか、クリックしてアップロード", // ai 2026-06
 
@@ -8428,55 +8527,55 @@ return [
 // include/view.class.php, row 452
 "Jump to view:" => "ビューへ移動:", // ai 2026-06
 
-// include/widget.class.php, row 179
+// include/widget.class.php, row 182
 "id" => "",
 
-// include/widget.class.php, row 180
+// include/widget.class.php, row 183
 // src/Central/FindingText.php, row 474
 // src/Widget/BranchingMarkup.php, row 37
 "name" => "名前", // ai 2026-06
 
-// include/widget.class.php, row 181
+// include/widget.class.php, row 184
 "type" => "型", // ai 2026-06
 
-// include/widget.class.php, row 182
+// include/widget.class.php, row 185
 "multi" => "複数値", // ai 2026-06
 
-// include/widget.class.php, row 183
+// include/widget.class.php, row 186
 "persistent" => "",
 
-// include/widget.class.php, row 184
+// include/widget.class.php, row 187
 "validator" => "バリデータ", // ai 2026-06
 
-// include/widget.class.php, row 185
+// include/widget.class.php, row 188
 "required" => "必要", // ai 2026-06
 
-// include/widget.class.php, row 186
+// include/widget.class.php, row 189
 "input_help" => "",
 
-// include/widget.class.php, row 187
+// include/widget.class.php, row 190
 "input_morehlp" => "",
 
-// include/widget.class.php, row 188
+// include/widget.class.php, row 191
 "example" => "例", // ai 2026-06
 
-// include/widget.class.php, row 189
+// include/widget.class.php, row 192
 "show_content_type_switch" => "",
 
-// include/widget.class.php, row 190
+// include/widget.class.php, row 193
 "content_type_switch_default" => "",
 
-// include/widget.class.php, row 191
+// include/widget.class.php, row 194
 "perm" => "",
 
-// include/widget.class.php, row 192
+// include/widget.class.php, row 195
 "const_arr" => "",
 
-// include/widget.class.php, row 193
+// include/widget.class.php, row 196
 // src/Optimize/CheckTrustedProxies.php, row 69
 "default" => "省略値", // ai 2026-06
 
-// include/widget.class.php, row 477
+// include/widget.class.php, row 482
 "Not filled (%1)" => "未入力 (%1)", // ai 2026-06
 
 // misc/datovka/datovka.php, row 154
@@ -8719,6 +8818,24 @@ return [
 
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "スライスのファイルを閲覧できるのは、そのスライスの編集者だけです", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "オーディオプレーヤー", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "再生", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "一時停止", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "スキップ", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "再生速度", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "再生位置", // ai 2026-12
 
 // src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "この PHP には AES-GCM (sodium) がありません - ログイントークンを暗号化して保存できません", // ai 2026-10
@@ -9877,10 +9994,82 @@ return [
 // src/Central/TransferText.php, row 166
 "item %1" => "項目 %1", // ai 2026-10
 
-// src/Credential/Store.php, row 54
+// src/Credential/KeyPage.php, row 67
+"The key of %1 is removed" => "",
+
+// src/Credential/KeyPage.php, row 86
+"Enter all its keys together" => "",
+
+// src/Credential/KeyPage.php, row 87
+"The date of expiry is not YYYY-MM-DD" => "",
+
+// src/Credential/KeyPage.php, row 91
+"The key of %1 is stored" => "",
+
+// src/Credential/KeyPage.php, row 128
+"The stored key can not be read - enter it again" => "",
+
+// src/Credential/KeyPage.php, row 134
+"Not set here - the key of the website %1 can not be read, so the service fails" => "",
+
+// src/Credential/KeyPage.php, row 135
+"Not set here - the key of the website %1 is used" => "",
+
+// src/Credential/KeyPage.php, row 136
+"Not set here - the key of the server is used" => "",
+
+// src/Credential/KeyPage.php, row 137
+"Not set" => "",
+
+// src/Credential/KeyPage.php, row 141
+"Set here" => "",
+
+// src/Credential/KeyPage.php, row 141
+"Set here: %1" => "",
+
+// src/Credential/KeyPage.php, row 142
+"changed %1 by %2" => "",
+
+// src/Credential/KeyPage.php, row 143
+"expires %1" => "",
+
+// src/Credential/Record.php, row 177
+"Keys of services are set on their own page, not in this form" => "",
+
+// src/Credential/Store.php, row 210
+"Set AA_SECRET in config.php first" => "",
+
+// src/Credential/Store.php, row 215
+"A key is text" => "",
+
+// src/Credential/Store.php, row 221
+"A key is at most %1 bytes long" => "",
+
+// src/Credential/Store.php, row 224
+"A key is one line of text - only a JSON key may span more lines" => "",
+
+// src/Credential/Store.php, row 229
+"No key is given" => "",
+
+// src/Credential/Store.php, row 258
+"No key of this service is set here" => "",
+
+// src/Credential/Store.php, row 296
+"The keys of the server are set in its config.php" => "",
+
+// src/Credential/Store.php, row 297
+"The keys can not be set at this level here" => "",
+
+// src/Credential/Store.php, row 298
+"You may not change the keys here" => "",
+
+// src/Credential/Store.php, row 299
+"No service is named" => "",
+
+// src/Credential/Store.php, row 320
 "damaged (a line break or NUL in %1)" => "破損（%1 に改行またはNUL）", // ai 2026-10
 
-// src/Credential/Store.php, row 55
+// src/Credential/Store.php, row 321
 "set (%1)" => "設定済み（%1）", // ai 2026-10
 
 // src/Form/ShowConditions.php, row 354
@@ -10125,19 +10314,19 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "許可がありません - 認証された利用者がいません。再ログインしてください。", // ai 2026-06
 
 // src/Import/Definition.php, row 106
-// src/Import/DetailConfig.php, row 850
+// src/Import/DetailConfig.php, row 851
 "Key fields" => "キーフィールド", // ai 2026-10
 
 // src/Import/Definition.php, row 107
-// src/Import/DetailConfig.php, row 856
+// src/Import/DetailConfig.php, row 857
 "Store mode" => "保存方法", // ai 2026-10
 
 // src/Import/Definition.php, row 108
-// src/Import/DetailConfig.php, row 859
+// src/Import/DetailConfig.php, row 860
 "Validation" => "検証", // ai 2026-10
 
 // src/Import/Definition.php, row 109
-// src/Import/DetailConfig.php, row 860
+// src/Import/DetailConfig.php, row 861
 "After a stream" => "ストリーム終了後", // ai 2026-10
 
 // src/Import/Definition.php, row 111
@@ -10147,18 +10336,18 @@ return [
 "Mapping edited" => "マッピングの手動編集", // ai 2026-12
 
 // src/Import/Definition.php, row 113
-// src/Import/DetailConfig.php, row 855
+// src/Import/DetailConfig.php, row 856
 "Key looks in" => "キーの検索先", // ai 2026-12
 
 // src/Import/Definition.php, row 114
 "Item id column" => "項目 ID の列", // ai 2026-12
 
 // src/Import/Definition.php, row 115
-// src/Import/DetailConfig.php, row 857
+// src/Import/DetailConfig.php, row 858
 "Update mode" => "更新方法", // ai 2026-12
 
 // src/Import/Definition.php, row 116
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 // src/Import/MappingEditor.php, row 912, 929
 "Silently" => "サイレント", // ai 2026-12
 
@@ -10367,8 +10556,9 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "このページの %1 件は追加も更新もできません: %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/MappingEditor.php, row 592, 922
+// src/Optimize/CheckTtsRuns.php, row 106, 117, 153
 "Key" => "キー", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -10600,97 +10790,97 @@ return [
 // src/Import/DetailConfig.php, row 562
 "The source has no settings." => "このソースには設定がありません。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 605
+// src/Import/DetailConfig.php, row 606
 "Access keys" => "APIキー", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 607
+// src/Import/DetailConfig.php, row 608
 "The source did not say which keys it needs." => "ソースは必要なキーを示しませんでした。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Widget/Widget.php, row 871
 "Hint" => "ヒント", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 620
+// src/Import/DetailConfig.php, row 621
 "Key is set" => "キー設定済み", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 621
+// src/Import/DetailConfig.php, row 622
 "Key is damaged" => "キーが破損", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 622
+// src/Import/DetailConfig.php, row 623
 "Key is missing" => "キーがありません", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 628
+// src/Import/DetailConfig.php, row 629
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "キーはサーバー管理者が config.php で設定します。ここでは設定しません。キーがないと、ソースはキーが必要な時点で失敗します。破損したキーは改行を含んでおり、送信されることはありません。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 650
+// src/Import/DetailConfig.php, row 651
 "define one of %1 in config.php" => "config.php で %1 のいずれかを定義してください", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping was edited by hand." => "マッピングは手動で編集されています。", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping is as the source gives it." => "マッピングはソースの提供するとおりです。", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 690
+// src/Import/DetailConfig.php, row 691
 "The mapping was edited by hand, so new settings of the source no longer change it." => "マッピングは手動で編集されたため、ソースの新しい設定によってはもう変更されません。", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 691
+// src/Import/DetailConfig.php, row 692
 "The mapping is as the source gives it for the stored settings." => "マッピングは、保存済みの設定に対してソースが提供するとおりです。", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 704
+// src/Import/DetailConfig.php, row 705
 "Columns of the source" => "ソースの列", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 705, 715, 725
+// src/Import/DetailConfig.php, row 706, 716, 726
 "What the import fills the fields of the slice with" => "インポートがスライスのフィールドを何で埋めるか", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it and set it again." => "インポートのマッピングを読み取れません。リセットして、もう一度設定してください。", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it from the source." => "インポートのマッピングを読み取れません。ソースからリセットしてください。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 720
+// src/Import/DetailConfig.php, row 721
 // src/Import/MappingEditor.php, row 638
 "Reset mapping from the source" => "マッピングをソースからリセット", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "マッピングをリセットしますか？読み取れないため空の状態から始まり、このタブで再度設定します。", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping" => "マッピングをリセット", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 731
+// src/Import/DetailConfig.php, row 732
 "Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "ソースからマッピングをリセットしますか？このタブで設定したすべて（行、キー、スライスに既にある項目の扱い、フィルター、チェック）が、ソースの提供する内容で置き換えられます。", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 737
+// src/Import/DetailConfig.php, row 738
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "「ソースからマッピングをリセット」は、このタブで設定したすべて（行、キー、スライスに既にある項目の扱い、フィルター、チェック）を、保存済みの設定に対してソースが提供する内容で置き換えます。新しいマッピングの後、次回の実行ではソース全体を再度読み込みます。実行が開いている間、エラーで停止している間、または終了処理中は、保存もリセットもできません。", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 738
+// src/Import/DetailConfig.php, row 739
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "「ソースからマッピングをリセット」は、このタブで設定したすべて（行、キー、スライスに既にある項目の扱い、フィルター、チェック）を、ソースが提供する内容で置き換えます。新しいマッピングの後、次回の実行ではソース全体を再度読み込みます。実行が開いている間、エラーで停止している間、または終了処理中は、保存もリセットもできません。", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 815
+// src/Import/DetailConfig.php, row 816
 "as the source says" => "ソースの指定どおり", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 825
+// src/Import/DetailConfig.php, row 826
 "The mapping has no rows." => "マッピングに行がありません。", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Target" => "対象", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Transformation" => "変換", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 838
+// src/Import/DetailConfig.php, row 839
 // src/Import/MappingEditor.php, row 840
 "the field the job parameter names" => "ジョブのパラメーターが指定するフィールド", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 851
+// src/Import/DetailConfig.php, row 852
 "None - the item id in the column %1" => "なし - 列 %1 の項目 ID", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 852
+// src/Import/DetailConfig.php, row 853
 "None - every row is added as a new item" => "なし - すべての行を新しい項目として追加", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "Yes - no feeding, no notifications, the date of the last edit kept" => "はい - フィードなし、通知なし、最終編集日を維持", // ai 2026-12
 
 // src/Import/DetailPage.php, row 491
@@ -11212,6 +11402,7 @@ return [
 // src/Import/DetailPage.php, row 1650
 // src/Import/MappingEditor.php, row 751, 1061
 // src/Optimize/CentralTokenColumn.php, row 67
+// src/Optimize/CheckTtsFields.php, row 105
 // src/Optimize/ViewListingColumns.php, row 81
 "Column" => "列", // ai 2026-11
 
@@ -12601,6 +12792,7 @@ return [
 "The data box cannot be written to %1, a column of the item table" => "データボックスを item テーブルの列 %1 には書き込めません", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 86
+// src/Optimize/CheckCredentials.php, row 187
 "Changed" => "変更あり", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 87
@@ -12923,13 +13115,13 @@ return [
 // src/Later/ComputedfieldsUpdater.php, row 118
 "Planned %1 chunks with %2 items" => "%2 件の項目を含む %1 個のチャンクを予定しました", // ai 2026-06
 
-// src/Later/Toexecute.php, row 368
+// src/Later/Toexecute.php, row 374
 "task is no longer in the queue" => "タスクはもうキューにありません", // ai 2026-10
 
-// src/Later/Toexecute.php, row 372
+// src/Later/Toexecute.php, row 378
 "skipped - the task changed meanwhile (reload the list)" => "スキップしました - その間にタスクが変更されました（一覧を再読み込みしてください）", // ai 2026-10
 
-// src/Later/Toexecute.php, row 497
+// src/Later/Toexecute.php, row 503
 "the task failed with %1" => "タスクが %1 で失敗しました", // ai 2026-10
 
 // src/Mailbulk/Gate.php, row 91
@@ -13721,6 +13913,7 @@ return [
 "The column %1 holds %2 bytes, the template %3" => "列 %1 は %2 バイト、テンプレートは %3 バイトです", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 55
+// src/Optimize/FieldInsertFuncColumn.php, row 49
 "OK - the column %1 is long enough" => "OK - 列 %1 は十分な長さです", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 62
@@ -14066,6 +14259,84 @@ return [
 
 // src/Optimize/CheckCookieReads.php, row 61
 "No installation file reads cookies directly" => "Cookie を直接読み取るインストール固有のファイルはありません", // ai 2026-10
+
+// src/Optimize/CheckCredentials.php, row 34
+"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "",
+
+// src/Optimize/CheckCredentials.php, row 100
+"Sealed %1 keys of services of the former AA_SECRET with the current one." => "",
+
+// src/Optimize/CheckCredentials.php, row 100
+"Removed %1 keys of services stored under a former id of their module." => "",
+
+// src/Optimize/CheckCredentials.php, row 100
+"%1 stay till the keys of their module are entered again." => "",
+
+// src/Optimize/CheckCredentials.php, row 115
+"AA_SECRET_OLD is shorter than %1 bytes, so it is ignored" => "",
+
+// src/Optimize/CheckCredentials.php, row 115
+"AA_SECRET_OLD has to be the whole former AA_SECRET. Remove it from config.php when no key needs it." => "",
+
+// src/Optimize/CheckCredentials.php, row 118
+"No key of a service needs AA_SECRET_OLD any more" => "",
+
+// src/Optimize/CheckCredentials.php, row 118
+"Remove AA_SECRET_OLD from config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 121
+"%1 keys of services are stored in the database, all of them open" => "",
+
+// src/Optimize/CheckCredentials.php, row 122
+"No key of a service is stored in the database" => "",
+
+// src/Optimize/CheckCredentials.php, row 134
+"Enter the keys again on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 136
+"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "",
+
+// src/Optimize/CheckCredentials.php, row 136
+"Put the AA_SECRET the keys were stored with back into config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 136
+"With a new AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 141
+"%1 keys of services lie under a former id of their module" => "",
+
+// src/Optimize/CheckCredentials.php, row 141
+"The module got another id, so its service fails." => "",
+
+// src/Optimize/CheckCredentials.php, row 141
+"Then Repair removes the old records." => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"%1 keys of services stored in the database do not open" => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"AA_SECRET in config.php changed." => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"Put the former AA_SECRET into config.php as AA_SECRET_OLD: the keys open again and Repair seals them with the current one." => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"Without the former AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 149
+"%1 keys of services are sealed with the former AA_SECRET (AA_SECRET_OLD)" => "",
+
+// src/Optimize/CheckCredentials.php, row 149
+"Repair seals them with the current AA_SECRET. Then AA_SECRET_OLD can be removed from config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 153
+"%1 keys of services expire within %2 days or have expired" => "",
+
+// src/Optimize/CheckCredentials.php, row 153
+"Get new keys from the service and enter them on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 185
+"Service" => "",
 
 // src/Optimize/CheckCron.php, row 24
 "Cron table" => "cron テーブル", // ai 2026-10
@@ -15027,6 +15298,8 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 55
 // src/Optimize/CheckMailbulkStats.php, row 88
 // src/Optimize/CheckNightly.php, row 87
+// src/Optimize/CheckTtsFields.php, row 98
+// src/Optimize/CheckTtsRuns.php, row 126
 "%1: nothing found" => "%1: 検出なし", // ai 2026-10
 
 // src/Optimize/CheckIsdsRuns.php, row 51
@@ -16011,6 +16284,105 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 135
 "No proxy outside AA_TRUSTED_PROXIES sent requests in the last 30 days" => "直近30日間に AA_TRUSTED_PROXIES 外のプロキシからのリクエストはありません", // ai 2026-10
 
+// src/Optimize/CheckTtsFields.php, row 27
+"Fields read aloud" => "読み上げフィールド", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 32
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "挿入関数「音声読み上げ」のフィールドのうち、動作できないものを一覧表示します：サービスのキーがない、アップロードディレクトリに書き込めない、編集フォームに表示されている、またはパラメーターがデータベースで 255 文字に切り詰められるもの。", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 104
+"The parameters of the Insert function of a field are cut at 255 characters" => "フィールドの挿入関数のパラメーターが 255 文字で切り詰められます", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 106
+"A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "長いテキスト式は切り詰められ、短くなったものが使われます。フィールドのパラメーターが長くなる前に、「最適化」ページで「%1」の「修復」を実行するか、データベースを更新してください。", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 111
+"%1 fields read aloud have no key of the text to speech service" => "読み上げフィールド %1 件に音声合成サービスのキーがありません", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 111
+"Nothing is read aloud. Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website, or ask the administrator of the server for one." => "何も読み上げられません。スライスまたはそのウェブサイトの「サービスのキー」ページで Google Text-to-Speech のキーを入力するか、サーバー管理者にキーを依頼してください。", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 112
+"%1 fields read aloud have a stored key that does not open" => "読み上げフィールド %1 件の保存済みキーを復号できません", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 112
+"Nothing is read aloud. Enter the key again on the page Keys of services; State Check of the keys of services says more." => "何も読み上げられません。「サービスのキー」ページでキーを入力し直してください。詳細はサービスのキーの状態チェックにあります。", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 113
+"%1 fields read aloud can not store the audio in the upload directory of their slice" => "読み上げフィールド %1 件が、スライスのアップロードディレクトリに音声を保存できません", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 113
+"Let the web server write to the upload directory of the slice, or ask the administrator of the server." => "Web サーバーがスライスのアップロードディレクトリに書き込めるようにするか、サーバー管理者に依頼してください。", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 114
+"%1 fields read aloud are shown in the edit form" => "読み上げフィールド %1 件が編集フォームに表示されています", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 114
+"Saving the item from the form sends the field empty, so the address of the audio is lost till the next conversion. Hide the field in the edit form (Fields of the slice, column Show)." => "フォームから項目を保存するとフィールドが空で送られるため、次の変換まで音声のアドレスが失われます。編集フォームでこのフィールドを非表示にしてください（スライスの「フィールド」、「表示」列）。", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 128
+"%1 fields read aloud, all of them can work" => "読み上げフィールド %1 件、すべて動作可能です", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 25
+"Reading aloud" => "読み上げ", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 30
+"Warns about items whose text was not turned into audio in the last day, keys of the text to speech service over their monthly limit of characters and conversions the task queue has not run for over a day." => "過去 1 日にテキストが音声に変換されなかった項目、月間の文字数上限を超えた音声合成サービスのキー、タスクキューが 1 日以上実行していない変換について警告します。", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 104
+"The key %1 has reached its monthly limit of characters: items wait for the next month" => "キー %1 が月間の文字数上限に達しました：項目は翌月まで待ちます", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 106, 117
+"Characters this month" => "今月の文字数", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 107
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "代替音声のないフィールドの項目は、翌月に音声が作成されます。早めるには、フィールドの挿入関数のパラメーターで代替音声を指定するか上限を引き上げる、またはフィールド専用のキーを設定してください。", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 115
+"The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "キー %1 が月間の文字数上限に達しました：項目は代替音声で読み上げられます", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 118
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "月末まで音声は代替音声で作成されます。望ましくない場合は、フィールドの挿入関数のパラメーターで上限を引き上げてください。", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 161
+"%1 times in the last day an item was not read aloud: %2" => "過去 1 日に項目の読み上げが %1 回失敗しました：%2", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 178
+"no key of the service" => "サービスのキーがない", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 178
+"Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website. State Check of the fields read aloud names the fields without one. The items get their audio when they are saved again." => "スライスまたはそのウェブサイトの「サービスのキー」ページで Google Text-to-Speech のキーを入力してください。キーのないフィールドは読み上げフィールドの状態チェックに表示されます。項目は再保存されると音声が作成されます。", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 179
+"the service did not read the text" => "サービスがテキストを読み上げなかった", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 179
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "サービスが混雑している場合は数時間以内に再試行しますが、キーが拒否された場合やサービスが知らない音声の場合は再試行しません。フィールドの挿入関数のパラメーターで音声を、「サービスのキー」ページでキーを確認してください。サービスの応答はタスクキューのログにあります。項目は再保存されると音声が作成されます。", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 180
+"the audio file can not be stored" => "音声ファイルを保存できない", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 180
+"Let the web server write to the upload directory of the slice, and check that the disk is not full. The items get their audio when they are saved again." => "Web サーバーがスライスのアップロードディレクトリに書き込めるようにし、ディスクが満杯でないか確認してください。項目は再保存されると音声が作成されます。", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 181
+"the address of the audio can not be stored in the field" => "音声のアドレスをフィールドに保存できない", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 181
+"The task queue log says more. Check that the field still exists and the item can be stored." => "詳細はタスクキューのログにあります。フィールドがまだ存在し、項目を保存できるか確認してください。", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 182
+"The task queue log says more." => "詳細はタスクキューのログにあります。", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 197
+"Due" => "予定時刻", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 202
+"%1 items wait for reading aloud for over a day" => "項目 %1 件が 1 日以上読み上げを待っています", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 206
+"The task queue does not run them. Check that cron runs the task queue and that the queue does not stop on another task." => "タスクキューが実行していません。cron がタスクキューを実行しているか、キューが他のタスクで止まっていないか確認してください。", // ai 2026-12
+
 // src/Optimize/CheckUniversalAnalytics.php, row 23
 "Old Google Analytics (Universal Analytics)" => "旧 Google Analytics (Universal Analytics)", // ai 2026-10
 
@@ -16554,6 +16926,15 @@ return [
 
 // src/Optimize/FieldDuplicates.php, row 85
 "Field %2 in slice %1 fixed" => "スライス %1 のフィールド %2 を修正しました", // ai 2026-06
+
+// src/Optimize/FieldInsertFuncColumn.php, row 19
+"Column for the Insert function of fields" => "フィールドの挿入関数の列", // ai 2026-12
+
+// src/Optimize/FieldInsertFuncColumn.php, row 24
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "列 field.input_insert_func をテキスト型の列に変更し、フィールドの挿入関数のパラメーターが 255 文字で切り詰められないようにします。それ以外は変更しません。", // ai 2026-12
+
+// src/Optimize/FieldInsertFuncColumn.php, row 46
+"The column %1 is %2, the template %3" => "列 %1 は %2、テンプレートでは %3 です", // ai 2026-12
 
 // src/Optimize/FixContentColumn.php, row 23
 "Set right content column for field" => "フィールドに正しいcontent列を設定", // ai 2026-06

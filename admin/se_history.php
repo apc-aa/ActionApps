@@ -32,6 +32,7 @@ use AA\IO\DB\DB_AA;
 use AA\Managed;
 use AA\Manager;
 use AA\Manageraction\AbstractManageraction;
+use AA\Manageraction\History_Purge;
 use AA\Manageraction\Manageractions;
 use AA\Util\AbstractAliasgenerator;
 use AA\Util\ChangesMonitor;
@@ -173,6 +174,10 @@ class AA_Aliasgenerator_History extends AbstractAliasgenerator
 $actions   = new Manageractions();
 $actions->addAction(new Manageraction_History_Apply('ApplyHistory'));
 
+$purge     = new History_Purge('PurgeHistory');
+$switches  = new Manageractions();
+$switches->addAction($purge);
+
 $manager_settings = [
     'module_id' => AA::$module_id,
     'show'      =>  MGR_ALL & ~MGR_SB_BOOKMARKS,    // MGR_ACTIONS | MGR_SB_SEARCHROWS | MGR_SB_ORDERROWS | MGR_SB_BOOKMARKS | MGR_SB_ALLTEXT | MGR_SB_ALLNUM
@@ -210,8 +215,16 @@ $manager_settings = [
         'query_funct'          => 'AA\Util\ChangesMonitor::QueryHistoryZIDs',
     ],
     'actions'   => $actions,
+    'switches'  => $switches,
 ];
 
 $apage = new AA_Adminpageutil('sliceadmin', 'history');
 $apage->setTitle(_m('ActionApps - History Manager'));
-$apage->printWithManager(new Manager('history' . AA::$module_id, (new Managed())->setSettings($manager_settings)->setTitle(_m('ActionApps - History Manager'))));
+$managed = (new Managed())->setSettings($manager_settings)->setTitle(_m('ActionApps - History Manager'));
+$manager = new Manager('history' . AA::$module_id, $managed);
+// not printWithManager(): the note above the listing tells the state after the switch has run
+$manager->performActions();
+$managed->setAbout($purge->about($manager, get_admin_url('se_history.php')));
+$apage->setForm();
+// millions of changes a slice left behind would not load - and the button to delete them with the page
+$apage->printAllPage($manager->getDisplayPage($purge->isListed(AA::$module_id) ? null : new zids([], 'l')), [], '');

@@ -280,7 +280,7 @@ class AA_Aliases implements IteratorAggregate, ArrayAccess, Countable
     public function addFromProperties(array $properties): static
     {
         foreach ($properties as $prop_id => $property) {
-            if ($property->isObject()) {
+            if ($property->isObject() || $property->isSecret()) {
                 continue;
             }
             // @todo - make alias field type aware
@@ -317,7 +317,7 @@ class AA_Aliases implements IteratorAggregate, ArrayAccess, Countable
     public function getAlias(string $name): ?AA_Alias
     {
         $this->lazyGet('lazy_aliases');
-        return $this->lazy_aliases[$name];
+        return $this->lazy_aliases[$name] ?? null;
     }
 
     public function isAlias(string $name): bool
@@ -401,7 +401,7 @@ class AA_Aliases implements IteratorAggregate, ArrayAccess, Countable
 /** any string - used as parameter to included JS files in order browser can
  *  use a newer version of JS libs. Feel free to increase it
  */
-const AA_JS_VERSION = 138;
+const AA_JS_VERSION = 140;
 
 /** API url used for JS libs updates */
 const JS_UPDATE_API_URL = 'https://data.jsdelivr.com/v1/package/';

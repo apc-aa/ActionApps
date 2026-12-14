@@ -779,6 +779,77 @@ class sitetree
         return $this->get('flag', $spot_id) & $flag;
     }
 
+    /** Is the spot an option - a choice of some spot? The lists of choices decide, as in walkTree():
+     *  the stored parent is no proof (addChoice() repairs it). */
+    public function inChoices($spot_id): bool
+    {
+        foreach ($this->tree as $spot) {
+            $choices = $spot ? $spot->get('choices') : null;
+            // trees stored before the ids were ints list the choices as strings
+            if (is_array($choices) && in_array((int) $spot_id, array_map('intval', $choices), true)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The flag of one of the two switches of a spot - which one holds AA_Module_Site::FLAG_DISABLE
+     *  depends on what the spot is.
+     *  @param bool      $hide   the switch "hidden with everything under it", else "its own code is not printed"
+     *  @param bool|null $option the spot is an option; null = look it up */
+    private function switchFlag($spot_id, bool $hide, ?bool $option = null): int
+    {
+        if ($option ?? $this->inChoices($spot_id)) {
+            return $hide ? AA_Module_Site::FLAG_DISABLE : AA_Module_Site::FLAG_NO_TEXT;
+        }
+        return $hide ? AA_Module_Site::FLAG_HIDE : AA_Module_Site::FLAG_DISABLE;
+    }
+
+    /** The site skips the spot with everything under it (the eye of the editor): an option with its
+     *  whole sequence and branches, any other spot with its options - the next spots of its sequence stay. */
+    public function isHidden($spot_id, ?bool $option = null): bool
+    {
+        return (bool) $this->isFlag($spot_id, $this->switchFlag($spot_id, true, $option));
+    }
+
+    /** The site does not print the code of the spot itself, what is under it shows (the check box of the spot form) */
+    public function isTextOff($spot_id, ?bool $option = null): bool
+    {
+        return (bool) $this->isFlag($spot_id, $this->switchFlag($spot_id, false, $option));
+    }
+
+    public function setHidden($spot_id, bool $hidden): void
+    {
+        $flag = $this->switchFlag($spot_id, true);
+        $hidden ? $this->setFlag($spot_id, $flag) : $this->clearFlag($spot_id, $flag);
+    }
+
+    public function setTextOff($spot_id, bool $off): void
+    {
+        $flag = $this->switchFlag($spot_id, false);
+        $off ? $this->setFlag($spot_id, $flag) : $this->clearFlag($spot_id, $flag);
+    }
+
+    /** How many spots a hidden $spot_id takes off the site with it (itself not counted) */
+    public function countUnder($spot_id): int
+    {
+        $count   = 0;
+        $state   = [];
+        $counter = static function () use (&$count): void {
+            $count++;
+        };
+        if ($this->inChoices($spot_id)) {
+            $this->walkTree($state, $spot_id, $counter, 'all');
+            return $count - 1;
+        }
+        foreach ((array) $this->get('choices', $spot_id) as $choice) {
+            if ($choice) {
+                $this->walkTree($state, $choice, $counter, 'all');
+            }
+        }
+        return $count;
+    }
+
     public function isChoice($spot_id)
     {
         $spot = & $this->tree[$spot_id];
@@ -868,8 +939,13 @@ class sitetree
     }
 
     /** Walk the tree, starting at $id, calling $functions for each spot
-     *
-     *
+     *  @param callable|array $functions the callback of a spot ($spot_id, $depth, $option - the spot is the
+     *                                   option whose sequence it heads), or ['spot' => ..., 'before_choice' => ...,
+     *                                   'after_choice' => ...]; the choice callbacks get ($spot_id, $depth, $index,
+     *                                   $count), before_choice also $owner_hidden - the spot the choice belongs to
+     *                                   is hidden
+     *  @param string         $method    'cond' - the spots the site prints for $state; 'all' - every spot;
+     *                                   'collapsed' - the spots the editor shows
      */
     public function walkTree(&$state, $id, $functions, $method = 'cond', $depth = 0): void
     {
@@ -879,6 +955,8 @@ class sitetree
             // functions are array now
             $functions = ['spot' => $functions];
         }
+        $functions += ['before_choice' => null, 'after_choice' => null];
+        $site = ($method === 'cond');
         $current = & $this->tree[$id];
         $positions = $current->get("positions");
         if (!$positions) {
@@ -889,8 +967,11 @@ class sitetree
             if ($pos) {
                 // There is a bug that introduced empty positions
                 // this is to skip them.
-                if (($method === 'all') || ($method === 'collapsed') || (($method === 'cond') && !$this->isFlag($pos, AA_Module_Site::FLAG_DISABLE))) {
-                    call_user_func_array($functions['spot'], [$pos, $depth]);
+                // the option heads its own sequence: it is hidden as a choice of its owner (below), never here
+                $option = ($depth > 0) && ($pos == $id);
+                $hidden = !$option && $this->isHidden($pos, false);
+                if (!$site || (!$hidden && !$this->isTextOff($pos, $option))) {
+                    call_user_func_array($functions['spot'], [$pos, $depth, $option]);
                 }
 
                 // if this position is collapsed, then print only first position
@@ -899,7 +980,8 @@ class sitetree
                     break;
                 }
 
-                if ($this->haveBranches($pos)) {
+                // a hidden spot takes its options with it
+                if ($this->haveBranches($pos) && !($site && $hidden)) {
                     $chcurrent = & $this->tree[$pos];
                     $choices = $chcurrent->get("choices");
                     if (!$choices) {
@@ -911,11 +993,11 @@ class sitetree
                     $choices_index = 0;
                     foreach ($choices as $k => $cho) {
                         if ($cho) { // skip buggy empty choices
-                            if (($method === 'all') || ($method === 'collapsed') || ($this->conditionMatches($cho, $state) && !$this->isFlag($cho, AA_Module_Site::FLAG_DISABLE))) {
+                            if (!$site || ($this->conditionMatches($cho, $state) && !$this->isHidden($cho, true))) {
 
                                 // sometimes it is useful to call a function before the choice
                                 if ($functions['before_choice']) {
-                                    call_user_func_array($functions['before_choice'], [$cho, $depth, $choices_index, $choices_count]);
+                                    call_user_func_array($functions['before_choice'], [$cho, $depth, $choices_index, $choices_count, $hidden]);
                                 }
 
                                 $this->walkTree($state, $cho, $functions, $method, $depth + 1);
@@ -950,10 +1032,12 @@ class sitetree
     } // function
 
 
-    public function printSpotName_Start($spot_id, $depth): void
+    /** @param bool $option the spot is the option whose sequence it heads - its eye is on the bar of conditions
+     *  @param bool $empty  the spot has no code */
+    public function printSpotName_Start($spot_id, $depth, $option = false, $empty = false): void
     {
         // print the spot itself
-        $this->printSpotHtml($spot_id, $this->getName($spot_id), $spot_id == $this->current_id, ($this->get('flag', $spot_id) & AA_Module_Site::FLAG_DISABLE));
+        $this->printSpotHtml($spot_id, $this->getName($spot_id), $spot_id == $this->current_id, !$option && $this->isHidden($spot_id, false), $empty || $this->isTextOff($spot_id, (bool) $option), !$option);
 
         // variables defined? - print it
         if (!$this->isFlag($spot_id, AA_Module_Site::FLAG_COLLAPSE) && ($vars = $this->get('variables', $spot_id))) {
@@ -961,13 +1045,17 @@ class sitetree
         }
     }
 
-    public function printChoice_Start($spot_id, $depth, $choices_index, $choices_count): void
+    public function printChoice_Start($spot_id, $depth, $choices_index, $choices_count, $owner_hidden = false): void
     {
         // begin of the choice (open <div>)
 
         // last choice in the list is special
         $last  = ($choices_index == $choices_count - 1);    // just shortcut variable
         $class = $last ? 'lastchoice' : 'choice';
+        $hidden = $this->isHidden($spot_id, true);
+        if ($hidden || $owner_hidden) {
+            $class .= ' aa-spot-off';   // walkTree() skips the option with its whole branch - all of it inside this <div>
+        }
 
         if ($this->isLeaf($spot_id)) {
             $colaps = GetModuleImage('site', $last ? 'l.gif' : 't.gif', '', 21, 13);
@@ -991,7 +1079,7 @@ class sitetree
         if ($conditions == '') {
             $conditions = '&nbsp;';
         }
-        echo "\n  <div class=\"conditions\">" . a_href(self::siteAdminPageUrl($spot_id, ['go_sid' => $spot_id]), $conditions) . "</div>";
+        echo "\n  <div class=\"conditions\">" . $this->eyeLink($spot_id, $hidden) . a_href(self::siteAdminPageUrl($spot_id, ['go_sid' => $spot_id]), $conditions) . "</div>";
     }
 
     public function printChoice_End($spot_id, $depth, $choices_index, $choices_count): void
@@ -1048,18 +1136,46 @@ class sitetree
         echo "</td></tr>";
     }
 
-    public function printSpotHtml($spot_id, $spot_name, $selected, $disabled): void
+    /** @param bool $hidden the site skips the spot - greyed; its options follow in <div>s of their own,
+     *                      printChoice_Start() greys them
+     *  @param bool $silent the spot prints nothing itself (no code, or the code switched off) - a dashed frame
+     *  @param bool $eye    the spot has the eye in its own row */
+    public function printSpotHtml($spot_id, $spot_name, $selected, $hidden, $silent = false, $eye = true): void
     {
-        // get class for this spot div
-        $class = ($selected) ? ' class="selected"' : '';
-
-        // get actions (eye for disable/enable, at this moment
-        $action = $disabled
-            ? a_href(self::siteAdminPageUrl($spot_id, ['akce' => 'e']), GetModuleImage('site', 'disabled.gif', '', 16, 16), ['class' => 'eye'])
-            : a_href(self::siteAdminPageUrl($spot_id, ['akce' => 'h']), GetModuleImage('site', 'enabled.gif', '', 16, 16), ['class' => 'eye']);
+        $classes = trim(($selected ? 'selected' : '') . ($hidden ? ' aa-spot-off' : ''));
+        $class   = $classes ? " class=\"$classes\"" : '';
+        $action  = $eye ? $this->eyeLink($spot_id, (bool) $hidden) : '';
 
         // print the spot <div>
-        echo "<div$class title=\"spot ID: $spot_id\">{$action}" . a_href(self::siteAdminPageUrl($spot_id, ["go_sid" => $spot_id]), strlen((string) $spot_name) ? safe($spot_name) : '&nbsp;', ['class' => "spot"]) . "</div>";
+        echo "<div$class title=\"spot ID: $spot_id\">{$action}" . a_href(self::siteAdminPageUrl($spot_id, ["go_sid" => $spot_id]), strlen((string) $spot_name) ? safe($spot_name) : '&nbsp;', ['class' => $silent ? 'spot aa-spot-silent' : 'spot']) . "</div>";
+    }
+
+    /** The eye of a spot: shows whether the site prints it, a click switches it with everything under it */
+    private function eyeLink($spot_id, bool $hidden): string
+    {
+        if ($hidden) {
+            return a_href(self::siteAdminPageUrl($spot_id, ['akce' => 'e']), GetAAImage('ico-disabled.svg', safe(_m('Hidden on the site with everything under it. Click to show it.')), 16, 16), ['class' => 'eye']);
+        }
+        return self::actionLink($spot_id, 'h', GetAAImage('ico-oko.svg', safe(_m('Shown on the site. Click to hide it with everything under it.')), 16, 16), 'eye', $this->hideQuestion($spot_id));
+    }
+
+    /** What to ask before the spot is hidden: null when no other spot leaves the site with it */
+    public function hideQuestion($spot_id): ?string
+    {
+        $under = $this->countUnder($spot_id);
+        return $under ? _m('Hide this spot on the site with everything under it (spots: %1)?', [$under]) : null;
+    }
+
+    /** A link that runs $action on the spot, after the user confirms $confirm when given. The address
+     *  to confirm is no href: a link opened in a new tab runs no onclick, and a javascript: address would
+     *  be decoded once more by the browser before it runs (the address holds PHP_SELF). */
+    private static function actionLink($spot_id, string $action, string $label, string $class, ?string $confirm = null): string
+    {
+        $url = self::siteAdminPageUrl($spot_id, ['akce' => $action]);
+        if ($confirm === null) {
+            return a_href($url, $label, ['class' => $class]);
+        }
+        return a_href('#', $label, ['class' => $class, 'data-url' => $url, 'onclick' => "if (confirm('" . escape4js($confirm) . "')) { location.href = this.dataset.url; } return false;"]);
     }
 
     public function getCurrentSpotId(): string
@@ -1072,10 +1188,11 @@ class sitetree
         return get_url($_SERVER['PHP_SELF'], ['spot_id' => $spot_id] + $add, true);
     }
 
-    public static function siteActionLink($spot_id, $action, $text, $img, $link = null, $add = []): string
+    /** A button of the tree toolbar; $confirm = the question to ask before the action runs */
+    public static function siteActionLink($spot_id, $action, $text, $img, ?string $confirm = null): string
     {
-        $link ??= self::siteAdminPageUrl($spot_id, ['akce' => $action]);
-        $image  = $img ? GetModuleImage('site', $img, '', 16, 16) . ' ' : '';
-        return a_href($link, "$image$text", $add + ['class' => 'aa-button']);
+        // the icons of the eye are shared with the rest of the admin, the others are the module's own
+        $image  = $img ? (str_ends_with($img, '.svg') ? GetAAImage($img, '', 16, 16) : GetModuleImage('site', $img, '', 16, 16)) . ' ' : '';
+        return self::actionLink($spot_id, $action, "$image$text", 'aa-button', $confirm);
     }
 }

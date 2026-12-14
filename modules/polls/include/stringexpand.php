@@ -27,34 +27,6 @@
 *
 */
 
-/** Expands {poll:<poll_ids>:<aa_expression>} and displays the aa_expression
- *  for the poll
- *  @param $poll_id       - id of the poll (not poll module, but poll as one question)
- *  @param $aa_expression - field from 'polls' table or any other expression
- */
-class AA_Stringexpand_Poll extends AA_Stringexpand
-{
-    /** expand function
-     * @param $ids_string
-     * @param $expression
-     * @return string
-     */
-    public function expand($ids_string = '', $expression = ''): string
-    {
-        $ids     = explode_ids($ids_string);
-        $results = [];
-        foreach ($ids as $poll_id) {
-            if ($poll_id) {
-                $poll = AA_Polls::getPoll($poll_id);
-                if ($poll && $expression) {
-                    $results[$poll_id] = $poll->unalias($expression);
-                }
-            }
-        }
-        return implode('', $results);
-    }
-}
-
 /** Expands {poll_share[:<max>]} number representing current share of the votes
  *  for the answer. By default, in scale of 0-100, so it could be used as percent
  *  value. You can specify the max parameter, so the values could be from 0 to ""

@@ -97,6 +97,10 @@ return [
 // modules/polls/polledit.php, row 228, 235
 "Question" => "\xCEntrebare", // ai 2026-06
 
+// modules/polls/index.php, row 153
+// modules/polls/menu.php, row 75, 76
+"Polls manager" => "Administrare sondaje", // ai 2026-06
+
 // modules/polls/menu.php, row 59
 "View poll" => "Vezi sondajul", // ai 2026-06
 
@@ -110,9 +114,6 @@ return [
 
 // modules/polls/menu.php, row 68
 "Add new poll" => "Ad\xE3ugare sondaj nou", // ai 2026-06
-
-// modules/polls/menu.php, row 75, 76
-"Polls manager" => "Administrare sondaje", // ai 2026-06
 
 // modules/polls/menu.php, row 83, 84
 "Polls admin" => "Admin sondaje", // ai 2026-06

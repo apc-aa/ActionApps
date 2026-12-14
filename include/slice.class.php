@@ -35,6 +35,7 @@
 // A design goal is to use lazy-evaluation wherever possible, i.e. to only
 // go to the database when something is needed.
 
+use AA\Credential\Service;
 use AA\IO\DB\DB_AA;
 use AA\Util\ArrTrait;
 use AA\Util\ChangesMonitor;
@@ -145,6 +146,15 @@ abstract class AA_Module
     }
 
     abstract public static function getModuleconfig(): AA_Moduleconfig;
+
+    /** The outside services a module of this type may have keys of its own for - the page Keys of services
+     *  (admin/se_keys.php) offers them. Built at call time, so the texts are in the user's language.
+     *  @return list<Service>
+     */
+    public static function credentialServices(): array
+    {
+        return [];
+    }
 
     /** Module name as stored - RAW, not escaped. Escape at the point of use, or call
      *  getModuleNameSafe() below for HTML output. Called as:
@@ -631,10 +641,10 @@ abstract class AA_Module
      */
     public static function belongsToSites(string $module_id): array
     {
-        // the sites not deleted, the newest first
+        // the sites not deleted, the newest first (the id settles those made in the same second: the order decides whose key is used)
         return array_values(array_unique(DB_AA::select('', 'SELECT LOWER(HEX(relation.source_id)) AS unpackid FROM relation, module', [
             ['relation.destination_id', $module_id, 'l'], ['relation.flag', REL_FLAG_MODULE_DEPEND, 'i'], ['module.id', 'relation.source_id', 'j'], ['module.deleted', 0, 'i'],
-        ], ['module.created_at-'])));
+        ], ['module.created_at-', 'module.id-'])));
     }
 }
 
@@ -713,6 +723,16 @@ class AA_Slice extends AA_Module
         return new AA_Moduleconfig('S', _m('Slice'), 'AA_Slice', 'admin/', 'include/menu.php', [], false);
     }
 
+    /** dictation into text fields (AA\Api\Controller\SpeechController), reading items aloud (AA\Tts\Job)
+     *  @inheritDoc */
+    public static function credentialServices(): array
+    {
+        return [
+            new Service('openai', 'OpenAI', _m('Dictation into text fields set to transcribe through OpenAI'), ['' => _m('API key')], _m('Create it at platform.openai.com in API keys')),
+            new Service(AA\Tts\Key::SERVICE, 'Google Text-to-Speech', _m('Reading items aloud into audio files in fields with the Insert function Text to speech'), ['' => _m('API key')], _m('Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API')),
+        ];
+    }
+
     protected function _getSpecificTableProperty($prop)
     {
         if (is_null($this->table_setting)) {
@@ -759,6 +779,21 @@ class AA_Slice extends AA_Module
             $ret = $this->dynamic_setting->getValue($prop);
         }
         return $ret;
+    }
+
+    /** The setting "Store item history for N days" as a number: 0 - no history is stored, N - what is
+     *  older than N days is deleted, null - the history is kept for good (ALL, empty, anything else).
+     */
+    public function historyDays(): ?int
+    {
+        $value = trim((string) $this->getProperty('historylog'));
+        // '00' or '0 days' is no zero: a slip in the setting must not switch the history off.
+        // Six digits of days are centuries - for good, and more of them would not fit a date.
+        return match (true) {
+            $value === '0'                                                     => 0,
+            ctype_digit($value) && (strlen($value) < 6) && ((int) $value > 0) => (int) $value,
+            default                                                            => null,
+        };
     }
 
     /** Gets the slice_ID for the item_ID or '' */
@@ -943,7 +978,7 @@ class AA_Slice extends AA_Module
     /** @return array<string, true> ids of the fields whose values AA never shows (AA_Field::isProtected()) as keys */
     public function protectedFieldIds(): array
     {
-        return $this->protected_field_ids ??= AA_Field::protectedIds($this->getFields());
+        return $this->protected_field_ids ??= $this->getFields()->protectedIds();
     }
 
     /**
@@ -1321,10 +1356,15 @@ class AA_Module_Site extends AA_Module
     protected const SETTING_CLASS = 'AA_Modulesettings_Site';
     protected const SETTING_TABLE = 'site';
 
-    public const FLAG_DISABLE    = 1;   // deactivated spot
+    /** The one switch a spot had before it got two: an option is hidden with its whole branch, any other
+     *  spot only does not print its code. Stored trees keep that meaning; the other state of each kind of
+     *  spot has a flag of its own (FLAG_HIDE, FLAG_NO_TEXT). Read them through sitetree::isHidden()/isTextOff(). */
+    public const FLAG_DISABLE    = 1;
     private const FLAG_JUST_TEXT = 2;   // not used - planed for site speedup
     // (= flag means "don't stringexpand text)"
     public const FLAG_COLLAPSE = 4;   // (visualy) Collapsed spot
+    public const FLAG_HIDE     = 8;   // a spot which is not an option: hidden with the options under it
+    public const FLAG_NO_TEXT  = 16;  // an option: its own code is not printed
 
     /** token of the spot form of the editor (modules/site/index.php) */
     public const SPOT_TOKEN = 'aa-site-spot';
@@ -1363,6 +1403,22 @@ class AA_Module_Site extends AA_Module
             'cz_site_lang.php'      => 'CZ Site (old - 8bit)',
             'sk-utf8_site_lang.php' => 'SK Site',
         ], true);
+    }
+
+    /** A website may pay for all its modules: the services of every module type, each once.
+     *  @inheritDoc */
+    public static function credentialServices(): array
+    {
+        $services = [];
+        foreach (AA_Moduleregistry::singleton() as $conf) {
+            $class = $conf->get('class');
+            if ($class !== self::class) {
+                foreach ($class::credentialServices() as $service) {
+                    $services[$service->vendor] ??= $service;
+                }
+            }
+        }
+        return array_values($services);
     }
 
     /** get current site id
@@ -1626,8 +1682,10 @@ class AA_Module_Site extends AA_Module
         echo "<br><form method='post' name=fs action=\"" . safe($_SERVER['PHP_SELF']) . "\">";
         echo $tree->getCurrentSpotId();
         echo FormToken::field(self::SPOT_TOKEN);
+        echo '<input type="hidden" name="text_off" value="0">';   // an unchecked box sends nothing - this says "not checked"
         FrmTabCaption('Edit spot', $form_buttons, true);   // buttons also on top, sticky (itemedit pattern)
         FrmInputText('name', _m("Spot name"), $tree->get('name', $spot_id), 50, 50, true, false, false);
+        FrmInputChBox('text_off', _m('Do&nbsp;not&nbsp;print this&nbsp;code'), $tree->isTextOff($spot_id), false, 'value="1"', 1, false, _m('Hides this text on the site. Inserting it by {sitespot:%1} still works.', [$spot_id]));
         FrmTextarea('content', '', $spot_data['content'], 50, 80, false, AA_View::getViewJumpLinks($spot_data['content']), "", true, code: true);
         FrmTabEnd($form_buttons);
         echo "</form>";

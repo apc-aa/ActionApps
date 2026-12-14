@@ -19,6 +19,8 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "ActionApps - Reader Manager" => "ActionApps - Olvasók kezelése", // ai 2026-06
+// "ActionApps - Item Manager" => "ActionApps - Cikkek kezelése", // ai 2026-06
 // "The file did not arrive whole, is empty or is too large." => "A fájl nem érkezett meg teljesen, üres vagy túl nagy.", // ai 2026-12
 // "This import reads an uploaded file, so there is no sample of the source here yet. The columns below are those the mapping copies." => "Ez az importálás feltöltött fájlt olvas, ezért itt még nincs minta a forrásból. Az alábbi oszlopok azok, amelyeket a megfeleltetés átmásol.", // ai 2026-12
 // "Check the address of the source in its settings, then Continue or End the run." => "Ellenőrizze a forrás címét a beállításaiban, majd válassza a futtatásnál a „Folytatás” vagy a „Lezárás” lehetőséget.", // ai 2026-10
@@ -342,7 +344,7 @@ return [
 "never" => "soha", // ai 2026-06
 
 // admin/aa_cron.php, row 100
-// include/field.class.php, row 795
+// include/field.class.php, row 797
 // src/Util/Adminlink.php, row 31
 "disabled" => "letiltva", // ai 2026-06
 
@@ -356,7 +358,7 @@ return [
 "For a new periodic task prefer %1 - they run from the queue too, with no system cron row to keep." => "Új időszakos feladathoz inkább ezt használja: %1 – ezek is a feladatsorból futnak, rendszer-cron sor nélkül.", // ai 2026-10
 
 // admin/aa_cron.php, row 104
-// include/menu.php, row 174
+// include/menu.php, row 175
 // include/menu_util.php, row 80
 "Planned Tasks" => "Ütemezett feladatok", // ai 2026-06
 
@@ -424,6 +426,7 @@ return [
 // admin/se_import2.php, row 63
 // admin/se_inter_import.php, row 58
 // admin/se_inter_import3.php, row 63
+// admin/se_keys.php, row 74
 // admin/se_profile.php, row 75
 // admin/se_sets.php, row 82
 // admin/se_users.php, row 161
@@ -461,7 +464,7 @@ return [
 
 // admin/aa_optimize.php, row 129
 // admin/aa_statecheck.php, row 139
-// central/index.php, row 175
+// central/index.php, row 176
 "Repair" => "Javítás", // ai 2026-06
 
 // admin/aa_optimize.php, row 145
@@ -580,6 +583,7 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 73
 // src/Optimize/CheckSessionidUse.php, row 105
 // src/Optimize/CheckTrustedProxies.php, row 109
+// src/Optimize/CheckTtsRuns.php, row 108, 119, 166
 // src/Optimize/CheckUploadRefusals.php, row 106
 // src/Optimize/CheckUserAliasFunctionLog.php, row 75
 // src/Optimize/CheckViewDirectRefusals.php, row 102
@@ -618,6 +622,7 @@ return [
 
 // admin/aa_security.php, row 206
 // admin/se_csv_import2.php, row 428
+// admin/se_keys.php, row 85
 // admin/se_showif.php, row 184
 // include/searchbar.class.php, row 769
 // src/Import/DetailConfig.php, row 527
@@ -824,7 +829,7 @@ return [
 // admin/aafinder.php, row 486, 499
 // admin/se_inputform.php, row 295
 // central/appstore.php, row 165
-// include/searchlib.php, row 1179
+// include/searchlib.php, row 1185
 // src/Optimize/CheckInstallRuns.php, row 57
 "Slices" => "Rovatok", // ai 2026-06
 
@@ -945,6 +950,7 @@ return [
 // src/Isds/Registry/Page.php, row 510
 // src/Optimize/CheckAlertitemRefusals.php, row 89, 100
 // src/Optimize/CheckMailbulkRuns.php, row 91
+// src/Optimize/CheckTtsRuns.php, row 154, 195
 "Item" => "Cikk", // ai 2026-06
 
 // admin/aafinder.php, row 136
@@ -953,9 +959,9 @@ return [
 // admin/slicedit.php, row 263
 // central/installapp.php, row 1358, 1438, 1473
 // include/itemfunc.php, row 197
-// include/logs.php, row 1232, 1270
+// include/logs.php, row 1235, 1273
 // include/menu.php, row 134
-// include/slice.class.php, row 713
+// include/slice.class.php, row 723
 // include/sliceadd.php, row 56, 81
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAjaxUnsigned.php, row 100
@@ -971,6 +977,7 @@ return [
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 87
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 82
 // src/Optimize/CheckRelatedSlices.php, row 76
+// src/Optimize/CheckTtsFields.php, row 120
 // src/Optimize/CheckUploadRefusals.php, row 91
 // src/Optimize/CheckUserAliasFunctionLog.php, row 85
 // src/Optimize/CheckUserAliasFunctions.php, row 87
@@ -982,6 +989,7 @@ return [
 // central/installapp.php, row 1272
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckCkeditorUse.php, row 98
+// src/Optimize/CheckCredentials.php, row 184
 // src/Optimize/CheckObjectFormRefusals.php, row 98
 "Module" => "Modul", // ai 2026-06
 
@@ -992,7 +1000,7 @@ return [
 
 // admin/aafinder.php, row 151
 // include/itemfunc.php, row 306
-// include/logs.php, row 369
+// include/logs.php, row 372
 // src/AA_Plannedtask.php, row 204
 "Log" => "Napló", // ai 2026-06
 
@@ -1006,7 +1014,7 @@ return [
 // admin/aafinder.php, row 453, 505
 // admin/itemhistory.php, row 47
 // include/itemfunc.php, row 82, 83, 286, 408
-// include/menu.php, row 164
+// include/menu.php, row 165
 // include/menu_util.php, row 89
 "History" => "Előzmények", // ai 2026-06
 
@@ -1041,7 +1049,7 @@ return [
 
 // admin/aafinder.php, row 485, 498
 // include/itemfunc.php, row 195
-// include/menu.php, row 145
+// include/menu.php, row 146
 "Views" => "Nézetek", // ai 2026-06
 
 // admin/aafinder.php, row 487, 500
@@ -1133,7 +1141,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10471, 10550
+// include/stringexpand.php, row 10542, 10621
 "Send" => "Küldés", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1190,16 +1198,19 @@ return [
 // admin/se_showif.php, row 124
 // admin/search_replace.php, row 198
 // admin/sliceexp_text.php, row 365
-// include/field.class.php, row 1478, 1482
+// include/field.class.php, row 1480, 1484
 // include/form.class.php, row 211
-// include/searchlib.php, row 505
+// include/searchlib.php, row 511
 // src/Import/DetailPage.php, row 2086
 // src/Optimize/CheckAjaxUnsigned.php, row 79, 101
 // src/Optimize/CheckAnonymousEditRefusals.php, row 86
+// src/Optimize/CheckCredentials.php, row 186
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 89
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
 // src/Optimize/CheckRequiredSettings.php, row 69
+// src/Optimize/CheckTtsFields.php, row 121
+// src/Optimize/CheckTtsRuns.php, row 155, 196
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
@@ -1308,7 +1319,7 @@ return [
 "Author" => "Szerző", // ai 2026-06
 
 // admin/discedit.php, row 168
-// include/logs.php, row 912, 1371
+// include/logs.php, row 915, 1374
 "IP Address" => "IP-cím", // ai 2026-06
 
 // admin/discedit.php, row 169
@@ -1333,12 +1344,12 @@ return [
 // admin/se_views.php, row 174
 // admin/um_gedit.php, row 234
 // admin/um_uedit.php, row 284
-// include/field.class.php, row 777
+// include/field.class.php, row 779
 // include/filedit.php, row 113
 // include/formutil.php, row 1830, 3452
 // include/metabase.class.php, row 1618
 // include/mlx.php, row 371
-// include/statestore.php, row 1208
+// include/statestore.php, row 1344
 // include/um_gsrch.php, row 52
 // modules/jump/modedit.php, row 155
 // src/Util/Notes.php, row 136
@@ -1357,7 +1368,7 @@ return [
 // admin/um_passkeys.php, row 158
 // admin/um_uedit.php, row 287
 // central/include/actionapps.class.php, row 274
-// include/field.class.php, row 781
+// include/field.class.php, row 783
 // include/formutil.php, row 1841, 1978
 // include/menu_util.php, row 66
 // include/profile.php, row 70
@@ -1371,7 +1382,7 @@ return [
 "Delete" => "Törlés", // ai 2026-06
 
 // admin/discedit.php, row 207
-// include/adminpage.class.php, row 398
+// include/adminpage.class.php, row 407
 // include/se_users.php, row 134
 // include/util.php, row 1376
 "Back" => "Vissza", // ai 2026-06
@@ -1384,7 +1395,7 @@ return [
 
 // admin/discedit2.php, row 111, 166
 // admin/write_mail.php, row 137, 285
-// include/logs.php, row 1079
+// include/logs.php, row 1082
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "Tárgy", // ai 2026-06
@@ -1438,10 +1449,10 @@ return [
 // admin/se_filters.php, row 188
 // admin/slicedit.php, row 146, 152
 // include/exporter.class.php, row 511
-// include/menu.php, row 192
+// include/menu.php, row 193
 // include/menu_util.php, row 127
 // src/Central/FindingText.php, row 416
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Module/Poll/Menu.php, row 61
 "Active" => "Aktív", // ai 2026-06
 
@@ -1471,7 +1482,7 @@ return [
 
 // admin/fileman.php, row 129
 // include/filedit.php, row 67
-// include/menu.php, row 170
+// include/menu.php, row 171
 "File Manager" => "Fájlkezelő", // ai 2026-06
 
 // admin/fileman.php, row 131
@@ -1503,17 +1514,20 @@ return [
 "You do not have permission to edit items in the slice:" => "Nincs jogosultsága cikkek szerkesztésére a rovatban:", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Reader Manager" => "ActionApps - Olvasók kezelése", // ai 2026-06
+// include/menu_util.php, row 768
+// include/slice.class.php, row 821
+"Reader management" => "Olvasókezelés", // ai 2026-06
 
 // admin/index.php, row 182
-"ActionApps - Item Manager" => "ActionApps - Cikkek kezelése", // ai 2026-06
+// include/menu.php, row 92, 93, 145
+"Item Manager" => "Cikk-kezelő", // ai 2026-06
 
 // admin/itemedit.php, row 237, 334
 "Error: You have no rights to edit item." => "Hiba: Nincs jogosultsága a cikk szerkesztéséhez.", // ai 2026-06
 
 // admin/itemedit.php, row 326
 // include/date.php, row 189
-// include/field.class.php, row 1478
+// include/field.class.php, row 1480
 // include/validate.php, row 54, 58
 "Error in" => "Hiba itt:", // ai 2026-06
 
@@ -1552,7 +1566,7 @@ return [
 
 // admin/itemstats.php, row 41
 // include/itemfunc.php, row 87, 492
-// include/menu.php, row 165
+// include/menu.php, row 166
 // include/menu_util.php, row 88
 // src/Mailbulk/Gate.php, row 494
 // src/Util/Adminlink.php, row 137
@@ -1770,7 +1784,7 @@ return [
 // admin/se_profile.php, row 125
 // admin/se_view.php, row 194, 195, 246
 // include/searchbar.class.php, row 637
-// include/searchlib.php, row 506
+// include/searchlib.php, row 512
 "Descending" => "Csökkenő", // ai 2026-06
 
 // admin/se_compact.php, row 244
@@ -1804,7 +1818,7 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1219
+// include/logs.php, row 1222
 // include/se_users.php, row 173
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
@@ -1845,7 +1859,7 @@ return [
 // admin/se_fields.php, row 382
 // include/constants.php, row 454
 // include/constedit.php, row 82
-// include/field.class.php, row 1482
+// include/field.class.php, row 1484
 // src/Optimize/AbstractOptimize.php, row 180
 "Priority" => "Prioritás", // ai 2026-06
 
@@ -1971,7 +1985,7 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1292
+// include/logs.php, row 1295
 // src/Import/UploadPage.php, row 313
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
@@ -1988,7 +2002,7 @@ return [
 
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
-// include/itemfunc.php, row 668, 777, 806
+// include/itemfunc.php, row 668, 777, 806, 1494
 // include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
@@ -2061,7 +2075,7 @@ return [
 // admin/se_csv_import2.php, row 449
 // admin/search_replace.php, row 207
 // include/metabase.class.php, row 1643
-// include/statestore.php, row 1146, 1483
+// include/statestore.php, row 1282, 1642
 // src/AA_Plannedtask.php, row 182
 // src/Import/Definition.php, row 155, 189
 // src/Import/DetailCatalog.php, row 170
@@ -2158,7 +2172,7 @@ return [
 "No such run of this import." => "Ennek az importálásnak nincs ilyen futtatása.", // ai 2026-10
 
 // admin/se_dataimports.php, row 97
-// include/menu.php, row 157
+// include/menu.php, row 158
 // include/menu_util.php, row 97
 // src/Optimize/CheckImports.php, row 36
 "Imports" => "Importok", // ai 2026-10
@@ -2190,13 +2204,13 @@ return [
 
 // admin/se_export.php, row 132
 // include/exporter.class.php, row 512
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Pending" => "Időzített", // ai 2026-06
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
 // include/itemfunc.php, row 146
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Expired" => "Lejárt", // ai 2026-06
 
 // admin/se_export.php, row 134
@@ -2205,13 +2219,13 @@ return [
 
 // admin/se_export.php, row 135
 // include/exporter.class.php, row 515
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 "Holding" => "Várólista", // ai 2026-06
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
 // include/itemfunc.php, row 156
-// src/Import/DetailConfig.php, row 817
+// src/Import/DetailConfig.php, row 818
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Lomtár", // ai 2026-06
 
@@ -2238,7 +2252,7 @@ return [
 // central/installapp.php, row 832, 1272
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 564
+// include/logs.php, row 567
 // include/se_users.php, row 173
 // src/Isds/Registry/Page.php, row 512
 // src/Optimize/ViewListingColumns.php, row 81
@@ -2260,7 +2274,7 @@ return [
 // admin/se_export.php, row 167
 // include/constants.php, row 651, 654
 // include/exporter.class.php, row 553
-// include/searchlib.php, row 1175
+// include/searchlib.php, row 1181
 // src/Widget/BranchingMarkup.php, row 26
 "Conditions" => "Feltételek", // ai 2026-06
 
@@ -2271,7 +2285,7 @@ return [
 // admin/se_export.php, row 168
 // admin/se_view.php, row 584
 // include/exporter.class.php, row 554
-// include/searchlib.php, row 1177
+// include/searchlib.php, row 1183
 "Sort" => "Rendezés", // ai 2026-06
 
 // admin/se_export.php, row 168
@@ -2477,7 +2491,7 @@ return [
 // admin/se_history.php, row 143, 165, 166
 // admin/um_uedit.php, row 281
 // admin/usershow.php, row 89
-// include/logs.php, row 1273
+// include/logs.php, row 1276
 // include/perm_sql.php, row 385, 444, 486
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
@@ -2489,6 +2503,7 @@ return [
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckImports.php, row 300
 // src/Optimize/CheckQueue.php, row 88, 98
+// src/Optimize/CheckTtsRuns.php, row 152
 "Time" => "Idő", // ai 2026-06
 
 // admin/se_history.php, row 160
@@ -2560,7 +2575,7 @@ return [
 "Function" => "Függvény", // ai 2026-06
 
 // admin/se_inputform.php, row 258
-// include/field.class.php, row 1514
+// include/field.class.php, row 1516
 "You can relate only to a slice where you may edit all items" => "Kapcsolatot csak olyan rovattal hozhat létre, amelyben minden cikket szerkeszthet", // ai 2026-11
 
 // admin/se_inputform.php, row 307
@@ -2578,7 +2593,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 561
-// include/slice.class.php, row 1621
+// include/slice.class.php, row 1657
 "Show History" => "Előzmények megjelenítése", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2598,8 +2613,8 @@ return [
 "Choose a Constant Group or a Slice." => "Válasszon konstanscsoportot vagy rovatot.", // ai 2026-06
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
-// include/logs.php, row 644
-// src/Import/DetailConfig.php, row 828
+// include/logs.php, row 647
+// src/Import/DetailConfig.php, row 829
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Paraméterek", // ai 2026-06
 
@@ -2729,9 +2744,10 @@ return [
 "Node" => "Csomópont", // ai 2026-06
 
 // admin/se_inter_import.php, row 103
+// admin/se_keys.php, row 92
 // central/optimize.php, row 276
 // misc/datovka/datovka.php, row 158
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/DetailPage.php, row 984
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckIsdsRuns.php, row 310
@@ -2745,7 +2761,7 @@ return [
 "No remote imports into the slice" => "Nincsenek távoli importok a rovatba", // ai 2026-06
 
 // admin/se_inter_import.php, row 111
-// include/menu.php, row 154
+// include/menu.php, row 155
 "Inter Node Import" => "Csomópontok közötti import", // ai 2026-06
 
 // admin/se_inter_import.php, row 112
@@ -2797,13 +2813,13 @@ return [
 "You do not have permissions to pair the items of this slice with the register of data boxes" => "Nincs jogosultsága e rovat cikkeit az adatdobozok nyilvántartásával párosítani", // ai 2026-11
 
 // admin/se_isds_registry.php, row 66
-// include/menu.php, row 167
+// include/menu.php, row 168
 // src/Isds/SliceRules.php, row 180
 // src/Optimize/CheckIsdsRegistry.php, row 167
 "Data boxes from the register" => "Adatdobozok a nyilvántartásból", // ai 2026-11
 
 // admin/se_javascript.php, row 68
-// include/menu.php, row 169
+// include/menu.php, row 170
 "Field Triggers" => "Mezőtriggerek", // ai 2026-06
 
 // admin/se_javascript.php, row 74
@@ -2835,6 +2851,38 @@ return [
 
 // admin/se_javascript.php, row 99
 "Triggers" => "Triggerek", // ai 2026-06
+
+// admin/se_keys.php, row 66
+"You do not have permissions to change the keys of services here" => "",
+
+// admin/se_keys.php, row 82, 86
+// include/menu.php, row 138
+// src/Optimize/CheckCredentials.php, row 29
+"Keys of services" => "",
+
+// admin/se_keys.php, row 87
+"The modules of the website use these keys unless they have their own." => "",
+
+// admin/se_keys.php, row 87
+"Without a key here the key of the website is used, else the key of the server." => "",
+
+// admin/se_keys.php, row 91
+"Used for" => "",
+
+// admin/se_keys.php, row 97
+"Expiry" => "",
+
+// admin/se_keys.php, row 97
+"Only with a new key, if the service says until when it works" => "",
+
+// admin/se_keys.php, row 99
+"Remove" => "",
+
+// admin/se_keys.php, row 99
+"Remove the key set here" => "",
+
+// admin/se_keys.php, row 104
+"The module belongs to more websites. The key of the first of them that has one is used, in this order: %1" => "",
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -3123,7 +3171,7 @@ return [
 // admin/se_profile.php, row 224
 // include/formutil.php, row 1276
 // include/transformation.class.php, row 218, 413, 486, 580, 770
-// include/widget.class.php, row 664
+// include/widget.class.php, row 693
 // src/Import/MappingEditor.php, row 759
 "HTML" => "",
 
@@ -3224,7 +3272,7 @@ return [
 // admin/se_sets.php, row 152
 // admin/sliceexp_text.php, row 365
 // include/feeding.php, row 471, 528
-// include/statestore.php, row 1146
+// include/statestore.php, row 1282
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/AbstractOptimize.php, row 175
 "ID" => "",
@@ -3287,7 +3335,7 @@ return [
 "Values, one per line" => "Értékek, soronként egy", // ai 2026-11
 
 // admin/se_showif.php, row 156
-// include/field.class.php, row 825
+// include/field.class.php, row 827
 "Display condition" => "Megjelenítési feltétel", // ai 2026-11
 
 // admin/se_showif.php, row 168
@@ -3529,6 +3577,7 @@ return [
 "Settings" => "Beállítások", // ai 2026-06
 
 // admin/se_view.php, row 595
+// include/itemfunc.php, row 1496
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Feltétel", // ai 2026-06
@@ -3539,9 +3588,9 @@ return [
 
 // admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2065, 2069, 2071
 // include/stringexpand.php, row 1892
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "No" => "Nem", // ai 2026-06
 
 // admin/se_view.php, row 676
@@ -3587,7 +3636,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1827, 1834
-// include/logs.php, row 1274
+// include/logs.php, row 1277
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Új", // ai 2026-06
@@ -3596,7 +3645,7 @@ return [
 "Are you sure you want to delete selected view?" => "Biztosan törli a kijelölt nézetet?", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2069
 "Views only inside pages" => "Nézetek csak oldalakon belül", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3628,7 +3677,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 833
-// include/slice.class.php, row 800
+// include/slice.class.php, row 820
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Cikkek", // ai 2026-06
 
@@ -3812,7 +3861,7 @@ return [
 "Active with antiSPAM tokens" => "Aktív antiSPAM tokenekkel", // ai 2026-06
 
 // admin/slicedit.php, row 147, 153
-// include/menu.php, row 195
+// include/menu.php, row 196
 // include/menu_util.php, row 128
 // src/Central/FindingText.php, row 416
 // src/Module/Poll/Menu.php, row 64
@@ -4206,7 +4255,7 @@ return [
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
-// include/logs.php, row 929
+// include/logs.php, row 932
 // include/menu_util.php, row 75
 // include/se_users.php, row 142
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -4416,6 +4465,7 @@ return [
 
 // admin/um_uedit.php, row 342
 // src/Isds/Registry/Page.php, row 555, 653
+// src/Optimize/CheckTtsRuns.php, row 215
 // src/Optimize/MissCacheRouting.php, row 98, 129
 "none" => "nincs", // ai 2026-10
 
@@ -4478,7 +4528,7 @@ return [
 // admin/write_mail.php, row 178
 // include/searchbar.class.php, row 652
 // src/Import/Definition.php, row 110
-// src/Import/DetailConfig.php, row 861
+// src/Import/DetailConfig.php, row 862
 "Filter" => "Szűrő", // ai 2026-06
 
 // admin/write_mail.php, row 203
@@ -4515,7 +4565,7 @@ return [
 "Send this email to other recipients" => "Az e-mail elküldése más címzetteknek", // ai 2026-11
 
 // admin/write_mail.php, row 275
-// include/logs.php, row 1078
+// include/logs.php, row 1081
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "Címzettek", // ai 2026-06
 
@@ -4596,14 +4646,14 @@ return [
 "App" => "Alkalmazás", // ai 2026-10
 
 // central/appstore.php, row 165
-// include/logs.php, row 1220
+// include/logs.php, row 1223
 "Version" => "Verzió", // ai 2026-10
 
 // central/appstore.php, row 165
 // central/installapp.php, row 1358
-// include/menu.php, row 235
+// include/menu.php, row 236
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1711
+// include/slice.class.php, row 1747
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4744,7 +4794,7 @@ return [
 
 // central/installapp.php, row 452
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1221, 1271
+// include/logs.php, row 1224, 1274
 // src/Import/Definition.php, row 103
 // src/Import/DetailConfig.php, row 342, 399
 // src/Import/DetailPage.php, row 657
@@ -4774,7 +4824,7 @@ return [
 "slices and Alerts" => "rovatok és Értesítések", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1358
+// include/slice.class.php, row 1378
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4790,7 +4840,7 @@ return [
 "Hold Ctrl to choose more of them." => "Több elem kiválasztásához tartsa lenyomva a Ctrl billentyűt.", // ai 2026-10
 
 // central/installapp.php, row 506
-// include/logs.php, row 804, 1306
+// include/logs.php, row 807, 1309
 "Mode" => "Mód", // ai 2026-06
 
 // central/installapp.php, row 507
@@ -5093,7 +5143,7 @@ return [
 "keep the value of the app" => "az alkalmazás értékének megtartása", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2029, 2033, 2035
+// include/slice.class.php, row 2065, 2069, 2071
 // include/stringexpand.php, row 1892
 "Yes" => "Igen", // ai 2026-06
 
@@ -5109,7 +5159,7 @@ return [
 "Values that hold for the whole slice, not for single items. Leave a field empty to keep the value of the app; you can change them later in the slice under Setting." => "Az egész rovatra, nem egyes cikkekre vonatkozó értékek. Ha egy mezőt üresen hagy, az alkalmazás értéke marad; később a rovatban a Beállítás alatt módosíthatja őket.", // ai 2026-10
 
 // central/installapp.php, row 1185
-// include/menu.php, row 222
+// include/menu.php, row 223
 // src/Optimize/CheckIsdsAccounts.php, row 102, 262, 331
 // src/Optimize/CheckIsdsConf.php, row 115, 122, 217, 237, 306, 307
 // src/Optimize/CheckRequiredSettings.php, row 71
@@ -5185,7 +5235,7 @@ return [
 
 // central/installapp.php, row 1370
 // central/optimize.php, row 400
-// include/logs.php, row 806
+// include/logs.php, row 809
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 216, 219
@@ -5334,7 +5384,7 @@ return [
 "Allow long table locks" => "Hosszú táblazárolások engedélyezése", // ai 2026-11
 
 // central/optimize.php, row 258, 319
-// include/logs.php, row 730
+// include/logs.php, row 733
 // include/menu_util.php, row 50
 // src/Manageraction/Central_GetToken.php, row 55
 // src/Optimize/CheckCentralCredentials.php, row 51
@@ -5351,7 +5401,7 @@ return [
 "Last runs" => "Legutóbbi futtatások", // ai 2026-11
 
 // central/optimize.php, row 276
-// include/logs.php, row 805
+// include/logs.php, row 808
 // src/Import/DetailPage.php, row 926
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
@@ -5383,7 +5433,7 @@ return [
 "While this page is open, it runs the steps one right after another. Closed, the run goes on in the task queue of this AA." => "Amíg ez az oldal nyitva van, a lépéseket közvetlenül egymás után futtatja. Ha bezárja, a futtatás ennek az AA-nak a feladatsorában folytatódik.", // ai 2026-11
 
 // central/optimize.php, row 319
-// include/logs.php, row 1103
+// include/logs.php, row 1106
 // src/Import/DetailPage.php, row 1896
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Üzenet", // ai 2026-06
@@ -5553,11 +5603,12 @@ return [
 "%1 synchronization actions planned. See" => "%1 szinkronizálási művelet betervezve. Lásd", // ai 2026-06
 
 // central/synchronize3.php, row 110
-// include/menu.php, row 173
+// include/menu.php, row 174
 // include/menu_util.php, row 79
 // src/Optimize/CheckAlerts.php, row 50
 // src/Optimize/CheckQueue.php, row 58
 // src/Optimize/CheckQueuedClassMissing.php, row 72
+// src/Optimize/CheckTtsRuns.php, row 207
 "Task Manager" => "Feladatkezelő", // ai 2026-06
 
 // central/synchronize3.php, row 114
@@ -5619,14 +5670,14 @@ return [
 // filler.php, row 495
 "Some error in store item." => "Hiba történt a cikk mentésekor.", // ai 2026-06
 
-// include/adminpage.class.php, row 67
+// include/adminpage.class.php, row 68
 "Error in page parameter: %1" => "Hiba az oldalparaméterben: %1", // ai 2026-06
 
 // include/constants.php, row 451
 "Short Id" => "Rövid ID", // ai 2026-06
 
 // include/constants.php, row 456
-// include/logs.php, row 968, 1000
+// include/logs.php, row 971, 1003
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "Osztály", // ai 2026-06
 
@@ -5635,7 +5686,7 @@ return [
 "Level" => "Szint", // ai 2026-06
 
 // include/constants.php, row 512
-// include/logs.php, row 1180
+// include/logs.php, row 1183
 "Feed" => "Tartalom átadása", // ai 2026-06
 
 // include/constants.php, row 513
@@ -6075,93 +6126,93 @@ return [
 // include/feeding.php, row 525
 "Remote node" => "Távoli csomópont", // ai 2026-06
 
-// include/field.class.php, row 232
+// include/field.class.php, row 234
 "unique value - it is checked before it is trimmed, so a duplicate could slip through" => "egyedi érték – az ellenőrzés a szóközök levágása előtt történik, így egy ismétlődő érték átcsúszhat", // ai 2026-10
 
-// include/field.class.php, row 237
+// include/field.class.php, row 239
 "code - its indentation and the last new line are kept on purpose" => "kód – a behúzás és az utolsó sortörés szándékosan megmarad", // ai 2026-10
 
-// include/field.class.php, row 241
+// include/field.class.php, row 243
 "multi-line text - its new lines at the start or end may be relied on" => "többsoros szöveg – a sablonok építhetnek az elején vagy a végén lévő sortörésekre", // ai 2026-11
 
-// include/field.class.php, row 248
+// include/field.class.php, row 250
 "stores the text of the selected items" => "a kiválasztott elemek szövegét tárolja", // ai 2026-10
 
-// include/field.class.php, row 254
+// include/field.class.php, row 256
 "constants of a group" => "egy értékcsoport értékei", // ai 2026-10
 
-// include/field.class.php, row 261
+// include/field.class.php, row 263
 "the constant \"%1\" has spaces or new lines around - trim the constants first" => "a(z) „%1” konstans előtt vagy után szóköz vagy sortörés van – előbb vágja le a konstansokat", // ai 2026-10
 
-// include/field.class.php, row 790
+// include/field.class.php, row 792
 "Move to another field" => "Áthelyezés másik mezőbe", // ai 2026-06
 
-// include/field.class.php, row 817
+// include/field.class.php, row 819
 "always" => "mindig", // ai 2026-11
 
-// include/field.class.php, row 822
+// include/field.class.php, row 824
 "(missing condition)" => "(hiányzó feltétel)", // ai 2026-11
 
-// include/field.class.php, row 826
+// include/field.class.php, row 828
 "Edit the condition" => "Feltétel szerkesztése", // ai 2026-11
 
-// include/field.class.php, row 1229
+// include/field.class.php, row 1231
 // include/itemview.php, row 143
 "number of found items" => "a talált cikkek száma", // ai 2026-06
 
-// include/field.class.php, row 1230
+// include/field.class.php, row 1232
 "index of item within whole listing (begins with 0)" => "a cikk indexe a teljes listában (0-tól indul)", // ai 2026-06
 
-// include/field.class.php, row 1231
+// include/field.class.php, row 1233
 "index of item within a page (it begins from 0 on each page listed by pagescroller)" => "a cikk indexe az oldalon belül (a lapozó által listázott minden oldalon 0-tól indul)", // ai 2026-06
 
-// include/field.class.php, row 1232
+// include/field.class.php, row 1234
 "index of a group on page (it begins from 0 on each page)" => "a csoport indexe az oldalon (minden oldalon 0-tól indul)", // ai 2026-06
 
-// include/field.class.php, row 1233
+// include/field.class.php, row 1235
 "index of item within a group on page (it begins from 0 on each group)" => "a cikk indexe az oldalon lévő csoporton belül (minden csoportban 0-tól indul)", // ai 2026-06
 
-// include/field.class.php, row 1234
+// include/field.class.php, row 1236
 "alias for Item ID" => "a cikkazonosító (Item ID) aliasa", // ai 2026-06
 
-// include/field.class.php, row 1235
+// include/field.class.php, row 1237
 "alias for Short Item ID" => "a rövid cikkazonosító (Short Item ID) aliasa", // ai 2026-06
 
-// include/field.class.php, row 1243, 1244
+// include/field.class.php, row 1245, 1246
 "alias used on admin page index.php for itemedit url" => "az admin index.php oldalon a cikkszerkesztési URL-hez használt alias", // ai 2026-06
 
-// include/field.class.php, row 1245
+// include/field.class.php, row 1247
 "Alias used on admin page index.php for edit discussion url" => "Az admin index.php oldalon a hozzászólás-szerkesztési URL-hez használt alias", // ai 2026-06
 
-// include/field.class.php, row 1246
+// include/field.class.php, row 1248
 "Title of Slice for RSS" => "A rovat címe az RSS-hez", // ai 2026-06
 
-// include/field.class.php, row 1247
+// include/field.class.php, row 1249
 "Link to the Slice for RSS" => "A rovat hivatkozása az RSS-hez", // ai 2026-06
 
-// include/field.class.php, row 1248
+// include/field.class.php, row 1250
 "Short description (owner and name) of slice for RSS" => "A rovat rövid leírása (tulajdonos és név) az RSS-hez", // ai 2026-06
 
-// include/field.class.php, row 1249
+// include/field.class.php, row 1251
 "Date RSS information is generated, in RSS date format" => "Az RSS-adatok generálásának dátuma, RSS-dátumformátumban", // ai 2026-06
 
-// include/field.class.php, row 1250
+// include/field.class.php, row 1252
 "Slice name" => "Rovat neve", // ai 2026-06
 
-// include/field.class.php, row 1252
+// include/field.class.php, row 1254
 "Current MLX language" => "Aktuális MLX nyelv", // ai 2026-06
 
-// include/field.class.php, row 1253
+// include/field.class.php, row 1255
 "HTML markup direction tag (e.g. DIR=RTL)" => "HTML írásirány-attribútum (pl. DIR=RTL)", // ai 2026-06
 
-// include/field.class.php, row 1336, 1633
+// include/field.class.php, row 1338, 1635
 // src/Util/Searchfields.php, row 199
 "-- any text field --" => "-- bármely szövegmező --", // ai 2026-06
 
-// include/field.class.php, row 1445
+// include/field.class.php, row 1447
 " (this)" => " (ez)", // ai 2026-06
 
-// include/field.class.php, row 1508, 1527, 1541
+// include/field.class.php, row 1510, 1529, 1543
 "Can't copy field" => "A mező nem másolható", // ai 2026-10
 
 // include/filedit.php, row 82
@@ -6313,7 +6364,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1356
+// include/logs.php, row 1359
 // src/Manageraction/Item_Move2Slice.php, row 54
 // src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "Rovatazonosító", // ai 2026-06
@@ -6333,7 +6384,7 @@ return [
 "Rows" => "Sorok", // ai 2026-06
 
 // include/form.class.php, row 343
-// include/menu.php, row 148
+// include/menu.php, row 149
 "Forms" => "Űrlapok", // ai 2026-06
 
 // include/formutil.php, row 210
@@ -6376,7 +6427,7 @@ return [
 
 // include/formutil.php, row 1279
 // include/transformation.class.php, row 219, 414, 487, 581, 771
-// include/widget.class.php, row 665
+// include/widget.class.php, row 694
 "Plain text" => "Egyszerű szöveg", // ai 2026-06
 
 // include/formutil.php, row 1321
@@ -6387,7 +6438,7 @@ return [
 "Enter the value" => "Adja meg az értéket", // ai 2026-06
 
 // include/formutil.php, row 1838
-// include/menu.php, row 141
+// include/menu.php, row 142
 // src/Import/DetailCatalog.php, row 141
 // src/Util/ChangesMonitor.php, row 450
 "Change" => "Módosítás", // ai 2026-06
@@ -6401,7 +6452,7 @@ return [
 "Offer" => "Kínálat", // ai 2026-06
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11747, 11770
+// include/stringexpand.php, row 11839, 11862
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -6416,7 +6467,7 @@ return [
 // include/formutil.php, row 2263
 // include/searchlib.php, row 63, 188, 191, 194, 197, 200
 // src/Central/FindingText.php, row 412
-// src/Credential/Store.php, row 53
+// src/Credential/Store.php, row 319
 "not set" => "nincs beállítva", // ai 2026-06
 
 // include/formutil.php, row 3044
@@ -6426,7 +6477,7 @@ return [
 "Group Name" => "Csoport neve", // ai 2026-06
 
 // include/formutil.php, row 3353
-// include/logs.php, row 761, 861, 1130
+// include/logs.php, row 764, 864, 1133
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Darabszám", // ai 2026-06
@@ -6646,6 +6697,7 @@ return [
 "not used on this site" => "ezen az oldalon nem használt", // ai 2026-06
 
 // include/itemfunc.php, row 192
+// src/Optimize/CheckCredentials.php, row 188
 "Expires" => "Lejárat", // ai 2026-06
 
 // include/itemfunc.php, row 193
@@ -6884,79 +6936,116 @@ return [
 // include/itemfunc.php, row 1365
 "A new item gets the highest number of this field in the slice + 1 (1 for the first item). Items in all bins count, trash included, so a number is never given twice. Any value the new item brings (a copy of another item, an import, a restored slice backup) is replaced. An existing item keeps its number when the field comes empty and when a feed updates it. Needs InnoDB tables - with MyISAM two inserts at the same moment may get the same number." => "Az új cikk a mező rovaton belüli legnagyobb számát kapja + 1 (az első cikk 1-et). Minden tároló cikkei számítanak, a Lomtár is, így egy szám soha nem kerül kiosztásra kétszer. Az új cikk által hozott bármely érték (más cikk másolata, import, visszaállított rovatmentés) felülíródik. Meglévő cikk megtartja a számát, ha a mező üresen érkezik, és ha tartalomcsere frissíti. InnoDB táblákat igényel – MyISAM esetén két egyidejű beszúrás ugyanazt a számot kaphatja.", // ai 2026-10
 
-// include/itemfunc.php, row 1491
-"File = uploaded file" => "Fájl = feltöltött fájl", // ai 2026-06
+// include/itemfunc.php, row 1481
+"Text to speech" => "Szövegfelolvasás", // ai 2026-12
+
+// include/itemfunc.php, row 1485
+"A synthetic voice reads the item aloud: a few minutes after the item is saved, the field gets the address of an MP3 file made by Google Text-to-Speech. Do not show the field in the item edit form - the empty value the form sends would delete the address. The key of the service is entered in Keys of services of the slice, or set for the website or the server." => "Szintetikus hang felolvassa a cikket: néhány perccel a cikk mentése után a mező megkapja a Google Text-to-Speech által készített MP3-fájl címét. A mezőt ne jelenítse meg a cikkszerkesztő űrlapon – az űrlap által küldött üres érték törölné a címet. A szolgáltatás kulcsát a rovat „Szolgáltatáskulcsok” oldalán kell megadni, vagy a webhelyhez, illetve a szerverhez beállítani.", // ai 2026-12
+
+// include/itemfunc.php, row 1494
+"Expression over the item giving the text to read. An introductory sentence (like \"Read by a synthetic voice.\") and replacements for better pronunciation are written here too. HTML tags and addresses of links are left out of the reading." => "A cikkre vonatkozó kifejezés, amely a felolvasandó szöveget adja. Ide kerül a bevezető mondat (például „Szintetikus hang olvassa fel.”) és a jobb kiejtést segítő cserék is. A HTML-címkék és a hivatkozások címei kimaradnak a felolvasásból.", // ai 2026-12
 
 // include/itemfunc.php, row 1495
+// src/Optimize/CheckTtsRuns.php, row 117
+"Voice" => "Hang", // ai 2026-12
+
+// include/itemfunc.php, row 1495
+"Name of the Google Text-to-Speech voice. The name gives the language too." => "A Google Text-to-Speech hang neve. A név a nyelvet is meghatározza.", // ai 2026-12
+
+// include/itemfunc.php, row 1496
+"Expression over the item: an empty result or 0 means the item is not read aloud (paid or agency articles, for example). Empty = every item is read. It is evaluated when the conversion runs, not when the item is saved." => "A cikkre vonatkozó kifejezés: üres eredmény vagy 0 esetén a cikket nem olvassa fel a rendszer (például fizetett vagy ügynökségi cikkeket). Üres = minden cikk felolvasásra kerül. Az átalakításkor értékelődik ki, nem a cikk mentésekor.", // ai 2026-12
+
+// include/itemfunc.php, row 1497
+"Delay" => "Késleltetés", // ai 2026-12
+
+// include/itemfunc.php, row 1497
+"Seconds from saving the item to the conversion, so that a few edits in a row are converted once. Default 600, at most 86400." => "A cikk mentésétől az átalakításig eltelő másodpercek száma, hogy több egymást követő szerkesztésből csak egy átalakítás legyen. Alapértelmezés: 600, legfeljebb 86400.", // ai 2026-12
+
+// include/itemfunc.php, row 1498
+"Monthly limit of characters" => "Havi karakterkorlát", // ai 2026-12
+
+// include/itemfunc.php, row 1498
+"The voice above reads while the key has read fewer characters in this calendar month. All characters read with the key in this AA database count - by any voice and any field that uses the key; the key of the server (config.php) is counted in each database apart. Over the limit the fallback voice reads; without it the conversion waits for the next month. Default 1000000." => "A fenti hang addig olvas, amíg a kulccsal ebben a naptári hónapban felolvasott karakterek száma a korlát alatt marad. Minden karakter beszámít, amelyet a kulccsal ebben az AA-adatbázisban felolvastak – bármely hanggal és bármely mezőben, amely a kulcsot használja; a szerver kulcsát (config.php) minden adatbázis külön számolja. A korlát felett a tartalékhang olvas; ha nincs ilyen, az átalakítás a következő hónapig vár. Alapértelmezés: 1000000.", // ai 2026-12
+
+// include/itemfunc.php, row 1499
+"Fallback voice" => "Tartalékhang", // ai 2026-12
+
+// include/itemfunc.php, row 1499
+"Voice used over the monthly limit, usually a cheaper one. Empty = no conversion over the limit." => "A havi korlát felett használt hang, általában egy olcsóbb. Üres = a korlát felett nincs átalakítás.", // ai 2026-12
+
+// include/itemfunc.php, row 1533
+"File = uploaded file" => "Fájl = feltöltött fájl", // ai 2026-06
+
+// include/itemfunc.php, row 1537
 "Stores the uploaded file and a link to it, parameters only apply if type is image/something." => "Eltárolja a feltöltött fájlt és a rá mutató hivatkozást; a paraméterek csak akkor érvényesek, ha a típus image/valami.", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1546
 "Mime types accepted" => "Elfogadott MIME-típusok", // ai 2026-06
 
-// include/itemfunc.php, row 1504
+// include/itemfunc.php, row 1546
 "Only files of matching mime types will be accepted" => "Csak az egyező MIME-típusú fájlokat fogadja el", // ai 2026-06
 
-// include/itemfunc.php, row 1505
+// include/itemfunc.php, row 1547
 "Maximum image width" => "Maximális képszélesség", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1548
 "Maximum image height" => "Maximális képmagasság", // ai 2026-06
 
-// include/itemfunc.php, row 1506
+// include/itemfunc.php, row 1548
 "The image will be resampled to be within these limits, while retaining aspect ratio." => "A kép e határokon belülre lesz átméretezve, az oldalarány megtartásával.", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1549
 "Other fields" => "Egyéb mezők", // ai 2026-06
 
-// include/itemfunc.php, row 1507
+// include/itemfunc.php, row 1549
 "List of other fields to receive this image, separated by ##. Does not work well for multi uploads." => "Azon további mezők listája, ##-tel elválasztva, amelyek megkapják ezt a képet. Többszörös feltöltésnél nem működik jól.", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1550
 "Upload policy" => "Feltöltési mód", // ai 2026-06
 
-// include/itemfunc.php, row 1508
+// include/itemfunc.php, row 1550
 "new | overwrite | backup<br>This parameter controls what to do if uploaded file alredy exists:<br>new - AA creates new filename (by adding _x postfix) and store it with this new name (default)<br>overwrite - the old file of the same name is overwritten<br>backup - the old file is copied to new (non-existing) file and current file is stored with current name.<br>In all cases the filename is escaped, so any non-word characters will be replaced by an underscore." => "new | overwrite | backup<br>Ez a paraméter szabályozza, mi történjen, ha a feltöltött fájl már létezik:<br>new – az AA új fájlnevet hoz létre (_x utótag hozzáadásával), és ezen az új néven tárolja a fájlt (alapértelmezett)<br>overwrite – az azonos nevű régi fájl felülíródik<br>backup – a régi fájl egy új (még nem létező) fájlba másolódik, és az aktuális fájl az eredeti néven tárolódik.<br>A fájlnév minden esetben átalakításra kerül: a nem alfanumerikus karakterek aláhúzásra cserélődnek.", // ai 2026-06
 
-// include/itemfunc.php, row 1509
+// include/itemfunc.php, row 1551
 "Exact dimensions" => "Pontos méretek", // ai 2026-06
 
-// include/itemfunc.php, row 1509
+// include/itemfunc.php, row 1551
 "If set to 1 the image will be downsized exactly to the specified dimensions (and cropped if needed). Default is 0 or empty: Maintain aspect ratio while resizing the image." => "Ha 1-re van állítva, a kép pontosan a megadott méretekre lesz kicsinyítve (és szükség esetén levágva). Alapértelmezés 0 vagy üres: a kép átméretezése az oldalarány megtartásával történik.", // ai 2026-06
 
-// include/itemfunc.php, row 1510
+// include/itemfunc.php, row 1552
 "Filename template" => "Fájlnévsablon", // ai 2026-06
 
-// include/itemfunc.php, row 1510
+// include/itemfunc.php, row 1552
 "Renames file according to template. You can use AA expressions as well as special alias _#name and _#ext or _#full (file name, extension and fullname). The item aliases in AA expressions do not work on INSERT (item does not exist at time of file write). They will work on UPDATE." => "A fájlt a sablon szerint nevezi át. Használhat AA-kifejezéseket, valamint a speciális _#name, _#ext és _#full aliasokat (fájlnév, kiterjesztés és teljes név). Az AA-kifejezésekben a cikkaliasok INSERT-nél nem működnek (a cikk a fájl írásakor még nem létezik). UPDATE-nél működni fognak.", // ai 2026-06
 
-// include/itemfunc.php, row 1671
+// include/itemfunc.php, row 1713
 "Password and Change Password" => "Jelszó és Jelszómódosítás", // ai 2026-06
 
-// include/itemfunc.php, row 1675
+// include/itemfunc.php, row 1717
 "Stores value from a \"Password and Change Password\" field type. First proves the new password matches the retyped new password, and if so, encrypts the new password and stores it." => "A „Jelszó és Jelszómódosítás” mezőtípus értékét tárolja. Először ellenőrzi, hogy az új jelszó megegyezik-e a megismételt új jelszóval, és ha igen, titkosítja és eltárolja az új jelszót.", // ai 2026-06
 
-// include/itemfunc.php, row 1684
+// include/itemfunc.php, row 1726
 "Copy of password" => "Jelszó másolata", // ai 2026-06
 
-// include/itemfunc.php, row 1684
+// include/itemfunc.php, row 1726
 "Field_id, where you want to store the copy of the password. Sometimes useful if you want to allow people to get his/her old password. It is strongly recommended to not store it in plaintext and encrypt it. See second parameter." => "Field_id, amelyben a jelszó másolatát tárolni kívánja. Néha hasznos, ha lehetővé akarja tenni a felhasználóknak régi jelszavuk visszakérését. Erősen ajánlott nem egyszerű szövegként tárolni, hanem titkosítani. Lásd a második paramétert.", // ai 2026-06
 
-// include/itemfunc.php, row 1685, 1738
+// include/itemfunc.php, row 1727, 1780
 "Encrypt phrase" => "Titkosítási jelmondat", // ai 2026-06
 
-// include/itemfunc.php, row 1685
+// include/itemfunc.php, row 1727
 "If you specify the \"Copy of password\" field, it is recommended to encrypt the password in the database. Fill there any string. If you then need the password, you can decrypt it from the field by using the same phrase - {decrypt:{password.......1}:Some Phrase}" => "Ha megadja a „Copy of password” (jelszó másolata) mezőt, ajánlott a jelszót titkosítva tárolni az adatbázisban. Írjon ide tetszőleges szöveget. Ha később szüksége lesz a jelszóra, ugyanezzel a jelmondattal visszafejtheti a mezőből - {decrypt:{password.......1}:Some Phrase}", // ai 2026-06
 
-// include/itemfunc.php, row 1725
+// include/itemfunc.php, row 1767
 "2FA Secret" => "2FA titkos kulcs", // ai 2026-06
 
-// include/itemfunc.php, row 1729
+// include/itemfunc.php, row 1771
 "Generates and stores secret for Two-factor authentication, possibly encrypted by password" => "Titkos kulcsot generál és tárol a kétfaktoros hitelesítéshez, opcionálisan jelszóval titkosítva", // ai 2026-06
 
-// include/itemfunc.php, row 1738
+// include/itemfunc.php, row 1780
 "Password to be applied for encrypting this field value. Could contain AA expressions or aliases (for user item in Reader Management slice)" => "A mezőérték titkosításához használt jelszó. Tartalmazhat AA-kifejezéseket vagy aliasokat (a felhasználói cikkhez a Reader Management rovatban)", // ai 2026-06
 
-// include/itemfunc.php, row 1799
+// include/itemfunc.php, row 1841
 "Wrong password or code" => "Hibás jelszó vagy kód", // ai 2026-11
 
 // include/itemview.php, row 127
@@ -6977,13 +7066,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "Ha biztos benne, hogy a helyes jelszót írta be, kérjük, írjon e-mailt: <a href=mailto:%1>%1</a>", // ai 2026-06
 
-// include/logs.php, row 552
+// include/logs.php, row 555
 "Created time" => "Létrehozás ideje", // ai 2026-06
 
-// include/logs.php, row 553
+// include/logs.php, row 556
 "Readers to be emailed" => "E-mailben értesítendő olvasók", // ai 2026-06
 
-// include/logs.php, row 565
+// include/logs.php, row 568
 // src/Optimize/CheckAjaxUnsigned.php, row 80
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
@@ -6992,84 +7081,84 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "Oldal", // ai 2026-06
 
-// include/logs.php, row 640, 684, 702
+// include/logs.php, row 643, 687, 705
 "Time [s]" => "Idő [s]", // ai 2026-06
 
-// include/logs.php, row 641, 686
+// include/logs.php, row 644, 689
 "Memory usage [MB]" => "Memóriahasználat [MB]", // ai 2026-06
 
-// include/logs.php, row 642
+// include/logs.php, row 645
 "Memory peak [MB]" => "Memóriacsúcs [MB]", // ai 2026-06
 
-// include/logs.php, row 643
+// include/logs.php, row 646
 "Return code" => "Visszatérési kód", // ai 2026-06
 
-// include/logs.php, row 659
+// include/logs.php, row 662
 "Tasks done" => "Elvégzett feladatok", // ai 2026-06
 
-// include/logs.php, row 660
+// include/logs.php, row 663
 "Tasks started" => "Elindított feladatok", // ai 2026-06
 
-// include/logs.php, row 661
+// include/logs.php, row 664
 "Duration [s]" => "Időtartam [s]", // ai 2026-06
 
-// include/logs.php, row 662
+// include/logs.php, row 665
 "Allowed [s]" => "Engedélyezett [s]", // ai 2026-06
 
-// include/logs.php, row 682
+// include/logs.php, row 685
 "Cached" => "Gyorsítótárból", // ai 2026-06
 
-// include/logs.php, row 683
+// include/logs.php, row 686
 "Not Modified (304)" => "Nem módosult (304)", // ai 2026-06
 
-// include/logs.php, row 685
+// include/logs.php, row 688
 "Time + Cached + 304" => "Idő + gyorsítótár + 304", // ai 2026-06
 
-// include/logs.php, row 687, 703, 913, 1104
+// include/logs.php, row 690, 706, 916, 1107
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "URL", // ai 2026-06
 
-// include/logs.php, row 731
+// include/logs.php, row 734
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 732
+// include/logs.php, row 735
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 733
+// include/logs.php, row 736
 "DB" => "Adatbázis", // ai 2026-06
 
-// include/logs.php, row 734
+// include/logs.php, row 737
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "Memória", // ai 2026-06
 
-// include/logs.php, row 735
+// include/logs.php, row 738
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 736
+// include/logs.php, row 739
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "Szerverbeállítások", // ai 2026-10
 
-// include/logs.php, row 760, 859
+// include/logs.php, row 763, 862
 "Severity" => "Súlyosság", // ai 2026-10
 
-// include/logs.php, row 762, 857, 886
+// include/logs.php, row 765, 860, 889
 "Finding" => "Megállapítás", // ai 2026-10
 
-// include/logs.php, row 780
+// include/logs.php, row 783
 "Problems" => "Problémák", // ai 2026-10
 
-// include/logs.php, row 781
+// include/logs.php, row 784
 "Warnings" => "Figyelmeztetések", // ai 2026-10
 
-// include/logs.php, row 782
+// include/logs.php, row 785
 "Recommendations" => "Javaslatok", // ai 2026-10
 
-// include/logs.php, row 783
+// include/logs.php, row 786
 "Checks" => "Ellenőrzések", // ai 2026-10
 
-// include/logs.php, row 803, 834
+// include/logs.php, row 806, 837
 // src/Import/DetailPage.php, row 821, 974, 1491
 // src/Import/MappingEditor.php, row 636
 // src/Manageraction/Import_Run.php, row 29
@@ -7077,150 +7166,150 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 90
 "Run" => "Futtatás", // ai 2026-10
 
-// include/logs.php, row 807
+// include/logs.php, row 810
 "Last full run" => "Utolsó teljes futtatás", // ai 2026-10
 
-// include/logs.php, row 808
+// include/logs.php, row 811
 "Last full run started" => "Utolsó teljes futtatás kezdete", // ai 2026-10
 
-// include/logs.php, row 833, 858
+// include/logs.php, row 836, 861
 "Pair" => "Pár", // ai 2026-10
 
-// include/logs.php, row 835
+// include/logs.php, row 838
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "Futtatva", // ai 2026-10
 
-// include/logs.php, row 836, 860
+// include/logs.php, row 839, 863
 "Known issue" => "Ismert probléma", // ai 2026-10
 
-// include/logs.php, row 862
+// include/logs.php, row 865
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "Első észlelés", // ai 2026-10
 
-// include/logs.php, row 863
+// include/logs.php, row 866
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "Egymást követő futtatások", // ai 2026-10
 
-// include/logs.php, row 887
+// include/logs.php, row 890
 "Evidence" => "Bizonyíték", // ai 2026-10
 
-// include/logs.php, row 910
+// include/logs.php, row 913
 "Identifier" => "Azonosító", // ai 2026-06
 
-// include/logs.php, row 911, 1323, 1338
+// include/logs.php, row 914, 1326, 1341
 // modules/jump/modedit.php, row 191
 // src/Manager.php, row 810
 "Module ID" => "Modul azonosítója", // ai 2026-06
 
-// include/logs.php, row 928
+// include/logs.php, row 931
 "Template id" => "Sablon azonosítója", // ai 2026-06
 
-// include/logs.php, row 930
+// include/logs.php, row 933
 "Emails sent" => "Elküldött e-mailek", // ai 2026-06
 
-// include/logs.php, row 969
+// include/logs.php, row 972
 "Object id" => "Objektumazonosító", // ai 2026-10
 
-// include/logs.php, row 1001
+// include/logs.php, row 1004
 "Mail template" => "E-mail-sablon", // ai 2026-10
 
-// include/logs.php, row 1002
+// include/logs.php, row 1005
 "Reader item" => "Olvasó cikke", // ai 2026-10
 
-// include/logs.php, row 1003
+// include/logs.php, row 1006
 "Origin" => "Eredet", // ai 2026-10
 
-// include/logs.php, row 1075
+// include/logs.php, row 1078
 "Transport" => "Küldési mód", // ai 2026-10
 
-// include/logs.php, row 1076
+// include/logs.php, row 1079
 "Recipients sent" => "Elküldött címzettek", // ai 2026-10
 
-// include/logs.php, row 1077
+// include/logs.php, row 1080
 "Server response" => "Szerver válasza", // ai 2026-10
 
-// include/logs.php, row 1090
+// include/logs.php, row 1093
 "Items selected" => "Kijelölt tételek", // ai 2026-06
 
-// include/logs.php, row 1091
+// include/logs.php, row 1094
 "Items updated" => "Frissített tételek", // ai 2026-06
 
-// include/logs.php, row 1092
+// include/logs.php, row 1095
 "Items planned" => "Tervezett tételek", // ai 2026-06
 
-// include/logs.php, row 1105
+// include/logs.php, row 1108
 "Referer" => "Hivatkozó", // ai 2026-06
 
-// include/logs.php, row 1116
+// include/logs.php, row 1119
 "New name" => "Új név", // ai 2026-06
 
-// include/logs.php, row 1117
+// include/logs.php, row 1120
 "Old name" => "Régi név", // ai 2026-06
 
-// include/logs.php, row 1128, 1193
+// include/logs.php, row 1131, 1196
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "Fázis", // ai 2026-06
 
-// include/logs.php, row 1129
+// include/logs.php, row 1132
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "Gyűjtemény", // ai 2026-06
 
-// include/logs.php, row 1131, 1182, 1194, 1372
+// include/logs.php, row 1134, 1185, 1197, 1375
 // src/Import/Definition.php, row 177
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Részletek", // ai 2026-06
 
-// include/logs.php, row 1181
+// include/logs.php, row 1184
 // src/Import/Definition.php, row 155, 186
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Állapot", // ai 2026-06
 
-// include/logs.php, row 1233
+// include/logs.php, row 1236
 "Processed" => "Feldolgozva", // ai 2026-06
 
-// include/logs.php, row 1234
+// include/logs.php, row 1237
 "Stored" => "Tárolva", // ai 2026-06
 
-// include/logs.php, row 1235, 1278
+// include/logs.php, row 1238, 1281
 "Errors" => "Hibák", // ai 2026-06
 
-// include/logs.php, row 1272
+// include/logs.php, row 1275
 "Started by" => "Indította", // ai 2026-12
 
-// include/logs.php, row 1275
+// include/logs.php, row 1278
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailPage.php, row 926, 1333, 1955
 "Updated" => "Frissítve", // ai 2026-10
 
-// include/logs.php, row 1276
+// include/logs.php, row 1279
 // include/transformation.class.php, row 772
 // src/Import/DetailPage.php, row 926, 1333
 "Unchanged" => "Változatlan", // ai 2026-06
 
-// include/logs.php, row 1277
+// include/logs.php, row 1280
 // src/Import/DetailPage.php, row 926, 1333
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Kihagyva", // ai 2026-10
 
-// include/logs.php, row 1291
+// include/logs.php, row 1294
 // src/Import/DetailPage.php, row 926
 "Outcome" => "Eredmény", // ai 2026-06
 
-// include/logs.php, row 1307
+// include/logs.php, row 1310
 "Flags" => "Jelzők", // ai 2026-06
 
-// include/logs.php, row 1308
+// include/logs.php, row 1311
 "Context" => "Kontextus", // ai 2026-06
 
-// include/logs.php, row 1324
+// include/logs.php, row 1327
 "Feed counterpart" => "Feed-megfelelő", // ai 2026-06
 
-// include/logs.php, row 1339
+// include/logs.php, row 1342
 "Field ID" => "Mezőazonosító", // ai 2026-06
 
-// include/logs.php, row 1357
+// include/logs.php, row 1360
 // src/Optimize/CheckAjaxUnsigned.php, row 102
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7237,7 +7326,7 @@ return [
 // include/mail.php, row 749
 // include/modutils.php, row 88, 192
 // include/slicedit.php, row 194
-// include/statestore.php, row 1146
+// include/statestore.php, row 1282
 // src/Optimize/CheckObjectFormRefusals.php, row 102
 "Owner" => "Tulajdonos", // ai 2026-06
 
@@ -7257,9 +7346,6 @@ return [
 // include/menu.php, row 67
 "View site" => "Webhely megtekintése", // ai 2026-06
 
-// include/menu.php, row 92, 93, 144
-"Item Manager" => "Cikk-kezelő", // ai 2026-06
-
 // include/menu.php, row 101
 "Slice Admin" => "Rovat-admin", // ai 2026-06
 
@@ -7277,104 +7363,104 @@ return [
 // src/Isds/SliceRules.php, row 178
 "Email Notification" => "E-mail értesítés", // ai 2026-06
 
-// include/menu.php, row 139
+// include/menu.php, row 140
 // include/menu_util.php, row 74
 // include/um_util.php, row 100, 103
 // src/Optimize/CheckIsdsAccounts.php, row 331
 // src/Optimize/CheckIsdsConf.php, row 342
 "Permissions" => "Jogosultságok", // ai 2026-06
 
-// include/menu.php, row 140
+// include/menu.php, row 141
 "Assign" => "Hozzárendelés", // ai 2026-06
 
-// include/menu.php, row 143
+// include/menu.php, row 144
 "Design" => "Megjelenés", // ai 2026-06
 
-// include/menu.php, row 146
+// include/menu.php, row 147
 "Fulltext" => "Teljes cikk", // ai 2026-06
 
-// include/menu.php, row 147
+// include/menu.php, row 148
 "Index" => "Cikklista", // ai 2026-06
 
-// include/menu.php, row 149
+// include/menu.php, row 150
 "Sets of Items" => "Cikk-készletek", // ai 2026-06
 
-// include/menu.php, row 151
+// include/menu.php, row 152
 "Content Pooling" => "Tartalomcsere", // ai 2026-06
 
-// include/menu.php, row 152
+// include/menu.php, row 153
 "Nodes" => "Csomópontok", // ai 2026-06
 
-// include/menu.php, row 153
+// include/menu.php, row 154
 // src/Isds/SliceRules.php, row 177
 "Inner Node Feeding" => "Helyi tartalomcsere", // ai 2026-06
 
-// include/menu.php, row 155
+// include/menu.php, row 156
 "Inter Node Export" => "Csomópontközi export", // ai 2026-06
 
-// include/menu.php, row 156
+// include/menu.php, row 157
 "RSS Feeds" => "RSS-hírcsatornák", // ai 2026-06
 
-// include/menu.php, row 158
+// include/menu.php, row 159
 "Filters" => "Szűrők", // ai 2026-06
 
-// include/menu.php, row 159
+// include/menu.php, row 160
 // src/Import/Definition.php, row 105
 "Mapping" => "Megfeleltetés", // ai 2026-06
 
-// include/menu.php, row 160
+// include/menu.php, row 161
 // src/Import/Service.php, row 569
 // src/Import/UploadPage.php, row 268
 "Import CSV" => "CSV-importálás", // ai 2026-06
 
-// include/menu.php, row 161
+// include/menu.php, row 162
 // src/Manageraction/Item_Export.php, row 20
 "Export to file" => "Exportálás fájlba", // ai 2026-06
 
-// include/menu.php, row 163, 221
+// include/menu.php, row 164, 222
 // include/menu_util.php, row 78, 131
 // src/Module/Poll/Menu.php, row 67
 "Misc" => "Egyéb", // ai 2026-06
 
-// include/menu.php, row 168
+// include/menu.php, row 169
 "Change field IDs" => "Mezőazonosítók módosítása", // ai 2026-06
 
-// include/menu.php, row 171
+// include/menu.php, row 172
 "Anonymous Form Wizard" => "Anonim űrlapvarázsló", // ai 2026-06
 
-// include/menu.php, row 172
+// include/menu.php, row 173
 "Email templates" => "E-mail sablonok", // ai 2026-06
 
-// include/menu.php, row 182
+// include/menu.php, row 183
 "Mailman: create list" => "Mailman: lista létrehozása", // ai 2026-06
 
-// include/menu.php, row 190
+// include/menu.php, row 191
 // include/menu_util.php, row 126
 // src/Module/Poll/Menu.php, row 60
 "Folders" => "Mappák", // ai 2026-06
 
-// include/menu.php, row 193
+// include/menu.php, row 194
 // src/Module/Poll/Menu.php, row 62
 "... pending" => "... várakozó", // ai 2026-06
 
-// include/menu.php, row 194
+// include/menu.php, row 195
 // src/Module/Poll/Menu.php, row 63
 "... expired" => "... lejárt", // ai 2026-06
 
-// include/menu.php, row 196
+// include/menu.php, row 197
 // include/menu_util.php, row 129
 // src/Module/Poll/Menu.php, row 65
 "Trash bin" => "Kuka", // ai 2026-06
 
-// include/menu.php, row 212
+// include/menu.php, row 213
 "Bookmarks" => "Könyvjelzők", // ai 2026-06
 
-// include/menu.php, row 223
+// include/menu.php, row 224
 // include/menu_util.php, row 136
 // src/Module/Poll/Menu.php, row 68
 "Empty trash" => "Kuka ürítése", // ai 2026-06
 
-// include/menu.php, row 224
+// include/menu.php, row 225
 // include/menu_util.php, row 101
 // src/Import/Definition.php, row 155, 184
 // src/Import/DetailPage.php, row 2165
@@ -7383,28 +7469,28 @@ return [
 // src/Optimize/CheckImports.php, row 186, 188, 300, 400
 "Import" => "Importálás", // ai 2026-06
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug OFF" => "Hibakeresés kikapcsolása", // ai 2026-06
 
-// include/menu.php, row 225
+// include/menu.php, row 226
 "Set Debug ON" => "Hibakeresés bekapcsolása", // ai 2026-06
 
-// include/menu.php, row 235
+// include/menu.php, row 236
 "List of Alerts modules using this slice as Reader Management." => "Az ezt a rovatot olvasókezelésre használó Értesítések modulok listája.", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Bulk Emails" => "Tömeges e-mailek", // ai 2026-06
 
-// include/menu.php, row 237
+// include/menu.php, row 238
 "Send bulk email to selected users or to users in Stored searches" => "Tömeges e-mail küldése a kiválasztott felhasználóknak vagy a mentett keresések felhasználóinak", // ai 2026-06
 
-// include/menu.php, row 241
+// include/menu.php, row 242
 "Send emails" => "E-mailek küldése", // ai 2026-06
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "Alerts Sent" => "Elküldött értesítések", // ai 2026-06
 
-// include/menu.php, row 250
+// include/menu.php, row 251
 "List of Alerts modules sending items from this slice." => "Az ebből a rovatból cikkeket küldő Értesítések modulok listája.", // ai 2026-06
 
 // include/menu_util.php, row 51
@@ -7487,7 +7573,7 @@ return [
 "Jump inside control panel" => "Ugrás az adminisztráción belül", // ai 2026-06
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1748
+// include/slice.class.php, row 1784
 // src/Central/FindingText.php, row 311
 "Links" => "Hivatkozások", // ai 2026-06
 
@@ -7521,10 +7607,6 @@ return [
 
 // include/menu_util.php, row 642
 "Feedback" => "Visszajelzés", // ai 2026-06
-
-// include/menu_util.php, row 768
-// include/slice.class.php, row 801
-"Reader management" => "Olvasókezelés", // ai 2026-06
 
 // include/menu_util.php, row 780
 "logout" => "kijelentkezés", // ai 2026-06
@@ -7753,232 +7835,247 @@ return [
 "not before" => "nem korábban", // ai 2026-11
 
 // include/searchlib.php, row 197, 200
-// include/statestore.php, row 1432
+// include/statestore.php, row 1591
 "select ..." => "válasszon ...", // ai 2026-06
 
-// include/searchlib.php, row 507
+// include/searchlib.php, row 513
 "Limit" => "Korlát", // ai 2026-06
 
-// include/slice.class.php, row 524
+// include/slice.class.php, row 534
 "Error while loading module settings form:" => "Hiba a modulbeállítások űrlapjának betöltésekor:", // ai 2026-06
 
-// include/slice.class.php, row 802
+// include/slice.class.php, row 731
+"Dictation into text fields set to transcribe through OpenAI" => "",
+
+// include/slice.class.php, row 731, 732
+"API key" => "",
+
+// include/slice.class.php, row 731
+"Create it at platform.openai.com in API keys" => "",
+
+// include/slice.class.php, row 732
+"Reading items aloud into audio files in fields with the Insert function Text to speech" => "Cikkek felolvasása hangfájlokba a „Szövegfelolvasás” beszúró függvényt használó mezőkben", // ai 2026-12
+
+// include/slice.class.php, row 732
+"Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Hozza létre a Google Cloud konzolban: egy számlázással rendelkező projektben engedélyezze a Cloud Text-to-Speech API-t, majd az APIs & Services - Credentials alatt hozzon létre egy API-kulcsot, és korlátozza erre az API-ra", // ai 2026-12
+
+// include/slice.class.php, row 822
 "Code - Pages" => "Kód - Oldalak", // ai 2026-06
 
-// include/slice.class.php, row 803
+// include/slice.class.php, row 823
 "Code - Views / Snippets" => "Kód - Nézetek / Snippetek", // ai 2026-06
 
-// include/slice.class.php, row 804
+// include/slice.class.php, row 824
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "Konstans", // ai 2026-06
 
-// include/slice.class.php, row 805
+// include/slice.class.php, row 825
 // include/transformation.class.php, row 784
 "Translations" => "Fordítások", // ai 2026-06
 
-// include/slice.class.php, row 806
+// include/slice.class.php, row 826
 "Field definitions" => "Meződefiníciók", // ai 2026-06
 
-// include/slice.class.php, row 1090
+// include/slice.class.php, row 1110
 // include/util.php, row 1004
 "Error: Missing Reading Password" => "Hiba: hiányzik az olvasási jelszó", // ai 2026-06
 
-// include/slice.class.php, row 1415
+// include/slice.class.php, row 1451
 "Another site of this AA already answers to the address %1." => "Ennek az AA-nak egy másik webhelye már válaszol a(z) %1 címen.", // ai 2026-12
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1647
 "Spot ID" => "Spot azonosítója", // ai 2026-06
 
-// include/slice.class.php, row 1611
+// include/slice.class.php, row 1647
 "You can include this spot code in another spot by using {sitespot:%1}" => "Ezt a spotkódot beillesztheti egy másik spotba a {sitespot:%1} használatával", // ai 2026-06
 
-// include/slice.class.php, row 1630
+// include/slice.class.php, row 1666
 "Spot name" => "Spot neve", // ai 2026-06
 
-// include/slice.class.php, row 1776
+// include/slice.class.php, row 1812
 "Jump inside AA control panel" => "Ugrás az AA vezérlőpulton belül", // ai 2026-06
 
-// include/slice.class.php, row 1803
+// include/slice.class.php, row 1839
 "Polls for AA" => "Szavazások az AA-hoz", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1962
 "Languages for translation" => "Fordítási nyelvek", // ai 2026-06
 
-// include/slice.class.php, row 1926
+// include/slice.class.php, row 1962
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "adja meg a nyelvkódokat, amelyekre a tartalmat fordítani szeretné - kisbetűvel, két betű - például: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1963
 "Automatic field creation" => "Automatikus mezőlétrehozás", // ai 2026-06
 
-// include/slice.class.php, row 1927
+// include/slice.class.php, row 1963
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Ha be van jelölve, a rovat lehetővé teszi értékek tárolását a text....* mezőben akkor is, ha a megfelelő text....* nincs definiálva a rovatban. A mező a text............ mező mintájára jön létre.", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1964
 "Fields defined by another slice" => "Másik rovat által definiált mezők", // ai 2026-06
 
-// include/slice.class.php, row 1928
+// include/slice.class.php, row 1964
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "További mezők definiálásához használhat egy speciális rovatot. Ide írhatja annak a rovatnak az ID-jét, amely a mezőket definiálja.<br>Használható adatrovathoz, amely a felhasználók által létrehozott űrlapok értékeit tárolja.", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1965
 "Store item history for N days" => "Cikk-előzmények tárolása N napig", // ai 2026-06
 
-// include/slice.class.php, row 1929
+// include/slice.class.php, row 1965
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - nem törli az előzménynaplót (alapértelmezés)<br>0 - nem tárol cikk-előzményeket (ITEM_UPD/ITEM_NEW eseményeket sem a naplóban)<br><em>szám</em> - ennyi nap után törlődnek a cikkek előzményei", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1966
 "No pending items" => "Nincsenek időzített cikkek", // ai 2026-06
 
-// include/slice.class.php, row 1930
+// include/slice.class.php, row 1966
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - az Időzített tároló teljes kikapcsolása ebben a rovatban (a publish_date mező normál mezőként működik)<br>{aa-expression} - ha kiértékelése 1, kikapcsolja az időzítés ellenőrzését (nézetre, rovatra, {ids...}-re) (használjon itt {if:{qss:..}, {var:..}, {server:..} kifejezést)", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1967
 "No expired items" => "Nincsenek lejárt cikkek", // ai 2026-06
 
-// include/slice.class.php, row 1931
+// include/slice.class.php, row 1967
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - a Lejárt tároló teljes kikapcsolása ebben a rovatban (az expiry_date mező normál mezőként működik)<br>{aa-expression} - ha kiértékelése 1, kikapcsolja a lejárati dátum ellenőrzését (nézetre, rovatra, {ids...}-re) (használjon itt {if:{qss:..}, {var:..}, {server:..} kifejezést)", // ai 2026-06
 
-// include/slice.class.php, row 1996
+// include/slice.class.php, row 2032
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Az Alternatív URL egy teljes tartomány címe, például https://www.example.org – ez nem az: %1", // ai 2026-12
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2052
 "Slice with translations" => "Fordításokat tartalmazó rovat", // ai 2026-06
 
-// include/slice.class.php, row 2016
+// include/slice.class.php, row 2052
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "a {tr:text...} fordításokhoz használt rovat (a rovatban csak a headline........ mezőn kell bekapcsolni a 'Fordítás engedélyezése' beállítást)", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2053
 "Additional aliases" => "További aliasok", // ai 2026-06
 
-// include/slice.class.php, row 2017
+// include/slice.class.php, row 2053
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Válassza ki a site modult, amelyben a további {_:...} aliasokat keresni kell", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2054
 "sitemap.xml alias" => "Alias a sitemap.xml-hez", // ai 2026-06
 
-// include/slice.class.php, row 2018
+// include/slice.class.php, row 2054
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "A sitemap.xml az összes rovatból generálódik (a fenti sorrendben), ahol a megadott alias (pl. _#SMAP_URL) létezik. Az aliasnak a cikk teljes URL-jét kell generálnia minden rovatban. Privát/rejtett cikkeknél üres szöveget kell adnia, hogy az URL ne jelenjen meg.", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2055
 "Permission alias" => "Jogosultsági alias", // ai 2026-06
 
-// include/slice.class.php, row 2019
+// include/slice.class.php, row 2055
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Megadhat egy aliast, amely minden megjelenített {xid} (=oldal) esetén ellenőrzésre kerül. Ha az értéke a „Valid” szó, az oldal megjelenik. Ellenkező esetben a bejelentkezési űrlap (lásd lent) jelenik meg. Természetesen nem kötelező használni ezt a funkciót — megoldhatja a régi módon is, közvetlenül a site modul fájában.", // ai 2026-06
 
-// include/slice.class.php, row 2020
+// include/slice.class.php, row 2056
 "HTML code for \"Login page\"" => "A „Bejelentkezési oldal” HTML-kódja", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 434
 "User login databases" => "Felhasználói bejelentkezési adatbázisok", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "az első olvasókezelő rovat a Használt rovatok listájában", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "az összes olvasókezelő rovat a Használt rovatok listájában", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + az AA összes olvasókezelő rovata (régi viselkedés)", // ai 2026-06
 
-// include/slice.class.php, row 2021
+// include/slice.class.php, row 2057
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Az első olvasókezelő rovat az ajánlott beállítás — csak az ebben a rovatban szereplő személyek jelentkezhetnek be a nyilvános oldalakra. Ha nincs kiválasztva, az „AA + az összes olvasókezelő rovat” beállítás érvényesül.", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2058
 "Google analytics tracking id" => "Google Analytics követőazonosító", // ai 2026-06
 
-// include/slice.class.php, row 2022
+// include/slice.class.php, row 2058
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Ha a site modul kódjában {generate:HEAD} és {generate:FOOT} szerepel, a Google Analytics kód ezzel a követőazonosítóval generálódik. A generált kód a jövőben változhat, ha a Google módosítja a kódrészletet.<br>A hozzájárulási sáv használatához adja hozzá a {eucookies} vagy {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} kifejezést az oldalhoz.", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2059
 "Alternate URL" => "Alternatív URL", // ai 2026-06
 
-// include/slice.class.php, row 2023
+// include/slice.class.php, row 2059
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "További tartomány(ok), amely(ek)en a webnek láthatónak kell lennie, pl. https://www.example.org. Ha minden oldalnak egy címe van, az SEO szempontjából jobb – lásd „Átirányítás a fő URL-re”.", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2061
 "Redirect to the main URL" => "Átirányítás a fő URL-re", // ai 2026-11
 
-// include/slice.class.php, row 2025
+// include/slice.class.php, row 2061
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Bejelölve – az „Alternatív URL” címekre érkező látogatást a rendszer véglegesen (301) átirányítja ugyanarra az oldalra a webhely URL-jén, így minden oldalnak egy címe van. A webhely URL-jét https:// (vagy http://) előtaggal kell megadni, és olyan címnek kell lennie, amelyről a webszerver nem irányít tovább – különben az átirányítás hatástalan, vagy körbe fut. A böngészők megjegyzik a 301-et, ezért a jelölés törlése nem vonja vissza azoknál a látogatóknál, akik már megkapták. Az űrlapküldéseket (POST) nem irányítja át; a webhely URL-jének www. alakját a webszerverre bízza.", // ai 2026-11
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2062
 "Languages on website" => "A webhely nyelvei", // ai 2026-06
 
-// include/slice.class.php, row 2026
+// include/slice.class.php, row 2062
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Sorolja fel az összes nyelvet, amelyhez a site modult használni kívánja - en, es, cz, ..<br>Kérjük, <b>tegye meg</b> akkor is, ha csak 1 nyelvet használ. <br>Erre szükség van, ha a site modult az újabb módon kívánja meghívni az Apache-ból:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2063
 "Allowed {xflag} values" => "A(z) {xflag} megengedett értékei", // ai 2026-11
 
-// include/slice.class.php, row 2027
+// include/slice.class.php, row 2063
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Reguláris kifejezés, amelyre az URL {xflag} részének teljes egészében illeszkednie kell (^ és \$ nem szükséges), különben az oldal 404-es választ ad. A(z) {xflag} a nyelv és a nem kötelező {xpage} oldalszám utáni karakterek: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Soha nem tartalmaz számjegyet vagy „-” jelet – ezek lezárják.<br>A(z) {xflag} nélküli oldalaknak is át kell menniük – zárja a mintát ? jellel, vagy adjon hozzá üres alternatívát.<br><b>Üres</b> – bármilyen érték „=” nélkül.<br><b>^\$</b> – a(z) {xflag} nincs használatban, csak az ennek híján lévő oldalak.<br>Példák:<br>[a-z]? – egy betű, vagy semmi<br>[tp]? – „t” vagy „p”, vagy semmi<br>(print|pdf)? – a felsorolt szavak egyike, vagy semmi", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2064
 "Allowed {xcat} values" => "A(z) {xcat} megengedett értékei", // ai 2026-11
 
-// include/slice.class.php, row 2028
+// include/slice.class.php, row 2064
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Reguláris kifejezés, amelyre az URL {xcat} részének teljes egészében illeszkednie kell (^ és \$ nem szükséges), különben az oldal 404-es választ ad. A(z) {xcat} az első könyvtárban az első „-” utáni teljes rész: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Bármit tartalmazhat, kivéve „/” jelet.<br>A(z) {xcat} nélküli oldalaknak is át kell menniük – zárja a mintát ? jellel, vagy adjon hozzá üres alternatívát.<br><b>Üres</b> – bármilyen érték „=” nélkül.<br><b>^\$</b> – a(z) {xcat} nincs használatban, csak az ennek híján lévő oldalak.<br>Példák:<br>[a-z0-9-]* – kisbetűk, számjegyek és kötőjelek, vagy semmi<br>([0-9]+)? – egy szám, vagy semmi<br>(bioplyn|kompost)? – a felsorolt szavak egyike, vagy semmi", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2065
 "Check the page path" => "Az oldal útvonalának ellenőrzése", // ai 2026-11
 
-// include/slice.class.php, row 2029
+// include/slice.class.php, row 2065
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "404-es válasz, ha az útvonal bármely része ({xseo1}, {xseo2}, ...) nem közzétett cikk, így a /cz/nonsense/about-us nem jeleníti meg az about-us oldalt. 404-es választ ad akkor is, ha az „Oldal nem található” beállítás értéke „Figyelmen kívül hagyás”.", // ai 2026-11
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "Page not Found (404)" => "Az oldal nem található (404)", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "Do not care" => "Figyelmen kívül hagyás", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "Send standard 404 page, when {xid} is empty" => "Standard 404-es oldal küldése, ha az {xid} üres", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "Send code below" => "Az alábbi kód küldése", // ai 2026-06
 
-// include/slice.class.php, row 2030
+// include/slice.class.php, row 2066
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Ha az első, \"Figyelmen kívül hagyás\" opció van kiválasztva (régi viselkedés), a kitöltetlen {xid}-t önnek kell ellenőriznie a site modulban", // ai 2026-06
 
-// include/slice.class.php, row 2031
+// include/slice.class.php, row 2067
 "HTML code for \"Page not Found\" (404)" => "A „Nem található oldal” (404) HTML-kódja", // ai 2026-06
 
-// include/slice.class.php, row 2033
+// include/slice.class.php, row 2069
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Igen – a webhely által használt összes rovat nézetei csak oldalakon és más sablonokon belül működnek ({view:...}, {view.php?...}); a saját címük (view.php?vid=..., jsview.php?vid=...) nem jelenít meg semmit, és 404-et ad vissza. Előbb ellenőrizze, hogy egyetlen oldal sem tölt be nézetet a címe alapján (AJAX, késleltetett betöltés, beillesztés egy .shtml oldalba), és hogy egyik RSS- vagy más hírcsatorna sem nézet. Az elutasított hívások az Állapotellenőrzésben jelennek meg.", // ai 2026-11
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2071
 "Publish in the app store" => "Közzététel az alkalmazástárban", // ai 2026-10
 
-// include/slice.class.php, row 2035
+// include/slice.class.php, row 2071
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Ezután bármely AA telepítheti ezt a webhelyet az általa használt rovatokkal és Értesítésekkel együtt – azok sablonjaival, mezőivel és nézeteivel, cikkek nélkül. Más rovatok konstanscsoportjainak szintén közzétett webhelyhez kell tartozniuk.", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2072
 "App description" => "Alkalmazás leírása", // ai 2026-10
 
-// include/slice.class.php, row 2036
+// include/slice.class.php, row 2072
 "What the app does, for the list of the app store." => "Mit csinál az alkalmazás – az alkalmazástár listájához.", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2073
 "App version" => "Alkalmazás verziója", // ai 2026-10
 
-// include/slice.class.php, row 2037
+// include/slice.class.php, row 2073
 "Like 1.2.0." => "Például 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 2039
+// include/slice.class.php, row 2075
 "Published modules" => "Közzétett modulok", // ai 2026-10
 
-// include/slice.class.php, row 2048
+// include/slice.class.php, row 2084
 "Page address (URL)" => "Oldal címe (URL)", // ai 2026-11
 
-// include/slice.class.php, row 2049
+// include/slice.class.php, row 2085
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>A(z) {xpage} egy szám, a(z) {xflag} az utána következő betűk, a(z) {xcat} az első „-” utáni teljes rész – mindhárom nem kötelező. A(z) {xlang} elhagyható, ha be van állítva „A webhely nyelvei”.<br>Például /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 2075
+// include/slice.class.php, row 2111
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Az alkalmazás verziója legfeljebb 32 betű, számjegy és . + - jel (pl. 1.2.0), a leírás legfeljebb %1 karakter.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8055,13 +8152,16 @@ return [
 // include/slicedit.php, row 381
 "Internal error when changing user role." => "Belső hiba a felhasználói szerepkör módosításakor.", // ai 2026-06
 
-// include/statestore.php, row 1146
+// include/statestore.php, row 581
+"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "",
+
+// include/statestore.php, row 1282
 "Owner ID" => "Tulajdonos-azonosító", // ai 2026-06
 
-// include/statestore.php, row 1240
+// include/statestore.php, row 1376
 "No object found" => "Nem található objektum", // ai 2026-06
 
-// include/statestore.php, row 1514
+// include/statestore.php, row 1673
 "Manage components" => "Komponensek kezelése", // ai 2026-06
 
 // include/stringexpand.php, row 98
@@ -8076,111 +8176,111 @@ return [
 // include/stringexpand.php, row 942
 "Jabber Online Status Indicator" => "Jabber online állapotjelző", // ai 2026-06
 
-// include/stringexpand.php, row 5609
+// include/stringexpand.php, row 5642
 "save changes" => "változtatások mentése", // ai 2026-06
 
-// include/stringexpand.php, row 5828
+// include/stringexpand.php, row 5861
 "No item ID" => "Nincs cikkazonosító", // ai 2026-06
 
-// include/stringexpand.php, row 5835
+// include/stringexpand.php, row 5868
 "No transformations" => "Nincsenek transzformációk", // ai 2026-06
 
-// include/stringexpand.php, row 5849
+// include/stringexpand.php, row 5882
 "No slice for item" => "Nincs rovat a cikkhez", // ai 2026-06
 
-// include/stringexpand.php, row 5850
+// include/stringexpand.php, row 5883
 "No current slice(s)" => "Nincs aktuális rovat", // ai 2026-06
 
-// include/stringexpand.php, row 5851
+// include/stringexpand.php, row 5884
 "Item slice is not in list of allowed slices" => "A cikk rovata nem szerepel az engedélyezett rovatok listáján", // ai 2026-06
 
-// include/stringexpand.php, row 5856
+// include/stringexpand.php, row 5889
 "No permit_anonymous_edit permission for the slice" => "Nincs permit_anonymous_edit jogosultság a rovathoz", // ai 2026-06
 
-// include/stringexpand.php, row 6251
+// include/stringexpand.php, row 6284
 "No dictionaries specified for {dictionary}" => "Nincs szótár megadva a {dictionary} számára", // ai 2026-06
 
-// include/stringexpand.php, row 6381
+// include/stringexpand.php, row 6414
 "No module for dictionary slice" => "Nincs modul a szótárrovathoz", // ai 2026-06
 
-// include/stringexpand.php, row 8347
+// include/stringexpand.php, row 8382
 "version" => "verzió", // ai 2026-06
 
-// include/stringexpand.php, row 8540
+// include/stringexpand.php, row 8575
 "show" => "megjelenítés", // ai 2026-06
 
-// include/stringexpand.php, row 8541
+// include/stringexpand.php, row 8576
 "hide" => "elrejtés", // ai 2026-06
 
-// include/stringexpand.php, row 8542
+// include/stringexpand.php, row 8577
 "loading" => "betöltés", // ai 2026-06
 
-// include/stringexpand.php, row 9705
+// include/stringexpand.php, row 9776
 "E-mail confirmed." => "E-mail megerősítve.", // ai 2026-06
 
-// include/stringexpand.php, row 9715
+// include/stringexpand.php, row 9786
 "E-mail unsubscribed" => "E-mail leiratkoztatva", // ai 2026-06
 
-// include/stringexpand.php, row 10466
+// include/stringexpand.php, row 10537
 "Forgot your password? Fill in your email." => "Elfelejtette jelszavát? Adja meg e-mail-címét.", // ai 2026-06
 
-// include/stringexpand.php, row 10468
+// include/stringexpand.php, row 10539
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10486, 10490
+// include/stringexpand.php, row 10557, 10561
 "Unable to find user - please check if it has been misspelled." => "A felhasználó nem található – ellenőrizze, nem írta-e el.", // ai 2026-06
 
-// include/stringexpand.php, row 10504
+// include/stringexpand.php, row 10575
 "Password link" => "Jelszó-hivatkozás", // ai 2026-06
 
-// include/stringexpand.php, row 10505
+// include/stringexpand.php, row 10576
 "Password change url parameter" => "Jelszóváltoztatási URL-paraméter", // ai 2026-06
 
-// include/stringexpand.php, row 10517
+// include/stringexpand.php, row 10588
 "Password change" => "Jelszóváltoztatás", // ai 2026-06
 
-// include/stringexpand.php, row 10518
+// include/stringexpand.php, row 10589
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "A jelszó megváltoztatásához keresse fel a következő címet:<br>%1<br>A változtatás két órán belül lehetséges – utána a kulcs lejár, és újat kell kérnie.", // ai 2026-06
 
-// include/stringexpand.php, row 10527
+// include/stringexpand.php, row 10598
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "A jelszóváltoztatáshoz szükséges kulcsot tartalmazó e-mailt elküldtük a következő címre: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10538, 10567
+// include/stringexpand.php, row 10609, 10638
 "Bad or expired key." => "Hibás vagy lejárt kulcs.", // ai 2026-06
 
-// include/stringexpand.php, row 10543
+// include/stringexpand.php, row 10614
 "Fill in the new password" => "Adja meg az új jelszót", // ai 2026-06
 
-// include/stringexpand.php, row 10545
+// include/stringexpand.php, row 10616
 "New password" => "Új jelszó", // ai 2026-06
 
-// include/stringexpand.php, row 10546
+// include/stringexpand.php, row 10617
 "Retype New Password" => "Új jelszó még egyszer", // ai 2026-06
 
-// include/stringexpand.php, row 10570
+// include/stringexpand.php, row 10641
 "Passwords do not match - please try again." => "A jelszavak nem egyeznek – próbálja újra.", // ai 2026-06
 
-// include/stringexpand.php, row 10573
+// include/stringexpand.php, row 10644
 "The password must be at least 6 characters long." => "A jelszónak legalább 6 karakter hosszúnak kell lennie.", // ai 2026-06
 
-// include/stringexpand.php, row 10579
+// include/stringexpand.php, row 10650
 "Password changed." => "A jelszó megváltozott.", // ai 2026-06
 
-// include/stringexpand.php, row 10581
+// include/stringexpand.php, row 10652
 "An error occurred during password change - please contact: %1." => "Hiba történt a jelszóváltoztatás során – kérjük, forduljon a következőhöz: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11744, 11767
+// include/stringexpand.php, row 11836, 11859
 "Are you sure you want to permanently DELETE this record?" => "Biztosan VÉGLEGESEN törli ezt a rekordot?", // ai 2026-06
 
-// include/stringexpand.php, row 11750, 11753, 11773, 11776
+// include/stringexpand.php, row 11842, 11845, 11865, 11868
 // src/Widget/RimWidget.php, row 270
 "edit" => "szerkesztés", // ai 2026-06
 
-// include/stringexpand.php, row 11756, 11779
+// include/stringexpand.php, row 11848, 11871
 "back" => "vissza", // ai 2026-06
 
-// include/stringexpand.php, row 11759, 11782
+// include/stringexpand.php, row 11851, 11874
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "húzza ide a fájlokat, vagy kattintson a feltöltéshez", // ai 2026-06
 
@@ -8415,55 +8515,55 @@ return [
 // include/view.class.php, row 452
 "Jump to view:" => "Ugrás a nézetre:", // ai 2026-06
 
-// include/widget.class.php, row 179
+// include/widget.class.php, row 182
 "id" => "azonosító", // ai 2026-06
 
-// include/widget.class.php, row 180
+// include/widget.class.php, row 183
 // src/Central/FindingText.php, row 474
 // src/Widget/BranchingMarkup.php, row 37
 "name" => "név", // ai 2026-06
 
-// include/widget.class.php, row 181
+// include/widget.class.php, row 184
 "type" => "típus", // ai 2026-06
 
-// include/widget.class.php, row 182
+// include/widget.class.php, row 185
 "multi" => "többértékű", // ai 2026-06
 
-// include/widget.class.php, row 183
+// include/widget.class.php, row 186
 "persistent" => "perzisztens", // ai 2026-06
 
-// include/widget.class.php, row 184
+// include/widget.class.php, row 187
 "validator" => "validátor", // ai 2026-06
 
-// include/widget.class.php, row 185
+// include/widget.class.php, row 188
 "required" => "kötelező", // ai 2026-06
 
-// include/widget.class.php, row 186
+// include/widget.class.php, row 189
 "input_help" => "",
 
-// include/widget.class.php, row 187
+// include/widget.class.php, row 190
 "input_morehlp" => "",
 
-// include/widget.class.php, row 188
+// include/widget.class.php, row 191
 "example" => "példa", // ai 2026-06
 
-// include/widget.class.php, row 189
+// include/widget.class.php, row 192
 "show_content_type_switch" => "",
 
-// include/widget.class.php, row 190
+// include/widget.class.php, row 193
 "content_type_switch_default" => "",
 
-// include/widget.class.php, row 191
+// include/widget.class.php, row 194
 "perm" => "jogosultság", // ai 2026-06
 
-// include/widget.class.php, row 192
+// include/widget.class.php, row 195
 "const_arr" => "",
 
-// include/widget.class.php, row 193
+// include/widget.class.php, row 196
 // src/Optimize/CheckTrustedProxies.php, row 69
 "default" => "alapértelmezett", // ai 2026-06
 
-// include/widget.class.php, row 477
+// include/widget.class.php, row 482
 "Not filled (%1)" => "Nincs kitöltve (%1)", // ai 2026-06
 
 // misc/datovka/datovka.php, row 154
@@ -8706,6 +8806,24 @@ return [
 
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "A rovat fájljait csak a rovat szerkesztői böngészhetik", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Hanglejátszó", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Lejátszás", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Szünet", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Átugrás", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Lejátszási sebesség", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Pozíció", // ai 2026-12
 
 // src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "Ebben a PHP-ban nincs AES-GCM (sodium) – a bejelentkezési token nem tárolható titkosítva", // ai 2026-10
@@ -9864,10 +9982,82 @@ return [
 // src/Central/TransferText.php, row 166
 "item %1" => "cikk %1", // ai 2026-10
 
-// src/Credential/Store.php, row 54
+// src/Credential/KeyPage.php, row 67
+"The key of %1 is removed" => "",
+
+// src/Credential/KeyPage.php, row 86
+"Enter all its keys together" => "",
+
+// src/Credential/KeyPage.php, row 87
+"The date of expiry is not YYYY-MM-DD" => "",
+
+// src/Credential/KeyPage.php, row 91
+"The key of %1 is stored" => "",
+
+// src/Credential/KeyPage.php, row 128
+"The stored key can not be read - enter it again" => "",
+
+// src/Credential/KeyPage.php, row 134
+"Not set here - the key of the website %1 can not be read, so the service fails" => "",
+
+// src/Credential/KeyPage.php, row 135
+"Not set here - the key of the website %1 is used" => "",
+
+// src/Credential/KeyPage.php, row 136
+"Not set here - the key of the server is used" => "",
+
+// src/Credential/KeyPage.php, row 137
+"Not set" => "",
+
+// src/Credential/KeyPage.php, row 141
+"Set here" => "",
+
+// src/Credential/KeyPage.php, row 141
+"Set here: %1" => "",
+
+// src/Credential/KeyPage.php, row 142
+"changed %1 by %2" => "",
+
+// src/Credential/KeyPage.php, row 143
+"expires %1" => "",
+
+// src/Credential/Record.php, row 177
+"Keys of services are set on their own page, not in this form" => "",
+
+// src/Credential/Store.php, row 210
+"Set AA_SECRET in config.php first" => "",
+
+// src/Credential/Store.php, row 215
+"A key is text" => "",
+
+// src/Credential/Store.php, row 221
+"A key is at most %1 bytes long" => "",
+
+// src/Credential/Store.php, row 224
+"A key is one line of text - only a JSON key may span more lines" => "",
+
+// src/Credential/Store.php, row 229
+"No key is given" => "",
+
+// src/Credential/Store.php, row 258
+"No key of this service is set here" => "",
+
+// src/Credential/Store.php, row 296
+"The keys of the server are set in its config.php" => "",
+
+// src/Credential/Store.php, row 297
+"The keys can not be set at this level here" => "",
+
+// src/Credential/Store.php, row 298
+"You may not change the keys here" => "",
+
+// src/Credential/Store.php, row 299
+"No service is named" => "",
+
+// src/Credential/Store.php, row 320
 "damaged (a line break or NUL in %1)" => "sérült (sortörés vagy NUL a következőben: %1)", // ai 2026-10
 
-// src/Credential/Store.php, row 55
+// src/Credential/Store.php, row 321
 "set (%1)" => "beállítva (%1)", // ai 2026-10
 
 // src/Form/ShowConditions.php, row 354
@@ -10112,19 +10302,19 @@ return [
 "No permission - no user is authenticated. Try to relogin, please." => "Nincs jogosultság - nincs bejelentkezett felhasználó. Kérjük, jelentkezzen be újra.", // ai 2026-06
 
 // src/Import/Definition.php, row 106
-// src/Import/DetailConfig.php, row 850
+// src/Import/DetailConfig.php, row 851
 "Key fields" => "Kulcsmezők", // ai 2026-10
 
 // src/Import/Definition.php, row 107
-// src/Import/DetailConfig.php, row 856
+// src/Import/DetailConfig.php, row 857
 "Store mode" => "Tárolási mód", // ai 2026-10
 
 // src/Import/Definition.php, row 108
-// src/Import/DetailConfig.php, row 859
+// src/Import/DetailConfig.php, row 860
 "Validation" => "Érvényesítés", // ai 2026-10
 
 // src/Import/Definition.php, row 109
-// src/Import/DetailConfig.php, row 860
+// src/Import/DetailConfig.php, row 861
 "After a stream" => "Adatfolyam után", // ai 2026-10
 
 // src/Import/Definition.php, row 111
@@ -10134,18 +10324,18 @@ return [
 "Mapping edited" => "Megfeleltetés kézzel szerkesztve", // ai 2026-12
 
 // src/Import/Definition.php, row 113
-// src/Import/DetailConfig.php, row 855
+// src/Import/DetailConfig.php, row 856
 "Key looks in" => "Kulcs keresési helye", // ai 2026-12
 
 // src/Import/Definition.php, row 114
 "Item id column" => "Cikkazonosító oszlopa", // ai 2026-12
 
 // src/Import/Definition.php, row 115
-// src/Import/DetailConfig.php, row 857
+// src/Import/DetailConfig.php, row 858
 "Update mode" => "Frissítési mód", // ai 2026-12
 
 // src/Import/Definition.php, row 116
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 // src/Import/MappingEditor.php, row 912, 929
 "Silently" => "Csendben", // ai 2026-12
 
@@ -10354,8 +10544,9 @@ return [
 "%1 entries on this page cannot be added or updated: %2" => "Az oldalon %1 bejegyzés nem adható hozzá és nem frissíthető: %2", // ai 2026-11
 
 // src/Import/DetailCatalog.php, row 170
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Import/MappingEditor.php, row 592, 922
+// src/Optimize/CheckTtsRuns.php, row 106, 117, 153
 "Key" => "Kulcs", // ai 2026-10
 
 // src/Import/DetailCatalog.php, row 199
@@ -10587,97 +10778,97 @@ return [
 // src/Import/DetailConfig.php, row 562
 "The source has no settings." => "A forrásnak nincsenek beállításai.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 605
+// src/Import/DetailConfig.php, row 606
 "Access keys" => "API-kulcsok", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 607
+// src/Import/DetailConfig.php, row 608
 "The source did not say which keys it needs." => "A forrás nem adta meg, milyen kulcsokra van szüksége.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 614
+// src/Import/DetailConfig.php, row 615
 // src/Widget/Widget.php, row 871
 "Hint" => "Tipp", // ai 2026-06
 
-// src/Import/DetailConfig.php, row 620
+// src/Import/DetailConfig.php, row 621
 "Key is set" => "A kulcs be van állítva", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 621
+// src/Import/DetailConfig.php, row 622
 "Key is damaged" => "A kulcs sérült", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 622
+// src/Import/DetailConfig.php, row 623
 "Key is missing" => "A kulcs hiányzik", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 628
+// src/Import/DetailConfig.php, row 629
 "The administrator of the server sets the keys in config.php, never here. Without its key the source fails when it needs it; a damaged key holds a line break and is never sent." => "A kulcsokat a szerver rendszergazdája állítja be a config.php fájlban, sosem itt. Kulcs nélkül a forrás hibát ad, amikor szüksége van rá; a sérült kulcs sortörést tartalmaz, és sosem kerül elküldésre.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 650
+// src/Import/DetailConfig.php, row 651
 "define one of %1 in config.php" => "adja meg ezek egyikét a config.php fájlban: %1", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping was edited by hand." => "A megfeleltetést kézzel szerkesztették.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 689
+// src/Import/DetailConfig.php, row 690
 "The mapping is as the source gives it." => "A megfeleltetés olyan, amilyet a forrás ad.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 690
+// src/Import/DetailConfig.php, row 691
 "The mapping was edited by hand, so new settings of the source no longer change it." => "A megfeleltetést kézzel szerkesztették, ezért a forrás új beállításai már nem módosítják.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 691
+// src/Import/DetailConfig.php, row 692
 "The mapping is as the source gives it for the stored settings." => "A megfeleltetés olyan, amilyennek a forrás a tárolt beállításokhoz adja.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 704
+// src/Import/DetailConfig.php, row 705
 "Columns of the source" => "A forrás oszlopai", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 705, 715, 725
+// src/Import/DetailConfig.php, row 706, 716, 726
 "What the import fills the fields of the slice with" => "Mivel tölti ki az importálás a rovat mezőit", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it and set it again." => "Az importálás megfeleltetése nem olvasható. Állítsa vissza, és állítsa be újra.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 711
+// src/Import/DetailConfig.php, row 712
 "The mapping of the import cannot be read. Reset it from the source." => "Az importálás megfeleltetése nem olvasható. Állítsa vissza a forrásból.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 720
+// src/Import/DetailConfig.php, row 721
 // src/Import/MappingEditor.php, row 638
 "Reset mapping from the source" => "Megfeleltetés visszaállítása a forrásból", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping? It cannot be read, so it starts empty and is set again on this tab." => "Visszaállítja a megfeleltetést? Nem olvasható, ezért üresen indul, és ezen a lapon kell újra beállítani.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 722
+// src/Import/DetailConfig.php, row 723
 "Reset the mapping" => "Megfeleltetés visszaállítása", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 731
+// src/Import/DetailConfig.php, row 732
 "Reset the mapping from the source? Everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - is replaced by what the source gives." => "Visszaállítja a megfeleltetést a forrásból? Minden, ami ezen a lapon be van állítva – a sorok, a kulcs, hogy mi történjen a rovatban már meglévő cikkel, a szűrő és az ellenőrzések – lecserélődik arra, amit a forrás ad.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 737
+// src/Import/DetailConfig.php, row 738
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives for the stored settings. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "A „Megfeleltetés visszaállítása a forrásból” mindent, ami ezen a lapon be van állítva – a sorokat, a kulcsot, hogy mi történjen a rovatban már meglévő cikkel, a szűrőt és az ellenőrzéseket – lecserél arra, amit a forrás a tárolt beállításokhoz ad. Új megfeleltetés után a következő futtatás ismét a teljes forrást olvassa be. A mentést és a visszaállítást a rendszer elutasítja, amíg egy futtatás nyitva van, hiba miatt leállt, vagy még befejezés alatt áll.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 738
+// src/Import/DetailConfig.php, row 739
 "Reset mapping from the source replaces everything set on this tab - the rows, the key, what happens to an item already in the slice, the filter and the checks - by what the source gives. After a new mapping the next run reads the whole source again. Saving or resetting is refused while a run is open, stopped by an error or still finishing." => "A „Megfeleltetés visszaállítása a forrásból” mindent, ami ezen a lapon be van állítva – a sorokat, a kulcsot, hogy mi történjen a rovatban már meglévő cikkel, a szűrőt és az ellenőrzéseket – lecserél arra, amit a forrás ad. Új megfeleltetés után a következő futtatás ismét a teljes forrást olvassa be. A mentést és a visszaállítást a rendszer elutasítja, amíg egy futtatás nyitva van, hiba miatt leállt, vagy még befejezés alatt áll.", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 815
+// src/Import/DetailConfig.php, row 816
 "as the source says" => "a forrás szerint", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 825
+// src/Import/DetailConfig.php, row 826
 "The mapping has no rows." => "A megfeleltetésnek nincsenek sorai.", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Target" => "Cél", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 828
+// src/Import/DetailConfig.php, row 829
 "Transformation" => "Átalakítás", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 838
+// src/Import/DetailConfig.php, row 839
 // src/Import/MappingEditor.php, row 840
 "the field the job parameter names" => "a feladat paramétere által megnevezett mező", // ai 2026-10
 
-// src/Import/DetailConfig.php, row 851
+// src/Import/DetailConfig.php, row 852
 "None - the item id in the column %1" => "Nincs – a cikkazonosító a(z) %1 oszlopban", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 852
+// src/Import/DetailConfig.php, row 853
 "None - every row is added as a new item" => "Nincs – minden sor új cikként kerül hozzáadásra", // ai 2026-12
 
-// src/Import/DetailConfig.php, row 858
+// src/Import/DetailConfig.php, row 859
 "Yes - no feeding, no notifications, the date of the last edit kept" => "Igen – tartalomcsere és értesítések nélkül, az utolsó szerkesztés dátuma megmarad", // ai 2026-12
 
 // src/Import/DetailPage.php, row 491
@@ -11199,6 +11390,7 @@ return [
 // src/Import/DetailPage.php, row 1650
 // src/Import/MappingEditor.php, row 751, 1061
 // src/Optimize/CentralTokenColumn.php, row 67
+// src/Optimize/CheckTtsFields.php, row 105
 // src/Optimize/ViewListingColumns.php, row 81
 "Column" => "Oszlop", // ai 2026-11
 
@@ -12588,6 +12780,7 @@ return [
 "The data box cannot be written to %1, a column of the item table" => "Az adatdoboz nem írható ide: %1, ez az item tábla egyik oszlopa", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 86
+// src/Optimize/CheckCredentials.php, row 187
 "Changed" => "Megváltozott", // ai 2026-11
 
 // src/Isds/Registry/MatchRow.php, row 87
@@ -12910,13 +13103,13 @@ return [
 // src/Later/ComputedfieldsUpdater.php, row 118
 "Planned %1 chunks with %2 items" => "%1 köteg beütemezve %2 cikkel", // ai 2026-06
 
-// src/Later/Toexecute.php, row 368
+// src/Later/Toexecute.php, row 374
 "task is no longer in the queue" => "a feladat már nincs a feladatsorban", // ai 2026-10
 
-// src/Later/Toexecute.php, row 372
+// src/Later/Toexecute.php, row 378
 "skipped - the task changed meanwhile (reload the list)" => "kihagyva - a feladat időközben megváltozott (töltse újra a listát)", // ai 2026-10
 
-// src/Later/Toexecute.php, row 497
+// src/Later/Toexecute.php, row 503
 "the task failed with %1" => "a feladat %1 kivétellel meghiúsult", // ai 2026-10
 
 // src/Mailbulk/Gate.php, row 91
@@ -13708,6 +13901,7 @@ return [
 "The column %1 holds %2 bytes, the template %3" => "A(z) %1 oszlop %2 bájtos, a sablonban %3", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 55
+// src/Optimize/FieldInsertFuncColumn.php, row 49
 "OK - the column %1 is long enough" => "OK – a(z) %1 oszlop elég hosszú", // ai 2026-11
 
 // src/Optimize/CentralTokenColumn.php, row 62
@@ -14053,6 +14247,84 @@ return [
 
 // src/Optimize/CheckCookieReads.php, row 61
 "No installation file reads cookies directly" => "A telepítés egyetlen fájlja sem olvas közvetlenül cookie-kat", // ai 2026-10
+
+// src/Optimize/CheckCredentials.php, row 34
+"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "",
+
+// src/Optimize/CheckCredentials.php, row 100
+"Sealed %1 keys of services of the former AA_SECRET with the current one." => "",
+
+// src/Optimize/CheckCredentials.php, row 100
+"Removed %1 keys of services stored under a former id of their module." => "",
+
+// src/Optimize/CheckCredentials.php, row 100
+"%1 stay till the keys of their module are entered again." => "",
+
+// src/Optimize/CheckCredentials.php, row 115
+"AA_SECRET_OLD is shorter than %1 bytes, so it is ignored" => "",
+
+// src/Optimize/CheckCredentials.php, row 115
+"AA_SECRET_OLD has to be the whole former AA_SECRET. Remove it from config.php when no key needs it." => "",
+
+// src/Optimize/CheckCredentials.php, row 118
+"No key of a service needs AA_SECRET_OLD any more" => "",
+
+// src/Optimize/CheckCredentials.php, row 118
+"Remove AA_SECRET_OLD from config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 121
+"%1 keys of services are stored in the database, all of them open" => "",
+
+// src/Optimize/CheckCredentials.php, row 122
+"No key of a service is stored in the database" => "",
+
+// src/Optimize/CheckCredentials.php, row 134
+"Enter the keys again on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 136
+"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "",
+
+// src/Optimize/CheckCredentials.php, row 136
+"Put the AA_SECRET the keys were stored with back into config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 136
+"With a new AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 141
+"%1 keys of services lie under a former id of their module" => "",
+
+// src/Optimize/CheckCredentials.php, row 141
+"The module got another id, so its service fails." => "",
+
+// src/Optimize/CheckCredentials.php, row 141
+"Then Repair removes the old records." => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"%1 keys of services stored in the database do not open" => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"AA_SECRET in config.php changed." => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"Put the former AA_SECRET into config.php as AA_SECRET_OLD: the keys open again and Repair seals them with the current one." => "",
+
+// src/Optimize/CheckCredentials.php, row 145
+"Without the former AA_SECRET:" => "",
+
+// src/Optimize/CheckCredentials.php, row 149
+"%1 keys of services are sealed with the former AA_SECRET (AA_SECRET_OLD)" => "",
+
+// src/Optimize/CheckCredentials.php, row 149
+"Repair seals them with the current AA_SECRET. Then AA_SECRET_OLD can be removed from config.php." => "",
+
+// src/Optimize/CheckCredentials.php, row 153
+"%1 keys of services expire within %2 days or have expired" => "",
+
+// src/Optimize/CheckCredentials.php, row 153
+"Get new keys from the service and enter them on the page Keys of services of the module." => "",
+
+// src/Optimize/CheckCredentials.php, row 185
+"Service" => "",
 
 // src/Optimize/CheckCron.php, row 24
 "Cron table" => "Cron-tábla", // ai 2026-10
@@ -15014,6 +15286,8 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 55
 // src/Optimize/CheckMailbulkStats.php, row 88
 // src/Optimize/CheckNightly.php, row 87
+// src/Optimize/CheckTtsFields.php, row 98
+// src/Optimize/CheckTtsRuns.php, row 126
 "%1: nothing found" => "%1: nincs találat", // ai 2026-10
 
 // src/Optimize/CheckIsdsRuns.php, row 51
@@ -15998,6 +16272,105 @@ return [
 // src/Optimize/CheckTrustedProxies.php, row 135
 "No proxy outside AA_TRUSTED_PROXIES sent requests in the last 30 days" => "Az elmúlt 30 napban egyetlen, az AA_TRUSTED_PROXIES-ban nem szereplő proxy sem küldött kérést", // ai 2026-10
 
+// src/Optimize/CheckTtsFields.php, row 27
+"Fields read aloud" => "Felolvasott mezők", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 32
+"Lists the fields with the Insert function Text to speech that can not work: without a key of the service, with an upload directory that can not be written, shown in the edit form, or with parameters the database cuts at 255 characters." => "Felsorolja a „Szövegfelolvasás” beszúró függvényt használó mezőket, amelyek nem működhetnek: nincs szolgáltatáskulcsuk, a feltöltési könyvtár nem írható, megjelennek a szerkesztőűrlapon, vagy a paramétereiket az adatbázis 255 karakternél levágja.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 104
+"The parameters of the Insert function of a field are cut at 255 characters" => "A mezők beszúró függvényének paraméterei 255 karakternél levágódnak", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 106
+"A longer text expression would be cut and the shortened one used. Run Repair of \"%1\" on the page Optimize, or the database update, before the fields get longer parameters." => "A hosszabb szövegkifejezés levágódna, és a rövidített változat lenne használva. Mielőtt a mezők hosszabb paramétereket kapnak, futtassa a(z) „%1” „Javítás” műveletét az „Optimalizálás” oldalon, vagy az adatbázis-frissítést.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 111
+"%1 fields read aloud have no key of the text to speech service" => "%1 felolvasott mezőnek nincs kulcsa a szövegfelolvasó szolgáltatáshoz", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 111
+"Nothing is read aloud. Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website, or ask the administrator of the server for one." => "Semmi sem kerül felolvasásra. Adja meg a Google Text-to-Speech kulcsát a rovat vagy a webhelye „Szolgáltatáskulcsok” oldalán, vagy kérjen egyet a szerver rendszergazdájától.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 112
+"%1 fields read aloud have a stored key that does not open" => "%1 felolvasott mező tárolt kulcsa nem nyitható meg", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 112
+"Nothing is read aloud. Enter the key again on the page Keys of services; State Check of the keys of services says more." => "Semmi sem kerül felolvasásra. Adja meg újra a kulcsot a „Szolgáltatáskulcsok” oldalon; a szolgáltatáskulcsok állapotellenőrzése többet mond.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 113
+"%1 fields read aloud can not store the audio in the upload directory of their slice" => "%1 felolvasott mező nem tudja tárolni a hanganyagot a rovata feltöltési könyvtárában", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 113
+"Let the web server write to the upload directory of the slice, or ask the administrator of the server." => "Engedélyezze a webszervernek az írást a rovat feltöltési könyvtárába, vagy forduljon a szerver rendszergazdájához.", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 114
+"%1 fields read aloud are shown in the edit form" => "%1 felolvasott mező megjelenik a szerkesztőűrlapon", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 114
+"Saving the item from the form sends the field empty, so the address of the audio is lost till the next conversion. Hide the field in the edit form (Fields of the slice, column Show)." => "Ha a cikket az űrlapról menti, a mező üresen érkezik, így a hanganyag címe a következő átalakításig elvész. Rejtse el a mezőt a szerkesztőűrlapon (a rovat „Mezők” oldala, „Megjelenítés” oszlop).", // ai 2026-12
+
+// src/Optimize/CheckTtsFields.php, row 128
+"%1 fields read aloud, all of them can work" => "%1 felolvasott mező, mind működőképes", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 25
+"Reading aloud" => "Felolvasás", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 30
+"Warns about items whose text was not turned into audio in the last day, keys of the text to speech service over their monthly limit of characters and conversions the task queue has not run for over a day." => "Figyelmeztet azokra a cikkekre, amelyek szövegéből az elmúlt napban nem készült hanganyag, a szövegfelolvasó szolgáltatás havi karakterkorlátját elért kulcsokra, valamint azokra az átalakításokra, amelyeket a feladatsor több mint egy napja nem futtatott.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 104
+"The key %1 has reached its monthly limit of characters: items wait for the next month" => "A(z) %1 kulcs elérte a havi karakterkorlátját: a cikkek a következő hónapra várnak", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 106, 117
+"Characters this month" => "Karakterek e hónapban", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 107
+"Items of fields without a fallback voice get their audio in the next month. To have them sooner, give the field a fallback voice or a higher limit in the parameters of its Insert function, or a key of its own." => "A tartalékhang nélküli mezők cikkei a következő hónapban kapják meg a hanganyagot. Ha korábban kell, adjon a mezőnek tartalékhangot vagy magasabb korlátot a beszúró függvénye paramétereiben, vagy saját kulcsot.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 115
+"The key %1 has reached its monthly limit of characters: items are read by the fallback voice" => "A(z) %1 kulcs elérte a havi karakterkorlátját: a cikkeket a tartalékhang olvassa fel", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 118
+"The audio is made by the fallback voice till the end of the month. If that is not wanted, raise the limit in the parameters of the Insert function of the field." => "A hanganyagot a hónap végéig a tartalékhang készíti. Ha ez nem kívánatos, emelje meg a korlátot a mező beszúró függvényének paramétereiben.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 161
+"%1 times in the last day an item was not read aloud: %2" => "Az elmúlt napban %1 alkalommal nem került felolvasásra cikk: %2", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 178
+"no key of the service" => "nincs szolgáltatáskulcs", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 178
+"Enter the key of Google Text-to-Speech on the page Keys of services of the slice or of its website. State Check of the fields read aloud names the fields without one. The items get their audio when they are saved again." => "Adja meg a Google Text-to-Speech kulcsát a rovat vagy a webhelye „Szolgáltatáskulcsok” oldalán. A felolvasott mezők állapotellenőrzése megnevezi a kulcs nélküli mezőket. A cikkek az újbóli mentésükkor kapják meg a hanganyagot.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 179
+"the service did not read the text" => "a szolgáltatás nem olvasta fel a szöveget", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 179
+"A busy service is asked again within hours; a refused key or a voice the service does not know is not. Check the voice in the parameters of the Insert function of the field and the key on the page Keys of services; the task queue log says what the service answered. The items get their audio when they are saved again." => "A foglalt szolgáltatást a rendszer néhány órán belül újra megkeresi; elutasított kulcs vagy a szolgáltatás által nem ismert hang esetén nem. Ellenőrizze a hangot a mező beszúró függvényének paramétereiben és a kulcsot a „Szolgáltatáskulcsok” oldalon; a feladatsor naplója megmutatja, mit válaszolt a szolgáltatás. A cikkek az újbóli mentésükkor kapják meg a hanganyagot.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 180
+"the audio file can not be stored" => "a hangfájl nem tárolható", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 180
+"Let the web server write to the upload directory of the slice, and check that the disk is not full. The items get their audio when they are saved again." => "Engedélyezze a webszervernek az írást a rovat feltöltési könyvtárába, és ellenőrizze, hogy a lemez nincs-e tele. A cikkek az újbóli mentésükkor kapják meg a hanganyagot.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 181
+"the address of the audio can not be stored in the field" => "a hanganyag címe nem tárolható a mezőben", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 181
+"The task queue log says more. Check that the field still exists and the item can be stored." => "A feladatsor naplója többet mond. Ellenőrizze, hogy a mező még létezik-e, és a cikk tárolható-e.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 182
+"The task queue log says more." => "A feladatsor naplója többet mond.", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 197
+"Due" => "Esedékes", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 202
+"%1 items wait for reading aloud for over a day" => "%1 cikk több mint egy napja vár felolvasásra", // ai 2026-12
+
+// src/Optimize/CheckTtsRuns.php, row 206
+"The task queue does not run them. Check that cron runs the task queue and that the queue does not stop on another task." => "A feladatsor nem futtatja őket. Ellenőrizze, hogy a cron futtatja-e a feladatsort, és hogy a sor nem akad-e el egy másik feladatnál.", // ai 2026-12
+
 // src/Optimize/CheckUniversalAnalytics.php, row 23
 "Old Google Analytics (Universal Analytics)" => "Régi Google Analytics (Universal Analytics)", // ai 2026-10
 
@@ -16541,6 +16914,15 @@ return [
 
 // src/Optimize/FieldDuplicates.php, row 85
 "Field %2 in slice %1 fixed" => "A(z) %2 mező javítva a(z) %1 rovatban", // ai 2026-06
+
+// src/Optimize/FieldInsertFuncColumn.php, row 19
+"Column for the Insert function of fields" => "A mezők beszúró függvényének oszlopa", // ai 2026-12
+
+// src/Optimize/FieldInsertFuncColumn.php, row 24
+"Changes the column field.input_insert_func to a text column, so the parameters of a Insert function of a field are not cut at 255 characters. Nothing else changes." => "A field.input_insert_func oszlopot szöveges oszlopra módosítja, hogy a mezők beszúró függvényének paraméterei ne vágódjanak le 255 karakternél. Más nem változik.", // ai 2026-12
+
+// src/Optimize/FieldInsertFuncColumn.php, row 46
+"The column %1 is %2, the template %3" => "A(z) %1 oszlop típusa %2, a sablonban %3", // ai 2026-12
 
 // src/Optimize/FixContentColumn.php, row 23
 "Set right content column for field" => "A mező helyes tartalomoszlopának beállítása", // ai 2026-06

@@ -165,6 +165,12 @@ if (!($module = AA_Module_Site::getOwnModule(AA::$site_id))) {
     exit;
 }
 
+// a deleted site is in the trash: none of its pages is shown until it is restored
+// (found by its URL it is not found at all - getIdFromUrl() skips it)
+if ($module->deleted()) {
+    Die404(null, 410);
+}
+
 // one address per page
 if ($module->getProperty('alternate_redirect')
     && ($main_page_url = AA_Module_Site::alternateRedirectUrl((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'), (string) ($_SERVER['HTTP_HOST'] ?? ''), (string) ($_SERVER['REQUEST_URI'] ?? ''), (string) $module->getProperty('slice_url'), (array) $module->getProperty('alternate_url')))) {

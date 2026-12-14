@@ -85,6 +85,9 @@ return [
 // modules/site/menu.php, row 82
 "Aliases" => "Aliasy",
 
+// modules/site/menu.php, row 83
+"Keys of services" => "Kl\xED\xE8e slu\x9Eeb", // ai 2026-11
+
 // modules/site/moddelete.php, row 48
 "You don't have permissions to delete a site." => "Nem\xE1te opr\xE1vn\xECn\xED smazat web.",
 

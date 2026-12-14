@@ -100,6 +100,10 @@ return [
 // modules/polls/polledit.php, row 228, 235
 "Question" => "Запитання", // ai 2026-06
 
+// modules/polls/index.php, row 153
+// modules/polls/menu.php, row 75, 76
+"Polls manager" => "Менеджер опитувань", // ai 2026-06
+
 // modules/polls/menu.php, row 59
 "View poll" => "Переглянути опитування", // ai 2026-06
 
@@ -113,9 +117,6 @@ return [
 
 // modules/polls/menu.php, row 68
 "Add new poll" => "Додати нове опитування", // ai 2026-06
-
-// modules/polls/menu.php, row 75, 76
-"Polls manager" => "Менеджер опитувань", // ai 2026-06
 
 // modules/polls/menu.php, row 83, 84
 "Polls admin" => "Адміністрування опитувань", // ai 2026-06

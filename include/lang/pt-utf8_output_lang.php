@@ -232,4 +232,22 @@ return [
 
 // modules/site/site.php, row 311
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "O site está mal configurado: %1 não existe ou não pode ser lido. Adicione esse ficheiro ou corrija a definição \"Ficheiro de estado\" deste módulo de site.", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Leitor de áudio", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Reproduzir", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Pausar", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "Saltar", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Velocidade de reprodução", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Posição", // ai 2026-12
 ];

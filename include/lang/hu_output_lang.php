@@ -229,4 +229,22 @@ return [
 
 // modules/site/site.php, row 311
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "A webhely hib\xE1san van be\xE1ll\xEDtva: a(z) %1 nem l\xE9tezik vagy nem olvashat\xF3. Hozza l\xE9tre ezt a f\xE1jlt, vagy jav\xEDtsa ki a webhelymodul ,,\xC1llapotf\xE1jl\" be\xE1ll\xEDt\xE1s\xE1t.", // ai 2026-10
+
+// src/Audio/Chapters.php, row 77
+"Audio player" => "Hanglej\xE1tsz\xF3", // ai 2026-12
+
+// src/Audio/Chapters.php, row 78
+"Play" => "Lej\xE1tsz\xE1s", // ai 2026-12
+
+// src/Audio/Chapters.php, row 79
+"Pause" => "Sz\xFCnet", // ai 2026-12
+
+// src/Audio/Chapters.php, row 80
+"Skip" => "\xC1tugr\xE1s", // ai 2026-12
+
+// src/Audio/Chapters.php, row 81
+"Playback speed" => "Lej\xE1tsz\xE1si sebess\xE9g", // ai 2026-12
+
+// src/Audio/Chapters.php, row 82
+"Position" => "Poz\xEDci\xF3", // ai 2026-12
 ];

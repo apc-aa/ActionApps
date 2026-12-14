@@ -1931,7 +1931,7 @@ final class DetailPage
             return '';
         }
         $html = '<p class="aa-import-sub">' . _m('The list is taken from the log of item changes, which keeps them %1 days, and only for a slice that keeps the history of its items.', [LogCleanup::KEEP_DAYS]) . '</p>';
-        if ((string) AA_Slice::getModule($slice)?->getProperty('historylog') === '0') {
+        if (AA_Slice::getModule($slice)?->historyDays() === 0) {
             $html = '<p>' . _m('The slice keeps no history of its items, so the items of a run cannot be listed - only counted.') . '</p>';
         } elseif ($run->storeWindow() === Run::LOG_TOO_OLD) {
             $html = '<p>' . _m('The log keeps the items of a run %1 days; this run is older.', [LogCleanup::KEEP_DAYS]) . '</p>';

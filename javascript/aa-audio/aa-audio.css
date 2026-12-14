@@ -1,0 +1,104 @@
+/* aa-audio: every rule in :where(), so any rule of the web wins; colours and font come from the page */
+
+:where(aa-audio) {
+    display: block;
+}
+
+:where(aa-audio [hidden]) {
+    display: none !important;
+}
+
+:where(aa-audio .aa-audio-box) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--aa-audio-gap, .5em .75em);
+    padding: var(--aa-audio-padding, .75em);
+    border: var(--aa-audio-border, 1px solid rgb(128 128 128 / .4));
+    border-radius: var(--aa-audio-radius, .5em);
+    background: var(--aa-audio-background, transparent);
+}
+
+:where(aa-audio :is(button, .aa-audio-link)) {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75em;
+    padding: .25em .9em;
+    border: 1px solid rgb(128 128 128 / .6);
+    border-radius: var(--aa-audio-radius, .5em);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+:where(aa-audio .aa-audio-play) {
+    width: 2.75em;
+    padding: 0;
+    border: 2px solid var(--aa-audio-accent, currentColor);
+    border-radius: 50%;
+    color: var(--aa-audio-accent, inherit);
+}
+
+:where(aa-audio .aa-audio-play svg) {
+    width: 1.4em;
+    height: 1.4em;
+}
+
+/* !important: resets often give every svg display: block */
+:where(aa-audio[playing] .aa-audio-icon-play, aa-audio:not([playing]) .aa-audio-icon-pause) {
+    display: none !important;
+}
+
+:where(aa-audio :is(button, .aa-audio-link):hover) {
+    border-color: currentColor;
+}
+
+:where(aa-audio :is(button, .aa-audio-link, .aa-audio-range):focus-visible) {
+    outline: 2px solid var(--aa-audio-accent, currentColor);
+    outline-offset: 2px;
+}
+
+:where(aa-audio .aa-audio-info) {
+    display: flex;
+    flex: 1 1 12em;
+    flex-direction: column;
+    min-width: 0;
+}
+
+:where(aa-audio .aa-audio-title) {
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+:where(aa-audio .aa-audio-label) {
+    font-size: .875em;
+    opacity: .75;
+}
+
+:where(aa-audio .aa-audio-speed) {
+    font-variant-numeric: tabular-nums;
+}
+
+:where(aa-audio .aa-audio-seek) {
+    display: flex;
+    flex: 1 1 100%;
+    align-items: center;
+    gap: .75em;
+}
+
+:where(aa-audio .aa-audio-range) {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    /* the browser's grey would make a faint focus ring */
+    color: inherit;
+}
+
+:where(aa-audio .aa-audio-time) {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}

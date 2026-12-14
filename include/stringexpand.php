@@ -41,6 +41,7 @@ use AA\IO\DB\DB_AA;
 use AA\Later\LaterInterface;
 use AA\Optimize\AddDurationLog;
 use AA\Optimize\CheckCkeditorUse;
+use AA\Security\HttpUser;
 use AA\Security\LoginThrottle;
 use AA\Util\ChangesMonitor;
 use AA\Util\Langs;
@@ -347,8 +348,13 @@ class AA_Stringexpand_User extends AA_Stringexpand {
         AA::Pagecache()->switchCacheNostore();
         // an anonymous visitor has no name ("nobody" is only the {user:id})
         $auth_user     = get_if($_SERVER['PHP_AUTH_USER'] ?? '', AuthGetUname(), $_SERVER['REMOTE_USER'] ?? '');
+        $unconfirmed   = HttpUser::unconfirmedName();   // when not empty (as get_if() takes it), it is the name used below
         switch ($field) {
-            case '':         return $auth_user;
+            case '':
+                if ($unconfirmed) {
+                    HttpUser::noteUnconfirmed();
+                }
+                return $auth_user;
             case 'password': return $_SERVER['PHP_AUTH_PW'] ?? '';
             case 'role' : // returns users permission to slice
             case 'permission' :
@@ -368,6 +374,9 @@ class AA_Stringexpand_User extends AA_Stringexpand {
             default:
                 $http_user = get_if($_SERVER['PHP_AUTH_USER'] ?? '', $_SERVER['REMOTE_USER'] ?? '');
                 $user_id   = $http_user ? (string) AA_Reader::name2Id($http_user) : AuthGetUid();   // '' when no reader has that name
+                if ($unconfirmed) {
+                    HttpUser::noteUnconfirmed($user_id !== '');
+                }
                 if ($field === 'id') {
                     return $user_id;
                 }
@@ -1941,6 +1950,9 @@ class AA_Stringexpand_Math extends AA_Stringexpand_Nevercachenotrim {
             return "Math Parse Err: $exp";
         } catch (DivisionByZeroError $e) {
             return "Math Division by zero Err: $exp";
+        } catch (Error $e) {
+            // "E", "E(1)" or "(1)(2)" pass the character check but are no number - a visitor's value must not stop the page
+            return "Math Err: $exp";
         }
 
         return ($ret === false) ? "Math Err: $exp" : $ret;
@@ -3340,6 +3352,33 @@ class AA_Stringexpand_View extends AA_Stringexpand {
     }
 }
 
+/** Expands {poll:<poll_ids>:<aa_expression>} and displays the aa_expression
+ *  for the poll
+ *  @param $poll_id       - id of the poll (not poll module, but poll as one question)
+ *  @param $aa_expression - field from 'polls' table or any other expression
+ */
+class AA_Stringexpand_Poll extends AA_Stringexpand {
+    /** expand function
+     * @param $ids_string
+     * @param $expression
+     * @return string
+     */
+    public function expand($ids_string = '', $expression = ''): string {
+        require_once __DIR__ . "/../modules/polls/include/util.php";
+        $ids     = explode_ids($ids_string);
+        $results = [];
+        foreach ($ids as $poll_id) {
+            if ($poll_id) {
+                $poll = AA_Polls::getPoll($poll_id);
+                if ($poll && $expression) {
+                    $results[$poll_id] = $poll->unalias($expression);
+                }
+            }
+        }
+        return implode('', $results);
+    }
+}
+
 /** displays current poll from polls module specified by its pid
  *  {polls:5ad0d95a490b383ac7d23650e7aa49ee:design_id=4326b8bf6b64b2a216147d896b3860b2&listlen=50&conds[0][operator]=>&conds[0][value]=1&conds[0][expiry_date]=1}
  *  {polls:24ad0d95a490b383ac7d23650e7aa49ee:poll_id=c148d685bfdc21e9f8731037539e8b90}  - display concrete poll
@@ -3380,7 +3419,7 @@ class AA_Stringexpand_Polls extends AA_Stringexpand_Nevercache {
  *  <mode> = '' (empty) - the conds are by default url encoded (good for SSI includes with calling /aa/view.php...)
  *                        (%22My%20category%22) so it can be used as parameter to view.
  *         = "1"        - we do not need url encoding for {ids } construct, so for usage with {ids} use the last parameter and set it to 1
- *         = "=="       - the same as "1" but for usage with '==' operator (d-headline........-==-{conds:category.......3:==})
+ *         = "=="       - the same as "1" but for usage with '==' operator (d-headline........-==-{conds:category.......3:==}), d- conditions only
  *     in most cases you want to use mode 1 or ==
  */
 class AA_Stringexpand_Conds extends AA_Stringexpand_Nevercache {
@@ -3423,13 +3462,16 @@ class AA_Stringexpand_Conds extends AA_Stringexpand_Nevercache {
                 continue;
             }
             if ($mode === '==') { //  makes no sense to join multivalues with '==' operator
-                $ret .= $delim.str_replace('-', '--', $val);
+                $ret .= $delim.$val;
             } elseif ($mode) {
                 $ret .= $delim.('"'.str_replace(['-', '"'], ['--', '\"'], $val).'"');
             } else {
                 $ret .= $delim.('%22'.str_replace(['-', ' '], ['--', '%20'], $val).'%22');
             }
             $delim = $mode ? ' OR ' : '%20OR%20';
+        }
+        if ($mode === '==') {
+            $ret = AA_Condition::escapeValue($ret);
         }
         return empty($ret) ? $default : $ret;
     }
@@ -8311,6 +8353,8 @@ class AA_Requires {
             'aa-editable@1'               => new AA_Req_Lib(get_aa_url('javascript/widgets/aa-editable.js', ['v'=>AA_JS_VERSION],false).' module'),
             'aa-speech@1'                 => new AA_Req_Lib(get_aa_url('javascript/aa-speech/aa-speech.js', ['v'=>AA_JS_VERSION],false), '', ['_css-aa-speech@1']),
             '_css-aa-speech@1'            => new AA_Req_Css(get_aa_url('javascript/aa-speech/aa-speech.css', ['v'=>AA_JS_VERSION],false)),
+            'aa-audio@1'                  => new AA_Req_Lib(get_aa_url('javascript/aa-audio/aa-audio.js', ['v'=>AA_JS_VERSION],false).' module', '', ['_css-aa-audio@1']),
+            '_css-aa-audio@1'             => new AA_Req_Css(get_aa_url('javascript/aa-audio/aa-audio.css', ['v'=>AA_JS_VERSION],false)),
             'aa-jslib@3'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-jquery.min.js', ['v'=>AA_JS_VERSION],false), '', ['jquery@3|jquery@4']),
             'aa-jslib@2'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-jquery.php', ['v'=>AA_JS_VERSION],false), '', ['jquery@3|jquery@4']),
             'aa-jslib@1'                  => new AA_Req_Lib(get_aa_url('javascript/aajslib-legacy.min.js', ['v'=>AA_JS_VERSION],false)),
@@ -9053,6 +9097,42 @@ class AA_Stringexpand_Hitcounter extends AA_Stringexpand {
             return '';
         }
         return \AA\Util\HitcounterDisplay::renderTable(new zids(explode_ids($ids)), $type, (int)$from);
+    }
+}
+
+
+/** Audio player which plays chapters one after another - a jingle, the article, an appeal.
+ *
+ *  {audio:<chapter>:<chapter>:...}
+ *  A chapter is {jsonasoc:src:<address>:title:<name>}, the word ad (an advert) or the output of a view
+ *  with more chapters separated by commas or in a JSON array. Keys of a chapter: src, title, main (1 = the
+ *  content; without its sound there is no player), href + button, pick (one random chapter of the group),
+ *  label; texts are shown as plain text (HTML of an alias is stripped); see AA\Audio\Chapters.
+ *  The script of the player gets on the page only where the output passes AA_Stringexpander::postprocess()
+ *  - site module pages with {generate:HEAD} and {generate:FOOT}. view.php adds no script: there the
+ *  built-in <audio> plays the main chapter only.
+ *  Example:
+ *    {audio:
+ *       {jsonasoc:src:{item:<jingle id>:_#AUDIOURL}:title:Intro}:
+ *       ad:
+ *       {jsonasoc:src:{_#AUDIOURL}:title:{_#HEADLINE}:main:1}:
+ *       {view.php?vid=<appeals>}
+ *    }
+ */
+class AA_Stringexpand_Audio extends AA_Stringexpand_Nevercache {
+    // never cached: a cached output would not ask for the script of the player
+    public const PARAMS = [['chapter']];
+
+    function expand(...$chapters): string
+    {
+        if (AA::$encoding && AA::$encoding !== 'utf-8') {
+            $chapters = ConvertEncodingDeep($chapters, AA::$encoding, 'utf-8');
+        }
+        $html = \AA\Audio\Chapters::html(\AA\Audio\Chapters::parse($chapters));
+        if ($html !== '') {
+            AA::Stringexpander()->addRequire('aa-audio@1');
+        }
+        return $html;
     }
 }
 
@@ -10715,7 +10795,7 @@ class AA_Stringexpand_Xpath extends AA_Stringexpand {
         $doc = new DOMDocument();
         if (!$doc->loadXML($string, LIBXML_PARSEHUGE)) {
             warn('loadXML() failed - trying to use loadHTML()'. var_export(libxml_get_last_error(),true));
-            if (!$doc->loadHTML($string)) {   // I tried to contentcached this load to save time on parsing document, but it had absolutely no effect - PHP 7.0 - Honza 2017-01-25
+            if (!$doc->loadHTML(self::htmlCharsAsEntities($string))) {   // I tried to contentcached this load to save time on parsing document, but it had absolutely no effect - PHP 7.0 - Honza 2017-01-25
                 warn('Not possible to parse XML - loadXML() and loadHTML failed.'. var_export(libxml_get_last_error(),true));
                 return 'Error XML parsing: '. var_export(libxml_get_last_error(),true);
             }
@@ -10738,6 +10818,27 @@ class AA_Stringexpand_Xpath extends AA_Stringexpand {
             $ret .= $delimiter;
         }
         return $ret;
+    }
+
+    /** libxml reads HTML without a charset declaration of its own as Latin-1, and editor HTML from a field has
+     *  none - numeric entities carry its characters whatever libxml assumes. A BOM or a declaration in the
+     *  first 1024 bytes (where it must stand) is left to libxml, which honours it.
+     */
+    public static function htmlCharsAsEntities(string $html): string
+    {
+        if (str_starts_with($html, "\xEF\xBB\xBF") || !preg_match('/[\x80-\xFF]/', $html) || preg_match('~<\?xml\b[^>]*?encoding|<meta\b[^>]*?charset~i', substr($html, 0, 1024))) {
+            return $html;
+        }
+        if (!mb_check_encoding($html, 'UTF-8')) {
+            // not UTF-8, so in the charset of the page, unless the page is UTF-8 - then nobody knows;
+            // iconv warns and gives false on a byte the charset lacks - then libxml gets it as before
+            $utf8 = Langs::isUTF($charset = AA::$encoding ?: Langs::getCharset()) ? false : @ConvertEncoding($html, $charset);
+            if ($utf8 === false) {
+                return $html;
+            }
+            $html = $utf8;
+        }
+        return mb_encode_numericentity($html, [0x80, 0x10FFFF, 0, 0x1FFFFF], 'UTF-8');
     }
 }
 

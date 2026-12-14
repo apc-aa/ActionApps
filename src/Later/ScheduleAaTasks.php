@@ -83,6 +83,9 @@ class ScheduleAaTasks implements LaterInterface
 
         $toexecute->laterOnce(new ToexecuteCleanup(), [], "ToexecuteCleanup", 10, $night('ToexecuteCleanup'));
 
+        // item history older than the days its slice keeps it ("Store item history for N days")
+        $toexecute->laterOnce(new HistoryPrune(), [], 'HistoryPrune', 10, $night('HistoryPrune'));
+
         // the sweeps that were cron table rows until 2026-09: alerts (instant + digests), feeds, link check
         foreach (AlertsSweep::SCHEDULE as $howoften => $when) {
             $priority = ($howoften === 'instant') ? 100 : 10;   // readers wait for the instant sweep; the digests may queue behind mails
