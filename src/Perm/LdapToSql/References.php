@@ -35,6 +35,13 @@ final class References
      */
     private const ID_ROWS = ['object_text.value' => [['property', ['author', 'saved_by', 'user']]]];
 
+    /**
+     * Columns whose rows are the settings of one account: a row of an old number is deleted,
+     * not cleared - a profile with an empty uid would be the own profile of every request
+     * without a login (cron, the task queue).
+     */
+    private const OWN_ROWS = ['profile.uid'];
+
     /** tables of the permission system itself, replaced by the import */
     private const OWN_TABLES = ['users', 'membership', 'perms'];
 
@@ -92,17 +99,35 @@ final class References
     {
         $max = self::maximum('users', 'MAX(' . DB_AA::quoteIdentifier('id') . ')', []);
         foreach (self::present() as [$table, $column]) {
-            $col   = DB_AA::quoteIdentifier($column);
-            $where = [[$col, '^[0-9]+$', 'REGEXP'], [$col, self::IMPORTER, 's<>']];
-            foreach (self::ID_ROWS["$table.$column"] ?? [] as [$name, $value]) {
-                $where[] = [DB_AA::quoteIdentifier($name), $value];
-            }
-            $max = max($max, self::maximum($table, "MAX(CAST($col AS UNSIGNED))", $where));
+            $col = DB_AA::quoteIdentifier($column);
+            $max = max($max, self::maximum($table, "MAX(CAST($col AS UNSIGNED))", self::numberWhere($table, $column)));
         }
         if ($max >= self::MAX_ID) {
             throw new \RuntimeException("The data already holds user id $max - no room left for new ids in users.id.");
         }
         return $max + 1;
+    }
+
+    /**
+     * The all-digit values of COLUMNS from $from to $to. When the new ids do not start at
+     * firstFreeId() - a second database of the same directory keeps the ids of the first -
+     * these old numbers would make whoever gets the id, then or later, their author, so
+     * Repair clears them.
+     * @return array<string, array<string, int>> "table.column" => exact value => rows, only columns with one
+     */
+    public static function numbersBetween(int $from, int $to): array
+    {
+        $ret = [];
+        foreach (self::present() as [$table, $column]) {
+            $cast  = 'CAST(' . DB_AA::quoteIdentifier($column) . ' AS UNSIGNED)';
+            $where = array_merge(self::numberWhere($table, $column), [[$cast, $from, '>='], [$cast, $to, '<=']]);
+            $text  = DB_AA::asText($column);
+            $found = DB_AA::select(['v' => 'n'], "SELECT $text AS v, COUNT(*) AS n FROM " . DB_AA::quoteIdentifier($table), $where, null, [$text]);
+            if ($found) {
+                $ret["$table.$column"] = array_map('intval', $found);
+            }
+        }
+        return $ret;
     }
 
     /**
@@ -127,27 +152,41 @@ final class References
     }
 
     /**
-     * Rewrites every column by $remap, one UPDATE per column.
+     * Rewrites every column by $remap, one UPDATE per column; before that clears the old
+     * numbers of $clear in it (deletes their rows in OWN_ROWS) - afterwards the clearing
+     * would hit the ids just written.
      * @param array<string, string> $remap exact value => new id
-     * @return array<string, int> "table.column" => changed rows
+     * @param array<string, array<string, int>> $clear numbersBetween() of the new ids
+     * @return array<string, int> "table.column" => changed rows; "table.column cleared"/"… deleted" => rows
      * @throws \RuntimeException outside DB_AA::transaction() and when an UPDATE fails - the
      *                           caller's transaction then takes back the columns already done
      */
-    public static function rewrite(array $remap): array
+    public static function rewrite(array $remap, array $clear = []): array
     {
         if (!DB_AA::inTransaction()) {
             throw new \RuntimeException('References are rewritten only inside DB_AA::transaction(), so that a failure leaves no column half converted.');
         }
-        if (!$remap) {
+        if (!$remap && !$clear) {
             return [];
         }
         $ret = [];
         foreach (self::present() as [$table, $column]) {
-            $changed = DB_AA::remap($table, $column, $remap);
-            if ($changed === false) {
-                throw new \RuntimeException("Rewriting the user references in $table.$column failed.");
+            if ($values = array_map('strval', array_keys($clear["$table.$column"] ?? []))) {
+                $where   = array_merge(self::numberWhere($table, $column), [[DB_AA::asText($column), $values]]);
+                $delete  = in_array("$table.$column", self::OWN_ROWS, true);
+                $cleared = $delete ? DB_AA::delete($table, $where) : DB_AA::update($table, [[DB_AA::quoteIdentifier($column), '']], $where);
+                if ($cleared === false) {
+                    throw new \RuntimeException("Clearing the old numbers in $table.$column failed.");
+                }
+                $ret["$table.$column " . ($delete ? 'deleted' : 'cleared')] = $cleared;
             }
-            $ret["$table.$column"] = $changed;
+            if ($remap) {
+                $changed = DB_AA::remap($table, $column, $remap);
+                if ($changed === false) {
+                    throw new \RuntimeException("Rewriting the user references in $table.$column failed.");
+                }
+                $ret["$table.$column"] = $changed;
+            }
         }
         return $ret;
     }
@@ -220,6 +259,21 @@ final class References
             throw new \RuntimeException('information_schema does not list item.posted_by - the columns referring to people cannot be told.');
         }
         return array_values(array_filter(self::COLUMNS, static fn(array $tc) => isset($have["$tc[0].$tc[1]"])));
+    }
+
+    /**
+     * Rows of $table.$column whose value can be a user id: all digits, not the importer's
+     * number, and in a column that holds other values too only the rows of ID_ROWS.
+     * @return list<array{0: string, 1: mixed, 2?: string}>
+     */
+    private static function numberWhere(string $table, string $column): array
+    {
+        $col   = DB_AA::quoteIdentifier($column);
+        $where = [[$col, '^[0-9]+$', 'REGEXP'], [$col, self::IMPORTER, 's<>']];
+        foreach (self::ID_ROWS["$table.$column"] ?? [] as [$name, $value]) {
+            $where[] = [DB_AA::quoteIdentifier($name), $value];
+        }
+        return $where;
     }
 
     /** @throws \RuntimeException when the query gave no row - a MAX() always gives one */
