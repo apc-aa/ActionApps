@@ -978,7 +978,7 @@ class AA_Slice extends AA_Module
     /** @return array<string, true> ids of the fields whose values AA never shows (AA_Field::isProtected()) as keys */
     public function protectedFieldIds(): array
     {
-        return $this->protected_field_ids ??= AA_Field::protectedIds($this->getFields());
+        return $this->protected_field_ids ??= $this->getFields()->protectedIds();
     }
 
     /**

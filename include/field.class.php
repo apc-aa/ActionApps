@@ -978,6 +978,52 @@ class AA_Field_Slicedef extends AA_Field
         }
     }
 
+    /** What the page cache keeps of the field, for fromStored(). All the fields of a slice are one record
+     *  there, read by each page that needs them - as objects, with every empty column of `field` and the
+     *  alias objects, 12 000 fields made 23 MB. Kept: the columns the definition set, the widget, the
+     *  aliases as plain texts. */
+    public function stored(): array
+    {
+        $empty   = self::emptyRow();
+        $aliases = [];
+        foreach ($this->getAliases() as $alias) {
+            $aliases[] = [$alias->getAlias(), $alias->getFuncDef(), $alias->getField(), $alias->getHelp()];
+        }
+        // strictly: 0 the definition set is not the '' of an empty column
+        $set = array_filter($this->data, static fn($value, $column): bool => $value !== $empty[$column], ARRAY_FILTER_USE_BOTH);
+        return ['data' => $set, 'widget' => $this->widget_params, 'aliases' => $aliases];
+    }
+
+    /** the field stored() was taken of */
+    public static function fromStored(array $stored): static
+    {
+        $field                = (new ReflectionClass(static::class))->newInstanceWithoutConstructor();
+        $field->data          = array_replace(self::emptyRow(), $stored['data']);
+        $field->widget_params = $stored['widget'];
+        $field->aliases       = new AA_Aliases();
+        foreach ($stored['aliases'] as [$alias, $function, $field_id, $help]) {
+            $field->aliases->addAlias(new AA_Alias($alias, $function, $field_id, $help));
+        }
+        return $field;
+    }
+
+    /** getAliases()->getArray() of the field stored() was taken of, without building it or its aliases */
+    public static function aliasArrayOf(array $stored): array
+    {
+        $ret = [];
+        foreach ($stored['aliases'] as [$alias, $function, $field_id, $help]) {
+            $ret[$alias] = GetAliasDef($function, $field_id, $help);
+        }
+        return $ret;
+    }
+
+    /** the row of `field` with no value - asked for every field of a field slice */
+    private static function emptyRow(): array
+    {
+        static $empty = null;
+        return $empty ??= AA::Metabase()->getEmptyRowArray('field');
+    }
+
     /** The insert function the field slice sets for the field; if none, a file uploads and text trims -
      *  unless Trim would break it. The constants of a group are not read: a page that misses the cache
      *  builds all the fields at once. A password copy in such a field is not recognized (isProtected()
@@ -1029,8 +1075,12 @@ class AA_Fields implements IteratorAggregate, Countable
         "content_edit", "html_default", "html_show", "input_show", "text_stored",
     ];
 
-    /**  @var AA_Field[] - array of object of AA_Field type */
+    /** @var array<string, AA_Field|array|''> by field id: the field; '' - loadField() found none; an array -
+     *  a field of a field slice as it is stored (AA_Field_Slicedef::stored()), built when asked for - built() */
     protected array $fields = [];
+
+    /** @var array<string, true> AA_Field::protectedIds() of the fields a field slice defines, counted when they were stored */
+    protected array $stored_protected = [];
 
     /** id of slice/module ... for which the fields are used */
     protected string $master_id;
@@ -1116,11 +1166,12 @@ class AA_Fields implements IteratorAggregate, Countable
         foreach ($a as $fid => $data) {
             $this->fields[$fid] = new AA_Field($data);
         }
+        $this->stored_protected = [];
         if (is_long_id($fields_slice = AA_Slice::getModuleProperty($this->master_id, 'fieldslice'))) {
-            $str2find = new CacheStr2find($fields_slice);
-            $sf = AA::Pagecache()->cacheDb(['AA_Fields','loadFieldFromSlice'], [$fields_slice, $this->master_id], $str2find);
-            // $sf = AA_Fields::loadFieldFromSlice($fields_slice, $this->master_id);
-            $this->fields = array_merge($this->fields, $sf);
+            $record = AA::Pagecache()->cacheDb(['AA_Fields', 'fieldSliceRecord'], [$fields_slice, $this->master_id], new CacheStr2find($fields_slice));
+            // left as stored: of thousands of fields a page asks for a few
+            $this->fields           = array_merge($this->fields, $record['fields']);
+            $this->stored_protected = $record['protected'];
         }
 
         $this->loaded_all = true;
@@ -1158,7 +1209,14 @@ class AA_Fields implements IteratorAggregate, Countable
         return $ret;
     }
 
-    public static function loadFieldFromSlice($fields_slice, $actual_slice): array
+    /**
+     * What load() keeps in the page cache of the fields a field slice defines: each as AA_Field_Slicedef::stored()
+     * and their protected ids, counted here once - a search asks them before every condition.
+     * Its name is in the key of that cache: rename it when the record changes its form - while a server is
+     * being updated, the old code and the new run side by side and would read each other's record.
+     * @return array{fields: array<string, array>, protected: array<string, true>}
+     */
+    public static function fieldSliceRecord($fields_slice, $actual_slice): array
     {
         $fields = [];
         $set = new AA_Set($fields_slice);
@@ -1168,7 +1226,34 @@ class AA_Fields implements IteratorAggregate, Countable
             $field = new AA_Field_Slicedef(new zids($zid), $actual_slice);
             $fields[$field->getId()] = $field;
         }
-        return $fields;
+        return ['fields' => array_map(static fn(AA_Field_Slicedef $field): array => $field->stored(), $fields), 'protected' => AA_Field::protectedIds($fields)];
+    }
+
+    /** the field of the id as an object; '' or null - none */
+    private function built(string $field_id): AA_Field|string|null
+    {
+        $field = $this->fields[$field_id] ?? null;
+        return is_array($field) ? ($this->fields[$field_id] = AA_Field_Slicedef::fromStored($field)) : $field;
+    }
+
+    /** all the fields as objects
+     *  @return array<string, AA_Field|''> */
+    private function allBuilt(): array
+    {
+        foreach ($this->fields as $field_id => $field) {
+            if (is_array($field)) {
+                $this->fields[$field_id] = AA_Field_Slicedef::fromStored($field);
+            }
+        }
+        return $this->fields;
+    }
+
+    /** AA_Field::protectedIds() of all the fields, without building those a field slice defines
+     *  @return array<string, true> */
+    public function protectedIds(): array
+    {
+        $this->load();
+        return AA_Field::protectedIds(array_filter($this->fields, 'is_object')) + $this->stored_protected;
     }
 
 
@@ -1181,7 +1266,7 @@ class AA_Fields implements IteratorAggregate, Countable
             return null;
         }
         $this->loadField($field_id);
-        return $this->fields[$field_id] ?: null;  // if the field does not exist, it returns null - could be empty string, but we want to return null
+        return $this->built($field_id) ?: null;  // if the field does not exist, it returns null - could be empty string, but we want to return null
     }
 
     /**
@@ -1192,7 +1277,8 @@ class AA_Fields implements IteratorAggregate, Countable
     public function isField(string $field_id): bool
     {
         $this->loadField($field_id);
-        return is_object($this->fields[$field_id] ?? null);
+        $field = $this->fields[$field_id] ?? null;
+        return is_object($field) || is_array($field);   // an array: a field not built yet
     }
 
     /** getProperty function
@@ -1205,7 +1291,8 @@ class AA_Fields implements IteratorAggregate, Countable
     public function getProperty(string $field_id, $property)
     {
         $this->loadField($field_id);
-        return is_object($this->fields[$field_id]) ? $this->fields[$field_id]->getProperty($property) : null;
+        $field = $this->built($field_id);
+        return is_object($field) ? $field->getProperty($property) : null;
     }
 
     /** getAliases function
@@ -1256,7 +1343,7 @@ class AA_Fields implements IteratorAggregate, Countable
 
         // database stored aliases
         foreach ($this->fields as $field) {
-            $fals = $field->getAliases()->getArray();
+            $fals = is_array($field) ? AA_Field_Slicedef::aliasArrayOf($field) : $field->getAliases()->getArray();
             foreach ($fals as $key => $value) {   // converted from array_merge which was really slow on many (dynamic) fields
                 $this->aliases[$key] = $value;
             }
@@ -1290,7 +1377,7 @@ class AA_Fields implements IteratorAggregate, Countable
     public function getSafeFieldsArray(): array
     {
         $this->load();
-        return array_keys(array_filter($this->fields, static fn($fld) => $fld->isSafeStored()));
+        return array_keys(array_filter($this->allBuilt(), static fn($fld) => $fld->isSafeStored()));
     }
 
     /** getNameArray function */
@@ -1298,7 +1385,7 @@ class AA_Fields implements IteratorAggregate, Countable
     {
         $this->load();
         $ret = [];
-        foreach ($this->fields as $fid => $fld) { // in priority order
+        foreach ($this->allBuilt() as $fid => $fld) { // in priority order
             $ret[$fid] = $fld->getProperty('name');
         }
         return $ret;
@@ -1323,7 +1410,7 @@ class AA_Fields implements IteratorAggregate, Countable
         $i = 0;
         $related = 0;
         $searchfields = new AA\Util\Searchfields();
-        foreach ($this->fields as $field_id => $field) { // in priority order
+        foreach ($this->allBuilt() as $field_id => $field) { // in priority order
             $field_name = $field->getProperty('name');
             [$field_type, $values_slice_or_const] = $field->getSearchType();
             if ($field_type === 'relation') {
@@ -1641,7 +1728,7 @@ class AA_Fields implements IteratorAggregate, Countable
     public function getIterator(): \Traversable
     {
         $this->loaded_all || $this->load();
-        return new \ArrayIterator($this->fields);
+        return new \ArrayIterator($this->allBuilt());
     }
 
     // ----- Countable interface --------------
