@@ -237,17 +237,30 @@ namespace Tests\Unit\Later {
         }
 
         /** the next run could not ask for the items after such an id - it would start from the first one, for ever */
-        public function test_run_endingAStepAtAnIdThatIsNone_stops(): void
+        public function test_run_endingAStepAtAnIdThatIsNone_goesOnFromTheLastWholeId(): void
         {
             $this->slice->historylog = '0';
-            HistoryTables::items(self::SLICE, array_map(static fn(int $i): string => "i$i", range(1, HistoryPrune::ITEMS - 1)));
+            $names                   = array_map(static fn(int $i): string => "i$i", range(1, HistoryPrune::ITEMS - 1));
+            HistoryTables::items(self::SLICE, $names);
             // 15 bytes, as an old id whose last zero byte was cut; sorted after all the others
             TableDb::$tables['item'][] = ['id' => str_repeat("\xff", 15), 'slice_id' => self::SLICE, 'status_code' => 1];
 
             $msg = (new HistoryPrune(self::SLICE, true))->prune(new BatchBudget(0.0), null);
 
-            $this->assertStringContainsString('stopped at the item', $msg);
-            $this->assertSame([], TableDb::rows('toexecute'));
+            $last = HistoryTables::byId($names)[count($names) - 1];
+            $this->assertStringEndsWith('goes on after the item ' . HistoryTables::id($last), $msg);
+            $this->assertCount(1, TableDb::rows('toexecute'));
+        }
+
+        public function test_run_withAStepOfNoWholeId_fails(): void
+        {
+            $this->slice->historylog = '0';
+            for ($i = 0; $i < HistoryPrune::ITEMS; ++$i) {
+                TableDb::$tables['item'][] = ['id' => pack('n', $i) . str_repeat("\xff", 13), 'slice_id' => self::SLICE, 'status_code' => 1];
+            }
+
+            $this->expectException(\RuntimeException::class);
+            (new HistoryPrune(self::SLICE, true))->prune(new BatchBudget(0.0), null);
         }
 
         public function test_plan_whileSuchARunWaits_addsNothing(): void

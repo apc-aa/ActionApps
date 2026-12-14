@@ -8,6 +8,7 @@ use AA\IO\DB\DB_AA;
 use AA\Util\ChangesMonitor;
 use AA_Object;
 use AA_Slice;
+use RuntimeException;
 
 /** Deletes the stored history of the items of a slice, as a queue task.
  *
@@ -69,14 +70,15 @@ class HistoryPrune implements LaterInterface
             $ids      = self::itemIds($this->slice_id, $after, self::ITEMS);
             $deleted += ChangesMonitor::deleteChanges($ids, ['h'], $before);
             $items   += count($ids);
-            $after    = $ids ? (string) end($ids) : $after;
             $more     = count($ids) === self::ITEMS;
+            // only a whole id can be asked from (an old one may be shorter); the items after it are done once more
+            $whole    = array_filter($ids, is_long_id(...));
+            if ($more && !$whole) {
+                throw new RuntimeException("HistoryPrune: no item of the slice {$this->slice_id} after '$after' has an id to go on from");
+            }
+            $after    = $whole ? (string) end($whole) : $after;
         } while ($more && !$budget->spent());
         $ret = sprintf('%d changes of %d items deleted in %.1f s', $deleted, $items, microtime(true) - $start);
-        if ($more && !is_long_id($after)) {
-            // no id to go on from: the next run would start from the first item again, and so for ever
-            return "$ret; stopped at the item '$after', whose id is not one";
-        }
         if ($more) {
             // at the round's end, not now: the queue would take it again at once and leave the tasks behind it waiting.
             // later(), not laterOnce(): that one would see the row of this very task and add nothing
