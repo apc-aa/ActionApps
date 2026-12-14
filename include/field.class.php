@@ -1215,7 +1215,8 @@ class AA_Fields implements IteratorAggregate, Countable
      * @param string $build only a part of the cache key: a build of AA reads just the records it stored - the
      *                      protected ids are then by its own rules, and while a server is being updated, the old
      *                      code and the new do not read each other's. A source checkout has no build: there a
-     *                      change of the record's form renames the function, whose name is in the key too.
+     *                      change of the record's form renames the function, whose name is in the key too,
+     *                      and a change of what is protected shows when the record expires.
      * @return array{fields: array<string, array>, protected: array<string, true>}
      */
     public static function fieldSliceRecord($fields_slice, $actual_slice, string $build = ''): array
