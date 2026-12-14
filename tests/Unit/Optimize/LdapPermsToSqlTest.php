@@ -29,6 +29,7 @@ namespace Tests\Unit\Optimize {
     use AA\Optimize\Convert2innodb;
     use AA\Optimize\LdapPermsToSql;
     use AA\Perm\LdapToSql\Plan;
+    use PHPUnit\Framework\Attributes\DataProvider;
     use PHPUnit\Framework\TestCase;
     use Tests\Unit\Legacy\Fixtures\RecordingDb;
 
@@ -40,6 +41,12 @@ namespace Tests\Unit\Optimize {
 
         /** runs during the import - what a concurrent run could do meanwhile */
         public ?\Closure $onImport = null;
+
+        /** @var array<string, array<string, int>> old numbers prepare() found in the range of the new ids */
+        public array $clear = [];
+
+        /** @var array<string, array<string, int>>|null what rewrite() was asked to clear */
+        public ?array $cleared = null;
 
         public function __construct(public Plan $plan)
         {
@@ -65,7 +72,7 @@ namespace Tests\Unit\Optimize {
         protected function prepare(): array
         {
             RecordingDb::$log[] = 'prepare';
-            return ['objects' => [], 'plan' => $this->plan, 'answers' => ['objects' => [], 'objectPerms' => [], 'people' => [], 'groups' => []]];
+            return ['objects' => [], 'plan' => $this->plan, 'answers' => ['objects' => [], 'objectPerms' => [], 'people' => [], 'groups' => []], 'clear' => $this->clear];
         }
 
         protected function import(Plan $plan): array
@@ -83,9 +90,15 @@ namespace Tests\Unit\Optimize {
             return $this->parity;
         }
 
-        protected function rewrite(array $remap): array
+        public static function firstIdOf(mixed $value): int
+        {
+            return self::configuredFirstId($value);
+        }
+
+        protected function rewrite(array $remap, array $clear): array
         {
             RecordingDb::$log[] = 'rewrite';
+            $this->cleared      = $clear;
             return ['item.posted_by' => 2];
         }
 
@@ -235,6 +248,48 @@ namespace Tests\Unit\Optimize {
             self::assertSame(['prepare', 'SET TRANSACTION ISOLATION LEVEL READ COMMITTED', 'BEGIN', 'import', 'compare', 'ROLLBACK'], $this->steps());
             self::assertStringContainsString('item.posted_by: 2 rows', $optimize->messages(), 'the references Repair would rewrite');
             self::assertStringContainsString('cp1250', $optimize->messages());
+        }
+
+        /** the map to compare with the database whose ids this one takes over, before Repair */
+        public function test_test_listsTheNewIdsAndTheOldNumbersToClear(): void
+        {
+            $optimize        = $this->optimize();
+            $optimize->clear = ['item.posted_by' => ['336' => 2]];
+
+            self::assertTrue($optimize->test());
+            self::assertStringContainsString("336\t" . self::JAN, $optimize->messages());
+            self::assertStringContainsString('Old numbers in the data from the first new id up are cleared (profile rows deleted)', $optimize->messages());
+            self::assertStringContainsString('item.posted_by 336 (2)', $optimize->messages());
+        }
+
+        public function test_repair_clearsWhatPrepareFound(): void
+        {
+            $optimize        = $this->optimize();
+            $optimize->clear = ['item.edited_by' => ['336' => 1]];
+
+            self::assertTrue($optimize->repair());
+            self::assertSame(['item.edited_by' => ['336' => 1]], $optimize->cleared);
+        }
+
+        /** @return iterable<string, array{0: mixed, 1: ?int}> */
+        public static function configuredFirstIds(): iterable
+        {
+            yield 'int'          => [9, 9];
+            yield 'digits'       => ['9', 9];
+            yield 'zero'         => [0, null];
+            yield 'negative'     => [-5, null];
+            yield 'fraction'     => ['9.5', null];
+            yield 'word'         => ['nine', null];
+            yield 'empty'        => ['', null];
+        }
+
+        #[DataProvider('configuredFirstIds')]
+        public function test_configuredFirstId_wholeNumberFromOne(mixed $value, ?int $expected): void
+        {
+            if ($expected === null) {
+                $this->expectException(\RuntimeException::class);
+            }
+            self::assertSame($expected, ScriptedLdapPermsToSql::firstIdOf($value));
         }
 
         /** the import would stop at the first person without a password */

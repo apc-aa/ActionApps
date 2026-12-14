@@ -28,8 +28,12 @@ use Throwable;
  * transaction, so a failure anywhere leaves the install as it was. There is no revert: the
  * way back is the backup taken before Repair.
  *
+ * A second database of the same directory gets the same ids as the first one when its config
+ * sets LDAP2SQL_FIRST_ID to the first id of that one: the ids follow the sorted DNs, so an
+ * unchanged directory numbers alike - Test lists them for the comparison.
+ *
  * @phpstan-import-type Answers from Parity
- * @phpstan-type Prepared array{objects: list<array{type: string, id: string}>, plan: Plan, answers: Answers}
+ * @phpstan-type Prepared array{objects: list<array{type: string, id: string}>, plan: Plan, answers: Answers, clear: array<string, array<string, int>>}
  */
 class LdapPermsToSql extends AbstractOptimize
 {
@@ -71,7 +75,7 @@ class LdapPermsToSql extends AbstractOptimize
         try {
             $prepared = $this->prepare();
             $plan     = $prepared['plan'];
-            $this->reportPlan($plan);
+            $this->reportPlan($plan, $prepared['clear']);
 
             $ok = !$plan->blocking();
             if ($ok) {
@@ -83,6 +87,7 @@ class LdapPermsToSql extends AbstractOptimize
                 $this->message(_m('The trial import is skipped: it would stop at the first blocking finding above. Fix them and run Test again.'));
             }
             $this->reportReferences($plan);
+            $this->message(_m('New ids of the directory entries:') . '<pre>' . safe(self::idMap($plan)) . '</pre>');
         } catch (Throwable $e) {
             $this->message(_m('Test failed: %1', [safe($e->getMessage())]));
             return false;
@@ -103,7 +108,7 @@ class LdapPermsToSql extends AbstractOptimize
         try {
             $prepared = $this->prepare();
             $plan     = $prepared['plan'];
-            $this->reportPlan($plan);
+            $this->reportPlan($plan, $prepared['clear']);
             if ($plan->blocking()) {
                 $this->message(_m('Nothing was changed: the findings above block the conversion.'));
                 return false;
@@ -122,7 +127,7 @@ class LdapPermsToSql extends AbstractOptimize
                 }
                 // before the rewrite, so the operator's DN in log.user is rewritten too
                 $log_id    = $this->logConversion($imported);
-                $rewritten = $this->rewrite($plan->remap);
+                $rewritten = $this->rewrite($plan->remap, $prepared['clear']);
                 $this->logRewritten($log_id, $imported, $rewritten);
                 return ['imported' => $imported, 'rewritten' => $rewritten];
             });
@@ -191,9 +196,27 @@ class LdapPermsToSql extends AbstractOptimize
         $objects   = self::objects();
         $directory = Directory::fromConfig();
         $charset   = \defined('DB_CHARACTER_SET') ? (string) constant('DB_CHARACTER_SET') : '';
-        $plan      = Plan::build($directory->people(), $directory->groups(), $directory->acls($objects), References::dnValues(), References::firstFreeId(), $charset);
+        $plan      = Plan::build($directory->people(), $directory->groups(), $directory->acls($objects), References::dnValues(), $this->firstId(), $charset);
         $answers   = Parity::ask(new AA_Perm(['ldap', 'Reader']), $plan, $objects, (string) constant('AA_ID'));
-        return ['objects' => $objects, 'plan' => $plan, 'answers' => $answers];
+        // also above the new ids: users' AUTO_INCREMENT hands those out later
+        $clear     = $plan->ids ? References::numbersBetween(min($plan->ids), References::MAX_ID) : [];
+        return ['objects' => $objects, 'plan' => $plan, 'answers' => $answers, 'clear' => $clear];
+    }
+
+    /** LDAP2SQL_FIRST_ID when the config sets it, else the first id above every number in the data */
+    protected function firstId(): int
+    {
+        return \defined('LDAP2SQL_FIRST_ID') ? self::configuredFirstId(constant('LDAP2SQL_FIRST_ID')) : References::firstFreeId();
+    }
+
+    /** @throws RuntimeException for anything but a whole number from 1 */
+    protected static function configuredFirstId(mixed $value): int
+    {
+        $first = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($first === false) {
+            throw new RuntimeException('LDAP2SQL_FIRST_ID must be a whole number from 1.');
+        }
+        return $first;
     }
 
     /** @return array{deleted: int, users: int, groups: int, membership: int, perms: int} */
@@ -213,11 +236,12 @@ class LdapPermsToSql extends AbstractOptimize
 
     /**
      * @param array<string, string> $remap
+     * @param array<string, array<string, int>> $clear
      * @return array<string, int>
      */
-    protected function rewrite(array $remap): array
+    protected function rewrite(array $remap, array $clear): array
     {
-        return References::rewrite($remap);
+        return References::rewrite($remap, $clear);
     }
 
     /**
@@ -369,13 +393,23 @@ class LdapPermsToSql extends AbstractOptimize
             . ($rolled_back ? ' ' . _m('(Trial run - rolled back.)') : ''));
     }
 
-    private function reportPlan(Plan $plan): void
+    /** @param array<string, array<string, int>> $clear */
+    private function reportPlan(Plan $plan, array $clear): void
     {
         $this->message(_m('Plan: %1 people, %2 groups, %3 memberships, %4 rights; new ids from %5; %6 spellings of DNs in the data to rewrite.', [
             count($plan->users), count($plan->groupRows), count($plan->membership), count($plan->perms),
             $plan->ids ? min($plan->ids) : '-', count($plan->remap),
         ]));
         $this->reportFindings($plan->findings);
+        $numbers = [];
+        foreach ($clear as $column => $values) {
+            foreach ($values as $value => $rows) {
+                $numbers[] = "$column $value ($rows)";
+            }
+        }
+        if ($finding = Plan::finding(false, 'Old numbers in the data from the first new id up are cleared (profile rows deleted), so that whoever gets such an id - now or later - does not inherit them', $numbers)) {
+            $this->reportFindings([$finding]);
+        }
     }
 
     /** @param list<array{blocking: bool, text: string}> $findings */

@@ -216,6 +216,80 @@ namespace AA\Tests\Unit\Perm\LdapToSql {
             self::assertSame('ROLLBACK', end(RecordingDb::$log));
         }
 
+        public function test_numbersBetween_rowsPerValueOfIdRowsInTheRange(): void
+        {
+            $this->answer(fn(string $sql) => match (true) {
+                str_contains($sql, 'FROM ' . DB_AA::quoteIdentifier('item')) && str_contains($sql, 'edited_by') => [['v' => '135', 'n' => '2'], ['v' => '58', 'n' => '1']],
+                str_contains($sql, 'object_text') => [['v' => '9', 'n' => '1']],
+                default => [],
+            });
+
+            self::assertSame(
+                ['item.edited_by' => ['135' => 2, '58' => 1], 'object_text.value' => ['9' => 1]],
+                References::numbersBetween(9, 442),
+            );
+            $reads = $this->queries('SELECT CONVERT(');
+            self::assertCount(count(References::COLUMNS), $reads);
+            foreach ($reads as $sql) {
+                self::assertStringContainsString("REGEXP '^[0-9]+\$'", $sql);
+                self::assertStringContainsString("<> '9999999999'", $sql, 'the importer is no person');
+                self::assertMatchesRegularExpression('/CAST\(\S+ AS UNSIGNED\) >= 9 AND CAST\(\S+ AS UNSIGNED\) <= 442 GROUP BY CONVERT\(/', $sql, 'counted by the database, not row by row');
+            }
+            $objects = array_values(array_filter($reads, static fn($s) => str_contains($s, 'object_text')));
+            self::assertStringContainsString(DB_AA::quoteIdentifier('property') . " IN ('author','saved_by','user')", $objects[0]);
+        }
+
+        public function test_rewrite_clearsOldNumbersBeforeTheIdsComeIn(): void
+        {
+            $this->answer(fn() => []);
+            $p = DB_AA::quoteIdentifier('posted_by');
+            RecordingDb::$affected = static fn(string $sql) => str_contains($sql, "SET  $p = ''") ? 3 : 0;
+
+            $changed = DB_AA::transaction(fn() => References::rewrite(self::MAP, ['item.posted_by' => ['338' => 2, '58' => 1], 'object_text.value' => ['9' => 1]]));
+
+            self::assertSame(3, $changed['item.posted_by cleared']);
+            $updates = $this->queries('UPDATE');
+            $clear   = array_search(
+                "UPDATE `item` SET  $p = '' WHERE $p REGEXP '^[0-9]+\$' AND $p <> '9999999999'"
+                . " AND CONVERT($p USING utf8mb4) COLLATE utf8mb4_bin IN ('338','58')",
+                $updates,
+                true,
+            );
+            self::assertNotFalse($clear, implode("\n", $updates));
+            $remap = array_keys(array_filter($updates, static fn($s) => str_starts_with($s, 'UPDATE ' . DB_AA::quoteIdentifier('item') . " SET $p = CASE")));
+            self::assertGreaterThan($clear, $remap[0], 'cleared first - afterwards it would clear the id 338 just written');
+            $objects = array_values(array_filter($updates, static fn($s) => str_contains($s, 'SET  ' . DB_AA::quoteIdentifier('value') . " = ''")));
+            self::assertCount(1, $objects);
+            self::assertStringContainsString(DB_AA::quoteIdentifier('property') . " IN ('author','saved_by','user')", $objects[0], 'other object properties are no user ids');
+            self::assertSame(count(References::COLUMNS) + 2, count($updates));
+        }
+
+        /** an empty profile uid would be the own profile of every request without a login */
+        public function test_rewrite_deletesProfilesOfOldNumbers(): void
+        {
+            $this->answer(fn() => []);
+
+            $changed = DB_AA::transaction(fn() => References::rewrite([], ['profile.uid' => ['26823357' => 1]]));
+
+            self::assertSame(['profile.uid deleted'], array_keys($changed));
+            $u = DB_AA::quoteIdentifier('uid');
+            self::assertSame(
+                ["DELETE FROM `profile`  WHERE $u REGEXP '^[0-9]+\$' AND $u <> '9999999999' AND CONVERT($u USING utf8mb4) COLLATE utf8mb4_bin = '26823357'"],
+                $this->queries('DELETE'),
+            );
+            self::assertSame(0, RecordingDb::count('UPDATE'));
+        }
+
+        public function test_rewrite_clearsEvenWithoutDnsToRewrite(): void
+        {
+            $this->answer(fn() => []);
+
+            $changed = DB_AA::transaction(fn() => References::rewrite([], ['item.edited_by' => ['58' => 1]]));
+
+            self::assertSame(['item.edited_by cleared'], array_keys($changed));
+            self::assertSame(1, RecordingDb::count('UPDATE'));
+        }
+
         public function test_rewrite_refusesOutsideTransaction(): void
         {
             $this->expectException(\RuntimeException::class);
