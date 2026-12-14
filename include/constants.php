@@ -317,7 +317,7 @@ class AA_Aliases implements IteratorAggregate, ArrayAccess, Countable
     public function getAlias(string $name): ?AA_Alias
     {
         $this->lazyGet('lazy_aliases');
-        return $this->lazy_aliases[$name];
+        return $this->lazy_aliases[$name] ?? null;
     }
 
     public function isAlias(string $name): bool
