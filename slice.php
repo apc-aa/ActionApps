@@ -508,9 +508,9 @@ if (is_array($conds)) {
 $sort_tmp = [];
 
 if ($order) {
-    $set = new AA_Set();
-    $set->addSortFromString($order);
-    $sort_tmp       = $set->getSort();
+    $sort_set = new AA_Set();   // not $set: a nested view reads the global $set as its parameters
+    $sort_set->addSortFromString($order);
+    $sort_tmp       = $sort_set->getSort();
     $orderarr       = reset($sort_tmp);  // get the first from array
     $orderdirection = reset($orderarr);
     $order          = key($orderarr);
@@ -521,9 +521,9 @@ if (AA::$debug) {
 }
 
 if ($group_by) {
-    $set = new AA_Set();
-    $set->addSortFromString($group_by);
-    $sort_tmp = $set->getSort();
+    $sort_set = new AA_Set();
+    $sort_set->addSortFromString($group_by);
+    $sort_tmp = $sort_set->getSort();
     $slice_info["group_by"] = key($sort_tmp[0]);
     $slice_info['group_desc'] = false;   // the direction set in the view belongs to its own "Group by"
 } elseif ($slice_info['category_sort'] && ($tmpobj = $slice->getFields()) && ($group_field = $tmpobj->firstOfTypeFieldId())) {

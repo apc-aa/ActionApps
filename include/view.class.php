@@ -576,6 +576,10 @@ class AA_View
             // old behavior - we do not want to use global dependency with {view.php} but we did not remove it in times when we wrote {view.php..}{ alias, so we are removing it at least for new "named views"
             global $cmd, $set, $vid, $als;
             global $x;   // url parameter - used for cmd[]=x-111-url view parameter
+            // the URL or a cookie may give them in another shape: set=x, vid[]=1
+            $cmd = is_array($cmd) ? $cmd : null;
+            $set = is_array($set) ? $set : null;
+            $vid = is_array($vid) ? null : $vid;
         }
 
         if ($query_string) {
