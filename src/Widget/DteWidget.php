@@ -145,7 +145,8 @@ class DteWidget extends Widget
         for ($i = 0; $i < $count; ++$i) {
             $input_name = $base_name_add . "[i][$i]";
             $input_id   = FormArray::formName2Id($input_name);
-            $val_attr   = ($val = $value->getValue($i)) ? date('Y-m-d', $val) : '';
+            // the field may hold a text (the widget shown over a text field) - date() takes no text
+            $val_attr   = (($val = $value->getValue($i)) && is_numeric($val)) ? date('Y-m-d', (int) $val) : '';
 
             $curr_attrs = $attrs;
 
