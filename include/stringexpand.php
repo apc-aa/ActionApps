@@ -8948,12 +8948,20 @@ class AA_Stringexpand_Base64 extends AA_Stringexpand_Nevercachenotrim {
     }
 }
 
-/** AA counterpart of PHP str_repeat() */
+/** AA counterpart of PHP str_repeat() - a result longer than 1 MB gives an empty text */
 class AA_Stringexpand_Str_repeat extends AA_Stringexpand_Nevercachenotrim {
+
+    /** no page needs more; a count from a request must not exhaust the memory */
+    const MAX_LENGTH = 1048576;
 
     /** @param string $string  */
     function expand($string='', $times=''): string {
-        return str_repeat($string, (int)$times);
+        $times = (int)$times;
+        // str_repeat() ends the page for a negative count
+        if (($times <= 0) || (strlen($string) * $times > self::MAX_LENGTH)) {
+            return '';
+        }
+        return str_repeat($string, $times);
     }
 }
 
