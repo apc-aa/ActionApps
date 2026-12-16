@@ -2308,6 +2308,10 @@ class AA_Stringexpand_Limit extends AA_Stringexpand_Nevercachenotrim {
      * @return string
      */
     function expand($ids='', $offset='', $length='', $delimiter='-'): string {
+        // an empty last parameter arrives as '', not as the default
+        if (!strlen($delimiter)) {
+            $delimiter = '-';
+        }
         // cut off spaces well as delimiters
         $arr = explode($delimiter, trim($ids, " \t\n\r\0\x0B\xA0" .((strlen($delimiter) == 1) ? $delimiter : '')));
         $offset = (int)$offset;
