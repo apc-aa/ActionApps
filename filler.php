@@ -283,7 +283,7 @@ function SendOkPage($txt, $new_ids = []): void
 bind_mgettext_domain(DEFAULT_LANG_INCLUDE);
 
 // trap field for spammer bots
-if ( $_REQUEST['answer'] )    {
+if (AA\IO\Grabber\Form::trapFilled()) {
     SendErrorPage(["fatal"=>_m("Not allowed to post comments")]);
 }
 

@@ -46,6 +46,9 @@ namespace Tests\Unit\Legacy {
             LogOnce::reset();
             $_POST  = [];
             $_FILES = [];
+            $_GET   = [];
+            $_COOKIE = [];
+            $_REQUEST = [];
             unset($_SERVER['HTTP_REFERER']);
         }
 
@@ -136,6 +139,40 @@ namespace Tests\Unit\Legacy {
 
             $this->assertTrue(Form::postedByRobot());
             $this->assertSame([], self::logRows());
+        }
+
+        /** @return array<string, array{array<string, mixed>, array<string, mixed>, bool}> */
+        public static function traps(): array
+        {
+            return [
+                'trap left empty'    => [['answer' => ''], [], false],
+                'form without trap'  => [['headline' => 'x'], [], false],
+                'trap filled'        => [['answer' => 'http://spam.example'], [], true],
+                'trap filled with 0' => [['answer' => '0'], [], true],
+                'trap sent as array' => [['answer' => ['x']], [], true],
+                'trap filled by GET' => [[], ['answer' => 'x'], true],
+            ];
+        }
+
+        /** {formantispam} hides the text field "answer" from people - a robot fills it
+         * @param array<string, mixed> $post
+         * @param array<string, mixed> $get */
+        #[DataProvider('traps')]
+        public function test_trapFilled(array $post, array $get, bool $filled): void
+        {
+            $_POST = $post;
+            $_GET  = $get;
+
+            $this->assertSame($filled, Form::trapFilled());
+        }
+
+        /** a cookie named "answer" (any script of the domain may set one) is no form input */
+        public function test_trapFilled_cookieIsNoInput(): void
+        {
+            $_COOKIE  = ['answer' => 'x'];
+            $_REQUEST = ['answer' => 'x'];
+
+            $this->assertFalse(Form::trapFilled());
         }
 
         /** @return array<string, array<string, array<string, list<string|int>>>> $_FILES['aa'] of one uploaded file */

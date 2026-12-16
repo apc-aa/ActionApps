@@ -162,6 +162,15 @@ class Form extends AbstractGrabber
         return true;
     }
 
+    /** True when the trap of the form is filled: {formantispam} hides the text field "answer" from people, so only
+     *  a robot fills it. Read from the form (POST, or GET of an old-style form) - a cookie of the same name is no
+     *  answer; any value counts, "0" too.
+     */
+    public static function trapFilled(): bool
+    {
+        return (($_POST['answer'] ?? '') !== '') || (($_GET['answer'] ?? '') !== '');
+    }
+
     /** If any of the slices used by new items requires form tokens, return true
      *  (so the Saver will check the form token)
      *  @todo get slices also from edited items
