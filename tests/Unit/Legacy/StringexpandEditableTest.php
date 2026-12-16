@@ -31,6 +31,7 @@ namespace Tests\Unit\Legacy {
     use AA_Field;
     use AA_Item;
     use AA_Items;
+    use AA\Util\Langs;
     use PHPUnit\Framework\Attributes\DataProvider;
     use PHPUnit\Framework\Attributes\RunClassInSeparateProcess;
     use PHPUnit\Framework\TestCase;
@@ -54,11 +55,81 @@ namespace Tests\Unit\Legacy {
         {
             require_once __DIR__ . '/../fixtures/util_shims.php';
             require_once __DIR__ . '/fixtures/store_fixtures.php';
-            (new FakeSlice(self::SLICE))->setFields(new FakeFields(self::SLICE, [
+            // the slice is translated to Czech and English - only a field marked as translated uses it
+            $slice = new class (self::SLICE) extends FakeSlice {
+                public function getProperty($prop)
+                {
+                    return ($prop === 'translations') ? ['cz', 'en'] : parent::getProperty($prop);
+                }
+            };
+            $slice->setFields(new FakeFields(self::SLICE, [
                 self::field('full_text.......', 'txt:16'),
                 self::field('headline........', 'fld'),
+                self::field('abstract........', 'fld', ['multiple' => 2]),
             ]));
             AA::$langnum = [0];   // a page without translations
+        }
+
+        /**
+         * an element with one stored value is edited in place, as it always was
+         * @return array<string, array{string, string, bool, string, string}> field, stored text, is HTML, placeholder, the whole element
+         */
+        public static function editableElements(): array
+        {
+            $id = self::ITEM;
+            return [
+                'HTML in a block'     => ['full_text.......', '<p>Hi & bye</p>', true, '', "<div contenteditable=true id=\"au-$id-full_text_______-0\"  data-aa-id=\"$id\" data-aa-field=\"full_text.......\" data-aa-index=\"0\"><p>Hi & bye</p></div>"],
+                'plain text, inline'  => ['headline........', 'Hi & bye', false, '', "<span contenteditable=true id=\"au-$id-headline________-0\"  data-aa-id=\"$id\" data-aa-field=\"headline........\" data-aa-index=\"0\">Hi &amp; bye</span>"],
+                'with a placeholder'  => ['headline........', 'Hi', false, 'Your <name>', "<span contenteditable=true id=\"au-$id-headline________-0\" placeholder=\"Your &lt;name&gt;\" data-aa-id=\"$id\" data-aa-field=\"headline........\" data-aa-index=\"0\">Hi</span>"],
+            ];
+        }
+
+        #[DataProvider('editableElements')]
+        public function test_expand_oneValue_editableElement(string $field_id, string $source, bool $html, string $placeholder, string $element): void
+        {
+            $page = AA::Un('<main>{editable:{id..............}:' . $field_id . ($placeholder === '' ? '' : ":$placeholder") . '}</main>', '', self::item($field_id, $source, $html));
+
+            self::assertSame("<main>$element</main>", $page);
+        }
+
+        /**
+         * more values are shown joined into one text, which the save would store as the only value -
+         * so they are shown, but not offered for editing
+         * @return array<string, array{string, array<int, array{value: string, flag: int}>, string}> field, stored values, the whole element
+         */
+        public static function multiValues(): array
+        {
+            return [
+                'plain text'    => ['headline........', [['value' => 'One', 'flag' => 0], ['value' => 'Two & more', 'flag' => 0]], '<span>One-Two &amp; more</span>'],
+                'HTML'          => ['full_text.......', [['value' => '<p>One</p>', 'flag' => FLAG_HTML], ['value' => '<p>Two</p>', 'flag' => FLAG_HTML]], '<div><p>One</p>-<p>Two</p></div>'],
+                'with an alias' => ['headline........', [['value' => 'One', 'flag' => 0], ['value' => '_#HEADLINE', 'flag' => 0]], '<span>One-_&#35;HEADLINE</span>'],
+            ];
+        }
+
+        #[DataProvider('multiValues')]
+        public function test_expand_moreValues_shownReadOnly(string $field_id, array $rows, string $element): void
+        {
+            $page = AA::Un('<main>{editable:{id..............}:' . $field_id . ':Type here}</main>', '', self::itemWithRows($field_id, $rows));
+
+            self::assertSame("<main>$element</main>", $page);
+        }
+
+        /** a translated field holds a value per language - the one of the page is edited and saved under its index */
+        public function test_expand_translatedField_languageOfThePageEditable(): void
+        {
+            $cz = Langs::getLangName2Num('cz');
+            $en = Langs::getLangName2Num('en');
+            $item = self::itemWithRows('abstract........', [$cz => ['value' => 'Česky', 'flag' => 0], $en => ['value' => 'English', 'flag' => 0]]);
+            [$lang, $langnum] = [AA::$lang, AA::$langnum];
+            [AA::$lang, AA::$langnum] = ['cz', [$cz]];
+            try {
+                $page = AA::Un('<main>{editable:{id..............}:abstract........}</main>', '', $item);
+            } finally {
+                [AA::$lang, AA::$langnum] = [$lang, $langnum];
+            }
+
+            $id = self::ITEM;
+            self::assertSame("<main><span contenteditable=true id=\"au-$id-abstract________-$cz\" placeholder=\"[cz]\" data-aa-id=\"$id\" data-aa-field=\"abstract........\" data-aa-index=\"$cz\">Česky</span></main>", $page);
         }
 
         /**
@@ -160,6 +231,12 @@ namespace Tests\Unit\Legacy {
 
         private static function item(string $field_id, string $source, bool $html): AA_Item
         {
+            return self::itemWithRows($field_id, [['value' => $source, 'flag' => $html ? FLAG_HTML : 0]]);
+        }
+
+        /** @param array<int, array{value: string, flag: int}> $rows the stored values of the field by their index */
+        private static function itemWithRows(string $field_id, array $rows): AA_Item
+        {
             $aliases = (new AA_Aliases())
                 ->addAlias(new AA_Alias('_#FULLEDIT', "f_t:{editable:{id..............}:$field_id}", $field_id))
                 ->addAlias(new AA_Alias('_#FULLTEXT', 'f_y:', 'full_text.......'))
@@ -172,14 +249,15 @@ namespace Tests\Unit\Legacy {
                 'headline........' => [['value' => 'The article', 'flag' => 0]],
                 'full_text.......' => [['value' => 'The whole article', 'flag' => FLAG_HTML]],
             ];
-            $content[$field_id] = [['value' => $source, 'flag' => $html ? FLAG_HTML : 0]];
+            $content[$field_id] = $rows;
             // {editable:<item id>:...} takes the item from the cache, as a page that shows it does
             return AA_Items::singleton()->_store(new AA_Item($content, $aliases));
         }
 
-        private static function field(string $id, string $widget): AA_Field
+        /** @param array<string, int|string> $data field settings other than the defaults below */
+        private static function field(string $id, string $widget, array $data = []): AA_Field
         {
-            return new AA_Field(['id' => $id, 'slice_id' => pack_id(self::SLICE), 'name' => $id, 'input_show_func' => $widget, 'input_insert_func' => 'qte', 'input_validate' => 'text', 'text_stored' => 1] + array_fill_keys(['content_edit', 'multiple', 'required', 'html_default', 'html_show', 'input_pri', 'search_pri', 'feed'], 0) + array_fill_keys(AA_Field::USED_FIELDS, ''));
+            return new AA_Field($data + ['id' => $id, 'slice_id' => pack_id(self::SLICE), 'name' => $id, 'input_show_func' => $widget, 'input_insert_func' => 'qte', 'input_validate' => 'text', 'text_stored' => 1] + array_fill_keys(['content_edit', 'multiple', 'required', 'html_default', 'html_show', 'input_pri', 'search_pri', 'feed'], 0) + array_fill_keys(AA_Field::USED_FIELDS, ''));
         }
     }
 }

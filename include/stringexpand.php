@@ -5727,6 +5727,10 @@ class AA_Stringexpand_Editable extends AA_Stringexpand_Nevercache {
                     $tag     = $field->isMultiline() ? 'div' : 'span';
                     // the editor saves back what it is shown - this and every enclosing template would substitute an _#ALIAS of the text
                     $source  = Txt::aliasesAsText($item->f_h($field_id, 'AA_DashOrLanG'));
+                    // more values are joined into one text here, which a save would store as the only value - so only shown
+                    if ((count($item->getValuesArray($field_id)) > 1) && !$item->isMultilingual($field_id)) {
+                        return "<$tag>$source</$tag>";
+                    }
                     // do not change the string: contenteditable=true id=... we are using it in AA__SiteUpdateParts() (aajslib-jquery.php)
                     $ret     = "<$tag contenteditable=true id=\"". str_replace('.','_', "au-$iid-$field_id-$index")."\" $pholder data-aa-id=\"$iid\" data-aa-field=\"$field_id\" data-aa-index=\"$index\">$source</$tag>";
 
