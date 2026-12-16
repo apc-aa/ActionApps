@@ -36,6 +36,8 @@ final class StringexpandSequenceTest extends TestCase
         yield 'step down'                  => [['num', '10', '1', '3'], '[10,7,4,1]'];
         yield 'own delimiter'              => [['num', '1', '3', '', '-'], '1-2-3'];
         yield 'one value'                  => [['num', '5', '5', '10'], '[5]'];
+        yield 'one value, longest step'    => [['num', '5', '5', '-9223372036854775808'], '[5]'];
+        yield 'step beyond integers'       => [['num', '1', '3', '-99999999999999999999'], ''];
         yield 'step longer than the range' => [['num', '2020', '2026', '10'], ''];
         yield 'longer step down'           => [['num', '2026', '2020', '10'], ''];
         yield 'step equal to the range'    => [['num', '2020', '2030', '10'], '[2020,2030]'];
@@ -49,6 +51,30 @@ final class StringexpandSequenceTest extends TestCase
     public function test_expand_listsTheValues(array $params, string $expected): void
     {
         self::assertSame($expected, (new AA_Stringexpand_Sequence(null))->expand(...$params));
+    }
+
+    /** @return iterable<string, array{list<string>, int}> parameters, number of values */
+    public static function longRanges(): iterable
+    {
+        yield 'num at the cap'     => [['num', '1', '100000'], 100000];
+        yield 'num over the cap'   => [['num', '1', '100001'], 0];
+        yield 'step at the cap'    => [['num', '0', '999990', '10'], 100000];
+        yield 'step over the cap'  => [['num', '0', '1000000', '10'], 0];
+        yield 'huge num'           => [['num', '0', '99999999999'], 0];
+        yield 'numbers as string'  => [['string', '1', '200000'], 0];
+        yield 'infinite string'    => [['string', '1', '1e400'], 0];
+        yield 'letter to a number' => [['string', 'a', '100000000'], 0];
+        yield 'days of 300 years'  => [['day', '0', (string) (300 * 365 * 86400)], 0];
+    }
+
+    /** a range from a request must not exhaust the server - no list needs more than 100 000 values
+     *  @param list<string> $params */
+    #[DataProvider('longRanges')]
+    public function test_expand_longRange_capped(array $params, int $count): void
+    {
+        $values = json_decode((new AA_Stringexpand_Sequence(null))->expand(...$params), true);
+
+        self::assertSame($count, count($values ?? []));
     }
 
     public function test_expand_days(): void

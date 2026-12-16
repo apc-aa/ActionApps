@@ -4723,6 +4723,10 @@ class AA_Stringexpand_Options extends AA_Stringexpand {
  *    {sequence:day:2022-06-30:today}              // ... or as string
  */
 class AA_Stringexpand_Sequence extends AA_Stringexpand_Nevercache {
+
+    /** a longer range gives no value - no list needs more, and one from a request must not exhaust the server */
+    const MAX_VALUES = 100000;
+
     /** expand function
      *
      * @param  string  $type
@@ -4739,17 +4743,19 @@ class AA_Stringexpand_Sequence extends AA_Stringexpand_Nevercache {
         switch ($type) {
             case 'num':
                 if (ctype_digit((string)$min) && ctype_digit((string)$max)) {
-                    $step = abs((int)$step) ?: 1;
+                    $step = (int)$step;
+                    $step = ($step === PHP_INT_MIN) ? PHP_INT_MAX : (abs($step) ?: 1);   // abs() of the lowest integer is no integer
                     $min = (int)$min;
                     $max = (int)$max;
                     // a step longer than the range is an error of range(), which ends the page - no value then
-                    if (($step <= abs($max - $min)) || ($min === $max)) {
+                    if ((($step <= abs($max - $min)) || ($min === $max)) && (intdiv(abs($max - $min), $step) < self::MAX_VALUES)) {
                         $arr = range($min, $max, $min>$max ? -$step : $step);
                     }
                 }
                 break;
             case 'string':
-                if (strlen($min) && strlen($max)) {
+                // a number at an end makes range() count numbers, a letter at the other end then counts as 0 - as (float) gives
+                if (strlen($min) && strlen($max) && (abs((float)$max - (float)$min) < self::MAX_VALUES)) {
                     $arr = range($min, $max);
                 }
                 break;
@@ -4757,6 +4763,9 @@ class AA_Stringexpand_Sequence extends AA_Stringexpand_Nevercache {
                 if (strlen($min) && strlen($max)) {
                     $from = strtotime('today', IsSigInt((string)$min) ? (int)$min : strtotime($min));
                     $to   = strtotime('today', IsSigInt((string)$max) ? (int)$max : strtotime($max));
+                    if (abs($to - $from) >= self::MAX_VALUES * 86400) {
+                        break;
+                    }
                     $add = ($from <= $to) ? '+1 day' : '-1 day';
                     if ($from <= $to) {
                         while ($from <= $to) {
