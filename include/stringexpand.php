@@ -4742,7 +4742,10 @@ class AA_Stringexpand_Sequence extends AA_Stringexpand_Nevercache {
                     $step = abs((int)$step) ?: 1;
                     $min = (int)$min;
                     $max = (int)$max;
-                    $arr = range($min, $max, $min>$max ? -$step : $step);
+                    // a step longer than the range is an error of range(), which ends the page - no value then
+                    if (($step <= abs($max - $min)) || ($min === $max)) {
+                        $arr = range($min, $max, $min>$max ? -$step : $step);
+                    }
                 }
                 break;
             case 'string':
