@@ -1215,7 +1215,8 @@ class AA_Stringexpand_Htmltogglecss extends AA_Stringexpand_Nevercache {
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
         // JS strings in onclick - escaped for JS, then for HTML, as the browser decodes the attribute first
-        [$text_1, $text_2, $css_js] = array_map(static fn($s) => safe(escape4js($s)), [...str_replace(["\n", "\r"], ' ', $switches), $css_rule]);
+        [$text_1, $text_2] = array_map(static fn($s) => safe(escape4js($s)), str_replace(["\n", "\r"], ' ', $switches));
+        $css_js = escape4jsattr($css_rule);
 
         $uniqid = gensalt(6);  // mt_rand is quicker than uniqid()
 
@@ -1268,7 +1269,8 @@ class AA_Stringexpand_Htmlajaxtogglecss extends AA_Stringexpand_Nevercache {
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
         // JS strings in onclick - escaped for JS, then for HTML, as the browser decodes the attribute first
-        [$text_1, $text_2, $hide_js, $url_js, $update_js] = array_map(static fn($s) => safe(escape4js($s)), [...str_replace(["\n", "\r"], ' ', $switches), $css_rule_hide, $url_of_text, $css_rule_update]);
+        [$text_1, $text_2] = array_map(static fn($s) => safe(escape4js($s)), str_replace(["\n", "\r"], ' ', $switches));
+        [$hide_js, $url_js, $update_js] = array_map('escape4jsattr', [$css_rule_hide, $url_of_text, $css_rule_update]);
 
         // automatically add conversion to utf-8 for AA view.php calls
         // -- removed - view.php now check for AJAX call automatically
@@ -1316,7 +1318,7 @@ class   AA_Stringexpand_Livesearch extends AA_Stringexpand_Nevercache {
         $view_param  = is_numeric($view_param) ? "$view_param&cmd[$view_param]=c-1-%22AA_LS_QUERY%22" : $view_param;
         // the handlers read the values from data attributes - plain HTML escaping;
         // they are on the input, as a box inside another form loses its own <form>
-        $data        = 'data-aa-view="'. safe($view_param). "\" data-aa-default=\"$def\"";
+        $data        = 'data-aa-view="'. safeattr($view_param). "\" data-aa-default=\"$def\"";
         $ret = "
             <article class=aa-widget id=$id>
               <header>
@@ -1526,7 +1528,8 @@ class AA_Stringexpand_Htmlajaxtoggle extends AA_Stringexpand_Nevercache {
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
         // JS strings in onclick - escaped for JS, then for HTML, as the browser decodes the attribute first
-        [$text_1, $text_2, $url_js] = array_map(static fn($s) => safe(escape4js($s)), [...str_replace(["\n", "\r"], ' ', $switches), $url]);
+        [$text_1, $text_2] = array_map(static fn($s) => safe(escape4js($s)), str_replace(["\n", "\r"], ' ', $switches));
+        $url_js = escape4jsattr($url);
 
         // automatically add conversion to utf-8 for AA view.php calls
         // -- removed - view.php now check for AJAX call automatically
@@ -1569,10 +1572,10 @@ class AA_Stringexpand_Lazy extends AA_Stringexpand_Nevercache { // do not cache 
         $uniqid = gensalt(8); // gensalt is shorter than mt_rand(100000000,999999999);  // mt_rand is quicker than uniqid()
 
         if ($mode === 'nolazy') {
-            return  "<div class=aa-lazydiv-nolazy id=lazy_$uniqid data-aa-url=\"".safe($url)."\">". StrExp('include',[$url,'ajax']) ."</div>\n";   // ajax for the same parameters as lazy variant
+            return  "<div class=aa-lazydiv-nolazy id=lazy_$uniqid data-aa-url=\"".safeattr($url)."\">". StrExp('include',[$url,'ajax']) ."</div>\n";   // ajax for the same parameters as lazy variant
         }
 
-        $ret = "<div class=".(($mode === 'now') ? 'aa-lazydiv-now' : 'aa-lazydiv' ). " id=lazy_$uniqid data-aa-url=\"".safe($url)."\">";
+        $ret = "<div class=".(($mode === 'now') ? 'aa-lazydiv-now' : 'aa-lazydiv' ). " id=lazy_$uniqid data-aa-url=\"".safeattr($url)."\">";
 
         $placeholder = $placeholder ?: '[*]';
         [$placeholder] = AA_Stringexpand::replaceIcons([$placeholder],['*']);  // replace icon [*]
@@ -9851,7 +9854,7 @@ class AA_Stringexpand_Filelink extends AA_Stringexpand {
         $fileinfo     = $fileinfo ? " [$fileinfo]" : '';
         $fielinfo_htm = $fileinfo ? "&nbsp;<span class=\"fileinfo\">". str_replace(' ','&nbsp;', $fileinfo).'</span>' : '';
 
-        return "$text_before<a href=\"".safe($url)."\" title=\"".safe("$filename$fileinfo")."\">$filename</a>$fielinfo_htm";
+        return "$text_before<a href=\"".safeattr($url)."\" title=\"".safeattr("$filename$fileinfo")."\">$filename</a>$fielinfo_htm";
     }
 }
 
@@ -12076,7 +12079,7 @@ class AA_Stringexpand_Manager extends AA_Stringexpand_Nevercache {
             $code_actions  = $mode_arr['E'] ? ('<article><i class="ico edit" onclick="AA_SiteEdit(\'{id..............}\',\''.$cmdvar.'\');">' . $mode_arr['E'] . '</i></article>') : '';
             $code_actions .= $mode_arr['X'] ? ('<article><i class="ico edit" onclick="window.location=\'{go:xqs='.$cmdvar.'={id..............}}\';">' . $mode_arr['X'] . '</i></article>') : '';
             $code_actions .= $mode_arr['S'] ? ('<article><i class="ico setting" onclick="AA_ToolboxEdit(\'{id..............}\');">' . $mode_arr['S'] . '</i></article>') : '';
-            $code_actions .= $mode_arr['D'] ? ('<article><i class="ico delete"  onclick="if (confirm(\'' . safe(escape4js((string)$mode_arr['Dconfirm'])) . '\')) { document.querySelector(\'article[data-aa-part=&quot;' . $hash . '&quot;]\').classList.add(\'aa-updating\');  AA_SiteUpdate(\'{id..............}\',\'status_code.....\',3);}">' . $mode_arr['D'] . '</i></article>') : '';
+            $code_actions .= $mode_arr['D'] ? ('<article><i class="ico delete"  onclick="if (confirm(\'' . escape4jsattr($mode_arr['Dconfirm']) . '\')) { document.querySelector(\'article[data-aa-part=&quot;' . $hash . '&quot;]\').classList.add(\'aa-updating\');  AA_SiteUpdate(\'{id..............}\',\'status_code.....\',3);}">' . $mode_arr['D'] . '</i></article>') : '';
             $footer  = $mode_arr['N'] ? ('<article><i class="ico new" onclick="document.querySelector(\'article[data-aa-part=&quot;' . $hash . '&quot;]\').classList.add(\'aa-updating\'); AA_SiteNewitem(\'' . $slices_arr[0] . '\',\'\',\'' . safe($field_js) . '\',\'' . safe($item_js) . '\');">' . $mode_arr['N'] . '</i></article>') : '';
 
             $code_delim = '_AA_C_DeLiM_'.gensalt(6);

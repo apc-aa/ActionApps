@@ -107,7 +107,9 @@ final class StringexpandFilelinkTest extends TestCase
     {
         $url  = 'https://example.org/dl.php?name=' . $text;
         $html = self::expand($url, $text);
-        self::assertSame([$url, "$text [php - 157 kB]"], self::attributes($html));
+        // entities the template wrote mean their characters, as they did when the values went there raw
+        $meant = static fn(string $value): string => htmlspecialchars_decode($value, ENT_QUOTES | ENT_HTML5);
+        self::assertSame([$meant($url), $meant("$text [php - 157 kB]")], self::attributes($html));
     }
 
     public function test_expand_linkText_isTheTemplateHtml(): void

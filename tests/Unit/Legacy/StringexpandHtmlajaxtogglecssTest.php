@@ -106,7 +106,7 @@ final class StringexpandHtmlajaxtogglecssTest extends TestCase
     public function test_expand_textsRulesAddress_reachTheHandlerAsWritten(string $value): void
     {
         $html = self::expand("$value 1", "$value 2", "$value h", "/x.php?a=$value", "$value u");
-        self::assertSame(['toggle_link_ID', "$value 1", "$value 2", "$value h", "/x.php?a=$value", "$value u"], self::jsStrings(self::handler($html)));
+        self::assertSame(['toggle_link_ID', "$value 1", "$value 2", self::meant("$value h"), self::meant("/x.php?a=$value"), self::meant("$value u")], self::jsStrings(self::handler($html)));
     }
 
     public function test_expand_requiresAaJslib(): void

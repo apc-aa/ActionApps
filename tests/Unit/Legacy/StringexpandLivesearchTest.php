@@ -138,8 +138,8 @@ final class StringexpandLivesearchTest extends TestCase
     {
         $view = "3650&cmd[3650]=c-1-%22AA_LS_QUERY%22-2-$text";
         $html = self::expand($view, '', '-');
-        self::assertSame([$view, 'AADoNotFindAnything'], self::values($html, 'onsubmit'));
-        self::assertSame([$view, 'AADoNotFindAnything'], self::values($html, 'oninput'));
+        self::assertSame([self::meant($view), 'AADoNotFindAnything'], self::values($html, 'onsubmit'));
+        self::assertSame([self::meant($view), 'AADoNotFindAnything'], self::values($html, 'oninput'));
     }
 
     #[DataProvider('texts')]

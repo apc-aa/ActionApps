@@ -116,15 +116,15 @@ final class StringexpandLazyTest extends TestCase
     #[DataProvider('addresses')]
     public function test_expand_address_reachesTheScriptAsWritten(string $url): void
     {
-        self::assertSame($url, self::url(self::expand($url)));
-        self::assertSame($url, self::url(self::expand($url, '', 'now')));
+        self::assertSame(self::meant($url), self::url(self::expand($url)));
+        self::assertSame(self::meant($url), self::url(self::expand($url, '', 'now')));
     }
 
     #[DataProvider('addresses')]
     public function test_expand_nolazy_fetchesAndKeepsTheAddressAsWritten(string $url): void
     {
         $html = self::expand("https://example.org$url", '', 'nolazy');
-        self::assertSame("https://example.org$url", self::url($html));
+        self::assertSame(self::meant("https://example.org$url"), self::url($html));
         self::assertSame("https://example.org$url", $this->http->calls[0]['url']);
     }
 }

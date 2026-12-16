@@ -106,7 +106,7 @@ final class StringexpandHtmlajaxtoggleTest extends TestCase
     public function test_expand_textsAndAddress_reachTheHandlerAsWritten(string $value): void
     {
         $html = self::expand("$value 1", 'A', "$value 2", "/x.php?a=$value", '');
-        self::assertSame(['toggle_link_ID', "$value 1", 'toggle_1_ID', "$value 2", 'toggle_2_ID', "/x.php?a=$value"], self::jsStrings(self::handler($html)));
+        self::assertSame(['toggle_link_ID', "$value 1", 'toggle_1_ID', "$value 2", 'toggle_2_ID', '/x.php?a=' . self::meant($value)], self::jsStrings(self::handler($html)));
     }
 
     public function test_expand_sameCallTwice_ownElementIds(): void

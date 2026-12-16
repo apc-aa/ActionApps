@@ -143,7 +143,7 @@ final class StringexpandManagerTest extends TestCase
     {
         $html = self::expand('relation........', self::PARENT, (string) json_encode(['D' => 'x', 'Dconfirm' => $text]));
         self::assertSame(1, preg_match('/class="ico delete"\s+onclick="([^"]*)"/', $html, $m), $html);
-        self::assertSame($text, self::jsStrings(html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'))[0]);
+        self::assertSame(self::meant($text), self::jsStrings(html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'))[0]);
     }
 
     /** a value which is no field of the slice and no item id - the manager lists nothing, the new button gets them */

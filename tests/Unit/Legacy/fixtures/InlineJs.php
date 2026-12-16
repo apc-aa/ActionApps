@@ -24,6 +24,13 @@ trait InlineJs
         return array_map('stripcslashes', $m[1]);
     }
 
+    /** What a value means that is no HTML (an address, a selector, a plain text) and that the template wrote for
+     *  an attribute: its &amp; or &quot; are the characters, as the browser read them when the value was written raw. */
+    private static function meant(string $value): string
+    {
+        return htmlspecialchars_decode($value, ENT_QUOTES | ENT_HTML5);
+    }
+
     /** the random element id $prefix<id> replaced by $prefix . 'ID' everywhere */
     private static function fixedId(string $html, string $prefix): string
     {
