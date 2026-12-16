@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * {math} often gets a value a visitor sent, so no expression may stop the page - a bad one gives an error text,
- * which {math} then prints as 0.
+ * which {math} then prints as 0 - and only a calculation is ever run: numbers, operators, signs and groups.
  */
 final class StringexpandMathTest extends TestCase
 {
@@ -37,9 +37,33 @@ final class StringexpandMathTest extends TestCase
         yield 'letters'                => ['12 EUR', 'wrong characters'];
         yield 'two operators'          => ['5+*3', 'Math Parse Err: (5+*3)'];
         yield 'division by zero'       => ['1/0', 'Math Division by zero Err: (1/0)'];
-        yield 'lone E'                 => ['E', 'Math Err: (E)'];
-        yield 'E as a function'        => ['E(1)', 'Math Err: (E(1))'];
-        yield 'groups side by side'    => ['(1)(2)', 'Math Err: ((1)(2))'];
+        yield 'lone E'                 => ['E', 'Math Parse Err: (E)'];
+        yield 'E as a function'        => ['E(1)', 'Math Parse Err: (E(1))'];
+        yield 'groups side by side'    => ['(1)(2)', 'Math Parse Err: ((1)(2))'];
+        yield 'number before a group'  => ['2(3)', 'Math Parse Err: (2(3))'];
+        yield 'group before a number'  => ['(2)3', 'Math Parse Err: ((2)3)'];
+        yield 'dot between groups'     => ['(1).(2)', 'Math Parse Err: ((1).(2))'];
+        yield 'dot before a group'     => ['1.(2)', 'Math Parse Err: (1.(2))'];
+        yield 'two dots'               => ['1..2', 'Math Parse Err: (1..2)'];
+        yield 'two numbers with dots'  => ['1.2.3', 'Math Parse Err: (1.2.3)'];
+        yield 'exponent, then a dot'   => ['1E3.5', 'Math Parse Err: (1E3.5)'];
+        yield 'slash and star'         => ['5/*3', 'Math Parse Err: (5/*3)'];
+        yield 'two slashes'            => ['5//3', 'Math Parse Err: (5//3)'];
+        // what a calculation is made of stays as it was
+        yield 'sign after an operator' => ['5*-3', '-15'];
+        yield 'signs in a row'         => ['10-+3', '7'];
+        yield 'minus before a group'   => ['3-(-5)', '8'];
+        yield 'dot ends a number'      => ['5.-2', '3'];
+        yield 'dot starts a number'    => ['.5+.5', '1'];
+        yield 'exponent with a sign'   => ['1E+3-1E-1', '999.9'];
+        yield 'modulo and bit operators' => ['(7%4)|(6&3)^1', '3'];
+        yield 'logical and'            => ['5&&3', '1'];
+        yield 'logical or'             => ['0||3', '1'];
+        yield 'braces are parentheses' => ['{1+2}*3', '9'];
+        yield 'nested groups'          => [str_repeat('(', 40) . '1+1' . str_repeat(')', 40), '2'];
+        yield 'empty value between minuses' => ['10--3', '7'];
+        yield 'empty value between stars'   => ['5**3', '15'];
+        yield 'empty group'            => ['2+()', '2'];
     }
 
     #[DataProvider('expressions')]

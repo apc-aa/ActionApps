@@ -1931,6 +1931,11 @@ class AA_Stringexpand_Math extends AA_Stringexpand_Nevercachenotrim {
         return $ret;
     }
 
+    /** Only a calculation reaches eval(): numbers, the operators + - * / % & | ^ && || between them, signs
+     *  before a number or a group, groups in parentheses.
+     */
+    private const EXPRESSION = '~^(?<e>[+-]*+(?:(?<n>(?:\d++(?:\.\d*+)?+|\.\d++)(?:E[+-]?+\d++)?+)|\((?&e)\))(?:(?:&&|\|\||[-+*/%&|^])[+-]*+(?:(?&n)|\((?&e)\)))*+)$~';
+
     public static function calculate(string $exp): string
     {
         $replaces = 1;
@@ -1948,6 +1953,9 @@ class AA_Stringexpand_Math extends AA_Stringexpand_Nevercachenotrim {
         }
         // replace 00401 value with 401, since 00401 or 0401 is treated as octal value in PHP eval
         $exp = preg_replace('/(^|[^0-9.])0+([1-9]\d*)/', '$1$2', $exp);
+        if (preg_match(self::EXPRESSION, $exp) !== 1) {
+            return "Math Parse Err: $exp";
+        }
         try {
             // return \AA\Util\Matheval::eval($exp);   // it was attempt to remove eval for speedup and security, but it is was a bit slower (2x)
             $ret = @eval("return $exp;");
@@ -1956,7 +1964,7 @@ class AA_Stringexpand_Math extends AA_Stringexpand_Nevercachenotrim {
         } catch (DivisionByZeroError $e) {
             return "Math Division by zero Err: $exp";
         } catch (Error $e) {
-            // "E", "E(1)" or "(1)(2)" pass the character check but are no number - a visitor's value must not stop the page
+            // a safety net - whatever PHP still cannot calculate must not stop the page
             return "Math Err: $exp";
         }
 
