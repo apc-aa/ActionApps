@@ -10629,7 +10629,7 @@ class AA_Stringexpand_Header extends AA_Stringexpand_Nevercache {
      * @return string|void
      */
     function expand($header=null, $parameter=null): string {
-        $parameter = strlen($parameter) ? str_replace(["\r\n","\n", "\r"], ' ', $parameter) : '';       // remove line endings
+        $parameter = str_replace(["\r\n", "\n", "\r"], ' ', (string)$parameter);       // remove line endings
         switch ($header) {
             case '200':       AA::$headers['status']      = 'HTTP/1.1 200 OK';                       break;
             case '201':       AA::$headers['status']      = 'HTTP/1.1 201 Created';                  break;
