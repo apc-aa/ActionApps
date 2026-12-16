@@ -4672,12 +4672,13 @@ class AA_Stringexpand_Options extends AA_Stringexpand {
     {
         $ret      = '';
         $selected = json2arr((string)$selected);
-        if ($group[0] === '[') {
+        if (str_starts_with($group, '[')) {
             $constants = json2arr($group, true);
             foreach ($constants as $v) {
+                $khtml = '';
                 if (is_array($v)) {
                     $k     = $v[0];
-                    $khtml = "value=\"$k\"";
+                    $khtml = 'value="'.safe($k).'"';
                     $v     = $v[1];
                 } else {
                     $k     = $v;
