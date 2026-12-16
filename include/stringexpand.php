@@ -5731,9 +5731,11 @@ class AA_Stringexpand_Editable extends AA_Stringexpand_Nevercache {
                     if ((count($item->getValuesArray($field_id)) > 1) && !$item->isMultilingual($field_id)) {
                         return "<$tag>$source</$tag>";
                     }
-                    // a plain text value is edited and saved as plain text, as in the item editor: an empty one takes
-                    // the field's default, the rich text editor always makes HTML
-                    $html    = (($item->getValuesArray($field_id) ? $item->getFlag($field_id) : $field->getDefaultFormatterFlag()) & FLAG_HTML) || ($field->getWidget() instanceof AA\Widget\EdtWidget);
+                    // a field for plain text only is edited and saved as plain text; where the field allows HTML, a value
+                    // is HTML already or the rich text editor is its widget, the editor makes HTML as it always did
+                    $html    = $field->getProperty('html_show') || ($field->getDefaultFormatterFlag() & FLAG_HTML)
+                            || ($item->getValuesArray($field_id) && ($item->getFlag($field_id) & FLAG_HTML))
+                            || ($field->getWidget() instanceof AA\Widget\EdtWidget);
                     // do not change the string: contenteditable=true id=... we are using it in AA__SiteUpdateParts() (aajslib-jquery.php)
                     $ret     = "<$tag contenteditable=true id=\"". str_replace('.','_', "au-$iid-$field_id-$index")."\" $pholder data-aa-id=\"$iid\" data-aa-field=\"$field_id\" data-aa-index=\"$index\"" . ($html ? '' : ' data-aa-html="0"') . ">$source</$tag>";
 

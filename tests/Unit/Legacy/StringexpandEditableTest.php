@@ -69,6 +69,7 @@ namespace Tests\Unit\Legacy {
                 self::field('text...........1', 'edt'),
                 self::field('text...........2', 'txt', ['html_default' => 1]),
                 self::field('text...........3', 'txt'),
+                self::field('text...........4', 'txt', ['html_show' => 1]),
             ]));
             AA::$langnum = [0];   // a page without translations
         }
@@ -138,9 +139,9 @@ namespace Tests\Unit\Legacy {
         }
 
         /**
-         * a plain text value is marked - the browser then saves its text without the HTML flag; the kind
-         * follows the item editor: the stored value, the field's default for an empty one, HTML in the rich
-         * text editor always
+         * a value of a field for plain text only is marked - the browser then saves its text without the HTML
+         * flag; a field that allows HTML (by default or by choice), a value stored as HTML and the rich text
+         * editor keep the HTML editing
          * @return array<string, array{string, array<int, array{value: string, flag: int}>, bool}> field, stored values, is plain text
          */
         public static function valueKinds(): array
@@ -149,7 +150,10 @@ namespace Tests\Unit\Legacy {
                 'plain, rich text editor' => ['text...........1', [['value' => 'Hi', 'flag' => 0]], false],
                 'empty, HTML by default'  => ['text...........2', [], false],
                 'empty, plain by default' => ['text...........3', [], true],
-                'plain, HTML by default'  => ['text...........2', [['value' => 'Hi', 'flag' => 0]], true],
+                'plain, plain by default' => ['text...........3', [['value' => 'Hi', 'flag' => 0]], true],
+                'plain, HTML by default'  => ['text...........2', [['value' => 'Hi', 'flag' => 0]], false],
+                'plain, HTML by choice'   => ['text...........4', [['value' => 'Hi', 'flag' => 0]], false],
+                'empty, HTML by choice'   => ['text...........4', [], false],
                 'HTML, plain by default'  => ['text...........3', [['value' => '<b>Hi</b>', 'flag' => FLAG_HTML]], false],
                 'empty text, HTML'        => ['text...........3', [['value' => '', 'flag' => FLAG_HTML]], false],
             ];
