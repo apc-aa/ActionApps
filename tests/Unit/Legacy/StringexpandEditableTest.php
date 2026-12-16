@@ -155,6 +155,15 @@ namespace Tests\Unit\Legacy {
             ];
         }
 
+        /** the save button the page offers after a change carries the confirmation in the page's language */
+        public function test_expand_saveButton_carriesTranslatedConfirmation(): void
+        {
+            AA::Un('<main>{editable:{id..............}:headline........}</main>', '', self::item('headline........', 'Hi', false));
+            $foot = @AA::Stringexpander()->getRequireFoot();   // computeRequires() reads unset keys of its own arrays
+
+            self::assertStringContainsString('onclick="AA_SaveEditors(this.dataset.aaMsg);" data-aa-msg="Changes saved"', $foot);
+        }
+
         #[DataProvider('valueKinds')]
         public function test_expand_valueKind_plainTextMarked(string $field_id, array $rows, bool $plain): void
         {

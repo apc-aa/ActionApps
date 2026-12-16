@@ -374,8 +374,10 @@ function AA_SendWidgetLive(base_id, liveinput, fnc) {
     });
 }
 
-/** Saves every changed {editable} field of the page in one request (widgets/aa-editable.js). */
-function AA_SaveEditors() {
+/** Saves every changed {editable} field of the page in one request (widgets/aa-editable.js).
+ *  @param {string} [msg]  the confirmation, translated by the page
+ */
+function AA_SaveEditors(msg) {
     const params = new URLSearchParams({ inline: '1' });
     const saved  = [];
     AA_$$('[contenteditable][data-aa-field]').forEach((el) => {
@@ -390,12 +392,12 @@ function AA_SaveEditors() {
     });
     fetch(AA_GetConf('path') + 'filler.php', { method: 'POST', body: params, headers: { Accept: 'application/json' } })
         .then(response => response.json())
-        .then((data) => {
+        .then(() => {
             saved.forEach(editor => editor.markSaved());
             AA_Toolbar('');
             window.removeEventListener('beforeunload', AA_WindowUnloadQ);
-            const n = Object.keys(data).length;
-            AA_Message((n === 1) ? 'Zmeny ulozeny' : ('Ulozeno ' + n + ' zmen'));
+            // a page from before the translated text gives none, a click listener an event
+            AA_Message(((typeof msg === 'string') && msg) ? msg : 'Changes saved');
         });
 }
 

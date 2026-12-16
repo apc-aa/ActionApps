@@ -5742,7 +5742,7 @@ class AA_Stringexpand_Editable extends AA_Stringexpand_Nevercache {
                     // any change of an {editable} field offers the save button and guards leaving the page
                     $script2run = "document.addEventListener('aa-editable-change', function() {\n" .
                         "  window.addEventListener('beforeunload', AA_WindowUnloadQ);\n" .
-                        "  AA_Toolbar('<input type=\"button\" value=\"" . _m('save changes') . "\" onclick=\"AA_SaveEditors();\">');\n" .
+                        "  AA_Toolbar('<input type=\"button\" value=\"" . _m('save changes') . "\" onclick=\"AA_SaveEditors(this.dataset.aaMsg);\" data-aa-msg=\"" . escape4js(safe(_m('Changes saved'))) . "\">');\n" .
                         "});\n";
                     AA::Stringexpander()->addRequire($script2run, 'AA_Req_Run');
                 }
