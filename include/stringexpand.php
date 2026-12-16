@@ -5774,7 +5774,10 @@ class AA_Stringexpand_Newitem extends AA_Stringexpand_Nevercache {
         [$ok,$err] = $saver->run();
         $err && warn('Saver run err '. $err. ': '. $saver->report());
 
-        $item_inserted = $saver->changedIds()[0];
+        $item_inserted = $saver->changedIds()[0] ?? null;
+        if (!$item_inserted) {
+            return '';   // nothing made - copies of the related items would point to nothing
+        }
 
         // now solve copies
         foreach( $copies as [$sl,$fi] ) {
