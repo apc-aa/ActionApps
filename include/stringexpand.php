@@ -1278,6 +1278,7 @@ class AA_Stringexpand_Htmlajaxtogglecss extends AA_Stringexpand_Nevercache {
 
         $uniqid = gensalt(6); // gensalt is shorter than mt_rand(100000000,999999999);  // mt_rand is quicker than uniqid()
         $ret   = "<a class=\"togglelink\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"AA_HtmlAjaxToggleCss('toggle_link_$uniqid', '$text_1', '$text_2', '$hide_js', '$url_js', '$update_js');return false;\">{$switches[0]}</a>\n";
+        AA::Stringexpander()->addRequire('aa-jslib');  // for AA_HtmlAjaxToggleCss
         return $ret;
     }
 }
@@ -1506,7 +1507,8 @@ class AA_Stringexpand_Expandable extends AA_Stringexpand_Nevercachenotrim {
  *                           on demand (click on the link)
  *  @param $position       - position of the link - top|bottom (top is default)
  */
-class AA_Stringexpand_Htmlajaxtoggle extends AA_Stringexpand {
+class AA_Stringexpand_Htmlajaxtoggle extends AA_Stringexpand_Nevercache {
+    // Never cache this code, since we need unique divs with uniqid()
 
     /**
      * @param string $switch_state_1
@@ -1536,6 +1538,7 @@ class AA_Stringexpand_Htmlajaxtoggle extends AA_Stringexpand {
         $link   = "<a class=\"togglelink\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"AA_HtmlAjaxToggle('toggle_link_$uniqid', '$text_1', 'toggle_1_$uniqid', '$text_2', 'toggle_2_$uniqid', '$url_js');return false;\">{$switches[0]}</a>\n";
         $ret    = "<div class=\"toggleclass\" id=\"toggle_1_$uniqid\">$code_1</div>\n";
         $ret   .= "<div class=\"toggleclass\" id=\"toggle_2_$uniqid\" style=\"display:none;\"></div>\n";
+        AA::Stringexpander()->addRequire('aa-jslib');  // for AA_HtmlAjaxToggle
         return (trim($position)==='bottom') ?  $ret. $link : $link. $ret;
     }
 }

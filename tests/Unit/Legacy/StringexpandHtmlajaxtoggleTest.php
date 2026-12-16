@@ -108,4 +108,18 @@ final class StringexpandHtmlajaxtoggleTest extends TestCase
         $html = self::expand("$value 1", 'A', "$value 2", "/x.php?a=$value", '');
         self::assertSame(['toggle_link_ID', "$value 1", 'toggle_1_ID', "$value 2", 'toggle_2_ID', "/x.php?a=$value"], self::jsStrings(self::handler($html)));
     }
+
+    public function test_expand_sameCallTwice_ownElementIds(): void
+    {
+        $args = ['more', 'Summary', 'less', '/en/detail.html', ''];
+        self::assertSame(1, preg_match('/id="toggle_link_(\w+)"/', \StrExp('htmlajaxtoggle', $args), $first));
+        self::assertSame(1, preg_match('/id="toggle_link_(\w+)"/', \StrExp('htmlajaxtoggle', $args), $second));
+        self::assertNotSame($first[1], $second[1]);
+    }
+
+    public function test_expand_requiresAaJslib(): void
+    {
+        self::expand('more', 'Summary', 'less', '/en/detail.html', '');
+        self::assertStringContainsString('javascript/aajslib-jquery.min.js', @AA::Stringexpander()->getRequireHead());   // computeRequires() reads unset keys of its own arrays
+    }
 }

@@ -108,4 +108,10 @@ final class StringexpandHtmlajaxtogglecssTest extends TestCase
         $html = self::expand("$value 1", "$value 2", "$value h", "/x.php?a=$value", "$value u");
         self::assertSame(['toggle_link_ID', "$value 1", "$value 2", "$value h", "/x.php?a=$value", "$value u"], self::jsStrings(self::handler($html)));
     }
+
+    public function test_expand_requiresAaJslib(): void
+    {
+        self::expand('more', 'less', 'tr.row5', '/aaa/view.php?vid=33');
+        self::assertStringContainsString('javascript/aajslib-jquery.min.js', @AA::Stringexpander()->getRequireHead());   // computeRequires() reads unset keys of its own arrays
+    }
 }
