@@ -12070,11 +12070,14 @@ class AA_Stringexpand_Manager extends AA_Stringexpand_Nevercache {
             // load all mentioned items in one step
             AA_Items::preload($zids);
 
+            // JS strings - in onclick escaped for HTML too, as the browser decodes the attribute first
+            [$field_js, $item_js] = [escape4js((string)$field), escape4js((string)$item_id)];
+
             $code_actions  = $mode_arr['E'] ? ('<article><i class="ico edit" onclick="AA_SiteEdit(\'{id..............}\',\''.$cmdvar.'\');">' . $mode_arr['E'] . '</i></article>') : '';
             $code_actions .= $mode_arr['X'] ? ('<article><i class="ico edit" onclick="window.location=\'{go:xqs='.$cmdvar.'={id..............}}\';">' . $mode_arr['X'] . '</i></article>') : '';
             $code_actions .= $mode_arr['S'] ? ('<article><i class="ico setting" onclick="AA_ToolboxEdit(\'{id..............}\');">' . $mode_arr['S'] . '</i></article>') : '';
-            $code_actions .= $mode_arr['D'] ? ('<article><i class="ico delete"  onclick="if (confirm(\'' . $mode_arr['Dconfirm'] . '\')) { document.querySelector(\'article[data-aa-part=&quot;' . $hash . '&quot;]\').classList.add(\'aa-updating\');  AA_SiteUpdate(\'{id..............}\',\'status_code.....\',3);}">' . $mode_arr['D'] . '</i></article>') : '';
-            $footer  = $mode_arr['N'] ? ('<article><i class="ico new" onclick="document.querySelector(\'article[data-aa-part=&quot;' . $hash . '&quot;]\').classList.add(\'aa-updating\'); AA_SiteNewitem(\'' . $slices_arr[0] . '\',\'\',\'' . $field . '\',\'' . $item_id . '\');">' . $mode_arr['N'] . '</i></article>') : '';
+            $code_actions .= $mode_arr['D'] ? ('<article><i class="ico delete"  onclick="if (confirm(\'' . safe(escape4js((string)$mode_arr['Dconfirm'])) . '\')) { document.querySelector(\'article[data-aa-part=&quot;' . $hash . '&quot;]\').classList.add(\'aa-updating\');  AA_SiteUpdate(\'{id..............}\',\'status_code.....\',3);}">' . $mode_arr['D'] . '</i></article>') : '';
+            $footer  = $mode_arr['N'] ? ('<article><i class="ico new" onclick="document.querySelector(\'article[data-aa-part=&quot;' . $hash . '&quot;]\').classList.add(\'aa-updating\'); AA_SiteNewitem(\'' . $slices_arr[0] . '\',\'\',\'' . safe($field_js) . '\',\'' . safe($item_js) . '\');">' . $mode_arr['N'] . '</i></article>') : '';
 
             $code_delim = '_AA_C_DeLiM_'.gensalt(6);
 
@@ -12117,7 +12120,7 @@ class AA_Stringexpand_Manager extends AA_Stringexpand_Nevercache {
                     EOT;
                 AA::Stringexpander()->addRequire($script2run, 'AA_Req_Run');
 
-                $dz_setup_code = "Dropzone.options.fileup$hash = { paramName: '$input_name' }; AA_UploadInit('fileup$hash','$field','$item_id');";
+                $dz_setup_code = "Dropzone.options.fileup$hash = { paramName: '$input_name' }; AA_UploadInit('fileup$hash','$field_js','$item_js');";
                 if (!IsAjaxCall()) {
                     $dz_setup_code = "document.addEventListener('DOMContentLoaded', function() { $dz_setup_code });";
                 }
