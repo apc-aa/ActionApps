@@ -9848,7 +9848,7 @@ class AA_Stringexpand_Filelink extends AA_Stringexpand {
         $fileinfo     = $fileinfo ? " [$fileinfo]" : '';
         $fielinfo_htm = $fileinfo ? "&nbsp;<span class=\"fileinfo\">". str_replace(' ','&nbsp;', $fileinfo).'</span>' : '';
 
-        return "$text_before<a href=\"$url\" title=\"$filename$fileinfo\">$filename</a>$fielinfo_htm";
+        return "$text_before<a href=\"".safe($url)."\" title=\"".safe("$filename$fileinfo")."\">$filename</a>$fielinfo_htm";
     }
 }
 
