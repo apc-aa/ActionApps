@@ -1030,7 +1030,9 @@ class AA_Stringexpand_Protectmail extends AA_Stringexpand_Nevercache {
         $linktext    = ($text=='') ? "'".escape4js(safe($user))."'+'@'+'".escape4js(safe($domain))."'" : "'".escape4js($text)."'";
         $ret = "<a href=\"\" id=\"$ahrefid\"></a><!--AA script generated, AA script removed-->";
         // we delete the script because when the content is redisplayed again (by {htmlajaxtoggle} for example, the script is executed again, which leads to wrong content)
-        $ret .= "<script>var el=document.getElementById('$ahrefid');el.setAttribute('href','mai'+'lto:'+$mailprotect);el.insertAdjacentHTML('afterbegin',$linktext);document.currentScript?.parentNode?.removeChild(document.currentScript);</script>";
+        // A cached parent may print this markup twice (one id, two links), so the script fills the link right before it; the id
+        // finds it when the script runs by eval() (no currentScript). A filled link is left alone - never the address twice.
+        $ret .= "<script>var el=document.currentScript?.previousElementSibling;if(el?.id!=='$ahrefid'){el=document.getElementById('$ahrefid');}if(el&&!el.hasChildNodes()){el.setAttribute('href','mai'+'lto:'+$mailprotect);el.insertAdjacentHTML('afterbegin',$linktext);}document.currentScript?.parentNode?.removeChild(document.currentScript);</script>";
         return $ret;
     }
     // another option - no need the ID

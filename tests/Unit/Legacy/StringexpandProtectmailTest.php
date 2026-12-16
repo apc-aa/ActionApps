@@ -76,6 +76,39 @@ namespace Tests\Unit\Legacy {
             self::assertStringContainsString("insertAdjacentHTML('afterbegin','\\x3Cb>Write us\\x3C/b>')", self::expand('info@ecn.cz', '<b>Write us</b>'));
         }
 
+        // without JavaScript the page keeps an empty link, the script right after it fills it
+        public function test_expand_markup_isAnEmptyLinkAndItsScript(): void
+        {
+            self::assertMatchesRegularExpression('~^<a href="" id="aapm[a-zA-Z0-9]{10}"></a><!--AA script generated, AA script removed--><script>[^<]*</script>$~', self::expand('info@ecn.cz'));
+        }
+
+        public function test_expand_noAddress_givesTheText(): void
+        {
+            self::assertSame('Write us', self::expand('', 'Write us'));
+        }
+
+        // a script run by eval() (content loaded later) has no currentScript - it finds its link by the id
+        public function test_expand_script_findsTheLinkByItsIdAsWell(): void
+        {
+            $out = self::expand('info@ecn.cz');
+            preg_match('~id="(aapm[a-zA-Z0-9]{10})"~', $out, $m);
+            self::assertStringContainsString("document.getElementById('$m[1]')", $out);
+        }
+
+        // a cached parent may print the same markup twice - one id, two links: each script fills the link just before it
+        public function test_expand_script_takesTheLinkBeforeIt(): void
+        {
+            $out = self::expand('info@ecn.cz');
+            preg_match('~id="(aapm[a-zA-Z0-9]{10})"~', $out, $m);
+            self::assertStringContainsString("var el=document.currentScript?.previousElementSibling;if(el?.id!=='$m[1]'){el=document.getElementById('$m[1]');}", $out);
+        }
+
+        // the same script run again, or a second script that found the first link by the id, must not add the address twice
+        public function test_expand_script_leavesAFilledLinkAlone(): void
+        {
+            self::assertStringContainsString('if(el&&!el.hasChildNodes()){el.setAttribute(', self::expand('info@ecn.cz'));
+        }
+
         private static function expand(string $email, string $text = ''): string
         {
             $cls = self::CLS;
