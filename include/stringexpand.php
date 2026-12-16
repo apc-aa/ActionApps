@@ -8818,7 +8818,13 @@ class AA_Stringexpand_Replace extends AA_Stringexpand_Nevercache {
     {
         //$search  = json2arr($search,true);
         //$replace = json2arr($replace,true);
-        return preg_replace('`'.str_replace('`','\`',$search).'`', $replace, $text);
+        $ret = preg_replace('`'.str_replace('`','\`',$search).'`', $replace, $text);
+        if ($ret === null) {
+            // a pattern PCRE cannot compile (a typo in the template) - the text stays as it is
+            warn('Wrong regular expression: ' . safe($search) . ' - ' . preg_last_error_msg());
+            return $text;
+        }
+        return $ret;
     }
 }
 
