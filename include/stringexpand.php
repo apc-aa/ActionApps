@@ -3855,10 +3855,11 @@ class AA_Stringexpand_Aggregate extends AA_Stringexpand {
                 $ret = array_sum(array_map('PhpFloat', $results));
                 break;
             case 'max':
-                $ret = max(array_map('PhpFloat', $results));
+                // no item - no maximum, as avg gives no average (max([]) is an error)
+                $ret = $results ? max(array_map('PhpFloat', $results)) : '';
                 break;
             case 'min':
-                $ret = min(array_map('PhpFloat', $results));
+                $ret = $results ? min(array_map('PhpFloat', $results)) : '';
                 break;
             case 'avg':
                 array_walk($results, static fn($a) => (float)PhpFloat($a));
