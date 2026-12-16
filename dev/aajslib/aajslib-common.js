@@ -353,9 +353,11 @@ function AA_SaveEditors(msg) {
             return;
         }
         const field = `aa[u${el.dataset.aaId}][${el.dataset.aaField}]`;
-        params.append(`${field}[${el.dataset.aaIndex ?? 0}]`, el.aaEditor.getContent());
-        // the editor of a plain-text field gives its text, any other HTML
-        params.append(`${field}[flag]`, (el.dataset.aaHtml === '0') ? '0' : '1');
+        // a plain-text field goes as text without the HTML flag - if its editor gives the text (an older
+        // aa-editable.js does not), anything else as HTML: the value and its flag always match
+        const text = (el.dataset.aaHtml === '0') && (typeof el.aaEditor.getText === 'function');
+        params.append(`${field}[${el.dataset.aaIndex ?? 0}]`, text ? el.aaEditor.getText() : el.aaEditor.getContent());
+        params.append(`${field}[flag]`, text ? '0' : '1');
         saved.push(el.aaEditor);
     });
     fetch(AA_GetConf('path') + 'filler.php', { method: 'POST', body: params, headers: { Accept: 'application/json' } })

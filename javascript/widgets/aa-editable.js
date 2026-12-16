@@ -64,10 +64,11 @@ function plainText(el) {
 
 function plainEditor(el, saved = el.innerHTML) {
     el.addEventListener('input', () => changed(el));
-    const plain = (el.dataset.aaHtml === '0');
     return {
         isDirty: () => el.innerHTML !== saved,
-        getContent: () => (plain ? plainText(el) : el.innerHTML),
+        getContent: () => el.innerHTML,
+        // for a field with data-aa-html="0" - AA_SaveEditors() sends it without the HTML flag
+        getText: () => plainText(el),
         markSaved: () => { saved = el.innerHTML; },
     };
 }
