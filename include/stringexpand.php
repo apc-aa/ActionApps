@@ -247,7 +247,7 @@ class AA_Stringexpand_Jsonasoc extends AA_Stringexpand_Nevercachenotrim {
             $arr[$field_id] = $arg_list[$i+1];
             $i += 2;
         }
-        return json_encode($arr);
+        return json_encode($arr, JSON_HEX_TAG);   // the object is often written into a script block of the page
     }
 }
 
@@ -1878,7 +1878,8 @@ class AA_Stringexpand_Cookie extends AA_Stringexpand_Nevercache {
             return is_string($value) ? $value : '';   // a cookie named "name[key]" comes as an array - no text to print
         }
         AA::Pagecache()->switchCacheNostore();   // the whole jar - session id included - is no page for others
-        return json_encode(PageCache::cookies());
+        // the JSON goes into a script block or an attribute of the page
+        return json_encode(PageCache::cookies(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     }
 }
 
@@ -2762,7 +2763,7 @@ class AA_Stringexpand_Jsonstring extends AA_Stringexpand_Nevercache {
      */
     function expand($string=''): string
     {
-        $flags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;    // RFC allows utf and slashes and parsers do as well
+        $flags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;    // RFC allows utf and slashes and parsers do as well; HEX_TAG: the text is often written into a script block
         if (AA::$encoding && (AA::$encoding !== 'utf-8')) {
             return json_encode(ConvertEncoding($string, AA::$encoding), $flags);
         }

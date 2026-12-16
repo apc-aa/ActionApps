@@ -27,6 +27,9 @@ final class StringexpandCookieTest extends TestCase
         } finally {
             restore_error_handler();
         }
+        if (!defined('CACHE_TTL')) {
+            define('CACHE_TTL', 600);   // AA::Pagecache() - the list of all cookies switches its storing off
+        }
     }
 
     protected function setUp(): void
@@ -51,6 +54,21 @@ final class StringexpandCookieTest extends TestCase
     {
         $_COOKIE['auth_email'] = ['x' => '1'];
         self::assertSame('', self::expand('auth_email'));
+    }
+
+    public function test_expand_noName_givesAllCookiesAsJson(): void
+    {
+        $_COOKIE = ['lang' => 'cz', 'seen' => '1'];
+        self::assertSame(['lang' => 'cz', 'seen' => '1'], json_decode(self::expand(''), true));
+    }
+
+    // the JSON is mostly written into the page: markup of a value comes out escaped
+    public function test_expand_noName_markupOfAValueIsEscaped(): void
+    {
+        $_COOKIE = ['x' => '</script><b title="a\'b">&amp;'];
+        $json    = self::expand('');
+        self::assertSame('{"x":"\u003C\/script\u003E\u003Cb title=\u0022a\u0027b\u0022\u003E\u0026amp;"}', $json);
+        self::assertSame($_COOKIE, json_decode($json, true));
     }
 
     private static function expand(string $name): string
