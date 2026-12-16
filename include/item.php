@@ -2036,7 +2036,7 @@ class AA_Items
     }
 
     /** @param zids $zids
-     * @return AA_Item[] - array(long_id -> AA_Item)
+     * @return AA_Item[] - array(long_id -> AA_Item); an id with no item (deleted) is skipped
      */
     public static function & getItems($zids, $crypted_additional_slice_pwd = null): array
     {
@@ -2046,8 +2046,10 @@ class AA_Items
         // all is cached, we get all the items in RIGHT ORDER
         $ret = [];
         for ($i = 0, $ino = $zids->count(); $i < $ino; ++$i) {
-            $item = $items->_getFromCache($zids->zid($i));
-            $ret[$item->getItemId()] = $item;       // long item id
+            // relation fields keep the ids of deleted items
+            if ($item = $items->_getFromCache($zids->zid($i))) {
+                $ret[$item->getItemId()] = $item;       // long item id
+            }
         }
         return $ret;
     }
