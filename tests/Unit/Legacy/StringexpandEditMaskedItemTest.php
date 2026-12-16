@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * {edit}, {editfull} and {live} of an item given by its id: an item of a slice whose reading password the
+ * {edit}, {editfull}, {live} and {editable} of an item given by its id: an item of a slice whose reading password the
  * request does not know is read with an error text in place of every value. A control made of it would
  * save that text over the real value, so no control is made.
  */
@@ -31,6 +31,7 @@ namespace Tests\Unit\Legacy {
     use AA_Credentials;
     use AA_Slice;
     use AA_Stringexpand_Edit;
+    use AA_Stringexpand_Editable;
     use AA_Stringexpand_Live;
     use Closure;
     use PHPUnit\Framework\TestCase;
@@ -69,6 +70,7 @@ namespace Tests\Unit\Legacy {
         {
             RecordingDb::reset();
             $GLOBALS['spareDBs'] = [];
+            \AA_Items::singleton()->doInvalidate();   // {editable} reads the item through the items of the request
             foreach (self::$slices as $slice) {
                 $slice::forget($slice->getId());
             }
@@ -84,6 +86,7 @@ namespace Tests\Unit\Legacy {
 
             self::assertSame('', (new AA_Stringexpand_Edit([]))->expand(self::ITEM, 'headline........'));
             self::assertSame('', (new AA_Stringexpand_Live([]))->expand(self::ITEM, 'headline........'));
+            self::assertSame('', (new AA_Stringexpand_Editable([]))->expand(self::ITEM, 'headline........'));
             self::assertSame([], self::$fields_asked, 'the item holds error texts - nothing to edit');
         }
 
@@ -93,8 +96,9 @@ namespace Tests\Unit\Legacy {
             AA_Credentials::singleton()->loadFromSlice(self::CLOSED);
 
             (new AA_Stringexpand_Edit([]))->expand(self::ITEM, 'headline........');
+            (new AA_Stringexpand_Editable([]))->expand(self::ITEM, 'headline........');
 
-            self::assertSame(['headline........'], self::$fields_asked);
+            self::assertSame(['headline........', 'headline........'], self::$fields_asked);
         }
 
         public function test_edit_sliceWithoutPassword_controlIsMade(): void
@@ -102,8 +106,9 @@ namespace Tests\Unit\Legacy {
             self::$slice_of_item = self::OPEN;
 
             (new AA_Stringexpand_Edit([]))->expand(self::ITEM, 'headline........');
+            (new AA_Stringexpand_Editable([]))->expand(self::ITEM, 'headline........');
 
-            self::assertSame(['headline........'], self::$fields_asked);
+            self::assertSame(['headline........', 'headline........'], self::$fields_asked);
         }
 
         /** the stored item and its one content row */

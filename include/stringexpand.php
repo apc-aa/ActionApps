@@ -5717,6 +5717,12 @@ class AA_Stringexpand_Editable extends AA_Stringexpand_Nevercache {
             if (!empty($item)) {
                 $slice = AA_Slice::getModule($item->getSliceId());
 
+                // an item read without the reading password of its slice holds an error text in place
+                // of every value - the editor would save that text over the real one
+                if ($item_id && !AA_Credentials::singleton()->checkSlice($item->getSliceId())) {
+                    return '';
+                }
+
                 //mgettext_bind($slice->getLang(), 'output'); // Use right language (from slice settings) - languages are used for button texts, ...
 
                 if ($field = $slice->getField($field_id)) {
