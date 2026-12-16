@@ -4726,7 +4726,7 @@ class AA_Stringexpand_Options extends AA_Stringexpand {
  */
 class AA_Stringexpand_Sequence extends AA_Stringexpand_Nevercache {
 
-    /** a longer range gives no value - no list needs more, and one from a request must not exhaust the server */
+    /** a longer range gives no value - no list needs more */
     const MAX_VALUES = 100000;
 
     /** expand function
@@ -8972,7 +8972,7 @@ class AA_Stringexpand_Base64 extends AA_Stringexpand_Nevercachenotrim {
 /** AA counterpart of PHP str_repeat() - a result longer than 1 MB gives an empty text */
 class AA_Stringexpand_Str_repeat extends AA_Stringexpand_Nevercachenotrim {
 
-    /** no page needs more; a count from a request must not exhaust the memory */
+    /** a longer result gives no text - no page needs more */
     const MAX_LENGTH = 1048576;
 
     /** @param string $string  */
@@ -10473,12 +10473,11 @@ class AA_Stringexpand_Redirect extends AA_Stringexpand {
         return '';
     }
 
-    /** The redirect status asked for, else 301 Moved Permanently - header() ends the page for a text,
-     *  and another status (200, 404) sends no browser anywhere.
-     */
+    /** The status asked for, else 301 Moved Permanently - header() ends the page for a text */
     public static function statusCode($code): int
     {
-        return in_array((int)$code, [301, 302, 303, 307, 308], true) ? (int)$code : 301;
+        $code = (int)$code;
+        return (($code >= 100) && ($code <= 599)) ? $code : 301;
     }
 }
 

@@ -9,9 +9,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * {redirect:url:code} sends the code to header(), which stops the page for a text, and a code that is
- * no redirect leaves the visitor on a blank page. Only expand()'s status is tested - expand() itself
- * ends the request (go_url() exits).
+ * {redirect:url:code} sends the code to header(), which stops the page for a text. Only expand()'s
+ * status is tested - expand() itself ends the request (go_url() exits).
  */
 final class StringexpandRedirectTest extends TestCase
 {
@@ -38,12 +37,13 @@ final class StringexpandRedirectTest extends TestCase
         yield 'temporary' => ['307', 307];
         yield 'permanent' => ['308', 308];
         yield 'text'      => ['abc', 301];
-        yield 'ok'        => ['200', 301];
-        yield 'not found' => ['404', 301];
+        yield 'no status' => ['7', 301];
+        // any status goes out as written
+        yield 'gone'      => ['410', 410];
     }
 
     #[DataProvider('codes')]
-    public function test_statusCode_isARedirect(string $code, int $status): void
+    public function test_statusCode_isAStatus(string $code, int $status): void
     {
         self::assertSame($status, AA_Stringexpand_Redirect::statusCode($code));
     }
