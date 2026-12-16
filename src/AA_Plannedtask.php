@@ -290,9 +290,15 @@ class AA_Plannedtask extends AA_Object implements LaterInterface, AA\Util\NamedI
         $outer         = self::$running;
         $outer_slice   = AA::$slice_id;
         $outer_event   = AA::Contentcache()->get('define:aa_event_for');   // false = not defined
+        class_exists('AA_Perm');          // include/perm_core.php sets AA::$perm at file scope - loaded on demand
+        $perm          = AA::$perm;
+        $outer_mode    = $perm->getPermMode();
         self::$running = $this;
         $result = 'error';
         try {
+            // a task that an event runs at once is inside a page request, not in the queue - it may edit
+            // a slice set to "Only by Planned tasks" (ANONYMOUS_EDIT_CRON) all the same
+            $perm->setPermMode('cron');
             $ret = $this->aa_name;
             AA::$slice_id = $this->getOwnerId();
             if (is_long_id($this->item_id)) {
@@ -309,6 +315,7 @@ class AA_Plannedtask extends AA_Object implements LaterInterface, AA\Util\NamedI
                 $result = self::resultCode($output);
             }
         } finally {
+            $perm->setPermMode($outer_mode);
             self::$running = $outer;
             AA::$slice_id  = $outer_slice;
             // also when the task template itself defined it

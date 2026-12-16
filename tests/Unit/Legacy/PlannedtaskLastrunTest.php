@@ -53,6 +53,8 @@ namespace Tests\Unit\Legacy {
         {
             RecordingDb::reset();
             $GLOBALS['spareDBs'] = [new RecordingDb()];
+            class_exists('AA_Perm');                               // include/perm_core.php sets AA::$perm ...
+            AA::$perm ??= new \AA_Perm([PERM_LIB, 'Reader']);       // ... once; a test before may have put back the null it found
             AA::$module_id = self::MODULE;
             FakeStore::install([self::TASK => [self::MODULE, AA_Plannedtask::class]]);
         }
