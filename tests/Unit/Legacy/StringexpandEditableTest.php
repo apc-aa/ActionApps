@@ -66,6 +66,9 @@ namespace Tests\Unit\Legacy {
                 self::field('full_text.......', 'txt:16'),
                 self::field('headline........', 'fld'),
                 self::field('abstract........', 'fld', ['multiple' => 2]),
+                self::field('text...........1', 'edt'),
+                self::field('text...........2', 'txt', ['html_default' => 1]),
+                self::field('text...........3', 'txt'),
             ]));
             AA::$langnum = [0];   // a page without translations
         }
@@ -78,9 +81,11 @@ namespace Tests\Unit\Legacy {
         {
             $id = self::ITEM;
             return [
-                'HTML in a block'     => ['full_text.......', '<p>Hi & bye</p>', true, '', "<div contenteditable=true id=\"au-$id-full_text_______-0\"  data-aa-id=\"$id\" data-aa-field=\"full_text.......\" data-aa-index=\"0\"><p>Hi & bye</p></div>"],
-                'plain text, inline'  => ['headline........', 'Hi & bye', false, '', "<span contenteditable=true id=\"au-$id-headline________-0\"  data-aa-id=\"$id\" data-aa-field=\"headline........\" data-aa-index=\"0\">Hi &amp; bye</span>"],
-                'with a placeholder'  => ['headline........', 'Hi', false, 'Your <name>', "<span contenteditable=true id=\"au-$id-headline________-0\" placeholder=\"Your &lt;name&gt;\" data-aa-id=\"$id\" data-aa-field=\"headline........\" data-aa-index=\"0\">Hi</span>"],
+                'HTML in a block'       => ['full_text.......', '<p>Hi & bye</p>', true, '', "<div contenteditable=true id=\"au-$id-full_text_______-0\"  data-aa-id=\"$id\" data-aa-field=\"full_text.......\" data-aa-index=\"0\"><p>Hi & bye</p></div>"],
+                'plain text, inline'    => ['headline........', 'Hi & bye', false, '', "<span contenteditable=true id=\"au-$id-headline________-0\"  data-aa-id=\"$id\" data-aa-field=\"headline........\" data-aa-index=\"0\" data-aa-html=\"0\">Hi &amp; bye</span>"],
+                'with a placeholder'    => ['headline........', 'Hi', false, 'Your <name>', "<span contenteditable=true id=\"au-$id-headline________-0\" placeholder=\"Your &lt;name&gt;\" data-aa-id=\"$id\" data-aa-field=\"headline........\" data-aa-index=\"0\" data-aa-html=\"0\">Hi</span>"],
+                'plain text in a block' => ['full_text.......', "Hi\nbye", false, '', "<div contenteditable=true id=\"au-$id-full_text_______-0\"  data-aa-id=\"$id\" data-aa-field=\"full_text.......\" data-aa-index=\"0\" data-aa-html=\"0\">Hi<br />\nbye</div>"],
+                'HTML inline'           => ['headline........', 'Hi <b>bye</b>', true, '', "<span contenteditable=true id=\"au-$id-headline________-0\"  data-aa-id=\"$id\" data-aa-field=\"headline........\" data-aa-index=\"0\">Hi <b>bye</b></span>"],
             ];
         }
 
@@ -129,7 +134,34 @@ namespace Tests\Unit\Legacy {
             }
 
             $id = self::ITEM;
-            self::assertSame("<main><span contenteditable=true id=\"au-$id-abstract________-$cz\" placeholder=\"[cz]\" data-aa-id=\"$id\" data-aa-field=\"abstract........\" data-aa-index=\"$cz\">Česky</span></main>", $page);
+            self::assertSame("<main><span contenteditable=true id=\"au-$id-abstract________-$cz\" placeholder=\"[cz]\" data-aa-id=\"$id\" data-aa-field=\"abstract........\" data-aa-index=\"$cz\" data-aa-html=\"0\">Česky</span></main>", $page);
+        }
+
+        /**
+         * a plain text value is marked - the browser then saves its text without the HTML flag; the kind
+         * follows the item editor: the stored value, the field's default for an empty one, HTML in the rich
+         * text editor always
+         * @return array<string, array{string, array<int, array{value: string, flag: int}>, bool}> field, stored values, is plain text
+         */
+        public static function valueKinds(): array
+        {
+            return [
+                'plain, rich text editor' => ['text...........1', [['value' => 'Hi', 'flag' => 0]], false],
+                'empty, HTML by default'  => ['text...........2', [], false],
+                'empty, plain by default' => ['text...........3', [], true],
+                'plain, HTML by default'  => ['text...........2', [['value' => 'Hi', 'flag' => 0]], true],
+                'HTML, plain by default'  => ['text...........3', [['value' => '<b>Hi</b>', 'flag' => FLAG_HTML]], false],
+                'empty text, HTML'        => ['text...........3', [['value' => '', 'flag' => FLAG_HTML]], false],
+            ];
+        }
+
+        #[DataProvider('valueKinds')]
+        public function test_expand_valueKind_plainTextMarked(string $field_id, array $rows, bool $plain): void
+        {
+            $page = AA::Un('<main>{editable:{id..............}:' . $field_id . '}</main>', '', self::itemWithRows($field_id, $rows));
+
+            self::assertStringStartsWith('<main><div contenteditable=true ', $page);
+            self::assertSame($plain, str_contains($page, ' data-aa-html="0"'));
         }
 
         /**
@@ -234,7 +266,7 @@ namespace Tests\Unit\Legacy {
             return self::itemWithRows($field_id, [['value' => $source, 'flag' => $html ? FLAG_HTML : 0]]);
         }
 
-        /** @param array<int, array{value: string, flag: int}> $rows the stored values of the field by their index */
+        /** @param array<int, array{value: string, flag: int}> $rows the stored values of the field by their index, [] none (a field missing in the item makes f_h() warn) */
         private static function itemWithRows(string $field_id, array $rows): AA_Item
         {
             $aliases = (new AA_Aliases())

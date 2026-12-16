@@ -352,7 +352,8 @@ function AA_SaveEditors() {
         }
         const field = `aa[u${el.dataset.aaId}][${el.dataset.aaField}]`;
         params.append(`${field}[${el.dataset.aaIndex ?? 0}]`, el.aaEditor.getContent());
-        params.append(`${field}[flag]`, '1');
+        // the editor of a plain-text field gives its text, any other HTML
+        params.append(`${field}[flag]`, (el.dataset.aaHtml === '0') ? '0' : '1');
         saved.push(el.aaEditor);
     });
     fetch(AA_GetConf('path') + 'filler.php', { method: 'POST', body: params, headers: { Accept: 'application/json' } })
