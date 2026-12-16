@@ -151,8 +151,13 @@ if (ini_get('pcre.jit') == 1) {
  * @return array|mixed
  */
 function json2arr($string, $do_not_filter=false) {
-    $values = $string[0] !== '[' ? [$string] : aa_json_decode($string);
-    return $do_not_filter ? $values : array_filter($values, 'strlen');  // strlen in order we do not remove "0"
+    $string = (string)$string;
+    $values = str_starts_with($string, '[') ? aa_json_decode($string) : [$string];
+    if (!$values && !preg_match('/^\[\s*]$/', $string)) {
+        $values = [$string];    // starts with "[", but it is no JSON
+    }
+    // strlen in order we do not remove "0"; a nested list or object (the text often comes from the request) is no value
+    return $do_not_filter ? $values : array_filter($values, static fn($v) => is_scalar($v) && strlen((string)$v));
 }
 
 /** creates array form JSON array or returns single value array if not valid json
@@ -8751,7 +8756,7 @@ class AA_Stringexpand_Str_replace extends AA_Stringexpand_Nevercachenotrim {
     function expand($search='', $replace='', $text=''): string
     {
         $search  = json2arr($search,true);
-        $replace =  ($replace[0] === '[') ? json2arr($replace,true) : $replace; // the replacement could be string (which then replaces all the occurrences of $searches)
+        $replace =  str_starts_with($replace, '[') ? json2arr($replace,true) : $replace; // the replacement could be string (which then replaces all the occurrences of $searches)
         return str_replace($search, $replace, $text);
     }
 }
