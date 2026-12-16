@@ -10465,9 +10465,17 @@ class AA_Stringexpand_Redirect extends AA_Stringexpand {
      */
     function expand($url='', $code=''): string {
         if (!empty($url)) {
-            go_url($url, '', false, $code ?: 301);  // 301 Moved Permanently
+            go_url($url, '', false, self::statusCode($code));
         }
         return '';
+    }
+
+    /** The redirect status asked for, else 301 Moved Permanently - header() ends the page for a text,
+     *  and another status (200, 404) sends no browser anywhere.
+     */
+    public static function statusCode($code): int
+    {
+        return in_array((int)$code, [301, 302, 303, 307, 308], true) ? (int)$code : 301;
     }
 }
 
