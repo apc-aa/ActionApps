@@ -1383,7 +1383,8 @@ class AA_Stringexpand_Shorten extends AA_Stringexpand_Nevercachenotrim {
         if (strlen($text) <= $length) {
             return $text;
         }
-        if (strlen($strip_text = trim(strip_tags( $text ))) <= $length) {
+        // in characters of the page charset, as aa_substr() cuts - a text with accents that fits stays whole
+        if (mb_strlen($strip_text = trim(strip_tags( $text ))) <= $length) {
             return $strip_text;
         }
         if ($mode==='') {
