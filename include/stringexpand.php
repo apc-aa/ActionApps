@@ -10562,7 +10562,8 @@ class AA_Stringexpand_History extends AA_Stringexpand {
  * {header:404}
  * {header:{ifset:{xid}::404}}   - good example - never use something like {ifset:{xid}::{header:404}}!!!
  */
-class AA_Stringexpand_Header extends AA_Stringexpand {
+class AA_Stringexpand_Header extends AA_Stringexpand_Nevercache {
+    // never cached - a call repeated in the page must set its header again (404, 200, 404 ends with 404)
     /**
      * @param null $header
      * @param null $parameter
