@@ -11,6 +11,9 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+// tests/ has no autoloader; phpunit.xml names this class as an extension
+require_once __DIR__ . '/RunGuard.php';
+
 // Load legacy global id/SQL helpers from include/zids.php (is_long_id, pack_id,
 // unpack_id, xpack_id, quote, qquote, …). zids.php has no require/include of its
 // own (only `use` imports resolved by the autoloader above), so it loads without
