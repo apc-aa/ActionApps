@@ -150,6 +150,8 @@ $zids  = AA::Metabase()->queryZids(['table' => 'polls'], $bin_sets[$manager->get
 //         'get_content_funct'    => 'Central_GetAaContent' (now AA\Central\Actionapps::loadContent())
 
 $apage = new AA_Adminpageutil('pollsmanager', $manager->getBin());
+$managed->setTitle(AA_Module::getModuleNameSafe($module_id) . ' - ' . _m('Polls manager') . ' - ActionApps');
+$apage->setHeadTitle($managed->msg_title);
 $apage->setForm();
 
 $html = $manager->getDisplayPage($zids);

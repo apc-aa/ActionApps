@@ -42,4 +42,26 @@ final class AdminpageTitleTest extends TestCase
         self::assertStringContainsString('{generate:HEAD}', $begin);
         self::assertStringContainsString('<title>Import: &#123;date:Y&#125;&lt;b&gt;</title>', AA::Un($begin));
     }
+
+    public function test_getPageBegin_headTitle_winsOverTitle(): void
+    {
+        $page = new AA_Adminpageutil('itemmanager', 'app');
+        $page->setTitle('Heading');
+        $page->setHeadTitle('Web - Item Manager');
+        self::assertStringContainsString('<title>Web - Item Manager</title>', $page->getPageBegin());
+    }
+
+    public function test_getPageBegin_headTitleWithoutTitle_fillsTitle(): void
+    {
+        $page = new AA_Adminpageutil('itemmanager', 'app');
+        $page->setHeadTitle('Web - Item Manager');
+        self::assertStringContainsString('<title>Web - Item Manager</title>', $page->getPageBegin());
+    }
+
+    public function test_getPageBegin_bracesInHeadTitle_areText(): void
+    {
+        $page = new AA_Adminpageutil('itemmanager', 'app');
+        $page->setHeadTitle('{user:name} - Item Manager');
+        self::assertStringContainsString('<title>&#123;user:name&#125; - Item Manager</title>', AA::Un($page->getPageBegin()));
+    }
 }
