@@ -71,6 +71,13 @@ final class StringexpandCookieTest extends TestCase
         self::assertSame($_COOKIE, json_decode($json, true));
     }
 
+    // the list is for the page - the session cookie is meant for the server only
+    public function test_expand_noName_leavesTheSessionOut(): void
+    {
+        $_COOKIE = ['AA_Session' => '0123456789abcdef', 'lang' => 'cz'];
+        self::assertSame(['lang' => 'cz'], json_decode(self::expand(''), true));
+    }
+
     private static function expand(string $name): string
     {
         return (new \AA_Stringexpand_Cookie([]))->expand($name);

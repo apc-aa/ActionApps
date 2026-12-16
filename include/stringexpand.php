@@ -1877,9 +1877,12 @@ class AA_Stringexpand_Cookie extends AA_Stringexpand_Nevercache {
             $value = PageCache::cookie($name);
             return is_string($value) ? $value : '';   // a cookie named "name[key]" comes as an array - no text to print
         }
-        AA::Pagecache()->switchCacheNostore();   // the whole jar - session id included - is no page for others
+        AA::Pagecache()->switchCacheNostore();   // one visitor's cookies are no page for others
+        $cookies = PageCache::cookies();
+        // the session cookie (named after its class, Session::__construct()) is for the server only
+        unset($cookies['AA_Session']);
         // the JSON goes into a script block or an attribute of the page
-        return json_encode(PageCache::cookies(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        return json_encode($cookies, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     }
 }
 
