@@ -5427,6 +5427,12 @@ class AA_Stringexpand_Edit extends AA_Stringexpand_Nevercache {
             $itemcontent = $item_id ? new ItemContent($item_id) : ($this->item ? $this->item->getItemContent() : null );
             if (!empty($itemcontent) && !$itemcontent->isEmpty() && ($slice = AA_Slice::getModule($itemcontent->getSliceId()))) {
 
+                // an item read without the reading password of its slice holds an error text in place
+                // of every value - a control would save that text over the real one
+                if ($item_id && !AA_Credentials::singleton()->checkSlice($slice->getId())) {
+                    return '';
+                }
+
                 // Use right language (from slice settings) - languages are used for button texts, ...
                 //mgettext_bind($slice->getLang(), 'output');
                 mgettext_bind(\AA\Util\Langs::currentLang(), 'output');    // the lang itself should be set in AA::$lang and AA::$encoding (maybe from current site language)
