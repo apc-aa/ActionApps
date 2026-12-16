@@ -1149,7 +1149,9 @@ class AA_Stringexpand_Htmltoggle extends AA_Stringexpand_Nevercache {
         }
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
-        $switches_js = str_replace(["'", '"', "\n", "\r"], ["\'", "\'", ' ', ' '], $switches);
+        // JS strings for the <script>; onclick gets them HTML-escaped too, as the browser decodes the attribute first
+        $js   = array_map('escape4js', [...str_replace(["\n", "\r"], ' ', $switches), (string)$persistent_id]);
+        $attr = array_map('safe', $js);
 
         $uniqid = gensalt(6); // gensalt is shorter than mt_rand(100000000,999999999);  // mt_rand is quicker than uniqid()
         $link   = '';
@@ -1159,12 +1161,12 @@ class AA_Stringexpand_Htmltoggle extends AA_Stringexpand_Nevercache {
             // no need to add toggle
             $ret = "<div class=\"toggleclass\" id=\"toggle_1_$uniqid\">$code_1</div>\n";
         } else {
-            $func = "AA_HtmlToggle('toggle_link_$uniqid', '{$switches_js[0]}', 'toggle_1_$uniqid', '{$switches_js[1]}', 'toggle_2_$uniqid'".($persistent_id ? ", '$persistent_id')" : ")");
-            $link = "<a class=\"togglelink\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"$func; return false;\">{$switches[0]}</a>\n";
+            $func = static fn(array $s): string => "AA_HtmlToggle('toggle_link_$uniqid', '$s[0]', 'toggle_1_$uniqid', '$s[1]', 'toggle_2_$uniqid'".($persistent_id ? ", '$s[2]')" : ")");
+            $link = "<a class=\"togglelink\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"".$func($attr)."; return false;\">{$switches[0]}</a>\n";
             $ret  = "<div class=\"toggleclass\" id=\"toggle_1_$uniqid\">$code_1</div>\n";
             $ret .= "<div class=\"toggleclass\" id=\"toggle_2_$uniqid\" style=\"display:none;\">$code_2</div>\n";
             if ($persistent_id) {
-                $script = "<script> if (localStorage['$persistent_id'] == '2') $func; </script>\n";
+                $script = "<script> if (localStorage['$js[2]'] == '2') ".$func($js)."; </script>\n";
             }
         }
         AA::Stringexpander()->addRequire('aa-jslib');  // for AA_HtmlToggle
@@ -1212,11 +1214,12 @@ class AA_Stringexpand_Htmltogglecss extends AA_Stringexpand_Nevercache {
         $selected = ($is_on == 1) ? 1 : 0;
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
-        $switches_js = str_replace(["'", '"', "\n", "\r"], ["\'", "\'", ' ', ' '], $switches);
+        // JS strings in onclick - escaped for JS, then for HTML, as the browser decodes the attribute first
+        [$text_1, $text_2, $css_js] = array_map(static fn($s) => safe(escape4js($s)), [...str_replace(["\n", "\r"], ' ', $switches), $css_rule]);
 
         $uniqid = gensalt(6);  // mt_rand is quicker than uniqid()
 
-        $ret    = "<a class=\"togglelink$class\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"AA_HtmlToggleCss('toggle_link_$uniqid', '{$switches_js[0]}', '{$switches_js[1]}', '$css_rule');return false;\">{$switches[$selected]}</a>\n";
+        $ret    = "<a class=\"togglelink$class\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"AA_HtmlToggleCss('toggle_link_$uniqid', '$text_1', '$text_2', '$css_js');return false;\">{$switches[$selected]}</a>\n";
         AA::Stringexpander()->addRequire('aa-jslib');  // for AA_HtmlToggleCss
         return $ret;
     }
