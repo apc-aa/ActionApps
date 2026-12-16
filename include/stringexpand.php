@@ -4075,6 +4075,9 @@ class AA_Stringexpand_Oids extends AA_Stringexpand
     protected function object_query_set($type = null, $modules = '', $conds = null, $sort = null, $delimiter = null, $restrict_ids = null, $limit = null): string
     {
         $modules       = $this->getRelatedModules($modules);
+        if (!$modules) {
+            return '';   // no module to look in - an empty list would search the objects of all modules
+        }
         $conds         = trim($conds);
         $sort          = trim($sort);
         $limit         = (int)trim($limit);
