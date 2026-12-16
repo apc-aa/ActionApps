@@ -10143,12 +10143,15 @@ class AA_Stringexpand_Decrypt extends AA_Stringexpand {
 }
 
 /** Generates JWT (JSON Web Token) for user identified by <username> and <password>
- *  Usage: {jwtencode:secret-key:{qss:email}:{qss:password}:3600:_#EXITTIME}
+ *  Usage: {jwtencode:<key of at least 32 bytes>:{qs:email}:{qs:password}:3600:_#EXITTIME}
  */
 class AA_Stringexpand_Jwtencode extends AA_Stringexpand {
 
+    /** HS256 signs with a key of 256 bits or more */
+    private const MIN_KEY_BYTES = 32;
+
     /**
-     * @param string $key          - secretkey for JWT sign
+     * @param string $key          - secretkey for JWT sign, at least 32 bytes (a shorter one gives an empty result)
      * @param string $username     - username
      * @param string $password     - password
      * @param string $lifetime     - lifetime in seconds (default - 1 day)
@@ -10160,9 +10163,12 @@ class AA_Stringexpand_Jwtencode extends AA_Stringexpand {
      *                             - works only for Readermanagement users
      * @return string
      */
-    function expand($key='', $username='', $password='', $lifetime='', $add_validity=''): string
+    function expand(#[\SensitiveParameter] $key='', $username='', #[\SensitiveParameter] $password='', $lifetime='', $add_validity=''): string
     {
-        if (!strlen($key) || !strlen($username) || !strlen($password) || !($uid = AA::$perm->authenticateUsername($username, $password, '', true))) {
+        // the answer belongs to this request alone - also the refusal, which the next try must not get from a cache
+        AA::Pagecache()->switchCacheNostore();
+        // a key that cannot sign is refused before the password is looked at: the answer then never depends on it
+        if ((strlen($key) < self::MIN_KEY_BYTES) || !strlen($username) || !strlen($password) || !($uid = AA::$perm->authenticateUsername($username, $password, '', true))) {
             return '';
         }
 
@@ -10200,25 +10206,28 @@ class AA_Stringexpand_Jwtencode extends AA_Stringexpand {
  *       FcgidPassHeader Authorization
  *  in Apache configuration (for Apache/mod_fcgid)
  */
-class AA_Stringexpand_Jwtdecode extends AA_Stringexpand {
+class AA_Stringexpand_Jwtdecode extends AA_Stringexpand_Nevercache {
 
     /**
      */
-    function expand($key='', $add_validity=''): string
+    function expand(#[\SensitiveParameter] $key='', $add_validity=''): string
     {
+        // the result is of the request's own header, which the page cache keys of view.php and others do not hold
+        AA::Pagecache()->switchCacheNostore();
 
         // Get header Authorization
         if (strlen($key) && ($auth_header = get_authorization_header())) {
-            [$type, $jwt] = explode(" ", $auth_header, 2);
+            [$type, $jwt] = explode(" ", $auth_header, 2) + [1 => ''];
 
             if (strcasecmp($type, "Bearer") == 0) {
                 try {
                     $decoded = (array)\Firebase\JWT\JWT::decode($jwt, new Firebase\JWT\Key($key, 'HS256'));  // new (v6.0.0)
                     // old v5.0.0
                     // $decoded = (array)\Firebase\JWT\JWT::decode($jwt, $key, ['HS256']);
-                    $uid = $decoded['sub'];
-                    if (is_long_id($uid) && strlen($add_validity)) {
-                        if ($decoded['aaValid'] == StrExp('item', [$uid,$add_validity])) {
+                    $uid = (string)($decoded['sub'] ?? '');
+                    if (strlen($add_validity)) {
+                        // {jwtencode} writes the validity text only for a reader (long id); a token without it does not pass
+                        if (is_long_id($uid) && (($decoded['aaValid'] ?? null) === StrExp('item', [$uid,$add_validity]))) {
                             return $uid;
                         }
                         return '';
