@@ -112,6 +112,15 @@ final class StringexpandFilelinkTest extends TestCase
         self::assertSame([$meant($url), $meant("$text [php - 157 kB]")], self::attributes($html));
     }
 
+    /** with no text given the file name is the text - a part of the address, not HTML */
+    public function test_expand_noText_fileNameIsText(): void
+    {
+        $html = self::expand('https://example.org/files/a<b>&c.pdf');
+
+        self::assertStringContainsString('>a&lt;b&gt;&amp;c.pdf</a>', $html);
+        self::assertSame('a<b>&c.pdf [pdf - 157 kB]', self::attributes($html)[1]);
+    }
+
     public function test_expand_linkText_isTheTemplateHtml(): void
     {
         self::assertStringContainsString('><b>bold</b></a>', self::expand('https://example.org/files/a.pdf', '<b>bold</b>'));

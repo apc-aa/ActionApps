@@ -9868,7 +9868,7 @@ class AA_Stringexpand_Filelink extends AA_Stringexpand {
         if (empty($url)) {
             return '';
         }
-        $filename     = $fname ?: basename(parse_url($url, PHP_URL_PATH));
+        $filename     = $fname ?: safeattr(basename(parse_url($url, PHP_URL_PATH)));   // the given text is HTML, a file name is not
         $fileinfo     = implode(' - ', [StrExp('fileinfo', [$url, 'type']), StrExp('fileinfo', [$url, 'size'])]);
         $fileinfo     = $fileinfo ? " [$fileinfo]" : '';
         $fielinfo_htm = $fileinfo ? "&nbsp;<span class=\"fileinfo\">". str_replace(' ','&nbsp;', $fileinfo).'</span>' : '';
