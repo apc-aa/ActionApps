@@ -79,4 +79,35 @@ final class StringexpandXpathTest extends TestCase
             \AA::$encoding = $encoding;
         }
     }
+
+    /** a few hundred bytes must not grow into megabytes: the limits of libxml stay on */
+    public function test_xpath_entitiesDoNotMultiplyTheDocument(): void
+    {
+        $entities = '<!ENTITY a0 "' . str_repeat('x', 100) . '">';
+        for ($i = 1; $i <= 8; $i++) {
+            $entities .= '<!ENTITY a' . $i . ' "' . str_repeat('&a' . ($i - 1) . ';', 4) . '">';   // a8 = 6.5 MB
+        }
+        $document = '<?xml version="1.0"?><!DOCTYPE r [' . $entities . ']><r><p>&a8;</p></r>';
+
+        $text = @(new \AA_Stringexpand_Xpath(null))->expand($document, '//p');
+
+        self::assertLessThan(100000, strlen($text));
+    }
+
+    public function test_xpath_htmlThatIsNoXml_raisesNoPhpWarning(): void
+    {
+        $raised = [];
+        set_error_handler(static function (int $no, string $message) use (&$raised): bool {
+            $raised[] = $message;
+            return true;
+        });
+        try {
+            $text = (new \AA_Stringexpand_Xpath(null))->expand('<p>one<br>two &nbsp; three</p>', '//p');
+        } finally {
+            restore_error_handler();
+        }
+
+        self::assertSame("onetwo \u{a0} three", $text);
+        self::assertSame([], $raised);
+    }
 }

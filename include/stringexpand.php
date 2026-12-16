@@ -10924,12 +10924,20 @@ class AA_Stringexpand_Xpath extends AA_Stringexpand {
         // We first try with loadXML - it is less tolerant but more correct.
         // The loadHTML is too HTML specific (<link>xxx</link> tag in XML is parsed as always empty since in HTML is always empty)
         $doc = new DOMDocument();
-        if (!$doc->loadXML($string, LIBXML_PARSEHUGE)) {
-            warn('loadXML() failed - trying to use loadHTML()'. var_export(libxml_get_last_error(),true));
-            if (!$doc->loadHTML(self::htmlCharsAsEntities($string))) {   // I tried to contentcached this load to save time on parsing document, but it had absolutely no effect - PHP 7.0 - Honza 2017-01-25
-                warn('Not possible to parse XML - loadXML() and loadHTML failed.'. var_export(libxml_get_last_error(),true));
-                return 'Error XML parsing: '. var_export(libxml_get_last_error(),true);
+        // the text may come from another server: libxml keeps its limits and loads nothing more by itself
+        $error = \AA\Util\Libxml::run(static function () use ($doc, $string): string {
+            if (!$doc->loadXML($string, LIBXML_NONET)) {
+                warn('loadXML() failed - trying to use loadHTML()'. var_export(libxml_get_last_error(),true));
+                libxml_clear_errors();
+                if (!$doc->loadHTML(self::htmlCharsAsEntities($string), LIBXML_NONET)) {   // I tried to contentcached this load to save time on parsing document, but it had absolutely no effect - PHP 7.0 - Honza
+                    warn('Not possible to parse XML - loadXML() and loadHTML failed.'. var_export(libxml_get_last_error(),true));
+                    return 'Error XML parsing: '. var_export(libxml_get_last_error(),true);
+                }
             }
+            return '';
+        });
+        if ($error !== '') {
+            return $error;
         }
         $xpath = new DOMXPath($doc);
 
