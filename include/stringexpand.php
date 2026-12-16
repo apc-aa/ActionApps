@@ -9026,7 +9026,12 @@ class AA_Stringexpand_Log extends AA_Stringexpand_Nevercache {
      * @return string
      */
     function expand($num='', $base=''): string {
-        return ((string)$base==="") ? (string)log((float)$num) : (string)log((float)$num, (float)$base);
+        // no logarithm to a base of 1, 0 or below (a text is 0) - log() ends the page for 0 and below
+        if ((string)$base === '') {
+            return (string)log((float)$num);
+        }
+        $base = (float)$base;
+        return (($base <= 0) || ($base == 1)) ? '' : (string)log((float)$num, $base);
     }
 }
 
