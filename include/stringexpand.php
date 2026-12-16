@@ -1150,7 +1150,7 @@ class AA_Stringexpand_Htmltoggle extends AA_Stringexpand_Nevercache {
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
         // JS strings for the <script>; onclick gets them HTML-escaped too, as the browser decodes the attribute first
-        $js   = array_map('escape4js', [...str_replace(["\n", "\r"], ' ', $switches), (string)$persistent_id]);
+        $js   = [...self::switchesJs($switches), escape4js((string)$persistent_id)];
         $attr = array_map('safe', $js);
 
         $uniqid = gensalt(6); // gensalt is shorter than mt_rand(100000000,999999999);  // mt_rand is quicker than uniqid()
@@ -1215,7 +1215,7 @@ class AA_Stringexpand_Htmltogglecss extends AA_Stringexpand_Nevercache {
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
         // JS strings in onclick - escaped for JS, then for HTML, as the browser decodes the attribute first
-        [$text_1, $text_2] = array_map(static fn($s) => safe(escape4js($s)), str_replace(["\n", "\r"], ' ', $switches));
+        [$text_1, $text_2] = array_map('safe', self::switchesJs($switches));
         $css_js = escape4jsattr($css_rule);
 
         $uniqid = gensalt(6);  // mt_rand is quicker than uniqid()
@@ -1269,7 +1269,7 @@ class AA_Stringexpand_Htmlajaxtogglecss extends AA_Stringexpand_Nevercache {
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
         // JS strings in onclick - escaped for JS, then for HTML, as the browser decodes the attribute first
-        [$text_1, $text_2] = array_map(static fn($s) => safe(escape4js($s)), str_replace(["\n", "\r"], ' ', $switches));
+        [$text_1, $text_2] = array_map('safe', self::switchesJs($switches));
         [$hide_js, $url_js, $update_js] = array_map('escape4jsattr', [$css_rule_hide, $url_of_text, $css_rule_update]);
 
         // automatically add conversion to utf-8 for AA view.php calls
@@ -1528,7 +1528,7 @@ class AA_Stringexpand_Htmlajaxtoggle extends AA_Stringexpand_Nevercache {
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
         // JS strings in onclick - escaped for JS, then for HTML, as the browser decodes the attribute first
-        [$text_1, $text_2] = array_map(static fn($s) => safe(escape4js($s)), str_replace(["\n", "\r"], ' ', $switches));
+        [$text_1, $text_2] = array_map('safe', self::switchesJs($switches));
         $url_js = escape4jsattr($url);
 
         // automatically add conversion to utf-8 for AA view.php calls
@@ -8680,6 +8680,15 @@ class AA_Stringexpand {
             $text = strtr($text, $trans);
         }
         return $text;
+    }
+
+    /** The link texts of a toggle as JavaScript strings, on one line (they are HTML - no entity is decoded)
+     * @param string[] $switches
+     * @return string[]
+     */
+    protected static function switchesJs(array $switches): array
+    {
+        return array_map('escape4js', str_replace(["\n", "\r"], ' ', $switches));
     }
 
     /** replace icons
