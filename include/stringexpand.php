@@ -1313,11 +1313,14 @@ class   AA_Stringexpand_Livesearch extends AA_Stringexpand_Nevercache {
         $def         = ($default === '-') ? 'AADoNotFindAnything' : safe($default);
         $id = 'aa-ls'.gensalt(6); // gensalt is shorter than mt_rand(100000000,999999999);
         $view_param  = is_numeric($view_param) ? "$view_param&cmd[$view_param]=c-1-%22AA_LS_QUERY%22" : $view_param;
+        // the handlers read the values from data attributes - plain HTML escaping;
+        // they are on the input, as a box inside another form loses its own <form>
+        $data        = 'data-aa-view="'. safe($view_param). "\" data-aa-default=\"$def\"";
         $ret = "
             <article class=aa-widget id=$id>
               <header>
-                <form action=? onsubmit=\"AA__liveSearch('$id', '$view_param', '$def'); return false;\">
-                  <input type=search class=itemsearch name=itemsearch oninput=\"AA__liveSearch('$id', '$view_param', '$def')\" placeholder=\"$placeholder\"><i class=aa-utiltag></i>
+                <form action=? onsubmit=\"AA__liveSearch('$id', this.itemsearch.dataset.aaView, this.itemsearch.dataset.aaDefault); return false;\">
+                  <input type=search class=itemsearch name=itemsearch $data oninput=\"AA__liveSearch('$id', this.dataset.aaView, this.dataset.aaDefault)\" placeholder=\"$placeholder\"><i class=aa-utiltag></i>
                 </form>
               </header>
               <section class=itemgroup onkeydown=\"AA__Keynavigate(event)\">";
