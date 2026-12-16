@@ -1267,7 +1267,8 @@ class AA_Stringexpand_Htmlajaxtogglecss extends AA_Stringexpand_Nevercache {
         }
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
-        $switches_js = str_replace(["'", '"', "\n", "\r"], ["\'", "\'", ' ', ' '], $switches);
+        // JS strings in onclick - escaped for JS, then for HTML, as the browser decodes the attribute first
+        [$text_1, $text_2, $hide_js, $url_js, $update_js] = array_map(static fn($s) => safe(escape4js($s)), [...str_replace(["\n", "\r"], ' ', $switches), $css_rule_hide, $url_of_text, $css_rule_update]);
 
         // automatically add conversion to utf-8 for AA view.php calls
         // -- removed - view.php now check for AJAX call automatically
@@ -1276,7 +1277,7 @@ class AA_Stringexpand_Htmlajaxtogglecss extends AA_Stringexpand_Nevercache {
         //}
 
         $uniqid = gensalt(6); // gensalt is shorter than mt_rand(100000000,999999999);  // mt_rand is quicker than uniqid()
-        $ret   = "<a class=\"togglelink\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"AA_HtmlAjaxToggleCss('toggle_link_$uniqid', '{$switches_js[0]}', '{$switches_js[1]}', '$css_rule_hide', '$url_of_text', '$css_rule_update');return false;\">{$switches[0]}</a>\n";
+        $ret   = "<a class=\"togglelink\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"AA_HtmlAjaxToggleCss('toggle_link_$uniqid', '$text_1', '$text_2', '$hide_js', '$url_js', '$update_js');return false;\">{$switches[0]}</a>\n";
         return $ret;
     }
 }
