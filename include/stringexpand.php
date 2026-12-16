@@ -3463,7 +3463,7 @@ class AA_Stringexpand_Conds extends AA_Stringexpand_Nevercache {
         }
         $ret = $delim = '';
         foreach ($values as $val) {
-            if (empty($val)) {
+            if ((string)$val === '') {   // "0" is a value
                 continue;
             }
             if ($mode === '==') { //  makes no sense to join multivalues with '==' operator
@@ -3478,7 +3478,7 @@ class AA_Stringexpand_Conds extends AA_Stringexpand_Nevercache {
         if ($mode === '==') {
             $ret = AA_Condition::escapeValue($ret);
         }
-        return empty($ret) ? $default : $ret;
+        return ($ret === '') ? $default : $ret;
     }
 
 }

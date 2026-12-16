@@ -37,6 +37,11 @@ final class StringexpandCondsTest extends TestCase
         yield 'mode == doubles dashes'         => [['a-b'], '==', 'a--b'];
         yield 'mode == leading dash is spaced' => [['-x'], '==', ' --x'];
         yield 'mode 1 leading dash is quoted'  => [['-x'], '1', '"--x"'];
+        yield 'mode == keeps zero'             => [['0'], '==', '0'];
+        yield 'mode 1 keeps zero'              => [['0'], '1', '"0"'];
+        yield 'url mode keeps zero'            => [['0'], '', '%220%22'];
+        yield 'zero among values'              => [['a', '0', ''], '1', '"a" OR "0"'];
+        yield 'only empty values: the default' => [['', ''], '1', 'AA_NeVeRtRuE'];
     }
 
     /** @param list<string> $values */
@@ -54,6 +59,7 @@ final class StringexpandCondsTest extends TestCase
         yield 'leading dash'   => ['-x'];
         yield 'double dash'    => ['--x'];
         yield 'dash condition' => ['-integer.........->-500'];
+        yield 'zero'           => ['0'];
     }
 
     #[DataProvider('visitorValues')]
