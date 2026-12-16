@@ -8968,6 +8968,10 @@ class AA_Stringexpand_Rand extends AA_Stringexpand_Nevercachenotrim {
      * @throws RandomException
      */
     function expand($min='', $max=''): string {
+        // a min above the max (a missing max is 0) has no number to give - random_int() would end the page
+        if ((int)$min > (int)$max) {
+            return '';
+        }
         return (string)random_int((int)$min, (int)$max);
     }
 }
