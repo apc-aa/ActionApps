@@ -79,6 +79,15 @@ final class StringexpandEucookiesTest extends TestCase
         self::assertSame($expected, self::foot(...$args));
     }
 
+    /** the settings stand in a <script>: < and > of a text are written as in {jsonstring} */
+    public function test_expand_markupInAText_staysInTheSettings(): void
+    {
+        $foot = self::foot('Read <a href="/cookies">more</a></script>', 'OK');
+
+        self::assertStringContainsString('"text":"Read \\u003Ca href=\\"\\/cookies\\"\\u003Emore\\u003C\\/a\\u003E\\u003C\\/script\\u003E"', $foot);
+        self::assertSame(1, substr_count($foot, '</script>'));
+    }
+
     public static function names(): array
     {
         return [

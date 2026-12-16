@@ -12494,7 +12494,7 @@ class AA_Stringexpand_Eucookies extends AA_Stringexpand {
         if (strlen($more))     { $conf['more']     = $more;   }
         if (strlen($link))     { $conf['link']     = $link;   }
 
-        $confstr = $conf ? '"l18n":'.json_encode($conf) : '';
+        $confstr = $conf ? '"l18n":'.json_encode($conf, JSON_HEX_TAG) : '';
         // written as code, so only the name of a function of the page (a dotted path is fine)
         if (preg_match('/^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)*$/', $callback)) {
             $confstr .= ($confstr ? ',':''). '"options":{"callback":'.$callback.'}';
