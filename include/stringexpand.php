@@ -3197,8 +3197,8 @@ class AA_Stringexpand_Rss extends AA_Stringexpand_Nevercachenotrim {
  *  or more advanced example with header and encoding change
  *     <h2><a href="http://www.ekobydleni.eu">www.ekobydleni.eu</a></h2>
  *     {convert:{rss2html:http#://www.ekobydleni.eu/feed/:5}:utf-8:windows-1250}
- *     {rss2html:https#://sourceforge.net/p/apc-aa/svn/feed:5:<div><a href="{link}"><xsl:value-of select="title"/></a></div>}
- *     {rss2html:https#://sourceforge.net/p/apc-aa/svn/feed:5:{-<div><strong> r<xsl:value-of select="substring-before(substring-after(link, '/svn/'), '/')"/> </strong> <span> <xsl:value-of select="substring(pubDate, 6, 11)"/> </span> <a href="{link}"><xsl:value-of select="title"/></a></div>}
+ *     {rss2html:https#://sourceforge.net/p/apc-aa/svn/feed:5:{-<div><a href="{link}"><xsl:value-of select="title"/></a></div>}}
+ *     {rss2html:https#://sourceforge.net/p/apc-aa/svn/feed:5:{-<div><strong> r<xsl:value-of select="substring-before(substring-after(link, '/svn/'), '/')"/> </strong> <span> <xsl:value-of select="substring(pubDate, 6, 11)"/> </span> <a href="{link}"><xsl:value-of select="title"/></a></div>}}
  *
  *  Used libxml which is enabled by default in PHP 7.4+
  */
@@ -3218,15 +3218,19 @@ class AA_Stringexpand_Rss2html extends AA_Stringexpand {
             return '';
         }
 
+        if (!is_numeric($number)) {
+            $number = (int)$number;   // "5 items" counts 5, other text no limit - a sum with a text is a TypeError
+        }
         $xsl_cond = ($number>0) ? '[position() &lt; '. ($number+1) .']' : '';
 
         // through the SSRF guard, and the XML loads nothing more by itself
         $feed = HttpInclude::fetch('GET', $rss_url);
         $xml  = new DomDocument();
-        if (($feed === '') || !@$xml->loadXML($feed, LIBXML_NONET)) {
+        if (($feed === '') || !\AA\Util\Libxml::run(static fn(): bool => $xml->loadXML($feed, LIBXML_NONET))) {
             warn('No RSS feed at ' . Txt::safe($rss_url));
             return '';
         }
+        self::emptyLinksOfOtherSchemes($xml);
 
         if (empty($format)) {
             $format = <<<XML
@@ -3242,26 +3246,44 @@ class AA_Stringexpand_Rss2html extends AA_Stringexpand {
 
         // load of XSLT styles
         $xsl = new DomDocument();
-        $xsl->loadXML('<?xml version="1.0" encoding="utf-8"?>
+        $stylesheet = '<?xml version="1.0" encoding="utf-8"?>
             <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
-            <xsl:output method="html" encoding="utf-8" doctype-public="-//W3C//DTD HTML 4.01//EN"/>
+            <xsl:output method="html" encoding="utf-8"/>
             <xsl:template match="channel">
               '. $format .'
             </xsl:template>
             </xsl:stylesheet>
-        ');
+        ';
 
         // create XSLT processor; document() in the format must not read files or other addresses
         $proc = new xsltprocessor();
         $proc->setSecurityPrefs(XSL_SECPREF_DEFAULT | XSL_SECPREF_READ_FILE | XSL_SECPREF_READ_NETWORK);
-        $proc->importStylesheet($xsl);
 
-        // perform transformation and display result
-        if (is_string($ret=$proc->transformToXML($xml))) {
+        // perform transformation and display result; a format that is no XSLT gives nothing instead of a fatal error
+        $ret = \AA\Util\Libxml::run(static fn(): string|false|null => ($xsl->loadXML($stylesheet) && $proc->importStylesheet($xsl)) ? $proc->transformToXML($xml) : false);
+        if (is_string($ret)) {
             return $ret;
         }
         warn('No Output from XSLT transformation of RSS feed: ' . $rss_url);
         return '';
+    }
+
+    /** The format puts the links of the feed into href or src of the page: a link element or an attribute
+     *  of another scheme than http(s) is emptied. Relative addresses stay.
+     */
+    private static function emptyLinksOfOtherSchemes(DOMDocument $xml): void
+    {
+        $xpath = new DOMXPath($xml);
+        foreach ($xpath->query('//@*') as $attribute) {
+            if (!IsNavigableUrl($attribute->value)) {
+                $attribute->value = '';
+            }
+        }
+        foreach ($xpath->query('//*[local-name()="link"]') as $link) {
+            if (!IsNavigableUrl($link->textContent)) {
+                $link->textContent = '';
+            }
+        }
     }
 }
 
