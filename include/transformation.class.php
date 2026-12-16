@@ -821,7 +821,7 @@ class AA_Transformation_Replace extends AA_Transformation
      */
     public static function description(): string
     {
-        return _m("Search the content of text and replaces it with another text. No other transformations/unaliasing are applied - just basic search and replace.");
+        return _m("Replaces every occurrence of the text (case-sensitive) in each value separately, multivalues included; AA expressions are not evaluated. A value replaced by nothing stays as an empty value - to remove values use Translate: \"<value>:AA_NULL\" removes that value, \":AA_NULL\" the empty ones.");
     }
 
     /** transform function
