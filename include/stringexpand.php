@@ -5317,7 +5317,8 @@ class AA_Stringexpand_Field extends AA_Stringexpand {
             }
             $slice_id = $this->item->getSliceID();
         }
-        return ($slice = AA_Slice::getModule($slice_id)) ? $slice->getField($field_id) : null;
+        // getOwnModule() - the id of a site or another module that has no fields gives null
+        return ($slice = AA_Slice::getOwnModule($slice_id)) ? $slice->getField($field_id) : null;
     }
 }
 
