@@ -442,18 +442,22 @@ class AA_Plannedtask extends AA_Object implements LaterInterface, AA\Util\NamedI
     {
         $toexecute = new Toexecute();
         $toexecute->cancel_all(self::toexecuteSelector($this->getId()));
-        // a waiting "Run now" holds a copy of the task as it was - the old version must not run
-        $toexecute->cancel_all(self::toexecuteSelector($this->getId()) . ':now');
+        // a waiting "Run now" and the runs waiting for the items of an event hold a copy of the task
+        // as it was - the old version must not run
+        $toexecute->cancelBeginning(self::toexecuteSelector($this->getId()) . ':');
         $this->schedule();
     }
 
-    /** check if the task is scheduled and if not - schedule it for future execution */
-    public function schedule($force_time = null): string
+    /** check if the task is scheduled and if not - schedule it for future execution
+     *  @param ?string $event_item  the item whose event runs the task: each item waits for its own run -
+     *                              under one row of the task an item saved while another waits would get none
+     */
+    public function schedule($force_time = null, ?string $event_item = null): string
     {
         $time = is_null($force_time) ? $this->nexttime() : $force_time;
         if ($time >= time()) {
             $toexecute = new Toexecute();
-            $toexecute->laterOnce($this, [], self::toexecuteSelector($this->getId()), 100, $time);
+            $toexecute->laterOnce($this, [], self::toexecuteSelector($this->getId()) . ($event_item ? ":$event_item" : ''), 100, $time);
         }
         return "$time>=" . time() . ' ';
     }
@@ -481,7 +485,7 @@ class AA_Plannedtask extends AA_Object implements LaterInterface, AA\Util\NamedI
             if (($shift = (int) $task->getProperty('shift')) === 0) {
                 $task->toexecutelater();
             } else {
-                $task->schedule(time() + $shift);
+                $task->schedule(time() + $shift, is_long_id($item_id) ? $item_id : null);
             }
         }
     }

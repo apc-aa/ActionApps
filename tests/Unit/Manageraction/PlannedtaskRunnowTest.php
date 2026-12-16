@@ -205,7 +205,8 @@ final class PlannedtaskRunnowTest extends TestCase
 
         $deletes = implode("\n", self::queueDeletes());
         $this->assertStringContainsString("'Plannedtask_" . self::TASK . "'", $deletes);
-        $this->assertStringContainsString("'Plannedtask_" . self::TASK . ":now'", $deletes, 'the queued copy of the old task must not run');
+        // ":now" and the runs waiting for items of an event - all that begins with the selector of the task and ":"
+        $this->assertStringContainsString("LIKE 'Plannedtask\\_" . self::TASK . ":%'", $deletes, 'the queued copy of the old task must not run');
     }
 
     /** @return array<string, array{string, string, bool}> task, condition, imports */
