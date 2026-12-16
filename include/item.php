@@ -1441,7 +1441,8 @@ class AA_Item
             $modif = $p[1];
             if (in_array($modif, ['csv', 'safe', 'javascript', 'urlencode', 'striptags', 'rss', 'conds', 'asis', 'substitute', 'debug'])) {
                 // if ( $fnc = PHP_FUNCTIONS[$modif] ) {  return $fnc($text); }               // special php functions aliases
-                return AA_Serializable::factoryByName($modif, null, 'AA_Stringexpand_')->expand($p[0] ?: $this->getval($col));
+                // a name with no command behind it (substitute) gives nothing
+                return AA_Serializable::factoryByName($modif, null, 'AA_Stringexpand_')?->expand($p[0] ?: $this->getval($col)) ?? '';
                 //                return call_user_func( array( AA_Stringexpand::constructClassName($modif), 'expand'), $text);
             }
             if ($p[1] == '') {
