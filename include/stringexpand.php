@@ -6664,18 +6664,22 @@ function expandFilenameWithHttp($parturl, string $type='', array $headers=[], $d
     }
 
     // if no http request - add server name
+    $own_session = false;
     if (!str_starts_with($filename, 'http://') && !str_starts_with($filename, 'https://')) {
         $filename = self_server(). (($filename[0] === '/') ? '' : '/'). $filename;
         if (!array_key_exists('Cookie', $headers) && ($cookies = PageCache::forwardedCookies())) {
             // we resend cookies only for local requests (It could be useful for AA_Auth ...)
             $headers['Cookie'] = http_build_query($cookies, '', '; ');
+            $own_session       = isset($cookies['AA_Session']);
         }
     }
 
     // a body makes it a POST as before; headers alone no longer do. The old code forced POST for
     // any header, and a local include always gets a Cookie header, so every {include:/local/path}
     // rendered for a visitor with cookies was a POST nobody asked for (request.class.php:116).
-    return HttpInclude::fetch(((string)$data === '') ? 'GET' : 'POST', $filename, (string)$data, $headers, (string)$err, $seconds);
+    $fetch = static fn(): string => HttpInclude::fetch(((string)$data === '') ? 'GET' : 'POST', $filename, (string)$data, $headers, (string)$err, $seconds);
+    // the page asked for opens the same session - it must not wait for this request to end
+    return $own_session ? AA_Session::unlocked($fetch) : $fetch();
 }
 
 /** Get $_SERVER[<variable>] value

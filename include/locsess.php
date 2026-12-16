@@ -834,6 +834,36 @@ class AA_Session extends Session
         return is_string($id) && ($id !== '') && !($login && (isset($get['username']) || isset($post['username'])));
     }
 
+    /** Runs $request - a request to this server which carries the visitor's session cookie - with the
+     *  session unlocked. PHP locks an open session, so the page asked for would wait for this request
+     *  until it gives up ({include:/a/local/page} of a logged-in visitor took 10 s and failed).
+     *  The session is saved before and opened again after, so what the page writes later is kept as
+     *  before. Not when the body has begun: the session could not be opened again, so it stays locked.
+     *
+     * @template T
+     * @param callable(): T $request
+     * @return T
+     */
+    public static function unlocked(callable $request): mixed
+    {
+        global $sess;
+
+        if (!($sess instanceof self) || (session_status() !== PHP_SESSION_ACTIVE) || headers_sent()) {
+            return $request();
+        }
+        // the session keeps the login as an object - the page goes on with the one it has, not with a copy read back
+        $auth = (is_object($_SESSION['auth'] ?? null) && ($_SESSION['auth'] === ($GLOBALS['auth'] ?? null))) ? $_SESSION['auth'] : null;
+        session_write_close();
+        try {
+            return $request();
+        } finally {
+            // start() sent the cookie and the caching headers: a second cookie would be one without the lifetime
+            if (session_start(['use_cookies' => 0, 'cache_limiter' => ''] + $sess->session_setup()) && $auth) {
+                $_SESSION['auth'] = $auth;
+            }
+        }
+    }
+
     /** Opens the session on the first write - public pages do not open it for anonymous visitors.
      *  Must run before the body is sent (the site module renders the page into a string first).
      *  The page then holds what was written (a form token, a connector id), so it belongs to this

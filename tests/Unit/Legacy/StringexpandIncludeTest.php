@@ -34,6 +34,9 @@ final class StringexpandIncludeTest extends TestCase
 
     private static bool $fileman_created = false;
 
+    /** requests made through AA_Session::unlocked() */
+    private static int $unlocked = 0;
+
     public static function setUpBeforeClass(): void
     {
         require_once __DIR__ . '/../fixtures/FakeHttp.php';
@@ -66,6 +69,7 @@ final class StringexpandIncludeTest extends TestCase
             'HttpInclude::'           => '\AA\Expand\HttpInclude::',
             'SiteFile::'              => '\AA\Util\SiteFile::',
             'LogOnce::daily('         => '\Tests\Unit\Legacy\StringexpandIncludeTest::recordLog(',
+            'AA_Session::unlocked('   => '\Tests\Unit\Legacy\StringexpandIncludeTest::unlocked(',
             'unpack_id('              => 'bin2hex(',
             'AA::$site_id'            => '($GLOBALS["aa_test_site_id"] ?? null)',
             'AA_Slice::getModuleProperty(' => 'aa_test_module_property(',
@@ -88,6 +92,13 @@ final class StringexpandIncludeTest extends TestCase
     }
 
     /** stands in for LogOnce::daily(), so the test sees every call and reaches no database */
+    /** stands for AA_Session::unlocked(): counts the requests made with the session unlocked */
+    public static function unlocked(callable $request): string
+    {
+        self::$unlocked++;
+        return $request();
+    }
+
     public static function recordLog(string $event, string $selector, string|array $params = ''): bool
     {
         self::$logged[] = [$event, $selector, $params];
@@ -212,6 +223,22 @@ final class StringexpandIncludeTest extends TestCase
 
         self::expand('/reports/daily.shtml', 'http', '{"Cookie":"mine=1"}');
         self::assertSame('mine=1', $this->lastCall()['headers']['Cookie'], 'a cookie the template set is left alone');
+    }
+
+    public function test_onlyARequestCarryingTheVisitorsSessionRunsWithTheSessionUnlocked(): void
+    {
+        self::$unlocked = 0;
+        $_COOKIE        = ['lang' => 'cs'];
+        self::expand('/reports/daily.shtml');
+        self::assertSame(0, self::$unlocked, 'no session cookie: the page asked for opens no session');
+
+        $_COOKIE = ['AA_Session' => 'abc'];
+        self::expand('https://elsewhere.example/x');
+        self::expand('/reports/daily.shtml', 'http', '{"Cookie":"mine=1"}');
+        self::assertSame(0, self::$unlocked, 'the session cookie does not go along');
+
+        self::assertSame('the page', self::expand('/reports/daily.shtml'));
+        self::assertSame(1, self::$unlocked, 'the page asked for would wait for the session this request holds');
     }
 
     public function test_anAjaxIncludeSaysSo(): void
