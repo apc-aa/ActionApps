@@ -55,6 +55,15 @@ final class StringexpandRandomstringTest extends TestCase
         self::assertSame(1000, strlen(self::expand('100000000')));
     }
 
+    // templates make passwords with it - the output of mt_rand() can be predicted from what it gave before
+    public function test_expand_doesNotFollowTheSeedOfMtRand(): void
+    {
+        mt_srand(42);
+        $first = self::expand('40');
+        mt_srand(42);
+        self::assertNotSame($first, self::expand('40'));
+    }
+
     private static function expand(string $len): string
     {
         return (new \AA_Stringexpand_Randomstring([]))->expand($len);
