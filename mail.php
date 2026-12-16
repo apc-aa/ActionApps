@@ -39,6 +39,12 @@ if (!$config_arr) {
     exit;
 }
 
+// a robot filled the trap of {formantispam}: no mail, and the answer of a sent one, so it learns nothing
+if (AA\IO\Grabber\Form::trapFilled()) {
+    echo $config_arr['ok'];
+    exit;
+}
+
 $inner_body = '';
 foreach ($_POST as $k => $v) {
     if (in_array($k, ['answer', 'aa_mailconf'])) {

@@ -38,6 +38,7 @@ use AA\Cache\PageCache;
 use AA\Expand\HttpInclude;
 use AA\FormArray;
 use AA\IO\DB\DB_AA;
+use AA\IO\DB\DB_PDO;
 use AA\Later\LaterInterface;
 use AA\Optimize\AddDurationLog;
 use AA\Optimize\CheckCkeditorUse;
@@ -151,8 +152,13 @@ if (ini_get('pcre.jit') == 1) {
  * @return array|mixed
  */
 function json2arr($string, $do_not_filter=false) {
-    $values = $string[0] !== '[' ? [$string] : aa_json_decode($string);
-    return $do_not_filter ? $values : array_filter($values, 'strlen');  // strlen in order we do not remove "0"
+    $string = (string)$string;
+    $values = str_starts_with($string, '[') ? aa_json_decode($string) : [$string];
+    if (!$values && !preg_match('/^\[\s*]$/', $string)) {
+        $values = [$string];    // starts with "[", but it is no JSON
+    }
+    // strlen in order we do not remove "0"; a nested list or object (the text often comes from the request) is no value
+    return $do_not_filter ? $values : array_filter($values, static fn($v) => is_scalar($v) && strlen((string)$v));
 }
 
 /** creates array form JSON array or returns single value array if not valid json
@@ -241,7 +247,7 @@ class AA_Stringexpand_Jsonasoc extends AA_Stringexpand_Nevercachenotrim {
             $arr[$field_id] = $arg_list[$i+1];
             $i += 2;
         }
-        return json_encode($arr);
+        return json_encode($arr, JSON_HEX_TAG);   // the object is often written into a script block of the page
     }
 }
 
@@ -1024,7 +1030,9 @@ class AA_Stringexpand_Protectmail extends AA_Stringexpand_Nevercache {
         $linktext    = ($text=='') ? "'".escape4js(safe($user))."'+'@'+'".escape4js(safe($domain))."'" : "'".escape4js($text)."'";
         $ret = "<a href=\"\" id=\"$ahrefid\"></a><!--AA script generated, AA script removed-->";
         // we delete the script because when the content is redisplayed again (by {htmlajaxtoggle} for example, the script is executed again, which leads to wrong content)
-        $ret .= "<script>var el=document.getElementById('$ahrefid');el.setAttribute('href','mai'+'lto:'+$mailprotect);el.insertAdjacentHTML('afterbegin',$linktext);document.currentScript?.parentNode?.removeChild(document.currentScript);</script>";
+        // A cached parent may print this markup twice (one id, two links), so the script fills the link right before it; the id
+        // finds it when the script runs by eval() (no currentScript). A filled link is left alone - never the address twice.
+        $ret .= "<script>var el=document.currentScript?.previousElementSibling;if(el?.id!=='$ahrefid'){el=document.getElementById('$ahrefid');}if(el&&!el.hasChildNodes()){el.setAttribute('href','mai'+'lto:'+$mailprotect);el.insertAdjacentHTML('afterbegin',$linktext);}document.currentScript?.parentNode?.removeChild(document.currentScript);</script>";
         return $ret;
     }
     // another option - no need the ID
@@ -1141,7 +1149,9 @@ class AA_Stringexpand_Htmltoggle extends AA_Stringexpand_Nevercache {
         }
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
-        $switches_js = str_replace(["'", '"', "\n", "\r"], ["\'", "\'", ' ', ' '], $switches);
+        // JS strings for the <script>; onclick gets them HTML-escaped too, as the browser decodes the attribute first
+        $js   = [...self::switchesJs($switches), escape4js((string)$persistent_id)];
+        $attr = array_map('safe', $js);
 
         $uniqid = gensalt(6); // gensalt is shorter than mt_rand(100000000,999999999);  // mt_rand is quicker than uniqid()
         $link   = '';
@@ -1151,12 +1161,12 @@ class AA_Stringexpand_Htmltoggle extends AA_Stringexpand_Nevercache {
             // no need to add toggle
             $ret = "<div class=\"toggleclass\" id=\"toggle_1_$uniqid\">$code_1</div>\n";
         } else {
-            $func = "AA_HtmlToggle('toggle_link_$uniqid', '{$switches_js[0]}', 'toggle_1_$uniqid', '{$switches_js[1]}', 'toggle_2_$uniqid'".($persistent_id ? ", '$persistent_id')" : ")");
-            $link = "<a class=\"togglelink\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"$func; return false;\">{$switches[0]}</a>\n";
+            $func = static fn(array $s): string => "AA_HtmlToggle('toggle_link_$uniqid', '$s[0]', 'toggle_1_$uniqid', '$s[1]', 'toggle_2_$uniqid'".($persistent_id ? ", '$s[2]')" : ")");
+            $link = "<a class=\"togglelink\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"".$func($attr)."; return false;\">{$switches[0]}</a>\n";
             $ret  = "<div class=\"toggleclass\" id=\"toggle_1_$uniqid\">$code_1</div>\n";
             $ret .= "<div class=\"toggleclass\" id=\"toggle_2_$uniqid\" style=\"display:none;\">$code_2</div>\n";
             if ($persistent_id) {
-                $script = "<script> if (localStorage['$persistent_id'] == '2') $func; </script>\n";
+                $script = "<script> if (localStorage['$js[2]'] == '2') ".$func($js)."; </script>\n";
             }
         }
         AA::Stringexpander()->addRequire('aa-jslib');  // for AA_HtmlToggle
@@ -1204,11 +1214,13 @@ class AA_Stringexpand_Htmltogglecss extends AA_Stringexpand_Nevercache {
         $selected = ($is_on == 1) ? 1 : 0;
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
-        $switches_js = str_replace(["'", '"', "\n", "\r"], ["\'", "\'", ' ', ' '], $switches);
+        // JS strings in onclick - escaped for JS, then for HTML, as the browser decodes the attribute first
+        [$text_1, $text_2] = array_map('safe', self::switchesJs($switches));
+        $css_js = escape4jsattr($css_rule);
 
         $uniqid = gensalt(6);  // mt_rand is quicker than uniqid()
 
-        $ret    = "<a class=\"togglelink$class\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"AA_HtmlToggleCss('toggle_link_$uniqid', '{$switches_js[0]}', '{$switches_js[1]}', '$css_rule');return false;\">{$switches[$selected]}</a>\n";
+        $ret    = "<a class=\"togglelink$class\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"AA_HtmlToggleCss('toggle_link_$uniqid', '$text_1', '$text_2', '$css_js');return false;\">{$switches[$selected]}</a>\n";
         AA::Stringexpander()->addRequire('aa-jslib');  // for AA_HtmlToggleCss
         return $ret;
     }
@@ -1256,7 +1268,9 @@ class AA_Stringexpand_Htmlajaxtogglecss extends AA_Stringexpand_Nevercache {
         }
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
-        $switches_js = str_replace(["'", '"', "\n", "\r"], ["\'", "\'", ' ', ' '], $switches);
+        // JS strings in onclick - escaped for JS, then for HTML, as the browser decodes the attribute first
+        [$text_1, $text_2] = array_map('safe', self::switchesJs($switches));
+        [$hide_js, $url_js, $update_js] = array_map('escape4jsattr', [$css_rule_hide, $url_of_text, $css_rule_update]);
 
         // automatically add conversion to utf-8 for AA view.php calls
         // -- removed - view.php now check for AJAX call automatically
@@ -1265,7 +1279,8 @@ class AA_Stringexpand_Htmlajaxtogglecss extends AA_Stringexpand_Nevercache {
         //}
 
         $uniqid = gensalt(6); // gensalt is shorter than mt_rand(100000000,999999999);  // mt_rand is quicker than uniqid()
-        $ret   = "<a class=\"togglelink\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"AA_HtmlAjaxToggleCss('toggle_link_$uniqid', '{$switches_js[0]}', '{$switches_js[1]}', '$css_rule_hide', '$url_of_text', '$css_rule_update');return false;\">{$switches[0]}</a>\n";
+        $ret   = "<a class=\"togglelink\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"AA_HtmlAjaxToggleCss('toggle_link_$uniqid', '$text_1', '$text_2', '$hide_js', '$url_js', '$update_js');return false;\">{$switches[0]}</a>\n";
+        AA::Stringexpander()->addRequire('aa-jslib');  // for AA_HtmlAjaxToggleCss
         return $ret;
     }
 }
@@ -1301,11 +1316,14 @@ class   AA_Stringexpand_Livesearch extends AA_Stringexpand_Nevercache {
         $def         = ($default === '-') ? 'AADoNotFindAnything' : safe($default);
         $id = 'aa-ls'.gensalt(6); // gensalt is shorter than mt_rand(100000000,999999999);
         $view_param  = is_numeric($view_param) ? "$view_param&cmd[$view_param]=c-1-%22AA_LS_QUERY%22" : $view_param;
+        // the handlers read the values from data attributes - plain HTML escaping;
+        // they are on the input, as a box inside another form loses its own <form>
+        $data        = 'data-aa-view="'. safeattr($view_param). "\" data-aa-default=\"$def\"";
         $ret = "
             <article class=aa-widget id=$id>
               <header>
-                <form action=? onsubmit=\"AA__liveSearch('$id', '$view_param', '$def'); return false;\">
-                  <input type=search class=itemsearch name=itemsearch oninput=\"AA__liveSearch('$id', '$view_param', '$def')\" placeholder=\"$placeholder\"><i class=aa-utiltag></i>
+                <form action=? onsubmit=\"AA__liveSearch('$id', this.itemsearch.dataset.aaView, this.itemsearch.dataset.aaDefault); return false;\">
+                  <input type=search class=itemsearch name=itemsearch $data oninput=\"AA__liveSearch('$id', this.dataset.aaView, this.dataset.aaDefault)\" placeholder=\"$placeholder\"><i class=aa-utiltag></i>
                 </form>
               </header>
               <section class=itemgroup onkeydown=\"AA__Keynavigate(event)\">";
@@ -1377,7 +1395,8 @@ class AA_Stringexpand_Shorten extends AA_Stringexpand_Nevercachenotrim {
         if (strlen($text) <= $length) {
             return $text;
         }
-        if (strlen($strip_text = trim(strip_tags( $text ))) <= $length) {
+        // in characters of the page charset, as aa_substr() cuts - a text with accents that fits stays whole
+        if (mb_strlen($strip_text = trim(strip_tags( $text ))) <= $length) {
             return $strip_text;
         }
         if ($mode==='') {
@@ -1490,7 +1509,8 @@ class AA_Stringexpand_Expandable extends AA_Stringexpand_Nevercachenotrim {
  *                           on demand (click on the link)
  *  @param $position       - position of the link - top|bottom (top is default)
  */
-class AA_Stringexpand_Htmlajaxtoggle extends AA_Stringexpand {
+class AA_Stringexpand_Htmlajaxtoggle extends AA_Stringexpand_Nevercache {
+    // Never cache this code, since we need unique divs with uniqid()
 
     /**
      * @param string $switch_state_1
@@ -1507,7 +1527,9 @@ class AA_Stringexpand_Htmlajaxtoggle extends AA_Stringexpand {
         }
 
         $switches = AA_Stringexpand::replaceIcons([$switch_state_1, $switch_state_2]);  // replace icons [+] [-]
-        $switches_js = str_replace(["'", '"', "\n", "\r"], ["\'", "\'", ' ', ' '], $switches);
+        // JS strings in onclick - escaped for JS, then for HTML, as the browser decodes the attribute first
+        [$text_1, $text_2] = array_map('safe', self::switchesJs($switches));
+        $url_js = escape4jsattr($url);
 
         // automatically add conversion to utf-8 for AA view.php calls
         // -- removed - view.php now check for AJAX call automatically
@@ -1516,9 +1538,10 @@ class AA_Stringexpand_Htmlajaxtoggle extends AA_Stringexpand {
         //}
 
         $uniqid = gensalt(6); // gensalt is shorter than mt_rand(100000000,999999999);  // mt_rand is quicker than uniqid()
-        $link   = "<a class=\"togglelink\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"AA_HtmlAjaxToggle('toggle_link_$uniqid', '{$switches_js[0]}', 'toggle_1_$uniqid', '{$switches_js[1]}', 'toggle_2_$uniqid', '$url');return false;\">{$switches[0]}</a>\n";
+        $link   = "<a class=\"togglelink\" id=\"toggle_link_$uniqid\" href=\"#\" onclick=\"AA_HtmlAjaxToggle('toggle_link_$uniqid', '$text_1', 'toggle_1_$uniqid', '$text_2', 'toggle_2_$uniqid', '$url_js');return false;\">{$switches[0]}</a>\n";
         $ret    = "<div class=\"toggleclass\" id=\"toggle_1_$uniqid\">$code_1</div>\n";
         $ret   .= "<div class=\"toggleclass\" id=\"toggle_2_$uniqid\" style=\"display:none;\"></div>\n";
+        AA::Stringexpander()->addRequire('aa-jslib');  // for AA_HtmlAjaxToggle
         return (trim($position)==='bottom') ?  $ret. $link : $link. $ret;
     }
 }
@@ -1549,10 +1572,10 @@ class AA_Stringexpand_Lazy extends AA_Stringexpand_Nevercache { // do not cache 
         $uniqid = gensalt(8); // gensalt is shorter than mt_rand(100000000,999999999);  // mt_rand is quicker than uniqid()
 
         if ($mode === 'nolazy') {
-            return  "<div class=aa-lazydiv-nolazy id=lazy_$uniqid data-aa-url=\"$url\">". StrExp('include',[$url,'ajax']) ."</div>\n";   // ajax for the same parameters as lazy variant
+            return  "<div class=aa-lazydiv-nolazy id=lazy_$uniqid data-aa-url=\"".safeattr($url)."\">". StrExp('include',[$url,'ajax']) ."</div>\n";   // ajax for the same parameters as lazy variant
         }
 
-        $ret = "<div class=".(($mode === 'now') ? 'aa-lazydiv-now' : 'aa-lazydiv' ). " id=lazy_$uniqid data-aa-url=\"$url\">";
+        $ret = "<div class=".(($mode === 'now') ? 'aa-lazydiv-now' : 'aa-lazydiv' ). " id=lazy_$uniqid data-aa-url=\"".safeattr($url)."\">";
 
         $placeholder = $placeholder ?: '[*]';
         [$placeholder] = AA_Stringexpand::replaceIcons([$placeholder],['*']);  // replace icon [*]
@@ -1871,8 +1894,12 @@ class AA_Stringexpand_Cookie extends AA_Stringexpand_Nevercache {
             $value = PageCache::cookie($name);
             return is_string($value) ? $value : '';   // a cookie named "name[key]" comes as an array - no text to print
         }
-        AA::Pagecache()->switchCacheNostore();   // the whole jar - session id included - is no page for others
-        return json_encode(PageCache::cookies());
+        AA::Pagecache()->switchCacheNostore();   // one visitor's cookies are no page for others
+        $cookies = PageCache::cookies();
+        // the session cookie (named after its class, Session::__construct()) is for the server only
+        unset($cookies['AA_Session']);
+        // the JSON goes into a script block or an attribute of the page
+        return json_encode($cookies, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     }
 }
 
@@ -1926,6 +1953,11 @@ class AA_Stringexpand_Math extends AA_Stringexpand_Nevercachenotrim {
         return $ret;
     }
 
+    /** Only a calculation reaches eval(): numbers, the operators + - * / % & | ^ && || between them, signs
+     *  before a number or a group, groups in parentheses.
+     */
+    private const EXPRESSION = '~^(?<e>[+-]*+(?:(?<n>(?:\d++(?:\.\d*+)?+|\.\d++)(?:E[+-]?+\d++)?+)|\((?&e)\))(?:(?:&&|\|\||[-+*/%&|^])[+-]*+(?:(?&n)|\((?&e)\)))*+)$~';
+
     public static function calculate(string $exp): string
     {
         $replaces = 1;
@@ -1943,6 +1975,9 @@ class AA_Stringexpand_Math extends AA_Stringexpand_Nevercachenotrim {
         }
         // replace 00401 value with 401, since 00401 or 0401 is treated as octal value in PHP eval
         $exp = preg_replace('/(^|[^0-9.])0+([1-9]\d*)/', '$1$2', $exp);
+        if (preg_match(self::EXPRESSION, $exp) !== 1) {
+            return "Math Parse Err: $exp";
+        }
         try {
             // return \AA\Util\Matheval::eval($exp);   // it was attempt to remove eval for speedup and security, but it is was a bit slower (2x)
             $ret = @eval("return $exp;");
@@ -1951,7 +1986,7 @@ class AA_Stringexpand_Math extends AA_Stringexpand_Nevercachenotrim {
         } catch (DivisionByZeroError $e) {
             return "Math Division by zero Err: $exp";
         } catch (Error $e) {
-            // "E", "E(1)" or "(1)(2)" pass the character check but are no number - a visitor's value must not stop the page
+            // a safety net - whatever PHP still cannot calculate must not stop the page
             return "Math Err: $exp";
         }
 
@@ -2195,11 +2230,11 @@ class AA_Stringexpand_Distance extends AA_Stringexpand_Nevercache {
     /** expand function  */
     function expand($lat1='', $lon1='', $lat2='', $lon2=''): string {
         $EARTHRADIUS = 6371000;
-        // convert from degrees to radians
-        $latFrom = deg2rad(AA_Stringexpand_Math::calculate($lat1));
-        $lonFrom = deg2rad(AA_Stringexpand_Math::calculate($lon1));
-        $latTo   = deg2rad(AA_Stringexpand_Math::calculate($lat2));
-        $lonTo   = deg2rad(AA_Stringexpand_Math::calculate($lon2));
+        // convert from degrees to radians; a coordinate that is no number gives an error text - 0 then, as in {math}
+        $latFrom = deg2rad((float)AA_Stringexpand_Math::calculate($lat1));
+        $lonFrom = deg2rad((float)AA_Stringexpand_Math::calculate($lon1));
+        $latTo   = deg2rad((float)AA_Stringexpand_Math::calculate($lat2));
+        $lonTo   = deg2rad((float)AA_Stringexpand_Math::calculate($lon2));
         //huhl($lat1, $latFrom, $lon1, $lonFrom, $lat2, $latTo, $lon2, $lonTo);
         return (string)(int)($EARTHRADIUS * 2 * asin(sqrt((sin(($latTo - $latFrom) / 2) ** 2) + cos($latFrom) * cos($latTo) * (sin(($lonTo - $lonFrom) / 2) ** 2))));
     }
@@ -2295,6 +2330,10 @@ class AA_Stringexpand_Limit extends AA_Stringexpand_Nevercachenotrim {
      * @return string
      */
     function expand($ids='', $offset='', $length='', $delimiter='-'): string {
+        // an empty last parameter arrives as '', not as the default
+        if (!strlen($delimiter)) {
+            $delimiter = '-';
+        }
         // cut off spaces well as delimiters
         $arr = explode($delimiter, trim($ids, " \t\n\r\0\x0B\xA0" .((strlen($delimiter) == 1) ? $delimiter : '')));
         $offset = (int)$offset;
@@ -2744,7 +2783,7 @@ class AA_Stringexpand_Jsonstring extends AA_Stringexpand_Nevercache {
      */
     function expand($string=''): string
     {
-        $flags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;    // RFC allows utf and slashes and parsers do as well
+        $flags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;    // RFC allows utf and slashes and parsers do as well; HEX_TAG: the text is often written into a script block
         if (AA::$encoding && (AA::$encoding !== 'utf-8')) {
             return json_encode(ConvertEncoding($string, AA::$encoding), $flags);
         }
@@ -3172,8 +3211,8 @@ class AA_Stringexpand_Rss extends AA_Stringexpand_Nevercachenotrim {
  *  or more advanced example with header and encoding change
  *     <h2><a href="http://www.ekobydleni.eu">www.ekobydleni.eu</a></h2>
  *     {convert:{rss2html:http#://www.ekobydleni.eu/feed/:5}:utf-8:windows-1250}
- *     {rss2html:https#://sourceforge.net/p/apc-aa/svn/feed:5:<div><a href="{link}"><xsl:value-of select="title"/></a></div>}
- *     {rss2html:https#://sourceforge.net/p/apc-aa/svn/feed:5:{-<div><strong> r<xsl:value-of select="substring-before(substring-after(link, '/svn/'), '/')"/> </strong> <span> <xsl:value-of select="substring(pubDate, 6, 11)"/> </span> <a href="{link}"><xsl:value-of select="title"/></a></div>}
+ *     {rss2html:https#://sourceforge.net/p/apc-aa/svn/feed:5:{-<div><a href="{link}"><xsl:value-of select="title"/></a></div>}}
+ *     {rss2html:https#://sourceforge.net/p/apc-aa/svn/feed:5:{-<div><strong> r<xsl:value-of select="substring-before(substring-after(link, '/svn/'), '/')"/> </strong> <span> <xsl:value-of select="substring(pubDate, 6, 11)"/> </span> <a href="{link}"><xsl:value-of select="title"/></a></div>}}
  *
  *  Used libxml which is enabled by default in PHP 7.4+
  */
@@ -3193,15 +3232,19 @@ class AA_Stringexpand_Rss2html extends AA_Stringexpand {
             return '';
         }
 
+        if (!is_numeric($number)) {
+            $number = (int)$number;   // "5 items" counts 5, other text no limit - a sum with a text is a TypeError
+        }
         $xsl_cond = ($number>0) ? '[position() &lt; '. ($number+1) .']' : '';
 
         // through the SSRF guard, and the XML loads nothing more by itself
         $feed = HttpInclude::fetch('GET', $rss_url);
         $xml  = new DomDocument();
-        if (($feed === '') || !@$xml->loadXML($feed, LIBXML_NONET)) {
+        if (($feed === '') || !\AA\Util\Libxml::run(static fn(): bool => $xml->loadXML($feed, LIBXML_NONET))) {
             warn('No RSS feed at ' . Txt::safe($rss_url));
             return '';
         }
+        self::emptyLinksOfOtherSchemes($xml);
 
         if (empty($format)) {
             $format = <<<XML
@@ -3217,26 +3260,44 @@ class AA_Stringexpand_Rss2html extends AA_Stringexpand {
 
         // load of XSLT styles
         $xsl = new DomDocument();
-        $xsl->loadXML('<?xml version="1.0" encoding="utf-8"?>
+        $stylesheet = '<?xml version="1.0" encoding="utf-8"?>
             <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
-            <xsl:output method="html" encoding="utf-8" doctype-public="-//W3C//DTD HTML 4.01//EN"/>
+            <xsl:output method="html" encoding="utf-8"/>
             <xsl:template match="channel">
               '. $format .'
             </xsl:template>
             </xsl:stylesheet>
-        ');
+        ';
 
         // create XSLT processor; document() in the format must not read files or other addresses
         $proc = new xsltprocessor();
         $proc->setSecurityPrefs(XSL_SECPREF_DEFAULT | XSL_SECPREF_READ_FILE | XSL_SECPREF_READ_NETWORK);
-        $proc->importStylesheet($xsl);
 
-        // perform transformation and display result
-        if (is_string($ret=$proc->transformToXML($xml))) {
+        // perform transformation and display result; a format that is no XSLT gives nothing instead of a fatal error
+        $ret = \AA\Util\Libxml::run(static fn(): string|false|null => ($xsl->loadXML($stylesheet) && $proc->importStylesheet($xsl)) ? $proc->transformToXML($xml) : false);
+        if (is_string($ret)) {
             return $ret;
         }
         warn('No Output from XSLT transformation of RSS feed: ' . $rss_url);
         return '';
+    }
+
+    /** The format puts the links of the feed into href or src of the page: a link element or an attribute
+     *  of another scheme than http(s) is emptied. Relative addresses stay.
+     */
+    private static function emptyLinksOfOtherSchemes(DOMDocument $xml): void
+    {
+        $xpath = new DOMXPath($xml);
+        foreach ($xpath->query('//@*') as $attribute) {
+            if (!IsNavigableUrl($attribute->value)) {
+                $attribute->value = '';
+            }
+        }
+        foreach ($xpath->query('//*[local-name()="link"]') as $link) {
+            if (!IsNavigableUrl($link->textContent)) {
+                $link->textContent = '';
+            }
+        }
     }
 }
 
@@ -3439,7 +3500,7 @@ class AA_Stringexpand_Conds extends AA_Stringexpand_Nevercache {
 
     /** expand function
      * @param string  $text
-     * @param string  $mode  1 - no url encode (good for  inline d-conditions, == - for use with d- conds and == operator)
+     * @param string  $mode  empty - url encoded, for an address; 1 - no url encode (good for  inline d-conditions, == - for use with d- conds and == operator)
      * @return string
      */
     function expand($text='', $mode=''): string
@@ -3458,7 +3519,7 @@ class AA_Stringexpand_Conds extends AA_Stringexpand_Nevercache {
         }
         $ret = $delim = '';
         foreach ($values as $val) {
-            if (empty($val)) {
+            if ((string)$val === '') {   // "0" is a value
                 continue;
             }
             if ($mode === '==') { //  makes no sense to join multivalues with '==' operator
@@ -3466,14 +3527,15 @@ class AA_Stringexpand_Conds extends AA_Stringexpand_Nevercache {
             } elseif ($mode) {
                 $ret .= $delim.('"'.str_replace(['-', '"'], ['--', '\"'], $val).'"');
             } else {
-                $ret .= $delim.('%22'.str_replace(['-', ' '], ['--', '%20'], $val).'%22');
+                // a part of an address ({view.php?...cmd[]=...}): no character of the value splits it; the dashes stay
+                $ret .= $delim.('%22'.rawurlencode(str_replace('-', '--', $val)).'%22');
             }
             $delim = $mode ? ' OR ' : '%20OR%20';
         }
         if ($mode === '==') {
             $ret = AA_Condition::escapeValue($ret);
         }
-        return empty($ret) ? $default : $ret;
+        return ($ret === '') ? $default : $ret;
     }
 
 }
@@ -3838,10 +3900,11 @@ class AA_Stringexpand_Aggregate extends AA_Stringexpand {
                 $ret = array_sum(array_map('PhpFloat', $results));
                 break;
             case 'max':
-                $ret = max(array_map('PhpFloat', $results));
+                // no item - no maximum, as avg gives no average (max([]) is an error)
+                $ret = $results ? max(array_map('PhpFloat', $results)) : '';
                 break;
             case 'min':
-                $ret = min(array_map('PhpFloat', $results));
+                $ret = $results ? min(array_map('PhpFloat', $results)) : '';
                 break;
             case 'avg':
                 array_walk($results, static fn($a) => (float)PhpFloat($a));
@@ -4003,14 +4066,18 @@ class AA_Stringexpand_Oids extends AA_Stringexpand
         return '';
     }
 
-    public static function getClassForType(string $type): string {
-        return self::ALLOWED_OBJECTS[strtolower(trim($type))] ?? '';
+    /** @param ?string $type - null when the command is written with no parameter ({oids}) */
+    public static function getClassForType(?string $type): string {
+        return self::ALLOWED_OBJECTS[strtolower(trim((string)$type))] ?? '';
     }
 
     /** Universal object search function - syntax inspired by {ids...}   */
     protected function object_query_set($type = null, $modules = '', $conds = null, $sort = null, $delimiter = null, $restrict_ids = null, $limit = null): string
     {
         $modules       = $this->getRelatedModules($modules);
+        if (!$modules) {
+            return '';   // no module to look in - an empty list would search the objects of all modules
+        }
         $conds         = trim($conds);
         $sort          = trim($sort);
         $limit         = (int)trim($limit);
@@ -4667,12 +4734,13 @@ class AA_Stringexpand_Options extends AA_Stringexpand {
     {
         $ret      = '';
         $selected = json2arr((string)$selected);
-        if ($group[0] === '[') {
+        if (str_starts_with($group, '[')) {
             $constants = json2arr($group, true);
             foreach ($constants as $v) {
+                $khtml = '';
                 if (is_array($v)) {
                     $k     = $v[0];
-                    $khtml = "value=\"$k\"";
+                    $khtml = 'value="'.safe($k).'"';
                     $v     = $v[1];
                 } else {
                     $k     = $v;
@@ -4704,6 +4772,10 @@ class AA_Stringexpand_Options extends AA_Stringexpand {
  *    {sequence:day:2022-06-30:today}              // ... or as string
  */
 class AA_Stringexpand_Sequence extends AA_Stringexpand_Nevercache {
+
+    /** a longer range gives no value - no list needs more */
+    const MAX_VALUES = 100000;
+
     /** expand function
      *
      * @param  string  $type
@@ -4720,14 +4792,19 @@ class AA_Stringexpand_Sequence extends AA_Stringexpand_Nevercache {
         switch ($type) {
             case 'num':
                 if (ctype_digit((string)$min) && ctype_digit((string)$max)) {
-                    $step = abs((int)$step) ?: 1;
+                    $step = (int)$step;
+                    $step = ($step === PHP_INT_MIN) ? PHP_INT_MAX : (abs($step) ?: 1);   // abs() of the lowest integer is no integer
                     $min = (int)$min;
                     $max = (int)$max;
-                    $arr = range($min, $max, $min>$max ? -$step : $step);
+                    // a step longer than the range is an error of range(), which ends the page - no value then
+                    if ((($step <= abs($max - $min)) || ($min === $max)) && (intdiv(abs($max - $min), $step) < self::MAX_VALUES)) {
+                        $arr = range($min, $max, $min>$max ? -$step : $step);
+                    }
                 }
                 break;
             case 'string':
-                if (strlen($min) && strlen($max)) {
+                // a number at an end makes range() count numbers, a letter at the other end then counts as 0 - as (float) gives
+                if (strlen($min) && strlen($max) && (abs((float)$max - (float)$min) < self::MAX_VALUES)) {
                     $arr = range($min, $max);
                 }
                 break;
@@ -4735,6 +4812,9 @@ class AA_Stringexpand_Sequence extends AA_Stringexpand_Nevercache {
                 if (strlen($min) && strlen($max)) {
                     $from = strtotime('today', IsSigInt((string)$min) ? (int)$min : strtotime($min));
                     $to   = strtotime('today', IsSigInt((string)$max) ? (int)$max : strtotime($max));
+                    if (abs($to - $from) >= self::MAX_VALUES * 86400) {
+                        break;
+                    }
                     $add = ($from <= $to) ? '+1 day' : '-1 day';
                     if ($from <= $to) {
                         while ($from <= $to) {
@@ -5286,7 +5366,8 @@ class AA_Stringexpand_Field extends AA_Stringexpand {
             }
             $slice_id = $this->item->getSliceID();
         }
-        return ($slice = AA_Slice::getModule($slice_id)) ? $slice->getField($field_id) : null;
+        // getOwnModule() - the id of a site or another module that has no fields gives null
+        return ($slice = AA_Slice::getOwnModule($slice_id)) ? $slice->getField($field_id) : null;
     }
 }
 
@@ -5420,6 +5501,12 @@ class AA_Stringexpand_Edit extends AA_Stringexpand_Nevercache {
         if ( $field_id) {
             $itemcontent = $item_id ? new ItemContent($item_id) : ($this->item ? $this->item->getItemContent() : null );
             if (!empty($itemcontent) && !$itemcontent->isEmpty() && ($slice = AA_Slice::getModule($itemcontent->getSliceId()))) {
+
+                // an item read without the reading password of its slice holds an error text in place
+                // of every value - a control would save that text over the real one
+                if ($item_id && !AA_Credentials::singleton()->checkSlice($slice->getId())) {
+                    return '';
+                }
 
                 // Use right language (from slice settings) - languages are used for button texts, ...
                 //mgettext_bind($slice->getLang(), 'output');
@@ -5630,6 +5717,12 @@ class AA_Stringexpand_Editable extends AA_Stringexpand_Nevercache {
             if (!empty($item)) {
                 $slice = AA_Slice::getModule($item->getSliceId());
 
+                // an item read without the reading password of its slice holds an error text in place
+                // of every value - the editor would save that text over the real one
+                if ($item_id && !AA_Credentials::singleton()->checkSlice($item->getSliceId())) {
+                    return '';
+                }
+
                 //mgettext_bind($slice->getLang(), 'output'); // Use right language (from slice settings) - languages are used for button texts, ...
 
                 if ($field = $slice->getField($field_id)) {
@@ -5640,15 +5733,24 @@ class AA_Stringexpand_Editable extends AA_Stringexpand_Nevercache {
                     $tag     = $field->isMultiline() ? 'div' : 'span';
                     // the editor saves back what it is shown - this and every enclosing template would substitute an _#ALIAS of the text
                     $source  = Txt::aliasesAsText($item->f_h($field_id, 'AA_DashOrLanG'));
+                    // more values are joined into one text here, which a save would store as the only value - so only shown
+                    if ((count($item->getValuesArray($field_id)) > 1) && !$item->isMultilingual($field_id)) {
+                        return "<$tag>$source</$tag>";
+                    }
+                    // a field for plain text only is edited and saved as plain text; where the field allows HTML, a value
+                    // is HTML already or the rich text editor is its widget, the editor makes HTML as it always did
+                    $html    = $field->getProperty('html_show') || ($field->getDefaultFormatterFlag() & FLAG_HTML)
+                            || ($item->getValuesArray($field_id) && ($item->getFlag($field_id) & FLAG_HTML))
+                            || ($field->getWidget() instanceof AA\Widget\EdtWidget);
                     // do not change the string: contenteditable=true id=... we are using it in AA__SiteUpdateParts() (aajslib-jquery.php)
-                    $ret     = "<$tag contenteditable=true id=\"". str_replace('.','_', "au-$iid-$field_id-$index")."\" $pholder data-aa-id=\"$iid\" data-aa-field=\"$field_id\" data-aa-index=\"$index\">$source</$tag>";
+                    $ret     = "<$tag contenteditable=true id=\"". str_replace('.','_', "au-$iid-$field_id-$index")."\" $pholder data-aa-id=\"$iid\" data-aa-field=\"$field_id\" data-aa-index=\"$index\"" . ($html ? '' : ' data-aa-html="0"') . ">$source</$tag>";
 
                     AA::Stringexpander()->addRequire('aa-editable@1');
                     AA::Stringexpander()->addRequire('aa-jslib');  // AA_Toolbar(), AA_SaveEditors()
                     // any change of an {editable} field offers the save button and guards leaving the page
                     $script2run = "document.addEventListener('aa-editable-change', function() {\n" .
                         "  window.addEventListener('beforeunload', AA_WindowUnloadQ);\n" .
-                        "  AA_Toolbar('<input type=\"button\" value=\"" . _m('save changes') . "\" onclick=\"AA_SaveEditors();\">');\n" .
+                        "  AA_Toolbar('<input type=\"button\" value=\"" . _m('save changes') . "\" onclick=\"AA_SaveEditors(this.dataset.aaMsg);\" data-aa-msg=\"" . escape4js(safe(_m('Changes saved'))) . "\">');\n" .
                         "});\n";
                     AA::Stringexpander()->addRequire($script2run, 'AA_Req_Run');
                 }
@@ -5727,7 +5829,10 @@ class AA_Stringexpand_Newitem extends AA_Stringexpand_Nevercache {
         [$ok,$err] = $saver->run();
         $err && warn('Saver run err '. $err. ': '. $saver->report());
 
-        $item_inserted = $saver->changedIds()[0];
+        $item_inserted = $saver->changedIds()[0] ?? null;
+        if (!$item_inserted) {
+            return '';   // nothing made - copies of the related items would point to nothing
+        }
 
         // now solve copies
         foreach( $copies as [$sl,$fi] ) {
@@ -6658,18 +6763,22 @@ function expandFilenameWithHttp($parturl, string $type='', array $headers=[], $d
     }
 
     // if no http request - add server name
+    $own_session = false;
     if (!str_starts_with($filename, 'http://') && !str_starts_with($filename, 'https://')) {
         $filename = self_server(). (($filename[0] === '/') ? '' : '/'). $filename;
         if (!array_key_exists('Cookie', $headers) && ($cookies = PageCache::forwardedCookies())) {
             // we resend cookies only for local requests (It could be useful for AA_Auth ...)
             $headers['Cookie'] = http_build_query($cookies, '', '; ');
+            $own_session       = isset($cookies['AA_Session']);
         }
     }
 
     // a body makes it a POST as before; headers alone no longer do. The old code forced POST for
     // any header, and a local include always gets a Cookie header, so every {include:/local/path}
     // rendered for a visitor with cookies was a POST nobody asked for (request.class.php:116).
-    return HttpInclude::fetch(((string)$data === '') ? 'GET' : 'POST', $filename, (string)$data, $headers, (string)$err, $seconds);
+    $fetch = static fn(): string => HttpInclude::fetch(((string)$data === '') ? 'GET' : 'POST', $filename, (string)$data, $headers, (string)$err, $seconds);
+    // the page asked for opens the same session - it must not wait for this request to end
+    return $own_session ? AA_Session::unlocked($fetch) : $fetch();
 }
 
 /** Get $_SERVER[<variable>] value
@@ -8573,6 +8682,15 @@ class AA_Stringexpand {
         return $text;
     }
 
+    /** The link texts of a toggle as JavaScript strings, on one line (they are HTML - no entity is decoded)
+     * @param string[] $switches
+     * @return string[]
+     */
+    protected static function switchesJs(array $switches): array
+    {
+        return array_map('escape4js', str_replace(["\n", "\r"], ' ', $switches));
+    }
+
     /** replace icons
      * @param array $texts
      * @param array $icons - ['+', '-', '*'] - default to ['+', '-']
@@ -8751,7 +8869,7 @@ class AA_Stringexpand_Str_replace extends AA_Stringexpand_Nevercachenotrim {
     function expand($search='', $replace='', $text=''): string
     {
         $search  = json2arr($search,true);
-        $replace =  ($replace[0] === '[') ? json2arr($replace,true) : $replace; // the replacement could be string (which then replaces all the occurrences of $searches)
+        $replace =  str_starts_with($replace, '[') ? json2arr($replace,true) : $replace; // the replacement could be string (which then replaces all the occurrences of $searches)
         return str_replace($search, $replace, $text);
     }
 }
@@ -8777,7 +8895,13 @@ class AA_Stringexpand_Replace extends AA_Stringexpand_Nevercache {
     {
         //$search  = json2arr($search,true);
         //$replace = json2arr($replace,true);
-        return preg_replace('`'.str_replace('`','\`',$search).'`', $replace, $text);
+        $ret = preg_replace('`'.str_replace('`','\`',$search).'`', $replace, $text);
+        if ($ret === null) {
+            // a pattern PCRE cannot compile (a typo in the template) - the text stays as it is
+            warn('Wrong regular expression: ' . safe($search) . ' - ' . preg_last_error_msg());
+            return $text;
+        }
+        return $ret;
     }
 }
 
@@ -8919,12 +9043,20 @@ class AA_Stringexpand_Base64 extends AA_Stringexpand_Nevercachenotrim {
     }
 }
 
-/** AA counterpart of PHP str_repeat() */
+/** AA counterpart of PHP str_repeat() - a result longer than 1 MB gives an empty text */
 class AA_Stringexpand_Str_repeat extends AA_Stringexpand_Nevercachenotrim {
+
+    /** a longer result gives no text - no page needs more */
+    const MAX_LENGTH = 1048576;
 
     /** @param string $string  */
     function expand($string='', $times=''): string {
-        return str_repeat($string, (int)$times);
+        $times = (int)$times;
+        // str_repeat() ends the page for a negative count
+        if (($times <= 0) || (strlen($string) * $times > self::MAX_LENGTH)) {
+            return '';
+        }
+        return str_repeat($string, $times);
     }
 }
 
@@ -8939,6 +9071,10 @@ class AA_Stringexpand_Rand extends AA_Stringexpand_Nevercachenotrim {
      * @throws RandomException
      */
     function expand($min='', $max=''): string {
+        // a min above the max (a missing max is 0) has no number to give - random_int() would end the page
+        if ((int)$min > (int)$max) {
+            return '';
+        }
         return (string)random_int((int)$min, (int)$max);
     }
 }
@@ -8967,7 +9103,12 @@ class AA_Stringexpand_Log extends AA_Stringexpand_Nevercache {
      * @return string
      */
     function expand($num='', $base=''): string {
-        return ((string)$base==="") ? (string)log((float)$num) : (string)log((float)$num, (float)$base);
+        // no logarithm to a base of 1, 0 or below (a text is 0) - log() ends the page for 0 and below
+        if ((string)$base === '') {
+            return (string)log((float)$num);
+        }
+        $base = (float)$base;
+        return (($base <= 0) || ($base == 1)) ? '' : (string)log((float)$num, $base);
     }
 }
 
@@ -9736,12 +9877,12 @@ class AA_Stringexpand_Filelink extends AA_Stringexpand {
         if (empty($url)) {
             return '';
         }
-        $filename     = $fname ?: basename(parse_url($url, PHP_URL_PATH));
+        $filename     = $fname ?: safeattr(basename(parse_url($url, PHP_URL_PATH)));   // the given text is HTML, a file name is not
         $fileinfo     = implode(' - ', [StrExp('fileinfo', [$url, 'type']), StrExp('fileinfo', [$url, 'size'])]);
         $fileinfo     = $fileinfo ? " [$fileinfo]" : '';
         $fielinfo_htm = $fileinfo ? "&nbsp;<span class=\"fileinfo\">". str_replace(' ','&nbsp;', $fileinfo).'</span>' : '';
 
-        return "$text_before<a href=\"$url\" title=\"$filename$fileinfo\">$filename</a>$fielinfo_htm";
+        return "$text_before<a href=\"".safeattr($url)."\" title=\"".safeattr("$filename$fileinfo")."\">$filename</a>$fielinfo_htm";
     }
 }
 
@@ -9922,7 +10063,7 @@ class AA_Stringexpand_Randomstring extends AA_Stringexpand_Nevercache {
         $ret = '';
         $salt_chars = "abcdefghijklmnoprstuvwxABCDEFGHIJKLMNOPQRSTUVWX0123456789";
         for ($i=0; $i < $len; $i++) {
-            $ret .= $salt_chars[mt_rand(0,56)];
+            $ret .= $salt_chars[random_int(0,56)];   // templates make passwords with it
         }
         return $ret;
     }
@@ -10137,12 +10278,15 @@ class AA_Stringexpand_Decrypt extends AA_Stringexpand {
 }
 
 /** Generates JWT (JSON Web Token) for user identified by <username> and <password>
- *  Usage: {jwtencode:secret-key:{qss:email}:{qss:password}:3600:_#EXITTIME}
+ *  Usage: {jwtencode:<key of at least 32 bytes>:{qs:email}:{qs:password}:3600:_#EXITTIME}
  */
 class AA_Stringexpand_Jwtencode extends AA_Stringexpand {
 
+    /** HS256 signs with a key of 256 bits or more */
+    private const MIN_KEY_BYTES = 32;
+
     /**
-     * @param string $key          - secretkey for JWT sign
+     * @param string $key          - secretkey for JWT sign, at least 32 bytes (a shorter one gives an empty result)
      * @param string $username     - username
      * @param string $password     - password
      * @param string $lifetime     - lifetime in seconds (default - 1 day)
@@ -10154,9 +10298,12 @@ class AA_Stringexpand_Jwtencode extends AA_Stringexpand {
      *                             - works only for Readermanagement users
      * @return string
      */
-    function expand($key='', $username='', $password='', $lifetime='', $add_validity=''): string
+    function expand(#[\SensitiveParameter] $key='', $username='', #[\SensitiveParameter] $password='', $lifetime='', $add_validity=''): string
     {
-        if (!strlen($key) || !strlen($username) || !strlen($password) || !($uid = AA::$perm->authenticateUsername($username, $password, '', true))) {
+        // the answer belongs to this request alone - also the refusal, which the next try must not get from a cache
+        AA::Pagecache()->switchCacheNostore();
+        // a key that cannot sign is refused before the password is looked at: the answer then never depends on it
+        if ((strlen($key) < self::MIN_KEY_BYTES) || !strlen($username) || !strlen($password) || !($uid = AA::$perm->authenticateUsername($username, $password, '', true))) {
             return '';
         }
 
@@ -10194,25 +10341,28 @@ class AA_Stringexpand_Jwtencode extends AA_Stringexpand {
  *       FcgidPassHeader Authorization
  *  in Apache configuration (for Apache/mod_fcgid)
  */
-class AA_Stringexpand_Jwtdecode extends AA_Stringexpand {
+class AA_Stringexpand_Jwtdecode extends AA_Stringexpand_Nevercache {
 
     /**
      */
-    function expand($key='', $add_validity=''): string
+    function expand(#[\SensitiveParameter] $key='', $add_validity=''): string
     {
+        // the result is of the request's own header, which the page cache keys of view.php and others do not hold
+        AA::Pagecache()->switchCacheNostore();
 
         // Get header Authorization
         if (strlen($key) && ($auth_header = get_authorization_header())) {
-            [$type, $jwt] = explode(" ", $auth_header, 2);
+            [$type, $jwt] = explode(" ", $auth_header, 2) + [1 => ''];
 
             if (strcasecmp($type, "Bearer") == 0) {
                 try {
                     $decoded = (array)\Firebase\JWT\JWT::decode($jwt, new Firebase\JWT\Key($key, 'HS256'));  // new (v6.0.0)
                     // old v5.0.0
                     // $decoded = (array)\Firebase\JWT\JWT::decode($jwt, $key, ['HS256']);
-                    $uid = $decoded['sub'];
-                    if (is_long_id($uid) && strlen($add_validity)) {
-                        if ($decoded['aaValid'] == StrExp('item', [$uid,$add_validity])) {
+                    $uid = (string)($decoded['sub'] ?? '');
+                    if (strlen($add_validity)) {
+                        // {jwtencode} writes the validity text only for a reader (long id); a token without it does not pass
+                        if (is_long_id($uid) && (($decoded['aaValid'] ?? null) === StrExp('item', [$uid,$add_validity]))) {
                             return $uid;
                         }
                         return '';
@@ -10392,9 +10542,16 @@ class AA_Stringexpand_Redirect extends AA_Stringexpand {
      */
     function expand($url='', $code=''): string {
         if (!empty($url)) {
-            go_url($url, '', false, $code ?: 301);  // 301 Moved Permanently
+            go_url($url, '', false, self::statusCode($code));
         }
         return '';
+    }
+
+    /** The status asked for, else 301 Moved Permanently - header() ends the page for a text */
+    public static function statusCode($code): int
+    {
+        $code = (int)$code;
+        return (($code >= 100) && ($code <= 599)) ? $code : 301;
     }
 }
 
@@ -10479,14 +10636,15 @@ class AA_Stringexpand_History extends AA_Stringexpand {
  * {header:404}
  * {header:{ifset:{xid}::404}}   - good example - never use something like {ifset:{xid}::{header:404}}!!!
  */
-class AA_Stringexpand_Header extends AA_Stringexpand {
+class AA_Stringexpand_Header extends AA_Stringexpand_Nevercache {
+    // never cached - a call repeated in the page must set its header again (404, 200, 404 ends with 404)
     /**
      * @param null $header
      * @param null $parameter
      * @return string|void
      */
     function expand($header=null, $parameter=null): string {
-        $parameter = strlen($parameter) ? str_replace(["\r\n","\n", "\r"], ' ', $parameter) : '';       // remove line endings
+        $parameter = str_replace(["\r\n", "\n", "\r"], ' ', (string)$parameter);       // remove line endings
         switch ($header) {
             case '200':       AA::$headers['status']      = 'HTTP/1.1 200 OK';                       break;
             case '201':       AA::$headers['status']      = 'HTTP/1.1 201 Created';                  break;
@@ -10793,12 +10951,20 @@ class AA_Stringexpand_Xpath extends AA_Stringexpand {
         // We first try with loadXML - it is less tolerant but more correct.
         // The loadHTML is too HTML specific (<link>xxx</link> tag in XML is parsed as always empty since in HTML is always empty)
         $doc = new DOMDocument();
-        if (!$doc->loadXML($string, LIBXML_PARSEHUGE)) {
-            warn('loadXML() failed - trying to use loadHTML()'. var_export(libxml_get_last_error(),true));
-            if (!$doc->loadHTML(self::htmlCharsAsEntities($string))) {   // I tried to contentcached this load to save time on parsing document, but it had absolutely no effect - PHP 7.0 - Honza 2017-01-25
-                warn('Not possible to parse XML - loadXML() and loadHTML failed.'. var_export(libxml_get_last_error(),true));
-                return 'Error XML parsing: '. var_export(libxml_get_last_error(),true);
+        // the text may come from another server: libxml keeps its limits and loads nothing more by itself
+        $error = \AA\Util\Libxml::run(static function () use ($doc, $string): string {
+            if (!$doc->loadXML($string, LIBXML_NONET)) {
+                warn('loadXML() failed - trying to use loadHTML()'. var_export(libxml_get_last_error(),true));
+                libxml_clear_errors();
+                if (!$doc->loadHTML(self::htmlCharsAsEntities($string), LIBXML_NONET)) {   // I tried to contentcached this load to save time on parsing document, but it had absolutely no effect - PHP 7.0 - Honza
+                    warn('Not possible to parse XML - loadXML() and loadHTML failed.'. var_export(libxml_get_last_error(),true));
+                    return 'Error XML parsing: '. var_export(libxml_get_last_error(),true);
+                }
             }
+            return '';
+        });
+        if ($error !== '') {
+            return $error;
         }
         $xpath = new DOMXPath($doc);
 
@@ -10808,7 +10974,8 @@ class AA_Stringexpand_Xpath extends AA_Stringexpand {
             if ($attr==='XML') {
                 $ret.= $entry->ownerDocument->saveHTML($entry);
             } elseif ($attr)  {
-                $ret .= $entry->attributes->getNamedItem($attr)->nodeValue;
+                // a matched attribute or text has no attributes (null)
+                $ret .= $entry->attributes?->getNamedItem($attr)->nodeValue;
             } else {
                 $ret .= $entry->nodeValue;
             }
@@ -10899,6 +11066,10 @@ class AA_Stringexpand_Foreach extends AA_Stringexpand {
             $valdelimiter = '-';
         }
         $arr = ($valdelimiter === 'json') ? aa_json_decode(trim($values), true) : explode($valdelimiter, $values);
+        // other JSON (a text, a number, values mixed with lists) would end the page in trim() below
+        if (($valdelimiter === 'json') && !self::isLoopable($arr)) {
+            return '';
+        }
         $ret= [];
         // multidimensional array
         if (is_array($arr) && is_array(current($arr))) {
@@ -10922,6 +11093,21 @@ class AA_Stringexpand_Foreach extends AA_Stringexpand {
         //    $value = AA::Un(str_replace('_#1',$value,$param[1]),'',$param[0]);
         //}, array($item, $text));
         //return join($outputdelimiter, $arr);
+    }
+
+    /** Is it a list of values, or a list of lists of values - what the loop can go over? */
+    private static function isLoopable($arr): bool
+    {
+        if (!is_array($arr)) {
+            return false;
+        }
+        $lists = is_array(current($arr));
+        foreach ($arr as $values) {
+            if ((is_array($values) !== $lists) || ($lists && array_filter($values, 'is_array'))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** Creates from [[a1,a2,a3],[b1,b2],...] list of all combinations -> [[a1,b1],[a1,b2],[a2,b1],[a2,b2],[a3,b1],[a3,b2]]
@@ -11209,8 +11395,13 @@ class AA_Stringexpand_Datovka extends AA_Stringexpand_Nevercache {
         if (array_key_exists('datRes', $_GET)) {
             return is_string($_GET['datRes']) ? \AA\Security\UrlValue::asText($_GET['datRes']) : '';
         }
-        // datovka start
-        if (!in_array($conf, ['1', 'test', 'standard']) || !strlen($to) || !strlen($annotation) || !strlen($attachments)) {
+        // ISDS answers to the return page - often the page with this command: no new login nor record.
+        // A form posted from that page still has the answer in its address, and starts the next message.
+        if ((($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') && (array_key_exists('ds_status', $_GET) || array_key_exists('ds_id', $_GET))) {
+            return '';
+        }
+        // datovka start; strict - "01" or "1.0" is no "1"
+        if (!in_array($conf, ['1', 'test', 'standard'], true) || !strlen($to) || !strlen($annotation) || !strlen($attachments)) {
             return '';
         }
         $conf = $conf === 'test' ? 'test' : 'standard';
@@ -11520,7 +11711,7 @@ class AA_Stringexpand_Rotator extends AA_Stringexpand_Nevercache {
         $framesdiv = '<div class="rot-frames">'.implode("\n",$frames).'</div>';
 
         AA::Stringexpander()->addRequire('aa-jslib');  // for AA_Rotator
-        return "<div id=\"$div_id\" style=\"position:relative\">".$framesdiv.$extrahightdiv.$liswitcher."</div><script>AA_Rotator('$div_id', $interval, ".count($frames). ", '$speed', '$effect');</script>";
+        return "<div id=\"$div_id\" style=\"position:relative\">".$framesdiv.$extrahightdiv.$liswitcher."</div><script>AA_Rotator('$div_id', $interval, ".count($frames). ", '".escape4js($speed)."', '".escape4js($effect)."');</script>";
     }
 }
 
@@ -11918,11 +12109,14 @@ class AA_Stringexpand_Manager extends AA_Stringexpand_Nevercache {
             // load all mentioned items in one step
             AA_Items::preload($zids);
 
+            // JS strings - in onclick escaped for HTML too, as the browser decodes the attribute first
+            [$field_js, $item_js] = [escape4js((string)$field), escape4js((string)$item_id)];
+
             $code_actions  = $mode_arr['E'] ? ('<article><i class="ico edit" onclick="AA_SiteEdit(\'{id..............}\',\''.$cmdvar.'\');">' . $mode_arr['E'] . '</i></article>') : '';
             $code_actions .= $mode_arr['X'] ? ('<article><i class="ico edit" onclick="window.location=\'{go:xqs='.$cmdvar.'={id..............}}\';">' . $mode_arr['X'] . '</i></article>') : '';
             $code_actions .= $mode_arr['S'] ? ('<article><i class="ico setting" onclick="AA_ToolboxEdit(\'{id..............}\');">' . $mode_arr['S'] . '</i></article>') : '';
-            $code_actions .= $mode_arr['D'] ? ('<article><i class="ico delete"  onclick="if (confirm(\'' . $mode_arr['Dconfirm'] . '\')) { document.querySelector(\'article[data-aa-part=&quot;' . $hash . '&quot;]\').classList.add(\'aa-updating\');  AA_SiteUpdate(\'{id..............}\',\'status_code.....\',3);}">' . $mode_arr['D'] . '</i></article>') : '';
-            $footer  = $mode_arr['N'] ? ('<article><i class="ico new" onclick="document.querySelector(\'article[data-aa-part=&quot;' . $hash . '&quot;]\').classList.add(\'aa-updating\'); AA_SiteNewitem(\'' . $slices_arr[0] . '\',\'\',\'' . $field . '\',\'' . $item_id . '\');">' . $mode_arr['N'] . '</i></article>') : '';
+            $code_actions .= $mode_arr['D'] ? ('<article><i class="ico delete"  onclick="if (confirm(\'' . escape4jsattr($mode_arr['Dconfirm']) . '\')) { document.querySelector(\'article[data-aa-part=&quot;' . $hash . '&quot;]\').classList.add(\'aa-updating\');  AA_SiteUpdate(\'{id..............}\',\'status_code.....\',3);}">' . $mode_arr['D'] . '</i></article>') : '';
+            $footer  = $mode_arr['N'] ? ('<article><i class="ico new" onclick="document.querySelector(\'article[data-aa-part=&quot;' . $hash . '&quot;]\').classList.add(\'aa-updating\'); AA_SiteNewitem(\'' . $slices_arr[0] . '\',\'\',\'' . safe($field_js) . '\',\'' . safe($item_js) . '\');">' . $mode_arr['N'] . '</i></article>') : '';
 
             $code_delim = '_AA_C_DeLiM_'.gensalt(6);
 
@@ -11965,7 +12159,7 @@ class AA_Stringexpand_Manager extends AA_Stringexpand_Nevercache {
                     EOT;
                 AA::Stringexpander()->addRequire($script2run, 'AA_Req_Run');
 
-                $dz_setup_code = "Dropzone.options.fileup$hash = { paramName: '$input_name' }; AA_UploadInit('fileup$hash','$field','$item_id');";
+                $dz_setup_code = "Dropzone.options.fileup$hash = { paramName: '$input_name' }; AA_UploadInit('fileup$hash','$field_js','$item_js');";
                 if (!IsAjaxCall()) {
                     $dz_setup_code = "document.addEventListener('DOMContentLoaded', function() { $dz_setup_code });";
                 }
@@ -12232,7 +12426,7 @@ class AA_Stringexpand_Tableexport extends AA_Stringexpand {
             //'TableExport.prototype.charset = "charset=utf-8";' . "\n" .    // possible addition
             //'TableExport.prototype.defaultButton = "big-button";' . "\n" . // possible addition
             $script2run = "TableExport.prototype.typeConfig.date.assert = function(value){return false;}; \n";  // do not convert cells to date (there are many mistakes in the date cells
-            $script2run .= "TableExport(document.querySelectorAll('$selector'),{ formats: ['xlsx'], position: 'bottom'}); \n";
+            $script2run .= "TableExport(document.querySelectorAll('".escape4js($selector)."'),{ formats: ['xlsx'], position: 'bottom'}); \n";
             AA::Stringexpander()->addRequire($script2run, 'AA_Req_Load');
         }
         return '';
@@ -12258,7 +12452,7 @@ class AA_Stringexpand_Datatable extends AA_Stringexpand {
             $selector = '.datatable';
         }
         AA::Stringexpander()->addRequire('datatable');
-        $script2run = "$('$selector').DataTable($options);\n";
+        $script2run = "$('".escape4js($selector)."').DataTable($options);\n";  // $options is JavaScript the template writes
         AA::Stringexpander()->addRequire($script2run, 'AA_Req_Load');
         return '';
     }
@@ -12281,7 +12475,7 @@ class AA_Stringexpand_Sortable extends AA_Stringexpand {
             $selector = 'table.sortable';
         }
         AA::Stringexpander()->addRequire('sortable');
-        $script2run = "SortableTable.find('$selector');\n";
+        $script2run = "SortableTable.find('".escape4js($selector)."');\n";
         AA::Stringexpander()->addRequire($script2run, 'AA_Req_Load');
         return '';
     }
@@ -12309,8 +12503,9 @@ class AA_Stringexpand_Eucookies extends AA_Stringexpand {
         if (strlen($more))     { $conf['more']     = $more;   }
         if (strlen($link))     { $conf['link']     = $link;   }
 
-        $confstr = $conf ? '"l18n":'.json_encode($conf) : '';
-        if (strlen($callback)) {
+        $confstr = $conf ? '"l18n":'.json_encode($conf, JSON_HEX_TAG) : '';
+        // written as code, so only the name of a function of the page (a dotted path is fine)
+        if (preg_match('/^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)*$/', $callback)) {
             $confstr .= ($confstr ? ',':''). '"options":{"callback":'.$callback.'}';
         }
         if ($confstr) {

@@ -158,6 +158,7 @@ $manager->performActions();
 $r_state['bin_cnt'] = CountItemsInBins();
 
 $apage = new AA_Adminpageutil('central',$manager->getBin());
+$apage->setHeadTitle($managed->msg_title);
 $apage->setForm();
 
 // installapp.php takes only approved rows - no dead link in the hold and trash bins

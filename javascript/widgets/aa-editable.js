@@ -4,7 +4,8 @@
  *   <div contenteditable=true data-aa-id="<item>" data-aa-field="<field>" data-aa-index="0">…</div>
  *
  * A block element gets TinyMCE inline when it first gets focus; a <span> (single-line field)
- * stays a plain contenteditable - TinyMCE inline needs a block to put paragraphs in. Every
+ * stays a plain contenteditable - TinyMCE inline needs a block to put paragraphs in. So does
+ * an element with data-aa-html="0": its value is plain text, edited and saved as text. Every
  * change dispatches "aa-editable-change" on document (the page then offers its save button);
  * AA_SaveEditors() reads el.aaEditor and saves all changed fields in one request.
  */
@@ -24,11 +25,50 @@ if (window.CKEDITOR) {
 
 const changed = el => document.dispatchEvent(new CustomEvent('aa-editable-change', { detail: el }));
 
+/**
+ * The text of a plain-text field as the page shows it: a <br> or a block (browsers put a new
+ * line into a <div>) ends a line, a newline of the source is only a space. innerText would
+ * count an empty line typed with Enter (<div><br></div>) twice. CRLF, as a form sends lines.
+ */
+function plainText(el) {
+    let text = '';
+    const lineStart = () => (text === '') || text.endsWith('\n');
+    const walk = (node) => {
+        for (const child of node.childNodes) {
+            if (child.nodeType === Node.TEXT_NODE) {
+                child.data.split(/\r?\n/).forEach((part, i) => {
+                    text += ((i > 0) && !lineStart() ? ' ' : '') + part;
+                });
+            } else if (child.localName === 'br') {
+                text += '\n';
+            } else if (child.nodeType === Node.ELEMENT_NODE) {
+                const display = getComputedStyle(child).display;
+                if (display === 'none') {
+                    continue;
+                }
+                const block = !display.startsWith('inline') && (display !== 'contents');
+                if (block && !lineStart()) {
+                    text += '\n';
+                }
+                walk(child);
+                if (block && !lineStart()) {
+                    text += '\n';
+                }
+            }
+        }
+    };
+    walk(el);
+    // the break after the last line is the browser's, not the visitor's
+    return text.replace(/\n$/, '').replace(/\n/g, '\r\n');
+}
+
 function plainEditor(el, saved = el.innerHTML) {
     el.addEventListener('input', () => changed(el));
     return {
         isDirty: () => el.innerHTML !== saved,
         getContent: () => el.innerHTML,
+        // for a field with data-aa-html="0" - AA_SaveEditors() sends it without the HTML flag
+        getText: () => plainText(el),
         markSaved: () => { saved = el.innerHTML; },
     };
 }
@@ -80,7 +120,7 @@ document.addEventListener('focusin', async (e) => {
     if (!el || el.aaEditor || el.aaEditorLoading) {
         return;
     }
-    if (el.localName === 'span') {
+    if ((el.localName === 'span') || (el.dataset.aaHtml === '0')) {
         el.aaEditor = plainEditor(el);
         return;
     }

@@ -322,6 +322,7 @@ class Session
     protected function session_setup(): array
     {
         $ret = [];
+        $ret['use_cookies']      = 1;   // set each time: AA_Session::unlocked() opens the session again without it, and the option stays for the request
         $ret['use_only_cookies'] = 1;
         $ret['use_trans_sid']    = 0;
         $ret['cookie_httponly']  = 1;

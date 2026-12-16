@@ -1441,7 +1441,8 @@ class AA_Item
             $modif = $p[1];
             if (in_array($modif, ['csv', 'safe', 'javascript', 'urlencode', 'striptags', 'rss', 'conds', 'asis', 'substitute', 'debug'])) {
                 // if ( $fnc = PHP_FUNCTIONS[$modif] ) {  return $fnc($text); }               // special php functions aliases
-                return AA_Serializable::factoryByName($modif, null, 'AA_Stringexpand_')->expand($p[0] ?: $this->getval($col));
+                // a name with no command behind it (substitute) gives nothing
+                return AA_Serializable::factoryByName($modif, null, 'AA_Stringexpand_')?->expand($p[0] ?: $this->getval($col)) ?? '';
                 //                return call_user_func( array( AA_Stringexpand::constructClassName($modif), 'expand'), $text);
             }
             if ($p[1] == '') {
@@ -2036,7 +2037,7 @@ class AA_Items
     }
 
     /** @param zids $zids
-     * @return AA_Item[] - array(long_id -> AA_Item)
+     * @return AA_Item[] - array(long_id -> AA_Item); an id with no item (deleted) is skipped
      */
     public static function & getItems($zids, $crypted_additional_slice_pwd = null): array
     {
@@ -2046,8 +2047,10 @@ class AA_Items
         // all is cached, we get all the items in RIGHT ORDER
         $ret = [];
         for ($i = 0, $ino = $zids->count(); $i < $ino; ++$i) {
-            $item = $items->_getFromCache($zids->zid($i));
-            $ret[$item->getItemId()] = $item;       // long item id
+            // relation fields keep the ids of deleted items
+            if ($item = $items->_getFromCache($zids->zid($i))) {
+                $ret[$item->getItemId()] = $item;       // long item id
+            }
         }
         return $ret;
     }

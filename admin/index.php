@@ -179,7 +179,7 @@ $manager_settings = [
 ];
 
 $managed = (new Managed())->setSettings($manager_settings);
-$managed->setTitle(safe($slice->getName()) . ' - ' . (($slice->type() === 'ReaderManagement') ? _m('ActionApps - Reader Manager') : _m('ActionApps - Item Manager')));
+$managed->setTitle(safe($slice->getName()) . ' - ' . (($slice->type() === 'ReaderManagement') ? _m('Reader management') : _m('Item Manager')) . ' - ActionApps');
 $manager = new Manager('item' . $module_id, $managed);
 
 if ($change_id || $r_state["module_id"] !== $module_id) {
@@ -223,6 +223,7 @@ if (!$perm_edit_all && !$perm_set_id) {
 }
 
 $apage = new AA_Adminpageutil('itemmanager', $manager->getBin());
+$apage->setHeadTitle($managed->msg_title);
 $apage->setForm();
 if ($css_add = $profile->getProperty('ui_manager', 'css_add')) {
     $apage->addRequire($css_add);

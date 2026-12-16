@@ -145,6 +145,23 @@ function escape4js($code): string
     return str_replace(["\\", "'", "\r\n", "\n", "\r", '<'], ["\\\\", "\\'", '\n', '\n', '\n', '\x3C'], $code);
 }
 
+/** escape4js() for a JS string inside an HTML attribute (onclick="f('...')") when the value is no HTML: an
+ *  address, a selector, a plain text. The browser decodes the attribute before it runs the script, so
+ *  a template may write &amp; or &gt; there - they keep meaning their characters.
+ */
+function escape4jsattr($text): string
+{
+    return safe(escape4js(htmlspecialchars_decode((string)$text, ENT_QUOTES | ENT_HTML5)));
+}
+
+/** Value of an HTML attribute which the template wrote as a part of HTML: the entities in it stay
+ *  (&amp; in an address), the rest is escaped as safe() does.
+ */
+function safeattr($text): string
+{
+    return htmlspecialchars((string)$text, ENT_QUOTES | ENT_HTML5, 'ISO-8859-1', false);
+}
+
 /** self_server function
  *  returns server name with protocol and port
  */

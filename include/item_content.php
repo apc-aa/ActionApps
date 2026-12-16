@@ -1122,6 +1122,14 @@ class ItemContent extends AA_Content
         return $ret;
     }
 
+    /** The bin of a new item: the stricter of the one asked for (posted, a default) and the one the user may
+     *  insert to. SC_NO_BIN - the user may not insert at all - is final, whatever number is asked for.
+     */
+    public static function statusForInsert(int $asked, int $allowed): int
+    {
+        return ($allowed === SC_NO_BIN) ? SC_NO_BIN : max(SC_ACTIVE, $asked, $allowed);
+    }
+
     /** validates and fills content with default and hidden fields in order it could be stored into database
      *
      * @param  string  $validate  LOG | STRICT | QUIET
@@ -1167,7 +1175,7 @@ class ItemContent extends AA_Content
         // normalize - set id and well as unpacked_id
         $new_content->setItemID($this->getItemID());
 
-        $status = max(1, $new_content->getStatusCode(), $slice->allowed_bin_4_user());
+        $status = self::statusForInsert($new_content->getStatusCode(), $slice->allowed_bin_4_user());
         $new_content->setValue('status_code.....', $status);
 
         if ($new_content->getPublishDate() <= 0) {

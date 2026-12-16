@@ -374,8 +374,10 @@ function AA_SendWidgetLive(base_id, liveinput, fnc) {
     });
 }
 
-/** Saves every changed {editable} field of the page in one request (widgets/aa-editable.js). */
-function AA_SaveEditors() {
+/** Saves every changed {editable} field of the page in one request (widgets/aa-editable.js).
+ *  @param {string} [msg]  the confirmation, translated by the page
+ */
+function AA_SaveEditors(msg) {
     const params = new URLSearchParams({ inline: '1' });
     const saved  = [];
     AA_$$('[contenteditable][data-aa-field]').forEach((el) => {
@@ -383,18 +385,21 @@ function AA_SaveEditors() {
             return;
         }
         const field = `aa[u${el.dataset.aaId}][${el.dataset.aaField}]`;
-        params.append(`${field}[${el.dataset.aaIndex ?? 0}]`, el.aaEditor.getContent());
-        params.append(`${field}[flag]`, '1');
+        // a plain-text field goes as text without the HTML flag - if its editor gives the text (an older
+        // aa-editable.js does not), anything else as HTML: the value and its flag always match
+        const text = (el.dataset.aaHtml === '0') && (typeof el.aaEditor.getText === 'function');
+        params.append(`${field}[${el.dataset.aaIndex ?? 0}]`, text ? el.aaEditor.getText() : el.aaEditor.getContent());
+        params.append(`${field}[flag]`, text ? '0' : '1');
         saved.push(el.aaEditor);
     });
     fetch(AA_GetConf('path') + 'filler.php', { method: 'POST', body: params, headers: { Accept: 'application/json' } })
         .then(response => response.json())
-        .then((data) => {
+        .then(() => {
             saved.forEach(editor => editor.markSaved());
             AA_Toolbar('');
             window.removeEventListener('beforeunload', AA_WindowUnloadQ);
-            const n = Object.keys(data).length;
-            AA_Message((n === 1) ? 'Zmeny ulozeny' : ('Ulozeno ' + n + ' zmen'));
+            // a page from before the translated text gives none, a click listener an event
+            AA_Message(((typeof msg === 'string') && msg) ? msg : 'Changes saved');
         });
 }
 

@@ -41,6 +41,7 @@ class AA_Adminpageutil {
     private string $submenu    = '';
     private string $submenu_override = '';   // render this named submenu instead of the main menu's default
     private string $title      = '';
+    private string $head_title = '';   // <title> only, no <h1>; empty = $title
     private string $subtitle   = '';
     private array $require     = [];
     private array $form        = ['name' => 'f', 'id' =>'', 'method' =>'post', 'action' => '', 'enctype' =>'', 'onsubmit' =>''];
@@ -74,6 +75,14 @@ class AA_Adminpageutil {
     public function setTitle(string $title): void
     {
         $this->title = $title;
+    }
+
+    /** Browser tab title for a page that shows no <h1> heading (setTitle() sets both).
+     * @param string $title  HTML-safe text
+     */
+    public function setHeadTitle(string $title): void
+    {
+        $this->head_title = $title;
     }
 
     /**
@@ -157,7 +166,7 @@ class AA_Adminpageutil {
     public function getPageBegin(): string
     {
         // printHead() expands the page begin as a template; a name in the title (import, file) is not an expression
-        $title = strtr($this->title, ['{' => '&#123;', '}' => '&#125;']);
+        $title = strtr($this->head_title ?: $this->title, ['{' => '&#123;', '}' => '&#125;']);
         return '<!DOCTYPE html>
 <html>
 <head>
