@@ -12381,7 +12381,7 @@ class AA_Stringexpand_Tableexport extends AA_Stringexpand {
             //'TableExport.prototype.charset = "charset=utf-8";' . "\n" .    // possible addition
             //'TableExport.prototype.defaultButton = "big-button";' . "\n" . // possible addition
             $script2run = "TableExport.prototype.typeConfig.date.assert = function(value){return false;}; \n";  // do not convert cells to date (there are many mistakes in the date cells
-            $script2run .= "TableExport(document.querySelectorAll('$selector'),{ formats: ['xlsx'], position: 'bottom'}); \n";
+            $script2run .= "TableExport(document.querySelectorAll('".escape4js($selector)."'),{ formats: ['xlsx'], position: 'bottom'}); \n";
             AA::Stringexpander()->addRequire($script2run, 'AA_Req_Load');
         }
         return '';
@@ -12407,7 +12407,7 @@ class AA_Stringexpand_Datatable extends AA_Stringexpand {
             $selector = '.datatable';
         }
         AA::Stringexpander()->addRequire('datatable');
-        $script2run = "$('$selector').DataTable($options);\n";
+        $script2run = "$('".escape4js($selector)."').DataTable($options);\n";  // $options is JavaScript the template writes
         AA::Stringexpander()->addRequire($script2run, 'AA_Req_Load');
         return '';
     }
@@ -12430,7 +12430,7 @@ class AA_Stringexpand_Sortable extends AA_Stringexpand {
             $selector = 'table.sortable';
         }
         AA::Stringexpander()->addRequire('sortable');
-        $script2run = "SortableTable.find('$selector');\n";
+        $script2run = "SortableTable.find('".escape4js($selector)."');\n";
         AA::Stringexpander()->addRequire($script2run, 'AA_Req_Load');
         return '';
     }
