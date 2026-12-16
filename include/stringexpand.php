@@ -11345,8 +11345,13 @@ class AA_Stringexpand_Datovka extends AA_Stringexpand_Nevercache {
         if (array_key_exists('datRes', $_GET)) {
             return is_string($_GET['datRes']) ? \AA\Security\UrlValue::asText($_GET['datRes']) : '';
         }
-        // datovka start
-        if (!in_array($conf, ['1', 'test', 'standard']) || !strlen($to) || !strlen($annotation) || !strlen($attachments)) {
+        // ISDS answers to the return page - often the page with this command: no new login nor record.
+        // A form posted from that page still has the answer in its address, and starts the next message.
+        if ((($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') && (array_key_exists('ds_status', $_GET) || array_key_exists('ds_id', $_GET))) {
+            return '';
+        }
+        // datovka start; strict - "01" or "1.0" is no "1"
+        if (!in_array($conf, ['1', 'test', 'standard'], true) || !strlen($to) || !strlen($annotation) || !strlen($attachments)) {
             return '';
         }
         $conf = $conf === 'test' ? 'test' : 'standard';

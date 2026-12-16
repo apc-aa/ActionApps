@@ -69,8 +69,14 @@ class Datovka extends AA_Object
         $this->dmLegalTitleSect      = $params['dmLegalTitleSect'] ?? '';
         $this->dmLegalTitlePar       = $params['dmLegalTitlePar'] ?? '';
         $this->dmLegalTitlePoint     = $params['dmLegalTitlePoint'] ?? '';
-        $this->dmPersonalDelivery    = $params['dmPersonalDelivery'] ?? false;
-        $this->dmAllowSubstDelivery  = $params['dmAllowSubstDelivery'] ?? false;
+        $this->dmPersonalDelivery    = self::flag($params['dmPersonalDelivery'] ?? false);
+        $this->dmAllowSubstDelivery  = self::flag($params['dmAllowSubstDelivery'] ?? false);
+    }
+
+    /** {jsonasoc} gives text: "false", "off", "no" are false, not a filled string; other text stays true */
+    private static function flag(mixed $value): bool
+    {
+        return filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? (bool) $value;
     }
 
     /** Passes the answer of ISDS on to the installation that sent the message - the last four digits of the
@@ -210,17 +216,7 @@ class Datovka extends AA_Object
     public function buildMessage(): array  // change to protected!!
     {//$this->sanitizeProperties();
 
-        // build envelope
-        $props = self::getClassProperties();
-        $envelope = [];
-        foreach ($props as $prop_id => $prop) {
-            if (in_array(substr($prop_id, 0, 2), ['db', 'dm'])) {
-                $validator = $prop->getValidator();
-                if (!$validator->varempty($this->$prop_id)) {
-                    $envelope[$prop_id] = $validator->sanitize($this->$prop_id);
-                }
-            }
-        }
+        $envelope = $this->envelope();
 
         // build files
         $dmfiles = [];
@@ -249,6 +245,31 @@ class Datovka extends AA_Object
             throw new \RuntimeException('Missing Attachments for building message.');
         }
         return ['dmEnvelope' => $envelope, 'dmFiles' => $dmfiles];
+    }
+
+    /** the dm* and db* values of the message, the empty ones left out */
+    protected function envelope(): array
+    {
+        $envelope = [];
+        foreach (self::getClassProperties() as $prop_id => $prop) {
+            if (in_array(substr($prop_id, 0, 2), ['db', 'dm'])) {
+                $validator = $prop->getValidator();
+                if ($validator->varempty($this->$prop_id)) {
+                    continue;
+                }
+                if ($validator instanceof AA_Validate_Text) {
+                    // ISDS counts characters; the validator counts bytes and would send a longer text empty
+                    $max = $validator->getHtmlInputAttr()['maxlength'] ?? 0;
+                    if ($max && (mb_strlen($this->$prop_id, 'UTF-8') > $max)) {
+                        throw new \RuntimeException("$prop_id is longer than $max characters.");
+                    }
+                    $envelope[$prop_id] = $this->$prop_id;
+                } else {
+                    $envelope[$prop_id] = $validator->sanitize($this->$prop_id);
+                }
+            }
+        }
+        return $envelope;
     }
 
     /** @throws SoapFault

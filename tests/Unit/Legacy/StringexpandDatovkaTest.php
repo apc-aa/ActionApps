@@ -13,6 +13,7 @@ namespace Tests\Unit\Legacy;
 use AA;
 use AA_Stringexpand_Datovka;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 final class StringexpandDatovkaTest extends TestCase
@@ -69,5 +70,75 @@ final class StringexpandDatovkaTest extends TestCase
     {
         $_GET['datRes'] = ['<script>alert(1)</script>'];
         self::assertSame('', (new AA_Stringexpand_Datovka([]))->expand('test', 'bkfj8cu', 'test', 'https://test.org/a.pdf'));
+    }
+
+    /** @return iterable<string, array{string, ?string}> the configuration and the environment it sends to, null = nothing sent */
+    public static function configurations(): iterable
+    {
+        yield 'real' => ['1', 'standard'];
+        yield 'standard' => ['standard', 'standard'];
+        yield 'test' => ['test', 'test'];
+        yield 'empty' => ['', null];
+        yield 'leading zero' => ['01', null];
+        yield 'decimal' => ['1.0', null];
+        yield 'exponent' => ['1e0', null];
+        yield 'plus sign' => ['+1', null];
+    }
+
+    /** a real message starts only on one of the three words - "01" is no "1" */
+    #[DataProvider('configurations')]
+    #[RunInSeparateProcess]
+    public function test_expand_configuration(string $conf, ?string $environment): void
+    {
+        require_once __DIR__ . '/fixtures/datovka_stub.php';
+
+        (new AA_Stringexpand_Datovka([]))->expand($conf, 'bkfj8cu', 'Annotation', 'https://test.org/a.pdf', '', 'https://example.org/back');
+
+        self::assertSame($environment, \Datovka::$started[0][0] ?? null);
+    }
+
+    /** @return iterable<string, array{array<string, string>}> */
+    public static function answersOfIsds(): iterable
+    {
+        yield 'sent' => [['ds_id' => '491032843381001', 'ds_status' => 'OK']];
+        yield 'error' => [['ds_id' => '491032843381001', 'ds_status' => 'ERR', 'ds_msg' => 'Not sent']];
+        yield 'status only' => [['ds_status' => 'OK']];
+        yield 'id only' => [['ds_id' => '491032843381001']];
+    }
+
+    /** ISDS comes back to the page that started the message; it must not start another login and record */
+    #[DataProvider('answersOfIsds')]
+    #[RunInSeparateProcess]
+    public function test_expand_answerOfIsds_sendsNothing(array $get): void
+    {
+        require_once __DIR__ . '/fixtures/datovka_stub.php';
+        $_GET = $get;
+
+        self::assertSame('', (new AA_Stringexpand_Datovka([]))->expand('1', 'bkfj8cu', 'Annotation', 'https://test.org/a.pdf', '', 'https://example.org/back'));
+        self::assertSame([], \Datovka::$started);
+    }
+
+    /** a form of the return page posts to its own address, which still carries the answer of ISDS */
+    #[RunInSeparateProcess]
+    public function test_expand_formPostedFromTheReturnPage_startsTheNextMessage(): void
+    {
+        require_once __DIR__ . '/fixtures/datovka_stub.php';
+        $_GET = ['ds_id' => '491032843381001', 'ds_status' => 'OK'];
+        $_SERVER['REQUEST_METHOD'] = 'POST';
+
+        (new AA_Stringexpand_Datovka([]))->expand('1', 'bkfj8cu', 'Annotation', 'https://test.org/a.pdf', '', 'https://example.org/back');
+
+        self::assertCount(1, \Datovka::$started);
+    }
+
+    /** the parameters may stand on lines of their own */
+    #[RunInSeparateProcess]
+    public function test_expand_parametersAreTrimmed(): void
+    {
+        require_once __DIR__ . '/fixtures/datovka_stub.php';
+
+        AA::Un("{datovka:\n  test\n:\n  bkfj8cu\n:\n  Annotation\n:\n  https#://test.org/a.pdf\n:\n  :\n  https#://example.org/back\n}");
+
+        self::assertSame(['test', 'bkfj8cu', 'Annotation', 'https://test.org/a.pdf', [], 'https://example.org/back'], array_slice(\Datovka::$started[0] ?? [], 0, 6));
     }
 }

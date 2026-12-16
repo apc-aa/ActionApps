@@ -305,4 +305,65 @@ final class DatovkaTest extends TestCase
         $this->assertFalse(\Datovka::storedHere('491032843381003'));
         $this->assertFalse(\Datovka::storedHere('491032843381002'), 'an object of another class');
     }
+
+    /** @return iterable<string, array{mixed, bool}> */
+    public static function flags(): iterable
+    {
+        yield 'false as text' => ['false', false];
+        yield 'off' => ['off', false];
+        yield 'no' => ['no', false];
+        yield '0' => ['0', false];
+        yield 'empty' => ['', false];
+        yield 'false of JSON' => [false, false];
+        yield 'true as text' => ['true', true];
+        yield '1' => ['1', true];
+        yield 'yes' => ['yes', true];
+        yield 'true of JSON' => [true, true];
+        yield 'other text' => ['ano', true];
+    }
+
+    /** the envelope parameters come from {jsonasoc:...}, which has text only */
+    #[DataProvider('flags')]
+    public function test_construct_flagFromText(mixed $value, bool $flag): void
+    {
+        self::boot(self::DATAPLAN);
+        $datovka = new \RecordingDatovka('test', 'abc1234', 'Annotation', '', ['dmPersonalDelivery' => $value, 'dmAllowSubstDelivery' => $value]);
+
+        $envelope = $datovka->envelopeOf();
+        $this->assertSame($flag, $envelope['dmPersonalDelivery'] ?? false);
+        $this->assertSame($flag, $envelope['dmAllowSubstDelivery'] ?? false);
+    }
+
+    /** ISDS limits the texts in characters; a Czech text that fits must not count double */
+    public function test_envelope_textWithAccentsWithinLimit_isWhole(): void
+    {
+        self::boot(self::DATAPLAN);
+        $annotation = str_repeat('Žádost č. 1 ', 21);   // 252 characters, 294 bytes
+        $datovka    = new \RecordingDatovka('test', 'abc1234', $annotation, '', ['dmToHands' => 'Ing. Řehoř Čížek']);
+
+        $envelope = $datovka->envelopeOf();
+        $this->assertSame($annotation, $envelope['dmAnnotation']);
+        $this->assertSame('Ing. Řehoř Čížek', $envelope['dmToHands']);
+        $this->assertSame('abc1234', $envelope['dbIDRecipient']);
+    }
+
+    /** @return iterable<string, array{string, array<string, string>, string}> */
+    public static function overLimit(): iterable
+    {
+        yield 'annotation' => [str_repeat('ř', 256), [], 'dmAnnotation'];
+        yield 'to hands' => ['Annotation', ['dmToHands' => str_repeat('a', 256)], 'dmToHands'];
+        yield 'reference number' => ['Annotation', ['dmSenderRefNumber' => str_repeat('č', 51)], 'dmSenderRefNumber'];
+    }
+
+    /** a longer text is refused - not sent as an empty one */
+    #[DataProvider('overLimit')]
+    public function test_envelope_textOverLimit_isRefused(string $annotation, array $params, string $field): void
+    {
+        self::boot(self::DATAPLAN);
+        $datovka = new \RecordingDatovka('test', 'abc1234', $annotation, '', $params);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage($field);
+        $datovka->envelopeOf();
+    }
 }

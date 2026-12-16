@@ -54,6 +54,11 @@ final class RecordingDatovka extends Datovka
         return ['dmEnvelope' => [], 'dmFiles' => []];
     }
 
+    public function envelopeOf(): array
+    {
+        return $this->envelope();
+    }
+
     protected function setState(int $state, string $stateTxt = ''): void {}
 
     protected function soapCall($wsdl, $options, $method, $params)
