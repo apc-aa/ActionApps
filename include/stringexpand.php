@@ -3500,7 +3500,7 @@ class AA_Stringexpand_Conds extends AA_Stringexpand_Nevercache {
 
     /** expand function
      * @param string  $text
-     * @param string  $mode  1 - no url encode (good for  inline d-conditions, == - for use with d- conds and == operator)
+     * @param string  $mode  empty - url encoded, for an address; 1 - no url encode (good for  inline d-conditions, == - for use with d- conds and == operator)
      * @return string
      */
     function expand($text='', $mode=''): string
@@ -3527,7 +3527,8 @@ class AA_Stringexpand_Conds extends AA_Stringexpand_Nevercache {
             } elseif ($mode) {
                 $ret .= $delim.('"'.str_replace(['-', '"'], ['--', '\"'], $val).'"');
             } else {
-                $ret .= $delim.('%22'.str_replace(['-', ' '], ['--', '%20'], $val).'%22');
+                // a part of an address ({view.php?...cmd[]=...}): no character of the value splits it; the dashes stay
+                $ret .= $delim.('%22'.rawurlencode(str_replace('-', '--', $val)).'%22');
             }
             $delim = $mode ? ' OR ' : '%20OR%20';
         }

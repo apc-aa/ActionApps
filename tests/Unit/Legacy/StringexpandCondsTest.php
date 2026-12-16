@@ -52,6 +52,35 @@ final class StringexpandCondsTest extends TestCase
     }
 
     /** @return iterable<string, array{string}> */
+    public static function urlValues(): iterable
+    {
+        yield 'plain'       => ['My cat'];
+        yield 'ampersand'   => ['Tom & Jerry'];
+        yield 'parameter'   => ['x&als[a]=b'];
+        yield 'hash'        => ['C# course'];
+        yield 'plus'        => ['C++'];
+        yield 'percent'     => ['50% off'];
+        yield 'encoded'     => ['a%2Db'];
+        yield 'dash'        => ['news-2026'];
+        yield 'quote'       => ['say "hi"'];
+        yield 'accents'     => ['Placená práce'];
+        yield 'punctuation' => ['a=b?c/d:e(f),g'];
+    }
+
+    /** the default mode writes a part of an address: the view call and the d- condition both decode it once */
+    #[DataProvider('urlValues')]
+    public function test_joinArray_urlMode_theValueIsOnePartOfTheAddress(string $value): void
+    {
+        $out = AA_Stringexpand_Conds::_joinArray([$value, 'next'], '');
+
+        self::assertMatchesRegularExpression('/^[A-Za-z0-9%._~-]+$/', $out);
+        self::assertSame('"' . str_replace('-', '--', $value) . '" OR "next"', rawurldecode($out));
+
+        $query = \AA\Util\Url::parseQuery('vid=7&cmd[7]=c-1-' . $out . '&x=1');
+        self::assertSame(['vid' => '7', 'cmd' => [7 => 'c-1-"' . str_replace('-', '--', $value) . '" OR "next"'], 'x' => '1'], $query);
+    }
+
+    /** @return iterable<string, array{string}> */
     public static function visitorValues(): iterable
     {
         yield 'plain'          => ['Gamma'];
