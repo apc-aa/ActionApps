@@ -10980,6 +10980,10 @@ class AA_Stringexpand_Foreach extends AA_Stringexpand {
             $valdelimiter = '-';
         }
         $arr = ($valdelimiter === 'json') ? aa_json_decode(trim($values), true) : explode($valdelimiter, $values);
+        // other JSON (a text, a number, values mixed with lists) would end the page in trim() below
+        if (($valdelimiter === 'json') && !self::isLoopable($arr)) {
+            return '';
+        }
         $ret= [];
         // multidimensional array
         if (is_array($arr) && is_array(current($arr))) {
@@ -11003,6 +11007,21 @@ class AA_Stringexpand_Foreach extends AA_Stringexpand {
         //    $value = AA::Un(str_replace('_#1',$value,$param[1]),'',$param[0]);
         //}, array($item, $text));
         //return join($outputdelimiter, $arr);
+    }
+
+    /** Is it a list of values, or a list of lists of values - what the loop can go over? */
+    private static function isLoopable($arr): bool
+    {
+        if (!is_array($arr)) {
+            return false;
+        }
+        $lists = is_array(current($arr));
+        foreach ($arr as $values) {
+            if ((is_array($values) !== $lists) || ($lists && array_filter($values, 'is_array'))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** Creates from [[a1,a2,a3],[b1,b2],...] list of all combinations -> [[a1,b1],[a1,b2],[a2,b1],[a2,b2],[a3,b1],[a3,b2]]
