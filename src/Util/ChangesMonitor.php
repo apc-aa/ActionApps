@@ -14,6 +14,7 @@ use AA\IO\DB\DB_AA;
 use AA_Fields;
 use AA_GeneralizedArray;
 use AA_Items;
+use AA_Module_Site;
 use AA_Set;
 use Cvarset;
 use zids;
@@ -360,6 +361,7 @@ class ChangesMonitor
         $revlabel = $this->buildRevLabels($cids, $groups);   // rN · date per change_id
 
         $forms = [];
+        $spots = [];
         foreach ($cids as $i => $cid) {
             $g        = $groups[$cid];
             $rev      = $total - $i;                // newest first -> highest revision number on top
@@ -368,7 +370,10 @@ class ChangesMonitor
             $item     = AA_Items::getItem(new zids($iid, 'l'));
             $slice_id = $item?->getSliceID();
             $flds     = $slice_id ? AA_Fields::factoryFor($slice_id) : null;
-            $forms[]  = ($form = "frm$cid");
+            $form     = "frm$cid";
+            $is_spot  = str_starts_with((string) $iid, 'S.');
+            $spot     = $is_spot ? ($spots[$iid] ??= (self::restorableSpot((string) $iid) ?? false)) : false;
+            $forms[$form] = $spot;
             $s_chid   = safe((string) $cid);        // also the anchor the Item-info history box links to
             $nfld     = count($g['rows']);
             $count    = $nfld === 1 ? _m('1 field changed') : _m('%1 fields changed', [$nfld]);
@@ -380,8 +385,9 @@ class ChangesMonitor
                . "<span class='aa-h-who'>" . safe(perm_username($meta['user'])) . "</span>"
                . "<span class='aa-h-count'>$count</span>"
                . "<span class='aa-h-restore'>"
-               . "<button type=submit form=$form class='btn btn-s btn-secondary' onclick='event.stopPropagation()'>" . _m('Restore') . "</button>"
-               . "<input type=hidden name=slice_id form=$form value='" . safe((string) $slice_id) . "'>"
+               // a spot not in the tree of its site any more, or of a site the user may not edit, has nowhere to be restored to
+               . (($is_spot && !$spot) ? '' : "<button type=submit form=$form class='btn btn-s btn-secondary' onclick='event.stopPropagation()'>" . _m('Restore') . "</button>"
+               . "<input type=hidden name=slice_id form=$form value='" . safe((string) ($spot ? $spot['site_id'] : $slice_id)) . "'>")
                . "</span>"
                . "</span></summary><div class='aa-history-body'>";
 
@@ -419,8 +425,13 @@ class ChangesMonitor
                . "</div></div></details>";
         }
 
-        foreach ($forms as $form) {
-            echo "\n<form id=$form action='" . get_aa_url('filler.php') . "' method='POST'></form>";
+        foreach ($forms as $form => $spot) {
+            // an item is stored by filler.php; the code of a spot by the page of the spot editor, as its own form does
+            echo $spot
+                ? "\n<form id=$form action='" . get_aa_url('modules/site/index.php') . "' method='POST'>"
+                  . "<input type=hidden name=module_id value='" . safe($spot['site_id']) . "'><input type=hidden name=spot_id value='" . $spot['spot_id'] . "'>"
+                  . FormToken::field(AA_Module_Site::SPOT_TOKEN) . "</form>"
+                : "\n<form id=$form action='" . get_aa_url('filler.php') . "' method='POST'></form>";
         }
 
         // (1) open + scroll to the change a history-box deep link (#aa-ch-<id>) targets - CSS cannot
@@ -432,6 +443,31 @@ class ChangesMonitor
            . "<script>function aaHistCompare(s,c,i){const w=document.getElementById('aa-diffwrap-'+c);if(!w)return;const u=$rurl,sep=u.indexOf('?')<0?'?':'&';w.style.opacity=.5;fetch(u+sep+'command=Item_History_Diff&id='+encodeURIComponent(i)+'&cid='+encodeURIComponent(c)+'&base='+encodeURIComponent(s.value)).then(r=>r.text()).then(h=>{w.innerHTML=h;const e=w.closest('.aa-history-event');if(e)e.dataset.view='diff';w.style.opacity='';}).catch(()=>{w.style.opacity='';});}"
            . "function aaHistView(b,v){const e=b.closest('.aa-history-event');if(!e)return;e.dataset.view=v;e.querySelectorAll('.aa-h-vbtn').forEach(x=>x.classList.toggle('is-active',x===b));}"
            . "function aaHistCopy(b){const p=b.nextElementSibling;if(!p||!navigator.clipboard)return;navigator.clipboard.writeText(p.textContent).then(()=>{b.classList.add('is-copied');setTimeout(()=>b.classList.remove('is-copied'),1200);});}</script>";
+    }
+
+    /** The site and the spot of the history resource "S.<id of the site_spot row>" - when the spot is still
+     *  in the tree of its site and the user may edit the site's code. Null otherwise: nothing to restore to.
+     *  @return array{site_id: string, spot_id: int}|null
+     */
+    private static function restorableSpot(string $resource_id): ?array
+    {
+        $row = ctype_digit($id = substr($resource_id, 2)) ? DB_AA::select1([], 'SELECT LOWER(HEX(site_id)) AS site_id, spot_id FROM site_spot', [['id', $id, 'i']]) : null;
+        if (!$row || !IfSlPerm(PS_MODW_EDIT_CODE, $row['site_id'])) {
+            return null;
+        }
+        $tree = AA_Module_Site::getOwnModule($row['site_id'])?->getTree();
+        return ($tree && ($tree->get('name', (int) $row['spot_id']) !== false)) ? ['site_id' => $row['site_id'], 'spot_id' => (int) $row['spot_id']] : null;
+    }
+
+    /** The name of the form input which restores $value of $selector: a field of an item for filler.php
+     *  (aa[u<item id>][<field id>]), the code of a spot for the spot editor (it takes no empty code).
+     */
+    private static function restoreInputName(string $resource_id, string $selector, string $value): ?string
+    {
+        if (!str_starts_with($resource_id, 'S.')) {
+            return "aa[u$resource_id][$selector]";
+        }
+        return (($selector === 'content') && $value) ? 'content' : null;
     }
 
     /** Load all recorded change_record rows for the given resource(s), newest-first (the timeline). */
@@ -510,7 +546,8 @@ class ChangesMonitor
                        . "</div>";
 
             // restore checkbox enables the (adjacent) hidden input that feeds the per-change form
-            $restore = "<input form=$form type=hidden name='aa[u" . safe((string) $iid) . "][" . safe((string) $fid) . "]' value=\"" . safe((string) $change['value']) . "\" disabled>"
+            $input   = self::restoreInputName($iid, (string) $fid, (string) $change['value']);
+            $restore = ($input === null) ? '' : "<input form=$form type=hidden name='" . safe($input) . "' value=\"" . safe((string) $change['value']) . "\" disabled>"
                      . "<input type=checkbox onchange=\"this.previousElementSibling.disabled = !this.checked\"> " . safe($fname);
 
             $html .= "<tr><td>$chip</td><td>$diff_cell</td><td><label class='aa-h-restore-field'>$restore</label></td></tr>";
