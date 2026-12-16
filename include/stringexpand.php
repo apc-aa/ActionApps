@@ -4021,8 +4021,9 @@ class AA_Stringexpand_Oids extends AA_Stringexpand
         return '';
     }
 
-    public static function getClassForType(string $type): string {
-        return self::ALLOWED_OBJECTS[strtolower(trim($type))] ?? '';
+    /** @param ?string $type - null when the command is written with no parameter ({oids}) */
+    public static function getClassForType(?string $type): string {
+        return self::ALLOWED_OBJECTS[strtolower(trim((string)$type))] ?? '';
     }
 
     /** Universal object search function - syntax inspired by {ids...}   */
