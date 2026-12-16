@@ -11669,7 +11669,7 @@ class AA_Stringexpand_Rotator extends AA_Stringexpand_Nevercache {
         $framesdiv = '<div class="rot-frames">'.implode("\n",$frames).'</div>';
 
         AA::Stringexpander()->addRequire('aa-jslib');  // for AA_Rotator
-        return "<div id=\"$div_id\" style=\"position:relative\">".$framesdiv.$extrahightdiv.$liswitcher."</div><script>AA_Rotator('$div_id', $interval, ".count($frames). ", '$speed', '$effect');</script>";
+        return "<div id=\"$div_id\" style=\"position:relative\">".$framesdiv.$extrahightdiv.$liswitcher."</div><script>AA_Rotator('$div_id', $interval, ".count($frames). ", '".escape4js($speed)."', '".escape4js($effect)."');</script>";
     }
 }
 
