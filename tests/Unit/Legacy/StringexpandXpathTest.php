@@ -52,6 +52,21 @@ final class StringexpandXpathTest extends TestCase
         }
     }
 
+    /** @return iterable<string, array{string, string}> query, attribute value */
+    public static function attributes(): iterable
+    {
+        yield 'element'           => ['//a', 'x.html'];
+        yield 'attribute matched' => ['//a/@href', ''];
+        yield 'text matched'      => ['//a/text()', ''];
+    }
+
+    /** only an element has attributes - a query matching an attribute or a text gives nothing for attr */
+    #[DataProvider('attributes')]
+    public function test_xpath_attr_readOfElementsOnly(string $query, string $expected): void
+    {
+        $this->assertSame($expected, (new \AA_Stringexpand_Xpath(null))->expand('<p><a href="x.html">link</a></p>', $query, 'href'));
+    }
+
     public function test_xpath_readsTextInTheCharsetOfANonUtfPage(): void
     {
         $encoding     = \AA::$encoding;

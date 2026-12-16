@@ -10892,7 +10892,8 @@ class AA_Stringexpand_Xpath extends AA_Stringexpand {
             if ($attr==='XML') {
                 $ret.= $entry->ownerDocument->saveHTML($entry);
             } elseif ($attr)  {
-                $ret .= $entry->attributes->getNamedItem($attr)->nodeValue;
+                // a matched attribute or text has no attributes (null)
+                $ret .= $entry->attributes?->getNamedItem($attr)->nodeValue;
             } else {
                 $ret .= $entry->nodeValue;
             }
