@@ -2208,11 +2208,11 @@ class AA_Stringexpand_Distance extends AA_Stringexpand_Nevercache {
     /** expand function  */
     function expand($lat1='', $lon1='', $lat2='', $lon2=''): string {
         $EARTHRADIUS = 6371000;
-        // convert from degrees to radians
-        $latFrom = deg2rad(AA_Stringexpand_Math::calculate($lat1));
-        $lonFrom = deg2rad(AA_Stringexpand_Math::calculate($lon1));
-        $latTo   = deg2rad(AA_Stringexpand_Math::calculate($lat2));
-        $lonTo   = deg2rad(AA_Stringexpand_Math::calculate($lon2));
+        // convert from degrees to radians; a coordinate that is no number gives an error text - 0 then, as in {math}
+        $latFrom = deg2rad((float)AA_Stringexpand_Math::calculate($lat1));
+        $lonFrom = deg2rad((float)AA_Stringexpand_Math::calculate($lon1));
+        $latTo   = deg2rad((float)AA_Stringexpand_Math::calculate($lat2));
+        $lonTo   = deg2rad((float)AA_Stringexpand_Math::calculate($lon2));
         //huhl($lat1, $latFrom, $lon1, $lonFrom, $lat2, $latTo, $lon2, $lonTo);
         return (string)(int)($EARTHRADIUS * 2 * asin(sqrt((sin(($latTo - $latFrom) / 2) ** 2) + cos($latFrom) * cos($latTo) * (sin(($lonTo - $lonFrom) / 2) ** 2))));
     }
