@@ -12,6 +12,8 @@ setlocale(LC_NUMERIC, 'en_US');  // keep float format with dot (see AA_Stringexp
 
 return [
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "Enable" => "Povolit",
+// "Disable" => "Zak\xE1zat",
 // "Site module not found" => "Modul Site nebyl nalezen",
 // End of unused messages
 
@@ -21,52 +23,61 @@ return [
 // modules/site/aliases.php, row 41
 "Manage %1" => "Spr\xE1va %1",
 
-// modules/site/index.php, row 67
+// modules/site/index.php, row 69
 "You do not have permission to edit items in this slice" => "Nem\xE1te opr\xE1vn\xECn\xED upravovat \xE8l\xE1nky v tomto web\xEDku",
 
-// modules/site/index.php, row 72
+// modules/site/index.php, row 74
 "Starting spot not found" => "V\xFDchoz\xED spot nebyl nalezen",
 
-// modules/site/index.php, row 91
+// modules/site/index.php, row 93
 // modules/site/moddelete.php, row 53
 // modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "Platnost formul\xE1\xF8e vypr\x9Aela; obnovte str\xE1nku a zkuste to znovu.", // ai 2026-10
 
-// modules/site/index.php, row 161
+// modules/site/index.php, row 166
 "Editor window - site code manager" => "Edita\xE8n\xED okno - spr\xE1vce k\xF3du webu",
 
-// modules/site/index.php, row 173
+// modules/site/index.php, row 174
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Tento web je smazan\xFD: jeho str\xE1nky odpov\xEDdaj\xED 410 Gone. Aby se znovu zobrazovaly, mus\xED superadmin v nastaven\xED webu zru\x9Ait za\x9Akrtnut\xED \x84Vymaz\xE1n\x93.", // ai 2026-12
+
+// modules/site/index.php, row 184
 "Add&nbsp;spot" => "P\xF8idat&nbsp;spot",
 
-// modules/site/index.php, row 174
+// modules/site/index.php, row 185
 "Add&nbsp;choice" => "P\xF8idat&nbsp;volbu",
 
-// modules/site/index.php, row 177
+// modules/site/index.php, row 188
 "Move&nbsp;up" => "Posunout&nbsp;nahoru",
 
-// modules/site/index.php, row 178
+// modules/site/index.php, row 189
 "Move&nbsp;down" => "Posunout&nbsp;dol\xF9",
 
-// modules/site/index.php, row 181
+// modules/site/index.php, row 192
 "Move&nbsp;left" => "Posunout&nbsp;doleva",
 
-// modules/site/index.php, row 182
+// modules/site/index.php, row 193
 "Move&nbsp;right" => "Posunout&nbsp;doprava",
 
-// modules/site/index.php, row 185
-// modules/site/sitetree.php, row 1008, 1029
+// modules/site/index.php, row 196
+// modules/site/sitetree.php, row 1096, 1117
 "Delete" => "Smazat",
 
-// modules/site/index.php, row 185
+// modules/site/index.php, row 196
 "Are you sure you want to delete the spot?" => "Opravdu chcete tento spot smazat?",
 
-// modules/site/index.php, row 188
-"Enable" => "Povolit",
+// modules/site/index.php, row 199
+"Show" => "Zobrazit",
 
-// modules/site/index.php, row 189
-"Disable" => "Zak\xE1zat",
+// modules/site/index.php, row 200
+"Hide" => "Skr\xFDt",
 
-// modules/site/index.php, row 210
+// modules/site/index.php, row 221
+"shown / hidden on the site" => "zobrazeno / skryto na webu", // ai 2026-12
+
+// modules/site/index.php, row 222
+"the spot prints nothing itself" => "spot s\xE1m nic nevypisuje", // ai 2026-12
+
+// modules/site/index.php, row 230
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "Mo\x9En\xE9 syst\xE9mov\xE9 require - &lcub;require:...&rcub; nebo &lcub;require:[\"...\",\"...\"]&rcub;",
 
 // modules/site/menu.php, row 47
@@ -179,21 +190,30 @@ return [
 // modules/site/modedit.php, row 373
 "Like 1.2.0." => "Nap\xF8. 1.2.0.", // ai 2026-10
 
-// modules/site/sitetree.php, row 1005
+// modules/site/sitetree.php, row 1093
 "Spot&nbsp;variables" => "Prom\xECnn\xE9&nbsp;spotu",
 
-// modules/site/sitetree.php, row 1011, 1040
+// modules/site/sitetree.php, row 1099, 1128
 "Add" => "P\xF8idat",
 
-// modules/site/sitetree.php, row 1019
+// modules/site/sitetree.php, row 1107
 "Spot&nbsp;conditions" => "Podm\xEDnky&nbsp;spotu",
 
-// modules/site/sitetree.php, row 1028
+// modules/site/sitetree.php, row 1116
 "Warning: the condition starts or ends with whitespace character. Please check, if it is OK in your expression." => "Upozorn\xECn\xED: podm\xEDnka za\xE8\xEDn\xE1 nebo kon\xE8\xED mezerou (b\xEDl\xFDm znakem). Zkontrolujte pros\xEDm, zda je to ve va\x9Aem v\xFDrazu v po\xF8\xE1dku.",
 
-// modules/site/sitetree.php, row 1035
+// modules/site/sitetree.php, row 1123
 "contains" => "obsahuje",
 
-// modules/site/sitetree.php, row 1036
+// modules/site/sitetree.php, row 1124
 "Regular Expression" => "Regul\xE1rn\xED v\xFDraz",
+
+// modules/site/sitetree.php, row 1157
+"Hidden on the site with everything under it. Click to show it." => "Skryto na webu i se v\x9A\xEDm pod n\xEDm. Kliknut\xEDm zobraz\xEDte.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1159
+"Shown on the site. Click to hide it with everything under it." => "Zobrazeno na webu. Kliknut\xEDm skryjete i se v\x9A\xEDm pod n\xEDm.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1166
+"Hide this spot on the site with everything under it (spots: %1)?" => "Skr\xFDt tento spot na webu i se v\x9A\xEDm pod n\xEDm (spot\xF9: %1)?", // ai 2026-12
 ];

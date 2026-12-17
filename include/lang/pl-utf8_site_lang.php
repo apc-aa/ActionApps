@@ -13,6 +13,8 @@ setlocale(LC_NUMERIC, 'en_US');            // keep float format with dot (see AA
 
 return [
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "Enable" => "Włącz", // ai 2026-06
+// "Disable" => "Wyłącz", // ai 2026-06
 // "Site module not found" => "Nie znaleziono modułu Site", // ai 2026-06
 // End of unused messages
 
@@ -22,52 +24,61 @@ return [
 // modules/site/aliases.php, row 41
 "Manage %1" => "Zarządzaj %1", // ai 2026-06
 
-// modules/site/index.php, row 67
+// modules/site/index.php, row 69
 "You do not have permission to edit items in this slice" => "Nie masz uprawnień do edycji artykułów w tej rubryce", // ai 2026-06
 
-// modules/site/index.php, row 72
+// modules/site/index.php, row 74
 "Starting spot not found" => "Nie znaleziono początkowego spotu", // ai 2026-06
 
-// modules/site/index.php, row 91
+// modules/site/index.php, row 93
 // modules/site/moddelete.php, row 53
 // modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "Formularz wygasł; odśwież stronę i spróbuj ponownie.", // ai 2026-10
 
-// modules/site/index.php, row 161
+// modules/site/index.php, row 166
 "Editor window - site code manager" => "Okno edycji - menedżer kodu witryny", // ai 2026-06
 
-// modules/site/index.php, row 173
+// modules/site/index.php, row 174
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Ta witryna jest usunięta: jej strony odpowiadają 410 Gone. Aby znów je wyświetlać, superadministrator musi odznaczyć „Usunięty” w ustawieniach witryny.", // ai 2026-12
+
+// modules/site/index.php, row 184
 "Add&nbsp;spot" => "Dodaj&nbsp;spot", // ai 2026-06
 
-// modules/site/index.php, row 174
+// modules/site/index.php, row 185
 "Add&nbsp;choice" => "Dodaj&nbsp;wybór", // ai 2026-06
 
-// modules/site/index.php, row 177
+// modules/site/index.php, row 188
 "Move&nbsp;up" => "Przesuń&nbsp;w górę", // ai 2026-06
 
-// modules/site/index.php, row 178
+// modules/site/index.php, row 189
 "Move&nbsp;down" => "Przesuń&nbsp;w dół", // ai 2026-06
 
-// modules/site/index.php, row 181
+// modules/site/index.php, row 192
 "Move&nbsp;left" => "Przesuń&nbsp;w lewo", // ai 2026-06
 
-// modules/site/index.php, row 182
+// modules/site/index.php, row 193
 "Move&nbsp;right" => "Przesuń&nbsp;w prawo", // ai 2026-06
 
-// modules/site/index.php, row 185
-// modules/site/sitetree.php, row 1008, 1029
+// modules/site/index.php, row 196
+// modules/site/sitetree.php, row 1096, 1117
 "Delete" => "Usuń", // ai 2026-06
 
-// modules/site/index.php, row 185
+// modules/site/index.php, row 196
 "Are you sure you want to delete the spot?" => "Czy na pewno chcesz usunąć ten spot?", // ai 2026-06
 
-// modules/site/index.php, row 188
-"Enable" => "Włącz", // ai 2026-06
+// modules/site/index.php, row 199
+"Show" => "Pokaż", // ai 2026-06
 
-// modules/site/index.php, row 189
-"Disable" => "Wyłącz", // ai 2026-06
+// modules/site/index.php, row 200
+"Hide" => "Ukryj", // ai 2026-06
 
-// modules/site/index.php, row 210
+// modules/site/index.php, row 221
+"shown / hidden on the site" => "widoczny / ukryty w witrynie", // ai 2026-12
+
+// modules/site/index.php, row 222
+"the spot prints nothing itself" => "spot sam nic nie wyświetla", // ai 2026-12
+
+// modules/site/index.php, row 230
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "Możliwe systemowe require - &lcub;require:...&rcub; lub &lcub;require:[\"...\",\"...\"]&rcub;", // ai 2026-06
 
 // modules/site/menu.php, row 47
@@ -87,7 +98,7 @@ return [
 "Aliases" => "Aliasy", // ai 2026-06
 
 // modules/site/menu.php, row 83
-"Keys of services" => "",
+"Keys of services" => "Klucze usług", // ai 2026-12
 
 // modules/site/moddelete.php, row 48
 "You don't have permissions to delete a site." => "Nie masz uprawnień do usunięcia witryny.", // ai 2026-06
@@ -180,21 +191,30 @@ return [
 // modules/site/modedit.php, row 373
 "Like 1.2.0." => "Np. 1.2.0.", // ai 2026-10
 
-// modules/site/sitetree.php, row 1005
+// modules/site/sitetree.php, row 1093
 "Spot&nbsp;variables" => "Zmienne&nbsp;spotu", // ai 2026-06
 
-// modules/site/sitetree.php, row 1011, 1040
+// modules/site/sitetree.php, row 1099, 1128
 "Add" => "Dodaj", // ai 2026-06
 
-// modules/site/sitetree.php, row 1019
+// modules/site/sitetree.php, row 1107
 "Spot&nbsp;conditions" => "Warunki&nbsp;spotu", // ai 2026-06
 
-// modules/site/sitetree.php, row 1028
+// modules/site/sitetree.php, row 1116
 "Warning: the condition starts or ends with whitespace character. Please check, if it is OK in your expression." => "Ostrzeżenie: warunek zaczyna się lub kończy znakiem odstępu (białym znakiem). Sprawdź, czy w Twoim wyrażeniu jest to poprawne.", // ai 2026-06
 
-// modules/site/sitetree.php, row 1035
+// modules/site/sitetree.php, row 1123
 "contains" => "zawiera", // ai 2026-06
 
-// modules/site/sitetree.php, row 1036
+// modules/site/sitetree.php, row 1124
 "Regular Expression" => "Wyrażenie regularne", // ai 2026-06
+
+// modules/site/sitetree.php, row 1157
+"Hidden on the site with everything under it. Click to show it." => "Ukryty w witrynie wraz ze wszystkim, co jest pod nim. Kliknij, aby go pokazać.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1159
+"Shown on the site. Click to hide it with everything under it." => "Widoczny w witrynie. Kliknij, aby go ukryć wraz ze wszystkim, co jest pod nim.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1166
+"Hide this spot on the site with everything under it (spots: %1)?" => "Ukryć ten spot w witrynie wraz ze wszystkim, co jest pod nim (spoty: %1)?", // ai 2026-12
 ];

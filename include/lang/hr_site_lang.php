@@ -10,6 +10,8 @@ $mgettext_lang = "hr";
 
 return [
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "Enable" => "Omogu\xE6ite", // ai 2026-06
+// "Disable" => "Onemogu\xE6ite", // ai 2026-06
 // "Site module not found" => "Site modul nije prona\xF0en", // ai 2026-06
 // "Delete&nbsp;spot" => "Obri\x9Aite to\xE8ku",
 // "Submit" => "Potvrdi",
@@ -32,52 +34,61 @@ return [
 // modules/site/aliases.php, row 41
 "Manage %1" => "Upravljanje %1", // ai 2026-06
 
-// modules/site/index.php, row 67
+// modules/site/index.php, row 69
 "You do not have permission to edit items in this slice" => "Nemate dozvolu za ure\xF0ivanje ovog odsje\xE8ka",
 
-// modules/site/index.php, row 72
+// modules/site/index.php, row 74
 "Starting spot not found" => "Po\xE8etna to\xE8ka nije prona\xF0ena",
 
-// modules/site/index.php, row 91
+// modules/site/index.php, row 93
 // modules/site/moddelete.php, row 53
 // modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "Obrazac je istekao; ponovno u\xE8itajte stranicu i poku\x9Aajte ponovno.", // ai 2026-10
 
-// modules/site/index.php, row 161
+// modules/site/index.php, row 166
 "Editor window - site code manager" => "Prozor za ure\xF0ivanje koda stranice",
 
-// modules/site/index.php, row 173
+// modules/site/index.php, row 174
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Ovaj web je obrisan: njegove web-stranice odgovaraju kodom 410 Gone. Da bi se ponovno prikazale, superadministrator u postavkama weba odzna\xE8i \x84Obrisano\x93.", // ai 2026-12
+
+// modules/site/index.php, row 184
 "Add&nbsp;spot" => "Dodajte to\xE8ku",
 
-// modules/site/index.php, row 174
+// modules/site/index.php, row 185
 "Add&nbsp;choice" => "Dodajte",
 
-// modules/site/index.php, row 177
+// modules/site/index.php, row 188
 "Move&nbsp;up" => "Preselite",
 
-// modules/site/index.php, row 178
+// modules/site/index.php, row 189
 "Move&nbsp;down" => "Pomaknite dolje",
 
-// modules/site/index.php, row 181
+// modules/site/index.php, row 192
 "Move&nbsp;left" => "Pomaknite&nbsp;ulijevo", // ai 2026-06
 
-// modules/site/index.php, row 182
+// modules/site/index.php, row 193
 "Move&nbsp;right" => "Pomaknite&nbsp;udesno", // ai 2026-06
 
-// modules/site/index.php, row 185
-// modules/site/sitetree.php, row 1008, 1029
+// modules/site/index.php, row 196
+// modules/site/sitetree.php, row 1096, 1117
 "Delete" => "Obri\x9Aite",
 
-// modules/site/index.php, row 185
-"Are you sure you want to delete the spot?" => "Jeste li sigurni da \x9Eelite obrisati ovaj spot?", // ai 2026-06
+// modules/site/index.php, row 196
+"Are you sure you want to delete the spot?" => "Jeste li sigurni da \x9Eelite obrisati ovu to\xE8ku?", // ai 2026-12
 
-// modules/site/index.php, row 188
-"Enable" => "Omogu\xE6ite", // ai 2026-06
+// modules/site/index.php, row 199
+"Show" => "Prika\x9Eite", // ai 2026-12
 
-// modules/site/index.php, row 189
-"Disable" => "Onemogu\xE6ite", // ai 2026-06
+// modules/site/index.php, row 200
+"Hide" => "Sakrijte", // ai 2026-12
 
-// modules/site/index.php, row 210
+// modules/site/index.php, row 221
+"shown / hidden on the site" => "prikazano / skriveno na webu", // ai 2026-12
+
+// modules/site/index.php, row 222
+"the spot prints nothing itself" => "to\xE8ka sama ni\x9Ata ne ispisuje", // ai 2026-12
+
+// modules/site/index.php, row 230
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "Mogu\xE6i sustavski require - &lcub;require:...&rcub; ili &lcub;require:[\"...\",\"...\"]&rcub;", // ai 2026-06
 
 // modules/site/menu.php, row 47
@@ -97,7 +108,7 @@ return [
 "Aliases" => "Sinonimi",
 
 // modules/site/menu.php, row 83
-"Keys of services" => "",
+"Keys of services" => "Klju\xE8evi usluga", // ai 2026-12
 
 // modules/site/moddelete.php, row 48
 "You don't have permissions to delete a site." => "Nemate dozvolu za brisanje stranice",
@@ -190,21 +201,30 @@ return [
 // modules/site/modedit.php, row 373
 "Like 1.2.0." => "Npr. 1.2.0.", // ai 2026-10
 
-// modules/site/sitetree.php, row 1005
+// modules/site/sitetree.php, row 1093
 "Spot&nbsp;variables" => "Varijable to\xE8ke",
 
-// modules/site/sitetree.php, row 1011, 1040
+// modules/site/sitetree.php, row 1099, 1128
 "Add" => "Dodajte",
 
-// modules/site/sitetree.php, row 1019
+// modules/site/sitetree.php, row 1107
 "Spot&nbsp;conditions" => "Uvjeti to\xE8ke",
 
-// modules/site/sitetree.php, row 1028
+// modules/site/sitetree.php, row 1116
 "Warning: the condition starts or ends with whitespace character. Please check, if it is OK in your expression." => "Upozorenje: uvjet po\xE8inje ili zavr\x9Aava razmakom (bjelinom). Provjerite je li to u redu u va\x9Aem izrazu.", // ai 2026-06
 
-// modules/site/sitetree.php, row 1035
+// modules/site/sitetree.php, row 1123
 "contains" => "Sadr\x9Ei",
 
-// modules/site/sitetree.php, row 1036
+// modules/site/sitetree.php, row 1124
 "Regular Expression" => "Regularni izraz", // ai 2026-06
+
+// modules/site/sitetree.php, row 1157
+"Hidden on the site with everything under it. Click to show it." => "Skriveno na webu sa svime ispod. Kliknite za prikaz.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1159
+"Shown on the site. Click to hide it with everything under it." => "Prikazano na webu. Kliknite da ga sakrijete sa svime ispod.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1166
+"Hide this spot on the site with everything under it (spots: %1)?" => "Sakriti ovu to\xE8ku na webu sa svime ispod nje (to\xE8aka: %1)?", // ai 2026-12
 ];

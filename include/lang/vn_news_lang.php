@@ -19,6 +19,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "Search the content of text and replaces it with another text. No other transformations/unaliasing are applied - just basic search and replace." => "Tìm trong nội dung văn bản và thay thế bằng văn bản khác. Không áp dụng các phép biến đổi/giải bí danh nào khác - chỉ tìm và thay thế cơ bản.", // ai 2026-06
 // "ActionApps - Reader Manager" => "ActionApps - Trình quản lý độc giả", // ai 2026-06
 // "ActionApps - Item Manager" => "ActionApps - Trình quản lý bài viết", // ai 2026-06
 // "The file did not arrive whole, is empty or is too large." => "Tệp không đến đầy đủ, bị trống hoặc quá lớn.", // ai 2026-12
@@ -497,7 +498,7 @@ return [
 // admin/slicewiz.php, row 84
 // admin/um_passwd.php, row 128
 // admin/um_uedit.php, row 332, 346
-// include/itemfunc.php, row 613, 1189
+// include/itemfunc.php, row 614, 1190
 // include/um_util.php, row 296
 "Login name" => "Tên đăng nhập", // ai 2026-06
 
@@ -958,8 +959,8 @@ return [
 // admin/se_fields.php, row 123
 // admin/slicedit.php, row 263
 // central/installapp.php, row 1358, 1438, 1473
-// include/itemfunc.php, row 197
-// include/logs.php, row 1235, 1273
+// include/itemfunc.php, row 198
+// include/logs.php, row 1236, 1274
 // include/menu.php, row 134
 // include/slice.class.php, row 723
 // include/sliceadd.php, row 56, 81
@@ -977,6 +978,7 @@ return [
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 87
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 82
 // src/Optimize/CheckRelatedSlices.php, row 76
+// src/Optimize/CheckSeoLocks.php, row 88
 // src/Optimize/CheckTtsFields.php, row 120
 // src/Optimize/CheckUploadRefusals.php, row 91
 // src/Optimize/CheckUserAliasFunctionLog.php, row 85
@@ -999,8 +1001,8 @@ return [
 "Object" => "Đối tượng", // ai 2026-06
 
 // admin/aafinder.php, row 151
-// include/itemfunc.php, row 306
-// include/logs.php, row 372
+// include/itemfunc.php, row 307
+// include/logs.php, row 373
 // src/AA_Plannedtask.php, row 204
 "Log" => "Nhật ký", // ai 2026-06
 
@@ -1013,7 +1015,7 @@ return [
 
 // admin/aafinder.php, row 453, 505
 // admin/itemhistory.php, row 47
-// include/itemfunc.php, row 82, 83, 286, 408
+// include/itemfunc.php, row 83, 84, 287, 409
 // include/menu.php, row 165
 // include/menu_util.php, row 89
 "History" => "Lịch sử", // ai 2026-06
@@ -1048,14 +1050,14 @@ return [
 "ID & SEO" => "ID và SEO", // ai 2026-10
 
 // admin/aafinder.php, row 485, 498
-// include/itemfunc.php, row 195
+// include/itemfunc.php, row 196
 // include/menu.php, row 146
 "Views" => "Khung hiển thị", // ai 2026-06
 
 // admin/aafinder.php, row 487, 500
 // admin/anonym_wizard.php, row 217
 // include/exporter.class.php, row 550
-// include/itemfunc.php, row 383
+// include/itemfunc.php, row 384
 // include/menu.php, row 135
 // include/searchlib.php, row 232
 // src/Isds/SliceRules.php, row 176
@@ -1141,7 +1143,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10542, 10621
+// include/stringexpand.php, row 10758, 10837
 "Send" => "Gửi", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1198,7 +1200,7 @@ return [
 // admin/se_showif.php, row 124
 // admin/search_replace.php, row 198
 // admin/sliceexp_text.php, row 365
-// include/field.class.php, row 1480, 1484
+// include/field.class.php, row 1570, 1574
 // include/form.class.php, row 211
 // include/searchlib.php, row 511
 // src/Import/DetailPage.php, row 2086
@@ -1209,19 +1211,20 @@ return [
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
 // src/Optimize/CheckRequiredSettings.php, row 69
+// src/Optimize/CheckSeoLocks.php, row 89
 // src/Optimize/CheckTtsFields.php, row 121
 // src/Optimize/CheckTtsRuns.php, row 155, 196
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
 // src/Search/ConditionsInput.php, row 35, 54
-// src/Util/ChangesMonitor.php, row 450
+// src/Util/ChangesMonitor.php, row 505
 "Field" => "Trường", // ai 2026-06
 
 // admin/anonym_wizard.php, row 222
 // admin/se_fieldid.php, row 307
 // admin/se_fields.php, row 381
-// admin/se_history.php, row 140
+// admin/se_history.php, row 141
 // admin/se_javascript.php, row 86
 // central/installapp.php, row 1272
 // include/constants.php, row 458
@@ -1251,7 +1254,7 @@ return [
 
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
-// include/stringexpand.php, row 99
+// include/stringexpand.php, row 102
 // src/Import/DetailPage.php, row 1896, 2037
 // src/Optimize/CheckImports.php, row 249, 251
 // src/Widget/BranchingMarkup.php, row 27
@@ -1319,7 +1322,7 @@ return [
 "Author" => "Tác giả", // ai 2026-06
 
 // admin/discedit.php, row 168
-// include/logs.php, row 915, 1374
+// include/logs.php, row 916, 1375
 "IP Address" => "Địa chỉ IP", // ai 2026-06
 
 // admin/discedit.php, row 169
@@ -1384,7 +1387,7 @@ return [
 // admin/discedit.php, row 207
 // include/adminpage.class.php, row 407
 // include/se_users.php, row 134
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Back" => "Quay lại", // ai 2026-06
 
 // admin/discedit.php, row 208
@@ -1395,7 +1398,7 @@ return [
 
 // admin/discedit2.php, row 111, 166
 // admin/write_mail.php, row 137, 285
-// include/logs.php, row 1082
+// include/logs.php, row 1083
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "Chủ đề", // ai 2026-06
@@ -1441,7 +1444,7 @@ return [
 "Export Item to Selected Slice" => "Xuất bài viết sang chuyên mục đã chọn", // ai 2026-06
 
 // admin/feed_to.php, row 66
-// include/itemfunc.php, row 153
+// include/itemfunc.php, row 154
 "Holding bin" => "Khu chờ duyệt", // ai 2026-06
 
 // admin/feed_to.php, row 67
@@ -1515,7 +1518,7 @@ return [
 
 // admin/index.php, row 182
 // include/menu_util.php, row 768
-// include/slice.class.php, row 821
+// include/slice.class.php, row 836
 "Reader management" => "Quản lý người đọc", // ai 2026-06
 
 // admin/index.php, row 182
@@ -1527,7 +1530,7 @@ return [
 
 // admin/itemedit.php, row 326
 // include/date.php, row 189
-// include/field.class.php, row 1480
+// include/field.class.php, row 1570
 // include/validate.php, row 54, 58
 "Error in" => "Lỗi trong", // ai 2026-06
 
@@ -1558,14 +1561,14 @@ return [
 "You have no rights to this item." => "Bạn không có quyền với bài viết này.", // ai 2026-06
 
 // admin/iteminfo.php, row 46
-// include/itemfunc.php, row 74
+// include/itemfunc.php, row 75
 "Item info" => "Thông tin bài viết", // ai 2026-06
 
 // admin/itemstats.php, row 26
 "You don't have permissions to view item statistics." => "Bạn không có quyền xem thống kê bài viết.", // ai 2026-06
 
 // admin/itemstats.php, row 41
-// include/itemfunc.php, row 87, 492
+// include/itemfunc.php, row 88, 493
 // include/menu.php, row 166
 // include/menu_util.php, row 88
 // src/Mailbulk/Gate.php, row 494
@@ -1818,7 +1821,7 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1222
+// include/logs.php, row 1223
 // include/se_users.php, row 173
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
@@ -1849,7 +1852,7 @@ return [
 // admin/um_gedit.php, row 317, 320
 // include/constants.php, row 459
 // include/constedit.php, row 84
-// include/stringexpand.php, row 100
+// include/stringexpand.php, row 103
 // include/um_gedit.php, row 33
 // src/Manageraction/Central_Linkcheck.php, row 31
 // src/Optimize/AbstractOptimize.php, row 177
@@ -1859,7 +1862,7 @@ return [
 // admin/se_fields.php, row 382
 // include/constants.php, row 454
 // include/constedit.php, row 82
-// include/field.class.php, row 1484
+// include/field.class.php, row 1574
 // src/Optimize/AbstractOptimize.php, row 180
 "Priority" => "Ưu tiên", // ai 2026-06
 
@@ -1985,7 +1988,7 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1295
+// include/logs.php, row 1296
 // src/Import/UploadPage.php, row 313
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
@@ -2002,7 +2005,7 @@ return [
 
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
-// include/itemfunc.php, row 668, 777, 806, 1494
+// include/itemfunc.php, row 669, 778, 807, 1525
 // include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
@@ -2209,7 +2212,7 @@ return [
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
-// include/itemfunc.php, row 146
+// include/itemfunc.php, row 147
 // src/Import/DetailConfig.php, row 818
 "Expired" => "Đã hết hạn", // ai 2026-06
 
@@ -2224,7 +2227,7 @@ return [
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
-// include/itemfunc.php, row 156
+// include/itemfunc.php, row 157
 // src/Import/DetailConfig.php, row 818
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Thùng rác", // ai 2026-06
@@ -2245,14 +2248,14 @@ return [
 "Output Format" => "Định dạng đầu ra", // ai 2026-06
 
 // admin/se_export.php, row 164
-// admin/se_history.php, row 142
+// admin/se_history.php, row 143
 // admin/se_users.php, row 205
 // admin/se_views.php, row 158
 // admin/sliceexp_text.php, row 365
 // central/installapp.php, row 832, 1272
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 567
+// include/logs.php, row 568
 // include/se_users.php, row 173
 // src/Isds/Registry/Page.php, row 512
 // src/Optimize/ViewListingColumns.php, row 81
@@ -2385,7 +2388,8 @@ return [
 "Required" => "Bắt buộc", // ai 2026-06
 
 // admin/se_fields.php, row 386
-// include/stringexpand.php, row 113
+// include/stringexpand.php, row 116
+// src/Optimize/CheckSeoLocks.php, row 90
 "Aliases" => "Bí danh", // ai 2026-06
 
 // admin/se_filters.php, row 87
@@ -2476,22 +2480,22 @@ return [
 // admin/se_fulltext.php, row 224
 "New comments disabled" => "Đã tắt bình luận mới", // ai 2026-06
 
-// admin/se_history.php, row 57
+// admin/se_history.php, row 58
 "You do not have permissions to view history" => "Bạn không có quyền xem lịch sử", // ai 2026-06
 
-// admin/se_history.php, row 71
+// admin/se_history.php, row 72
 "Set again this old values" => "Đặt lại các giá trị cũ này", // ai 2026-06
 
-// admin/se_history.php, row 81
+// admin/se_history.php, row 82
 "You do not have permissions to change items" => "Bạn không có quyền thay đổi bài viết", // ai 2026-06
 
-// admin/se_history.php, row 141
+// admin/se_history.php, row 142
 "Resource ID" => "ID tài nguyên", // ai 2026-06
 
-// admin/se_history.php, row 143, 165, 166
+// admin/se_history.php, row 144, 166, 167
 // admin/um_uedit.php, row 281
 // admin/usershow.php, row 89
-// include/logs.php, row 1276
+// include/logs.php, row 1277
 // include/perm_sql.php, row 385, 444, 486
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
@@ -2499,25 +2503,25 @@ return [
 // src/Optimize/CheckOptimizeRuns.php, row 56
 "User" => "Người dùng", // ai 2026-06
 
-// admin/se_history.php, row 144
+// admin/se_history.php, row 145
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckImports.php, row 300
 // src/Optimize/CheckQueue.php, row 88, 98
 // src/Optimize/CheckTtsRuns.php, row 152
 "Time" => "Thời gian", // ai 2026-06
 
-// admin/se_history.php, row 160
+// admin/se_history.php, row 161
 "Change ID" => "ID thay đổi", // ai 2026-06
 
-// admin/se_history.php, row 164
+// admin/se_history.php, row 165
 "Time of change" => "Thời gian thay đổi", // ai 2026-06
 
-// admin/se_history.php, row 167
-// include/itemfunc.php, row 201
+// admin/se_history.php, row 168
+// include/itemfunc.php, row 202
 // src/AA_Plannedtask.php, row 79
 "Item ID" => "ID bài viết", // ai 2026-06
 
-// admin/se_history.php, row 216, 217
+// admin/se_history.php, row 222, 223
 "ActionApps - History Manager" => "ActionApps - Quản lý lịch sử", // ai 2026-06
 
 // admin/se_import.php, row 126
@@ -2566,7 +2570,7 @@ return [
 "Alias must be always _# + 8 UPPERCASE letters, e.g. _#<b>SOMTHING</b>." => "Bí danh phải luôn là _# + 8 chữ cái IN HOA, ví dụ _#<b>SOMTHING</b>.", // ai 2026-06
 
 // admin/se_inputform.php, row 198, 521
-// include/stringexpand.php, row 98
+// include/stringexpand.php, row 101
 // src/Optimize/CheckUserAliasFunctions.php, row 89
 "Alias" => "Bí danh", // ai 2026-10
 
@@ -2575,7 +2579,7 @@ return [
 "Function" => "Hàm", // ai 2026-06
 
 // admin/se_inputform.php, row 258
-// include/field.class.php, row 1516
+// include/field.class.php, row 1606
 "You can relate only to a slice where you may edit all items" => "Bạn chỉ có thể liên kết với chuyên mục mà bạn được phép sửa mọi bài viết", // ai 2026-11
 
 // admin/se_inputform.php, row 307
@@ -2593,7 +2597,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 561
-// include/slice.class.php, row 1657
+// include/slice.class.php, row 1677
 "Show History" => "Hiện lịch sử", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2613,7 +2617,7 @@ return [
 "Choose a Constant Group or a Slice." => "Chọn một Nhóm hằng số hoặc một Chuyên mục.", // ai 2026-06
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
-// include/logs.php, row 647
+// include/logs.php, row 648
 // src/Import/DetailConfig.php, row 829
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Tham số", // ai 2026-06
@@ -2694,7 +2698,7 @@ return [
 "Disabled" => "Đã tắt", // ai 2026-06
 
 // admin/se_inputform.php, row 517
-// src/Util/ChangesMonitor.php, row 509
+// src/Util/ChangesMonitor.php, row 565
 // src/Util/Paramwizard.php, row 178
 "Copy to clipboard" => "Sao chép vào bộ nhớ tạm", // ai 2026-06
 
@@ -2746,7 +2750,7 @@ return [
 // admin/se_inter_import.php, row 103
 // admin/se_keys.php, row 92
 // central/optimize.php, row 276
-// misc/datovka/datovka.php, row 158
+// misc/datovka/datovka.php, row 164
 // src/Import/DetailConfig.php, row 615
 // src/Import/DetailPage.php, row 984
 // src/Mailbulk/StatsView.php, row 63
@@ -2853,36 +2857,36 @@ return [
 "Triggers" => "Trigger", // ai 2026-06
 
 // admin/se_keys.php, row 66
-"You do not have permissions to change the keys of services here" => "",
+"You do not have permissions to change the keys of services here" => "Bạn không có quyền thay đổi khóa dịch vụ tại đây", // ai 2026-12
 
 // admin/se_keys.php, row 82, 86
 // include/menu.php, row 138
 // src/Optimize/CheckCredentials.php, row 29
-"Keys of services" => "",
+"Keys of services" => "Khóa dịch vụ", // ai 2026-12
 
 // admin/se_keys.php, row 87
-"The modules of the website use these keys unless they have their own." => "",
+"The modules of the website use these keys unless they have their own." => "Các mô-đun của trang web dùng các khóa này nếu chúng không có khóa riêng.", // ai 2026-12
 
 // admin/se_keys.php, row 87
-"Without a key here the key of the website is used, else the key of the server." => "",
+"Without a key here the key of the website is used, else the key of the server." => "Nếu không có khóa ở đây, hệ thống dùng khóa của trang web, nếu không có thì dùng khóa của máy chủ.", // ai 2026-12
 
 // admin/se_keys.php, row 91
-"Used for" => "",
+"Used for" => "Dùng cho", // ai 2026-12
 
 // admin/se_keys.php, row 97
-"Expiry" => "",
+"Expiry" => "Ngày hết hạn", // ai 2026-12
 
 // admin/se_keys.php, row 97
-"Only with a new key, if the service says until when it works" => "",
+"Only with a new key, if the service says until when it works" => "Chỉ khi nhập khóa mới, nếu dịch vụ cho biết khóa có hiệu lực đến khi nào", // ai 2026-12
 
 // admin/se_keys.php, row 99
-"Remove" => "",
+"Remove" => "Xóa", // ai 2026-12
 
 // admin/se_keys.php, row 99
-"Remove the key set here" => "",
+"Remove the key set here" => "Xóa khóa đặt tại đây", // ai 2026-12
 
 // admin/se_keys.php, row 104
-"The module belongs to more websites. The key of the first of them that has one is used, in this order: %1" => "",
+"The module belongs to more websites. The key of the first of them that has one is used, in this order: %1" => "Mô-đun này thuộc nhiều trang web. Hệ thống dùng khóa của trang web đầu tiên có khóa, theo thứ tự: %1", // ai 2026-12
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -3233,7 +3237,7 @@ return [
 "Copy Profile from" => "Sao chép hồ sơ từ", // ai 2026-06
 
 // admin/se_profile.php, row 281
-// src/Util/ChangesMonitor.php, row 509
+// src/Util/ChangesMonitor.php, row 565
 "Copy" => "Sao chép", // ai 2026-06
 
 // admin/se_sets.php, row 72
@@ -3577,7 +3581,7 @@ return [
 "Settings" => "Cài đặt", // ai 2026-06
 
 // admin/se_view.php, row 595
-// include/itemfunc.php, row 1496
+// include/itemfunc.php, row 1527
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Điều kiện", // ai 2026-06
@@ -3588,8 +3592,8 @@ return [
 
 // admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2065, 2069, 2071
-// include/stringexpand.php, row 1892
+// include/slice.class.php, row 2087, 2091, 2093
+// include/stringexpand.php, row 1929
 // src/Import/DetailConfig.php, row 859
 "No" => "Không", // ai 2026-06
 
@@ -3636,7 +3640,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1827, 1834
-// include/logs.php, row 1277
+// include/logs.php, row 1278
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Mới", // ai 2026-06
@@ -3645,7 +3649,7 @@ return [
 "Are you sure you want to delete selected view?" => "Bạn có chắc muốn xóa khung hiển thị đã chọn?", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2069
+// include/slice.class.php, row 2091
 "Views only inside pages" => "Khung hiển thị chỉ bên trong trang", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3677,7 +3681,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 833
-// include/slice.class.php, row 820
+// include/slice.class.php, row 835
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Bài viết", // ai 2026-06
 
@@ -4255,7 +4259,7 @@ return [
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
-// include/logs.php, row 932
+// include/logs.php, row 933
 // include/menu_util.php, row 75
 // include/se_users.php, row 142
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -4565,7 +4569,7 @@ return [
 "Send this email to other recipients" => "Gửi email này cho người nhận khác", // ai 2026-11
 
 // admin/write_mail.php, row 275
-// include/logs.php, row 1081
+// include/logs.php, row 1082
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "Người nhận", // ai 2026-06
 
@@ -4646,14 +4650,14 @@ return [
 "App" => "Ứng dụng", // ai 2026-10
 
 // central/appstore.php, row 165
-// include/logs.php, row 1223
+// include/logs.php, row 1224
 "Version" => "Phiên bản", // ai 2026-10
 
 // central/appstore.php, row 165
 // central/installapp.php, row 1358
 // include/menu.php, row 236
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1747
+// include/slice.class.php, row 1769
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4794,7 +4798,7 @@ return [
 
 // central/installapp.php, row 452
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1224, 1274
+// include/logs.php, row 1225, 1275
 // src/Import/Definition.php, row 103
 // src/Import/DetailConfig.php, row 342, 399
 // src/Import/DetailPage.php, row 657
@@ -4824,7 +4828,7 @@ return [
 "slices and Alerts" => "chuyên mục và Cảnh báo", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1378
+// include/slice.class.php, row 1398
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4840,7 +4844,7 @@ return [
 "Hold Ctrl to choose more of them." => "Giữ Ctrl để chọn nhiều mục.", // ai 2026-10
 
 // central/installapp.php, row 506
-// include/logs.php, row 807, 1309
+// include/logs.php, row 808, 1310
 "Mode" => "Chế độ", // ai 2026-06
 
 // central/installapp.php, row 507
@@ -5143,12 +5147,12 @@ return [
 "keep the value of the app" => "giữ giá trị của ứng dụng", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2065, 2069, 2071
-// include/stringexpand.php, row 1892
+// include/slice.class.php, row 2087, 2091, 2093
+// include/stringexpand.php, row 1929
 "Yes" => "Có", // ai 2026-06
 
 // central/installapp.php, row 1179
-// src/Util/ChangesMonitor.php, row 506
+// src/Util/ChangesMonitor.php, row 562
 "(empty)" => "(trống)", // ai 2026-06
 
 // central/installapp.php, row 1184
@@ -5235,7 +5239,8 @@ return [
 
 // central/installapp.php, row 1370
 // central/optimize.php, row 400
-// include/logs.php, row 809
+// include/logs.php, row 810
+// src/Audio/Chapters.php, row 128
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 216, 219
@@ -5384,7 +5389,7 @@ return [
 "Allow long table locks" => "Cho phép khóa bảng lâu", // ai 2026-11
 
 // central/optimize.php, row 258, 319
-// include/logs.php, row 733
+// include/logs.php, row 734
 // include/menu_util.php, row 50
 // src/Manageraction/Central_GetToken.php, row 55
 // src/Optimize/CheckCentralCredentials.php, row 51
@@ -5401,7 +5406,7 @@ return [
 "Last runs" => "Các lần chạy gần đây", // ai 2026-11
 
 // central/optimize.php, row 276
-// include/logs.php, row 808
+// include/logs.php, row 809
 // src/Import/DetailPage.php, row 926
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
@@ -5433,7 +5438,7 @@ return [
 "While this page is open, it runs the steps one right after another. Closed, the run goes on in the task queue of this AA." => "Khi trang này đang mở, trang sẽ chạy các bước liên tiếp nhau. Khi trang đóng, lần chạy tiếp tục trong hàng đợi tác vụ của AA này.", // ai 2026-11
 
 // central/optimize.php, row 319
-// include/logs.php, row 1106
+// include/logs.php, row 1107
 // src/Import/DetailPage.php, row 1896
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Thông báo", // ai 2026-06
@@ -5677,7 +5682,7 @@ return [
 "Short Id" => "ID ngắn", // ai 2026-06
 
 // include/constants.php, row 456
-// include/logs.php, row 971, 1003
+// include/logs.php, row 972, 1004
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "Lớp", // ai 2026-06
 
@@ -5686,7 +5691,7 @@ return [
 "Level" => "Cấp độ", // ai 2026-06
 
 // include/constants.php, row 512
-// include/logs.php, row 1183
+// include/logs.php, row 1184
 "Feed" => "Nạp", // ai 2026-06
 
 // include/constants.php, row 513
@@ -6155,63 +6160,63 @@ return [
 // include/field.class.php, row 828
 "Edit the condition" => "Sửa điều kiện", // ai 2026-11
 
-// include/field.class.php, row 1231
+// include/field.class.php, row 1321
 // include/itemview.php, row 143
 "number of found items" => "số bài viết tìm thấy", // ai 2026-06
 
-// include/field.class.php, row 1232
+// include/field.class.php, row 1322
 "index of item within whole listing (begins with 0)" => "chỉ số của bài viết trong toàn bộ danh sách (bắt đầu từ 0)", // ai 2026-06
 
-// include/field.class.php, row 1233
+// include/field.class.php, row 1323
 "index of item within a page (it begins from 0 on each page listed by pagescroller)" => "chỉ số của bài viết trong một trang (bắt đầu từ 0 trên mỗi trang do pagescroller liệt kê)", // ai 2026-06
 
-// include/field.class.php, row 1234
+// include/field.class.php, row 1324
 "index of a group on page (it begins from 0 on each page)" => "chỉ số của một nhóm trên trang (bắt đầu từ 0 trên mỗi trang)", // ai 2026-06
 
-// include/field.class.php, row 1235
+// include/field.class.php, row 1325
 "index of item within a group on page (it begins from 0 on each group)" => "chỉ số của bài viết trong một nhóm trên trang (bắt đầu từ 0 trên mỗi nhóm)", // ai 2026-06
 
-// include/field.class.php, row 1236
+// include/field.class.php, row 1326
 "alias for Item ID" => "bí danh cho ID bài viết", // ai 2026-06
 
-// include/field.class.php, row 1237
+// include/field.class.php, row 1327
 "alias for Short Item ID" => "bí danh cho ID bài viết rút gọn", // ai 2026-06
 
-// include/field.class.php, row 1245, 1246
+// include/field.class.php, row 1335, 1336
 "alias used on admin page index.php for itemedit url" => "bí danh dùng trên trang quản trị index.php cho url chỉnh sửa bài viết", // ai 2026-06
 
-// include/field.class.php, row 1247
+// include/field.class.php, row 1337
 "Alias used on admin page index.php for edit discussion url" => "Bí danh dùng trên trang quản trị index.php cho url chỉnh sửa thảo luận", // ai 2026-06
 
-// include/field.class.php, row 1248
+// include/field.class.php, row 1338
 "Title of Slice for RSS" => "Tiêu đề chuyên mục cho RSS", // ai 2026-06
 
-// include/field.class.php, row 1249
+// include/field.class.php, row 1339
 "Link to the Slice for RSS" => "Liên kết đến chuyên mục cho RSS", // ai 2026-06
 
-// include/field.class.php, row 1250
+// include/field.class.php, row 1340
 "Short description (owner and name) of slice for RSS" => "Mô tả ngắn (chủ sở hữu và tên) của chuyên mục cho RSS", // ai 2026-06
 
-// include/field.class.php, row 1251
+// include/field.class.php, row 1341
 "Date RSS information is generated, in RSS date format" => "Ngày tạo thông tin RSS, theo định dạng ngày RSS", // ai 2026-06
 
-// include/field.class.php, row 1252
+// include/field.class.php, row 1342
 "Slice name" => "Tên chuyên mục", // ai 2026-06
 
-// include/field.class.php, row 1254
+// include/field.class.php, row 1344
 "Current MLX language" => "Ngôn ngữ MLX hiện tại", // ai 2026-06
 
-// include/field.class.php, row 1255
+// include/field.class.php, row 1345
 "HTML markup direction tag (e.g. DIR=RTL)" => "Thẻ hướng văn bản HTML (ví dụ DIR=RTL)", // ai 2026-06
 
-// include/field.class.php, row 1338, 1635
+// include/field.class.php, row 1428, 1725
 // src/Util/Searchfields.php, row 199
 "-- any text field --" => "-- trường văn bản bất kỳ --", // ai 2026-06
 
-// include/field.class.php, row 1447
+// include/field.class.php, row 1537
 " (this)" => " (chuyên mục này)", // ai 2026-06
 
-// include/field.class.php, row 1510, 1529, 1543
+// include/field.class.php, row 1600, 1619, 1633
 "Can't copy field" => "Không thể sao chép trường", // ai 2026-10
 
 // include/filedit.php, row 82
@@ -6363,7 +6368,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1359
+// include/logs.php, row 1360
 // src/Manageraction/Item_Move2Slice.php, row 54
 // src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "ID chuyên mục", // ai 2026-06
@@ -6439,7 +6444,7 @@ return [
 // include/formutil.php, row 1838
 // include/menu.php, row 142
 // src/Import/DetailCatalog.php, row 141
-// src/Util/ChangesMonitor.php, row 450
+// src/Util/ChangesMonitor.php, row 505
 "Change" => "Thay đổi", // ai 2026-06
 
 // include/formutil.php, row 1981, 2168
@@ -6451,7 +6456,7 @@ return [
 "Offer" => "Có sẵn", // ai 2026-06
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11839, 11862
+// include/stringexpand.php, row 12088, 12111
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -6476,7 +6481,7 @@ return [
 "Group Name" => "Tên nhóm", // ai 2026-06
 
 // include/formutil.php, row 3353
-// include/logs.php, row 764, 864, 1133
+// include/logs.php, row 765, 865, 1134
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Số lượng", // ai 2026-06
@@ -6644,407 +6649,416 @@ return [
 // include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Lỗi: hàm bí danh %1 không đúng cho %2", // ai 2026-06
 
-// include/item_content.php, row 1136, 1194
+// include/item_content.php, row 1144, 1202
 "No Slice Id specified" => "Chưa chỉ định ID chuyên mục", // ai 2026-06
 
-// include/item_content.php, row 1182
+// include/item_content.php, row 1190
 "No Permission to insert Item for user %1" => "Người dùng %1 không có quyền thêm bài viết", // ai 2026-06
 
-// include/item_content.php, row 1198
+// include/item_content.php, row 1206
 "Bad Item Id" => "ID bài viết không hợp lệ", // ai 2026-06
 
-// include/item_content.php, row 1360
+// include/item_content.php, row 1368
 "No Id specified (%1 - %2)" => "Chưa chỉ định ID (%1 - %2)", // ai 2026-06
 
-// include/item_content.php, row 1365
+// include/item_content.php, row 1373
 "Duplicated ID - skipped (%1 - %2)" => "ID trùng lặp - đã bỏ qua (%1 - %2)", // ai 2026-06
 
-// include/item_content.php, row 1387
+// include/item_content.php, row 1395
 "StoreItem for slice %1 - failed parameter check for id = '%2'" => "StoreItem cho chuyên mục %1 - kiểm tra tham số thất bại với id = '%2'", // ai 2026-06
 
-// include/item_content.php, row 1397
+// include/item_content.php, row 1405
 "No Status code" => "Thiếu mã trạng thái", // ai 2026-06
 
-// include/itemfunc.php, row 67
+// include/itemfunc.php, row 68
 "Add item" => "Thêm bài viết", // ai 2026-06
 
-// include/itemfunc.php, row 72
+// include/itemfunc.php, row 73
 "Edit item" => "Sửa bài viết", // ai 2026-06
 
-// include/itemfunc.php, row 130
+// include/itemfunc.php, row 131
 "by %1" => "bởi %1", // ai 2026-06
 
-// include/itemfunc.php, row 143
+// include/itemfunc.php, row 144
 "Scheduled" => "Đã lên lịch", // ai 2026-06
 
-// include/itemfunc.php, row 144
+// include/itemfunc.php, row 145
 "not yet on the public site" => "chưa có trên trang công khai", // ai 2026-06
 
-// include/itemfunc.php, row 147, 154, 157
+// include/itemfunc.php, row 148, 155, 158
 "not on the public site" => "không có trên trang công khai", // ai 2026-06
 
-// include/itemfunc.php, row 150, 191
+// include/itemfunc.php, row 151, 192
 "Published" => "Đã xuất bản", // ai 2026-06
 
-// include/itemfunc.php, row 174
+// include/itemfunc.php, row 175
 "View on public site" => "Xem trên trang công khai", // ai 2026-10
 
-// include/itemfunc.php, row 188
+// include/itemfunc.php, row 189
 "Never" => "Không bao giờ", // ai 2026-06
 
-// include/itemfunc.php, row 189
+// include/itemfunc.php, row 190
 "not used on this site" => "không sử dụng trên trang này", // ai 2026-06
 
-// include/itemfunc.php, row 192
+// include/itemfunc.php, row 193
 // src/Optimize/CheckCredentials.php, row 188
 "Expires" => "Hết hạn", // ai 2026-06
 
-// include/itemfunc.php, row 193
+// include/itemfunc.php, row 194
 // include/modutils.php, row 149
 // src/Util/Note.php, row 60
 "Created" => "Đã tạo", // ai 2026-06
 
-// include/itemfunc.php, row 194
+// include/itemfunc.php, row 195
 "Last edited" => "Sửa lần cuối", // ai 2026-06
 
-// include/itemfunc.php, row 196
+// include/itemfunc.php, row 197
 "Revisions" => "Phiên bản", // ai 2026-06
 
-// include/itemfunc.php, row 198
+// include/itemfunc.php, row 199
 "Short ID" => "ID ngắn", // ai 2026-06
 
-// include/itemfunc.php, row 204
+// include/itemfunc.php, row 205
 // src/Import/DetailCatalog.php, row 170
 "Details" => "Chi tiết", // ai 2026-06
 
-// include/itemfunc.php, row 245
+// include/itemfunc.php, row 246
 "Item table record for the item" => "Bản ghi của bài viết trong bảng item", // ai 2026-06
 
-// include/itemfunc.php, row 283
+// include/itemfunc.php, row 284
 "Content table records for the item" => "Các bản ghi của bài viết trong bảng content", // ai 2026-06
 
-// include/itemfunc.php, row 302
+// include/itemfunc.php, row 303
 "Referenced items" => "Bài viết được tham chiếu", // ai 2026-06
 
-// include/itemfunc.php, row 311
+// include/itemfunc.php, row 312
 "AA_Item structure" => "Cấu trúc AA_Item", // ai 2026-06
 
-// include/itemfunc.php, row 342
+// include/itemfunc.php, row 343
 "Technical details" => "Chi tiết kỹ thuật", // ai 2026-06
 
-// include/itemfunc.php, row 383
+// include/itemfunc.php, row 384
 "When" => "Khi nào", // ai 2026-06
 
-// include/itemfunc.php, row 383
+// include/itemfunc.php, row 384
 "Changed by" => "Người thay đổi", // ai 2026-06
 
-// include/itemfunc.php, row 412
+// include/itemfunc.php, row 413
 "Full history" => "Lịch sử đầy đủ", // ai 2026-06
 
-// include/itemfunc.php, row 439
+// include/itemfunc.php, row 440
 "Total views" => "Tổng lượt xem", // ai 2026-06
 
-// include/itemfunc.php, row 458
+// include/itemfunc.php, row 459
 "Average / day" => "Trung bình / ngày", // ai 2026-06
 
-// include/itemfunc.php, row 462
+// include/itemfunc.php, row 463
 "Last 7 days" => "7 ngày qua", // ai 2026-06
 
-// include/itemfunc.php, row 463
+// include/itemfunc.php, row 464
 "Last 30 days" => "30 ngày qua", // ai 2026-06
 
-// include/itemfunc.php, row 465
+// include/itemfunc.php, row 466
 "Last viewed" => "Xem lần cuối", // ai 2026-06
 
-// include/itemfunc.php, row 469
+// include/itemfunc.php, row 470
 "Avg response" => "Phản hồi trung bình", // ai 2026-06
 
-// include/itemfunc.php, row 472
+// include/itemfunc.php, row 473
 "Served from cache" => "Phục vụ từ bộ nhớ đệm", // ai 2026-06
 
-// include/itemfunc.php, row 496
+// include/itemfunc.php, row 497
 "Full statistics" => "Thống kê đầy đủ", // ai 2026-06
 
-// include/itemfunc.php, row 523
+// include/itemfunc.php, row 524
 "No detailed view statistics have been recorded for this item yet." => "Chưa có thống kê lượt xem chi tiết nào được ghi nhận cho bài viết này.", // ai 2026-06
 
-// include/itemfunc.php, row 527
+// include/itemfunc.php, row 528
 "Open full statistics" => "Mở thống kê đầy đủ", // ai 2026-06
 
-// include/itemfunc.php, row 564
+// include/itemfunc.php, row 565
 "Now, i.e. current date" => "Bây giờ, tức là ngày hiện tại", // ai 2026-06
 
-// include/itemfunc.php, row 580
+// include/itemfunc.php, row 581
 "Never, i.e. maximum date" => "Không bao giờ, tức là ngày tối đa", // ai 2026-06
 
-// include/itemfunc.php, row 597
+// include/itemfunc.php, row 598
 "User ID" => "ID người dùng", // ai 2026-06
 
-// include/itemfunc.php, row 631
+// include/itemfunc.php, row 632
 "Date + 'Parameter' days" => "Ngày + 'Tham số' ngày", // ai 2026-06
 
-// include/itemfunc.php, row 640
+// include/itemfunc.php, row 641
 "Number of days" => "Số ngày", // ai 2026-06
 
-// include/itemfunc.php, row 659
+// include/itemfunc.php, row 660
 "Text from 'Parameter'" => "Văn bản từ 'Tham số'", // ai 2026-06
 
-// include/itemfunc.php, row 702
+// include/itemfunc.php, row 703
 "Random string" => "Chuỗi ngẫu nhiên", // ai 2026-06
 
-// include/itemfunc.php, row 707
+// include/itemfunc.php, row 708
 "Random alphanumeric [A-Z0-9] string." => "Chuỗi chữ và số ngẫu nhiên [A-Z0-9].", // ai 2026-06
 
-// include/itemfunc.php, row 716
+// include/itemfunc.php, row 717
 "String length" => "Độ dài chuỗi", // ai 2026-06
 
-// include/itemfunc.php, row 717
+// include/itemfunc.php, row 718
 "Field to check" => "Trường cần kiểm tra", // ai 2026-06
 
-// include/itemfunc.php, row 717
+// include/itemfunc.php, row 718
 "If you need a unique code, you must send the field ID, the function will then look into this field to ensure uniqueness." => "Nếu bạn cần một mã duy nhất, bạn phải gửi ID trường; hàm sẽ tra cứu trong trường này để đảm bảo tính duy nhất.", // ai 2026-06
 
-// include/itemfunc.php, row 718
+// include/itemfunc.php, row 719
 "Slice only" => "Chỉ chuyên mục này", // ai 2026-06
 
-// include/itemfunc.php, row 718
+// include/itemfunc.php, row 719
 "Do you want to check for uniqueness this slice only or all slices?" => "Bạn muốn kiểm tra tính duy nhất chỉ trong chuyên mục này hay trong tất cả các chuyên mục?", // ai 2026-06
 
-// include/itemfunc.php, row 763
+// include/itemfunc.php, row 764
 "AA Expression" => "Biểu thức AA", // ai 2026-06
 
-// include/itemfunc.php, row 768
+// include/itemfunc.php, row 769
 "any text with possible {AA expressions} like: {date:Y}" => "văn bản bất kỳ với các {AA expressions} khả dĩ, ví dụ: {date:Y}", // ai 2026-06
 
-// include/itemfunc.php, row 797
+// include/itemfunc.php, row 798
 "Multivalue" => "Đa giá trị", // ai 2026-06
 
-// include/itemfunc.php, row 807
+// include/itemfunc.php, row 808
 // include/transformation.class.php, row 604
 "Delimiter" => "Ký tự phân tách", // ai 2026-06
 
-// include/itemfunc.php, row 969
+// include/itemfunc.php, row 970
 // src/Isds/SliceRules.php, row 303, 382
 "Text = don't modify" => "Văn bản = không sửa đổi", // ai 2026-06
 
-// include/itemfunc.php, row 973
+// include/itemfunc.php, row 974
 "Does not modify the value." => "Không sửa đổi giá trị.", // ai 2026-06
 
-// include/itemfunc.php, row 982
+// include/itemfunc.php, row 983
 "Date = don't modify" => "Ngày = không sửa đổi", // ai 2026-06
 
-// include/itemfunc.php, row 986, 1002
+// include/itemfunc.php, row 987, 1003
 "Does not modify the value (just like Text), but it is better to separate it for future usage." => "Không sửa đổi giá trị (giống như Văn bản), nhưng nên tách riêng để dùng về sau.", // ai 2026-06
 
-// include/itemfunc.php, row 998
+// include/itemfunc.php, row 999
 "Number = don't modify" => "Số = không sửa đổi", // ai 2026-06
 
-// include/itemfunc.php, row 1011
+// include/itemfunc.php, row 1012
 "Boolean = store 0 or 1" => "Boolean = lưu 0 hoặc 1", // ai 2026-06
 
-// include/itemfunc.php, row 1029
+// include/itemfunc.php, row 1030
 "Float" => "Số thực", // ai 2026-06
 
-// include/itemfunc.php, row 1033
+// include/itemfunc.php, row 1034
 "Real float - could convert big numbers to scientific notation (1.23E+29)" => "Float thực - có thể chuyển số lớn sang ký hiệu khoa học (1.23E+29)", // ai 2026-06
 
-// include/itemfunc.php, row 1047
+// include/itemfunc.php, row 1048
 "Decimal" => "Số thập phân", // ai 2026-06
 
-// include/itemfunc.php, row 1051
+// include/itemfunc.php, row 1052
 "The same as Float, but does not convert big numbers to  scientific notation (1.23E+29)" => "Giống như Float, nhưng không chuyển số lớn sang ký hiệu khoa học (1.23E+29)", // ai 2026-06
 
-// include/itemfunc.php, row 1065
+// include/itemfunc.php, row 1066
 "Trim" => "Cắt khoảng trắng", // ai 2026-06
 
-// include/itemfunc.php, row 1069
+// include/itemfunc.php, row 1070
 "Remove whitespaces from beginning and end and also normalize UTF (NFC)" => "Loại bỏ khoảng trắng ở đầu và cuối, đồng thời chuẩn hóa UTF (NFC)", // ai 2026-06
 
-// include/itemfunc.php, row 1092
+// include/itemfunc.php, row 1093
 "Item IDs" => "ID bài viết", // ai 2026-06
 
-// include/itemfunc.php, row 1127
+// include/itemfunc.php, row 1128
 "The tag '%1' could not be stored: %2" => "Không thể lưu thẻ '%1': %2", // ai 2026-10
 
-// include/itemfunc.php, row 1161
+// include/itemfunc.php, row 1162
 "User ID = always store current user ID" => "ID người dùng = luôn lưu ID người dùng hiện tại", // ai 2026-06
 
-// include/itemfunc.php, row 1165
+// include/itemfunc.php, row 1166
 "Inserts the identity of the current user, no matter what the user sets." => "Chèn danh tính của người dùng hiện tại, bất kể người dùng đặt gì.", // ai 2026-06
 
-// include/itemfunc.php, row 1217
+// include/itemfunc.php, row 1218
 "Now = always store current time" => "Bây giờ = luôn lưu thời gian hiện tại", // ai 2026-06
 
-// include/itemfunc.php, row 1221
+// include/itemfunc.php, row 1222
 "Inserts the current time, no matter what the user sets." => "Chèn thời gian hiện tại, bất kể người dùng đặt gì.", // ai 2026-06
 
-// include/itemfunc.php, row 1257
+// include/itemfunc.php, row 1258
 "Computed field for INSERT/UPDATE" => "Trường tính toán cho INSERT/UPDATE", // ai 2026-06
 
-// include/itemfunc.php, row 1261
+// include/itemfunc.php, row 1262
 "The field is the result of expression written in \"Code for unaliasing\". It is a good solution for all values, which could be precomputed, since its computation on item-show-time would be slow. Yes, you can use {view...}, {include...}, {switch...} here" => "Trường này là kết quả của biểu thức viết trong \"Mã để bỏ bí danh\". Đây là giải pháp tốt cho mọi giá trị có thể tính trước, vì việc tính chúng khi hiển thị bài viết sẽ chậm. Đúng vậy, bạn có thể dùng {view...}, {include...}, {switch...} ở đây", // ai 2026-06
 
-// include/itemfunc.php, row 1270
+// include/itemfunc.php, row 1271
 "Code for unaliasing (INSERT)" => "Mã để giải bí danh (INSERT)", // ai 2026-06
 
-// include/itemfunc.php, row 1270, 1306
+// include/itemfunc.php, row 1271, 1307
 "There you can write any string. The string will be unaliased on item store, so you can use any {...} construct as well as field aliases here" => "Tại đây bạn có thể viết bất kỳ chuỗi nào. Chuỗi sẽ được giải bí danh khi lưu bài viết, nên bạn cũng có thể dùng bất kỳ cấu trúc {...} nào cũng như các bí danh trường", // ai 2026-06
 
-// include/itemfunc.php, row 1271
+// include/itemfunc.php, row 1272
 "Code for unaliasing (UPDATE)" => "Mã để giải bí danh (UPDATE)", // ai 2026-06
 
-// include/itemfunc.php, row 1271
+// include/itemfunc.php, row 1272
 "The same as above, but just for UPDATE operation. If unfilled, the value of the field stays unchanged" => "Giống như trên, nhưng chỉ cho thao tác UPDATE. Nếu để trống, giá trị của trường sẽ không thay đổi", // ai 2026-06
 
-// include/itemfunc.php, row 1272
+// include/itemfunc.php, row 1273
 "Multivalue delimiter" => "Dấu phân tách nhiều giá trị", // ai 2026-06
 
-// include/itemfunc.php, row 1272
+// include/itemfunc.php, row 1273
 "Character or string, which will split the computed string into multiple values (the same field)" => "Ký tự hoặc chuỗi dùng để tách chuỗi tính được thành nhiều giá trị (của cùng một trường)", // ai 2026-06
 
-// include/itemfunc.php, row 1273
+// include/itemfunc.php, row 1274
 "Recompute every" => "Khoảng cách tính lại", // ai 2026-06
 
-// include/itemfunc.php, row 1273
+// include/itemfunc.php, row 1274
 "The field will be recomputed every minute, hour, ... (using UPDATE code above). The times are not exact - the minute means something 1-10 minutes. If not filled, the field will be recomputed only on insert/update of the item." => "Trường sẽ được tính lại mỗi phút, mỗi giờ, ... (dùng mã UPDATE ở trên). Thời gian không chính xác - một phút nghĩa là khoảng 1-10 phút. Nếu để trống, trường chỉ được tính lại khi chèn/cập nhật bài viết.", // ai 2026-06
 
-// include/itemfunc.php, row 1293
+// include/itemfunc.php, row 1294
 "Computed field" => "Trường tính toán", // ai 2026-06
 
-// include/itemfunc.php, row 1297
+// include/itemfunc.php, row 1298
 "The field is the result of expression written in \\\"Code for unaliasing\\\". It is good solution for all values, which could be precomputed, since its computation on item-show-time would be slow. Yes, you can use {view...}, {include...}, {switch...} here" => "Trường là kết quả của biểu thức viết trong \\\"Mã để giải bí danh\\\". Đây là giải pháp tốt cho mọi giá trị có thể tính trước, vì việc tính chúng khi hiển thị bài viết sẽ chậm. Vâng, tại đây bạn có thể dùng {view...}, {include...}, {switch...}", // ai 2026-06
 
-// include/itemfunc.php, row 1306
+// include/itemfunc.php, row 1307
 "Code for unaliasing (INSERT+UPDATE)" => "Mã để giải bí danh (INSERT+UPDATE)", // ai 2026-06
 
-// include/itemfunc.php, row 1328
+// include/itemfunc.php, row 1329
 "SEO Name" => "Tên SEO", // ai 2026-06
 
-// include/itemfunc.php, row 1332
+// include/itemfunc.php, row 1333
 "If the field is not filled, compute seoname from _#HEADLINE alias (or another if specified) unique to all slices in sitemodules, where the slice is mentioned in \"Uses slices\" settings. Basically the SEO Name alias is shortcut for computed field with {ifset:{seo.............}:_#1:{seoname:{_#HEADLINE}:all:CHARSET}}" => "Nếu trường không được điền, tính seoname từ bí danh _#HEADLINE (hoặc bí danh khác nếu được chỉ định), duy nhất trên tất cả các chuyên mục trong mô-đun site nơi chuyên mục được nêu trong cài đặt \"Uses slices\". Về cơ bản bí danh Tên SEO là lối tắt cho trường tính toán với {ifset:{seo.............}:_#1:{seoname:{_#HEADLINE}:all:CHARSET}}", // ai 2026-06
 
-// include/itemfunc.php, row 1341
+// include/itemfunc.php, row 1334
+"With a lock after the alias (_#HEADLINE:_#SEO_LOCK), the address follows the changes of the name until the lock gives something other than empty or 0." => "Khi có khóa đặt sau bí danh (_#HEADLINE:_#SEO_LOCK), địa chỉ thay đổi theo tên cho đến khi khóa trả về giá trị không rỗng và khác 0.", // ai 2026-12
+
+// include/itemfunc.php, row 1335
+"Typical use: {newitem} creates the item with a provisional headline; the address takes the real headline the editor writes on the first update and keeps it afterwards: _#HEADLINE:{ifeq:{_#HEADLINE}:New article:0:1}" => "Cách dùng điển hình: {newitem} tạo bài viết với tiêu đề tạm; địa chỉ lấy tiêu đề thật mà biên tập viên nhập ở lần cập nhật đầu tiên và giữ nguyên về sau: _#HEADLINE:{ifeq:{_#HEADLINE}:New article:0:1}", // ai 2026-12
+
+// include/itemfunc.php, row 1344
 "Alias to compute from" => "Bí danh dùng để tính", // ai 2026-06
 
-// include/itemfunc.php, row 1341
+// include/itemfunc.php, row 1344
 "if not specified, the _#HEADLINE is used" => "nếu không được chỉ định, _#HEADLINE sẽ được dùng", // ai 2026-06
 
-// include/itemfunc.php, row 1361
+// include/itemfunc.php, row 1344
+"An expression may follow after a colon as the lock: _#HEADLINE:_#SEO_LOCK. Then the address changes with the name until the lock (evaluated on the item before saving) gives something other than empty or 0; _#HEADLINE:0 follows the name always. An address typed by hand, or one the lock froze, stays. An empty field is always computed again." => "Sau dấu hai chấm có thể thêm một biểu thức làm khóa: _#HEADLINE:_#SEO_LOCK. Khi đó địa chỉ thay đổi theo tên cho đến khi khóa (được tính trên bài viết trước khi lưu) trả về giá trị không rỗng và khác 0; _#HEADLINE:0 luôn theo tên. Địa chỉ nhập tay hoặc địa chỉ đã bị khóa cố định được giữ nguyên. Trường trống luôn được tính lại.", // ai 2026-12
+
+// include/itemfunc.php, row 1392
 "Unique number for this field (from 1,..)" => "Số duy nhất cho trường này (từ 1,..)", // ai 2026-06
 
-// include/itemfunc.php, row 1365
+// include/itemfunc.php, row 1396
 "A new item gets the highest number of this field in the slice + 1 (1 for the first item). Items in all bins count, trash included, so a number is never given twice. Any value the new item brings (a copy of another item, an import, a restored slice backup) is replaced. An existing item keeps its number when the field comes empty and when a feed updates it. Needs InnoDB tables - with MyISAM two inserts at the same moment may get the same number." => "Bài viết mới nhận số cao nhất của trường này trong chuyên mục + 1 (1 cho bài viết đầu tiên). Bài viết trong mọi ngăn đều được tính, kể cả thùng rác, nên một số không bao giờ được cấp hai lần. Mọi giá trị mà bài viết mới mang theo (bản sao của bài viết khác, dữ liệu nhập, bản sao lưu chuyên mục được khôi phục) đều bị thay thế. Bài viết hiện có giữ nguyên số khi trường đến trống và khi được cập nhật qua nạp. Cần bảng InnoDB - với MyISAM, hai lần chèn cùng lúc có thể nhận cùng một số.", // ai 2026-10
 
-// include/itemfunc.php, row 1481
+// include/itemfunc.php, row 1512
 "Text to speech" => "Chuyển văn bản thành giọng nói", // ai 2026-12
 
-// include/itemfunc.php, row 1485
+// include/itemfunc.php, row 1516
 "A synthetic voice reads the item aloud: a few minutes after the item is saved, the field gets the address of an MP3 file made by Google Text-to-Speech. Do not show the field in the item edit form - the empty value the form sends would delete the address. The key of the service is entered in Keys of services of the slice, or set for the website or the server." => "Giọng đọc tổng hợp đọc bài viết thành tiếng: vài phút sau khi bài viết được lưu, trường nhận địa chỉ của tệp MP3 do Google Text-to-Speech tạo. Không hiển thị trường này trong biểu mẫu chỉnh sửa bài viết - giá trị trống mà biểu mẫu gửi đi sẽ xóa địa chỉ. Khóa của dịch vụ được nhập trong “Khóa dịch vụ” của chuyên mục, hoặc được đặt cho trang web hay cho máy chủ.", // ai 2026-12
 
-// include/itemfunc.php, row 1494
+// include/itemfunc.php, row 1525
 "Expression over the item giving the text to read. An introductory sentence (like \"Read by a synthetic voice.\") and replacements for better pronunciation are written here too. HTML tags and addresses of links are left out of the reading." => "Biểu thức trên bài viết cho ra văn bản cần đọc. Câu giới thiệu (như “Được đọc bằng giọng tổng hợp.”) và các phép thay thế giúp phát âm tốt hơn cũng được viết tại đây. Thẻ HTML và địa chỉ liên kết được bỏ qua khi đọc.", // ai 2026-12
 
-// include/itemfunc.php, row 1495
+// include/itemfunc.php, row 1526
 // src/Optimize/CheckTtsRuns.php, row 117
 "Voice" => "Giọng đọc", // ai 2026-12
 
-// include/itemfunc.php, row 1495
+// include/itemfunc.php, row 1526
 "Name of the Google Text-to-Speech voice. The name gives the language too." => "Tên giọng đọc của Google Text-to-Speech. Tên cũng cho biết ngôn ngữ.", // ai 2026-12
 
-// include/itemfunc.php, row 1496
+// include/itemfunc.php, row 1527
 "Expression over the item: an empty result or 0 means the item is not read aloud (paid or agency articles, for example). Empty = every item is read. It is evaluated when the conversion runs, not when the item is saved." => "Biểu thức trên bài viết: kết quả trống hoặc 0 nghĩa là bài viết không được đọc thành tiếng (ví dụ bài trả phí hoặc bài của hãng thông tấn). Trống = mọi bài viết đều được đọc. Biểu thức được tính khi chuyển đổi chạy, không phải khi bài viết được lưu.", // ai 2026-12
 
-// include/itemfunc.php, row 1497
+// include/itemfunc.php, row 1528
 "Delay" => "Độ trễ", // ai 2026-12
 
-// include/itemfunc.php, row 1497
+// include/itemfunc.php, row 1528
 "Seconds from saving the item to the conversion, so that a few edits in a row are converted once. Default 600, at most 86400." => "Số giây từ khi lưu bài viết đến khi chuyển đổi, để vài lần sửa liên tiếp chỉ được chuyển đổi một lần. Mặc định 600, tối đa 86400.", // ai 2026-12
 
-// include/itemfunc.php, row 1498
+// include/itemfunc.php, row 1529
 "Monthly limit of characters" => "Giới hạn ký tự hằng tháng", // ai 2026-12
 
-// include/itemfunc.php, row 1498
+// include/itemfunc.php, row 1529
 "The voice above reads while the key has read fewer characters in this calendar month. All characters read with the key in this AA database count - by any voice and any field that uses the key; the key of the server (config.php) is counted in each database apart. Over the limit the fallback voice reads; without it the conversion waits for the next month. Default 1000000." => "Giọng đọc ở trên được dùng chừng nào số ký tự đã đọc bằng khóa trong tháng dương lịch này còn dưới giới hạn. Mọi ký tự đã đọc bằng khóa trong cơ sở dữ liệu AA này đều được tính - với bất kỳ giọng đọc nào và bất kỳ trường nào dùng khóa đó; khóa của máy chủ (config.php) được tính riêng trong từng cơ sở dữ liệu. Khi vượt giới hạn, giọng dự phòng sẽ đọc; nếu không có giọng dự phòng, việc chuyển đổi chờ đến tháng sau. Mặc định 1000000.", // ai 2026-12
 
-// include/itemfunc.php, row 1499
+// include/itemfunc.php, row 1530
 "Fallback voice" => "Giọng dự phòng", // ai 2026-12
 
-// include/itemfunc.php, row 1499
+// include/itemfunc.php, row 1530
 "Voice used over the monthly limit, usually a cheaper one. Empty = no conversion over the limit." => "Giọng đọc dùng khi vượt giới hạn hằng tháng, thường là giọng rẻ hơn. Trống = không chuyển đổi khi vượt giới hạn.", // ai 2026-12
 
-// include/itemfunc.php, row 1533
+// include/itemfunc.php, row 1564
 "File = uploaded file" => "Tệp = tệp đã tải lên", // ai 2026-06
 
-// include/itemfunc.php, row 1537
+// include/itemfunc.php, row 1568
 "Stores the uploaded file and a link to it, parameters only apply if type is image/something." => "Lưu tệp đã tải lên và một liên kết đến nó, các tham số chỉ áp dụng nếu loại là image/something.", // ai 2026-06
 
-// include/itemfunc.php, row 1546
+// include/itemfunc.php, row 1577
 "Mime types accepted" => "Các loại MIME được chấp nhận", // ai 2026-06
 
-// include/itemfunc.php, row 1546
+// include/itemfunc.php, row 1577
 "Only files of matching mime types will be accepted" => "Chỉ chấp nhận các tệp có loại MIME phù hợp", // ai 2026-06
 
-// include/itemfunc.php, row 1547
+// include/itemfunc.php, row 1578
 "Maximum image width" => "Chiều rộng tối đa của ảnh", // ai 2026-06
 
-// include/itemfunc.php, row 1548
+// include/itemfunc.php, row 1579
 "Maximum image height" => "Chiều cao tối đa của ảnh", // ai 2026-06
 
-// include/itemfunc.php, row 1548
+// include/itemfunc.php, row 1579
 "The image will be resampled to be within these limits, while retaining aspect ratio." => "Ảnh sẽ được lấy mẫu lại để nằm trong các giới hạn này, đồng thời giữ nguyên tỷ lệ khung hình.", // ai 2026-06
 
-// include/itemfunc.php, row 1549
+// include/itemfunc.php, row 1580
 "Other fields" => "Các trường khác", // ai 2026-06
 
-// include/itemfunc.php, row 1549
+// include/itemfunc.php, row 1580
 "List of other fields to receive this image, separated by ##. Does not work well for multi uploads." => "Danh sách các trường khác nhận ảnh này, phân tách bằng ##. Không hoạt động tốt với tải lên nhiều tệp.", // ai 2026-06
 
-// include/itemfunc.php, row 1550
+// include/itemfunc.php, row 1581
 "Upload policy" => "Chính sách tải lên", // ai 2026-06
 
-// include/itemfunc.php, row 1550
+// include/itemfunc.php, row 1581
 "new | overwrite | backup<br>This parameter controls what to do if uploaded file alredy exists:<br>new - AA creates new filename (by adding _x postfix) and store it with this new name (default)<br>overwrite - the old file of the same name is overwritten<br>backup - the old file is copied to new (non-existing) file and current file is stored with current name.<br>In all cases the filename is escaped, so any non-word characters will be replaced by an underscore." => "new | overwrite | backup<br>Tham số này kiểm soát việc cần làm nếu tệp tải lên đã tồn tại:<br>new - AA tạo tên tệp mới (bằng cách thêm hậu tố _x) và lưu với tên mới này (mặc định)<br>overwrite - tệp cũ cùng tên bị ghi đè<br>backup - tệp cũ được sao chép sang tệp mới (chưa tồn tại) và tệp hiện tại được lưu với tên hiện tại.<br>Trong mọi trường hợp, tên tệp được escape, nên mọi ký tự không phải chữ-số sẽ được thay bằng dấu gạch dưới.", // ai 2026-06
 
-// include/itemfunc.php, row 1551
+// include/itemfunc.php, row 1582
 "Exact dimensions" => "Kích thước chính xác", // ai 2026-06
 
-// include/itemfunc.php, row 1551
+// include/itemfunc.php, row 1582
 "If set to 1 the image will be downsized exactly to the specified dimensions (and cropped if needed). Default is 0 or empty: Maintain aspect ratio while resizing the image." => "Nếu đặt là 1, ảnh sẽ được thu nhỏ chính xác về kích thước đã chỉ định (và cắt nếu cần). Mặc định là 0 hoặc trống: giữ nguyên tỷ lệ khung hình khi thay đổi kích thước ảnh.", // ai 2026-06
 
-// include/itemfunc.php, row 1552
+// include/itemfunc.php, row 1583
 "Filename template" => "Mẫu tên tệp", // ai 2026-06
 
-// include/itemfunc.php, row 1552
+// include/itemfunc.php, row 1583
 "Renames file according to template. You can use AA expressions as well as special alias _#name and _#ext or _#full (file name, extension and fullname). The item aliases in AA expressions do not work on INSERT (item does not exist at time of file write). They will work on UPDATE." => "Đổi tên tệp theo mẫu. Bạn có thể dùng biểu thức AA cũng như các bí danh đặc biệt _#name và _#ext hoặc _#full (tên tệp, phần mở rộng và tên đầy đủ). Các bí danh bài viết trong biểu thức AA không hoạt động khi INSERT (bài viết chưa tồn tại tại thời điểm ghi tệp). Chúng sẽ hoạt động khi UPDATE.", // ai 2026-06
 
-// include/itemfunc.php, row 1713
+// include/itemfunc.php, row 1744
 "Password and Change Password" => "Mật khẩu và Đổi mật khẩu", // ai 2026-06
 
-// include/itemfunc.php, row 1717
+// include/itemfunc.php, row 1748
 "Stores value from a \"Password and Change Password\" field type. First proves the new password matches the retyped new password, and if so, encrypts the new password and stores it." => "Lưu giá trị từ trường loại \"Mật khẩu và Đổi mật khẩu\". Trước tiên kiểm tra mật khẩu mới khớp với mật khẩu mới nhập lại, và nếu khớp thì mã hóa mật khẩu mới và lưu lại.", // ai 2026-06
 
-// include/itemfunc.php, row 1726
+// include/itemfunc.php, row 1757
 "Copy of password" => "Bản sao của mật khẩu", // ai 2026-06
 
-// include/itemfunc.php, row 1726
+// include/itemfunc.php, row 1757
 "Field_id, where you want to store the copy of the password. Sometimes useful if you want to allow people to get his/her old password. It is strongly recommended to not store it in plaintext and encrypt it. See second parameter." => "Field_id nơi bạn muốn lưu bản sao của mật khẩu. Đôi khi hữu ích nếu bạn muốn cho phép mọi người lấy lại mật khẩu cũ của họ. Rất khuyến nghị không lưu ở dạng văn bản thuần và nên mã hóa nó. Xem tham số thứ hai.", // ai 2026-06
 
-// include/itemfunc.php, row 1727, 1780
+// include/itemfunc.php, row 1758, 1811
 "Encrypt phrase" => "Cụm từ mã hóa", // ai 2026-06
 
-// include/itemfunc.php, row 1727
+// include/itemfunc.php, row 1758
 "If you specify the \"Copy of password\" field, it is recommended to encrypt the password in the database. Fill there any string. If you then need the password, you can decrypt it from the field by using the same phrase - {decrypt:{password.......1}:Some Phrase}" => "Nếu bạn chỉ định trường \"Bản sao của mật khẩu\", khuyến nghị mã hóa mật khẩu trong cơ sở dữ liệu. Điền vào đó bất kỳ chuỗi nào. Nếu sau này bạn cần mật khẩu, bạn có thể giải mã nó từ trường bằng cùng cụm từ đó - {decrypt:{password.......1}:Some Phrase}", // ai 2026-06
 
-// include/itemfunc.php, row 1767
+// include/itemfunc.php, row 1798
 "2FA Secret" => "Khóa bí mật 2FA", // ai 2026-06
 
-// include/itemfunc.php, row 1771
+// include/itemfunc.php, row 1802
 "Generates and stores secret for Two-factor authentication, possibly encrypted by password" => "Tạo và lưu khóa bí mật cho xác thực hai yếu tố, có thể được mã hóa bằng mật khẩu", // ai 2026-06
 
-// include/itemfunc.php, row 1780
+// include/itemfunc.php, row 1811
 "Password to be applied for encrypting this field value. Could contain AA expressions or aliases (for user item in Reader Management slice)" => "Mật khẩu dùng để mã hóa giá trị của trường này. Có thể chứa biểu thức AA hoặc bí danh (cho bài viết người dùng trong chuyên mục Quản lý người đọc)", // ai 2026-06
 
-// include/itemfunc.php, row 1841
+// include/itemfunc.php, row 1872
 "Wrong password or code" => "Sai mật khẩu hoặc mã", // ai 2026-11
 
 // include/itemview.php, row 127
@@ -7065,13 +7079,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "Nếu bạn chắc chắn đã nhập đúng mật khẩu, vui lòng gửi e-mail đến <a href=mailto:%1>%1</a>", // ai 2026-06
 
-// include/logs.php, row 555
+// include/logs.php, row 556
 "Created time" => "Thời gian tạo", // ai 2026-06
 
-// include/logs.php, row 556
+// include/logs.php, row 557
 "Readers to be emailed" => "Người đọc sẽ được gửi e-mail", // ai 2026-06
 
-// include/logs.php, row 568
+// include/logs.php, row 569
 // src/Optimize/CheckAjaxUnsigned.php, row 80
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
@@ -7080,84 +7094,84 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "Trang", // ai 2026-06
 
-// include/logs.php, row 643, 687, 705
+// include/logs.php, row 644, 688, 706
 "Time [s]" => "Thời gian [s]", // ai 2026-06
 
-// include/logs.php, row 644, 689
+// include/logs.php, row 645, 690
 "Memory usage [MB]" => "Dung lượng bộ nhớ [MB]", // ai 2026-06
 
-// include/logs.php, row 645
+// include/logs.php, row 646
 "Memory peak [MB]" => "Đỉnh bộ nhớ [MB]", // ai 2026-06
 
-// include/logs.php, row 646
+// include/logs.php, row 647
 "Return code" => "Mã trả về", // ai 2026-06
 
-// include/logs.php, row 662
+// include/logs.php, row 663
 "Tasks done" => "Tác vụ đã hoàn thành", // ai 2026-06
 
-// include/logs.php, row 663
+// include/logs.php, row 664
 "Tasks started" => "Tác vụ đã bắt đầu", // ai 2026-06
 
-// include/logs.php, row 664
+// include/logs.php, row 665
 "Duration [s]" => "Thời lượng [giây]", // ai 2026-06
 
-// include/logs.php, row 665
+// include/logs.php, row 666
 "Allowed [s]" => "Cho phép [giây]", // ai 2026-06
 
-// include/logs.php, row 685
+// include/logs.php, row 686
 "Cached" => "Từ bộ nhớ đệm", // ai 2026-06
 
-// include/logs.php, row 686
+// include/logs.php, row 687
 "Not Modified (304)" => "Không sửa đổi (304)", // ai 2026-06
 
-// include/logs.php, row 688
+// include/logs.php, row 689
 "Time + Cached + 304" => "Thời gian + Bộ nhớ đệm + 304", // ai 2026-06
 
-// include/logs.php, row 690, 706, 916, 1107
+// include/logs.php, row 691, 707, 917, 1108
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "URL", // ai 2026-06
 
-// include/logs.php, row 734
+// include/logs.php, row 735
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 735
+// include/logs.php, row 736
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 736
+// include/logs.php, row 737
 "DB" => "",
 
-// include/logs.php, row 737
+// include/logs.php, row 738
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "Bộ nhớ", // ai 2026-06
 
-// include/logs.php, row 738
+// include/logs.php, row 739
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 739
+// include/logs.php, row 740
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "Cài đặt máy chủ", // ai 2026-10
 
-// include/logs.php, row 763, 862
+// include/logs.php, row 764, 863
 "Severity" => "Mức độ", // ai 2026-10
 
-// include/logs.php, row 765, 860, 889
+// include/logs.php, row 766, 861, 890
 "Finding" => "Phát hiện", // ai 2026-10
 
-// include/logs.php, row 783
+// include/logs.php, row 784
 "Problems" => "Vấn đề", // ai 2026-10
 
-// include/logs.php, row 784
+// include/logs.php, row 785
 "Warnings" => "Cảnh báo", // ai 2026-10
 
-// include/logs.php, row 785
+// include/logs.php, row 786
 "Recommendations" => "Khuyến nghị", // ai 2026-10
 
-// include/logs.php, row 786
+// include/logs.php, row 787
 "Checks" => "Lượt kiểm tra", // ai 2026-10
 
-// include/logs.php, row 806, 837
+// include/logs.php, row 807, 838
 // src/Import/DetailPage.php, row 821, 974, 1491
 // src/Import/MappingEditor.php, row 636
 // src/Manageraction/Import_Run.php, row 29
@@ -7165,150 +7179,150 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 90
 "Run" => "Chạy", // ai 2026-10
 
-// include/logs.php, row 810
+// include/logs.php, row 811
 "Last full run" => "Lần chạy đầy đủ gần nhất", // ai 2026-10
 
-// include/logs.php, row 811
+// include/logs.php, row 812
 "Last full run started" => "Lần chạy đầy đủ gần nhất bắt đầu lúc", // ai 2026-10
 
-// include/logs.php, row 836, 861
+// include/logs.php, row 837, 862
 "Pair" => "Cặp", // ai 2026-10
 
-// include/logs.php, row 838
+// include/logs.php, row 839
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "Chạy lúc", // ai 2026-10
 
-// include/logs.php, row 839, 863
+// include/logs.php, row 840, 864
 "Known issue" => "Vấn đề đã biết", // ai 2026-10
 
-// include/logs.php, row 865
+// include/logs.php, row 866
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "Thấy lần đầu", // ai 2026-10
 
-// include/logs.php, row 866
+// include/logs.php, row 867
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "Số lần chạy liên tiếp", // ai 2026-10
 
-// include/logs.php, row 890
+// include/logs.php, row 891
 "Evidence" => "Bằng chứng", // ai 2026-10
 
-// include/logs.php, row 913
+// include/logs.php, row 914
 "Identifier" => "Định danh", // ai 2026-06
 
-// include/logs.php, row 914, 1326, 1341
+// include/logs.php, row 915, 1327, 1342
 // modules/jump/modedit.php, row 191
 // src/Manager.php, row 810
 "Module ID" => "ID mô-đun", // ai 2026-06
 
-// include/logs.php, row 931
+// include/logs.php, row 932
 "Template id" => "ID mẫu", // ai 2026-06
 
-// include/logs.php, row 933
+// include/logs.php, row 934
 "Emails sent" => "Email đã gửi", // ai 2026-06
 
-// include/logs.php, row 972
+// include/logs.php, row 973
 "Object id" => "ID đối tượng", // ai 2026-10
 
-// include/logs.php, row 1004
+// include/logs.php, row 1005
 "Mail template" => "Mẫu e-mail", // ai 2026-10
 
-// include/logs.php, row 1005
+// include/logs.php, row 1006
 "Reader item" => "Bài viết người đọc", // ai 2026-10
 
-// include/logs.php, row 1006
+// include/logs.php, row 1007
 "Origin" => "Nguồn gốc", // ai 2026-10
 
-// include/logs.php, row 1078
+// include/logs.php, row 1079
 "Transport" => "Cách gửi", // ai 2026-10
 
-// include/logs.php, row 1079
+// include/logs.php, row 1080
 "Recipients sent" => "Số người nhận đã được gửi", // ai 2026-10
 
-// include/logs.php, row 1080
+// include/logs.php, row 1081
 "Server response" => "Phản hồi máy chủ", // ai 2026-10
 
-// include/logs.php, row 1093
+// include/logs.php, row 1094
 "Items selected" => "Mục đã chọn", // ai 2026-06
 
-// include/logs.php, row 1094
+// include/logs.php, row 1095
 "Items updated" => "Mục đã cập nhật", // ai 2026-06
 
-// include/logs.php, row 1095
+// include/logs.php, row 1096
 "Items planned" => "Mục đã lên kế hoạch", // ai 2026-06
 
-// include/logs.php, row 1108
+// include/logs.php, row 1109
 "Referer" => "Nguồn giới thiệu", // ai 2026-06
 
-// include/logs.php, row 1119
+// include/logs.php, row 1120
 "New name" => "Tên mới", // ai 2026-06
 
-// include/logs.php, row 1120
+// include/logs.php, row 1121
 "Old name" => "Tên cũ", // ai 2026-06
 
-// include/logs.php, row 1131, 1196
+// include/logs.php, row 1132, 1197
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "Giai đoạn", // ai 2026-06
 
-// include/logs.php, row 1132
+// include/logs.php, row 1133
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "Bộ sưu tập", // ai 2026-06
 
-// include/logs.php, row 1134, 1185, 1197, 1375
+// include/logs.php, row 1135, 1186, 1198, 1376
 // src/Import/Definition.php, row 177
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Chi tiết", // ai 2026-06
 
-// include/logs.php, row 1184
+// include/logs.php, row 1185
 // src/Import/Definition.php, row 155, 186
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Trạng thái", // ai 2026-06
 
-// include/logs.php, row 1236
+// include/logs.php, row 1237
 "Processed" => "Đã xử lý", // ai 2026-06
 
-// include/logs.php, row 1237
+// include/logs.php, row 1238
 "Stored" => "Đã lưu", // ai 2026-06
 
-// include/logs.php, row 1238, 1281
+// include/logs.php, row 1239, 1282
 "Errors" => "Lỗi", // ai 2026-06
 
-// include/logs.php, row 1275
+// include/logs.php, row 1276
 "Started by" => "Khởi chạy bởi", // ai 2026-12
 
-// include/logs.php, row 1278
+// include/logs.php, row 1279
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailPage.php, row 926, 1333, 1955
 "Updated" => "Cập nhật", // ai 2026-10
 
-// include/logs.php, row 1279
+// include/logs.php, row 1280
 // include/transformation.class.php, row 772
 // src/Import/DetailPage.php, row 926, 1333
 "Unchanged" => "Không thay đổi", // ai 2026-06
 
-// include/logs.php, row 1280
+// include/logs.php, row 1281
 // src/Import/DetailPage.php, row 926, 1333
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Bỏ qua", // ai 2026-10
 
-// include/logs.php, row 1294
+// include/logs.php, row 1295
 // src/Import/DetailPage.php, row 926
 "Outcome" => "Kết quả", // ai 2026-06
 
-// include/logs.php, row 1310
+// include/logs.php, row 1311
 "Flags" => "Cờ", // ai 2026-06
 
-// include/logs.php, row 1311
+// include/logs.php, row 1312
 "Context" => "Ngữ cảnh", // ai 2026-06
 
-// include/logs.php, row 1327
+// include/logs.php, row 1328
 "Feed counterpart" => "Đối tác nạp", // ai 2026-06
 
-// include/logs.php, row 1342
+// include/logs.php, row 1343
 "Field ID" => "ID trường", // ai 2026-06
 
-// include/logs.php, row 1360
+// include/logs.php, row 1361
 // src/Optimize/CheckAjaxUnsigned.php, row 102
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7339,7 +7353,7 @@ return [
 "Envelop sender (email)" => "Người gửi bao thư (e-mail)", // ai 2026-06
 
 // include/mail.php, row 757
-// misc/datovka/datovka.php, row 156
+// misc/datovka/datovka.php, row 162
 "Attachments" => "Tệp đính kèm", // ai 2026-06
 
 // include/menu.php, row 67
@@ -7572,7 +7586,7 @@ return [
 "Jump inside control panel" => "Nhảy trong bảng điều khiển", // ai 2026-06
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1784
+// include/slice.class.php, row 1806
 // src/Central/FindingText.php, row 311
 "Links" => "Liên kết", // ai 2026-06
 
@@ -7844,13 +7858,13 @@ return [
 "Error while loading module settings form:" => "Lỗi khi tải biểu mẫu cài đặt mô-đun:", // ai 2026-06
 
 // include/slice.class.php, row 731
-"Dictation into text fields set to transcribe through OpenAI" => "",
+"Dictation into text fields set to transcribe through OpenAI" => "Đọc chính tả vào các trường văn bản được thiết lập chép lời qua OpenAI", // ai 2026-12
 
 // include/slice.class.php, row 731, 732
-"API key" => "",
+"API key" => "Khóa API", // ai 2026-12
 
 // include/slice.class.php, row 731
-"Create it at platform.openai.com in API keys" => "",
+"Create it at platform.openai.com in API keys" => "Tạo khóa tại platform.openai.com, mục API keys", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Reading items aloud into audio files in fields with the Insert function Text to speech" => "Đọc bài viết thành tiếng và lưu vào tệp âm thanh trong các trường có hàm chèn “Chuyển văn bản thành giọng nói”", // ai 2026-12
@@ -7858,223 +7872,229 @@ return [
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Tạo khóa trong Google Cloud console: bật Cloud Text-to-Speech API cho một dự án đã bật thanh toán, sau đó trong APIs & Services - Credentials tạo một khóa API và giới hạn nó cho API đó", // ai 2026-12
 
-// include/slice.class.php, row 822
+// include/slice.class.php, row 837
 "Code - Pages" => "Mã - Trang", // ai 2026-06
 
-// include/slice.class.php, row 823
+// include/slice.class.php, row 838
 "Code - Views / Snippets" => "Mã - Khung hiển thị / Đoạn mã", // ai 2026-06
 
-// include/slice.class.php, row 824
+// include/slice.class.php, row 839
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "Hằng số", // ai 2026-06
 
-// include/slice.class.php, row 825
+// include/slice.class.php, row 840
 // include/transformation.class.php, row 784
 "Translations" => "Bản dịch", // ai 2026-06
 
-// include/slice.class.php, row 826
+// include/slice.class.php, row 841
 "Field definitions" => "Định nghĩa trường", // ai 2026-06
 
-// include/slice.class.php, row 1110
-// include/util.php, row 1004
+// include/slice.class.php, row 1125
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "Lỗi: Thiếu mật khẩu đọc", // ai 2026-06
 
-// include/slice.class.php, row 1451
+// include/slice.class.php, row 1471
 "Another site of this AA already answers to the address %1." => "Một trang web khác của AA này đã phản hồi tại địa chỉ %1.", // ai 2026-12
 
-// include/slice.class.php, row 1647
+// include/slice.class.php, row 1667
 "Spot ID" => "ID spot", // ai 2026-06
 
-// include/slice.class.php, row 1647
+// include/slice.class.php, row 1667
 "You can include this spot code in another spot by using {sitespot:%1}" => "Bạn có thể chèn mã spot này vào spot khác bằng {sitespot:%1}", // ai 2026-06
 
-// include/slice.class.php, row 1666
+// include/slice.class.php, row 1687
 "Spot name" => "Tên spot", // ai 2026-06
 
-// include/slice.class.php, row 1812
+// include/slice.class.php, row 1688
+"Do&nbsp;not&nbsp;print this&nbsp;code" => "Không&nbsp;in&nbsp;mã&nbsp;này", // ai 2026-12
+
+// include/slice.class.php, row 1688
+"Hides this text on the site. Inserting it by {sitespot:%1} still works." => "Ẩn nội dung này trên trang web. Vẫn có thể chèn nó bằng {sitespot:%1}.", // ai 2026-12
+
+// include/slice.class.php, row 1834
 "Jump inside AA control panel" => "Chuyển vào bảng điều khiển AA", // ai 2026-06
 
-// include/slice.class.php, row 1839
+// include/slice.class.php, row 1861
 "Polls for AA" => "Cuộc bình chọn cho AA", // ai 2026-06
 
-// include/slice.class.php, row 1962
+// include/slice.class.php, row 1984
 "Languages for translation" => "Ngôn ngữ để dịch", // ai 2026-06
 
-// include/slice.class.php, row 1962
+// include/slice.class.php, row 1984
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "chỉ định các mã ngôn ngữ mà bạn muốn dịch nội dung - chữ thường, hai chữ cái - như: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1963
+// include/slice.class.php, row 1985
 "Automatic field creation" => "Tự động tạo trường", // ai 2026-06
 
-// include/slice.class.php, row 1963
+// include/slice.class.php, row 1985
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Nếu được chọn, chuyên mục cho phép lưu giá trị vào trường text....*, ngay cả khi text....* tương ứng chưa được định nghĩa trong chuyên mục. Trường sẽ được tạo bằng trường text............ làm mẫu.", // ai 2026-06
 
-// include/slice.class.php, row 1964
+// include/slice.class.php, row 1986
 "Fields defined by another slice" => "Trường được định nghĩa bởi chuyên mục khác", // ai 2026-06
 
-// include/slice.class.php, row 1964
+// include/slice.class.php, row 1986
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Bạn có thể dùng một chuyên mục đặc biệt để định nghĩa các trường bổ sung. Tại đây bạn nhập ID chuyên mục định nghĩa các trường.<br>Có thể dùng cho chuyên mục dữ liệu lưu giá trị của các biểu mẫu do người dùng tạo.", // ai 2026-06
 
-// include/slice.class.php, row 1965
+// include/slice.class.php, row 1987
 "Store item history for N days" => "Lưu lịch sử bài viết trong N ngày", // ai 2026-06
 
-// include/slice.class.php, row 1965
+// include/slice.class.php, row 1987
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - không xóa nhật ký lịch sử (mặc định)<br>0 - không lưu lịch sử bài viết (cũng không lưu sự kiện ITEM_UPD/ITEM_NEW trong Nhật ký)<br><em>số</em> - số ngày sau đó lịch sử bài viết sẽ bị xóa", // ai 2026-06
 
-// include/slice.class.php, row 1966
+// include/slice.class.php, row 1988
 "No pending items" => "Không có bài viết chờ", // ai 2026-06
 
-// include/slice.class.php, row 1966
+// include/slice.class.php, row 1988
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - tắt hoàn toàn khu chờ trong chuyên mục này (trường publish_date hoạt động như trường bình thường)<br>{aa-expression} - nếu cho kết quả là 1, tắt kiểm tra bài chờ (cho khung hiển thị, chuyên mục, {ids...}) (dùng biểu thức {if:{qss:..}, {var:..}, {server:..} tại đây)", // ai 2026-06
 
-// include/slice.class.php, row 1967
+// include/slice.class.php, row 1989
 "No expired items" => "Không có bài viết hết hạn", // ai 2026-06
 
-// include/slice.class.php, row 1967
+// include/slice.class.php, row 1989
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - tắt hoàn toàn khu hết hạn trong chuyên mục này (trường expiry_date hoạt động như trường bình thường)<br>{aa-expression} - nếu cho kết quả là 1, tắt kiểm tra ngày hết hạn (cho khung hiển thị, chuyên mục, {ids...}) (dùng biểu thức {if:{qss:..}, {var:..}, {server:..} tại đây)", // ai 2026-06
 
-// include/slice.class.php, row 2032
+// include/slice.class.php, row 2054
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "URL thay thế là địa chỉ của cả một tên miền, ví dụ https://www.example.org - địa chỉ này thì không phải: %1", // ai 2026-12
 
-// include/slice.class.php, row 2052
+// include/slice.class.php, row 2074
 "Slice with translations" => "Chuyên mục chứa bản dịch", // ai 2026-06
 
-// include/slice.class.php, row 2052
+// include/slice.class.php, row 2074
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "chuyên mục dùng cho bản dịch {tr:text...} (chuyên mục chỉ cần có trường headline........ được đặt là 'Allow translation')", // ai 2026-06
 
-// include/slice.class.php, row 2053
+// include/slice.class.php, row 2075
 "Additional aliases" => "Bí danh bổ sung", // ai 2026-06
 
-// include/slice.class.php, row 2053
+// include/slice.class.php, row 2075
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Chọn sitemodule, nơi cần tìm các bí danh {_:...} bổ sung", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2076
 "sitemap.xml alias" => "bí danh sitemap.xml", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2076
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Tệp sitemap.xml sẽ được tạo từ tất cả các chuyên mục (theo thứ tự ở trên) có tồn tại bí danh được chỉ định (ví dụ _#SMAP_URL). Bí danh phải tạo ra url đầy đủ của bài viết trong mỗi chuyên mục. Với bài viết riêng tư/ẩn, bí danh phải tạo ra chuỗi rỗng để URL không bị hiển thị.", // ai 2026-06
 
-// include/slice.class.php, row 2055
+// include/slice.class.php, row 2077
 "Permission alias" => "Bí danh quyền", // ai 2026-06
 
-// include/slice.class.php, row 2055
+// include/slice.class.php, row 2077
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Bạn có thể định nghĩa bí danh sẽ được kiểm tra cho tất cả {xid} (=trang) được hiển thị. Nếu giá trị là từ \"Valid\" thì trang sẽ được hiển thị. Ngược lại, biểu mẫu đăng nhập (xem bên dưới) sẽ được hiển thị. Tất nhiên bạn không cần dùng tính năng này và có thể làm theo cách cũ - trực tiếp trong cây của sitemodule.", // ai 2026-06
 
-// include/slice.class.php, row 2056
+// include/slice.class.php, row 2078
 "HTML code for \"Login page\"" => "Mã HTML cho \"Trang đăng nhập\"", // ai 2026-06
 
-// include/slice.class.php, row 2057
+// include/slice.class.php, row 2079
 // src/Central/FindingText.php, row 434
 "User login databases" => "Cơ sở dữ liệu đăng nhập người dùng", // ai 2026-06
 
-// include/slice.class.php, row 2057
+// include/slice.class.php, row 2079
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "chuyên mục Quản lý người đọc đầu tiên được liệt kê trong Uses slices", // ai 2026-06
 
-// include/slice.class.php, row 2057
+// include/slice.class.php, row 2079
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "tất cả các chuyên mục Quản lý người đọc được liệt kê trong Uses slices", // ai 2026-06
 
-// include/slice.class.php, row 2057
+// include/slice.class.php, row 2079
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + tất cả các chuyên mục Quản lý người đọc trong AA (hành vi cũ)", // ai 2026-06
 
-// include/slice.class.php, row 2057
+// include/slice.class.php, row 2079
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Chuyên mục Quản lý người đọc đầu tiên là tùy chọn được khuyến nghị - chỉ những người từ chuyên mục này mới được phép đăng nhập vào các trang công khai. Nếu không được chọn, tùy chọn \"AA + tất cả các chuyên mục Quản lý người đọc\" sẽ được dùng.", // ai 2026-06
 
-// include/slice.class.php, row 2058
+// include/slice.class.php, row 2080
 "Google analytics tracking id" => "ID theo dõi Google Analytics", // ai 2026-06
 
-// include/slice.class.php, row 2058
+// include/slice.class.php, row 2080
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Nếu bạn dùng {generate:HEAD} và {generate:FOOT} trong mã sitemodule của mình, mã Google Analytics sẽ được tạo với ID theo dõi này. Mã được tạo có thể thay đổi trong tương lai khi Google thay đổi đoạn mã.<br>Để dùng thanh đồng ý của người dùng, thêm {eucookies} hoặc {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} vào trang web.", // ai 2026-06
 
-// include/slice.class.php, row 2059
+// include/slice.class.php, row 2081
 "Alternate URL" => "URL thay thế", // ai 2026-06
 
-// include/slice.class.php, row 2059
+// include/slice.class.php, row 2081
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Các tên miền khác mà trang web cũng hiển thị, ví dụ https://www.example.org. Mỗi trang chỉ có một địa chỉ thì tốt hơn cho SEO - xem “Chuyển hướng đến URL chính”.", // ai 2026-11
 
-// include/slice.class.php, row 2061
+// include/slice.class.php, row 2083
 "Redirect to the main URL" => "Chuyển hướng đến URL chính", // ai 2026-11
 
-// include/slice.class.php, row 2061
+// include/slice.class.php, row 2083
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Khi đánh dấu - lượt truy cập vào “URL thay thế” được chuyển hướng vĩnh viễn (301) đến cùng trang trên URL của trang web, để mỗi trang chỉ có một địa chỉ. URL của trang web phải được điền kèm https:// (hoặc http://) và phải là địa chỉ mà máy chủ web không chuyển hướng đi nơi khác - nếu không, việc chuyển hướng sẽ không có tác dụng hoặc bị lặp vòng. Trình duyệt ghi nhớ mã 301, nên bỏ đánh dấu không hủy được nó đối với khách truy cập đã nhận. Việc gửi biểu mẫu (POST) không bị chuyển hướng; dạng www. của URL trang web do máy chủ web xử lý.", // ai 2026-11
 
-// include/slice.class.php, row 2062
+// include/slice.class.php, row 2084
 "Languages on website" => "Ngôn ngữ trên trang web", // ai 2026-06
 
-// include/slice.class.php, row 2062
+// include/slice.class.php, row 2084
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Liệt kê tất cả ngôn ngữ mà bạn muốn dùng sitemodule - en, es, cz, ..<br>Vui lòng <b>thực hiện</b>, ngay cả khi bạn chỉ dùng 1 ngôn ngữ. <br>Điều này khá cần thiết nếu bạn muốn gọi sitemodule theo cách mới hơn từ Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2085
 "Allowed {xflag} values" => "Giá trị {xflag} được phép", // ai 2026-11
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2085
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Biểu thức chính quy mà phần {xflag} của URL phải khớp toàn bộ (không cần ^ hay \$), nếu không trang sẽ trả về 404. {xflag} là các ký tự ngay sau ngôn ngữ và số trang tùy chọn {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Nó không bao giờ chứa chữ số hay “-” - các ký tự đó kết thúc nó.<br>Các trang không có {xflag} cũng phải khớp - hãy kết thúc mẫu bằng ? hoặc thêm một lựa chọn rỗng.<br><b>Để trống</b> - mọi giá trị không chứa “=”.<br><b>^\$</b> - không dùng {xflag}, chỉ các trang không có nó.<br>Ví dụ:<br>[a-z]? - một chữ cái, hoặc không gì<br>[tp]? - “t” hoặc “p”, hoặc không gì<br>(print|pdf)? - một trong các từ liệt kê, hoặc không gì", // ai 2026-11
 
-// include/slice.class.php, row 2064
+// include/slice.class.php, row 2086
 "Allowed {xcat} values" => "Giá trị {xcat} được phép", // ai 2026-11
 
-// include/slice.class.php, row 2064
+// include/slice.class.php, row 2086
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Biểu thức chính quy mà phần {xcat} của URL phải khớp toàn bộ (không cần ^ hay \$), nếu không trang sẽ trả về 404. {xcat} là toàn bộ phần sau dấu “-” đầu tiên trong thư mục đầu tiên: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Nó có thể chứa bất cứ gì trừ “/”.<br>Các trang không có {xcat} cũng phải khớp - hãy kết thúc mẫu bằng ? hoặc thêm một lựa chọn rỗng.<br><b>Để trống</b> - mọi giá trị không chứa “=”.<br><b>^\$</b> - không dùng {xcat}, chỉ các trang không có nó.<br>Ví dụ:<br>[a-z0-9-]* - chữ thường, chữ số và dấu gạch ngang, hoặc không gì<br>([0-9]+)? - một số, hoặc không gì<br>(bioplyn|kompost)? - một trong các từ liệt kê, hoặc không gì", // ai 2026-11
 
-// include/slice.class.php, row 2065
+// include/slice.class.php, row 2087
 "Check the page path" => "Kiểm tra đường dẫn trang", // ai 2026-11
 
-// include/slice.class.php, row 2065
+// include/slice.class.php, row 2087
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Trả về 404 khi bất kỳ phần nào của đường dẫn ({xseo1}, {xseo2}, ...) không phải là bài viết đã công bố, để /cz/nonsense/about-us không hiển thị trang about-us. Trang cũng trả về 404 khi “Không tìm thấy trang” được đặt là “Không xử lý”.", // ai 2026-11
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2088
 "Page not Found (404)" => "Không tìm thấy trang (404)", // ai 2026-06
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2088
 "Do not care" => "Không xử lý", // ai 2026-06
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2088
 "Send standard 404 page, when {xid} is empty" => "Gửi trang 404 chuẩn khi {xid} trống", // ai 2026-06
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2088
 "Send code below" => "Gửi mã bên dưới", // ai 2026-06
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2088
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Khi chọn tùy chọn đầu tiên \"Không xử lý\" (hành vi cũ), bạn phải tự kiểm tra {xid} chưa được điền trong sitemodule của mình", // ai 2026-06
 
-// include/slice.class.php, row 2067
+// include/slice.class.php, row 2089
 "HTML code for \"Page not Found\" (404)" => "Mã HTML cho \"Không tìm thấy trang\" (404)", // ai 2026-06
 
-// include/slice.class.php, row 2069
+// include/slice.class.php, row 2091
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Có - các khung hiển thị của mọi chuyên mục mà trang web này dùng chỉ hoạt động bên trong các trang và mẫu khác ({view:...}, {view.php?...}); địa chỉ riêng của chúng (view.php?vid=..., jsview.php?vid=...) không hiển thị gì và trả về 404. Trước hết hãy kiểm tra rằng không trang nào tải khung hiển thị qua địa chỉ của nó (AJAX, tải trễ, nhúng vào trang .shtml) và không có kênh RSS hay kênh khác nào là khung hiển thị. Lời gọi bị từ chối được liệt kê trong Kiểm tra trạng thái.", // ai 2026-11
 
-// include/slice.class.php, row 2071
+// include/slice.class.php, row 2093
 "Publish in the app store" => "Đăng lên kho ứng dụng", // ai 2026-10
 
-// include/slice.class.php, row 2071
+// include/slice.class.php, row 2093
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Khi đó, bất kỳ AA nào cũng có thể cài đặt trang web này cùng các chuyên mục và Cảnh báo mà nó dùng - mẫu, trường và khung hiển thị của chúng, không bao giờ kèm bài viết. Nhóm hằng số của các chuyên mục khác cũng phải thuộc về một trang web đã đăng.", // ai 2026-10
 
-// include/slice.class.php, row 2072
+// include/slice.class.php, row 2094
 "App description" => "Mô tả ứng dụng", // ai 2026-10
 
-// include/slice.class.php, row 2072
+// include/slice.class.php, row 2094
 "What the app does, for the list of the app store." => "Ứng dụng làm gì, cho danh sách của kho ứng dụng.", // ai 2026-10
 
-// include/slice.class.php, row 2073
+// include/slice.class.php, row 2095
 "App version" => "Phiên bản ứng dụng", // ai 2026-10
 
-// include/slice.class.php, row 2073
+// include/slice.class.php, row 2095
 "Like 1.2.0." => "Ví dụ: 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 2075
+// include/slice.class.php, row 2097
 "Published modules" => "Mô-đun đã công bố", // ai 2026-10
 
-// include/slice.class.php, row 2084
+// include/slice.class.php, row 2106
 "Page address (URL)" => "Địa chỉ trang (URL)", // ai 2026-11
 
-// include/slice.class.php, row 2085
+// include/slice.class.php, row 2107
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} là một số, {xflag} là các chữ cái sau nó, {xcat} là toàn bộ phần sau dấu “-” đầu tiên - cả ba đều tùy chọn. Có thể bỏ {xlang} khi đã thiết lập “Ngôn ngữ trên trang web”.<br>Ví dụ /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 2111
+// include/slice.class.php, row 2133
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Phiên bản ứng dụng gồm tối đa 32 chữ cái, chữ số và . + - (ví dụ 1.2.0), phần mô tả tối đa %1 ký tự.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8152,7 +8172,7 @@ return [
 "Internal error when changing user role." => "Lỗi nội bộ khi thay đổi vai trò người dùng.", // ai 2026-06
 
 // include/statestore.php, row 581
-"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "",
+"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "Thông tin bí mật chưa được lưu: config.php của máy chủ không có AA_SECRET. Hãy liên hệ quản trị viên máy chủ.", // ai 2026-12
 
 // include/statestore.php, row 1282
 "Owner ID" => "ID chủ sở hữu", // ai 2026-06
@@ -8163,123 +8183,126 @@ return [
 // include/statestore.php, row 1673
 "Manage components" => "Quản lý thành phần", // ai 2026-06
 
-// include/stringexpand.php, row 98
+// include/stringexpand.php, row 101
 "Alias will be called as {_:&lt;Alias_name&gt;[:&lt;Possible parameters - colon separated&gt;]}" => "Bí danh sẽ được gọi như {_:&lt;Alias_name&gt;[:&lt;Possible parameters - colon separated&gt;]}", // ai 2026-06
 
-// include/stringexpand.php, row 99
+// include/stringexpand.php, row 102
 "Code printed by the alias. Alias could have parameters and you can use it by _#P1, _#P2, ... variables" => "Mã được bí danh in ra. Bí danh có thể có tham số và bạn dùng chúng qua các biến _#P1, _#P2, ...", // ai 2026-06
 
-// include/stringexpand.php, row 101
+// include/stringexpand.php, row 104
 "Usage example" => "Ví dụ sử dụng", // ai 2026-06
 
-// include/stringexpand.php, row 942
+// include/stringexpand.php, row 958
 "Jabber Online Status Indicator" => "Chỉ báo trạng thái trực tuyến Jabber", // ai 2026-06
 
-// include/stringexpand.php, row 5642
+// include/stringexpand.php, row 5771
 "save changes" => "lưu thay đổi", // ai 2026-06
 
-// include/stringexpand.php, row 5861
+// include/stringexpand.php, row 5771
+"Changes saved" => "Đã lưu thay đổi", // ai 2026-12
+
+// include/stringexpand.php, row 5993
 "No item ID" => "Không có ID bài viết", // ai 2026-06
 
-// include/stringexpand.php, row 5868
+// include/stringexpand.php, row 6000
 "No transformations" => "Không có phép biến đổi", // ai 2026-06
 
-// include/stringexpand.php, row 5882
+// include/stringexpand.php, row 6014
 "No slice for item" => "Không có chuyên mục cho bài viết", // ai 2026-06
 
-// include/stringexpand.php, row 5883
+// include/stringexpand.php, row 6015
 "No current slice(s)" => "Không có chuyên mục hiện tại", // ai 2026-06
 
-// include/stringexpand.php, row 5884
+// include/stringexpand.php, row 6016
 "Item slice is not in list of allowed slices" => "Chuyên mục của bài viết không nằm trong danh sách chuyên mục được phép", // ai 2026-06
 
-// include/stringexpand.php, row 5889
+// include/stringexpand.php, row 6021
 "No permit_anonymous_edit permission for the slice" => "Chuyên mục không có quyền permit_anonymous_edit", // ai 2026-06
 
-// include/stringexpand.php, row 6284
+// include/stringexpand.php, row 6416
 "No dictionaries specified for {dictionary}" => "Không có từ điển nào được chỉ định cho {dictionary}", // ai 2026-06
 
-// include/stringexpand.php, row 6414
+// include/stringexpand.php, row 6546
 "No module for dictionary slice" => "Không có mô-đun cho chuyên mục từ điển", // ai 2026-06
 
-// include/stringexpand.php, row 8382
+// include/stringexpand.php, row 8518
 "version" => "phiên bản", // ai 2026-06
 
-// include/stringexpand.php, row 8575
+// include/stringexpand.php, row 8720
 "show" => "hiển thị", // ai 2026-06
 
-// include/stringexpand.php, row 8576
+// include/stringexpand.php, row 8721
 "hide" => "ẩn", // ai 2026-06
 
-// include/stringexpand.php, row 8577
+// include/stringexpand.php, row 8722
 "loading" => "đang tải", // ai 2026-06
 
-// include/stringexpand.php, row 9776
+// include/stringexpand.php, row 9975
 "E-mail confirmed." => "Đã xác nhận e-mail.", // ai 2026-06
 
-// include/stringexpand.php, row 9786
+// include/stringexpand.php, row 9985
 "E-mail unsubscribed" => "Đã hủy đăng ký e-mail", // ai 2026-06
 
-// include/stringexpand.php, row 10537
+// include/stringexpand.php, row 10753
 "Forgot your password? Fill in your email." => "Quên mật khẩu? Hãy điền e-mail của bạn.", // ai 2026-06
 
-// include/stringexpand.php, row 10539
+// include/stringexpand.php, row 10755
 // src/Central/FindingText.php, row 457
 "e-mail" => "e-mail", // ai 2026-10
 
-// include/stringexpand.php, row 10557, 10561
+// include/stringexpand.php, row 10773, 10777
 "Unable to find user - please check if it has been misspelled." => "Không thể tìm thấy người dùng - vui lòng kiểm tra xem có viết sai chính tả không.", // ai 2026-06
 
-// include/stringexpand.php, row 10575
+// include/stringexpand.php, row 10791
 "Password link" => "Liên kết mật khẩu", // ai 2026-06
 
-// include/stringexpand.php, row 10576
+// include/stringexpand.php, row 10792
 "Password change url parameter" => "Tham số url thay đổi mật khẩu", // ai 2026-06
 
-// include/stringexpand.php, row 10588
+// include/stringexpand.php, row 10804
 "Password change" => "Thay đổi mật khẩu", // ai 2026-06
 
-// include/stringexpand.php, row 10589
+// include/stringexpand.php, row 10805
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "Để thay đổi mật khẩu, vui lòng truy cập địa chỉ sau:<br>%1<br>Việc thay đổi có thể thực hiện trong hai giờ - sau đó khóa sẽ hết hạn và bạn cần yêu cầu khóa mới.", // ai 2026-06
 
-// include/stringexpand.php, row 10598
+// include/stringexpand.php, row 10814
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "E-mail kèm khóa để thay đổi mật khẩu vừa được gửi đến địa chỉ e-mail: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10609, 10638
+// include/stringexpand.php, row 10825, 10854
 "Bad or expired key." => "Khóa sai hoặc đã hết hạn.", // ai 2026-06
 
-// include/stringexpand.php, row 10614
+// include/stringexpand.php, row 10830
 "Fill in the new password" => "Điền mật khẩu mới", // ai 2026-06
 
-// include/stringexpand.php, row 10616
+// include/stringexpand.php, row 10832
 "New password" => "Mật khẩu mới", // ai 2026-06
 
-// include/stringexpand.php, row 10617
+// include/stringexpand.php, row 10833
 "Retype New Password" => "Nhập lại mật khẩu mới", // ai 2026-06
 
-// include/stringexpand.php, row 10641
+// include/stringexpand.php, row 10857
 "Passwords do not match - please try again." => "Mật khẩu không khớp - vui lòng thử lại.", // ai 2026-06
 
-// include/stringexpand.php, row 10644
+// include/stringexpand.php, row 10860
 "The password must be at least 6 characters long." => "Mật khẩu phải dài ít nhất 6 ký tự.", // ai 2026-06
 
-// include/stringexpand.php, row 10650
+// include/stringexpand.php, row 10866
 "Password changed." => "Đã thay đổi mật khẩu.", // ai 2026-06
 
-// include/stringexpand.php, row 10652
+// include/stringexpand.php, row 10868
 "An error occurred during password change - please contact: %1." => "Đã xảy ra lỗi khi thay đổi mật khẩu - vui lòng liên hệ: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11836, 11859
+// include/stringexpand.php, row 12085, 12108
 "Are you sure you want to permanently DELETE this record?" => "Bạn có chắc chắn muốn XÓA vĩnh viễn bản ghi này không?", // ai 2026-06
 
-// include/stringexpand.php, row 11842, 11845, 11865, 11868
+// include/stringexpand.php, row 12091, 12094, 12114, 12117
 // src/Widget/RimWidget.php, row 270
 "edit" => "sửa", // ai 2026-06
 
-// include/stringexpand.php, row 11848, 11871
+// include/stringexpand.php, row 12097, 12120
 "back" => "quay lại", // ai 2026-06
 
-// include/stringexpand.php, row 11851, 11874
+// include/stringexpand.php, row 12100, 12123
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "kéo tệp vào đây hoặc nhấp để tải lên", // ai 2026-06
 
@@ -8353,7 +8376,7 @@ return [
 "Search and Replace" => "Tìm và thay thế", // ai 2026-06
 
 // include/transformation.class.php, row 824
-"Search the content of text and replaces it with another text. No other transformations/unaliasing are applied - just basic search and replace." => "Tìm trong nội dung văn bản và thay thế bằng văn bản khác. Không áp dụng các phép biến đổi/giải bí danh nào khác - chỉ tìm và thay thế cơ bản.", // ai 2026-06
+"Replaces every occurrence of the text (case-sensitive) in each value separately, multivalues included; AA expressions are not evaluated. A value replaced by nothing stays as an empty value - to remove values use Translate: \"<value>:AA_NULL\" removes that value, \":AA_NULL\" the empty ones." => "Thay thế mọi lần xuất hiện của đoạn văn bản (phân biệt chữ hoa/thường) trong từng giá trị riêng biệt, kể cả các giá trị của trường nhiều giá trị; biểu thức AA không được tính. Giá trị bị thay bằng chuỗi rỗng vẫn còn là một giá trị rỗng - để xóa giá trị, hãy dùng “Dịch”: “<value>:AA_NULL” xóa giá trị đó, “:AA_NULL” xóa các giá trị rỗng.", // ai 2026-12
 
 // include/transformation.class.php, row 835, 908
 "No searchstring specified." => "Chưa chỉ định chuỗi tìm kiếm.", // ai 2026-06
@@ -8400,10 +8423,10 @@ return [
 // include/um_util.php, row 358
 "Can't change user" => "Không thể thay đổi người dùng", // ai 2026-06
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "Thông báo tin tức Toolkit", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "Đăng nhập lại", // ai 2026-06
 
 // include/validate.php, row 54
@@ -8565,79 +8588,79 @@ return [
 // include/widget.class.php, row 482
 "Not filled (%1)" => "Chưa điền (%1)", // ai 2026-06
 
-// misc/datovka/datovka.php, row 154
+// misc/datovka/datovka.php, row 160
 "Datovka ID" => "ID Datovka", // ai 2026-06
 
-// misc/datovka/datovka.php, row 155
+// misc/datovka/datovka.php, row 161
 "Return URL" => "URL trả về", // ai 2026-06
 
-// misc/datovka/datovka.php, row 157
+// misc/datovka/datovka.php, row 163
 "Configuration" => "Cấu hình", // ai 2026-06
 
-// misc/datovka/datovka.php, row 157
+// misc/datovka/datovka.php, row 163
 "standard|test" => "",
 
-// misc/datovka/datovka.php, row 159
+// misc/datovka/datovka.php, row 165
 "State text" => "Văn bản trạng thái", // ai 2026-06
 
-// misc/datovka/datovka.php, row 160
+// misc/datovka/datovka.php, row 166
 "State time" => "Thời gian trạng thái", // ai 2026-06
 
-// misc/datovka/datovka.php, row 161
+// misc/datovka/datovka.php, row 167
 "Related to" => "Liên quan đến", // ai 2026-06
 
-// misc/datovka/datovka.php, row 163
+// misc/datovka/datovka.php, row 169
 "Recipient ID" => "ID người nhận", // ai 2026-06
 
-// misc/datovka/datovka.php, row 164
+// misc/datovka/datovka.php, row 170
 "Annotation" => "Chú thích", // ai 2026-06
 
-// misc/datovka/datovka.php, row 165
+// misc/datovka/datovka.php, row 171
 "To hands" => "Kính gửi", // ai 2026-06
 
-// misc/datovka/datovka.php, row 166
+// misc/datovka/datovka.php, row 172
 "Recipient reference number" => "Số tham chiếu của người nhận", // ai 2026-06
 
-// misc/datovka/datovka.php, row 167
+// misc/datovka/datovka.php, row 173
 "Recipient identifier" => "Định danh người nhận", // ai 2026-06
 
-// misc/datovka/datovka.php, row 168
+// misc/datovka/datovka.php, row 174
 "Recipient org unit" => "Đơn vị tổ chức của người nhận", // ai 2026-06
 
-// misc/datovka/datovka.php, row 169
+// misc/datovka/datovka.php, row 175
 "Recipient org unit number" => "Số đơn vị tổ chức của người nhận", // ai 2026-06
 
-// misc/datovka/datovka.php, row 170
+// misc/datovka/datovka.php, row 176
 "Sender reference number" => "Số tham chiếu của người gửi", // ai 2026-06
 
-// misc/datovka/datovka.php, row 171
+// misc/datovka/datovka.php, row 177
 "Sender identifier" => "Định danh người gửi", // ai 2026-06
 
-// misc/datovka/datovka.php, row 172
+// misc/datovka/datovka.php, row 178
 "Sender org unit" => "Đơn vị tổ chức của người gửi", // ai 2026-06
 
-// misc/datovka/datovka.php, row 173
+// misc/datovka/datovka.php, row 179
 "Sender org unit number" => "Số đơn vị tổ chức của người gửi", // ai 2026-06
 
-// misc/datovka/datovka.php, row 174
+// misc/datovka/datovka.php, row 180
 "Legal title law" => "Căn cứ pháp lý - luật", // ai 2026-06
 
-// misc/datovka/datovka.php, row 175
+// misc/datovka/datovka.php, row 181
 "Legal title year" => "Căn cứ pháp lý - năm", // ai 2026-06
 
-// misc/datovka/datovka.php, row 176
+// misc/datovka/datovka.php, row 182
 "Legal title section" => "Căn cứ pháp lý - điều", // ai 2026-06
 
-// misc/datovka/datovka.php, row 177
+// misc/datovka/datovka.php, row 183
 "Legal title paragraph" => "Căn cứ pháp lý - khoản", // ai 2026-06
 
-// misc/datovka/datovka.php, row 178
+// misc/datovka/datovka.php, row 184
 "Legal title point" => "Căn cứ pháp lý - điểm", // ai 2026-06
 
-// misc/datovka/datovka.php, row 179
+// misc/datovka/datovka.php, row 185
 "Personal delivery" => "Giao tận tay", // ai 2026-06
 
-// misc/datovka/datovka.php, row 180
+// misc/datovka/datovka.php, row 186
 "Allow substitute delivery" => "Cho phép giao thay thế", // ai 2026-06
 
 // misc/msconvert/index.php, row 36
@@ -8761,16 +8784,16 @@ return [
 // src/AA_Plannedtask.php, row 269
 "failed" => "thất bại", // ai 2026-10
 
-// src/AA_Plannedtask.php, row 391
+// src/AA_Plannedtask.php, row 398
 "The task was not saved - a task run on an event may not call {import}: the items it imports would run the task again." => "Tác vụ chưa được lưu - tác vụ chạy theo sự kiện không được gọi {import}: các bài viết mà nó nhập sẽ chạy lại tác vụ.", // ai 2026-10
 
-// src/AA_Plannedtask.php, row 394
+// src/AA_Plannedtask.php, row 401
 "The task was not saved - only a user who manages the feeding of the slice may save a task with {import}." => "Tác vụ chưa được lưu - chỉ người dùng quản lý việc nạp của chuyên mục mới được lưu tác vụ có {import}.", // ai 2026-10
 
-// src/AA_Plannedtask.php, row 458
+// src/AA_Plannedtask.php, row 469
 "not scheduled, yet" => "chưa được lên lịch", // ai 2026-06
 
-// src/AA_Plannedtask.php, row 462
+// src/AA_Plannedtask.php, row 473
 "next run" => "lần chạy kế tiếp", // ai 2026-06
 
 // src/Api/Controller/FilesController.php, row 57, 78
@@ -8806,23 +8829,54 @@ return [
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "Chỉ biên tập viên của chuyên mục mới được duyệt các tệp của nó", // ai 2026-10
 
-// src/Audio/Chapters.php, row 77
+// src/Audio/Chapters.php, row 116
 "Audio player" => "Trình phát âm thanh", // ai 2026-12
 
-// src/Audio/Chapters.php, row 78
+// src/Audio/Chapters.php, row 117
 "Play" => "Phát", // ai 2026-12
 
-// src/Audio/Chapters.php, row 79
+// src/Audio/Chapters.php, row 118
 "Pause" => "Tạm dừng", // ai 2026-12
 
-// src/Audio/Chapters.php, row 80
+// src/Audio/Chapters.php, row 119
 "Skip" => "Bỏ qua", // ai 2026-12
 
-// src/Audio/Chapters.php, row 81
+// src/Audio/Chapters.php, row 120
 "Playback speed" => "Tốc độ phát", // ai 2026-12
 
-// src/Audio/Chapters.php, row 82
+// src/Audio/Chapters.php, row 121
 "Position" => "Vị trí", // ai 2026-12
+
+// src/Audio/Chapters.php, row 123
+"Back %1 seconds" => "Lùi %1 giây", // ai 2026-12
+
+// src/Audio/Chapters.php, row 124
+"Forward %1 seconds" => "Tiến %1 giây", // ai 2026-12
+
+// src/Audio/Chapters.php, row 125
+"Play again" => "Phát lại", // ai 2026-12
+
+// src/Audio/Chapters.php, row 126
+// src/Widget/RichtextMarkup.php, row 88
+"Loading..." => "Đang tải...", // ai 2026-10
+
+// src/Audio/Chapters.php, row 127
+"The audio could not be loaded" => "Không thể tải âm thanh", // ai 2026-12
+
+// src/Audio/Chapters.php, row 129
+"Now playing" => "Đang phát", // ai 2026-12
+
+// src/Audio/Chapters.php, row 131
+"%1 of %2" => "%1 trên %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 132
+"Paused" => "Đã tạm dừng", // ai 2026-12
+
+// src/Audio/Chapters.php, row 134
+"Part %1 of %2" => "Phần %1 trên %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 135
+"Parts: %1" => "Số phần: %1", // ai 2026-12
 
 // src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "PHP này không có AES-GCM (sodium) - không thể lưu token đăng nhập ở dạng mã hóa", // ai 2026-10
@@ -9982,76 +10036,76 @@ return [
 "item %1" => "bài viết %1", // ai 2026-10
 
 // src/Credential/KeyPage.php, row 67
-"The key of %1 is removed" => "",
+"The key of %1 is removed" => "Đã xóa khóa của dịch vụ %1", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 86
-"Enter all its keys together" => "",
+"Enter all its keys together" => "Hãy nhập tất cả các khóa của dịch vụ cùng lúc", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 87
-"The date of expiry is not YYYY-MM-DD" => "",
+"The date of expiry is not YYYY-MM-DD" => "Ngày hết hạn không theo định dạng YYYY-MM-DD", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 91
-"The key of %1 is stored" => "",
+"The key of %1 is stored" => "Đã lưu khóa của dịch vụ %1", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 128
-"The stored key can not be read - enter it again" => "",
+"The stored key can not be read - enter it again" => "Không đọc được khóa đã lưu - hãy nhập lại", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 134
-"Not set here - the key of the website %1 can not be read, so the service fails" => "",
+"Not set here - the key of the website %1 can not be read, so the service fails" => "Chưa đặt tại đây - không đọc được khóa của trang web %1 nên dịch vụ sẽ lỗi", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 135
-"Not set here - the key of the website %1 is used" => "",
+"Not set here - the key of the website %1 is used" => "Chưa đặt tại đây - dùng khóa của trang web %1", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 136
-"Not set here - the key of the server is used" => "",
+"Not set here - the key of the server is used" => "Chưa đặt tại đây - dùng khóa của máy chủ", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 137
-"Not set" => "",
+"Not set" => "Chưa đặt", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 141
-"Set here" => "",
+"Set here" => "Đã đặt tại đây", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 141
-"Set here: %1" => "",
+"Set here: %1" => "Đã đặt tại đây: %1", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 142
-"changed %1 by %2" => "",
+"changed %1 by %2" => "%2 thay đổi lúc %1", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 143
-"expires %1" => "",
+"expires %1" => "hết hạn ngày %1", // ai 2026-12
 
 // src/Credential/Record.php, row 177
-"Keys of services are set on their own page, not in this form" => "",
+"Keys of services are set on their own page, not in this form" => "Khóa dịch vụ được thiết lập trên trang riêng, không phải trong biểu mẫu này", // ai 2026-12
 
 // src/Credential/Store.php, row 210
-"Set AA_SECRET in config.php first" => "",
+"Set AA_SECRET in config.php first" => "Hãy đặt AA_SECRET trong config.php trước", // ai 2026-12
 
 // src/Credential/Store.php, row 215
-"A key is text" => "",
+"A key is text" => "Khóa phải là văn bản", // ai 2026-12
 
 // src/Credential/Store.php, row 221
-"A key is at most %1 bytes long" => "",
+"A key is at most %1 bytes long" => "Khóa dài tối đa %1 byte", // ai 2026-12
 
 // src/Credential/Store.php, row 224
-"A key is one line of text - only a JSON key may span more lines" => "",
+"A key is one line of text - only a JSON key may span more lines" => "Khóa là một dòng văn bản - chỉ khóa JSON mới được trải trên nhiều dòng", // ai 2026-12
 
 // src/Credential/Store.php, row 229
-"No key is given" => "",
+"No key is given" => "Chưa nhập khóa nào", // ai 2026-12
 
 // src/Credential/Store.php, row 258
-"No key of this service is set here" => "",
+"No key of this service is set here" => "Chưa đặt khóa nào của dịch vụ này tại đây", // ai 2026-12
 
 // src/Credential/Store.php, row 296
-"The keys of the server are set in its config.php" => "",
+"The keys of the server are set in its config.php" => "Khóa của máy chủ được đặt trong config.php của máy chủ", // ai 2026-12
 
 // src/Credential/Store.php, row 297
-"The keys can not be set at this level here" => "",
+"The keys can not be set at this level here" => "Không thể đặt khóa ở cấp này tại đây", // ai 2026-12
 
 // src/Credential/Store.php, row 298
-"You may not change the keys here" => "",
+"You may not change the keys here" => "Bạn không được thay đổi khóa tại đây", // ai 2026-12
 
 // src/Credential/Store.php, row 299
-"No service is named" => "",
+"No service is named" => "Chưa nêu dịch vụ nào", // ai 2026-12
 
 // src/Credential/Store.php, row 320
 "damaged (a line break or NUL in %1)" => "bị hỏng (dấu xuống dòng hoặc NUL trong %1)", // ai 2026-10
@@ -10192,13 +10246,13 @@ return [
 // src/IO/Grabber/ObjectForm.php, row 69
 "Grabs data POSTed by AA form" => "Lấy dữ liệu gửi (POST) từ biểu mẫu AA", // ai 2026-06
 
-// src/IO/Grabber/Form.php, row 193
+// src/IO/Grabber/Form.php, row 202
 "No slice found: %1" => "Không tìm thấy chuyên mục: %1", // ai 2026-06
 
-// src/IO/Grabber/Form.php, row 196
+// src/IO/Grabber/Form.php, row 205
 "No file, img_upload, or img_src field type found in slice %1" => "Không tìm thấy trường kiểu file, img_upload hay img_src trong chuyên mục %1", // ai 2026-06
 
-// src/IO/Grabber/Form.php, row 229
+// src/IO/Grabber/Form.php, row 238
 "no POST nor FILES sent" => "không có POST cũng như FILES được gửi", // ai 2026-06
 
 // src/IO/Grabber/Ical.php, row 43
@@ -13406,6 +13460,39 @@ return [
 // src/Manageraction/Central_OptimizeRun.php, row 16
 "Optimize - run a test or repair..." => "Tối ưu hóa - chạy kiểm tra hoặc sửa chữa...", // ai 2026-11
 
+// src/Manageraction/History_Purge.php, row 27
+"Delete the stored history" => "Xóa lịch sử đã lưu", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 35
+"The history can be deleted only when the slice stores none (Store item history for N days = 0)." => "Chỉ có thể xóa lịch sử khi chuyên mục không lưu lịch sử (Lưu lịch sử bài viết trong N ngày = 0).", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 77
+"The history of this slice is kept %1 days, the older one is deleted every night." => "Lịch sử của chuyên mục này được giữ %1 ngày, phần cũ hơn bị xóa mỗi đêm.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 84
+"This slice stores no history of its items." => "Chuyên mục này không lưu lịch sử bài viết.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 88
+"This slice stores no history of its items, but changes stored before are still in the database." => "Chuyên mục này không lưu lịch sử bài viết, nhưng các thay đổi lưu từ trước vẫn còn trong cơ sở dữ liệu.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 89
+"This slice stores no history of its items, but about %1 changes stored before are still in the database." => "Chuyên mục này không lưu lịch sử bài viết, nhưng khoảng %1 thay đổi lưu từ trước vẫn còn trong cơ sở dữ liệu.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 90
+"This slice stores no history of its items, but %1 changes stored before are still in the database." => "Chuyên mục này không lưu lịch sử bài viết, nhưng %1 thay đổi lưu từ trước vẫn còn trong cơ sở dữ liệu.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 93
+"They are not listed here, as nobody knows how many they are." => "Chúng không được liệt kê ở đây vì không rõ số lượng.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 93
+"They are too many to be listed here." => "Chúng quá nhiều để liệt kê ở đây.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 96
+"They are being deleted now - a big history takes hours." => "Chúng đang được xóa - lịch sử lớn có thể mất nhiều giờ.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 102
+"Delete the whole stored history of the items of this slice? It cannot be taken back." => "Xóa toàn bộ lịch sử đã lưu của các bài viết trong chuyên mục này? Không thể hoàn tác.", // ai 2026-12
+
 // src/Manageraction/Import_Delete.php, row 19
 // src/Manageraction/Object_Delete.php, row 19
 // src/Manageraction/Table_Row_Delete.php, row 16
@@ -14248,82 +14335,82 @@ return [
 "No installation file reads cookies directly" => "Không có tệp nào của bản cài đặt đọc cookie trực tiếp", // ai 2026-10
 
 // src/Optimize/CheckCredentials.php, row 34
-"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "",
+"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "Kiểm tra xem các khóa dịch vụ lưu trong cơ sở dữ liệu có mở được bằng AA_SECRET trong config.php hay không và cho biết khóa nào sắp hết hạn.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 100
-"Sealed %1 keys of services of the former AA_SECRET with the current one." => "",
+"Sealed %1 keys of services of the former AA_SECRET with the current one." => "Đã niêm phong lại bằng AA_SECRET hiện tại %1 khóa dịch vụ của AA_SECRET trước đây.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 100
-"Removed %1 keys of services stored under a former id of their module." => "",
+"Removed %1 keys of services stored under a former id of their module." => "Đã xóa %1 khóa dịch vụ lưu dưới id cũ của mô-đun.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 100
-"%1 stay till the keys of their module are entered again." => "",
+"%1 stay till the keys of their module are entered again." => "%1 khóa được giữ lại cho đến khi khóa của mô-đun tương ứng được nhập lại.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 115
-"AA_SECRET_OLD is shorter than %1 bytes, so it is ignored" => "",
+"AA_SECRET_OLD is shorter than %1 bytes, so it is ignored" => "AA_SECRET_OLD ngắn hơn %1 byte nên bị bỏ qua", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 115
-"AA_SECRET_OLD has to be the whole former AA_SECRET. Remove it from config.php when no key needs it." => "",
+"AA_SECRET_OLD has to be the whole former AA_SECRET. Remove it from config.php when no key needs it." => "AA_SECRET_OLD phải là toàn bộ AA_SECRET trước đây. Hãy xóa nó khỏi config.php khi không còn khóa nào cần đến.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 118
-"No key of a service needs AA_SECRET_OLD any more" => "",
+"No key of a service needs AA_SECRET_OLD any more" => "Không còn khóa dịch vụ nào cần AA_SECRET_OLD", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 118
-"Remove AA_SECRET_OLD from config.php." => "",
+"Remove AA_SECRET_OLD from config.php." => "Hãy xóa AA_SECRET_OLD khỏi config.php.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 121
-"%1 keys of services are stored in the database, all of them open" => "",
+"%1 keys of services are stored in the database, all of them open" => "Có %1 khóa dịch vụ lưu trong cơ sở dữ liệu, tất cả đều mở được", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 122
-"No key of a service is stored in the database" => "",
+"No key of a service is stored in the database" => "Không có khóa dịch vụ nào lưu trong cơ sở dữ liệu", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 134
-"Enter the keys again on the page Keys of services of the module." => "",
+"Enter the keys again on the page Keys of services of the module." => "Hãy nhập lại các khóa trên trang “Khóa dịch vụ” của mô-đun.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 136
-"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "",
+"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "Có %1 khóa dịch vụ lưu trong cơ sở dữ liệu, nhưng config.php không có AA_SECRET để mở chúng", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 136
-"Put the AA_SECRET the keys were stored with back into config.php." => "",
+"Put the AA_SECRET the keys were stored with back into config.php." => "Hãy đặt lại vào config.php AA_SECRET đã dùng khi lưu các khóa.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 136
-"With a new AA_SECRET:" => "",
+"With a new AA_SECRET:" => "Với AA_SECRET mới:", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 141
-"%1 keys of services lie under a former id of their module" => "",
+"%1 keys of services lie under a former id of their module" => "%1 khóa dịch vụ nằm dưới id cũ của mô-đun", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 141
-"The module got another id, so its service fails." => "",
+"The module got another id, so its service fails." => "Mô-đun đã nhận id khác nên dịch vụ của nó bị lỗi.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 141
-"Then Repair removes the old records." => "",
+"Then Repair removes the old records." => "Sau đó “Sửa chữa” sẽ xóa các bản ghi cũ.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 145
-"%1 keys of services stored in the database do not open" => "",
+"%1 keys of services stored in the database do not open" => "%1 khóa dịch vụ lưu trong cơ sở dữ liệu không mở được", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 145
-"AA_SECRET in config.php changed." => "",
+"AA_SECRET in config.php changed." => "AA_SECRET trong config.php đã thay đổi.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 145
-"Put the former AA_SECRET into config.php as AA_SECRET_OLD: the keys open again and Repair seals them with the current one." => "",
+"Put the former AA_SECRET into config.php as AA_SECRET_OLD: the keys open again and Repair seals them with the current one." => "Hãy đặt AA_SECRET trước đây vào config.php dưới tên AA_SECRET_OLD: các khóa sẽ mở được trở lại và “Sửa chữa” sẽ niêm phong lại chúng bằng AA_SECRET hiện tại.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 145
-"Without the former AA_SECRET:" => "",
+"Without the former AA_SECRET:" => "Khi không còn AA_SECRET cũ:", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 149
-"%1 keys of services are sealed with the former AA_SECRET (AA_SECRET_OLD)" => "",
+"%1 keys of services are sealed with the former AA_SECRET (AA_SECRET_OLD)" => "%1 khóa dịch vụ được niêm phong bằng AA_SECRET trước đây (AA_SECRET_OLD)", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 149
-"Repair seals them with the current AA_SECRET. Then AA_SECRET_OLD can be removed from config.php." => "",
+"Repair seals them with the current AA_SECRET. Then AA_SECRET_OLD can be removed from config.php." => "“Sửa chữa” sẽ niêm phong chúng bằng AA_SECRET hiện tại. Sau đó có thể xóa AA_SECRET_OLD khỏi config.php.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 153
-"%1 keys of services expire within %2 days or have expired" => "",
+"%1 keys of services expire within %2 days or have expired" => "%1 khóa dịch vụ sẽ hết hạn trong vòng %2 ngày hoặc đã hết hạn", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 153
-"Get new keys from the service and enter them on the page Keys of services of the module." => "",
+"Get new keys from the service and enter them on the page Keys of services of the module." => "Hãy lấy khóa mới từ dịch vụ và nhập chúng trên trang “Khóa dịch vụ” của mô-đun.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 185
-"Service" => "",
+"Service" => "Dịch vụ", // ai 2026-12
 
 // src/Optimize/CheckCron.php, row 24
 "Cron table" => "Bảng cron", // ai 2026-10
@@ -15419,7 +15506,7 @@ return [
 "A page of a mass sending on site %1 shows a view no view of its slices is named: %2" => "Một trang gửi hàng loạt trên trang web %1 hiển thị một khung hiển thị mà không khung nào trong các chuyên mục của nó mang tên này: %2", // ai 2026-11
 
 // src/Optimize/CheckIsdsViews.php, row 127, 163
-// src/Util/ChangesMonitor.php, row 444
+// src/Util/ChangesMonitor.php, row 499
 "View" => "Xem", // ai 2026-06
 
 // src/Optimize/CheckIsdsViews.php, row 131
@@ -16150,6 +16237,21 @@ return [
 
 // src/Optimize/CheckSecurityProtections.php, row 113
 "All protections are on and none of them refused anything in the last %1 days" => "Tất cả biện pháp bảo vệ đều bật và không biện pháp nào từ chối gì trong %1 ngày qua", // ai 2026-10
+
+// src/Optimize/CheckSeoLocks.php, row 22
+"Address locks with an unknown alias" => "Khóa địa chỉ dùng bí danh không xác định", // ai 2026-12
+
+// src/Optimize/CheckSeoLocks.php, row 27
+"Lists the SEO Name fields whose lock (seo:<source>:<lock>) uses an alias the slice does not have. The alias stays in the text, so the lock holds from the start and the address never follows the name." => "Liệt kê các trường Tên SEO có khóa (seo:<source>:<lock>) dùng bí danh mà chuyên mục không có. Bí danh khi đó vẫn nằm nguyên trong văn bản, nên khóa có hiệu lực ngay từ đầu và địa chỉ không bao giờ theo tên.", // ai 2026-12
+
+// src/Optimize/CheckSeoLocks.php, row 83
+"Every address lock uses aliases of its slice" => "Mọi khóa địa chỉ đều dùng bí danh của chuyên mục mình", // ai 2026-12
+
+// src/Optimize/CheckSeoLocks.php, row 95
+"%1 address locks use an alias the slice does not have" => "%1 khóa địa chỉ dùng bí danh mà chuyên mục không có", // ai 2026-12
+
+// src/Optimize/CheckSeoLocks.php, row 97
+"Such a lock holds from the start, so the address never follows the name. Add the alias to a field of the slice, or correct the lock in the field settings (Insert function)." => "Khóa như vậy có hiệu lực ngay từ đầu, nên địa chỉ không bao giờ theo tên. Hãy thêm bí danh vào một trường của chuyên mục, hoặc sửa khóa trong thiết lập trường (“Hàm chèn”).", // ai 2026-12
 
 // src/Optimize/CheckServerRefusals.php, row 24
 "Values refused to {server:...}" => "Giá trị bị từ chối cho {server:...}", // ai 2026-11
@@ -17065,97 +17167,97 @@ return [
 // src/Optimize/ItemDiscussion.php, row 61
 "%1 problems solved" => "Đã giải quyết %1 vấn đề", // ai 2026-06
 
-// src/Optimize/LdapPermsToSql.php, row 44
+// src/Optimize/LdapPermsToSql.php, row 48
 "Convert LDAP permissions to SQL" => "Chuyển quyền LDAP sang SQL", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 49
+// src/Optimize/LdapPermsToSql.php, row 53
 "Moves the users, groups and rights of this database from LDAP to the SQL tables under new numeric ids and rewrites the references to people in the data. Test only reads: its trial import is rolled back. Repair does everything in one transaction; then set PERM_LIB='sql' in every config of this database. Take a backup first - restoring it is the only way back." => "Chuyển người dùng, nhóm và quyền của cơ sở dữ liệu này từ LDAP sang các bảng SQL với ID số mới và ghi lại các tham chiếu đến người dùng trong dữ liệu. “Kiểm tra” chỉ đọc: lần nhập thử của nó được hoàn tác. “Sửa chữa” thực hiện mọi việc trong một giao dịch; sau đó hãy đặt PERM_LIB='sql' trong mọi tệp cấu hình của cơ sở dữ liệu này. Hãy sao lưu trước - khôi phục bản sao lưu là cách duy nhất để quay lại.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 81
+// src/Optimize/LdapPermsToSql.php, row 85
 "Parity check passed: SQL answers as LDAP does." => "Kiểm tra tương đương đạt: SQL trả lời giống như LDAP.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 81
+// src/Optimize/LdapPermsToSql.php, row 85
 "Parity check failed - Repair would stop at it." => "Kiểm tra tương đương không đạt - “Sửa chữa” sẽ dừng tại đây.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 83
+// src/Optimize/LdapPermsToSql.php, row 87
 "The trial import is skipped: it would stop at the first blocking finding above. Fix them and run Test again." => "Lần nhập thử bị bỏ qua: nó sẽ dừng ở phát hiện chặn đầu tiên ở trên. Hãy khắc phục các phát hiện đó và chạy lại “Kiểm tra”.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 87
-"Test failed: %1" => "Test thất bại: %1", // ai 2026-06
-
-// src/Optimize/LdapPermsToSql.php, row 108
-"Nothing was changed: the findings above block the conversion." => "Không có gì thay đổi: các phát hiện ở trên chặn việc chuyển đổi.", // ai 2026-11
-
-// src/Optimize/LdapPermsToSql.php, row 133
-"Repair failed, yet the database holds a finished conversion (its log row exists) - check it with Test: %1" => "“Sửa chữa” thất bại, nhưng cơ sở dữ liệu đã chứa một lần chuyển đổi hoàn tất (có dòng nhật ký của nó) - hãy kiểm tra bằng “Kiểm tra”: %1", // ai 2026-11
-
-// src/Optimize/LdapPermsToSql.php, row 134
-"Repair failed, nothing was changed: %1" => "“Sửa chữa” thất bại, không có gì thay đổi: %1", // ai 2026-11
-
-// src/Optimize/LdapPermsToSql.php, row 144
-"The page cache was not cleared, clear it by hand: %1" => "Bộ nhớ đệm trang chưa được xóa, hãy xóa thủ công: %1", // ai 2026-11
-
-// src/Optimize/LdapPermsToSql.php, row 148
-"Rewritten %1: %2 rows" => "Đã viết lại %1: %2 dòng", // ai 2026-11
-
-// src/Optimize/LdapPermsToSql.php, row 150
+// src/Optimize/LdapPermsToSql.php, row 90, 155
 "New ids of the directory entries:" => "ID mới của các mục trong thư mục:", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 151
+// src/Optimize/LdapPermsToSql.php, row 92
+"Test failed: %1" => "Test thất bại: %1", // ai 2026-06
+
+// src/Optimize/LdapPermsToSql.php, row 113
+"Nothing was changed: the findings above block the conversion." => "Không có gì thay đổi: các phát hiện ở trên chặn việc chuyển đổi.", // ai 2026-11
+
+// src/Optimize/LdapPermsToSql.php, row 138
+"Repair failed, yet the database holds a finished conversion (its log row exists) - check it with Test: %1" => "“Sửa chữa” thất bại, nhưng cơ sở dữ liệu đã chứa một lần chuyển đổi hoàn tất (có dòng nhật ký của nó) - hãy kiểm tra bằng “Kiểm tra”: %1", // ai 2026-11
+
+// src/Optimize/LdapPermsToSql.php, row 139
+"Repair failed, nothing was changed: %1" => "“Sửa chữa” thất bại, không có gì thay đổi: %1", // ai 2026-11
+
+// src/Optimize/LdapPermsToSql.php, row 149
+"The page cache was not cleared, clear it by hand: %1" => "Bộ nhớ đệm trang chưa được xóa, hãy xóa thủ công: %1", // ai 2026-11
+
+// src/Optimize/LdapPermsToSql.php, row 153
+"Rewritten %1: %2 rows" => "Đã viết lại %1: %2 dòng", // ai 2026-11
+
+// src/Optimize/LdapPermsToSql.php, row 156
 "Now set PERM_LIB='sql' in every config of this database - until then AA still asks LDAP." => "Bây giờ hãy đặt PERM_LIB='sql' trong mọi tệp cấu hình của cơ sở dữ liệu này - trước khi làm vậy, AA vẫn hỏi LDAP.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 264
+// src/Optimize/LdapPermsToSql.php, row 288
 "This database was already converted. A second run would give people other ids than the data now holds - restore the backup first if it really has to run again." => "Cơ sở dữ liệu này đã được chuyển đổi. Lần chạy thứ hai sẽ gán cho người dùng các ID khác với ID hiện có trong dữ liệu - nếu thực sự phải chạy lại, hãy khôi phục bản sao lưu trước.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 274
+// src/Optimize/LdapPermsToSql.php, row 298
 "This database was converted to SQL permissions on %1 (%2). Its parity check ran inside the committed transaction; Repair does not run twice." => "Cơ sở dữ liệu này đã được chuyển sang quyền SQL vào %1 (%2). Kiểm tra tương đương đã chạy bên trong giao dịch đã được xác nhận; “Sửa chữa” không chạy hai lần.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 279
+// src/Optimize/LdapPermsToSql.php, row 303
 "DNs left in %1 (%2): %3" => "DN còn lại trong %1 (%2): %3", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 282
+// src/Optimize/LdapPermsToSql.php, row 306
 "These were written after the conversion or match no directory entry - fix them by hand if they matter." => "Các DN này được ghi sau khi chuyển đổi hoặc không khớp với mục nào trong thư mục - hãy sửa thủ công nếu chúng quan trọng.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 283
+// src/Optimize/LdapPermsToSql.php, row 307
 "No DN is left in the columns referring to people." => "Không còn DN nào trong các cột tham chiếu đến người dùng.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 291
+// src/Optimize/LdapPermsToSql.php, row 315
 "This conversion runs only while PERM_LIB is 'ldap'; here it is '%1'." => "Việc chuyển đổi này chỉ chạy khi PERM_LIB là 'ldap'; ở đây giá trị là '%1'.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 296
+// src/Optimize/LdapPermsToSql.php, row 320
 "The conversion has no dry run - switch it off. Test itself changes nothing." => "Việc chuyển đổi không có chế độ chạy thử - hãy tắt chế độ này. Bản thân “Kiểm tra” không thay đổi gì.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 310
+// src/Optimize/LdapPermsToSql.php, row 334
 "Tables %1 must be InnoDB: on another engine a rollback restores nothing, so even the trial import of Test would delete the users for good. Convert them first - Optimize \"%2\"." => "Các bảng %1 phải là InnoDB: với engine khác, việc hoàn tác không khôi phục được gì, nên ngay cả lần nhập thử của “Kiểm tra” cũng sẽ xóa người dùng vĩnh viễn. Hãy chuyển đổi chúng trước - “Tối ưu hóa” “%2”.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 316
+// src/Optimize/LdapPermsToSql.php, row 340
 "The database connection uses \"%1\", not utf8mb4: a DN with a character outside it would silently not be found in the data. Set DB_CHARACTER_SET to \"utf8mb4\" in config.php first." => "Kết nối cơ sở dữ liệu dùng “%1”, không phải utf8mb4: một DN có ký tự nằm ngoài bảng mã này sẽ âm thầm không được tìm thấy trong dữ liệu. Hãy đặt DB_CHARACTER_SET thành “utf8mb4” trong config.php trước.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 368
+// src/Optimize/LdapPermsToSql.php, row 392
 "Imported %1 people, %2 groups, %3 memberships and %4 rights; %5 old rows removed." => "Đã nhập người dùng: %1, nhóm: %2, tư cách thành viên: %3, quyền: %4; đã xóa dòng cũ: %5.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 369
+// src/Optimize/LdapPermsToSql.php, row 393
 "(Trial run - rolled back.)" => "(Chạy thử - đã hoàn tác.)", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 374
+// src/Optimize/LdapPermsToSql.php, row 399
 "Plan: %1 people, %2 groups, %3 memberships, %4 rights; new ids from %5; %6 spellings of DNs in the data to rewrite." => "Kế hoạch: người dùng: %1, nhóm: %2, tư cách thành viên: %3, quyền: %4; ID mới bắt đầu từ %5; số cách viết DN trong dữ liệu cần ghi lại: %6.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 385
+// src/Optimize/LdapPermsToSql.php, row 419
 "Blocking" => "Gây chặn", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 385
+// src/Optimize/LdapPermsToSql.php, row 419
 "Info" => "Thông tin", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 394
+// src/Optimize/LdapPermsToSql.php, row 428
 "References in %1: %2 rows (%3 s)" => "Tham chiếu trong %1: %2 dòng (%3 giây)", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 396
+// src/Optimize/LdapPermsToSql.php, row 430
 "Repair rewrites the references in about %1 s - each UPDATE scans its table as the count did." => "“Sửa chữa” ghi lại các tham chiếu trong khoảng %1 giây - mỗi lệnh UPDATE quét bảng của nó giống như khi đếm.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 397
+// src/Optimize/LdapPermsToSql.php, row 431
 "A DN stored as cp1250 bytes with diacritics is not UTF-8, so it matches no directory entry and stays as it is." => "DN được lưu dưới dạng byte cp1250 có dấu không phải là UTF-8, nên nó không khớp với mục nào trong thư mục và được giữ nguyên.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 399
+// src/Optimize/LdapPermsToSql.php, row 433
 "Mentions of ou=AA in %1: %2 rows - fix them by hand." => "Các lần nhắc đến ou=AA trong %1: %2 dòng - hãy sửa thủ công.", // ai 2026-11
 
 // src/Optimize/MissCacheRouting.php, row 37
@@ -17921,43 +18023,43 @@ return [
 // src/Security/Protection.php, row 111
 "An address you do not know needs nothing: only its own logins are slowed down." => "Địa chỉ mà bạn không biết thì không cần làm gì: chỉ các lần đăng nhập của chính nó bị làm chậm.", // ai 2026-10
 
-// src/Util/ChangesMonitor.php, row 92
+// src/Util/ChangesMonitor.php, row 93
 "history (%1)" => "lịch sử (%1)", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 331
+// src/Util/ChangesMonitor.php, row 351
 "No recorded changes for this item." => "Không có thay đổi nào được ghi lại cho bài viết này.", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 355
+// src/Util/ChangesMonitor.php, row 379
 "1 field changed" => "đã thay đổi 1 trường", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 355
+// src/Util/ChangesMonitor.php, row 379
 "%1 fields changed" => "đã thay đổi %1 trường", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 364, 451
+// src/Util/ChangesMonitor.php, row 389, 506
 "Restore" => "Khôi phục", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 378
+// src/Util/ChangesMonitor.php, row 403
 "(this change)" => "(thay đổi này)", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 382, 568, 572
+// src/Util/ChangesMonitor.php, row 407, 624, 628
 "Current (live)" => "Hiện tại (trực tiếp)", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 383
+// src/Util/ChangesMonitor.php, row 408
 "Compare to" => "So sánh với", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 392
+// src/Util/ChangesMonitor.php, row 417
 "change %1 | uid %2 | %3 ns | resource %4" => "thay đổi %1 | uid %2 | %3 ns | tài nguyên %4", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 445
+// src/Util/ChangesMonitor.php, row 500
 "Diff" => "Khác biệt", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 476
+// src/Util/ChangesMonitor.php, row 531
 "seq %1" => "thứ tự %1", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 483
+// src/Util/ChangesMonitor.php, row 538
 "No change between these versions." => "Không có thay đổi giữa các phiên bản này.", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 566
+// src/Util/ChangesMonitor.php, row 622
 "Original" => "Bản gốc", // ai 2026-06
 
 // src/Util/Imgfunc.php, row 80
@@ -18240,9 +18342,6 @@ return [
 
 // src/Widget/PwdWidget.php, row 37
 "Password and Change password" => "Mật khẩu và Đổi mật khẩu", // ai 2026-06
-
-// src/Widget/RichtextMarkup.php, row 88
-"Loading..." => "Đang tải...", // ai 2026-10
 
 // src/Widget/RichtextMarkup.php, row 89
 "No files" => "Không có tệp", // ai 2026-10

@@ -212,16 +212,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "全ての分類", // ai 2026-06
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "エラー: 読み取りパスワードがありません", // ai 2026-06
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "アプリケーションのお知らせ", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Back" => "戻る", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "再ログイン", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110
@@ -230,24 +230,57 @@ return [
 // misc/proposefieldchange.php, row 118
 "Grabs item relations data POSTed by form" => "フォームからPOSTされた項目の関連データを取得します", // ai 2026-06
 
-// modules/site/site.php, row 311
+// modules/site/site.php, row 317
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "サイトの設定に誤りがあります: %1 が存在しないか、読み取れません。このファイルを追加するか、このサイトモジュールの「State file」設定を修正してください。", // ai 2026-10
 
-// src/Audio/Chapters.php, row 77
+// src/Audio/Chapters.php, row 116
 "Audio player" => "オーディオプレーヤー", // ai 2026-12
 
-// src/Audio/Chapters.php, row 78
+// src/Audio/Chapters.php, row 117
 "Play" => "再生", // ai 2026-12
 
-// src/Audio/Chapters.php, row 79
+// src/Audio/Chapters.php, row 118
 "Pause" => "一時停止", // ai 2026-12
 
-// src/Audio/Chapters.php, row 80
+// src/Audio/Chapters.php, row 119
 "Skip" => "スキップ", // ai 2026-12
 
-// src/Audio/Chapters.php, row 81
+// src/Audio/Chapters.php, row 120
 "Playback speed" => "再生速度", // ai 2026-12
 
-// src/Audio/Chapters.php, row 82
+// src/Audio/Chapters.php, row 121
 "Position" => "再生位置", // ai 2026-12
+
+// src/Audio/Chapters.php, row 123
+"Back %1 seconds" => "%1 秒戻る", // ai 2026-12
+
+// src/Audio/Chapters.php, row 124
+"Forward %1 seconds" => "%1 秒進む", // ai 2026-12
+
+// src/Audio/Chapters.php, row 125
+"Play again" => "もう一度再生", // ai 2026-12
+
+// src/Audio/Chapters.php, row 126
+"Loading..." => "読み込み中...", // ai 2026-10
+
+// src/Audio/Chapters.php, row 127
+"The audio could not be loaded" => "音声を読み込めませんでした", // ai 2026-12
+
+// src/Audio/Chapters.php, row 128
+"Finished" => "再生終了", // ai 2026-12
+
+// src/Audio/Chapters.php, row 129
+"Now playing" => "再生中", // ai 2026-12
+
+// src/Audio/Chapters.php, row 131
+"%1 of %2" => "%1 / %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 132
+"Paused" => "一時停止中", // ai 2026-12
+
+// src/Audio/Chapters.php, row 134
+"Part %1 of %2" => "パート %1 / %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 135
+"Parts: %1" => "パート数：%1", // ai 2026-12
 ];

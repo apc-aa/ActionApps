@@ -104,17 +104,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "",
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "",
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 // modules/links/check_url.php, row 52
 "Back" => "",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "",
 
 // modules/links/actions.php, row 48, 90, 114

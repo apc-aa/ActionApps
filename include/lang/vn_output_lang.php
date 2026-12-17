@@ -212,16 +212,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Tất cả danh mục", // ai 2026-06
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "Lỗi: Thiếu mật khẩu đọc", // ai 2026-06
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "Thông báo tin tức Toolkit", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Back" => "Quay lại", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "Đăng nhập lại", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110
@@ -230,24 +230,57 @@ return [
 // misc/proposefieldchange.php, row 118
 "Grabs item relations data POSTed by form" => "Lấy dữ liệu quan hệ bài viết được gửi bằng POST từ biểu mẫu", // ai 2026-06
 
-// modules/site/site.php, row 311
+// modules/site/site.php, row 317
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Trang web bị cấu hình sai: %1 không tồn tại hoặc không đọc được. Hãy thêm tệp đó hoặc sửa thiết lập \"Tệp trạng thái\" của mô-đun trang web này.", // ai 2026-10
 
-// src/Audio/Chapters.php, row 77
+// src/Audio/Chapters.php, row 116
 "Audio player" => "Trình phát âm thanh", // ai 2026-12
 
-// src/Audio/Chapters.php, row 78
+// src/Audio/Chapters.php, row 117
 "Play" => "Phát", // ai 2026-12
 
-// src/Audio/Chapters.php, row 79
+// src/Audio/Chapters.php, row 118
 "Pause" => "Tạm dừng", // ai 2026-12
 
-// src/Audio/Chapters.php, row 80
+// src/Audio/Chapters.php, row 119
 "Skip" => "Bỏ qua", // ai 2026-12
 
-// src/Audio/Chapters.php, row 81
+// src/Audio/Chapters.php, row 120
 "Playback speed" => "Tốc độ phát", // ai 2026-12
 
-// src/Audio/Chapters.php, row 82
+// src/Audio/Chapters.php, row 121
 "Position" => "Vị trí", // ai 2026-12
+
+// src/Audio/Chapters.php, row 123
+"Back %1 seconds" => "Lùi %1 giây", // ai 2026-12
+
+// src/Audio/Chapters.php, row 124
+"Forward %1 seconds" => "Tiến %1 giây", // ai 2026-12
+
+// src/Audio/Chapters.php, row 125
+"Play again" => "Phát lại", // ai 2026-12
+
+// src/Audio/Chapters.php, row 126
+"Loading..." => "Đang tải...", // ai 2026-10
+
+// src/Audio/Chapters.php, row 127
+"The audio could not be loaded" => "Không thể tải âm thanh", // ai 2026-12
+
+// src/Audio/Chapters.php, row 128
+"Finished" => "Đã hoàn tất", // ai 2026-10
+
+// src/Audio/Chapters.php, row 129
+"Now playing" => "Đang phát", // ai 2026-12
+
+// src/Audio/Chapters.php, row 131
+"%1 of %2" => "%1 trên %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 132
+"Paused" => "Đã tạm dừng", // ai 2026-12
+
+// src/Audio/Chapters.php, row 134
+"Part %1 of %2" => "Phần %1 trên %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 135
+"Parts: %1" => "Số phần: %1", // ai 2026-12
 ];

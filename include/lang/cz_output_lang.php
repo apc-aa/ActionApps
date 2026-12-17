@@ -250,16 +250,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "V\x9Aechny kategorie",
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "Chyba: chyb\xED heslo pro \xE8ten\xED",
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "Zpr\xE1va s novinkami Toolkitu",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Back" => "Zp\xECt",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "Znovu p\xF8ihl\xE1sit",
 
 // misc/proposefieldchange.php, row 110
@@ -268,24 +268,57 @@ return [
 // misc/proposefieldchange.php, row 118
 "Grabs item relations data POSTed by form" => "Zpracuje data o vazb\xE1ch \xE8l\xE1nku odeslan\xE1 formul\xE1\xF8em (POST)",
 
-// modules/site/site.php, row 311
+// modules/site/site.php, row 317
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Web je chybn\xEC nastaven: %1 neexistuje nebo jej nelze \xE8\xEDst. P\xF8idejte tento soubor, nebo opravte nastaven\xED \x84Stavov\xFD soubor\x93 tohoto webu.", // ai 2026-10
 
-// src/Audio/Chapters.php, row 77
+// src/Audio/Chapters.php, row 116
 "Audio player" => "P\xF8ehr\xE1va\xE8 zvuku", // ai 2026-12
 
-// src/Audio/Chapters.php, row 78
+// src/Audio/Chapters.php, row 117
 "Play" => "P\xF8ehr\xE1t", // ai 2026-12
 
-// src/Audio/Chapters.php, row 79
+// src/Audio/Chapters.php, row 118
 "Pause" => "Pozastavit", // ai 2026-12
 
-// src/Audio/Chapters.php, row 80
+// src/Audio/Chapters.php, row 119
 "Skip" => "P\xF8esko\xE8it", // ai 2026-12
 
-// src/Audio/Chapters.php, row 81
+// src/Audio/Chapters.php, row 120
 "Playback speed" => "Rychlost p\xF8ehr\xE1v\xE1n\xED", // ai 2026-12
 
-// src/Audio/Chapters.php, row 82
+// src/Audio/Chapters.php, row 121
 "Position" => "Pozice", // ai 2026-12
+
+// src/Audio/Chapters.php, row 123
+"Back %1 seconds" => "Zp\xECt o %1 s", // ai 2026-12
+
+// src/Audio/Chapters.php, row 124
+"Forward %1 seconds" => "Vp\xF8ed o %1 s", // ai 2026-12
+
+// src/Audio/Chapters.php, row 125
+"Play again" => "P\xF8ehr\xE1t znovu", // ai 2026-12
+
+// src/Audio/Chapters.php, row 126
+"Loading..." => "Na\xE8\xEDt\xE1m...", // ai 2026-10
+
+// src/Audio/Chapters.php, row 127
+"The audio could not be loaded" => "Zvuk se nepoda\xF8ilo na\xE8\xEDst", // ai 2026-12
+
+// src/Audio/Chapters.php, row 128
+"Finished" => "P\xF8ehr\xE1no", // ai 2026-12
+
+// src/Audio/Chapters.php, row 129
+"Now playing" => "Pr\xE1v\xEC hraje", // ai 2026-12
+
+// src/Audio/Chapters.php, row 131
+"%1 of %2" => "%1 z %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 132
+"Paused" => "Pozastaveno", // ai 2026-12
+
+// src/Audio/Chapters.php, row 134
+"Part %1 of %2" => "\xC8\xE1st %1 z %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 135
+"Parts: %1" => "Po\xE8et \xE8\xE1st\xED: %1", // ai 2026-12
 ];

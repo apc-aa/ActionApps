@@ -218,16 +218,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Sve kategorije",
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "GRE\x8AKA: Nema lozinke za \xE8itanje",
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "Alat za nove poruke",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Back" => "Ntrag",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "Ponovna prijava", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110
@@ -236,24 +236,57 @@ return [
 // misc/proposefieldchange.php, row 118
 "Grabs item relations data POSTed by form" => "Preuzima podatke o vezama stavki poslane formom (POST)", // ai 2026-06
 
-// modules/site/site.php, row 311
+// modules/site/site.php, row 317
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Web je pogre\x9Ano postavljen: %1 ne postoji ili se ne mo\x9Ee pro\xE8itati. Dodajte tu datoteku ili ispravite postavku \x84State file\x93 ovog modula weba.", // ai 2026-10
 
-// src/Audio/Chapters.php, row 77
+// src/Audio/Chapters.php, row 116
 "Audio player" => "Audioreproduktor", // ai 2026-12
 
-// src/Audio/Chapters.php, row 78
+// src/Audio/Chapters.php, row 117
 "Play" => "Reproduciraj", // ai 2026-12
 
-// src/Audio/Chapters.php, row 79
+// src/Audio/Chapters.php, row 118
 "Pause" => "Pauziraj", // ai 2026-12
 
-// src/Audio/Chapters.php, row 80
+// src/Audio/Chapters.php, row 119
 "Skip" => "Presko\xE8i", // ai 2026-12
 
-// src/Audio/Chapters.php, row 81
+// src/Audio/Chapters.php, row 120
 "Playback speed" => "Brzina reprodukcije", // ai 2026-12
 
-// src/Audio/Chapters.php, row 82
+// src/Audio/Chapters.php, row 121
 "Position" => "Polo\x9Eaj", // ai 2026-12
+
+// src/Audio/Chapters.php, row 123
+"Back %1 seconds" => "Natrag %1 s", // ai 2026-12
+
+// src/Audio/Chapters.php, row 124
+"Forward %1 seconds" => "Naprijed %1 s", // ai 2026-12
+
+// src/Audio/Chapters.php, row 125
+"Play again" => "Reproducirajte ponovno", // ai 2026-12
+
+// src/Audio/Chapters.php, row 126
+"Loading..." => "U\xE8itavanje...", // ai 2026-10
+
+// src/Audio/Chapters.php, row 127
+"The audio could not be loaded" => "Zvu\xE8ni zapis nije mogu\xE6e u\xE8itati", // ai 2026-12
+
+// src/Audio/Chapters.php, row 128
+"Finished" => "Zavr\x9Aeno", // ai 2026-10
+
+// src/Audio/Chapters.php, row 129
+"Now playing" => "Sada se reproducira", // ai 2026-12
+
+// src/Audio/Chapters.php, row 131
+"%1 of %2" => "%1 od %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 132
+"Paused" => "Pauzirano", // ai 2026-12
+
+// src/Audio/Chapters.php, row 134
+"Part %1 of %2" => "Dio %1 od %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 135
+"Parts: %1" => "Broj dijelova: %1", // ai 2026-12
 ];

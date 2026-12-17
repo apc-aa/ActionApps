@@ -212,16 +212,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Todas as categorias", // ai 2026-06
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "Erro: Falta a palavra-passe de leitura", // ai 2026-06
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "Mensagem das aplicações", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Back" => "Voltar", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "Voltar a iniciar sessão", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110
@@ -230,24 +230,57 @@ return [
 // misc/proposefieldchange.php, row 118
 "Grabs item relations data POSTed by form" => "Obtém os dados de relações do item enviados pelo formulário (POST)", // ai 2026-06
 
-// modules/site/site.php, row 311
+// modules/site/site.php, row 317
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "O site está mal configurado: %1 não existe ou não pode ser lido. Adicione esse ficheiro ou corrija a definição \"Ficheiro de estado\" deste módulo de site.", // ai 2026-10
 
-// src/Audio/Chapters.php, row 77
+// src/Audio/Chapters.php, row 116
 "Audio player" => "Leitor de áudio", // ai 2026-12
 
-// src/Audio/Chapters.php, row 78
+// src/Audio/Chapters.php, row 117
 "Play" => "Reproduzir", // ai 2026-12
 
-// src/Audio/Chapters.php, row 79
+// src/Audio/Chapters.php, row 118
 "Pause" => "Pausar", // ai 2026-12
 
-// src/Audio/Chapters.php, row 80
+// src/Audio/Chapters.php, row 119
 "Skip" => "Saltar", // ai 2026-12
 
-// src/Audio/Chapters.php, row 81
+// src/Audio/Chapters.php, row 120
 "Playback speed" => "Velocidade de reprodução", // ai 2026-12
 
-// src/Audio/Chapters.php, row 82
+// src/Audio/Chapters.php, row 121
 "Position" => "Posição", // ai 2026-12
+
+// src/Audio/Chapters.php, row 123
+"Back %1 seconds" => "Recuar %1 segundos", // ai 2026-12
+
+// src/Audio/Chapters.php, row 124
+"Forward %1 seconds" => "Avançar %1 segundos", // ai 2026-12
+
+// src/Audio/Chapters.php, row 125
+"Play again" => "Reproduzir de novo", // ai 2026-12
+
+// src/Audio/Chapters.php, row 126
+"Loading..." => "A carregar...", // ai 2026-10
+
+// src/Audio/Chapters.php, row 127
+"The audio could not be loaded" => "Não foi possível carregar o áudio", // ai 2026-12
+
+// src/Audio/Chapters.php, row 128
+"Finished" => "Concluído", // ai 2026-10
+
+// src/Audio/Chapters.php, row 129
+"Now playing" => "A reproduzir", // ai 2026-12
+
+// src/Audio/Chapters.php, row 131
+"%1 of %2" => "%1 de %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 132
+"Paused" => "Em pausa", // ai 2026-12
+
+// src/Audio/Chapters.php, row 134
+"Part %1 of %2" => "Parte %1 de %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 135
+"Parts: %1" => "Partes: %1", // ai 2026-12
 ];

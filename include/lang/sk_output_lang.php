@@ -229,16 +229,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "V\x9Aetky kateg\xF3rie", // ai 2026-06
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "Chyba: ch\xFDba heslo pre \xE8\xEDtanie", // ai 2026-06
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "Nastavenia",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Back" => "Sp\xE4t",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "Znovu prihl\xE1si\x9D", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110
@@ -247,24 +247,57 @@ return [
 // misc/proposefieldchange.php, row 118
 "Grabs item relations data POSTed by form" => "Spracuje \xFAdaje o v\xE4zb\xE1ch spr\xE1vy odoslan\xE9 formul\xE1rom (POST)", // ai 2026-06
 
-// modules/site/site.php, row 311
+// modules/site/site.php, row 317
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Web je chybne nastaven\xFD: %1 neexistuje alebo ho nemo\x9Eno \xE8\xEDta\x9D. Pridajte tento s\xFAbor, alebo opravte nastavenie \x84Stavov\xFD s\xFAbor\x93 tohto webu.", // ai 2026-10
 
-// src/Audio/Chapters.php, row 77
+// src/Audio/Chapters.php, row 116
 "Audio player" => "Zvukov\xFD prehr\xE1va\xE8", // ai 2026-12
 
-// src/Audio/Chapters.php, row 78
+// src/Audio/Chapters.php, row 117
 "Play" => "Prehra\x9D", // ai 2026-12
 
-// src/Audio/Chapters.php, row 79
+// src/Audio/Chapters.php, row 118
 "Pause" => "Pozastavi\x9D", // ai 2026-12
 
-// src/Audio/Chapters.php, row 80
+// src/Audio/Chapters.php, row 119
 "Skip" => "Presko\xE8i\x9D", // ai 2026-12
 
-// src/Audio/Chapters.php, row 81
+// src/Audio/Chapters.php, row 120
 "Playback speed" => "R\xFDchlos\x9D prehr\xE1vania", // ai 2026-12
 
-// src/Audio/Chapters.php, row 82
+// src/Audio/Chapters.php, row 121
 "Position" => "Poz\xEDcia", // ai 2026-12
+
+// src/Audio/Chapters.php, row 123
+"Back %1 seconds" => "Sp\xE4\x9D o %1 s", // ai 2026-12
+
+// src/Audio/Chapters.php, row 124
+"Forward %1 seconds" => "Dopredu o %1 s", // ai 2026-12
+
+// src/Audio/Chapters.php, row 125
+"Play again" => "Prehra\x9D znova", // ai 2026-12
+
+// src/Audio/Chapters.php, row 126
+"Loading..." => "Na\xE8\xEDtavam...", // ai 2026-10
+
+// src/Audio/Chapters.php, row 127
+"The audio could not be loaded" => "Zvuk sa nepodarilo na\xE8\xEDta\x9D", // ai 2026-12
+
+// src/Audio/Chapters.php, row 128
+"Finished" => "Prehran\xE9", // ai 2026-12
+
+// src/Audio/Chapters.php, row 129
+"Now playing" => "Pr\xE1ve hr\xE1", // ai 2026-12
+
+// src/Audio/Chapters.php, row 131
+"%1 of %2" => "%1 z %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 132
+"Paused" => "Pozastaven\xE9", // ai 2026-12
+
+// src/Audio/Chapters.php, row 134
+"Part %1 of %2" => "\xC8as\x9D %1 z %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 135
+"Parts: %1" => "\xC8asti: %1", // ai 2026-12
 ];
