@@ -27,6 +27,11 @@ class CheckSeoLocks extends AbstractOptimize
         return _m('Lists the SEO Name fields whose lock (seo:<source>:<lock>) uses an alias the slice does not have. The alias stays in the text, so the lock holds from the start and the address never follows the name.');
     }
 
+    public static function category(): string
+    {
+        return 'content';
+    }
+
     /** a LIKE scan over all field definitions */
     public static function types(): array
     {

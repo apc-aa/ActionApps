@@ -1652,7 +1652,8 @@ class ItemContent extends AA_Content
                     }
                     $aliases ??= self::computingAliases($this->getSliceID(), $fields);
                     $item    ??= new AA_Item($this->getContent(), $aliases);
-                    $name      = trim(self::unaliasFresh($item, $source));
+                    // only the item before the store shares the cache - a new item need not clear it
+                    $name      = trim($fill ? $item->unalias($source) : self::unaliasFresh($item, $source));
                     if (!$fill) {
                         // the source and the lock as they were before this store - a store renaming the item
                         // and locking it at once still renames; the lock last, it may query the database
