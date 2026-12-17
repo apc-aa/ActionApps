@@ -107,17 +107,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Gerir filtros", // ai 2026-06
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "Erro: Falta a palavra-passe de leitura", // ai 2026-06
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "Mensagem das aplicações", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 // modules/links/check_url.php, row 52
 "Back" => "Voltar", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "Voltar a iniciar sessão", // ai 2026-06
 
 // modules/links/actions.php, row 48, 90, 114

@@ -251,16 +251,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Všechny kategorie",
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "Chyba: chybí heslo pro čtení",
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "Zpráva s novinkami Toolkitu",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Back" => "Zpět",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "Znovu přihlásit",
 
 // misc/proposefieldchange.php, row 110
@@ -269,24 +269,57 @@ return [
 // misc/proposefieldchange.php, row 118
 "Grabs item relations data POSTed by form" => "Zpracuje data o vazbách článku odeslaná formulářem (POST)",
 
-// modules/site/site.php, row 311
+// modules/site/site.php, row 317
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Web je chybně nastaven: %1 neexistuje nebo jej nelze číst. Přidejte tento soubor, nebo opravte nastavení „Stavový soubor“ tohoto webu.", // ai 2026-10
 
-// src/Audio/Chapters.php, row 77
+// src/Audio/Chapters.php, row 116
 "Audio player" => "Přehrávač zvuku", // ai 2026-12
 
-// src/Audio/Chapters.php, row 78
+// src/Audio/Chapters.php, row 117
 "Play" => "Přehrát", // ai 2026-12
 
-// src/Audio/Chapters.php, row 79
+// src/Audio/Chapters.php, row 118
 "Pause" => "Pozastavit", // ai 2026-12
 
-// src/Audio/Chapters.php, row 80
+// src/Audio/Chapters.php, row 119
 "Skip" => "Přeskočit", // ai 2026-12
 
-// src/Audio/Chapters.php, row 81
+// src/Audio/Chapters.php, row 120
 "Playback speed" => "Rychlost přehrávání", // ai 2026-12
 
-// src/Audio/Chapters.php, row 82
+// src/Audio/Chapters.php, row 121
 "Position" => "Pozice", // ai 2026-12
+
+// src/Audio/Chapters.php, row 123
+"Back %1 seconds" => "Zpět o %1 s", // ai 2026-12
+
+// src/Audio/Chapters.php, row 124
+"Forward %1 seconds" => "Vpřed o %1 s", // ai 2026-12
+
+// src/Audio/Chapters.php, row 125
+"Play again" => "Přehrát znovu", // ai 2026-12
+
+// src/Audio/Chapters.php, row 126
+"Loading..." => "Načítám...", // ai 2026-10
+
+// src/Audio/Chapters.php, row 127
+"The audio could not be loaded" => "Zvuk se nepodařilo načíst", // ai 2026-12
+
+// src/Audio/Chapters.php, row 128
+"Finished" => "Přehráno", // ai 2026-12
+
+// src/Audio/Chapters.php, row 129
+"Now playing" => "Právě hraje", // ai 2026-12
+
+// src/Audio/Chapters.php, row 131
+"%1 of %2" => "%1 z %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 132
+"Paused" => "Pozastaveno", // ai 2026-12
+
+// src/Audio/Chapters.php, row 134
+"Part %1 of %2" => "Část %1 z %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 135
+"Parts: %1" => "Počet částí: %1", // ai 2026-12
 ];

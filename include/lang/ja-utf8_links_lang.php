@@ -107,17 +107,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "フィルタの管理", // ai 2026-06
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "エラー: 読み取りパスワードがありません", // ai 2026-06
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "アプリケーションのお知らせ", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 // modules/links/check_url.php, row 52
 "Back" => "戻る", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "再ログイン", // ai 2026-06
 
 // modules/links/actions.php, row 48, 90, 114

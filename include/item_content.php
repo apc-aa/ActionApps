@@ -1411,7 +1411,9 @@ class ItemContent extends AA_Content
 
         // remove old content first (just in content table - item is updated)
         if (in_array($mode, ['update', 'overwrite', 'add'])) {
-            $oldItemContent = new ItemContent($id);
+            // the stored state, also in a slice with a reading password the request has not given
+            $oldItemContent = new ItemContent();
+            $oldItemContent->setByItemID($id, true);
             if ($throw_events) {
                 $event->comes('ITEM_BEFORE_UPDATE', $slice_id, 'S', $this, $oldItemContent);
             }
@@ -1528,7 +1530,7 @@ class ItemContent extends AA_Content
         $history = $slice->historyDays() !== 0;
         try {
             // look for computed fields and update it (based on the stored item)
-            if (!$silent && $itemContent->updateComputedFields($fields, $mode)) {
+            if (!$silent && $itemContent->updateComputedFields($fields, $mode, [], $oldItemContent)) {
                 // if computed fields are updated, reread the content
                 $itemContent->setByItemID($id, true);
                 // ignore reading password
@@ -1590,9 +1592,11 @@ class ItemContent extends AA_Content
      *                                (AA_Slice::getFields(true)) for the slice setting content
      * @param string         $mode
      * @param array          $restrict_fields
+     * @param ItemContent|null $before  the item before this store - a seo: field with a lock follows the changes
+     *                                  of its source only when it is known (not on a plain recompute)
      * @return bool  some field got a new value
      */
-    public function updateComputedFields(?AA_Fields $fields = null, string $mode = 'update', array $restrict_fields = []): bool
+    public function updateComputedFields(?AA_Fields $fields = null, string $mode = 'update', array $restrict_fields = [], ?ItemContent $before = null): bool
     {
 
         if (!($id = $this->getItemID()) || $this->isEmpty()) {  // the recomputed item is already deleted, probably
@@ -1607,13 +1611,13 @@ class ItemContent extends AA_Content
         $field_writer = new AA_Field_Writer($this->getSliceID());
 
         $update       = ($mode === 'update' || $mode === 'overwrite' || $mode === 'add');
-        $computed_field_exist = false;
         $changed      = false;
+        $aliases      = null;   // prepared for the first computed field
+        $item         = null;
 
         if (!$fields) {
             $fields = $slice->getFields();
         }
-        $setting_fields = $fields->isSettingCollection();
 
         foreach ($fields as $fid => $field) {
 
@@ -1630,24 +1634,38 @@ class ItemContent extends AA_Content
                 continue;
             }
 
-            $expand_delimiter = '';
+            $expand_delimiter   = '';
+            $new_computed_value = null;
             // computed field?
             switch ($fnc["fnc"]) {
                 case 'seo':
-                    $seo_alias        = trim($fnc["param"]) !== '' ? $fnc["param"] : '_#HEADLINE';
-                    $slice_charset    = $slice->getCharset();
-                    $seo_charset      = ($slice_charset && $slice_charset !== 'utf-8') ? ":$slice_charset" : '';
+                    [$source, $lock] = AA_Inserter_Seo::definition($fnc["param"]);
+                    $stored          = (string) $this->getValue($fid);
+                    $charset         = (string) $slice->getCharset();
 
-                    // seo field is not filled or we "Insert as new" and teh seo is already used (probably we forgot to delete the value)
-                    if (!strlen($this->getValue($fid)) || (($mode === 'insert') && strlen(str_replace([$this->getItemID(), '-'], ['',''], StrExpand('AA_Stringexpand_Seo2ids', ['all', $this->getValue($fid)], ['item' => GetItemFromContent($this)]))))) {
-                        $expand_string = '{seoname:{expand:' . $seo_alias . '}:all' . $seo_charset . '}';
-                    } else {
-                        continue 2;  // next field
+                    // seo field is not filled or we "Insert as new" and the seo is already used (probably we forgot to delete the value)
+                    $fill = !strlen($stored) || (($mode === 'insert') && strlen(str_replace([$id, '-'], ['',''], StrExpand('AA_Stringexpand_Seo2ids', ['all', $stored], ['item' => GetItemFromContent($this)]))));
+                    // nothing to fill and no lock to follow; a recompute (no item before) or an address the store
+                    // itself changed is kept too - an insert has no item before
+                    if (!$fill && (($lock === null) || ($stored !== (string) $before?->getValue($fid)))) {
+                        continue 2;
                     }
-                    // $expand_string    = ($mode==='insert') ? '{seoname:{ifset:{@'.$fid.':| /}:_#1:{'.$seo_alias.'}}:all'.$seo_charset.'}' : '{ifset:{@'.$fid.':| /}:_#1:{seoname:{'.$seo_alias.'}:all'.$seo_charset.'}}';
-                    // $expand_string    = '{ifset:{@'.$fid.':| /}:_#1:{seoname:{'.$seo_alias.'}:all'.$seo_charset.'}}';
-                    $expand_delimiter = '| /';     // just some unprobabale string from the line above
-                    unset($expand_insert,$expand_update,$recompute);
+                    $aliases ??= self::computingAliases($this->getSliceID(), $fields);
+                    $item    ??= new AA_Item($this->getContent(), $aliases);
+                    // only the item before the store shares the cache - a new item need not clear it
+                    $name      = trim($fill ? $item->unalias($source) : self::unaliasFresh($item, $source));
+                    if (!$fill) {
+                        // the source and the lock as they were before this store - a store renaming the item
+                        // and locking it at once still renames; the lock last, it may query the database
+                        $before_item = new AA_Item($before->getContent(), $aliases);
+                        $old_base    = AA_Stringexpand_Seoname::base(trim(self::unaliasFresh($before_item, $source)), $charset);
+                        if (!AA_Inserter_Seo::follows($stored, $old_base, AA_Stringexpand_Seoname::base($name, $charset)) || AA_Inserter_Seo::locked(self::unaliasFresh($before_item, $lock))) {
+                            continue 2;
+                        }
+                    }
+                    // the source is expanded here, not in {seoname:{expand:...}}, which expanded the name once more
+                    // as a template; the item itself does not count as holding its address; no name, no address
+                    $new_computed_value = array_filter([(new AA_Stringexpand_Seoname(['item' => $item]))->expand($name, 'all', $charset, $id)], 'strlen');
                     break;
                 case 'com':
                     $expand_string = $fnc["param"];
@@ -1661,25 +1679,15 @@ class ItemContent extends AA_Content
                     continue 2;  // next field
             }
 
-            if (strlen($expand_string) <= 0) {
-                continue;
-            }
-            // the code, which (unaliased!) should be stored in the field {ifset:{seo.............}:_#1:{seoname:{_#HEADLINE}:all:windows-1250}}
-            // is in parameter
-            if ($computed_field_exist === false) {
-                $computed_field_exist = true;
-                // prepare item for computing
-                $aliases = new AA_Aliases(new AA_Aliasgenerator_Slice($this->getSliceID()));
-                if ($setting_fields) {
-                    foreach ($fields as $setting_field) {        // the slice aliases know no setting field
-                        $aliases->add($setting_field->getAliases());
-                    }
+            if ($new_computed_value === null) {
+                if (strlen($expand_string) <= 0) {
+                    continue;
                 }
-                $item  = new AA_Item($this->getContent(), $aliases);
+                $aliases ??= self::computingAliases($this->getSliceID(), $fields);
+                $item    ??= new AA_Item($this->getContent(), $aliases);
+                // compute new value for this computed field
+                $new_computed_value = $item->unalias($expand_string);
             }
-
-            // compute new value for this computed field
-            $new_computed_value = $item->unalias($expand_string);
             $aa_val = new AA_Value(strlen($expand_delimiter) ? array_filter(explode($expand_delimiter, $new_computed_value), 'strlen') : $new_computed_value, $field->getProperty('html_default') > 0 ? FLAG_HTML : 0);
 
             // set this value also to $item in order we can count with it
@@ -1711,6 +1719,30 @@ class ItemContent extends AA_Content
         }
 
         return $changed;
+    }
+
+    /** The text expanded for this one state of the item - commands like {expand} cache their output by the item
+     *  id, which the item before the store shares, so no output of one state may serve the other (nor the fields
+     *  computed after this one).
+     */
+    private static function unaliasFresh(AA_Item $item, string $text): string
+    {
+        AA::Contentcache()->clear_soft();
+        $ret = $item->unalias($text);
+        AA::Contentcache()->clear_soft();
+        return $ret;
+    }
+
+    /** the aliases the computed fields are computed with - the slice ones and those of the setting fields */
+    public static function computingAliases(string $slice_id, AA_Fields $fields): AA_Aliases
+    {
+        $aliases = new AA_Aliases(new AA_Aliasgenerator_Slice($slice_id));
+        if ($fields->isSettingCollection()) {
+            foreach ($fields as $setting_field) {        // the slice aliases know no setting field
+                $aliases->add($setting_field->getAliases());
+            }
+        }
+        return $aliases;
     }
 
     /** storeSliceFields function

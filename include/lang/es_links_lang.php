@@ -33,7 +33,6 @@ return [
 // "Use following SSI command to include links to the page: " => "Utilice el siguiente SSI para incluir enlaces a la p\xE1gina:",
 // "New Owner" => "Nuevo propietario",
 // "New Owner's E-mail" => "Correo-e de nuevo propietario",
-// "Deleted" => "Borrado",
 // "Can't get link data" => "No es posible obtener datos de enlaces",
 // "No permission to change state of the link" => "No tiene permisos para cambiar el estado de los enlaces",
 // "Base category not found" => "La categoria base no se encuentra",
@@ -151,17 +150,17 @@ return [
 // include/searchbar.class.php, row 1135
 "Manage filters" => "Administrar filtros",
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "Error: Clave de lectura no se encuentra",
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "Mensaje de noticias de la caja de herramientas",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 // modules/links/check_url.php, row 52
 "Back" => "Regresar",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "Volver a iniciar sesi\xF3n",
 
 // modules/links/actions.php, row 48, 90, 114

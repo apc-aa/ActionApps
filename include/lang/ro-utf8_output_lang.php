@@ -234,16 +234,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Toate categoriile",
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "Eroare: Lipsește parola de citire", // ai 2026-06
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "Mesaj stiri toolkit",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Back" => "Înapoi",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "Reautentificare", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110
@@ -252,24 +252,57 @@ return [
 // misc/proposefieldchange.php, row 118
 "Grabs item relations data POSTed by form" => "Preia datele despre relațiile articolului trimise de formular (POST)", // ai 2026-06
 
-// modules/site/site.php, row 311
+// modules/site/site.php, row 317
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Site-ul este configurat greșit: %1 nu există sau nu poate fi citit. Adăugați acest fișier sau corectați setarea „State file” a acestui modul Site.", // ai 2026-10
 
-// src/Audio/Chapters.php, row 77
+// src/Audio/Chapters.php, row 116
 "Audio player" => "Player audio", // ai 2026-12
 
-// src/Audio/Chapters.php, row 78
+// src/Audio/Chapters.php, row 117
 "Play" => "Redă", // ai 2026-12
 
-// src/Audio/Chapters.php, row 79
+// src/Audio/Chapters.php, row 118
 "Pause" => "Întrerupe", // ai 2026-12
 
-// src/Audio/Chapters.php, row 80
+// src/Audio/Chapters.php, row 119
 "Skip" => "Omite", // ai 2026-12
 
-// src/Audio/Chapters.php, row 81
+// src/Audio/Chapters.php, row 120
 "Playback speed" => "Viteză de redare", // ai 2026-12
 
-// src/Audio/Chapters.php, row 82
+// src/Audio/Chapters.php, row 121
 "Position" => "Poziție", // ai 2026-12
+
+// src/Audio/Chapters.php, row 123
+"Back %1 seconds" => "Înapoi %1 s", // ai 2026-12
+
+// src/Audio/Chapters.php, row 124
+"Forward %1 seconds" => "Înainte %1 s", // ai 2026-12
+
+// src/Audio/Chapters.php, row 125
+"Play again" => "Redă din nou", // ai 2026-12
+
+// src/Audio/Chapters.php, row 126
+"Loading..." => "Se încarcă...", // ai 2026-10
+
+// src/Audio/Chapters.php, row 127
+"The audio could not be loaded" => "Înregistrarea audio nu a putut fi încărcată", // ai 2026-12
+
+// src/Audio/Chapters.php, row 128
+"Finished" => "Terminat", // ai 2026-10
+
+// src/Audio/Chapters.php, row 129
+"Now playing" => "Acum se redă", // ai 2026-12
+
+// src/Audio/Chapters.php, row 131
+"%1 of %2" => "%1 din %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 132
+"Paused" => "În pauză", // ai 2026-12
+
+// src/Audio/Chapters.php, row 134
+"Part %1 of %2" => "Partea %1 din %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 135
+"Parts: %1" => "Părți: %1", // ai 2026-12
 ];

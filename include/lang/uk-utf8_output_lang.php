@@ -212,16 +212,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "Усі рубрики", // ai 2026-06
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "Помилка: відсутній пароль для читання", // ai 2026-06
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "Повідомлення застосунку", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Back" => "Назад", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "Увійти знову", // ai 2026-06
 
 // misc/proposefieldchange.php, row 110
@@ -230,24 +230,57 @@ return [
 // misc/proposefieldchange.php, row 118
 "Grabs item relations data POSTed by form" => "Отримує дані про зв'язки статті, надіслані формою (POST)", // ai 2026-06
 
-// modules/site/site.php, row 311
+// modules/site/site.php, row 317
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "Сайт налаштовано неправильно: %1 не існує або його неможливо прочитати. Додайте цей файл або виправте налаштування «State file» цього модуля сайту.", // ai 2026-10
 
-// src/Audio/Chapters.php, row 77
+// src/Audio/Chapters.php, row 116
 "Audio player" => "Аудіопрогравач", // ai 2026-12
 
-// src/Audio/Chapters.php, row 78
+// src/Audio/Chapters.php, row 117
 "Play" => "Відтворити", // ai 2026-12
 
-// src/Audio/Chapters.php, row 79
+// src/Audio/Chapters.php, row 118
 "Pause" => "Призупинити", // ai 2026-12
 
-// src/Audio/Chapters.php, row 80
+// src/Audio/Chapters.php, row 119
 "Skip" => "Пропустити", // ai 2026-12
 
-// src/Audio/Chapters.php, row 81
+// src/Audio/Chapters.php, row 120
 "Playback speed" => "Швидкість відтворення", // ai 2026-12
 
-// src/Audio/Chapters.php, row 82
+// src/Audio/Chapters.php, row 121
 "Position" => "Позиція", // ai 2026-12
+
+// src/Audio/Chapters.php, row 123
+"Back %1 seconds" => "Назад на %1 с", // ai 2026-12
+
+// src/Audio/Chapters.php, row 124
+"Forward %1 seconds" => "Уперед на %1 с", // ai 2026-12
+
+// src/Audio/Chapters.php, row 125
+"Play again" => "Відтворити знову", // ai 2026-12
+
+// src/Audio/Chapters.php, row 126
+"Loading..." => "Завантаження...", // ai 2026-10
+
+// src/Audio/Chapters.php, row 127
+"The audio could not be loaded" => "Не вдалося завантажити аудіо", // ai 2026-12
+
+// src/Audio/Chapters.php, row 128
+"Finished" => "Завершено", // ai 2026-10
+
+// src/Audio/Chapters.php, row 129
+"Now playing" => "Зараз відтворюється", // ai 2026-12
+
+// src/Audio/Chapters.php, row 131
+"%1 of %2" => "%1 з %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 132
+"Paused" => "Призупинено", // ai 2026-12
+
+// src/Audio/Chapters.php, row 134
+"Part %1 of %2" => "Частина %1 з %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 135
+"Parts: %1" => "Частин: %1", // ai 2026-12
 ];

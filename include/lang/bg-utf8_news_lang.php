@@ -19,6 +19,7 @@ return [
 // End of runtime-translated messages
 
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "Search the content of text and replaces it with another text. No other transformations/unaliasing are applied - just basic search and replace." => "Търси в съдържанието на текста и го заменя с друг текст. Не се прилагат други трансформации/заместване на алиаси - само обикновено търсене и замяна.", // ai 2026-06
 // "ActionApps - Reader Manager" => "ActionApps - Управление на читатели", // ai 2026-06
 // "ActionApps - Item Manager" => "ActionApps - Управление на статии", // ai 2026-06
 // "The file did not arrive whole, is empty or is too large." => "Файлът не пристигна цял, празен е или е твърде голям.", // ai 2026-12
@@ -497,7 +498,7 @@ return [
 // admin/slicewiz.php, row 84
 // admin/um_passwd.php, row 128
 // admin/um_uedit.php, row 332, 346
-// include/itemfunc.php, row 613, 1189
+// include/itemfunc.php, row 614, 1190
 // include/um_util.php, row 296
 "Login name" => "Потребителско име", // ai 2026-06
 
@@ -958,8 +959,8 @@ return [
 // admin/se_fields.php, row 123
 // admin/slicedit.php, row 263
 // central/installapp.php, row 1358, 1438, 1473
-// include/itemfunc.php, row 197
-// include/logs.php, row 1235, 1273
+// include/itemfunc.php, row 198
+// include/logs.php, row 1236, 1274
 // include/menu.php, row 134
 // include/slice.class.php, row 723
 // include/sliceadd.php, row 56, 81
@@ -977,6 +978,7 @@ return [
 // src/Optimize/CheckItemEditsWithoutPermission.php, row 87
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 82
 // src/Optimize/CheckRelatedSlices.php, row 76
+// src/Optimize/CheckSeoLocks.php, row 88
 // src/Optimize/CheckTtsFields.php, row 120
 // src/Optimize/CheckUploadRefusals.php, row 91
 // src/Optimize/CheckUserAliasFunctionLog.php, row 85
@@ -999,8 +1001,8 @@ return [
 "Object" => "Обект", // ai 2026-06
 
 // admin/aafinder.php, row 151
-// include/itemfunc.php, row 306
-// include/logs.php, row 372
+// include/itemfunc.php, row 307
+// include/logs.php, row 373
 // src/AA_Plannedtask.php, row 204
 "Log" => "Дневник", // ai 2026-06
 
@@ -1013,7 +1015,7 @@ return [
 
 // admin/aafinder.php, row 453, 505
 // admin/itemhistory.php, row 47
-// include/itemfunc.php, row 82, 83, 286, 408
+// include/itemfunc.php, row 83, 84, 287, 409
 // include/menu.php, row 165
 // include/menu_util.php, row 89
 "History" => "История", // ai 2026-06
@@ -1048,14 +1050,14 @@ return [
 "ID & SEO" => "ID и SEO", // ai 2026-06
 
 // admin/aafinder.php, row 485, 498
-// include/itemfunc.php, row 195
+// include/itemfunc.php, row 196
 // include/menu.php, row 146
 "Views" => "Изгледи", // ai 2026-06
 
 // admin/aafinder.php, row 487, 500
 // admin/anonym_wizard.php, row 217
 // include/exporter.class.php, row 550
-// include/itemfunc.php, row 383
+// include/itemfunc.php, row 384
 // include/menu.php, row 135
 // include/searchlib.php, row 232
 // src/Isds/SliceRules.php, row 176
@@ -1141,7 +1143,7 @@ return [
 // admin/anonym_wizard.php, row 129
 // admin/write_mail.php, row 311
 // include/menu_util.php, row 635
-// include/stringexpand.php, row 10542, 10621
+// include/stringexpand.php, row 10758, 10837
 "Send" => "Изпрати", // ai 2026-06
 
 // admin/anonym_wizard.php, row 151
@@ -1198,7 +1200,7 @@ return [
 // admin/se_showif.php, row 124
 // admin/search_replace.php, row 198
 // admin/sliceexp_text.php, row 365
-// include/field.class.php, row 1480, 1484
+// include/field.class.php, row 1570, 1574
 // include/form.class.php, row 211
 // include/searchlib.php, row 511
 // src/Import/DetailPage.php, row 2086
@@ -1209,19 +1211,20 @@ return [
 // src/Optimize/CheckRelatedFieldsWithoutSlice.php, row 83
 // src/Optimize/CheckRelatedSlices.php, row 77
 // src/Optimize/CheckRequiredSettings.php, row 69
+// src/Optimize/CheckSeoLocks.php, row 89
 // src/Optimize/CheckTtsFields.php, row 121
 // src/Optimize/CheckTtsRuns.php, row 155, 196
 // src/Optimize/CheckUserAliasFunctionLog.php, row 86
 // src/Optimize/CheckUserAliasFunctions.php, row 88
 // src/Optimize/CheckViewSliceRefusals.php, row 140
 // src/Search/ConditionsInput.php, row 35, 54
-// src/Util/ChangesMonitor.php, row 450
+// src/Util/ChangesMonitor.php, row 505
 "Field" => "Поле", // ai 2026-06
 
 // admin/anonym_wizard.php, row 222
 // admin/se_fieldid.php, row 307
 // admin/se_fields.php, row 381
-// admin/se_history.php, row 140
+// admin/se_history.php, row 141
 // admin/se_javascript.php, row 86
 // central/installapp.php, row 1272
 // include/constants.php, row 458
@@ -1251,7 +1254,7 @@ return [
 
 // admin/console.php, row 70
 // admin/se_javascript.php, row 75
-// include/stringexpand.php, row 99
+// include/stringexpand.php, row 102
 // src/Import/DetailPage.php, row 1896, 2037
 // src/Optimize/CheckImports.php, row 249, 251
 // src/Widget/BranchingMarkup.php, row 27
@@ -1319,7 +1322,7 @@ return [
 "Author" => "Автор", // ai 2026-06
 
 // admin/discedit.php, row 168
-// include/logs.php, row 915, 1374
+// include/logs.php, row 916, 1375
 "IP Address" => "IP адрес", // ai 2026-06
 
 // admin/discedit.php, row 169
@@ -1384,7 +1387,7 @@ return [
 // admin/discedit.php, row 207
 // include/adminpage.class.php, row 407
 // include/se_users.php, row 134
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Back" => "Назад", // ai 2026-06
 
 // admin/discedit.php, row 208
@@ -1395,7 +1398,7 @@ return [
 
 // admin/discedit2.php, row 111, 166
 // admin/write_mail.php, row 137, 285
-// include/logs.php, row 1082
+// include/logs.php, row 1083
 // include/mail.php, row 751
 // src/Optimize/CheckIsdsAccounts.php, row 272
 "Subject" => "Тема", // ai 2026-06
@@ -1441,7 +1444,7 @@ return [
 "Export Item to Selected Slice" => "Експорт на статията в избрана рубрика", // ai 2026-06
 
 // admin/feed_to.php, row 66
-// include/itemfunc.php, row 153
+// include/itemfunc.php, row 154
 "Holding bin" => "Изчакващи", // ai 2026-06
 
 // admin/feed_to.php, row 67
@@ -1515,7 +1518,7 @@ return [
 
 // admin/index.php, row 182
 // include/menu_util.php, row 768
-// include/slice.class.php, row 821
+// include/slice.class.php, row 836
 "Reader management" => "Управление на читатели", // ai 2026-06
 
 // admin/index.php, row 182
@@ -1527,7 +1530,7 @@ return [
 
 // admin/itemedit.php, row 326
 // include/date.php, row 189
-// include/field.class.php, row 1480
+// include/field.class.php, row 1570
 // include/validate.php, row 54, 58
 "Error in" => "Грешка в", // ai 2026-06
 
@@ -1558,14 +1561,14 @@ return [
 "You have no rights to this item." => "Нямате права върху тази статия.", // ai 2026-06
 
 // admin/iteminfo.php, row 46
-// include/itemfunc.php, row 74
+// include/itemfunc.php, row 75
 "Item info" => "Информация за статията", // ai 2026-06
 
 // admin/itemstats.php, row 26
 "You don't have permissions to view item statistics." => "Нямате право да преглеждате статистиката на статията.", // ai 2026-06
 
 // admin/itemstats.php, row 41
-// include/itemfunc.php, row 87, 492
+// include/itemfunc.php, row 88, 493
 // include/menu.php, row 166
 // include/menu_util.php, row 88
 // src/Mailbulk/Gate.php, row 494
@@ -1818,7 +1821,7 @@ return [
 // include/constants.php, row 452
 // include/constedit.php, row 73
 // include/fileman.php, row 34
-// include/logs.php, row 1222
+// include/logs.php, row 1223
 // include/se_users.php, row 173
 // include/searchbar.class.php, row 772
 // include/um_gedit.php, row 32
@@ -1849,7 +1852,7 @@ return [
 // admin/um_gedit.php, row 317, 320
 // include/constants.php, row 459
 // include/constedit.php, row 84
-// include/stringexpand.php, row 100
+// include/stringexpand.php, row 103
 // include/um_gedit.php, row 33
 // src/Manageraction/Central_Linkcheck.php, row 31
 // src/Optimize/AbstractOptimize.php, row 177
@@ -1859,7 +1862,7 @@ return [
 // admin/se_fields.php, row 382
 // include/constants.php, row 454
 // include/constedit.php, row 82
-// include/field.class.php, row 1484
+// include/field.class.php, row 1574
 // src/Optimize/AbstractOptimize.php, row 180
 "Priority" => "Приоритет", // ai 2026-06
 
@@ -1985,7 +1988,7 @@ return [
 
 // admin/se_csv_import.php, row 238, 243
 // include/filedit.php, row 67
-// include/logs.php, row 1295
+// include/logs.php, row 1296
 // src/Import/UploadPage.php, row 313
 // src/Optimize/CheckCookieReads.php, row 55
 // src/Optimize/CheckFileReadRefusals.php, row 77, 100, 133
@@ -2002,7 +2005,7 @@ return [
 
 // admin/se_csv_import.php, row 240, 245
 // admin/se_inputform.php, row 466, 467
-// include/itemfunc.php, row 668, 777, 806, 1494
+// include/itemfunc.php, row 669, 778, 807, 1525
 // include/searchlib.php, row 138
 // src/Import/MappingEditor.php, row 752
 // src/Util/Note.php, row 63
@@ -2209,7 +2212,7 @@ return [
 
 // admin/se_export.php, row 133
 // include/exporter.class.php, row 513
-// include/itemfunc.php, row 146
+// include/itemfunc.php, row 147
 // src/Import/DetailConfig.php, row 818
 "Expired" => "Изтекли", // ai 2026-06
 
@@ -2224,7 +2227,7 @@ return [
 
 // admin/se_export.php, row 136
 // include/exporter.class.php, row 516
-// include/itemfunc.php, row 156
+// include/itemfunc.php, row 157
 // src/Import/DetailConfig.php, row 818
 // src/Manageraction/Central_MoveItem.php, row 45
 "Trash" => "Кошче", // ai 2026-06
@@ -2245,14 +2248,14 @@ return [
 "Output Format" => "Изходен формат", // ai 2026-06
 
 // admin/se_export.php, row 164
-// admin/se_history.php, row 142
+// admin/se_history.php, row 143
 // admin/se_users.php, row 205
 // admin/se_views.php, row 158
 // admin/sliceexp_text.php, row 365
 // central/installapp.php, row 832, 1272
 // include/exporter.class.php, row 537
 // include/fileman.php, row 36
-// include/logs.php, row 567
+// include/logs.php, row 568
 // include/se_users.php, row 173
 // src/Isds/Registry/Page.php, row 512
 // src/Optimize/ViewListingColumns.php, row 81
@@ -2385,7 +2388,8 @@ return [
 "Required" => "Задължително", // ai 2026-06
 
 // admin/se_fields.php, row 386
-// include/stringexpand.php, row 113
+// include/stringexpand.php, row 116
+// src/Optimize/CheckSeoLocks.php, row 90
 "Aliases" => "Алиаси", // ai 2026-06
 
 // admin/se_filters.php, row 87
@@ -2476,22 +2480,22 @@ return [
 // admin/se_fulltext.php, row 224
 "New comments disabled" => "Новите коментари са забранени", // ai 2026-06
 
-// admin/se_history.php, row 57
+// admin/se_history.php, row 58
 "You do not have permissions to view history" => "Нямате право да преглеждате историята", // ai 2026-06
 
-// admin/se_history.php, row 71
+// admin/se_history.php, row 72
 "Set again this old values" => "Възстанови тези стари стойности", // ai 2026-06
 
-// admin/se_history.php, row 81
+// admin/se_history.php, row 82
 "You do not have permissions to change items" => "Нямате право да променяте статии", // ai 2026-06
 
-// admin/se_history.php, row 141
+// admin/se_history.php, row 142
 "Resource ID" => "ID на ресурса", // ai 2026-06
 
-// admin/se_history.php, row 143, 165, 166
+// admin/se_history.php, row 144, 166, 167
 // admin/um_uedit.php, row 281
 // admin/usershow.php, row 89
-// include/logs.php, row 1276
+// include/logs.php, row 1277
 // include/perm_sql.php, row 385, 444, 486
 // src/Optimize/CheckAlertitemRefusals.php, row 99
 // src/Optimize/CheckInstallRuns.php, row 56
@@ -2499,25 +2503,25 @@ return [
 // src/Optimize/CheckOptimizeRuns.php, row 56
 "User" => "Потребител", // ai 2026-06
 
-// admin/se_history.php, row 144
+// admin/se_history.php, row 145
 // src/AA_Plannedtask.php, row 182
 // src/Optimize/CheckImports.php, row 300
 // src/Optimize/CheckQueue.php, row 88, 98
 // src/Optimize/CheckTtsRuns.php, row 152
 "Time" => "Време", // ai 2026-06
 
-// admin/se_history.php, row 160
+// admin/se_history.php, row 161
 "Change ID" => "ID на промяната", // ai 2026-06
 
-// admin/se_history.php, row 164
+// admin/se_history.php, row 165
 "Time of change" => "Време на промяната", // ai 2026-06
 
-// admin/se_history.php, row 167
-// include/itemfunc.php, row 201
+// admin/se_history.php, row 168
+// include/itemfunc.php, row 202
 // src/AA_Plannedtask.php, row 79
 "Item ID" => "ID на статията", // ai 2026-06
 
-// admin/se_history.php, row 216, 217
+// admin/se_history.php, row 222, 223
 "ActionApps - History Manager" => "ActionApps - Управление на историята", // ai 2026-06
 
 // admin/se_import.php, row 126
@@ -2566,7 +2570,7 @@ return [
 "Alias must be always _# + 8 UPPERCASE letters, e.g. _#<b>SOMTHING</b>." => "Алиасът трябва винаги да бъде _# + 8 ГЛАВНИ букви, напр. _#<b>SOMTHING</b>.", // ai 2026-06
 
 // admin/se_inputform.php, row 198, 521
-// include/stringexpand.php, row 98
+// include/stringexpand.php, row 101
 // src/Optimize/CheckUserAliasFunctions.php, row 89
 "Alias" => "Алиас", // ai 2026-06
 
@@ -2575,7 +2579,7 @@ return [
 "Function" => "Функция", // ai 2026-06
 
 // admin/se_inputform.php, row 258
-// include/field.class.php, row 1516
+// include/field.class.php, row 1606
 "You can relate only to a slice where you may edit all items" => "Можете да създадете връзка само към рубрика, в която имате право да редактирате всички статии", // ai 2026-11
 
 // admin/se_inputform.php, row 307
@@ -2593,7 +2597,7 @@ return [
 
 // admin/se_inputform.php, row 394
 // admin/se_view.php, row 561
-// include/slice.class.php, row 1657
+// include/slice.class.php, row 1677
 "Show History" => "Покажи историята", // ai 2026-06
 
 // admin/se_inputform.php, row 398
@@ -2613,7 +2617,7 @@ return [
 "Choose a Constant Group or a Slice." => "Изберете Група константи или Рубрика.", // ai 2026-06
 
 // admin/se_inputform.php, row 425, 441, 452, 480, 523
-// include/logs.php, row 647
+// include/logs.php, row 648
 // src/Import/DetailConfig.php, row 829
 // src/Util/Paramwizard.php, row 171
 "Parameters" => "Параметри", // ai 2026-06
@@ -2652,10 +2656,10 @@ return [
 "Defines how value is stored in database." => "Определя как стойността се съхранява в базата данни.", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Показване на опция 'HTML' / 'обикновен текст'", // ai 2026-06
+"Show 'HTML' / 'plain text' option" => "Показване на опция „HTML“ / „обикновен текст“", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' по подразбиране", // ai 2026-06
+"'HTML' as default" => "„HTML“ по подразбиране", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "Опцията HTML означава, че полето се извежда точно както е попълнено, чрез алиаса {field...........}. Обикновен текст означава, че новите редове се преобразуват в &lt;br&gt; и т.н. HTML е добра опция поне за всякакви нетекстови данни.", // ai 2026-06
@@ -2670,7 +2674,7 @@ return [
 "Code shown in input form before this field" => "Код, показван във формуляра за въвеждане преди това поле", // ai 2026-06
 
 // admin/se_inputform.php, row 492
-"Searchable in AA Item Manager" => "Търсимо в Мениджъра на статии на AA", // ai 2026-06
+"Searchable in AA Item Manager" => "Може да се търси в Мениджъра на статии на AA", // ai 2026-12
 
 // admin/se_inputform.php, row 492
 "The field is shown in Search box in Item Manager." => "Полето се показва в полето за търсене в Мениджъра на статии.", // ai 2026-06
@@ -2694,7 +2698,7 @@ return [
 "Disabled" => "Забранено", // ai 2026-06
 
 // admin/se_inputform.php, row 517
-// src/Util/ChangesMonitor.php, row 509
+// src/Util/ChangesMonitor.php, row 565
 // src/Util/Paramwizard.php, row 178
 "Copy to clipboard" => "Копиране в клипборда", // ai 2026-06
 
@@ -2746,7 +2750,7 @@ return [
 // admin/se_inter_import.php, row 103
 // admin/se_keys.php, row 92
 // central/optimize.php, row 276
-// misc/datovka/datovka.php, row 158
+// misc/datovka/datovka.php, row 164
 // src/Import/DetailConfig.php, row 615
 // src/Import/DetailPage.php, row 984
 // src/Mailbulk/StatsView.php, row 63
@@ -2853,36 +2857,36 @@ return [
 "Triggers" => "Тригери", // ai 2026-06
 
 // admin/se_keys.php, row 66
-"You do not have permissions to change the keys of services here" => "",
+"You do not have permissions to change the keys of services here" => "Нямате право да променяте ключовете на услуги тук", // ai 2026-12
 
 // admin/se_keys.php, row 82, 86
 // include/menu.php, row 138
 // src/Optimize/CheckCredentials.php, row 29
-"Keys of services" => "",
+"Keys of services" => "Ключове на услуги", // ai 2026-12
 
 // admin/se_keys.php, row 87
-"The modules of the website use these keys unless they have their own." => "",
+"The modules of the website use these keys unless they have their own." => "Модулите на сайта използват тези ключове, освен ако нямат собствени.", // ai 2026-12
 
 // admin/se_keys.php, row 87
-"Without a key here the key of the website is used, else the key of the server." => "",
+"Without a key here the key of the website is used, else the key of the server." => "Без ключ тук се използва ключът на сайта, иначе ключът на сървъра.", // ai 2026-12
 
 // admin/se_keys.php, row 91
-"Used for" => "",
+"Used for" => "Използва се за", // ai 2026-12
 
 // admin/se_keys.php, row 97
-"Expiry" => "",
+"Expiry" => "Валиден до", // ai 2026-12
 
 // admin/se_keys.php, row 97
-"Only with a new key, if the service says until when it works" => "",
+"Only with a new key, if the service says until when it works" => "Само с нов ключ, ако услугата посочва до кога е валиден", // ai 2026-12
 
 // admin/se_keys.php, row 99
-"Remove" => "",
+"Remove" => "Премахване", // ai 2026-12
 
 // admin/se_keys.php, row 99
-"Remove the key set here" => "",
+"Remove the key set here" => "Премахни ключа, зададен тук", // ai 2026-12
 
 // admin/se_keys.php, row 104
-"The module belongs to more websites. The key of the first of them that has one is used, in this order: %1" => "",
+"The module belongs to more websites. The key of the first of them that has one is used, in this order: %1" => "Модулът принадлежи към няколко сайта. Използва се ключът на първия от тях, който има такъв, в този ред: %1", // ai 2026-12
 
 // admin/se_mapping.php, row 124, 196
 // admin/se_mapping2.php, row 81
@@ -3233,7 +3237,7 @@ return [
 "Copy Profile from" => "Копиране на профил от", // ai 2026-06
 
 // admin/se_profile.php, row 281
-// src/Util/ChangesMonitor.php, row 509
+// src/Util/ChangesMonitor.php, row 565
 "Copy" => "Копиране", // ai 2026-06
 
 // admin/se_sets.php, row 72
@@ -3577,7 +3581,7 @@ return [
 "Settings" => "Настройки", // ai 2026-06
 
 // admin/se_view.php, row 595
-// include/itemfunc.php, row 1496
+// include/itemfunc.php, row 1527
 // include/searchbar.class.php, row 54
 // src/AA_Plannedtask.php, row 72, 182
 "Condition" => "Условие", // ai 2026-06
@@ -3588,8 +3592,8 @@ return [
 
 // admin/se_view.php, row 676
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2065, 2069, 2071
-// include/stringexpand.php, row 1892
+// include/slice.class.php, row 2087, 2091, 2093
+// include/stringexpand.php, row 1929
 // src/Import/DetailConfig.php, row 859
 "No" => "Не", // ai 2026-06
 
@@ -3636,7 +3640,7 @@ return [
 
 // admin/se_views.php, row 176, 241, 261
 // include/formutil.php, row 1827, 1834
-// include/logs.php, row 1277
+// include/logs.php, row 1278
 // src/Isds/Registry/MatchRow.php, row 85
 // src/Optimize/StateCheckModel.php, row 234
 "New" => "Нов", // ai 2026-06
@@ -3645,7 +3649,7 @@ return [
 "Are you sure you want to delete selected view?" => "Наистина ли искате да изтриете избрания изглед?", // ai 2026-06
 
 // admin/se_views.php, row 210
-// include/slice.class.php, row 2069
+// include/slice.class.php, row 2091
 "Views only inside pages" => "Изгледи само вътре в страници", // ai 2026-11
 
 // admin/se_views.php, row 211
@@ -3677,7 +3681,7 @@ return [
 
 // admin/search_replace.php, row 189
 // central/installapp.php, row 833
-// include/slice.class.php, row 820
+// include/slice.class.php, row 835
 // src/Optimize/SeoDuplicates.php, row 148
 "Items" => "Статии", // ai 2026-06
 
@@ -4255,7 +4259,7 @@ return [
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
-// include/logs.php, row 932
+// include/logs.php, row 933
 // include/menu_util.php, row 75
 // include/se_users.php, row 142
 // src/Optimize/CheckLoginAddresses.php, row 101
@@ -4565,7 +4569,7 @@ return [
 "Send this email to other recipients" => "Изпращане на този имейл до други получатели", // ai 2026-11
 
 // admin/write_mail.php, row 275
-// include/logs.php, row 1081
+// include/logs.php, row 1082
 // src/Mailbulk/StatsView.php, row 63
 "Recipients" => "Получатели", // ai 2026-06
 
@@ -4646,14 +4650,14 @@ return [
 "App" => "Приложение", // ai 2026-10
 
 // central/appstore.php, row 165
-// include/logs.php, row 1223
+// include/logs.php, row 1224
 "Version" => "Версия", // ai 2026-10
 
 // central/appstore.php, row 165
 // central/installapp.php, row 1358
 // include/menu.php, row 236
 // include/menu_util.php, row 454, 764
-// include/slice.class.php, row 1747
+// include/slice.class.php, row 1769
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckAlerts.php, row 124
 // src/Optimize/CheckMailbulkStats.php, row 50
@@ -4794,7 +4798,7 @@ return [
 
 // central/installapp.php, row 452
 // include/feeding.php, row 452, 488
-// include/logs.php, row 1224, 1274
+// include/logs.php, row 1225, 1275
 // src/Import/Definition.php, row 103
 // src/Import/DetailConfig.php, row 342, 399
 // src/Import/DetailPage.php, row 657
@@ -4824,7 +4828,7 @@ return [
 "slices and Alerts" => "рубрики и известия", // ai 2026-10
 
 // central/installapp.php, row 485, 1358
-// include/slice.class.php, row 1378
+// include/slice.class.php, row 1398
 // src/Central/FindingText.php, row 496
 // src/Optimize/CheckIsdsRegistry.php, row 88
 // src/Optimize/SeoDuplicates.php, row 66
@@ -4840,7 +4844,7 @@ return [
 "Hold Ctrl to choose more of them." => "Задръжте Ctrl, за да изберете няколко.", // ai 2026-10
 
 // central/installapp.php, row 506
-// include/logs.php, row 807, 1309
+// include/logs.php, row 808, 1310
 "Mode" => "Режим", // ai 2026-06
 
 // central/installapp.php, row 507
@@ -5143,12 +5147,12 @@ return [
 "keep the value of the app" => "запази стойността на приложението", // ai 2026-10
 
 // central/installapp.php, row 1168
-// include/slice.class.php, row 2065, 2069, 2071
-// include/stringexpand.php, row 1892
+// include/slice.class.php, row 2087, 2091, 2093
+// include/stringexpand.php, row 1929
 "Yes" => "Да", // ai 2026-06
 
 // central/installapp.php, row 1179
-// src/Util/ChangesMonitor.php, row 506
+// src/Util/ChangesMonitor.php, row 562
 "(empty)" => "(празно)", // ai 2026-06
 
 // central/installapp.php, row 1184
@@ -5235,7 +5239,8 @@ return [
 
 // central/installapp.php, row 1370
 // central/optimize.php, row 400
-// include/logs.php, row 809
+// include/logs.php, row 810
+// src/Audio/Chapters.php, row 128
 // src/Import/RunView.php, row 60
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 216, 219
@@ -5384,7 +5389,7 @@ return [
 "Allow long table locks" => "Разреши дълги заключвания на таблици", // ai 2026-11
 
 // central/optimize.php, row 258, 319
-// include/logs.php, row 733
+// include/logs.php, row 734
 // include/menu_util.php, row 50
 // src/Manageraction/Central_GetToken.php, row 55
 // src/Optimize/CheckCentralCredentials.php, row 51
@@ -5401,7 +5406,7 @@ return [
 "Last runs" => "Последни изпълнения", // ai 2026-11
 
 // central/optimize.php, row 276
-// include/logs.php, row 808
+// include/logs.php, row 809
 // src/Import/DetailPage.php, row 926
 // src/Mailbulk/StatsView.php, row 63
 // src/Optimize/CheckImports.php, row 154, 162
@@ -5433,7 +5438,7 @@ return [
 "While this page is open, it runs the steps one right after another. Closed, the run goes on in the task queue of this AA." => "Докато тази страница е отворена, тя изпълнява стъпките една след друга. Ако я затворите, изпълнението продължава в опашката със задачи на това AA.", // ai 2026-11
 
 // central/optimize.php, row 319
-// include/logs.php, row 1106
+// include/logs.php, row 1107
 // src/Import/DetailPage.php, row 1896
 // src/Optimize/CheckPhpFatals.php, row 64
 "Message" => "Съобщение", // ai 2026-06
@@ -5677,7 +5682,7 @@ return [
 "Short Id" => "Кратко ID", // ai 2026-06
 
 // include/constants.php, row 456
-// include/logs.php, row 971, 1003
+// include/logs.php, row 972, 1004
 // src/Optimize/CheckQueuedClassMissing.php, row 66
 "Class" => "Клас", // ai 2026-06
 
@@ -5686,7 +5691,7 @@ return [
 "Level" => "Ниво", // ai 2026-06
 
 // include/constants.php, row 512
-// include/logs.php, row 1183
+// include/logs.php, row 1184
 "Feed" => "Обмен", // ai 2026-06
 
 // include/constants.php, row 513
@@ -6156,63 +6161,63 @@ return [
 // include/field.class.php, row 828
 "Edit the condition" => "Редактирай условието", // ai 2026-11
 
-// include/field.class.php, row 1231
+// include/field.class.php, row 1321
 // include/itemview.php, row 143
 "number of found items" => "брой намерени статии", // ai 2026-06
 
-// include/field.class.php, row 1232
+// include/field.class.php, row 1322
 "index of item within whole listing (begins with 0)" => "пореден номер на статията в целия списък (започва от 0)", // ai 2026-06
 
-// include/field.class.php, row 1233
+// include/field.class.php, row 1323
 "index of item within a page (it begins from 0 on each page listed by pagescroller)" => "пореден номер на статията в страницата (започва от 0 на всяка страница, показана от pagescroller)", // ai 2026-06
 
-// include/field.class.php, row 1234
+// include/field.class.php, row 1324
 "index of a group on page (it begins from 0 on each page)" => "индекс на групата в страницата (започва от 0 на всяка страница)", // ai 2026-06
 
-// include/field.class.php, row 1235
+// include/field.class.php, row 1325
 "index of item within a group on page (it begins from 0 on each group)" => "индекс на статията в групата на страницата (започва от 0 във всяка група)", // ai 2026-06
 
-// include/field.class.php, row 1236
+// include/field.class.php, row 1326
 "alias for Item ID" => "алиас за ID на статията", // ai 2026-06
 
-// include/field.class.php, row 1237
+// include/field.class.php, row 1327
 "alias for Short Item ID" => "алиас за краткото ID на статията", // ai 2026-06
 
-// include/field.class.php, row 1245, 1246
+// include/field.class.php, row 1335, 1336
 "alias used on admin page index.php for itemedit url" => "алиас, използван в административната страница index.php за URL на itemedit.php", // ai 2026-06
 
-// include/field.class.php, row 1247
+// include/field.class.php, row 1337
 "Alias used on admin page index.php for edit discussion url" => "Алиас, използван в административната страница index.php за URL на discedit.php", // ai 2026-06
 
-// include/field.class.php, row 1248
+// include/field.class.php, row 1338
 "Title of Slice for RSS" => "Заглавие на рубриката за RSS", // ai 2026-06
 
-// include/field.class.php, row 1249
+// include/field.class.php, row 1339
 "Link to the Slice for RSS" => "Връзка към рубриката за RSS", // ai 2026-06
 
-// include/field.class.php, row 1250
+// include/field.class.php, row 1340
 "Short description (owner and name) of slice for RSS" => "Кратко описание (собственик и име) на рубриката за RSS", // ai 2026-06
 
-// include/field.class.php, row 1251
+// include/field.class.php, row 1341
 "Date RSS information is generated, in RSS date format" => "Дата на генериране на RSS информацията, в RSS формат за дата", // ai 2026-06
 
-// include/field.class.php, row 1252
+// include/field.class.php, row 1342
 "Slice name" => "Име на рубриката", // ai 2026-06
 
-// include/field.class.php, row 1254
+// include/field.class.php, row 1344
 "Current MLX language" => "Текущ MLX език", // ai 2026-06
 
-// include/field.class.php, row 1255
+// include/field.class.php, row 1345
 "HTML markup direction tag (e.g. DIR=RTL)" => "HTML таг за посока на текста (напр. DIR=RTL)", // ai 2026-06
 
-// include/field.class.php, row 1338, 1635
+// include/field.class.php, row 1428, 1725
 // src/Util/Searchfields.php, row 199
 "-- any text field --" => "-- произволно текстово поле --", // ai 2026-06
 
-// include/field.class.php, row 1447
+// include/field.class.php, row 1537
 " (this)" => " (тази)", // ai 2026-06
 
-// include/field.class.php, row 1510, 1529, 1543
+// include/field.class.php, row 1600, 1619, 1633
 "Can't copy field" => "Полето не може да бъде копирано", // ai 2026-10
 
 // include/filedit.php, row 82
@@ -6364,7 +6369,7 @@ return [
 "Widget" => "",
 
 // include/form.class.php, row 212
-// include/logs.php, row 1359
+// include/logs.php, row 1360
 // src/Manageraction/Item_Move2Slice.php, row 54
 // src/Manageraction/View_Flag.php, row 52
 "Slice ID" => "ID на рубриката", // ai 2026-06
@@ -6440,7 +6445,7 @@ return [
 // include/formutil.php, row 1838
 // include/menu.php, row 142
 // src/Import/DetailCatalog.php, row 141
-// src/Util/ChangesMonitor.php, row 450
+// src/Util/ChangesMonitor.php, row 505
 "Change" => "Промени", // ai 2026-06
 
 // include/formutil.php, row 1981, 2168
@@ -6452,7 +6457,7 @@ return [
 "Offer" => "Налични", // ai 2026-06
 
 // include/formutil.php, row 2232
-// include/stringexpand.php, row 11839, 11862
+// include/stringexpand.php, row 12088, 12111
 // src/Import/DetailCatalog.php, row 179
 // src/Widget/MflWidget.php, row 144
 // src/Widget/RimWidget.php, row 288
@@ -6477,7 +6482,7 @@ return [
 "Group Name" => "Име на групата", // ai 2026-06
 
 // include/formutil.php, row 3353
-// include/logs.php, row 764, 864, 1133
+// include/logs.php, row 765, 865, 1134
 // src/Optimize/CheckNightly.php, row 146, 153
 // src/Optimize/StateCheckModel.php, row 273
 "Count" => "Брой", // ai 2026-06
@@ -6645,407 +6650,416 @@ return [
 // include/item.php, row 853
 "Error: wrong alias function %1 for %2" => "Грешка: грешна функция за алиас %1 за %2", // ai 2026-06
 
-// include/item_content.php, row 1136, 1194
+// include/item_content.php, row 1144, 1202
 "No Slice Id specified" => "Не е зададено ID на рубрика", // ai 2026-06
 
-// include/item_content.php, row 1182
+// include/item_content.php, row 1190
 "No Permission to insert Item for user %1" => "Потребителят %1 няма право да вмъква статии", // ai 2026-06
 
-// include/item_content.php, row 1198
+// include/item_content.php, row 1206
 "Bad Item Id" => "Грешно ID на статия", // ai 2026-06
 
-// include/item_content.php, row 1360
+// include/item_content.php, row 1368
 "No Id specified (%1 - %2)" => "Не е зададено ID (%1 - %2)", // ai 2026-06
 
-// include/item_content.php, row 1365
+// include/item_content.php, row 1373
 "Duplicated ID - skipped (%1 - %2)" => "Дублирано ID - пропуснато (%1 - %2)", // ai 2026-06
 
-// include/item_content.php, row 1387
+// include/item_content.php, row 1395
 "StoreItem for slice %1 - failed parameter check for id = '%2'" => "StoreItem за рубрика %1 - неуспешна проверка на параметрите за id = '%2'", // ai 2026-06
 
-// include/item_content.php, row 1397
+// include/item_content.php, row 1405
 "No Status code" => "Липсва код за състояние", // ai 2026-06
 
-// include/itemfunc.php, row 67
+// include/itemfunc.php, row 68
 "Add item" => "Добавяне на статия", // ai 2026-06
 
-// include/itemfunc.php, row 72
+// include/itemfunc.php, row 73
 "Edit item" => "Редактиране на статия", // ai 2026-06
 
-// include/itemfunc.php, row 130
+// include/itemfunc.php, row 131
 "by %1" => "от %1", // ai 2026-06
 
-// include/itemfunc.php, row 143
+// include/itemfunc.php, row 144
 "Scheduled" => "Планирано", // ai 2026-06
 
-// include/itemfunc.php, row 144
+// include/itemfunc.php, row 145
 "not yet on the public site" => "все още не е на публичния сайт", // ai 2026-06
 
-// include/itemfunc.php, row 147, 154, 157
+// include/itemfunc.php, row 148, 155, 158
 "not on the public site" => "не е на публичния сайт", // ai 2026-06
 
-// include/itemfunc.php, row 150, 191
+// include/itemfunc.php, row 151, 192
 "Published" => "Публикувано", // ai 2026-06
 
-// include/itemfunc.php, row 174
+// include/itemfunc.php, row 175
 "View on public site" => "Покажи на публичния сайт", // ai 2026-10
 
-// include/itemfunc.php, row 188
+// include/itemfunc.php, row 189
 "Never" => "Никога", // ai 2026-06
 
-// include/itemfunc.php, row 189
+// include/itemfunc.php, row 190
 "not used on this site" => "не се използва на този сайт", // ai 2026-06
 
-// include/itemfunc.php, row 192
+// include/itemfunc.php, row 193
 // src/Optimize/CheckCredentials.php, row 188
 "Expires" => "Изтича", // ai 2026-06
 
-// include/itemfunc.php, row 193
+// include/itemfunc.php, row 194
 // include/modutils.php, row 149
 // src/Util/Note.php, row 60
 "Created" => "Създадено", // ai 2026-06
 
-// include/itemfunc.php, row 194
+// include/itemfunc.php, row 195
 "Last edited" => "Последна редакция", // ai 2026-06
 
-// include/itemfunc.php, row 196
+// include/itemfunc.php, row 197
 "Revisions" => "Ревизии", // ai 2026-06
 
-// include/itemfunc.php, row 198
+// include/itemfunc.php, row 199
 "Short ID" => "Кратко ID", // ai 2026-06
 
-// include/itemfunc.php, row 204
+// include/itemfunc.php, row 205
 // src/Import/DetailCatalog.php, row 170
 "Details" => "Подробности", // ai 2026-06
 
-// include/itemfunc.php, row 245
+// include/itemfunc.php, row 246
 "Item table record for the item" => "Запис на статията в таблица item", // ai 2026-06
 
-// include/itemfunc.php, row 283
+// include/itemfunc.php, row 284
 "Content table records for the item" => "Записи на статията в таблица content", // ai 2026-06
 
-// include/itemfunc.php, row 302
+// include/itemfunc.php, row 303
 "Referenced items" => "Реферирани статии", // ai 2026-06
 
-// include/itemfunc.php, row 311
+// include/itemfunc.php, row 312
 "AA_Item structure" => "Структура AA_Item", // ai 2026-06
 
-// include/itemfunc.php, row 342
+// include/itemfunc.php, row 343
 "Technical details" => "Технически подробности", // ai 2026-06
 
-// include/itemfunc.php, row 383
+// include/itemfunc.php, row 384
 "When" => "Кога", // ai 2026-06
 
-// include/itemfunc.php, row 383
+// include/itemfunc.php, row 384
 "Changed by" => "Променено от", // ai 2026-06
 
-// include/itemfunc.php, row 412
+// include/itemfunc.php, row 413
 "Full history" => "Пълна история", // ai 2026-06
 
-// include/itemfunc.php, row 439
+// include/itemfunc.php, row 440
 "Total views" => "Общо показвания", // ai 2026-06
 
-// include/itemfunc.php, row 458
+// include/itemfunc.php, row 459
 "Average / day" => "Средно / ден", // ai 2026-06
 
-// include/itemfunc.php, row 462
+// include/itemfunc.php, row 463
 "Last 7 days" => "Последните 7 дни", // ai 2026-06
 
-// include/itemfunc.php, row 463
+// include/itemfunc.php, row 464
 "Last 30 days" => "Последните 30 дни", // ai 2026-06
 
-// include/itemfunc.php, row 465
+// include/itemfunc.php, row 466
 "Last viewed" => "Последно показване", // ai 2026-06
 
-// include/itemfunc.php, row 469
+// include/itemfunc.php, row 470
 "Avg response" => "Средно време за отговор", // ai 2026-06
 
-// include/itemfunc.php, row 472
+// include/itemfunc.php, row 473
 "Served from cache" => "Обслужено от кеша", // ai 2026-06
 
-// include/itemfunc.php, row 496
+// include/itemfunc.php, row 497
 "Full statistics" => "Пълна статистика", // ai 2026-06
 
-// include/itemfunc.php, row 523
+// include/itemfunc.php, row 524
 "No detailed view statistics have been recorded for this item yet." => "За тази статия все още няма записана подробна статистика на показванията.", // ai 2026-06
 
-// include/itemfunc.php, row 527
+// include/itemfunc.php, row 528
 "Open full statistics" => "Отвори пълната статистика", // ai 2026-06
 
-// include/itemfunc.php, row 564
+// include/itemfunc.php, row 565
 "Now, i.e. current date" => "Сега, т.е. текущата дата", // ai 2026-06
 
-// include/itemfunc.php, row 580
+// include/itemfunc.php, row 581
 "Never, i.e. maximum date" => "Никога, т.е. максималната дата", // ai 2026-06
 
-// include/itemfunc.php, row 597
+// include/itemfunc.php, row 598
 "User ID" => "ID на потребителя", // ai 2026-06
 
-// include/itemfunc.php, row 631
+// include/itemfunc.php, row 632
 "Date + 'Parameter' days" => "Дата + 'Параметър' дни", // ai 2026-06
 
-// include/itemfunc.php, row 640
+// include/itemfunc.php, row 641
 "Number of days" => "Брой дни", // ai 2026-06
 
-// include/itemfunc.php, row 659
+// include/itemfunc.php, row 660
 "Text from 'Parameter'" => "Текст от 'Параметър'", // ai 2026-06
 
-// include/itemfunc.php, row 702
+// include/itemfunc.php, row 703
 "Random string" => "Случаен низ", // ai 2026-06
 
-// include/itemfunc.php, row 707
+// include/itemfunc.php, row 708
 "Random alphanumeric [A-Z0-9] string." => "Случаен буквено-цифров низ [A-Z0-9].", // ai 2026-06
 
-// include/itemfunc.php, row 716
+// include/itemfunc.php, row 717
 "String length" => "Дължина на низа", // ai 2026-06
 
-// include/itemfunc.php, row 717
+// include/itemfunc.php, row 718
 "Field to check" => "Поле за проверка", // ai 2026-06
 
-// include/itemfunc.php, row 717
+// include/itemfunc.php, row 718
 "If you need a unique code, you must send the field ID, the function will then look into this field to ensure uniqueness." => "Ако се нуждаете от уникален код, трябва да зададете ID на полето; функцията ще проверява в това поле, за да осигури уникалност.", // ai 2026-06
 
-// include/itemfunc.php, row 718
+// include/itemfunc.php, row 719
 "Slice only" => "Само тази рубрика", // ai 2026-06
 
-// include/itemfunc.php, row 718
+// include/itemfunc.php, row 719
 "Do you want to check for uniqueness this slice only or all slices?" => "Искате ли уникалността да се проверява само в тази рубрика или във всички рубрики?", // ai 2026-06
 
-// include/itemfunc.php, row 763
+// include/itemfunc.php, row 764
 "AA Expression" => "AA израз", // ai 2026-06
 
-// include/itemfunc.php, row 768
+// include/itemfunc.php, row 769
 "any text with possible {AA expressions} like: {date:Y}" => "произволен текст с възможни {AA изрази}, напр.: {date:Y}", // ai 2026-06
 
-// include/itemfunc.php, row 797
+// include/itemfunc.php, row 798
 "Multivalue" => "Многостойностно", // ai 2026-06
 
-// include/itemfunc.php, row 807
+// include/itemfunc.php, row 808
 // include/transformation.class.php, row 604
 "Delimiter" => "Разделител", // ai 2026-06
 
-// include/itemfunc.php, row 969
+// include/itemfunc.php, row 970
 // src/Isds/SliceRules.php, row 303, 382
 "Text = don't modify" => "Текст = без промяна", // ai 2026-06
 
-// include/itemfunc.php, row 973
+// include/itemfunc.php, row 974
 "Does not modify the value." => "Не променя стойността.", // ai 2026-06
 
-// include/itemfunc.php, row 982
+// include/itemfunc.php, row 983
 "Date = don't modify" => "Дата = без промяна", // ai 2026-06
 
-// include/itemfunc.php, row 986, 1002
+// include/itemfunc.php, row 987, 1003
 "Does not modify the value (just like Text), but it is better to separate it for future usage." => "Не променя стойността (също като Текст), но е по-добре да се отдели за бъдеща употреба.", // ai 2026-06
 
-// include/itemfunc.php, row 998
+// include/itemfunc.php, row 999
 "Number = don't modify" => "Число = без промяна", // ai 2026-06
 
-// include/itemfunc.php, row 1011
+// include/itemfunc.php, row 1012
 "Boolean = store 0 or 1" => "Boolean = записва 0 или 1", // ai 2026-06
 
-// include/itemfunc.php, row 1029
+// include/itemfunc.php, row 1030
 "Float" => "Дробно число", // ai 2026-06
 
-// include/itemfunc.php, row 1033
+// include/itemfunc.php, row 1034
 "Real float - could convert big numbers to scientific notation (1.23E+29)" => "Истински float - може да преобразува големи числа в научна нотация (1.23E+29)", // ai 2026-06
 
-// include/itemfunc.php, row 1047
+// include/itemfunc.php, row 1048
 "Decimal" => "Десетично число", // ai 2026-06
 
-// include/itemfunc.php, row 1051
+// include/itemfunc.php, row 1052
 "The same as Float, but does not convert big numbers to  scientific notation (1.23E+29)" => "Същото като Float, но не преобразува големи числа в научна нотация (1.23E+29)", // ai 2026-06
 
-// include/itemfunc.php, row 1065
+// include/itemfunc.php, row 1066
 "Trim" => "Подрязване", // ai 2026-06
 
-// include/itemfunc.php, row 1069
+// include/itemfunc.php, row 1070
 "Remove whitespaces from beginning and end and also normalize UTF (NFC)" => "Премахва интервалите в началото и края и също нормализира UTF (NFC)", // ai 2026-06
 
-// include/itemfunc.php, row 1092
+// include/itemfunc.php, row 1093
 "Item IDs" => "ID на статии", // ai 2026-06
 
-// include/itemfunc.php, row 1127
+// include/itemfunc.php, row 1128
 "The tag '%1' could not be stored: %2" => "Етикетът „%1“ не можа да бъде съхранен: %2", // ai 2026-10
 
-// include/itemfunc.php, row 1161
+// include/itemfunc.php, row 1162
 "User ID = always store current user ID" => "ID на потребител = винаги записва ID на текущия потребител", // ai 2026-06
 
-// include/itemfunc.php, row 1165
+// include/itemfunc.php, row 1166
 "Inserts the identity of the current user, no matter what the user sets." => "Вмъква самоличността на текущия потребител, независимо какво е задал потребителят.", // ai 2026-06
 
-// include/itemfunc.php, row 1217
+// include/itemfunc.php, row 1218
 "Now = always store current time" => "Сега = винаги записва текущото време", // ai 2026-06
 
-// include/itemfunc.php, row 1221
+// include/itemfunc.php, row 1222
 "Inserts the current time, no matter what the user sets." => "Вмъква текущото време, независимо какво зададе потребителят.", // ai 2026-06
 
-// include/itemfunc.php, row 1257
+// include/itemfunc.php, row 1258
 "Computed field for INSERT/UPDATE" => "Изчисляемо поле за INSERT/UPDATE", // ai 2026-06
 
-// include/itemfunc.php, row 1261
+// include/itemfunc.php, row 1262
 "The field is the result of expression written in \"Code for unaliasing\". It is a good solution for all values, which could be precomputed, since its computation on item-show-time would be slow. Yes, you can use {view...}, {include...}, {switch...} here" => "Полето е резултат от израза, записан в \"Код за разгръщане на алиаси\". Това е добро решение за всички стойности, които могат да се изчислят предварително, тъй като изчисляването им при показване на статията би било бавно. Да, тук можете да използвате {view...}, {include...}, {switch...}", // ai 2026-06
 
-// include/itemfunc.php, row 1270
+// include/itemfunc.php, row 1271
 "Code for unaliasing (INSERT)" => "Код за разгръщане на алиаси (INSERT)", // ai 2026-06
 
-// include/itemfunc.php, row 1270, 1306
+// include/itemfunc.php, row 1271, 1307
 "There you can write any string. The string will be unaliased on item store, so you can use any {...} construct as well as field aliases here" => "Тук можете да напишете произволен низ. Низът ще бъде разгърнат при записване на статията, така че можете да използвате всякакви конструкции {...}, както и алиаси на полета", // ai 2026-06
 
-// include/itemfunc.php, row 1271
+// include/itemfunc.php, row 1272
 "Code for unaliasing (UPDATE)" => "Код за разгръщане на алиаси (UPDATE)", // ai 2026-06
 
-// include/itemfunc.php, row 1271
+// include/itemfunc.php, row 1272
 "The same as above, but just for UPDATE operation. If unfilled, the value of the field stays unchanged" => "Същото като по-горе, но само за операцията UPDATE. Ако не е попълнено, стойността на полето остава непроменена", // ai 2026-06
 
-// include/itemfunc.php, row 1272
+// include/itemfunc.php, row 1273
 "Multivalue delimiter" => "Разделител на множествени стойности", // ai 2026-06
 
-// include/itemfunc.php, row 1272
+// include/itemfunc.php, row 1273
 "Character or string, which will split the computed string into multiple values (the same field)" => "Знак или низ, който разделя изчисления низ на няколко стойности (на същото поле)", // ai 2026-06
 
-// include/itemfunc.php, row 1273
+// include/itemfunc.php, row 1274
 "Recompute every" => "Интервал на преизчисляване", // ai 2026-06
 
-// include/itemfunc.php, row 1273
+// include/itemfunc.php, row 1274
 "The field will be recomputed every minute, hour, ... (using UPDATE code above). The times are not exact - the minute means something 1-10 minutes. If not filled, the field will be recomputed only on insert/update of the item." => "Полето ще се преизчислява всяка минута, час, ... (чрез UPDATE кода по-горе). Времената не са точни - минута означава приблизително 1-10 минути. Ако не е попълнено, полето се преизчислява само при вмъкване/обновяване на статията.", // ai 2026-06
 
-// include/itemfunc.php, row 1293
+// include/itemfunc.php, row 1294
 "Computed field" => "Изчисляемо поле", // ai 2026-06
 
-// include/itemfunc.php, row 1297
+// include/itemfunc.php, row 1298
 "The field is the result of expression written in \\\"Code for unaliasing\\\". It is good solution for all values, which could be precomputed, since its computation on item-show-time would be slow. Yes, you can use {view...}, {include...}, {switch...} here" => "Полето е резултат от израза, записан в \\\"Код за разгръщане на алиаси\\\". Това е добро решение за всички стойности, които могат да се изчислят предварително, тъй като изчисляването им при показване на статията би било бавно. Да, тук можете да използвате {view...}, {include...}, {switch...}", // ai 2026-06
 
-// include/itemfunc.php, row 1306
+// include/itemfunc.php, row 1307
 "Code for unaliasing (INSERT+UPDATE)" => "Код за разгръщане на алиаси (INSERT+UPDATE)", // ai 2026-06
 
-// include/itemfunc.php, row 1328
+// include/itemfunc.php, row 1329
 "SEO Name" => "SEO име", // ai 2026-06
 
-// include/itemfunc.php, row 1332
+// include/itemfunc.php, row 1333
 "If the field is not filled, compute seoname from _#HEADLINE alias (or another if specified) unique to all slices in sitemodules, where the slice is mentioned in \"Uses slices\" settings. Basically the SEO Name alias is shortcut for computed field with {ifset:{seo.............}:_#1:{seoname:{_#HEADLINE}:all:CHARSET}}" => "Ако полето не е попълнено, seoname се изчислява от алиаса _#HEADLINE (или друг, ако е зададен), уникално за всички рубрики в site модулите, в които рубриката е посочена в настройката \"Uses slices\". По същество алиасът SEO име е съкращение за изчисляемо поле с {ifset:{seo.............}:_#1:{seoname:{_#HEADLINE}:all:CHARSET}}", // ai 2026-06
 
-// include/itemfunc.php, row 1341
+// include/itemfunc.php, row 1334
+"With a lock after the alias (_#HEADLINE:_#SEO_LOCK), the address follows the changes of the name until the lock gives something other than empty or 0." => "Със заключване след алиаса (_#HEADLINE:_#SEO_LOCK) адресът следва промените на името, докато заключването не даде нещо различно от празно или 0.", // ai 2026-12
+
+// include/itemfunc.php, row 1335
+"Typical use: {newitem} creates the item with a provisional headline; the address takes the real headline the editor writes on the first update and keeps it afterwards: _#HEADLINE:{ifeq:{_#HEADLINE}:New article:0:1}" => "Типична употреба: {newitem} създава статията с временно заглавие; адресът приема истинското заглавие, което редакторът напише при първата актуализация, и го запазва и след това: _#HEADLINE:{ifeq:{_#HEADLINE}:New article:0:1}", // ai 2026-12
+
+// include/itemfunc.php, row 1344
 "Alias to compute from" => "Алиас, от който се изчислява", // ai 2026-06
 
-// include/itemfunc.php, row 1341
+// include/itemfunc.php, row 1344
 "if not specified, the _#HEADLINE is used" => "ако не е зададен, се използва _#HEADLINE", // ai 2026-06
 
-// include/itemfunc.php, row 1361
+// include/itemfunc.php, row 1344
+"An expression may follow after a colon as the lock: _#HEADLINE:_#SEO_LOCK. Then the address changes with the name until the lock (evaluated on the item before saving) gives something other than empty or 0; _#HEADLINE:0 follows the name always. An address typed by hand, or one the lock froze, stays. An empty field is always computed again." => "След двоеточие може да следва израз като заключване: _#HEADLINE:_#SEO_LOCK. Тогава адресът се променя заедно с името, докато заключването (изчислено върху статията преди запис) не даде нещо различно от празно или 0; _#HEADLINE:0 следва името винаги. Адрес, въведен ръчно или замразен от заключването, остава. Празно поле винаги се изчислява наново.", // ai 2026-12
+
+// include/itemfunc.php, row 1392
 "Unique number for this field (from 1,..)" => "Уникален номер за това поле (от 1,..)", // ai 2026-06
 
-// include/itemfunc.php, row 1365
+// include/itemfunc.php, row 1396
 "A new item gets the highest number of this field in the slice + 1 (1 for the first item). Items in all bins count, trash included, so a number is never given twice. Any value the new item brings (a copy of another item, an import, a restored slice backup) is replaced. An existing item keeps its number when the field comes empty and when a feed updates it. Needs InnoDB tables - with MyISAM two inserts at the same moment may get the same number." => "Нова статия получава най-високия номер на това поле в рубриката + 1 (1 за първата статия). Броят се статиите във всички папки, включително Кошчето, така че един номер никога не се дава два пъти. Всяка стойност, която новата статия носи (копие на друга статия, импорт, възстановено архивно копие на рубрика), се заменя. Съществуваща статия запазва номера си, когато полето дойде празно и когато я обнови обменът на статии. Изисква InnoDB таблици – при MyISAM две вмъквания в един и същи момент могат да получат еднакъв номер.", // ai 2026-10
 
-// include/itemfunc.php, row 1481
+// include/itemfunc.php, row 1512
 "Text to speech" => "Текст в реч", // ai 2026-12
 
-// include/itemfunc.php, row 1485
+// include/itemfunc.php, row 1516
 "A synthetic voice reads the item aloud: a few minutes after the item is saved, the field gets the address of an MP3 file made by Google Text-to-Speech. Do not show the field in the item edit form - the empty value the form sends would delete the address. The key of the service is entered in Keys of services of the slice, or set for the website or the server." => "Синтетичен глас чете статията на глас: няколко минути след записа на статията полето получава адреса на MP3 файл, създаден от Google Text-to-Speech. Не показвайте полето във формуляра за редактиране на статията – празната стойност, която формулярът изпраща, би изтрила адреса. Ключът на услугата се въвежда в „Ключове на услуги“ на рубриката или се задава за сайта или сървъра.", // ai 2026-12
 
-// include/itemfunc.php, row 1494
+// include/itemfunc.php, row 1525
 "Expression over the item giving the text to read. An introductory sentence (like \"Read by a synthetic voice.\") and replacements for better pronunciation are written here too. HTML tags and addresses of links are left out of the reading." => "Израз върху статията, който дава текста за четене. Тук се пишат и въвеждащо изречение (например „Чете синтетичен глас.“), и замени за по-добро произношение. HTML таговете и адресите на връзките не се четат.", // ai 2026-12
 
-// include/itemfunc.php, row 1495
+// include/itemfunc.php, row 1526
 // src/Optimize/CheckTtsRuns.php, row 117
 "Voice" => "Глас", // ai 2026-12
 
-// include/itemfunc.php, row 1495
+// include/itemfunc.php, row 1526
 "Name of the Google Text-to-Speech voice. The name gives the language too." => "Име на гласа на Google Text-to-Speech. Името определя и езика.", // ai 2026-12
 
-// include/itemfunc.php, row 1496
+// include/itemfunc.php, row 1527
 "Expression over the item: an empty result or 0 means the item is not read aloud (paid or agency articles, for example). Empty = every item is read. It is evaluated when the conversion runs, not when the item is saved." => "Израз върху статията: празен резултат или 0 означава, че статията не се чете на глас (например платени или агенционни статии). Празно = чете се всяка статия. Изчислява се при преобразуването, а не при записа на статията.", // ai 2026-12
 
-// include/itemfunc.php, row 1497
+// include/itemfunc.php, row 1528
 "Delay" => "Забавяне", // ai 2026-12
 
-// include/itemfunc.php, row 1497
+// include/itemfunc.php, row 1528
 "Seconds from saving the item to the conversion, so that a few edits in a row are converted once. Default 600, at most 86400." => "Секунди от записа на статията до преобразуването, така че няколко поредни редакции да се преобразуват веднъж. По подразбиране 600, най-много 86400.", // ai 2026-12
 
-// include/itemfunc.php, row 1498
+// include/itemfunc.php, row 1529
 "Monthly limit of characters" => "Месечен лимит на знаците", // ai 2026-12
 
-// include/itemfunc.php, row 1498
+// include/itemfunc.php, row 1529
 "The voice above reads while the key has read fewer characters in this calendar month. All characters read with the key in this AA database count - by any voice and any field that uses the key; the key of the server (config.php) is counted in each database apart. Over the limit the fallback voice reads; without it the conversion waits for the next month. Default 1000000." => "Горният глас чете, докато ключът е прочел по-малко знаци през текущия календарен месец. Броят се всички знаци, прочетени с ключа в тази база данни на AA – от всеки глас и всяко поле, което използва ключа; ключът на сървъра (config.php) се брои отделно във всяка база данни. Над лимита чете резервният глас; без него преобразуването изчаква следващия месец. По подразбиране 1000000.", // ai 2026-12
 
-// include/itemfunc.php, row 1499
+// include/itemfunc.php, row 1530
 "Fallback voice" => "Резервен глас", // ai 2026-12
 
-// include/itemfunc.php, row 1499
+// include/itemfunc.php, row 1530
 "Voice used over the monthly limit, usually a cheaper one. Empty = no conversion over the limit." => "Глас, използван над месечния лимит, обикновено по-евтин. Празно = без преобразуване над лимита.", // ai 2026-12
 
-// include/itemfunc.php, row 1533
+// include/itemfunc.php, row 1564
 "File = uploaded file" => "Файл = качен файл", // ai 2026-06
 
-// include/itemfunc.php, row 1537
+// include/itemfunc.php, row 1568
 "Stores the uploaded file and a link to it, parameters only apply if type is image/something." => "Записва качения файл и връзка към него; параметрите важат само ако типът е image/something.", // ai 2026-06
 
-// include/itemfunc.php, row 1546
+// include/itemfunc.php, row 1577
 "Mime types accepted" => "Допустими MIME типове", // ai 2026-06
 
-// include/itemfunc.php, row 1546
+// include/itemfunc.php, row 1577
 "Only files of matching mime types will be accepted" => "Ще бъдат приети само файлове със съответстващи MIME типове", // ai 2026-06
 
-// include/itemfunc.php, row 1547
+// include/itemfunc.php, row 1578
 "Maximum image width" => "Максимална ширина на изображението", // ai 2026-06
 
-// include/itemfunc.php, row 1548
+// include/itemfunc.php, row 1579
 "Maximum image height" => "Максимална височина на изображението", // ai 2026-06
 
-// include/itemfunc.php, row 1548
+// include/itemfunc.php, row 1579
 "The image will be resampled to be within these limits, while retaining aspect ratio." => "Изображението ще бъде преоразмерено в рамките на тези граници, при запазване на съотношението на страните.", // ai 2026-06
 
-// include/itemfunc.php, row 1549
+// include/itemfunc.php, row 1580
 "Other fields" => "Други полета", // ai 2026-06
 
-// include/itemfunc.php, row 1549
+// include/itemfunc.php, row 1580
 "List of other fields to receive this image, separated by ##. Does not work well for multi uploads." => "Списък с други полета, които да получат това изображение, разделени с ##. Не работи добре при множествено качване.", // ai 2026-06
 
-// include/itemfunc.php, row 1550
+// include/itemfunc.php, row 1581
 "Upload policy" => "Поведение при качване", // ai 2026-06
 
-// include/itemfunc.php, row 1550
+// include/itemfunc.php, row 1581
 "new | overwrite | backup<br>This parameter controls what to do if uploaded file alredy exists:<br>new - AA creates new filename (by adding _x postfix) and store it with this new name (default)<br>overwrite - the old file of the same name is overwritten<br>backup - the old file is copied to new (non-existing) file and current file is stored with current name.<br>In all cases the filename is escaped, so any non-word characters will be replaced by an underscore." => "new | overwrite | backup<br>Този параметър определя какво да се направи, ако каченият файл вече съществува:<br>new - AA създава ново име на файла (като добавя наставка _x) и го записва с това ново име (по подразбиране)<br>overwrite - старият файл със същото име се презаписва<br>backup - старият файл се копира в нов (несъществуващ) файл, а текущият файл се записва с текущото име.<br>Във всички случаи името на файла се обработва, така че всички небуквено-цифрови знаци ще бъдат заменени с долна черта.", // ai 2026-06
 
-// include/itemfunc.php, row 1551
+// include/itemfunc.php, row 1582
 "Exact dimensions" => "Точни размери", // ai 2026-06
 
-// include/itemfunc.php, row 1551
+// include/itemfunc.php, row 1582
 "If set to 1 the image will be downsized exactly to the specified dimensions (and cropped if needed). Default is 0 or empty: Maintain aspect ratio while resizing the image." => "Ако е зададено 1, изображението ще бъде намалено точно до зададените размери (и изрязано при нужда). По подразбиране е 0 или празно: при преоразмеряване се запазва съотношението на страните.", // ai 2026-06
 
-// include/itemfunc.php, row 1552
+// include/itemfunc.php, row 1583
 "Filename template" => "Шаблон за име на файла", // ai 2026-06
 
-// include/itemfunc.php, row 1552
+// include/itemfunc.php, row 1583
 "Renames file according to template. You can use AA expressions as well as special alias _#name and _#ext or _#full (file name, extension and fullname). The item aliases in AA expressions do not work on INSERT (item does not exist at time of file write). They will work on UPDATE." => "Преименува файла според шаблона. Можете да използвате AA изрази, както и специалните алиаси _#name и _#ext или _#full (име на файла, разширение и пълно име). Алиасите на статията в AA изразите не работят при INSERT (статията не съществува в момента на записване на файла). При UPDATE ще работят.", // ai 2026-06
 
-// include/itemfunc.php, row 1713
+// include/itemfunc.php, row 1744
 "Password and Change Password" => "Парола и Смяна на парола", // ai 2026-06
 
-// include/itemfunc.php, row 1717
+// include/itemfunc.php, row 1748
 "Stores value from a \"Password and Change Password\" field type. First proves the new password matches the retyped new password, and if so, encrypts the new password and stores it." => "Записва стойност от поле тип \"Парола и Смяна на парола\". Първо проверява дали новата парола съвпада с повторно въведената нова парола и ако да, шифрова новата парола и я записва.", // ai 2026-06
 
-// include/itemfunc.php, row 1726
+// include/itemfunc.php, row 1757
 "Copy of password" => "Копие на паролата", // ai 2026-06
 
-// include/itemfunc.php, row 1726
+// include/itemfunc.php, row 1757
 "Field_id, where you want to store the copy of the password. Sometimes useful if you want to allow people to get his/her old password. It is strongly recommended to not store it in plaintext and encrypt it. See second parameter." => "Field_id, в което искате да запишете копие на паролата. Понякога е полезно, ако искате да позволите на хората да получат старата си парола. Силно препоръчваме да не я съхранявате като обикновен текст, а да я шифровате. Вижте втория параметър.", // ai 2026-06
 
-// include/itemfunc.php, row 1727, 1780
+// include/itemfunc.php, row 1758, 1811
 "Encrypt phrase" => "Фраза за шифроване", // ai 2026-06
 
-// include/itemfunc.php, row 1727
+// include/itemfunc.php, row 1758
 "If you specify the \"Copy of password\" field, it is recommended to encrypt the password in the database. Fill there any string. If you then need the password, you can decrypt it from the field by using the same phrase - {decrypt:{password.......1}:Some Phrase}" => "Ако зададете полето \"Копие на паролата\", препоръчително е паролата да се шифрова в базата данни. Въведете произволен низ. Ако после паролата ви потрябва, можете да я дешифрирате от полето със същата фраза - {decrypt:{password.......1}:Some Phrase}", // ai 2026-06
 
-// include/itemfunc.php, row 1767
+// include/itemfunc.php, row 1798
 "2FA Secret" => "Таен ключ 2FA", // ai 2026-06
 
-// include/itemfunc.php, row 1771
+// include/itemfunc.php, row 1802
 "Generates and stores secret for Two-factor authentication, possibly encrypted by password" => "Генерира и записва таен ключ за двуфакторно удостоверяване, евентуално шифрован с парола", // ai 2026-06
 
-// include/itemfunc.php, row 1780
+// include/itemfunc.php, row 1811
 "Password to be applied for encrypting this field value. Could contain AA expressions or aliases (for user item in Reader Management slice)" => "Парола, която ще се използва за шифроване на стойността на това поле. Може да съдържа AA изрази или алиаси (за статията на потребителя в рубриката Управление на читатели)", // ai 2026-06
 
-// include/itemfunc.php, row 1841
+// include/itemfunc.php, row 1872
 "Wrong password or code" => "Грешна парола или код", // ai 2026-11
 
 // include/itemview.php, row 127
@@ -7066,13 +7080,13 @@ return [
 // include/locauth.php, row 140
 "If you are sure you have typed the correct password, please e-mail <a href=mailto:%1>%1</a>" => "Ако сте сигурни, че сте въвели правилната парола, моля, пишете на <a href=mailto:%1>%1</a>", // ai 2026-06
 
-// include/logs.php, row 555
+// include/logs.php, row 556
 "Created time" => "Време на създаване", // ai 2026-06
 
-// include/logs.php, row 556
+// include/logs.php, row 557
 "Readers to be emailed" => "Читатели, на които да се изпрати имейл", // ai 2026-06
 
-// include/logs.php, row 568
+// include/logs.php, row 569
 // src/Optimize/CheckAjaxUnsigned.php, row 80
 // src/Optimize/CheckCkeditorUse.php, row 97
 // src/Optimize/CheckFormRobotRefusals.php, row 75
@@ -7081,84 +7095,84 @@ return [
 // src/Optimize/CheckServerRefusals.php, row 68
 "Page" => "Страница", // ai 2026-06
 
-// include/logs.php, row 643, 687, 705
+// include/logs.php, row 644, 688, 706
 "Time [s]" => "Време [s]", // ai 2026-06
 
-// include/logs.php, row 644, 689
+// include/logs.php, row 645, 690
 "Memory usage [MB]" => "Използвана памет [MB]", // ai 2026-06
 
-// include/logs.php, row 645
+// include/logs.php, row 646
 "Memory peak [MB]" => "Пик на паметта [MB]", // ai 2026-06
 
-// include/logs.php, row 646
+// include/logs.php, row 647
 "Return code" => "Върнат код", // ai 2026-06
 
-// include/logs.php, row 662
+// include/logs.php, row 663
 "Tasks done" => "Завършени задачи", // ai 2026-06
 
-// include/logs.php, row 663
+// include/logs.php, row 664
 "Tasks started" => "Стартирани задачи", // ai 2026-06
 
-// include/logs.php, row 664
+// include/logs.php, row 665
 "Duration [s]" => "Продължителност [с]", // ai 2026-06
 
-// include/logs.php, row 665
+// include/logs.php, row 666
 "Allowed [s]" => "Позволено [с]", // ai 2026-06
 
-// include/logs.php, row 685
+// include/logs.php, row 686
 "Cached" => "От кеша", // ai 2026-06
 
-// include/logs.php, row 686
+// include/logs.php, row 687
 "Not Modified (304)" => "Непроменено (304)", // ai 2026-06
 
-// include/logs.php, row 688
+// include/logs.php, row 689
 "Time + Cached + 304" => "Време + кеш + 304", // ai 2026-06
 
-// include/logs.php, row 690, 706, 916, 1107
+// include/logs.php, row 691, 707, 917, 1108
 // src/Optimize/MissCacheRouting.php, row 129
 "Url" => "URL", // ai 2026-06
 
-// include/logs.php, row 734
+// include/logs.php, row 735
 "SVN AA (util.php)" => "",
 
-// include/logs.php, row 735
+// include/logs.php, row 736
 // src/Optimize/CheckEnvironment.php, row 52
 "PHP" => "",
 
-// include/logs.php, row 736
+// include/logs.php, row 737
 "DB" => "БД", // ai 2026-06
 
-// include/logs.php, row 737
+// include/logs.php, row 738
 // src/Optimize/CheckEnvironment.php, row 54
 "Memory" => "Памет", // ai 2026-06
 
-// include/logs.php, row 738
+// include/logs.php, row 739
 // src/Optimize/CheckEnvironment.php, row 55
 "CPU" => "",
 
-// include/logs.php, row 739
+// include/logs.php, row 740
 // src/Optimize/CheckEnvironment.php, row 64
 "Server settings" => "Настройки на сървъра", // ai 2026-10
 
-// include/logs.php, row 763, 862
+// include/logs.php, row 764, 863
 "Severity" => "Сериозност", // ai 2026-10
 
-// include/logs.php, row 765, 860, 889
+// include/logs.php, row 766, 861, 890
 "Finding" => "Констатация", // ai 2026-10
 
-// include/logs.php, row 783
+// include/logs.php, row 784
 "Problems" => "Проблеми", // ai 2026-10
 
-// include/logs.php, row 784
+// include/logs.php, row 785
 "Warnings" => "Предупреждения", // ai 2026-10
 
-// include/logs.php, row 785
+// include/logs.php, row 786
 "Recommendations" => "Препоръки", // ai 2026-10
 
-// include/logs.php, row 786
+// include/logs.php, row 787
 "Checks" => "Проверки", // ai 2026-10
 
-// include/logs.php, row 806, 837
+// include/logs.php, row 807, 838
 // src/Import/DetailPage.php, row 821, 974, 1491
 // src/Import/MappingEditor.php, row 636
 // src/Manageraction/Import_Run.php, row 29
@@ -7166,150 +7180,150 @@ return [
 // src/Optimize/CheckMailbulkRuns.php, row 90
 "Run" => "Стартирай", // ai 2026-10
 
-// include/logs.php, row 810
+// include/logs.php, row 811
 "Last full run" => "Последно пълно изпълнение", // ai 2026-10
 
-// include/logs.php, row 811
+// include/logs.php, row 812
 "Last full run started" => "Начало на последното пълно изпълнение", // ai 2026-10
 
-// include/logs.php, row 836, 861
+// include/logs.php, row 837, 862
 "Pair" => "Двойка", // ai 2026-10
 
-// include/logs.php, row 838
+// include/logs.php, row 839
 // src/Optimize/CheckNightly.php, row 89
 "Ran" => "Изпълнено", // ai 2026-10
 
-// include/logs.php, row 839, 863
+// include/logs.php, row 840, 864
 "Known issue" => "Известен проблем", // ai 2026-10
 
-// include/logs.php, row 865
+// include/logs.php, row 866
 // src/Optimize/CheckNightly.php, row 147, 153
 "First seen" => "Първа поява", // ai 2026-10
 
-// include/logs.php, row 866
+// include/logs.php, row 867
 // src/Optimize/CheckNightly.php, row 148, 153
 "Runs in a row" => "Поредни изпълнения", // ai 2026-10
 
-// include/logs.php, row 890
+// include/logs.php, row 891
 "Evidence" => "Доказателства", // ai 2026-10
 
-// include/logs.php, row 913
+// include/logs.php, row 914
 "Identifier" => "Идентификатор", // ai 2026-06
 
-// include/logs.php, row 914, 1326, 1341
+// include/logs.php, row 915, 1327, 1342
 // modules/jump/modedit.php, row 191
 // src/Manager.php, row 810
 "Module ID" => "ID на модула", // ai 2026-06
 
-// include/logs.php, row 931
+// include/logs.php, row 932
 "Template id" => "Id на шаблон", // ai 2026-06
 
-// include/logs.php, row 933
+// include/logs.php, row 934
 "Emails sent" => "Изпратени имейли", // ai 2026-06
 
-// include/logs.php, row 972
+// include/logs.php, row 973
 "Object id" => "Id на обекта", // ai 2026-10
 
-// include/logs.php, row 1004
+// include/logs.php, row 1005
 "Mail template" => "Шаблон на имейл", // ai 2026-10
 
-// include/logs.php, row 1005
+// include/logs.php, row 1006
 "Reader item" => "Статия на читателя", // ai 2026-10
 
-// include/logs.php, row 1006
+// include/logs.php, row 1007
 "Origin" => "Произход", // ai 2026-10
 
-// include/logs.php, row 1078
+// include/logs.php, row 1079
 "Transport" => "Транспорт", // ai 2026-10
 
-// include/logs.php, row 1079
+// include/logs.php, row 1080
 "Recipients sent" => "Изпратено до получатели", // ai 2026-10
 
-// include/logs.php, row 1080
+// include/logs.php, row 1081
 "Server response" => "Отговор на сървъра", // ai 2026-10
 
-// include/logs.php, row 1093
+// include/logs.php, row 1094
 "Items selected" => "Избрани елементи", // ai 2026-06
 
-// include/logs.php, row 1094
+// include/logs.php, row 1095
 "Items updated" => "Обновени елементи", // ai 2026-06
 
-// include/logs.php, row 1095
+// include/logs.php, row 1096
 "Items planned" => "Планирани елементи", // ai 2026-06
 
-// include/logs.php, row 1108
+// include/logs.php, row 1109
 "Referer" => "Препращащ адрес", // ai 2026-06
 
-// include/logs.php, row 1119
+// include/logs.php, row 1120
 "New name" => "Ново име", // ai 2026-06
 
-// include/logs.php, row 1120
+// include/logs.php, row 1121
 "Old name" => "Старо име", // ai 2026-06
 
-// include/logs.php, row 1131, 1196
+// include/logs.php, row 1132, 1197
 // src/Optimize/CheckIsdsRuns.php, row 175
 "Phase" => "Фаза", // ai 2026-06
 
-// include/logs.php, row 1132
+// include/logs.php, row 1133
 // src/Optimize/CheckAlertitemRefusals.php, row 97
 // src/Optimize/CheckAlerts.php, row 76
 "Collection" => "Колекция", // ai 2026-06
 
-// include/logs.php, row 1134, 1185, 1197, 1375
+// include/logs.php, row 1135, 1186, 1198, 1376
 // src/Import/Definition.php, row 177
 // src/Optimize/CheckPasskeys.php, row 84
 // src/Optimize/CheckUploadRefusals.php, row 94
 "Detail" => "Детайл", // ai 2026-06
 
-// include/logs.php, row 1184
+// include/logs.php, row 1185
 // src/Import/Definition.php, row 155, 186
 // src/Isds/Registry/Page.php, row 514
 "Status" => "Статус", // ai 2026-06
 
-// include/logs.php, row 1236
+// include/logs.php, row 1237
 "Processed" => "Обработени", // ai 2026-06
 
-// include/logs.php, row 1237
+// include/logs.php, row 1238
 "Stored" => "Запазени", // ai 2026-06
 
-// include/logs.php, row 1238, 1281
+// include/logs.php, row 1239, 1282
 "Errors" => "Грешки", // ai 2026-06
 
-// include/logs.php, row 1275
+// include/logs.php, row 1276
 "Started by" => "Стартирано от", // ai 2026-12
 
-// include/logs.php, row 1278
+// include/logs.php, row 1279
 // src/Import/DetailCatalog.php, row 170
 // src/Import/DetailPage.php, row 926, 1333, 1955
 "Updated" => "Обновени", // ai 2026-10
 
-// include/logs.php, row 1279
+// include/logs.php, row 1280
 // include/transformation.class.php, row 772
 // src/Import/DetailPage.php, row 926, 1333
 "Unchanged" => "Непроменено", // ai 2026-06
 
-// include/logs.php, row 1280
+// include/logs.php, row 1281
 // src/Import/DetailPage.php, row 926, 1333
 // src/Mailbulk/StatsView.php, row 121
 "Skipped" => "Пропуснати", // ai 2026-10
 
-// include/logs.php, row 1294
+// include/logs.php, row 1295
 // src/Import/DetailPage.php, row 926
 "Outcome" => "Резултат", // ai 2026-06
 
-// include/logs.php, row 1310
+// include/logs.php, row 1311
 "Flags" => "Флагове", // ai 2026-06
 
-// include/logs.php, row 1311
+// include/logs.php, row 1312
 "Context" => "Контекст", // ai 2026-06
 
-// include/logs.php, row 1327
+// include/logs.php, row 1328
 "Feed counterpart" => "Съответствие при зареждане", // ai 2026-06
 
-// include/logs.php, row 1342
+// include/logs.php, row 1343
 "Field ID" => "ID на полето", // ai 2026-06
 
-// include/logs.php, row 1360
+// include/logs.php, row 1361
 // src/Optimize/CheckAjaxUnsigned.php, row 102
 // src/Optimize/CheckFileReadRefusals.php, row 78
 // src/Optimize/CheckHttp.php, row 62
@@ -7340,7 +7354,7 @@ return [
 "Envelop sender (email)" => "Подател на плика (имейл)", // ai 2026-06
 
 // include/mail.php, row 757
-// misc/datovka/datovka.php, row 156
+// misc/datovka/datovka.php, row 162
 "Attachments" => "Прикачени файлове", // ai 2026-06
 
 // include/menu.php, row 67
@@ -7573,7 +7587,7 @@ return [
 "Jump inside control panel" => "Преход в контролния панел", // ai 2026-06
 
 // include/menu_util.php, row 456
-// include/slice.class.php, row 1784
+// include/slice.class.php, row 1806
 // src/Central/FindingText.php, row 311
 "Links" => "Връзки", // ai 2026-06
 
@@ -7845,13 +7859,13 @@ return [
 "Error while loading module settings form:" => "Грешка при зареждане на формуляра за настройки на модула:", // ai 2026-06
 
 // include/slice.class.php, row 731
-"Dictation into text fields set to transcribe through OpenAI" => "",
+"Dictation into text fields set to transcribe through OpenAI" => "Диктуване в текстови полета, настроени за преписване чрез OpenAI", // ai 2026-12
 
 // include/slice.class.php, row 731, 732
-"API key" => "",
+"API key" => "API ключ", // ai 2026-12
 
 // include/slice.class.php, row 731
-"Create it at platform.openai.com in API keys" => "",
+"Create it at platform.openai.com in API keys" => "Създайте го на platform.openai.com в раздела API keys", // ai 2026-12
 
 // include/slice.class.php, row 732
 "Reading items aloud into audio files in fields with the Insert function Text to speech" => "Четене на статии на глас в аудиофайлове в полета с функция за вмъкване „Текст в реч“", // ai 2026-12
@@ -7859,223 +7873,229 @@ return [
 // include/slice.class.php, row 732
 "Create it in the Google Cloud console: enable the Cloud Text-to-Speech API for a project with billing, then in APIs & Services - Credentials create an API key and restrict it to that API" => "Създайте го в конзолата Google Cloud: включете Cloud Text-to-Speech API за проект с активирано плащане, след това в APIs & Services - Credentials създайте API ключ и го ограничете до този API", // ai 2026-12
 
-// include/slice.class.php, row 822
+// include/slice.class.php, row 837
 "Code - Pages" => "Код - Страници", // ai 2026-06
 
-// include/slice.class.php, row 823
+// include/slice.class.php, row 838
 "Code - Views / Snippets" => "Код - Изгледи / Фрагменти", // ai 2026-06
 
-// include/slice.class.php, row 824
+// include/slice.class.php, row 839
 // src/Optimize/CheckImports.php, row 285
 "Constant" => "Константа", // ai 2026-06
 
-// include/slice.class.php, row 825
+// include/slice.class.php, row 840
 // include/transformation.class.php, row 784
 "Translations" => "Преводи", // ai 2026-06
 
-// include/slice.class.php, row 826
+// include/slice.class.php, row 841
 "Field definitions" => "Дефиниции на полета", // ai 2026-06
 
-// include/slice.class.php, row 1110
-// include/util.php, row 1004
+// include/slice.class.php, row 1125
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "Грешка: Липсва парола за четене", // ai 2026-06
 
-// include/slice.class.php, row 1451
+// include/slice.class.php, row 1471
 "Another site of this AA already answers to the address %1." => "Друг сайт на това AA вече отговаря на адреса %1.", // ai 2026-12
 
-// include/slice.class.php, row 1647
+// include/slice.class.php, row 1667
 "Spot ID" => "ID на спота", // ai 2026-06
 
-// include/slice.class.php, row 1647
+// include/slice.class.php, row 1667
 "You can include this spot code in another spot by using {sitespot:%1}" => "Можете да вмъкнете кода на този спот в друг спот чрез {sitespot:%1}", // ai 2026-06
 
-// include/slice.class.php, row 1666
+// include/slice.class.php, row 1687
 "Spot name" => "Име на спота", // ai 2026-06
 
-// include/slice.class.php, row 1812
+// include/slice.class.php, row 1688
+"Do&nbsp;not&nbsp;print this&nbsp;code" => "Да&nbsp;не&nbsp;се&nbsp;извежда този&nbsp;код", // ai 2026-12
+
+// include/slice.class.php, row 1688
+"Hides this text on the site. Inserting it by {sitespot:%1} still works." => "Скрива този текст на сайта. Вмъкването чрез {sitespot:%1} продължава да работи.", // ai 2026-12
+
+// include/slice.class.php, row 1834
 "Jump inside AA control panel" => "Преход вътре в администрацията на AA", // ai 2026-06
 
-// include/slice.class.php, row 1839
+// include/slice.class.php, row 1861
 "Polls for AA" => "Анкети за AA", // ai 2026-06
 
-// include/slice.class.php, row 1962
+// include/slice.class.php, row 1984
 "Languages for translation" => "Езици за превод", // ai 2026-06
 
-// include/slice.class.php, row 1962
+// include/slice.class.php, row 1984
 "specify language codes in which you want to translate content - small caps, two letters - like: en, es, de, ..." => "задайте кодовете на езиците, на които искате да превеждате съдържанието - малки букви, две букви - напр.: en, es, de, ...", // ai 2026-06
 
-// include/slice.class.php, row 1963
+// include/slice.class.php, row 1985
 "Automatic field creation" => "Автоматично създаване на полета", // ai 2026-06
 
-// include/slice.class.php, row 1963
+// include/slice.class.php, row 1985
 "If checked, slice allows storing values to text....* field, even if the appropriate text....* is not defined in the slice. The field will be created using field text............ as template." => "Ако е отметнато, рубриката позволява запазване на стойности в поле text....*, дори ако съответното text....* не е дефинирано в рубриката. Полето ще бъде създадено с използване на полето text............ като шаблон.", // ai 2026-06
 
-// include/slice.class.php, row 1964
+// include/slice.class.php, row 1986
 "Fields defined by another slice" => "Полета, дефинирани от друга рубрика", // ai 2026-06
 
-// include/slice.class.php, row 1964
+// include/slice.class.php, row 1986
 "You can use special slice for additional fields definition. There you can write slice ID, which defines the fields.<br>Could be used for data slice, which stores values for user created forms." => "Можете да използвате специална рубрика за дефиниране на допълнителни полета. Тук напишете ID на рубриката, която дефинира полетата.<br>Може да се използва за рубрика с данни, която съхранява стойности от потребителски създадени формуляри.", // ai 2026-06
 
-// include/slice.class.php, row 1965
+// include/slice.class.php, row 1987
 "Store item history for N days" => "Съхранявай историята на статиите N дни", // ai 2026-06
 
-// include/slice.class.php, row 1965
+// include/slice.class.php, row 1987
 "ALL - do not delete history log (default)<br>0 - do not store item history (nor ITEM_UPD/ITEM_NEW events in Log)<br><em>number</em> - days after which the history of items will be deleted" => "ALL - не изтривай дневника на историята (по подразбиране)<br>0 - не съхранявай история на статиите (нито събитията ITEM_UPD/ITEM_NEW в Дневника)<br><em>число</em> - дни, след които историята на статиите ще бъде изтрита", // ai 2026-06
 
-// include/slice.class.php, row 1966
+// include/slice.class.php, row 1988
 "No pending items" => "Без предстоящи статии", // ai 2026-06
 
-// include/slice.class.php, row 1966
+// include/slice.class.php, row 1988
 "1 - disable pending bin completely in this slice (act publish_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable pending check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - изцяло изключва папка \"Предстоящи\" в тази рубрика (полето publish_date действа като обикновено)<br>{aa-expression} - ако се оцени като 1, изключва проверката за предстоящи (за изглед, рубрика, {ids...}) (използвайте тук изрази {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 1967
+// include/slice.class.php, row 1989
 "No expired items" => "Без изтекли статии", // ai 2026-06
 
-// include/slice.class.php, row 1967
+// include/slice.class.php, row 1989
 "1 - disable expired bin completely in this slice (act expiry_date field as normal one)<br>{aa-expression} - if evaluated as 1, disable expiry date check (for view, slice, {ids...}) (use {if:{qss:..}, {var:..}, {server:..} expression here)" => "1 - изцяло изключва папка \"Изтекли\" в тази рубрика (полето expiry_date действа като обикновено)<br>{aa-expression} - ако се оцени като 1, изключва проверката на датата на изтичане (за изглед, рубрика, {ids...}) (използвайте тук изрази {if:{qss:..}, {var:..}, {server:..})", // ai 2026-06
 
-// include/slice.class.php, row 2032
+// include/slice.class.php, row 2054
 "An Alternate URL is the address of a whole domain, like https://www.example.org - this one is not: %1" => "Алтернативен URL е адресът на цял домейн, напр. https://www.example.org – този не е: %1", // ai 2026-12
 
-// include/slice.class.php, row 2052
+// include/slice.class.php, row 2074
 "Slice with translations" => "Рубрика с преводи", // ai 2026-06
 
-// include/slice.class.php, row 2052
+// include/slice.class.php, row 2074
 "the slice used for {tr:text...} translations (the slice needs to have just headline........ field set as 'Allow translation')" => "рубриката, използвана за преводите {tr:text...} (рубриката трябва да има 'Allow translation' зададено само за полето headline........)", // ai 2026-06
 
-// include/slice.class.php, row 2053
+// include/slice.class.php, row 2075
 "Additional aliases" => "Допълнителни алиаси", // ai 2026-06
 
-// include/slice.class.php, row 2053
+// include/slice.class.php, row 2075
 "Select sitemodule, where we have to look for additional {_:...} aliases" => "Изберете сайт-модул, в който да се търсят допълнителни алиаси {_:...}", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2076
 "sitemap.xml alias" => "Алиас за sitemap.xml", // ai 2026-06
 
-// include/slice.class.php, row 2054
+// include/slice.class.php, row 2076
 "The sitemap.xml will be generated from all slices (in order above) where the specified alias (say _#SMAP_URL) exists. The alias should generate full url of the item in each slice. For private/hidden items it should generate empty string in order the URL is not shown." => "Файлът sitemap.xml ще се генерира от всички рубрики (в реда по-горе), в които съществува зададеният алиас (напр. _#SMAP_URL). Алиасът трябва да генерира пълния URL на статията във всяка рубрика. За частни/скрити статии той трябва да генерира празен низ, за да не се показва техният URL.", // ai 2026-06
 
-// include/slice.class.php, row 2055
+// include/slice.class.php, row 2077
 "Permission alias" => "Алиас за права", // ai 2026-06
 
-// include/slice.class.php, row 2055
+// include/slice.class.php, row 2077
 "You can define the alias, which will be checked for all the displayed {xid} (=pages). If the value will be word \"Valid\", then the page will be shown. Otherwise the loginform (see below) will be shown. Of course, you do not need to use this feature and do it older way - directly in the tree of sitemodule." => "Можете да дефинирате алиас, който ще се проверява за всички показвани {xid} (=страници). Ако стойността е думата \"Valid\", страницата ще се покаже. В противен случай ще се покаже формулярът за вход (вижте по-долу). Разбира се, не е нужно да използвате тази функция и можете да правите всичко по стария начин - директно в дървото на сайт-модула.", // ai 2026-06
 
-// include/slice.class.php, row 2056
+// include/slice.class.php, row 2078
 "HTML code for \"Login page\"" => "HTML код за \"Страница за вход\"", // ai 2026-06
 
-// include/slice.class.php, row 2057
+// include/slice.class.php, row 2079
 // src/Central/FindingText.php, row 434
 "User login databases" => "Бази данни за вход на потребителите", // ai 2026-06
 
-// include/slice.class.php, row 2057
+// include/slice.class.php, row 2079
 // src/Central/FindingText.php, row 409
 "first Reader Management slice listed in Uses slices" => "първата рубрика за управление на читатели, посочена в \"Използва рубрики\"", // ai 2026-06
 
-// include/slice.class.php, row 2057
+// include/slice.class.php, row 2079
 // src/Central/FindingText.php, row 410
 "all Reader Management slices listed in Uses slices" => "всички рубрики за управление на читатели, посочени в \"Използва рубрики\"", // ai 2026-06
 
-// include/slice.class.php, row 2057
+// include/slice.class.php, row 2079
 // src/Central/FindingText.php, row 411
 // src/Isds/SliceRules.php, row 99
 // src/Optimize/CheckIsdsAccounts.php, row 137
 "AA + all Reader Management slices in AA (old behavior)" => "AA + всички рубрики за управление на читатели в AA (старо поведение)", // ai 2026-06
 
-// include/slice.class.php, row 2057
+// include/slice.class.php, row 2079
 "First Reader Management slice is encouraged option - only the people from this slice are allowed to login to public pages. If not selected, \"AA + all Reader Management slices\" option is used." => "Препоръчителната опция е \"първата рубрика за управление на читатели\" - само хората от тази рубрика могат да влизат в публичните страници. Ако не е избрано, се използва опцията \"AA + всички рубрики за управление на читатели\".", // ai 2026-06
 
-// include/slice.class.php, row 2058
+// include/slice.class.php, row 2080
 "Google analytics tracking id" => "ID за проследяване в Google Analytics", // ai 2026-06
 
-// include/slice.class.php, row 2058
+// include/slice.class.php, row 2080
 "If you are using {generate:HEAD} and {generate:FOOT} in your sitemodule code, then the Google Analytics code is generated with this tracking ID. The generated code could be changed in the future when Google changes the snippet.<br>To use user Consent bar, add {eucookies} or {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top} in the site." => "Ако в кода на сайт-модула използвате {generate:HEAD} и {generate:FOOT}, кодът на Google Analytics се генерира с този проследяващ ID. Генерираният код може да се промени в бъдеще, когато Google промени снипета.<br>За лента за съгласие с бисквитките добавете в сайта {eucookies} или {eucookies:OK to use cookies?:OK:more://www.example.cz/cz/cookies-strategy::No:top}.", // ai 2026-06
 
-// include/slice.class.php, row 2059
+// include/slice.class.php, row 2081
 "Alternate URL" => "Алтернативен URL", // ai 2026-06
 
-// include/slice.class.php, row 2059
+// include/slice.class.php, row 2081
 "Another domain(s) for which the web should be visible, like https://www.example.org. One address of each page is more SEO friendly - see Redirect to the main URL." => "Друг домейн (или домейни), на който сайтът трябва да е достъпен, например https://www.example.org. Един адрес за всяка страница е по-добър за SEO – вижте „Пренасочване към основния URL“.", // ai 2026-11
 
-// include/slice.class.php, row 2061
+// include/slice.class.php, row 2083
 "Redirect to the main URL" => "Пренасочване към основния URL", // ai 2026-11
 
-// include/slice.class.php, row 2061
+// include/slice.class.php, row 2083
 "Checked - a visit to an Alternate URL is permanently redirected (301) to the same page on the URL of the site, so each page has one address. The URL of the site must be filled in with https:// (or http://) and must be the address the web server does not redirect away from - otherwise the redirect does nothing or loops. Browsers remember a 301, so unchecking does not undo it for visitors who already got it. Form submissions (POST) are not redirected; the www. form of the site URL is left to the web server." => "Ако е отметнато – посещение на „Алтернативен URL“ се пренасочва трайно (301) към същата страница на URL на сайта, така че всяка страница има един адрес. URL на сайта трябва да е попълнен с https:// (или http://) и да е адресът, от който уеб сървърът не пренасочва другаде – иначе пренасочването не прави нищо или зацикля. Браузърите запомнят 301, затова махането на отметката не го отменя за посетителите, които вече са го получили. Изпращането на формуляри (POST) не се пренасочва; формата с www. на URL на сайта се оставя на уеб сървъра.", // ai 2026-11
 
-// include/slice.class.php, row 2062
+// include/slice.class.php, row 2084
 "Languages on website" => "Езици на сайта", // ai 2026-06
 
-// include/slice.class.php, row 2062
+// include/slice.class.php, row 2084
 "List all languages for which you want to use sitemodule - en, es, cz, ..<br>Please <b>do it</b>, even if you are using 1 language. <br>It is quite necessary if you want to call sitemodule newer way from Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>" => "Избройте всички езици, за които искате да използвате сайт-модула - en, es, cz, ..<br>Моля, <b>направете го</b> дори ако използвате само 1 език. <br>Това е необходимо, ако искате да извиквате сайт-модула по новия начин от Apache:<br> RewriteEngine on<br> RewriteRule ^\$ /apc-aa/modules/site/site.php [L,QSA]<br> RewriteCond %{REQUEST_FILENAME} !-f<br> RewriteCond %{REQUEST_FILENAME} !-d<br> RewriteRule ^ /apc-aa/modules/site/site.php [L,QSA]<br>", // ai 2026-06
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2085
 "Allowed {xflag} values" => "Разрешени стойности на {xflag}", // ai 2026-11
 
-// include/slice.class.php, row 2063
+// include/slice.class.php, row 2085
 "Regular expression the {xflag} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xflag} are the characters right after the language and the optional page number {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... It never holds a digit or \"-\" - those end it.<br>The pages without {xflag} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xflag} is not used, only pages without it.<br>Examples:<br>[a-z]? - one letter, or nothing<br>[tp]? - \"t\" or \"p\", or nothing<br>(print|pdf)? - one of the listed words, or nothing" => "Регулярен израз, на който частта {xflag} от URL адреса трябва да отговаря изцяло (^ и \$ не са нужни), иначе страницата отговаря с 404. {xflag} са знаците веднага след езика и незадължителния номер на страница {xpage}: /cz<b>t</b>/..., /cz2<b>p</b>-bioplyn/... Никога не съдържа цифра или „-“ – те я прекратяват.<br>Страниците без {xflag} също трябва да минат – завършете израза с ? или добавете празна алтернатива.<br><b>Празно</b> – всяка стойност без „=“.<br><b>^\$</b> – {xflag} не се използва, само страници без него.<br>Примери:<br>[a-z]? – една буква или нищо<br>[tp]? – „t“ или „p“, или нищо<br>(print|pdf)? – една от изброените думи или нищо", // ai 2026-11
 
-// include/slice.class.php, row 2064
+// include/slice.class.php, row 2086
 "Allowed {xcat} values" => "Разрешени стойности на {xcat}", // ai 2026-11
 
-// include/slice.class.php, row 2064
+// include/slice.class.php, row 2086
 "Regular expression the {xcat} part of the URL must match as a whole (no ^ or \$ needed), otherwise the page answers 404. {xcat} is everything after the first \"-\" in the first directory: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... It may hold anything but \"/\".<br>The pages without {xcat} must pass too - end the pattern with ? or add an empty alternative.<br><b>Empty</b> - any value without \"=\".<br><b>^\$</b> - {xcat} is not used, only pages without it.<br>Examples:<br>[a-z0-9-]* - lowercase letters, digits and dashes, or nothing<br>([0-9]+)? - a number, or nothing<br>(bioplyn|kompost)? - one of the listed words, or nothing" => "Регулярен израз, на който частта {xcat} от URL адреса трябва да отговаря изцяло (^ и \$ не са нужни), иначе страницата отговаря с 404. {xcat} е всичко след първото „-“ в първата директория: /cz-<b>bioplyn</b>/..., /cz2t-<b>2024-05</b>/... Може да съдържа всичко освен „/“.<br>Страниците без {xcat} също трябва да минат – завършете израза с ? или добавете празна алтернатива.<br><b>Празно</b> – всяка стойност без „=“.<br><b>^\$</b> – {xcat} не се използва, само страници без него.<br>Примери:<br>[a-z0-9-]* – малки букви, цифри и тирета или нищо<br>([0-9]+)? – число или нищо<br>(bioplyn|kompost)? – една от изброените думи или нищо", // ai 2026-11
 
-// include/slice.class.php, row 2065
+// include/slice.class.php, row 2087
 "Check the page path" => "Проверка на пътя на страницата", // ai 2026-11
 
-// include/slice.class.php, row 2065
+// include/slice.class.php, row 2087
 "Answer 404 when any part of the path ({xseo1}, {xseo2}, ...) is not a published item, so /cz/nonsense/about-us does not show the about-us page. It answers 404 also when \"Page not Found\" is set to \"Do not care\"." => "Отговаря с 404, когато някоя част от пътя ({xseo1}, {xseo2}, ...) не е публикувана статия, така че /cz/nonsense/about-us не показва страницата about-us. Отговаря с 404 и когато „Страницата не е намерена“ е настроено на „Без значение“.", // ai 2026-11
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2088
 "Page not Found (404)" => "Страницата не е намерена (404)", // ai 2026-06
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2088
 "Do not care" => "Без значение", // ai 2026-06
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2088
 "Send standard 404 page, when {xid} is empty" => "Изпрати стандартна страница 404, когато {xid} е празно", // ai 2026-06
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2088
 "Send code below" => "Изпрати кода по-долу", // ai 2026-06
 
-// include/slice.class.php, row 2066
+// include/slice.class.php, row 2088
 "When first option \"Do not care\" is selected (old behavior), you should test unfilled {xid} in your sitemodule yourself" => "Когато е избрана първата опция \"Без значение\" (старо поведение), трябва сами да проверявате непопълненото {xid} във вашия сайт-модул", // ai 2026-06
 
-// include/slice.class.php, row 2067
+// include/slice.class.php, row 2089
 "HTML code for \"Page not Found\" (404)" => "HTML код за \"Страницата не е намерена\" (404)", // ai 2026-06
 
-// include/slice.class.php, row 2069
+// include/slice.class.php, row 2091
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Да – изгледите на всички рубрики, които този сайт използва, работят само вътре в страници и други шаблони ({view:...}, {view.php?...}); собствените им адреси (view.php?vid=..., jsview.php?vid=...) не показват нищо и връщат 404. Първо проверете дали никоя страница не зарежда изглед чрез адреса му (AJAX, отложено зареждане, включване в .shtml страница) и дали никой RSS или друг канал не е изглед. Отказаното извикване се показва в „Проверка на състоянието“.", // ai 2026-11
 
-// include/slice.class.php, row 2071
+// include/slice.class.php, row 2093
 "Publish in the app store" => "Публикувай в каталога с приложения", // ai 2026-10
 
-// include/slice.class.php, row 2071
+// include/slice.class.php, row 2093
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Всяко AA може след това да инсталира този сайт с рубриките и Известията, които той използва – техните шаблони, полета и изгледи, никога статиите. Групите константи на други рубрики също трябва да принадлежат на публикуван сайт.", // ai 2026-10
 
-// include/slice.class.php, row 2072
+// include/slice.class.php, row 2094
 "App description" => "Описание на приложението", // ai 2026-10
 
-// include/slice.class.php, row 2072
+// include/slice.class.php, row 2094
 "What the app does, for the list of the app store." => "Какво прави приложението – за списъка в каталога с приложения.", // ai 2026-10
 
-// include/slice.class.php, row 2073
+// include/slice.class.php, row 2095
 "App version" => "Версия на приложението", // ai 2026-10
 
-// include/slice.class.php, row 2073
+// include/slice.class.php, row 2095
 "Like 1.2.0." => "Например 1.2.0.", // ai 2026-10
 
-// include/slice.class.php, row 2075
+// include/slice.class.php, row 2097
 "Published modules" => "Публикувани модули", // ai 2026-10
 
-// include/slice.class.php, row 2084
+// include/slice.class.php, row 2106
 "Page address (URL)" => "Адрес на страницата (URL)", // ai 2026-11
 
-// include/slice.class.php, row 2085
+// include/slice.class.php, row 2107
 "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} is a number, {xflag} the letters after it, {xcat} everything after the first \"-\" - all three are optional. {xlang} may be left out when Languages on website are set.<br>Like /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka" => "<code>/{xlang}{xpage}{xflag}-{xcat}/{xseo1}/{xseo2}/...?{xqs}</code><br>{xpage} е число, {xflag} – буквите след него, {xcat} – всичко след първото „-“; и трите са незадължителни. {xlang} може да се пропусне, когато са зададени „Езици на сайта“.<br>Например /cz2t-bioplyn/zpravy/bioplynka: {xlang}=cz, {xpage}=2, {xflag}=t, {xcat}=bioplyn, {xseo1}=zpravy, {xseo2}=bioplynka", // ai 2026-11
 
-// include/slice.class.php, row 2111
+// include/slice.class.php, row 2133
 "The app version is at most 32 letters, digits and . + - (like 1.2.0), the description at most %1 characters." => "Версията на приложението е най-много 32 букви, цифри и . + - (например 1.2.0), описанието – най-много %1 знака.", // ai 2026-10
 
 // include/slice.php, row 69
@@ -8153,7 +8173,7 @@ return [
 "Internal error when changing user role." => "Вътрешна грешка при промяна на ролята на потребителя.", // ai 2026-06
 
 // include/statestore.php, row 581
-"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "",
+"The secret is not saved: the server has no AA_SECRET in its config.php. Ask the administrator of the server." => "Тайната не е запазена: сървърът няма AA_SECRET в своя config.php. Обърнете се към администратора на сървъра.", // ai 2026-12
 
 // include/statestore.php, row 1282
 "Owner ID" => "ID на собственика", // ai 2026-06
@@ -8164,123 +8184,126 @@ return [
 // include/statestore.php, row 1673
 "Manage components" => "Управление на компоненти", // ai 2026-06
 
-// include/stringexpand.php, row 98
+// include/stringexpand.php, row 101
 "Alias will be called as {_:&lt;Alias_name&gt;[:&lt;Possible parameters - colon separated&gt;]}" => "Алиасът се извиква като {_:&lt;Alias_name&gt;[:&lt;Possible parameters - colon separated&gt;]}", // ai 2026-06
 
-// include/stringexpand.php, row 99
+// include/stringexpand.php, row 102
 "Code printed by the alias. Alias could have parameters and you can use it by _#P1, _#P2, ... variables" => "Код, извеждан от алиаса. Алиасът може да има параметри, които използвате чрез променливите _#P1, _#P2, ...", // ai 2026-06
 
-// include/stringexpand.php, row 101
+// include/stringexpand.php, row 104
 "Usage example" => "Пример за употреба", // ai 2026-06
 
-// include/stringexpand.php, row 942
+// include/stringexpand.php, row 958
 "Jabber Online Status Indicator" => "Индикатор за онлайн статус в Jabber", // ai 2026-06
 
-// include/stringexpand.php, row 5642
+// include/stringexpand.php, row 5771
 "save changes" => "запази промените", // ai 2026-06
 
-// include/stringexpand.php, row 5861
+// include/stringexpand.php, row 5771
+"Changes saved" => "Промените са запазени", // ai 2026-12
+
+// include/stringexpand.php, row 5993
 "No item ID" => "Липсва ID на статия", // ai 2026-06
 
-// include/stringexpand.php, row 5868
+// include/stringexpand.php, row 6000
 "No transformations" => "Няма трансформации", // ai 2026-06
 
-// include/stringexpand.php, row 5882
+// include/stringexpand.php, row 6014
 "No slice for item" => "Няма рубрика за статията", // ai 2026-06
 
-// include/stringexpand.php, row 5883
+// include/stringexpand.php, row 6015
 "No current slice(s)" => "Няма текуща рубрика (рубрики)", // ai 2026-06
 
-// include/stringexpand.php, row 5884
+// include/stringexpand.php, row 6016
 "Item slice is not in list of allowed slices" => "Рубриката на статията не е в списъка с разрешени рубрики", // ai 2026-06
 
-// include/stringexpand.php, row 5889
+// include/stringexpand.php, row 6021
 "No permit_anonymous_edit permission for the slice" => "Рубриката няма право permit_anonymous_edit", // ai 2026-06
 
-// include/stringexpand.php, row 6284
+// include/stringexpand.php, row 6416
 "No dictionaries specified for {dictionary}" => "Няма зададени речници за {dictionary}", // ai 2026-06
 
-// include/stringexpand.php, row 6414
+// include/stringexpand.php, row 6546
 "No module for dictionary slice" => "Няма модул за речниковата рубрика", // ai 2026-06
 
-// include/stringexpand.php, row 8382
+// include/stringexpand.php, row 8518
 "version" => "версия", // ai 2026-06
 
-// include/stringexpand.php, row 8575
+// include/stringexpand.php, row 8720
 "show" => "покажи", // ai 2026-06
 
-// include/stringexpand.php, row 8576
+// include/stringexpand.php, row 8721
 "hide" => "скрий", // ai 2026-06
 
-// include/stringexpand.php, row 8577
+// include/stringexpand.php, row 8722
 "loading" => "зареждане", // ai 2026-06
 
-// include/stringexpand.php, row 9776
+// include/stringexpand.php, row 9975
 "E-mail confirmed." => "Имейлът е потвърден.", // ai 2026-06
 
-// include/stringexpand.php, row 9786
+// include/stringexpand.php, row 9985
 "E-mail unsubscribed" => "Имейлът е отписан", // ai 2026-06
 
-// include/stringexpand.php, row 10537
+// include/stringexpand.php, row 10753
 "Forgot your password? Fill in your email." => "Забравили сте паролата си? Въведете своя имейл.", // ai 2026-06
 
-// include/stringexpand.php, row 10539
+// include/stringexpand.php, row 10755
 // src/Central/FindingText.php, row 457
 "e-mail" => "имейл", // ai 2026-06
 
-// include/stringexpand.php, row 10557, 10561
+// include/stringexpand.php, row 10773, 10777
 "Unable to find user - please check if it has been misspelled." => "Потребителят не може да бъде намерен - моля, проверете за правописни грешки.", // ai 2026-06
 
-// include/stringexpand.php, row 10575
+// include/stringexpand.php, row 10791
 "Password link" => "Връзка за парола", // ai 2026-06
 
-// include/stringexpand.php, row 10576
+// include/stringexpand.php, row 10792
 "Password change url parameter" => "URL параметър за смяна на паролата", // ai 2026-06
 
-// include/stringexpand.php, row 10588
+// include/stringexpand.php, row 10804
 "Password change" => "Смяна на парола", // ai 2026-06
 
-// include/stringexpand.php, row 10589
+// include/stringexpand.php, row 10805
 "To change the password, please visit the following address:<br>%1<br>Change will be possible for two hours - otherwise the key will expire and you will need to request a new one." => "За да смените паролата, моля посетете следния адрес:<br>%1<br>Смяната ще бъде възможна в продължение на два часа - след това ключът ще изтече и ще трябва да поискате нов.", // ai 2026-06
 
-// include/stringexpand.php, row 10598
+// include/stringexpand.php, row 10814
 "E-mail with a key to change the password has just been sent to the e-mail address: %1" => "Имейл с ключ за смяна на паролата току-що беше изпратен на адрес: %1", // ai 2026-06
 
-// include/stringexpand.php, row 10609, 10638
+// include/stringexpand.php, row 10825, 10854
 "Bad or expired key." => "Грешен или изтекъл ключ.", // ai 2026-06
 
-// include/stringexpand.php, row 10614
+// include/stringexpand.php, row 10830
 "Fill in the new password" => "Въведете новата парола", // ai 2026-06
 
-// include/stringexpand.php, row 10616
+// include/stringexpand.php, row 10832
 "New password" => "Нова парола", // ai 2026-06
 
-// include/stringexpand.php, row 10617
+// include/stringexpand.php, row 10833
 "Retype New Password" => "Повторете новата парола", // ai 2026-06
 
-// include/stringexpand.php, row 10641
+// include/stringexpand.php, row 10857
 "Passwords do not match - please try again." => "Паролите не съвпадат - моля, опитайте отново.", // ai 2026-06
 
-// include/stringexpand.php, row 10644
+// include/stringexpand.php, row 10860
 "The password must be at least 6 characters long." => "Паролата трябва да е дълга поне 6 знака.", // ai 2026-06
 
-// include/stringexpand.php, row 10650
+// include/stringexpand.php, row 10866
 "Password changed." => "Паролата е сменена.", // ai 2026-06
 
-// include/stringexpand.php, row 10652
+// include/stringexpand.php, row 10868
 "An error occurred during password change - please contact: %1." => "Възникна грешка при смяната на паролата - моля, свържете се с: %1.", // ai 2026-06
 
-// include/stringexpand.php, row 11836, 11859
+// include/stringexpand.php, row 12085, 12108
 "Are you sure you want to permanently DELETE this record?" => "Наистина ли искате окончателно да ИЗТРИЕТЕ този запис?", // ai 2026-06
 
-// include/stringexpand.php, row 11842, 11845, 11865, 11868
+// include/stringexpand.php, row 12091, 12094, 12114, 12117
 // src/Widget/RimWidget.php, row 270
 "edit" => "редактирай", // ai 2026-06
 
-// include/stringexpand.php, row 11848, 11871
+// include/stringexpand.php, row 12097, 12120
 "back" => "назад", // ai 2026-06
 
-// include/stringexpand.php, row 11851, 11874
+// include/stringexpand.php, row 12100, 12123
 // src/Widget/RimWidget.php, row 297
 "drop files here or click to upload" => "пуснете файловете тук или кликнете за качване", // ai 2026-06
 
@@ -8354,7 +8377,7 @@ return [
 "Search and Replace" => "Търсене и замяна", // ai 2026-06
 
 // include/transformation.class.php, row 824
-"Search the content of text and replaces it with another text. No other transformations/unaliasing are applied - just basic search and replace." => "Търси в съдържанието на текста и го заменя с друг текст. Не се прилагат други трансформации/заместване на алиаси - само обикновено търсене и замяна.", // ai 2026-06
+"Replaces every occurrence of the text (case-sensitive) in each value separately, multivalues included; AA expressions are not evaluated. A value replaced by nothing stays as an empty value - to remove values use Translate: \"<value>:AA_NULL\" removes that value, \":AA_NULL\" the empty ones." => "Заменя всяка поява на текста (с разлика между малки и главни букви) във всяка стойност поотделно, включително множествените стойности; изразите на AA не се изчисляват. Стойност, заменена с нищо, остава като празна стойност — за премахване на стойности използвайте „Преведи“: „<value>:AA_NULL“ премахва тази стойност, „:AA_NULL“ — празните.", // ai 2026-12
 
 // include/transformation.class.php, row 835, 908
 "No searchstring specified." => "Не е зададен низ за търсене.", // ai 2026-06
@@ -8369,7 +8392,7 @@ return [
 "Search the content of text and replaces it with another text using regular expressions. The aliases are unaliased in resulting string.<br>Example:<br> - Search: ^.*x=([0-9]*)\$<br> - Replace: {item:\$1:_#SEO_URL_}<br> - Unalias: Yes<br>Result: replaces all old-form links in the URL field from the new ones <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)" => "Търси в съдържанието на текста и го заменя с друг текст чрез регулярни изрази. В резултатния низ алиасите се заместват (unalias).<br>Пример:<br> - Търсене: ^.*x=([0-9]*)\$<br> - Замяна: {item:\$1:_#SEO_URL_}<br> - Unalias: Да<br>Резултат: заменя всички препратки в стар формат в полето URL с нови <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)", // ai 2026-06
 
 // include/transformation.class.php, row 944
-"Unalias" => "Премахни псевдоними", // ai 2026-06
+"Unalias" => "Разгъни алиасите", // ai 2026-12
 
 // include/transformation.class.php, row 944
 "perform unaliasing on result strings" => "извършва заместване на алиасите (unalias) в резултатните низове", // ai 2026-06
@@ -8401,10 +8424,10 @@ return [
 // include/um_util.php, row 358
 "Can't change user" => "Не може да се променят данните на потребителя", // ai 2026-06
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "Съобщение от приложението", // ai 2026-06
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "Повторно влизане", // ai 2026-06
 
 // include/validate.php, row 54
@@ -8566,79 +8589,79 @@ return [
 // include/widget.class.php, row 482
 "Not filled (%1)" => "Не е попълнено (%1)", // ai 2026-06
 
-// misc/datovka/datovka.php, row 154
+// misc/datovka/datovka.php, row 160
 "Datovka ID" => "ID на Datovka", // ai 2026-06
 
-// misc/datovka/datovka.php, row 155
+// misc/datovka/datovka.php, row 161
 "Return URL" => "URL за връщане", // ai 2026-06
 
-// misc/datovka/datovka.php, row 157
+// misc/datovka/datovka.php, row 163
 "Configuration" => "Конфигурация", // ai 2026-06
 
-// misc/datovka/datovka.php, row 157
+// misc/datovka/datovka.php, row 163
 "standard|test" => "",
 
-// misc/datovka/datovka.php, row 159
+// misc/datovka/datovka.php, row 165
 "State text" => "Текст на състоянието", // ai 2026-06
 
-// misc/datovka/datovka.php, row 160
+// misc/datovka/datovka.php, row 166
 "State time" => "Час на състоянието", // ai 2026-06
 
-// misc/datovka/datovka.php, row 161
+// misc/datovka/datovka.php, row 167
 "Related to" => "Свързано с", // ai 2026-06
 
-// misc/datovka/datovka.php, row 163
+// misc/datovka/datovka.php, row 169
 "Recipient ID" => "ID на получателя", // ai 2026-06
 
-// misc/datovka/datovka.php, row 164
+// misc/datovka/datovka.php, row 170
 "Annotation" => "Анотация", // ai 2026-06
 
-// misc/datovka/datovka.php, row 165
+// misc/datovka/datovka.php, row 171
 "To hands" => "На вниманието на", // ai 2026-06
 
-// misc/datovka/datovka.php, row 166
+// misc/datovka/datovka.php, row 172
 "Recipient reference number" => "Референтен номер на получателя", // ai 2026-06
 
-// misc/datovka/datovka.php, row 167
+// misc/datovka/datovka.php, row 173
 "Recipient identifier" => "Идентификатор на получателя", // ai 2026-06
 
-// misc/datovka/datovka.php, row 168
+// misc/datovka/datovka.php, row 174
 "Recipient org unit" => "Организационна единица на получателя", // ai 2026-06
 
-// misc/datovka/datovka.php, row 169
+// misc/datovka/datovka.php, row 175
 "Recipient org unit number" => "Номер на организационната единица на получателя", // ai 2026-06
 
-// misc/datovka/datovka.php, row 170
+// misc/datovka/datovka.php, row 176
 "Sender reference number" => "Референтен номер на подателя", // ai 2026-06
 
-// misc/datovka/datovka.php, row 171
+// misc/datovka/datovka.php, row 177
 "Sender identifier" => "Идентификатор на подателя", // ai 2026-06
 
-// misc/datovka/datovka.php, row 172
+// misc/datovka/datovka.php, row 178
 "Sender org unit" => "Организационна единица на подателя", // ai 2026-06
 
-// misc/datovka/datovka.php, row 173
+// misc/datovka/datovka.php, row 179
 "Sender org unit number" => "Номер на организационната единица на подателя", // ai 2026-06
 
-// misc/datovka/datovka.php, row 174
+// misc/datovka/datovka.php, row 180
 "Legal title law" => "Правно основание - закон", // ai 2026-06
 
-// misc/datovka/datovka.php, row 175
+// misc/datovka/datovka.php, row 181
 "Legal title year" => "Правно основание - година", // ai 2026-06
 
-// misc/datovka/datovka.php, row 176
+// misc/datovka/datovka.php, row 182
 "Legal title section" => "Правно основание - параграф", // ai 2026-06
 
-// misc/datovka/datovka.php, row 177
+// misc/datovka/datovka.php, row 183
 "Legal title paragraph" => "Правно основание - алинея", // ai 2026-06
 
-// misc/datovka/datovka.php, row 178
+// misc/datovka/datovka.php, row 184
 "Legal title point" => "Правно основание - буква", // ai 2026-06
 
-// misc/datovka/datovka.php, row 179
+// misc/datovka/datovka.php, row 185
 "Personal delivery" => "Лично връчване", // ai 2026-06
 
-// misc/datovka/datovka.php, row 180
+// misc/datovka/datovka.php, row 186
 "Allow substitute delivery" => "Разреши заместващо връчване", // ai 2026-06
 
 // misc/msconvert/index.php, row 36
@@ -8762,16 +8785,16 @@ return [
 // src/AA_Plannedtask.php, row 269
 "failed" => "неуспешно", // ai 2026-10
 
-// src/AA_Plannedtask.php, row 391
+// src/AA_Plannedtask.php, row 398
 "The task was not saved - a task run on an event may not call {import}: the items it imports would run the task again." => "Задачата не беше запазена – задача, изпълнявана при събитие, не може да извиква {import}: импортираните от нея статии биха я стартирали отново.", // ai 2026-10
 
-// src/AA_Plannedtask.php, row 394
+// src/AA_Plannedtask.php, row 401
 "The task was not saved - only a user who manages the feeding of the slice may save a task with {import}." => "Задачата не беше запазена – задача с {import} може да запази само потребител, който управлява обмена на статии на рубриката.", // ai 2026-10
 
-// src/AA_Plannedtask.php, row 458
+// src/AA_Plannedtask.php, row 469
 "not scheduled, yet" => "още не е планирано", // ai 2026-06
 
-// src/AA_Plannedtask.php, row 462
+// src/AA_Plannedtask.php, row 473
 "next run" => "следващо стартиране", // ai 2026-06
 
 // src/Api/Controller/FilesController.php, row 57, 78
@@ -8807,23 +8830,54 @@ return [
 // src/Api/Controller/FilesController.php, row 137
 "Only editors of the slice can browse its files" => "Само редакторите на рубриката могат да разглеждат файловете ѝ", // ai 2026-10
 
-// src/Audio/Chapters.php, row 77
+// src/Audio/Chapters.php, row 116
 "Audio player" => "Аудиоплейър", // ai 2026-12
 
-// src/Audio/Chapters.php, row 78
+// src/Audio/Chapters.php, row 117
 "Play" => "Възпроизвеждане", // ai 2026-12
 
-// src/Audio/Chapters.php, row 79
+// src/Audio/Chapters.php, row 118
 "Pause" => "Пауза", // ai 2026-12
 
-// src/Audio/Chapters.php, row 80
+// src/Audio/Chapters.php, row 119
 "Skip" => "Пропускане", // ai 2026-12
 
-// src/Audio/Chapters.php, row 81
+// src/Audio/Chapters.php, row 120
 "Playback speed" => "Скорост на възпроизвеждане", // ai 2026-12
 
-// src/Audio/Chapters.php, row 82
+// src/Audio/Chapters.php, row 121
 "Position" => "Позиция", // ai 2026-12
+
+// src/Audio/Chapters.php, row 123
+"Back %1 seconds" => "Назад с %1 секунди", // ai 2026-12
+
+// src/Audio/Chapters.php, row 124
+"Forward %1 seconds" => "Напред с %1 секунди", // ai 2026-12
+
+// src/Audio/Chapters.php, row 125
+"Play again" => "Пусни отново", // ai 2026-12
+
+// src/Audio/Chapters.php, row 126
+// src/Widget/RichtextMarkup.php, row 88
+"Loading..." => "Зареждане...", // ai 2026-10
+
+// src/Audio/Chapters.php, row 127
+"The audio could not be loaded" => "Аудиозаписът не можа да бъде зареден", // ai 2026-12
+
+// src/Audio/Chapters.php, row 129
+"Now playing" => "Сега се възпроизвежда", // ai 2026-12
+
+// src/Audio/Chapters.php, row 131
+"%1 of %2" => "%1 от %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 132
+"Paused" => "На пауза", // ai 2026-12
+
+// src/Audio/Chapters.php, row 134
+"Part %1 of %2" => "Част %1 от %2", // ai 2026-12
+
+// src/Audio/Chapters.php, row 135
+"Parts: %1" => "Части: %1", // ai 2026-12
 
 // src/Central/Actionapps.php, row 185
 "This PHP has no AES-GCM (sodium) - the login token cannot be stored encrypted" => "Това PHP няма AES-GCM (sodium) – токенът за вход не може да бъде съхранен криптиран", // ai 2026-10
@@ -9983,76 +10037,76 @@ return [
 "item %1" => "статия %1", // ai 2026-10
 
 // src/Credential/KeyPage.php, row 67
-"The key of %1 is removed" => "",
+"The key of %1 is removed" => "Ключът на %1 е премахнат", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 86
-"Enter all its keys together" => "",
+"Enter all its keys together" => "Въведете всичките ѝ ключове заедно", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 87
-"The date of expiry is not YYYY-MM-DD" => "",
+"The date of expiry is not YYYY-MM-DD" => "Датата на изтичане не е във формат ГГГГ-ММ-ДД", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 91
-"The key of %1 is stored" => "",
+"The key of %1 is stored" => "Ключът на %1 е съхранен", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 128
-"The stored key can not be read - enter it again" => "",
+"The stored key can not be read - enter it again" => "Съхраненият ключ не може да бъде прочетен — въведете го отново", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 134
-"Not set here - the key of the website %1 can not be read, so the service fails" => "",
+"Not set here - the key of the website %1 can not be read, so the service fails" => "Не е зададен тук — ключът на сайта %1 не може да бъде прочетен, затова услугата не работи", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 135
-"Not set here - the key of the website %1 is used" => "",
+"Not set here - the key of the website %1 is used" => "Не е зададен тук — използва се ключът на сайта %1", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 136
-"Not set here - the key of the server is used" => "",
+"Not set here - the key of the server is used" => "Не е зададен тук — използва се ключът на сървъра", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 137
-"Not set" => "",
+"Not set" => "Не е зададен", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 141
-"Set here" => "",
+"Set here" => "Зададен тук", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 141
-"Set here: %1" => "",
+"Set here: %1" => "Зададен тук: %1", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 142
-"changed %1 by %2" => "",
+"changed %1 by %2" => "променен %1 от %2", // ai 2026-12
 
 // src/Credential/KeyPage.php, row 143
-"expires %1" => "",
+"expires %1" => "валиден до %1", // ai 2026-12
 
 // src/Credential/Record.php, row 177
-"Keys of services are set on their own page, not in this form" => "",
+"Keys of services are set on their own page, not in this form" => "Ключовете на услуги се задават на собствена страница, не в този формуляр", // ai 2026-12
 
 // src/Credential/Store.php, row 210
-"Set AA_SECRET in config.php first" => "",
+"Set AA_SECRET in config.php first" => "Първо задайте AA_SECRET в config.php", // ai 2026-12
 
 // src/Credential/Store.php, row 215
-"A key is text" => "",
+"A key is text" => "Ключът трябва да е текст", // ai 2026-12
 
 // src/Credential/Store.php, row 221
-"A key is at most %1 bytes long" => "",
+"A key is at most %1 bytes long" => "Ключът може да е най-много %1 байта", // ai 2026-12
 
 // src/Credential/Store.php, row 224
-"A key is one line of text - only a JSON key may span more lines" => "",
+"A key is one line of text - only a JSON key may span more lines" => "Ключът е един ред текст — само ключ във формат JSON може да заема няколко реда", // ai 2026-12
 
 // src/Credential/Store.php, row 229
-"No key is given" => "",
+"No key is given" => "Не е въведен ключ", // ai 2026-12
 
 // src/Credential/Store.php, row 258
-"No key of this service is set here" => "",
+"No key of this service is set here" => "Тук не е зададен ключ за тази услуга", // ai 2026-12
 
 // src/Credential/Store.php, row 296
-"The keys of the server are set in its config.php" => "",
+"The keys of the server are set in its config.php" => "Ключовете на сървъра се задават в неговия config.php", // ai 2026-12
 
 // src/Credential/Store.php, row 297
-"The keys can not be set at this level here" => "",
+"The keys can not be set at this level here" => "Ключовете не могат да бъдат зададени на това ниво тук", // ai 2026-12
 
 // src/Credential/Store.php, row 298
-"You may not change the keys here" => "",
+"You may not change the keys here" => "Нямате право да променяте ключовете тук", // ai 2026-12
 
 // src/Credential/Store.php, row 299
-"No service is named" => "",
+"No service is named" => "Не е посочена услуга", // ai 2026-12
 
 // src/Credential/Store.php, row 320
 "damaged (a line break or NUL in %1)" => "повредено (нов ред или NUL в %1)", // ai 2026-10
@@ -10193,13 +10247,13 @@ return [
 // src/IO/Grabber/ObjectForm.php, row 69
 "Grabs data POSTed by AA form" => "Изтегля данни, изпратени (POST) от AA формуляр", // ai 2026-06
 
-// src/IO/Grabber/Form.php, row 193
+// src/IO/Grabber/Form.php, row 202
 "No slice found: %1" => "Не е намерена рубрика: %1", // ai 2026-06
 
-// src/IO/Grabber/Form.php, row 196
+// src/IO/Grabber/Form.php, row 205
 "No file, img_upload, or img_src field type found in slice %1" => "В рубрика %1 не е намерено поле от тип file, img_upload или img_src", // ai 2026-06
 
-// src/IO/Grabber/Form.php, row 229
+// src/IO/Grabber/Form.php, row 238
 "no POST nor FILES sent" => "не са изпратени нито POST, нито FILES", // ai 2026-06
 
 // src/IO/Grabber/Ical.php, row 43
@@ -13407,6 +13461,39 @@ return [
 // src/Manageraction/Central_OptimizeRun.php, row 16
 "Optimize - run a test or repair..." => "Оптимизиране – изпълни тест или поправка...", // ai 2026-11
 
+// src/Manageraction/History_Purge.php, row 27
+"Delete the stored history" => "Изтрий съхранената история", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 35
+"The history can be deleted only when the slice stores none (Store item history for N days = 0)." => "Историята може да бъде изтрита само когато рубриката не съхранява история (Store item history for N days = 0).", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 77
+"The history of this slice is kept %1 days, the older one is deleted every night." => "Историята на тази рубрика се пази за брой дни: %1; по-старата се изтрива всяка нощ.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 84
+"This slice stores no history of its items." => "Тази рубрика не съхранява история на своите статии.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 88
+"This slice stores no history of its items, but changes stored before are still in the database." => "Тази рубрика не съхранява история на своите статии, но съхранените по-рано промени все още са в базата данни.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 89
+"This slice stores no history of its items, but about %1 changes stored before are still in the database." => "Тази рубрика не съхранява история на своите статии, но в базата данни все още има около %1 съхранени по-рано промени.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 90
+"This slice stores no history of its items, but %1 changes stored before are still in the database." => "Тази рубрика не съхранява история на своите статии, но в базата данни все още има съхранени по-рано промени: %1.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 93
+"They are not listed here, as nobody knows how many they are." => "Те не са изброени тук, тъй като никой не знае колко са.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 93
+"They are too many to be listed here." => "Те са твърде много, за да бъдат изброени тук.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 96
+"They are being deleted now - a big history takes hours." => "В момента се изтриват — голяма история отнема часове.", // ai 2026-12
+
+// src/Manageraction/History_Purge.php, row 102
+"Delete the whole stored history of the items of this slice? It cannot be taken back." => "Да се изтрие ли цялата съхранена история на статиите в тази рубрика? Това не може да бъде отменено.", // ai 2026-12
+
 // src/Manageraction/Import_Delete.php, row 19
 // src/Manageraction/Object_Delete.php, row 19
 // src/Manageraction/Table_Row_Delete.php, row 16
@@ -14249,82 +14336,82 @@ return [
 "No installation file reads cookies directly" => "Нито един файл на инсталацията не чете бисквитки пряко", // ai 2026-10
 
 // src/Optimize/CheckCredentials.php, row 34
-"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "",
+"Checks that the keys of services stored in the database open with AA_SECRET of config.php and tells which of them expire soon." => "Проверява дали ключовете на услуги, съхранени в базата данни, се дешифрират с AA_SECRET от config.php, и съобщава кои от тях скоро изтичат.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 100
-"Sealed %1 keys of services of the former AA_SECRET with the current one." => "",
+"Sealed %1 keys of services of the former AA_SECRET with the current one." => "Ключове на услуги, прешифровани от предишния AA_SECRET с текущия: %1.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 100
-"Removed %1 keys of services stored under a former id of their module." => "",
+"Removed %1 keys of services stored under a former id of their module." => "Премахнати ключове на услуги, съхранени под предишно ID на своя модул: %1.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 100
-"%1 stay till the keys of their module are entered again." => "",
+"%1 stay till the keys of their module are entered again." => "Останалите (%1) остават, докато ключовете на техния модул не бъдат въведени отново.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 115
-"AA_SECRET_OLD is shorter than %1 bytes, so it is ignored" => "",
+"AA_SECRET_OLD is shorter than %1 bytes, so it is ignored" => "AA_SECRET_OLD е по-къс от %1 байта, затова се пренебрегва", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 115
-"AA_SECRET_OLD has to be the whole former AA_SECRET. Remove it from config.php when no key needs it." => "",
+"AA_SECRET_OLD has to be the whole former AA_SECRET. Remove it from config.php when no key needs it." => "AA_SECRET_OLD трябва да е целият предишен AA_SECRET. Премахнете го от config.php, когато никой ключ вече не се нуждае от него.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 118
-"No key of a service needs AA_SECRET_OLD any more" => "",
+"No key of a service needs AA_SECRET_OLD any more" => "Нито един ключ на услуга вече не се нуждае от AA_SECRET_OLD", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 118
-"Remove AA_SECRET_OLD from config.php." => "",
+"Remove AA_SECRET_OLD from config.php." => "Премахнете AA_SECRET_OLD от config.php.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 121
-"%1 keys of services are stored in the database, all of them open" => "",
+"%1 keys of services are stored in the database, all of them open" => "В базата данни са съхранени ключове на услуги: %1, всички се дешифрират", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 122
-"No key of a service is stored in the database" => "",
+"No key of a service is stored in the database" => "В базата данни не е съхранен нито един ключ на услуга", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 134
-"Enter the keys again on the page Keys of services of the module." => "",
+"Enter the keys again on the page Keys of services of the module." => "Въведете ключовете отново на страницата „Ключове на услуги“ на модула.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 136
-"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "",
+"%1 keys of services are stored in the database, but config.php has no AA_SECRET to open them" => "В базата данни са съхранени ключове на услуги: %1, но config.php няма AA_SECRET, с който да се дешифрират", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 136
-"Put the AA_SECRET the keys were stored with back into config.php." => "",
+"Put the AA_SECRET the keys were stored with back into config.php." => "Върнете в config.php онзи AA_SECRET, с който са били съхранени ключовете.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 136
-"With a new AA_SECRET:" => "",
+"With a new AA_SECRET:" => "С нов AA_SECRET:", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 141
-"%1 keys of services lie under a former id of their module" => "",
+"%1 keys of services lie under a former id of their module" => "Ключове на услуги под предишно ID на своя модул: %1", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 141
-"The module got another id, so its service fails." => "",
+"The module got another id, so its service fails." => "Модулът е получил друго ID, затова неговата услуга не работи.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 141
-"Then Repair removes the old records." => "",
+"Then Repair removes the old records." => "След това „Поправи“ премахва старите записи.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 145
-"%1 keys of services stored in the database do not open" => "",
+"%1 keys of services stored in the database do not open" => "Ключове на услуги в базата данни, които не се дешифрират: %1", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 145
-"AA_SECRET in config.php changed." => "",
+"AA_SECRET in config.php changed." => "AA_SECRET в config.php е променен.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 145
-"Put the former AA_SECRET into config.php as AA_SECRET_OLD: the keys open again and Repair seals them with the current one." => "",
+"Put the former AA_SECRET into config.php as AA_SECRET_OLD: the keys open again and Repair seals them with the current one." => "Поставете предишния AA_SECRET в config.php като AA_SECRET_OLD: ключовете отново ще се дешифрират и „Поправи“ ще ги шифрова с текущия.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 145
-"Without the former AA_SECRET:" => "",
+"Without the former AA_SECRET:" => "Без предишния AA_SECRET:", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 149
-"%1 keys of services are sealed with the former AA_SECRET (AA_SECRET_OLD)" => "",
+"%1 keys of services are sealed with the former AA_SECRET (AA_SECRET_OLD)" => "Ключове на услуги, шифровани с предишния AA_SECRET (AA_SECRET_OLD): %1", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 149
-"Repair seals them with the current AA_SECRET. Then AA_SECRET_OLD can be removed from config.php." => "",
+"Repair seals them with the current AA_SECRET. Then AA_SECRET_OLD can be removed from config.php." => "„Поправи“ ги шифрова с текущия AA_SECRET. След това AA_SECRET_OLD може да бъде премахнат от config.php.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 153
-"%1 keys of services expire within %2 days or have expired" => "",
+"%1 keys of services expire within %2 days or have expired" => "Ключове на услуги, които изтичат до %2 дни или вече са изтекли: %1", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 153
-"Get new keys from the service and enter them on the page Keys of services of the module." => "",
+"Get new keys from the service and enter them on the page Keys of services of the module." => "Вземете нови ключове от услугата и ги въведете на страницата „Ключове на услуги“ на модула.", // ai 2026-12
 
 // src/Optimize/CheckCredentials.php, row 185
-"Service" => "",
+"Service" => "Услуга", // ai 2026-12
 
 // src/Optimize/CheckCron.php, row 24
 "Cron table" => "Таблица на cron", // ai 2026-10
@@ -15420,7 +15507,7 @@ return [
 "A page of a mass sending on site %1 shows a view no view of its slices is named: %2" => "Страница на масово изпращане в сайта %1 показва изглед, чието име не носи нито един изглед на нейните рубрики: %2", // ai 2026-11
 
 // src/Optimize/CheckIsdsViews.php, row 127, 163
-// src/Util/ChangesMonitor.php, row 444
+// src/Util/ChangesMonitor.php, row 499
 "View" => "Преглед", // ai 2026-06
 
 // src/Optimize/CheckIsdsViews.php, row 131
@@ -16151,6 +16238,21 @@ return [
 
 // src/Optimize/CheckSecurityProtections.php, row 113
 "All protections are on and none of them refused anything in the last %1 days" => "Всички защити са включени и през последните %1 дни нито една не е отказала нищо", // ai 2026-10
+
+// src/Optimize/CheckSeoLocks.php, row 22
+"Address locks with an unknown alias" => "Заключвания на адреса с непознат алиас", // ai 2026-12
+
+// src/Optimize/CheckSeoLocks.php, row 27
+"Lists the SEO Name fields whose lock (seo:<source>:<lock>) uses an alias the slice does not have. The alias stays in the text, so the lock holds from the start and the address never follows the name." => "Изброява полетата „SEO име“, чието заключване (seo:<source>:<lock>) използва алиас, който рубриката няма. Алиасът остава в текста, така че заключването действа от самото начало и адресът никога не следва името.", // ai 2026-12
+
+// src/Optimize/CheckSeoLocks.php, row 83
+"Every address lock uses aliases of its slice" => "Всяко заключване на адреса използва алиаси на своята рубрика", // ai 2026-12
+
+// src/Optimize/CheckSeoLocks.php, row 95
+"%1 address locks use an alias the slice does not have" => "Заключвания на адреса, които използват алиас, липсващ в рубриката: %1", // ai 2026-12
+
+// src/Optimize/CheckSeoLocks.php, row 97
+"Such a lock holds from the start, so the address never follows the name. Add the alias to a field of the slice, or correct the lock in the field settings (Insert function)." => "Такова заключване действа от самото начало, така че адресът никога не следва името. Добавете алиаса към поле на рубриката или поправете заключването в настройките на полето („Функция при вмъкване“).", // ai 2026-12
 
 // src/Optimize/CheckServerRefusals.php, row 24
 "Values refused to {server:...}" => "Стойности, отказани на {server:...}", // ai 2026-11
@@ -17066,97 +17168,97 @@ return [
 // src/Optimize/ItemDiscussion.php, row 61
 "%1 problems solved" => "%1 проблема решени", // ai 2026-06
 
-// src/Optimize/LdapPermsToSql.php, row 44
+// src/Optimize/LdapPermsToSql.php, row 48
 "Convert LDAP permissions to SQL" => "Преобразуване на правата от LDAP в SQL", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 49
+// src/Optimize/LdapPermsToSql.php, row 53
 "Moves the users, groups and rights of this database from LDAP to the SQL tables under new numeric ids and rewrites the references to people in the data. Test only reads: its trial import is rolled back. Repair does everything in one transaction; then set PERM_LIB='sql' in every config of this database. Take a backup first - restoring it is the only way back." => "Премества потребителите, групите и правата на тази база данни от LDAP в SQL таблиците под нови числови идентификатори и пренаписва препратките към хора в данните. „Тест“ само чете: неговият пробен импорт се отменя. „Поправи“ прави всичко в една транзакция; след това задайте PERM_LIB='sql' във всяка конфигурация на тази база данни. Първо направете резервно копие - възстановяването му е единственият път назад.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 81
+// src/Optimize/LdapPermsToSql.php, row 85
 "Parity check passed: SQL answers as LDAP does." => "Проверката за съответствие премина: SQL отговаря така, както LDAP.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 81
+// src/Optimize/LdapPermsToSql.php, row 85
 "Parity check failed - Repair would stop at it." => "Проверката за съответствие се провали - „Поправи“ би спрял на нея.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 83
+// src/Optimize/LdapPermsToSql.php, row 87
 "The trial import is skipped: it would stop at the first blocking finding above. Fix them and run Test again." => "Пробният импорт е пропуснат: той би спрял при първата блокираща находка по-горе. Отстранете находките и изпълнете отново „Тест“.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 87
-"Test failed: %1" => "Тестът се провали: %1", // ai 2026-06
-
-// src/Optimize/LdapPermsToSql.php, row 108
-"Nothing was changed: the findings above block the conversion." => "Нищо не беше променено: находките по-горе блокират преобразуването.", // ai 2026-11
-
-// src/Optimize/LdapPermsToSql.php, row 133
-"Repair failed, yet the database holds a finished conversion (its log row exists) - check it with Test: %1" => "„Поправи“ се провали, но базата данни съдържа завършено преобразуване (редът му в дневника съществува) - проверете го с „Тест“: %1", // ai 2026-11
-
-// src/Optimize/LdapPermsToSql.php, row 134
-"Repair failed, nothing was changed: %1" => "„Поправи“ се провали, нищо не беше променено: %1", // ai 2026-11
-
-// src/Optimize/LdapPermsToSql.php, row 144
-"The page cache was not cleared, clear it by hand: %1" => "Кешът на страниците не беше изчистен, изчистете го ръчно: %1", // ai 2026-11
-
-// src/Optimize/LdapPermsToSql.php, row 148
-"Rewritten %1: %2 rows" => "Пренаписани редове в %1: %2", // ai 2026-11
-
-// src/Optimize/LdapPermsToSql.php, row 150
+// src/Optimize/LdapPermsToSql.php, row 90, 155
 "New ids of the directory entries:" => "Нови идентификатори на записите в директорията:", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 151
+// src/Optimize/LdapPermsToSql.php, row 92
+"Test failed: %1" => "Тестът се провали: %1", // ai 2026-06
+
+// src/Optimize/LdapPermsToSql.php, row 113
+"Nothing was changed: the findings above block the conversion." => "Нищо не беше променено: находките по-горе блокират преобразуването.", // ai 2026-11
+
+// src/Optimize/LdapPermsToSql.php, row 138
+"Repair failed, yet the database holds a finished conversion (its log row exists) - check it with Test: %1" => "„Поправи“ се провали, но базата данни съдържа завършено преобразуване (редът му в дневника съществува) - проверете го с „Тест“: %1", // ai 2026-11
+
+// src/Optimize/LdapPermsToSql.php, row 139
+"Repair failed, nothing was changed: %1" => "„Поправи“ се провали, нищо не беше променено: %1", // ai 2026-11
+
+// src/Optimize/LdapPermsToSql.php, row 149
+"The page cache was not cleared, clear it by hand: %1" => "Кешът на страниците не беше изчистен, изчистете го ръчно: %1", // ai 2026-11
+
+// src/Optimize/LdapPermsToSql.php, row 153
+"Rewritten %1: %2 rows" => "Пренаписани редове в %1: %2", // ai 2026-11
+
+// src/Optimize/LdapPermsToSql.php, row 156
 "Now set PERM_LIB='sql' in every config of this database - until then AA still asks LDAP." => "Сега задайте PERM_LIB='sql' във всяка конфигурация на тази база данни - дотогава AA все още пита LDAP.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 264
+// src/Optimize/LdapPermsToSql.php, row 288
 "This database was already converted. A second run would give people other ids than the data now holds - restore the backup first if it really has to run again." => "Тази база данни вече е преобразувана. Второ изпълнение би дало на хората други идентификатори от тези, които данните съдържат сега - първо възстановете резервното копие, ако наистина трябва да се изпълни отново.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 274
+// src/Optimize/LdapPermsToSql.php, row 298
 "This database was converted to SQL permissions on %1 (%2). Its parity check ran inside the committed transaction; Repair does not run twice." => "Тази база данни беше преобразувана към SQL права на %1 (%2). Проверката ѝ за съответствие се изпълни в рамките на потвърдената транзакция; „Поправи“ не се изпълнява два пъти.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 279
+// src/Optimize/LdapPermsToSql.php, row 303
 "DNs left in %1 (%2): %3" => "Останали DN в %1 (%2): %3", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 282
+// src/Optimize/LdapPermsToSql.php, row 306
 "These were written after the conversion or match no directory entry - fix them by hand if they matter." => "Те са записани след преобразуването или не съответстват на нито един запис в директорията - поправете ги ръчно, ако са важни.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 283
+// src/Optimize/LdapPermsToSql.php, row 307
 "No DN is left in the columns referring to people." => "В колоните, които препращат към хора, не е останал нито един DN.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 291
+// src/Optimize/LdapPermsToSql.php, row 315
 "This conversion runs only while PERM_LIB is 'ldap'; here it is '%1'." => "Това преобразуване се изпълнява само докато PERM_LIB е 'ldap'; тук е '%1'.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 296
+// src/Optimize/LdapPermsToSql.php, row 320
 "The conversion has no dry run - switch it off. Test itself changes nothing." => "Преобразуването няма пробно изпълнение - изключете го. Самият „Тест“ не променя нищо.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 310
+// src/Optimize/LdapPermsToSql.php, row 334
 "Tables %1 must be InnoDB: on another engine a rollback restores nothing, so even the trial import of Test would delete the users for good. Convert them first - Optimize \"%2\"." => "Таблиците %1 трябва да са InnoDB: при друг енджин отмяната не възстановява нищо, така че дори пробният импорт на „Тест“ би изтрил потребителите окончателно. Първо ги преобразувайте - „Оптимизиране“: „%2“.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 316
+// src/Optimize/LdapPermsToSql.php, row 340
 "The database connection uses \"%1\", not utf8mb4: a DN with a character outside it would silently not be found in the data. Set DB_CHARACTER_SET to \"utf8mb4\" in config.php first." => "Връзката с базата данни използва „%1“, а не utf8mb4: DN със знак извън нея тихо няма да бъде намерен в данните. Първо задайте DB_CHARACTER_SET на „utf8mb4“ в config.php.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 368
+// src/Optimize/LdapPermsToSql.php, row 392
 "Imported %1 people, %2 groups, %3 memberships and %4 rights; %5 old rows removed." => "Импортирани: хора %1, групи %2, членства %3 и права %4; премахнати стари редове: %5.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 369
+// src/Optimize/LdapPermsToSql.php, row 393
 "(Trial run - rolled back.)" => "(Пробно изпълнение - отменено.)", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 374
+// src/Optimize/LdapPermsToSql.php, row 399
 "Plan: %1 people, %2 groups, %3 memberships, %4 rights; new ids from %5; %6 spellings of DNs in the data to rewrite." => "План: хора %1, групи %2, членства %3, права %4; нови идентификатори от %5; изписвания на DN в данните за пренаписване: %6.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 385
+// src/Optimize/LdapPermsToSql.php, row 419
 "Blocking" => "Блокираща", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 385
+// src/Optimize/LdapPermsToSql.php, row 419
 "Info" => "Инфо", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 394
+// src/Optimize/LdapPermsToSql.php, row 428
 "References in %1: %2 rows (%3 s)" => "Препратки в %1: редове %2 (%3 s)", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 396
+// src/Optimize/LdapPermsToSql.php, row 430
 "Repair rewrites the references in about %1 s - each UPDATE scans its table as the count did." => "„Поправи“ пренаписва препратките за около %1 s - всеки UPDATE обхожда таблицата си, както и преброяването.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 397
+// src/Optimize/LdapPermsToSql.php, row 431
 "A DN stored as cp1250 bytes with diacritics is not UTF-8, so it matches no directory entry and stays as it is." => "DN, съхранен като байтове в cp1250 с диакритика, не е UTF-8, затова не съответства на нито един запис в директорията и остава какъвто е.", // ai 2026-11
 
-// src/Optimize/LdapPermsToSql.php, row 399
+// src/Optimize/LdapPermsToSql.php, row 433
 "Mentions of ou=AA in %1: %2 rows - fix them by hand." => "Споменавания на ou=AA в %1: редове %2 - поправете ги ръчно.", // ai 2026-11
 
 // src/Optimize/MissCacheRouting.php, row 37
@@ -17922,43 +18024,43 @@ return [
 // src/Security/Protection.php, row 111
 "An address you do not know needs nothing: only its own logins are slowed down." => "Непознат адрес не изисква нищо: забавят се само неговите собствени входове.", // ai 2026-10
 
-// src/Util/ChangesMonitor.php, row 92
+// src/Util/ChangesMonitor.php, row 93
 "history (%1)" => "история (%1)", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 331
+// src/Util/ChangesMonitor.php, row 351
 "No recorded changes for this item." => "Няма записани промени за тази статия.", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 355
+// src/Util/ChangesMonitor.php, row 379
 "1 field changed" => "променено е 1 поле", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 355
+// src/Util/ChangesMonitor.php, row 379
 "%1 fields changed" => "променени полета: %1", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 364, 451
+// src/Util/ChangesMonitor.php, row 389, 506
 "Restore" => "Възстановяване", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 378
+// src/Util/ChangesMonitor.php, row 403
 "(this change)" => "(тази промяна)", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 382, 568, 572
+// src/Util/ChangesMonitor.php, row 407, 624, 628
 "Current (live)" => "Текуща (на живо)", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 383
+// src/Util/ChangesMonitor.php, row 408
 "Compare to" => "Сравни с", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 392
+// src/Util/ChangesMonitor.php, row 417
 "change %1 | uid %2 | %3 ns | resource %4" => "промяна %1 | uid %2 | %3 ns | ресурс %4", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 445
+// src/Util/ChangesMonitor.php, row 500
 "Diff" => "Разлика", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 476
+// src/Util/ChangesMonitor.php, row 531
 "seq %1" => "посл. %1", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 483
+// src/Util/ChangesMonitor.php, row 538
 "No change between these versions." => "Няма разлика между тези версии.", // ai 2026-06
 
-// src/Util/ChangesMonitor.php, row 566
+// src/Util/ChangesMonitor.php, row 622
 "Original" => "Оригинал", // ai 2026-06
 
 // src/Util/Imgfunc.php, row 80
@@ -18241,9 +18343,6 @@ return [
 
 // src/Widget/PwdWidget.php, row 37
 "Password and Change password" => "Парола и Смяна на парола", // ai 2026-06
-
-// src/Widget/RichtextMarkup.php, row 88
-"Loading..." => "Зареждане...", // ai 2026-10
 
 // src/Widget/RichtextMarkup.php, row 89
 "No files" => "Няма файлове", // ai 2026-10

@@ -10,6 +10,8 @@ $mgettext_lang = "ro";
 
 return [
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "Enable" => "Activeaz\xE3", // ai 2026-06
+// "Disable" => "Dezactiveaz\xE3", // ai 2026-06
 // "Site module not found" => "Modulul site nu a fost g\xE3sit", // ai 2026-06
 // End of unused messages
 
@@ -19,52 +21,61 @@ return [
 // modules/site/aliases.php, row 41
 "Manage %1" => "Administrare %1", // ai 2026-06
 
-// modules/site/index.php, row 67
+// modules/site/index.php, row 69
 "You do not have permission to edit items in this slice" => "Nu ave\xFEi dreptul s\xE3 edita\xFEi articole \xEEn aceast\xE3 sec\xFEiune",
 
-// modules/site/index.php, row 72
+// modules/site/index.php, row 74
 "Starting spot not found" => "Spotul de pornire nu a fost g\xE3sit", // ai 2026-06
 
-// modules/site/index.php, row 91
+// modules/site/index.php, row 93
 // modules/site/moddelete.php, row 53
 // modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "Formularul a expirat; re\xEEnc\xE3rcati pagina si \xEEncercati din nou.", // ai 2026-10
 
-// modules/site/index.php, row 161
+// modules/site/index.php, row 166
 "Editor window - site code manager" => "Fereastr\xE3 editor - administrare cod site", // ai 2026-06
 
-// modules/site/index.php, row 173
+// modules/site/index.php, row 174
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Acest site este sters: paginile sale r\xE3spund 410 Gone. Pentru a le afisa din nou, un superadministrator debifeaz\xE3 ,,Sters\" \xEEn set\xE3rile site-ului.", // ai 2026-12
+
+// modules/site/index.php, row 184
 "Add&nbsp;spot" => "Adaug\xE3&nbsp;spot", // ai 2026-06
 
-// modules/site/index.php, row 174
+// modules/site/index.php, row 185
 "Add&nbsp;choice" => "Adaug\xE3&nbsp;optiune", // ai 2026-06
 
-// modules/site/index.php, row 177
+// modules/site/index.php, row 188
 "Move&nbsp;up" => "Mut\xE3&nbsp;sus", // ai 2026-06
 
-// modules/site/index.php, row 178
+// modules/site/index.php, row 189
 "Move&nbsp;down" => "Mut\xE3&nbsp;jos", // ai 2026-06
 
-// modules/site/index.php, row 181
+// modules/site/index.php, row 192
 "Move&nbsp;left" => "Mut\xE3&nbsp;la&nbsp;st\xE2nga", // ai 2026-06
 
-// modules/site/index.php, row 182
+// modules/site/index.php, row 193
 "Move&nbsp;right" => "Mut\xE3&nbsp;la&nbsp;dreapta", // ai 2026-06
 
-// modules/site/index.php, row 185
-// modules/site/sitetree.php, row 1008, 1029
+// modules/site/index.php, row 196
+// modules/site/sitetree.php, row 1096, 1117
 "Delete" => "\xAAterge",
 
-// modules/site/index.php, row 185
+// modules/site/index.php, row 196
 "Are you sure you want to delete the spot?" => "Sigur doriti s\xE3 stergeti spotul?", // ai 2026-06
 
-// modules/site/index.php, row 188
-"Enable" => "Activeaz\xE3", // ai 2026-06
+// modules/site/index.php, row 199
+"Show" => "Arat\xE3",
 
-// modules/site/index.php, row 189
-"Disable" => "Dezactiveaz\xE3", // ai 2026-06
+// modules/site/index.php, row 200
+"Hide" => "Ascunde",
 
-// modules/site/index.php, row 210
+// modules/site/index.php, row 221
+"shown / hidden on the site" => "afisat / ascuns pe site", // ai 2026-12
+
+// modules/site/index.php, row 222
+"the spot prints nothing itself" => "spotul nu afiseaz\xE3 nimic el \xEEnsusi", // ai 2026-12
+
+// modules/site/index.php, row 230
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "Posibile require de sistem - &lcub;require:...&rcub; sau &lcub;require:[\"...\",\"...\"]&rcub;", // ai 2026-06
 
 // modules/site/menu.php, row 47
@@ -84,7 +95,7 @@ return [
 "Aliases" => "Aliasuri", // ai 2026-06
 
 // modules/site/menu.php, row 83
-"Keys of services" => "",
+"Keys of services" => "Chei pentru servicii", // ai 2026-12
 
 // modules/site/moddelete.php, row 48
 "You don't have permissions to delete a site." => "Nu aveti dreptul s\xE3 stergeti un site.", // ai 2026-06
@@ -177,21 +188,30 @@ return [
 // modules/site/modedit.php, row 373
 "Like 1.2.0." => "De exemplu 1.2.0.", // ai 2026-10
 
-// modules/site/sitetree.php, row 1005
+// modules/site/sitetree.php, row 1093
 "Spot&nbsp;variables" => "Variabile&nbsp;spot", // ai 2026-06
 
-// modules/site/sitetree.php, row 1011, 1040
+// modules/site/sitetree.php, row 1099, 1128
 "Add" => "Adaug\xE3",
 
-// modules/site/sitetree.php, row 1019
+// modules/site/sitetree.php, row 1107
 "Spot&nbsp;conditions" => "Conditii&nbsp;spot", // ai 2026-06
 
-// modules/site/sitetree.php, row 1028
+// modules/site/sitetree.php, row 1116
 "Warning: the condition starts or ends with whitespace character. Please check, if it is OK in your expression." => "Atentie: conditia \xEEncepe sau se termin\xE3 cu un spatiu. Verificati dac\xE3 este corect \xEEn expresia dumneavoastr\xE3.", // ai 2026-06
 
-// modules/site/sitetree.php, row 1035
+// modules/site/sitetree.php, row 1123
 "contains" => "contine", // ai 2026-06
 
-// modules/site/sitetree.php, row 1036
+// modules/site/sitetree.php, row 1124
 "Regular Expression" => "Expresie regulat\xE3", // ai 2026-06
+
+// modules/site/sitetree.php, row 1157
+"Hidden on the site with everything under it. Click to show it." => "Ascuns pe site \xEEmpreun\xE3 cu tot ce este sub el. Faceti clic pentru a-l afisa.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1159
+"Shown on the site. Click to hide it with everything under it." => "Afisat pe site. Faceti clic pentru a-l ascunde \xEEmpreun\xE3 cu tot ce este sub el.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1166
+"Hide this spot on the site with everything under it (spots: %1)?" => "Ascundeti acest spot pe site \xEEmpreun\xE3 cu tot ce este sub el (spoturi: %1)?", // ai 2026-12
 ];

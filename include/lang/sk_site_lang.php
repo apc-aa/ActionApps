@@ -10,6 +10,8 @@ $mgettext_lang = "sk";
 
 return [
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "Enable" => "Povoli\x9D", // ai 2026-06
+// "Disable" => "Zak\xE1za\x9D", // ai 2026-06
 // "Site module not found" => "Modul Site nebol n\xE1jden\xFD", // ai 2026-06
 // End of unused messages
 
@@ -19,52 +21,61 @@ return [
 // modules/site/aliases.php, row 41
 "Manage %1" => "Spr\xE1va %1", // ai 2026-06
 
-// modules/site/index.php, row 67
+// modules/site/index.php, row 69
 "You do not have permission to edit items in this slice" => "Nem\xE1te pr\xE1vo upravova\x9D spr\xE1vy v tomto module",
 
-// modules/site/index.php, row 72
+// modules/site/index.php, row 74
 "Starting spot not found" => "V\xFDchodiskov\xFD spot nebol n\xE1jden\xFD", // ai 2026-06
 
-// modules/site/index.php, row 91
+// modules/site/index.php, row 93
 // modules/site/moddelete.php, row 53
 // modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "Platnos\x9D formul\xE1ra vypr\x9Aala; obnovte str\xE1nku a sk\xFAste to znova.", // ai 2026-10
 
-// modules/site/index.php, row 161
+// modules/site/index.php, row 166
 "Editor window - site code manager" => "Edita\xE8n\xE9 okno - spr\xE1vca k\xF3du webu", // ai 2026-06
 
-// modules/site/index.php, row 173
+// modules/site/index.php, row 174
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Tento web je zmazan\xFD: jeho str\xE1nky odpovedaj\xFA 410 Gone. Aby sa znova zobrazili, superadmin zru\x9A\xED v nastaveniach webu za\x9Akrtnutie \x84Zmazan\xFD\x93.", // ai 2026-12
+
+// modules/site/index.php, row 184
 "Add&nbsp;spot" => "Prida\x9D&nbsp;spot", // ai 2026-06
 
-// modules/site/index.php, row 174
+// modules/site/index.php, row 185
 "Add&nbsp;choice" => "Prida\x9D&nbsp;vo\xBEbu", // ai 2026-06
 
-// modules/site/index.php, row 177
+// modules/site/index.php, row 188
 "Move&nbsp;up" => "Posun\xFA\x9D&nbsp;nahor", // ai 2026-06
 
-// modules/site/index.php, row 178
+// modules/site/index.php, row 189
 "Move&nbsp;down" => "Posun\xFA\x9D&nbsp;nadol", // ai 2026-06
 
-// modules/site/index.php, row 181
+// modules/site/index.php, row 192
 "Move&nbsp;left" => "Posun\xFA\x9D&nbsp;do\xBEava", // ai 2026-06
 
-// modules/site/index.php, row 182
+// modules/site/index.php, row 193
 "Move&nbsp;right" => "Posun\xFA\x9D&nbsp;doprava", // ai 2026-06
 
-// modules/site/index.php, row 185
-// modules/site/sitetree.php, row 1008, 1029
+// modules/site/index.php, row 196
+// modules/site/sitetree.php, row 1096, 1117
 "Delete" => "Vymaza\x9D",
 
-// modules/site/index.php, row 185
+// modules/site/index.php, row 196
 "Are you sure you want to delete the spot?" => "Naozaj chcete tento spot vymaza\x9D?", // ai 2026-06
 
-// modules/site/index.php, row 188
-"Enable" => "Povoli\x9D", // ai 2026-06
+// modules/site/index.php, row 199
+"Show" => "Zobrazi\x9D",
 
-// modules/site/index.php, row 189
-"Disable" => "Zak\xE1za\x9D", // ai 2026-06
+// modules/site/index.php, row 200
+"Hide" => "Skry\x9D", // ai 2026-12
 
-// modules/site/index.php, row 210
+// modules/site/index.php, row 221
+"shown / hidden on the site" => "zobrazen\xE9 / skryt\xE9 na webe", // ai 2026-12
+
+// modules/site/index.php, row 222
+"the spot prints nothing itself" => "spot s\xE1m ni\xE8 nevypisuje", // ai 2026-12
+
+// modules/site/index.php, row 230
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "Mo\x9En\xE9 syst\xE9mov\xE9 require - &lcub;require:...&rcub; alebo &lcub;require:[\"...\",\"...\"]&rcub;", // ai 2026-06
 
 // modules/site/menu.php, row 47
@@ -84,7 +95,7 @@ return [
 "Aliases" => "Aliasy", // ai 2026-06
 
 // modules/site/menu.php, row 83
-"Keys of services" => "",
+"Keys of services" => "K\xBE\xFA\xE8e slu\x9Eieb", // ai 2026-12
 
 // modules/site/moddelete.php, row 48
 "You don't have permissions to delete a site." => "Nem\xE1te pr\xE1vo vymaza\x9D web.", // ai 2026-06
@@ -177,21 +188,30 @@ return [
 // modules/site/modedit.php, row 373
 "Like 1.2.0." => "Napr. 1.2.0.", // ai 2026-10
 
-// modules/site/sitetree.php, row 1005
+// modules/site/sitetree.php, row 1093
 "Spot&nbsp;variables" => "Premenn\xE9&nbsp;spotu", // ai 2026-06
 
-// modules/site/sitetree.php, row 1011, 1040
+// modules/site/sitetree.php, row 1099, 1128
 "Add" => "Prida\x9D",
 
-// modules/site/sitetree.php, row 1019
+// modules/site/sitetree.php, row 1107
 "Spot&nbsp;conditions" => "Podmienky&nbsp;spotu", // ai 2026-06
 
-// modules/site/sitetree.php, row 1028
+// modules/site/sitetree.php, row 1116
 "Warning: the condition starts or ends with whitespace character. Please check, if it is OK in your expression." => "Upozornenie: podmienka za\xE8\xEDna alebo kon\xE8\xED medzerou (bielym znakom). Skontrolujte pros\xEDm, \xE8i je to vo va\x9Aom v\xFDraze v poriadku.", // ai 2026-06
 
-// modules/site/sitetree.php, row 1035
+// modules/site/sitetree.php, row 1123
 "contains" => "obsahuje", // ai 2026-06
 
-// modules/site/sitetree.php, row 1036
+// modules/site/sitetree.php, row 1124
 "Regular Expression" => "Regul\xE1rny v\xFDraz", // ai 2026-06
+
+// modules/site/sitetree.php, row 1157
+"Hidden on the site with everything under it. Click to show it." => "Skryt\xE9 na webe so v\x9Aetk\xFDm pod n\xEDm. Kliknut\xEDm ho zobraz\xEDte.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1159
+"Shown on the site. Click to hide it with everything under it." => "Zobrazen\xE9 na webe. Kliknut\xEDm ho skryjete so v\x9Aetk\xFDm pod n\xEDm.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1166
+"Hide this spot on the site with everything under it (spots: %1)?" => "Skry\x9D tento spot na webe so v\x9Aetk\xFDm pod n\xEDm (po\xE8et spotov: %1)?", // ai 2026-12
 ];

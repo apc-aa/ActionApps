@@ -13,6 +13,8 @@ setlocale(LC_NUMERIC, 'en_US');            // keep float format with dot (see AA
 
 return [
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "Enable" => "Bật", // ai 2026-06
+// "Disable" => "Tắt", // ai 2026-06
 // "Site module not found" => "Không tìm thấy mô-đun Site", // ai 2026-06
 // End of unused messages
 
@@ -22,52 +24,61 @@ return [
 // modules/site/aliases.php, row 41
 "Manage %1" => "Quản lý %1", // ai 2026-06
 
-// modules/site/index.php, row 67
+// modules/site/index.php, row 69
 "You do not have permission to edit items in this slice" => "Bạn không có quyền chỉnh sửa bài viết trong chuyên mục này", // ai 2026-06
 
-// modules/site/index.php, row 72
+// modules/site/index.php, row 74
 "Starting spot not found" => "Không tìm thấy spot khởi đầu", // ai 2026-06
 
-// modules/site/index.php, row 91
+// modules/site/index.php, row 93
 // modules/site/moddelete.php, row 53
 // modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "Biểu mẫu đã hết hạn; hãy tải lại trang và thử lại.", // ai 2026-10
 
-// modules/site/index.php, row 161
+// modules/site/index.php, row 166
 "Editor window - site code manager" => "Cửa sổ soạn thảo - trình quản lý mã website", // ai 2026-06
 
-// modules/site/index.php, row 173
+// modules/site/index.php, row 174
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Trang web này đã bị xóa: các trang của nó trả về 410 Gone. Để hiển thị lại, quản trị viên cấp cao bỏ đánh dấu “Đã xóa” trong thiết lập trang web.", // ai 2026-12
+
+// modules/site/index.php, row 184
 "Add&nbsp;spot" => "Thêm&nbsp;spot", // ai 2026-06
 
-// modules/site/index.php, row 174
+// modules/site/index.php, row 185
 "Add&nbsp;choice" => "Thêm&nbsp;lựa chọn", // ai 2026-06
 
-// modules/site/index.php, row 177
+// modules/site/index.php, row 188
 "Move&nbsp;up" => "Di chuyển&nbsp;lên", // ai 2026-06
 
-// modules/site/index.php, row 178
+// modules/site/index.php, row 189
 "Move&nbsp;down" => "Di chuyển&nbsp;xuống", // ai 2026-06
 
-// modules/site/index.php, row 181
+// modules/site/index.php, row 192
 "Move&nbsp;left" => "Di chuyển&nbsp;sang trái", // ai 2026-06
 
-// modules/site/index.php, row 182
+// modules/site/index.php, row 193
 "Move&nbsp;right" => "Di chuyển&nbsp;sang phải", // ai 2026-06
 
-// modules/site/index.php, row 185
-// modules/site/sitetree.php, row 1008, 1029
+// modules/site/index.php, row 196
+// modules/site/sitetree.php, row 1096, 1117
 "Delete" => "Xóa", // ai 2026-06
 
-// modules/site/index.php, row 185
+// modules/site/index.php, row 196
 "Are you sure you want to delete the spot?" => "Bạn có chắc muốn xóa spot này không?", // ai 2026-06
 
-// modules/site/index.php, row 188
-"Enable" => "Bật", // ai 2026-06
+// modules/site/index.php, row 199
+"Show" => "Hiển thị", // ai 2026-06
 
-// modules/site/index.php, row 189
-"Disable" => "Tắt", // ai 2026-06
+// modules/site/index.php, row 200
+"Hide" => "Ẩn", // ai 2026-06
 
-// modules/site/index.php, row 210
+// modules/site/index.php, row 221
+"shown / hidden on the site" => "hiển thị / ẩn trên trang web", // ai 2026-12
+
+// modules/site/index.php, row 222
+"the spot prints nothing itself" => "spot này tự nó không in ra gì", // ai 2026-12
+
+// modules/site/index.php, row 230
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "Các system require khả dụng - &lcub;require:...&rcub; hoặc &lcub;require:[\"...\",\"...\"]&rcub;", // ai 2026-06
 
 // modules/site/menu.php, row 47
@@ -87,7 +98,7 @@ return [
 "Aliases" => "Bí danh", // ai 2026-06
 
 // modules/site/menu.php, row 83
-"Keys of services" => "",
+"Keys of services" => "Khóa dịch vụ", // ai 2026-12
 
 // modules/site/moddelete.php, row 48
 "You don't have permissions to delete a site." => "Bạn không có quyền xóa website.", // ai 2026-06
@@ -163,7 +174,7 @@ return [
 "Their templates, fields, views and constants then go to the app store with the site." => "Khi đó mẫu, trường, khung hiển thị và hằng số của chúng sẽ được đưa vào kho ứng dụng cùng với trang web.", // ai 2026-10
 
 // modules/site/modedit.php, row 371
-"Publish in the app store" => "Xuất bản trong kho ứng dụng", // ai 2026-10
+"Publish in the app store" => "Đăng lên kho ứng dụng", // ai 2026-12
 
 // modules/site/modedit.php, row 371
 "The published app has no warnings: every warning of its export is an error. A constant group owned by a slice outside every published site stops it too." => "Ứng dụng đã xuất bản không có cảnh báo: mọi cảnh báo khi xuất của nó đều là lỗi. Một nhóm hằng số thuộc về chuyên mục nằm ngoài mọi trang web đã xuất bản cũng chặn việc xuất bản.", // ai 2026-10
@@ -180,21 +191,30 @@ return [
 // modules/site/modedit.php, row 373
 "Like 1.2.0." => "Ví dụ: 1.2.0.", // ai 2026-10
 
-// modules/site/sitetree.php, row 1005
+// modules/site/sitetree.php, row 1093
 "Spot&nbsp;variables" => "Biến&nbsp;của spot", // ai 2026-06
 
-// modules/site/sitetree.php, row 1011, 1040
+// modules/site/sitetree.php, row 1099, 1128
 "Add" => "Thêm", // ai 2026-06
 
-// modules/site/sitetree.php, row 1019
+// modules/site/sitetree.php, row 1107
 "Spot&nbsp;conditions" => "Điều kiện&nbsp;của spot", // ai 2026-06
 
-// modules/site/sitetree.php, row 1028
+// modules/site/sitetree.php, row 1116
 "Warning: the condition starts or ends with whitespace character. Please check, if it is OK in your expression." => "Cảnh báo: điều kiện bắt đầu hoặc kết thúc bằng ký tự khoảng trắng. Vui lòng kiểm tra xem có đúng trong biểu thức của bạn không.", // ai 2026-06
 
-// modules/site/sitetree.php, row 1035
+// modules/site/sitetree.php, row 1123
 "contains" => "chứa", // ai 2026-06
 
-// modules/site/sitetree.php, row 1036
+// modules/site/sitetree.php, row 1124
 "Regular Expression" => "Biểu thức chính quy", // ai 2026-06
+
+// modules/site/sitetree.php, row 1157
+"Hidden on the site with everything under it. Click to show it." => "Đang ẩn trên trang web cùng mọi thứ bên dưới. Nhấp để hiển thị.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1159
+"Shown on the site. Click to hide it with everything under it." => "Đang hiển thị trên trang web. Nhấp để ẩn cùng mọi thứ bên dưới.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1166
+"Hide this spot on the site with everything under it (spots: %1)?" => "Ẩn spot này trên trang web cùng mọi thứ bên dưới (số spot: %1)?", // ai 2026-12
 ];

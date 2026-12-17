@@ -196,16 +196,16 @@ return [
 // include/slice.php, row 71
 "All categories" => "",
 
-// include/util.php, row 1004
+// include/util.php, row 1021
 "Error: Missing Reading Password" => "",
 
-// include/util.php, row 1362
+// include/util.php, row 1379
 "Toolkit news message" => "",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Back" => "",
 
-// include/util.php, row 1376
+// include/util.php, row 1393
 "Relogin" => "",
 
 // misc/proposefieldchange.php, row 110
@@ -214,24 +214,57 @@ return [
 // misc/proposefieldchange.php, row 118
 "Grabs item relations data POSTed by form" => "",
 
-// modules/site/site.php, row 311
+// modules/site/site.php, row 317
 "Site is misconfigured: %1 does not exist or is not readable. Add that file, or fix the \"State file\" setting of this site module." => "",
 
-// src/Audio/Chapters.php, row 77
+// src/Audio/Chapters.php, row 116
 "Audio player" => "",
 
-// src/Audio/Chapters.php, row 78
+// src/Audio/Chapters.php, row 117
 "Play" => "",
 
-// src/Audio/Chapters.php, row 79
+// src/Audio/Chapters.php, row 118
 "Pause" => "",
 
-// src/Audio/Chapters.php, row 80
+// src/Audio/Chapters.php, row 119
 "Skip" => "",
 
-// src/Audio/Chapters.php, row 81
+// src/Audio/Chapters.php, row 120
 "Playback speed" => "",
 
-// src/Audio/Chapters.php, row 82
+// src/Audio/Chapters.php, row 121
 "Position" => "",
+
+// src/Audio/Chapters.php, row 123
+"Back %1 seconds" => "",
+
+// src/Audio/Chapters.php, row 124
+"Forward %1 seconds" => "",
+
+// src/Audio/Chapters.php, row 125
+"Play again" => "",
+
+// src/Audio/Chapters.php, row 126
+"Loading..." => "",
+
+// src/Audio/Chapters.php, row 127
+"The audio could not be loaded" => "",
+
+// src/Audio/Chapters.php, row 128
+"Finished" => "",
+
+// src/Audio/Chapters.php, row 129
+"Now playing" => "",
+
+// src/Audio/Chapters.php, row 131
+"%1 of %2" => "",
+
+// src/Audio/Chapters.php, row 132
+"Paused" => "",
+
+// src/Audio/Chapters.php, row 134
+"Part %1 of %2" => "",
+
+// src/Audio/Chapters.php, row 135
+"Parts: %1" => "",
 ];

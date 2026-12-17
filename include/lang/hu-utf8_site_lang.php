@@ -13,6 +13,8 @@ setlocale(LC_NUMERIC, 'en_US');            // keep float format with dot (see AA
 
 return [
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "Enable" => "Engedélyezés", // ai 2026-06
+// "Disable" => "Letiltás", // ai 2026-06
 // "Site module not found" => "A Site modul nem található", // ai 2026-06
 // End of unused messages
 
@@ -22,52 +24,61 @@ return [
 // modules/site/aliases.php, row 41
 "Manage %1" => "%1 kezelése", // ai 2026-06
 
-// modules/site/index.php, row 67
+// modules/site/index.php, row 69
 "You do not have permission to edit items in this slice" => "Nincs jogosultsága a cikkek szerkesztéséhez ebben a rovatban", // ai 2026-06
 
-// modules/site/index.php, row 72
+// modules/site/index.php, row 74
 "Starting spot not found" => "A kezdő spot nem található", // ai 2026-06
 
-// modules/site/index.php, row 91
+// modules/site/index.php, row 93
 // modules/site/moddelete.php, row 53
 // modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "Az űrlap lejárt; töltse újra az oldalt, és próbálja újra.", // ai 2026-10
 
-// modules/site/index.php, row 161
+// modules/site/index.php, row 166
 "Editor window - site code manager" => "Szerkesztőablak - webhelykód-kezelő", // ai 2026-06
 
-// modules/site/index.php, row 173
+// modules/site/index.php, row 174
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Ez a webhely törölve van: oldalai 410 Gone választ adnak. Az újbóli megjelenítéshez egy szuperadminnak ki kell kapcsolnia a „Törölve” jelölőnégyzetet a webhely beállításaiban.", // ai 2026-12
+
+// modules/site/index.php, row 184
 "Add&nbsp;spot" => "Spot&nbsp;hozzáadása", // ai 2026-06
 
-// modules/site/index.php, row 174
+// modules/site/index.php, row 185
 "Add&nbsp;choice" => "Választás&nbsp;hozzáadása", // ai 2026-06
 
-// modules/site/index.php, row 177
+// modules/site/index.php, row 188
 "Move&nbsp;up" => "Mozgatás&nbsp;fel", // ai 2026-06
 
-// modules/site/index.php, row 178
+// modules/site/index.php, row 189
 "Move&nbsp;down" => "Mozgatás&nbsp;le", // ai 2026-06
 
-// modules/site/index.php, row 181
+// modules/site/index.php, row 192
 "Move&nbsp;left" => "Mozgatás&nbsp;balra", // ai 2026-06
 
-// modules/site/index.php, row 182
+// modules/site/index.php, row 193
 "Move&nbsp;right" => "Mozgatás&nbsp;jobbra", // ai 2026-06
 
-// modules/site/index.php, row 185
-// modules/site/sitetree.php, row 1008, 1029
+// modules/site/index.php, row 196
+// modules/site/sitetree.php, row 1096, 1117
 "Delete" => "Törlés", // ai 2026-06
 
-// modules/site/index.php, row 185
+// modules/site/index.php, row 196
 "Are you sure you want to delete the spot?" => "Biztosan törölni szeretné a spotot?", // ai 2026-06
 
-// modules/site/index.php, row 188
-"Enable" => "Engedélyezés", // ai 2026-06
+// modules/site/index.php, row 199
+"Show" => "Megjelenítés", // ai 2026-06
 
-// modules/site/index.php, row 189
-"Disable" => "Letiltás", // ai 2026-06
+// modules/site/index.php, row 200
+"Hide" => "Elrejtés", // ai 2026-06
 
-// modules/site/index.php, row 210
+// modules/site/index.php, row 221
+"shown / hidden on the site" => "látható / rejtett a webhelyen", // ai 2026-12
+
+// modules/site/index.php, row 222
+"the spot prints nothing itself" => "a spot önmagában nem ír ki semmit", // ai 2026-12
+
+// modules/site/index.php, row 230
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "Lehetséges rendszer require-ok - &lcub;require:...&rcub; vagy &lcub;require:[\"...\",\"...\"]&rcub;", // ai 2026-06
 
 // modules/site/menu.php, row 47
@@ -87,7 +98,7 @@ return [
 "Aliases" => "Aliasok", // ai 2026-06
 
 // modules/site/menu.php, row 83
-"Keys of services" => "",
+"Keys of services" => "Szolgáltatáskulcsok", // ai 2026-12
 
 // modules/site/moddelete.php, row 48
 "You don't have permissions to delete a site." => "Nincs jogosultsága webhely törléséhez.", // ai 2026-06
@@ -180,21 +191,30 @@ return [
 // modules/site/modedit.php, row 373
 "Like 1.2.0." => "Például 1.2.0.", // ai 2026-10
 
-// modules/site/sitetree.php, row 1005
+// modules/site/sitetree.php, row 1093
 "Spot&nbsp;variables" => "Spot&nbsp;változói", // ai 2026-06
 
-// modules/site/sitetree.php, row 1011, 1040
+// modules/site/sitetree.php, row 1099, 1128
 "Add" => "Hozzáadás", // ai 2026-06
 
-// modules/site/sitetree.php, row 1019
+// modules/site/sitetree.php, row 1107
 "Spot&nbsp;conditions" => "Spot&nbsp;feltételei", // ai 2026-06
 
-// modules/site/sitetree.php, row 1028
+// modules/site/sitetree.php, row 1116
 "Warning: the condition starts or ends with whitespace character. Please check, if it is OK in your expression." => "Figyelem: a feltétel szóközzel (üres karakterrel) kezdődik vagy végződik. Kérjük, ellenőrizze, hogy ez rendben van-e a kifejezésében.", // ai 2026-06
 
-// modules/site/sitetree.php, row 1035
+// modules/site/sitetree.php, row 1123
 "contains" => "tartalmazza", // ai 2026-06
 
-// modules/site/sitetree.php, row 1036
+// modules/site/sitetree.php, row 1124
 "Regular Expression" => "Reguláris kifejezés", // ai 2026-06
+
+// modules/site/sitetree.php, row 1157
+"Hidden on the site with everything under it. Click to show it." => "A webhelyen rejtve, az alatta lévőkkel együtt. Kattintson a megjelenítéshez.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1159
+"Shown on the site. Click to hide it with everything under it." => "Látható a webhelyen. Kattintson az elrejtéséhez az alatta lévőkkel együtt.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1166
+"Hide this spot on the site with everything under it (spots: %1)?" => "Elrejti ezt a spotot a webhelyen az alatta lévőkkel együtt (spotok: %1)?", // ai 2026-12
 ];

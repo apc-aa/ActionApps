@@ -1,7 +1,10 @@
-/* aa-audio: every rule in :where(), so any rule of the web wins; colours and font come from the page */
+/* all in :where(): the site's rules win */
 
 :where(aa-audio) {
     display: block;
+    container: aa-audio / inline-size;
+    color: var(--aa-audio-text, inherit);
+    font-family: var(--aa-audio-font, inherit);
 }
 
 :where(aa-audio [hidden]) {
@@ -9,96 +12,478 @@
 }
 
 :where(aa-audio .aa-audio-box) {
+    --_aa-audio-size: var(--aa-audio-size, max(44px, 2.4em));
+    --_aa-audio-play: var(--aa-audio-play-size, max(50px, 2.8em));
+    --_aa-audio-info: 36px;
+    --_aa-audio-thumb: var(--aa-audio-thumb-size, .9em);
+    --_aa-audio-line: var(--aa-audio-track-height, .3em);
+    --_aa-audio-fill: var(--aa-audio-fill, var(--aa-audio-accent, currentColor));
+    --_aa-audio-track: var(--aa-audio-track, color-mix(in srgb, currentColor 22%, transparent));
+    --_aa-audio-muted: var(--aa-audio-muted, color-mix(in srgb, currentColor 68%, transparent));
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--aa-audio-gap, .5em .75em);
-    padding: var(--aa-audio-padding, .75em);
-    border: var(--aa-audio-border, 1px solid rgb(128 128 128 / .4));
-    border-radius: var(--aa-audio-radius, .5em);
+    flex-direction: column;
+    padding: var(--aa-audio-padding, .45em .75em .15em);
+    border: var(--aa-audio-border, 1px solid color-mix(in srgb, currentColor 20%, transparent));
+    border-radius: var(--aa-audio-radius, .75em);
     background: var(--aa-audio-background, transparent);
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums lining-nums;
+}
+
+:where(aa-audio .aa-audio-head) {
+    display: flex;
+    align-items: flex-start;
+    gap: .6em;
+}
+
+/* two lines at most */
+:where(aa-audio .aa-audio-title) {
+    display: -webkit-box;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-weight: bold;
+    overflow-wrap: break-word;
+}
+
+:where(aa-audio .aa-audio-badge) {
+    flex: none;
+    max-width: 45%;
+    margin: .25em -.35em 0 auto;
+    padding: 0 .45em;
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: .4em;
+    color: var(--aa-audio-badge-color, var(--_aa-audio-muted));
+    font-size: .75em;
+    line-height: 1.5;
+    text-align: center;
+}
+
+:where(aa-audio .aa-audio-part) {
+    overflow: hidden;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 :where(aa-audio :is(button, .aa-audio-link)) {
-    display: inline-flex;
+    display: inline-grid;
     box-sizing: border-box;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.75em;
-    padding: .25em .9em;
-    border: 1px solid rgb(128 128 128 / .6);
-    border-radius: var(--aa-audio-radius, .5em);
+    place-items: center;
+    min-width: var(--_aa-audio-size);
+    min-height: var(--_aa-audio-size);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--aa-audio-button-radius, .5em);
     background: transparent;
     color: inherit;
     font: inherit;
+    line-height: 1.2;
     text-decoration: none;
     cursor: pointer;
 }
 
-:where(aa-audio .aa-audio-play) {
-    width: 2.75em;
-    padding: 0;
-    border: 2px solid var(--aa-audio-accent, currentColor);
-    border-radius: 50%;
-    color: var(--aa-audio-accent, inherit);
-}
-
-:where(aa-audio .aa-audio-play svg) {
-    width: 1.4em;
-    height: 1.4em;
-}
-
-/* !important: resets often give every svg display: block */
-:where(aa-audio[playing] .aa-audio-icon-play, aa-audio:not([playing]) .aa-audio-icon-pause) {
-    display: none !important;
-}
-
 :where(aa-audio :is(button, .aa-audio-link):hover) {
-    border-color: currentColor;
+    background: var(--aa-audio-hover, color-mix(in srgb, currentColor 8%, transparent));
 }
 
-:where(aa-audio :is(button, .aa-audio-link, .aa-audio-range):focus-visible) {
-    outline: 2px solid var(--aa-audio-accent, currentColor);
+:where(aa-audio :is(button, a, .aa-audio-range):focus-visible) {
+    outline: 2px solid var(--aa-audio-focus, var(--aa-audio-accent, currentColor));
     outline-offset: 2px;
 }
 
-:where(aa-audio .aa-audio-info) {
+:where(aa-audio svg) {
+    display: block;
+    flex: none;
+    width: 1.5em;
+    height: 1.5em;
+    letter-spacing: normal;
+}
+
+/* hit area 44 px: 8 px into the title */
+:where(aa-audio .aa-audio-parts) {
+    position: relative;
     display: flex;
-    flex: 1 1 12em;
-    flex-direction: column;
-    min-width: 0;
-}
-
-:where(aa-audio .aa-audio-title) {
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
-
-:where(aa-audio .aa-audio-label) {
-    font-size: .875em;
-    opacity: .75;
-}
-
-:where(aa-audio .aa-audio-speed) {
-    font-variant-numeric: tabular-nums;
-}
-
-:where(aa-audio .aa-audio-seek) {
-    display: flex;
-    flex: 1 1 100%;
     align-items: center;
-    gap: .75em;
+    gap: .45em;
+    height: 36px;
+    min-height: 0;
+    margin: 0 -.4em;
+    padding: 9px .4em 0;
+    border-radius: .4em;
+    font-size: .9em;
+    text-align: left;
+}
+
+:where(aa-audio .aa-audio-parts)::before {
+    content: "";
+    position: absolute;
+    inset: -8px 0 0;
+}
+
+:where(aa-audio :is(.aa-audio-count, .aa-audio-number, .aa-audio-length, .aa-audio-time, .aa-audio-label, .aa-audio-message)) {
+    color: var(--_aa-audio-muted);
+}
+
+:where(aa-audio .aa-audio-chevron) {
+    width: 1.2em;
+    height: 1.2em;
+    margin-left: auto;
+}
+
+:where(aa-audio [aria-expanded="true"] .aa-audio-chevron) {
+    transform: rotate(180deg);
+}
+
+:where(aa-audio .aa-audio-list) {
+    margin: 4px 0 2px;
+    padding: .25em 0;
+    border-block: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    font-size: .9em;
+    list-style: none;
+}
+
+:where(aa-audio .aa-audio-item) {
+    display: grid;
+    grid-template-columns: 1.6em 1fr auto;
+    gap: .6em;
+    place-items: center start;
+    width: 100%;
+    min-height: 44px;
+    padding: .3em .5em;
+    border-radius: .4em;
+    text-align: left;
+}
+
+:where(aa-audio .aa-audio-number) {
+    justify-self: end;
+}
+
+:where(aa-audio .aa-audio-length) {
+    font-size: .85em;
+}
+
+:where(aa-audio .aa-audio-item[aria-current]) {
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    font-weight: bold;
+}
+
+:where(aa-audio .aa-audio-line) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+:where(aa-audio :is(.aa-audio-mark, .aa-audio-segment)) {
+    --_aa-audio-at: clamp(0, (var(--aa-audio-progress, 0) - var(--aa-audio-from, 0)) / var(--aa-audio-width, 1), 1);
+    height: var(--_aa-audio-line);
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--_aa-audio-fill) calc(var(--_aa-audio-at) * 100%), var(--_aa-audio-track) 0);
+}
+
+:where(aa-audio .aa-audio-mark) {
+    flex: none;
+    width: 8px;
+}
+
+:where(aa-audio .aa-audio-rail) {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: var(--_aa-audio-size);
+}
+
+:where(aa-audio .aa-audio-segment) {
+    position: absolute;
+    top: calc(50% - var(--_aa-audio-line) / 2);
+    left: calc(var(--_aa-audio-thumb) / 2 + (100% - var(--_aa-audio-thumb)) * var(--aa-audio-from, 0));
+    width: calc((100% - var(--_aa-audio-thumb)) * var(--aa-audio-width, 1) - 3px);
+}
+
+:where(aa-audio .aa-audio-segment:last-of-type) {
+    width: calc((100% - var(--_aa-audio-thumb)) * var(--aa-audio-width, 1));
 }
 
 :where(aa-audio .aa-audio-range) {
-    flex: 1;
-    min-width: 0;
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
     margin: 0;
-    /* the browser's grey would make a faint focus ring */
+    padding: 0;
+    border-radius: var(--aa-audio-button-radius, .5em);
+    background: transparent;
     color: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    appearance: none;
+}
+
+:where(aa-audio .aa-audio-range)::-webkit-slider-runnable-track {
+    height: 100%;
+    background: transparent;
+}
+
+:where(aa-audio .aa-audio-range)::-moz-range-track {
+    height: 100%;
+    background: transparent;
+}
+
+:where(aa-audio .aa-audio-range)::-webkit-slider-thumb {
+    box-sizing: border-box;
+    width: var(--_aa-audio-thumb);
+    height: var(--_aa-audio-thumb);
+    margin-top: calc((var(--_aa-audio-size) - var(--_aa-audio-thumb)) / 2);
+    border: 0;
+    border-radius: 50%;
+    background: var(--aa-audio-thumb, var(--_aa-audio-fill));
+    box-shadow: 0 0 0 3px var(--aa-audio-background, var(--_aa-audio-paper, Canvas));
+    appearance: none;
+}
+
+:where(aa-audio .aa-audio-range)::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--_aa-audio-thumb);
+    height: var(--_aa-audio-thumb);
+    border: 0;
+    border-radius: 50%;
+    background: var(--aa-audio-thumb, var(--_aa-audio-fill));
+    box-shadow: 0 0 0 3px var(--aa-audio-background, var(--_aa-audio-paper, Canvas));
+}
+
+:where(aa-audio .aa-audio-deck) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+:where(aa-audio .aa-audio-controls) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--aa-audio-gap, .2em);
+    min-height: var(--_aa-audio-play);
+}
+
+/* the button is the disc: a site's button colours give a whole Play */
+:where(aa-audio .aa-audio-play) {
+    position: relative;
+    flex: none;
+    width: var(--_aa-audio-play);
+    height: var(--_aa-audio-play);
+    border-radius: var(--aa-audio-play-radius, 50%);
+    background: var(--aa-audio-accent, var(--_aa-audio-ink, currentColor));
+    color: var(--aa-audio-on-accent, var(--_aa-audio-paper, Canvas));
+}
+
+:where(aa-audio .aa-audio-play:hover) {
+    background: color-mix(in srgb, var(--aa-audio-accent, var(--_aa-audio-ink, currentColor)) 84%, var(--aa-audio-on-accent, var(--_aa-audio-paper, Canvas)));
+}
+
+:where(aa-audio .aa-audio-play svg) {
+    width: 46%;
+    height: 46%;
+}
+
+:where(aa-audio:not([playing]) .aa-audio-icon-pause, aa-audio[playing] :is(.aa-audio-icon-play, .aa-audio-icon-again),
+    aa-audio:not([ended]) .aa-audio-icon-again, aa-audio[ended] .aa-audio-icon-play) {
+    display: none !important;
+}
+
+:where(aa-audio[loading] .aa-audio-play) {
+    opacity: .55;
+}
+
+:where(aa-audio[loading] .aa-audio-play)::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border: 3px solid transparent;
+    border-top-color: var(--aa-audio-accent, var(--_aa-audio-ink, currentColor));
+    border-radius: 50%;
+    animation: aa-audio-spin 1s linear infinite;
+}
+
+@keyframes aa-audio-spin {
+    to {
+        transform: rotate(1turn);
+    }
 }
 
 :where(aa-audio .aa-audio-time) {
-    font-variant-numeric: tabular-nums;
+    padding-inline: .45em .25em;
+    font-size: .85em;
     white-space: nowrap;
+}
+
+:where(aa-audio :is(.aa-audio-back, .aa-audio-forward) svg) {
+    width: 1.8em;
+    height: 1.8em;
+}
+
+:where(aa-audio .aa-audio-turn text) {
+    fill: currentColor;
+    font: bold 10.5px system-ui, sans-serif;
+}
+
+:where(aa-audio .aa-audio-speed) {
+    min-width: max(var(--_aa-audio-size), 3em);
+    font-size: .9em;
+    font-weight: bold;
+}
+
+/* fixed height; links start at the left edge, so they do not move under a finger */
+:where(aa-audio .aa-audio-info) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1em;
+    min-width: 0;
+    /* grows only with a reader's larger line spacing */
+    height: max(var(--_aa-audio-info), 2lh);
+    overflow-x: clip;
+    font-size: .9em;
+    line-height: 1.1;
+}
+
+:where(aa-audio .aa-audio-info > *) {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    min-height: var(--_aa-audio-info);
+}
+
+:where(aa-audio .aa-audio-info > :is(a, button)) {
+    position: relative;
+    flex: none;
+    white-space: nowrap;
+}
+
+/* 44 px to touch, not into the buttons above */
+:where(aa-audio .aa-audio-info > :is(a, button))::after {
+    --_aa-audio-up: max(0px, (var(--_aa-audio-play) - var(--_aa-audio-size)) / 2);
+    content: "";
+    position: absolute;
+    inset: calc(50% - 18px - var(--_aa-audio-up)) 0 calc(50% - 26px + var(--_aa-audio-up));
+}
+
+:where(aa-audio .aa-audio-info > span > span) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+:where(aa-audio :is(.aa-audio-label, .aa-audio-message)) {
+    font-size: .92em;
+}
+
+:where(aa-audio .aa-audio-alert) {
+    width: 1.2em;
+    height: 1.2em;
+    margin-right: .4em;
+}
+
+:where(aa-audio .aa-audio-info > :is(.aa-audio-skip, .aa-audio-link)) {
+    padding: 0 .85em;
+}
+
+:where(aa-audio :is(.aa-audio-speed, .aa-audio-skip, .aa-audio-link)) {
+    position: relative;
+    background: none;
+}
+
+:where(aa-audio :is(.aa-audio-speed, .aa-audio-skip, .aa-audio-link))::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 15px) 0;
+    border: var(--aa-audio-button-border, 1px solid color-mix(in srgb, currentColor 45%, transparent));
+    border-radius: var(--aa-audio-button-radius, .5em);
+    pointer-events: none;
+}
+
+:where(aa-audio .aa-audio-info > .aa-audio-link) {
+    color: var(--aa-audio-accent, inherit);
+    font-weight: bold;
+}
+
+:where(aa-audio .aa-audio-info > .aa-audio-link)::before {
+    border: 2px solid;
+}
+
+:where(aa-audio :is(.aa-audio-speed, .aa-audio-skip, .aa-audio-link):hover)::before {
+    background: var(--aa-audio-hover, color-mix(in srgb, currentColor 8%, transparent));
+}
+
+:where(aa-audio .aa-audio-status) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@container aa-audio (min-width: 31em) {
+    :where(aa-audio .aa-audio-deck) {
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 1em;
+        align-items: center;
+    }
+
+    :where(aa-audio .aa-audio-info) {
+        --_aa-audio-info: var(--_aa-audio-play);
+    }
+}
+
+@container aa-audio (max-width: 17em) {
+    :where(aa-audio .aa-audio-box) {
+        --_aa-audio-play: var(--aa-audio-play-size, 48px);
+        padding-inline: .55em;
+    }
+
+    :where(aa-audio .aa-audio-controls) {
+        gap: 0;
+    }
+
+    :where(aa-audio .aa-audio-time) {
+        padding-inline: .3em .05em;
+        font-size: .75em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(aa-audio[loading] .aa-audio-play)::after {
+        border-style: dotted;
+        border-color: currentColor;
+        animation: none;
+    }
+}
+
+@media (forced-colors: active) {
+    :where(aa-audio button:not(.aa-audio-speed, .aa-audio-skip)) {
+        border: 1px solid ButtonText;
+    }
+
+    :where(aa-audio .aa-audio-play) {
+        forced-color-adjust: none;
+        background: ButtonText;
+        color: ButtonFace;
+    }
+
+    :where(aa-audio .aa-audio-line) {
+        --_aa-audio-fill: Highlight;
+        --_aa-audio-track: GrayText;
+        --_aa-audio-paper: Canvas;
+        forced-color-adjust: none;
+        color: CanvasText;
+    }
+
+    :where(aa-audio .aa-audio-box) {
+        --_aa-audio-muted: CanvasText;
+    }
 }

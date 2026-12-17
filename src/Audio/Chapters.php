@@ -15,23 +15,36 @@ use AA\Util\ScriptTag;
  *    title  - name of the chapter
  *    href   - link of the chapter button (an appeal: "Give"), same addresses as src; button - its text
  *    pick   - group name: the browser plays one random chapter of the group (the page is cached for everyone)
- *    label  - line under the title ("Read by a synthetic voice")
+ *    label  - line under the title until a note replaces it ("Read by a synthetic voice")
+ *    mark   - short mark in the corner of the player, shown all the time ("AI voice"); of the main chapter
+ *    image  - picture of the chapter for the lock screen, same addresses as src
  *  or ['ad' => true] - an advert, played only where the page registers an ad source.
+ *  The main chapter gets duration from its file (withDuration()): the player shows the length before the
+ *  sound is loaded (preload="none"); a template can not set it.
  *  Values come from aliases, which print HTML: texts are taken as plain text, addresses with entities decoded.
  *
  *  The player reads <script type="application/json">{"chapters":[…],"texts":{…}}</script> inside the element;
- *  texts has the keys player, play, pause, skip, speed, position. The <audio> beside it plays the main
- *  chapter where the script is missing. */
+ *  texts has the keys player, play, pause, skip, speed, position, back, forward, again, loading, error,
+ *  ended, now, of, paused, part, parts. The <audio> beside it plays the main chapter where the script is missing.
+ *
+ *  Timed notes and parts of the main chapter come as HTML of the page, see isCues():
+ *    <ol class="aa-audio-cues"><li data-at="95" [data-end="135"]><b data-part>Part title</b> any HTML</li>…</ol>
+ *  The list is written into the element as it is, inside <template class="aa-audio-cues">: an <ol> would close
+ *  a <p> around the player. The player shows the item of the current second and splits its line at the items
+ *  with <b data-part>; without the script the notes are not shown. */
 final class Chapters
 {
-    private const TEXTS = ['title', 'button', 'pick', 'label'];
+    private const TEXTS = ['title', 'button', 'pick', 'label', 'mark'];
+
+    /** start of the list of notes: <ol> with the class aa-audio-cues, other attributes and classes allowed */
+    private const CUES = '~^<ol\b[^>]*?\sclass\s*=\s*(["\']?)(?:[^"\'>]*\s)?aa-audio-cues(?=[\s"\'>])~i';
 
     /** a full address or a path from the root - not "//host" nor "/\host", which browsers take for another host;
      *  which schemes may be used decides IsNavigableUrl() */
     private const ADDRESS = '~^(?:[a-z][a-z0-9+.-]*://[^\s/\\\\]|/(?![/\\\\]))[^\x00-\x1F\x7F]*$~iD';
 
-    /** @param array<mixed> $params parameters of {audio}, in UTF-8
-     *  @return list<array<string, string|bool>> */
+    /** @param array<mixed> $params parameters of {audio} without the list of notes, in UTF-8
+     *  @return list<array<string, string|bool|float>> */
     public static function parse(array $params): array
     {
         $chapters = [];
@@ -58,9 +71,35 @@ final class Chapters
         return $chapters;
     }
 
+    /** The chapters with the length of the first main chapter, which is the one played as the content
+     *  @param list<array<string, string|bool|float>> $chapters from parse()
+     *  @param callable(string): ?float $length seconds of the sound at an address, null when unknown
+     *  @return list<array<string, string|bool|float>> */
+    public static function withDuration(array $chapters, callable $length): array
+    {
+        foreach ($chapters as $i => $chapter) {
+            if ($chapter['main'] ?? false) {
+                $seconds = $length((string) $chapter['src']);
+                if (($seconds !== null) && is_finite($seconds) && ($seconds > 0)) {
+                    $chapters[$i]['duration'] = $seconds;
+                }
+                break;
+            }
+        }
+        return $chapters;
+    }
+
+    /** Is the parameter the list of notes and parts? It is output of the site's template, written as it is.
+     *  Only ASCII is tested, so it works on the bytes of a page in any charset. */
+    public static function isCues(mixed $param): bool
+    {
+        return is_string($param) && preg_match(self::CUES, ltrim($param)) === 1;
+    }
+
     /** <aa-audio> element, or '' when no main chapter has a sound - no player and no advert without content
-     *  @param list<array<string, string|bool>> $chapters from parse() */
-    public static function html(array $chapters): string
+     *  @param list<array<string, string|bool|float>> $chapters from parse()
+     *  @param string $cues the parameter isCues() recognised, in the charset of the page, or '' */
+    public static function html(array $chapters, string $cues = ''): string
     {
         $main = null;
         foreach ($chapters as $chapter) {
@@ -80,6 +119,20 @@ final class Chapters
             'skip'     => _m('Skip'),
             'speed'    => _m('Playback speed'),
             'position' => _m('Position'),
+            // the player fills in its seconds
+            'back'     => _m('Back %1 seconds'),
+            'forward'  => _m('Forward %1 seconds'),
+            'again'    => _m('Play again'),
+            'loading'  => _m('Loading...'),
+            'error'    => _m('The audio could not be loaded'),
+            'ended'    => _m('Finished'),
+            'now'      => _m('Now playing'),
+            // the position of the slider in words: "20 seconds of 3 minutes"
+            'of'       => _m('%1 of %2'),
+            'paused'   => _m('Paused'),
+            // a part of a longer audio, e.g. one story of a weekly digest: "Part 2 of 6"
+            'part'     => _m('Part %1 of %2'),
+            'parts'    => _m('Parts: %1'),
         ];
         if (!Langs::isUTF()) {
             $texts = ConvertEncodingDeep($texts, Langs::getCharset());
@@ -93,7 +146,8 @@ final class Chapters
         $src = preg_replace_callback('/[\x80-\xFF]/', static fn(array $m): string => rawurlencode($m[0]), $main) ?? '';
 
         return '<aa-audio><script type="application/json">' . $json . '</script>'
-            . '<audio controls preload="none" src="' . safe($src) . '"></audio></aa-audio>';
+            . '<audio controls preload="none" src="' . safe($src) . '"></audio>'
+            . (($cues = trim($cues)) === '' ? '' : '<template class="aa-audio-cues">' . $cues . '</template>') . '</aa-audio>';
     }
 
     /** One object, more objects separated by commas (output of a view) or a JSON array of them; null for anything else
@@ -117,7 +171,7 @@ final class Chapters
     }
 
     /** @param array<mixed> $raw
-     *  @return array<string, string|bool> empty when the chapter has no usable sound */
+     *  @return array<string, string|bool|float> empty when the chapter has no usable sound */
     private static function chapter(array $raw): array
     {
         $src = self::address($raw['src'] ?? null);
@@ -133,6 +187,9 @@ final class Chapters
             if (($text = self::text($raw[$key] ?? null)) !== '') {
                 $chapter[$key] = $text;
             }
+        }
+        if (($image = self::address($raw['image'] ?? null)) !== null) {
+            $chapter['image'] = $image;
         }
         if (($raw['href'] ?? '') !== '') {
             $href = self::address($raw['href']);

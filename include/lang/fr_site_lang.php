@@ -10,6 +10,8 @@ $mgettext_lang = "fr";
 
 return [
 // Unused messages - no longer found in the sources; kept commented for reference.
+// "Enable" => "Activer", // ai 2026-06
+// "Disable" => "D\xE9sactiver", // ai 2026-06
 // "Site module not found" => "Module site introuvable", // ai 2026-06
 // End of unused messages
 
@@ -19,52 +21,61 @@ return [
 // modules/site/aliases.php, row 41
 "Manage %1" => "G\xE9rer %1", // ai 2026-06
 
-// modules/site/index.php, row 67
+// modules/site/index.php, row 69
 "You do not have permission to edit items in this slice" => "Vous n'avez pas la permission de mettre \xE0 jour les items dans cette section", // ai 2026-10
 
-// modules/site/index.php, row 72
+// modules/site/index.php, row 74
 "Starting spot not found" => "Spot de d\xE9part introuvable", // ai 2026-06
 
-// modules/site/index.php, row 91
+// modules/site/index.php, row 93
 // modules/site/moddelete.php, row 53
 // modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "Le formulaire a expir\xE9 ; rechargez la page et r\xE9essayez.", // ai 2026-10
 
-// modules/site/index.php, row 161
+// modules/site/index.php, row 166
 "Editor window - site code manager" => "Fen\xEAtre \xC9diteur - Gestionnaire de code du site", // ai 2026-06
 
-// modules/site/index.php, row 173
+// modules/site/index.php, row 174
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Ce site est supprim\xE9 : ses pages r\xE9pondent 410 Gone. Pour les afficher \xE0 nouveau, un superadministrateur d\xE9coche \xABSupprim\xE9\xBB dans les param\xE8tres du site.", // ai 2026-12
+
+// modules/site/index.php, row 184
 "Add&nbsp;spot" => "Ajouter&nbsp;un&nbsp;spot", // ai 2026-06
 
-// modules/site/index.php, row 174
+// modules/site/index.php, row 185
 "Add&nbsp;choice" => "Ajouter&nbsp;un&nbsp;choix", // ai 2026-06
 
-// modules/site/index.php, row 177
+// modules/site/index.php, row 188
 "Move&nbsp;up" => "Monter", // ai 2026-06
 
-// modules/site/index.php, row 178
+// modules/site/index.php, row 189
 "Move&nbsp;down" => "Descendre", // ai 2026-06
 
-// modules/site/index.php, row 181
+// modules/site/index.php, row 192
 "Move&nbsp;left" => "D\xE9placer&nbsp;\xE0&nbsp;gauche", // ai 2026-06
 
-// modules/site/index.php, row 182
+// modules/site/index.php, row 193
 "Move&nbsp;right" => "D\xE9placer&nbsp;\xE0&nbsp;droite", // ai 2026-06
 
-// modules/site/index.php, row 185
-// modules/site/sitetree.php, row 1008, 1029
+// modules/site/index.php, row 196
+// modules/site/sitetree.php, row 1096, 1117
 "Delete" => "Supprimer",
 
-// modules/site/index.php, row 185
+// modules/site/index.php, row 196
 "Are you sure you want to delete the spot?" => "Voulez-vous vraiment supprimer ce spot ?", // ai 2026-06
 
-// modules/site/index.php, row 188
-"Enable" => "Activer", // ai 2026-06
+// modules/site/index.php, row 199
+"Show" => "Afficher", // ai 2026-12
 
-// modules/site/index.php, row 189
-"Disable" => "D\xE9sactiver", // ai 2026-06
+// modules/site/index.php, row 200
+"Hide" => "Masquer", // ai 2026-12
 
-// modules/site/index.php, row 210
+// modules/site/index.php, row 221
+"shown / hidden on the site" => "affich\xE9 / masqu\xE9 sur le site", // ai 2026-12
+
+// modules/site/index.php, row 222
+"the spot prints nothing itself" => "le spot n'affiche rien lui-m\xEAme", // ai 2026-12
+
+// modules/site/index.php, row 230
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "Requires syst\xE8me possibles - &lcub;require:...&rcub; ou &lcub;require:[\"...\",\"...\"]&rcub;", // ai 2026-06
 
 // modules/site/menu.php, row 47
@@ -84,7 +95,7 @@ return [
 "Aliases" => "Alias",
 
 // modules/site/menu.php, row 83
-"Keys of services" => "",
+"Keys of services" => "Cl\xE9s des services", // ai 2026-12
 
 // modules/site/moddelete.php, row 48
 "You don't have permissions to delete a site." => "Vous n'avez pas la permission de supprimer un site.", // ai 2026-06
@@ -177,21 +188,30 @@ return [
 // modules/site/modedit.php, row 373
 "Like 1.2.0." => "Par ex. 1.2.0.", // ai 2026-10
 
-// modules/site/sitetree.php, row 1005
+// modules/site/sitetree.php, row 1093
 "Spot&nbsp;variables" => "Variables&nbsp;du&nbsp;spot", // ai 2026-06
 
-// modules/site/sitetree.php, row 1011, 1040
+// modules/site/sitetree.php, row 1099, 1128
 "Add" => "Ajouter",
 
-// modules/site/sitetree.php, row 1019
+// modules/site/sitetree.php, row 1107
 "Spot&nbsp;conditions" => "Conditions&nbsp;du&nbsp;spot", // ai 2026-06
 
-// modules/site/sitetree.php, row 1028
+// modules/site/sitetree.php, row 1116
 "Warning: the condition starts or ends with whitespace character. Please check, if it is OK in your expression." => "Attention : la condition commence ou se termine par un caract\xE8re d'espacement. V\xE9rifiez que c'est bien voulu dans votre expression.", // ai 2026-06
 
-// modules/site/sitetree.php, row 1035
+// modules/site/sitetree.php, row 1123
 "contains" => "Contien",
 
-// modules/site/sitetree.php, row 1036
+// modules/site/sitetree.php, row 1124
 "Regular Expression" => "Expression r\xE9guli\xE8re", // ai 2026-06
+
+// modules/site/sitetree.php, row 1157
+"Hidden on the site with everything under it. Click to show it." => "Masqu\xE9 sur le site avec tout ce qu'il contient. Cliquez pour l'afficher.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1159
+"Shown on the site. Click to hide it with everything under it." => "Affich\xE9 sur le site. Cliquez pour le masquer avec tout ce qu'il contient.", // ai 2026-12
+
+// modules/site/sitetree.php, row 1166
+"Hide this spot on the site with everything under it (spots: %1)?" => "Masquer ce spot sur le site avec tout ce qui se trouve en dessous (spots : %1) ?", // ai 2026-12
 ];

@@ -27,6 +27,7 @@
 */
 
 use AA\IO\DB\DB_AA;
+use AA\Stringexpand\Params;
 use AA\Util\Adminlink;
 use AA\Util\ChangesMonitor;
 use AA\Util\Imgfunc;
@@ -1329,7 +1330,9 @@ class AA_Inserter_Seo extends AA_Inserter
     }             // see NamedInterface
     public static function description(): string
     {
-        return _m("If the field is not filled, compute seoname from _#HEADLINE alias (or another if specified) unique to all slices in sitemodules, where the slice is mentioned in \"Uses slices\" settings. Basically the SEO Name alias is shortcut for computed field with {ifset:{seo.............}:_#1:{seoname:{_#HEADLINE}:all:CHARSET}}");
+        return _m("If the field is not filled, compute seoname from _#HEADLINE alias (or another if specified) unique to all slices in sitemodules, where the slice is mentioned in \"Uses slices\" settings. Basically the SEO Name alias is shortcut for computed field with {ifset:{seo.............}:_#1:{seoname:{_#HEADLINE}:all:CHARSET}}") . ' '
+            . _m("With a lock after the alias (_#HEADLINE:_#SEO_LOCK), the address follows the changes of the name until the lock gives something other than empty or 0.") . ' '
+            . _m("Typical use: {newitem} creates the item with a provisional headline; the address takes the real headline the editor writes on the first update and keeps it afterwards: _#HEADLINE:{ifeq:{_#HEADLINE}:New article:0:1}");
     }      // see NamedInterface
 
     /** getClassProperties function of AA_Serializable
@@ -1338,8 +1341,36 @@ class AA_Inserter_Seo extends AA_Inserter
     public static function getClassProperties(): array
     {
         return [             //           id         name                       type      multi  persist validator, required, help, morehelp, example
-            'code'   => new AA_Property('code', _m("Alias to compute from"), 'text', false, true, 'text', false, _m("if not specified, the _#HEADLINE is used"), '', '_#HEADLINE'),
+            'code'   => new AA_Property('code', _m("Alias to compute from"), 'text', false, true, 'text', false, _m("if not specified, the _#HEADLINE is used"), _m("An expression may follow after a colon as the lock: _#HEADLINE:_#SEO_LOCK. Then the address changes with the name until the lock (evaluated on the item before saving) gives something other than empty or 0; _#HEADLINE:0 follows the name always. An address typed by hand, or one the lock froze, stays. An empty field is always computed again."), '_#HEADLINE'),
         ];
+    }
+
+    /** The source and the lock of the definition <source>:<lock>, split on the first ':' outside {...} -
+     *  seo:{ifset:{_#HEADLINE}:{_#HEADLINE}:x} is all source.
+     * @return array{0: string, 1: ?string}  the source (_#HEADLINE for empty) and the lock (null for none)
+     */
+    public static function definition(string $param): array
+    {
+        $parts = Params::split($param, 2);
+        $lock  = $parts[1] ?? '';
+        // an empty lock is no lock - a stray colon must not make the address follow the name
+        return [(trim($parts[0]) !== '') ? $parts[0] : '_#HEADLINE', (trim($lock) !== '') ? $lock : null];
+    }
+
+    /** The stored address follows the changed source: it was made of the old source (its address, maybe with
+     *  a number added) and the new source makes another one. An address typed by hand stays, as does the
+     *  address of an item whose name was cleared.
+     */
+    public static function follows(string $stored, string $old_base, string $new_base): bool
+    {
+        return ($old_base !== $new_base) && ($new_base !== '') && ($old_base !== '') && AA_Stringexpand_Seoname::isDerived($stored, $old_base);
+    }
+
+    /** the lock expression gave something other than empty or 0 - the address no longer changes */
+    public static function locked(string $lock_value): bool
+    {
+        $value = trim($lock_value);
+        return ($value !== '') && ($value !== '0');
     }
 
     /** Returns true, if the content of this field is always generated (so it is OK to have this field unfilled)

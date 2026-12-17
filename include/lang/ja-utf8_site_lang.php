@@ -13,6 +13,8 @@ setlocale(LC_NUMERIC, 'en_US');            // keep float format with dot (see AA
 
 return [
 // Unused messages — no longer found in the sources; kept commented for reference.
+// "Enable" => "有効にする", // ai 2026-06
+// "Disable" => "無効にする", // ai 2026-06
 // "Site module not found" => "サイトモジュールが見つかりません", // ai 2026-06
 // End of unused messages
 
@@ -22,52 +24,61 @@ return [
 // modules/site/aliases.php, row 41
 "Manage %1" => "%1の管理", // ai 2026-06
 
-// modules/site/index.php, row 67
+// modules/site/index.php, row 69
 "You do not have permission to edit items in this slice" => "このスライスの項目を編集する許可がありません", // ai 2026-06
 
-// modules/site/index.php, row 72
+// modules/site/index.php, row 74
 "Starting spot not found" => "開始スポットが見つかりません", // ai 2026-06
 
-// modules/site/index.php, row 91
+// modules/site/index.php, row 93
 // modules/site/moddelete.php, row 53
 // modules/site/modedit.php, row 230
 "The form has expired; reload the page and try again." => "フォームの有効期限が切れました。ページを再読み込みして、もう一度お試しください。", // ai 2026-10
 
-// modules/site/index.php, row 161
+// modules/site/index.php, row 166
 "Editor window - site code manager" => "編集ウィンドウ - サイトコード管理", // ai 2026-06
 
-// modules/site/index.php, row 173
+// modules/site/index.php, row 174
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "このサイトは削除済みです：ページは 410 Gone を返します。再び表示するには、スーパー管理者がサイト設定で「削除済み」のチェックを外します。", // ai 2026-12
+
+// modules/site/index.php, row 184
 "Add&nbsp;spot" => "スポットを追加", // ai 2026-06
 
-// modules/site/index.php, row 174
+// modules/site/index.php, row 185
 "Add&nbsp;choice" => "選択肢を追加", // ai 2026-06
 
-// modules/site/index.php, row 177
+// modules/site/index.php, row 188
 "Move&nbsp;up" => "上へ移動", // ai 2026-06
 
-// modules/site/index.php, row 178
+// modules/site/index.php, row 189
 "Move&nbsp;down" => "下へ移動", // ai 2026-06
 
-// modules/site/index.php, row 181
+// modules/site/index.php, row 192
 "Move&nbsp;left" => "左へ移動", // ai 2026-06
 
-// modules/site/index.php, row 182
+// modules/site/index.php, row 193
 "Move&nbsp;right" => "右へ移動", // ai 2026-06
 
-// modules/site/index.php, row 185
-// modules/site/sitetree.php, row 1008, 1029
+// modules/site/index.php, row 196
+// modules/site/sitetree.php, row 1096, 1117
 "Delete" => "削除", // ai 2026-06
 
-// modules/site/index.php, row 185
+// modules/site/index.php, row 196
 "Are you sure you want to delete the spot?" => "このスポットを削除してもよろしいですか？", // ai 2026-06
 
-// modules/site/index.php, row 188
-"Enable" => "有効にする", // ai 2026-06
+// modules/site/index.php, row 199
+"Show" => "表示",
 
-// modules/site/index.php, row 189
-"Disable" => "無効にする", // ai 2026-06
+// modules/site/index.php, row 200
+"Hide" => "非表示", // ai 2026-06
 
-// modules/site/index.php, row 210
+// modules/site/index.php, row 221
+"shown / hidden on the site" => "サイトで表示 / 非表示", // ai 2026-12
+
+// modules/site/index.php, row 222
+"the spot prints nothing itself" => "スポット自体は何も出力しません", // ai 2026-12
+
+// modules/site/index.php, row 230
 "Possible system requires - &lcub;require:...&rcub; or &lcub;require:[\"...\",\"...\"]&rcub;" => "使用可能なシステムrequire - &lcub;require:...&rcub; または &lcub;require:[\"...\",\"...\"]&rcub;", // ai 2026-06
 
 // modules/site/menu.php, row 47
@@ -87,7 +98,7 @@ return [
 "Aliases" => "別名", // ai 2026-06
 
 // modules/site/menu.php, row 83
-"Keys of services" => "",
+"Keys of services" => "サービスのキー", // ai 2026-12
 
 // modules/site/moddelete.php, row 48
 "You don't have permissions to delete a site." => "サイトを削除する許可がありません。", // ai 2026-06
@@ -180,21 +191,30 @@ return [
 // modules/site/modedit.php, row 373
 "Like 1.2.0." => "例: 1.2.0", // ai 2026-10
 
-// modules/site/sitetree.php, row 1005
+// modules/site/sitetree.php, row 1093
 "Spot&nbsp;variables" => "スポット変数", // ai 2026-06
 
-// modules/site/sitetree.php, row 1011, 1040
+// modules/site/sitetree.php, row 1099, 1128
 "Add" => "追加",
 
-// modules/site/sitetree.php, row 1019
+// modules/site/sitetree.php, row 1107
 "Spot&nbsp;conditions" => "スポット条件", // ai 2026-06
 
-// modules/site/sitetree.php, row 1028
+// modules/site/sitetree.php, row 1116
 "Warning: the condition starts or ends with whitespace character. Please check, if it is OK in your expression." => "警告：条件が空白文字で始まるか終わっています。式に問題がないかご確認ください。", // ai 2026-06
 
-// modules/site/sitetree.php, row 1035
+// modules/site/sitetree.php, row 1123
 "contains" => "含む", // ai 2026-06
 
-// modules/site/sitetree.php, row 1036
+// modules/site/sitetree.php, row 1124
 "Regular Expression" => "正規表現", // ai 2026-06
+
+// modules/site/sitetree.php, row 1157
+"Hidden on the site with everything under it. Click to show it." => "配下のすべてとともにサイトで非表示です。クリックすると表示します。", // ai 2026-12
+
+// modules/site/sitetree.php, row 1159
+"Shown on the site. Click to hide it with everything under it." => "サイトで表示されています。クリックすると配下のすべてとともに非表示にします。", // ai 2026-12
+
+// modules/site/sitetree.php, row 1166
+"Hide this spot on the site with everything under it (spots: %1)?" => "このスポットを配下のすべてとともにサイトで非表示にしますか（スポット：%1）？", // ai 2026-12
 ];

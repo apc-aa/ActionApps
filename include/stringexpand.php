@@ -44,6 +44,7 @@ use AA\Optimize\AddDurationLog;
 use AA\Optimize\CheckCkeditorUse;
 use AA\Security\HttpUser;
 use AA\Security\LoginThrottle;
+use AA\Stringexpand\Params;
 use AA\Util\ChangesMonitor;
 use AA\Util\Langs;
 use AA\Util\LogarithmIndex;
@@ -4556,7 +4557,7 @@ class AA_Stringexpand_Seo2ids extends AA_Stringexpand {
 }
 
 /** returns seo name created from the string
- *  {seoname:<string>[:<unique_slices>[:<encoding>]]}
+ *  {seoname:<string>[:<unique_slices>[:<encoding>[:<ignore_item_id>]]]}
  *  {seoname:About Us:3aa35236626262738348478463536224:windows-1250}
  *  {seoname:{_#HEADLINE}:all}
  *  returns about-us
@@ -4565,15 +4566,46 @@ class AA_Stringexpand_Seo2ids extends AA_Stringexpand {
  *  Encoding parameter helps convert the name to ASCII. You should write here
  *  the character encoding from the slice setting. The default is utf-8, but you
  *  can use any (windows-1250, iso-8859-2, iso-8859-1, ...)
+ *  The item ignore_item_id does not count as holding the name - an item may keep its own address.
  */
 class AA_Stringexpand_Seoname extends AA_Stringexpand_Nevercache {
     /** expand function
      * @param $string
      * @param $unique_slices
      * @param $encoding
+     * @param $ignore_item_id
      * @return string
      */
-    function expand($string='', $unique_slices='', $encoding=''): string {
+    function expand($string='', $unique_slices='', $encoding='', $ignore_item_id=''): string {
+        $base = self::base((string) $string, (string) $encoding);
+        $add = '';
+        $unique_slices = implode('-',$this->getRelatedModules($unique_slices));
+        if ( !empty($unique_slices) ) {
+            // we do not want to create infinitive loop for wrong parameters
+            for ($i=2; $i < 100000; $i++) {
+                // following command if not cached - the recounting seo in loop of Modify Content did not work with cache, of course
+                $ids = StrExpand('AA_Stringexpand_Seo2ids', [$unique_slices, $base.$add, AA_BIN_ACTIVE | AA_BIN_EXPIRED | AA_BIN_PENDING | AA_BIN_HOLDING], [], false, true);
+                if (!array_diff(explode_ids($ids), [$ignore_item_id])) {
+                    // we found unique seo-name
+                    break;
+                }
+                $add = '-'.$i;
+            }
+        }
+        return $base.$add;
+    }
+
+    /** The address was made from the text of this base: the base itself, or with the number expand() adds
+     *  to make it unique - not -2026, which is rather a year typed by hand.
+     */
+    public static function isDerived(string $address, string $base): bool {
+        return ($address === $base) || (bool) preg_match('/^' . preg_quote($base, '/') . '-(?:[2-9]|[1-9]\d{1,2})$/', $address);
+    }
+
+    /** The address of the text before a number is added to make it unique.
+     * @param string $encoding  of the text, utf-8 when empty
+     */
+    public static function base(string $string, string $encoding = ''): string {
         $base = ConvertCharset::singleton()->escape($string, empty($encoding) ? 'utf-8' : $encoding, true);
         // we do not want to have looooong urls
         if (aa_strlen($base) > 124) {
@@ -4583,21 +4615,7 @@ class AA_Stringexpand_Seoname extends AA_Stringexpand_Nevercache {
                 $base = aa_substr($base, 0, aa_strrpos($base, '-'));
             }
         }
-        $add = '';
-        $unique_slices = implode('-',$this->getRelatedModules($unique_slices));
-        if ( !empty($unique_slices) ) {
-            // we do not want to create infinitive loop for wrong parameters
-            for ($i=2; $i < 100000; $i++) {
-                // following command if not cached - the recounting seo in loop of Modify Content did not work with cache, of course
-                $ids = StrExpand('AA_Stringexpand_Seo2ids', [$unique_slices, $base.$add, AA_BIN_ACTIVE | AA_BIN_EXPIRED | AA_BIN_PENDING | AA_BIN_HOLDING], [], false, true);
-                if (empty($ids)) {
-                    // we found unique seo-name
-                    break;
-                }
-                $add = '-'.$i;
-            }
-        }
-        return $base.$add;
+        return $base;
     }
 }
 
@@ -7458,7 +7476,7 @@ class AA_Stringexpander implements LaterInterface {
         for ($i = $from + strcspn($text, '{}:', $from); isset($text[$i]); $i += strcspn($text, '{}:', $i)) {
             if ($text[$i] === '{') {
                 // the bracket with the brackets inside, as the loop pairs them
-                if (!preg_match('/\G(\{(?:[^{}]++|(?1))*+\})/', $text, $match, 0, $i)) {
+                if (!preg_match(Params::BRACKET, $text, $match, 0, $i)) {
                     return false;
                 }
                 if ($text[$i - 1] === '#') {
@@ -9244,32 +9262,55 @@ class AA_Stringexpand_Hitcounter extends AA_Stringexpand {
 
 /** Audio player which plays chapters one after another - a jingle, the article, an appeal.
  *
- *  {audio:<chapter>:<chapter>:...}
+ *  {audio:<chapter>:<chapter>:...:<notes>}
  *  A chapter is {jsonasoc:src:<address>:title:<name>}, the word ad (an advert) or the output of a view
  *  with more chapters separated by commas or in a JSON array. Keys of a chapter: src, title, main (1 = the
  *  content; without its sound there is no player), href + button, pick (one random chapter of the group),
- *  label; texts are shown as plain text (HTML of an alias is stripped); see AA\Audio\Chapters.
+ *  label (line under the title until a note replaces it), mark (short text in the corner, shown all the time:
+ *  "AI voice"); texts are shown as plain text (HTML of an alias is stripped); see AA\Audio\Chapters.
+ *  The length shown before the sound loads is read from the MP3 of the main chapter, when it is a file
+ *  uploaded to this AA (as {fileinfo} finds it); for another address the browser tells it after Play.
+ *  Notes (optional, any parameter; the first such list counts) are a list <ol class="aa-audio-cues"> of
+ *  timed items of the main chapter, usually a view's output:
+ *  <li data-at="<second>" [data-end="<second>"]>any HTML</li> is shown under the controls from data-at
+ *  to data-end (else to the next item); an item with <b data-part>Title</b> starts a part of that title, and
+ *  the player then splits its line into the parts and lists them (a weekly digest). The list is written into
+ *  the page as it is, inside a <template> (so the player may stand in a <p>; without the script the notes
+ *  are not shown); the output of a view keeps its colons; typed in the template, a colon is #:.
  *  The script of the player gets on the page only where the output passes AA_Stringexpander::postprocess()
- *  - site module pages with {generate:HEAD} and {generate:FOOT}. view.php adds no script: there the
+ *  - site module pages with {generate:HEAD} (script and styles both go there). view.php adds no script: there the
  *  built-in <audio> plays the main chapter only.
  *  Example:
  *    {audio:
  *       {jsonasoc:src:{item:<jingle id>:_#AUDIOURL}:title:Intro}:
  *       ad:
- *       {jsonasoc:src:{_#AUDIOURL}:title:{_#HEADLINE}:main:1}:
- *       {view.php?vid=<appeals>}
+ *       {jsonasoc:src:{_#AUDIOURL}:title:{_#HEADLINE}:main:1:mark:AI voice}:
+ *       {view.php?vid=<appeals>}:
+ *       {view.php?vid=<notes of the article>}
  *    }
  */
 class AA_Stringexpand_Audio extends AA_Stringexpand_Nevercache {
     // never cached: a cached output would not ask for the script of the player
-    public const PARAMS = [['chapter']];
+    public const PARAMS = [['chapter'], 'notes'];
 
     function expand(...$chapters): string
     {
+        // the notes are page HTML: they stay in the charset of the page, only the JSON is built in UTF-8
+        $cues = '';
+        foreach ($chapters as $i => $param) {
+            if (\AA\Audio\Chapters::isCues($param)) {
+                $cues = $cues === '' ? $param : $cues;   // one list; a second one is left out
+                unset($chapters[$i]);
+            }
+        }
         if (AA::$encoding && AA::$encoding !== 'utf-8') {
             $chapters = ConvertEncodingDeep($chapters, AA::$encoding, 'utf-8');
         }
-        $html = \AA\Audio\Chapters::html(\AA\Audio\Chapters::parse($chapters));
+        $chapters = \AA\Audio\Chapters::withDuration(\AA\Audio\Chapters::parse($chapters), static function (string $src): ?float {
+            $file = AA_Stringexpand_Fileinfo::uploadedFile($src, 'audio');
+            return ($file === null) ? null : \AA\Audio\Mp3::duration($file);
+        });
+        $html = \AA\Audio\Chapters::html($chapters, $cues);
         if ($html !== '') {
             AA::Stringexpander()->addRequire('aa-audio@1');
         }
@@ -9848,10 +9889,18 @@ class AA_Stringexpand_Fileinfo extends AA_Stringexpand {
         return $mimeType ?: '';
     }
 
-    /** the disk path of the file $url names in an upload directory, null for any other - a template is told nothing of the rest of the disk */
-    private static function uploadedFile(string $url): ?string
+    /** the disk path of the file $url names in an upload directory, null for any other - a template is told nothing of the rest of the disk.
+     *  Addresses of the slices' uploads and of the File Manager are known; a slice's own upload URL is not.
+     *  @param string $purpose the kind of read, for the log of refused files */
+    public static function uploadedFile(string $url, string $purpose = 'fileinfo'): ?string
     {
-        return SiteFile::uploadedFile(str_replace(IMG_UPLOAD_URL, IMG_UPLOAD_PATH, $url), SiteFile::uploadRoots(), 'fileinfo', (string) ($GLOBALS['slice_id'] ?? ''));
+        $bases = [IMG_UPLOAD_URL => IMG_UPLOAD_PATH];
+        if (defined('FILEMAN_BASE_URL') && defined('FILEMAN_BASE_DIR')) {
+            $bases[FILEMAN_BASE_URL] = FILEMAN_BASE_DIR;
+        }
+        // strtr() warns about an empty key; an install may leave a base empty
+        $bases = array_filter($bases, static fn(string $base): bool => $base !== '', ARRAY_FILTER_USE_KEY);
+        return SiteFile::uploadedFile(strtr($url, $bases), SiteFile::uploadRoots(), $purpose, (string) ($GLOBALS['slice_id'] ?? ''));
     }
 }
 
