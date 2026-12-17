@@ -161,9 +161,10 @@ final class ChaptersTest extends TestCase
             'label'  => '<p>Read</p><p>by a voice</p>',
             'button' => 'I <3 bees',
             'pick'   => '&#97;ppeal',
+            'mark'   => '<i>AI</i> &amp; voice',
         ]);
         self::assertSame(
-            [['src' => self::JINGLE, 'title' => 'Bees & "honey" are back', 'button' => 'I <3 bees', 'pick' => 'appeal', 'label' => 'Read by a voice']],
+            [['src' => self::JINGLE, 'title' => 'Bees & "honey" are back', 'button' => 'I <3 bees', 'pick' => 'appeal', 'label' => 'Read by a voice', 'mark' => 'AI & voice']],
             Chapters::parse([$param]),
         );
     }

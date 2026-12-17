@@ -15,7 +15,8 @@ use AA\Util\ScriptTag;
  *    title  - name of the chapter
  *    href   - link of the chapter button (an appeal: "Give"), same addresses as src; button - its text
  *    pick   - group name: the browser plays one random chapter of the group (the page is cached for everyone)
- *    label  - line under the title ("Read by a synthetic voice")
+ *    label  - line under the title until a note replaces it ("Read by a synthetic voice")
+ *    mark   - short mark in the corner of the player, shown all the time ("AI voice"); of the main chapter
  *    duration - length in seconds, a positive number; shown before the sound is loaded (preload="none")
  *    image  - picture of the chapter for the lock screen, same addresses as src
  *  or ['ad' => true] - an advert, played only where the page registers an ad source.
@@ -32,7 +33,7 @@ use AA\Util\ScriptTag;
  *  with <b data-part>; without the script the notes are not shown. */
 final class Chapters
 {
-    private const TEXTS = ['title', 'button', 'pick', 'label'];
+    private const TEXTS = ['title', 'button', 'pick', 'label', 'mark'];
 
     /** start of the list of notes: <ol> with the class aa-audio-cues, other attributes and classes allowed */
     private const CUES = '~^<ol\b[^>]*?\sclass\s*=\s*(["\']?)(?:[^"\'>]*\s)?aa-audio-cues(?=[\s"\'>])~i';

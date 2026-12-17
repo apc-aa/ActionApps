@@ -9266,7 +9266,8 @@ class AA_Stringexpand_Hitcounter extends AA_Stringexpand {
  *  A chapter is {jsonasoc:src:<address>:title:<name>}, the word ad (an advert) or the output of a view
  *  with more chapters separated by commas or in a JSON array. Keys of a chapter: src, title, main (1 = the
  *  content; without its sound there is no player), href + button, pick (one random chapter of the group),
- *  label, duration (seconds, shown before the sound loads); texts are shown as plain text (HTML of an alias
+ *  label (line under the title until a note replaces it), mark (short text in the corner, shown all the time:
+ *  "AI voice"), duration (seconds, shown before the sound loads); texts are shown as plain text (HTML of an alias
  *  is stripped); see AA\Audio\Chapters.
  *  Notes (optional, any parameter; the first such list counts) are a list <ol class="aa-audio-cues"> of
  *  timed items of the main chapter, usually a view's output:
@@ -9282,7 +9283,7 @@ class AA_Stringexpand_Hitcounter extends AA_Stringexpand {
  *    {audio:
  *       {jsonasoc:src:{item:<jingle id>:_#AUDIOURL}:title:Intro}:
  *       ad:
- *       {jsonasoc:src:{_#AUDIOURL}:title:{_#HEADLINE}:main:1}:
+ *       {jsonasoc:src:{_#AUDIOURL}:title:{_#HEADLINE}:main:1:mark:AI voice}:
  *       {view.php?vid=<appeals>}:
  *       {view.php?vid=<notes of the article>}
  *    }

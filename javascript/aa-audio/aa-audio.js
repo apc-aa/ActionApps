@@ -256,10 +256,14 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
 
         build() {
             const { texts, state, parts } = this;
-            const box = create(this, 'div', 'aa-audio-box', { role: 'group', 'aria-label': texts.player });
+            const { title, mark } = this.main;
+            // the mark is said once, with the player, not with every change
+            const box = create(this, 'div', 'aa-audio-box', { role: 'group', 'aria-label': mark ? `${texts.player}, ${mark}` : texts.player });
             const ui = this.ui = {};
-            ui.title = create(box, 'div', 'aa-audio-title', { title: this.main.title ?? '' }, this.main.title);
-            ui.title.hidden = !this.main.title;
+            const head = create(box, 'div', 'aa-audio-head');
+            head.hidden = !title && !mark;
+            ui.title = create(head, 'div', 'aa-audio-title', { title: title ?? '' }, title);
+            create(head, 'span', 'aa-audio-badge', { 'aria-hidden': 'true' }, mark).hidden = !mark;
             const id = `aa-audio-${++ids}`;
             const count = parts.length;
             ui.parts = create(box, 'button', 'aa-audio-parts', { type: 'button', 'aria-expanded': 'false', 'aria-controls': id });

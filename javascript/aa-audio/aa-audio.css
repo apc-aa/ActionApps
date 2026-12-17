@@ -31,15 +31,42 @@
     font-variant-numeric: tabular-nums lining-nums;
 }
 
-:where(aa-audio :is(.aa-audio-title, .aa-audio-part)) {
+:where(aa-audio .aa-audio-head) {
+    display: flex;
+    align-items: flex-start;
+    gap: .6em;
+}
+
+/* two lines at most */
+:where(aa-audio .aa-audio-title) {
+    display: -webkit-box;
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     font-weight: bold;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow-wrap: break-word;
+}
+
+:where(aa-audio .aa-audio-badge) {
+    flex: none;
+    max-width: 45%;
+    margin: .25em -.35em 0 auto;
+    padding: 0 .45em;
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: .4em;
+    color: var(--aa-audio-badge-color, var(--_aa-audio-muted));
+    font-size: .75em;
+    line-height: 1.5;
+    text-align: center;
 }
 
 :where(aa-audio .aa-audio-part) {
+    overflow: hidden;
     font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 :where(aa-audio :is(button, .aa-audio-link)) {
