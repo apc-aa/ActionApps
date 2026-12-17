@@ -342,6 +342,7 @@ Pluggable sources; UI in admin/se_dataimport.php, javascript/dataimport.js, css/
 | Optimize/CheckRunner.php | Runs the check classes, times each, drops findings marked resolved | CheckRunner | S |
 | Optimize/CheckSecret.php | State Check: AA_SECRET is set in config.php | CheckSecret | S |
 | Optimize/CheckSecurityProtections.php | State Check: security protections switched off, unsigned expressions from forms | CheckSecurityProtections | S |
+| Optimize/CheckSeoLocks.php | State Check (extended): SEO Name locks (seo:<source>:<lock>) using an alias the slice lacks | CheckSeoLocks | S |
 | Optimize/CheckSessionidUse.php | State Check: use of the Get_Sessionid login | CheckSessionidUse | S |
 | Optimize/CheckSiteStateFiles.php | State Check: site modules' state files present and readable | CheckSiteStateFiles | S |
 | Optimize/CheckUniversalAnalytics.php | State Check: templates still using Universal Analytics (UA-) ids | CheckUniversalAnalytics | M |
@@ -476,6 +477,13 @@ Exact host as RP ID; an account with a passkey no longer logs in by password alo
 |------|---------|---------|------|
 | Expand/HttpInclude.php | What {include:url:type:headers:body:err} promises a template | HttpInclude::fetch() | S |
 | Expand/InternalExpandInterface.php | Internal expand aliases interface for admin | Interface only | S |
+
+### Stringexpand
+
+| File | Purpose | Key API | Size |
+|------|---------|---------|------|
+| Stringexpand/Catalog.php | The {command:...} expressions for the code editor's completion and hints | Catalog::commands() | M |
+| Stringexpand/Params.php | Splits a template definition on ':' outside {...} (seo:<source>:<lock>) | Params::split() | S |
 
 ### Form (admin item form)
 
