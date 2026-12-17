@@ -1362,11 +1362,7 @@ class AA_Inserter_Seo extends AA_Inserter
      */
     public static function follows(string $stored, string $old_base, string $new_base): bool
     {
-        if (($old_base === $new_base) || ($new_base === '') || ($old_base === '')) {
-            return false;
-        }
-        // the numbers {seoname} adds - not -2026, which is rather a year typed by hand
-        return ($stored === $old_base) || (bool) preg_match('/^' . preg_quote($old_base, '/') . '-(?:[2-9]|[1-9]\d{1,2})$/', $stored);
+        return ($old_base !== $new_base) && ($new_base !== '') && ($old_base !== '') && AA_Stringexpand_Seoname::isDerived($stored, $old_base);
     }
 
     /** the lock expression gave something other than empty or 0 - the address no longer changes */

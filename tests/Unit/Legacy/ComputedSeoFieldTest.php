@@ -123,14 +123,16 @@ namespace Tests\Unit\Legacy {
         /** recomputes the stored item (headline, address $stored) of a slice whose address field has $insert
          * @param array<string, string>|null $before  the item before the store: field id => value, headline for a string
          * @param array<string, string>      $more    other values of the stored item
+         * @param AA_Field[]                 $after   fields after the address field
          * @return string  the address stored afterwards
          */
-        private function recompute(string $insert, string $headline, string $stored, string $mode = 'update', array|string|null $before = null, array $more = []): string
+        private function recompute(string $insert, string $headline, string $stored, string $mode = 'update', array|string|null $before = null, array $more = [], array $after = []): string
         {
             self::$slice->setFields(new FakeFields(self::SLICE, [
                 new AA_Field(self::fieldRow('headline........', ['alias1' => '_#HEADLINE', 'alias1_func' => 'f_h'])),
                 new AA_Field(self::fieldRow('switch..........', ['alias1' => '_#SEO_LOCK', 'alias1_func' => 'f_h'])),
                 new AA_Field(self::fieldRow(self::SEO, ['input_insert_func' => $insert])),
+                ...$after,
             ]));
             RecordingDb::$content = strlen($stored) ? [['item' => self::ITEM, 'field' => self::SEO, 'number' => 0, 'text' => $stored, 'flag' => FLAG_TEXT_STORED]] : [];
 
@@ -305,6 +307,14 @@ namespace Tests\Unit\Legacy {
         {
             $this->assertSame('kultura-2027', $this->recompute('seo:{expand:_#HEADLINE}:0', 'Kultura 2027', 'kultura-2026', 'update', 'Kultura 2026'));
             $this->assertSame('kultura-2026', $this->recompute('seo:_#HEADLINE:{expand:_#SEO_LOCK}', 'Kultura 2027', 'kultura-2026', 'update', ['headline........' => 'Kultura 2026', 'switch..........' => '1'], ['switch..........' => '0']));
+        }
+
+        public function test_lock_before_the_store_does_not_reach_the_next_computed_field(): void
+        {
+            $computed = new AA_Field(self::fieldRow('text............', ['input_insert_func' => 'com:{expand:_#SEO_LOCK}']));
+            $this->recompute('seo:_#HEADLINE:{expand:_#SEO_LOCK}', 'Kultura 2027', 'kultura-2026', 'update', ['headline........' => 'Kultura 2026', 'switch..........' => '1'], ['switch..........' => '0'], [$computed]);
+            $rows = array_values(array_filter(RecordingDb::$content, static fn(array $r): bool => $r['field'] === 'text............'));
+            $this->assertSame('0', (string) ($rows[0]['text'] ?? ''));
         }
 
         public function test_lock_source_in_brackets(): void

@@ -44,6 +44,7 @@ use AA\Optimize\AddDurationLog;
 use AA\Optimize\CheckCkeditorUse;
 use AA\Security\HttpUser;
 use AA\Security\LoginThrottle;
+use AA\Stringexpand\Params;
 use AA\Util\ChangesMonitor;
 use AA\Util\Langs;
 use AA\Util\LogarithmIndex;
@@ -4594,6 +4595,13 @@ class AA_Stringexpand_Seoname extends AA_Stringexpand_Nevercache {
         return $base.$add;
     }
 
+    /** The address was made from the text of this base: the base itself, or with the number expand() adds
+     *  to make it unique - not -2026, which is rather a year typed by hand.
+     */
+    public static function isDerived(string $address, string $base): bool {
+        return ($address === $base) || (bool) preg_match('/^' . preg_quote($base, '/') . '-(?:[2-9]|[1-9]\d{1,2})$/', $address);
+    }
+
     /** The address of the text before a number is added to make it unique.
      * @param string $encoding  of the text, utf-8 when empty
      */
@@ -7468,7 +7476,7 @@ class AA_Stringexpander implements LaterInterface {
         for ($i = $from + strcspn($text, '{}:', $from); isset($text[$i]); $i += strcspn($text, '{}:', $i)) {
             if ($text[$i] === '{') {
                 // the bracket with the brackets inside, as the loop pairs them
-                if (!preg_match('/\G(\{(?:[^{}]++|(?1))*+\})/', $text, $match, 0, $i)) {
+                if (!preg_match(Params::BRACKET, $text, $match, 0, $i)) {
                     return false;
                 }
                 if ($text[$i - 1] === '#') {

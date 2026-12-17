@@ -8,6 +8,7 @@ use AA\IO\DB\DB_AA;
 use AA\Util\Adminlink;
 use AA_Inserter_Seo;
 use AA_Slice;
+use ItemContent;
 
 /** A SEO Name field with a lock (seo:<source>:<lock>) keeps its address once the lock gives anything but
  *  empty or 0. An alias the slice does not have stays in the text as written - the lock then holds from the
@@ -44,11 +45,12 @@ class CheckSeoLocks extends AbstractOptimize
         foreach (DB_AA::select([], 'SELECT LOWER(HEX(`slice_id`)) AS sid, `id`, `input_insert_func` FROM `field`', [['input_insert_func', 'seo:', 'BEGIN']]) as $row) {
             $sid = (string) $row['sid'];
             [, $lock] = AA_Inserter_Seo::definition(substr((string) $row['input_insert_func'], 4));
-            // a setting field (_...) has the aliases of the other setting fields too, which aliases() lacks
-            if (($lock === null) || str_starts_with((string) $row['id'], '_') || !($stored[$sid] ??= AA_Slice::isStoredSlice($sid))) {
+            if (($lock === null) || !($stored[$sid] ??= AA_Slice::isStoredSlice($sid)) || !($slice = AA_Slice::getOwnModule($sid))) {
                 continue;
             }
-            if ($unknown = self::unknownAliases($lock, array_keys(AA_Slice::getOwnModule($sid)?->aliases() ?? []))) {
+            // the aliases the lock is expanded with - a setting field (_...) knows those of the other setting fields
+            $known = ItemContent::computingAliases($sid, $slice->getFields(str_starts_with((string) $row['id'], '_')))->getNames();
+            if ($unknown = self::unknownAliases($lock, $known)) {
                 $fields[] = ['slice' => $sid, 'field' => (string) $row['id'], 'aliases' => $unknown];
             }
         }
