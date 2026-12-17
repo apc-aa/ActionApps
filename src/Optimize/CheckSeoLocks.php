@@ -11,7 +11,8 @@ use AA_Slice;
 
 /** A SEO Name field with a lock (seo:<source>:<lock>) keeps its address once the lock gives anything but
  *  empty or 0. An alias the slice does not have stays in the text as written - the lock then holds from the
- *  start and the address never follows the name, with no error anywhere.
+ *  start and the address never follows the name, with no error anywhere. An alias of another slice read by
+ *  {item:...} in the lock is listed too.
  */
 class CheckSeoLocks extends AbstractOptimize
 {
@@ -43,7 +44,8 @@ class CheckSeoLocks extends AbstractOptimize
         foreach (DB_AA::select([], 'SELECT LOWER(HEX(`slice_id`)) AS sid, `id`, `input_insert_func` FROM `field`', [['input_insert_func', 'seo:', 'BEGIN']]) as $row) {
             $sid = (string) $row['sid'];
             [, $lock] = AA_Inserter_Seo::definition(substr((string) $row['input_insert_func'], 4));
-            if (($lock === null) || !($stored[$sid] ??= AA_Slice::isStoredSlice($sid))) {
+            // a setting field (_...) has the aliases of the other setting fields too, which aliases() lacks
+            if (($lock === null) || str_starts_with((string) $row['id'], '_') || !($stored[$sid] ??= AA_Slice::isStoredSlice($sid))) {
                 continue;
             }
             if ($unknown = self::unknownAliases($lock, array_keys(AA_Slice::getOwnModule($sid)?->aliases() ?? []))) {
@@ -59,7 +61,7 @@ class CheckSeoLocks extends AbstractOptimize
      */
     public static function unknownAliases(string $lock, array $known): array
     {
-        preg_match_all('/_#[A-Z0-9_]{8}/', $lock, $matches);
+        preg_match_all('/_#[A-Z0-9_#]{8}/', $lock, $matches);
         return array_values(array_diff(array_unique($matches[0]), $known));
     }
 

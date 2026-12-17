@@ -31,6 +31,7 @@ final class CheckSeoLocksTest extends TestCase
             'in an expression'     => ['{ifset:{_#NZADOSTI}:1:{_#SEO_LOCK}}', $known, ['_#NZADOSTI']],
             'counted once'         => ['{ifset:{_#NZADOSTI}:{_#NZADOSTI}}', $known, ['_#NZADOSTI']],
             'no alias'             => ['0', $known, []],
+            'alias with #'         => ['{_#SEO#LOCK}', $known, ['_#SEO#LOCK']],
         ];
     }
 

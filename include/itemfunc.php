@@ -1346,12 +1346,14 @@ class AA_Inserter_Seo extends AA_Inserter
 
     /** The source and the lock of the definition <source>:<lock>, split on the first ':' outside {...} -
      *  seo:{ifset:{_#HEADLINE}:{_#HEADLINE}:x} is all source.
-     * @return array{0: string, 1: ?string}  the source (_#HEADLINE for empty) and the lock (null when not given)
+     * @return array{0: string, 1: ?string}  the source (_#HEADLINE for empty) and the lock (null for none)
      */
     public static function definition(string $param): array
     {
         $parts = Params::split($param, 2);
-        return [(trim($parts[0]) !== '') ? $parts[0] : '_#HEADLINE', $parts[1] ?? null];
+        $lock  = $parts[1] ?? '';
+        // an empty lock is no lock - a stray colon must not make the address follow the name
+        return [(trim($parts[0]) !== '') ? $parts[0] : '_#HEADLINE', (trim($lock) !== '') ? $lock : null];
     }
 
     /** The stored address follows the changed source: it was made of the old source (its address, maybe with
@@ -1363,7 +1365,8 @@ class AA_Inserter_Seo extends AA_Inserter
         if (($old_base === $new_base) || ($new_base === '') || ($old_base === '')) {
             return false;
         }
-        return ($stored === $old_base) || (bool) preg_match('/^' . preg_quote($old_base, '/') . '-\d+$/', $stored);
+        // the numbers {seoname} adds - not -2026, which is rather a year typed by hand
+        return ($stored === $old_base) || (bool) preg_match('/^' . preg_quote($old_base, '/') . '-(?:[2-9]|[1-9]\d{1,2})$/', $stored);
     }
 
     /** the lock expression gave something other than empty or 0 - the address no longer changes */

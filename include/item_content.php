@@ -1528,7 +1528,7 @@ class ItemContent extends AA_Content
         $history = $slice->historyDays() !== 0;
         try {
             // look for computed fields and update it (based on the stored item)
-            if (!$silent && $itemContent->updateComputedFields($fields, $mode, [], ($mode === 'insert') ? null : $oldItemContent)) {
+            if (!$silent && $itemContent->updateComputedFields($fields, $mode, [], $oldItemContent)) {
                 // if computed fields are updated, reread the content
                 $itemContent->setByItemID($id, true);
                 // ignore reading password
@@ -1643,24 +1643,29 @@ class ItemContent extends AA_Content
 
                     // seo field is not filled or we "Insert as new" and the seo is already used (probably we forgot to delete the value)
                     $fill = !strlen($stored) || (($mode === 'insert') && strlen(str_replace([$id, '-'], ['',''], StrExpand('AA_Stringexpand_Seo2ids', ['all', $stored], ['item' => GetItemFromContent($this)]))));
-                    if (!$fill && (($lock === null) || !$update || !$before || $before->isEmpty())) {
-                        continue 2;  // next field - a recompute never changes an address
+                    // nothing to fill and no lock to follow; a recompute (no item before) or an address the store
+                    // itself changed is kept too
+                    if (!$fill && (($lock === null) || !$update || !$before || $before->isEmpty() || ($stored !== (string) $before->getValue($fid)))) {
+                        continue 2;
                     }
                     $aliases ??= $this->computingAliases($fields);
                     $item    ??= new AA_Item($this->getContent(), $aliases);
-                    if (!$fill) {
+                    if ($fill) {
+                        $name = trim($item->unalias($source));
+                    } else {
                         // the source and the lock as they were before this store - a store renaming the item
                         // and locking it at once still renames; the lock last, it may query the database
                         $before_item = new AA_Item($before->getContent(), $aliases);
-                        $old_base    = AA_Stringexpand_Seoname::base(trim($before_item->unalias($source)), $charset);
-                        $new_base    = AA_Stringexpand_Seoname::base(trim($item->unalias($source)), $charset);
-                        if (!AA_Inserter_Seo::follows($stored, $old_base, $new_base) || AA_Inserter_Seo::locked($before_item->unalias($lock))) {
+                        $old_base    = AA_Stringexpand_Seoname::base(trim(self::unaliasFresh($before_item, $source)), $charset);
+                        $name        = trim(self::unaliasFresh($item, $source));
+                        $new_base    = AA_Stringexpand_Seoname::base($name, $charset);
+                        if (!AA_Inserter_Seo::follows($stored, $old_base, $new_base) || AA_Inserter_Seo::locked(self::unaliasFresh($before_item, $lock))) {
                             continue 2;
                         }
                     }
-                    // the source is expanded here, not in {seoname:{expand:...}} - {expand} is cached per item id,
-                    // so it could give the old name; the item itself does not count as holding its address
-                    $new_computed_value = (new AA_Stringexpand_Seoname(['item' => $item]))->expand(trim($item->unalias($source)), 'all', $charset, $id);
+                    // the source is expanded here, not in {seoname:{expand:...}}, which expanded the name once more
+                    // as a template; the item itself does not count as holding its address
+                    $new_computed_value = (new AA_Stringexpand_Seoname(['item' => $item]))->expand($name, 'all', $charset, $id);
                     $expand_delimiter   = '| /';   // no address has it - it only makes an empty address store no value
                     break;
                 case 'com':
@@ -1715,6 +1720,15 @@ class ItemContent extends AA_Content
         }
 
         return $changed;
+    }
+
+    /** The text expanded for the item without the results cached for another state of the same item - commands
+     *  like {expand} are cached by the item id, and the item before the store has the same one.
+     */
+    private static function unaliasFresh(AA_Item $item, string $text): string
+    {
+        AA::Contentcache()->clear_soft();
+        return $item->unalias($text);
     }
 
     /** the aliases the computed fields are computed with - the slice ones and those of the setting fields */

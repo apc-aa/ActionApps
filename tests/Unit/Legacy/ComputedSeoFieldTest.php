@@ -264,6 +264,49 @@ namespace Tests\Unit\Legacy {
             $this->assertSame('kultura-2026', $this->recompute('seo:_#HEADLINE', 'Kultura 2027', 'kultura-2026', 'update', 'Kultura 2026'));
         }
 
+        public function test_lock_address_changed_by_the_store_stays(): void
+        {
+            // the store renames and types an address which happens to be the one of the old name
+            $this->assertSame('kultura-2026', $this->recompute('seo:_#HEADLINE:0', 'Kultura 2027', 'kultura-2026', 'update', ['headline........' => 'Kultura 2026', self::SEO => 'kultura-lt26']));
+        }
+
+        public function test_lock_own_address_is_no_conflict(): void
+        {
+            self::$taken = ['kultura-2026-2' => [self::ITEM]];
+
+            $this->assertSame('kultura-2026-2', $this->recompute('seo:_#HEADLINE:0', 'Kultura 2026 2', 'kultura-2026', 'update', 'Kultura 2026'));
+        }
+
+        public static function updateModesProvider(): array
+        {
+            return ['update' => ['update'], 'overwrite' => ['overwrite'], 'add' => ['add']];
+        }
+
+        #[DataProvider('updateModesProvider')]
+        public function test_lock_follows_in_every_update_mode(string $mode): void
+        {
+            $this->assertSame('kultura-2027', $this->recompute('seo:_#HEADLINE:0', 'Kultura 2027', 'kultura-2026', $mode, 'Kultura 2026'));
+        }
+
+        public function test_lock_is_not_asked_when_the_address_stays(): void
+        {
+            // a lock asking the database ({seoname} looks for the slices with an address field) - each time for
+            // another slice, as the answer is kept for the request
+            $lock = static fn(string $slice): string => 'seo:_#HEADLINE:{seoname:x:' . $slice . '}';
+            $this->recompute($lock('f00df00df00df00df00df00df00df001'), 'Kultura 2027', 'kultura-lt26', 'update', 'Kultura 2026');
+            $this->recompute($lock('f00df00df00df00df00df00df00df002'), 'Kultura  2026', 'kultura-2026', 'update', 'Kultura 2026');
+            $this->assertSame([], preg_grep('/ FROM field WHERE/', RecordingDb::$log));
+
+            $this->recompute($lock('f00df00df00df00df00df00df00df003'), 'Kultura 2027', 'kultura-2026', 'update', 'Kultura 2026');
+            $this->assertNotSame([], preg_grep('/ FROM field WHERE/', RecordingDb::$log), 'the lock of a following address is asked');
+        }
+
+        public function test_lock_source_with_a_command_cached_per_item(): void
+        {
+            $this->assertSame('kultura-2027', $this->recompute('seo:{expand:_#HEADLINE}:0', 'Kultura 2027', 'kultura-2026', 'update', 'Kultura 2026'));
+            $this->assertSame('kultura-2026', $this->recompute('seo:_#HEADLINE:{expand:_#SEO_LOCK}', 'Kultura 2027', 'kultura-2026', 'update', ['headline........' => 'Kultura 2026', 'switch..........' => '1'], ['switch..........' => '0']));
+        }
+
         public function test_lock_source_in_brackets(): void
         {
             $this->assertSame('q-kultura-2027', $this->recompute('seo:q-{_#HEADLINE}:0', 'Kultura 2027', 'q-kultura-2026', 'update', 'Kultura 2026'));
@@ -284,6 +327,7 @@ namespace Tests\Unit\Legacy {
                 'lock in brackets'         => ['{ifset:{a}:b}:{ifset:{c}:1}', ['{ifset:{a}:b}', '{ifset:{c}:1}']],
                 'escaped colon is source'  => ['a#:b', ['a#:b', null]],
                 'lock keeps its colons'    => ['_#HEADLINE:a:b', ['_#HEADLINE', 'a:b']],
+                'empty lock is no lock'    => ['_#HEADLINE: ', ['_#HEADLINE', null]],
             ];
         }
 
@@ -304,6 +348,9 @@ namespace Tests\Unit\Legacy {
                 'number not at the end'       => ['kultura-2026-2x', 'kultura-2026', 'kultura-2027', false],
                 'name cleared'                => ['kultura-2026', 'kultura-2026', '', false],
                 'no old name'                 => ['-2', '', 'kultura-2027', false],
+                'a year typed by hand'        => ['kultura-2026', 'kultura', 'kultura-2027', false],
+                'no -1 from {seoname}'        => ['kultura-1', 'kultura', 'kultura-2027', false],
+                'three digits'                => ['kultura-123', 'kultura', 'kultura-2027', true],
             ];
         }
 

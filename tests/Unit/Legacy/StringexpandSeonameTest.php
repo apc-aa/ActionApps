@@ -141,6 +141,19 @@ namespace Tests\Unit\Legacy {
             $this->assertSame('ahoj-3', $this->seoname('Ahoj', self::SLICE, '', self::OWN));
         }
 
+        public function test_expand_from_a_template(): void
+        {
+            self::$taken = ['ahoj' => [self::OWN]];
+
+            set_error_handler(static fn(): bool => true, E_WARNING);
+            try {
+                $this->assertSame('ahoj', \AA::Un('{seoname:Ahoj:' . self::SLICE . '::' . self::OWN . '}'));
+                $this->assertSame('ahoj-2', \AA::Un('{seoname:Ahoj:' . self::SLICE . '}'));
+            } finally {
+                restore_error_handler();
+            }
+        }
+
         public function test_base_is_the_address_without_the_number(): void
         {
             self::$taken = ['ahoj' => [self::OTHER]];
