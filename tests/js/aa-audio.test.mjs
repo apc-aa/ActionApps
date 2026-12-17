@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-    clock, clockAs, cueAt, cues, jump, nearEnd, partAt, partsOf, playlist, resolve, segments, SKIP, spoken, start, step,
+    clock, clockAs, cueAt, cues, fill, jump, nearEnd, partAt, partsOf, playlist, resolve, segments, shows, SKIP, spoken, start, step, steps,
 } from '../../javascript/aa-audio/aa-audio.js';
 
 const jingle = { src: '/a/jingle.mp3', title: 'Jingle' };
@@ -143,6 +143,14 @@ test('a seek to the end is not listening to the end', () => {
     assert.deepEqual(names(s), ['complete']);
 });
 
+test('steps: Play after a seek to the end keeps the emits of both', () => {
+    const s = steps(step(start([article, { ad: true }, appeal(1)]), 'main'), 'play', 'sought');
+    assert.equal(s.index, 1);
+    assert.equal(s.playing, true);
+    assert.deepEqual(names(s), ['play', 'ad']);
+    assert.deepEqual(names(steps(s, 'pause')), [], 'emits already sent are not sent again');
+});
+
 test('nearEnd: only the last half second of a known duration', () => {
     assert.equal(nearEnd(120, 120), true);
     assert.equal(nearEnd(119.5, 120), true);
@@ -221,6 +229,10 @@ test('main: a seek before Play goes to the main chapter', () => {
 
     // at the main chapter it changes nothing
     assert.equal(step(s, 'main').index, 2);
+    // after the last chapter a seek starts the article over
+    const done = step(step(step(step(s, 'play'), 'ended'), 'ended'), 'main');
+    assert.equal(done.index, 2);
+    assert.equal(done.done, false);
 
     // the first Play then starts the main chapter and says so once
     s = step(s, 'play');
@@ -243,6 +255,24 @@ test('spoken: a duration in words of the language, zero parts left out', () => {
 
 test('skips: back 15, forward 30 seconds', () => {
     assert.deepEqual(SKIP, { back: 15, forward: 30 });
+});
+
+test('fill: numbered places, in any order and more times', () => {
+    assert.equal(fill('Back %1 seconds', 15), 'Back 15 seconds');
+    assert.equal(fill('%2 z %1, %1', 'a', 'b'), 'b z a, a');
+    assert.equal(fill('%1 of %2', '$&'), '$& of %2', 'a missing value leaves its place');
+});
+
+/** a <li> as the player reads it: text nodes and elements, <b data-part> or another one */
+const element = (part) => ({ nodeType: 1, matches: (selector) => part && selector === '[data-part]' });
+const li = (...nodes) => ({ childNodes: nodes.map((n) => (typeof n === 'string' ? { nodeType: 3, textContent: n } : n)) });
+
+test('shows: a note with only its part title shows nothing', () => {
+    assert.equal(shows(li(element(true))), false);
+    assert.equal(shows(li(element(true), ' \n ')), false);
+    assert.equal(shows(li(element(true), ' Read more')), true);
+    assert.equal(shows(li(element(true), element(false))), true, 'a link');
+    assert.equal(shows(li()), false);
 });
 
 test('clockAs: the elapsed time as wide as the total', () => {

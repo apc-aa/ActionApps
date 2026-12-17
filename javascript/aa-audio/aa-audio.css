@@ -7,13 +7,8 @@
     font-family: var(--aa-audio-font, inherit);
 }
 
-:where(aa-audio [hidden], aa-audio[ready] > .aa-audio-cues) {
+:where(aa-audio [hidden]) {
     display: none !important;
-}
-
-/* without the script: part titles on their own lines */
-:where(aa-audio .aa-audio-cues [data-part]) {
-    display: block;
 }
 
 :where(aa-audio .aa-audio-box) {

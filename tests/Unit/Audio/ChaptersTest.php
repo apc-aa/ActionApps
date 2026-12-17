@@ -281,8 +281,8 @@ final class ChaptersTest extends TestCase
         self::assertSame('Part %1 of %2', $texts['part'], 'no plural forms: the player fills in the numbers');
         self::assertSame('Parts: %1', $texts['parts']);
         self::assertSame('Play', $texts['play']);
-        self::assertSame('Back 15 seconds', $texts['back']);
-        self::assertSame('Forward 30 seconds', $texts['forward']);
+        self::assertSame('Back %1 seconds', $texts['back'], 'the player fills in its seconds');
+        self::assertSame('Forward %1 seconds', $texts['forward']);
         self::assertSame('%1 of %2', $texts['of'], 'the player fills in the positions');
     }
 
@@ -309,29 +309,19 @@ final class ChaptersTest extends TestCase
         self::assertSame($is, Chapters::isCues($param));
     }
 
-    public function test_parse_cueList_isNoChapter(): void
-    {
-        self::assertSame(
-            [['src' => self::ARTICLE, 'main' => true]],
-            Chapters::parse([self::json(['src' => self::ARTICLE, 'main' => '1']), '<ol class="aa-audio-cues"><li data-at="5">Note</li></ol>']),
-        );
-    }
-
-    /** the site's HTML goes in unchanged, after the <audio>, so without the script it is a list under the player */
+    /** the site's HTML goes in unchanged, after the <audio>; in a <template>, as an <ol> would close a <p> around the player */
     public function test_html_writesTheCueListAsItIs(): void
     {
         $cues = '<ol class="aa-audio-cues"><li data-at="0"><b data-part>Bees &amp; honey</b> <a href="https://example.org/a?x=1&amp;y=2">Read</a></li>'
             . '<li data-at="95" data-end="135">Planted <strong>312 000</strong> of a million</li></ol>';
         $html = Chapters::html([['src' => self::ARTICLE, 'main' => true]], "\n" . $cues . "\n");
 
-        self::assertStringEndsWith('<audio controls preload="none" src="' . self::ARTICLE . '"></audio>' . $cues . '</aa-audio>', $html);
+        self::assertStringEndsWith('<audio controls preload="none" src="' . self::ARTICLE . '"></audio><template class="aa-audio-cues">' . $cues . '</template></aa-audio>', $html);
     }
 
-    public function test_html_somethingElseThanTheList_isNotWritten(): void
+    public function test_html_withoutCues_noTemplate(): void
     {
-        $html = Chapters::html([['src' => self::ARTICLE, 'main' => true]], '<script>alert(1)</script>');
-
-        self::assertStringNotContainsString('alert', $html);
+        self::assertStringEndsWith('</audio></aa-audio>', Chapters::html([['src' => self::ARTICLE, 'main' => true]], " \n"));
     }
 
     public function test_html_isTheSameOnEveryCall(): void

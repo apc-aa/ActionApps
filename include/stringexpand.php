@@ -9262,17 +9262,19 @@ class AA_Stringexpand_Hitcounter extends AA_Stringexpand {
 
 /** Audio player which plays chapters one after another - a jingle, the article, an appeal.
  *
- *  {audio:<chapter>:<chapter>:...[:<notes>]}
+ *  {audio:<chapter>:<chapter>:...:<notes>}
  *  A chapter is {jsonasoc:src:<address>:title:<name>}, the word ad (an advert) or the output of a view
  *  with more chapters separated by commas or in a JSON array. Keys of a chapter: src, title, main (1 = the
  *  content; without its sound there is no player), href + button, pick (one random chapter of the group),
  *  label, duration (seconds, shown before the sound loads); texts are shown as plain text (HTML of an alias
  *  is stripped); see AA\Audio\Chapters.
- *  Notes are a list <ol class="aa-audio-cues"> of timed items of the main chapter, usually a view's output:
+ *  Notes (optional, any parameter; the first such list counts) are a list <ol class="aa-audio-cues"> of
+ *  timed items of the main chapter, usually a view's output:
  *  <li data-at="<second>" [data-end="<second>"]>any HTML</li> is shown under the controls from data-at
  *  to data-end (else to the next item); an item with <b data-part>Title</b> starts a part of that title, and
  *  the player then splits its line into the parts and lists them (a weekly digest). The list is written into
- *  the page as it is, so the output of a view keeps its colons; typed in the template, a colon is #:.
+ *  the page as it is, inside a <template> (so the player may stand in a <p>; without the script the notes
+ *  are not shown); the output of a view keeps its colons; typed in the template, a colon is #:.
  *  The script of the player gets on the page only where the output passes AA_Stringexpander::postprocess()
  *  - site module pages with {generate:HEAD} and {generate:FOOT}. view.php adds no script: there the
  *  built-in <audio> plays the main chapter only.

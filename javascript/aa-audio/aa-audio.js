@@ -36,7 +36,7 @@ const advance = (s) => {
     return { ...s, index: mainIndex(s.list), playing: false, done: true, adAt: -1 };
 };
 
-/** events: play, pause, ended, sought (a seek to the end), skip, main; emit = events to send */
+/** events: play, pause, ended, sought (a seek to the end), skip, main (also out of done); emit = events to send */
 export const step = (state, event) => {
     const s = { ...state, emit: [] };
     const chapter = s.list[s.index] ?? {};
@@ -67,11 +67,17 @@ export const step = (state, event) => {
         case 'skip':
             return chapter.main ? s : advance(s);
         case 'main':
-            return chapter.main ? s : { ...s, index: mainIndex(s.list), adAt: -1 };
+            return { ...s, index: mainIndex(s.list), adAt: -1, done: false };
         default:
             return s;
     }
 };
+
+/** more events in a row, none of their emits lost */
+export const steps = (state, ...events) => events.reduce((s, event) => {
+    const next = step(s, event);
+    return { ...next, emit: [...s.emit, ...next.emit] };
+}, { ...state, emit: [] });
 
 /** undefined for what the browser refuses */
 const attempt = (fn) => {
@@ -100,27 +106,30 @@ export const clockAs = (seconds, total) => {
     return shown.length < width ? '00:00:00'.slice(-width).slice(0, width - shown.length) + shown : shown;
 };
 
+const formats = new Map();
+
+/** Intl formatters are slow to make; undefined for a language the browser refuses */
+const intl = (Format, lang, options = {}) => {
+    const key = Format.name + lang + options.unit;
+    formats.has(key) || formats.set(key, attempt(() => new Format(lang, options)));
+    return formats.get(key);
+};
+
 export const spoken = (seconds, lang) => {
     const all = whole(seconds);
-    return attempt(() => new Intl.ListFormat(lang, { type: 'unit', style: 'long' }).format(
+    return attempt(() => intl(Intl.ListFormat, lang, { type: 'unit', style: 'long' }).format(
         [['hour', Math.floor(all / 3600)], ['minute', Math.floor(all / 60) % 60], ['second', all % 60]]
             .filter(([unit, n]) => n || (!all && unit === 'second'))
-            .map(([unit, n]) => new Intl.NumberFormat(lang, { style: 'unit', unit, unitDisplay: 'long' }).format(n)),
+            .map(([unit, n]) => intl(Intl.NumberFormat, lang, { style: 'unit', unit, unitDisplay: 'long' }).format(n)),
     )) ?? clock(all);
 };
 
 export const cues = (items) => items.filter((c) => Number.isFinite(c.at) && c.at >= 0).sort((a, b) => a.at - b.at);
 
-export const cueAt = (list, t) => {
-    let found = -1;
-    list.forEach((c, i) => {
-        const end = Number.isFinite(c.end) ? c.end : (list[i + 1]?.at ?? Infinity);
-        if (t >= c.at && t < end) {
-            found = i;
-        }
-    });
-    return found;
-};
+export const cueAt = (list, t) => list.findLastIndex((c, i) => t >= c.at && t < (Number.isFinite(c.end) ? c.end : (list[i + 1]?.at ?? Infinity)));
+
+/** has the note more to show than its part title? */
+export const shows = (li) => [...li.childNodes].some((n) => (n.nodeType === 1 ? !n.matches('[data-part]') : n.textContent.trim()));
 
 export const partsOf = (list, duration) => {
     const parts = list.filter((c) => c.title);
@@ -144,7 +153,6 @@ export const jump = (parts, t, way) => {
 
 const RATES = [1, 1.25, 1.5, 2];
 
-// as Chapters::BACK and FORWARD, which name the buttons
 export const SKIP = { back: 15, forward: 30 };
 
 const TEXTS = {
@@ -152,7 +160,8 @@ const TEXTS = {
     of: '%1 / %2', part: '%1/%2', parts: '%1',
 };
 
-const fill = (text, ...values) => values.reduce((out, v, i) => out.replace(`%${i + 1}`, v), text);
+/** a function as the replacement, so that "$&" in a text stays as it is */
+export const fill = (text, ...values) => text.replace(/%([12])/g, (m, n) => String(values[n - 1] ?? m));
 
 // a seek this close to the end skips the rest, it is not listening to the end
 const END = 0.5;
@@ -211,13 +220,15 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             this.mainDuration = Math.max(Number(this.main.duration) || 0, 0);
             this.locale = document.documentElement.lang || undefined;
             // the player shows copies of the site's nodes, never a string as HTML
-            this.notes = cues([...this.querySelectorAll(':scope > ol.aa-audio-cues > li')].map((li) => ({
+            const ol = this.querySelector(':scope > template.aa-audio-cues')?.content.firstElementChild;
+            this.notes = cues([...(ol?.children ?? [])].filter((li) => li.matches('li')).map((li) => ({
                 at: parseFloat(li.dataset.at),
                 end: parseFloat(li.dataset.end),
                 title: li.querySelector('[data-part]')?.textContent.replace(/\s+/g, ' ').trim(),
-                shows: this.content(li).length > 0,
+                shows: shows(li),
                 li,
             })));
+            this.parts = partsOf(this.notes, this.duration);
             this.build();
             this.load();
             audio.removeAttribute('controls');
@@ -226,6 +237,8 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             if (!audio.paused) {
                 this.onPlay();
             }
+            this.paint();
+            attempt(() => matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => this.paint()));
             this.render();
         }
 
@@ -239,10 +252,6 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
 
         get played() {
             return this.chapter.main && !this.state.done ? this.audio.currentTime : this.after ? this.duration : 0;
-        }
-
-        get parts() {
-            return partsOf(this.notes, this.duration);
         }
 
         build() {
@@ -285,13 +294,13 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             ui.play.innerHTML = PLAY;
             ui.time = create(controls, 'span', 'aa-audio-time');
             for (const way of ['back', 'forward']) {
-                ui[way] = create(controls, 'button', `aa-audio-${way}`, { type: 'button', 'aria-label': texts[way] });
+                ui[way] = create(controls, 'button', `aa-audio-${way}`, { type: 'button', 'aria-label': fill(texts[way], SKIP[way]) });
                 ui[way].innerHTML = turn(SKIP[way], way === 'forward');
             }
             ui.speed = create(controls, 'button', 'aa-audio-speed', { type: 'button' });
             ui.info = create(deck, 'div', 'aa-audio-info');
             ui.status = create(box, 'span', 'aa-audio-status', { role: 'status' });
-            this.number = attempt(() => new Intl.NumberFormat(this.locale)) ?? new Intl.NumberFormat();
+            this.number = intl(Intl.NumberFormat, this.locale) ?? new Intl.NumberFormat();
             this.draw();
         }
 
@@ -306,6 +315,8 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             };
             // iOS lets play only in the tap
             ui.play.addEventListener('click', () => {
+                // a site may have switched its colours since
+                this.paint();
                 // Firefox leaves an element with an error not paused
                 if (this.failed) {
                     this.failed = false;
@@ -316,7 +327,11 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
                 } else if (this.sought && this.chapter.main) {
                     // paused at the end after a seek: on with the next chapter, in every browser
                     this.sought = false;
-                    this.apply(step(step(this.state, 'play'), 'sought'));
+                    this.apply(steps(this.state, 'play', 'sought'));
+                    if (this.state.done) {
+                        // the seek before loading stays the start of the next load: Play again would end at once
+                        audio.currentTime = 0;
+                    }
                     return;
                 }
                 this.play(true);
@@ -391,7 +406,9 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             const release = () => {
                 if (this.dragging) {
                     this.dragging = false;
-                    this.seek(Number(ui.range.value));
+                    const value = Number(ui.range.value);
+                    // max is whole seconds, the end is past it
+                    this.seek(value && value >= ui.range.max ? this.duration : value);
                 }
             };
             // no change for a cancelled drag or a release outside the page
@@ -452,7 +469,11 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
                 return;
             }
             this.apply(step(this.state, 'play'));
-            this.session();
+            // the handlers are the chapter's; another player may have taken the session
+            if (this.sessionAt !== this.state.index || navigator.mediaSession?.metadata !== this.metadata) {
+                this.sessionAt = this.state.index;
+                this.session();
+            }
             this.position();
         }
 
@@ -489,7 +510,7 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
 
         seek(seconds) {
             if (!this.chapter.main || this.state.done) {
-                this.apply({ ...step(this.state, 'main'), done: false });
+                this.apply(step(this.state, 'main'));
             }
             const at = Math.max(0, this.duration ? Math.min(seconds, this.duration) : seconds);
             this.sought = nearEnd(at, this.duration);
@@ -509,6 +530,8 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             if (this.chapter.url !== this.audio.src) {
                 this.failed = false;
                 this.audio.src = this.chapter.url;
+                // a seek before the metadata came would carry over to the new sound
+                this.audio.currentTime = 0;
             }
         }
 
@@ -534,9 +557,8 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             this.toggleAttribute('ended', state.done);
             this.toggleAttribute('failed', !!this.failed);
             this.toggleAttribute('loading', !!this.loading);
-            this.paint();
             ui.play.setAttribute('aria-label', state.playing ? texts.pause : state.done ? texts.again
-                : !state.started && this.duration ? `${texts.play}, ${spoken(this.duration, this.locale)}` : texts.play);
+                : !state.started && this.duration ? `${texts.play}, ${this.total}` : texts.play);
             const rate = `${this.number.format(this.audio.defaultPlaybackRate)}×`;
             ui.speed.textContent = rate;
             ui.speed.setAttribute('aria-label', `${texts.speed}: ${rate}`);
@@ -574,7 +596,9 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
         }
 
         draw() {
-            const { ui, parts, duration } = this;
+            const { ui, duration } = this;
+            const parts = this.parts = partsOf(this.notes, duration);
+            this.total = spoken(duration, this.locale);
             const drawn = segments(parts, duration);
             ui.segments.forEach((el, k) => {
                 const [from, width] = drawn[k] ?? [1, 0];
@@ -589,10 +613,10 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
         time() {
             const { ui, duration, texts, state } = this;
             const position = this.dragging ? Number(ui.range.value) : this.played;
-            ui.rail.style.setProperty('--aa-audio-progress', duration ? Math.min(1, position / duration) : 0);
+            this.progress(ui.rail, duration ? Math.min(1, position / duration) : 0);
             const extra = this.chapter.main || state.done || !this.audio.duration ? 0 : Math.min(1, this.audio.currentTime / this.audio.duration);
-            ui.before.style.setProperty('--aa-audio-progress', this.after || this.chapter.main ? 1 : extra);
-            ui.after.style.setProperty('--aa-audio-progress', state.done ? 1 : this.after ? extra : 0);
+            this.progress(ui.before, this.after || this.chapter.main ? 1 : extra);
+            this.progress(ui.after, state.done ? 1 : this.after ? extra : 0);
             this.parted(position);
             this.info();
             const text = `${clockAs(position, duration)} / ${duration ? clock(duration) : '-:--'}`;
@@ -605,8 +629,16 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             }
             ui.time.textContent = text;
             const at = spoken(position, this.locale);
-            ui.range.setAttribute('aria-valuetext', (duration ? fill(texts.of, at, spoken(duration, this.locale)) : at)
+            ui.range.setAttribute('aria-valuetext', (duration ? fill(texts.of, at, this.total) : at)
                 + (this.partName ? `, ${this.partName}` : ''));
+        }
+
+        /** a style write costs a recalculation */
+        progress(el, value) {
+            value = Math.round(value * 1000) / 1000;
+            if (el.aaProgress !== value) {
+                el.style.setProperty('--aa-audio-progress', el.aaProgress = value);
+            }
         }
 
         parted(position) {
@@ -652,16 +684,16 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             } else if (key === 'loading') {
                 message(texts.loading);
             } else if (key.startsWith('chapter')) {
-                if (this.after) {
-                    link(chapter);
-                } else {
-                    nodes.push(create(null, 'button', 'aa-audio-skip', { type: 'button' }, texts.skip));
-                    nodes[0].addEventListener('click', () => {
+                if (!this.after) {
+                    const skip = create(null, 'button', 'aa-audio-skip', { type: 'button' }, texts.skip);
+                    skip.addEventListener('click', () => {
                         this.focused = false;
                         ui.play.focus();
                         this.apply(step(this.state, 'skip'));
                     });
+                    nodes.push(skip);
                 }
+                link(chapter);
                 line('aa-audio-message aa-audio-opt', chapter.title ?? '');
             } else if (key !== 'label') {
                 nodes.push(...this.content(this.notes[cue].li));
@@ -678,8 +710,9 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
         }
 
         content(li) {
-            const copy = li.cloneNode(true);
-            copy.querySelectorAll('[data-part]').forEach((b) => b.remove());
+            const copy = document.importNode(li, true);
+            // a script of a note would run each time the note is shown
+            copy.querySelectorAll('[data-part], script').forEach((b) => b.remove());
             const nodes = [...copy.childNodes].filter((n) => n.nodeType === 1 || n.textContent.trim());
             if (nodes.some((n) => n.nodeType !== 1 || !n.matches('a, button'))) {
                 const text = create(null, 'span', 'aa-audio-text');
@@ -720,7 +753,7 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             const { chapter, main } = this;
             if (globalThis.MediaMetadata) {
                 const image = resolve(main.image, document.baseURI);
-                session.metadata = new MediaMetadata({
+                this.metadata = session.metadata = new MediaMetadata({
                     title: chapter.title ?? '', artist: chapter.label ?? '', album: document.title, artwork: image ? [{ src: image }] : [],
                 });
             }

@@ -27,8 +27,9 @@ use AA\Util\ScriptTag;
  *
  *  Timed notes and parts of the main chapter come as HTML of the page, see isCues():
  *    <ol class="aa-audio-cues"><li data-at="95" [data-end="135"]><b data-part>Part title</b> any HTML</li>…</ol>
- *  The list is written into the element as it is; the player shows the item of the current second and
- *  splits its line at the items with <b data-part>. Without the script it stays a list under the <audio>. */
+ *  The list is written into the element as it is, inside <template class="aa-audio-cues">: an <ol> would close
+ *  a <p> around the player. The player shows the item of the current second and splits its line at the items
+ *  with <b data-part>; without the script the notes are not shown. */
 final class Chapters
 {
     private const TEXTS = ['title', 'button', 'pick', 'label'];
@@ -36,15 +37,11 @@ final class Chapters
     /** start of the list of notes: <ol> with the class aa-audio-cues, other attributes and classes allowed */
     private const CUES = '~^<ol\b[^>]*?\sclass\s*=\s*(["\']?)(?:[^"\'>]*\s)?aa-audio-cues(?=[\s"\'>])~i';
 
-    /** seconds of the skip buttons; aa-audio.js skips by the same */
-    private const BACK    = 15;
-    private const FORWARD = 30;
-
     /** a full address or a path from the root - not "//host" nor "/\host", which browsers take for another host;
      *  which schemes may be used decides IsNavigableUrl() */
     private const ADDRESS = '~^(?:[a-z][a-z0-9+.-]*://[^\s/\\\\]|/(?![/\\\\]))[^\x00-\x1F\x7F]*$~iD';
 
-    /** @param array<mixed> $params parameters of {audio}, in UTF-8
+    /** @param array<mixed> $params parameters of {audio} without the list of notes, in UTF-8
      *  @return list<array<string, string|bool|float>> */
     public static function parse(array $params): array
     {
@@ -52,9 +49,6 @@ final class Chapters
         foreach (array_values($params) as $i => $param) {
             $param = trim((string) $param);
             if ($param === '') {   // a view without rows
-                continue;
-            }
-            if (self::isCues($param)) {   // its place is html()
                 continue;
             }
             if ($param === 'ad') {
@@ -84,7 +78,7 @@ final class Chapters
 
     /** <aa-audio> element, or '' when no main chapter has a sound - no player and no advert without content
      *  @param list<array<string, string|bool|float>> $chapters from parse()
-     *  @param string $cues the list of notes (isCues()) in the charset of the page, or '' */
+     *  @param string $cues the parameter isCues() recognised, in the charset of the page, or '' */
     public static function html(array $chapters, string $cues = ''): string
     {
         $main = null;
@@ -105,8 +99,9 @@ final class Chapters
             'skip'     => _m('Skip'),
             'speed'    => _m('Playback speed'),
             'position' => _m('Position'),
-            'back'     => _m('Back %1 seconds', [self::BACK]),
-            'forward'  => _m('Forward %1 seconds', [self::FORWARD]),
+            // the player fills in its seconds
+            'back'     => _m('Back %1 seconds'),
+            'forward'  => _m('Forward %1 seconds'),
             'again'    => _m('Play again'),
             'loading'  => _m('Loading...'),
             'error'    => _m('The audio could not be loaded'),
@@ -131,7 +126,8 @@ final class Chapters
         $src = preg_replace_callback('/[\x80-\xFF]/', static fn(array $m): string => rawurlencode($m[0]), $main) ?? '';
 
         return '<aa-audio><script type="application/json">' . $json . '</script>'
-            . '<audio controls preload="none" src="' . safe($src) . '"></audio>' . (self::isCues($cues) ? trim($cues) : '') . '</aa-audio>';
+            . '<audio controls preload="none" src="' . safe($src) . '"></audio>'
+            . (($cues = trim($cues)) === '' ? '' : '<template class="aa-audio-cues">' . $cues . '</template>') . '</aa-audio>';
     }
 
     /** One object, more objects separated by commas (output of a view) or a JSON array of them; null for anything else
@@ -205,7 +201,7 @@ final class Chapters
         if (is_string($value)) {
             $value = trim($value);
         }
-        if (!is_int($value) && !is_float($value) && !(is_string($value) && is_numeric($value))) {
+        if (!is_numeric($value)) {
             return null;
         }
         $seconds = (float) $value;

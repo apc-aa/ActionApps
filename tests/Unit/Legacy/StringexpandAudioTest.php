@@ -104,7 +104,7 @@ final class StringexpandAudioTest extends TestCase
         $html = AA::Un('{audio:{jsonasoc:src:' . str_replace(':', '#:', self::ARTICLE) . ':main:1:duration:530}:{trim:' . str_replace(':', '#:', $cues) . '}}');
 
         self::assertSame([['src' => self::ARTICLE, 'main' => true, 'duration' => 530]], self::data($html)['chapters']);
-        self::assertStringEndsWith('</audio>' . $cues . '</aa-audio>', $html);
+        self::assertStringEndsWith('</audio><template class="aa-audio-cues">' . $cues . '</template></aa-audio>', $html);
     }
 
     /** on a page in another charset the list stays in its bytes - only the JSON is converted */
@@ -118,8 +118,23 @@ final class StringexpandAudioTest extends TestCase
         } finally {
             AA::$encoding = $encoding;
         }
-        self::assertStringEndsWith('</audio>' . $cues . '</aa-audio>', $html);
+        self::assertStringEndsWith('</audio><template class="aa-audio-cues">' . $cues . '</template></aa-audio>', $html);
         self::assertSame('žluťoučký', self::data($html)['chapters'][0]['title']);
+    }
+
+    /** the list may be any parameter; only the first list is written, and nothing else reaches the page raw */
+    public function test_expand_cueListAnywhere_otherHtmlNotWritten(): void
+    {
+        $first = '<ol class="aa-audio-cues"><li data-at="1">First</li></ol>';
+        $html = (new AA_Stringexpand_Audio([]))->expand(
+            '{"src":"' . self::ARTICLE . '","main":"1"}',
+            $first,
+            '<script>alert(1)</script>',
+            '<ol class="aa-audio-cues"><li data-at="2">Second</li></ol>',
+        );
+
+        self::assertStringEndsWith('</audio><template class="aa-audio-cues">' . $first . '</template></aa-audio>', $html);
+        self::assertStringNotContainsString('alert', $html);
     }
 
     /** the form of the template: chapters by {jsonasoc}, addresses with colons, on separate lines */
