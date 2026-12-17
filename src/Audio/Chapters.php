@@ -17,9 +17,10 @@ use AA\Util\ScriptTag;
  *    pick   - group name: the browser plays one random chapter of the group (the page is cached for everyone)
  *    label  - line under the title until a note replaces it ("Read by a synthetic voice")
  *    mark   - short mark in the corner of the player, shown all the time ("AI voice"); of the main chapter
- *    duration - length in seconds, a positive number; shown before the sound is loaded (preload="none")
  *    image  - picture of the chapter for the lock screen, same addresses as src
  *  or ['ad' => true] - an advert, played only where the page registers an ad source.
+ *  The main chapter gets duration from its file (withDuration()): the player shows the length before the
+ *  sound is loaded (preload="none"); a template can not set it.
  *  Values come from aliases, which print HTML: texts are taken as plain text, addresses with entities decoded.
  *
  *  The player reads <script type="application/json">{"chapters":[…],"texts":{…}}</script> inside the element;
@@ -65,6 +66,24 @@ final class Chapters
                 if ($chapter = self::chapter($raw)) {
                     $chapters[] = $chapter;
                 }
+            }
+        }
+        return $chapters;
+    }
+
+    /** The chapters with the length of the first main chapter, which is the one played as the content
+     *  @param list<array<string, string|bool|float>> $chapters from parse()
+     *  @param callable(string): ?float $length seconds of the sound at an address, null when unknown
+     *  @return list<array<string, string|bool|float>> */
+    public static function withDuration(array $chapters, callable $length): array
+    {
+        foreach ($chapters as $i => $chapter) {
+            if ($chapter['main'] ?? false) {
+                $seconds = $length((string) $chapter['src']);
+                if (($seconds !== null) && is_finite($seconds) && ($seconds > 0)) {
+                    $chapters[$i]['duration'] = $seconds;
+                }
+                break;
             }
         }
         return $chapters;
@@ -169,9 +188,6 @@ final class Chapters
                 $chapter[$key] = $text;
             }
         }
-        if (($duration = self::seconds($raw['duration'] ?? null)) !== null) {
-            $chapter['duration'] = $duration;
-        }
         if (($image = self::address($raw['image'] ?? null)) !== null) {
             $chapter['image'] = $image;
         }
@@ -194,19 +210,6 @@ final class Chapters
         }
         $url = trim(html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         return (preg_match(self::ADDRESS, $url) && IsNavigableUrl($url)) ? $url : null;
-    }
-
-    /** a positive number of seconds - an alias prints it as text */
-    private static function seconds(mixed $value): ?float
-    {
-        if (is_string($value)) {
-            $value = trim($value);
-        }
-        if (!is_numeric($value)) {
-            return null;
-        }
-        $seconds = (float) $value;
-        return (is_finite($seconds) && ($seconds > 0)) ? $seconds : null;
     }
 
     /** plain text of an alias output: "Bees &amp; honey<br>" is "Bees & honey" */

@@ -34,6 +34,9 @@ final class StringexpandAudioTest extends TestCase
         if (!defined('DEFAULT_LANG_INCLUDE')) {   // the texts of a page which sets no charset are in the one of its language
             define('DEFAULT_LANG_INCLUDE', 'en-utf8_news_lang.php');
         }
+        if (!defined('IMG_UPLOAD_URL')) {
+            define('IMG_UPLOAD_URL', 'https://example.org/img_upload/');
+        }
     }
 
     public static function tearDownAfterClass(): void
@@ -101,9 +104,9 @@ final class StringexpandAudioTest extends TestCase
     {
         $cues = '<ol class="aa-audio-cues"><li data-at="0"><b data-part>Včely &amp; med: přehled</b> '
             . '<a href="https://example.org/a?x=1&amp;y=2">Číst článek</a></li><li data-at="95" data-end="135">Zasazeno <strong>312 000</strong></li></ol>';
-        $html = AA::Un('{audio:{jsonasoc:src:' . str_replace(':', '#:', self::ARTICLE) . ':main:1:duration:530}:{trim:' . str_replace(':', '#:', $cues) . '}}');
+        $html = AA::Un('{audio:{jsonasoc:src:' . str_replace(':', '#:', self::ARTICLE) . ':main:1}:{trim:' . str_replace(':', '#:', $cues) . '}}');
 
-        self::assertSame([['src' => self::ARTICLE, 'main' => true, 'duration' => 530]], self::data($html)['chapters']);
+        self::assertSame([['src' => self::ARTICLE, 'main' => true]], self::data($html)['chapters'], 'a remote sound has no length before Play');
         self::assertStringEndsWith('</audio><template class="aa-audio-cues">' . $cues . '</template></aa-audio>', $html);
     }
 
@@ -135,6 +138,40 @@ final class StringexpandAudioTest extends TestCase
 
         self::assertStringEndsWith('</audio><template class="aa-audio-cues">' . $first . '</template></aa-audio>', $html);
         self::assertStringNotContainsString('alert', $html);
+    }
+
+    /** an MP3 uploaded to this AA tells its length, so the player shows it before Play */
+    public function test_expand_uploadedMain_getsTheLengthOfItsFile(): void
+    {
+        $name = 'aa-audio-test-' . bin2hex(random_bytes(4)) . '.mp3';
+        copy(__DIR__ . '/../Audio/fixtures/google-cbr.mp3', IMG_UPLOAD_PATH . $name);
+        try {
+            $html = (new AA_Stringexpand_Audio([]))->expand('{"src":"/jingle.mp3"}', '{"src":"' . IMG_UPLOAD_URL . $name . '","main":"1","duration":"999"}');
+        } finally {
+            unlink(IMG_UPLOAD_PATH . $name);
+        }
+        self::assertSame([['src' => '/jingle.mp3'], ['src' => IMG_UPLOAD_URL . $name, 'main' => true, 'duration' => 0.48]], self::data($html)['chapters']);
+    }
+
+    /** a slice that uploads to the File Manager gets its files measured as well */
+    public function test_expand_mainInTheFileManager_getsTheLengthOfItsFile(): void
+    {
+        if (!defined('FILEMAN_BASE_DIR')) {
+            define('FILEMAN_BASE_DIR', sys_get_temp_dir() . '/aa-audio-fileman-' . bin2hex(random_bytes(6)) . '/');
+        }
+        if (!defined('FILEMAN_BASE_URL')) {
+            define('FILEMAN_BASE_URL', 'https://example.org/apc-aa-files/');
+        }
+        $created = !is_dir(FILEMAN_BASE_DIR) && mkdir(FILEMAN_BASE_DIR, 0o700, true);
+        $name    = 'aa-audio-test-' . bin2hex(random_bytes(4)) . '.mp3';
+        copy(__DIR__ . '/../Audio/fixtures/google-cbr.mp3', FILEMAN_BASE_DIR . $name);
+        try {
+            $html = (new AA_Stringexpand_Audio([]))->expand('{"src":"' . FILEMAN_BASE_URL . $name . '","main":"1"}');
+        } finally {
+            unlink(FILEMAN_BASE_DIR . $name);
+            $created && rmdir(FILEMAN_BASE_DIR);
+        }
+        self::assertSame(0.48, self::data($html)['chapters'][0]['duration'] ?? null);
     }
 
     /** the form of the template: chapters by {jsonasoc}, addresses with colons, on separate lines */

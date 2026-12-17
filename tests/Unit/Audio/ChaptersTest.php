@@ -184,36 +184,42 @@ final class ChaptersTest extends TestCase
         self::assertSame([], Chapters::parse(['{"src":123,"main":1}']), 'no address is a number');
     }
 
-    /** @return array<string, array{mixed, float|null}> */
-    public static function durations(): array
+    /** the length comes from the file only */
+    public function test_parse_durationOfTheTemplate_isDropped(): void
     {
-        return [
-            'integer'          => [200, 200.0],
-            'fraction'         => [3.5, 3.5],
-            'text of an alias' => [" 200\n", 200.0],
-            'text fraction'    => ['199.94', 199.94],
-            'zero'             => [0, null],
-            'negative'         => ['-5', null],
-            'not a number'     => ['3 min', null],
-            'empty'            => ['', null],
-            'infinite'         => ['1e999', null],
-            'boolean'          => [true, null],
-            'array'            => [[200], null],
-        ];
+        self::assertSame([['src' => self::ARTICLE, 'main' => true]], Chapters::parse([self::json(['src' => self::ARTICLE, 'main' => '1', 'duration' => '200'])]));
     }
 
-    #[DataProvider('durations')]
-    public function test_parse_duration_isAPositiveNumber(mixed $duration, ?float $stored): void
+    public function test_withDuration_onlyTheFirstMainChapterIsMeasured(): void
     {
-        $chapter = Chapters::parse([self::json(['src' => self::ARTICLE, 'main' => '1', 'duration' => $duration])])[0];
-        self::assertSame($stored, $chapter['duration'] ?? null);
+        $asked   = [];
+        $measure = static function (string $src) use (&$asked): float {
+            $asked[] = $src;
+            return 199.94;
+        };
+        $chapters = Chapters::withDuration([['src' => self::JINGLE], ['src' => self::ARTICLE, 'main' => true], ['src' => '/b.mp3', 'main' => true]], $measure);
+
+        self::assertSame([self::ARTICLE], $asked);
+        self::assertSame([['src' => self::JINGLE], ['src' => self::ARTICLE, 'main' => true, 'duration' => 199.94], ['src' => '/b.mp3', 'main' => true]], $chapters);
+        self::assertSame(199.94, self::data(Chapters::html($chapters))['chapters'][1]['duration'], 'a number in the JSON');
     }
 
-    public function test_html_durationIsANumberInTheJson(): void
+    /** @return array<string, array{float|null}> */
+    public static function unknownLengths(): array
     {
-        $html = Chapters::html(Chapters::parse([self::json(['src' => self::ARTICLE, 'main' => '1', 'duration' => '200'])]));
-        self::assertStringContainsString('"duration":200', $html);
-        self::assertSame(200, self::data($html)['chapters'][0]['duration']);
+        return ['not found' => [null], 'zero' => [0.0], 'negative' => [-1.0], 'infinite' => [INF], 'not a number' => [NAN]];
+    }
+
+    #[DataProvider('unknownLengths')]
+    public function test_withDuration_unknownLength_noDuration(?float $seconds): void
+    {
+        $chapters = [['src' => self::ARTICLE, 'main' => true]];
+        self::assertSame($chapters, Chapters::withDuration($chapters, static fn(): ?float => $seconds));
+    }
+
+    public function test_withDuration_withoutMain_asksNothing(): void
+    {
+        self::assertSame([['src' => self::JINGLE]], Chapters::withDuration([['src' => self::JINGLE]], static fn(): ?float => throw new \LogicException('asked')));
     }
 
     public function test_parse_image_isAnAddress(): void

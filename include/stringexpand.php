@@ -9267,8 +9267,9 @@ class AA_Stringexpand_Hitcounter extends AA_Stringexpand {
  *  with more chapters separated by commas or in a JSON array. Keys of a chapter: src, title, main (1 = the
  *  content; without its sound there is no player), href + button, pick (one random chapter of the group),
  *  label (line under the title until a note replaces it), mark (short text in the corner, shown all the time:
- *  "AI voice"), duration (seconds, shown before the sound loads); texts are shown as plain text (HTML of an alias
- *  is stripped); see AA\Audio\Chapters.
+ *  "AI voice"); texts are shown as plain text (HTML of an alias is stripped); see AA\Audio\Chapters.
+ *  The length shown before the sound loads is read from the MP3 of the main chapter, when it is a file
+ *  uploaded to this AA (as {fileinfo} finds it); for another address the browser tells it after Play.
  *  Notes (optional, any parameter; the first such list counts) are a list <ol class="aa-audio-cues"> of
  *  timed items of the main chapter, usually a view's output:
  *  <li data-at="<second>" [data-end="<second>"]>any HTML</li> is shown under the controls from data-at
@@ -9305,7 +9306,11 @@ class AA_Stringexpand_Audio extends AA_Stringexpand_Nevercache {
         if (AA::$encoding && AA::$encoding !== 'utf-8') {
             $chapters = ConvertEncodingDeep($chapters, AA::$encoding, 'utf-8');
         }
-        $html = \AA\Audio\Chapters::html(\AA\Audio\Chapters::parse($chapters), $cues);
+        $chapters = \AA\Audio\Chapters::withDuration(\AA\Audio\Chapters::parse($chapters), static function (string $src): ?float {
+            $file = AA_Stringexpand_Fileinfo::uploadedFile($src, 'audio');
+            return ($file === null) ? null : \AA\Audio\Mp3::duration($file);
+        });
+        $html = \AA\Audio\Chapters::html($chapters, $cues);
         if ($html !== '') {
             AA::Stringexpander()->addRequire('aa-audio@1');
         }
@@ -9884,10 +9889,18 @@ class AA_Stringexpand_Fileinfo extends AA_Stringexpand {
         return $mimeType ?: '';
     }
 
-    /** the disk path of the file $url names in an upload directory, null for any other - a template is told nothing of the rest of the disk */
-    private static function uploadedFile(string $url): ?string
+    /** the disk path of the file $url names in an upload directory, null for any other - a template is told nothing of the rest of the disk.
+     *  Addresses of the slices' uploads and of the File Manager are known; a slice's own upload URL is not.
+     *  @param string $purpose the kind of read, for the log of refused files */
+    public static function uploadedFile(string $url, string $purpose = 'fileinfo'): ?string
     {
-        return SiteFile::uploadedFile(str_replace(IMG_UPLOAD_URL, IMG_UPLOAD_PATH, $url), SiteFile::uploadRoots(), 'fileinfo', (string) ($GLOBALS['slice_id'] ?? ''));
+        $bases = [IMG_UPLOAD_URL => IMG_UPLOAD_PATH];
+        if (defined('FILEMAN_BASE_URL') && defined('FILEMAN_BASE_DIR')) {
+            $bases[FILEMAN_BASE_URL] = FILEMAN_BASE_DIR;
+        }
+        // strtr() warns about an empty key; an install may leave a base empty
+        $bases = array_filter($bases, static fn(string $base): bool => $base !== '', ARRAY_FILTER_USE_KEY);
+        return SiteFile::uploadedFile(strtr($url, $bases), SiteFile::uploadRoots(), $purpose, (string) ($GLOBALS['slice_id'] ?? ''));
     }
 }
 
