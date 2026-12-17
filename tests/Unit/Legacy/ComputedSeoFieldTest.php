@@ -238,6 +238,14 @@ namespace Tests\Unit\Legacy {
             $this->assertSame('kultura-2026', $this->recompute('seo:_#HEADLINE:1', 'Kultura 2027', 'kultura-2026', 'update', 'Kultura 2026'));
         }
 
+        public function test_lock_item_made_by_newitem_follows_only_the_first_real_name(): void
+        {
+            // the typical use from the help: {newitem} makes the item with a provisional headline
+            $insert = 'seo:_#HEADLINE:{ifeq:{_#HEADLINE}:New article:0:1}';
+            $this->assertSame('spring-planting-day', $this->recompute($insert, 'Spring Planting Day', 'new-article-3', 'update', 'New article'));
+            $this->assertSame('spring-planting-day', $this->recompute($insert, 'Spring Planting Day 2027', 'spring-planting-day', 'update', 'Spring Planting Day'));
+        }
+
         public function test_lock_is_asked_before_the_store(): void
         {
             // the store renames and locks at once - still renamed
