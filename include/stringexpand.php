@@ -9278,7 +9278,7 @@ class AA_Stringexpand_Hitcounter extends AA_Stringexpand {
  *  the page as it is, inside a <template> (so the player may stand in a <p>; without the script the notes
  *  are not shown); the output of a view keeps its colons; typed in the template, a colon is #:.
  *  The script of the player gets on the page only where the output passes AA_Stringexpander::postprocess()
- *  - site module pages with {generate:HEAD} and {generate:FOOT}. view.php adds no script: there the
+ *  - site module pages with {generate:HEAD} (script and styles both go there). view.php adds no script: there the
  *  built-in <audio> plays the main chapter only.
  *  Example:
  *    {audio:
