@@ -8472,7 +8472,7 @@ return [
 "Search the content of text and replaces it with another text using regular expressions. The aliases are unaliased in resulting string.<br>Example:<br> - Search: ^.*x=([0-9]*)\$<br> - Replace: {item:\$1:_#SEO_URL_}<br> - Unalias: Yes<br>Result: replaces all old-form links in the URL field from the new ones <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)" => "Vyhľadá text v obsahu a nahradí ho iným textom pomocou regulárnych výrazov. Vo výslednom reťazci sa vyhodnotia aliasy (unalias).<br>Príklad:<br> - Nájsť: ^.*x=([0-9]*)\$<br> - Nahradiť: {item:\$1:_#SEO_URL_}<br> - Unalias: Áno<br>Výsledok: nahradí všetky odkazy v starom tvare v položke URL novými <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)", // ai 2026-06
 
 // include/transformation.class.php, row 944
-"Unalias" => "Unalias", // ai 2026-12
+"Unalias" => "Rozvinúť aliasy", // ai 2026-12
 
 // include/transformation.class.php, row 944
 "perform unaliasing on result strings" => "vykonať vyhodnotenie aliasov (unalias) na výsledných reťazcoch", // ai 2026-06

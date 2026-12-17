@@ -8700,7 +8700,7 @@ return [
 "Search the content of text and replaces it with another text using regular expressions. The aliases are unaliased in resulting string.<br>Example:<br> - Search: ^.*x=([0-9]*)\$<br> - Replace: {item:\$1:_#SEO_URL_}<br> - Unalias: Yes<br>Result: replaces all old-form links in the URL field from the new ones <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)" => "Vyhled\xE1 text v obsahu a nahrad\xED ho jin\xFDm textem pomoc\xED regul\xE1rn\xEDch v\xFDraz\xF9. Ve v\xFDsledn\xE9m \xF8et\xECzci se vyhodnot\xED aliasy (unalias).<br>P\xF8\xEDklad:<br> - Naj\xEDt: ^.*x=([0-9]*)\$<br> - Nahradit: {item:\$1:_#SEO_URL_}<br> - Unalias: Ano<br>V\xFDsledek: nahrad\xED v\x9Aechny odkazy ve star\xE9m tvaru v pol\xED\xE8ku URL nov\xFDmi <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)",
 
 // include/transformation.class.php, row 944
-"Unalias" => "Unalias",
+"Unalias" => "Rozvinout aliasy", // ai 2026-12
 
 // include/transformation.class.php, row 944
 "perform unaliasing on result strings" => "prov\xE9st vyhodnocen\xED alias\xF9 (unalias) na v\xFDsledn\xFDch \xF8et\xECzc\xEDch",

@@ -8712,7 +8712,7 @@ return [
 "Search the content of text and replaces it with another text using regular expressions. The aliases are unaliased in resulting string.<br>Example:<br> - Search: ^.*x=([0-9]*)\$<br> - Replace: {item:\$1:_#SEO_URL_}<br> - Unalias: Yes<br>Result: replaces all old-form links in the URL field from the new ones <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)" => "Busca en el contenido del texto y lo reemplaza por otro texto usando expresiones regulares. Los alias se resuelven en la cadena resultante.<br>Ejemplo:<br> - Buscar: ^.*x=([0-9]*)\$<br> - Reemplazar: {item:\$1:_#SEO_URL_}<br> - Resolver alias: Sí<br>Resultado: reemplaza todos los enlaces de formato antiguo del campo URL por los nuevos <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)",
 
 // include/transformation.class.php, row 944
-"Unalias" => "Resolver alias",
+"Unalias" => "Resolver los alias", // ai 2026-12
 
 // include/transformation.class.php, row 944
 "perform unaliasing on result strings" => "resolver los alias en las cadenas resultantes",
