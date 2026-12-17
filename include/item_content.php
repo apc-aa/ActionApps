@@ -1411,7 +1411,9 @@ class ItemContent extends AA_Content
 
         // remove old content first (just in content table - item is updated)
         if (in_array($mode, ['update', 'overwrite', 'add'])) {
-            $oldItemContent = new ItemContent($id);
+            // the stored state, also in a slice with a reading password the request has not given
+            $oldItemContent = new ItemContent();
+            $oldItemContent->setByItemID($id, true);
             if ($throw_events) {
                 $event->comes('ITEM_BEFORE_UPDATE', $slice_id, 'S', $this, $oldItemContent);
             }
