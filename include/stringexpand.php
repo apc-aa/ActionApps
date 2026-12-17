@@ -4556,7 +4556,7 @@ class AA_Stringexpand_Seo2ids extends AA_Stringexpand {
 }
 
 /** returns seo name created from the string
- *  {seoname:<string>[:<unique_slices>[:<encoding>]]}
+ *  {seoname:<string>[:<unique_slices>[:<encoding>[:<ignore_item_id>]]]}
  *  {seoname:About Us:3aa35236626262738348478463536224:windows-1250}
  *  {seoname:{_#HEADLINE}:all}
  *  returns about-us
@@ -4565,15 +4565,39 @@ class AA_Stringexpand_Seo2ids extends AA_Stringexpand {
  *  Encoding parameter helps convert the name to ASCII. You should write here
  *  the character encoding from the slice setting. The default is utf-8, but you
  *  can use any (windows-1250, iso-8859-2, iso-8859-1, ...)
+ *  The item ignore_item_id does not count as holding the name - an item may keep its own address.
  */
 class AA_Stringexpand_Seoname extends AA_Stringexpand_Nevercache {
     /** expand function
      * @param $string
      * @param $unique_slices
      * @param $encoding
+     * @param $ignore_item_id
      * @return string
      */
-    function expand($string='', $unique_slices='', $encoding=''): string {
+    function expand($string='', $unique_slices='', $encoding='', $ignore_item_id=''): string {
+        $base = self::base((string) $string, (string) $encoding);
+        $add = '';
+        $unique_slices = implode('-',$this->getRelatedModules($unique_slices));
+        if ( !empty($unique_slices) ) {
+            // we do not want to create infinitive loop for wrong parameters
+            for ($i=2; $i < 100000; $i++) {
+                // following command if not cached - the recounting seo in loop of Modify Content did not work with cache, of course
+                $ids = StrExpand('AA_Stringexpand_Seo2ids', [$unique_slices, $base.$add, AA_BIN_ACTIVE | AA_BIN_EXPIRED | AA_BIN_PENDING | AA_BIN_HOLDING], [], false, true);
+                if (!array_diff(explode_ids($ids), [$ignore_item_id])) {
+                    // we found unique seo-name
+                    break;
+                }
+                $add = '-'.$i;
+            }
+        }
+        return $base.$add;
+    }
+
+    /** The address of the text before a number is added to make it unique.
+     * @param string $encoding  of the text, utf-8 when empty
+     */
+    public static function base(string $string, string $encoding = ''): string {
         $base = ConvertCharset::singleton()->escape($string, empty($encoding) ? 'utf-8' : $encoding, true);
         // we do not want to have looooong urls
         if (aa_strlen($base) > 124) {
@@ -4583,21 +4607,7 @@ class AA_Stringexpand_Seoname extends AA_Stringexpand_Nevercache {
                 $base = aa_substr($base, 0, aa_strrpos($base, '-'));
             }
         }
-        $add = '';
-        $unique_slices = implode('-',$this->getRelatedModules($unique_slices));
-        if ( !empty($unique_slices) ) {
-            // we do not want to create infinitive loop for wrong parameters
-            for ($i=2; $i < 100000; $i++) {
-                // following command if not cached - the recounting seo in loop of Modify Content did not work with cache, of course
-                $ids = StrExpand('AA_Stringexpand_Seo2ids', [$unique_slices, $base.$add, AA_BIN_ACTIVE | AA_BIN_EXPIRED | AA_BIN_PENDING | AA_BIN_HOLDING], [], false, true);
-                if (empty($ids)) {
-                    // we found unique seo-name
-                    break;
-                }
-                $add = '-'.$i;
-            }
-        }
-        return $base.$add;
+        return $base;
     }
 }
 
