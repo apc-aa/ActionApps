@@ -2668,10 +2668,10 @@ return [
 "Defines how value is stored in database." => "値をデータベースにどのように保存するかを定義します。", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "'HTML' / 'プレーンテキスト' の選択を表示", // ai 2026-06
+"Show 'HTML' / 'plain text' option" => "「HTML」/「プレーンテキスト」の選択を表示", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' を省略値に", // ai 2026-06
+"'HTML' as default" => "「HTML」を省略値に", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "HTML オプションは、フィールドが {field...........} 別名を使って入力されたとおりに出力されることを意味します。プレーンテキストでは改行が &lt;br&gt; などに変換されます。少なくとも、テキスト以外のデータには HTML が適しています。", // ai 2026-06
@@ -3737,7 +3737,7 @@ return [
 
 // admin/setup.php, row 98
 // admin/um_uedit.php, row 359
-"Superadmin account" => "超管理者 アカウント",
+"Superadmin account" => "スーパー管理者アカウント", // ai 2026-12
 
 // admin/setup.php, row 103, 240
 // admin/slicewiz.php, row 85
@@ -4267,7 +4267,7 @@ return [
 "Group Id" => "グループ Id",
 
 // admin/um_gedit.php, row 323
-"Superadmin group" => "超管理者グループ",
+"Superadmin group" => "スーパー管理者グループ", // ai 2026-12
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
@@ -7668,7 +7668,7 @@ return [
 "× Cancel" => "× 中断", // ai 2026-06
 
 // include/modutils.php, row 133
-"Deleted" => "抹消済",
+"Deleted" => "削除済み", // ai 2026-12
 
 // include/modutils.php, row 149
 "by" => "作成者:", // ai 2026-06

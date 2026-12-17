@@ -2795,7 +2795,7 @@ return [
 "The template for discussion you can set on \"Design\" -> \"View\" page" => "La plantilla para discusi\xF3n puede ser seleccionada en la p\xE1gina \"Dise\xF1o\" -> \"Vista\"",
 
 // admin/se_fulltext.php, row 223
-"Use HTML tags" => "Usar tags HTML",
+"Use HTML tags" => "Usar etiquetas HTML", // ai 2026-12
 
 // admin/se_fulltext.php, row 224
 "New comments disabled" => "Nuevos comentarios desactivados",
@@ -2857,7 +2857,7 @@ return [
 "Export enable" => "Habilitar exportaci\xF3n",
 
 // admin/se_import.php, row 181
-"Enable export to any slice" => "Habilitar exportaci\xF3n a cualquier canal",
+"Enable export to any slice" => "Permitir exportar a cualquier canal", // ai 2026-12
 
 // admin/se_import.php, row 183
 "Currently exported to" => "Actualmente exportando a",
@@ -2976,10 +2976,10 @@ return [
 "Defines how value is stored in database." => "Determina c\xF3mo se almacena el campo en la base de datos.",
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Mostrar 'HTML' / 'texto plano'",
+"Show 'HTML' / 'plain text' option" => "Mostrar la opci\xF3n \xABHTML\xBB / \xABtexto plano\xBB", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "por defecto 'HTML'",
+"'HTML' as default" => "\xABHTML\xBB por defecto", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "La opci\xF3n HTML significa que el campo se imprime tal como se rellen\xF3 usando el alias {field...........}. Texto plano significa que los saltos de l\xEDnea se convierten en &lt;br&gt; etc. HTML es una buena opci\xF3n para cualquier dato no textual, como m\xEDnimo.",
@@ -4234,7 +4234,7 @@ return [
 "Template" => "Plantilla",
 
 // admin/slicedit.php, row 281
-"Show content of expired items" => "Mostrar contenido de \xEDtems expirados",
+"Show content of expired items" => "Mostrar contenido de \xEDtems caducados", // ai 2026-12
 
 // admin/slicedit.php, row 282
 "Show content of pending items" => "Mostrar contenido de \xEDtems pendientes",
@@ -4575,7 +4575,7 @@ return [
 "Group Id" => "Id grupo",
 
 // admin/um_gedit.php, row 323
-"Superadmin group" => "Grupo super-administraci\xF3n",
+"Superadmin group" => "Grupo de superadministradores", // ai 2026-12
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
@@ -7974,7 +7974,7 @@ return [
 "\xC3\x97 Cancel" => "\xD7 Cancelar",
 
 // include/modutils.php, row 133
-"Deleted" => "Borrar",
+"Deleted" => "Borrado", // ai 2026-12
 
 // include/modutils.php, row 149
 "by" => "por",

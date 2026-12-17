@@ -2609,7 +2609,7 @@ return [
 "Export enable" => "Export erm\xF6glichen",
 
 // admin/se_import.php, row 181
-"Enable export to any slice" => "Erm\xF6gliche Export zu jeder Rubrik",
+"Enable export to any slice" => "Export in jede Rubrik erlauben", // ai 2026-12
 
 // admin/se_import.php, row 183
 "Currently exported to" => "Derzeit exportiert nach", // ai 2026-06
@@ -2728,10 +2728,10 @@ return [
 "Defines how value is stored in database." => "Legt fest, wie der Wert in der Datenbank gespeichert wird.", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Zeige Auswahl 'HTML' / 'normaler Text'",
+"Show 'HTML' / 'plain text' option" => "Auswahl ,,HTML\" / ,,normaler Text\" anzeigen", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' als Standard", // ai 2026-06
+"'HTML' as default" => ",,HTML\" als Standard", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "Die Option HTML bedeutet, dass das Feld \xFCber den Alias {field...........} unver\xE4ndert ausgegeben wird. Bei reinem Text werden Zeilenumbr\xFCche in &lt;br&gt; usw. umgewandelt. HTML ist zumindest f\xFCr alle nicht-textuellen Daten eine gute Wahl.", // ai 2026-06
@@ -2746,7 +2746,7 @@ return [
 "Code shown in input form before this field" => "Code, der im Eingabeformular vor diesem Feld angezeigt wird", // ai 2026-06
 
 // admin/se_inputform.php, row 492
-"Searchable in AA Item Manager" => "Durchsuchbar in der AA-Artikelverwaltung", // ai 2026-06
+"Searchable in AA Item Manager" => "In der AA-Artikel-Verwaltung durchsuchbar", // ai 2026-12
 
 // admin/se_inputform.php, row 492
 "The field is shown in Search box in Item Manager." => "Das Feld wird im Suchfeld der Artikelverwaltung angezeigt.", // ai 2026-06
@@ -3983,7 +3983,7 @@ return [
 // include/sliceadd.php, row 66
 // src/Central/Difference.php, row 106, 191
 // src/Optimize/CentralTokenColumn.php, row 67
-"Template" => "Vorlagen",
+"Template" => "Vorlage", // ai 2026-12
 
 // admin/slicedit.php, row 281
 "Show content of expired items" => "Inhalt abgelaufener Artikel anzeigen", // ai 2026-06
@@ -8141,7 +8141,7 @@ return [
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Ja - die Ansichten aller Rubriken, die diese Website verwendet, funktionieren nur innerhalb von Seiten und anderen Vorlagen ({view:...}, {view.php?...}); ihre eigenen Adressen (view.php?vid=..., jsview.php?vid=...) zeigen nichts und antworten mit 404. Pr\xFCfen Sie zuerst, dass keine Seite eine Ansicht \xFCber ihre Adresse l\xE4dt (AJAX, Lazy Loading, ein Include in einer .shtml-Seite) und dass kein RSS- oder anderer Feed eine Ansicht ist. Ein abgewiesener Aufruf wird in der Statuspr\xFCfung aufgef\xFChrt.", // ai 2026-11
 
 // include/slice.class.php, row 2093
-"Publish in the app store" => "Im App-Store ver\xF6ffentlichen", // ai 2026-10
+"Publish in the app store" => "Im App-Katalog ver\xF6ffentlichen", // ai 2026-12
 
 // include/slice.class.php, row 2093
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Jedes AA kann dann diese Website mit den Rubriken und Alerts installieren, die sie verwendet - deren Vorlagen, Felder und Ansichten, nie die Artikel. Konstantengruppen anderer Rubriken m\xFCssen ebenfalls zu einer ver\xF6ffentlichten Website geh\xF6ren.", // ai 2026-10

@@ -2478,7 +2478,7 @@ return [
 "Use HTML tags" => "Usar etiquetas HTML", // ai 2026-06
 
 // admin/se_fulltext.php, row 224
-"New comments disabled" => "Novos comentários desactivados", // ai 2026-06
+"New comments disabled" => "Novos comentários desativados", // ai 2026-12
 
 // admin/se_history.php, row 58
 "You do not have permissions to view history" => "Não tem permissão para ver o histórico", // ai 2026-06
@@ -2656,10 +2656,10 @@ return [
 "Defines how value is stored in database." => "Determina como o valor é guardado na base de dados.", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Mostrar opção 'HTML' / 'texto simples'", // ai 2026-06
+"Show 'HTML' / 'plain text' option" => "Mostrar a opção «HTML» / «texto simples»", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' por omissão", // ai 2026-06
+"'HTML' as default" => "«HTML» por omissão", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "A opção HTML significa que o campo é impresso tal como foi preenchido, usando o alias {field...........}. Texto simples significa que as quebras de linha são convertidas em &lt;br&gt; etc. O HTML é, pelo menos, uma boa opção para quaisquer dados não textuais.", // ai 2026-06
@@ -4255,7 +4255,7 @@ return [
 "Group Id" => "ID do grupo", // ai 2026-06
 
 // admin/um_gedit.php, row 323
-"Superadmin group" => "Grupo de superadministração", // ai 2026-06
+"Superadmin group" => "Grupo de superadministradores", // ai 2026-12
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
@@ -15970,7 +15970,7 @@ return [
 "A passkey answer from another address than the page (%1)" => "Uma resposta de chave de acesso de um endereço diferente do da página (%1)", // ai 2026-11
 
 // src/Optimize/CheckPasskeys.php, row 104
-"AA sees the page under another host or scheme than the browser - usually a reverse proxy missing from AA_TRUSTED_PROXIES, or a site reached by http." => "O AA vê a página com outro anfitrião ou esquema do que o navegador - normalmente um proxy inverso em falta em AA_TRUSTED_PROXIES, ou um sítio acedido por http.", // ai 2026-11
+"AA sees the page under another host or scheme than the browser - usually a reverse proxy missing from AA_TRUSTED_PROXIES, or a site reached by http." => "O AA vê a página num anfitrião ou esquema diferente dos do navegador - normalmente um proxy inverso em falta em AA_TRUSTED_PROXIES, ou um sítio acedido por http.", // ai 2026-12
 
 // src/Optimize/CheckPasskeys.php, row 105
 "Security key counter went back" => "O contador da chave de segurança recuou", // ai 2026-11

@@ -39,7 +39,7 @@ return [
 "Editor window - site code manager" => "編集ウィンドウ - サイトコード管理", // ai 2026-06
 
 // modules/site/index.php, row 174
-"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "このサイトは削除済みです：ページは 410 Gone を返します。再び表示するには、スーパー管理者がサイト設定で「抹消済」のチェックを外します。", // ai 2026-12
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "このサイトは削除済みです：ページは 410 Gone を返します。再び表示するには、スーパー管理者がサイト設定で「削除済み」のチェックを外します。", // ai 2026-12
 
 // modules/site/index.php, row 184
 "Add&nbsp;spot" => "スポットを追加", // ai 2026-06

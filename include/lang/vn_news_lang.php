@@ -2135,7 +2135,7 @@ return [
 
 // admin/se_csv_import2.php, row 520
 // admin/search_replace.php, row 205
-"Silent" => "Im lặng", // ai 2026-06
+"Silent" => "Chế độ im lặng", // ai 2026-12
 
 // admin/se_csv_import2.php, row 520
 "Do not perform any other operations like evaluate-computed-field, feed, send e-mail to Readers of Alerts..." => "Không thực hiện bất kỳ thao tác nào khác như tính toán trường, nạp, gửi e-mail cho người đọc Cảnh báo...", // ai 2026-06
@@ -2656,10 +2656,10 @@ return [
 "Defines how value is stored in database." => "Xác định cách lưu giá trị trong cơ sở dữ liệu.", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Hiển thị tùy chọn 'HTML' / 'văn bản thuần'", // ai 2026-06
+"Show 'HTML' / 'plain text' option" => "Hiển thị tùy chọn “HTML” / “văn bản thuần”", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' làm mặc định", // ai 2026-06
+"'HTML' as default" => "“HTML” làm mặc định", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "Tùy chọn HTML nghĩa là trường được in đúng như đã nhập bằng bí danh {field...........}. Văn bản thuần nghĩa là các dòng mới được chuyển thành &lt;br&gt; v.v. HTML ít nhất là lựa chọn tốt cho mọi dữ liệu phi văn bản.", // ai 2026-06
@@ -3725,7 +3725,7 @@ return [
 
 // admin/setup.php, row 98
 // admin/um_uedit.php, row 359
-"Superadmin account" => "Tài khoản superadmin", // ai 2026-06
+"Superadmin account" => "Tài khoản quản trị viên cấp cao", // ai 2026-12
 
 // admin/setup.php, row 103, 240
 // admin/slicewiz.php, row 85
@@ -4255,7 +4255,7 @@ return [
 "Group Id" => "ID nhóm", // ai 2026-06
 
 // admin/um_gedit.php, row 323
-"Superadmin group" => "Nhóm quản trị tối cao", // ai 2026-06
+"Superadmin group" => "Nhóm quản trị viên cấp cao", // ai 2026-12
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
@@ -4477,7 +4477,7 @@ return [
 "New user" => "Người dùng mới", // ai 2026-06
 
 // admin/um_uedit.php, row 361
-"May add slices and modules" => "Được thêm chuyên mục và mô-đun", // ai 2026-12
+"May add slices and modules" => "Được phép thêm chuyên mục và mô-đun", // ai 2026-12
 
 // admin/um_uedit.php, row 361
 "New ones are copied from a slice marked as a template or from a module the user administers, or installed as an app - from such modules or from the app store. The user becomes the administrator of the new modules." => "Chuyên mục và mô-đun mới được sao chép từ một chuyên mục được đánh dấu là mẫu hoặc từ một mô-đun mà người dùng quản trị, hoặc được cài đặt dưới dạng ứng dụng - từ các mô-đun như vậy hoặc từ kho ứng dụng. Người dùng trở thành quản trị viên của các mô-đun mới.", // ai 2026-12

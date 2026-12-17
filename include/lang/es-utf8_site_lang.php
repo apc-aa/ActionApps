@@ -49,7 +49,7 @@ return [
 "Editor window - site code manager" => "Edición - Administrador de sitios",
 
 // modules/site/index.php, row 174
-"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Este sitio está eliminado: sus páginas responden 410 Gone. Para mostrarlas de nuevo, un superadministrador desmarca «Borrar» en la configuración del sitio.", // ai 2026-12
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Este sitio está borrado: sus páginas responden 410 Gone. Para mostrarlas de nuevo, un superadministrador desmarca «Borrado» en la configuración del sitio.", // ai 2026-12
 
 // modules/site/index.php, row 184
 "Add&nbsp;spot" => "Nuevo&nbsp;nodo",

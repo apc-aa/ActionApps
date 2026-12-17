@@ -36,7 +36,6 @@ return [
 // "Use following SSI command to include links to the page: " => "Utilice el siguiente SSI para incluir enlaces a la página:",
 // "New Owner" => "Nuevo propietario",
 // "New Owner's E-mail" => "Correo-e de nuevo propietario",
-// "Deleted" => "Borrado",
 // "Can't get link data" => "No es posible obtener datos de enlaces",
 // "No permission to change state of the link" => "No tiene permisos para cambiar el estado de los enlaces",
 // "Base category not found" => "La categoria base no se encuentra",

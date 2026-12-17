@@ -2849,7 +2849,7 @@ return [
 "Export enable" => "Zas\xEDl\xE1n\xED povoleno",
 
 // admin/se_import.php, row 181
-"Enable export to any slice" => "Povol exportovat zpr\xE1vy do v\x9Aech web\xEDk\xF9",
+"Enable export to any slice" => "Povolit export do v\x9Aech web\xEDk\xF9", // ai 2026-12
 
 // admin/se_import.php, row 183
 "Currently exported to" => "Nyn\xED exportov\xE1n do",
@@ -2968,10 +2968,10 @@ return [
 "Defines how value is stored in database." => "Ur\xE8uje zp\xF9sob ulo\x9Een\xED hodnoty v datab\xE1zi",
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Zobrazit volbu 'HTML' / 'prost\xFD text'",
+"Show 'HTML' / 'plain text' option" => "Zobrazit volbu \x84HTML\x93 / \x84prost\xFD text\x93", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' implicitn\xEC",
+"'HTML' as default" => "\x84HTML\x93 implicitn\xEC", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "Volba HTML znamen\xE1, \x9Ee pol\xED\xE8ko se vyp\xED\x9Ae p\xF8esn\xEC tak, jak je vypln\xECno, pomoc\xED aliasu {field...........}. Prost\xFD text znamen\xE1, \x9Ee nov\xE9 \xF8\xE1dky se p\xF8evedou na &lt;br&gt; atd. HTML je vhodn\xE1 volba p\xF8inejmen\x9A\xEDm pro jak\xE1koli netextov\xE1 data.",
@@ -2986,7 +2986,7 @@ return [
 "Code shown in input form before this field" => "HTML k\xF3d, kter\xFD se zobraz\xED ve vstupn\xEDm formul\xE1\xF8i p\xF8ed t\xEDmto polem",
 
 // admin/se_inputform.php, row 492
-"Searchable in AA Item Manager" => "Prohled\xE1vateln\xE9 ve Spr\xE1vci \xE8l\xE1nk\xF9 AA",
+"Searchable in AA Item Manager" => "Prohled\xE1vateln\xE9 ve Spr\xE1v\xEC zpr\xE1v AA", // ai 2026-12
 
 // admin/se_inputform.php, row 492
 "The field is shown in Search box in Item Manager." => "Pol\xED\xE8ko se zobraz\xED ve vyhled\xE1vac\xEDm poli Spr\xE1vce \xE8l\xE1nk\xF9.",
@@ -4226,10 +4226,10 @@ return [
 "Template" => "\x8Aablona",
 
 // admin/slicedit.php, row 281
-"Show content of expired items" => "Zobrazovat obsah expirovan\xFDch \xE8l\xE1nk\xF9",
+"Show content of expired items" => "Zobrazovat obsah vypr\x9Aen\xFDch \xE8l\xE1nk\xF9", // ai 2026-12
 
 // admin/slicedit.php, row 282
-"Show content of pending items" => "Zobrazovat obsah p\xF8ipravovan\xFDch \xE8l\xE1nk\xF9",
+"Show content of pending items" => "Zobrazovat obsah p\xF8ipraven\xFDch \xE8l\xE1nk\xF9", // ai 2026-12
 
 // admin/slicedit.php, row 283
 // include/slicedit.php, row 199
@@ -4567,7 +4567,7 @@ return [
 "Group Id" => "ID skupiny",
 
 // admin/um_gedit.php, row 323
-"Superadmin group" => "Administrativn\xED skupina",
+"Superadmin group" => "Skupina superadmin\xF9", // ai 2026-12
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
@@ -18285,7 +18285,7 @@ return [
 "A noitem text in a link to a view (set[...]=noitem-...) is shown as text, HTML and _#ALIASES included. Put the text into the \"No item found\" message of the view, or show the view from a template with {view.php?...}, where noitem works as before. Switching this protection off lets only a noitem with an {expression} run as before." => "Text noitem v odkazu na pohled (set[...]=noitem-...) se zobraz\xED jako text, v\xE8etn\xEC HTML a _#ALIASES. Vlo\x9Ete text do hl\xE1\x9Aky \x84\x8E\xE1dn\xE1 zpr\xE1va\x93 pohledu, nebo pohled zobrazte ze \x9Aablony p\xF8es {view.php?...}, kde noitem funguje jako d\xF8\xEDv. Po vypnut\xED t\xE9to ochrany pob\xEC\x9E\xED jako d\xF8\xEDv jen noitem s {expression}.", // ai 2026-10
 
 // src/Security/Protection.php, row 57
-"After 20 failed logins from one address in 12 hours, or 5 with one user name, the next login waits half a minute to a minute, twice as long after each further failure, at most an hour. A script that keeps logging in with an old password waits too: find its address in the Log (event LOGIN) and give it the current password. If every visitor seems to come from one address, AA runs behind a proxy missing in AA_TRUSTED_PROXIES - State Check names it; add it in config.php rather than switching this protection off." => "Po 20 ne\xFAsp\xEC\x9An\xFDch p\xF8ihl\xE1\x9Aen\xEDch z jedn\xE9 adresy b\xEChem 12 hodin, nebo po 5 s jedn\xEDm p\xF8ihla\x9Aovac\xEDm jm\xE9nem, \xE8ek\xE1 dal\x9A\xED p\xF8ihl\xE1\x9Aen\xED p\xF9l minuty a\x9E minutu, po ka\x9Ed\xE9m dal\x9A\xEDm ne\xFAsp\xECchu dvakr\xE1t d\xE9le, nejv\xFD\x9Ae hodinu. \xC8ek\xE1 i skript, kter\xFD se st\xE1le p\xF8ihla\x9Auje star\xFDm heslem: najd\xECte jeho adresu v Logu (ud\xE1lost LOGIN) a dejte mu aktu\xE1ln\xED heslo. Pokud se zd\xE1, \x9Ee v\x9Aichni n\xE1v\x9At\xECvn\xEDci p\xF8ich\xE1zej\xED z jedn\xE9 adresy, b\xEC\x9E\xED AA za proxy, kter\xE1 chyb\xED v AA_TRUSTED_PROXIES \x96 Kontrola stavu ji uvede; rad\xECji ji p\xF8idejte do config.php, ne\x9E abyste tuto ochranu vyp\xEDnali.", // ai 2026-10
+"After 20 failed logins from one address in 12 hours, or 5 with one user name, the next login waits half a minute to a minute, twice as long after each further failure, at most an hour. A script that keeps logging in with an old password waits too: find its address in the Log (event LOGIN) and give it the current password. If every visitor seems to come from one address, AA runs behind a proxy missing in AA_TRUSTED_PROXIES - State Check names it; add it in config.php rather than switching this protection off." => "Po 20 ne\xFAsp\xEC\x9An\xFDch p\xF8ihl\xE1\x9Aen\xEDch z jedn\xE9 adresy b\xEChem 12 hodin, nebo po 5 s jedn\xEDm p\xF8ihla\x9Aovac\xEDm jm\xE9nem, \xE8ek\xE1 dal\x9A\xED p\xF8ihl\xE1\x9Aen\xED p\xF9l minuty a\x9E minutu, po ka\x9Ed\xE9m dal\x9A\xEDm ne\xFAsp\xECchu dvakr\xE1t d\xE9le, nejv\xFD\x9Ae hodinu. \xC8ek\xE1 i skript, kter\xFD se st\xE1le p\xF8ihla\x9Auje star\xFDm heslem: najd\xECte jeho adresu v Logu (ud\xE1lost LOGIN) a dejte mu aktu\xE1ln\xED heslo. Pokud se zd\xE1, \x9Ee v\x9Aichni n\xE1v\x9At\xECvn\xEDci p\xF8ich\xE1zej\xED z jedn\xE9 adresy, b\xEC\x9E\xED AA za proxy, kter\xE1 chyb\xED v AA_TRUSTED_PROXIES \x96 \x84Kontrola stavu\x93 ji uvede; rad\xECji ji p\xF8idejte do config.php, ne\x9E abyste tuto ochranu vyp\xEDnali.", // ai 2026-12
 
 // src/Security/Protection.php, row 65
 "Unsigned expression refused" => "Nepodepsan\xFD v\xFDraz odm\xEDtnut", // ai 2026-10

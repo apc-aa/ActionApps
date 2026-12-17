@@ -2653,10 +2653,10 @@ return [
 "Defines how value is stored in database." => "Meghat\xE1rozza, hogyan t\xE1rol\xF3dik az \xE9rt\xE9k az adatb\xE1zisban.", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "A 'HTML' / 'egyszer\xFB sz\xF6veg' v\xE1laszt\xF3 megjelen\xEDt\xE9se", // ai 2026-06
+"Show 'HTML' / 'plain text' option" => "A ,,HTML\" / ,,egyszer\xFB sz\xF6veg\" v\xE1laszt\xF3 megjelen\xEDt\xE9se", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' alap\xE9rtelmez\xE9sk\xE9nt", // ai 2026-06
+"'HTML' as default" => ",,HTML\" alap\xE9rtelmez\xE9sk\xE9nt", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "A HTML be\xE1ll\xEDt\xE1s azt jelenti, hogy a mez\xF5 a {field...........} aliasszal \xFAgy jelenik meg, ahogy kit\xF6lt\xF6tt\xE9k. Egyszer\xFB sz\xF6veg eset\xE9n a sort\xF6r\xE9sek &lt;br&gt;-r\xE9 alakulnak stb. A HTML legal\xE1bbis minden nem sz\xF6veges adathoz j\xF3 v\xE1laszt\xE1s.", // ai 2026-06
@@ -2671,7 +2671,7 @@ return [
 "Code shown in input form before this field" => "A beviteli \xFBrlapon a mez\xF5 el\xF5tt megjelen\xF5 k\xF3d", // ai 2026-06
 
 // admin/se_inputform.php, row 492
-"Searchable in AA Item Manager" => "Kereshet\xF5 az AA cikk-kezel\xF5ben", // ai 2026-06
+"Searchable in AA Item Manager" => "Kereshet\xF5 az AA Cikk-kezel\xF5ben", // ai 2026-12
 
 // admin/se_inputform.php, row 492
 "The field is shown in Search box in Item Manager." => "A mez\xF5 megjelenik a cikk-kezel\xF5 keres\xF5doboz\xE1ban.", // ai 2026-06
@@ -3354,7 +3354,7 @@ return [
 "Leave empty to use the rules alone. When filled, the field is shown only if the result is not empty and not 0. Evaluated when the form is opened and when the item is saved." => "Hagyja \xFCresen, ha csak a szab\xE1lyokat k\xEDv\xE1nja haszn\xE1lni. Kit\xF6ltve a mez\xF5 csak akkor jelenik meg, ha az eredm\xE9ny nem \xFCres \xE9s nem 0. Ki\xE9rt\xE9kel\xE9se az \xFBrlap megnyit\xE1sakor \xE9s a cikk ment\xE9sekor t\xF6rt\xE9nik.", // ai 2026-11
 
 // admin/se_showif.php, row 174
-"Clear the field when a rule hides it" => "Mez\xF5 t\xF6rl\xE9se, ha egy szab\xE1ly elrejti", // ai 2026-11
+"Clear the field when a rule hides it" => "Mez\xF5 ki\xFCr\xEDt\xE9se, ha egy szab\xE1ly elrejti", // ai 2026-12
 
 // admin/se_showif.php, row 174
 "Unchecked: an edited item keeps its value, a new item gets the field's default. A field hidden by the expression is never changed." => "Bejel\xF6l\xE9s n\xE9lk\xFCl: a szerkesztett cikk megtartja az \xE9rt\xE9k\xE9t, az \xFAj cikk a mez\xF5 alap\xE9rt\xE9k\xE9t kapja. A kifejez\xE9s \xE1ltal elrejtett mez\xF5 soha nem v\xE1ltozik.", // ai 2026-11

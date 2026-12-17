@@ -2656,10 +2656,10 @@ return [
 "Defines how value is stored in database." => "Określa sposób przechowywania wartości w bazie danych.", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Pokaż opcję 'HTML' / 'zwykły tekst'", // ai 2026-06
+"Show 'HTML' / 'plain text' option" => "Pokaż opcję „HTML” / „zwykły tekst”", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' domyślnie", // ai 2026-06
+"'HTML' as default" => "Domyślnie „HTML”", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "Opcja HTML oznacza, że pole jest wypisywane dokładnie tak, jak zostało wypełnione, za pomocą aliasu {field...........}. Zwykły tekst oznacza, że znaki nowej linii są zamieniane na &lt;br&gt; itd. HTML jest dobrą opcją przynajmniej dla wszelkich danych nietekstowych.", // ai 2026-06

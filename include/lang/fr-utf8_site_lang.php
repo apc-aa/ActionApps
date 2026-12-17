@@ -39,7 +39,7 @@ return [
 "Editor window - site code manager" => "Fenêtre Éditeur - Gestionnaire de code du site", // ai 2026-06
 
 // modules/site/index.php, row 174
-"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Ce site est supprimé : ses pages répondent 410 Gone. Pour les afficher à nouveau, un superadministrateur décoche «Supprimée» dans les paramètres du site.", // ai 2026-12
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Ce site est supprimé : ses pages répondent 410 Gone. Pour les afficher à nouveau, un superadministrateur décoche «Supprimé» dans les paramètres du site.", // ai 2026-12
 
 // modules/site/index.php, row 184
 "Add&nbsp;spot" => "Ajouter&nbsp;un&nbsp;spot", // ai 2026-06

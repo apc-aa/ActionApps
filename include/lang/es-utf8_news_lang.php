@@ -2798,7 +2798,7 @@ return [
 "The template for discussion you can set on \"Design\" -> \"View\" page" => "La plantilla para discusión puede ser seleccionada en la página \"Diseño\" -> \"Vista\"",
 
 // admin/se_fulltext.php, row 223
-"Use HTML tags" => "Usar tags HTML",
+"Use HTML tags" => "Usar etiquetas HTML", // ai 2026-12
 
 // admin/se_fulltext.php, row 224
 "New comments disabled" => "Nuevos comentarios desactivados",
@@ -2860,7 +2860,7 @@ return [
 "Export enable" => "Habilitar exportación",
 
 // admin/se_import.php, row 181
-"Enable export to any slice" => "Habilitar exportación a cualquier canal",
+"Enable export to any slice" => "Permitir exportar a cualquier canal", // ai 2026-12
 
 // admin/se_import.php, row 183
 "Currently exported to" => "Actualmente exportando a",
@@ -2979,10 +2979,10 @@ return [
 "Defines how value is stored in database." => "Determina cómo se almacena el campo en la base de datos.",
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Mostrar 'HTML' / 'texto plano'",
+"Show 'HTML' / 'plain text' option" => "Mostrar la opción «HTML» / «texto plano»", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "por defecto 'HTML'",
+"'HTML' as default" => "«HTML» por defecto", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "La opción HTML significa que el campo se imprime tal como se rellenó usando el alias {field...........}. Texto plano significa que los saltos de línea se convierten en &lt;br&gt; etc. HTML es una buena opción para cualquier dato no textual, como mínimo.",
@@ -4237,7 +4237,7 @@ return [
 "Template" => "Plantilla",
 
 // admin/slicedit.php, row 281
-"Show content of expired items" => "Mostrar contenido de ítems expirados",
+"Show content of expired items" => "Mostrar contenido de ítems caducados", // ai 2026-12
 
 // admin/slicedit.php, row 282
 "Show content of pending items" => "Mostrar contenido de ítems pendientes",
@@ -4578,7 +4578,7 @@ return [
 "Group Id" => "Id grupo",
 
 // admin/um_gedit.php, row 323
-"Superadmin group" => "Grupo super-administración",
+"Superadmin group" => "Grupo de superadministradores", // ai 2026-12
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
@@ -7977,7 +7977,7 @@ return [
 "× Cancel" => "× Cancelar",
 
 // include/modutils.php, row 133
-"Deleted" => "Borrar",
+"Deleted" => "Borrado", // ai 2026-12
 
 // include/modutils.php, row 149
 "by" => "por",

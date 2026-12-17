@@ -46,7 +46,7 @@ return [
 "Editor window - site code manager" => "Edici\xF3n - Administrador de sitios",
 
 // modules/site/index.php, row 174
-"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Este sitio est\xE1 eliminado: sus p\xE1ginas responden 410 Gone. Para mostrarlas de nuevo, un superadministrador desmarca \xABBorrar\xBB en la configuraci\xF3n del sitio.", // ai 2026-12
+"This site is deleted: its pages answer 410 Gone. To show them again, a superadmin unchecks Deleted in the site settings." => "Este sitio est\xE1 borrado: sus p\xE1ginas responden 410 Gone. Para mostrarlas de nuevo, un superadministrador desmarca \xABBorrado\xBB en la configuraci\xF3n del sitio.", // ai 2026-12
 
 // modules/site/index.php, row 184
 "Add&nbsp;spot" => "Nuevo&nbsp;nodo",

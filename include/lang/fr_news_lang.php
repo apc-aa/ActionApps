@@ -1960,7 +1960,7 @@ return [
 
 // admin/se_compact.php, row 228
 // include/constants.php, row 693, 846, 957, 1013, 1048
-"Use different HTML code for even rows" => "Utiliser diff\xE9rents codes HTML pour les colonnes paires", // ai 2026-10
+"Use different HTML code for even rows" => "Utiliser un code HTML diff\xE9rent pour les lignes paires", // ai 2026-12
 
 // admin/se_compact.php, row 230
 "You can define different code for odd and even rows\n"
@@ -2669,7 +2669,7 @@ return [
 "The template for discussion you can set on \"Design\" -> \"View\" page" => "Vous pouvez d\xE9finir le mod\xE8le de discussion sur la page \xAB Design \xBB -> \xAB Vue \xBB", // ai 2026-06
 
 // admin/se_fulltext.php, row 223
-"Use HTML tags" => "Utiliser les labels HTML",
+"Use HTML tags" => "Utiliser les balises HTML", // ai 2026-12
 
 // admin/se_fulltext.php, row 224
 "New comments disabled" => "Nouveaux commentaires d\xE9sactiv\xE9s", // ai 2026-06
@@ -2731,7 +2731,7 @@ return [
 "Export enable" => "Exportation permise",
 
 // admin/se_import.php, row 181
-"Enable export to any slice" => "Exportation permise vers n'importe quelle sections",
+"Enable export to any slice" => "Autoriser l'exportation vers n'importe quelle section", // ai 2026-12
 
 // admin/se_import.php, row 183
 "Currently exported to" => "Actuellement export\xE9 vers", // ai 2026-06
@@ -2850,7 +2850,7 @@ return [
 "Defines how value is stored in database." => "D\xE9finir comment les valeurs sont sauv\xE9es dans la base de donn\xE9es", // ai 2026-10
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Montrer le 'HTML' / option 'texte'",
+"Show 'HTML' / 'plain text' option" => "Afficher l'option \xABHTML\xBB / \xABtexte brut\xBB", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "'HTML' as default" => "HTML par d\xE9faut", // ai 2026-10
@@ -2868,7 +2868,7 @@ return [
 "Code shown in input form before this field" => "Code montr\xE9 dans le formulaire d'entr\xE9e devant ce champs", // ai 2026-10
 
 // admin/se_inputform.php, row 492
-"Searchable in AA Item Manager" => "Recherchable dans le Gestionnaire d'item AA", // ai 2026-06
+"Searchable in AA Item Manager" => "Disponible dans la recherche du Gestionnaire d'Item AA", // ai 2026-12
 
 // admin/se_inputform.php, row 492
 "The field is shown in Search box in Item Manager." => "Le champ est affich\xE9 dans la bo\xEEte de recherche du Gestionnaire d'item.", // ai 2026-06
@@ -3919,7 +3919,7 @@ return [
 
 // admin/setup.php, row 98
 // admin/um_uedit.php, row 359
-"Superadmin account" => "compte super-administrateur",
+"Superadmin account" => "Compte super-administrateur", // ai 2026-12
 
 // admin/setup.php, row 103, 240
 // admin/slicewiz.php, row 85
@@ -4321,7 +4321,7 @@ return [
 "Import slice definition" => "Importer la d\xE9finition de la section", // ai 2026-10
 
 // admin/sliceimp.php, row 477
-"Import slice items" => "Importer les items de la sections",
+"Import slice items" => "Importer les items de la section", // ai 2026-12
 
 // admin/sliceimp.php, row 478
 "Import into this slice - whatever file says" => "Importez dans cette section - quoi que dise le fichier",
@@ -7849,7 +7849,7 @@ return [
 "\xC3\x97 Cancel" => "\xD7 Annuler", // ai 2026-06
 
 // include/modutils.php, row 133
-"Deleted" => "Supprim\xE9e", // ai 2026-10
+"Deleted" => "Supprim\xE9", // ai 2026-12
 
 // include/modutils.php, row 149
 "by" => "par", // ai 2026-06
@@ -16163,7 +16163,7 @@ return [
 "A passkey answer from another address than the page (%1)" => "Une r\xE9ponse de cl\xE9 d'acc\xE8s depuis une autre adresse que celle de la page (%1)", // ai 2026-11
 
 // src/Optimize/CheckPasskeys.php, row 104
-"AA sees the page under another host or scheme than the browser - usually a reverse proxy missing from AA_TRUSTED_PROXIES, or a site reached by http." => "AA voit la page sous un autre h\xF4te ou sch\xE9ma que le navigateur - en g\xE9n\xE9ral un proxy inverse absent de AA_TRUSTED_PROXIES, ou un site ouvert en http.", // ai 2026-11
+"AA sees the page under another host or scheme than the browser - usually a reverse proxy missing from AA_TRUSTED_PROXIES, or a site reached by http." => "AA voit la page sous un autre h\xF4te ou sch\xE9ma que le navigateur - en g\xE9n\xE9ral un proxy inverse absent d'AA_TRUSTED_PROXIES, ou un site ouvert en http.", // ai 2026-12
 
 // src/Optimize/CheckPasskeys.php, row 105
 "Security key counter went back" => "Le compteur de la cl\xE9 de s\xE9curit\xE9 a recul\xE9", // ai 2026-11
@@ -17511,7 +17511,7 @@ return [
 "img.php does not answer the server itself" => "img.php ne r\xE9pond pas au serveur lui-m\xEAme", // ai 2026-10
 
 // src/Optimize/MissCacheRouting.php, row 130
-"Images which are not in the cache yet cannot be generated. No answer: check that the server resolves and reaches the host of AA_INSTAL_URL. A redirect: set AA_INSTAL_URL to the address it redirects to (https, www) - the generator does not follow redirects." => "Les images qui ne sont pas encore dans le cache ne peuvent pas \xEAtre g\xE9n\xE9r\xE9es. Pas de r\xE9ponse : v\xE9rifiez que le serveur r\xE9sout et atteint l'h\xF4te de AA_INSTAL_URL. Une redirection : r\xE9glez AA_INSTAL_URL sur l'adresse vers laquelle elle redirige (https, www) - le g\xE9n\xE9rateur ne suit pas les redirections.", // ai 2026-10
+"Images which are not in the cache yet cannot be generated. No answer: check that the server resolves and reaches the host of AA_INSTAL_URL. A redirect: set AA_INSTAL_URL to the address it redirects to (https, www) - the generator does not follow redirects." => "Les images qui ne sont pas encore dans le cache ne peuvent pas \xEAtre g\xE9n\xE9r\xE9es. Pas de r\xE9ponse : v\xE9rifiez que le serveur r\xE9sout et atteint l'h\xF4te d'AA_INSTAL_URL. Une redirection : r\xE9glez AA_INSTAL_URL sur l'adresse vers laquelle elle redirige (https, www) - le g\xE9n\xE9rateur ne suit pas les redirections.", // ai 2026-12
 
 // src/Optimize/MultivalueDuplicates.php, row 35
 "Multivalue Duplicates" => "Doublons multivaleurs", // ai 2026-06
@@ -18170,7 +18170,7 @@ return [
 "A noitem text in a link to a view (set[...]=noitem-...) is shown as text, HTML and _#ALIASES included. Put the text into the \"No item found\" message of the view, or show the view from a template with {view.php?...}, where noitem works as before. Switching this protection off lets only a noitem with an {expression} run as before." => "Un texte noitem dans un lien vers une vue (set[...]=noitem-...) s'affiche comme texte, HTML et _#ALIASES compris. Placez le texte dans le message \xAB Pas d'item trouv\xE9 \xBB de la vue, ou affichez la vue depuis un mod\xE8le avec {view.php?...}, o\xF9 noitem fonctionne comme avant. D\xE9sactiver cette protection permet uniquement \xE0 un noitem contenant une {expression} de s'ex\xE9cuter comme avant.", // ai 2026-11
 
 // src/Security/Protection.php, row 57
-"After 20 failed logins from one address in 12 hours, or 5 with one user name, the next login waits half a minute to a minute, twice as long after each further failure, at most an hour. A script that keeps logging in with an old password waits too: find its address in the Log (event LOGIN) and give it the current password. If every visitor seems to come from one address, AA runs behind a proxy missing in AA_TRUSTED_PROXIES - State Check names it; add it in config.php rather than switching this protection off." => "Apr\xE8s 20 connexions \xE9chou\xE9es depuis une m\xEAme adresse en 12 heures, ou 5 avec un m\xEAme identifiant, la connexion suivante attend d'une demi-minute \xE0 une minute, deux fois plus apr\xE8s chaque nouvel \xE9chec, au plus une heure. Un script qui continue de se connecter avec un ancien mot de passe attend aussi : trouvez son adresse dans le \xAB Journal \xBB (\xE9v\xE9nement LOGIN) et donnez-lui le mot de passe actuel. Si tous les visiteurs semblent venir d'une seule adresse, AA fonctionne derri\xE8re un proxy absent de AA_TRUSTED_PROXIES - la \xAB V\xE9rification de l'\xE9tat \xBB l'indique ; ajoutez-le dans config.php plut\xF4t que de d\xE9sactiver cette protection.", // ai 2026-10
+"After 20 failed logins from one address in 12 hours, or 5 with one user name, the next login waits half a minute to a minute, twice as long after each further failure, at most an hour. A script that keeps logging in with an old password waits too: find its address in the Log (event LOGIN) and give it the current password. If every visitor seems to come from one address, AA runs behind a proxy missing in AA_TRUSTED_PROXIES - State Check names it; add it in config.php rather than switching this protection off." => "Apr\xE8s 20 connexions \xE9chou\xE9es depuis une m\xEAme adresse en 12 heures, ou 5 avec un m\xEAme identifiant, la connexion suivante attend d'une demi-minute \xE0 une minute, deux fois plus apr\xE8s chaque nouvel \xE9chec, au plus une heure. Un script qui continue de se connecter avec un ancien mot de passe attend aussi : trouvez son adresse dans le \xAB Journal \xBB (\xE9v\xE9nement LOGIN) et donnez-lui le mot de passe actuel. Si tous les visiteurs semblent venir d'une seule adresse, AA fonctionne derri\xE8re un proxy absent d'AA_TRUSTED_PROXIES - la \xAB V\xE9rification de l'\xE9tat \xBB l'indique ; ajoutez-le dans config.php plut\xF4t que de d\xE9sactiver cette protection.", // ai 2026-12
 
 // src/Security/Protection.php, row 65
 "Unsigned expression refused" => "Expression non sign\xE9e refus\xE9e", // ai 2026-10

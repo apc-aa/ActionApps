@@ -2850,7 +2850,7 @@ return [
 "Export enable" => "Zasílání povoleno",
 
 // admin/se_import.php, row 181
-"Enable export to any slice" => "Povol exportovat zprávy do všech webíků",
+"Enable export to any slice" => "Povolit export do všech webíků", // ai 2026-12
 
 // admin/se_import.php, row 183
 "Currently exported to" => "Nyní exportován do",
@@ -2969,10 +2969,10 @@ return [
 "Defines how value is stored in database." => "Určuje způsob uložení hodnoty v databázi",
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Zobrazit volbu 'HTML' / 'prostý text'",
+"Show 'HTML' / 'plain text' option" => "Zobrazit volbu „HTML“ / „prostý text“", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' implicitně",
+"'HTML' as default" => "„HTML“ implicitně", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "Volba HTML znamená, že políčko se vypíše přesně tak, jak je vyplněno, pomocí aliasu {field...........}. Prostý text znamená, že nové řádky se převedou na &lt;br&gt; atd. HTML je vhodná volba přinejmenším pro jakákoli netextová data.",
@@ -2987,7 +2987,7 @@ return [
 "Code shown in input form before this field" => "HTML kód, který se zobrazí ve vstupním formuláři před tímto polem",
 
 // admin/se_inputform.php, row 492
-"Searchable in AA Item Manager" => "Prohledávatelné ve Správci článků AA",
+"Searchable in AA Item Manager" => "Prohledávatelné ve Správě zpráv AA", // ai 2026-12
 
 // admin/se_inputform.php, row 492
 "The field is shown in Search box in Item Manager." => "Políčko se zobrazí ve vyhledávacím poli Správce článků.",
@@ -4227,10 +4227,10 @@ return [
 "Template" => "Šablona",
 
 // admin/slicedit.php, row 281
-"Show content of expired items" => "Zobrazovat obsah expirovaných článků",
+"Show content of expired items" => "Zobrazovat obsah vypršených článků", // ai 2026-12
 
 // admin/slicedit.php, row 282
-"Show content of pending items" => "Zobrazovat obsah připravovaných článků",
+"Show content of pending items" => "Zobrazovat obsah připravených článků", // ai 2026-12
 
 // admin/slicedit.php, row 283
 // include/slicedit.php, row 199
@@ -4568,7 +4568,7 @@ return [
 "Group Id" => "ID skupiny",
 
 // admin/um_gedit.php, row 323
-"Superadmin group" => "Administrativní skupina",
+"Superadmin group" => "Skupina superadminů", // ai 2026-12
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
@@ -18286,7 +18286,7 @@ return [
 "A noitem text in a link to a view (set[...]=noitem-...) is shown as text, HTML and _#ALIASES included. Put the text into the \"No item found\" message of the view, or show the view from a template with {view.php?...}, where noitem works as before. Switching this protection off lets only a noitem with an {expression} run as before." => "Text noitem v odkazu na pohled (set[...]=noitem-...) se zobrazí jako text, včetně HTML a _#ALIASES. Vložte text do hlášky „Žádná zpráva“ pohledu, nebo pohled zobrazte ze šablony přes {view.php?...}, kde noitem funguje jako dřív. Po vypnutí této ochrany poběží jako dřív jen noitem s {expression}.", // ai 2026-10
 
 // src/Security/Protection.php, row 57
-"After 20 failed logins from one address in 12 hours, or 5 with one user name, the next login waits half a minute to a minute, twice as long after each further failure, at most an hour. A script that keeps logging in with an old password waits too: find its address in the Log (event LOGIN) and give it the current password. If every visitor seems to come from one address, AA runs behind a proxy missing in AA_TRUSTED_PROXIES - State Check names it; add it in config.php rather than switching this protection off." => "Po 20 neúspěšných přihlášeních z jedné adresy během 12 hodin, nebo po 5 s jedním přihlašovacím jménem, čeká další přihlášení půl minuty až minutu, po každém dalším neúspěchu dvakrát déle, nejvýše hodinu. Čeká i skript, který se stále přihlašuje starým heslem: najděte jeho adresu v Logu (událost LOGIN) a dejte mu aktuální heslo. Pokud se zdá, že všichni návštěvníci přicházejí z jedné adresy, běží AA za proxy, která chybí v AA_TRUSTED_PROXIES – Kontrola stavu ji uvede; raději ji přidejte do config.php, než abyste tuto ochranu vypínali.", // ai 2026-10
+"After 20 failed logins from one address in 12 hours, or 5 with one user name, the next login waits half a minute to a minute, twice as long after each further failure, at most an hour. A script that keeps logging in with an old password waits too: find its address in the Log (event LOGIN) and give it the current password. If every visitor seems to come from one address, AA runs behind a proxy missing in AA_TRUSTED_PROXIES - State Check names it; add it in config.php rather than switching this protection off." => "Po 20 neúspěšných přihlášeních z jedné adresy během 12 hodin, nebo po 5 s jedním přihlašovacím jménem, čeká další přihlášení půl minuty až minutu, po každém dalším neúspěchu dvakrát déle, nejvýše hodinu. Čeká i skript, který se stále přihlašuje starým heslem: najděte jeho adresu v Logu (událost LOGIN) a dejte mu aktuální heslo. Pokud se zdá, že všichni návštěvníci přicházejí z jedné adresy, běží AA za proxy, která chybí v AA_TRUSTED_PROXIES – „Kontrola stavu“ ji uvede; raději ji přidejte do config.php, než abyste tuto ochranu vypínali.", // ai 2026-12
 
 // src/Security/Protection.php, row 65
 "Unsigned expression refused" => "Nepodepsaný výraz odmítnut", // ai 2026-10

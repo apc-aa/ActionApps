@@ -2656,10 +2656,10 @@ return [
 "Defines how value is stored in database." => "Определя как стойността се съхранява в базата данни.", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Показване на опция 'HTML' / 'обикновен текст'", // ai 2026-06
+"Show 'HTML' / 'plain text' option" => "Показване на опция „HTML“ / „обикновен текст“", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' по подразбиране", // ai 2026-06
+"'HTML' as default" => "„HTML“ по подразбиране", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "Опцията HTML означава, че полето се извежда точно както е попълнено, чрез алиаса {field...........}. Обикновен текст означава, че новите редове се преобразуват в &lt;br&gt; и т.н. HTML е добра опция поне за всякакви нетекстови данни.", // ai 2026-06
@@ -2674,7 +2674,7 @@ return [
 "Code shown in input form before this field" => "Код, показван във формуляра за въвеждане преди това поле", // ai 2026-06
 
 // admin/se_inputform.php, row 492
-"Searchable in AA Item Manager" => "Търсимо в Мениджъра на статии на AA", // ai 2026-06
+"Searchable in AA Item Manager" => "Може да се търси в Мениджъра на статии на AA", // ai 2026-12
 
 // admin/se_inputform.php, row 492
 "The field is shown in Search box in Item Manager." => "Полето се показва в полето за търсене в Мениджъра на статии.", // ai 2026-06
@@ -8392,7 +8392,7 @@ return [
 "Search the content of text and replaces it with another text using regular expressions. The aliases are unaliased in resulting string.<br>Example:<br> - Search: ^.*x=([0-9]*)\$<br> - Replace: {item:\$1:_#SEO_URL_}<br> - Unalias: Yes<br>Result: replaces all old-form links in the URL field from the new ones <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)" => "Търси в съдържанието на текста и го заменя с друг текст чрез регулярни изрази. В резултатния низ алиасите се заместват (unalias).<br>Пример:<br> - Търсене: ^.*x=([0-9]*)\$<br> - Замяна: {item:\$1:_#SEO_URL_}<br> - Unalias: Да<br>Резултат: заменя всички препратки в стар формат в полето URL с нови <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)", // ai 2026-06
 
 // include/transformation.class.php, row 944
-"Unalias" => "Премахни псевдоними", // ai 2026-06
+"Unalias" => "Разгъни алиасите", // ai 2026-12
 
 // include/transformation.class.php, row 944
 "perform unaliasing on result strings" => "извършва заместване на алиасите (unalias) в резултатните низове", // ai 2026-06

@@ -2656,10 +2656,10 @@ return [
 "Defines how value is stored in database." => "Визначає, як значення зберігається в базі даних.", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Показувати опцію 'HTML' / 'звичайний текст'", // ai 2026-06
+"Show 'HTML' / 'plain text' option" => "Показувати опцію «HTML» / «звичайний текст»", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' за замовчуванням", // ai 2026-06
+"'HTML' as default" => "«HTML» за замовчуванням", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "Опція HTML означає, що поле виводиться точно так, як заповнено, за допомогою аліаса {field...........}. Звичайний текст означає, що нові рядки перетворюються на &lt;br&gt; тощо. HTML — принаймні хороший вибір для будь-яких нетекстових даних.", // ai 2026-06
@@ -4255,7 +4255,7 @@ return [
 "Group Id" => "ID групи", // ai 2026-06
 
 // admin/um_gedit.php, row 323
-"Superadmin group" => "Адміністративна група", // ai 2026-06
+"Superadmin group" => "Група суперадміністраторів", // ai 2026-12
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260

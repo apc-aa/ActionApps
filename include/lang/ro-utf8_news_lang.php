@@ -1897,7 +1897,7 @@ return [
 
 // admin/se_compact.php, row 228
 // include/constants.php, row 693, 846, 957, 1013, 1048
-"Use different HTML code for even rows" => "Foloseşte cod HTML diferit pentru rînduri pare",
+"Use different HTML code for even rows" => "Folosește cod HTML diferit pentru rândurile pare", // ai 2026-12
 
 // admin/se_compact.php, row 230
 "You can define different code for odd and even rows\n"
@@ -2606,7 +2606,7 @@ return [
 "The template for discussion you can set on \"Design\" -> \"View\" page" => "Șablonul pentru discuție îl puteți seta pe pagina \"Design\" -> \"View\"", // ai 2026-06
 
 // admin/se_fulltext.php, row 223
-"Use HTML tags" => "Folosiţi tag-uri HTML",
+"Use HTML tags" => "Folosește tag-uri HTML", // ai 2026-12
 
 // admin/se_fulltext.php, row 224
 "New comments disabled" => "Comentarii noi dezactivate", // ai 2026-06
@@ -2668,7 +2668,7 @@ return [
 "Export enable" => "Export admis",
 
 // admin/se_import.php, row 181
-"Enable export to any slice" => "Admite export către orice secţiune",
+"Enable export to any slice" => "Permite exportul în orice secțiune", // ai 2026-12
 
 // admin/se_import.php, row 183
 "Currently exported to" => "Exportat în prezent către", // ai 2026-06
@@ -2787,10 +2787,10 @@ return [
 "Defines how value is stored in database." => "Definește modul în care valoarea este stocată în baza de date.", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Arată opţiunea 'HTML' / 'text simplu'",
+"Show 'HTML' / 'plain text' option" => "Arată opțiunea „HTML” / „text simplu”", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' ca implicit", // ai 2026-06
+"'HTML' as default" => "„HTML” ca opțiune implicită", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "Opțiunea HTML înseamnă că câmpul este afișat exact cum a fost completat, folosind aliasul {field...........}. Text simplu înseamnă că trecerile la linie nouă sunt convertite în &lt;br&gt; etc. HTML este o opțiune bună cel puțin pentru orice date netextuale.", // ai 2026-06
@@ -2805,7 +2805,7 @@ return [
 "Code shown in input form before this field" => "Cod afişat în formularul de introducere înaintea acestui cîmp",
 
 // admin/se_inputform.php, row 492
-"Searchable in AA Item Manager" => "Căutabil în Administrare articole AA", // ai 2026-06
+"Searchable in AA Item Manager" => "Căutabil în Admin articole AA", // ai 2026-12
 
 // admin/se_inputform.php, row 492
 "The field is shown in Search box in Item Manager." => "Câmpul este afișat în caseta de căutare din Administrare articole.", // ai 2026-06
@@ -4042,7 +4042,7 @@ return [
 // include/sliceadd.php, row 66
 // src/Central/Difference.php, row 106, 191
 // src/Optimize/CentralTokenColumn.php, row 67
-"Template" => "Şabloane",
+"Template" => "Șablon", // ai 2026-12
 
 // admin/slicedit.php, row 281
 "Show content of expired items" => "Arată conținutul articolelor expirate", // ai 2026-06
@@ -4255,10 +4255,10 @@ return [
 "Here specify, what do you want to import:" => "Specificaţi aici ce doriţi să importaţi:",
 
 // admin/sliceimp.php, row 476
-"Import slice definition" => "Import definiţie secţiune",
+"Import slice definition" => "Importă definiția secțiunii", // ai 2026-12
 
 // admin/sliceimp.php, row 477
-"Import slice items" => "Import articole secţiune",
+"Import slice items" => "Importă articolele secțiunii", // ai 2026-12
 
 // admin/sliceimp.php, row 478
 "Import into this slice - whatever file says" => "Importă în această secțiune - indiferent ce spune fișierul", // ai 2026-06
@@ -7787,7 +7787,7 @@ return [
 "× Cancel" => "× Anulează", // ai 2026-06
 
 // include/modutils.php, row 133
-"Deleted" => "Şters",
+"Deleted" => "Șters", // ai 2026-12
 
 // include/modutils.php, row 149
 "by" => "de", // ai 2026-06
@@ -8200,7 +8200,7 @@ return [
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Da - vederile tuturor secțiunilor pe care le folosește acest site funcționează doar în interiorul paginilor și al altor șabloane ({view:...}, {view.php?...}); adresele lor proprii (view.php?vid=..., jsview.php?vid=...) nu afișează nimic și răspund cu 404. Verificați mai întâi că nicio pagină nu încarcă o vedere prin adresa ei (AJAX, încărcare întârziată, includere într-o pagină .shtml) și că niciun flux RSS sau alt flux nu este o vedere. Un apel refuzat este afișat în Verificare stare.", // ai 2026-11
 
 // include/slice.class.php, row 2093
-"Publish in the app store" => "Publicare în magazinul de aplicații", // ai 2026-10
+"Publish in the app store" => "Publicare în catalogul de aplicații", // ai 2026-12
 
 // include/slice.class.php, row 2093
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Orice AA poate apoi instala acest site cu secțiunile și Alertele pe care le folosește - șabloanele, câmpurile și vederile lor, niciodată articolele. Grupurile de constante ale altor secțiuni trebuie să aparțină, de asemenea, unui site publicat.", // ai 2026-10
@@ -8523,7 +8523,7 @@ return [
 "Search the content of text and replaces it with another text using regular expressions. The aliases are unaliased in resulting string.<br>Example:<br> - Search: ^.*x=([0-9]*)\$<br> - Replace: {item:\$1:_#SEO_URL_}<br> - Unalias: Yes<br>Result: replaces all old-form links in the URL field from the new ones <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)" => "Caută în conținutul textului și îl înlocuiește cu alt text folosind expresii regulate. Aliasurile sunt dezaliasate în șirul rezultat.<br>Exemplu:<br> - Caută: ^.*x=([0-9]*)\$<br> - Înlocuiește: {item:\$1:_#SEO_URL_}<br> - Dezaliasare: Da<br>Rezultat: înlocuiește toate linkurile în formă veche din câmpul URL cu cele noi <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)", // ai 2026-06
 
 // include/transformation.class.php, row 944
-"Unalias" => "Dezaliasare", // ai 2026-06
+"Unalias" => "Expandează aliasurile", // ai 2026-12
 
 // include/transformation.class.php, row 944
 "perform unaliasing on result strings" => "efectuează dezaliasarea șirurilor rezultate", // ai 2026-06

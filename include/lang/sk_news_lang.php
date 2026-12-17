@@ -2555,7 +2555,7 @@ return [
 "The template for discussion you can set on \"Design\" -> \"View\" page" => "\x8Aabl\xF3nu pre diskusiu m\xF4\x9Eete nastavi\x9D na str\xE1nke \"Vzh\xBEad\" -> \"Poh\xBEad\"", // ai 2026-06
 
 // admin/se_fulltext.php, row 223
-"Use HTML tags" => "Diskusiu form\xE1tovat v HTML",
+"Use HTML tags" => "Diskusiu form\xE1tova\x9D v HTML", // ai 2026-12
 
 // admin/se_fulltext.php, row 224
 "New comments disabled" => "Prid\xE1vanie nov\xFDch pr\xEDspevkov je zak\xE1zan\xE9", // ai 2026-06
@@ -2617,7 +2617,7 @@ return [
 "Export enable" => "Zasielanie povolen\xE9",
 
 // admin/se_import.php, row 181
-"Enable export to any slice" => "Povoli\x9D exportova\x9D spr\xE1vy do v\x9Aetk\xFDch modulov",
+"Enable export to any slice" => "Povoli\x9D export do v\x9Aetk\xFDch modulov", // ai 2026-12
 
 // admin/se_import.php, row 183
 "Currently exported to" => "Moment\xE1lne poskytovan\xE9 do", // ai 2026-06
@@ -2736,10 +2736,10 @@ return [
 "Defines how value is stored in database." => "Ur\xE8uje, ako je hodnota ulo\x9Een\xE1 v datab\xE1ze.", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Zobrazi\x9D vo\xBEbu 'HTML' / 'oby\xE8ajn\xFD text'",
+"Show 'HTML' / 'plain text' option" => "Zobrazi\x9D vo\xBEbu \x84HTML\x93 / \x84oby\xE8ajn\xFD text\x93", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' ako predvolen\xE9", // ai 2026-06
+"'HTML' as default" => "\x84HTML\x93 ako predvolen\xE9", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "Vo\xBEba HTML znamen\xE1, \x9Ee polo\x9Eka sa vyp\xED\x9Ae presne tak, ako je vyplnen\xE1, pomocou aliasu {field...........}. Prost\xFD text znamen\xE1, \x9Ee nov\xE9 riadky sa preved\xFA na &lt;br&gt; at\xEF. HTML je vhodn\xE1 vo\xBEba prinajmen\x9Aom pre ak\xE9ko\xBEvek netextov\xE9 d\xE1ta.", // ai 2026-06
@@ -2754,7 +2754,7 @@ return [
 "Code shown in input form before this field" => "HTML k\xF3d, ktor\xFD sa zobraz\xED vo vstupnom formul\xE1ri pred t\xFDmto po\xBEom",
 
 // admin/se_inputform.php, row 492
-"Searchable in AA Item Manager" => "Vyh\xBEad\xE1vate\xBEn\xE9 v preh\xBEade spr\xE1v AA", // ai 2026-06
+"Searchable in AA Item Manager" => "Vyh\xBEad\xE1vate\xBEn\xE9 v Administr\xE1cii AA", // ai 2026-12
 
 // admin/se_inputform.php, row 492
 "The field is shown in Search box in Item Manager." => "Polo\x9Eka sa zobraz\xED vo vyh\xBEad\xE1vacom poli v preh\xBEade spr\xE1v.", // ai 2026-06
@@ -3805,7 +3805,7 @@ return [
 
 // admin/setup.php, row 98
 // admin/um_uedit.php, row 359
-"Superadmin account" => "Administrat\xEDvny \xFA\xE8et",
+"Superadmin account" => "\xDA\xE8et superadmina", // ai 2026-12
 
 // admin/setup.php, row 103, 240
 // admin/slicewiz.php, row 85
@@ -3997,7 +3997,7 @@ return [
 "Show content of expired items" => "Zobrazi\x9D obsah expirovan\xFDch spr\xE1v", // ai 2026-06
 
 // admin/slicedit.php, row 282
-"Show content of pending items" => "Zobrazi\x9D obsah pripraven\xFDch spr\xE1v", // ai 2026-06
+"Show content of pending items" => "Zobrazi\x9D obsah pripravovan\xFDch spr\xE1v", // ai 2026-12
 
 // admin/slicedit.php, row 283
 // include/slicedit.php, row 199
@@ -4335,7 +4335,7 @@ return [
 "Group Id" => "ID skupiny",
 
 // admin/um_gedit.php, row 323
-"Superadmin group" => "Administrat\xEDvna skupina",
+"Superadmin group" => "Skupina superadminov", // ai 2026-12
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
@@ -8469,7 +8469,7 @@ return [
 "Search the content of text and replaces it with another text using regular expressions. The aliases are unaliased in resulting string.<br>Example:<br> - Search: ^.*x=([0-9]*)\$<br> - Replace: {item:\$1:_#SEO_URL_}<br> - Unalias: Yes<br>Result: replaces all old-form links in the URL field from the new ones <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)" => "Vyh\xBEad\xE1 text v obsahu a nahrad\xED ho in\xFDm textom pomocou regul\xE1rnych v\xFDrazov. Vo v\xFDslednom re\x9Dazci sa vyhodnotia aliasy (unalias).<br>Pr\xEDklad:<br> - N\xE1js\x9D: ^.*x=([0-9]*)\$<br> - Nahradi\x9D: {item:\$1:_#SEO_URL_}<br> - Unalias: \xC1no<br>V\xFDsledok: nahrad\xED v\x9Aetky odkazy v starom tvare v polo\x9Eke URL nov\xFDmi <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)", // ai 2026-06
 
 // include/transformation.class.php, row 944
-"Unalias" => "Zru\x9Ai\x9D alias", // ai 2026-06
+"Unalias" => "Unalias", // ai 2026-12
 
 // include/transformation.class.php, row 944
 "perform unaliasing on result strings" => "vykona\x9D vyhodnotenie aliasov (unalias) na v\xFDsledn\xFDch re\x9Dazcoch", // ai 2026-06

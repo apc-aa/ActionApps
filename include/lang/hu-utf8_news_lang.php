@@ -2656,10 +2656,10 @@ return [
 "Defines how value is stored in database." => "Meghatározza, hogyan tárolódik az érték az adatbázisban.", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "A 'HTML' / 'egyszerű szöveg' választó megjelenítése", // ai 2026-06
+"Show 'HTML' / 'plain text' option" => "A „HTML” / „egyszerű szöveg” választó megjelenítése", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' alapértelmezésként", // ai 2026-06
+"'HTML' as default" => "„HTML” alapértelmezésként", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "A HTML beállítás azt jelenti, hogy a mező a {field...........} aliasszal úgy jelenik meg, ahogy kitöltötték. Egyszerű szöveg esetén a sortörések &lt;br&gt;-ré alakulnak stb. A HTML legalábbis minden nem szöveges adathoz jó választás.", // ai 2026-06
@@ -2674,7 +2674,7 @@ return [
 "Code shown in input form before this field" => "A beviteli űrlapon a mező előtt megjelenő kód", // ai 2026-06
 
 // admin/se_inputform.php, row 492
-"Searchable in AA Item Manager" => "Kereshető az AA cikk-kezelőben", // ai 2026-06
+"Searchable in AA Item Manager" => "Kereshető az AA Cikk-kezelőben", // ai 2026-12
 
 // admin/se_inputform.php, row 492
 "The field is shown in Search box in Item Manager." => "A mező megjelenik a cikk-kezelő keresődobozában.", // ai 2026-06
@@ -3357,7 +3357,7 @@ return [
 "Leave empty to use the rules alone. When filled, the field is shown only if the result is not empty and not 0. Evaluated when the form is opened and when the item is saved." => "Hagyja üresen, ha csak a szabályokat kívánja használni. Kitöltve a mező csak akkor jelenik meg, ha az eredmény nem üres és nem 0. Kiértékelése az űrlap megnyitásakor és a cikk mentésekor történik.", // ai 2026-11
 
 // admin/se_showif.php, row 174
-"Clear the field when a rule hides it" => "Mező törlése, ha egy szabály elrejti", // ai 2026-11
+"Clear the field when a rule hides it" => "Mező kiürítése, ha egy szabály elrejti", // ai 2026-12
 
 // admin/se_showif.php, row 174
 "Unchecked: an edited item keeps its value, a new item gets the field's default. A field hidden by the expression is never changed." => "Bejelölés nélkül: a szerkesztett cikk megtartja az értékét, az új cikk a mező alapértékét kapja. A kifejezés által elrejtett mező soha nem változik.", // ai 2026-11

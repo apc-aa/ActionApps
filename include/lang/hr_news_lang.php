@@ -2423,7 +2423,7 @@ return [
 
 // admin/se_csv_import2.php, row 520
 // admin/search_replace.php, row 205
-"Silent" => "Tiho", // ai 2026-06
+"Silent" => "Tihi na\xE8in rada", // ai 2026-12
 
 // admin/se_csv_import2.php, row 520
 "Do not perform any other operations like evaluate-computed-field, feed, send e-mail to Readers of Alerts..." => "Ne izvodi nikakve druge operacije poput izra\xE8una izra\xE8unatih polja, proslje\xF0ivanja, slanja e-po\x9Ate \xE8itateljima obavijesti...", // ai 2026-06
@@ -2760,7 +2760,7 @@ return [
 "The template for discussion you can set on \"Design\" -> \"View\" page" => "Predlo\x9Eak za diskusiju mo\x9Eete postaviti na stranici \"Dizajn\" -> \"Pogledi\"", // ai 2026-06
 
 // admin/se_fulltext.php, row 223
-"Use HTML tags" => "Koristite HTML",
+"Use HTML tags" => "Koristite HTML oznake", // ai 2026-12
 
 // admin/se_fulltext.php, row 224
 "New comments disabled" => "Novi komentari onemogu\xE6eni", // ai 2026-06
@@ -2908,7 +2908,7 @@ return [
 "Parameters" => "Postavke",
 
 // admin/se_inputform.php, row 430
-"Allow translation" => "Dozvoli prijevod", // ai 2026-06
+"Allow translation" => "Dozvolite prijevod", // ai 2026-12
 
 // admin/se_inputform.php, row 430
 "Only Text Area and Text Field widgets allow translation. Languages should be set on Slice Setting page." => "Samo widgeti Text Area i Text Field dopu\x9Ataju prijevod. Jezike treba postaviti na stranici postavki stranice.", // ai 2026-06
@@ -2941,7 +2941,7 @@ return [
 "Defines how value is stored in database." => "Odre\xF0uje kako su vrijednosti spremljene u bazu",
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Priakaz HTML ili obi\xE8an tekst",
+"Show 'HTML' / 'plain text' option" => "Prika\x9Eite izbor \x84HTML\x93 / \x84obi\xE8an tekst\x93", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "'HTML' as default" => "Zadano HTML",
@@ -2959,7 +2959,7 @@ return [
 "Code shown in input form before this field" => "Kod prikazan u formi za upis prije ovog polja",
 
 // admin/se_inputform.php, row 492
-"Searchable in AA Item Manager" => "Pretra\x9Eivo u AA upravitelju stavki", // ai 2026-06
+"Searchable in AA Item Manager" => "Pretra\x9Eivo u Ure\xF0ivanju stavki", // ai 2026-12
 
 // admin/se_inputform.php, row 492
 "The field is shown in Search box in Item Manager." => "Polje se prikazuje u okviru za pretra\x9Eivanje u upravitelju stavki.", // ai 2026-06
@@ -4199,10 +4199,10 @@ return [
 "Template" => "Predlo\x9Eak",
 
 // admin/slicedit.php, row 281
-"Show content of expired items" => "Prika\x9Ei sadr\x9Eaj isteklih stavki", // ai 2026-06
+"Show content of expired items" => "Prika\x9Eite sadr\x9Eaj isteklih stavki", // ai 2026-12
 
 // admin/slicedit.php, row 282
-"Show content of pending items" => "Prika\x9Ei sadr\x9Eaj stavki na \xE8ekanju", // ai 2026-06
+"Show content of pending items" => "Prika\x9Eite sadr\x9Eaj stavki na \xE8ekanju", // ai 2026-12
 
 // admin/slicedit.php, row 283
 // include/slicedit.php, row 199
@@ -4409,10 +4409,10 @@ return [
 "Here specify, what do you want to import:" => "Precizirajte \x9Ato \x9Eelite uvesti",
 
 // admin/sliceimp.php, row 476
-"Import slice definition" => "Uvezite definiciju stranica",
+"Import slice definition" => "Uvezite definiciju stranice", // ai 2026-12
 
 // admin/sliceimp.php, row 477
-"Import slice items" => "Uvezite stavke stranica",
+"Import slice items" => "Uvezite stavke stranice", // ai 2026-12
 
 // admin/sliceimp.php, row 478
 "Import into this slice - whatever file says" => "Uvezite u ovu stranicu",
@@ -4539,7 +4539,7 @@ return [
 "Group Id" => "ID grupe",
 
 // admin/um_gedit.php, row 323
-"Superadmin group" => "Superadamin grupe",
+"Superadmin group" => "Grupa superadmina", // ai 2026-12
 
 // admin/um_gedit.php, row 330
 // admin/um_uedit.php, row 249, 260
@@ -8181,7 +8181,7 @@ return [
 "Spot name" => "Ime to\xE8ke",
 
 // include/slice.class.php, row 1688
-"Do&nbsp;not&nbsp;print this&nbsp;code" => "Ne&nbsp;ispisivati ovaj&nbsp;kod", // ai 2026-12
+"Do&nbsp;not&nbsp;print this&nbsp;code" => "Ne&nbsp;ispisujte ovaj&nbsp;kod", // ai 2026-12
 
 // include/slice.class.php, row 1688
 "Hides this text on the site. Inserting it by {sitespot:%1} still works." => "Skriva ovaj tekst na webu. Umetanje putem {sitespot:%1} i dalje radi.", // ai 2026-12
@@ -8663,7 +8663,7 @@ return [
 "Search the content of text and replaces it with another text using regular expressions. The aliases are unaliased in resulting string.<br>Example:<br> - Search: ^.*x=([0-9]*)\$<br> - Replace: {item:\$1:_#SEO_URL_}<br> - Unalias: Yes<br>Result: replaces all old-form links in the URL field from the new ones <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)" => "Pretra\x9Euje sadr\x9Eaj teksta i zamjenjuje ga drugim tekstom pomo\xE6u regularnih izraza. Sinonimi se razrje\x9Aavaju u rezultiraju\xE6em tekstu.<br>Primjer:<br> - Tra\x9Ei: ^.*x=([0-9]*)\$<br> - Zamijeni: {item:\$1:_#SEO_URL_}<br> - Razrije\x9Ai sinonime: Da<br>Rezultat: zamjenjuje sve stare oblike poveznica u polju URL novima <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)", // ai 2026-06
 
 // include/transformation.class.php, row 944
-"Unalias" => "Razrije\x9Ai sinonime", // ai 2026-06
+"Unalias" => "Razrije\x9Aite sinonime", // ai 2026-12
 
 // include/transformation.class.php, row 944
 "perform unaliasing on result strings" => "izvr\x9Ai razrje\x9Aavanje sinonima na rezultatima", // ai 2026-06

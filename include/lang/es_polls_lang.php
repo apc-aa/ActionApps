@@ -15,7 +15,6 @@ return [
 // "There are too many related items. The number of related items is limited." => "Hay demasiados \xEDtems relacionados. El n\xFAmero de \xEDtems es limitado",
 // "Polls Admin" => "Administraci\xF3n de encuestas",
 // "New Owner's E-mail" => "Correo de nuevo due\xF1o",
-// "Deleted" => "Borrado",
 // End of unused messages
 
 // modules/polls/designs.php, row 38

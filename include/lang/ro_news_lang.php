@@ -1894,7 +1894,7 @@ return [
 
 // admin/se_compact.php, row 228
 // include/constants.php, row 693, 846, 957, 1013, 1048
-"Use different HTML code for even rows" => "Folose\xBAte cod HTML diferit pentru r\xEEnduri pare",
+"Use different HTML code for even rows" => "Foloseste cod HTML diferit pentru r\xE2ndurile pare", // ai 2026-12
 
 // admin/se_compact.php, row 230
 "You can define different code for odd and even rows\n"
@@ -2603,7 +2603,7 @@ return [
 "The template for discussion you can set on \"Design\" -> \"View\" page" => "Sablonul pentru discutie \xEEl puteti seta pe pagina \"Design\" -> \"View\"", // ai 2026-06
 
 // admin/se_fulltext.php, row 223
-"Use HTML tags" => "Folosi\xFEi tag-uri HTML",
+"Use HTML tags" => "Foloseste tag-uri HTML", // ai 2026-12
 
 // admin/se_fulltext.php, row 224
 "New comments disabled" => "Comentarii noi dezactivate", // ai 2026-06
@@ -2665,7 +2665,7 @@ return [
 "Export enable" => "Export admis",
 
 // admin/se_import.php, row 181
-"Enable export to any slice" => "Admite export c\xE3tre orice sec\xFEiune",
+"Enable export to any slice" => "Permite exportul \xEEn orice sectiune", // ai 2026-12
 
 // admin/se_import.php, row 183
 "Currently exported to" => "Exportat \xEEn prezent c\xE3tre", // ai 2026-06
@@ -2784,10 +2784,10 @@ return [
 "Defines how value is stored in database." => "Defineste modul \xEEn care valoarea este stocat\xE3 \xEEn baza de date.", // ai 2026-06
 
 // admin/se_inputform.php, row 486
-"Show 'HTML' / 'plain text' option" => "Arat\xE3 op\xFEiunea 'HTML' / 'text simplu'",
+"Show 'HTML' / 'plain text' option" => "Arat\xE3 optiunea ,,HTML\" / ,,text simplu\"", // ai 2026-12
 
 // admin/se_inputform.php, row 487
-"'HTML' as default" => "'HTML' ca implicit", // ai 2026-06
+"'HTML' as default" => ",,HTML\" ca optiune implicit\xE3", // ai 2026-12
 
 // admin/se_inputform.php, row 487
 "HTML option means, that the field is printed as filled using {field...........} alias. Plain text means the newlines are converted to &lt;br&gt; etc. HTML is good option for any nontextual data, at least." => "Optiunea HTML \xEEnseamn\xE3 c\xE3 c\xE2mpul este afisat exact cum a fost completat, folosind aliasul {field...........}. Text simplu \xEEnseamn\xE3 c\xE3 trecerile la linie nou\xE3 sunt convertite \xEEn &lt;br&gt; etc. HTML este o optiune bun\xE3 cel putin pentru orice date netextuale.", // ai 2026-06
@@ -2802,7 +2802,7 @@ return [
 "Code shown in input form before this field" => "Cod afi\xBAat \xEEn formularul de introducere \xEEnaintea acestui c\xEEmp",
 
 // admin/se_inputform.php, row 492
-"Searchable in AA Item Manager" => "C\xE3utabil \xEEn Administrare articole AA", // ai 2026-06
+"Searchable in AA Item Manager" => "C\xE3utabil \xEEn Admin articole AA", // ai 2026-12
 
 // admin/se_inputform.php, row 492
 "The field is shown in Search box in Item Manager." => "C\xE2mpul este afisat \xEEn caseta de c\xE3utare din Administrare articole.", // ai 2026-06
@@ -4039,7 +4039,7 @@ return [
 // include/sliceadd.php, row 66
 // src/Central/Difference.php, row 106, 191
 // src/Optimize/CentralTokenColumn.php, row 67
-"Template" => "\xAAabloane",
+"Template" => "Sablon", // ai 2026-12
 
 // admin/slicedit.php, row 281
 "Show content of expired items" => "Arat\xE3 continutul articolelor expirate", // ai 2026-06
@@ -4252,10 +4252,10 @@ return [
 "Here specify, what do you want to import:" => "Specifica\xFEi aici ce dori\xFEi s\xE3 importa\xFEi:",
 
 // admin/sliceimp.php, row 476
-"Import slice definition" => "Import defini\xFEie sec\xFEiune",
+"Import slice definition" => "Import\xE3 definitia sectiunii", // ai 2026-12
 
 // admin/sliceimp.php, row 477
-"Import slice items" => "Import articole sec\xFEiune",
+"Import slice items" => "Import\xE3 articolele sectiunii", // ai 2026-12
 
 // admin/sliceimp.php, row 478
 "Import into this slice - whatever file says" => "Import\xE3 \xEEn aceast\xE3 sectiune - indiferent ce spune fisierul", // ai 2026-06
@@ -7784,7 +7784,7 @@ return [
 "\xC3\x97 Cancel" => "\xD7 Anuleaz\xE3", // ai 2026-06
 
 // include/modutils.php, row 133
-"Deleted" => "\xAAters",
+"Deleted" => "Sters", // ai 2026-12
 
 // include/modutils.php, row 149
 "by" => "de", // ai 2026-06
@@ -8197,7 +8197,7 @@ return [
 "Yes - the views of all the slices this site uses work only inside pages and other templates ({view:...}, {view.php?...}); their own addresses (view.php?vid=..., jsview.php?vid=...) show nothing and answer 404. Check first that no page loads a view by its address (AJAX, lazy loading, an include in an .shtml page) and that no RSS or other feed is a view. A refused call is listed in State Check." => "Da - vederile tuturor sectiunilor pe care le foloseste acest site functioneaz\xE3 doar \xEEn interiorul paginilor si al altor sabloane ({view:...}, {view.php?...}); adresele lor proprii (view.php?vid=..., jsview.php?vid=...) nu afiseaz\xE3 nimic si r\xE3spund cu 404. Verificati mai \xEEnt\xE2i c\xE3 nicio pagin\xE3 nu \xEEncarc\xE3 o vedere prin adresa ei (AJAX, \xEEnc\xE3rcare \xEEnt\xE2rziat\xE3, includere \xEEntr-o pagin\xE3 .shtml) si c\xE3 niciun flux RSS sau alt flux nu este o vedere. Un apel refuzat este afisat \xEEn Verificare stare.", // ai 2026-11
 
 // include/slice.class.php, row 2093
-"Publish in the app store" => "Publicare \xEEn magazinul de aplicatii", // ai 2026-10
+"Publish in the app store" => "Publicare \xEEn catalogul de aplicatii", // ai 2026-12
 
 // include/slice.class.php, row 2093
 "Any AA may then install this site with the slices and Alerts it uses - their templates, fields and views, never the items. Constant groups of other slices must belong to a published site too." => "Orice AA poate apoi instala acest site cu sectiunile si Alertele pe care le foloseste - sabloanele, c\xE2mpurile si vederile lor, niciodat\xE3 articolele. Grupurile de constante ale altor sectiuni trebuie s\xE3 apartin\xE3, de asemenea, unui site publicat.", // ai 2026-10
@@ -8520,7 +8520,7 @@ return [
 "Search the content of text and replaces it with another text using regular expressions. The aliases are unaliased in resulting string.<br>Example:<br> - Search: ^.*x=([0-9]*)\$<br> - Replace: {item:\$1:_#SEO_URL_}<br> - Unalias: Yes<br>Result: replaces all old-form links in the URL field from the new ones <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)" => "Caut\xE3 \xEEn continutul textului si \xEEl \xEEnlocuieste cu alt text folosind expresii regulate. Aliasurile sunt dezaliasate \xEEn sirul rezultat.<br>Exemplu:<br> - Caut\xE3: ^.*x=([0-9]*)\$<br> - \xCEnlocuieste: {item:\$1:_#SEO_URL_}<br> - Dezaliasare: Da<br>Rezultat: \xEEnlocuieste toate linkurile \xEEn form\xE3 veche din c\xE2mpul URL cu cele noi <br>(https://biom.cz/item.shtml?x=2344 --&gt; https://biom.cz/cz/about-biom)", // ai 2026-06
 
 // include/transformation.class.php, row 944
-"Unalias" => "Dezaliasare", // ai 2026-06
+"Unalias" => "Expandeaz\xE3 aliasurile", // ai 2026-12
 
 // include/transformation.class.php, row 944
 "perform unaliasing on result strings" => "efectueaz\xE3 dezaliasarea sirurilor rezultate", // ai 2026-06

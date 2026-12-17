@@ -174,7 +174,7 @@ return [
 "Their templates, fields, views and constants then go to the app store with the site." => "Khi đó mẫu, trường, khung hiển thị và hằng số của chúng sẽ được đưa vào kho ứng dụng cùng với trang web.", // ai 2026-10
 
 // modules/site/modedit.php, row 371
-"Publish in the app store" => "Xuất bản trong kho ứng dụng", // ai 2026-10
+"Publish in the app store" => "Đăng lên kho ứng dụng", // ai 2026-12
 
 // modules/site/modedit.php, row 371
 "The published app has no warnings: every warning of its export is an error. A constant group owned by a slice outside every published site stops it too." => "Ứng dụng đã xuất bản không có cảnh báo: mọi cảnh báo khi xuất của nó đều là lỗi. Một nhóm hằng số thuộc về chuyên mục nằm ngoài mọi trang web đã xuất bản cũng chặn việc xuất bản.", // ai 2026-10
