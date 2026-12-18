@@ -172,13 +172,17 @@ let ids = 0;
 
 const svg = (cls, box, body) => `<svg class="${cls}" viewBox="0 0 ${box} ${box}" aria-hidden="true">${body}</svg>`;
 const LINE = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+// rotate-ccw / rotate-cw from Lucide (lucide.dev, ISC license)
+const ROTATE = {
+    back: 'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5',
+    forward: 'M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8M21 3v5h-5',
+};
 // currentColor: a site's colours for buttons apply to the icons too
 const PLAY = svg('aa-audio-icon-play', 24, '<path fill="currentColor" d="M8 5.5v13l11-6.5z"/>')
     + svg('aa-audio-icon-pause', 24, '<path fill="currentColor" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>')
-    + svg('aa-audio-icon-again', 24, `<path ${LINE} stroke-width="2.2" d="M12 5a7 7 0 1 1-6.6 4.7M4.2 4.5v5.6h5.6"/>`);
-const turn = (seconds, mirror) => svg('aa-audio-turn', 32, `<g${mirror ? ' transform="matrix(-1 0 0 1 32 0)"' : ''}>`
-    + `<path ${LINE} d="M9.5 9.2A10 10 0 1 1 6 16.5M9.5 4.2v5h5"/></g>`
-    + `<text x="${mirror ? 15.5 : 16.5}" y="20.4" text-anchor="middle">${seconds}</text>`);
+    + svg('aa-audio-icon-again', 24, `<path ${LINE} d="${ROTATE.back}"/>`);
+const turn = (seconds, way) => svg('aa-audio-turn', 24, `<path ${LINE} d="${ROTATE[way]}"/>`
+    + `<text x="12" y="15.6" text-anchor="middle">${seconds}</text>`);
 const CHEVRON = svg('aa-audio-chevron', 24, `<path ${LINE} d="M6.5 9.5 12 15l5.5-5.5"/>`);
 const ALERT = svg('aa-audio-alert', 24, `<circle cx="12" cy="12" r="9.5" ${LINE}/><path ${LINE} d="M12 7v6.2"/><circle cx="12" cy="16.8" r="1.3" fill="currentColor"/>`);
 
@@ -299,7 +303,7 @@ if (globalThis.customElements && !customElements.get('aa-audio')) {
             ui.time = create(controls, 'span', 'aa-audio-time');
             for (const way of ['back', 'forward']) {
                 ui[way] = create(controls, 'button', `aa-audio-${way}`, { type: 'button', 'aria-label': fill(texts[way], SKIP[way]) });
-                ui[way].innerHTML = turn(SKIP[way], way === 'forward');
+                ui[way].innerHTML = turn(SKIP[way], way);
             }
             ui.speed = create(controls, 'button', 'aa-audio-speed', { type: 'button' });
             ui.info = create(deck, 'div', 'aa-audio-info');

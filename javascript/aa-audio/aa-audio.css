@@ -333,7 +333,7 @@ aa-audio input.aa-audio-range {
 
 :where(aa-audio .aa-audio-turn text) {
     fill: currentColor;
-    font: bold 10.5px system-ui, sans-serif;
+    font: bold 8px system-ui, sans-serif;
 }
 
 :where(aa-audio .aa-audio-speed) {
