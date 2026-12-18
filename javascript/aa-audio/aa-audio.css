@@ -1,4 +1,4 @@
-/* all in :where(): the site's rules win */
+/* all in :where(): the site's rules win - except the slider's frame, below */
 
 :where(aa-audio) {
     display: block;
@@ -209,6 +209,12 @@
 }
 
 :where(aa-audio .aa-audio-range) {
+    border-radius: var(--aa-audio-button-radius, .5em);
+    cursor: pointer;
+}
+
+/* not in :where(): a site's input { border; padding; background; color } would turn the line into a text box */
+aa-audio input.aa-audio-range {
     position: absolute;
     inset: 0;
     box-sizing: border-box;
@@ -216,11 +222,11 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    border-radius: var(--aa-audio-button-radius, .5em);
+    border: 0;
     background: transparent;
+    box-shadow: none;
     color: inherit;
     font-size: inherit;
-    cursor: pointer;
     appearance: none;
 }
 
